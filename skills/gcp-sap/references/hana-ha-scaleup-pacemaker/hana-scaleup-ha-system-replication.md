@@ -156,7 +156,7 @@ $ python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
-- Added (not in the official docs): the RHEL firewalld rich rule before `hdbnsutil -sr_enable`. The RHEL guide says the OS firewall is active by default in Google Cloud's RHEL images and only allows the `high-availability` service later, on the cluster page; without the SAP HANA ports, replication cannot reach `ACTIVE`. The VPC firewall rules of the deployment do not open the host firewall.
+- Adapted from the official docs: the RHEL firewalld rich rule before `hdbnsutil -sr_enable`. It builds on the RHEL guide's step "In the RHEL images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic", which allows only the `high-availability` service, later, on the cluster page; without the SAP HANA ports, replication cannot reach `ACTIVE`. The VPC firewall rules of the deployment do not open the host firewall.
 - Merged page: the SLES guide copies the files as root with `scp -o StrictHostKeyChecking=no`; the RHEL guide copies them with the SSH user account and `sudo`. The `hdbnsutil` options are the same on both.
 - Adapted from the official docs: the SLES `scp -o StrictHostKeyChecking=no` skips SSH host-key confirmation for the primary host; the option is removed so the host key is verified.
 - These commands stop SAP HANA, replace the secure store files and register replication on a SAP system; run them against a non-production pair first.

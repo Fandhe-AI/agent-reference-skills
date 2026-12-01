@@ -184,7 +184,7 @@ RHEL 7:
 - On SLES the colocation and order constraints are part of the `SAPHana` / `SAPHanaController` definition; on RHEL they are separate `pcs constraint` commands created after the listener and health check resource.
 - Adding resources, moving them and taking the cluster out of maintenance mode change a production SAP system; test them in a non-production cluster first. The RHEL HAProxy and the SLES `socat` listener are the health-check endpoints of the internal load balancer (see `gcp-load-balancing`).
 - The source also shows example `pcs status`, `pcs constraint`, `crm status` outputs and console screenshots; omitted.
-- Added (not in the official docs): `firewall-cmd --permanent --add-port=.../tcp` and `firewall-cmd --reload` for the health check port(s); the source enables firewalld with only the `high-availability` service, while the HAProxy listener answers the Compute Engine health check on its own TCP port.
+- Adapted from the official docs: `firewall-cmd --permanent --add-port=.../tcp` and `firewall-cmd --reload` for the health check port(s). This builds on the RHEL guide's step "In the RHEL images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic" runs only `firewall-cmd --permanent --add-service=high-availability`, while the HAProxy listener answers the Compute Engine health check on its own TCP port (`bind *:healthcheck-port-num`).
 - Adapted from the official docs: shell variables in the commands (`$DIR_INSTANCE` and others) are quoted.
 
 ## Related

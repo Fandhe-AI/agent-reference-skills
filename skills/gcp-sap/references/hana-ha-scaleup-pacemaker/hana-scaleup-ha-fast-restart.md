@@ -38,24 +38,24 @@ mount tmpfsSID3 -t tmpfs -o mpol=prefer:3,uid=SIDADM_UID,gid=SAPSYS_GID,mode=077
 
 Add entries to `/etc/fstab` so the mounts survive a reboot:
 
-Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+Adapted (not in the official docs): the source writes `tmpfsSID1` for the `tmpfs2` and `tmpfs3` entries; they use `tmpfsSID2` and `tmpfsSID3` to match the mount commands. The same `uid`, `gid` and `mode` options are added, as above.
 
 ```text
 tmpfsSID0 /hana/tmpfs0/SID tmpfs rw,nofail,relatime,mpol=prefer:0,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
 tmpfsSID1 /hana/tmpfs1/SID tmpfs rw,nofail,relatime,mpol=prefer:1,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
-tmpfsSID1 /hana/tmpfs2/SID tmpfs rw,nofail,relatime,mpol=prefer:2,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
-tmpfsSID1 /hana/tmpfs3/SID tmpfs rw,nofail,relatime,mpol=prefer:3,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
+tmpfsSID2 /hana/tmpfs2/SID tmpfs rw,nofail,relatime,mpol=prefer:2,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
+tmpfsSID3 /hana/tmpfs3/SID tmpfs rw,nofail,relatime,mpol=prefer:3,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
 ```
 
 Optional memory limit for one NUMA node volume (the `tmpfs` file system grows and shrinks dynamically):
 
-Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+Adapted (not in the official docs): the volume is already mounted above, so the size is applied with `remount` instead of mounting a second `tmpfs` over it; add `size=250G` to its `/etc/fstab` entry as well to keep the limit after a reboot.
 
 ```bash
-mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs0/SID
+mount -o remount,size=250G /hana/tmpfs0/SID
 ```
 
-Configure the `[persistence]` section of `global.ini` (separate locations with a semicolon; four memory volumes correspond to `m2-ultramem-208`, an `m2-ultramem-416` needs eight, 0..7), then restart SAP HANA:
+Configure the `[persistence]` section of `global.ini` (separate locations with a semicolon; four memory volumes correspond to `m2-ultramem-208`, an `m2-ultramem-416` needs eight, 0..7), then restart SAP HANA, because the following SQL statement needs a running database:
 
 ```text
 [persistence]
@@ -64,7 +64,7 @@ basepath_logvolumes = /hana/log
 basepath_persistent_memory_volumes = /hana/tmpfs0/SID;/hana/tmpfs1/SID;/hana/tmpfs2/SID;/hana/tmpfs3/SID
 ```
 
-Turn on persistent memory for an existing table:
+With SAP HANA running after the restart, turn on persistent memory for an existing table:
 
 ```text
 ALTER TABLE exampletable persistent memory ON immediate CASCADE
@@ -118,7 +118,9 @@ sudo ./sap_lib_hdbfr.sh -h 'SID' -p 'PASSWORD'
 - If you change machine types and the NUMA nodes increase or decrease, modify the `tmpfs` file system and the `[persistence]` section to match the new number of NUMA nodes.
 - The memory of all NUMA nodes of one instance can also be limited with `persistent_memory_global_allocation_limit` in the `[memorymanager]` section of `global.ini`.
 - Google strongly recommends running the script in a non-production environment and verifying the results thoroughly before production; you assume the responsibility for correctly enabling Fast Restart.
-- Source inconsistency: the `/etc/fstab` example names the NUMA 2 and 3 entries `tmpfsSID1`, while the `mount` commands name them `tmpfsSID2` and `tmpfsSID3`; copied verbatim.
+- Corrected from the official docs: the `/etc/fstab` example names the NUMA 2 and 3 entries `tmpfsSID1`, while the `mount` commands name them `tmpfsSID2` and `tmpfsSID3`; the fence uses the consistent forms (as in `hana-fast-restart-config.md`).
+- The `ALTER TABLE` statement is SQL and runs only after SAP HANA is started: the source says "Restart SAP HANA after modifying the `global.ini` file" before it, and this page keeps that order.
+- Adapted from the official docs: the optional size limit in the source runs `mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G /hana/tmpfs0/SID` on a mount point that already has a `tmpfs` mounted, which mounts a second `tmpfs` over the first instead of resizing it; the page uses `mount -o remount,size=...` (tmpfs(5): `size` can be changed on remount) and the `/etc/fstab` entry for the persistent limit.
 - Adapted from the official docs: the source also runs `chmod 777 -R /hana/tmpfs*/SID` after the `chown`, which makes the Fast Restart directories world-writable; it is left out of the steps here.
 - The script and directory commands run as root against a production SAP system; test in a non-production cluster first. Secret Manager is covered by `gcp-security`.
 - The source also shows an example NUMA topology listing and the script's initial-run output; omitted.

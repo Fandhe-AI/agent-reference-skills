@@ -127,7 +127,7 @@ Lease lock: to ensure only one collector instance pulls logs at a time, the coll
 - Source inconsistency: this deployment guide says "a standard Linux distribution, such as Debian 11 or 12", while the planning guide's requirements table (see `overview-and-planning.md`) lists "Debian 11 or later, Ubuntu 22.04 or later" as the supported OS for the log collector and agents. Both are kept as written; check the planning guide's table if you plan to use Ubuntu or a newer Debian.
 - Boundary: Cloud Storage is covered by `gcp-storage`; service accounts and Workload Identity Federation by `gcp-foundation`.
 - Adapted from the official docs: the update steps stop the container and run it again with the same `--name`; `docker rm` is added between them because `docker stop` does not remove the container.
-- Added (not in the official docs): with Workload Identity Federation the `docker run` command still points `GOOGLE_APPLICATION_CREDENTIALS` to `/tmp/keys/creds.json`, so the page says to store the credential configuration file there and to make its external credential source reachable from the container. Creating a credential configuration is covered by the gcp-foundation skill.
+- Adapted from the official docs: the source says "provide a service account key or configure Workload Identity Federation (WIF)" and its `docker run` command sets `-e GOOGLE_APPLICATION_CREDENTIALS=/tmp/keys/creds.json`; with Workload Identity Federation the `docker run` command still points `GOOGLE_APPLICATION_CREDENTIALS` to `/tmp/keys/creds.json`, so the page says to store the credential configuration file there and to make its external credential source reachable from the container. Creating a credential configuration is covered by the gcp-foundation skill.
 
 ## Related
 

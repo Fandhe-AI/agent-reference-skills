@@ -61,6 +61,8 @@ Replace `CLOUD_EVENT_ATTRIBUTE_KEY` with the **Cloud Event Default Attribute Key
 
 Pass specific CloudEvent attribute values to `ENCODE_AS_CLOUD_EVENT`:
 
+Adapted (not in the official docs): the source writes `'my_ext_value1')` without a space before the closing parenthesis, which ABAP rejects; a space is added.
+
 ```abap
 lo_api_client->encode_as_cloud_event(
    EXPORTING
@@ -70,7 +72,7 @@ lo_api_client->encode_as_cloud_event(
       " add optional attributes
       iv_subject        = 'test'
       " extension attributes -> key,value
-      it_extension_attr = VALUE #( ( name = 'my_ext_attr1' value = 'my_ext_value1')
+      it_extension_attr = VALUE #( ( name = 'my_ext_attr1' value = 'my_ext_value1' )
                                    ( name = 'my_ext_attr2' value = 'my_ext_value2' ) )
       iv_encoding       = /goog/if_ce_spec_version=>c_ce_encoding-binary
 ).
@@ -106,6 +108,7 @@ Common prerequisites: the target API is enabled, a client key for authentication
 - The four target pages carry the same code block; it is kept once, with the irregular indentation of its last lines as in the source. The Pub/Sub, Cloud Run functions, FCM and Integration Connectors pages differ only in prerequisites; the source's per-target prerequisites also repeat links to enabling APIs and authentication.
 - Source inconsistency: the publish-events page shows `publish_event` with `/goog/cl_publisher_base=>tt_messages` and `et_return`; the four target pages show `publish_event` with `/goog/if_ce_publisher=>tt_messages`, `ev_ret_code` and `ev_err_text`, and describe it as "call the `publish()` method". Both are kept as written, each labeled by its source page.
 - Source inconsistency: the page header of the Integration Connectors source links the SAP BTP / on-premises editions of the FCM page (`...publish-events-fcm`) instead of its own URL; the URL used here is the page's own address.
+- Corrected from the official docs: the source's override example writes `( name = 'my_ext_attr1' value = 'my_ext_value1')`; ABAP requires a blank before a closing parenthesis, so this page writes `'my_ext_value1' )`.
 - Corrected from the official docs: the FCM row of the source names "Firebase Cloud Messaging API Admin (`roles/firebasenotifications.admin`)". In the IAM roles reference (https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging, retrieved 2026-11-14) Firebase Cloud Messaging API Admin is `roles/firebasecloudmessaging.admin`, which contains `cloudmessaging.messages.create` (used by FCM HTTP v1 sends), while `roles/firebasenotifications.admin` is "Firebase Cloud Messaging Admin" with `firebasenotifications.*` permissions only. Both are admin roles; grant the role only to the dedicated client-key service account. IAM roles are covered by the owning skill (Firebase is not covered by a gcp-* skill).
 - The toolkit's configuration (targets, event keys, CloudEvent attributes) is in `eventing-toolkit-overview-and-setup.md`; the SDK's service mapping and RFC destinations are in the category `abap-sdk-install-config` of this skill (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#service_mapping_config, https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#create_rfc_destinations).
 

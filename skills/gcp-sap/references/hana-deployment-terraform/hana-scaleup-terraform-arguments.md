@@ -88,7 +88,7 @@ All arguments of the `sap_hana` module as the scale-up guide lists them. Argumen
 | `sap_hana_backup_encryption` | String | Optional. `on` enables backup encryption at installation. Default `on` for SAP HANA 2.0 SPS 07 or later, `off` for SPS 06 or earlier. |
 | `sap_hana_sapsys_gid` | Integer | Optional. Overrides the `sapsys` group ID. Default `79`. |
 | `network_tags` | String | Optional. Comma-separated network tags for firewall or routing. With `public_ip = false` and no tag, provide another means of internet access. |
-| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log` and `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. In scale-up deployments a separate Hyperdisk Balanced or Balanced Persistent Disk is also deployed for `/hana/shared`, depending on the machine type. Disk size and IOPS can be overridden with advanced arguments listed in `/.terraform/modules/sap_hana/variables.tf` after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks via the advanced arguments. |
+| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log` and `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. In scale-up deployments a separate Hyperdisk Balanced or Balanced Persistent Disk is also deployed for `/hana/shared`, depending on the machine type. Disk size and IOPS can be overridden with advanced arguments listed in `.terraform/modules/sap_hana/variables.tf` (in the Terraform working directory) after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks via the advanced arguments. |
 | `use_single_shared_data_log_disk` | Boolean | Optional. Default `false`: separate disks for `/hana/data`, `/hana/log`, `/hana/shared`, `/usr/sap`. `true` mounts them on the same disk. |
 | `enable_data_striping` | Boolean | Optional. `true` deploys `/hana/data` on two disks. Default `false`. `sap_hana` module version `1.3.674800406` or later. |
 | `include_backup_disk` | Boolean | Optional. Default `true`: a separate disk for `/hanabackup` (type from `backup_disk_type`, size from `sap_hana_backup_size`). `false` deploys no disk for `/hanabackup`. Use either disk based backup or Backint. |
@@ -108,6 +108,7 @@ All arguments of the `sap_hana` module as the scale-up guide lists them. Argumen
 - `public_ip` defaults to `true`; the source recommends `public_ip = false` with a NAT gateway and a network tag so the VM is not exposed to the internet.
 - Terraform creates real VMs and disks that incur cost; try the configuration in a disposable project first.
 - Compute Engine machine types and reservations belong to the gcp-compute skill; Secret Manager secrets and service-account roles belong to gcp-security and gcp-foundation.
+- Corrected from the official docs: the source points to `/.terraform/modules/sap_hana/variables.tf` (an absolute path); `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
 
 ## Related
 

@@ -24,12 +24,14 @@ A typical client stub has three sections: the ABAP types that map to the API sch
 
 Every API class has a constructor with this pattern.
 
+Adapted (not in the official docs): the source ends the `iv_log_subobj` line with a period, which ends the statement before `RAISING`; the period is removed so that `RAISING` belongs to the declaration.
+
 ```abap
     METHODS constructor
       IMPORTING
         !iv_key_name   TYPE /goog/keyname OPTIONAL "Google Cloud Key Name
         !iv_log_obj    TYPE balobj_d OPTIONAL      "Application log: Object name
-        !iv_log_subobj TYPE balsubobj OPTIONAL.    "Application log: Subobject
+        !iv_log_subobj TYPE balsubobj OPTIONAL     "Application log: Subobject
       RAISING
         /goog/cx_sdk .                 "Exception Classes
 ```
@@ -42,10 +44,12 @@ An API method is an action on a resource. Its description follows `<resource>.<m
 
 Use `IS_SUCCESS` with `ev_ret_code`; generally `2XX` is success.
 
+Adapted (not in the official docs): the source writes `ELSE` without the closing period, which does not compile; `ELSE.` is used here.
+
 ```abap
 IF lo_client->is_success( ev_ret_code ).
    "Success: Implement custom code
-   ELSE
+   ELSE.
    "Handle the HTTP error status code
 ENDIF.
 ```
@@ -112,6 +116,7 @@ The SDK provides ABAP types and related table types that map to the JSON schema 
 
 - Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's constructor block writes `!iv_log_subobj TYPE balsubobj OPTIONAL.    "Application log: Subobject` followed by `RAISING /goog/cx_sdk .`; the period after `OPTIONAL` ends the `METHODS` statement and leaves `RAISING` orphaned, so this page removes it. The source's `IS_SUCCESS` example writes `ELSE` without a period; this page uses `ELSE.`.
 - Edition differences: the data type `boolean` is `ABAP_BOOL` in the on-premises or any cloud source and `ABAP_BOOLEAN` in the SAP BTP source. Everything else on this page is identical in both sources.
 - Source inconsistency: the constructor block names the parameters `iv_log_obj` and `iv_log_subobj`, but the source's parameter table calls them `iv_log_object` and `iv_log_subobject` (this page's table uses the code names).
 - Source inconsistency: the source's exporting-parameter table lists `ev_err_resp` (this page's table uses `es_err_resp`), but the quickstarts and the source's error-handling text use `es_err_resp`; the source also writes `ev_error_text` in one list where the table and the code use `ev_err_text`.

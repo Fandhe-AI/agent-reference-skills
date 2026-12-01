@@ -112,8 +112,10 @@ lo_bq_query->set_query( iv_query_text = 'QUERY_TEXT' ).
 
 `SET_QUERY_PARAMETERS` passes named parameters for a parameterized query saved in BigQuery. Parameter names are the same as defined in the saved queries; values are passed at runtime.
 
+Adapted (not in the official docs): the source ends the first `DATA` statement with a comma and passes the misspelled `lt_query_patameters`, which does not compile; the statement ends with a period and the declared `lt_query_parameters` is passed.
+
 ```abap
-DATA lt_query_parameters    TYPE /goog/cl_bq_query=>ty_t_query_parameters,
+DATA lt_query_parameters    TYPE /goog/cl_bq_query=>ty_t_query_parameters.
 DATA ls_query_parameter     TYPE /goog/cl_bq_query=>ty_query_parameter.
 
 ls_query_parameter-parameter_name  = 'PARAMETER_NAME'.
@@ -127,7 +129,7 @@ TRY.
     DATA(lo_bq_query) = NEW /goog/cl_bq_query( iv_key         = 'CLIENT_KEY'
                                                iv_location_id = 'QUERY_LOCATION_ID'
        iv_query_name  = 'SAVED_QUERY_NAME' ).
-    lo_bq_query->set_query_parameters( it_query_parameters = lt_query_patameters ).
+    lo_bq_query->set_query_parameters( it_query_parameters = lt_query_parameters ).
 CATCH /goog/cx_sdk INTO DATA(lo_cx_sdk).
     cl_demo_output=>display( lo_cx_sdk->get_text( ) ).
 
@@ -191,7 +193,7 @@ ENDTRY.
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/store-manage-enterprise-queries (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition: on-premises or any cloud edition v1.15 only; the SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/store-manage-enterprise-queries.
 - Omitted blocks: the source also shows array based parameters (`parameter_type = 'ARRAY'`, `array_type`, `array_values`), struct based parameters (`parameter_type = 'STRUCT'`, `ty_struct_values`) and a `GET_QUERY_PARAMETERS` example; they follow the same `SET_QUERY_PARAMETERS` pattern. For array parameters the placeholders are `ARRAY_TYPE` and `ARRAY_VALUE`; for struct parameters `STRUCT_FIELD_NAME`, `STRUCT_FIELD_TYPE` and `STRUCT_FIELD_VALUE`.
-- Suspected source errors left verbatim: the samples declare `lt_query_parameters` but pass `lt_query_patameters`, and the `DATA ... ,` chain ends statements with a comma. The source samples are templates (`<Prepare lt_query_parameters>` also appears in the source).
+- Corrected from the official docs: the source's value based parameter sample writes `DATA lt_query_parameters    TYPE /goog/cl_bq_query=>ty_t_query_parameters,` followed by a second `DATA` statement, and declares `lt_query_parameters` but passes `it_query_parameters = lt_query_patameters`; neither compiles, so this page ends the statement with a period and passes `lt_query_parameters`. The source's other samples (omitted here) repeat the same misspelling. The source samples are templates (`<Prepare lt_query_parameters>` also appears in the source).
 - The SQL samples contain `<...>` placeholders and are templates, not runnable SQL.
 - Saved queries: https://docs.cloud.google.com/bigquery/docs/saved-queries-introduction, create https://docs.cloud.google.com/bigquery/docs/work-with-saved-queries, share https://docs.cloud.google.com/bigquery/docs/manage-saved-queries#share-saved-query. BigQuery itself is covered by the gcp-bigquery skill.
 - The source also shows the BigQuery Studio steps for drafting queries; they are not reproduced.
