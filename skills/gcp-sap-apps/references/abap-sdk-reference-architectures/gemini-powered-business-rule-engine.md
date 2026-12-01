@@ -45,7 +45,7 @@ The `execute_rule` method of the BRE service class (`lcl_bre` in the sample) rea
 
 Caution: the sample calls `add_safety_settings` with `HARM_CATEGORY_DANGEROUS_CONTENT` and `BLOCK_NONE`, which turns off blocking for the dangerous-content harm category. The source gives no reason for it; review or tighten this threshold before using the sample beyond a test.
 
-Adapted (not in the official docs): the source leaves the error branch of the rule download empty (`" Handle error`) and then calls Gemini with an empty system instruction; here the method returns an empty response instead, so the caller can tell that no rule was evaluated.
+Adapted (not in the official docs): the source leaves the error branch of the rule download empty (`" Handle error`) and then calls Gemini with an empty system instruction; here the method returns an empty response instead, also when the downloaded rule file is empty, so the caller can tell that no rule was evaluated.
 
 ```abap
 REPORT zra_bre_example.
@@ -123,6 +123,11 @@ DATA lv_file_length TYPE i.
     IF mo_storage->is_success( lv_ret_code ) = abap_true.
       " Set the instruction for Gemini as per the configured rule
       lv_instruction = convert_xstring_to_string( iv_xstring = lv_xdata ).
+      IF lv_instruction IS INITIAL.
+        " An empty rule file is not a rule: do not call the model
+        CLEAR rv_response_text.
+        RETURN.
+      ENDIF.
     ELSE.
       " Do not call the model without the rule: return an empty response
       CLEAR rv_response_text.

@@ -36,6 +36,8 @@ Replace `SEARCH_KEY`, `EMBEDDINGS_MODEL_KEY` and `<SAP_PLANT_ID>` (the SAP plant
 
 Parameter name conflict: this sample instantiates `/goog/cl_vector_search` with `iv_search_key`, while the Vector Search guide (category abap-sdk-vertex-ai-search, page vector-search-query) instantiates the same class with `iv_search_name` (both the on-premises or any cloud edition v1.15 and the SAP BTP edition v1.1 guide). No source settles which name the constructor takes; if `iv_search_key` does not compile in your system, use `iv_search_name`.
 
+Adapted (not in the official docs): the source continues to the answer generation when no unit of measure is found in `MARM` or `BAPI_MATERIAL_AVAILABILITY` returns an error; here both paths end the program with `EXIT` (as the source does after a failed search), so the model only answers with a stock value read from SAP.
+
 ```abap
 DATA:
 lv_prompt              TYPE string,
@@ -87,9 +89,11 @@ IF ls_return-type = 'S' OR
                               lv_available_quantity && | { lv_meinh }|.
 ELSE.
   cl_demo_output=>display( 'Material availability lookup not successful:' && ls_return-message ).
-
+  EXIT.
 ENDIF.
-
+ELSE.
+  cl_demo_output=>display( 'Base unit of measure not found for the material.' ).
+  EXIT.
 ENDIF.
 ```
 
@@ -144,6 +148,7 @@ ENDTRY.
 - The sample `lv_available_inventory` text is spelled `Avaiblable Stock = ` in the source and the placeholder `<SAP_PLANT_ID>` is written in ABAP source; both are kept verbatim.
 - Boundaries: Vector Search, Feature Store and Gemini models are covered by the gcp-agent-platform skill; BigQuery by gcp-bigquery; Cloud Storage by gcp-storage.
 - The source also shows a diagram, which is omitted.
+- Corrected from the official docs: in the stock lookup the source only displays a message when `BAPI_MATERIAL_AVAILABILITY` fails and has no `ELSE` for a missing `MARM` entry, so an empty stock text would still be added to the prompt; the sample above ends with `EXIT` on both paths.
 
 ## Related
 

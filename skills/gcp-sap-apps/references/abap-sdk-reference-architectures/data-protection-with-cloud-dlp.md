@@ -60,7 +60,7 @@ A dedicated ABAP class or REST service that de-identifies PII with the rules abo
 
 Replacement: replaces a detected sensitive value with a specified surrogate value.
 
-Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, and a missing configuration clears the output and sets `ev_message`.
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, and a missing configuration clears the output and sets `ev_message`.
 
 ```abap
 DATA:    ls_input           TYPE /goog/cl_dlp_v2=>ty_055,
@@ -94,7 +94,7 @@ INSERT ls_transformations INTO TABLE ls_input-deidentify_config-info_type_transf
         ENDTRY.
         IF lo_client->is_success( lv_ret_code ).
             ev_output_value = ls_output-item-value.
-        ELSE.
+        ELSEIF ev_message IS INITIAL.
              ev_message = lv_err_text.
         ENDIF.
     CATCH cx_sy_itab_line_not_found INTO DATA(lx_not_found).
@@ -110,7 +110,7 @@ ENDTRY.
 
 Crypto-based tokenization encrypts the original value with a cryptographic key. Create a crypto key and a wrapped key first; the guide uses format-preserving encryption, which creates a token with the same length and characters as the input. Replace `CLIENT_KEY`, `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`.
 
-Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, and a missing configuration clears the output and sets `ev_message`.
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, and a missing configuration clears the output and sets `ev_message`.
 
 ```abap
 DATA:    ls_input               TYPE /goog/cl_dlp_v2=>ty_055,
@@ -159,7 +159,7 @@ CATCH /goog/cx_sdk INTO DATA(lx_sdk_exception).
     REPLACE ALL OCCURRENCES OF SUBSTRING 'Bank Account' IN ls_output-item-value WITH ''.
     REPLACE ALL OCCURRENCES OF SUBSTRING 'ACCOUNT(10):' IN ls_output-item-value WITH ''.
         ev_output_value  = ls_output-item-value.
-         ELSE.
+         ELSEIF ev_message IS INITIAL.
             ev_message = lv_err_text.
         ENDIF.
       CATCH cx_sy_itab_line_not_found INTO lx_not_found.
