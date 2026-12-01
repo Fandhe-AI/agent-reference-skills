@@ -71,7 +71,7 @@ HDB stop
 hdbpersdiag -c 'check all' -e HANA_DATA_DIRECTORY
 ```
 
-7. If the consistency check fails, verify that data encryption is enabled on the system database and all tenant databases, enable it where it is `FALSE`, then re-run `hdbpersdiag`:
+7. If the consistency check fails, start the target system again (`HDB start` as `SIDadm`) and connect with `hdbsql` to the system database and to each tenant database (commands above). Verify that data encryption is enabled on all of them and enable it where it is `FALSE`. Then stop the system again (`HDB stop`) and re-run `hdbpersdiag`, which runs on the stopped system:
 
 ```sql
 SELECT * FROM SYS.M_ENCRYPTION_OVERVIEW
@@ -129,10 +129,10 @@ lsblk
 
 As `SIDadm` run `hdbpersdiag` for the data volumes in the temporary file system, and check its output:
 
-Adapted (not in the official docs): the source loops over `$(find ...)` and passes `$directory` unquoted, which splits paths at spaces and expands globs; `find -exec` passes each directory as one argument.
+Adapted (not in the official docs): the source loops over `$(find ...)` and passes `$directory` unquoted, which splits paths at spaces and expands globs; `find -exec` passes each directory as one argument. The source also writes the arguments here as `-c -e 'check all' DIRECTORY`, unlike the consistency check above (`-c 'check all' -e DIRECTORY`); the form above is used for both.
 
 ```text
-find /hana/data_temp/SID/mnt00001/hdb* -type d -exec hdbpersdiag -c -e 'check all' {} \;
+find /hana/data_temp/SID/mnt00001/hdb* -type d -exec hdbpersdiag -c 'check all' -e {} \;
 ```
 
 Detach the disk from the compute instance, then delete it.
@@ -191,11 +191,12 @@ gcloud compute disks delete DISK_NAME \
 - Block outputs from the source (`ls -ltr *.rkb`, `vgdisplay`, `lsblk`) are omitted. The sample key in the `-csek-key-file` table row is not reproduced.
 - `SYSTEM_DB_PASSWORD` and `TENANT_DB_PASSWORD` are placeholders, as in the source; the `hdbnsutil -recoverRootKeys` and `hdbsql -p` commands take them on the command line.
 - `hdbsql`, `hdbnsutil`, `HDBSettings.sh`, `vgrename`, `vgchange`, `lvchange` and `hdbpersdiag` are SAP-side or OS tools copied as the source writes them. Run the system copy and the recovery in a non-production system first; they stop SAP HANA, rename data directories and recreate volumes.
-- Source inconsistency: the system copy procedure runs `hdbpersdiag -c 'check all' -e HANA_DATA_DIRECTORY`, while the snapshot validation procedure runs `hdbpersdiag -c -e 'check all' $directory` (the `-c` argument and its value are placed differently). Both are copied as the source writes them; confirm the option order with SAP's `hdbpersdiag` documentation before relying on either.
+- Source inconsistency: the system copy procedure runs `hdbpersdiag -c 'check all' -e HANA_DATA_DIRECTORY`, while the snapshot validation procedure runs `hdbpersdiag -c -e 'check all' $directory` (the `-c` argument and its value are placed differently). Both are copied as the source writes them; confirm the option order with SAP's `hdbpersdiag` documentation before relying on either. This page uses the `-c 'check all' -e DIRECTORY` form in both places; confirm the argument order with the `hdbpersdiag` usage of your SAP HANA revision before you rely on the check.
 - The `-csek-key-file` row refers to a snapshot encrypted with `-source-disk-key-file` at backup time, but `-source-disk-key-file` does not appear in the `hanadiskbackup` argument table of the backup page; the source mentions it only in this row.
 - If the temporary volume group is kept, you can reuse it for future consistency checks; otherwise delete it (source step).
 - `gcloud compute disks create / attach-disk / detach-disk / delete` belong to the gcp-compute skill.
 - Adapted from the official docs: the source's consistency check is `for directory in $(find /hana/data_temp/SID/mnt00001/hdb* -type d); do hdbpersdiag -c -e 'check all' $directory; done`; it is rewritten with `find -exec` so each directory is passed as a single argument.
+- Added to the official procedure: the source runs `SELECT * FROM SYS.M_ENCRYPTION_OVERVIEW` and the `ALTER SYSTEM ... ENCRYPTION ON` statements right after `HDB stop`; SQL needs a running system, so step 7 starts SAP HANA first and stops it again before `hdbpersdiag`.
 
 ## Related
 
