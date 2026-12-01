@@ -66,6 +66,9 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   モデルの protocol と `http` trait から組んだ要求行を fence にしてよい。直前に
   `Generated example (not in the official docs): ...` 行を置く。中身はメソッド・URI・`X-Amz-Target`、
   awsQuery / ec2Query の `Action=<operation>&Version=<API version>` だけとし、利用者の値や本文は入れない。
+  （`api-models-aws` の commit `5f67801` では 20,434 operation のうち公式例を持つのは 2,718 で、452 サービス中
+  319 は公式例が 1 つも無い。docs 側の API Reference も operation ごとの例は一部に限られ、別 operation の例の借用は
+  無関係な借用になるため。要求行の各要素はモデルの trait に一致することを生成器と `check_skills.py` で照合する）
   (2) `iam-actions` ページは、そのサービス自身のドキュメントにポリシー例が無い場合に限り fence を省いてよい
   （出典の Service Authorization Reference はアクション・リソース型・condition key の表だけでコードを含まず、
   ポリシー例が見つかるサービスは標本で約半数（30 prefix 中 14）。残りは無関係なページからの借用か捏造でしか
