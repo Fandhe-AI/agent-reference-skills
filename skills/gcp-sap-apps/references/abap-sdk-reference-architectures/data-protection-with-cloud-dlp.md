@@ -60,6 +60,8 @@ A dedicated ABAP class or REST service that de-identifies PII with the rules abo
 
 Replacement: replaces a detected sensitive value with a specified surrogate value.
 
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, and a missing configuration clears the output and sets `ev_message`.
+
 ```abap
 DATA:    ls_input           TYPE /goog/cl_dlp_v2=>ty_055,
          ls_transformations TYPE /goog/cl_dlp_v2=>ty_100.
@@ -91,12 +93,13 @@ INSERT ls_transformations INTO TABLE ls_input-deidentify_config-info_type_transf
              ev_message = lx_sdk_exception->get_text( ).
         ENDTRY.
         IF lo_client->is_success( lv_ret_code ).
-             ev_message = lv_err_text.
-        ELSE.
             ev_output_value = ls_output-item-value.
+        ELSE.
+             ev_message = lv_err_text.
         ENDIF.
     CATCH cx_sy_itab_line_not_found INTO DATA(lx_not_found).
-        ev_output_value = iv_input_value.
+        CLEAR ev_output_value.
+        ev_message = |No DLP configuration for input type { iv_input_type }|.
     ENDTRY.
 "Close the http client
 lo_client->close_http_client( ).
@@ -106,6 +109,8 @@ ENDTRY.
 ```
 
 Crypto-based tokenization encrypts the original value with a cryptographic key. Create a crypto key and a wrapped key first; the guide uses format-preserving encryption, which creates a token with the same length and characters as the input. Replace `CLIENT_KEY`, `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`.
+
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, and a missing configuration clears the output and sets `ev_message`.
 
 ```abap
 DATA:    ls_input               TYPE /goog/cl_dlp_v2=>ty_055,
@@ -150,15 +155,16 @@ CATCH /goog/cx_sdk INTO DATA(lx_sdk_exception).
                         ev_message = lx_sdk_exception->get_text( ).
                 ENDTRY.
          IF lo_client->is_success( lv_ret_code ).
-            ev_message = lv_err_text.
-         ELSE.
 "Removing the info type identification string added earlier and keeping only the encrypted value
     REPLACE ALL OCCURRENCES OF SUBSTRING 'Bank Account' IN ls_output-item-value WITH ''.
     REPLACE ALL OCCURRENCES OF SUBSTRING 'ACCOUNT(10):' IN ls_output-item-value WITH ''.
         ev_output_value  = ls_output-item-value.
+         ELSE.
+            ev_message = lv_err_text.
         ENDIF.
       CATCH cx_sy_itab_line_not_found INTO lx_not_found.
-         ev_output_value = iv_input_value.
+         CLEAR ev_output_value.
+         ev_message = |No DLP configuration for input type { iv_input_type }|.
       ENDTRY.
  "Close the http client
    lo_client->close_http_client( ).
@@ -171,6 +177,8 @@ ENDTRY.
 
 Transmit the input from the source (an API call, a frontend UI application, a local file, a third party application or any other source) to the client service, which calls the proxy module:
 
+Adapted (not in the official docs): the source assigns `lv_output` to the business fields without checking the result; here `lv_output` and `ev_message` are cleared before each call and a field is updated only when the call returned a value without a message.
+
 ```abap
  DATA : lv_input  TYPE string,
             lv_output TYPE String.
@@ -179,31 +187,35 @@ Transmit the input from the source (an API call, a frontend UI application, a lo
 "Redaction: Deletes all or part of a detected sensitive value
 " - Remarks
 lv_input = lv_email_address.
+CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'EMAIL'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-ls_bupa_email_address-email_address = lv_output.
+IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_email_address-email_address = lv_output. ENDIF.
 
 "Masking: Replaces a number of characters of a sensitive value with a specified surrogate character, such as a hash (#) or asterisk (*).
 " - Phone Number
 lv_input = lv_phone_number.
+CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value = lv_input iv_input_type = 'PHONE NUMBER'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-ls_bupa_phone_number-phone_number = lv_output.
+IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_phone_number-phone_number = lv_output. ENDIF.
 
 "Replacement: Replaces a detected sensitive value with a specified surrogate value.
 " - Email ID
 lv_input = lv_address_comm_remarks.
+CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'REMARKS'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-ls_bupa_email_address-address_comm_remarks = lv_output.
+IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_email_address-address_comm_remarks = lv_output. ENDIF.
 
 "Crypto-based tokenization: Encrypts the original sensitive data value by using a cryptographic key. Sensitive Data Protection supports several types of tokenization,
 "including transformations that can be reversed, or "re-identified."
 " - Bank account number
 lv_input = lv_bank_account.
+CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'BANK ACCOUNT'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-ls_bupa_bank_details-bank_account = lv_output.
+IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_bank_details-bank_account = lv_output. ENDIF.
 ```
 
 After de-identification, the client service saves the data to the target storage, which can be a Cloud Storage service or your on-premises SAP system.
@@ -226,10 +238,9 @@ After de-identification, the client service saves the data to the target storage
 - The ABAP samples are indented code blocks in the source (not fenced); they are fenced here with the 4-space indent removed. The redaction and masking samples (same structure as replacement, with `redact_config` and `character_mask_config`) are omitted; the source's GitHub sample `GoogleCloudPlatform/abapsdk-btp-samples` under `src/zgoog_sdk_btp_dlp_recipe` deploys the full solution.
 - Source inconsistency: the rules sample assigns `lt_dlp_config`, while the proxy samples read `mt_dlp_config` (one comment mentions `lt_dlp_config`). Kept verbatim; the source gives no declaration for either.
 - Source inconsistency: the table column is spelled `common_alphabhet` in the configuration table and in the samples, while the DLP field is `common_alphabet`; the source's spelling is kept.
-- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. In the replacement sample, `ev_message = lv_err_text` runs when `is_success( lv_ret_code )` is true and the output value is set in the `ELSE` branch; the code is kept as written.
+- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. Corrected from the official docs: in the replacement and encryption samples the source runs `ev_message = lv_err_text` when `is_success( lv_ret_code )` is true and sets the output value in the `ELSE` branch, and both return `iv_input_value` unchanged when no configuration row matches; the samples above return the de-identified value only on success, and the call sample updates a field only when a value came back without a message.
 - The crypto-based sample prepends the text `Bank Account` to the value and removes `Bank Account` and `ACCOUNT(10):` from the result; the source gives no further explanation. The crypto key and wrapped key are shown as the placeholders `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`; see "create a crypto key and a wrapped key" in the Sensitive Data Protection documentation.
-- Boundaries: Sensitive Data Protection (DLP API, infoTypes, transformations) is covered by the gcp-sdp-fraud-defense skill; Cloud KMS wrapped keys by gcp-security.
-- The source also shows a diagram, which is omitted.
+- Boundaries: Sensitive Data Protection (DLP API, infoTypes, transformations) is covered by the gcp-sdp-fraud-defense skill; Cloud KMS wrapped keys by gcp-security. The source also shows a diagram, which is omitted.
 
 ## Related
 

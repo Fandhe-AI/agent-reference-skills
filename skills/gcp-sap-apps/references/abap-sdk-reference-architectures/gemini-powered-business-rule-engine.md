@@ -45,6 +45,8 @@ The `execute_rule` method of the BRE service class (`lcl_bre` in the sample) rea
 
 Caution: the sample calls `add_safety_settings` with `HARM_CATEGORY_DANGEROUS_CONTENT` and `BLOCK_NONE`, which turns off blocking for the dangerous-content harm category. The source gives no reason for it; review or tighten this threshold before using the sample beyond a test.
 
+Adapted (not in the official docs): the source leaves the error branch of the rule download empty (`" Handle error`) and then calls Gemini with an empty system instruction; here the method returns an empty response instead, so the caller can tell that no rule was evaluated.
+
 ```abap
 REPORT zra_bre_example.
 
@@ -122,7 +124,9 @@ DATA lv_file_length TYPE i.
       " Set the instruction for Gemini as per the configured rule
       lv_instruction = convert_xstring_to_string( iv_xstring = lv_xdata ).
     ELSE.
-      " Handle error
+      " Do not call the model without the rule: return an empty response
+      CLEAR rv_response_text.
+      RETURN.
     ENDIF.
 
     " Set the text to be analyzed
@@ -181,6 +185,7 @@ START-OF-SELECTION.
 - Shared responsibility, data governance and pricing links in the source: Gemini Enterprise Agent Platform shared responsibility, "How Gemini for Google Cloud uses your data", and the Pricing Calculator.
 - Boundaries: Agent Platform and Gemini models are covered by the gcp-agent-platform skill; Cloud Storage by gcp-storage; Cloud SQL by gcp-databases-relational.
 - The source also shows a diagram, which is omitted.
+- Corrected from the official docs: in `execute_rule` the source's `ELSE` branch after `get_objects` only contains the comment `" Handle error`, so a failed rule download (for example HTTP 403 or 404) still calls the model with an empty instruction and returns its answer as a normal result; the sample above returns an empty `rv_response_text` instead. Callers should treat an empty response as "rule not evaluated".
 
 ## Related
 
