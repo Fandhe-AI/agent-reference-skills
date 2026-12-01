@@ -28,7 +28,7 @@ Both variants need the IAM Service Account Credentials API (`iamcredentials.goog
 5. Implement ABAP code to retrieve security tokens from the IdP (below).
 6. Configure the client key and validate.
 
-Not all Google Cloud products support WIF; review "Workforce identity federation: supported products and limitations" before you start.
+Not all Google Cloud products support identity federation; before you start, check the products you call in https://docs.cloud.google.com/iam/docs/federated-identity-supported-services (the source labels this link "Workforce identity federation: supported products and limitations", although this page configures Workload Identity Federation). This procedure calls APIs by impersonating a service account (step 4), not with direct federated access, so check the products for the access method you use.
 
 ### Implement the ABAP token retrieval class
 
@@ -107,6 +107,7 @@ ENDCLASS.
 - The full AWS sample (`GET_EXT_IDP_TOKEN` request signing and `FETCH_DYNAMIC_AWS_CREDS`) and the Azure sample are in `authentication-wif-idp-samples.md`. The source also shows the console click-paths (omitted).
 - The VM metadata variant's ABAP utility reads values from the metadata server; for SAP systems on Google Cloud, a metadata RFC destination uses service number 80 (see the troubleshooting page of the install category).
 - WIF and IAM belong to `gcp-foundation`; the product guides "Workload Identity Federation with other clouds / other providers" are linked from the source.
+- Source inconsistency: the source sends Workload Identity Federation users to a link titled "Workforce identity federation: supported products and limitations" (https://docs.cloud.google.com/iam/docs/federated-identity-supported-services). Workforce identity federation is for human users; the link target is kept and the body says which access method this procedure uses.
 
 ## Related
 
