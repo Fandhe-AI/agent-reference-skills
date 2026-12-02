@@ -107,6 +107,7 @@ You can use `ExposeHeader` to let the SDK read response headers returned from Am
 
 ## Notes
 
+- Clarification (not in the official docs): the statement that hosting from an S3 bucket needs no CORS holds only when the page and the requested resource share the same origin (scheme, host and port). Different buckets, or the S3 website endpoint versus the REST endpoint, have different hosts, so CORS configuration is still required; a wildcard such as `*.s3.amazonaws.com` does not make all those endpoints same-origin.
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/cors.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/cors.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 
 ## Related

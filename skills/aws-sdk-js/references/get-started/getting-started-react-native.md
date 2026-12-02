@@ -112,8 +112,10 @@ After you create your Amazon Cognito identity pool and add permissions for Amazo
 
 Create a React Native App by running the following command.
 
+Adapted (not in the official docs): the official `npx react-native init ReactNativeApp --npm` no longer creates a project in current React Native (`init` moved out of the core CLI); the community CLI is used instead.
+
 ```javascript
-npx react-native init ReactNativeApp --npm
+npx @react-native-community/cli@latest init ReactNativeApp --pm npm
 ```
 
 ### Step 4: Install the Amazon S3 package and other dependencies
@@ -332,6 +334,7 @@ Here are variations on this application you can use to further explore using the
 - Create and delete operations must be authorized by a trusted backend (for example, authenticated identities with per-user scoping), not granted to the unauthenticated guest role.
 - Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
 - Adapted (not in the official docs): the `App.tsx` example was rewritten to call `ListBucketsCommand` instead of the official create / delete bucket operations, to match the read-only guest policy.
+- Adapted (not in the official docs): Step 3 uses `npx @react-native-community/cli@latest init ReactNativeApp --pm npm` because `npx react-native init` no longer creates projects in current React Native.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 
 ## Related
