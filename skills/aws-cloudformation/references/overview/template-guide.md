@@ -138,6 +138,7 @@ Outputs:
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-formats.html (retrieved 2026-12-02): the source page has no code, so the YAML template skeleton from the same unit is borrowed because this page introduces working with templates.
 - CloudFormation is AWS infrastructure as code. For Google Cloud infrastructure as code see the gcp-iac skill; for defining CloudFormation templates through programming-language constructs see the aws-cdk skill. CDK for Terraform is out of scope.
+- Caution: the source says an S3 bucket is automatically created when templates are uploaded through the AWS Management Console or AWS CLI. This applies to the console upload. The AWS CLI `create-stack` / `update-stack` with `--template-body file://...` sends the template body to the API and does not store it in S3; to use S3, upload the template yourself and pass `--template-url`.
 
 ## Related
 

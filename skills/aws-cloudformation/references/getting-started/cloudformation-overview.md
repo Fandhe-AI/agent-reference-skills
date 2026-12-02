@@ -216,6 +216,7 @@ The following video is an introduction to creating CloudFormation stacks from th
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Getting started with CloudFormation" (decision 2026-12-02).
 - Omitted: images and the Topics link list (page navigation and thumbnails).
 - CloudFormation is AWS infrastructure as code. For Google Cloud infrastructure as code see the gcp-iac skill; for defining CloudFormation templates through programming-language constructs see the aws-cdk skill. CDK for Terraform is out of scope.
+- Caution: the two callouts saying CloudFormation uploads a local template file to an S3 bucket describe the console upload. With `create-stack` / `update-stack` and `--template-body file://...` the AWS CLI passes the template body to the API and does not create a bucket; with `--template-url` you supply the S3 URL yourself.
 
 ## Related
 

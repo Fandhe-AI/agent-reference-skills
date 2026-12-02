@@ -298,6 +298,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 - Adapted from the official docs: `SecurityGroupIds` takes `!GetAtt WebServerSecurityGroup.GroupId` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set). The non-default VPC workaround also adds a `VpcId` parameter that is set on `WebServerSecurityGroup` (not in the official docs).
 - Intentionally public: the walkthrough template's `MyIP` parameter defaults to `0.0.0.0/0`, which opens HTTP port 80 (plaintext) of the web server to all IPv4 addresses. Use this only for the tutorial and pass your own `/32` address as `MyIP` in practice.
 - Deletes resources: the Clean up section deletes the stack and the template object uploaded to Amazon S3. It deletes the bucket only when it is dedicated to the tutorial (the official text empties and deletes the whole bucket; see the Adapted line above).
+- Adapted from the official docs: public IPv4 reachability guidance for non-default VPCs (subnet route to an internet gateway, **Auto-assign public IPv4 address**, or `AssociatePublicIpAddress: true` through a network interface) is added in the Adapted lines outside the fences; the official fences stay verbatim.
 
 ## Related
 

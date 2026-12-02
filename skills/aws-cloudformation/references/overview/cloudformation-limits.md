@@ -74,6 +74,7 @@ Parameters:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-regexes.html (retrieved 2026-12-02): the source page has no code, so a template parameter definition from the same unit is borrowed because the quotas on this page apply to template parameters and other template elements.
+- Source inconsistency: the source says "StackSets does not currently support creating or updating stack sets with service-managed permissions from templates that contain macros."; `../api/cloudformation/operations-1.md` (CreateStackSet) and `../api/cloudformation/operations-2.md` (UpdateStackSet) state that macros can be used when a custom execution role template and the required capabilities are specified. Read the limit as applying to the default execution role setup; the custom execution role case is the exception described in the API pages.
 
 ## Related
 

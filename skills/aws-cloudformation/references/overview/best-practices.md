@@ -344,6 +344,7 @@ For setup and usage examples, see [Validate templates with Guard](https://docs.a
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs (source inconsistencies): the source recommends YAML anchors and aliases, but `getting-started/template-formats.md` states that CloudFormation does not support aliases and hash merges, so those sentences were removed. The source says a stack update reverts out-of-band changes and that Windows instances should run `yum update` (yum applies to Linux only); both were narrowed. The source gives a default of 2000 stacks per Region, while `overview/cloudformation-limits.md` lists 300,000 stacks, so the fixed number was removed.
+- Corrected from the official docs (caution, text kept verbatim): `AWS::CloudFormation::Init` is not a resource type that can be used as a `Type`; it is a metadata key written under the `Metadata` of an EC2 resource (for example `AWS::EC2::Instance`), and the `cfn-init` helper script reads the configuration from that key. Read "resource" in the two paragraphs above as "Metadata key".
 
 ## Related
 

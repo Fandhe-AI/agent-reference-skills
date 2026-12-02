@@ -223,6 +223,7 @@ For more information about express mode, see [Express mode](https://docs.aws.ama
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Deletes resources: the stack deletion, `FORCE_DELETE_STACK` / `DeletionMode`, and manual deletion of retained resources described here remove resources irreversibly; confirm the target stack and resources first.
+- Corrected from the official docs: the source writes `AWS::ElasticSearch::Domain`; the CloudFormation resource type name is `AWS::Elasticsearch::Domain` (lowercase "s" in "search").
 
 ## Related
 
