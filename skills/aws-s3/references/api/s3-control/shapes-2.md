@@ -842,7 +842,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### TooManyRequestsException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -851,7 +851,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### TooManyTagsException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - Amazon S3 throws this exception if you have too many tags in your tag set.
 
 | Name | Type | Required | Constraints | Description |
