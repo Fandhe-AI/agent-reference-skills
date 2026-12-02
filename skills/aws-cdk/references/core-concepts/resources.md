@@ -89,6 +89,10 @@ You can directly pass any resource object of the proper type defined in the same
 const cluster = new ecs.Cluster(this, 'Cluster', { /*...*/ });
 
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
+taskDefinition.addContainer('Web', {
+  image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
+  memoryLimitMiB: 256,
+});
 
 const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefinition: taskDefinition });
 ```
@@ -97,6 +101,10 @@ const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefi
 const cluster = new ecs.Cluster(this, 'Cluster', { /*...*/ });
 
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
+taskDefinition.addContainer('Web', {
+  image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
+  memoryLimitMiB: 256,
+});
 
 const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefinition: taskDefinition });
 ```
@@ -105,6 +113,9 @@ const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefi
 cluster = ecs.Cluster(self, "Cluster")
 
 task_definition = ecs.Ec2TaskDefinition(self, "TaskDef")
+task_definition.add_container("Web",
+    image=ecs.ContainerImage.from_registry("amazon/amazon-ecs-sample"),
+    memory_limit_mib=256)
 
 service = ecs.Ec2Service(self, "Service", cluster=cluster, task_definition=task_definition)
 ```
@@ -882,6 +893,7 @@ resource.apply_removal_policy(cdk.RemovalPolicy.DESTROY);
 - Caution: the "Network traffic" examples (`Peer.anyIpv4()` on port 443 and `allowDefaultPortFromAnyIpv4('Allow public access')`) open traffic to any IPv4 address. They illustrate the API; restrict the peer or port to what the workload needs.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Corrected from the official docs (round 2): `SecurityGroup` has no `groupArn`; the example uses `securityGroup.securityGroupId` (Python: `security_group.security_group_id`). `Vpc.fromVpcAttributes` requires `availabilityZones`, which was added. The `aws-cdk:subnet-name` / `aws-cdk:subnet-type` tags belong to subnets, not VPCs, so the `fromLookup` tag example now searches a tag (`Environment`) that you apply to the VPC yourself. The `Ec2Service` examples now pass the required `taskDefinition` (an `Ec2TaskDefinition`).
+- Corrected from the official docs (round 3): the `Ec2TaskDefinition` in the `Ec2Service` examples had no container, which fails synthesis; an `addContainer` (Python: `add_container`) call with an image and `memoryLimitMiB` was added.
 
 ## Related
 
