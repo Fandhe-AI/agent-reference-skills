@@ -238,9 +238,11 @@ The template in this walkthrough requires a default VPC. If your stack creation 
 
   When creating the stack, you'll need to specify a subnet that has internet access for the web server to be reachable.
 
+  Adapted (not in the official docs): for the web server to be reachable at `WebsiteURL`, the subnet must route to an internet gateway and the instance must get a public IPv4 address. Non-default subnets may have **Auto-assign public IPv4 address** disabled; either enable it on the subnet before creating the stack, or add `AssociatePublicIpAddress: true` through a network interface on `WebServer` (and then set `SubnetId` and `GroupSet` inside `NetworkInterfaces` instead of the top-level `SubnetId` / `SecurityGroupIds`).
+
 ### Clean up
 
-To make sure you aren't charged for any unwanted services, you can clean up by deleting the stack and its resources. You can also delete the S3 bucket that stores the stack's template.
+To make sure you aren't charged for any unwanted services, you can clean up by deleting the stack and its resources. You can also delete the template object you uploaded to S3 (and its bucket, only if dedicated).
 
 **To delete the stack and its resources**
 
@@ -252,27 +254,23 @@ To make sure you aren't charged for any unwanted services, you can clean up by d
 
 1. Monitor the progress of the stack deletion process on the **Event** tab. The status for **MyTestStack** changes to `DELETE_IN_PROGRESS`. When CloudFormation completes the deletion of the stack, it removes the stack from the list.
 
-If you are done working with the example template and no longer need your Amazon S3 bucket, delete it. Before you can delete a bucket, you must first empty it. Emptying a bucket deletes all objects in it.
+If you are done working with the example template and no longer need the objects it uploaded to Amazon S3, delete them. The template storage bucket that CloudFormation used can be an existing bucket that is shared with other stacks in the Region, so do not empty the whole bucket.
 
-**To empty and delete the Amazon S3 bucket**
+Adapted (not in the official docs): the official procedure empties and deletes the whole bucket. Delete only the objects uploaded for this tutorial; delete the bucket itself only if you have confirmed that it is dedicated to this tutorial and nothing else uses it.
+
+**To delete the template you uploaded (and the bucket only if it is dedicated)**
 
 1. Open the [Amazon S3 console](https://console.aws.amazon.com/s3/).
 
 1. In the navigation pane on the left side of the console, choose **Buckets**.
 
-1. In the **Buckets** list, select the option next to the name of the bucket that you created for this tutorial, and then choose **Empty**.
+1. In the **Buckets** list, choose the name of the bucket that you noted when saving the template.
 
-1. On the **Empty bucket** page, confirm that you want to empty the bucket by typing **permanently delete** into the text field, and then choose **Empty**.
+1. Select only the template object that was uploaded for this tutorial (check its name and **Last modified** time), and then choose **Delete**.
 
-1. Monitor the progress of the bucket emptying process on the **Empty bucket: Status** page. 
+1. When prompted for confirmation, type **permanently delete** into the text field, and then choose **Delete objects**.
 
-1. To return to your bucket list, choose **Exit**.
-
-1. Select the option next to the name of the bucket, and then choose **Delete**.
-
-1. When prompted for confirmation, type the name of the bucket and then choose **Delete bucket**.
-
-1. Monitor the progress of the bucket deletion process from the **Buckets** list. When Amazon S3 completes the deletion of the bucket, it removes the bucket from the list.
+1. Only if the bucket was created just for this tutorial and holds no other objects or users: return to the **Buckets** list, select the option next to the bucket, choose **Empty** and then **Delete**, and confirm by typing the bucket name.
 
 ### Next steps
 
@@ -299,7 +297,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Adapted from the official docs: `SecurityGroupIds` takes `!GetAtt WebServerSecurityGroup.GroupId` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set). The non-default VPC workaround also adds a `VpcId` parameter that is set on `WebServerSecurityGroup` (not in the official docs).
 - Intentionally public: the walkthrough template's `MyIP` parameter defaults to `0.0.0.0/0`, which opens HTTP port 80 (plaintext) of the web server to all IPv4 addresses. Use this only for the tutorial and pass your own `/32` address as `MyIP` in practice.
-- Deletes resources: the Clean up section deletes the stack and empties and deletes the Amazon S3 bucket it created.
+- Deletes resources: the Clean up section deletes the stack and the template object uploaded to Amazon S3. It deletes the bucket only when it is dedicated to the tutorial (the official text empties and deletes the whole bucket; see the Adapted line above).
 
 ## Related
 
