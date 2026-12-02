@@ -26,7 +26,7 @@ In the CDK’s IAM library, classes that directly or indirectly identify princip
 
 1. Service principals (`new iam.[ServicePrincipal](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam.ServicePrincipal.html)('service.amazonaws.com')`)
 
-1. Federated principals (`new iam.[FederatedPrincipal](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam.FederatedPrincipal.html)('cognito-identity.amazonaws.com')`)
+1. Federated principals (`new iam.[FederatedPrincipal](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam.FederatedPrincipal.html)('cognito-identity.amazonaws.com', conditions, 'sts:AssumeRoleWithWebIdentity')`, where `conditions` is required, for example `{ StringEquals: { 'cognito-identity.amazonaws.com:aud': identityPoolId }, 'ForAnyValue:StringLike': { 'cognito-identity.amazonaws.com:amr': 'authenticated' } }`)
 
 1. Account principals (`new iam.[AccountPrincipal](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam.AccountPrincipal.html)('0123456789012')`)
 
@@ -321,6 +321,7 @@ Policies (including managed policies) can be used in similar fashion using the f
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
 - Distance: IAM itself (policies, roles, the IAM service) is covered by the aws-iam skill; this page covers how the AWS Construct Library expresses principals, grants and roles.
 - Corrected from the official docs: `function` is a reserved word in JavaScript / TypeScript, so the example variable is `myFunction` (Python: `my_function`); `PolicyStatement` `principals` takes a list, so Python passes `principals=[role]`.
+- Corrected from the official docs: the `FederatedPrincipal` constructor takes a required `conditions` second argument (and an optional `assumeRoleAction`, default `sts:AssumeRole`); the federated principal bullet now passes `conditions` and `sts:AssumeRoleWithWebIdentity` for the Cognito Identity example.
 
 ## Related
 
