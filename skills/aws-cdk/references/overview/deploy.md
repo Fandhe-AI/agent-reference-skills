@@ -51,7 +51,7 @@ When you perform synthesis, your CDK app is run through the following phases, kn
  **Construction (or Initialization)**   
 Your code instantiates all of the defined constructs and then links them together. In this stage, all of the constructs (app, stacks, and their child constructs) are instantiated and the constructor chain is run. Most of your app code is run in this stage.  
  **Preparation**   
-All constructs that have implemented the `prepare` method participate in a final round of modifications, to set up their final state. The preparation phase happens automatically. As a user, you don’t see any feedback from this phase. It’s rare to need to use the "prepare" hook, and generally not recommended. Be very careful when mutating the construct tree during this phase, because the order of operations could impact behavior.  
+(Legacy wording: see Notes. The `prepare` hook was removed in constructs v2.) All constructs that have implemented the `prepare` method participate in a final round of modifications, to set up their final state. The preparation phase happens automatically. As a user, you don’t see any feedback from this phase. It’s rare to need to use the "prepare" hook, and generally not recommended. Be very careful when mutating the construct tree during this phase, because the order of operations could impact behavior.  
 During this phase, once the construct tree has been built, any [aspects](https://docs.aws.amazon.com/cdk/v2/guide/aspects.html) that you have configured are applied as well.  
  **Validation**   
 All constructs that have implemented the `validate` method can validate themselves to ensure that they’re in a state that will correctly deploy. You will get notified of any validation failures that happen during this phase. Generally, we recommend performing validation as soon as possible (usually as soon as you get some input) and throwing exceptions as early as possible. Performing validation early improves reliability as stack traces will be more accurate, and ensures that your code can continue to execute safely.  
@@ -109,7 +109,7 @@ The `<executable>` part of the command indicates the command that should be run 
 The CDK CLI can also interact directly with an already-synthesized cloud assembly. To do that, pass the directory in which the cloud assembly is stored in `--app`. The following example lists the stacks defined in the cloud assembly stored under `./my-cloud-assembly`.
 
 ```
-$ cdk --app <./my-cloud-assembly> ls
+$ cdk --app ./my-cloud-assembly ls
 ```
 
  **Cloud assemblies**   
@@ -127,7 +127,7 @@ During deployment, the CDK CLI takes the cloud assembly produced by synthesis an
 
 By the time the AWS CloudFormation deployment phase starts, your CDK app has already finished running and exited. This has the following implications:
 - The CDK app can’t respond to events that happen during deployment, such as a resource being created or the whole deployment finishing. To run code during the deployment phase, you must inject it into the AWS CloudFormation template as a [custom resource](https://docs.aws.amazon.com/cdk/v2/guide/cfn-layer.html#develop-customize-custom). For more information about adding a custom resource to your app, see the [AWS CloudFormation module](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudformation-readme.html), or the [custom-resource](https://github.com/aws-samples/aws-cdk-examples/tree/master/typescript/custom-resource/) example. You can also configure the [Triggers](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.triggers-readme.html) module to run code during deployments.
-- The CDK app might have to work with values that can’t be known at the time it runs. For example, if the AWS CDK app defines an Amazon S3 bucket with an automatically generated name, and you retrieve the `bucket.bucketName` (Python: `bucket_name`) attribute, that value is not the name of the deployed bucket. Instead, you get a `Token` value. To determine whether a particular value is available, call `cdk.isUnresolved(value)` (Python: `is_unresolved`). See [Tokens and the AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/tokens.html) for details.
+- The CDK app might have to work with values that can’t be known at the time it runs. For example, if the AWS CDK app defines an Amazon S3 bucket with an automatically generated name, and you retrieve the `bucket.bucketName` (Python: `bucket_name`) attribute, that value is not the name of the deployed bucket. Instead, you get a `Token` value. To determine whether a particular value is available, call `cdk.Token.isUnresolved(value)` (Python: `cdk.Token.is_unresolved(value)`). See [Tokens and the AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/tokens.html) for details.
 
  **Deployment permissions**   
 Before deployment can be performed, permissions must be established. The following diagram illustrates the permissions that are used during a default deployment, when using the default bootstrapping process and stack synthesizer:  
@@ -149,8 +149,10 @@ During deployment, the CDK CLI reads the bootstrap version parameter to confirm 
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/deploy.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/deploy.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - The `cdk.json` `app` examples for the Java, .NET and Go tabs are `json` fences and are kept verbatim, as in the source.
+- Corrected from the official docs: `cdk.isUnresolved(value)` does not exist; the API is `Token.isUnresolved(value)` (Python: `Token.is_unresolved(value)`). The source's `cdk --app <./my-cloud-assembly> ls` is written without the angle brackets, which a shell parses as redirection.
+- Legacy wording: the `prepare`, `validate` and `synthesize` construct methods described in the app lifecycle are constructs v1 / CDK v1 era hooks and are removed in constructs v2 (used by CDK v2). In CDK v2 add validation with `node.addValidation()` and use Aspects for cross-cutting checks; the source text is kept verbatim.
 - Omitted: images.
-- Only deploy a cloud assembly that you produced yourself or that comes from a trusted source (see `security.md`); `cdk --app <./my-cloud-assembly> ...` runs against whatever assembly the directory contains.
+- Only deploy a cloud assembly that you produced yourself or that comes from a trusted source (see `security.md`); `cdk --app ./my-cloud-assembly ...` runs against whatever assembly the directory contains.
 
 ## Related
 

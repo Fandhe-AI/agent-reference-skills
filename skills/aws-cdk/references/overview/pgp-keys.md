@@ -12,6 +12,8 @@ This topic contains current and historical OpenPGP keys for the AWS CDK and jsii
 
 These keys should be used to validate current releases of the AWS CDK and jsii.
 
+Note (not in the official docs): both keys below show `Expires: 2026-07-04`, which is before the retrieval date 2026-12-02, so they are expired. Check the official page for the current key before use.
+
 #### AWS CDK OpenPGP key
 
 |  |  | 
@@ -302,6 +304,7 @@ njZ7OsBsBK2nVVcN0H2v5ey0T1yE93o6r7xOwCwBiVp5skTCRUob
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/pgp-keys.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/pgp-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - The key blocks are OpenPGP public keys, published for verifying AWS CDK and jsii releases; they are not secrets.
 - The Expires dates in the tables are kept as published in the source twin.
+- Expired keys: the "Current keys" for the AWS CDK and jsii (both `Expires: 2026-07-04`) were already past their expiry on the retrieval date 2026-12-02, and the historical keys expiring 2026-04-06 are expired too. Do not treat a key as valid just because it is listed under "Current keys"; check the current key and its expiry on the official page before verifying a release.
 
 ## Related
 

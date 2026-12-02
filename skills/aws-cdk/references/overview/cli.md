@@ -567,6 +567,7 @@ Default values for many CDK CLI command line flags can be stored in a project’
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/cli.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change (MD051): in-page fragment links in the `cdk.json` table were made absolute URLs of this page; the wording is unchanged.
+- The `cdk diff` sample output keeps `{aws}` where the real CLI prints `AWS` (for example `{aws}::S3::Bucket` stands for `AWS::S3::Bucket`, `${{aws}::Partition}` for `${AWS::Partition}`); this is how the source twin renders it and is kept verbatim.
 - Omitted: the closing sentence "For more information, see Specify stacks." of the "List stacks" section.
 - Destructive or relaxed settings: `--no-rollback` and `--hotswap` leave partially deployed resources in place and are for development only; `--require-approval never` (or `"requireApproval": "never"`) turns off the approval prompt for security-related changes, so do not use it on shared or production stacks.
 - `cdk import` brings existing resources under CloudFormation management; run `cdk diff` first, as the steps say.

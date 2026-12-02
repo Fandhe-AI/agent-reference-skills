@@ -77,7 +77,7 @@ This message usually means that you aren’t in the main directory of your AWS C
 We recommend issuing `cdk` commands only in your project’s main directory, so the AWS CDK toolkit can find `cdk.json` there and successfully run your app.
 
 If this isn’t practical for some reason, the AWS CDK Toolkit looks for the app’s command line in two other locations:
-- In `cdk.json` in your home directory
+- In `.cdk.json` in your home directory (`~/.cdk.json`)
 - On the `cdk synth` command itself using the `-a` option
 
 For example, you might synthesize a stack from a TypeScript app as follows.
@@ -175,12 +175,14 @@ class CdkTestStack extends cdk.Stack {
 module.exports = { CdkTestStack }
 ```
 
+Adapted (not in the official docs): the base class is written `cdk.Stack` (the source has the lowercase `cdk.stack`, which does not exist).
+
 ```python
 import aws_cdk as cdk
 from constructs import Construct
 import aws_cdk.aws_s3 as s3
 
-class CdkTestStack(cdk.stack):
+class CdkTestStack(cdk.Stack):
     def __init__(self, scope: Construct, id: str, **kwargs):
         super().__init__(scope, id, **kwargs)
 
@@ -196,6 +198,7 @@ class CdkTestStack(cdk.stack):
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Destructive example: `RemovalPolicy.DESTROY` and `autoDeleteObjects: true` make `cdk destroy` delete the bucket and all of its objects. Use them only for disposable resources, and keep the default `RETAIN` for data you need.
+- Corrected from the official docs: the Python example's base class `cdk.stack` is `cdk.Stack`; the home-directory config file is `~/.cdk.json` (the source bullet says `cdk.json` in your home directory, while its own error message says `~/.cdk.json`).
 - Omitted: the list of in-page links at the top of the source page (the sections follow in the same order).
 
 ## Related
