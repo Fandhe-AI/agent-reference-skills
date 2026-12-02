@@ -167,6 +167,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/concepts-application-design.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page covers how to design Lambda applications, and the borrowed AWS SAM template defines a scheduled Lambda application as infrastructure as code.
+- Adapted from the official docs: the borrowed AWS SAM template's execution role also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires.
 - Omitted: 3 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the Topics link list (page navigation).
 

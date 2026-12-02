@@ -714,6 +714,7 @@ To give your function the permissions it needs to read and delete DynamoDB items
 - Omitted: 2 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 - Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`); the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
+- Adapted from the official docs: the testing steps reactivate the `venv` virtual environment before running `test_app.py`, because the earlier step deactivates it and boto3 is installed only there.
 - Destructive: the example function deletes items older than 12 months from the DynamoDB table, and the Python test script reads that table; run them only against the example table created in this tutorial.
 - Intentionally broad: the example AWS SAM template attaches the AWS managed policy `CloudWatchLogsFullAccess` to the function role; in real use scope the role to the function's own log group.
 - Distance: Amazon DynamoDB here is AWS's database service; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`. The AWS SAM template is CloudFormation-based (`aws-cloudformation`); for Google Cloud infrastructure as code see `gcp-iac`.
