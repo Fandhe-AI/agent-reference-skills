@@ -10,7 +10,7 @@
 | Extensibility guide | All of Boto3's resource and client classes are generated at runtime. | [events.md](./events.md) |
 | Migrating from Boto 2.x | Current Boto users can begin using Boto3 right away. | [migration.md](./migration.md) |
 | Amazon EC2 | Boto 2.x contains a number of customizations to make working with Amazon EC2 instances, storage and networks easy. | [migrationec2.md](./migrationec2.md) |
-| Migrating to Python 3 | Python 2.7 was deprecated by the `Python Software Foundation <https://www.python.org/psf-landing/>`_ on January 1, 2020 following a multi-year process of phasing it out. | [migrationpy3.md](./migrationpy3.md) |
+| Migrating to Python 3 | Python 2.7 was deprecated by the Python Software Foundation on January 1, 2020 following a multi-year process of phasing it out. | [migrationpy3.md](./migrationpy3.md) |
 | Amazon S3 | Boto 2.x contains a number of customizations to make working with Amazon S3 buckets and keys easy. | [migrations3.md](./migrations3.md) |
 | What's new | Boto3 is a ground-up rewrite of Boto. | [new.md](./new.md) |
 | Paginators | Some AWS operations return results that are incomplete and require subsequent requests in order to attain the entire result set. | [paginators.md](./paginators.md) |
