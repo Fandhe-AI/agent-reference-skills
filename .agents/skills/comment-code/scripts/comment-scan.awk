@@ -42,6 +42,7 @@ function init(  k, part) {
   N = 0; mq = 0; blk = ""; sd = ""; hd = ""; bt = 0; fence = 0; dt = 0; seen = 0; lastcode = ""
   split("", cg); docok = 0; docdone = 0; pend = 0; depth = 0; cont = 0; pc = 0; bs = 0; prev = ""
   fn = (name != "") ? name : FILENAME
+  sub(/^\.\//, "", fn)
   k = split(fn, part, "."); ext = tolower(part[k])
   py = (ext == "py"); sh = (ext ~ /^(sh|bash)$/)
   hash = (ext ~ /^(py|rb|sh|bash|php|jq)$/)
