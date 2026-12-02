@@ -238,7 +238,7 @@ The template in this walkthrough requires a default VPC. If your stack creation 
 
   When creating the stack, you'll need to specify a subnet that has internet access for the web server to be reachable.
 
-  Adapted (not in the official docs): for the web server to be reachable at `WebsiteURL`, the subnet must route to an internet gateway and the instance must get a public IPv4 address. Non-default subnets may have **Auto-assign public IPv4 address** disabled; either enable it on the subnet before creating the stack, or add `AssociatePublicIpAddress: true` through a network interface on `WebServer` (and then set `SubnetId` and `GroupSet` inside `NetworkInterfaces` instead of the top-level `SubnetId` / `SecurityGroupIds`).
+  Adapted (not in the official docs): for the web server to be reachable at `WebsiteURL`, the subnet must route to an internet gateway and the instance must get a public IPv4 address, and the VPC must have **DNS hostnames** (`enableDnsHostnames`) and **DNS resolution** (`enableDnsSupport`) enabled; otherwise `WebServer.PublicDnsName` is empty and `WebsiteURL` is just `http://`. Non-default subnets may have **Auto-assign public IPv4 address** disabled; either enable it on the subnet before creating the stack, or add `AssociatePublicIpAddress: true` through a network interface on `WebServer` (and then set `SubnetId` and `GroupSet` inside `NetworkInterfaces` instead of the top-level `SubnetId` / `SecurityGroupIds`).
 
 ### Clean up
 
@@ -298,7 +298,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 - Adapted from the official docs: `SecurityGroupIds` takes `!GetAtt WebServerSecurityGroup.GroupId` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set). The non-default VPC workaround also adds a `VpcId` parameter that is set on `WebServerSecurityGroup` (not in the official docs).
 - Intentionally public: the walkthrough template's `MyIP` parameter defaults to `0.0.0.0/0`, which opens HTTP port 80 (plaintext) of the web server to all IPv4 addresses. Use this only for the tutorial and pass your own `/32` address as `MyIP` in practice.
 - Deletes resources: the Clean up section deletes the stack and the template object uploaded to Amazon S3. It deletes the bucket only when it is dedicated to the tutorial (the official text empties and deletes the whole bucket; see the Adapted line above).
-- Adapted from the official docs: public IPv4 reachability guidance for non-default VPCs (subnet route to an internet gateway, **Auto-assign public IPv4 address**, or `AssociatePublicIpAddress: true` through a network interface) is added in the Adapted lines outside the fences; the official fences stay verbatim.
+- Adapted from the official docs: public IPv4 reachability guidance for non-default VPCs (subnet route to an internet gateway, **Auto-assign public IPv4 address**, or `AssociatePublicIpAddress: true` through a network interface) and the VPC DNS hostnames / DNS resolution requirement (needed for `PublicDnsName` to be non-empty) are added in the Adapted lines outside the fences; the official fences stay verbatim.
 
 ## Related
 
