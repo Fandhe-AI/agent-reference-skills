@@ -3,18 +3,19 @@ name: aws-cli
 description: >
   AWS (Amazon Web Services) の AWS CLI v2 wait サブコマンド (waiter) リファレンス。
   cloudformation wait stack-create-complete・cloudfront wait distribution-deployed・
-  acm wait certificate-validated・cloudwatch wait alarm-exists 等のポーリング間隔・
-  最大試行回数・Synopsis・Options・Examples。acm-pca・amp・appconfig・cloudcontrol 等。
+  acm wait certificate-validated・cloudwatch wait alarm-exists・dynamodb wait table-exists・
+  dms wait replication-task-running 等のポーリング間隔・最大試行回数・Synopsis・Options・Examples。
+  acm-pca・amp・appconfig・cloudcontrol・deploy・docdb・dsql・ds 等。
 user-invocable: false
 ---
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 15 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 23 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
 
-- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer の `wait` コマンド（各ページの全 waiter）
+- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md` と `dms-2.md` の 2 ページで全 waiter になる）
 - 未収録（今後追加）: 残りのサービスの `wait`（後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
-- `references/cli-waiters/README.md` は現時点で上記 15 サービスだけを載せる部分索引
+- `references/cli-waiters/README.md` は現時点で上記 23 サービスだけを載せる部分索引
 
 参照本文は英語（AWS CLI v2 command reference からの生成物）。
 
@@ -26,7 +27,7 @@ skills/aws-cli/
   LICENSE.md                        # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     cli-waiters/                    # 機械生成: aws <service> wait
-      README.md                     # 索引（15 サービス）
+      README.md                     # 索引（23 サービス）
       abuse-signal.md
       account-access.md
       acm.md
@@ -42,6 +43,15 @@ skills/aws-cli/
       cloudfront.md
       cloudwatch.md
       codeguru-reviewer.md
+      continuum.md
+      credentialbroker-control.md
+      deploy.md
+      dms-1.md
+      dms-2.md
+      docdb.md
+      ds.md
+      dsql.md
+      dynamodb.md
 ```
 
 ## 探索手順
@@ -58,6 +68,7 @@ skills/aws-cli/
 - ページは AWS CLI v2 command reference の Markdown twin（取得 2026-12-02）の転記。Global Options と、全コマンドに共通する `--cli-input-json` / `--generate-cli-skeleton` 等は省いている（各ページの Notes のとおり）
 - botocore 1.44.15 の `waiters-2.json` は照合だけに使い、ページには値を載せていない
 - CloudFormation・Cloud Control API の API operation 本体（DescribeStacks 等）は aws-cloudformation スキルの担当
+- DynamoDB の API operation 本体（DescribeTable 等）は aws-dynamodb スキルの担当
 
 ## タスク → カテゴリ マッピング
 
@@ -71,7 +82,12 @@ skills/aws-cli/
 | Bedrock AgentCore control のリソース状態を待ちたい（`aws bedrock-agentcore-control wait`）| cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | AppConfig のデプロイ完了を待ちたい（`aws appconfig wait deployment-complete` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | Cloud Control API のリソース要求の成功を待ちたい（`aws cloudcontrol wait resource-request-success`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| DynamoDB のテーブル作成・削除、export / import の完了を待ちたい（`aws dynamodb wait table-exists` / `table-not-exists` / `export-completed` / `import-completed` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| DMS のレプリケーションタスクの状態を待ちたい（`aws dms wait replication-task-ready` 等。`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、その他は `dms-1.md`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| DocumentDB のインスタンス状態を待ちたい（`aws docdb wait db-instance-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| CodeDeploy (deploy) のデプロイ成功を待ちたい（`aws deploy wait deployment-successful`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| `dsql` のクラスター・ストリームの状態を待ちたい（`aws dsql wait cluster-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 

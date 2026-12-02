@@ -17,3 +17,12 @@
 | aws cloudfront wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [cloudfront.md](./cloudfront.md) |
 | aws cloudwatch wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [cloudwatch.md](./cloudwatch.md) |
 | aws codeguru-reviewer wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [codeguru-reviewer.md](./codeguru-reviewer.md) |
+| aws continuum wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [continuum.md](./continuum.md) |
+| aws credentialbroker-control wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [credentialbroker-control.md](./credentialbroker-control.md) |
+| aws deploy wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [deploy.md](./deploy.md) |
+| aws dms wait (part 1 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (13 waiters) | [dms-1.md](./dms-1.md) |
+| aws dms wait (part 2 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [dms-2.md](./dms-2.md) |
+| aws docdb wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [docdb.md](./docdb.md) |
+| aws ds wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [ds.md](./ds.md) |
+| aws dsql wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [dsql.md](./dsql.md) |
+| aws dynamodb wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (7 waiters) | [dynamodb.md](./dynamodb.md) |
