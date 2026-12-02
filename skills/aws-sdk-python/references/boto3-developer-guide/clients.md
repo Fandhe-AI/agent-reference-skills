@@ -82,6 +82,8 @@ waiter is polling for or a failure occurs while polling.
 Using clients, you can learn the name of each waiter that a client has access
 to:
 
+Adapted (not in the official docs): `print()` was added around `s3.waiter_names` and `sqs.waiter_names`, because a bare attribute reference prints nothing in a script.
+
 ```
 import boto3
 
@@ -90,10 +92,10 @@ sqs = boto3.client('sqs')
 
 # List all of the possible waiters for both clients
 print("s3 waiters:")
-s3.waiter_names
+print(s3.waiter_names)
 
 print("sqs waiters:")
-sqs.waiter_names
+print(sqs.waiter_names)
 ```
 
 Note if a client does not have any waiters, it will return an empty list when
@@ -180,6 +182,7 @@ def my_workflow():
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/clients.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/clients.rst, tag 1.44.15; retrieved 2026-12-02)
 - Adapted (not in the official docs): the official block under "General Example" defines `do_s3_task` with only a comment as its body, which raises `IndentationError`; `pass` was added. The block is a `.. code:: python` directive.
+- Adapted (not in the official docs): the waiter-listing example wraps `s3.waiter_names` and `sqs.waiter_names` in `print()` so that the names are actually displayed.
 - Link targets in the source: Botocore Events → https://docs.aws.amazon.com/botocore/latest/topics/events.html
 
 ## Related

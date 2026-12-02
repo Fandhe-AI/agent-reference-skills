@@ -564,8 +564,9 @@ session = boto3.Session(
 
 Setting an environment variable:
 
+Adapted (not in the official docs): the unquoted placeholders were replaced with quoted `YOUR_*` dummy values that must be replaced with your own before running.
+
 ```shell
-# Replace each YOUR_* dummy value with your own before running
 export AWS_ACCESS_KEY_ID='YOUR_ACCESS_KEY'
 export AWS_SECRET_ACCESS_KEY='YOUR_SECRET_KEY'
 export AWS_ACCOUNT_ID='YOUR_ACCOUNT_ID'
@@ -624,6 +625,7 @@ account_id_endpoint_mode=disabled
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/configuration.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/configuration.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted (not in the official docs): in the environment-variable snippet for the account ID, the unquoted placeholders were replaced with quoted `YOUR_*` dummy values; replace them with your own values.
 - Link targets in the source: IAM Roles for Amazon EC2 → http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html; Using IAM Roles → http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html; Sourcing Credentials with an External Process → https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html
 
 ## Related

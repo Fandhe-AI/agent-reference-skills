@@ -598,7 +598,8 @@ information about each event can be found in the corresponding sections below:
   This should output:
 
   ```
-  request: <AWSPreparedRequest ... >
+  method: GET
+  url: ...
   ```
 
 #### `needs-retry`
