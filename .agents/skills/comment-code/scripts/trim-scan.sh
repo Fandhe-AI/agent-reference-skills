@@ -23,9 +23,10 @@ tmp="$(mktemp -d "${TMPDIR:-/tmp}/trim-scan.XXXXXX")" || exit 2
 trap 'rm -rf -- "${tmp}"' EXIT
 
 trim_list_files "${tmp}/list" "${TARGET}" || { echo "エラー: git ls-files か grep が失敗（検出なしとは扱わない）" >&2; exit 2; }
+# awk は `名前=値` の形の引数を変数代入と読み、ファイルを黙って飛ばす（`--` では防げない）。必ず `./` を前置して渡す。
 files=(); n=0
 while IFS= read -r -d '' f; do
-  if [[ "${f}" =~ \.(${TRIM_EXT})$ ]]; then files[n]="${f}"; n=$((n + 1)); fi
+  if [[ "${f}" =~ \.(${TRIM_EXT})$ ]]; then files[n]="./${f}"; n=$((n + 1)); fi
 done < "${tmp}/list"
 [ "${n}" -gt 0 ] || { echo "エラー: 対象のソースが 0 件。TARGET を確かめる" >&2; exit 2; }
 
