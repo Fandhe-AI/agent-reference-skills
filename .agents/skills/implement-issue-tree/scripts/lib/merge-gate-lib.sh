@@ -14,13 +14,48 @@
 # 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、export -f した偽の関数が使われるのを防ぐ）。
 
 # 適用 ruleset 全体の分類。none = required status checks が 1 件も無い（classic のみ・保護なし）、
-# source = Repository 以外（Organization 継承）または ruleset_id が数値でないルールがある、ok = それ以外
+# source = ruleset_id が数値でない、または Repository 以外のルールがある（ただし $2 の宣言に完全一致する workflows 規則だけの
+# Organization 継承は許す）、ok = それ以外。$2 = 宣言 [{path, sha}] の JSON 配列（省略・空は宣言なし = Organization 継承は常に source）。
+# 宣言と一致する条件: type が workflows、parameters.workflows が 1 件以上、全要素の path と sha が宣言のどれかと完全一致（sha の無い ref 指定だけの要素は不一致）
 mg_rules_class() {
-  printf '%s' "$1" | jq -er '
+  printf '%s' "$1" | jq -er --argjson decl "${2:-[]}" '
+    def wf_ok($w): ($w.path | type) == "string" and ($w.sha | type) == "string" and any($decl[]; .path == $w.path and .sha == $w.sha);
+    def rule_ok: (.ruleset_id | type) == "number" and (
+      .ruleset_source_type == "Repository"
+      or (.ruleset_source_type == "Organization" and .type == "workflows"
+          and (.parameters.workflows | type) == "array" and (.parameters.workflows | length) >= 1
+          and all(.parameters.workflows[]; wf_ok(.))));
     if (type != "array") then error("rules")
     elif ([.[] | select(.type == "required_status_checks")] | length) == 0 then "none"
-    elif ([.[] | ((.ruleset_id | type) == "number" and .ruleset_source_type == "Repository")] | all) | not then "source"
+    elif ([.[] | rule_ok] | all) | not then "source"
     else "ok" end'
+}
+
+# ruleset id $2 が Organization ソースのルールを持つか。1 = 持つ、0 = 持たない
+mg_rule_is_org() {
+  printf '%s' "$1" | jq -er --argjson id "$2" '[.[] | select(.ruleset_id == $id) | .ruleset_source_type] | any(. == "Organization") | if . then 1 else 0 end'
+}
+
+# Organization の ruleset の詳細（repos/<r>/rulesets/<id> の応答）が宣言どおりか。$1 = 詳細、$2 = 宣言の JSON 配列。成立 = 0、不成立・想定外 = 非ゼロ。
+# 成立条件: source_type が Organization、rules が 1 件以上で全件が workflows、各 workflows 要素の path と sha が宣言に完全一致
+# （enforcement と bypass_actors は mg_ruleset_ok が全 ruleset に対して別に見る）
+mg_org_ruleset_ok() {
+  printf '%s' "$1" | jq -e --argjson decl "${2:-[]}" '
+    def wf_ok($w): ($w.path | type) == "string" and ($w.sha | type) == "string" and any($decl[]; .path == $w.path and .sha == $w.sha);
+    type == "object" and .source_type == "Organization" and (.rules | type) == "array" and (.rules | length) >= 1
+    and all(.rules[]; .type == "workflows" and (.parameters.workflows | type) == "array" and (.parameters.workflows | length) >= 1
+      and all(.parameters.workflows[]; wf_ok(.)))' >/dev/null
+}
+
+# 実測した組織 workflow の集合。$1 = rules（実効規則の平坦な配列）、$2 = ruleset id、$3 = その ruleset の詳細。
+# 実効規則（ruleset_id が $2 の Organization の workflows 規則）と詳細の双方に現れた {path, sha} だけを、重複排除した compact 配列で返す。
+# 宣言（args.orgWorkflows）は含めない: 除外判定へ渡してよいのはサーバーが実際に強制している workflow だけである（宣言に余分な workflow があっても入らない）
+mg_org_measured() {
+  jq -nc --argjson rules "$1" --argjson id "$2" --argjson detail "$3" '
+    def pairs: [.[]? | select(type == "object" and (.path | type) == "string" and (.sha | type) == "string") | {path, sha}];
+    ([$rules[] | select(.ruleset_id == $id and .ruleset_source_type == "Organization" and .type == "workflows") | .parameters.workflows | pairs[]]) as $eff
+    | ([$detail.rules[]? | select(.type == "workflows") | .parameters.workflows | pairs[]]) as $det
+    | [$eff[] | select(. as $e | any($det[]; . == $e))] | unique'
 }
 
 # 適用 ruleset の id（重複排除・1 行 1 件）
@@ -32,6 +67,43 @@ mg_rule_ids() {
 mg_ruleset_ok() {
   printf '%s' "$1" | jq -e '
     type == "object" and .enforcement == "active" and (.bypass_actors | type) == "array" and (.bypass_actors | length) == 0' >/dev/null
+}
+
+# 宣言 workflow の成功 check-run の check_suite id の候補（重複排除・昇順の compact 配列）。$1 = rsc、$2 = check-run の平坦な配列。
+# 候補 = required の context に名前が無く、GitHub Actions（app.id 15368・slug github-actions）が発行し completed / success の check-run の check_suite.id。
+# suite id が数値でなければ判定不能（非ゼロ）
+mg_orgwf_suites() {
+  jq -nc --argjson rsc "$1" --argjson runs "$2" '
+    ([$rsc[] | .context]) as $req
+    | [$runs[]
+        | select(.app.id == 15368 and .app.slug == "github-actions" and .status == "completed" and .conclusion == "success"
+          and (.name as $n | ($req | index($n)) | not))
+        | .check_suite.id | if type == "number" then floor else error("suite") end]
+    | unique'
+}
+
+# check_suite の workflow run の照会結果（actions/runs?check_suite_id= の応答）が、宣言の path の workflow の HEAD に対する成功実行 1 件か。
+# $1 = 応答、$2 = 宣言、$3 = HEAD sha、$4 = 対象リポジトリ自身が持つ workflow の path の JSON 配列（必須。配列でなければ判定不能）。
+# 1 = 検証済み、0 = 不一致、非ゼロ = 形の崩れ（判定不能）。
+# event が pull_request / pull_request_target / merge_group の実行だけを認める（組織の workflows 規則の実行はこれらの event。push 等の通常の workflow は除外に使えない）。
+# 宣言の path がリポジトリ自身の workflow の path と重なるときは検証済みにしない: 同じ path の通常の workflow の実行と、組織規則の実行を run から見分けられないため（見分けられないものは除外せず止める）。
+# 示せるのは「宣言した path の、リポジトリ自身のものではない workflow の実行である」ことまでで、workflow ファイルの sha は run から読めない（sha はサーバー側の ruleset が強制する）
+mg_orgwf_run_ok() {
+  printf '%s' "$1" | jq -er --argjson decl "${2:-[]}" --arg head "$3" --argjson local "${4:-null}" '
+    if (type != "object" or (.total_count | type) != "number" or (.workflow_runs | type) != "array" or ($local | type) != "array") then error("runs")
+    elif .total_count == 1 and (.workflow_runs | length) == 1
+      and (.workflow_runs[0]
+        | (.path | type) == "string" and (.event == "pull_request" or .event == "pull_request_target" or .event == "merge_group") and .head_sha == $head and .status == "completed" and .conclusion == "success"
+            and (.path as $p | any($decl[]; .path == $p) and ([$local[] | select(. == $p)] | length) == 0))
+    then "1" else "0" end'
+}
+
+# 検証済みの suite（$2 = id の配列）に属する宣言 workflow の成功 check-run を、check-run 単位で外した名前の配列。$1 = check-run の平坦な配列。
+# 同名の別 suite・別 App・失敗・skipped の check-run は残る（名前の偽装で除外を得られない）
+mg_cr_names_kept() {
+  jq -nc --argjson runs "$1" --argjson ok "$2" '
+    [$runs[] | select((.app.id == 15368 and .app.slug == "github-actions" and .status == "completed" and .conclusion == "success"
+        and (.check_suite.id as $s | $ok | index($s) != null)) | not) | .name]'
 }
 
 # レビュースレッド解消の必須化（pull_request ルールのどれかが required_review_thread_resolution == true）。1 = 強制、0 = なし

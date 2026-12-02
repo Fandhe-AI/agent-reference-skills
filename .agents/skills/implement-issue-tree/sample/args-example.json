@@ -6,6 +6,10 @@
     "[{\"app\": \"cursor\", \"context\": \"Cursor Bugbot\"}]": "Cursor Bugbot 導入済み。HEAD sha に対する cursor[bot] レビュー到着をマージの必須条件とし、opt-in マージでは G0 が宣言 context + App ID の組（ruleset は context + integration_id、classic は context + app_id）の完全一致で required 化を照合する。複数 context は {\"app\": ..., \"contexts\": [...]} で宣言する",
     "[\"cursor\"]（slug のみの旧形式）": "App は確定し監視・外部レビュー待機は動作するが、信頼済み context が未宣言のためクライアント側自動マージは fail-closed で停止する（autoMerge: true でもマージせず blocked 終端。下流 sync PR codex P0 変種 1）"
   },
+  "_orgWorkflows": {
+    "未指定 / []": "宣言なし。組織（Organization）の ruleset が掛かる base は G0 で server-enforcement-missing として辞退する",
+    "[{\"path\": \".github/workflows/validate.yml\", \"sha\": \"<40 桁の小文字 16 進>\"}]": "組織の ruleset が workflows 規則だけを掛け、その path と sha が宣言と完全一致し、active・bypass_actors 空のときだけ G0 を通す（Issue #1015）。宣言 workflow の成功 check-run は client-only に数えない。形式不正は起動時エラー"
+  },
   "_autoMerge": {
     "未指定 / false": "自動マージは行われない（既定）。実装・push 前 Review・PR 作成・CI 監視・fix ループまでは自動で進み、PR はマージ可能状態の blocked で停止する（マージは GitHub 上で人間が行う）",
     "true": "externalChecks 明示（全 App の信頼済み context 宣言込み。なしの場合は []）と組み合わせた opt-in ランに限り、merge-exec の自己取得再検証 + G0（サーバー側強制の実測）+ --match-head-commit + merge-verify の独立確認を経てクライアント側 squash merge を実行する。externalChecks 未確定・context 未宣言（slug のみの旧形式）では fail-closed でマージせず blocked 停止する。サーバー側 workflow（upstream の docs/implement-issue-tree/auto-merge-sample.yml）+ branch protection への委譲も可。監視中にサーバー側 auto-merge が PR をマージした場合は already-merged 経路で正常完了する",
