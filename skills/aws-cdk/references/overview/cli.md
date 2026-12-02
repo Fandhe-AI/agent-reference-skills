@@ -442,7 +442,7 @@ cdk deploy --require-approval <LEVEL>
 | Term | Meaning | 
 | --- | --- | 
 |  `never`  | Approval is never required | 
-|  `any-change`  | Requires approval for any change to the stack | 
+|  `any-change`  | Requires approval for all security-related changes | 
 |  `broadening` (default) | Requires approval if changes involve a broadening of permissions or security group rules | 
 
 The setting can also be configured in the `cdk.json` file.
@@ -569,6 +569,7 @@ Default values for many CDK CLI command line flags can be stored in a project’
 
 - Corrected from the official docs: `--context` takes only `key=value` pairs and has no per-stack prefix form; a `Stack2:key=value` token without a preceding `--context` is a stack-selection argument. Use separate keys and read them per stack in the app.
 - Corrected from the official docs: `cdk deploy --hotswap` does not by itself fall back to AWS CloudFormation; `--hotswap-fallback` enables the fallback. The same applies to the `cdk watch` description of default hotswap behavior.
+- Corrected from the official docs: the source table says `any-change` "Requires approval for any change to the stack", but the approval prompt only covers security-related changes (IAM, security group rules, etc.), so the description was changed to "all security-related changes"; `broadening` covers only permission/security group broadening.
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/cli.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change (MD051): in-page fragment links in the `cdk.json` table were made absolute URLs of this page; the wording is unchanged.
 - The `cdk diff` sample output keeps `{aws}` where the real CLI prints `AWS` (for example `{aws}::S3::Bucket` stands for `AWS::S3::Bucket`, `${{aws}::Partition}` for `${AWS::Partition}`); this is how the source twin renders it and is kept verbatim.
