@@ -96,6 +96,8 @@ for (const { region, url } of queues) {
 
 In v3, when using a custom endpoint, i.e. one that differs from the default public Amazon SQS endpoints, you should always set the endpoint on the Amazon SQS Client as well as the ` QueueUrl` field.
 
+Adapted (not in the official docs): `sendMessage` takes `MessageBody`; the source used `Message`, which is not an SQS input member.
+
 ```typescript
 import { SQS } from "@aws-sdk/client-sqs";
 
@@ -108,11 +110,13 @@ const sqs = new SQS({
 
 await sqs.sendMessage({
   QueueUrl: "https://my-custom-endpoint:8000/1234567/MyQueue",
-  Message: "hello",
+  MessageBody: "hello",
 });
 ```
 
 If you are not using a custom endpoint, then you do not need to set `endpoint` on the client.
+
+Adapted (not in the official docs): `MessageBody` replaces the source's `Message` (see above).
 
 ```typescript
 import { SQS } from "@aws-sdk/client-sqs";
@@ -123,7 +127,7 @@ const sqs = new SQS({
 
 await sqs.sendMessage({
   QueueUrl: "https://sqs.us-west-2.amazonaws.com/1234567/MyQueue",
-  Message: "hello",
+  MessageBody: "hello",
 });
 ```
 
@@ -145,6 +149,7 @@ The following table includes links to supplemental documentation that will help 
 
 ## Notes
 
+- Adapted from the official docs: the two SQS `sendMessage` examples under "Custom endpoint" passed `Message`; the SQS `SendMessage` input has `MessageBody`, so they now use `MessageBody`.
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-service-client-notes.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-service-client-notes.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD030, MD037, MD039): extra spaces after list markers, inside link text and inside bold markers (`**Save **`) were removed; the wording is unchanged.
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-supp-docs.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-supp-docs.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Supplemental documentation" (decision 2026-12-02).

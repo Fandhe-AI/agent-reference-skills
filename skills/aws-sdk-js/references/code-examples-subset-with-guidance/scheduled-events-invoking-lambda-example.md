@@ -91,7 +91,7 @@ Run the following command from the command line.
 node populate-table.js
 ```
 
-Adapted (not in the official docs): the source imports `aws-sdk/client-dynamodb` (without the `@` scope) and calls `dbclient`, which is not defined in the module; the import is `@aws-sdk/client-dynamodb` and the call uses the imported `dynamoClient`.
+Adapted (not in the official docs): the source imports `aws-sdk/client-dynamodb` (without the `@` scope) and calls `dbclient`, which is not defined in the module; the import is `@aws-sdk/client-dynamodb` and the call uses the imported `dynamoClient`. The `export` keywords are removed because the script otherwise mixes `require` with `export` and cannot run with `node populate-table.js`.
 
 ```javascript
 const {
@@ -135,7 +135,7 @@ const params = {
   },
 };
 
-export const run = async () => {
+const run = async () => {
   try {
     const data = await dynamoClient.send(new BatchWriteItemCommand(params));
     console.log("Success", data);
@@ -156,6 +156,8 @@ First import the required AWS SDK for JavaScript (v3) modules and commands: `Dyn
 
 The following code snippet shows this step. (See [Bundling the Lambda function](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/scheduled-events-invoking-lambda-example.html#scheduled-events-invoking-lambda-full) for the full example.)
 
+Adapted (not in the official docs): today's date and the `ScanCommand` parameters are created inside the handler (see the next section) instead of at module load, because a reused Lambda execution environment would otherwise keep a stale date.
+
 ```javascript
 "use strict";
 // Load the required clients and commands.
@@ -164,26 +166,6 @@ const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 
 //Set the AWS Region.
 const REGION = "REGION"; //e.g. "us-east-1"
-
-// Get today's date.
-const today = new Date();
-const dd = String(today.getDate()).padStart(2, "0");
-const mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
-const yyyy = today.getFullYear();
-const date = yyyy + "-" + mm + "-" + dd;
-
-// Set the parameters for the ScanCommand method.
-const params = {
-  // Specify which items in the results are returned.
-  FilterExpression: "startDate = :topic",
-  // Define the expression attribute value, which are substitutes for the values you want to compare.
-  ExpressionAttributeValues: {
-    ":topic": { S: date },
-  },
-  // Set the projection expression, which the the attributes that you want.
-  ProjectionExpression: "firstName, phone",
-  TableName: "TABLE_NAME",
-};
 ```
 
 #### Scanning the DynamoDB table
@@ -192,7 +174,7 @@ First create an async/await function called `sendText` to publish a text message
 
 The following code snippet shows this step. (See [Bundling the Lambda function](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/scheduled-events-invoking-lambda-example.html#scheduled-events-invoking-lambda-full) for the full example.)
 
-Adapted (not in the official docs): `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes.
+Adapted (not in the official docs): `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes; the `forEach` callback (which cannot `await`) is a `for...of` loop; today's date and the scan parameters are computed inside the handler; the filter matches employees whose `startDate` has today's month and day in an earlier year (the source compared `startDate` with today's full date, so only employees who started today matched); and the scan follows `LastEvaluatedKey` so every page of the table is read.
 
 ```javascript
 exports.handler = async (event, context, callback) => {
@@ -205,20 +187,48 @@ exports.handler = async (event, context, callback) => {
       console.log("Error, message not sent ", err);
     }
   }
+
+  // Get today's date inside the handler (a reused execution environment must not keep a stale date).
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+  const yyyy = today.getFullYear();
+  const date = yyyy + "-" + mm + "-" + dd;
+
+  // Set the parameters for the ScanCommand method.
+  const params = {
+    // Same month and day as today, in an earlier year.
+    FilterExpression: "contains(startDate, :monthDay) AND startDate < :today",
+    // Define the expression attribute value, which are substitutes for the values you want to compare.
+    ExpressionAttributeValues: {
+      ":monthDay": { S: "-" + mm + "-" + dd },
+      ":today": { S: date },
+    },
+    // Set the projection expression, which the the attributes that you want.
+    ProjectionExpression: "firstName, phone",
+    TableName: "TABLE_NAME",
+  };
+
   try {
-    // Scan the table to check identify employees with work anniversary today.
-    const data = await dbclient.send(new ScanCommand(params));
-    data.Items.forEach(function (element, index, array) {
-      const textParams = {
-        PhoneNumber: element.phone.N,
-        Message:
-          "Hi " +
-          element.firstName.S +
-          "; congratulations on your work anniversary!",
-      };
-      // Send message using Amazon SNS.
-      await sendText(textParams);
-    });
+    // Scan the table (all pages) to check identify employees with work anniversary today.
+    let exclusiveStartKey;
+    do {
+      const data = await dbclient.send(
+        new ScanCommand({ ...params, ExclusiveStartKey: exclusiveStartKey }),
+      );
+      for (const element of data.Items) {
+        const textParams = {
+          PhoneNumber: element.phone.N,
+          Message:
+            "Hi " +
+            element.firstName.S +
+            "; congratulations on your work anniversary!",
+        };
+        // Send message using Amazon SNS.
+        await sendText(textParams);
+      }
+      exclusiveStartKey = data.LastEvaluatedKey;
+    } while (exclusiveStartKey);
   } catch (err) {
     console.log("Error, could not scan table ", err);
   }
@@ -236,20 +246,22 @@ This topic describes how to bundle the `mylambdafunction.js` and the required AW
 
 1. Run the the following in the command line to bundle the JavaScript for this example into a file called `<index.js>` :
 
+   Adapted (not in the official docs): the file name `mylamdbafunction.js` in the source is a typo for `mylambdafunction.js`, the file this page creates.
+
    ```javascript
-   webpack mylamdbafunction.js --mode development --target node --devtool false --output-library-target umd -o index.js
+   webpack mylambdafunction.js --mode development --target node --devtool false --output-library-target umd -o index.js
    ```
 
 > [!IMPORTANT]
 > Notice the output is named `index.js`. This is because Lambda functions must have an `index.js` handler to work.
 
-1. Compress the bundled output file, `index.js`, into a ZIP file named `my-lambda-function.zip`.
+1. Compress the bundled output file, `index.js`, into a ZIP file named `mylambdafunction.zip` (the source named it `my-lambda-function.zip` here but uploads `mylambdafunction.zip` in the next step; the name is unified).
 
 1. Upload `mylambdafunction.zip` to the Amazon S3 bucket you created in the [Create the AWS resources](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/scheduled-events-invoking-lambda-example.html#scheduled-events-invoking-lambda-provision-resources) topic of this tutorial.
 
 Here is the complete browser script code for `mylambdafunction.js`.
 
-Adapted (not in the official docs): `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes.
+Adapted (not in the official docs): `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes; the `forEach` callback (which cannot `await`) is a `for...of` loop; today's date and the scan parameters are computed inside the handler; the filter matches employees whose `startDate` has today's month and day in an earlier year (the source compared `startDate` with today's full date, so only employees who started today matched); and the scan follows `LastEvaluatedKey` so every page of the table is read.
 
 ```javascript
 "use strict";
@@ -259,26 +271,6 @@ const { SNSClient, PublishCommand } = require("@aws-sdk/client-sns");
 
 //Set the AWS Region.
 const REGION = "REGION"; //e.g. "us-east-1"
-
-// Get today's date.
-const today = new Date();
-const dd = String(today.getDate()).padStart(2, "0");
-const mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
-const yyyy = today.getFullYear();
-const date = yyyy + "-" + mm + "-" + dd;
-
-// Set the parameters for the ScanCommand method.
-const params = {
-  // Specify which items in the results are returned.
-  FilterExpression: "startDate = :topic",
-  // Define the expression attribute value, which are substitutes for the values you want to compare.
-  ExpressionAttributeValues: {
-    ":topic": { S: date },
-  },
-  // Set the projection expression, which the the attributes that you want.
-  ProjectionExpression: "firstName, phone",
-  TableName: "TABLE_NAME",
-};
 
 // Create the client service objects.
 const dbclient = new DynamoDBClient({ region: REGION });
@@ -294,20 +286,48 @@ exports.handler = async (event, context, callback) => {
       console.log("Error, message not sent ", err);
     }
   }
+
+  // Get today's date inside the handler (a reused execution environment must not keep a stale date).
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+  const yyyy = today.getFullYear();
+  const date = yyyy + "-" + mm + "-" + dd;
+
+  // Set the parameters for the ScanCommand method.
+  const params = {
+    // Same month and day as today, in an earlier year.
+    FilterExpression: "contains(startDate, :monthDay) AND startDate < :today",
+    // Define the expression attribute value, which are substitutes for the values you want to compare.
+    ExpressionAttributeValues: {
+      ":monthDay": { S: "-" + mm + "-" + dd },
+      ":today": { S: date },
+    },
+    // Set the projection expression, which the the attributes that you want.
+    ProjectionExpression: "firstName, phone",
+    TableName: "TABLE_NAME",
+  };
+
   try {
-    // Scan the table to check identify employees with work anniversary today.
-    const data = await dbclient.send(new ScanCommand(params));
-    data.Items.forEach(function (element, index, array) {
-      const textParams = {
-        PhoneNumber: element.phone.N,
-        Message:
-          "Hi " +
-          element.firstName.S +
-          "; congratulations on your work anniversary!",
-      };
-      // Send message using Amazon SNS.
-      await sendText(textParams);
-    });
+    // Scan the table (all pages) to check identify employees with work anniversary today.
+    let exclusiveStartKey;
+    do {
+      const data = await dbclient.send(
+        new ScanCommand({ ...params, ExclusiveStartKey: exclusiveStartKey }),
+      );
+      for (const element of data.Items) {
+        const textParams = {
+          PhoneNumber: element.phone.N,
+          Message:
+            "Hi " +
+            element.firstName.S +
+            "; congratulations on your work anniversary!",
+        };
+        // Send message using Amazon SNS.
+        await sendText(textParams);
+      }
+      exclusiveStartKey = data.LastEvaluatedKey;
+    } while (exclusiveStartKey);
   } catch (err) {
     console.log("Error, could not scan table ", err);
   }
@@ -315,6 +335,19 @@ exports.handler = async (event, context, callback) => {
 ```
 
 ### Deploy the Lambda function
+
+Adapted (not in the official docs): the deploy script requires `./libs/lambdaClient.js`, but this page never creates it; the file below (taken from the "Invoking Lambda with API Gateway" example of the same guide) is added.
+
+In the `libs` directory, create a file named `lambdaClient.js`, and paste the content below into it.
+
+```javascript
+const { LambdaClient } = require("@aws-sdk/client-lambda");
+// Set the AWS Region.
+const REGION = "REGION"; //e.g. "us-east-1"
+// Create an Amazon Lambda service client object.
+const lambdaClient = new LambdaClient({ region: REGION });
+module.exports = { lambdaClient };
+```
 
 In the root of your project, create a `lambda-function-setup.js` file, and paste the content below into it.
 
@@ -410,7 +443,7 @@ Congratulations\! You have invoked a Lambda function through Amazon CloudWatch s
 - The CloudFormation step runs `aws cloudformation create-stack ... --capabilities CAPABILITY_IAM`, so the stack creates IAM resources. The template itself is not on this page (it is linked on GitHub); review it before running the command, and delete the stack when finished. The page lists console steps only for deleting resources; no destructive command is added here.
 - The `aws cloudformation create-stack` and `node ...` fences are tagged `javascript` in the source, and several code fences have no language tag; they are kept as written.
 - `Runtime: "nodejs12.x"` in the deploy script is kept as written from the source. Check the supported runtimes in the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) before deploying.
-- Adapted from the official docs: `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited in both listings of the function; `lambda-function-setup.js` used the path `..libs/lambdaClient.js` and constructed an unimported `LambdaClient`, so it now uses `./libs/lambdaClient.js` and the imported `lambdaClient`; the example account ID in a comment is replaced with the placeholder `111122223333`.
+- Adapted from the official docs: the `export` keywords are removed from `populate-table.js` (it uses `require`); the `forEach` callback that used `await` is a `for...of` loop; the handler computes the date and scan parameters per invocation, matches anniversaries by month and day in an earlier year (the source matched only `startDate` equal to today's full date) and follows `LastEvaluatedKey` across scan pages; the `webpack` command uses `mylambdafunction.js` (source typo `mylamdbafunction.js`), the ZIP name is unified to `mylambdafunction.zip`, and the missing `libs/lambdaClient.js` step is added; `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited in both listings of the function; `lambda-function-setup.js` used the path `..libs/lambdaClient.js` and constructed an unimported `LambdaClient`, so it now uses `./libs/lambdaClient.js` and the imported `lambdaClient`; the example account ID in a comment is replaced with the placeholder `111122223333`.
 - Source inconsistency: the page says the DynamoDB table is named `Employee`, while the populate and scan code use `Employees`; both are kept as written, so use one table name consistently.
 - Boundary: the AWS Lambda, Amazon API Gateway and DynamoDB here are AWS. Other serverless platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills; Upstash Redis and Google Cloud's NoSQL databases by `upstash` and `gcp-databases-nosql`. The CloudFormation stack comes from AWS CDK; Google Cloud infrastructure as code is covered by the `gcp-iac` skill.
 

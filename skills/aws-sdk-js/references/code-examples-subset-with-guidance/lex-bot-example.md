@@ -201,6 +201,8 @@ Replace {{BOT\_ALIAS}} and {{BOT\_NAME}} with the alias and name of your Amazon 
 - Takes the translated text and uses Amazon Lex to generate a response.
 - Posts the response to the browser page.
 
+Adapted (not in the official docs): `handletext` no longer posts to the undefined Spring MVC endpoint `../text` (the tutorial creates no such backend, so the request would fail); it calls `loadNewItems()` directly so the example runs in the browser alone.
+
 ```html
 import { DetectDominantLanguageCommand } from "@aws-sdk/client-comprehend";
 import { TranslateTextCommand } from "@aws-sdk/client-translate";
@@ -237,11 +239,9 @@ function showResponse(lexResponse) {
 
 function handletext(text) {
   g_text = text;
-  const xhr = new XMLHttpRequest();
-  xhr.addEventListener("load", loadNewItems, false);
-  xhr.open("POST", "../text", true); // A Spring MVC controller
-  xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded"); //necessary
-  xhr.send(`text=${text}`);
+  // The source posts the text to a Spring MVC controller ("../text") that this tutorial never creates;
+  // the request is shown directly in the page instead.
+  loadNewItems();
 }
 
 function loadNewItems() {
@@ -348,6 +348,8 @@ For more AWS cross-service examples, see [AWS SDK for JavaScript cross-service e
 - The CloudFormation step runs `aws cloudformation create-stack ... --capabilities CAPABILITY_IAM`, so the stack creates IAM resources. The template itself is not on this page (it is linked on GitHub); review it before running the command, and delete the stack when finished. The page lists console steps only for deleting resources; no destructive command is added here.
 - The CloudFormation template creates an unauthenticated (guest) IAM role for the Amazon Cognito identity pool with access to Amazon Lex, Amazon Comprehend and Amazon Translate, which the browser script uses with `fromCognitoIdentityPool`. This is example-only; for real use, limit the role to the specific bot, actions and resources you need.
 - The `aws cloudformation create-stack` fence is tagged `javascript`, the `index.js` listing is tagged `html`, and the source text includes the typos "the the" and "exmaple"; all are kept as written. The page uses the Amazon Lex V1 runtime (`@aws-sdk/client-lex-runtime-service`); bots created with V2 do not work with this example.
+- Adapted from the official docs: `handletext` in `index.js` called an XMLHttpRequest `POST` to `../text` ("A Spring MVC controller") that the tutorial never defines; it now calls `loadNewItems()` directly. If you need server-side handling of the text, you must provide your own backend.
+- Source inconsistency: the page says a user who writes in French or Italian gets a response in that language, but the script translates the input to English (`TargetLanguageCode: "en"`) and shows the Amazon Lex reply as returned, without translating it back to the detected language; the reply is in the bot's language. Add a second `TranslateTextCommand` from `"en"` to the detected language code if you need replies in the input language. The text is kept as written.
 - Boundary: the CloudFormation stack here comes from AWS CDK; Google Cloud infrastructure as code is covered by the `gcp-iac` skill.
 
 ## Related

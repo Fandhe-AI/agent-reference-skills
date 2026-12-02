@@ -198,7 +198,7 @@ Retrieves credentials from STS web identity federation support.
 - **v2**: [`WebIdentityCredentials`](https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/WebIdentityCredentials.html)
 - **v3**: [`fromWebToken`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-credential-providers/#fromwebtoken)
 
-Adapted (not in the official docs): the commented CommonJS import `// const { fromWebToken } from(...)` is written as `= require(...)`.
+Adapted (not in the official docs): the commented CommonJS import `// const { fromWebToken } from(...)` is written as `= require(...)`; the required `webIdentityToken` option (the source omits it) is added with a placeholder.
 
   ```javascript
   import { fromWebToken } from "@aws-sdk/credential-providers"; // ES6 import
@@ -206,6 +206,9 @@ Adapted (not in the official docs): the commented CommonJS import `// const { fr
   
   const client = new FooClient({
     credentials: fromWebToken({
+      // Required. The OIDC / OAuth 2.0 access token (JWT) issued by your identity provider.
+      // Obtain it from your identity provider at runtime; do not hard-code or commit a real token.
+      webIdentityToken: "<web-identity-token>",
       // Optional. If skipped, read from `AWS_ROLE_ARN` environmental variable
       roleArn: "arn:xxxx",
       // Optional. If skipped, read from `AWS_ROLE_SESSION_NAME` environmental variable
@@ -221,6 +224,7 @@ Adapted (not in the official docs): the commented CommonJS import `// const { fr
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-credential-providers.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-credential-providers.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD030, MD037, MD039): extra spaces after list markers, inside link text and inside bold markers (`**Save **`) were removed; the wording is unchanged.
 - Adapted from the official docs: the commented CommonJS lines for `fromIni`, `fromTokenFile` and `fromWebToken` read `const { x } from("...")`, which is not valid JavaScript; they now read `const { x } = require("...")`, matching the other examples on the page.
+- Adapted from the official docs: the `fromWebToken` example omits `webIdentityToken`, which the provider requires (the STS `AssumeRoleWithWebIdentity` call needs a token); a placeholder is added. To read the token from a file instead, use `fromTokenFile` shown above.
 - The `identityPoolId`, `customRoleArn` (`arn:aws:iam::1234567890:role/MYAPP-CognitoIdentity`), `roleArn: "arn:xxxx"` and `logins` token values in the examples are the source's placeholders; replace them with your own values and do not commit real tokens.
 - Boundary: the web-identity providers (`fromWebToken`, `fromTokenFile`) here are for AWS credentials. GitHub Actions OIDC is covered by the `github-docs` skill; Claude and OpenAI organization administration by `anthropic-admin-platform` and `openai-platform-ops`.
 
