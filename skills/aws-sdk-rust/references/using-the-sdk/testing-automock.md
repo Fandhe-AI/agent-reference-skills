@@ -30,9 +30,11 @@ This example tests a custom method called `determine_prefix_file_size()`. This m
 
    Also include any other libraries related to the AWS service that you are testing, in this case, Amazon S3.
 
+   Adapted (not in the official docs): `use mockall::automock;` is gated with `#[cfg(test)]` because `mockall` is a dev-dependency and is unavailable in normal builds.
+
    ```rust
    use aws_sdk_s3 as s3;
-   #[allow(unused_imports)]
+   #[cfg(test)]
    use mockall::automock;
 
    use s3::operation::list_objects_v2::{ListObjectsV2Error, ListObjectsV2Output};
@@ -211,6 +213,7 @@ While there are many ways you can implement unit testing in your AWS SDK for Rus
 
 ## Notes
 
+- Adapted from the official docs: `use mockall::automock;` carries `#[cfg(test)]` so normal (non-test) builds do not require the `mockall` dev-dependency.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing-automock.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing-automock.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/testing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Adding unit testing to your AWS SDK for Rust application" (decision 2026-12-02).
 

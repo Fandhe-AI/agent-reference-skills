@@ -99,6 +99,8 @@ http = "1"
 
 Source file:
 
+Adapted (not in the official docs): `my_req` is built with the same method and URI that are passed to `SignableRequest::new`, so the signature matches the request it is applied to.
+
 ```rust
 use aws_smithy_runtime_api::client::identity::Identity;
 use aws_sigv4::http_request::{sign, SigningSettings, SigningParams, SignableRequest};
@@ -125,10 +127,17 @@ let params = v4::SigningParams::builder()
     .build()?
     .into();
 
+// Build the HTTP request first, then derive the signable request from it.
+let uri = "https://some-endpoint.some-region.amazonaws.com";
+let mut my_req = http::Request::builder()
+    .method("GET")
+    .uri(uri)
+    .body("...")?;
+
 // Convert the HTTP request into a signable request.
 let signable = SignableRequest::new(
-    "GET",
-    "https://some-endpoint.some-region.amazonaws.com",
+    my_req.method().as_str(),
+    uri,
     std::iter::empty(),
     SignableBody::UnsignedPayload
 )?;
@@ -136,12 +145,12 @@ let signable = SignableRequest::new(
 // Sign and then apply the signature to the request.
 let (signing_instructions, _signature) = sign(signable, &params)?.into_parts();
 
-let mut my_req = http::Request::new("...");
 signing_instructions.apply_to_request_http1x(&mut my_req);
 ```
 
 ## Notes
 
+- Adapted from the official docs: in the standalone signer example, `my_req` is built with the same method and URI as the `SignableRequest` (the original used `Request::new` with the default `/` URI).
 - Adapted from the official docs: the `GetObject` and `PutObject` examples set the required `bucket` and `key` (placeholder values); without them `presigned()` returns an error.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/presigned-urls.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/presigned-urls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 

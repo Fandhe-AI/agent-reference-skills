@@ -133,6 +133,8 @@ While the AWS SDKs are intended to be `async`-runtime-agnostic, we recommend the
 In the following modified example, we use [`futures_util::future::join_all`](https://docs.rs/futures-util/latest/futures_util/future/fn.join_all.html) to run **ALL** `get_object` requests concurrently. Run the following command to add a new dependency to your project:
 - `cargo add futures-util`
 
+Adapted (not in the official docs): the `async` block is `async move` so that `req` and `object` are owned by the future and not borrowed from the closure's locals.
+
 ```rust
 #[tokio::main]
 async fn main() {
@@ -145,7 +147,7 @@ async fn main() {
             .key(&object)
             .bucket(EXAMPLE_BUCKET);
 
-        async {
+        async move {
             let res = req
                 .send()
                 .await
@@ -288,7 +290,7 @@ In addition to the guided examples that are in the *AWS Lambda Developer Guide*,
 
 ## Notes
 
-- Adapted from the official docs: keys are restricted to plain file names, files are written into `downloads/` with `create_new` (no overwrite), and the listing uses `into_paginator()` so buckets with more than 1,000 objects are fully listed.
+- Adapted from the official docs: the single-threaded `join_all` example uses `async move` so the future owns `req` and `object`; keys are restricted to plain file names, files are written into `downloads/` with `create_new` (no overwrite), and the listing uses `into_paginator()` so buckets with more than 1,000 objects are fully listed.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Creating Lambda functions in the AWS SDK for Rust" (decision 2026-12-02).
 - Distance: the Lambda section covers only the SDK for Rust side of AWS Lambda; other platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills, and Lambda function development itself by the `aws-lambda` skill.
