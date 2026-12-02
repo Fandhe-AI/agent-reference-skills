@@ -179,108 +179,24 @@ None
 
 ### any-instance-in-service
 
-`--load-balancer-name` (string) [required]
-
-> The name of the load balancer.
-
-`--instances` (list)
-
-> The IDs of the instances.
-
-> (structure)
-
-> > The ID of an EC2 instance.
-
-> > InstanceId -> (string)
-
-> > > The instance ID.
-
-Shorthand Syntax:
-
-```
-InstanceId=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "InstanceId": "string"
-  }
-  ...
-]
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-name` | string | yes | The name of the load balancer. |
+| `--instances` | list | no | The IDs of the instances.<br>(structure)<br>&nbsp;&nbsp;The ID of an EC2 instance.<br>&nbsp;&nbsp;InstanceId -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;The instance ID.<br>Shorthand Syntax:<br>`InstanceId=string ...`<br>JSON Syntax:<br>`[ { "InstanceId": "string" } ... ]` |
 
 ### instance-deregistered
 
-`--load-balancer-name` (string) [required]
-
-> The name of the load balancer.
-
-`--instances` (list)
-
-> The IDs of the instances.
-
-> (structure)
-
-> > The ID of an EC2 instance.
-
-> > InstanceId -> (string)
-
-> > > The instance ID.
-
-Shorthand Syntax:
-
-```
-InstanceId=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "InstanceId": "string"
-  }
-  ...
-]
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-name` | string | yes | The name of the load balancer. |
+| `--instances` | list | no | The IDs of the instances.<br>(structure)<br>&nbsp;&nbsp;The ID of an EC2 instance.<br>&nbsp;&nbsp;InstanceId -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;The instance ID.<br>Shorthand Syntax:<br>`InstanceId=string ...`<br>JSON Syntax:<br>`[ { "InstanceId": "string" } ... ]` |
 
 ### instance-in-service
 
-`--load-balancer-name` (string) [required]
-
-> The name of the load balancer.
-
-`--instances` (list)
-
-> The IDs of the instances.
-
-> (structure)
-
-> > The ID of an EC2 instance.
-
-> > InstanceId -> (string)
-
-> > > The instance ID.
-
-Shorthand Syntax:
-
-```
-InstanceId=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "InstanceId": "string"
-  }
-  ...
-]
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-name` | string | yes | The name of the load balancer. |
+| `--instances` | list | no | The IDs of the instances.<br>(structure)<br>&nbsp;&nbsp;The ID of an EC2 instance.<br>&nbsp;&nbsp;InstanceId -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;The instance ID.<br>Shorthand Syntax:<br>`InstanceId=string ...`<br>JSON Syntax:<br>`[ { "InstanceId": "string" } ... ]` |
 
 ## Notes
 

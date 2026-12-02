@@ -60,87 +60,15 @@ None
 
 ### image-scan-complete
 
-`--registry-id` (string)
-
-> The Amazon Web Services account ID that’s associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn’t supported for this operation.
-
-> Constraints:
-
-> - pattern: `[0-9]{12}`
-
-`--repository-name` (string) [required]
-
-> The repository that contains the image to describe scan findings for.
-
-> Constraints:
-
-> - min: `2`
-> - max: `205`
-> - pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
-
-`--repository-type` (string)
-
-> The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify `PREMIUM` . If you don’t specify a type, Amazon ECR uses `FREE` , and the request fails with `ValidationException` .
-
-> Possible values:
-
-> - `FREE`
-> - `PREMIUM`
-
-`--image-id` (structure) [required]
-
-> The image ID of the image to describe scan findings for.
-
-> imageDigest -> (string)
-
-> > The `sha256` digest of the image manifest.
-
-> imageTag -> (string)
-
-> > The tag that’s used for the image.
-
-> > Constraints:
-
-> > - min: `1`
-> > - max: `300`
-
-Shorthand Syntax:
-
-```
-imageDigest=string,imageTag=string
-```
-
-JSON Syntax:
-
-```json
-{
-  "imageDigest": "string",
-  "imageTag": "string"
-}
-```
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registry-id` | string | no | The Amazon Web Services account ID that’s associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn’t supported for this operation.<br>Constraints:<br>- pattern: `[0-9]{12}` |
+| `--repository-name` | string | yes | The repository that contains the image to describe scan findings for.<br>Constraints:<br>- min: `2`<br>- max: `205`<br>- pattern: `[a-z0-9]+((\.\|_\|__\|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.\|_\|__\|-+)[a-z0-9]+)*)*` |
+| `--repository-type` | string | no | The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify `PREMIUM` . If you don’t specify a type, Amazon ECR uses `FREE` , and the request fails with `ValidationException` .<br>Possible values:<br>- `FREE`<br>- `PREMIUM` |
+| `--image-id` | structure | yes | The image ID of the image to describe scan findings for.<br>imageDigest -> (string)<br>&nbsp;&nbsp;The `sha256` digest of the image manifest.<br>imageTag -> (string)<br>&nbsp;&nbsp;The tag that’s used for the image.<br>&nbsp;&nbsp;Constraints:<br>&nbsp;&nbsp;- min: `1`<br>&nbsp;&nbsp;- max: `300`<br>Shorthand Syntax:<br>`imageDigest=string,imageTag=string`<br>JSON Syntax:<br>`{ "imageDigest": "string", "imageTag": "string" }` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ## Notes
 

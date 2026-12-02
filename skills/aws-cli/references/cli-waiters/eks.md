@@ -499,109 +499,67 @@ None
 
 ### addon-active
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-> - pattern: `^[0-9A-Za-z][A-Za-z0-9\-_]*`
-
-`--addon-name` (string) [required]
-
-> The name of the add-on. The name must match one of the names returned by \` `ListAddons` [https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons).html\`_\_ .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster.<br>Constraints:<br>- min: `1`<br>- max: `100`<br>- pattern: `^[0-9A-Za-z][A-Za-z0-9\-_]*` |
+| `--addon-name` | string | yes | The name of the add-on. The name must match one of the names returned by [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html) . |
 
 ### addon-deleted
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-> - pattern: `^[0-9A-Za-z][A-Za-z0-9\-_]*`
-
-`--addon-name` (string) [required]
-
-> The name of the add-on. The name must match one of the names returned by \` `ListAddons` [https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons).html\`_\_ .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster.<br>Constraints:<br>- min: `1`<br>- max: `100`<br>- pattern: `^[0-9A-Za-z][A-Za-z0-9\-_]*` |
+| `--addon-name` | string | yes | The name of the add-on. The name must match one of the names returned by [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html) . |
 
 ### certificate-authority-update-complete
 
-`--name` (string) [required]
-
-> The name of the Amazon EKS cluster associated with the update.
-
-`--update-id` (string) [required]
-
-> The ID of the update to describe.
-
-`--nodegroup-name` (string)
-
-> The name of the Amazon EKS node group associated with the update. This parameter is required if the update is a node group update.
-
-`--addon-name` (string)
-
-> The name of the add-on. The name must match one of the names returned by \` `ListAddons` [https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons).html\`_\_ . This parameter is required if the update is an add-on update.
-
-`--capability-name` (string)
-
-> The name of the capability for which you want to describe updates.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--name` | string | yes | The name of the Amazon EKS cluster associated with the update. |
+| `--update-id` | string | yes | The ID of the update to describe. |
+| `--nodegroup-name` | string | no | The name of the Amazon EKS node group associated with the update. This parameter is required if the update is a node group update. |
+| `--addon-name` | string | no | The name of the add-on. The name must match one of the names returned by [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html) . This parameter is required if the update is an add-on update. |
+| `--capability-name` | string | no | The name of the capability for which you want to describe updates. |
 
 ### cluster-active
 
-`--name` (string) [required]
-
-> The name of your cluster.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--name` | string | yes | The name of your cluster. |
 
 ### cluster-deleted
 
-`--name` (string) [required]
-
-> The name of your cluster.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--name` | string | yes | The name of your cluster. |
 
 ### fargate-profile-active
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-`--fargate-profile-name` (string) [required]
-
-> The name of the Fargate profile to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster. |
+| `--fargate-profile-name` | string | yes | The name of the Fargate profile to describe. |
 
 ### fargate-profile-deleted
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-`--fargate-profile-name` (string) [required]
-
-> The name of the Fargate profile to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster. |
+| `--fargate-profile-name` | string | yes | The name of the Fargate profile to describe. |
 
 ### nodegroup-active
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-`--nodegroup-name` (string) [required]
-
-> The name of the node group to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster. |
+| `--nodegroup-name` | string | yes | The name of the node group to describe. |
 
 ### nodegroup-deleted
 
-`--cluster-name` (string) [required]
-
-> The name of your cluster.
-
-`--nodegroup-name` (string) [required]
-
-> The name of the node group to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | The name of your cluster. |
+| `--nodegroup-name` | string | yes | The name of the node group to describe. |
 
 ## Notes
 
@@ -617,6 +575,7 @@ None
 - Source: https://docs.aws.amazon.com/cli/latest/reference/eks/wait/nodegroup-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/eks/wait/nodegroup-deleted.md; retrieved 2026-12-02)
 - Generated from the AWS CLI v2 command reference pages above: descriptions, synopses, options, examples and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each Examples section are omitted because they are the same on every command page.
 - Cross-checked against the waiter definitions of botocore 1.44.15 (`botocore/data/eks/2017-11-01/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
+- Corrected from the official docs: 3 reStructuredText link(s) that the Markdown twin renders with the `.html` extension outside the link target are written as Markdown links to the `.html` page.
 
 ## Related
 

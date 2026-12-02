@@ -449,185 +449,65 @@ None
 
 ### daemon-active
 
-`--daemon-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the daemon to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--daemon-arn` | string | yes | The Amazon Resource Name (ARN) of the daemon to describe. |
 
 ### daemon-deployment-stopped
 
-`--daemon-deployment-arns` (list) [required]
-
-> The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--daemon-deployment-arns` | list | yes | The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
 
 ### daemon-deployment-successful
 
-`--daemon-deployment-arns` (list) [required]
-
-> The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--daemon-deployment-arns` | list | yes | The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
 
 ### daemon-task-definition-active
 
-`--daemon-task-definition` (string) [required]
-
-> The `family` for the latest `ACTIVE` revision, `family` and `revision` (`family:revision` ) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--daemon-task-definition` | string | yes | The `family` for the latest `ACTIVE` revision, `family` and `revision` (`family:revision` ) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe. |
 
 ### daemon-task-definition-deleted
 
-`--daemon-task-definition` (string) [required]
-
-> The `family` for the latest `ACTIVE` revision, `family` and `revision` (`family:revision` ) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--daemon-task-definition` | string | yes | The `family` for the latest `ACTIVE` revision, `family` and `revision` (`family:revision` ) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe. |
 
 ### services-inactive
 
-`--cluster` (string)
-
-> The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster.
-
-`--services` (list) [required]
-
-> A list of services to describe. You may specify up to 10 services to describe in a single operation.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include` (list)
-
-> Determines whether you want to see the resource tags for the service. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.
-
-> (string)
-
-> > Possible values:
-
-> > - `TAGS`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster` | string | no | The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster. |
+| `--services` | list | yes | A list of services to describe. You may specify up to 10 services to describe in a single operation.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--include` | list | no | Determines whether you want to see the resource tags for the service. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.<br>(string)<br>Possible values:<br>- `TAGS`<br>Syntax:<br>`"string" "string" ...` |
 
 ### services-stable
 
-`--cluster` (string)
-
-> The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster.
-
-`--services` (list) [required]
-
-> A list of services to describe. You may specify up to 10 services to describe in a single operation.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include` (list)
-
-> Determines whether you want to see the resource tags for the service. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.
-
-> (string)
-
-> > Possible values:
-
-> > - `TAGS`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster` | string | no | The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster. |
+| `--services` | list | yes | A list of services to describe. You may specify up to 10 services to describe in a single operation.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--include` | list | no | Determines whether you want to see the resource tags for the service. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.<br>(string)<br>Possible values:<br>- `TAGS`<br>Syntax:<br>`"string" "string" ...` |
 
 ### tasks-running
 
-`--cluster` (string)
-
-> The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed.
-
-`--tasks` (list) [required]
-
-> A list of up to 100 task IDs or full ARN entries.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include` (list)
-
-> Specifies whether you want to see the resource tags for the task. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.
-
-> (string)
-
-> > Possible values:
-
-> > - `TAGS`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster` | string | no | The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed. |
+| `--tasks` | list | yes | A list of up to 100 task IDs or full ARN entries.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--include` | list | no | Specifies whether you want to see the resource tags for the task. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.<br>(string)<br>Possible values:<br>- `TAGS`<br>Syntax:<br>`"string" "string" ...` |
 
 ### tasks-stopped
 
-`--cluster` (string)
-
-> The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed.
-
-`--tasks` (list) [required]
-
-> A list of up to 100 task IDs or full ARN entries.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include` (list)
-
-> Specifies whether you want to see the resource tags for the task. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.
-
-> (string)
-
-> > Possible values:
-
-> > - `TAGS`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster` | string | no | The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed. |
+| `--tasks` | list | yes | A list of up to 100 task IDs or full ARN entries.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--include` | list | no | Specifies whether you want to see the resource tags for the task. If `TAGS` is specified, the tags are included in the response. If this field is omitted, tags aren’t included in the response.<br>(string)<br>Possible values:<br>- `TAGS`<br>Syntax:<br>`"string" "string" ...` |
 
 ## Notes
 

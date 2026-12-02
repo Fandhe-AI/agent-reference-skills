@@ -309,328 +309,49 @@ None
 
 ### load-balancer-available
 
-`--load-balancer-arns` (list)
-
-> The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--names` (list)
-
-> The names of the load balancers.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `400`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-arns` | list | no | The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--names` | list | no | The names of the load balancers.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `400` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### load-balancer-exists
 
-`--load-balancer-arns` (list)
-
-> The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--names` (list)
-
-> The names of the load balancers.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `400`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-arns` | list | no | The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--names` | list | no | The names of the load balancers.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `400` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### load-balancers-deleted
 
-`--load-balancer-arns` (list)
-
-> The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--names` (list)
-
-> The names of the load balancers.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `400`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--load-balancer-arns` | list | no | The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--names` | list | no | The names of the load balancers.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `400` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### target-deregistered
 
-`--target-group-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the target group.
-
-`--targets` (list)
-
-> The targets.
-
-> (structure)
-
-> > Information about a target.
-
-> > Id -> (string) [required]
-
-> > > The ID of the target. If the target type of the target group is `instance` , specify an instance ID. If the target type is `ip` , specify an IP address. If the target type is `lambda` , specify the ARN of the Lambda function. If the target type is `alb` , specify the ARN of the Application Load Balancer target.
-
-> > Port -> (integer)
-
-> > > The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is `alb` , the targeted Application Load Balancer must have at least one listener whose port matches the target group port. This parameter is not used if the target is a Lambda function.
-
-> > > Constraints:
-
-> > > - min: `1`
-> > > - max: `65535`
-
-> > AvailabilityZone -> (string)
-
-> > > An Availability Zone or `all` . This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.
-
-> > > For Application Load Balancer target groups, the specified Availability Zone value is only applicable when cross-zone load balancing is off. Otherwise the parameter is ignored and treated as `all` .
-
-> > > This parameter is not supported if the target type of the target group is `instance` or `alb` .
-
-> > > If the target type is `ip` and the IP address is in a subnet of the VPC for the target group, the Availability Zone is automatically detected and this parameter is optional. If the IP address is outside the VPC, this parameter is required.
-
-> > > For Application Load Balancer target groups with cross-zone load balancing off, if the target type is `ip` and the IP address is outside of the VPC for the target group, this should be an Availability Zone inside the VPC for the target group.
-
-> > > If the target type is `lambda` , this parameter is optional and the only supported value is `all` .
-
-> > QuicServerId -> (string)
-
-> > > The server ID for the targets. This value is required if the protocol is `QUIC` or `TCP_QUIC` and can’t be used with other protocols.
-
-> > > The ID consists of the `0x` prefix followed by 16 hexadecimal characters. Any letters must be lowercase. The value must be unique at the listener level. You can’t modify the server ID for a registered target. You must deregister the target and then provide a new server ID when you register the target again.
-
-> > > Constraints:
-
-> > > - min: `1`
-> > > - max: `256`
-
-Shorthand Syntax:
-
-```
-Id=string,Port=integer,AvailabilityZone=string,QuicServerId=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Id": "string",
-    "Port": integer,
-    "AvailabilityZone": "string",
-    "QuicServerId": "string"
-  }
-  ...
-]
-```
-
-`--include` (list)
-
-> Used to include anomaly detection information.
-
-> (string)
-
-> > Possible values:
-
-> > - `AnomalyDetection`
-> > - `All`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--target-group-arn` | string | yes | The Amazon Resource Name (ARN) of the target group. |
+| `--targets` | list | no | The targets.<br>(structure)<br>&nbsp;&nbsp;Information about a target.<br>&nbsp;&nbsp;Id -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The ID of the target. If the target type of the target group is `instance` , specify an instance ID. If the target type is `ip` , specify an IP address. If the target type is `lambda` , specify the ARN of the Lambda function. If the target type is `alb` , specify the ARN of the Application Load Balancer target.<br>&nbsp;&nbsp;Port -> (integer)<br>&nbsp;&nbsp;&nbsp;&nbsp;The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is `alb` , the targeted Application Load Balancer must have at least one listener whose port matches the target group port. This parameter is not used if the target is a Lambda function.<br>&nbsp;&nbsp;&nbsp;&nbsp;Constraints:<br>&nbsp;&nbsp;&nbsp;&nbsp;- min: `1`<br>&nbsp;&nbsp;&nbsp;&nbsp;- max: `65535`<br>&nbsp;&nbsp;AvailabilityZone -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;An Availability Zone or `all` . This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.<br>&nbsp;&nbsp;&nbsp;&nbsp;For Application Load Balancer target groups, the specified Availability Zone value is only applicable when cross-zone load balancing is off. Otherwise the parameter is ignored and treated as `all` .<br>&nbsp;&nbsp;&nbsp;&nbsp;This parameter is not supported if the target type of the target group is `instance` or `alb` .<br>&nbsp;&nbsp;&nbsp;&nbsp;If the target type is `ip` and the IP address is in a subnet of the VPC for the target group, the Availability Zone is automatically detected and this parameter is optional. If the IP address is outside the VPC, this parameter is required.<br>&nbsp;&nbsp;&nbsp;&nbsp;For Application Load Balancer target groups with cross-zone load balancing off, if the target type is `ip` and the IP address is outside of the VPC for the target group, this should be an Availability Zone inside the VPC for the target group.<br>&nbsp;&nbsp;&nbsp;&nbsp;If the target type is `lambda` , this parameter is optional and the only supported value is `all` .<br>&nbsp;&nbsp;QuicServerId -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;The server ID for the targets. This value is required if the protocol is `QUIC` or `TCP_QUIC` and can’t be used with other protocols.<br>&nbsp;&nbsp;&nbsp;&nbsp;The ID consists of the `0x` prefix followed by 16 hexadecimal characters. Any letters must be lowercase. The value must be unique at the listener level. You can’t modify the server ID for a registered target. You must deregister the target and then provide a new server ID when you register the target again.<br>&nbsp;&nbsp;&nbsp;&nbsp;Constraints:<br>&nbsp;&nbsp;&nbsp;&nbsp;- min: `1`<br>&nbsp;&nbsp;&nbsp;&nbsp;- max: `256`<br>Shorthand Syntax:<br>`Id=string,Port=integer,AvailabilityZone=string,QuicServerId=string ...`<br>JSON Syntax:<br>`[ { "Id": "string", "Port": integer, "AvailabilityZone": "string", "QuicServerId": "string" } ... ]` |
+| `--include` | list | no | Used to include anomaly detection information.<br>(string)<br>Possible values:<br>- `AnomalyDetection`<br>- `All`<br>Syntax:<br>`"string" "string" ...` |
 
 ### target-in-service
 
-`--target-group-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the target group.
-
-`--targets` (list)
-
-> The targets.
-
-> (structure)
-
-> > Information about a target.
-
-> > Id -> (string) [required]
-
-> > > The ID of the target. If the target type of the target group is `instance` , specify an instance ID. If the target type is `ip` , specify an IP address. If the target type is `lambda` , specify the ARN of the Lambda function. If the target type is `alb` , specify the ARN of the Application Load Balancer target.
-
-> > Port -> (integer)
-
-> > > The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is `alb` , the targeted Application Load Balancer must have at least one listener whose port matches the target group port. This parameter is not used if the target is a Lambda function.
-
-> > > Constraints:
-
-> > > - min: `1`
-> > > - max: `65535`
-
-> > AvailabilityZone -> (string)
-
-> > > An Availability Zone or `all` . This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.
-
-> > > For Application Load Balancer target groups, the specified Availability Zone value is only applicable when cross-zone load balancing is off. Otherwise the parameter is ignored and treated as `all` .
-
-> > > This parameter is not supported if the target type of the target group is `instance` or `alb` .
-
-> > > If the target type is `ip` and the IP address is in a subnet of the VPC for the target group, the Availability Zone is automatically detected and this parameter is optional. If the IP address is outside the VPC, this parameter is required.
-
-> > > For Application Load Balancer target groups with cross-zone load balancing off, if the target type is `ip` and the IP address is outside of the VPC for the target group, this should be an Availability Zone inside the VPC for the target group.
-
-> > > If the target type is `lambda` , this parameter is optional and the only supported value is `all` .
-
-> > QuicServerId -> (string)
-
-> > > The server ID for the targets. This value is required if the protocol is `QUIC` or `TCP_QUIC` and can’t be used with other protocols.
-
-> > > The ID consists of the `0x` prefix followed by 16 hexadecimal characters. Any letters must be lowercase. The value must be unique at the listener level. You can’t modify the server ID for a registered target. You must deregister the target and then provide a new server ID when you register the target again.
-
-> > > Constraints:
-
-> > > - min: `1`
-> > > - max: `256`
-
-Shorthand Syntax:
-
-```
-Id=string,Port=integer,AvailabilityZone=string,QuicServerId=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Id": "string",
-    "Port": integer,
-    "AvailabilityZone": "string",
-    "QuicServerId": "string"
-  }
-  ...
-]
-```
-
-`--include` (list)
-
-> Used to include anomaly detection information.
-
-> (string)
-
-> > Possible values:
-
-> > - `AnomalyDetection`
-> > - `All`
-
-Syntax:
-
-```
-"string" "string" ...
-```
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--target-group-arn` | string | yes | The Amazon Resource Name (ARN) of the target group. |
+| `--targets` | list | no | The targets.<br>(structure)<br>&nbsp;&nbsp;Information about a target.<br>&nbsp;&nbsp;Id -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The ID of the target. If the target type of the target group is `instance` , specify an instance ID. If the target type is `ip` , specify an IP address. If the target type is `lambda` , specify the ARN of the Lambda function. If the target type is `alb` , specify the ARN of the Application Load Balancer target.<br>&nbsp;&nbsp;Port -> (integer)<br>&nbsp;&nbsp;&nbsp;&nbsp;The port on which the target is listening. If the target group protocol is GENEVE, the supported port is 6081. If the target type is `alb` , the targeted Application Load Balancer must have at least one listener whose port matches the target group port. This parameter is not used if the target is a Lambda function.<br>&nbsp;&nbsp;&nbsp;&nbsp;Constraints:<br>&nbsp;&nbsp;&nbsp;&nbsp;- min: `1`<br>&nbsp;&nbsp;&nbsp;&nbsp;- max: `65535`<br>&nbsp;&nbsp;AvailabilityZone -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;An Availability Zone or `all` . This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.<br>&nbsp;&nbsp;&nbsp;&nbsp;For Application Load Balancer target groups, the specified Availability Zone value is only applicable when cross-zone load balancing is off. Otherwise the parameter is ignored and treated as `all` .<br>&nbsp;&nbsp;&nbsp;&nbsp;This parameter is not supported if the target type of the target group is `instance` or `alb` .<br>&nbsp;&nbsp;&nbsp;&nbsp;If the target type is `ip` and the IP address is in a subnet of the VPC for the target group, the Availability Zone is automatically detected and this parameter is optional. If the IP address is outside the VPC, this parameter is required.<br>&nbsp;&nbsp;&nbsp;&nbsp;For Application Load Balancer target groups with cross-zone load balancing off, if the target type is `ip` and the IP address is outside of the VPC for the target group, this should be an Availability Zone inside the VPC for the target group.<br>&nbsp;&nbsp;&nbsp;&nbsp;If the target type is `lambda` , this parameter is optional and the only supported value is `all` .<br>&nbsp;&nbsp;QuicServerId -> (string)<br>&nbsp;&nbsp;&nbsp;&nbsp;The server ID for the targets. This value is required if the protocol is `QUIC` or `TCP_QUIC` and can’t be used with other protocols.<br>&nbsp;&nbsp;&nbsp;&nbsp;The ID consists of the `0x` prefix followed by 16 hexadecimal characters. Any letters must be lowercase. The value must be unique at the listener level. You can’t modify the server ID for a registered target. You must deregister the target and then provide a new server ID when you register the target again.<br>&nbsp;&nbsp;&nbsp;&nbsp;Constraints:<br>&nbsp;&nbsp;&nbsp;&nbsp;- min: `1`<br>&nbsp;&nbsp;&nbsp;&nbsp;- max: `256`<br>Shorthand Syntax:<br>`Id=string,Port=integer,AvailabilityZone=string,QuicServerId=string ...`<br>JSON Syntax:<br>`[ { "Id": "string", "Port": integer, "AvailabilityZone": "string", "QuicServerId": "string" } ... ]` |
+| `--include` | list | no | Used to include anomaly detection information.<br>(string)<br>Possible values:<br>- `AnomalyDetection`<br>- `All`<br>Syntax:<br>`"string" "string" ...` |
 
 ## Notes
 

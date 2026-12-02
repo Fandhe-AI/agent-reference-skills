@@ -130,49 +130,22 @@ None
 
 ### proxy-active
 
-`--proxy-identifier` (string) [required]
-
-> The Amazon Resource Name (ARN) of the proxy.
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--proxy-identifier` | string | yes | The Amazon Resource Name (ARN) of the proxy.<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+` |
 
 ### proxy-deleted
 
-`--proxy-identifier` (string) [required]
-
-> The Amazon Resource Name (ARN) of the proxy.
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--proxy-identifier` | string | yes | The Amazon Resource Name (ARN) of the proxy.<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+` |
 
 ### proxy-update-complete
 
-`--proxy-identifier` (string) [required]
-
-> The Amazon Resource Name (ARN) of the proxy.
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+`
-
-`--update-identifier` (string) [required]
-
-> The ID of the update.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--proxy-identifier` | string | yes | The Amazon Resource Name (ARN) of the proxy.<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `arn:[a-z-]+:elasticloadbalancing:[a-z0-9-]+:[0-9]{12}:proxy/[a-zA-Z0-9-]+:[a-zA-Z0-9]+` |
+| `--update-identifier` | string | yes | The ID of the update.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[a-zA-Z0-9-]+` |
 
 ## Notes
 

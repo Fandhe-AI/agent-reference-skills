@@ -162,255 +162,45 @@ None
 
 ### environment-exists
 
-`--application-name` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--version-label` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--environment-ids` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--environment-names` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.
-
-> (string)
-
-> > Constraints:
-
-> > - min: `4`
-> > - max: `40`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include-deleted` | `--no-include-deleted` (boolean)
-
-> Indicates whether to include deleted environments:
-
-> > `true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.
-
-> > `false` : Do not include deleted environments.
-
-`--included-deleted-back-to` (timestamp)
-
-> If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `1000`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-name` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--version-label` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--environment-ids` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--environment-names` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.<br>(string)<br>Constraints:<br>- min: `4`<br>- max: `40`<br>Syntax:<br>`"string" "string" ...` |
+| `--include-deleted` \| `--no-include-deleted` | boolean | no | Indicates whether to include deleted environments:<br>`true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.<br>`false` : Do not include deleted environments. |
+| `--included-deleted-back-to` | timestamp | no | If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `1000` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### environment-terminated
 
-`--application-name` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--version-label` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--environment-ids` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--environment-names` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.
-
-> (string)
-
-> > Constraints:
-
-> > - min: `4`
-> > - max: `40`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include-deleted` | `--no-include-deleted` (boolean)
-
-> Indicates whether to include deleted environments:
-
-> > `true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.
-
-> > `false` : Do not include deleted environments.
-
-`--included-deleted-back-to` (timestamp)
-
-> If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `1000`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-name` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--version-label` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--environment-ids` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--environment-names` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.<br>(string)<br>Constraints:<br>- min: `4`<br>- max: `40`<br>Syntax:<br>`"string" "string" ...` |
+| `--include-deleted` \| `--no-include-deleted` | boolean | no | Indicates whether to include deleted environments:<br>`true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.<br>`false` : Do not include deleted environments. |
+| `--included-deleted-back-to` | timestamp | no | If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `1000` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### environment-updated
 
-`--application-name` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--version-label` (string)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--environment-ids` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.
-
-> (string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--environment-names` (list)
-
-> If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.
-
-> (string)
-
-> > Constraints:
-
-> > - min: `4`
-> > - max: `40`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--include-deleted` | `--no-include-deleted` (boolean)
-
-> Indicates whether to include deleted environments:
-
-> > `true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.
-
-> > `false` : Do not include deleted environments.
-
-`--included-deleted-back-to` (timestamp)
-
-> If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `1000`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-name` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--version-label` | string | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--environment-ids` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.<br>(string)<br>Syntax:<br>`"string" "string" ...` |
+| `--environment-names` | list | no | If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.<br>(string)<br>Constraints:<br>- min: `4`<br>- max: `40`<br>Syntax:<br>`"string" "string" ...` |
+| `--include-deleted` \| `--no-include-deleted` | boolean | no | Indicates whether to include deleted environments:<br>`true` : Environments that have been deleted after `IncludedDeletedBackTo` are displayed.<br>`false` : Do not include deleted environments. |
+| `--included-deleted-back-to` | timestamp | no | If specified when `IncludeDeleted` is set to `true` , then environments deleted after this date are displayed. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `1000` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ## Notes
 
