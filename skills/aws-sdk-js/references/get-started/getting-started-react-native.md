@@ -84,9 +84,9 @@ To enable browser script access to Amazon S3 to list Amazon S3 buckets, use the 
 
 1. Choose **Add permissions**.
 
-1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to the single read-only operation the app uses:
+1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to the single read-only operation the app uses, scoped to one practice bucket:
 
-   Adapted (not in the official docs): the official step attaches **AmazonS3ReadOnlyAccess**, which is broader than needed; it is replaced with a policy that allows only `s3:ListAllMyBuckets`. Unauthenticated guests share one role, so the policy does not grant `CreateBucket` / `DeleteBucket`: any guest could delete buckets created by other guests.
+   Adapted (not in the official docs): the official step attaches **AmazonS3ReadOnlyAccess**, which is broader than needed; it is replaced with a policy that allows only `s3:ListBucket` on one practice bucket. Unauthenticated guests share one role, so the policy does not grant `s3:ListAllMyBuckets` (it would expose every bucket name in the account) or `CreateBucket` / `DeleteBucket` (any guest could delete buckets). Replace `amzn-s3-demo-bucket` with the name of a bucket created only for this tutorial.
 
    ```json
    {
@@ -94,8 +94,8 @@ To enable browser script access to Amazon S3 to list Amazon S3 buckets, use the 
      "Statement": [
        {
          "Effect": "Allow",
-         "Action": ["s3:ListAllMyBuckets"],
-         "Resource": "*"
+         "Action": ["s3:ListBucket"],
+         "Resource": "arn:aws:s3:::amzn-s3-demo-bucket"
        }
      ]
    }
@@ -144,7 +144,7 @@ npm install @aws-sdk/client-cognito-identity @aws-sdk/credential-providers react
 
 Add the following code to the `App.tsx`. Replace {{identityPoolId}} and {{region}} with the identity pool ID and Region where your Amazon S3 bucket will be created.
 
-Adapted (not in the official docs): the official `App.tsx` creates and deletes buckets (`CreateBucketCommand` / `DeleteBucketCommand`); this version only lists buckets with `ListBucketsCommand`, because the guest role is limited to `s3:ListAllMyBuckets` (see Step 2), and it imports `fromCognitoIdentityPool` from `@aws-sdk/credential-providers`.
+Adapted (not in the official docs): the official `App.tsx` creates and deletes buckets (`CreateBucketCommand` / `DeleteBucketCommand`); this version only lists objects in one practice bucket with `ListObjectsV2Command`, because the guest role is limited to `s3:ListBucket` on that bucket (see Step 2), and it imports `fromCognitoIdentityPool` from `@aws-sdk/credential-providers`.
 
 ```javascript
 import React, { useCallback, useState } from "react";
@@ -154,9 +154,12 @@ import "react-native-url-polyfill/auto";
 
 import {
   S3Client,
-  ListBucketsCommand,
+  ListObjectsV2Command,
 } from "@aws-sdk/client-s3";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
+
+// Replace with the practice bucket named in the guest role policy (Step 2).
+const BUCKET_NAME = "amzn-s3-demo-bucket";
 
 const client = new S3Client({
   // The AWS Region where the Amazon Simple Storage Service (Amazon S3) bucket will be created. Replace this with your Region.
@@ -181,13 +184,15 @@ const App = () => {
     type: MessageType.EMPTY,
   });
 
-  const listBuckets = useCallback(async () => {
+  const listObjects = useCallback(async () => {
     setMsg({ message: "", type: MessageType.EMPTY });
 
     try {
-      const { Buckets = [] } = await client.send(new ListBucketsCommand({}));
+      const { Contents = [] } = await client.send(
+        new ListObjectsV2Command({ Bucket: BUCKET_NAME }),
+      );
       setMsg({
-        message: Buckets.map((b) => b.Name).join(", ") || "No buckets found.",
+        message: Contents.map((o) => o.Key).join(", ") || "No objects found.",
         type: MessageType.SUCCESS,
       });
     } catch (e) {
@@ -213,7 +218,7 @@ const App = () => {
         </Text>
       )}
       <View>
-        <Button color="#68a0cf" title="List Buckets" onPress={listBuckets} />
+        <Button color="#68a0cf" title="List Objects" onPress={listObjects} />
       </View>
     </View>
   );
@@ -241,8 +246,8 @@ The code first imports required React, React Native, and AWS SDK dependencies.
 Inside the function App:
 
 - The S3Client object is created, specifying the credentials using Amazon Cognito Identity Pool created earlier.
-- The method `listBuckets` lists the buckets in the account.
-- The React Native View displays a button that lists the Amazon S3 buckets and the result or error message.
+- The method `listObjects` lists the objects in the practice bucket.
+- The React Native View displays a button that lists the objects in the practice bucket and the result or error message.
 
 The full JavaScript page is available [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/reactnative/ReactNativeApp/App.tsx).
 
@@ -319,7 +324,7 @@ info Starting the app on "emulator-5554"...
 Starting: Intent { cmp=com.reactnativeapp/.MainActivity }
 ```
 
-Click **List Buckets**. The command will be sent to Amazon S3, and the bucket names or an error message will be displayed.
+Click **List Objects**. The command will be sent to Amazon S3, and the object keys or an error message will be displayed.
 
 ### Possible Enhancements
 
@@ -332,10 +337,10 @@ Here are variations on this application you can use to further explore using the
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
-- Adapted from the official docs: the guest role gets an inline policy limited to `s3:ListAllMyBuckets`. The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2); both were replaced. The official app creates and deletes buckets; because every unauthenticated guest shares one IAM role, allowing `CreateBucket` / `DeleteBucket` would let any guest delete buckets created by others, so the app lists buckets instead.
+- Adapted from the official docs: the guest role gets an inline policy limited to `s3:ListBucket` on one practice bucket (not `s3:ListAllMyBuckets`, which would expose all bucket names in the account). The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2); both were replaced. The official app creates and deletes buckets; because every unauthenticated guest shares one IAM role, allowing `CreateBucket` / `DeleteBucket` would let any guest delete buckets created by others, so the app lists objects in the practice bucket instead.
 - Create and delete operations must be authorized by a trusted backend (for example, authenticated identities with per-user scoping), not granted to the unauthenticated guest role.
 - Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
-- Adapted (not in the official docs): the `App.tsx` example was rewritten to call `ListBucketsCommand` instead of the official create / delete bucket operations, to match the read-only guest policy.
+- Adapted (not in the official docs): the `App.tsx` example was rewritten to call `ListObjectsV2Command` on one practice bucket instead of the official create / delete bucket operations, to match the read-only guest policy.
 - Adapted (not in the official docs): Step 3 uses `npx @react-native-community/cli@latest init ReactNativeApp --pm npm` because `npx react-native init` no longer creates projects in current React Native.
 - Adapted (not in the official docs): the official text also lists a `web` command; the Community CLI project has no `web` script (`npm run web` fails with Missing script), so it is omitted.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
