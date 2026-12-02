@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `sts` | AWS Security Token Service の IAM actions (18) | [sts.md](sts.md) |
+| `sts` | IAM actions of AWS Security Token Service (18 actions, 5 resource types, 133 condition keys) | [sts.md](sts.md) |
