@@ -23,7 +23,9 @@ If either the requesting domain or the type of HTTP request is not authorized, t
 
 ### Is CORS configuration required?
 
-Amazon S3 buckets require CORS configuration before you can perform operations on them. In some JavaScript environments CORS might not be enforced and therefore configuring CORS is unnecessary. For example, if you host your application from an Amazon S3 bucket and access resources from `*.s3.amazonaws.com` or some other specific endpoint, your requests won't access an external domain. Therefore, this configuration doesn't require CORS. In this case, CORS is still used for services other than Amazon S3.
+Amazon S3 buckets require CORS configuration before you can perform operations on them. In some JavaScript environments CORS might not be enforced and therefore configuring CORS is unnecessary. For example, if you host your application from an Amazon S3 bucket and access resources at the same origin (same scheme, host and port), your requests won't access an external domain and don't require CORS. Requests to a different bucket, or between the S3 website endpoint and the REST endpoint, have different hosts and still require CORS.
+
+Adapted (not in the official docs): the official text says that accessing `*.s3.amazonaws.com` needs no CORS; it is narrowed to same-origin requests. In this case, CORS is still used for services other than Amazon S3.
 
 ### Configure CORS for an Amazon S3 bucket
 

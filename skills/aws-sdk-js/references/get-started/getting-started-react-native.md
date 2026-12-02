@@ -251,7 +251,9 @@ The full JavaScript page is available [here on GitHub](https://github.com/awsdoc
 > [!NOTE]
 > Remember to sign in\! If you are using IAM Identity Center to authenticate, remember to sign in using the AWS CLI `aws sso login` command.
 
-To run the example, run `web`, `ios`, or `android` command using npm.
+Adapted (not in the official docs): only `ios` and `android` are listed because the Community CLI project from Step 3 has no `web` script.
+
+To run the example, run `ios` or `android` command using npm.
 
 Here is an example output of running `ios` command on macOS.
 
@@ -335,6 +337,7 @@ Here are variations on this application you can use to further explore using the
 - Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
 - Adapted (not in the official docs): the `App.tsx` example was rewritten to call `ListBucketsCommand` instead of the official create / delete bucket operations, to match the read-only guest policy.
 - Adapted (not in the official docs): Step 3 uses `npx @react-native-community/cli@latest init ReactNativeApp --pm npm` because `npx react-native init` no longer creates projects in current React Native.
+- Adapted (not in the official docs): the official text also lists a `web` command; the Community CLI project has no `web` script (`npm run web` fails with Missing script), so it is omitted.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 
 ## Related
