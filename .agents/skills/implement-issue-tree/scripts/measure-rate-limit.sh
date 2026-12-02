@@ -1,31 +1,15 @@
 #!/usr/bin/env bash
 # measure-rate-limit.sh — GitHub API の残量（REST core・GraphQL）を読む読み取り専用スクリプト
-#
-# 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立てる）:
-#   bash measure-rate-limit.sh --nonce <nonce>
-#
-# 役割: 並行ランが同じトークンの API 上限を分け合うため、ホスト（implement-issue-tree.src.js の
-#       rateGate / measureApiRate）が新規着手・monitoring 再開の前と開始・終了時に残量を読む。
-#       `gh api rate_limit` の GET 1 回だけを行う（このエンドポイントは core 枠を消費しない）。
-# 出力: 標準出力に 1 行の封筒（lib/signed-output.sh）。payload は平坦で、キーは昇順:
-#       {"coreLimit":N,"coreRemaining":N,"coreReset":N,"coreResetAt":"<ISO>","coreUsed":N,"coreWait":N,
-#        "err":N,"graphqlLimit":N,...,"graphqlWait":N,"inputSha256":"<64 桁 16 進>"}
-#       - *Reset    窓がリセットされる時刻（epoch 秒）。*ResetAt は同じ時刻の ISO 8601（UTC・Z 付き）
-#       - *Wait     リセットまでの待ち秒（現在時刻との差。0 未満は 0）
-#       - *Used     窓内で使われた回数（rate_limit の used。トークンを共有する全呼び出しの合計）
-#       - inputSha256 固定文字列 "measure-rate-limit" の SHA-256（ホストが再計算して照合する）
-#       - err       0 = 測定成功、1 = 測定失敗（gh の失敗・欠損・形の崩れ）。失敗時は数値を 0、ResetAt を
-#                   空文字にする。ホストは err が 0 のときだけ値を採用する（残量 0 の実測と区別できる）
-# 検証: 数値は数字だけ・15 桁以内のときだけ採用する（10 進として扱う）。ResetAt は
-#       YYYY-MM-DDTHH:MM:SSZ の形だけ採用する。
-# 信頼: 封筒は転記ミスの検出であり、マージ・push・削除の可否には使わない（新規着手の保留と使用量の
-#       推定にだけ使う。references/script-trust-model.md）。
-# 終了コード:
-#   0  封筒を出力した（測定の成否は payload.err で判断する）
-#   2  使い方の誤り（--nonce が無い・形式不正・未知の引数）。封筒は出力しない
-#   3  封筒を作れなかった（sha256sum / shasum が無い等）。封筒は出力しない
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU）。
-# 副作用: なし（読み取り専用の API 1 回。一時ファイルも作らない）。
+# 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立てる）: bash measure-rate-limit.sh --nonce <nonce>
+# 役割: 並行ランが同じトークンの API 上限を分け合うため、ホスト（rateGate / measureApiRate）が新規着手・monitoring 再開の前と開始・終了時に残量を読む。`gh api rate_limit` の GET 1 回だけ（core 枠を消費しない）。詳細: references/api-rate-limit.md
+# 出力: 標準出力に 1 行の封筒（lib/signed-output.sh）。payload は平坦でキー昇順: {"coreLimit":N,"coreRemaining":N,"coreReset":N,"coreResetAt":"<ISO>","coreUsed":N,"coreWait":N,"err":N,"graphqlLimit":N,...,"graphqlWait":N,"inputSha256":"<64 桁 16 進>"}
+#   - *Reset: 窓のリセット時刻（epoch 秒）。*ResetAt は同じ時刻の ISO 8601（UTC・Z 付き）。*Wait: リセットまでの待ち秒（0 未満は 0）。*Used: 窓内で使われた回数（トークンを共有する全呼び出しの合計）
+#   - inputSha256: 固定文字列 "measure-rate-limit" の SHA-256（ホストが再計算して照合する）
+#   - err: 0 = 成功、1 = 失敗（gh の失敗・欠損・形の崩れ）。失敗時は数値を 0、ResetAt を空文字にする。ホストは err が 0 のときだけ採用する（残量 0 の実測と区別できる）
+# 検証: 数値は数字だけ・15 桁以内のときだけ採用する（10 進）。ResetAt は YYYY-MM-DDTHH:MM:SSZ の形だけ採用する
+# 信頼: 封筒は転記ミスの検出で、マージ・push・削除の可否には使わない（新規着手の保留と使用量の推定にだけ使う。references/script-trust-model.md）
+# 終了コード: 0 封筒を出力した（成否は payload.err） / 2 使い方の誤り（封筒なし） / 3 封筒を作れなかった（sha256sum / shasum が無い等。封筒なし）
+# 互換: macOS（bash 3.2）と Linux。副作用: なし（読み取り専用の API 1 回。一時ファイルも作らない）
 
 set -u
 LC_ALL=C

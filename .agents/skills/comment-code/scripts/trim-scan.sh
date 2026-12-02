@@ -22,19 +22,20 @@ cd "${top}" || exit 2
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/trim-scan.XXXXXX")" || exit 2
 trap 'rm -rf -- "${tmp}"' EXIT
 
-git ls-files -z -- "${TARGET}" "${TRIM_EXCLUDES[@]}" > "${tmp}/list" || { echo "エラー: git ls-files が失敗" >&2; exit 2; }
+trim_list_files "${tmp}/list" "${TARGET}" || { echo "エラー: git ls-files か grep が失敗（検出なしとは扱わない）" >&2; exit 2; }
+# awk は `名前=値` の形の引数を変数代入と読み、ファイルを黙って飛ばす（`--` では防げない）。必ず `./` を前置して渡す。
 files=(); n=0
 while IFS= read -r -d '' f; do
-  if [[ "${f}" =~ \.(${TRIM_EXT})$ ]]; then files[n]="${f}"; n=$((n + 1)); fi
+  if [[ "${f}" =~ \.(${TRIM_EXT})$ ]]; then files[n]="./${f}"; n=$((n + 1)); fi
 done < "${tmp}/list"
 [ "${n}" -gt 0 ] || { echo "エラー: 対象のソースが 0 件。TARGET を確かめる" >&2; exit 2; }
 
 echo "対象 ${n} ファイル"
 echo "== 目安超えの塊・番号の羅列"
-LC_ALL=C awk -v mode=scan -f "${AWK}" "${files[@]}" > "${tmp}/scan" || { echo "エラー: awk（scan）が失敗" >&2; exit 2; }
+LC_ALL=C awk -v mode=scan -f "${AWK}" -- "${files[@]}" > "${tmp}/scan" || { echo "エラー: awk（scan）が失敗" >&2; exit 2; }
 cat "${tmp}/scan"
 echo "== 経緯語を含むコメント行（ファイル別の件数）"
-LC_ALL=C awk -v mode=words -f "${AWK}" "${files[@]}" > "${tmp}/words" || { echo "エラー: awk（words）が失敗" >&2; exit 2; }
+LC_ALL=C awk -v mode=words -f "${AWK}" -- "${files[@]}" > "${tmp}/words" || { echo "エラー: awk（words）が失敗" >&2; exit 2; }
 sort -rn "${tmp}/words" > "${tmp}/sorted" || { echo "エラー: sort が失敗" >&2; exit 2; }
 head -n 30 "${tmp}/sorted"
 exit 0

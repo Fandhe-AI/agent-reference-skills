@@ -1,34 +1,23 @@
 #!/usr/bin/env bash
 # repo-scan-lib.sh — repo-scan.sh の判定と封筒の payload 組み立てだけを持つ純関数（source 専用）
 #
-# 呼び出し元: repo-scan.sh（計画 C の Phase P4）。Tree フェーズのエージェント 2 つ（`detect:external-checks` と
-#             `plan:skip-labels`）が以前プロンプトに埋め込まれたコマンドを転記して実行していた手順を、スクリプトへ切り出したもの。
-# 役割: 1) gh api に渡す jq フィルタ（引用符つきの単純な文字列。バックスラッシュを含まない）、2) 外部由来の文字列の検査
-#       （App slug・番号・コミット sha・ラベル）、3) 入力の束縛 inputSha256、4) 封筒の payload（キーを昇順に並べた空白なしの JSON）の組み立て。
-# なぜスクリプトに置くか: コマンドはエージェントが転記して実行していたので、転記の誤り（バックスラッシュの半減・`\n` が `n`・引用符の欠落）で
-#       結果が黙って変わり得た。スクリプトに置けば run-verified.sh のハッシュで内容が固定され、エージェントが書き写すのは起動行と出力の封筒だけになる。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は stdout と return 値で返す（関数が設定する変数は RS_ で始まる名前に限る）。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-#       signed-output.sh（so_sha256）を先に source しておくこと。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。連想配列・mapfile・GNU 専用フラグを使わない。
-#       文字の判定は呼び出し側が LC_ALL=C にしている前提（[a-z] や [[:cntrl:]] が ASCII だけを指す）。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# 役割: 1) gh api に渡す jq フィルタ（引用符つきの単純な文字列。バックスラッシュを含まない）、2) 外部由来の文字列の検査（App slug・番号・コミット sha・ラベル）、
+#       3) 入力の束縛 inputSha256、4) 封筒の payload（キーを昇順に並べた空白なしの JSON）の組み立て
+# - スクリプトに置く理由: エージェントが転記して実行すると、転記の誤り（バックスラッシュの半減・`\n` が `n`・引用符の欠落）で結果が黙って変わり得る。run-verified.sh のハッシュで内容を固定し、書き写すのは起動行と出力の封筒だけにする
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は stdout と return 値（設定する変数は RS_ で始まる名前に限る）。set -e / set -u / trap / exit は置かない。signed-output.sh（so_sha256）を先に source する
+# - 互換: macOS（bash 3.2）と Linux。連想配列・mapfile・GNU 専用フラグを使わない。文字の判定は呼び出し側が LC_ALL=C にしている前提（[a-z] や [[:cntrl:]] が ASCII だけを指す）
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
-# 直近の merged PR の head の check-runs の 1 ページから、1 行目にそのページの check-run の件数、2 行目以降に GitHub Actions 以外の App の slug を
-# 出す gh --jq（gojq）の定義。件数はページ送りの終わりの判定に使い（Issue #809。100 件未満なら最後のページ）、slug の候補には混ぜない
-# （slug だけでは github-actions を除いた後なので、ページが埋まっていたか分からない）。
-# slug の部分の旧コマンド '[.check_runs[] | select(.app.slug != "github-actions") | .app.slug] | .[]' との違いは、slug が文字列でないもの
-# （`.app` が null の check-run）を落とすだけ。旧版はこれを文字列 null として出し、外部 App「null」として待たせ得た。
+# 直近の merged PR の head の check-runs の 1 ページから、1 行目にそのページの check-run の件数、2 行目以降に GitHub Actions 以外の App の slug を出す gh --jq（gojq）の定義。
+# 件数はページ送りの終わりの判定に使い（100 件未満なら最後のページ）、slug の候補には混ぜない。slug が文字列でないもの（`.app` が null の check-run）は落とす（文字列 null の外部 App として待たせない）。
 # check_runs が配列でない応答は `.check_runs[]` が失敗し、gh が非 0 で終わる（取得失敗として errs に数える）。
 RS_APPS_JQ='(.check_runs | length), ([.check_runs[] | select(.app.slug != "github-actions") | .app.slug | select(type == "string")] | .[])'
-# 対象リポジトリの open issue（PR を除く）の番号。旧コマンドと同一
+# 対象リポジトリの open issue（PR を除く）の番号
 RS_ISSUES_JQ='.[]|select(.pull_request==null)|.number'
-# リポジトリのラベル名の一覧。旧コマンドと同一
+# リポジトリのラベル名の一覧
 RS_NAMES_JQ='.[].name'
 # gh api rate_limit の core 枠を「残り<TAB>復帰時刻（UTC）<TAB>復帰までの秒数」の 1 行にする。skip-labels の取得が失敗したとき、原因が API 上限かを
-# ホストが決定的に判断するための材料（Issue #1021）。rate_limit は枠を消費しない。
+# ホストが決定的に判断するための材料。rate_limit は枠を消費しない。
 RS_RATE_JQ='.resources.core | [.remaining, (.reset | todate), ([.reset - now, 0] | max | ceil)] | @tsv'
 
 # 検査の上限
@@ -36,11 +25,11 @@ RS_SLUG_MAX=64         # App slug の長さ（GitHub の slug は小文字英数
 RS_LABELS_MAX=10       # ホストの parseSkipLabels の上限と同じ
 RS_LABEL_MAX_BYTES=200 # ラベル 1 件の長さ。ホストは 50 文字までで、日本語は 1 文字 3 バイト（LC_ALL=C のバイト数）に収まる余裕を持たせる
 RS_NUMBER_MAX_LEN=9    # イシュー番号の桁数（is_uint と同じ。10 億未満）
-# check-runs のページ送りの上限（1 ページ 100 件。Issue #809）。3 件の PR × 10 ページ = gh api 最大 30 回で、1 回の Bash 呼び出しの
+# check-runs のページ送りの上限（1 ページ 100 件。）。3 件の PR × 10 ページ = gh api 最大 30 回で、1 回の Bash 呼び出しの
 # 時間に収まる範囲にとどめる。上限のページまで埋まっていたら（続きを読まずに止めたので）取りこぼしとして errs に数える
 RS_CHECK_PAGES_MAX=10
 RS_CHECK_PAGE_SIZE=100
-# --numbers（ツリーの open ノードの番号のカンマ区切り。Issue #807）の長さの上限。Linux の 1 引数の上限（MAX_ARG_STRLEN 131,072 B）より
+# --numbers（ツリーの open ノードの番号のカンマ区切り。）の長さの上限。Linux の 1 引数の上限（MAX_ARG_STRLEN 131,072 B）より
 # 小さく取る。fetch-tree.sh の上限（約 4,500 ノード）× 9 桁 + カンマでも 45,000 B で収まり、超えるのは想定外の入力だけ
 RS_NUMBERS_MAX_BYTES=100000
 
@@ -68,7 +57,7 @@ rs_valid_number() {
   [ "${#1}" -le "${RS_NUMBER_MAX_LEN}" ]
 }
 
-# --numbers の形式（Issue #807）: 番号（rs_valid_number）のカンマ区切りで、狭義の昇順（重複なし）・1 件以上・RS_NUMBERS_MAX_BYTES 以下。
+# --numbers の形式: 番号（rs_valid_number）のカンマ区切りで、狭義の昇順（重複なし）・1 件以上・RS_NUMBERS_MAX_BYTES 以下。
 # 並びを 1 通りに固定するので、inputSha256 に入れた文字列がそのまま集合を表す（ホストは昇順に並べて渡す）。
 # 区切りの分解（tr）が失敗して空になった場合も、空行が番号の形でないので非ゼロ（fail-closed）。
 rs_valid_numbers_csv() {
@@ -87,7 +76,7 @@ RS_EOF
   return 0
 }
 
-# 番号の交わり（Issue #807）: $2（ラベルの open issue の番号。rs_sorted_numbers の出力 = 昇順のカンマ区切り。空可）のうち、
+# 番号の交わり: $2（ラベルの open issue の番号。rs_sorted_numbers の出力 = 昇順のカンマ区切り。空可）のうち、
 # $1（ツリーの open ノードの番号。rs_valid_numbers_csv 済み）にあるものだけを、$2 の順のままカンマ区切りで出す（空なら空行）。
 # リポジトリ全体の数千件をそのまま出すと封筒の上限（exit 7）を超え、ツリー全体が待機になるため、ツリーと交わる番号だけを返す。
 # 数千件を jq --arg に渡すと 1 引数の上限に当たり得るので、標準入力で渡す。jq の失敗は非ゼロ（呼び出し側がそのラベルを failed にする）。
@@ -106,7 +95,7 @@ rs_valid_label() {
 
 # 入力の束縛 inputSha256: sha256("repo-scan\n" + mode + "\n" + repo + ["\n" + 欄 …])。末尾に改行を付けない。
 # ホストの repoScanInputSha256 と同じ定義（ホストは ['repo-scan', mode, repo, ...rest].join('\n') を計算する）。
-# $1 = モード、$2 = repo、$3... = 残りの欄。skip-labels は --numbers（ツリーの open ノードの番号。Issue #807）を先頭の固定位置に置き、
+# $1 = モード、$2 = repo、$3... = 残りの欄。skip-labels は --numbers（ツリーの open ノードの番号。）を先頭の固定位置に置き、
 # 続けてラベル（順序込み。添字がラベルの意味を決める）。external-checks は残りの欄なし。stdout に 16 進 64 桁。ツールが無ければ非ゼロ。
 rs_input_sha() {
   local mode=$1 repo=$2 text l
@@ -199,7 +188,7 @@ rs_payload_external() {
   printf '{"apps":%s,"dropped":%d,"errs":%d,"inputSha256":"%s","prs":%d}' "$1" "$4" "$3" "$5" "$2"
 }
 
-# rate_limit の 1 行（RS_RATE_JQ の出力。$1）を検査して RS_RATE_LIMITED（0 / 1）・RS_RATE_RESET_AT・RS_RATE_WAIT に入れる（Issue #1021）。
+# rate_limit の 1 行（RS_RATE_JQ の出力。$1）を検査して RS_RATE_LIMITED（0 / 1）・RS_RATE_RESET_AT・RS_RATE_WAIT に入れる。
 # 残りが 0 のときだけ 1。形が崩れた出力は「レート制限なし」（0・空・0）へ倒す（待機を伸ばす方向へは倒さない）。復帰までの秒数は 1 日（86400）へ丸める。
 rs_parse_rate() {
   RS_RATE_LIMITED=0
@@ -226,7 +215,7 @@ rs_parse_rate() {
 }
 
 # skip-labels の payload（キー昇順の正規形）。$1 = absent の JSON 配列、$2 = entries の JSON 配列、$3 = failed の JSON 配列、$4 = inputSha256、
-# $5 = rateLimited（0 / 1）、$6 = resetAt（無ければ空文字）、$7 = waitSeconds（無ければ 0）
+# $5 = rateLimited（0 / 1）、$6 = resetAt（無ければ印の -。空文字は出さない: 封筒を書き写すエージェントが空の欄を落とすと sha256 が合わない）、$7 = waitSeconds（無ければ 0）
 rs_payload_skip() {
-  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s","rateLimited":%d,"resetAt":"%s","waitSeconds":%d}' "$1" "$2" "$3" "$4" "$5" "$6" "$7"
+  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s","rateLimited":%d,"resetAt":"%s","waitSeconds":%d}' "$1" "$2" "$3" "$4" "$5" "${6:--}" "$7"
 }

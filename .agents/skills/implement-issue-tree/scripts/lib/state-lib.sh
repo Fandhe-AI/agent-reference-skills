@@ -1,30 +1,22 @@
 #!/usr/bin/env bash
 # state-lib.sh — state.sh の入力検証と状態ファイルの書き換え（source 専用）
 #
-# 呼び出し元: state.sh（Issue #603 第 5 弾）。判定と書き換えの部品を、本体から切り出したもの。切り出した理由は、テストが
-#             1 回の bash 起動でこれらの関数へ表の全ケースを渡せるようにするため（本体は先頭から実行され exit する）。
+# 判定と書き換えの部品を本体から切り出した（本体は先頭から実行され exit するので、テストが 1 回の bash 起動で表の全ケースを渡せるように）。
 # 内容:
 #   st_valid_file     状態ファイルのパスが _/issue-trees/<正の整数>.json の形か（ここ以外へは書かない）
 #   st_uint           0 以上の整数か（先頭ゼロ不可・15 桁以内 = JS の安全な整数の範囲）
-#   st_valid_groups   merge の入力（[{"numbers":[正の整数...],"patch":{...}}...]）の形
-#   st_valid_entries  init の入力（[{"number":正の整数,"type":"implement"|"verify-close"}...]）の形
-#   st_rewrite        状態ファイルを jq で書き換える（スナップショットから計算 → 書き込み直前に変更なしを確認 → mv。
-#                     変更を検知したら最初からやり直し、3 回で諦める）
-#   st_create         状態ファイルが無ければ空の状態（{"parent":N,"items":{}}）を作る。既にあれば何もしない
+#   st_valid_groups   merge の入力 [{"numbers":[…],"patch":{…}}…] の形。st_valid_entries は init の入力 [{"number":N,"type":"implement"|"verify-close"}…] の形
+#   st_rewrite        状態ファイルを jq で書き換える（スナップショットから計算 → 書き込み直前に変更なしを確認 → mv。変更を検知したらやり直し、3 回で諦める）
+#   st_create         状態ファイルが無ければ空の状態 {"parent":N,"items":{}} を作る。あれば何もしない
 #   ST_MERGE_JQ / ST_INIT_JQ / ST_HW_MAX_JQ / ST_HW_SET_JQ  書き換えの jq プログラム（固定。外部入力は --slurpfile / --argjson で渡す）
-# 契約: 外部入力（patch の自由文を含む）は jq のプログラム文字列に埋め込まない。書き換えはファイルの同じディレクトリに
-#       作った一時ファイルへ出力してから mv する（部分書き込みを残さない）。.items がオブジェクトでないファイルは書き換えない
-#       （壊れた状態の上へ書き足さない）。st_rewrite の戻り値: 0 成功 / 1 入力の形・jq の失敗 / 2 ファイルが無い / 3 一時ファイル
-#       を作れない / 4 変更の検知が 3 回続いた。関数は exit しない。
-# 限界: 『変更なしの確認』から mv までの間（数ミリ秒）の書き込みは検知しない。同一ランの書き込みはホストが直列化しており、
-#       この確認は別ランが同じ状態ファイルを書いた場合を検出するもの（アドバイザリ。排他ロックではない）。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、export -f した偽の関数が使われるのを防ぐ）。
+# - 契約: 外部入力（patch の自由文を含む）は jq のプログラム文字列に埋め込まない。書き換えは同じディレクトリの一時ファイルへ出力してから mv する（部分書き込みを残さない）。
+#   .items がオブジェクトでないファイルは書き換えない。st_rewrite の戻り値: 0 成功 / 1 入力の形・jq の失敗 / 2 ファイルが無い / 3 一時ファイルを作れない / 4 変更の検知が 3 回続いた。exit しない
+# - 限界: 『変更なしの確認』から mv までの間（数ミリ秒）の書き込みは検知しない。確認は別ランが同じ状態ファイルを書いた場合を検出するもの（アドバイザリで排他ロックではない。同一ランの書き込みはホストが直列化する）
+# - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # shellcheck disable=SC2034,SC2016  # ST_*_JQ は source 元（state.sh）が読む。jq の変数（$ts 等）はシェルで展開しない
-# .items["<番号>"] へ patch を浅くマージする（従来の updateState / blocked 一括記録と同じ式）
+# .items["<番号>"] へ patch を浅くマージする
 ST_MERGE_JQ='reduce $groups[0][] as $g (.; reduce $g.numbers[] as $n (.; .items[($n|tostring)] = ((.items[($n|tostring)] // {}) + $g.patch))) | .updatedAt = $ts'
 # 存在しない項目だけを pending で追加する（既存項目は上書きしない）
 ST_INIT_JQ='reduce $entries[0][] as $e (.; if .items[($e.number|tostring)] == null then .items[($e.number|tostring)] = {"type":$e.type,"status":"pending","pr":0,"branch":"","worktree":"","fixCount":0,"note":""} else . end) | .updatedAt = $ts'

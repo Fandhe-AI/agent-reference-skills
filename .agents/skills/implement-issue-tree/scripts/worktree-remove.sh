@@ -1,116 +1,42 @@
 #!/usr/bin/env bash
 # worktree-remove.sh — worktree の破棄・掃除を、確認と削除を同じプロセスで決定的に行う
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、掃除エージェントが 1 回実行する）:
 #   bash worktree-remove.sh remove --mode superseded --path <worktree>
 #   bash worktree-remove.sh remove --mode discard [--path <worktree>] [--branch <branch> --base <base>] [--head <40 桁の sha>] [--expect-branch <branch>] [--require-missing]
 #   bash worktree-remove.sh sweep --file _/issue-trees/N.json     （標準入力: 削除候補のパスの JSON 配列）
-#   bash worktree-remove.sh check-absent --path <worktree> [--repo-root <メイン worktree>]   （読み取り専用: そのパスが不在かだけを観測する。何も削除・変更しない）
-#
-# 役割: 掃除プロンプトが文章で持っていた「登録の確認 → lock の扱い → 汚れの確認 → 削除 → ブランチ削除」を、固定のコマンド列として
-#       持つ（Issue #603 第 7 弾）。確認と削除を同じプロセスで行い、確認した状態のまま削除する。
-#   superseded  マージ済み・置き換え済み・最終スイープ。汚れていても --force で消す（汚れの行数を結果に記録）。ただし初期化済み submodule が
-#               あれば保持する（中を観測しないので未記録の変更が無いと言えない。下の『付属 worktree の中の git』）。
-#   discard     Recover の破棄・継続。汚れていれば、または初期化済み submodule があれば保持する（--force は使わない）。--branch が
-#               あれば worktree が無くなったあとでブランチも消す（消す前の先頭 sha を結果に出す。base と同名のブランチは消さない）。--path と --branch を
-#               両方与えたときは、削除の前に同じプロセスでその worktree の HEAD を読み、--branch と違えば worktree もブランチも消さない。
-#               --expect-branch <branch>（--path が要る・--branch とは併用しない）は --branch と同じ位置・同じ判定（HEAD が違う・detached なら保持）だけを行い、
-#               ブランチは消さない（規約外の名前のブランチ上の worktree を片づけるとき、HEAD の照合なしで消さないための引数。base と同名でも照合だけなので拒否しない）。
-#               --head <sha>（--path が要る）を与えたときは、同じプロセスで worktree の HEAD のコミットを読み、sha と違えば（読めないときも）
-#               消さない。マージ済み PR の head との一致で『未 push のコミットを持たない』ことを確かめる用（squash マージは base との差分で見分けられない）。
-#               --require-missing（--path が要る・--branch / --head / --expect-branch とは併用しない）は『そのパスの実体がまだ無いときだけ消す』結びつけ。削除の直前に同じプロセスで実体の有無を読み、
-#               実体がある（登録あり）なら retained-present、登録が無いのに実体があれば retained-unregistered、lock ありなら unlock せず retained-locked、detached・HEAD 0000… なら retained-detached で、何も消さない。
-#               check-absent が prunable と言ったあとにパスへ worktree が作り直された形（確認と削除が別プロセスの TOCTOU）で、実体のある worktree を消さないための引数。
-#   sweep       ラン終了時の残骸回収。候補ごとに superseded と同じ規則で消す。状態ファイルが failed / blocked / monitoring の
-#               イシューに記録した worktree、登録されていないパス、メイン worktree は消さない。保持の照合は、記録も候補も字面の正規化と実在する祖先を実体にした形の
-#               両方で行い、大小を畳んで比べる（remove が実体の無いパスを登録と照合するのと同じ正規化。シンボリックリンク経由の綴りの記録を見落とさない）。状態ファイルを読めなければ何も消さない。
-#   check-absent  削除を一切しない不在専用の確認（Issue #637）。人が worktree を手で消した後の再実行で、状態の worktree 記録を捨ててよいかの根拠にする。
-#               worktree remove・unlock・prune・branch の削除を持たず、`git worktree list --porcelain` の読み取りとパスの実在の観測だけを行う。
-#               照合の前に --path を正規化する（末尾の / と /.・連続する /・途中の /./ を畳む。.. は入力検証が拒否済みで解決しない）。大小だけが違う登録と
-#               一致するときは、同じ場所かもしれない（大小を区別しないファイルシステム）として不在と言わず unknown にする。一覧はカレントのリポジトリから取るので、
-#               --repo-root（無ければパスの最寄りの実在する祖先）の属するリポジトリとカレントの共通 git ディレクトリを照合し、違う・求められないときは unknown。
-#               absent = 登録が無くパスも無い / prunable = 登録だけ残り実体が無い（lock なし・ブランチ上〔HEAD が 0000… でない〕。HEAD はブランチ ref が持つので失うものが無い。
-#               登録の掃除はこのモードでしない。prunable のときホストが planning の前に remove --mode discard --path <旧パス> を 1 回呼んで登録だけ片づける）。ホストが不在として扱うのはこの 2 語だけ。ほかは保全側: prunable-detached = 登録だけ残り detached、または HEAD が 0000…（ブランチ ref を update-ref -d で消した形）
-#               （登録がコミットの唯一の参照かもしれない）/ prunable-locked = 登録だけ残り lock あり（git は lock を prune しない・外付けの一時的な未接続かも
-#               しれない）/ present = 登録も実体もある / unregistered-present = 登録は無いがパスがある / main / unknown = 一覧・実在を確定できない。
-# 付属 worktree の中の git: このスクリプトはサンドボックスの外で直接実行され得る。付属 worktree と <共通>/worktrees/<名前>/ はエージェントが書けるので、
-#       そこで素の git を呼ぶと、偽の共通ディレクトリ・config.worktree の core.fsmonitor などのコマンドを実行させられる。そこで worktree の中で git を呼ぶ前に、
-#       wr_gitlink_check（.git が通常ファイルで 1 行の gitdir、その実体が <カレントの共通>/worktrees/<名前>、commondir が共通ディレクトリ、逆向きの gitdir が
-#       worktree の .git、config.worktree が無い）をファイルの読み取りだけで行い、通らなければ git を呼ばず retained-broken にする。削除（unlock・remove）の直前にも
-#       もう一度照合し、<共通>/worktrees/ の下にシンボリックリンクがあれば remove・prune をしない（リンク先の中身を消す）。補助として worktree の git には
-#       --no-optional-locks -c core.fsmonitor=false を付け、submodule の中へは降りない（--ignore-submodules=all。submodule status は使わない。初期化済みは保持）。
-#       信頼する共通ディレクトリはカレントの worktree から wr_main_common が求めたもの（メインの .git の実体、または照合に通るカレントの付属 worktree の共通ディレクトリ）。
-#       カレントのリポジトリに対する最初の git より前にファイルだけで求め（wr_trust_cwd）、求められなければカレントのリポジトリでも git を呼ばない。
-#       求められなければ付属 worktree の中の git・remove・prune・ブランチの削除をしない。
-# 確認の方法: `git -c core.excludesFile= status --porcelain=v2 -uall --ignore-submodules=all`（利用者の status.showUntrackedFiles や
-#       グローバルの除外ファイル〔core.excludesFile・~/.config/git/ignore〕に左右されない形。素の status は設定で
-#       未追跡を隠す）。リポジトリの .gitignore と .git/info/exclude に載った ignore 対象（node_modules・dist 等）は汚れに数えず、中身ごと消える
-#       （--ignored は見ない）。--ignore-submodules=all は未初期化 submodule の gitlink だけの変更（index での付け替え・追加・削除）も隠すので、
-#       `git diff-index --cached --raw --ignore-submodules=none <HEAD>` の gitlink の行（wr_count_gitlink_raw。中へは降りない）を汚れに足す（Issue #867）。
-#       残る限界は references/script-trust-model.md に記載。
-# lock: Claude Code の形（`claude agent|session <名前> (pid N)` と `… (pid N start <LC_ALL=C TZ=UTC ps -o lstart= の出力>)`）で、そのプロセスが
-#       死んでいる（kill -0 が ESRCH、自己確認の通った ps -p が「無い」、/proc が見える環境で /proc/<pid> が無い、のうち少なくとも 1 つが
-#       肯定的に「存在しない」と言い、どれも「存在する」と言わない。EPERM は存在扱い）か、start が現在のプロセスの値と一致しない（pid の再利用）ときだけ外す。
-#       観測できない・エラー・判定不能（ps が無い・失敗、/proc が無い、未知の kill のエラー）は生存扱い。それ以外の lock は外さず、worktree を保持して結果に記録する。この pid は agent ごとではなく
-#       セッション（メインの claude プロセス）の pid なので、同じセッションの中から実行すると lock は常に生存と判定されて保持になる
-#       （外れるのは、そのセッションが終わったあとの実行だけ）。
-# --branch の削除: そのブランチを持つ実体の無い登録が残っていると git branch -D が used by worktree で拒否する。全体の prune には頼らず、その登録だけを
-#       remove_one（同じ確認・同じ許可形の git worktree remove）で 1 件消してからブランチを消す。lock あり・実体の無い detached・HEAD 0000… は消さず保持の語を結果にし、
-#       ブランチも残す（keep）。実体のある別の worktree が持つブランチは触らない（branch -D が失敗する従来どおり）。
-#       後始末の remove_one は unregistered ガード付きで呼ぶ: holder のパスに登録の無い実体が現れていたら retained-unregistered を holder に記録してブランチを残す。
-#       さらに --require-missing と同じ結びつけ（第 6 引数 1）で実体の有無を削除の直前に同じプロセスで読み直す: 確認（実体なし）と削除の間に登録済みの worktree が作り直されていたら retained-present（読めなければ retained-unobservable）を
-#       holder に記録して何も消さず、ブランチも残す。lock があれば pid の生死を問わず unlock せず retained-locked を holder に記録し、ブランチも残す（--require-missing と同じ。
-#       unlock を走らせるのは結びつけの無い呼び出しだけにして、lock の読み取りから unlock までの間に同じパスへ作り直された worktree の lock を外す窓を構造でなくす）。
-#       登録が読み直しで消えて holder_free にするときも、同じプロセスでパスの不在を確かめ、観測できない（retained-unobservable）ときも keep。
-#       この後始末の結果は --path の結果（worktree・dirty・unlocked）を上書きせず、結果の行の holder（removed / retained-… / failed。後始末をしたときだけ出る）に出す。
-#       holder が removed でなければブランチは keep。discard の ok は worktree が無くなり、ブランチも（指定があれば）消えたときだけ true なので、holder が保持・失敗なら false。
-#       実体の無いパスは実体のパス（祖先のシンボリックリンクを解決した形）でも照合する。大小だけ違う綴りは一致させない（大小を区別する FS では別の場所を消しかねない）。
-# 受容する限界（確認と削除の窓）:
-#   1. git には、確認と削除を原子的に行う手段が無い。
-#   2. 最終の観測（--require-missing / --branch の後始末の実体の読み直し）は、唯一の変更コマンド（git worktree remove）の直前に置く。この結びつけがあるときは unlock を一切しない
-#      （lock ありは retained-locked で保持）ので、最終の観測と remove の間に別の変更コマンドは挟まらない。unlock が走るのは結びつけの無い呼び出し（superseded・結びつけ無しの discard・sweep）だけで、
-#      それらは『実体が無い』ことを前提にしない。lock の読み取りから unlock までの窓は、そこで受容する。
-#      （経緯: AL→AO→AP→AQ→AR/AS→AW。unlock の前後に確認を置く順序の入れ替えでは窓が逆側へ移るだけだったので、結びつけの経路から unlock をなくして閉じた）
-#   3. 有無を観測できない登録（親を検索・読み取りできない）があるプロセスでは、全体の prune をしない（prune はその登録を不在と扱って落とす）。
-#   4. 上記以外で、最終の観測と remove の間に残る窓（並行するプロセスがナノ秒単位で作り直すなど）は受容する。
-#   5. --branch の後始末（holder）が登録の無い実体を見つけて保持した結果（holder の retained-unregistered）は、そのプロセスの中でしか効かない。結果の行は固定語彙だけでパスを返さないため、
-#      ホストはその holder のパスを知らず、次の `discard --branch`（--path なし）では登録が無いので後始末が走らずブランチを消す。--path に渡すパスが登録の無い実体なら、--branch つきでも
-#      retained-unregistered で保持するので、ホスト経由（Recover の discard。状態の worktree を --path に渡し、保持したら記録を消さない）は次のランでも効く。残る窓は『ホストが知らないパスの holder』だけで、
-#      出力契約を広げない代わりに受容する。根拠は Fandhe-AI/agent-cli-skills#649。
-# prune: 全体の `git worktree prune` は safe_prune の 1 か所だけが呼ぶ。remove で実際に何かを消したとき（--path を removed にした、または --branch の後始末で登録を消した）、sweep で候補を 1 件でも消したときだけ呼ぶ（失敗しただけでは呼ばない。失敗した worktree remove は prune で片づく登録を残さない）。
-#       何も消さなかったとき（--path なしのブランチだけの discard・not-registered・main・cwd・保持・failed）は呼ばず、呼ぶときも
-#       実体の無い登録のうち detached または HEAD 0000… のもの（コミットの唯一の参照かもしれない・lock なしの prune 対象）が 1 件でもあれば全体をスキップする
-#       （prune は対象を絞れない。登録が残るだけで、結果の語は変わらない）。有無を観測できない登録（wr_path_state が unknown）が 1 件でもあるときも同じくスキップする。
-#       スキップの原因になった登録の件数（重複なし。同じ登録を 2 つの条件で二重に数えない）は結果の行の pruneSkipped（0 のときは出さない）。
-# 自衛: メイン worktree（porcelain の先頭エントリ・実体のパスの一致）、登録されていないパス、カレントがその中にあるパスは消さない。
-#       rm の再帰削除は持たない（git worktree remove が消せなかったものは保持して報告する）。
-# 出力: 標準出力の最後の 1 行が `WORKTREE_REMOVE_RESULT {json}`。値は固定語彙と件数のみ（パスは sweep の removed だけで、
-#       検証済みの候補のパスに限る）。
-#           main = メイン worktree、cwd = カレントがその worktree の中（どちらも消さない）。
-#           retained-branch-mismatch = discard で --path と --branch（または --expect-branch）を与えたとき、worktree の HEAD が --branch と違う（detached を含む。worktree もブランチも消さない）。
-#           retained-head-mismatch = discard で --head を与えたとき、worktree の HEAD のコミットが --head と違う（読めないときを含む。worktree もブランチも消さない）。
-#           retained-unregistered = discard で --head・--expect-branch・--branch のいずれか（または --require-missing）を --path と一緒に与えたとき、git に登録されていないのに実体のパスがある（未 push の作業が残るかもしれない。
-#               not-registered〔もう無い〕とは言わず、何も消さない。--branch つきならブランチも残す〔keep・ok false〕ので、保持が次の呼び出しでも続く。ホストは決定的な保持として記録する。--path なしの --branch だけ・superseded・sweep は従来どおり not-registered）。
-#               登録が無く、パスの有無を確かめられない（祖先を検索・読み取りできない）ときは、モードを問わず not-registered ではなく retained-unobservable。
-#           retained-present = discard で --require-missing を与えたとき、登録も実体もある（check-absent のあとに作り直された worktree かもしれない。何も消さない）。
-#               実体の有無を確かめられない（親ディレクトリを検索・読み取りできないなど）ときは retained-unobservable（「無い」と言えないので何も消さない）。
-#           retained-detached = discard で --head を与えたとき、HEAD が一致していても detached（detached 上の未 push のコミットは消すと失われる）。
-#           retained-unobservable = 観測に失敗した（git status コマンドそのものの失敗・--head 指定時の HEAD のコミットの一過性の読み取り失敗）。何も消さない。
-#               retained-dirty / retained-head-mismatch / retained-broken は観測した結果の保持で、これは観測できなかったという別の語（ホストは前者を恒久の試行済みに記録し、これは次のランで再試行させる）。
-#           retained-broken = git の対象が worktree 自身でない（.git の破損・照合〔wr_gitlink_check〕の不一致・toplevel の不一致・管理ディレクトリのシンボリックリンク）。読み直しても変わらない決定的な状態なのでホストは記録する側。
-#               rev-parse の一過性の失敗と区別できないときも、毎ラン再試行して枠を食い続けるより安全なので、この語（記録側）へ倒す。何も消さない。
-#           unborn（コミットが無い）の HEAD に --head を渡したときは retained-head-mismatch（PR の head と一致し得ない決定的な状態。毎ラン再試行させない）。
-#           retained-detached は実体の無い登録にも使う: 実体が無く、detached または HEAD 0000…（ブランチ ref が無い）で lock の無い登録は、登録がコミットの唯一の参照かもしれず、
-#               消すと到達不能になるので superseded・discard・sweep のすべてで消さない。
-#           branchSha は消す前（または消さなかった）ブランチの先頭 sha で、ブランチの削除に失敗したとき（failed）は空。
-#   check-absent: remove と同じ形で mode が check-absent、worktree が上の語、branch は none、dirty は 0、retained は absent・prunable 以外で true。
+#   bash worktree-remove.sh check-absent --path <worktree> [--repo-root <メイン worktree>]   （読み取り専用: そのパスが不在かだけを観測する）
+# 役割: 登録の確認 → lock の扱い → 汚れの確認 → 削除 → ブランチ削除を固定のコマンド列にし、確認した状態のまま削除する
+#   superseded  マージ済み・置き換え済み・最終スイープ。汚れていても --force で消す（汚れの行数を結果に記録）。ただし初期化済み submodule があれば保持する（中を観測しないので未記録の変更が無いと言えない）
+#   discard     Recover の破棄・継続。汚れ・初期化済み submodule があれば保持する（--force なし）。--branch があれば worktree が無くなったあとでブランチも消す（消す前の先頭 sha を出す。base と同名は消さない）。結びつけの引数は、削除の前に同じプロセスで照合し、違えば何も消さない:
+#     --path + --branch は worktree の HEAD が --branch と一致すること / --expect-branch は同じ照合だけでブランチは消さない（--path が要る・--branch と併用しない） / --head <sha> は HEAD のコミットが一致すること（マージ済み PR の head との一致で未 push のコミットが無いことを確かめる。squash は base との差分で見分けられない）/
+#     --require-missing は実体がまだ無いときだけ消す（check-absent が prunable と言ったあとにパスへ worktree が作り直される TOCTOU で、実体のある worktree を消さない。--branch / --head / --expect-branch と併用しない）
+#   sweep       ラン終了時の残骸回収。候補ごとに superseded と同じ規則で消す。状態ファイルが failed / blocked / monitoring のイシューに記録した worktree・登録されていないパス・メイン worktree は消さない。保持の照合は、記録も候補も字面の正規化と実在する祖先を実体にした形の両方で大小を畳んで行う。状態ファイルを読めなければ何も消さない
+#   check-absent  削除を一切しない不在専用の確認（人が worktree を手で消した後の再実行で、状態の worktree 記録を捨ててよいかの根拠）。`git worktree list --porcelain` の読み取りとパスの実在の観測だけ。--path は正規化してから照合する。大小だけが違う登録と一致するときは unknown。--repo-root（無ければ最寄りの実在する祖先）の属するリポジトリとカレントの共通 git ディレクトリが違う・求められないときも unknown
+#     absent = 登録もパスも無い / prunable = 登録だけ残り実体が無い（lock なし・ブランチ上。登録の掃除はこのモードでしない。ホストが remove --mode discard --path <旧パス> で登録だけ片づける）。ホストが不在として扱うのはこの 2 語だけ。ほかは保全側: prunable-detached（登録だけ残り detached または HEAD 0000…。登録がコミットの唯一の参照かもしれない）/ prunable-locked / present / unregistered-present / main / unknown
+# 付属 worktree の中の git: このスクリプトはサンドボックスの外で直接実行され得る。付属 worktree と <共通>/worktrees/<名前>/ はエージェントが書けるので、素の git を呼ぶと偽の共通ディレクトリ・config.worktree の core.fsmonitor などのコマンドを実行させられる。worktree の中で git を呼ぶ前に wr_gitlink_check（.git が通常ファイルで 1 行の gitdir・その実体が <カレントの共通>/worktrees/<名前>・commondir が共通ディレクトリ・逆向きの gitdir が worktree の .git・config.worktree が無い）をファイルの読み取りだけで行い、
+#       通らなければ git を呼ばず retained-broken にする。削除（unlock・remove）の直前にももう一度照合し、<共通>/worktrees/ の下にシンボリックリンクがあれば remove・prune をしない（リンク先の中身を消す）。worktree の git には --no-optional-locks -c core.fsmonitor=false を付け、submodule の中へは降りない（--ignore-submodules=all。初期化済みは保持）。
+#       信頼する共通ディレクトリはカレントの worktree から wr_main_common が求める（メインの .git の実体、または照合に通るカレントの付属 worktree の共通ディレクトリ）。カレントのリポジトリに対する最初の git より前にファイルだけで求め（wr_trust_cwd）、求められなければカレントのリポジトリでも git を呼ばず、付属 worktree の中の git・remove・prune・ブランチの削除もしない
+# 汚れの確認: `git -c core.excludesFile= status --porcelain=v2 -uall --ignore-submodules=all`（利用者の status.showUntrackedFiles やグローバルの除外に左右されない）。.gitignore と .git/info/exclude の ignore 対象（node_modules・dist 等）は数えず中身ごと消える（--ignored は見ない）。--ignore-submodules=all が隠す未初期化 submodule の gitlink だけの変更は `git diff-index --cached --raw --ignore-submodules=none <HEAD>` の gitlink の行（wr_count_gitlink_raw）を足す。残る限界は references/script-trust-model.md
+# lock: Claude Code の形（`claude agent|session <名前> (pid N)` と `… (pid N start <LC_ALL=C TZ=UTC ps -o lstart= の出力>)`）で、そのプロセスが死んでいる（kill -0 が ESRCH・自己確認の通った ps -p が「無い」・/proc が見える環境で /proc/<pid> が無い、のうち 1 つ以上が肯定的に「存在しない」と言い、どれも「存在する」と言わない。EPERM は存在扱い）か、start が現在の値と一致しない（pid の再利用）ときだけ外す。
+#       観測できない・エラー・判定不能は生存扱い。それ以外の lock は外さず保持して結果に記録する。この pid はセッション（メインの claude プロセス）の pid なので、同じセッションの中から実行すると lock は常に生存と判定されて保持になる
+# --branch の削除: ブランチを持つ実体の無い登録が残っていると git branch -D が used by worktree で拒否する。全体の prune に頼らず、その登録だけを remove_one（同じ確認・同じ許可形の git worktree remove）で 1 件消してからブランチを消す。lock あり・detached・HEAD 0000… は保持の語を holder に記録してブランチも残す（keep）。実体のある別の worktree が持つブランチは触らない。
+#       後始末の remove_one は unregistered ガード付きで、さらに --require-missing と同じ結びつけ（第 6 引数 1）で実体の有無を削除の直前に読み直す: 作り直された worktree は retained-present（読めなければ retained-unobservable）、登録の無い実体は retained-unregistered、lock ありは pid の生死を問わず unlock せず retained-locked を holder に記録し、何も消さずブランチも残す。unlock を走らせるのは結びつけの無い呼び出しだけ（lock の読み取りから unlock までの間に作り直された worktree の lock を外す窓を構造でなくす）。
+#       登録が読み直しで消えて holder_free にするときも、同じプロセスでパスの不在を確かめ、観測できなければ keep。後始末の結果は --path の結果（worktree・dirty・unlocked）を上書きせず結果の holder に出る（removed / retained-… / failed。後始末をしたときだけ）。holder が removed でなければブランチは keep で、discard の ok は false。実体の無いパスは実体のパス（祖先のシンボリックリンクを解決した形）でも照合する。大小だけ違う綴りは一致させない（大小を区別する FS では別の場所を消しかねない）
+# 受容する限界（確認と削除の窓）: (1) git には確認と削除を原子的に行う手段が無い。(2) 最終の観測（--require-missing / 後始末の読み直し）は唯一の変更コマンド git worktree remove の直前に置き、この結びつけがあるときは unlock をしないので、最終の観測と remove の間に別の変更コマンドは挟まらない。unlock が走るのは結びつけの無い呼び出し（superseded・結びつけ無しの discard・sweep）だけで、それらは「実体が無い」ことを前提にしない。
+#   (3) 有無を観測できない登録（親を検索・読み取りできない）があるプロセスでは全体の prune をしない（prune はその登録を不在と扱って落とす）。(4) 並行するプロセスがナノ秒単位で作り直すなど、上記以外の窓は受容する。(5) 後始末の retained-unregistered はそのプロセスの中でしか効かず、結果の行はパスを返さないので、ホストが知らないパスの holder は次の `discard --branch`（--path なし）でブランチを消し得る。--path に登録の無い実体を渡せば --branch つきでも retained-unregistered で保持するので、ホスト経由（Recover の discard）は次のランでも効く
+# prune: 全体の `git worktree prune` は safe_prune の 1 か所だけが呼ぶ。remove で何かを消したとき（--path を removed にした、または後始末で登録を消した）、sweep で候補を 1 件でも消したときだけ呼ぶ（何も消さなかった・保持・failed・--path なしのブランチだけの discard では呼ばない）。呼ぶときも、実体の無い登録のうち detached または HEAD 0000… のもの（コミットの唯一の参照かもしれない）か、有無を観測できない登録（wr_path_state が unknown）が 1 件でもあれば全体をスキップする（prune は対象を絞れない。登録が残るだけで結果の語は変わらない）。原因の登録の件数（重複なし）は結果の pruneSkipped（0 のときは出さない）
+# 自衛: メイン worktree（porcelain の先頭エントリ・実体のパスの一致）、登録されていないパス、カレントがその中にあるパスは消さない。rm の再帰削除は持たない（git worktree remove が消せなかったものは保持して報告する）
+# 出力: 標準出力の最後の 1 行が `WORKTREE_REMOVE_RESULT {json}`。値は固定語彙と件数のみ（パスは sweep の removed だけで、検証済みの候補のパスに限る）。結果を出せたら削除の失敗や保持を含め exit 0。保持の語:
+#   main / cwd = メイン worktree・カレントがその中（消さない）/ retained-branch-mismatch = --path と --branch（または --expect-branch）で worktree の HEAD が違う（detached を含む）/ retained-head-mismatch = --head と HEAD のコミットが違う（読めない・unborn を含む。毎ラン再試行させない決定的な状態）/
+#   retained-unregistered = --head・--expect-branch・--branch・--require-missing のいずれかを --path と一緒に与えたとき、登録が無いのに実体がある（未 push の作業が残るかもしれない。--branch つきならブランチも残す。--path なしの --branch だけ・superseded・sweep は従来どおり not-registered）/ retained-present = --require-missing で登録も実体もある /
+#   retained-detached = --head を与えたとき HEAD が一致しても detached、または実体の無い登録が detached・HEAD 0000… で lock なし（登録がコミットの唯一の参照かもしれず、superseded・discard・sweep のすべてで消さない）/ retained-unobservable = 観測に失敗した（git status 自体の失敗・--head 指定時の HEAD の一過性の読み取り失敗・登録が無くパスの有無を確かめられない）。何も消さず、ホストは次のランで再試行する /
+#   retained-broken = git の対象が worktree 自身でない（.git の破損・wr_gitlink_check の不一致・toplevel の不一致・管理ディレクトリのシンボリックリンク）。決定的な状態なのでホストは記録する側（rev-parse の一過性の失敗と区別できないときもこちらへ倒す）。retained-dirty / retained-head-mismatch / retained-broken は観測した結果の保持で、retained-unobservable は観測できなかったという別の語
+#   branchSha は消す前（または消さなかった）ブランチの先頭 sha で、ブランチの削除に失敗したとき（failed）は空。
+#   check-absent: remove と同じ形で mode が check-absent、worktree が上の語、branch は none、dirty は 0、retained は absent・prunable 以外で true
 #   remove: {"ok":bool,"mode":"…","worktree":"removed|not-registered|skipped|main|cwd|retained-dirty|retained-broken|retained-submodule|retained-locked|retained-branch-mismatch|retained-head-mismatch|retained-detached|retained-unregistered|retained-unobservable|failed",
 #            "branch":"none|deleted|absent|keep-base|keep|failed","branchSha":"<40 桁 | 空>","dirty":N,"unlocked":bool,"retained":bool[,"holder":"removed|retained-…|failed"][,"pruneSkipped":N]}
-#   sweep:  {"ok":true,"mode":"sweep","removed":["…"],"retained":N,"skipped":N,"failed":N,"reason":"…"[,"pruneSkipped":N]}
-#           reason は空 / state-unreadable / invalid-input。state-unreadable と invalid-input では何も消さない。
-#   結果を出せたときは、削除の失敗や保持を含めて exit 0。
-# 終了コード: 0 結果の行を出力した / 2 使い方の誤り（結果の行は出さない）/ 3 git・jq が無い
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。
+#   sweep:  {"ok":true,"mode":"sweep","removed":["…"],"retained":N,"skipped":N,"failed":N,"reason":"…"[,"pruneSkipped":N]}（reason は空 / state-unreadable / invalid-input。後 2 者では何も消さない）
+# 終了コード: 0 結果の行を出力した / 2 使い方の誤り（結果の行なし）/ 3 git・jq が無い。互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）
 
 set -u
 unset POSIXLY_CORRECT
@@ -302,7 +228,7 @@ remove_one() {
         git --no-optional-locks -c core.fsmonitor=false -C "${path}" show-ref --verify -q "${wt_full}" >/dev/null 2>&1 || sr_rc=$?
         if [ "${sr_rc}" -eq 1 ]; then wt_unborn=1; fi
       fi
-      # 未初期化 submodule の gitlink だけの変更（index での付け替え・追加・削除）は --ignore-submodules=all の status に出ない（Issue #867）。
+      # 未初期化 submodule の gitlink だけの変更（index での付け替え・追加・削除）は --ignore-submodules=all の status に出ない。
       # 汚れに数えないと discard は素の git worktree remove に拒まれて failed になる。index と HEAD の木（コミットが無ければ空の木）を
       # 比べた gitlink の差を汚れに足す（--cached は index と木だけを読み、submodule の中へは降りない）。比べられなければ確認不能。
       # 空の木と比べるのは unborn と決まったときだけ（コミットを一過性に読めなかっただけなら、全 gitlink を変更と数えず確認不能にする）

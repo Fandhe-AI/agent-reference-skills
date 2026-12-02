@@ -1,38 +1,18 @@
 #!/usr/bin/env bash
-# push-verify.sh — push の前後でリモート head を突き合わせ、「自分のコミットがリモート head として反映された」ことを
-#                  判定する共通ヘルパー（source 専用）
+# push-verify.sh — push の前後でリモート head を突き合わせ、自分のコミットがリモート head として反映されたかを判定する共通ヘルパー（source 専用）
 #
-# 呼び出し元: base-merge.sh（Issue #603 第 3 弾）。pr-create の push と fix の push 検証も、以降の弾で同じ部品を使う
-#             （プロンプトの pushVerifyInstruction と同じ二条件をスクリプトに移したもの）。
-# 役割: 「push コマンドが成功した」「push の前後で sha が変わった」は、自分のコミットが反映された根拠にならない
-#       （その間に別ランや他者が同じブランチを更新すると、自分の push が拒否されても sha は変わる。PR #436）。
-#       pushed になるのは次の全部を満たしたときだけである。
-#         (i)  push 前のリモート head が、ローカル HEAD と違う（自分が積んだコミットが存在した = 空振り push の除外）
-#         (ii) push 後のリモート head が、ローカル HEAD と一致する（自分のコミット群が反映済みの直接証明）
-#         (iii) push コマンド自身が成功した
-#       push 前後どちらかの ls-remote が失敗して比較できないときも push 自体は実行する（作業は detached HEAD 上にしか
-#       無く、push を省くと worktree の破棄で失われるため）が、結果は unverified（pushed ではない）にする。
-# 契約: push は 2 形だけ。通常は `git push --no-follow-tags origin HEAD:refs/heads/<branch>`（pv_git_push。refspec 固定・--force 系・
-#       --no-verify を使わない）。例外は pr-push.sh の fix 経路が『捨てるコミットがすべて tree と親を保って新しい履歴に残っている
-#       （メッセージだけの書き直し）』ことを自分で確かめたときだけ呼ぶ lease 形（pv_git_push_lease。
-#       --force-with-lease=refs/heads/<branch>:<観測した sha>。値なしの lease・+ refspec・--force は使わない。Issue #696）。
-#       pv_git_push / pv_push_verified は base-merge.sh と共有するため lease 形の影響を受けない。--no-follow-tags は利用者設定 push.followTags=true のとき、push 先の履歴を指す注釈付きタグまで origin へ
-#       出ていくのを止める（push するのは対象ブランチの 1 ref だけにする）。
-#       結果は PV_OUTCOME に入れる:
-#         pushed      二条件を満たした
-#         noop        push 前のリモート head がローカル HEAD と同じ（変更なしの空振り）
-#         race        push 後のリモート head がローカル HEAD と違う（並行 push 競合の可能性）
-#         unverified  push 前後のどちらかを確認できない（ls-remote 失敗・HEAD を読めない）
-#         push-failed push コマンドが非 0 で終わった（拒否・通信エラー・pre-push hook の失敗等）
-#       関数は結果を PV_OUTCOME に入れて return 0 する（結果の解釈は呼び出し側）。ブランチ名の形式が不正なら push せず
-#       return 1（PV_OUTCOME は空）。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む
-# （ここを書き換えると、これを読み込む全スクリプトのハッシュが変わる）。
-# 読み込み済みを示す変数でのガードは置かない: 環境から継承した変数でこのファイルの定義が飛ばされ、export -f した偽の関数が使われるのを防ぐ
-#（定義だけのファイルなので毎回読み直して構わない）。
+# 呼び出し元: base-merge.sh・pr-push.sh（pr-create と fix の push）。
+# - 役割: 「push が成功した」「前後で sha が変わった」は反映の根拠にならない（並行する別ランや他者の更新でも sha は変わる）。pushed になるのは次の全部を満たすときだけ:
+#   (i) push 前のリモート head がローカル HEAD と違う（空振り push の除外）、(ii) push 後のリモート head がローカル HEAD と一致する、(iii) push コマンド自身が成功した
+# - ls-remote が失敗して比較できないときも push は実行する（作業は detached HEAD 上にしか無く、省くと worktree の破棄で失われる）が、結果は unverified にする
+# - push は 2 形だけ: 通常は `git push --no-follow-tags origin HEAD:refs/heads/<branch>`（pv_git_push。refspec 固定・--force 系・--no-verify を使わない。
+#   --no-follow-tags は push.followTags=true のときに注釈付きタグまで origin へ出るのを止める）。例外は pr-push.sh の fix 経路が、捨てるコミットがすべて tree と親を保って
+#   新しい履歴に残る（メッセージだけの書き直し）ことを自分で確かめたときだけ呼ぶ lease 形（pv_git_push_lease: --force-with-lease=refs/heads/<branch>:<観測した sha>。値なしの lease・+ refspec・--force は使わない）
+# - 結果は PV_OUTCOME: pushed（二条件を満たした）/ noop（push 前の head が HEAD と同じ）/ race（push 後の head が HEAD と違う = 並行 push の可能性）/
+#   unverified（前後どちらかを確認できない）/ push-failed（push が非 0。拒否・通信エラー・pre-push hook の失敗等）
+# - 関数は PV_OUTCOME を入れて return 0（解釈は呼び出し側）。ブランチ名の形式が不正なら push せず return 1（PV_OUTCOME は空）。set -e / set -u / trap / exit は置かない
+# - 互換: macOS（bash 3.2）と Linux
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # shellcheck disable=SC2034  # PV_SHA / PV_OUTCOME は source 元のスクリプトが読む
 PV_SHA=""
@@ -98,10 +78,9 @@ pv_push_verified() {
     before=${PV_SHA}
     before_ok=1
   fi
-  # push の標準出力は捨てる（呼び出し元の標準出力は結果の 1 行だけにするため）。標準エラー（hook の出力）は残す
-  # 標準エラーは一時ファイルへ受け、リモートの URL を含み得る行（"To <url>"・"failed to push some refs to '<url>'"・:// を含む行）を
-  # 除いて出す（URL はトークンを含み得る。hook の出力など、それ以外の行は診断のために残す）。
-  # 一時ファイルを作れないときは標準エラーを捨てる（出力が減るだけで push の結果は変わらない）
+  # push の標準出力は捨てる（呼び出し元の標準出力は結果の 1 行だけにするため）。標準エラーは一時ファイルへ受け、リモート URL を含み得る行
+  # （"To <url>"・"failed to push some refs to '<url>'"・:// を含む行。URL はトークンを含み得る）を除いて出し、hook の出力などは診断のために残す。
+  # 一時ファイルを作れないときは標準エラーを捨てる（push の結果は変わらない）
   errf=$(mktemp "${TMPDIR:-/tmp}/push-verify-err.XXXXXX" 2>/dev/null) || errf=""
   if [ -n "${errf}" ]; then
     pv_git_push 2>"${errf}"
@@ -130,11 +109,9 @@ pv_push_verified() {
   return 0
 }
 
-# メッセージだけの書き直しを反映する lease つき push（Issue #696）。この 1 行が lib 全体で唯一の lease 形の git push で、
-# pr-push.sh の fix 経路が『捨てるコミットがすべて内容（tree）と親を保って新しい履歴に残っている』ことを自分で確かめたときだけ、
-# pv_push_rewrite_verified 経由で呼ぶ。lease の期待値は呼び出し側がスクリプト自身の fetch で観測した 40 桁の sha で、
-# 観測した後にリモートが動いていれば git が拒否する（値なしの --force-with-lease・+ refspec・--force は使わない）。
-# 呼び出し元のローカル変数 branch・lease・rc を動的スコープで読み書きするため、単独では呼ばない
+# メッセージだけの書き直しを反映する lease つき push。この 1 行が lib 全体で唯一の lease 形の git push で、pr-push.sh の fix 経路が捨てるコミットがすべて
+# tree と親を保って新しい履歴に残ることを確かめたときだけ pv_push_rewrite_verified 経由で呼ぶ。lease の期待値は呼び出し側が自分の fetch で観測した 40 桁の sha（観測後にリモートが動けば git が拒否する）。
+# 呼び出し元の変数 branch・lease・rc を動的スコープで読み書きするため、単独では呼ばない
 pv_git_push_lease() {
   git push --no-follow-tags --force-with-lease="refs/heads/${branch}:${lease}" origin "HEAD:refs/heads/${branch}" >/dev/null || rc=$?
 }

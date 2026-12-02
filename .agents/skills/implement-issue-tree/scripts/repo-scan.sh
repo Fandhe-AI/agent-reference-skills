@@ -1,44 +1,20 @@
 #!/usr/bin/env bash
 # repo-scan.sh — Tree フェーズの読み取り専用の観測 2 つ（外部チェック App の観測・対象外ラベルの open issue の取得）
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立てる）:
 #   bash repo-scan.sh --mode external-checks --nonce <nonce> --repo <owner/repo>
 #   bash repo-scan.sh --mode skip-labels --nonce <nonce> --repo <owner/repo> --numbers <n,n,...> -- <ラベル> [<ラベル> ...]
-#   --numbers は skip-labels だけの必須引数（Issue #807）: ツリーの open ノードの番号（昇順・重複なしのカンマ区切り）。出力はこの集合との交わりだけ。
-#   --repo は必須（Issue #808）。省くと gh がカレントのリポジトリを走査し、ツリーと違うリポジトリを読み得るため使い方の誤り（exit 2）にする。
-#   ホストは args.repo、無ければツリー取得の封筒の repo（fetch-tree.sh がルートの repository_url から解決）を渡す。
-#
-# 役割: プロンプトに埋め込まれていた gh + jq のコマンド（`detect:external-checks` はバックスラッシュ 5 か所の xargs + sh -c、
-#       `plan:skip-labels` は単一引用符・`\n`・jq を含む for ループ）を、スクリプトへ切り出したもの。エージェントが転記する際に
-#       バックスラッシュが半減する・`\n` が `n` になる・引用符が欠ける事故で結果が黙って変わる経路をなくす。内容は run-verified.sh の
-#       ハッシュで固定され、エージェントが書き写すのは起動行と出力の封筒だけになる。
-# 出力: どちらも成功時は封筒 {nonce, payload, sha256}（lib/signed-output.sh）の 1 行だけを標準出力へ出す。ホストが封筒を照合してから payload を使う。
-#   external-checks   payload {"apps":[…],"dropped":N,"errs":N,"inputSha256":"…","prs":N}
-#         - apps          直近 3 件の merged PR の head の check-runs にある GitHub Actions 以外の App の slug（昇順・重複なし・形式検査済み）
-#         - prs           head の sha を得られた PR の件数（0〜3）
-#         - errs          gh の失敗の件数（PR 一覧の失敗 1 件 + check-runs のページの取得失敗・上限 10 ページで読み切れなかった PR。個々の失敗は
-#                         無視して部分結果を返す = 旧コマンドと同じ。check-runs は per_page=100 でページ送りする。Issue #809）
-#         - dropped       形式が slug でないため捨てた値の件数
-#         - inputSha256   sha256("repo-scan\nexternal-checks\n" + repo)
-#   skip-labels       payload {"absent":[i,…],"entries":[{"i":i,"numbers":[…]},…],"failed":[i,…],"inputSha256":"…","rateLimited":0|1,"resetAt":"…","waitSeconds":N}
-#         - i             ラベルの 1 始まりの添字（引数の順。ホストは添字だけでラベルを引き、スクリプトが返した文字列は使わない）
-#         - entries       取得できたラベルごとの open issue の番号のうち --numbers にあるもの（昇順・重複なし・PR を除く）。0 件でも行は出る。
-#                         リポジトリ全体の番号は形式を全行検査してから交わりへ絞る（数千件のラベルでも出力はツリーの open ノード数で抑えられる）
-#         - absent        リポジトリにラベルが存在しない添字（typo・未作成。ラベル一覧を取得できなかったときは判定しない）
-#         - failed        取得に失敗した添字（entries に含めない。ホストが欠落として再取得し、それでも取れなければ全 open ノードを待たせる）
-#         - rateLimited   failed が 1 件以上のとき gh api rate_limit（枠を消費しない）を 1 回だけ引き、core の残りが 0 なら 1。それ以外（failed が無い・
-#                         rate_limit の取得失敗・形の崩れ）は 0。ホストは 1 のときだけ復帰まで待って取り直す（Issue #1021）。secondary rate limit は検出できない
-#         - resetAt       core 枠の復帰時刻（ISO 8601 UTC）。rateLimited が 0 なら空文字
-#         - waitSeconds   復帰までの秒数（0〜86400）。rateLimited が 0 なら 0
-#         - inputSha256   sha256("repo-scan\nskip-labels\n" + repo + "\n" + numbers + 各ラベルを "\n" で連結)。ノード番号の集合とラベルの並びを束縛する（添字がラベルの意味を決める）
-# 終了コード:
-#   0  封筒を出力した（個々の gh の失敗は payload の errs / failed に出る）
-#   2  使い方の誤り（引数の欠落・形式不正・未知の引数・モードに合わない引数）
-#   3  gh・jq・sha256sum / shasum が無い、または封筒を作れない
-#   7  出力が大きすぎる（封筒が 1 回の Bash 出力に収まらない。ホストは取得できなかったものとして扱う）
-#   標準エラーには固定語彙と添字だけを出す（ラベル名・slug など外部由来の文字列は出さない）。
-# 自衛: gh pr list と gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU）。
+#   --numbers は skip-labels だけの必須引数: ツリーの open ノードの番号（昇順・重複なしのカンマ区切り）。出力はこの集合との交わりだけ。
+#   --repo は必須（省くと gh がカレントのリポジトリを走査し、ツリーと違うリポジトリを読み得るため exit 2）。ホストは args.repo、無ければツリー取得の封筒の repo を渡す
+# 役割: gh + jq のコマンドをプロンプトで転記すると、バックスラッシュの半減・`\n` が `n` になる・引用符の欠落で結果が黙って変わる。スクリプトに置いて run-verified.sh のハッシュで固定し、エージェントが書き写すのは起動行と出力の封筒だけにする
+# 出力: 成功時は封筒 {nonce, payload, sha256}（lib/signed-output.sh）の 1 行だけ。ホストが照合してから payload を使う
+#   external-checks payload {"apps":[…],"dropped":N,"errs":N,"inputSha256":"…","prs":N}: apps = 直近 3 件の merged PR の head の check-runs にある GitHub Actions 以外の App の slug（昇順・重複なし・形式検査済み）/ prs = head の sha を得られた PR の件数（0〜3）/
+#     errs = gh の失敗の件数（PR 一覧の失敗 1 件 + check-runs のページの取得失敗・上限 10 ページで読み切れなかった PR。個々の失敗は無視して部分結果を返す。check-runs は per_page=100 でページ送り）/ dropped = slug の形式でないため捨てた値の件数 / inputSha256 = sha256("repo-scan\nexternal-checks\n" + repo)
+#   skip-labels payload {"absent":[i,…],"entries":[{"i":i,"numbers":[…]},…],"failed":[i,…],"inputSha256":"…","rateLimited":0|1,"resetAt":"…","waitSeconds":N}: i = ラベルの 1 始まりの添字（引数の順。ホストは添字だけでラベルを引き、返った文字列は使わない）/
+#     entries = 取得できたラベルごとの open issue の番号のうち --numbers にあるもの（昇順・重複なし・PR を除く。0 件でも行は出る。リポジトリ全体の番号は形式を全行検査してから交わりへ絞る）/ absent = リポジトリにラベルが存在しない添字（ラベル一覧を取得できなければ判定しない）/
+#     failed = 取得に失敗した添字（ホストが再取得し、それでも取れなければ全 open ノードを待たせる）/ rateLimited = failed があるとき gh api rate_limit を 1 回だけ引き core の残りが 0 なら 1（それ以外は 0。secondary rate limit は検出できない）/ resetAt = core 枠の復帰時刻（ISO 8601 UTC。rateLimited が 0 なら印の -）/ waitSeconds = 復帰までの秒数（0〜86400）/
+#     inputSha256 = sha256("repo-scan\nskip-labels\n" + repo + "\n" + numbers + 各ラベルを "\n" で連結)（ノード番号の集合とラベルの並びを束縛する）
+# 終了コード: 0 封筒を出力した（個々の gh の失敗は payload の errs / failed）/ 2 使い方の誤り / 3 gh・jq・sha256sum / shasum が無い、または封筒を作れない / 7 出力が大きすぎる（封筒が 1 回の Bash 出力に収まらない。ホストは取得できなかったものとして扱う）。標準エラーは固定語彙と添字だけ（ラベル名・slug は出さない）
+# 自衛: gh pr list と gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -84,7 +60,7 @@ case "${mode}" in
     [ "${have_numbers}" -eq 0 ] || usage "external-checks は --numbers を取らない"
     ;;
   skip-labels)
-    # ツリーの open ノードの番号（Issue #807）。形を検査してから使う（交わりの計算と入力の束縛に入る）
+    # ツリーの open ノードの番号。形を検査してから使う（交わりの計算と入力の束縛に入る）
     [ "${have_numbers}" -eq 1 ] || usage "skip-labels は --numbers が必須"
     rs_valid_numbers_csv "${numbers}" || usage "--numbers の形式が不正（昇順・重複なしの番号のカンマ区切り・${RS_NUMBERS_MAX_BYTES} バイト以内）"
     [ $# -ge 1 ] && [ $# -le "${RS_LABELS_MAX}" ] || usage "ラベルは 1〜${RS_LABELS_MAX} 件"
@@ -93,13 +69,13 @@ case "${mode}" in
   *) usage "--mode は external-checks か skip-labels" ;;
 esac
 so_valid_nonce "${nonce}" || usage "--nonce の形式が不正"
-# --repo は必須で、空文字も不可（省略・空のまま gh がカレントのリポジトリへ倒れ、ツリーと別のリポジトリを走査するのを防ぐ。Issue #808）
+# --repo は必須で、空文字も不可（省略・空のまま gh がカレントのリポジトリへ倒れ、ツリーと別のリポジトリを走査するのを防ぐ。）
 [ "${have_repo}" -eq 1 ] || usage "--repo は必須"
 valid_repo "${repo}" || usage "--repo は OWNER/REPO の形で指定する"
 
 command -v gh >/dev/null 2>&1 || { echo "repo-scan: gh が無い" >&2; exit 3; }
 command -v jq >/dev/null 2>&1 || { echo "repo-scan: jq が無い" >&2; exit 3; }
-# skip-labels は --numbers を repo の次の固定位置に入れる（ノード番号の集合を束縛する。Issue #807）。external-checks はラベルも番号も無い
+# skip-labels は --numbers を repo の次の固定位置に入れる（ノード番号の集合を束縛する。）。external-checks はラベルも番号も無い
 if [ "${mode}" = skip-labels ]; then
   input_sha=$(rs_input_sha "${mode}" "${repo}" "${numbers}" "$@")
 else
@@ -122,7 +98,7 @@ if [ "${mode}" = external-checks ]; then
   errs=0
   prs=0
   raw=""
-  # 直近 3 件の merged PR の head。失敗は errs に数えて続行する（旧コマンドは失敗を空の出力として扱い、apps: [] へ倒れていた）
+  # 直近 3 件の merged PR の head。失敗は errs に数えて続行する
   shas=$(gh pr list -R "${repo}" --state merged --limit 3 --json headRefOid --jq '.[].headRefOid' 2>/dev/null </dev/null) || { errs=$((errs + 1)); shas=""; }
   seen=0
   while IFS= read -r s; do
@@ -131,10 +107,9 @@ if [ "${mode}" = external-checks ]; then
     [ "${seen}" -le 3 ] || break
     if ! rs_valid_sha "${s}"; then errs=$((errs + 1)); continue; fi
     prs=$((prs + 1))
-    # check-runs は per_page=100 でページ送りする（Issue #809。以前は 1 ページ目だけで、101 件目以降にしか無い App を取りこぼした。
-    # 旧コマンドは既定の 30 件）。--paginate は上限を置けないので page= を数えて読み、そのページが 100 件未満なら終わる。
+    # check-runs は per_page=100 でページ送りする（--paginate は上限を置けないので page= を数え、そのページが 100 件未満なら終わる）。
     # ページの取得失敗・件数行の形の違い・上限（RS_CHECK_PAGES_MAX）のページまで埋まっていた場合は errs に数え、その PR の残りは読まない
-    # （取りこぼしを黙らない）。読めたページの slug は使う（部分結果。旧コマンドの失敗の扱いと同じ向き）
+    # （取りこぼしを黙らない）。読めたページの slug は使う（部分結果）
     p=1
     while :; do
       if ! out=$(gh api "${base}/commits/${s}/check-runs?per_page=${RS_CHECK_PAGE_SIZE}&page=${p}" --jq "${RS_APPS_JQ}" 2>/dev/null </dev/null); then
@@ -160,7 +135,7 @@ if [ "${mode}" = external-checks ]; then
   done <<RS_EOF
 ${shas}
 RS_EOF
-  # slug の整列（sort）の失敗は apps を空として成功させず、取得の失敗として errs に数える（部分結果。旧コマンドの失敗の扱いと同じ向き）
+  # slug の整列（sort）の失敗は apps を空として成功させず、取得の失敗として errs に数える（部分結果）
   rs_collect_apps "${raw}" || errs=$((errs + 1))
   emit "$(rs_payload_external "$(rs_json_slugs "${RS_APPS}")" "${prs}" "${errs}" "${RS_DROPPED}" "${input_sha}")"
   exit 0
@@ -168,8 +143,7 @@ fi
 
 # skip-labels: ラベルごとにリポジトリ全体の open issue 番号を列挙する（labels= はカンマで AND になるためラベルごとに呼ぶ）。
 # 全行の形式を検査してから（rs_sorted_numbers。番号でない行があればそのラベルは failed）、ツリーの open ノード（--numbers）との交わりへ絞る
-# （Issue #807。数千件のラベルでも封筒の上限を超えて全 open ノードが待機になる経路を塞ぐ）。
-# ラベル一覧は存在確認用で、取得できなければ absent を判定しない（旧コマンドの k=0）。
+# （数千件のラベルでも封筒の上限を超えて全 open ノードが待機になる経路を塞ぐ）。ラベル一覧は存在確認用で、取得できなければ absent を判定しない。
 if names=$(gh api "${base}/labels?per_page=100" --paginate --jq "${RS_NAMES_JQ}" 2>/dev/null </dev/null); then names_ok=1; else names_ok=0; fi
 i=0
 entries=""
