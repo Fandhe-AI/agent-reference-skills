@@ -268,6 +268,8 @@ To refer to a specific value in a parameter's comma-delimited list, use the `Fn:
 
 ##### JSON
 
+Adapted (not in the official docs): `DbSubnet2` and `DbSubnet3` pass the `Fn::Select` result directly as `AvailabilityZone`, as `DbSubnet1` does, because `VpcAzs` already holds full AZ names such as `us-west-2b`.
+
 ```json
 {
     "Parameters": {
@@ -311,16 +313,9 @@ To refer to a specific value in a parameter's comma-delimited list, use the `Fn:
             "Type": "AWS::EC2::Subnet",
             "Properties": {
                 "AvailabilityZone": {
-                    "Fn::Sub": [
-                        "${AWS::Region}${AZ}",
-                        {
-                            "AZ": {
-                                "Fn::Select": [
-                                    1,
-                                    { "Ref": "VpcAzs" }
-                                ]
-                            }
-                        }
+                    "Fn::Select": [
+                        1,
+                        { "Ref": "VpcAzs" }
                     ]
                 },
                 "VpcId": {
@@ -338,16 +333,9 @@ To refer to a specific value in a parameter's comma-delimited list, use the `Fn:
             "Type": "AWS::EC2::Subnet",
             "Properties": {
                 "AvailabilityZone": {
-                    "Fn::Sub": [
-                        "${AWS::Region}${AZ}",
-                        {
-                            "AZ": {
-                                "Fn::Select": [
-                                    2,
-                                    { "Ref": "VpcAzs" }
-                                ]
-                            }
-                        }
+                    "Fn::Select": [
+                        2,
+                        { "Ref": "VpcAzs" }
                     ]
                 },
                 "VpcId": {
@@ -366,6 +354,8 @@ To refer to a specific value in a parameter's comma-delimited list, use the `Fn:
 ```
 
 ##### YAML
+
+Adapted (not in the official docs): `DbSubnet2` and `DbSubnet3` pass the `Fn::Select` result directly as `AvailabilityZone`, as `DbSubnet1` does, because `VpcAzs` already holds full AZ names such as `us-west-2b`.
 
 ```yaml
 Parameters:
@@ -392,11 +382,9 @@ Resources:
   DbSubnet2:
     Type: AWS::EC2::Subnet
     Properties:
-      AvailabilityZone: !Sub
-        - ${AWS::Region}${AZ}
-        - AZ: !Select
-            - 1
-            - !Ref VpcAzs
+      AvailabilityZone: !Select
+        - 1
+        - !Ref VpcAzs
       VpcId: !Ref VPC
       CidrBlock: !Select
         - 1
@@ -404,11 +392,9 @@ Resources:
   DbSubnet3:
     Type: AWS::EC2::Subnet
     Properties:
-      AvailabilityZone: !Sub
-        - ${AWS::Region}${AZ}
-        - AZ: !Select
-            - 2
-            - !Ref VpcAzs
+      AvailabilityZone: !Select
+        - 2
+        - !Ref VpcAzs
       VpcId: !Ref VPC
       CidrBlock: !Select
         - 2
@@ -425,6 +411,7 @@ You can also use pseudo parameters within a `Ref` or a `Sub` function to dynamic
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: the `DbSubnet2` / `DbSubnet3` examples prefixed `AWS::Region` to a full AZ name from `VpcAzs`, giving values such as `us-west-2us-west-2b`; they now use `Fn::Select` directly.
 
 ## Related
 

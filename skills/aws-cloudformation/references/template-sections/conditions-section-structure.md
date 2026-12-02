@@ -16,10 +16,12 @@ The `Conditions` section consists of the key name `Conditions`. Each condition d
 
 #### JSON
 
+Adapted (not in the official docs): a stray `[` after the first condition value was removed so the JSON syntax is well-formed.
+
 ```json
 "Conditions": {
   "{{LogicalConditionName1}}": {
-    "{{Intrinsic function}}": {{...}}[
+    "{{Intrinsic function}}": {{...}}
   },
 
   "{{LogicalConditionName2}}": {
@@ -457,6 +459,7 @@ In this example, the `CreateBucketPolicy` condition demonstrates how to referenc
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: the JSON syntax example had a stray `[` after `{{...}}` in the first condition; it was removed.
 
 ## Related
 

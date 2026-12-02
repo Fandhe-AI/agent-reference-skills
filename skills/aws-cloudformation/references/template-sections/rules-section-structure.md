@@ -203,6 +203,8 @@ The rules in this template validate input parameters before stack creation. They
 
 ##### JSON
 
+Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
@@ -234,7 +236,6 @@ The rules in this template validate input parameters before stack creation. They
       "Type": "String",
       "MinLength": "9",
       "MaxLength": "18",
-      "Default": "0.0.0.0/0",
       "AllowedPattern": "(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})/(\\d{1,2})",
       "ConstraintDescription": "must be a valid IP CIDR range of the form x.x.x.x/x."
     },
@@ -523,6 +524,8 @@ The rules in this template validate input parameters before stack creation. They
 
 ##### YAML
 
+Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Parameters:
@@ -554,7 +557,6 @@ Parameters:
     Type: String
     MinLength: '9'
     MaxLength: '18'
-    Default: 0.0.0.0/0
     AllowedPattern: '(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})/(\d{1,2})'
     ConstraintDescription: must be a valid IP CIDR range of the form x.x.x.x/x.
   UseSSL:
@@ -823,6 +825,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/rules-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/rules-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP/HTTPS (80/443) load balancer rules that use `0.0.0.0/0` are unchanged.
 
 ## Related
 

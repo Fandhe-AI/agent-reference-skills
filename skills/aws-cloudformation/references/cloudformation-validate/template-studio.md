@@ -10,11 +10,27 @@ The template text is authoritative. The diagram is a visual representation of th
 
 ## Signature / Usage
 
-Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lint.html
+Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (a template of the kind you edit in template studio; the `Ref` connections below are what the diagram draws)
 
-```sh
-cfn-lint template.yaml
-cfn-lint template-one.yaml template-two.json
+```yaml
+Resources:
+  Ec2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      SecurityGroupIds:
+        - !Ref InstanceSecurityGroup
+        - sg-12a4c434
+      KeyName: MyKey
+      ImageId: ami-1234567890abcdef0
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable SSH access via port 22
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 203.0.113.0/24
 ```
 
 ### Considerations
@@ -177,7 +193,7 @@ Saves the diagram as a PNG image. Because the image is a capture of the diagram,
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-studio.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-studio.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lint.html (retrieved 2026-12-02): the source page has no code, so the command that checks a template locally is borrowed from the cfn-lint page of the same category, which pairs with the template studio Validate action.
+- Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (retrieved 2026-12-02): the source page has no code, so the template-sections example that declares a resource referenced through `Ref` is borrowed. Adapted: the SSH source range is the placeholder `203.0.113.0/24` instead of `0.0.0.0/0` (replace with your administrator CIDR).
 - CloudFormation is AWS infrastructure as code. For Google Cloud infrastructure as code see the gcp-iac skill; for defining CloudFormation templates through programming-language constructs see the aws-cdk skill. CDK for Terraform is out of scope.
 
 ## Related

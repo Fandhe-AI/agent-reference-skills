@@ -201,6 +201,8 @@ The following examples show a resource declaration that defines an EC2 instance 
 
 ##### JSON
 
+Adapted (not in the official docs): the SSH ingress source is the documentation range `203.0.113.0/24` (replace with your administrator CIDR) instead of `0.0.0.0/0`.
+
 ```json
 {
     "Resources": {
@@ -226,7 +228,7 @@ The following examples show a resource declaration that defines an EC2 instance 
                         "IpProtocol": "tcp",
                         "FromPort": 22,
                         "ToPort": 22,
-                        "CidrIp": "0.0.0.0/0"
+                        "CidrIp": "203.0.113.0/24"
                     }
                 ]
             }
@@ -236,6 +238,8 @@ The following examples show a resource declaration that defines an EC2 instance 
 ```
 
 ##### YAML
+
+Adapted (not in the official docs): the SSH ingress source is the documentation range `203.0.113.0/24` (replace with your administrator CIDR) instead of `0.0.0.0/0`.
 
 ```yaml
 Resources:
@@ -255,7 +259,7 @@ Resources:
         - IpProtocol: tcp
           FromPort: 22
           ToPort: 22
-          CidrIp: 0.0.0.0/0
+          CidrIp: 203.0.113.0/24
 ```
 
 #### Referencing resource attributes using the `Fn::GetAtt` function
@@ -329,6 +333,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: the SSH (TCP 22) security group example opened the port to `0.0.0.0/0`; it now uses the placeholder administrator range `203.0.113.0/24` so the example does not expose SSH to the internet.
 
 ## Related
 
