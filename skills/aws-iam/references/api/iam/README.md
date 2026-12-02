@@ -95,5 +95,46 @@
 | `GetServiceLinkedRoleDeletionStatus` | Retrieves the status of your service-linked role deletion. | [operations-2.md](operations-2.md#getservicelinkedroledeletionstatus) |
 | `GetUser` | Retrieves information about the specified IAM user, including the user's creation date, path, unique ID, and ARN. | [operations-2.md](operations-2.md#getuser) |
 | `GetUserPolicy` | Retrieves the specified inline policy document that is embedded in the specified IAM user. | [operations-2.md](operations-2.md#getuserpolicy) |
+| `ListAccessKeys` | Returns information about the access key IDs associated with the specified IAM user. | [operations-3.md](operations-3.md#listaccesskeys) |
+| `ListAccountAliases` | Lists the account alias associated with the Amazon Web Services account (Note: you can have only one). | [operations-3.md](operations-3.md#listaccountaliases) |
+| `ListAttachedGroupPolicies` | Lists all managed policies that are attached to the specified IAM group. | [operations-3.md](operations-3.md#listattachedgrouppolicies) |
+| `ListAttachedRolePolicies` | Lists all managed policies that are attached to the specified IAM role. | [operations-3.md](operations-3.md#listattachedrolepolicies) |
+| `ListAttachedUserPolicies` | Lists all managed policies that are attached to the specified IAM user. | [operations-3.md](operations-3.md#listattacheduserpolicies) |
+| `ListDelegationRequests` | Lists delegation requests based on the specified criteria. | [operations-3.md](operations-3.md#listdelegationrequests) |
+| `ListEntitiesForPolicy` | Lists all IAM users, groups, and roles that the specified managed policy is attached to. | [operations-3.md](operations-3.md#listentitiesforpolicy) |
+| `ListGroupPolicies` | Lists the names of the inline policies that are embedded in the specified IAM group. | [operations-3.md](operations-3.md#listgrouppolicies) |
+| `ListGroups` | Lists the IAM groups that have the specified path prefix. | [operations-3.md](operations-3.md#listgroups) |
+| `ListGroupsForUser` | Lists the IAM groups that the specified IAM user belongs to. | [operations-3.md](operations-3.md#listgroupsforuser) |
+| `ListInstanceProfileTags` | Lists the tags that are attached to the specified IAM instance profile. | [operations-3.md](operations-3.md#listinstanceprofiletags) |
+| `ListInstanceProfiles` | Lists the instance profiles that have the specified path prefix. | [operations-3.md](operations-3.md#listinstanceprofiles) |
+| `ListInstanceProfilesForRole` | Lists the instance profiles that have the specified associated IAM role. | [operations-3.md](operations-3.md#listinstanceprofilesforrole) |
+| `ListMFADeviceTags` | Lists the tags that are attached to the specified IAM virtual multi-factor authentication (MFA) device. | [operations-3.md](operations-3.md#listmfadevicetags) |
+| `ListMFADevices` | Lists the MFA devices for an IAM user. | [operations-3.md](operations-3.md#listmfadevices) |
+| `ListOpenIDConnectProviderTags` | Lists the tags that are attached to the specified OpenID Connect (OIDC)-compatible identity provider. | [operations-3.md](operations-3.md#listopenidconnectprovidertags) |
+| `ListOpenIDConnectProviders` | Lists information about the IAM OpenID Connect (OIDC) provider resource objects defined in the Amazon Web Services ... | [operations-3.md](operations-3.md#listopenidconnectproviders) |
+| `ListOrganizationsFeatures` | Lists the centralized root access features enabled for your organization. | [operations-3.md](operations-3.md#listorganizationsfeatures) |
+| `ListPolicies` | Lists all the managed policies that are available in your Amazon Web Services account, including your own ... | [operations-3.md](operations-3.md#listpolicies) |
+| `ListPoliciesGrantingServiceAccess` | Retrieves a list of policies that the IAM identity (user, group, or role) can use to access each specified service. | [operations-3.md](operations-3.md#listpoliciesgrantingserviceaccess) |
+| `ListPolicyTags` | Lists the tags that are attached to the specified IAM customer managed policy. | [operations-3.md](operations-3.md#listpolicytags) |
+| `ListPolicyVersions` | Lists information about the versions of the specified managed policy, including the version that is currently set as ... | [operations-3.md](operations-3.md#listpolicyversions) |
+| `ListRolePolicies` | Lists the names of the inline policies that are embedded in the specified IAM role. | [operations-3.md](operations-3.md#listrolepolicies) |
+| `ListRoleTags` | Lists the tags that are attached to the specified role. | [operations-3.md](operations-3.md#listroletags) |
+| `ListRoles` | Lists the IAM roles that have the specified path prefix. | [operations-3.md](operations-3.md#listroles) |
+| `ListSAMLProviderTags` | Lists the tags that are attached to the specified Security Assertion Markup Language (SAML) identity provider. | [operations-3.md](operations-3.md#listsamlprovidertags) |
+| `ListSAMLProviders` | Lists the SAML provider resource objects defined in IAM in the account. | [operations-3.md](operations-3.md#listsamlproviders) |
+| `ListSSHPublicKeys` | Returns information about the SSH public keys associated with the specified IAM user. | [operations-3.md](operations-3.md#listsshpublickeys) |
+| `ListServerCertificateTags` | Lists the tags that are attached to the specified IAM server certificate. | [operations-3.md](operations-3.md#listservercertificatetags) |
+| `ListServerCertificates` | Lists the server certificates stored in IAM that have the specified path prefix. | [operations-3.md](operations-3.md#listservercertificates) |
+| `ListServiceSpecificCredentials` | Returns information about the service-specific credentials associated with the specified IAM user. | [operations-3.md](operations-3.md#listservicespecificcredentials) |
+| `ListSigningCertificates` | Returns information about the signing certificates associated with the specified IAM user. | [operations-3.md](operations-3.md#listsigningcertificates) |
+| `ListUserPolicies` | Lists the names of the inline policies embedded in the specified IAM user. | [operations-3.md](operations-3.md#listuserpolicies) |
+| `ListUserTags` | Lists the tags that are attached to the specified IAM user. | [operations-3.md](operations-3.md#listusertags) |
+| `ListUsers` | Lists the IAM users that have the specified path prefix. | [operations-3.md](operations-3.md#listusers) |
+| `ListVirtualMFADevices` | Lists the virtual MFA devices defined in the Amazon Web Services account by assignment status. | [operations-3.md](operations-3.md#listvirtualmfadevices) |
+| `PutAccountProperties` | Sets account-level properties for the caller's Amazon Web Services account. | [operations-3.md](operations-3.md#putaccountproperties) |
+| `PutGroupPolicy` | Adds or updates an inline policy document that is embedded in the specified IAM group. | [operations-3.md](operations-3.md#putgrouppolicy) |
+| `PutRolePermissionsBoundary` | Adds or updates the policy that is specified as the IAM role's permissions boundary. | [operations-3.md](operations-3.md#putrolepermissionsboundary) |
+| `PutRolePolicy` | Adds or updates an inline policy document that is embedded in the specified IAM role. | [operations-3.md](operations-3.md#putrolepolicy) |
+| `PutUserPermissionsBoundary` | Adds or updates the policy that is specified as the IAM user's permissions boundary. | [operations-3.md](operations-3.md#putuserpermissionsboundary) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `iam`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `iam`. | [shapes-2.md](shapes-2.md) |
