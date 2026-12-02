@@ -1,16 +1,16 @@
 ---
 name: aws-sdk-js
 description: >
-  AWS (Amazon Web Services) の AWS SDK for JavaScript v3 (@aws-sdk/client-*, Node.js/ブラウザ/React Native)。v2 移行(aws-sdk-js-codemod)・認証(IAM Identity Center/credential provider chain/fromSSO/fromIni/Cognito Identity)・Region・maxSockets/keep-alive/proxy/証明書・CORS・webpack・service object(Client+Command の send)・async/await/promise/callback・logger・S3 checksum・コード例(SES/SNS)。Bedrock provider は vercel-ai-sdk と別。
+  AWS (Amazon Web Services) の AWS SDK for JavaScript v3 (@aws-sdk/client-*,Node.js/ブラウザ/React Native)。v2 移行(aws-sdk-js-codemod)・認証(IAM Identity Center/credential provider chain/fromSSO/fromIni/Cognito Identity)・Region・maxSockets/keep-alive/proxy/証明書・CORS・webpack・service object(Client+Command send)・async/await/promise/callback・logger・S3 checksum・TLS・コード例(SES/SNS)。Bedrock provider は vercel-ai-sdk と別。
 user-invocable: false
 ---
 
 # aws-sdk-js
 
-AWS (Amazon Web Services) の AWS SDK for JavaScript v3 Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜3 部（12 カテゴリ 46 ページ）**。
+AWS (Amazon Web Services) の AWS SDK for JavaScript v3 Developer Guide を収録するスキル。手書きガイドの全 4 部（14 カテゴリ 57 ページ、公式ガイド 75 ページ分）を収録している。
 
-- 収録済み: 下のディレクトリ構成の 12 カテゴリ（概要・認証・SDK の設定・service object・非同期呼び出し・リクエスト / レスポンス・JSON・ログ・DynamoDB の account-based endpoints・S3 checksum・サービス別のコード例）
-- 未収録（今後追加）: 残りのガイド（v3 への移行の詳細、セキュリティ、Lambda・Lex のチュートリアルなど）。`@aws-sdk/client-*` の API リファレンスは対象外で、各パッケージの API は AWS SDK for JavaScript v3 API Reference を参照する
+- 収録済み: 下のディレクトリ構成の 14 カテゴリ（概要・認証・SDK の設定・service object・非同期呼び出し・リクエスト / レスポンス・JSON・ログ・DynamoDB の account-based endpoints・S3 checksum・サービス別と Lambda・Lex のコード例・セキュリティ・v3 移行の詳細）
+- 対象外: `@aws-sdk/client-*` の API リファレンス。各パッケージの API は AWS SDK for JavaScript v3 API Reference を参照する
 - `aws-services-index`（サービス名の逆引き）を別スキルとして追加予定
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
@@ -33,7 +33,9 @@ skills/aws-sdk-js/
     logging-aws-sdk-for-javascript-calls/     # logger、middleware ログ
     use-aws-account-based-endpoints-with/     # DynamoDB の accountIdEndpointMode
     amazon-s3-checksums/                      # S3 の ChecksumAlgorithm
-    code-examples-subset-with-guidance/       # サービス別のコード例、ES6 / CommonJS、EC2 上の Node.js
+    code-examples-subset-with-guidance/       # サービス別のコード例、Lambda・Lex のチュートリアル、ES6 / CommonJS、EC2 上の Node.js
+    security/                                 # IAM、データ保護・コンプライアンス・回復性、TLS の最小版の強制
+    migrate-to-v3/                            # v2 → v3 の client constructor・credential provider・S3・DynamoDB document client・waiter / signer
 ```
 
 各カテゴリに `README.md`（索引表）がある。
@@ -52,6 +54,8 @@ skills/aws-sdk-js/
 - コードの無い公式ページには、同じスキルの関連ページから転記した例を `Snippet taken from <URL>` の行付きで置いてある（`setting-credentials.md`・`setting-credentials-node.md`・`calling-services-asynchronously.md`・`sdk-code-samples.md`）
 - 公式の誤記や食い違い（React Native の入門の IAM ポリシーなど）は原文のまま残し、`## Notes` に書く
 - コード例のカテゴリでは、サービスの索引ページを個別ページの `###` の節に統合してある（統合した URL は Notes の `- Source:` 行）。nvm の `curl | bash` は 3 段に分け、SNS の出力例の実在風の値はプレースホルダー化した（Adapted）
+- Lambda・Lex のチュートリアルは CloudFormation で IAM リソースを作り、Lex は guest 用の unauthenticated role を使うため、例示用の広い権限として扱い本番では絞る。公式コードの明らかな誤り（import の綴り・未定義変数・未 await）は Adapted で直し、`nodejs12.x` などの古い runtime は原文のまま `## Notes` に確認先を書く
+- `security/` は IAM・データ保護・コンプライアンス・回復性・インフラのセキュリティ（TLS 1.2 必須）を `security-iam.md` と `enforcing-tls.md` に統合した。`migrate-to-v3/` の `migrate-service-client-notes.md` は補足ドキュメントの表（`migrate-supp-docs`）を含む
 - 版の条件: DynamoDB の account-based endpoints は 3.656.0 以上、S3 の CRC32 既定は 3.729.0 以降
 - 版: ガイドの Document history の最新エントリは 2025-04-10、取得日は 2026-12-02
 
@@ -59,27 +63,23 @@ skills/aws-sdk-js/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| SDK の概要・Node.js / ブラウザでの使い方・Amplify との関係を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
-| `npm install @aws-sdk/client-<service>` とクライアントの読み込み（import）を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
-| v2 から v3 へ移行したい（aws-sdk-js-codemod、modular packages、middleware stack、`.send` と Command） | overview | [references/overview/README.md](references/overview/README.md) |
-| IAM Identity Center（`aws sso login`、shared config の `sso_session`）で SDK を認証したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
-| Node.js / ブラウザ / React Native で S3 を呼ぶ入門のサンプルを動かしたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
-| service 単位の設定（Region・maxAttempts をクライアントの constructor に渡す）を知りたい | configure-the-sdk-for-javascript | [references/configure-the-sdk-for-javascript/README.md](references/configure-the-sdk-for-javascript/README.md) |
-| Region の決め方（constructor・`AWS_REGION`・shared config の優先順）を知りたい | configure-the-sdk-for-javascript | [references/configure-the-sdk-for-javascript/README.md](references/configure-the-sdk-for-javascript/README.md) |
-| credentials の設定（credential provider chain、`fromEnv` / `fromSSO` / `fromIni`、EC2 / Lambda のロール、Cognito Identity）を知りたい | configure-the-sdk-for-javascript | [references/configure-the-sdk-for-javascript/README.md](references/configure-the-sdk-for-javascript/README.md) |
-| Node.js の接続設定（maxSockets、keep-alive、proxy、証明書の登録）を知りたい | configure-the-sdk-for-javascript | [references/configure-the-sdk-for-javascript/README.md](references/configure-the-sdk-for-javascript/README.md) |
-| ブラウザ向けの CORS 設定・webpack でのバンドルを知りたい | configure-the-sdk-for-javascript | [references/configure-the-sdk-for-javascript/README.md](references/configure-the-sdk-for-javascript/README.md) |
-| service object（クライアント）の作成、Command の `send`、`@smithy/types` の型ヘルパーを知りたい | create-and-call-service-objects | [references/create-and-call-service-objects/README.md](references/create-and-call-service-objects/README.md) |
-| async/await・promise・callback のどれで呼ぶか、書き方を知りたい | call-services-asynchronously | [references/call-services-asynchronously/README.md](references/call-services-asynchronously/README.md) |
-| request の送り方（client 初期化、request object、Command の `send`）を知りたい | create-service-client-requests | [references/create-service-client-requests/README.md](references/create-service-client-requests/README.md) |
-| レスポンスの読み方、エラー処理（`e.name` による例外の分岐）を知りたい | handle-service-client-responses | [references/handle-service-client-responses/README.md](references/handle-service-client-responses/README.md) |
-| JSON をサービス呼び出しの引数に渡す方法を知りたい | work-with-json | [references/work-with-json/README.md](references/work-with-json/README.md) |
-| `logger` や `middlewareStack` で SDK 呼び出しをログ出力したい | logging-aws-sdk-for-javascript-calls | [references/logging-aws-sdk-for-javascript-calls/README.md](references/logging-aws-sdk-for-javascript-calls/README.md) |
-| DynamoDB の account-based endpoints（`accountIdEndpointMode`、`AWS_ACCOUNT_ID_ENDPOINT_MODE`）を無効化したい | use-aws-account-based-endpoints-with | [references/use-aws-account-based-endpoints-with/README.md](references/use-aws-account-based-endpoints-with/README.md) |
-| S3 の checksum（`ChecksumAlgorithm`、事前計算、`@aws-sdk/lib-storage` の `Upload`）を使いたい | amazon-s3-checksums | [references/amazon-s3-checksums/README.md](references/amazon-s3-checksums/README.md) |
-| ES6 の例を CommonJS（`require` / `module.exports`）に変換したい | code-examples-subset-with-guidance | [references/code-examples-subset-with-guidance/README.md](references/code-examples-subset-with-guidance/README.md) |
-| MediaConvert / Polly / Redshift / SES / SNS / Transcribe を SDK から呼ぶコード例を知りたい | code-examples-subset-with-guidance | [references/code-examples-subset-with-guidance/README.md](references/code-examples-subset-with-guidance/README.md) |
-| EC2 インスタンスに nvm で Node.js を用意したい | code-examples-subset-with-guidance | [references/code-examples-subset-with-guidance/README.md](references/code-examples-subset-with-guidance/README.md) |
+| SDK の概要・Node.js / ブラウザでの使い方・`npm install @aws-sdk/client-<service>`・v2 から v3 への移行（aws-sdk-js-codemod、`.send` と Command） | overview | [README](references/overview/README.md) |
+| IAM Identity Center（`aws sso login`、`sso_session`）での認証、Node.js / ブラウザ / React Native の入門サンプル | get-started | [README](references/get-started/README.md) |
+| service 単位の設定（Region・maxAttempts を client の constructor に渡す）と Region の決め方（constructor・`AWS_REGION`・shared config の優先順） | configure-the-sdk-for-javascript | [README](references/configure-the-sdk-for-javascript/README.md) |
+| credentials の設定（credential provider chain、`fromEnv` / `fromSSO` / `fromIni`、EC2 / Lambda のロール、Cognito Identity） | configure-the-sdk-for-javascript | [README](references/configure-the-sdk-for-javascript/README.md) |
+| Node.js の接続設定（maxSockets、keep-alive、proxy、証明書の登録）、ブラウザ向けの CORS 設定・webpack でのバンドル | configure-the-sdk-for-javascript | [README](references/configure-the-sdk-for-javascript/README.md) |
+| service object（クライアント）の作成、Command の `send`、`@smithy/types` の型ヘルパー | create-and-call-service-objects | [README](references/create-and-call-service-objects/README.md) |
+| async/await・promise・callback のどれで呼ぶか、書き方 | call-services-asynchronously | [README](references/call-services-asynchronously/README.md) |
+| request の送り方（client 初期化、request object、Command の `send`） | create-service-client-requests | [README](references/create-service-client-requests/README.md) |
+| レスポンスの読み方、エラー処理（`e.name` による例外の分岐） | handle-service-client-responses | [README](references/handle-service-client-responses/README.md) |
+| JSON をサービス呼び出しの引数に渡す方法 | work-with-json | [README](references/work-with-json/README.md) |
+| `logger` や `middlewareStack` で SDK 呼び出しをログ出力したい | logging-aws-sdk-for-javascript-calls | [README](references/logging-aws-sdk-for-javascript-calls/README.md) |
+| DynamoDB の account-based endpoints（`accountIdEndpointMode`）を無効化したい | use-aws-account-based-endpoints-with | [README](references/use-aws-account-based-endpoints-with/README.md) |
+| S3 の checksum（`ChecksumAlgorithm`、事前計算、`@aws-sdk/lib-storage` の `Upload`）を使いたい | amazon-s3-checksums | [README](references/amazon-s3-checksums/README.md) |
+| ES6 の例を CommonJS（`require`）に変換、MediaConvert / Polly / Redshift / SES / SNS / Transcribe のコード例、EC2 に nvm で Node.js を用意 | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
+| API Gateway 経由の Lambda 呼び出し・スケジュール実行の Lambda・Lex チャットボットのチュートリアル | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
+| IAM・データ保護・コンプライアンスなどのセキュリティ、TLS の最小版（1.2 / 1.3）の強制・確認（`--tls-min-v1.2`、`minVersion`） | security | [README](references/security/README.md) |
+| v2 の config / credential provider / S3 / DynamoDB document client / waiter・signer を v3 に置き換えたい | migrate-to-v3 | [README](references/migrate-to-v3/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
@@ -101,6 +101,6 @@ skills/aws-sdk-js/
 - AWS ドキュメント中のコード（各ページの fenced code）は MIT-0
 - Apache-2.0 の素材（Smithy モデルや botocore 由来のページ）は本スキルの現在の収録範囲に無い。LICENSE.md の Apache-2.0 の章は他の `aws-*` スキルと共通の草案どおり
 
-改変内容: 抜粋、トピック単位のページへの再構成、短い公式ページの統合、コードの無いページへの同スキル内からのコードの転記（`Snippet taken from` 行付き）、安全性のための例の置き換え（`curl | bash` の分割、出力例の実在値のプレースホルダー化）、callout の GitHub alert 記法への変換、Topics 一覧・画像・フィードバックの文の省略、markdownlint に合わせた機械的変更（リンク文字列・強調記号内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、短い公式ページの統合、コードの無いページへの同スキル内からのコードの転記（`Snippet taken from` 行付き）、安全性のための例の置き換え（`curl | bash` の分割、出力例の実在値のプレースホルダー化）、callout の GitHub alert 記法への変換、Topics 一覧・画像・フィードバックの文の省略、タブ表示の見出し化、構文誤り・未定義変数の修正（Adapted）、markdownlint に合わせた機械的変更（リンク文字列・強調記号内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
