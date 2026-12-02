@@ -192,19 +192,17 @@ Create an object to pass the `Domain` parameter for the `VerifyDomainIdentityCom
 > [!NOTE]
 > Replace {{DOMAIN\_NAME}} with the domain name.
 
+Adapted (not in the official docs): the `@aws-doc-sdk-examples/lib/utils/util-string.js` helpers (`getUniqueName`, `postfix`) are internal to the sample repository and not installable; they are replaced with explicit placeholder values that you must replace with your own.
+
 ```javascript
 import { VerifyDomainIdentityCommand } from "@aws-sdk/client-ses";
-import {
-  getUniqueName,
-  postfix,
-} from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
 /**
  * You must have access to the domain's DNS settings to complete the
  * domain verification process.
  */
-const DOMAIN_NAME = postfix(getUniqueName("Domain"), ".example.com");
+const DOMAIN_NAME = "DOMAIN_NAME"; // Replace with a domain you own, e.g. "example.com".
 
 const createVerifyDomainIdentityCommand = () => {
   return new VerifyDomainIdentityCommand({ Domain: DOMAIN_NAME });
@@ -302,6 +300,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: one example calls `DeleteIdentityCommand`, which deletes the identity given in `IDENTITY_EMAIL`.
 - Source inconsistency: the source link for "Overview of Amazon SES sending authorization" has a malformed target (`Amazon Simple Email Service Developer Guidesending-authorization-overview.html`). The text is kept as written, with a line break between the link text and the target so that it is not rendered as a broken link. The intended page is probably https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-overview.html (not verified).
+- Adapted from the official docs: the internal `util-string.js` helper import is removed and `DOMAIN_NAME` is an explicit placeholder.
 - Adapted from the official docs: `run().then(console.log);` is added at the end of each example so that running it with `node` actually calls AWS (the source only defines `run`).
 
 ## Related

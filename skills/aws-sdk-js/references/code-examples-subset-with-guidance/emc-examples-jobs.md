@@ -187,7 +187,13 @@ const params = {
 
 After creating the job parameters JSON, call the asynchronous `run` method to invoke a `MediaConvert` client service object, passing the parameters. The ID of the job created is returned in the response `data`.
 
+Adapted (not in the official docs): the `CreateJobCommand` and `emcClient` imports are added so that the example runs together with the `params` object above (the source omits them; `emcClient` is the client module shown in the other examples on this page).
+
 ```javascript
+import { CreateJobCommand } from "@aws-sdk/client-mediaconvert";
+import { emcClient } from "./libs/emcClient.js";
+
+// `params` is the job definition object shown above.
 const run = async () => {
   try {
     const data = await emcClient.send(new CreateJobCommand(params));
@@ -288,6 +294,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-jobs.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-jobs.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "AWS Elemental MediaConvert examples" (decision 2026-12-02).
+- Adapted from the official docs: the create example adds the `CreateJobCommand` / `emcClient` imports that the source omits.
 - Adapted from the official docs: the run command for the cancel example is `node emc_canceljob.js` (the source says `ec2_canceljob.js`, which does not match the file name created in the text).
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 

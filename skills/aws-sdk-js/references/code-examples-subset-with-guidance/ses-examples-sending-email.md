@@ -157,23 +157,21 @@ Create an object to pass the parameter values that define the email to be sent, 
 > [!NOTE]
 > Replace {{REGION}} with your AWS Region, {{USER}} with the name and email address to send the email to, {{VERIFIED\_EMAIL}} with the email address to the send the email from, and {{TEMPLATE\_NAME}} with the name of the template.
 
+Adapted (not in the official docs): the `@aws-doc-sdk-examples/lib/utils/util-string.js` helpers (`getUniqueName`, `postfix`) are internal to the sample repository and not installable; they are replaced with explicit placeholder values that you must replace with your own.
+
 ```javascript
 import { SendTemplatedEmailCommand } from "@aws-sdk/client-ses";
-import {
-  getUniqueName,
-  postfix,
-} from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
 /**
  * Replace this with the name of an existing template.
  */
-const TEMPLATE_NAME = getUniqueName("ReminderTemplate");
+const TEMPLATE_NAME = "TEMPLATE_NAME";
 
 /**
  * Replace these with existing verified emails.
  */
-const VERIFIED_EMAIL = postfix(getUniqueName("Bilbo"), "@example.com");
+const VERIFIED_EMAIL = "VERIFIED_EMAIL_1@example.com";
 
 const USER = { firstName: "Bilbo", emailAddress: VERIFIED_EMAIL };
 
@@ -254,24 +252,22 @@ Create an object to pass the parameter values that define the email to be sent, 
 > [!NOTE]
 > Replace {{USERS}} with the names and email addresses to send the email to, {{VERIFIED\_EMAIL\_1}} with the email address to the send the email from, and {{TEMPLATE\_NAME}} with the name of the template.
 
+Adapted (not in the official docs): the `@aws-doc-sdk-examples/lib/utils/util-string.js` helpers (`getUniqueName`, `postfix`) are internal to the sample repository and not installable; they are replaced with explicit placeholder values that you must replace with your own.
+
 ```javascript
 import { SendBulkTemplatedEmailCommand } from "@aws-sdk/client-ses";
-import {
-  getUniqueName,
-  postfix,
-} from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
 /**
  * Replace this with the name of an existing template.
  */
-const TEMPLATE_NAME = getUniqueName("ReminderTemplate");
+const TEMPLATE_NAME = "TEMPLATE_NAME";
 
 /**
  * Replace these with existing verified emails.
  */
-const VERIFIED_EMAIL_1 = postfix(getUniqueName("Bilbo"), "@example.com");
-const VERIFIED_EMAIL_2 = postfix(getUniqueName("Frodo"), "@example.com");
+const VERIFIED_EMAIL_1 = "VERIFIED_EMAIL_1@example.com";
+const VERIFIED_EMAIL_2 = "VERIFIED_EMAIL_2@example.com";
 
 const USERS = [
   { firstName: "Bilbo", emailAddress: VERIFIED_EMAIL_1 },
@@ -337,6 +333,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-sending-email.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-sending-email.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
+- Adapted from the official docs: the internal `util-string.js` helper import is removed; template name and verified email addresses are explicit placeholders (the template must exist and the addresses must be verified in SES).
 - Adapted from the official docs: `run().then(console.log);` is added at the end of each example so that running it with `node` actually calls AWS (the source only defines `run`).
 
 ## Related

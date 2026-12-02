@@ -75,7 +75,7 @@ const params = {
   IamRoles: ["IAM_ROLE_ARN"], // Optional - the ARN of an IAM role with permissions your cluster needs to access other AWS services on your behalf, such as Amazon S3.
   ClusterSubnetGroupName: "CLUSTER_SUBNET_GROUPNAME", //Optional - the name of a cluster subnet group to be associated with this cluster. Defaults to 'default' if not specified.
   DBName: "DATABASE_NAME", // Optional - defaults to 'dev' if not specified
-  Port: "PORT_NUMBER", // Optional - defaults to '5439' if not specified
+  Port: 5439, // Optional - a number (not a string); defaults to 5439 if not specified
 };
 
 const run = async () => {
@@ -224,7 +224,9 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 Create a Node.js module with the file named `redshift-delete-clusters.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. Specify the AWS Region, the name of the cluster you want to modify, and new master user password. The specify if you want to save a final snapshot of the cluster before deleting, and if so the ID of the snapshot.
 
 > [!NOTE]
-> Replace {{CLUSTER\_NAME}} with the name of the cluster. For the {{SkipFinalClusterSnapshot}}, specify whether to create a final snapshot of the cluster before deleting it. If you specify 'false', specify the id of the final cluster snapshot in {{CLUSTER\_SNAPSHOT\_ID}}. You can get this ID by clicking the link in the **Snapshots** column for the cluster on the **Clusters** dashboard, and scrolling down to the **Snapshots** pane. Note that the stem `rs:` is not part of the snapshot ID.
+> Replace {{CLUSTER\_NAME}} with the name of the cluster. For the {{SkipFinalClusterSnapshot}}, specify whether to create a final snapshot of the cluster before deleting it. If you specify 'false', specify the id of the final cluster snapshot in {{CLUSTER\_SNAPSHOT\_ID}}. You can get this ID by clicking the link in the **Snapshots** column for the cluster on the **Clusters** dashboard, and scrolling down to the **Snapshots** pane. Note that the stem `rs:` is not part of the snapshot ID. (Adapted: in the example below the value is the name of the new final snapshot to create, not an existing ID; see the Notes.)
+
+Adapted (not in the official docs): `FinalClusterSnapshotIdentifier` is the name of the new final snapshot that Redshift creates when the cluster is deleted, so it must be an unused name (an existing snapshot ID makes the request fail); the source tells you to use an existing snapshot ID.
 
 ```javascript
 // Import required AWS SDK clients and commands for Node.js
@@ -234,7 +236,7 @@ import { redshiftClient } from "./libs/redshiftClient.js";
 const params = {
   ClusterIdentifier: "CLUSTER_NAME",
   SkipFinalClusterSnapshot: false,
-  FinalClusterSnapshotIdentifier: "CLUSTER_SNAPSHOT_ID",
+  FinalClusterSnapshotIdentifier: "NEW_FINAL_SNAPSHOT_NAME", // a name not used by any existing snapshot
 };
 
 const run = async () => {
@@ -262,6 +264,8 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Redshift examples" (decision 2026-12-02).
 - Adapted from the official docs: the source passes `IAMRoleARN`, which does not exist on `CreateClusterCommand` input; it is replaced by `IamRoles` (array of role ARN strings).
+- Adapted from the official docs: `Port` is a number (`5439`), not the string placeholder `"PORT_NUMBER"` in the source, because the SDK input type is a number.
+- Adapted from the official docs: `FinalClusterSnapshotIdentifier` in the delete example is the name of the new final snapshot created on deletion and must not match an existing snapshot; the source's guidance to use an existing snapshot ID would make the request fail.
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive and billable: the create example starts a live cluster (standard Redshift usage fees apply until it is deleted), and the last example calls `DeleteClusterCommand` (with `SkipFinalClusterSnapshot: false` as in the source) to delete it.
 - `MasterUserPassword` values in the code are placeholders from the source; do not commit a real password.
