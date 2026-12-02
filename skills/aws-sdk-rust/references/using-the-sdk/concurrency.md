@@ -35,27 +35,46 @@ The following example task is to download all the files in an Amazon Simple Stor
 ```rust
 use aws_sdk_s3::{Client, Error};
 const EXAMPLE_BUCKET: &str = "amzn-s3-demo-bucket";  // Update to name of bucket you own.
+const DOWNLOAD_DIR: &str = "downloads";
 
 // This initialization function won't be reproduced in
 // examples following this one, in order to save space.
 async fn build_client_and_list_objects_to_download() -> (Client, Vec<String>) {
     let cfg = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
     let client = Client::new(&cfg);
-    let objects_to_download: Vec<_> = client
+    let objects_to_download: Vec<String> = client
         .list_objects_v2()
         .bucket(EXAMPLE_BUCKET)
+        .into_paginator()
         .send()
+        .try_collect()
         .await
         .expect("listing objects succeeds")
-        .contents()
         .into_iter()
-        .flat_map(aws_sdk_s3::types::Object::key)
-        .map(ToString::to_string)
+        .flat_map(|page| page.contents().to_vec())
+        .flat_map(|object| object.key().map(ToString::to_string))
+        // Keep only plain file names: no path separators, "." or "..".
+        .filter(|key| !key.is_empty() && key != "." && key != ".." && !key.contains(['/', '\\']))
         .collect();
 
     (client, objects_to_download)
 }
+
+// Saves into a dedicated directory and never overwrites an existing file.
+async fn save_new_file(key: &str, body: impl AsRef<[u8]>) {
+    use tokio::io::AsyncWriteExt;
+    tokio::fs::create_dir_all(DOWNLOAD_DIR).await.expect("create dir succeeds");
+    let mut file = tokio::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(std::path::Path::new(DOWNLOAD_DIR).join(key))
+        .await
+        .expect("file does not exist yet");
+    file.write_all(body.as_ref()).await.expect("write succeeds");
+}
 ```
+
+Adapted (not in the official docs): the listing is paginated with `into_paginator()` so buckets with more than 1,000 objects are fully listed, and `save_new_file` replaces the `write` calls in the examples below.
 
 ```rust
 #[tokio::main]
@@ -72,7 +91,7 @@ async fn main() {
             .await
             .expect("get_object succeeds");
         let body = res.body.collect().await.expect("reading body succeeds").into_bytes();
-        std::fs::write(object, body).expect("write succeeds");
+        save_new_file(&object, body).await;
     }
 }
 ```
@@ -135,7 +154,7 @@ async fn main() {
            // Note that we MUST use the async runtime's preferred way
            // of writing files. Otherwise, this call would block,
            // potentially causing a deadlock.
-            tokio::fs::write(object, body).await.expect("write succeeds");
+            save_new_file(&object, body).await;
         }
     });
 
@@ -181,7 +200,7 @@ async fn main() {
                 .await
                 .expect("get_object succeeds");
             let body = res.body.collect().await.expect("body succeeds").into_bytes();
-            tokio::fs::write(object, body).await.expect("write succeeds");
+            save_new_file(&object, body).await;
             std::mem::drop(permit);
         }
     });
@@ -242,7 +261,7 @@ async fn main() {
                 .await
                 .expect("get_object succeeds");
             let body = res.body.collect().await.expect("body succeeds").into_bytes();
-            tokio::fs::write(object, body).await.expect("write succeeds");
+            save_new_file(&object, body).await;
             std::mem::drop(permit);
         })
     });
@@ -269,6 +288,7 @@ In addition to the guided examples that are in the *AWS Lambda Developer Guide*,
 
 ## Notes
 
+- Adapted from the official docs: keys are restricted to plain file names, files are written into `downloads/` with `create_new` (no overwrite), and the listing uses `into_paginator()` so buckets with more than 1,000 objects are fully listed.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Creating Lambda functions in the AWS SDK for Rust" (decision 2026-12-02).
 - Distance: the Lambda section covers only the SDK for Rust side of AWS Lambda; other platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills, and Lambda function development itself by the `aws-lambda` skill.

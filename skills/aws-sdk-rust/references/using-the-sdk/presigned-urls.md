@@ -18,6 +18,8 @@ The AWS SDK for Rust provides a `presigned()` method on operation fluent-builder
 
 The following example creates a presigned `GetObject` request for Amazon S3. The request is valid for 5 minutes after creation.
 
+Adapted (not in the official docs): `bucket` and `key` are set because `GetObject` requires both; the names are placeholders.
+
 ```rust
 use std::time::Duration;
 use aws_config::BehaviorVersion;
@@ -30,6 +32,8 @@ let config = aws_config::defaults(BehaviorVersion::latest())
 let s3 = aws_sdk_s3::Client::new(&config);
 
 let presigned = s3.get_object()
+    .bucket("amzn-s3-demo-bucket")
+    .key("example-object-key")
     .presigned(
         PresigningConfig::builder()
             .expires_in(Duration::from_secs(60 * 5))
@@ -57,8 +61,12 @@ aws-sdk-s3 = { version = "1", features = ["http-1x"] }
 
 Source file:
 
+Adapted (not in the official docs): `bucket` and `key` are set because `PutObject` requires both; the names are placeholders.
+
 ```rust
 let presigned = s3.put_object()
+    .bucket("amzn-s3-demo-bucket")
+    .key("example-object-key")
     .presigned(
         PresigningConfig::builder()
             .expires_in(Duration::from_secs(60 * 5))
@@ -134,6 +142,7 @@ signing_instructions.apply_to_request_http1x(&mut my_req);
 
 ## Notes
 
+- Adapted from the official docs: the `GetObject` and `PutObject` examples set the required `bucket` and `key` (placeholder values); without them `presigned()` returns an error.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/presigned-urls.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/presigned-urls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 
 ## Related
