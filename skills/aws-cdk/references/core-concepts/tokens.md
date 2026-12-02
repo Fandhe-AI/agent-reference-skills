@@ -334,7 +334,7 @@ class CdkDemoAppStack(Stack):
         # Check if bucket name is a token. If not, check if length is less than 10 characters
         if Token.is_unresolved(my_bucket_name):
             print("Token identified.")
-        elif not Token.is_unresolved(my_bucket_name) and len(my_bucket_name) < 10:
+        elif not Token.is_unresolved(my_bucket_name) and len(my_bucket_name) > 10:
             raise ValueError("Maximum length for name is 10 characters.")
 
         # ...
@@ -859,7 +859,7 @@ The following example creates an Auto Scaling group whose capacity is determined
 let actualValue: number;
 
 new AutoScalingGroup(this, 'Group', {
-  desiredCapacity: Lazy.numberValue({
+  desiredCapacity: Lazy.number({
     produce(context) {
       return actualValue;
     }
@@ -874,7 +874,7 @@ actualValue = 10;
 let actualValue;
 
 new AutoScalingGroup(this, 'Group', {
-  desiredCapacity: Lazy.numberValue({
+  desiredCapacity: Lazy.number({
     produce(context) {
       return (actualValue);
     }
@@ -893,7 +893,7 @@ class Producer:
 actual_value = None
 
 AutoScalingGroup(self, "Group",
-    desired_capacity=Lazy.number_value(Producer(lambda context: actual_value))
+    desired_capacity=Lazy.number(Producer(lambda context: actual_value))
 )
 
 # At some later point
@@ -930,6 +930,8 @@ string = stack.to_json_string(dict(value=bucket.bucket_name))
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/tokens.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/tokens.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
+- Corrected from the official docs: `Lazy.numberValue` / `Lazy.number_value` do not exist in CDK v2; the API is `Lazy.number` with a producer object whose `produce(context)` returns the value.
+- Corrected from the official docs: the Python name-length check used `len(my_bucket_name) < 10`, which contradicts the error message and the TypeScript / JavaScript examples; it is `> 10`.
 
 ## Related
 

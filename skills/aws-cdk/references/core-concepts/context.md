@@ -209,17 +209,17 @@ from constructs import Construct
 
 class ExistsVpcStack(cdk.Stack):
 
-    def __init__(scope: Construct, id: str, **kwargs):
+    def __init__(self, scope: Construct, id: str, **kwargs):
 
         super().__init__(scope, id, **kwargs)
 
         vpcid = self.node.try_get_context("vpcid")
         vpc = ec2.Vpc.from_lookup(self, "VPC", vpc_id=vpcid)
 
-        pubsubnets = vpc.select_subnets(subnetType=ec2.SubnetType.PUBLIC)
+        pubsubnets = vpc.select_subnets(subnet_type=ec2.SubnetType.PUBLIC)
 
         cdk.CfnOutput(self, "publicsubnets",
-            value=pubsubnets.subnet_ids.to_string())
+            value=",".join(pubsubnets.subnet_ids))
 ```
 
 You can use `cdk diff` to see the effects of passing in a context value on the command line:
@@ -279,6 +279,7 @@ $ cdk context -j
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/context.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/context.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java and C# blocks and their one-line prose were omitted.
+- Corrected from the official docs: the Python `__init__` now takes `self`; `select_subnets` takes `subnet_type=` (snake_case); `subnet_ids` is a list, so it is joined with `",".join(...)` instead of the nonexistent `to_string()`.
 
 ## Related
 

@@ -62,22 +62,22 @@ The first argument of the methods in a Grants class (or the **grant** methods in
 
 Other entities can also be granted permissions. For example, later in this topic, we show how to grant a CodeBuild project access to an Amazon S3 bucket. Generally, the associated role is obtained via a `role` property on the entity being granted access.
 
-Resources that use execution roles, such as [`lambda.Function`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html), also implement `IGrantable`, so you can grant them access directly instead of granting access to their role. For example, if `bucket` is an Amazon S3 bucket, and `function` is a Lambda function, the following code grants the function read access to the bucket.
+Resources that use execution roles, such as [`lambda.Function`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html), also implement `IGrantable`, so you can grant them access directly instead of granting access to their role. For example, if `bucket` is an Amazon S3 bucket, and `myFunction` is a Lambda function, the following code grants the function read access to the bucket.
 
 For convenience, L2 constructs also offer a `grants` property that returns an instance of the corresponding Grants class.
 
 **Example**  
 
 ```typescript
-bucket.grants.read(function);
+bucket.grants.read(myFunction);
 ```
 
 ```javascript
-bucket.grants.read(function);
+bucket.grants.read(myFunction);
 ```
 
 ```python
-bucket.grants.read(function)
+bucket.grants.read(my_function)
 ```
 
 Sometimes permissions must be applied while your stack is being deployed. One such case is when you grant an AWS CloudFormation custom resource access to some other resource. The custom resource will be invoked during deployment, so it must have the specified permissions at deployment time.
@@ -101,7 +101,7 @@ custom.node.addDependency(grant);
 ```
 
 ```python
-grant = bucket.grants.read(function)
+grant = bucket.grants.read(my_function)
 custom = CustomResource(...)
 custom.node.add_dependency(grant)
 ```
@@ -291,7 +291,7 @@ bucket.add_to_resource_policy(iam.PolicyStatement(
     effect=iam.Effect.ALLOW,
     actions=["s3:SomeAction"],
     resources=[bucket.bucket_arn],
-    principals=role))
+    principals=[role]))
 ```
 
 ### Using external IAM objects
@@ -320,6 +320,7 @@ Policies (including managed policies) can be used in similar fashion using the f
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java and C# blocks and their one-line prose were omitted.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
 - Distance: IAM itself (policies, roles, the IAM service) is covered by the aws-iam skill; this page covers how the AWS Construct Library expresses principals, grants and roles.
+- Corrected from the official docs: `function` is a reserved word in JavaScript / TypeScript, so the example variable is `myFunction` (Python: `my_function`); `PolicyStatement` `principals` takes a list, so Python passes `principals=[role]`.
 
 ## Related
 

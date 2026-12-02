@@ -111,7 +111,7 @@ The code for the main AWS CDK app should look like the following.
 
 ```javascript
 import * as cdk from 'aws-cdk-lib';
-import { Constructs } from 'constructs';
+import { Construct } from 'constructs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as path from 'path';
 
@@ -121,7 +121,7 @@ export class HelloAssetStack extends cdk.Stack {
 
     new lambda.Function(this, 'myLambdaFunction', {
       code: lambda.Code.fromAsset(path.join(__dirname, 'handler')),
-      runtime: lambda.Runtime.PYTHON_3_6,
+      runtime: lambda.Runtime.PYTHON_3_12,
       handler: 'index.lambda_handler'
     });
   }
@@ -139,7 +139,7 @@ class HelloAssetStack extends cdk.Stack {
 
     new lambda.Function(this, 'myLambdaFunction', {
       code: lambda.Code.fromAsset(path.join(__dirname, 'handler')),
-      runtime: lambda.Runtime.PYTHON_3_6,
+      runtime: lambda.Runtime.PYTHON_3_12,
       handler: 'index.lambda_handler'
     });
   }
@@ -162,7 +162,7 @@ class HelloAssetStack(Stack):
 
         lambda_.Function(self, 'myLambdaFunction',
             code=lambda_.Code.from_asset(os.path.join(dirname, 'handler')),
-            runtime=lambda_.Runtime.PYTHON_3_6,
+            runtime=lambda_.Runtime.PYTHON_3_12,
             handler="index.lambda_handler")
 ```
 
@@ -188,8 +188,8 @@ const imageAsset = new Asset(this, "SampleAsset", {
 });
 
 new lambda.Function(this, "myLambdaFunction", {
-  code: lambda.Code.asset(path.join(__dirname, "handler")),
-  runtime: lambda.Runtime.PYTHON_3_6,
+  code: lambda.Code.fromAsset(path.join(__dirname, "handler")),
+  runtime: lambda.Runtime.PYTHON_3_12,
   handler: "index.lambda_handler",
   environment: {
     'S3_BUCKET_NAME': imageAsset.s3BucketName,
@@ -208,8 +208,8 @@ const imageAsset = new Asset(this, "SampleAsset", {
 });
 
 new lambda.Function(this, "myLambdaFunction", {
-  code: lambda.Code.asset(path.join(__dirname, "handler")),
-  runtime: lambda.Runtime.PYTHON_3_6,
+  code: lambda.Code.fromAsset(path.join(__dirname, "handler")),
+  runtime: lambda.Runtime.PYTHON_3_12,
   handler: "index.lambda_handler",
   environment: {
     'S3_BUCKET_NAME': imageAsset.s3BucketName,
@@ -231,8 +231,8 @@ image_asset = Asset(self, "SampleAsset",
     path=os.path.join(dirname, "images/my-image.png"))
 
 lambda_.Function(self, "myLambdaFunction",
-    code=lambda_.Code.asset(os.path.join(dirname, "handler")),
-    runtime=lambda_.Runtime.PYTHON_3_6,
+    code=lambda_.Code.from_asset(os.path.join(dirname, "handler")),
+    runtime=lambda_.Runtime.PYTHON_3_12,
     handler="index.lambda_handler",
     environment=dict(
         S3_BUCKET_NAME=image_asset.s3_bucket_name,
@@ -503,6 +503,9 @@ To add these metadata entries to a resource, use the `asset.addResourceMetadata`
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
 - The embedded tutorial video (an image link) was omitted; its one-line introduction was kept.
 - Distance: Docker image assets are built from a local Docker context; building and running images is covered by the docker skill. The Lambda function examples use AWS Lambda; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: `import { Constructs } from 'constructs'` is `import { Construct } from 'constructs'` (the package exports `Construct`).
+- Corrected from the official docs: `Code.asset()` does not exist in CDK v2; it is `Code.fromAsset()` (Python: `Code.from_asset()`).
+- Corrected from the official docs: Python 3.6 (`Runtime.PYTHON_3_6`) is a deprecated Lambda runtime that can no longer be used for new functions; the examples use `Runtime.PYTHON_3_12`. Choose a currently supported runtime.
 
 ## Related
 

@@ -100,7 +100,7 @@ class BucketVersioningChecker {
       // can be a token (IResolvable).
       if (!node.versioningConfiguration
         || !Tokenization.isResolvable(node.versioningConfiguration)
-            && node.versioningConfiguration.status !== 'Enabled')) {
+            && node.versioningConfiguration.status !== 'Enabled') {
         Annotations.of(node).addError('Bucket versioning is not enabled');
       }
     }
@@ -135,6 +135,7 @@ Aspects.of(stack).add(BucketVersioningChecker())
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/aspects.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/aspects.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
+- Corrected from the official docs: the JavaScript `BucketVersioningChecker` condition had an unbalanced closing parenthesis; parentheses are now balanced.
 
 ## Related
 
