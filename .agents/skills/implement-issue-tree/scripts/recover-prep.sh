@@ -1,60 +1,22 @@
 #!/usr/bin/env bash
 # recover-prep.sh — Recover の機械的な部分（対象ブランチの解決・未コミット変更の WIP コミット・base の取得・差分の有無）を決定的に行う
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、Recover エージェントが 1 回実行する）:
-#   bash recover-prep.sh --base BASE [--worktree PATH] [--branch BRANCH]
-#     --worktree  状態ファイルに記録されていた旧 worktree のパス（無ければ branch だけの残骸）
-#     --branch    状態ファイルに記録されていたブランチ名（参考値。worktree の HEAD と食い違えば HEAD を使う）
-#
-# 役割: recoverPrompt が文章で持っていた「worktree の HEAD からのブランチ解決 → 未コミット変更の WIP コミット → origin/<base> の取得 →
-#       base との差分の有無」を、判断を挟まない固定のコマンド列として持つ（Issue #603 第 9 弾）。エージェントに残るのは、継続か破棄かの判断と
-#       回復ブリーフ（done / remaining / broken）の作成だけである。ブランチの削除・worktree の削除・push は行わない（削除は worktree-remove.sh）。
-#   1. 旧 worktree の状態を調べる（無い = dead worktree、メイン worktree、登録されていない、git がそのパス自身を指さない、登録済みで実体が一致）。
-#      live なら `git symbolic-ref` の HEAD を対象ブランチにする（state のブランチと食い違えば HEAD を優先する）。dead は記録されたブランチを使う。
-#      メイン・未登録・不一致・detached・base と同名は確定せず（resolved:false）、何も書かない
-#      例外（Issue #731）: live で detached のとき、状態のブランチ先端が HEAD の祖先・どの worktree も使用中でない・途中状態でない、をすべて満たせば
-#      `git update-ref`（旧値つき）でブランチを HEAD まで進め、update-ref の 1 トランザクション（HEAD の旧値つき symref-update + ブランチ先端の verify）で worktree をそのブランチへ付け直してから通常の live として進める
-#   2. live のとき、未コミット変更があれば WIP コミットを作る。汚れの観測は worktree-remove.sh と同じ対象の
-#      `git -c core.excludesFile= status --porcelain=v2 -z -uall --ignore-submodules=all` に、それが隠す未初期化 submodule の gitlink だけの変更
-#      （index と HEAD の木の gitlink の差。Issue #867）を足したもの（利用者の status.showUntrackedFiles や
-#      グローバルの除外に左右されない。-z はパスの C 引用〔非 ASCII・"・\・タブ〕で入れ子の git リポジトリの検出が取りこぼすのを避けるため。
-#      worktree-remove.sh は行数だけを数え、引用で数は変わらないので -z なしのまま）。フックは通す（--no-verify を使わない）。退避完了（wipCommitted:true）の根拠はコミットの終了コードではなく、
-#      コミット後の同じ観測で汚れが無いこと。フックの拒否・フックによる書き換え・submodule 内の未コミットの変更・入れ子の git リポジトリ・
-#      未マージのエントリ・マージ／cherry-pick／revert／rebase の途中があれば false（推測で true にしない）。コミットの終了コードが成功でも、
-#      HEAD が進んでいない・進んだが前の HEAD との差分が空（フックが commit のあとで変更を捨てた）なら empty-commit・false。拒否されたときの add は戻さない（staged は worktree-remove.sh が汚れとして保持する）
-#      add -A は作業ツリーにディレクトリの無い gitlink を削除として index から落とすので、add の前の index を木に記録し、落ちた gitlink を戻してからコミットする
-#      （戻せなければコミットせず index を add の前に戻して commit-failed。Issue #867）
-#   3. 対象ブランチが確定したら `git fetch origin refs/heads/<base>:refs/remotes/origin/<base>` で base を最新化し、
-#      `git diff --quiet --no-ext-diff --ignore-submodules=none <base>...<branch>` で差分の有無を調べる（利用者の diff.ignoreSubmodules や
-#      diff.external に左右されない。submodule ポインタだけの変更も差分に数える）（fetch に失敗したら unknown。空とは扱わない）。差分があれば先行コミット数と変更ファイル数も出す
-# 使用中ブランチの解放（Issue #755）: detached の取り込みの前に、ブランチを checkout 中のメイン以外の worktree が使い捨て（lock の理由が Claude Code の形・clean・HEAD が先端・途中状態なし）で、
-#       かつこのランが所有する・終了済み（lock の pid が死んでいる、またはこのスクリプトの祖先 = 同じセッション）なら、HEAD.lock を排他作成した下で symref と先端を確かめ、先端のコミットへ detached にして解放する
-#       （非破壊。稼働中の別セッションの worktree は clean な瞬間でも解放しない。所有を確認できなければ保全）。
-#       先端が HEAD の祖先で途中状態でないときだけ。1 件でも資格の無い握り手があれば何も書かず従来どおり in-use で保全する。
-#       `--mode free --base BASE --branch BRANCH [--worktree PATH]` は解放だけを行う（WIP コミット・base の取得・差分は行わない）。resolved:false・reason:free-only で、
-#       detached は freed / none / in-use / failed / no-ref / base-branch。結果は助言的（ホストは判断に使わない）。
-# 初期化済み submodule の扱い: submodule の中は観測しない（--ignore-submodules=all。その config はエージェントが書ける場所にあり、中へ降りる git が
-#       そこのコマンドを実行し得る）。中の未コミットの変更の有無を言えないので、初期化済み submodule があれば WIP コミットを作らず（親の add・commit も submodule の中を観測する）wip:submodule・
-#       wipCommitted:false にする（discard の可否は worktree-remove.sh が初期化済み submodule の存在で保持として判定する）。
-# 付属 worktree の中の git: worktree-remove.sh と同じく、worktree の中で git を呼ぶ前に wr_gitlink_check（ファイルの読み取りだけの照合）を行う。通らなければ git を
-#       呼ばず、回復対象は mismatch（toplevel-mismatch）、握り手は解放しない（in-use）。握り手の HEAD.lock は照合済みの git ディレクトリへ書く。
-#       信頼する共通ディレクトリを求められない（リポジトリの外・カレントの付属 worktree が照合に通らない）ときは、--mode free を含めて git を 1 回も呼ばずに何もしない
-#       （list-failed。free は detached:failed）。信頼の起点はカレントのリポジトリに対する最初の git より前にファイルだけで求める（wr_trust_cwd）。
-#       初期化済み submodule があれば WIP コミットを作らない（add・commit が submodule の中を観測する）。フックは通す（WIP コミット。--no-verify を使わない）。
-# 出力: 標準出力の最後の 1 行が `RECOVER_PREP_RESULT {json}`。値は固定語彙・真偽・件数・40 桁 16 進の sha と、検証済みのブランチ名だけ
-#       （パス・hook の出力・外部由来の文字列を入れない。診断は標準エラーへ）。結果を出せたときは、失敗や未確定を含めて exit 0。
-#         {"resolved":bool,"reason":"…","branch":"…","source":"worktree|state|none","worktreeMissing":bool,
-#          "wip":"none|skipped|committed|commit-failed|empty-commit|unmerged|in-progress|nested-repo|submodule|residual-dirty|unverified","wipCommitted":bool,"dirty":N,
-#          "branchExists":bool,"branchSha":"<40 桁 | 空>","baseFetched":bool,"baseSha":"<40 桁 | 空>","diff":"empty|nonempty|unknown",
-#          "commitsAhead":N,"filesChanged":N}
-#         reason は resolved:false のときの理由（main-worktree / not-registered / toplevel-mismatch / detached / base-branch / no-target / list-failed）。
-#         dirty は WIP の前の汚れの行数（-1 = 確認できなかった。live 以外は 0）。commitsAhead と filesChanged は diff が nonempty のときだけ非 0。
-#         wipCommitted はホストの削除の第 1 層のゲートに使われるが、封筒は付けない（削除の実効ゲートは worktree-remove.sh が削除と同じプロセスで行う独立観測で、
-#         この値の偽装では破れない。references/script-trust-model.md の第 9 弾）。
-# 終了コード: 0 結果の行を出力した / 2 使い方の誤り（結果の行は出さない）/ 3 git が無い
-#       detached は live の worktree が detached だったときの取り込み結果（none|attached|failed、または取り込まなかった理由の語
-#       no-state-branch / base-branch / no-ref / in-use / in-progress / diverged / unknown）。attached は付け直して branch が確定したこと（Issue #731）。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
+#   bash recover-prep.sh --base BASE [--worktree PATH] [--branch BRANCH]（--worktree = 状態ファイルの旧 worktree のパス。無ければ branch だけの残骸。--branch = 記録されたブランチ名で参考値）
+#   bash recover-prep.sh --mode free --base BASE --branch BRANCH [--worktree PATH]   使用中ブランチの解放だけを行う（resolved:false・reason:free-only。結果は助言的でホストは判断に使わない）
+# 役割: worktree の HEAD からのブランチ解決 → 未コミット変更の WIP コミット → origin/<base> の取得 → base との差分の有無を、判断を挟まない固定のコマンド列にする。エージェントに残るのは継続か破棄かの判断と回復ブリーフの作成だけ。ブランチ・worktree の削除と push は行わない（削除は worktree-remove.sh）
+# 1. 旧 worktree の状態（dead worktree / メイン / 未登録 / git がそのパス自身を指さない / 登録済みで実体が一致）を調べる。live なら HEAD のブランチが対象（state と食い違えば HEAD を優先）、dead は記録されたブランチ。メイン・未登録・不一致・detached・base と同名は確定せず（resolved:false）何も書かない。
+#    live で detached のときは、状態のブランチ先端が HEAD の祖先・どの worktree も使用中でない・途中状態でない、をすべて満たせば update-ref の 1 トランザクション（HEAD の旧値つき symref-update + ブランチ先端の verify）で付け直して通常の live として進める
+# 2. live で未コミット変更があれば WIP コミットを作る（フックは通す。--no-verify を使わない）。汚れは worktree-remove.sh と同じ対象の `git -c core.excludesFile= status --porcelain=v2 -z -uall --ignore-submodules=all` に未初期化 submodule の gitlink だけの変更（index と HEAD の木の差）を足したもの（-z は入れ子の git リポジトリの検出がパスの C 引用で取りこぼすのを避ける）。
+#    退避完了（wipCommitted:true）の根拠はコミットの終了コードではなく、コミット後の同じ観測で汚れが無いこと。フックの拒否・書き換え・submodule 内の変更・入れ子の git リポジトリ・未マージのエントリ・マージ／cherry-pick／revert／rebase の途中は false（推測で true にしない）。HEAD が進まない・差分が空（フックが commit のあとで変更を捨てた）は empty-commit・false。
+#    add -A は作業ツリーにディレクトリの無い gitlink を index から落とすので、add 前の index を木に記録して戻してからコミットする（戻せなければコミットせず index を戻して commit-failed）。初期化済み submodule があれば、中を観測しない（その config はエージェントが書ける場所で、中へ降りる git がそこのコマンドを実行し得る）ので WIP コミットを作らず wip:submodule・wipCommitted:false
+# 3. 対象が確定したら `git fetch origin refs/heads/<base>:refs/remotes/origin/<base>` で base を最新化し、`git diff --quiet --no-ext-diff --ignore-submodules=none <base>...<branch>` で差分の有無を調べる（利用者の設定に左右されず、submodule ポインタだけの変更も差分）。fetch の失敗は unknown（空とは扱わない）。差分があれば先行コミット数と変更ファイル数も出す
+# 使用中ブランチの解放: detached の取り込みの前に、ブランチを checkout 中のメイン以外の worktree が使い捨て（lock の理由が Claude Code の形・clean・HEAD が先端・途中状態なし）かつこのランが所有する・終了済み（lock の pid が死んでいる、またはこのスクリプトの祖先 = 同じセッション）なら、HEAD.lock を排他作成した下で symref と先端を確かめ先端のコミットへ detached にして解放する（非破壊。稼働中の別セッションの worktree は clean でも解放せず、所有を確認できなければ保全。1 件でも資格の無い握り手があれば何も書かず in-use で保全）
+# 付属 worktree の中の git: worktree-remove.sh と同じく、中で git を呼ぶ前に wr_gitlink_check（ファイルの読み取りだけの照合）を行い、通らなければ git を呼ばず回復対象は mismatch（toplevel-mismatch）、握り手は解放しない。信頼する共通ディレクトリを求められない（リポジトリの外・カレントの付属 worktree が照合に通らない）ときは --mode free を含め git を 1 回も呼ばず何もしない（list-failed。free は detached:failed）。信頼の起点はカレントの最初の git より前にファイルだけで求める（wr_trust_cwd）
+# 出力: 標準出力の最後の 1 行が `RECOVER_PREP_RESULT {json}`（値は固定語彙・真偽・件数・40 桁 16 進の sha・検証済みのブランチ名だけ。パス・hook の出力・外部由来の文字列は入れず、診断は標準エラー）。結果を出せたら失敗や未確定を含め exit 0。
+#   {"resolved":bool,"reason":"…","branch":"…","source":"worktree|state|none","worktreeMissing":bool,"wip":"none|skipped|committed|commit-failed|empty-commit|unmerged|in-progress|nested-repo|submodule|residual-dirty|unverified","wipCommitted":bool,"dirty":N,"branchExists":bool,"branchSha":"<40 桁 | 空>","baseFetched":bool,"baseSha":"<40 桁 | 空>","diff":"empty|nonempty|unknown","commitsAhead":N,"filesChanged":N}
+#   reason は resolved:false のとき（main-worktree / not-registered / toplevel-mismatch / detached / base-branch / no-target / list-failed / free-only）。dirty は WIP 前の汚れの行数（-1 = 確認できなかった。live 以外は 0）。commitsAhead・filesChanged は diff が nonempty のときだけ非 0。detached は live の worktree が detached だったときの取り込み結果（none|attached|failed、取り込まなかった理由 no-state-branch / base-branch / no-ref / in-use / in-progress / diverged / unknown。free モードは freed / none / in-use / failed / no-ref / base-branch）
+#   wipCommitted はホストの削除の第 1 層のゲートに使われるが封筒は付けない（削除の実効ゲートは worktree-remove.sh が削除と同じプロセスで行う独立観測で、この値の偽装では破れない。references/script-trust-model.md）
+# 終了コード: 0 結果の行を出力した / 2 使い方の誤り（結果の行なし）/ 3 git が無い。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -131,10 +93,8 @@ emit() {
   exit 0
 }
 
-# 汚れの観測。worktree-remove.sh の確認と同じ対象（同じ設定に左右されない形）を、NUL 区切り（-z）で読む。-z でないとパスが C 引用（非 ASCII・"・\・タブ）で
-# 出て、入れ子の git リポジトリ（`? パス/`）の検出が取りこぼす。シェル変数は NUL を持てないので、tr で改行→? と NUL→改行（パス中の改行を行区切りと
-# 紛れさせず、1 レコード 1 行にする）に変え、rename / copy レコード（`2 `）の直後の元のパスのレコードは awk で落とし、git の終了コードは末尾の
-# GITRC= の行で受け取る（パイプでは git の終了コードが消えるため）。結果は OBS_OUT（1 レコード 1 行）・OBS_RC に入る
+# 汚れの観測。worktree-remove.sh と同じ対象を NUL 区切り（-z）で読む（-z でないとパスが C 引用で出て、入れ子の git リポジトリ `? パス/` の検出が取りこぼす）。シェル変数は NUL を持てないので tr で
+# 改行→? と NUL→改行にして 1 レコード 1 行にし、rename / copy レコード（`2 `）の直後の元のパスのレコードは awk で落とし、git の終了コードは末尾の GITRC= の行で受け取る（パイプでは消える）。結果は OBS_OUT・OBS_RC
 OBS_OUT=""
 OBS_RC=0
 observe() { # $1 = worktree のパス
@@ -166,10 +126,8 @@ sub_populated() {
   echo "${n}"
 }
 
-# index と HEAD の木の間の gitlink の差の件数（$1 = worktree のパス。読めなければ -1）。observe の status は --ignore-submodules=all なので、
-# 未初期化 submodule の gitlink だけの変更（index での付け替え・削除・追加）が見えない（Issue #867。見えないと wip:none・wipCommitted:true と
-# 誤って報告し、変更を index に残す）。--cached は index と木だけを読み、submodule の中へは降りない。コミットが無ければ空の木と比べる。
-# 汚れの行数（wr_count_status の WR_DIRTY）に足して使う。gitlink 以外の行は status が数えるので数えない（worktree-remove.sh と同じ）
+# index と HEAD の木の間の gitlink の差の件数（$1 = worktree のパス。読めなければ -1）。observe の status は --ignore-submodules=all なので、未初期化 submodule の gitlink だけの変更（index での付け替え・削除・追加）が見えず、
+# wip:none・wipCommitted:true と誤って報告して変更を index に残す。--cached は index と木だけを読み submodule の中へは降りない。コミットが無ければ空の木と比べる。汚れの行数（WR_DIRTY）に足して使う（gitlink 以外の行は status が数える）
 gitlink_changes() {
   local head raw
   head=$(git --no-optional-locks -c core.fsmonitor=false -C "$1" rev-parse -q --verify 'HEAD^{commit}' 2>/dev/null) || head=""
@@ -205,7 +163,7 @@ gl_lost() {
 }
 
 # add -A が index から落とした gitlink を戻す（$1 = worktree のパス、$2 = add の前の index を write-tree した木）。作業ツリーにディレクトリの無い
-# gitlink（未初期化 submodule の index だけの追加など）を add -A は削除として扱い、パスと sha を index から消す（Issue #867。戻さないと
+# gitlink（未初期化 submodule の index だけの追加など）を add -A は削除として扱い、パスと sha を index から消す（戻さないと
 # 追加を失ったままコミットし、削除側は clean と見て worktree を消し得る）。木と index の比較を -z で読み（パスの空白・改行・先頭の - を
 # そのまま扱う）、消えたものを木の sha で `update-index --add --cacheinfo` する。戻したあとの同じ比較で消えたものが 0 件なら 0、残れば 1
 gl_restore() {
@@ -234,11 +192,11 @@ in_progress() { # $1 = worktree のパス
   return 1
 }
 
-# 使用中ブランチの握り手の解放（Issue #755）。ブランチ $1 を checkout 中のメイン以外の worktree が、使い捨てのもの（Claude Code の lock・clean・HEAD が先端 $2 と一致・
+# 使用中ブランチの握り手の解放。ブランチ $1 を checkout 中のメイン以外の worktree が、使い捨てのもの（Claude Code の lock・clean・HEAD が先端 $2 と一致・
 # 途中状態なし）だけなら、各握り手を先端のコミットへ detached にする（HEAD.lock を排他作成した下で symref と先端を確かめて rename で確定する。コミットも作業ツリーも動かない）。$3 は握り手から除外する
 # 回復対象自身のパス（空でよい）。1 件でも資格が無い握り手があれば何も書かず in-use にする。結果は FH_WORD（none / freed / in-use / failed）、解放できた（または握り手が無い）とき 0
 FH_WORD=none
-# 登録のパス $1 が、このリポジトリに登録された worktree 自身であるかを確かめる（Issue #755）。git を呼ぶ前に、.git が通常ファイルで 1 行の gitdir、その実体が
+# 登録のパス $1 が、このリポジトリに登録された worktree 自身であるかを確かめる。git を呼ぶ前に、.git が通常ファイルで 1 行の gitdir、その実体が
 # <共通>/worktrees/ 配下（メインでない）、commondir がこのリポジトリの共通ディレクトリ、gitdir ファイルがパスの .git を指す、をファイルの読み取りだけで照合し
 # （wr_gitlink_check）、そのうえで toplevel がパス自身であるときだけ 0。照合済みの git ディレクトリを HOLDER_GITDIR に入れる（detach_holder_locked が使う）。
 # .git が無く親リポジトリへ探索が抜ける別の clone・メイン worktree・偽の共通ディレクトリを指すものなどは非 0（保全側）
@@ -265,7 +223,7 @@ pid_is_ancestor() {
   return 1
 }
 
-# 握り手の lock の理由 $1 が、解放してよい所有を示すか（Issue #755）。Claude Code の形で、pid が終了済み（kill -0 が ESRCH・start つきで開始時刻が食い違う = pid の再利用）、
+# 握り手の lock の理由 $1 が、解放してよい所有を示すか。Claude Code の形で、pid が終了済み（kill -0 が ESRCH・start つきで開始時刻が食い違う = pid の再利用）、
 # またはこのスクリプトの祖先（= このランのセッション）のときだけ 0。稼働中の別セッション・観測できない場合は非 0
 holder_owned() {
   local pid start kmsg krc=0 cur
@@ -391,7 +349,7 @@ if [ -z "${TRUSTED_COMMON}" ]; then
   emit
 fi
 if [ "${mode}" = free ]; then
-  # 握り手の解放だけを行うモード（Issue #755）。旧 worktree の状態調査・WIP コミット・base の取得・差分は行わない。結果は助言的
+  # 握り手の解放だけを行うモード。旧 worktree の状態調査・WIP コミット・base の取得・差分は行わない。結果は助言的
   RP_RESOLVED=0
   RP_BRANCH=${branch}
   RP_REASON=free-only
@@ -443,7 +401,7 @@ if [ -n "${path}" ]; then
   fi
 fi
 # live で detached のとき、状態ファイルのブランチ先端が HEAD の祖先で、どの worktree も使っておらず途中状態でもなければ、ブランチを HEAD まで
-# fast-forward し worktree の HEAD をそのブランチへ付け直す（Issue #731）。Review の fix が detached HEAD に残したコミットを回収するための例外で、
+# fast-forward し worktree の HEAD をそのブランチへ付け直す。Review の fix が detached HEAD に残したコミットを回収するための例外で、
 # ref の更新は旧値つき（CAS）の update-ref 1 形だけ。条件を満たさない・失敗したときは head_branch を空のまま、従来どおり detached で確定せず保全する
 R_DETACHED=none
 if [ "${wtstate}" = live ] && [ -z "${head_branch}" ]; then
@@ -460,7 +418,7 @@ if [ "${wtstate}" = live ] && [ -z "${head_branch}" ]; then
       adopt_exists=1
       adopt_ahead=$(git rev-list --count "${adopt_head}..${adopt_tip}" 2>/dev/null) || adopt_ahead=""
       if in_progress "${path}"; then adopt_ip=1; fi
-      # 使用中の握り手が使い捨て（Claude Code の lock・clean・HEAD が先端）なら、付け直しの前に解放する（Issue #755）。先端が HEAD の祖先で途中状態でないときだけ。
+      # 使用中の握り手が使い捨て（Claude Code の lock・clean・HEAD が先端）なら、付け直しの前に解放する。先端が HEAD の祖先で途中状態でないときだけ。
       # 解放できなければ従来どおり in-use のまま保全する
       if [ "${adopt_ahead}" = 0 ] && [ "${adopt_ip}" = 0 ] && [ "${adopt_branch}" != "${base}" ]; then free_holders "${adopt_branch}" "${adopt_tip}" "${path}" || true; fi
       adopt_list=$(git worktree list --porcelain 2>/dev/null) || adopt_list=""
@@ -524,9 +482,9 @@ if [ "${wtstate}" = live ]; then
     commit)
       crc=0
       old_head=$(git --no-optional-locks -c core.fsmonitor=false -C "${path}" rev-parse -q --verify HEAD 2>/dev/null) || old_head=""
-      # 件名の type は commit-msg フックの type 検証（feat|fix|…|chore）を通すため chore にする（wip は拒否される・Issue #718）
+      # 件名の type は commit-msg フックの type 検証（feat|fix|…|chore）を通すため chore にする（wip は拒否される・）
       # stdin を閉じる（stdin 待ちのフックがハングしない）。フックの出力は標準エラーへ（標準出力の最後の 1 行を結果に保つ）
-      # index に gitlink があれば add の前の index を木に記録し、add -A が落とした gitlink（ディレクトリの無い追加など）を戻してからコミットする（Issue #867）。
+      # index に gitlink があれば add の前の index を木に記録し、add -A が落とした gitlink（ディレクトリの無い追加など）を戻してからコミットする。
       # 記録できない・戻せない（同じ場所に通常ファイルがありファイルとディレクトリが衝突する等）ときはコミットせず、index を add の前に戻して
       # commit-failed にする（gitlink は index に残り、汚れとして数え続けられる）
       glbase=""

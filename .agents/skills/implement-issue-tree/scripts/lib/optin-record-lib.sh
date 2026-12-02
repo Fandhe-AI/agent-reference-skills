@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
 # optin-record-lib.sh — observe-pr.sh の optin-record モードの判定だけを持つ純関数（source 専用）
 #
-# 呼び出し元: observe-pr.sh。マージ前の opt-in テスト記録ゲート（Issue #495）が、PR 本文の記録節のマーカー行
-#             `<!-- optin-test-record: <40 桁 sha> <pass|fail|not-run> <コマンド> -->` を、現在の HEAD に対して宣言コマンドごとに
-#             何件数えるかを決める（pass は行全体の一致・fail と not-run は行内の部分一致。理由は optin_record_counts の上のコメント）。かつてはこの手順（正規化 + 固定文字列の grep）を 1 KB 超のインラインのコマンド列として
-#             エージェントのプロンプトに埋め込み、エージェントが書き写して実行していた。書き写しの誤り（バックスラッシュの半減・
-#             `\n` の `n` 化など）が結果を黙って変えない形にするため、スクリプトへ移した。判定そのもの（pass が 1 件以上かつ
-#             pass 以外が 0 件）はホストの classifyOptinRecordGate に残る。ここは件数を数えるだけ。
-# 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値だけ。set -e / set -u / trap / exit は置かない。二重 source は無害。
-# マーカー行の書式は implement-issue-tree.src.js の optinRecordMarkerLine と同じ（書式のずれは tests/optin-tests-gate.test.mjs の群 F が
-#             ホストの描画・書き直しの出力をこの関数へ通して検出する）。接頭辞を変えるときは両方を同時に変える。
+# マージ前の opt-in テスト記録ゲートが、PR 本文の記録節のマーカー行 `<!-- optin-test-record: <40 桁 sha> <pass|fail|not-run> <コマンド> -->` を、
+# 現在の HEAD に対して宣言コマンドごとに何件数えるかを決める（pass は行全体の一致・fail と not-run は行内の部分一致。理由は optin_record_counts の上のコメント）。
+# 判定そのもの（pass が 1 件以上かつ pass 以外が 0 件）はホストの classifyOptinRecordGate が持つ。ここは件数を数えるだけ。
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値。set -e / set -u / trap / exit は置かない
+# - マーカー行の書式は implement-issue-tree.src.js の optinRecordMarkerLine と同じ。ずれは tests/optin-tests-gate.test.mjs の群 F が検出する。接頭辞を変えるときは両方を同時に変える
 OPTIN_RECORD_MARKER_PREFIX='<!-- optin-test-record: '
 NL_OPTIN='
 '
@@ -29,10 +25,9 @@ optin_cmd_valid() {
   return 0
 }
 
-# PR 本文の正規化（標準入力 → 標準出力）。CR の除去と、行頭・行末の空白の除去。マーカー行は行頭インデントなしで書く契約だが、
-# 人手の復旧編集で空白や CRLF が付くことがある。LC_ALL=C のため [[:space:]] は ASCII の空白だけ（U+3000・NBSP・U+2028 などは削らない。
-# 旧版は利用者のロケールで動いており、macOS の sed は UTF-8 のロケールでこれらも削った。この差で pass が厳しくなる側の変化は
-# 受け入れ、pass 以外の件数が減る側の変化は optin_record_counts の部分一致で塞ぐ）。パイプのどちらかが失敗したら return 1
+# PR 本文の正規化（標準入力 → 標準出力）。CR の除去と、行頭・行末の空白の除去（人手の復旧編集で空白や CRLF が付くことがある）。
+# LC_ALL=C のため [[:space:]] は ASCII の空白だけで、U+3000・NBSP・U+2028 などは削らない（pass が厳しくなる側の差は許容し、
+# pass 以外の件数が減る側の差は optin_record_counts の部分一致で塞ぐ）。パイプのどちらかが失敗したら return 1
 optin_record_normalize() {
   local -a st
   tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
@@ -76,12 +71,9 @@ optin_record_count_partial() {
 }
 
 # 宣言コマンド 1 件の件数を「pass 件数 pass 以外の件数」で出す。pass 以外 = fail + not-run（$H と一致しないマーカー行はどの grep にも
-# 一致せず自動的に除かれる = 古い HEAD・base 取り込み前・fix 前の記録は存在しないものとして扱う）。$1 = 正規化済みの本文、$2 = sha、$3 = コマンド
-#
-# pass は行全体の一致、fail と not-run は部分一致。非対称にする理由（fail-open の防止）: 旧版は利用者のロケールで正規化し、行頭・行末の Unicode の空白
-# （U+3000・NBSP・U+2028 など）も削っていたので、そうした空白が付いた fail 行も数えて blocked にできた。LC_ALL=C の新版は ASCII の空白しか削らず、
-# 行全体の一致のままだとそうした fail 行が数えられず pass 以外が 0 件になって通ってしまう。pass 以外の件数は旧版より減ってはならないので、
-# 部分一致（旧版の行全体の一致の上位集合）で数える。pass は逆に、削られなかった空白が付いた行を数えない（pass の件数が減る = 厳しくなる側の変化）。
+# 一致せず除かれる = 古い HEAD・base 取り込み前・fix 前の記録は存在しないものとして扱う）。$1 = 正規化済みの本文、$2 = sha、$3 = コマンド
+# pass は行全体の一致、fail と not-run は部分一致（非対称にする理由 = fail-open の防止）: 正規化は ASCII の空白しか削らないので、U+3000・NBSP・U+2028 などが
+# 付いた fail 行は行全体の一致では数えられず、pass 以外が 0 件で通ってしまう。部分一致なら数えられる。pass はそうした行を数えない（件数が減る = 厳しくなる側）。
 # 人が読む形の行（`- opt-in テスト結果: <コマンド> => fail` など）はマーカーの接頭辞を含まないので、どちらにも数えない
 optin_record_counts() {
   local p f nr

@@ -1,58 +1,22 @@
 #!/usr/bin/env bash
-# merge-gate.sh — 新規マージの直前に merge-exec が行う読み取り専用の検証（G0 と再検証）を一括で実行するスクリプト
-#
+# merge-gate.sh — 新規マージの直前に merge-exec が行う読み取り専用の検証（G0 と再検証）を一括で実行する
 # 使い方（通常は run-verified.sh 経由。ホストが nonce 入りのコマンドを組み立てる）:
 #   bash merge-gate.sh --nonce N --pr NUM --base BRANCH [--repo OWNER/REPO] [--expect-sha SHA] [--external JSON] [--org-workflows JSON]
-#
-# 役割: merge-exec のプロンプトに書いていた gh / jq の検証手順（Issue #603 第 6 弾）を持つ。マージの実行そのもの
-#       （squash merge の呼び出し）はこのスクリプトに含めない。実行は merge-exec がプロンプトのコマンド形で行い、ここは
-#       「実行してよいか」を決定的に判定して判定語を返すだけ（書き込み・mutation・マージ系のコマンドは一切実行しない）。
-#       判定の語彙は merge-exec の返却 reason と同じで、ok 以外はその語をそのまま reason にして辞退する。
-# 検証の順序（最初に落ちた段階で止まる。段階と判定語の対応は automerge-design.md の G0 の節と同じ）:
-#   view      PR の state / HEAD sha / mergeable / base / draft を 1 回取得する。取得失敗・HEAD sha の形式不正・OPEN でない・
-#             --expect-sha との不一致 → head-moved（CLOSED は pr-closed）、base 不一致または draft → wrong-target
-#   g0        ベースブランチのサーバー側強制の実測（rules/branches を全ページ取得）
-#             - required status checks が 1 件も無い（集計後の総数 0 を含む）・取得失敗 → classic-unsupported（classic branch protection は非対応）
-#             - 適用 ruleset が Repository ソースでない（Organization 継承を含む）・各 ruleset の enforcement が active でない・
-#               bypass_actors が空配列でない・取得失敗 → server-enforcement-missing
-#               ただし --org-workflows の宣言（[{path, sha}]）があるとき、Organization の ruleset は「規則が workflows だけで、全 workflow の
-#               path と sha が宣言に完全一致し、詳細（repos/<r>/rulesets/<id>）が source_type=Organization・active・bypass_actors 空」
-#               のときだけ許す（宣言なし・不一致・詳細が読めない・キー欠落はすべて従来どおり辞退。Issue #1015）
-#             - required_review_thread_resolution が強制されていない → server-enforcement-missing
-#             - --external の宣言（App の slug + context）が App ID（apps/<slug> の .id）と context の組で required に無い → 同上
-#             - HEAD の check-run 名・commit status の context に required でないもの（client-only）がある・取得失敗 → 同上
-#               --org-workflows の宣言があるときだけ、宣言した path の workflow が HEAD で発行した成功の GitHub Actions check-run
-#               （check_suite の workflow run が 1 件・path 一致・head_sha 一致・completed / success）を check-run 単位で client-only から除く。
-#               commit status は除かない。候補の suite は 10 件まで（超えたら照会せず除かない）。run から workflow の sha は読めないため、
-#               sha の固定はサーバー側の ruleset が強制していることだけを根拠とする（上の ruleset の照合）
-#             - required の integration_id が数値でない・取得失敗 → issuer-unbound
-#             - integration_id と一致する App 発行の check-run が HEAD に未発行の required context がある → checks-not-green（一過性）
-#             strict_required_status_checks_policy は読まない（意図的な非要件。ruleset-policy.md）
-#   checks    gh pr checks の state が 1 件以上あり全件 SUCCESS / NEUTRAL / SKIPPED でなければ checks-not-green
-#             （総数 0・終了コード 8〔pending あり。一過性なので err 0〕を含む）。8 以外の非ゼロ終了・時間切れ・解析失敗は取得失敗（err 1）
-#   threads   未解決のレビュースレッド（GraphQL を全ページ走査）が 1 件でもあれば unresolved-threads、取得失敗は head-moved
-#   mergeable view で取得した mergeable が CONFLICTING なら not-mergeable（UNKNOWN は止めない。マージ時に GitHub が拒否する）
-#   external  --external の App ごと: cursor はレビュー 0 件または CHANGES_REQUESTED があれば external-review-missing。
-#             その他は check-run が 1 件以上なら全件が success / neutral / skipped であること（でなければ checks-not-green）、
-#             0 件ならレビューが APPROVED 1 件以上かつ他の state 0 件であること（でなければ external-review-missing）。
-#             取得失敗は external-review-missing
-# 出力: 標準出力に 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数と ASCII の固定語彙・
-#       40 桁 16 進だけで、ruleset 名・context 名・App 名・PR のタイトルや本文のような外部由来の文字列は含めない。キー:
-#       mode(=merge-gate) / inputSha256 / err(取得失敗 = 1) / verdict / stage / detail(落ちた判定の固定語) / headSha(view の取得値。
-#       view の前に落ちたときは空) / checks・notGreen・unresolved・requiredTotal・clientOnly・unbound・unissued(件数。段階に
-#       達しなければ 0)。ホストは封筒を再計算して照合し、merged: true を受理する条件に verdict == ok と headSha の一致を要求する。
-#       inputSha256 は「merge-gate・pr・repo・base・expect-sha・external（引数の文字列そのもの）を改行で連ね、--org-workflows が空でないときだけ末尾に改行と
-#       その文字列そのものを足したもの」の SHA-256
-# 終了コード:
-#   0  封筒を出力した（判定は payload.verdict。取得失敗は payload.err = 1）
-#   2  使い方の誤り（引数不足・形式不正・未知の引数）。封筒は出力しない
-#   3  封筒を作れなかった（jq・sha256sum / shasum が無い等）
-# 時間の上限: gh 1 回ごとに MERGE_GATE_GH_TIMEOUT_SEC 秒（既定 25）、全体で MERGE_GATE_WALL_SEC 秒（既定 100）。超えた gh は
-#       kill して取得失敗として扱う（観測スクリプトと同じ手法。孫プロセスもグループごと kill する）。出力は gh 1 回あたり
-#       MERGE_GATE_MAX_OUT_BYTES（既定 16 MiB）まで。超えたら取得失敗（ページ不完全を合格に倒さない）
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。gh api の成否は終了コードで判定する（gh api は HTTP エラーの
-#       本文も標準出力に出すため）。複数ページは gh api --paginate の出力（ページごとの JSON の連なり）を jq -s で合算する。
-# 副作用: gh の出力を受ける一時ファイルを TMPDIR（無ければ /tmp）に 1 つ作り、必ず消す。それ以外に書かない。
+# 役割: 「マージを実行してよいか」を決定的に判定して判定語を返すだけ（書き込み・mutation・マージ系は実行しない。squash merge は merge-exec が行う）。判定語は merge-exec の返却 reason と同じで、ok 以外はそのまま reason にして辞退する
+# 検証の順序（最初に落ちた段階で止まる。G0 の根拠: references/automerge-design.md）:
+#   view   PR の state / HEAD sha / mergeable / base / draft を 1 回取得。取得失敗・OPEN でない・--expect-sha 不一致 → head-moved（CLOSED は pr-closed）、base 不一致か draft → wrong-target
+#   g0     rules/branches のサーバー側強制の実測。required status checks が 0 件・取得失敗 → classic-unsupported / Repository 以外の ruleset・active でない・bypass_actors が空でない・required_review_thread_resolution が無い・--external の App ID + context が required に無い・
+#          required でない client-only の check-run / status・取得失敗 → server-enforcement-missing / integration_id が数値でない → issuer-unbound / 束縛した App の check-run が HEAD に未発行の required → checks-not-green（一過性）
+#   checks gh pr checks が 1 件以上あり全件 SUCCESS / NEUTRAL / SKIPPED でなければ checks-not-green（終了コード 8 = pending は一過性で err 0。それ以外の非 0・時間切れ・解析失敗は取得失敗 err 1）
+#   threads 未解決スレッド（GraphQL 全ページ）→ unresolved-threads、取得失敗は head-moved。mergeable: CONFLICTING → not-mergeable（UNKNOWN は止めない）
+#   external --external の App ごと。cursor はレビュー 0 件か CHANGES_REQUESTED → external-review-missing。その他は check-run 全件合格（でなければ checks-not-green）、0 件なら APPROVED 1 件以上かつ他の state 0 件（でなければ external-review-missing）。取得失敗は external-review-missing
+# --org-workflows [{path, sha}]: 宣言があるときだけ、規則が workflows だけで全 workflow が宣言と完全一致・詳細が Organization・active・bypass_actors 空の Organization ruleset を許し、宣言した workflow が HEAD で発行した成功の check-run を client-only から除く（sha の固定は ruleset の強制だけが根拠）。
+#   strict_required_status_checks_policy は読まない（意図的な非要件。ruleset-policy.md）
+# 出力: 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数・ASCII の固定語彙・40 桁 16 進だけ（ruleset 名・context 名・App 名・PR の題名や本文のような外部由来の文字列を含めない）。キー: mode(=merge-gate) / inputSha256 / err(取得失敗 = 1) / verdict / stage / detail / headSha /
+#   checks・notGreen・unresolved・requiredTotal・clientOnly・unbound・unissued（件数。段階に達しなければ 0）。ホストは封筒を再計算して照合し、merged: true の受理に verdict == ok と headSha の一致を要求する。inputSha256 は merge-gate・pr・repo・base・expect-sha・external（引数の文字列そのまま）を改行で連ね、--org-workflows が空でないときだけ末尾に改行とその文字列を足したものの SHA-256
+# 終了コード: 0 封筒を出力した（判定は payload.verdict。取得失敗は payload.err = 1）/ 2 使い方の誤り（封筒なし）/ 3 封筒を作れなかった（jq・sha256sum / shasum が無い等）
+# 時間・出力の上限: gh 1 回ごとに MERGE_GATE_GH_TIMEOUT_SEC 秒（既定 25）・全体で MERGE_GATE_WALL_SEC 秒（既定 100）。超えた gh は孫プロセスごと kill して取得失敗。出力は gh 1 回あたり MERGE_GATE_MAX_OUT_BYTES（既定 16 MiB）まで（超えたら取得失敗）
+# 互換: macOS（bash 3.2）と Linux。gh api の成否は終了コードで判定する（HTTP エラーの本文も標準出力に出るため）。副作用: gh の出力を受ける一時ファイルを TMPDIR に 1 つ作り必ず消す
 
 set -u
 LC_ALL=C

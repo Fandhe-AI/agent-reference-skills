@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
 # pr-push-lib.sh — pr-push.sh の判定だけを持つ純関数（source 専用）
 #
-# 呼び出し元: pr-push.sh（Issue #603 第 4 弾）。起点（ローカルとリモートのどちらから続けるか）の決定、既存 open PR の分類、
-#             gh pr create の出力からの PR 番号の取り出し、タイトル・パスの形式検証、fix の書き直し push の同等性判定（pp_rewrite_equivalent・Issue #696）。スクリプト本体から切り出した理由は、
-#             テストが 1 回の bash 起動で表の全ケースを渡せるようにするため（lib/base-merge-lib.sh と同じ）。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は PP_* 変数と return 値で返し、何も出力しない。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# 起点（ローカルとリモートのどちらから続けるか）の決定、既存 open PR の分類、gh pr create の出力からの PR 番号の取り出し、
+# タイトル・パスの形式検証、fix の書き直し push の同等性判定（pp_rewrite_equivalent）。テストが表の全ケースを 1 回の bash 起動で渡せるよう切り出した。
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は PP_* 変数と return 値で返し、何も出力しない。set -e / set -u / trap / exit は置かない
+# - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # shellcheck disable=SC2034  # PP_* は source 元のスクリプトが読む
 PP_ORIGIN=""
@@ -248,9 +244,8 @@ pp_milestone_status() {
   return 0
 }
 
-# milestone を取得できなかったときの扱い。$1 = 原因（pp_gh_cause の語彙）。
-#   milestone の確認は PR 本文の警告にしか使わない（割り当てはしない）ため、レート制限という一過性の原因だけは PR 作成を止めず
-#   unknown で続行する（本文に『確認できなかった』警告を残す）。それ以外（権限・404・原因不明など）は従来どおり fail-closed。
+# milestone を取得できなかったときの扱い。$1 = 原因（pp_gh_cause の語彙）。確認は PR 本文の警告にしか使わない（割り当てはしない）ので、
+# レート制限という一過性の原因だけは PR 作成を止めず unknown で続行する（本文に『確認できなかった』警告を残す）。それ以外は fail-closed。
 pp_ms_unfetched() {
   PP_MS_CAUSE=$1
   [ "$1" != ok ] || PP_MS_CAUSE=other # gh は成功したが値が数値でない場合は原因不明として扱う
@@ -291,20 +286,15 @@ pp_cause_retryable() {
   return 1
 }
 
-# メッセージだけの書き直しの同等性（fix の push が --force-with-lease を使ってよいかの判定。Issue #696）。
+# メッセージだけの書き直しの同等性（fix の push が --force-with-lease を使ってよいかの判定）。
 #   $1 = 捨てられるコミット（リモート head R の側。R --not HEAD）、$2 = 新しく送るコミット（HEAD --not R）、$3 = R の sha。
-#   どちらの行リストも古い順（git rev-list --topo-order --reverse --parents の順）で、1 行 1 コミット `sha tree parent...`
-#   （40 桁小文字 16 進を空白区切り。親は 0 個以上）。改行区切りの文字列で渡す。
-#   捨てるコミット o のそれぞれについて、新しい側に『tree が同じ・親の数が同じ・親が位置ごとに対応（o の親が捨てる側にあれば
-#   その対応先、無ければ同じ sha）』のコミットがちょうど 1 つあることを要求する。新しい側のうち対応先にならなかったコミット
-#   （base の取り込みや書き直しの上に積んだ修正）は許す: 通常の fast-forward の push でも同じ内容が送られ、force によって
-#   新たに失われるものが無いため。内容（tree）や親が変わる書き換え（内容を変える amend・rebase）は対応が見つからず mismatch。
+#   どちらも古い順（git rev-list --topo-order --reverse --parents）で、1 行 1 コミット `sha tree parent...`（40 桁小文字 16 進・空白区切り）の改行区切り文字列。
+#   捨てるコミット o のそれぞれに、tree と親の数が同じで親が位置ごとに対応する（o の親が捨てる側にあればその対応先、無ければ同じ sha）コミットが新しい側にちょうど 1 つあることを要求する。
+#   新しい側で対応先にならなかったコミット（base の取り込みや書き直しの上に積んだ修正）は許す（通常の fast-forward でも同じ内容が送られ、force で新たに失われるものが無い）。
+#   内容や親が変わる書き換え（amend・rebase）は対応が見つからず mismatch。
 # PP_REWRITE:
-#   ok         すべての捨てるコミットに対応先がある（PP_REWRITE_IMAGE = R の対応先の sha）
-#   mismatch   対応先が無いコミットがある（内容か親が変わっている）
-#   ambiguous  対応先の候補が 2 つ以上ある
-#   too-large  どちらかが 100 件を超える
-#   error      行の形が不正・捨てるコミットが空・R が捨てる側に無い
+#   ok = すべての捨てるコミットに対応先がある（PP_REWRITE_IMAGE = R の対応先の sha） / mismatch = 対応先が無い / ambiguous = 候補が 2 つ以上
+#   too-large = どちらかが 100 件超 / error = 行の形が不正・捨てるコミットが空・R が捨てる側に無い
 # return 0 = ok、1 = それ以外
 pp_rewrite_equivalent() {
   local olines=$1 nlines=$2 r=$3 res line cnt=0

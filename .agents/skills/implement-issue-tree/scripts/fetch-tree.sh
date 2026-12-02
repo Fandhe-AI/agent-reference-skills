@@ -1,60 +1,19 @@
 #!/usr/bin/env bash
-# fetch-tree.sh — イシューツリー（ルート配下の全子孫）を取得する読み取り専用スクリプト（Issue #668・#673）
-#
+# fetch-tree.sh — イシューツリー（ルート配下の全子孫）を取得する読み取り専用スクリプト
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立てる）:
 #   bash fetch-tree.sh --nonce <nonce> --root <親イシュー番号> [--repo <owner/repo>]   取得（既定）
 #   bash fetch-tree.sh --nonce <nonce> --page <P> --dir <封筒の dir>                  P ページ目（1 以上）の行と、そのページの封筒を出す
 #   bash fetch-tree.sh --release --dir <封筒の dir>                                    一時ディレクトリを片づける
-#
-# 役割: これまで取得エージェントが毎回自分で書いていた幅優先の取得（sub_issues のページ送り・closed ノードの貫通・
-#       siblingIndex の付与・件数の自己点検）を決定的な手順にする。エージェントは標準出力を nodes へ書き写し、
-#       封筒（lib/signed-output.sh）の値を転記するだけになる。ホストは書き写しを同じ定義で計算し直して照合する。
-#       ツリーが大きく 1 ページ（20000 バイト）に収まらないときは、全行を一時ファイルへ書き、取得モードは封筒だけを出す。
-#       ホストが 1 ページごとに別のエージェントで --page を実行させ、ページの封筒で照合してから連結する
-#       （1 体のエージェントに全件を書き写させない。Issue #673・#690）。
-# 出力（取得モード。標準出力。成功時のみ。失敗時は何も出さない）:
-#   ページ数 1   ノードごとに 1 行の TSV: number TAB parent TAB siblingIndex TAB state TAB subIssuesTotal TAB title TAB optinTests
-#                （発見順。ルートは parent 0・siblingIndex 0。title は制御文字を半角スペースへ置換した表示形。optinTests は本文の
-#                `<!-- optin-tests: ... -->` 宣言の値を正規化した文字列配列の compact JSON〔open ノードだけ・無ければ `[]`。
-#                抽出と正規化・上限は lib/fetch-tree-lib.sh の FT_JQ_OPTIN。同じ行で閉じない宣言〔#802〕・値の合計 1,000 文字超〔#803〕は `["?"]`。
-#                第 7 欄は 1 ノード最大 1,061 バイト〕）に続けて封筒
-#   ページ数 2 以上  封筒 1 行だけ（行は --page で読む）
-#   封筒 {nonce, payload, sha256}。payload は {"count":N,"dir":"...","inputSha256":"...","nodesSha256":"...","optinSha256":"...","pages":P,"repo":"...","structSha256":"...","taskIdSha256":"...","tsvSha256":"..."}
-#   （P が 1 のときは dir・tsvSha256 を含まない 8 欄。空文字の欄の転記漏れで署名が合わなくなるのを避ける）
-#         - count       全ページ合計の行数
-#         - dir         ページ数 2 以上のときの一時ディレクトリの絶対パス（1 のときは空文字）
-#         - inputSha256  sha256("fetch-tree\n" + root + "\n" + repo)。ルート・対象リポジトリを束縛する
-#         - nodesSha256  lib/fetch-tree-lib.sh の ft_nodes_digest（6 欄を網羅。title は SHA-256 の 16 進にして含める。第 7 欄 optinTests は含めない）
-#         - optinSha256  lib/fetch-tree-lib.sh の ft_optin_digest（number 昇順に `number TAB 第 7 欄の JSON` を改行で連結した文字列の SHA-256。
-#                        本文由来の宣言を書き写しの誤りから守る。title と違い不一致は取り直しののち停止する）
-#         - structSha256 lib/fetch-tree-lib.sh の ft_struct_digest（title を除く 5 欄。title の書き写し誤りと構造の誤りを分けて扱う・Issue #687）
-#         - taskIdSha256 lib/fetch-tree-lib.sh の ft_task_id_digest（title 先頭のタスク ID だけ。依存解決に使う値で、title の不一致を許容する場合でも別に検査する）
-#         - pages        ページ数
-#         - repo         ツリーのリポジトリ（owner/repo）。--repo があればその値、無ければルートの repository_url の末尾 2 成分
-#                        （gh がカレントから解決したリポジトリ）。ホストは args.repo が無いとき、この値で repo-scan.sh を束縛する（Issue #808）
-#         - tsvSha256    tree.tsv 全体（各行 + 改行）の SHA-256。--page の封筒の入力の束縛に使う
-# 出力（--page モード）: 指定ページの TSV 行 + そのページだけの封筒 1 行。payload は
-#   {"count":N,"inputSha256":sha256("fetch-tree-page\n" + tsvSha256 + "\n" + P),"nodesSha256":..,"optinSha256":..,"page":P,"structSha256":..,"taskIdSha256":..}
-#   （各ダイジェストはそのページの行だけに対する値）。ホストが同じ定義で照合する。
-# 終了コード:
-#   0  成功（取得モードは封筒を出力した）
-#   2  使い方の誤り（引数の欠落・形式不正・未知の引数・モードの混在・--page で --nonce なし）、--page の範囲外
-#   3  封筒を作れない（sha256sum / shasum が無い・jq が無い）
-#   4  一時ディレクトリ・ファイルの作成、読み出し、--dir の検証の失敗
-#      （--dir に tree.tsv 以外の項目が混ざったときは「tree.tsv 以外の項目が N 件ある」と件数だけを出して区別する。名前・中身は出さない。
-#       混入したディレクトリは --release でも片づけず残す。Issue #1019）
-#   5  gh の失敗・応答が想定外の形（終了コードで判定する。gh は HTTP エラー本文も標準出力へ出すため内容では判定しない）
-#   6  不完全（取得した子の件数が subIssuesTotal と一致しない・番号の重複）
-#   7  出力が大きすぎる（ページ数が MAX_PAGES を超える。1 回の転記の現実的な限界として止める。
-#      ページ数超過のときは標準エラーにページ数・上限・総ノード数と親の分け方の案内を出す）
-#   標準エラーには固定語彙と番号だけを出す（title など外部由来の文字列は出さない）。
-# 副作用: gh api GET のみ。ページ数が 2 以上のときだけ TMPDIR（無ければ /tmp）に専用ディレクトリ iit-tree.XXXXXX を
-#         1 つ作り（umask 077）、全行を tree.tsv に書く。削除は --release だけで、tree.tsv の rm -f と rmdir しか行わない
-#         （再帰削除を持たない）。--dir は名前・所有者・シンボリックリンクでないこと・中身を検証してから使う。
-#         メインや隔離 worktree には何も置かない。異常終了で残ったディレクトリは OS の一時領域の掃除に任せる。
-# 限界: 約 4,500 ノード相当（MAX_PAGES = 30 ページ）を超えるツリーは exit 7 で止まる。
-#       対処は、最上位の親ではなく Phase の親など直下の子を親にして分けて実行すること。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU）。
+# 役割: 幅優先の取得（sub_issues のページ送り・closed ノードの貫通・siblingIndex の付与・件数の自己点検）を決定的にする。エージェントは標準出力を nodes へ書き写し封筒の値を転記するだけで、ホストが同じ定義で計算し直して照合する。1 ページ（20000 バイト）に収まらないツリーは全行を一時ファイルへ書き、取得モードは封筒だけを出す（行は --page で 1 ページごとに別のエージェントが読み、ページの封筒で照合してから連結する）
+# 出力（取得モード。成功時のみ・失敗時は何も出さない）: TSV 行 number TAB parent TAB siblingIndex TAB state TAB subIssuesTotal TAB title TAB optinTests（発見順。ルートは parent 0・siblingIndex 0。title は制御文字を半角スペースへ置換した表示形。
+#   optinTests は本文の optin-tests 宣言を正規化した compact JSON〔open ノードだけ・無ければ `[]`。抽出と上限は lib/fetch-tree-lib.sh の FT_JQ_OPTIN〕）に続けて封筒。ページ数 2 以上は封筒 1 行だけ
+# 封筒 payload: {count, dir, inputSha256, nodesSha256, optinSha256, pages, repo, structSha256, taskIdSha256, tsvSha256}（キー昇順。ページ数 1 は dir・tsvSha256 を含まない）。各ダイジェストの定義は lib/fetch-tree-lib.sh
+#   （inputSha256 = sha256("fetch-tree\n" + root + "\n" + repo)・nodesSha256 = ft_nodes_digest・optinSha256 = ft_optin_digest〔不一致は取り直しののち停止〕・structSha256 = ft_struct_digest・taskIdSha256 = ft_task_id_digest）。repo は --repo の値、無ければルートの repository_url の末尾 2 成分（ホストは args.repo が無いとき repo-scan.sh をこの値で束縛する）。tsvSha256 は tree.tsv 全体の SHA-256
+# --page モードの出力: 指定ページの TSV 行 + そのページだけの封筒 1 行（payload は {count, inputSha256 = sha256("fetch-tree-page\n" + tsvSha256 + "\n" + P), nodesSha256, optinSha256, page, structSha256, taskIdSha256}。ダイジェストはそのページの行だけに対する値）
+# 終了コード: 0 成功 / 2 使い方の誤り・--page の範囲外 / 3 封筒を作れない（sha256sum / shasum か jq が無い）/ 4 一時ディレクトリ・ファイルの作成・読み出し・--dir の検証の失敗（tree.tsv 以外の項目の混入は件数だけを出して区別し、--release でも片づけず残す）/
+#   5 gh の失敗・応答が想定外の形（gh は HTTP エラー本文も標準出力へ出すため終了コードで判定する）/ 6 不完全（子の件数が subIssuesTotal と一致しない・番号の重複）/ 7 ページ数が MAX_PAGES を超える（親の分け方の案内を標準エラーへ出す）。標準エラーは固定語彙と番号だけ（title など外部由来の文字列は出さない）
+# 副作用: gh api GET のみ。ページ数 2 以上のときだけ TMPDIR（無ければ /tmp）に専用ディレクトリ iit-tree.XXXXXX を 1 つ作り（umask 077）、全行を tree.tsv に書く。削除は --release だけで tree.tsv の rm -f と rmdir しか行わない（再帰削除を持たない）。--dir は名前・所有者・シンボリックリンクでないこと・中身を検証してから使う
+# 限界: 約 4,500 ノード相当（MAX_PAGES = 30）を超えるツリーは exit 7。Phase の親など直下の子を親にして分けて実行する。互換: macOS（bash 3.2）と Linux
 
 set -u
 LC_ALL=C
@@ -80,7 +39,7 @@ usage() {
   exit 2
 }
 
-# --dir の検証失敗の診断（標準エラー・固定語彙と件数だけ）。$1 = 失敗時の扱いの注記（空可）。tree.tsv 以外の項目の混入は別の文言にする（Issue #1019）。
+# --dir の検証失敗の診断（標準エラー・固定語彙と件数だけ）。$1 = 失敗時の扱いの注記（空可）。tree.tsv 以外の項目の混入は別の文言にする。
 ft_dir_fail() {
   local prob
   prob=$(ft_page_dir_problem "${dir}")
@@ -175,7 +134,7 @@ root_json=$(gh api "${base}/issues/${root}" 2>/dev/null) || { echo "fetch-tree: 
 root_row=$(printf '%s' "${root_json}" | jq -r --argjson r "${root}" "${JQ_ROW}"' if .number == $r then row(0; 0) else error("root-mismatch") end' 2>/dev/null) \
   || { echo "fetch-tree: ルートの応答が想定外の形（#${root}）" >&2; exit 5; }
 
-# ツリーのリポジトリ（Issue #808）。--repo があればその値、無ければルートの repository_url（…/repos/OWNER/REPO）の末尾 2 成分。
+# ツリーのリポジトリ。--repo があればその値、無ければルートの repository_url（…/repos/OWNER/REPO）の末尾 2 成分。
 # 取れない・形が違うときは応答が想定外として止める（空のまま出して、ホストが別のリポジトリを走査する経路を作らない）
 if [ -n "${repo}" ]; then
   tree_repo=${repo}
@@ -250,9 +209,7 @@ if [ "${pages}" != "1" ]; then
     exit 4
   fi
 fi
-# 1 ページのときは dir（空文字）・tsvSha256 を payload に入れない。これらはページ経路（pages >= 2）でしか使わず、
-# 空文字の欄はエージェントの転記で落ちやすい。1 欄でも欠けると署名の再計算が合わず取得が毎回失敗するため、
-# 転記で落ちうる欄を署名対象から外す（ホストの TREE_SCHEMA でも dir・tsvSha256 は任意）
+# 1 ページのときは dir（空文字）・tsvSha256 を payload に入れない（ページ経路でしか使わず、空文字の欄は転記で落ちて署名の再計算が毎回合わなくなる。ホストの TREE_SCHEMA でも任意）
 if [ "${pages}" = "1" ]; then
   payload=$(printf '{"count":%d,"inputSha256":"%s","nodesSha256":"%s","optinSha256":"%s","pages":%d,"repo":"%s","structSha256":"%s","taskIdSha256":"%s"}' "${count}" "${input_sha}" "${nodes_sha}" "${optin_sha}" "${pages}" "${tree_repo}" "${struct_sha}" "${task_sha}")
 else

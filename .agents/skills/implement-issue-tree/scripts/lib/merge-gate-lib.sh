@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
-# merge-gate-lib.sh — merge-gate.sh の判定だけを切り出した純関数（source 専用。Issue #603 第 6 弾）
+# merge-gate-lib.sh — merge-gate.sh の判定だけを切り出した純関数（source 専用）
 #
-# 呼び出し元: merge-gate.sh（本体）と tests/merge-gate-unit.test.mjs（表で単体検査する）。
-# 役割: 取得済みの JSON を判定語・件数へ畳む部分だけを持つ。gh・ネットワーク・時間・ファイルに触れないので、
-#       テストは gh なしで JSON の表を 1 回の bash 起動で検査できる（実時間を待たない）。
-# 契約: 結果は stdout に 1 語（または整数）を出す。入力が想定外の形（型違い・欠落・jq の失敗）のときは非ゼロ return で
-#       何も出さない。呼び出し側はそれを判定不能として fail-closed に倒す（合格にしない）。
-#       rules は gh api --paginate の出力を平坦化した「ルールの配列」（[.[][]]）、rsc は required status checks の
-#       [{context, integration_id}] の配列。判定の根拠と各語の意味は references/automerge-design.md の G0 の節にある。
-# 互換: macOS（BSD userland・bash 3.2）と Linux の両方で動く。jq 1.5 以降の構文だけを使う。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、export -f した偽の関数が使われるのを防ぐ）。
+# 取得済みの JSON を判定語・件数へ畳む。gh・ネットワーク・時間・ファイルに触れないので、tests/merge-gate-unit.test.mjs は JSON の表を 1 回の bash 起動で検査できる。
+# - 契約: 結果は stdout に 1 語（または整数）。入力が想定外の形（型違い・欠落・jq の失敗）なら非ゼロ return で何も出さず、呼び出し側が判定不能として fail-closed に倒す
+# - 入力: rules は gh api --paginate の出力を平坦化したルールの配列（[.[][]]）、rsc は required status checks の [{context, integration_id}] の配列
+# - 判定の根拠と各語の意味: references/automerge-design.md の G0 の節
+# - 互換: macOS（bash 3.2）と Linux。jq 1.5 以降の構文だけを使う
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # 適用 ruleset 全体の分類。none = required status checks が 1 件も無い（classic のみ・保護なし）、
 # source = ruleset_id が数値でない、または Repository 以外のルールがある（ただし $2 の宣言に完全一致する workflows 規則だけの

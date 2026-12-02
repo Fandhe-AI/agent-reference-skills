@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
 # trim-lib.sh: trim-scan.sh と trim-verify.sh が source する共通部分（単独では実行しない）。
-# - TRIM_EXT: 対象にする拡張子（ERE）。TRIM_EXCLUDES: 触らないパスの pathspec（入れ子にも効く）
+# - TRIM_EXT: 対象にする拡張子（ERE）。TRIM_EXCLUDE_RE: 触らないパス（ERE。入れ子にも効く）
+# - trim_is_excluded: パスが除外対象かを返す。trim_list_files: 追跡済みの対象を NUL 区切りで出す（除外後）
 # - trim_validate_target: 空・改行・絶対パス・.. の成分・- と : 始まりを拒否する（リポジトリルート相対）
 # - trim_validate_base: 許可文字だけを通し、- 始まりを拒否する
 # - trim_awk_selftest: 補助 awk を既知入力で確かめる（壊れていると両側が空になり、差分があっても一致するため）
-# 前提: bash 3.2 以上。mapfile・連想配列・${var,,} は使わない。
+# 前提: bash 3.2 以上。mapfile・連想配列・${var,,} は使わない。除外は pathspec に頼らない（git の版で結果が揃わない）。
 
 TRIM_EXT='ts|tsx|js|jsx|mjs|cjs|py|rs|go|rb|java|kt|swift|cs|php|c|cpp|h|hpp|sh|bash|jq'
-TRIM_EXCLUDES=(
-  ':(exclude,glob)**/vendor/**' ':(exclude,glob)**/third_party/**' ':(exclude,glob)**/testdata/**'
-  ':(exclude,glob)**/fixtures/**' ':(exclude,glob)**/dist/**' ':(exclude,glob)**/node_modules/**'
-  ':(exclude,glob)**/.agents/**' ':(exclude,glob)**/*.min.js' ':(exclude,glob)**/*.pb.go'
-  ':(exclude,glob)**/*_pb2.py'
-)
+TRIM_EXCLUDE_RE='(^|/)(vendor|third_party|testdata|fixtures|dist|node_modules|\.agents)/|\.min\.js$|\.pb\.go$|_pb2\.py$'
+
+# 第 1 引数のパスが除外対象なら 0、対象外なら 1。
+trim_is_excluded() { [[ "$1" =~ ${TRIM_EXCLUDE_RE} ]]; }
+
+# 第 1 引数: 出力ファイル（NUL 区切り）、第 2 引数: TARGET。grep の終了コードは 0・1 を正常（1 は全件除外）、2 以上を失敗にする。
+trim_list_files() {
+  local out="$1" target="$2" rc=0
+  git ls-files -z -- "${target}" > "${out}.all" || return 1
+  grep -zvE "${TRIM_EXCLUDE_RE}" "${out}.all" > "${out}" || rc=$?
+  [ "${rc}" -le 1 ] || return 1
+  return 0
+}
 
 trim_validate_target() {
   local t="$1" nl=$'\n'

@@ -22,7 +22,7 @@ cd "${top}" || exit 2
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/trim-scan.XXXXXX")" || exit 2
 trap 'rm -rf -- "${tmp}"' EXIT
 
-git ls-files -z -- "${TARGET}" "${TRIM_EXCLUDES[@]}" > "${tmp}/list" || { echo "エラー: git ls-files が失敗" >&2; exit 2; }
+trim_list_files "${tmp}/list" "${TARGET}" || { echo "エラー: git ls-files か grep が失敗（検出なしとは扱わない）" >&2; exit 2; }
 files=(); n=0
 while IFS= read -r -d '' f; do
   if [[ "${f}" =~ \.(${TRIM_EXT})$ ]]; then files[n]="${f}"; n=$((n + 1)); fi

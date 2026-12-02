@@ -2,10 +2,12 @@
 # - mode=scan : 目安超えの塊と、Issue 番号が 2 つ以上ある塊を出す
 # - mode=words: 経緯語を含むコメント行の件数をファイル別に出す（"件数 TAB パス"）
 # - mode=strip: コメントと空行を除いたコードを出す（変更前後の照合用）
-# - mode=hint: 引用符の内側で終わるコード行・追えないヒアドキュメントがあれば 1 を出す（要目視にする）
-# - mode=del  : 標準入力の unified diff の削除行から、保護語（PROT）・セキュリティ語（SEC）の件数を出す
+# - mode=hint: 要目視にする疑いの理由を出す（1 引用符・追えないヒアドキュメント / pct Ruby の % リテラル / bs C 系の行末 \ の //）
+# - mode=del  : 標準入力の unified diff（-U0）の削除行から、保護語（PROT）・セキュリティ語（SEC）の件数と、
+#               SEC の行の "ファイル:行: 検出語" を出す（本文は出さない。未知の形式の認証情報を漏らさないため）
 # 方針: 迷う行はコードとして残す（strip に残れば、変更が照合で見つかる）。
-# 残す行: ディレクティブ・doc 内のコードフェンスと doctest・ライセンス／生成物の表記がある塊・ヒアドキュメントとテンプレートの本文・`/* x */ foo();` のような閉じの後にコードがある行。
+# 残す行: ディレクティブ・doc 内のコードフェンスと doctest・ライセンス／生成物の表記がある塊・ヒアドキュメントとテンプレートの本文・`/* x */ foo();` のような閉じの後にコードがある行・
+# Go の `// +build` と `//go:build` の直後の空行。
 # 追わないもの: Ruby・PHP のヒアドキュメント、Java・Kotlin 等の複数行文字列、言語の全文字列形式（trim-verify.sh が要目視にする）。
 # パターンは ERE で、小文字化した行に当てる（小文字で書く）。ここが保護語の唯一の定義。
 # 移植性: BSD awk・mawk・gawk で動かす。区間式 {n} と gawk 拡張は使わない。呼び出し側は LC_ALL=C で流す。
@@ -17,28 +19,34 @@ BEGIN {
   HIST = "codex|bugbot|レビュー指摘|ラウンド|巡目|以前は|旧実装|当初は|撤回|従来は|p[0-2] ?指摘|第[0-9]+(回|巡)|previously|formerly|used to|originally|review feedback|round [0-9]+|20[0-9][0-9]-[0-9][0-9]"
 }
 mode == "del" {
-  if ($0 ~ /^diff --git /) hunk = 0
-  else if ($0 ~ /^@@ /) hunk = 1
+  if ($0 ~ /^diff --git /) { hunk = 0; df = "" }
+  else if (!hunk && $0 ~ /^--- /) { df = substr($0, 5); sub(/^a\//, "", df); sub(/\t.*$/, "", df) }
+  else if ($0 ~ /^@@ /) { hunk = 1; ol = $2; sub(/^-/, "", ol); sub(/,.*$/, "", ol); ol += 0 }
   else if (hunk && substr($0, 1, 1) == "-") {
     t = tolower(substr($0, 2))
     if (t ~ PROT) np++
-    if (t ~ SEC) ns++
-  }
+    if (match(t, SEC)) { ns++; if (ns <= 100) det = det "  " df ":" ol ": " substr(t, RSTART, RLENGTH) "\n" }
+    ol++
+  } else if (hunk && substr($0, 1, 1) == " ") ol++
   next
 }
 FNR == 1 { if (NR > 1) fin(); init() }
 { classify($0) }
-END { if (mode == "del") print "PROT=" np + 0 " SEC=" ns + 0; else if (NR > 0) fin() }
+END {
+  if (mode == "del") { print "PROT=" np + 0 " SEC=" ns + 0; printf "%s", det; if (ns > 100) print "  （他 " ns - 100 " 行）" }
+  else if (NR > 0) fin()
+}
 
 function init(  k, part) {
   N = 0; mq = 0; blk = ""; sd = ""; hd = ""; bt = 0; fence = 0; dt = 0; seen = 0; lastcode = ""
-  docok = 0; docdone = 0; pend = 0; depth = 0; cont = 0
+  docok = 0; docdone = 0; pend = 0; depth = 0; cont = 0; pc = 0; bs = 0; prev = ""
   fn = (name != "") ? name : FILENAME
   k = split(fn, part, "."); ext = tolower(part[k])
   py = (ext == "py"); sh = (ext ~ /^(sh|bash)$/)
   hash = (ext ~ /^(py|rb|sh|bash|php|jq)$/)
   slash = (ext !~ /^(py|rb|sh|bash|jq)$/)
   tick = (ext ~ /^(js|jsx|ts|tsx|mjs|cjs|go)$/)
+  cfam = (ext ~ /^(c|cpp|h|hpp)$/)
 }
 function cnt(str, d,  t) { t = str; return gsub(d, "", t) }
 # バッククォートの数。js 系は \` をエスケープとして除く（Go の raw string にエスケープは無い）。
@@ -48,7 +56,10 @@ function body(s) { sub(/^[[:space:]]*(\/\/[\/!]?|\/\*[*!]?|\*|#|"""|''')[[:space
 # 通常のコード行（B = 空行、C = コード）。フェンスと doctest の状態はここで切る。
 function code(line) {
   fence = 0; dt = 0
-  if (line ~ /^[[:space:]]*$/) { add("B", line); return }
+  if (line ~ /^[[:space:]]*$/) {
+    if (ext == "go" && pv ~ /^[[:space:]]*\/\/[[:space:]]*(\+build|go:build)/) { add("C", line); return }
+    add("B", line); return
+  }
   add("C", line); seen = 1; lastcode = line
   if (py) track(line)
 }
@@ -126,7 +137,22 @@ function trk(line,  w, nx, q, t, nh) {
   }
   if (tick && ticks(line) % 2 == 1) bt = 1
 }
+# Ruby の % リテラル（%q{ %Q( %w[ %( 等）が、同じ行で閉じないものを疑う。
+function pct(line,  r, o, e, p) {
+  r = line
+  while (match(r, "(^|[[:space:](,=\\[{|&:?!+*-])%[qQwWiIrsx]?[(\\[{<|!/]")) {
+    o = substr(r, RSTART + RLENGTH - 1, 1); r = substr(r, RSTART + RLENGTH)
+    e = (o == "(") ? ")" : (o == "[") ? "]" : (o == "{") ? "}" : (o == "<") ? ">" : o
+    p = index(r, e)
+    if (!p) return 1
+    r = substr(r, p + 1)
+  }
+  return 0
+}
 function classify(line,  w, m, lead, t, nh, nx, q) {
+  pv = prev; prev = line
+  if (cfam && line ~ /\\$/ && index(line, "//")) bs = 1
+  if (ext == "rb" && line !~ /^[[:space:]]*#/ && pct(line)) pc = 1
   if (hd != "") {
     add("V", line); w = line
     if (hdtab) sub(/^\t+/, "", w)
@@ -172,9 +198,13 @@ function classify(line,  w, m, lead, t, nh, nx, q) {
 function iscomment(c) { return c == "M" || c == "P" }
 # 1 ファイル分を出力する。コメントの塊（M と P の連続）ごとに、保護するかを決める。
 function fin(  i, j, k, first, hp, gen, rp, prot, n, lim, kind, ids, hc, t) {
-  if (mode == "hint") { if (mq) print "1"; return }
+  if (mode == "hint") { if (mq) print "1"; if (pc) print "pct"; if (bs) print "bs"; return }
   first = N + 1
-  for (i = 1; i <= N; i++) if (cls[i] == "C" || cls[i] == "V") { first = i; break }
+  for (i = 1; i <= N; i++) {
+    if (cls[i] == "C" && txt[i] ~ /^(#!|<\?php)/) continue
+    if (cls[i] == "C" && txt[i] ~ /^[[:space:]]*$/) continue
+    if (cls[i] == "C" || cls[i] == "V") { first = i; break }
+  }
   for (i = 1; i <= N && i <= 30; i++) if (iscomment(cls[i]) && tolower(txt[i]) ~ GEN) gen = 1
   for (i = 1; i < first; i++) if (iscomment(cls[i]) && tolower(txt[i]) ~ RUNPROT) hp = 1
   for (i = 1; i <= N; ) {
