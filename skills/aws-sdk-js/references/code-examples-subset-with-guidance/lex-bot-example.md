@@ -371,5 +371,3 @@ For more AWS cross-service examples, see [AWS SDK for JavaScript cross-service e
 
 - [code-examples-subset-with-guidance](./README.md)
 - [SDK for JavaScript code examples](./sdk-code-samples.md)
-- [Invoking Lambda with API Gateway](./api-gateway-invoking-lambda-example.md)
-- [Creating scheduled events to execute AWS Lambda functions](./scheduled-events-invoking-lambda-example.md)

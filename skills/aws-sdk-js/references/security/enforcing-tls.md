@@ -41,8 +41,6 @@ To get the version of TLS used by Node.js on your computer, start the Node shell
 > tlsSocket.getProtocol();
 ```
 
-Note: this socket is never connected, so the value is not a negotiated protocol of a real connection; to observe the protocol of an actual connection, use the `https.Agent` based script in "Retrieving TLS Version" below.
-
 The last command outputs the TLS version, as shown in the following example.
 
 ```
@@ -249,6 +247,7 @@ This AWS product or service follows the [shared responsibility model](https://aw
 - Mechanical change: the source's tabbed sections (Enforce TLS 1.2 / Enforce TLS 1.3 and the browser list) are written as consecutive headings, and the separator lines `------` and the tab markers are removed; the text under each tab is unchanged.
 - Source inconsistency: the page tells readers that the `--tls-min-v1.2` option needs "Node.js version 11.4.0 or later" and shows `nvm install 11` / `nvm use 11`, while the Important note at the top of the same page says "AWS recommends using the current Active LTS version of Node.js". Both are kept as written.
 - Adapted from the official docs: the "Retrieving TLS Version" script now logs `getProtocol()` of the socket opened by the SDK request (custom `https.Agent` passed through `NodeHttpHandler`; the package `@smithy/node-http-handler` must be resolvable from your project). The source created an unconnected `tls.TLSSocket`, which cannot show the protocol negotiated by a request. The same limitation applies to the Node shell check under "Verify the version of OpenSSL and TLS"; it is kept as written.
+- Caution: in the first TLS-version check, the standalone `tls.TLSSocket` is never connected, so its value is not a negotiated protocol of a real connection; to observe the protocol of an actual connection, use the `https.Agent` based script in "Retrieving TLS Version".
 - The minimum-version examples (`--tls-min-v1.2`, `--tls-min-v1.3`, `minVersion`) only raise the floor; do not set options that disable certificate verification.
 - Boundary: the TLS settings here are for the AWS SDK for JavaScript on Node.js and browsers. Cloudflare Workers and Google Cloud security settings are covered by the `cloudflare-workers` and `gcp-security` skills.
 

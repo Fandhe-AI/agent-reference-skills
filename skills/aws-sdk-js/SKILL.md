@@ -33,7 +33,7 @@ skills/aws-sdk-js/
     logging-aws-sdk-for-javascript-calls/     # logger、middleware ログ
     use-aws-account-based-endpoints-with/     # DynamoDB の accountIdEndpointMode
     amazon-s3-checksums/                      # S3 の ChecksumAlgorithm
-    code-examples-subset-with-guidance/       # サービス別のコード例、Lambda・Lex のチュートリアル、ES6 / CommonJS、EC2 上の Node.js
+    code-examples-subset-with-guidance/       # サービス別のコード例、Lex のチュートリアル、ES6 / CommonJS、EC2 上の Node.js
     security/                                 # IAM、データ保護・コンプライアンス・回復性、TLS の最小版の強制
     migrate-to-v3/                            # v2 → v3 の client constructor・credential provider・S3・DynamoDB document client・waiter / signer
 ```
@@ -77,7 +77,7 @@ skills/aws-sdk-js/
 | DynamoDB の account-based endpoints（`accountIdEndpointMode`）を無効化したい | use-aws-account-based-endpoints-with | [README](references/use-aws-account-based-endpoints-with/README.md) |
 | S3 の checksum（`ChecksumAlgorithm`、事前計算、`@aws-sdk/lib-storage` の `Upload`）を使いたい | amazon-s3-checksums | [README](references/amazon-s3-checksums/README.md) |
 | ES6 の例を CommonJS（`require`）に変換、MediaConvert / Polly / Redshift / SES / SNS / Transcribe のコード例、EC2 に nvm で Node.js を用意 | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
-| API Gateway 経由の Lambda 呼び出し・スケジュール実行の Lambda・Lex チャットボットのチュートリアル | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
+| Lex チャットボットのチュートリアル | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
 | IAM・データ保護・コンプライアンスなどのセキュリティ、TLS の最小版（1.2 / 1.3）の強制・確認（`--tls-min-v1.2`、`minVersion`） | security | [README](references/security/README.md) |
 | v2 の config / credential provider / S3 / DynamoDB document client / waiter・signer を v3 に置き換えたい | migrate-to-v3 | [README](references/migrate-to-v3/README.md) |
 

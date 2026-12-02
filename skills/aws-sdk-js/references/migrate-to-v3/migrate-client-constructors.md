@@ -152,6 +152,7 @@ This list is indexed by [v2 config parameters](https://docs.aws.amazon.com/AWSJa
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD030, MD037, MD039): extra spaces after list markers, inside link text and inside bold markers (`**Save **`) were removed; the wording is unchanged.
 - Boundary: this page maps v2 `AWS.Config` options to v3 client constructor options. Client libraries for Google Cloud are covered by the `gcp-client-libraries` skill.
+- Caution: the v3 `computeChecksums` entry above (MD5) predates the SDK's default integrity protections. Beginning with version 3.729.0 of the AWS SDK for JavaScript, the SDK automatically calculates a `CRC32` checksum for uploads when you don't provide a precalculated checksum value or specify an algorithm (https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/s3-checksums.html, retrieved 2026-12-02). See [Data integrity protection with Amazon S3 checksums](../amazon-s3-checksums/s3-checksums.md).
 
 ## Related
 
@@ -161,3 +162,4 @@ This list is indexed by [v2 config parameters](https://docs.aws.amazon.com/AWSJa
 - [DynamoDB document client](./migrate-dynamodb-doc-client.md)
 - [Waiters and signers](./migrate-waiters-signers.md)
 - [Notes on specific service clients](./migrate-service-client-notes.md)
+- [Data integrity protection with Amazon S3 checksums](../amazon-s3-checksums/s3-checksums.md)
