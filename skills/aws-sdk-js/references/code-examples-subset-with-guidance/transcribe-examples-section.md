@@ -49,7 +49,7 @@ export { transcribeClient };
 
 This example code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/transcribe/src/libs/transcribeClient.js).
 
-Create a Node.js module with the file name `transcribe-create-job.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. Create a parameters object, specifying the required parameters. Start the job using the `StartMedicalTranscriptionJobCommand` command.
+Create a Node.js module with the file name `transcribe-create-job.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. Create a parameters object, specifying the required parameters. Start the job using the `StartTranscriptionJobCommand` command.
 
 > [!NOTE]
 > Replace {{MEDICAL\_JOB\_NAME}} with a name for the transcription job. For {{OUTPUT\_BUCKET\_NAME}} specify the Amazon S3 bucket where the output is saved. For {{JOB\_TYPE}} specify types of job. For {{SOURCE\_LOCATION}} specify the location of the source file. For {{SOURCE\_FILE\_LOCATION}} specify the location of the input media file.
@@ -95,7 +95,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 ### List Amazon Transcribe jobs
 
-This example shows how list the Amazon Transcribe transcription jobs using the AWS SDK for JavaScript. For more information about what other setting you can modify, see [`ListTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListTranscriptionJobsCommand/).
+This example shows how list the Amazon Transcribe transcription jobs using the AWS SDK for JavaScript. For more information about what other setting you can modify, see [`ListTranscriptionJobsCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListTranscriptionJobsCommand/).
 
 Create a `libs` directory, and create a Node.js module with the file name `transcribeClient.js`. Copy and paste the code below into it, which creates the Amazon Transcribe client object. Replace {{REGION}} with your AWS Region.
 
@@ -207,6 +207,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/Transcribe-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/Transcribe-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Transcribe examples" (decision 2026-12-02).
+- Adapted from the official docs: the source tells to start the job with `StartMedicalTranscriptionJobCommand` (the medical command, while the code uses `StartTranscriptionJobCommand`) and names the list command `ListTranscriptionJobCommand`; the text now matches the commands used in the code.
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: the last example calls `DeleteTranscriptionJobCommand`, which deletes the job named in `params`.
 

@@ -203,7 +203,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 Create a Node.js module with the file name `emc_template_createjob.js`. Be sure to configure the SDK as previously shown, including installing the required clients and packages.
 
-Create the job creation parameters JSON, including the name of the job template to use, and the `Settings` to use that are specific to the job you're creating. Then call the `CreateJobsCommand` method by creating a promise for invoking an `MediaConvert` client service object, passing the parameters.
+Create the job creation parameters JSON, including the name of the job template to use, and the `Settings` to use that are specific to the job you're creating. Then call the `CreateJobCommand` method by creating a promise for invoking an `MediaConvert` client service object, passing the parameters.
 
 > [!NOTE]
 > Replace {{JOB\_QUEUE\_ARN}} with the Amazon Resource Name (ARN) of the job queue to check, {{KEY\_PAIR\_NAME}} with, {{TEMPLATE\_NAME}} with, {{ROLE\_ARN}} with the Amazon Resource Name (ARN) of the role, and {{ INPUT\_BUCKET\_AND\_FILENAME}} with the input bucket and filename - for example, "s3://BUCKET\_NAME/FILE\_NAME".
@@ -268,7 +268,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 Create a Node.js module with the file name `emc_listtemplates.js`. Be sure to configure the SDK as previously shown, including installing the required clients and packages.
 
-Create an object to pass the request parameters for the `listTemplates` method of the `MediaConvert` client class. Include values to determine what templates to list (`NAME`, `CREATION DATE`, `SYSTEM`), how many to list, and their sort order. To call the `ListTemplatesCommand` method, create a promise for invoking an MediaConvert client service object, passing the parameters.
+Create an object to pass the request parameters for the `ListJobTemplatesCommand` method of the `MediaConvert` client class. Include values to determine what templates to list (`NAME`, `CREATION DATE`, `SYSTEM`), how many to list, and their sort order. To call the `ListJobTemplatesCommand` method, create a promise for invoking an MediaConvert client service object, passing the parameters.
 
 ```javascript
 // Import required AWS-SDK clients and commands for Node.js
@@ -341,6 +341,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-templates.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-templates.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted from the official docs: the source text names `CreateJobsCommand` and `ListTemplatesCommand` (and `listTemplates`), which do not exist; the prose now names `CreateJobCommand` and `ListJobTemplatesCommand` as used in the code. The `ListJobTemplatesCommand` section links to `emc_template_createjob.js` on GitHub as in the source.
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: the last example calls `DeleteJobTemplateCommand`, which deletes the job template named in `params`.
 

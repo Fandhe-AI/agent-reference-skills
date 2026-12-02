@@ -22,10 +22,12 @@ To set up and run this example, you must first complete these tasks:
 
 - Set up a project environment to run Node JavaScript examples by following the instructions on[GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/javascriptv3/example_code/s3/README.md).
 - Create a shared configurations file with your user credentials. For more information about providing a shared credentials file, see [Shared config and credentials files](https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html) in the *AWS SDKs and Tools Reference Guide*.
-- Create an AWS Identity and Access Management (IAM) Unauthenticated Amazon Cognito user role polly:SynthesizeSpeech permissions, and an Amazon Cognito identity pool with the IAM role attached to it.
+- Create an AWS Identity and Access Management (IAM) Unauthenticated Amazon Cognito user role with `polly:SynthesizeSpeech`, `polly:StartSpeechSynthesisTask` and `s3:PutObject` (on the output bucket) permissions, and an Amazon Cognito identity pool with the IAM role attached to it.
 
 > [!NOTE]
 > This example uses Amazon Cognito, but if you are not using Amazon Cognito then your AWS user must have following IAM permissions policy
+
+Adapted (not in the official docs): `polly:StartSpeechSynthesisTask` (required by `StartSpeechSynthesisTaskCommand`) and `s3:PutObject` on the output bucket are added; replace `BUCKET_NAME` with the bucket in `OutputS3BucketName`. Polly writes the audio to the bucket through the calling identity's permissions on that bucket.
 
 ```json
 {
@@ -40,8 +42,16 @@ To set up and run this example, you must first complete these tasks:
       "Effect": "Allow"
     },
     {
-      "Action": "polly:SynthesizeSpeech",
+      "Action": [
+        "polly:SynthesizeSpeech",
+        "polly:StartSpeechSynthesisTask"
+      ],
       "Resource": "*",
+      "Effect": "Allow"
+    },
+    {
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::BUCKET_NAME/*",
       "Effect": "Allow"
     }
   ]
@@ -78,7 +88,7 @@ To create the CloudFormation stack:
 
 Create a Node.js module with the file name `polly_synthesize_to_s3.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. In the code, enter the {{REGION}}, and the {{BUCKET\_NAME}}. To access Amazon Polly, create an `Polly` client service object. Replace {{"IDENTITY\_POOL\_ID"}} with the `IdentityPoolId` from the **Sample page** of the Amazon Cognito identity pool you created for this example. This is also passed to each client object.
 
-Call the `StartSpeechSynthesisCommand` method of the Amazon Polly client service object synthesize the voice message and upload it to the Amazon S3 bucket.
+Call the `StartSpeechSynthesisTaskCommand` method of the Amazon Polly client service object synthesize the voice message and upload it to the Amazon S3 bucket.
 
 ```javascript
 import { StartSpeechSynthesisTaskCommand } from "@aws-sdk/client-polly";
@@ -111,8 +121,8 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/polly-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/polly-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
-- The Note shows a deliberately broad IAM policy (`"Resource": "*"`, `cognito-sync:*`, `mobileanalytics:PutEvents`), and the prerequisite grants `polly:SynthesizeSpeech` to the unauthenticated Amazon Cognito role. These are example-only; scope Resource and Action down for real use.
-- Source inconsistency: the text says to call `StartSpeechSynthesisCommand`, while the code and the method list use `StartSpeechSynthesisTaskCommand`. The text is kept as written.
+- The Note shows a deliberately broad IAM policy (`"Resource": "*"`, `cognito-sync:*`, `mobileanalytics:PutEvents`), and the prerequisite grants the Polly and S3 permissions to the unauthenticated Amazon Cognito role. These are example-only; scope Resource and Action down for real use.
+- Adapted from the official docs: the source text says `StartSpeechSynthesisCommand` (does not exist) and grants only `polly:SynthesizeSpeech`, while the code calls `StartSpeechSynthesisTaskCommand`; the text now names the command used in the code and the policy and prerequisite add `polly:StartSpeechSynthesisTask` and `s3:PutObject` on the output bucket.
 - The `aws cloudformation create-stack` fence is tagged `javascript` in the source; it is kept as written.
 - The sentence in the third prerequisite that links to the "Create the AWS resources using the CloudFormation" section is omitted (the in-page anchor would break markdownlint MD051); the section itself is below.
 

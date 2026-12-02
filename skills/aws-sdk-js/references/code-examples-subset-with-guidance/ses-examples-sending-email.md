@@ -73,6 +73,8 @@ Create an object to pass the parameter values that define the email to be sent, 
 > [!NOTE]
 > Replace {{toAddress}} with the address to send the email to, and {{fromAddress}} with the email address to the send the email from.
 
+Adapted (not in the official docs): a call to `run()` that prints its result is added at the end of each example so that the `node` command performs the operation (the source only defines `run`).
+
 ```javascript
 import { SendEmailCommand } from "@aws-sdk/client-ses";
 import { sesClient } from "./libs/sesClient.js";
@@ -131,6 +133,8 @@ const run = async () => {
     throw caught;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The email is queued for sending by Amazon SES.
@@ -209,6 +213,8 @@ const run = async () => {
     throw caught;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The email is queued for sending by Amazon SES.
@@ -315,6 +321,8 @@ const run = async () => {
     throw caught;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The email is queued for sending by Amazon SES.
@@ -329,6 +337,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-sending-email.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-sending-email.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
+- Adapted from the official docs: `run().then(console.log);` is added at the end of each example so that running it with `node` actually calls AWS (the source only defines `run`).
 
 ## Related
 

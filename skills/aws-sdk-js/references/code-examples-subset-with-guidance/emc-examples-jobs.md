@@ -238,7 +238,7 @@ run();
 To run the example, enter the following at the command prompt.
 
 ```javascript
-node ec2_canceljob.js 
+node emc_canceljob.js 
 ```
 
 This example code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/master/javascriptv3/example_code/mediaconvert/src/emc_canceljob.js).
@@ -288,6 +288,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-jobs.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples-jobs.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/emc-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "AWS Elemental MediaConvert examples" (decision 2026-12-02).
+- Adapted from the official docs: the run command for the cancel example is `node emc_canceljob.js` (the source says `ec2_canceljob.js`, which does not match the file name created in the text).
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 
 ## Related

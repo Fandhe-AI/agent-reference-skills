@@ -53,13 +53,15 @@ Pass the parameters to the `PublishCommand` method of the `SNS` client class. cr
 > [!NOTE]
 > Replace {{MESSAGE\_TEXT}} with the message text, and {{TOPIC\_ARN}} with the ARN of the SNS topic.
 
+Adapted (not in the official docs): in the examples on this page, the client import is `./libs/snsClient.js` (the `libs` directory is created next to the example module, as described above; the source imports `../libs/snsClient.js`), and a call to the exported function is added at the end of each example so that the `node` command performs the operation.
+
 ```javascript
 import { PublishCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
- * @param {string | Record<string, any>} message - The message to send. Can be a plain string or an object
- *                                                 if you are using the `json` `MessageStructure`.
+ * @param {string} message - The message to send as a string. With the `json` `MessageStructure`,
+ *                           pass a JSON string (for example `JSON.stringify({ default: "..." })`).
  * @param {string} topicArn - The ARN of the topic to which you would like to publish.
  */
 export const publish = async (
@@ -86,6 +88,8 @@ export const publish = async (
   // }
   return response;
 };
+
+publish();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -100,6 +104,8 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples-publishing-messages.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples-publishing-messages.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
+- Adapted from the official docs: the client import path is `./libs/snsClient.js` instead of `../libs/snsClient.js` (matches the described `libs` placement), and a call to the defined function is added at the end of each example so that running it with `node` actually calls AWS (the source only defines and exports the function).
+- Adapted from the official docs: the JSDoc of `publish` says `message` can be a plain string or an object; `PublishCommand` `Message` is a string, so objects must be serialized with `JSON.stringify` (and `MessageStructure: "json"`).
 
 ## Related
 

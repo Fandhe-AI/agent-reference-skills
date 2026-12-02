@@ -62,6 +62,8 @@ Create an object to pass the parameters for the `ListTemplatesCommand` method of
 > [!NOTE]
 > This example imports and uses the required AWS Service V3 package clients, V3 commands, and uses the `send` method in an async/await pattern. You can create this example using V2 commands instead by making some minor changes. For details, see [Using v3 commands](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating.html#using_v3_commands).
 
+Adapted (not in the official docs): a call to `run()` that prints its result is added at the end of each example so that the `node` command performs the operation (the source only defines `run`).
+
 ```javascript
 import { ListTemplatesCommand } from "@aws-sdk/client-ses";
 import { sesClient } from "./libs/sesClient.js";
@@ -79,6 +81,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. Amazon SES returns the list of templates.
@@ -120,10 +124,9 @@ Create an object to pass the `TemplateName` parameter for the `GetTemplateComman
 
 ```javascript
 import { GetTemplateCommand } from "@aws-sdk/client-ses";
-import { getUniqueName } from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
-const TEMPLATE_NAME = getUniqueName("TemplateName");
+const TEMPLATE_NAME = "TEMPLATE_NAME"; // the name of your template
 
 const createGetTemplateCommand = (templateName) =>
   new GetTemplateCommand({ TemplateName: templateName });
@@ -142,6 +145,8 @@ const run = async () => {
     throw caught;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. Amazon SES returns the template details.
@@ -184,9 +189,8 @@ Create an object to pass the parameters for the `CreateTemplateCommand` method o
 ```javascript
 import { CreateTemplateCommand } from "@aws-sdk/client-ses";
 import { sesClient } from "./libs/sesClient.js";
-import { getUniqueName } from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 
-const TEMPLATE_NAME = getUniqueName("TestTemplateName");
+const TEMPLATE_NAME = "TEMPLATE_NAME"; // the name of your template
 
 const createCreateTemplateCommand = () => {
   return new CreateTemplateCommand({
@@ -219,6 +223,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The template is added to Amazon SES.
@@ -260,10 +266,9 @@ Create an object to pass the `Template` parameter values you want to update in t
 
 ```javascript
 import { UpdateTemplateCommand } from "@aws-sdk/client-ses";
-import { getUniqueName } from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
-const TEMPLATE_NAME = getUniqueName("TemplateName");
+const TEMPLATE_NAME = "TEMPLATE_NAME"; // the name of your template
 const HTML_PART = "<h1>Hello, World!</h1>";
 
 const createUpdateTemplateCommand = () => {
@@ -287,6 +292,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. Amazon SES returns the template details.
@@ -328,10 +335,9 @@ Create an object to pass the required`TemplateName` parameter to the `DeleteTemp
 
 ```javascript
 import { DeleteTemplateCommand } from "@aws-sdk/client-ses";
-import { getUniqueName } from "@aws-doc-sdk-examples/lib/utils/util-string.js";
 import { sesClient } from "./libs/sesClient.js";
 
-const TEMPLATE_NAME = getUniqueName("TemplateName");
+const TEMPLATE_NAME = "TEMPLATE_NAME"; // the name of your template
 
 const createDeleteTemplateCommand = (templateName) =>
   new DeleteTemplateCommand({ TemplateName: templateName });
@@ -346,6 +352,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. Amazon SES returns the template details.
@@ -361,6 +369,8 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-creating-template.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/ses-examples-creating-template.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: one example calls `DeleteTemplateCommand`, which deletes the template named by `TEMPLATE_NAME`.
+- Adapted from the official docs: `run().then(console.log);` is added at the end of each example so that running it with `node` actually calls AWS (the source only defines `run`).
+- Adapted from the official docs: the template examples use the fixed placeholder `TEMPLATE_NAME` instead of `getUniqueName(...)` (an internal helper of the examples repository that generates a new name on every run), so that get, update and delete act on the template created by the create example. Replace the placeholder with your template name.
 
 ## Related
 

@@ -59,14 +59,16 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 Configure the SDK as previously shown, including downloading the required clients and packages. Create an object containing the parameters for getting SMS attributes, including the names of the individual attributes to get. For details on available SMS attributes, see [SetSMSAttributes](https://docs.aws.amazon.com/sns/latest/api/API_SetSMSAttributes.html) in the Amazon Simple Notification Service API Reference.
 
-This example gets the `DefaultSMSType` attribute, which controls whether SMS messages are sent as `Promotional`, which optimizes message delivery to incur the lowest cost, or as `Transactional`, which optimizes message delivery to achieve the highest reliability. Pass the parameters to the `SetTopicAttributesCommand` method of the `SNS` client class. To call the `SetSMSAttributesCommand` method, create an asynchronous function invoking an Amazon SNS client service object, passing the parameters object.
+This example gets the `DefaultSMSType` attribute, which controls whether SMS messages are sent as `Promotional`, which optimizes message delivery to incur the lowest cost, or as `Transactional`, which optimizes message delivery to achieve the highest reliability. Pass the parameters to the `GetSMSAttributesCommand` method of the `SNS` client class. To call the `GetSMSAttributesCommand` method, create an asynchronous function invoking an Amazon SNS client service object, passing the parameters object.
 
 > [!NOTE]
 > Replace {{ATTRIBUTE\_NAME}} with the name of the attribute.
 
+Adapted (not in the official docs): in the examples on this page, the client import is `./libs/snsClient.js` (the `libs` directory is created next to the example module, as described above; the source imports `../libs/snsClient.js`), and a call to the exported function is added at the end of each example so that the `node` command performs the operation.
+
 ```javascript
 import { GetSMSAttributesCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 export const getSmsAttributes = async () => {
   const response = await snsClient.send(
@@ -90,6 +92,8 @@ export const getSmsAttributes = async () => {
   // }
   return response;
 };
+
+getSmsAttributes();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -118,11 +122,11 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
  Create a Node.js module with the file name `set-sms-attribute-type.js`. Configure the SDK as previously shown, including installing the required clients and packages. Create an object containing the parameters for setting SMS attributes, including the names of the individual attributes to set and the values to set for each. For details on available SMS attributes, see [SetSMSAttributes](https://docs.aws.amazon.com/sns/latest/api/API_SetSMSAttributes.html) in the Amazon Simple Notification Service API Reference.
 
-This example sets the `DefaultSMSType` attribute to `Transactional`, which optimizes message delivery to achieve the highest reliability. Pass the parameters to the `SetTopicAttributesCommand` method of the `SNS` client class. To call the `SetSMSAttributesCommand` method, create an asynchronous function invoking an Amazon SNS client service object, passing the parameters object.
+This example sets the `DefaultSMSType` attribute to `Transactional`, which optimizes message delivery to achieve the highest reliability. Pass the parameters to the `SetSMSAttributesCommand` method of the `SNS` client class. To call the `SetSMSAttributesCommand` method, create an asynchronous function invoking an Amazon SNS client service object, passing the parameters object.
 
 ```javascript
 import { SetSMSAttributesCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {"Transactional" | "Promotional"} defaultSmsType
@@ -151,6 +155,8 @@ export const setSmsType = async (defaultSmsType = "Transactional") => {
   // }
   return response;
 };
+
+setSmsType();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -188,7 +194,7 @@ Replace {{PHONE\_NUMBER}} with the phone number.
 ```javascript
 import { CheckIfPhoneNumberIsOptedOutCommand } from "@aws-sdk/client-sns";
 
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 export const checkIfPhoneNumberIsOptedOut = async (
   phoneNumber = "5555555555",
@@ -212,6 +218,8 @@ export const checkIfPhoneNumberIsOptedOut = async (
   // }
   return response;
 };
+
+checkIfPhoneNumberIsOptedOut();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -244,7 +252,7 @@ Pass the object to the `ListPhoneNumbersOptedOutCommand` method of the `SNS` cli
 
 ```javascript
 import { ListPhoneNumbersOptedOutCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 export const listPhoneNumbersOptedOut = async () => {
   const response = await snsClient.send(
@@ -264,6 +272,8 @@ export const listPhoneNumbersOptedOut = async () => {
   // }
   return response;
 };
+
+listPhoneNumbersOptedOut();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -301,11 +311,11 @@ This example sets the `PhoneNumber` parameter to specify the phone number to sen
 
 ```javascript
 import { PublishCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
- * @param {string | Record<string, any>} message - The message to send. Can be a plain string or an object
- *                                                 if you are using the `json` `MessageStructure`.
+ * @param {string} message - The message to send as a string. With the `json` `MessageStructure`,
+ *                           pass a JSON string (for example `JSON.stringify({ default: "..." })`).
  * @param {*} phoneNumber - The phone number to send the message to.
  */
 export const publish = async (
@@ -333,6 +343,8 @@ export const publish = async (
   // }
   return response;
 };
+
+publish();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -347,6 +359,9 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples-sending-sms.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples-sending-sms.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
+- Adapted from the official docs: the client import path is `./libs/snsClient.js` instead of `../libs/snsClient.js` (matches the described `libs` placement), and a call to the defined function is added at the end of each example so that running it with `node` actually calls AWS (the source only defines and exports the function).
+- Adapted from the official docs: the JSDoc of `publish` says `message` can be a plain string or an object; `PublishCommand` `Message` is a string, so objects must be serialized with `JSON.stringify` (and `MessageStructure: "json"`).
+- Adapted from the official docs: the SMS attribute examples name `SetTopicAttributesCommand` in the text (a topic operation); they now name `GetSMSAttributesCommand` / `SetSMSAttributesCommand` as used in the code.
 
 ## Related
 

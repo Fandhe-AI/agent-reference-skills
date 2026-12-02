@@ -59,6 +59,8 @@ Create a Node.js module with the file name `redshift-create-cluster.js`. Make su
 > [!NOTE]
 > Replace {{CLUSTER\_NAME}} with the name of the cluster. For {{NODE\_TYPE}} specify the node type to be provisioned, such as 'dc2.large', for example. {{MASTER\_USERNAME}} and {{MASTER\_USER\_PASSWORD}} are the sign-in credentials of the master user of your DB instance in the cluster. For {{CLUSTER\_TYPE}}, enter the type of cluster. If you specify `single-node`, you do not require the `NumberOfNodes` parameter. The remaining parameters are optional.
 
+Adapted (not in the official docs): `IAMRoleARN` is not a `CreateClusterCommand` input field; the roles to associate are passed as the string array `IamRoles`.
+
 ```javascript
 // Import required AWS SDK clients and commands for Node.js
 import { CreateClusterCommand } from "@aws-sdk/client-redshift";
@@ -70,7 +72,7 @@ const params = {
   MasterUsername: "MASTER_USER_NAME", // Required - must be lowercase
   MasterUserPassword: "MASTER_USER_PASSWORD", // Required - must contain at least one uppercase letter, and one number
   ClusterType: "CLUSTER_TYPE", // Required
-  IAMRoleARN: "IAM_ROLE_ARN", // Optional - the ARN of an IAM role with permissions your cluster needs to access other AWS services on your behalf, such as Amazon S3.
+  IamRoles: ["IAM_ROLE_ARN"], // Optional - the ARN of an IAM role with permissions your cluster needs to access other AWS services on your behalf, such as Amazon S3.
   ClusterSubnetGroupName: "CLUSTER_SUBNET_GROUPNAME", //Optional - the name of a cluster subnet group to be associated with this cluster. Defaults to 'default' if not specified.
   DBName: "DATABASE_NAME", // Optional - defaults to 'dev' if not specified
   Port: "PORT_NUMBER", // Optional - defaults to '5439' if not specified
@@ -250,7 +252,7 @@ run();
 To run the example, enter the following at the command prompt.
 
 ```javascript
-node redshift-delete-cluster.js  
+node redshift-delete-clusters.js  
 ```
 
 This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/redshift/src/redshift-delete-cluster.js).
@@ -259,6 +261,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/redshift-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Redshift examples" (decision 2026-12-02).
+- Adapted from the official docs: the source passes `IAMRoleARN`, which does not exist on `CreateClusterCommand` input; it is replaced by `IamRoles` (array of role ARN strings).
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive and billable: the create example starts a live cluster (standard Redshift usage fees apply until it is deleted), and the last example calls `DeleteClusterCommand` (with `SkipFinalClusterSnapshot: false` as in the source) to delete it.
 - `MasterUserPassword` values in the code are placeholders from the source; do not commit a real password.

@@ -58,9 +58,11 @@ Create an object containing the `TopicArn` parameter for the topic whose subscri
 
 Adapted (not in the official docs): the account ID and the e-mail address in the commented sample output are replaced with the placeholders `xxxxxxxxxxxx` and `name@example.com` used elsewhere in the guide.
 
+Adapted (not in the official docs): in the examples on this page, the client import is `./libs/snsClient.js` (the `libs` directory is created next to the example module, as described above; the source imports `../libs/snsClient.js`), and a call to the exported function is added at the end of each example so that the `node` command performs the operation.
+
 ```javascript
 import { ListSubscriptionsByTopicCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic for which you wish to list subscriptions.
@@ -92,6 +94,8 @@ export const listSubscriptionsByTopic = async (topicArn = "TOPIC_ARN") => {
   // }
   return response;
 };
+
+listSubscriptionsByTopic();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -129,7 +133,7 @@ To call the `SubscribeCommand` method, create an asynchronous function invoking 
 
 ```javascript
 import { SubscribeCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic for which you wish to confirm a subscription.
@@ -159,6 +163,8 @@ export const subscribeEmail = async (
   //   SubscriptionArn: 'pending confirmation'
   // }
 };
+
+subscribeEmail();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -198,7 +204,7 @@ To call the `ConfirmSubscriptionCommand` method, create an asynchronous function
 
 ```javascript
 import { ConfirmSubscriptionCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} token - This token is sent the subscriber. Only subscribers
@@ -233,6 +239,8 @@ export const confirmSubscription = async (
   // }
   return response;
 };
+
+confirmSubscription();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -270,7 +278,7 @@ To call the `SubscribeCommand` method, create an asynchronous function invoking 
 
 ```javascript
 import { SubscribeCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic the subscriber is subscribing to.
@@ -302,6 +310,8 @@ export const subscribeApp = async (
   // }
   return response;
 };
+
+subscribeApp();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -339,7 +349,7 @@ To call the `SubscribeCommand` method, create an asynchronous function invoking 
 
 ```javascript
 import { SubscribeCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic the subscriber is subscribing to.
@@ -370,6 +380,8 @@ export const subscribeLambda = async (
   // }
   return response;
 };
+
+subscribeLambda();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -407,7 +419,7 @@ To call the `UnsubscribeCommand` method, create an asynchronous function invokin
 
 ```javascript
 import { UnsubscribeCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} subscriptionArn - The ARN of the subscription to cancel.
@@ -433,6 +445,8 @@ const unsubscribe = async (
   // }
   return response;
 };
+
+unsubscribe();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -449,6 +463,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Adapted (not in the official docs): the commented sample output of `ListSubscriptionsByTopicCommand` contained a real-looking account ID and a personal e-mail address; they are replaced with `xxxxxxxxxxxx` and `name@example.com`.
 - Destructive: the unsubscribe example removes a subscription (`UnsubscribeCommand`); pass only the subscription ARN you intend to remove.
+- Adapted from the official docs: the client import path is `./libs/snsClient.js` instead of `../libs/snsClient.js` (matches the described `libs` placement), and a call to the defined function is added at the end of each example so that running it with `node` actually calls AWS (the source only defines and exports the function).
 
 ## Related
 

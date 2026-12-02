@@ -38,6 +38,8 @@ ES6 requires you use Node.js version 13.x or higher. To download and install the
 
 The following example demonstrates the code example for creating an Amazon S3 bucket in both ES6 and CommonJS.
 
+Adapted (not in the official docs): both examples use the same Region (`eu-west-1`) and pass `CreateBucketConfiguration.LocationConstraint` matching it, because `CreateBucketCommand` outside `us-east-1` fails without a location constraint. The CommonJS client module uses `eu-west-1` instead of the `"REGION"` placeholder.
+
 *ES6*
 
 libs/s3Client.js
@@ -65,7 +67,10 @@ s3\_createbucket.js
 // const { s3 } = require("./libs/s3Client.js");
 
 // Set the bucket parameters
-const bucketParams = { Bucket: "BUCKET_NAME" };
+const bucketParams = {
+  Bucket: "BUCKET_NAME",
+  CreateBucketConfiguration: { LocationConstraint: "eu-west-1" }, // must match the client Region (omit only for us-east-1)
+};
 
 // Create the Amazon S3 bucket.
 const run = async () => {
@@ -88,7 +93,7 @@ libs/s3Client.js
 // Create service client module using CommonJS syntax.
  const { S3Client } = require("@aws-sdk/client-s3");
 // Set the AWS Region.
-const REGION = "REGION"; //e.g. "us-east-1"
+const REGION = "eu-west-1"; //e.g. "us-east-1"
  // Create Amazon S3 service object.
 const s3 = new S3Client({ region: REGION });
 // Export 's3' constant.
@@ -103,7 +108,10 @@ const { CreateBucketCommand } = require("@aws-sdk/client-s3");
 const { s3 } = require("./libs/s3Client.js");
 
 // Set the bucket parameters
-const bucketParams = { Bucket: "BUCKET_NAME" };
+const bucketParams = {
+  Bucket: "BUCKET_NAME",
+  CreateBucketConfiguration: { LocationConstraint: "eu-west-1" }, // must match the client Region (omit only for us-east-1)
+};
 
 // Create the Amazon S3 bucket.
 const run = async () => {
@@ -121,6 +129,7 @@ run();
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sdk-example-javascript-syntax.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sdk-example-javascript-syntax.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted from the official docs: the source passes only `Bucket` to `CreateBucketCommand` with a `eu-west-1` client (ES6) and a `"REGION"` placeholder (CommonJS); both now use `eu-west-1` and `CreateBucketConfiguration.LocationConstraint`.
 
 ## Related
 

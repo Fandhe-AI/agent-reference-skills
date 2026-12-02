@@ -73,6 +73,8 @@ Create an object to pass the `IdentityType` and other parameters for the `ListId
 > [!NOTE]
 > Replace {{IdentityType}} with the identity type, which can be "EmailAddress" or "Domain".
 
+Adapted (not in the official docs): a call to `run()` that prints its result is added at the end of each example so that the `node` command performs the operation (the source only defines `run`).
+
 ```javascript
 import { ListIdentitiesCommand } from "@aws-sdk/client-ses";
 import { sesClient } from "./libs/sesClient.js";
@@ -90,6 +92,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt.
@@ -147,6 +151,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The domain is added to Amazon SES to be verified.
@@ -214,6 +220,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt. The domain is added to Amazon SES to be verified.
@@ -275,6 +283,8 @@ const run = async () => {
     return err;
   }
 };
+
+run().then(console.log);
 ```
 
 To run the example, enter the following at the command prompt.
@@ -292,6 +302,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: one example calls `DeleteIdentityCommand`, which deletes the identity given in `IDENTITY_EMAIL`.
 - Source inconsistency: the source link for "Overview of Amazon SES sending authorization" has a malformed target (`Amazon Simple Email Service Developer Guidesending-authorization-overview.html`). The text is kept as written, with a line break between the link text and the target so that it is not rendered as a broken link. The intended page is probably https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-overview.html (not verified).
+- Adapted from the official docs: `run().then(console.log);` is added at the end of each example so that running it with `node` actually calls AWS (the source only defines `run`).
 
 ## Related
 

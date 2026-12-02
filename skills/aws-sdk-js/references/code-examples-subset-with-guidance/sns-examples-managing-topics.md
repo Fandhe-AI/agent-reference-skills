@@ -68,9 +68,11 @@ Create an object to pass the `Name` for the new topic to the `CreateTopicCommand
 > [!NOTE]
 > Replace {{TOPIC\_NAME}} with the name of the topic.
 
+Adapted (not in the official docs): in the examples on this page, the client import is `./libs/snsClient.js` (the `libs` directory is created next to the example module, as described above; the source imports `../libs/snsClient.js`), and a call to the exported function is added at the end of each example so that the `node` command performs the operation.
+
 ```javascript
 import { CreateTopicCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicName - The name of the topic to create.
@@ -93,6 +95,8 @@ export const createTopic = async (topicName = "TOPIC_NAME") => {
   // }
   return response;
 };
+
+createTopic();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -125,7 +129,7 @@ Create an empty object to pass to the `ListTopicsCommand` method of the `SNS` cl
 
 ```javascript
 import { ListTopicsCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 export const listTopics = async () => {
   const response = await snsClient.send(new ListTopicsCommand({}));
@@ -143,6 +147,8 @@ export const listTopics = async () => {
   // }
   return response;
 };
+
+listTopics();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -178,7 +184,7 @@ Create an object containing the `TopicArn` of the topic to delete to pass to the
 
 ```javascript
 import { DeleteTopicCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic to delete.
@@ -199,6 +205,8 @@ export const deleteTopic = async (topicArn = "TOPIC_ARN") => {
   //   }
   // }
 };
+
+deleteTopic();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -234,7 +242,7 @@ Create an object containing the `TopicArn` of a topic to delete to pass to the `
 
 ```javascript
 import { GetTopicAttributesCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 /**
  * @param {string} topicArn - The ARN of the topic to retrieve attributes for.
@@ -269,6 +277,8 @@ export const getTopicAttributes = async (topicArn = "TOPIC_ARN") => {
   // }
   return response;
 };
+
+getTopicAttributes();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -304,7 +314,7 @@ Create an object containing the parameters for the attribute update, including t
 
 ```javascript
 import { SetTopicAttributesCommand } from "@aws-sdk/client-sns";
-import { snsClient } from "../libs/snsClient.js";
+import { snsClient } from "./libs/snsClient.js";
 
 export const setTopicAttributes = async (
   topicArn = "TOPIC_ARN",
@@ -331,6 +341,8 @@ export const setTopicAttributes = async (
   // }
   return response;
 };
+
+setTopicAttributes();
 ```
 
 To run the example, enter the following at the command prompt.
@@ -347,6 +359,7 @@ This example code can be found [here on GitHub](https://github.com/awsdocs/aws-d
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sns-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Simple Notification Service Examples" (decision 2026-12-02).
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: one example calls `DeleteTopicCommand`, which deletes the topic given by `topicArn`.
+- Adapted from the official docs: the client import path is `./libs/snsClient.js` instead of `../libs/snsClient.js` (matches the described `libs` placement), and a call to the defined function is added at the end of each example so that running it with `node` actually calls AWS (the source only defines and exports the function).
 
 ## Related
 

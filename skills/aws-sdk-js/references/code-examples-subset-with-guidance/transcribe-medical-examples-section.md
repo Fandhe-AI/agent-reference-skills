@@ -9,8 +9,8 @@ source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transc
 In this example, a series of Node.js modules are used to create,list, and delete medical transcription jobs using the following methods of the `TranscribeService` client class:
 
 - [`StartMedicalTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/StartMedicalTranscriptionJobCommand/)
-- [`ListMedicalTranscriptionJobsCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListTranscriptionJobsCommand/)
-- [`DeleteMedicalTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/DeleteTranscriptionJobCommand/)
+- [`ListMedicalTranscriptionJobsCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListMedicalTranscriptionJobsCommand/)
+- [`DeleteMedicalTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/DeleteMedicalTranscriptionJobCommand/)
 
 For more information about Amazon Transcribe users, see the [Amazon Transcribe developer guide](https://docs.aws.amazon.com//transcribe/latest/dg/what-is-transcribe.html).
 
@@ -93,7 +93,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 ### Listing Amazon Transcribe medical jobs
 
-This example shows how to list the Amazon Transcribe transcription jobs using the AWS SDK for JavaScript. For more information, see [ListTranscriptionMedicalJobsCommand](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListMedicalTranscriptionJobsCommand/).
+This example shows how to list the Amazon Transcribe transcription jobs using the AWS SDK for JavaScript. For more information, see [ListMedicalTranscriptionJobsCommand](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListMedicalTranscriptionJobsCommand/).
 
 Create a `libs` directory, and create a Node.js module with the file name `transcribeClient.js`. Copy and paste the code below into it, which creates the Amazon Transcribe client object. Replace {{REGION}} with your AWS Region.
 
@@ -129,7 +129,7 @@ export const run = async () => {
     const data = await transcribeClient.send(
       new ListMedicalTranscriptionJobsCommand(params),
     );
-    console.log("Success", data.MedicalTranscriptionJobName);
+    console.log("Success", data.MedicalTranscriptionJobSummaries);
     return data; // For unit tests.
   } catch (err) {
     console.log("Error", err);
@@ -148,7 +148,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 ### Deleting an Amazon Transcribe medical job
 
-This example shows how to delete an Amazon Transcribe transcription job using the AWS SDK for JavaScript. For more information about optional, see [`DeleteTranscriptionMedicalJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/DeleteMedicalTranscriptionJobCommand/).
+This example shows how to delete an Amazon Transcribe transcription job using the AWS SDK for JavaScript. For more information about optional, see [`DeleteMedicalTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/DeleteMedicalTranscriptionJobCommand/).
 
 Create a `libs` directory, and create a Node.js module with the file name `transcribeClient.js`. Copy and paste the code below into it, which creates the Amazon Transcribe client object. Replace {{REGION}} with your AWS Region.
 
@@ -163,7 +163,7 @@ export { transcribeClient };
 
 This example code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/transcribe/src/libs/transcribeClient.js).
 
-Create a Node.js module with the file name `transcribe-delete-job.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. Create a parameters object with the required parameters, and delete the medical job using the `DeleteMedicalJobCommand` command.
+Create a Node.js module with the file name `transcribe-delete-job.js`. Make sure to configure the SDK as previously shown, including installing the required clients and packages. Create a parameters object with the required parameters, and delete the medical job using the `DeleteMedicalTranscriptionJobCommand` command.
 
 > [!NOTE]
 > Replace {{JOB\_NAME}} with the name of the job to delete.
@@ -195,7 +195,7 @@ run();
 To run the example, enter the following at the command prompt.
 
 ```shell
-node transcribe-delete-medical-job.js
+node transcribe-delete-job.js
 ```
 
 This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/transcribe/src/transcribe_delete_medical_job.js).
@@ -205,7 +205,8 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-medical-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-medical-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: the last example calls `DeleteMedicalTranscriptionJobCommand`, which deletes the job named in `params`.
-- Source inconsistency: the text and the opening list name `DeleteTranscriptionMedicalJobCommand` / `DeleteMedicalJobCommand` and link to `DeleteTranscriptionJobCommand`, while the code uses `DeleteMedicalTranscriptionJobCommand`. The text is kept as written.
+- Adapted from the official docs: the source names `ListTranscriptionMedicalJobsCommand`, `DeleteTranscriptionMedicalJobCommand` and `DeleteMedicalJobCommand` (none exist) and links the list and delete commands to the non-medical class pages; the names and links now point to `ListMedicalTranscriptionJobsCommand` and `DeleteMedicalTranscriptionJobCommand` used in the code.
+- Adapted from the official docs: the list example prints `data.MedicalTranscriptionJobSummaries` (the source prints `data.MedicalTranscriptionJobName`, which `ListMedicalTranscriptionJobsCommand` does not return); the delete example is run as `node transcribe-delete-job.js` to match the file created in the text.
 
 ## Related
 
