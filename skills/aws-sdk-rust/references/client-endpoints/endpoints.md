@@ -27,7 +27,7 @@ You can customize endpoint resolution of a service client with two methods that 
 
 1. `endpoint_url(url: Into<String>)`
 
-1. `endpoint_resolver(resolver: impl crate::config::endpoint::ResolveEndpoint + `static)`
+1. `endpoint_resolver(resolver: impl crate::config::endpoint::ResolveEndpoint + 'static)`
 
 You can set both properties. However, most often you provide only one. For general usage, `endpoint_url` is most frequently customized.
 
@@ -41,6 +41,8 @@ A service client's `ResolveEndpoint` implementation determines the final resolve
 
 The following example demonstrates supplying a custom endpoint resolver implementation for an Amazon S3 client that resolves a different endpoint per-stage, such as staging and production:
 
+Adapted (not in the official docs): the endpoint URL has an https:// scheme.
+
 ```rust
 use aws_sdk_s3::config::endpoint::{ResolveEndpoint, EndpointFuture, Params, Endpoint};
 
@@ -49,7 +51,7 @@ struct StageResolver { stage: String }
 impl ResolveEndpoint for StageResolver {
     fn resolve_endpoint(&self, params: &Params) -> EndpointFuture<'_> {
         let stage = &self.stage;
-        EndpointFuture::ready(Ok(Endpoint::builder().url(format!("{stage}.myservice.com")).build()))
+        EndpointFuture::ready(Ok(Endpoint::builder().url(format!("https://{stage}.myservice.com")).build()))
     }
 }
 
@@ -151,8 +153,10 @@ The [complete example](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main
 
 You can set [service-specific endpoints](https://docs.aws.amazon.com/sdkref/latest/guide/feature-ss-endpoints.html) in your shared AWS `config` file. The following configuration profile sets `endpoint_url` to connect to `localhost` on port `4566`. For more information on LocalStack configuration, see [Accessing LocalStack via the endpoint URL](https://docs.localstack.cloud/references/network-troubleshooting/endpoint-url/) on the *LocalStack docs* website.
 
+Adapted (not in the official docs): the profile header is `[profile localstack]`.
+
 ```ini
-[profile {{localstack}}]
+[profile localstack]
 region=us-east-1
 endpoint_url = http://localhost:4566
 ```
@@ -177,6 +181,8 @@ The [complete example](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/endpoints.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
+- Adapted (not in the official docs): the custom endpoint URL in the `StageResolver` example has an `https://` scheme, because an endpoint URL must be absolute.
+- Corrected from the official docs: the lifetime in the `endpoint_resolver` signature is `'static`, and the profile header is `[profile localstack]` to match `AWS_PROFILE=localstack` (the twin had a stray backtick and template braces).
 
 ## Related
 

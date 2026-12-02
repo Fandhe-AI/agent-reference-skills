@@ -20,8 +20,11 @@ The AWS SDK for Rust uses the [tracing](http://tracing.rs/) framework for loggin
 
 1. Initialize the subscriber. Usually this is done early in the `main` function before calling any SDK for Rust operation:
 
+   Adapted (not in the official docs): `use std::error::Error;` is added so the example compiles.
+
    ```rust
    use aws_config::BehaviorVersion;
+   use std::error::Error;
 
    type BoxError = Box<dyn Error + Send + Sync>;
 
@@ -47,16 +50,20 @@ The AWS SDK for Rust uses the [tracing](http://tracing.rs/) framework for loggin
 
    *Linux/macOS*
 
+   Adapted (not in the official docs): template braces removed and the variable exported so `cargo run` sees it.
+
    ```sh
-   $ RUST_LOG={{debug}}
+   $ export RUST_LOG=debug
    ```
 
    *Windows*
 
    If you're using VSCode, the terminal window often defaults to PowerShell. Verify the type of prompt you are using.
 
+   Adapted (not in the official docs): template braces removed.
+
    ```cmd
-   C:\> set RUST_LOG={{debug}}
+   C:\> set RUST_LOG=debug
    ```
 
 1. Run the program:
@@ -100,20 +107,26 @@ If you use a crate that supports an environment filtering, such as `tracing_subs
 
 You can turn on the same logging level for every module. The following sets the logging level to `trace` for every module:
 
+Adapted (not in the official docs): template braces removed.
+
 ```sh
-$ RUST_LOG={{trace}} cargo run
+$ RUST_LOG=trace cargo run
 ```
 
 You can turn on trace-level logging for a specific module. In the following example, only logs coming from `aws_smithy_runtime` will come in at `trace` level.
 
+Adapted (not in the official docs): template braces removed and `cargo run` added.
+
 ```sh
-$ RUST_LOG={{aws_smithy_runtime}}={{trace}}
+$ RUST_LOG=aws_smithy_runtime=trace cargo run
 ```
 
 You can specify a different log level for multiple modules by separating them with commas. The following example sets the `aws_config` module to `trace` level logging, and the `aws_smithy_runtime` module to `debug` level logging.
 
+Adapted (not in the official docs): template braces removed.
+
 ```sh
-$ RUST_LOG={{aws_config}}={{trace}},{{aws_smithy_runtime}}={{debug}} cargo run
+$ RUST_LOG=aws_config=trace,aws_smithy_runtime=debug cargo run
 ```
 
 The following table describes some of the modules that you can use to filter log messages:
@@ -134,6 +147,7 @@ Observability is the extent to which a system's current state can be inferred fr
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/logging.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/observability.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/observability.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Configuring observability features in the AWS SDK for Rust" (decision 2026-12-02).
+- Adapted (not in the official docs): `use std::error::Error;` is added to the full example; `RUST_LOG` values have no template braces, the Linux/macOS example uses `export`, and the module example appends `cargo run`.
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

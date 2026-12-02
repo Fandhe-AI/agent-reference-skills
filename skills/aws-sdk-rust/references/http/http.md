@@ -47,11 +47,15 @@ The following example shows how to use the `s2n-tls` TLS provider. However, a si
 
 To compile the example code, run the following command to add dependencies to your project:
 
+Adapted (not in the official docs): template braces removed from the feature name.
+
 ```bash
-cargo add aws-smithy-http-client -F {{s2n-tls}}
+cargo add aws-smithy-http-client -F s2n-tls
 ```
 
 Example code:
+
+Adapted (not in the official docs): template braces removed from `tls::Provider::S2nTls`.
 
 ```rust
 use aws_smithy_http_client::{tls, Builder};
@@ -59,7 +63,7 @@ use aws_smithy_http_client::{tls, Builder};
 #[tokio::main]
 async fn main() {
     let http_client = Builder::new()
-        .tls_provider(tls::Provider::{{S2nTls}})
+        .tls_provider(tls::Provider::S2nTls)
         .build_https();
 
     let sdk_config = aws_config::defaults(
@@ -228,6 +232,7 @@ async fn main() {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/http.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/http.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
+- Adapted (not in the official docs): template braces removed from `-F s2n-tls` and `tls::Provider::S2nTls`.
 
 ## Related
 

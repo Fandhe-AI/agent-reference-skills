@@ -70,8 +70,11 @@ One way to discover additional methods that are available for a specific type of
 
 To configure a service client with specific values instead of loading a configuration from the environment, you can specify them on the client `Config` builder as shown in the following:
 
+Adapted (not in the official docs): the builder sets `behavior_version`, which the client requires.
+
 ```rust
 let conf = aws_sdk_s3::Config::builder()
+    .behavior_version(aws_sdk_s3::config::BehaviorVersion::latest())
     .region("us-east-1")
     .endpoint_resolver(my_endpoint_resolver)
     .build();
@@ -124,6 +127,7 @@ The SDK has a series of places (or sources) that it checks in order to find a va
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/config-code.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/config-code.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
+- Adapted (not in the official docs): the `Config::builder()` example sets `.behavior_version(aws_sdk_s3::config::BehaviorVersion::latest())`; without a behavior version, building the client panics.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/configure.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Configuring service clients in the AWS SDK for Rust" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/config-external.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/config-external.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Configuring AWS SDK for Rust service clients externally" (decision 2026-12-02).
 
