@@ -311,11 +311,12 @@ Policies (including managed policies) can be used in similar fashion using the f
 - [`ManagedPolicy.fromAwsManagedPolicyName`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_iam.ManagedPolicy.html#static-fromwbrawswbrmanagedwbrpolicywbrnamemanagedpolicyname) 
 
 > [!NOTE]
-> As with all references to external AWS resources, you cannot modify external IAM objects in your CDK app.
+> As with all references to external AWS resources, you cannot modify the external resource's own attributes in your CDK app. Policies can still be added to an imported principal: a role imported with `Role.fromRoleArn()` is mutable by default, so `addToPrincipalPolicy()` and grant methods attach policies to it. With `mutable: false`, those calls are no-ops and the CDK app does not change the role.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/permissions.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the note that external IAM objects cannot be modified is narrowed. Resource attributes cannot be changed, but imported roles are mutable by default (`Role.fromRoleArn()` option `mutable`, default `true`), so IAM policies can be added through `addToPrincipalPolicy()` or grants; with `mutable: false` they are not.
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java and C# blocks and their one-line prose were omitted.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.

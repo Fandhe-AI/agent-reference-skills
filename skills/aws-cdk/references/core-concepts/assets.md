@@ -173,7 +173,7 @@ The `Function` method uses assets to bundle the contents of the directory and us
 
 #### Deploy-time attributes example
 
-Amazon S3 asset types also expose [deploy-time attributes](https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-attributes) that can be referenced in AWS CDK libraries and apps. The AWS CDK CLI command `cdk synth` displays asset properties as AWS CloudFormation parameters.
+Amazon S3 asset types also expose [deploy-time attributes](https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-attributes) that can be referenced in AWS CDK libraries and apps. With the legacy stack synthesizer (`LegacyStackSynthesizer`), `cdk synth` displays asset properties as AWS CloudFormation parameters; the default synthesizer (`DefaultStackSynthesizer`) does not use parameters for assets.
 
 The following example uses deploy-time attributes to pass the location of an image asset into a Lambda function as environment variables. (The kind of file doesn’t matter; the PNG image used here is only an example.)
 
@@ -272,6 +272,8 @@ const group = new iam.Group(this, 'MyUserGroup');
 asset.grantRead(group);
 ```
 
+Adapted (not in the official docs): the statements are de-indented to one level so the snippet parses; run them inside a Stack constructor, where `self` is defined.
+
 ```python
 from aws_cdk.aws_s3_assets import Asset
 import aws_cdk.aws_iam as iam
@@ -279,11 +281,11 @@ import aws_cdk.aws_iam as iam
 import os.path
 dirname = os.path.dirname(__file__)
 
-        asset = Asset(self, "MyFile",
-            path=os.path.join(dirname, "my-image.png"))
+asset = Asset(self, "MyFile",
+    path=os.path.join(dirname, "my-image.png"))
 
-        group = iam.Group(self, "MyUserGroup")
-        asset.grant_read(group)
+group = iam.Group(self, "MyUserGroup")
+asset.grant_read(group)
 ```
 
 ### Docker image assets
@@ -320,7 +322,7 @@ asset = DockerImageAsset(self, 'MyBuildImage',
     directory=os.path.join(dirname, 'my-image'))
 ```
 
-The `my-image` directory must include a Dockerfile. The AWS CDK CLI builds a Docker image from `my-image`, pushes it to an Amazon ECR repository, and specifies the name of the repository as an AWS CloudFormation parameter to your stack. Docker image asset types expose [deploy-time attributes](https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-attributes) that can be referenced in AWS CDK libraries and apps. The AWS CDK CLI command `cdk synth` displays asset properties as AWS CloudFormation parameters.
+The `my-image` directory must include a Dockerfile. The AWS CDK CLI builds a Docker image from `my-image`, pushes it to an Amazon ECR repository, and specifies the repository to your stack (as an AWS CloudFormation parameter only with the legacy stack synthesizer; the default `DefaultStackSynthesizer` does not use parameters). Docker image asset types expose [deploy-time attributes](https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-attributes) that can be referenced in AWS CDK libraries and apps. With the legacy stack synthesizer (`LegacyStackSynthesizer`), `cdk synth` displays asset properties as AWS CloudFormation parameters; the default synthesizer (`DefaultStackSynthesizer`) does not use parameters for assets.
 
 #### Amazon ECS task definition example
 
@@ -503,6 +505,8 @@ To add these metadata entries to a resource, use the `asset.addResourceMetadata`
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
 - The embedded tutorial video (an image link) was omitted; its one-line introduction was kept.
 - Distance: Docker image assets are built from a local Docker context; building and running images is covered by the docker skill. The Lambda function examples use AWS Lambda; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: in CDK v2 the default `DefaultStackSynthesizer` writes asset locations (bucket, object key, ECR image) directly into the template and does not use CloudFormation parameters; parameters apply only to `LegacyStackSynthesizer`-style synthesis.
+- Corrected from the official docs: the Python `grant_read` example is de-indented (the source indentation raised an IndentationError at top level).
 - Corrected from the official docs: `import { Constructs } from 'constructs'` is `import { Construct } from 'constructs'` (the package exports `Construct`).
 - Corrected from the official docs: `Code.asset()` does not exist in CDK v2; it is `Code.fromAsset()` (Python: `Code.from_asset()`).
 - Corrected from the official docs: Python 3.6 (`Runtime.PYTHON_3_6`) is a deprecated Lambda runtime that can no longer be used for new functions; the examples use `Runtime.PYTHON_3_12`. Choose a currently supported runtime.
