@@ -1,21 +1,13 @@
 #!/usr/bin/env bash
 # fetch-tree-lib.sh — fetch-tree.sh の判定・ダイジェストだけを持つ関数（source 専用）
 #
-# 呼び出し元: fetch-tree.sh（Issue #668）。ツリー取得の出力（ノードごとの TSV 行）から検査値を作る定義の置き場。
-#             ホスト（implement-issue-tree.src.js の treeRowDigestLine / treeNodesDigest）は同じ定義を JavaScript で
-#             計算し直して照合する。定義を変えるときは両方と tests/fetch-tree-unit.test.mjs の表を同時に直す。
-# 役割: 0) 構造 5 欄だけのダイジェスト structSha256（Issue #687）、1) title の表示形（制御文字を半角スペースへ置換）、2) 行ダイジェスト、3) ノード全体のダイジェスト nodesSha256、
-#       4) 入力の束縛 inputSha256、5) 第 7 欄 optinTests（opt-in テスト宣言）の抽出・正規化の jq 定義と optinSha256 の定義を 1 箇所に持つ。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は stdout と return 値で返す。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-#       signed-output.sh（so_sha256）を先に source しておくこと。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。連想配列・mapfile・GNU 専用フラグを使わない。
-#
-# ページ分割（Issue #673）: ft_page_count / ft_page_slice / ft_page_dir_name_ok / ft_is_page_dir を追加した。
-#       大きなツリーの TSV を 1 回の Bash 出力に収まる単位（ページ）に分け、エージェントが 1 ページずつ読めるようにする。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# ツリー取得の出力（ノードごとの TSV 行）から検査値を作る定義。ホスト（implement-issue-tree.src.js の treeRowDigestLine / treeNodesDigest）は
+# 同じ定義を JavaScript で計算し直して照合する。定義を変えるときは両方と tests/fetch-tree-unit.test.mjs の表を同時に直す。
+# 役割: structSha256（構造 5 欄だけ）・title の表示形（制御文字を半角スペースへ）・行ダイジェスト・nodesSha256・入力の束縛 inputSha256・
+#       第 7 欄 optinTests（opt-in テスト宣言）の抽出・正規化の jq 定義と optinSha256・ページ分割（ft_page_*。大きなツリーの TSV を 1 回の出力に収まる単位に分ける）
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は stdout と return 値。set -e / set -u / trap / exit は置かない。signed-output.sh（so_sha256）を先に source する
+# - 互換: macOS（bash 3.2）と Linux。連想配列・mapfile・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # title の表示形を作る jq の定義。制御文字（U+0000〜U+001F・U+007F）を半角スペース 1 つに置換する。
 # TSV の列区切り（タブ）と行区切り（改行）を title が壊さないための正規化で、NUL を正規表現に書かないよう
@@ -27,24 +19,12 @@ ft_title_display() {
   printf '%s' "$1" | jq -Rrj -s "${FT_JQ_DISP} disp"
 }
 
-# 第 7 欄 optinTests（opt-in テスト宣言）の抽出・正規化の jq の定義。fetch-tree.sh の jq フィルタがこの定義を埋め込んで使う（実装を 1 つにする）。
-# 抽出: イシュー本文の `<!-- optin-tests: <値> -->` の値（従来 Tree エージェントが gh issue view --jq で手で実行していた scan と同じ意味: 値の前後の空白とタブを除いた文字列。
-#       コードフェンス内の宣言も拾う）。正規表現は `<!--[ \t]*optin-tests:([^\n]*?)-->` で、前後の空白は正規表現ではなく optin_trim が落とす
-#       （`[ \t]*` を値の前後に置いた形は Oniguruma でバックトラックが爆発し、空白の長い行で jq が retry-limit で異常終了する・`sub("[ \t]+$"; "")` も二次時間に戻り得るため。
-#       optin_trim は explode した配列を先頭と末尾から 1 回ずつ走査する線形の処理）。
-#       値の空白は ASCII の空白（32）とタブ（9）だけ。末尾の NBSP・全角空白は旧経路ではホストの trim() で落ちて一致したが、この経路では `?` になり invalid（blocked）になる。open ノードだけが対象で、closed のノードと宣言の無いノードは `[]`（空欄にしない）。
-# 値ごとの正規化: タブは空白 1 つ、許可文字 [A-Za-z0-9 _./:=@+,-]（ホストの OPTIN_TEST_COMMAND_RE の文字集合）に無い文字は 1 文字ずつ `?` にする。
-#       `?` は許可形式に無いので承認一覧と一致せず、必ず invalid（blocked）になる。結果は ASCII の印字可能文字だけで、JSON のエスケープが出ない
-#       （jq の tojson と JS の JSON.stringify が同じバイト列になる）。
-# 上限（fail-closed）: スキーマの上限（1 値 300 文字・20 件）を超えて schema エラーになる・黙って切り詰めて valid になることを避ける。
-#       1 値が 300 文字を超えるときは先頭 299 文字 + `?`（ホストの許可形式は 200 文字までなので必ず invalid）。
-#       件数が 20 を超えるときは先頭 19 件 + `?` の 1 件（`?` は invalid なので blocked）。件数 11〜20 はホストの parseOptinTestDeclarations が OPTIN_TESTS_MAX（10）超として invalid にする。
-# 閉じない宣言（Issue #802）: 開始 `<!--[ \t]*optin-tests:` があり、同じ行（`\n` 区切り）でその後ろに `-->` が無いときは、宣言の値を出さず `["?"]` にする
-#       （書き損じを「宣言なし」にして記録ゲートを静かに外さない fail-closed。本文中の構文の説明でもノードは blocked になる）。判定は「行の最後の `-->` より後ろに開始がある」で、
-#       `-->` は開始の文字と重ならないので、最後の `-->` の手前にある開始はすべて閉じている。正規表現を使わず split / explode だけの線形の処理（optin_open）。
-#       閉じない開始があると scan は行末まで探して二次時間になるため、scan を走らせる前に判定して飛ばす。
-# 1 ノードの合計（Issue #803）: 上の 2 つの上限を当てた後の値の文字数の合計が 1,000 を超えるときは、配列全体を `["?"]` に置き換える（黙って切らない・invalid = blocked）。
-#       これで第 7 欄は 1 ノード最大 1,061 バイト（値 1,000 + 引用符 40 + カンマ 19 + 括弧 2）になり、取得出力のページ数（30 ページの上限）を宣言で膨らませない。
+# 第 7 欄 optinTests（opt-in テスト宣言）の抽出・正規化の jq 定義（fetch-tree.sh の jq フィルタが埋め込んで使う。宣言の仕様: references/optin-tests.md）。
+# - 抽出: open ノードの本文の `<!-- optin-tests: <値> -->`（コードフェンス内も拾う）。値は前後の ASCII 空白・タブを除いた文字列。closed と宣言なしは `[]`
+# - 前後の空白は正規表現ではなく optin_trim（explode した配列の線形走査）が落とす。`[ \t]*` を値の前後に置くと Oniguruma のバックトラックが爆発し、`sub("[ \t]+$"; "")` も二次時間になり得る
+# - 正規化: タブは空白 1 つ。許可文字 [A-Za-z0-9 _./:=@+,-] に無い文字は 1 文字ずつ `?`（許可形式に一致せず必ず invalid = blocked。出力は ASCII の印字可能文字だけで JSON のエスケープが出ず、jq と JS が同じバイト列になる）
+# - 上限（fail-closed。黙って切り詰めて valid にしない）: 1 値 300 文字超は先頭 299 文字 + `?`、20 件超は先頭 19 件 + `?`、1 ノードの値の合計 1,000 文字超は配列全体を `["?"]`
+# - 閉じない宣言: 開始 `<!--[ \t]*optin-tests:` の後ろの同じ行に `-->` が無ければ値を出さず `["?"]`（書き損じで記録ゲートを静かに外さない）。split / explode だけの線形処理（optin_open）で、scan の前に判定して二次時間を避ける
 FT_JQ_OPTIN='def optin_norm: explode | map(if . == 9 then 32 elif (. >= 48 and . <= 57) or (. >= 65 and . <= 90) or (. >= 97 and . <= 122) or . == 32 or . == 95 or . == 46 or . == 47 or . == 58 or . == 61 or . == 64 or . == 43 or . == 44 or . == 45 then . else 63 end) | implode;
 def optin_trim: explode as $c | ($c | length) as $n | (first(range(0; $n) | select($c[.] != 32 and $c[.] != 9)) // $n) as $s | (first(range($n - 1; $s - 1; -1) | select($c[.] != 32 and $c[.] != 9)) // ($s - 1)) as $e | $c[$s:$e + 1] | implode;
 def optin_cap: if length > 300 then .[:299] + "?" else . end;
@@ -106,7 +86,7 @@ ft_nodes_digest() {
   printf '%s' "${sorted}" | so_sha256
 }
 
-# 標準入力の TSV の structSha256（Issue #687）を stdout へ。title を除く 5 欄（number / parent / siblingIndex / state /
+# 標準入力の TSV の structSha256を stdout へ。title を除く 5 欄（number / parent / siblingIndex / state /
 # subIssuesTotal）だけの行を number の昇順（数値）に並べ、改行で連結（末尾改行なし）して SHA-256 を取る。
 # title の書き写し誤りと構造の誤りを分けて扱うための検査値（ホストの treeStructDigest と同じ定義）。
 ft_struct_digest() {
@@ -144,7 +124,7 @@ ft_optin_digest() {
   printf '%s' "${sorted}" | so_sha256
 }
 
-# タスク ID の抽出（Issue #687 の追補）。ホストの TITLE_TASK_ID_RE（implement-issue-tree.src.js）と同じ定義の Oniguruma 版。
+# タスク ID の抽出。ホストの TITLE_TASK_ID_RE（implement-issue-tree.src.js）と同じ定義の Oniguruma 版。
 # タイトル先頭の `type(scope)!: ` と `[` / `【` の後ろのタスク ID（例: TASK-97-6）。依存の解決（兄弟のタスク ID 表）に使われる値で、
 # title のダイジェスト不一致を許容する場合でも、ここは別に検査して書き写し誤りを許さない。定義を変えるときはホストと表を同時に直す。
 # 空白は \s に頼らず明示した集合にする（Oniguruma の \s は U+0085 を含み U+FEFF を含まず、JS は逆。ホストの空白集合と一致させる）。
@@ -167,7 +147,7 @@ ft_input_sha() {
   printf 'fetch-tree\n%s\n%s' "$1" "$2" | so_sha256
 }
 
-# --page の封筒の入力の束縛（Issue #690）: sha256("fetch-tree-page\n" + tree.tsv 全体の SHA-256 + "\n" + ページ番号)。
+# --page の封筒の入力の束縛: sha256("fetch-tree-page\n" + tree.tsv 全体の SHA-256 + "\n" + ページ番号)。
 # $1 = tsvSha256、$2 = ページ番号。ホストの treePageInputSha256 と同じ定義。
 ft_page_input_sha() {
   printf 'fetch-tree-page\n%s\n%s' "$1" "$2" | so_sha256
@@ -240,9 +220,8 @@ ft_is_page_dir() {
 }
 
 # --dir が検証に落ちた理由を固定語彙 1 語で stdout へ返す（通るときは空）。ft_is_page_dir と同じ条件を同じ順で見る（許可条件は緩めない）。
-# 区別する理由: ページ取得役が --dir へ作業ファイルを置いた混入（extra:N）を、形・種別・所有者の失敗と分けて診断するため（Issue #1019）。
-#   name = 名前の形が不正 / type = ディレクトリでない・シンボリックリンク・他所有 / extra:N = tree.tsv 以外の項目が N 件ある。
-# 出力は件数だけ。項目の名前と中身はエージェントが作る未信頼の値なので出さない。件数は find の 1 項目 1 文字（改行入りの名前でも 1 件）で数える。
+#   name = 名前の形が不正 / type = ディレクトリでない・シンボリックリンク・他所有 / extra:N = tree.tsv 以外の項目が N 件ある（作業ファイルの混入の診断）。
+# 出力は件数だけ。項目の名前と中身は未信頼の値なので出さない。件数は find の 1 項目 1 文字（改行入りの名前でも 1 件）で数える。
 ft_page_dir_problem() {
   local n
   ft_page_dir_name_ok "$1" || { printf 'name'; return 0; }

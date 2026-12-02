@@ -1,18 +1,13 @@
 #!/usr/bin/env bash
 # reply-resolve-lib.sh — reply-resolve.sh の入力検証・返信本文・処置の分類・結果 JSON（source 専用）
 #
-# 呼び出し元: reply-resolve.sh（Issue #759）。Merge ループの fix が、修正したレビュースレッドへ定型の対応報告を返してから
-#             resolve するための判定だけを持つ純関数。スクリプト本体から切り出した理由は、テストが 1 回の bash 起動で
-#             表の全ケースを渡せるようにするため（本体は先頭から実行され exit する）。
-# 内容: rr_valid_thread_id / rr_in_allow（ホストが検証した許可リストとの照合）/ rr_reply_prefix・rr_reply_body（返信本文。
-#       定数のテンプレートと sha・ブランチ名だけで組み立てる = レビュー本文・fix の自由文が入る経路を作らない）/
-#       rr_classify（スレッドの観測値 → pending-review / skip / reply / resolve-only / invalid）/ rr_json_array / rr_result（結果 JSON）。
-#       どの関数も exit せず、git・gh・ネットワークを呼ばない。
-# 契約: 返信本文のテンプレートは引数や環境変数で差し替えられない。変えるときは tests/reply-resolve-unit.test.mjs の表を同時に直す。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。mapfile・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
+# Merge ループの fix が、修正したレビュースレッドへ定型の対応報告を返してから resolve するための判定だけを持つ純関数（テストが表の全ケースを 1 回の bash 起動で渡せるよう切り出した）。
+# 内容: rr_valid_thread_id / rr_in_allow（ホストが検証した許可リストとの照合）/ rr_reply_prefix・rr_reply_body（返信本文）/
+#       rr_classify（観測値 → pending-review / skip / reply / resolve-only / invalid）/ rr_json_array / rr_result（結果 JSON）
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。set -e / set -u / trap / exit は置かない
+# - 返信本文は定数のテンプレートと sha・ブランチ名だけで組み立てる（レビュー本文・fix の自由文が入る経路を作らない）。テンプレートは引数や環境変数で差し替えられない。変えるときは tests/reply-resolve-unit.test.mjs の表を同時に直す
+# - 互換: macOS（bash 3.2）と Linux。mapfile・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。
 
 # 返信の目印（HTML コメントなので GitHub 上では表示されない）。自分の返信が既にあるかの判定にも使う
 RR_MARKER='<!-- implement-issue-tree:fix-reply -->'

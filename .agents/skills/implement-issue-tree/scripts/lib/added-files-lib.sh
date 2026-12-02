@@ -1,32 +1,17 @@
 #!/usr/bin/env bash
 # added-files-lib.sh — observe-pr.sh の added-files モードの判定だけを持つ純関数（source 専用）
 #
-# 呼び出し元: observe-pr.sh（Issue #658）。PR が新規に追加したファイル（changeType ADDED）を、同じランの先行 PR が新規に
-#             追加したファイルと base の同じディレクトリの既存ファイルに突き合わせ、パスと連番の衝突を数える。スクリプト本体から
-#             切り出した理由は、テストが 1 回の bash 起動で表の全ケースを渡せるようにするため（lib/observe-checks-lib.sh と同じ）。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値だけで返す。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-# 入力の形（observe-pr.sh が GraphQL の応答から作る。どちらも標準入力の JSON 1 つ）:
-#       files  {self: {pr, state, added: [path…], deleted: [path…], truncated: 0|1},
-#               peers: [{pr, state, added: [path…], truncated: 0|1}…]}
-#       base   {"<ディレクトリ>": [名前…]…}（ルートは ""。base に無いディレクトリはキーごと無い）
-# 判定:
-#       連番     basename の先頭が 3 桁以上の数字に `-` か `_` が続く名前（例: 0063-scope.md・0018_create.sql）。その数字を連番とする。
-#                ただし日付接頭辞（YYYY-MM-DD・YYYY_MM_DD・YYYYMMDD。年は 19xx / 20xx・月日は実在の範囲。直後は `-` `_` `.`〔拡張子〕か名前の終わり）は連番にしない
-#                （2026-01-01-notes.md と 2026-10-19-notes.md が年の一致だけで衝突にならないようにする）
-#       幹       basename の最初の `.` より前（0018_create.up.sql と 0018_create.down.sql は同じ幹 = 1 組のファイルとして衝突にしない。
-#                0001-intro.md と 0001-intro.ja.md も同じ）
-#       samePath 自分の追加ファイルと同じパスを、OPEN の先行 PR も新規に追加している件数（先行 PR ごとに数えて合計）
-#       seqPeer  自分の連番ファイルと同じディレクトリ・同じ連番・別の幹のファイルを、OPEN の先行 PR が新規に追加している件数
-#                （自分のファイル 1 件 × 先行 PR 1 本で 1。同じパスは samePath だけに数える）
-#       seqBase  自分の連番ファイルのうち、base の同じディレクトリに同じ連番・別の幹のファイルがあるものの件数。自分が削除する
-#                base のファイル（deleted）は比べない（改番のための削除 + 追加を衝突にしない）
-#       MERGED / CLOSED の先行 PR は比べない（MERGED の追加ファイルは base 側の seqBase で数える）
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。jq だけを使う。引数ではなく標準入力で JSON を渡す
-#       （Linux は 1 引数 128 KiB が上限で、大きな配列を --argjson で渡すと E2BIG になる）。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# PR が新規に追加したファイルを、同じランの先行 PR の追加ファイルと base の既存ファイルに突き合わせ、パスと連番の衝突を数える。
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値。set -e / set -u / trap / exit は置かない
+# - 入力（標準入力の JSON 1 つ）: files {self: {pr, state, added, deleted, truncated}, peers: [{pr, state, added, truncated}…]}、
+#   base {"<ディレクトリ>": [名前…]…}（ルートは ""）
+# - 連番: basename 先頭の 3 桁以上の数字 + `-` か `_`。日付接頭辞（YYYY-MM-DD 等）は連番にしない。幹: 最初の `.` より前
+# - samePath: OPEN の先行 PR が同じパスを新規追加している件数。seqPeer: 同じディレクトリ・同じ連番・別の幹の追加件数
+# - seqBase: base の同じディレクトリに同じ連番・別の幹のファイルがある件数（自分が削除する base のファイルは比べない）
+# - MERGED / CLOSED の先行 PR は比べない
+# - 互換: macOS（bash 3.2）と Linux。jq だけを使う。E2BIG を避けるため JSON は引数でなく標準入力で渡す
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない
+# （環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
 
 ADDED_FILES_JQ_DEFS='
   def bname: split("/") | last;

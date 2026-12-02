@@ -1,150 +1,46 @@
 #!/usr/bin/env bash
 # observe-pr.sh — PR の CI・レビュー・スレッドの観測と有界の待機を行う読み取り専用スクリプト
-#
 # 使い方（通常は run-verified.sh 経由。ホストが nonce 入りのコマンドを組み立てる）:
-#   bash observe-pr.sh --nonce N --mode MODE --pr NUM [--repo OWNER/REPO] [--base BRANCH] [--branch BRANCH]
-#                      [--issue NUM] [--slug APP] [--until review|settled|started] [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA]
-#                      [--optin-cmd CMD …] [--wait --attempt K]
-#
-# 役割: monitor エージェントのプロンプトに書いていた gh / jq の観測コマンド列と、その分類規則を持つ（Issue #603
-#       第 2 弾）。入力と出力を定義できる部分だけを切り出したもので、「ready にしてよいか」の判断は呼び出し側
-#       （monitor）に残る。出力は助言的判定の材料であり、マージ・クローズ・push・削除の可否には使われない
-#       （マージ可否は merge-exec が自分で再取得して判定する。references/script-trust-model.md）。
-# モード（--mode）:
-#   pr        PR の state・HEAD sha・mergeable と、想定した PR かどうか（bound）。--base --branch --issue が必須。
-#             --wait は mergeable が UNKNOWN の間だけ有界に再取得する（GitHub 側の算出待ち）
-#   checks    HEAD sha に対するチェック総数 = check-run の total_count + combined status の件数
-#             （gh pr checks・merge-exec と同じ集計定義）。--wait は 1 件以上になるまで。
-#             --until settled（Issue #603 第 8 弾。gh pr checks --watch の置き換え）は、check-run と commit status を全件読んで
-#             合格（passed）・未完了（pending）・不合格（failed）に分類し、--wait は未完了が 0 件になるまで待つ。
-#             総数が 0 件でも未完了は 0 なので met（total 0 を返す。0 件の扱いは呼び出し側が決める）。
-#             分類は lib/observe-checks-lib.sh（check-run は success / neutral / skipped が合格、queued 系が未完了、それ以外はすべて
-#             不合格。commit status は success が合格、pending が未完了、それ以外は不合格）。
-#             待機の既定は 25 秒間隔・1 起動 4 回観測・--attempt 最大 30 回（およそ 40 分。gh pr checks --watch の最長と同じ）
-#   required  ベースブランチ（--base 必須）の ruleset の required context のうち HEAD sha 上に無いものの件数。
-#             context 名は出力せず件数だけを返す。--wait は不足 0 になるまで
-#   reviews   --slug の App（<slug>[bot]）の HEAD sha に対するレビュー件数と、その App の check-run の状態別件数。
-#             --wait は --until の条件になるまで（review = レビューが 1 件以上、settled = 未完了の check-run が 0 件、
-#             started = check-run かレビューが 1 件以上）
-#   threads   未解決のレビュースレッド数（GraphQL をページングして全件走査する）
-#   push      push 直後の確認（Issue #603 第 3 弾）。--base --branch が必須で、git の作業ディレクトリは push した HEAD の
-#             worktree であること（pr-create・fix のエージェントの cwd）。PR の head がローカルの HEAD と一致するまで
-#             待ち（push の反映は少し遅れる）、一致してから HEAD のチェック総数（checks と同じ集計定義）と mergeable を
-#             読む。payload の checksStarted は『一致したうえでチェックが 1 件以上』（1/0）、mergeable は一致するまで UNKNOWN。
-#             待機の既定は 30 秒間隔・1 起動 3 回観測・--attempt 最大 4 回（およそ 5 分。OBSERVE_PR_MAX_ATTEMPTS で変更可）。
-#             met は『一致 + チェック 1 件以上 + mergeable 確定』のほか、待っても変わらない状態（mergeable が CONFLICTING に確定 =
-#             チェックは構造的に 0 件のまま、想定外の PR = bound 0、OPEN でない）。診断・分岐ヒント専用で、ホストは値を採用しない
-#   threads-detail
-#             未解決スレッドの内容を 1 行 1 件の JSON（threadId・path・url・author・bodyLength・truncated・body）で出す。
-#             封筒ではなく、外部由来の自由文を含む非信頼データなので、nonce 入りの BEGIN / END UNTRUSTED の行で囲む
-#             （本文の書き手は nonce を知らないため区切りを偽装できない）。body は 1 スレッド 6000 文字まで。超えたら
-#             truncated:true と元の長さ bodyLength を示す。--thread-id ID を付けると、そのスレッド 1 件の全文を返す。
-#             件数の判断には使わない（件数は threads の封筒）
-#   review-history
-#             PR の全レビュースレッド（resolve 済み・AI レビューの旧指摘・人や他エージェントのスレッドを含む）を GraphQL で新しい側から
-#             読み、箇所（path）ごとの巡の数つきの履歴 JSON（version / files[] / threads[]。形は Fandhe-AI/actions の
-#             collect-review-history.mjs にそろえる）を 1 行で出す。整形は lib/review-history-lib.sh。fix が前の巡の指摘を知るため、
-#             また手元で PR の履歴を調べるための読み取り専用の観測で、ホストは出力を採用しない。
-#             出力は 2 部構成: (1) 履歴 JSON を nonce 入りの BEGIN / END UNTRUSTED DATA の行で囲んで出す（本文・ログイン名・is_resolved・
-#             resolved_by は外部由来の非信頼データ。threads-detail と同じ区切り）。(2) 最終行に封筒 1 行（payload は整数だけ:
-#             totalThreads・fetchedThreads・includedThreads・files・truncated・filesTruncated）。取得失敗は区切りのデータを出さず、
-#             err:1・outcome:error の封筒だけを出して終了コード 5。取得失敗を「スレッド 0 件」へ畳まない。
-#             上限（環境変数で縮められる）: ページ数 OBSERVE_PR_HISTORY_PAGES（既定 10・1〜10）、出すスレッド数
-#             OBSERVE_PR_HISTORY_MAX_THREADS（既定 100・1〜100）、整形後 JSON の文字数 OBSERVE_PR_HISTORY_MAX_CHARS（既定 30000・
-#             1000〜60000）。超えたら古い側から落とし（新しい側を残す）truncated を真にする。ページ数の上限・壁時計の残り不足での打ち切りも
-#             取得失敗ではなく truncated。--wait は取らない。手元の CLI の例:
-#               bash observe-pr.sh --nonce manual --mode review-history --repo OWNER/REPO --pr 123
-#   added-files
-#             PR が新規に追加したファイル（changeType ADDED）と、--peers の PR（ホストが渡す同じランの先行 PR）の新規追加ファイル・
-#             base（--base 必須）の同じディレクトリの既存ファイルとの衝突を数える（Issue #658）。GraphQL を 2 回だけ呼ぶ: 1 回目は
-#             自分と peers の state と files（エイリアスで 1 回。PR ごとに先頭 100 件まで。超えた PR は truncated に数え、先頭 100 件
-#             だけで比べる = 衝突を見逃す側に倒れる）、2 回目は自分の連番ファイルのディレクトリの base の木（object(expression:
-#             "<base>:<dir>")。式はパスを GraphQL 変数で渡し、クエリへ埋め込まない。ディレクトリは 20 個まで。超えたら取得失敗）。
-#             判定は lib/added-files-lib.sh（連番 = basename 先頭の 3 桁以上の数字 + - / _、幹 = 最初の . の前。同じディレクトリで
-#             連番が同じで幹が違えば衝突）。payload はパスの文字列を含めず、件数と peers の番号だけ。--peers は 30 個まで・自分と
-#             重複は不可。--wait は取らない
-#   policy-paths
-#             PR と base の差分のファイル一覧（REST pulls/<pr>/files）に、方針パス（.github/workflows/ ・ .github/actions/ ・ CODEOWNERS）の
-#             変更が何件あり、そのうち --allow（計画が宣言した許可。完全一致、/ 終わりは接頭辞）に無いものが何件かを数える（Issue #760。
-#             fix が計画外の CI 構成を変えていないかのマージ前の確認）。判定は lib/policy-paths-lib.sh。state が OPEN でなければ数えない。
-#             一覧が REST の上限で切り詰められた（pulls/<pr> の changed_files が取得件数より多い）ときは truncated:1。payload は
-#             パスの文字列を含めず件数だけ。--allow は 20 個まで・[A-Za-z0-9._/-] だけ・先頭が - や / でなく .. を含まず重複不可。--wait は取らない
-#   fix-overlap
-#             直前の fix が追加した行に、fix より後のコミットで新しい未解決スレッドが付いたかを数える（Issue #910。同じ行へ句を足し続ける
-#             fix の連鎖をホストが止めるための観測）。--from（fix の直前の HEAD。40 桁 16 進）が必須。GraphQL で PR の state・headRefOid・
-#             未解決スレッド（path・line・startLine・diffSide・最初のコメントの originalCommit）を取り、REST compare/<from>...<headRefOid> の
-#             commits と files（patch）を取って、判定は lib/fix-overlap-lib.sh（新しいスレッド = originalCommit が compare のコミットに含まれる
-#             右側のスレッド。重なり = スレッドの範囲と patch の追加行の交差）。state が OPEN でない・compare の status が ahead でないときは
-#             数えない（compare に語彙だけ返す）。取得失敗・形の崩れ・from が見つからない（HTTP エラー）は err:1。重要度は本文にあり非信頼データ
-#             なので読まず、本文は payload に入れない。payload は整数・固定語彙・40 桁 16 進と、重なったスレッドの ID（GitHub が発行する
-#             [A-Za-z0-9_-]{1,100}・20 件まで）だけ。--wait は取らない
-#   optin-record
-#             マージ前の opt-in テスト記録ゲート（Issue #495）の観測。PR 本文の記録節のマーカー行
-#             `<!-- optin-test-record: <sha> <pass|fail|not-run> <コマンド> -->` を、PR の現在の HEAD sha に対して、--optin-cmd で渡した
-#             宣言コマンドごとに数える（pass の件数と、fail + not-run の件数）。--optin-cmd は繰り返し指定する（1〜10 個・重複不可・
-#             先頭が英数字で [A-Za-z0-9 _./:=@+,-] だけ・200 文字以内。順序が payload の配列の添字になる）。gh pr view の
-#             1 回の呼び出しで body と headRefOid を取り、本文を lib/optin-record-lib.sh で正規化して固定文字列で数える（pass は行全体の一致、fail と not-run は行内の部分一致 =
-#             LC_ALL=C が削らない Unicode の空白が付いた行も数える）。
-#             payload は headSha（40 桁 16 進）と pass / nonPass（コマンドごとの整数の配列）だけで、本文・コマンドの文字列は含めない。
-#             取得失敗・headRefOid の形式不正・本文が文字列でも null でもない・grep の異常終了は err:1（件数を 0 件へ畳み込まない）。
-#             判定（pass が 1 件以上かつ pass 以外が 0 件）はホストの classifyOptinRecordGate が行う。--wait は取らない
-# 出力: 標準出力に 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数と ASCII の固定語彙・
-#       40 桁 16 進だけで、PR のコメント本文・チェック名・context 名のような外部由来の文字列は含めない。共通キー:
-#       - mode         実行したモード
-#       - inputSha256  入力（mode・pr・repo・base・branch・issue・slug・until を改行で連ねたもの）の SHA-256。
-#                      ホストは自分が組み立てた引数から同じ値を再計算して照合する
-#       - err          取得失敗 = 1。失敗を「0 件」「不足 0」へ畳み込まない（件数は 0 を入れるが err を見ること）。
-#                      gh 自身の制限（OBSERVE_PR_GH_TIMEOUT_SEC）の超過・非 0 終了・HTTP エラー・出力サイズ超過が取得失敗。
-#                      壁時計の残りで縮めた制限に掛かった kill は取得失敗ではなく「この起動では結論が出なかった」（下の「時間の
-#                      上限」）。pr の bound は取得失敗のとき -1（不明）で、想定外の PR（0）と区別できる。err を先に見ること
-#       - outcome      observed（待機なしで取得できた）/ met / pending（条件未成立、または壁時計でこの起動では結論が出なかった。
-#                      --attempt を持つモードは --attempt を 1 増やして同じコマンドを再実行する。pr の --wait は --attempt を
-#                      持たず、pending は mergeable が UNKNOWN のまま = 結論が出ていない）/ exhausted（--attempt が上限に
-#                      達しても未成立）/ error（取得に失敗）。pending・exhausted の件数は結論ではない。壁時計で打ち切った
-#                      封筒は headSha が空（実測した 0 件の exhausted は headSha を持つ。ホストはこれで見分ける）
-#       - attempt, maxAttempts  --wait の何回目か・上限（待機なしは 0）
+#   bash observe-pr.sh --nonce N --mode MODE --pr NUM [--repo OWNER/REPO] [--base BRANCH] [--branch BRANCH] [--issue NUM] [--slug APP] [--until review|settled|started]
+#                      [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA] [--optin-cmd CMD …] [--wait --attempt K]
+# 役割: monitor エージェントの gh / jq の観測コマンド列と分類規則を持つ。「ready にしてよいか」の判断は呼び出し側（monitor）に残る。出力は助言的判定の材料で、マージ・クローズ・push・削除の可否には使われない（マージ可否は merge-exec が再取得して判定する。references/script-trust-model.md）
+# モード（--mode）。どれも --wait を取れるのは明記したものだけ:
+#   pr          PR の state・HEAD sha・mergeable と、想定した PR かどうか（bound。--base --branch --issue が必須）。--wait は mergeable が UNKNOWN の間だけ有界に再取得する
+#   checks      HEAD sha のチェック総数 = check-run の total_count + combined status の件数（gh pr checks・merge-exec と同じ集計）。--wait は 1 件以上になるまで。
+#               --until settled は check-run と commit status を全件読み、合格・未完了・不合格に分類し（lib/observe-checks-lib.sh: check-run は success / neutral / skipped が合格・queued 系が未完了・それ以外は不合格、commit status は success が合格・pending が未完了・それ以外は不合格）、--wait は未完了が 0 件になるまで待つ。
+#               総数 0 件でも未完了は 0 なので met（total 0。0 件の扱いは呼び出し側）。待機の既定は 25 秒間隔・1 起動 4 回観測・--attempt 最大 30 回（約 40 分）
+#   required    --base の ruleset の required context のうち HEAD sha 上に無いものの件数（context 名は出さない）。--wait は不足 0 になるまで
+#   reviews     --slug の App（<slug>[bot]）の HEAD sha に対するレビュー件数と、その App の check-run の状態別件数。--wait は --until の条件（review = レビュー 1 件以上 / settled = 未完了の check-run が 0 件 / started = check-run かレビューが 1 件以上）まで
+#   threads     未解決のレビュースレッド数（GraphQL を全ページ走査）
+#   push        push 直後の確認。--base --branch が必須で、cwd は push した HEAD の worktree。PR の head がローカルの HEAD と一致するまで待ち、一致してから HEAD のチェック総数と mergeable を読む（checksStarted = 一致したうえでチェック 1 件以上、mergeable は一致するまで UNKNOWN）。
+#               待機の既定は 30 秒間隔・1 起動 3 回観測・--attempt 最大 4 回（約 5 分）。met は一致 + チェック 1 件以上 + mergeable 確定のほか、待っても変わらない状態（CONFLICTING に確定 = チェックは構造的に 0 件のまま・想定外の PR・OPEN でない）。診断・分岐ヒント専用で、ホストは値を採用しない
+#   threads-detail  未解決スレッドの内容を 1 行 1 件の JSON（threadId・path・url・author・bodyLength・truncated・body）で出す。封筒ではなく外部由来の自由文を含む非信頼データなので、nonce 入りの BEGIN / END UNTRUSTED の行で囲む（書き手は nonce を知らず区切りを偽装できない）。body は 1 スレッド 6000 文字まで（超えたら truncated:true と元の長さ bodyLength）。--thread-id ID でそのスレッド 1 件の全文。件数の判断には使わない
+#   review-history  PR の全レビュースレッド（resolve 済み・AI の旧指摘・他者のスレッドを含む）を GraphQL で新しい側から読み、箇所（path）ごとの巡の数つきの履歴 JSON（version / files[] / threads[]。形は Fandhe-AI/actions の collect-review-history.mjs にそろえる。整形は lib/review-history-lib.sh）を出す。fix が前の巡の指摘を知るための読み取り専用で、ホストは出力を採用しない。
+#               出力は (1) 履歴 JSON を nonce 入りの BEGIN / END UNTRUSTED DATA の行で囲んだもの（本文・ログイン名・is_resolved・resolved_by は非信頼データ）と (2) 最終行の封筒 1 行（payload は整数だけ: totalThreads・fetchedThreads・includedThreads・files・truncated・filesTruncated）。取得失敗は区切りのデータを出さず err:1・outcome:error の封筒だけで exit 5（「スレッド 0 件」へ畳まない）。
+#               上限: ページ数 OBSERVE_PR_HISTORY_PAGES（既定 10・1〜10）、スレッド数 OBSERVE_PR_HISTORY_MAX_THREADS（既定 100・1〜100）、整形後 JSON の文字数 OBSERVE_PR_HISTORY_MAX_CHARS（既定 30000・1000〜60000）。超えたら古い側から落として truncated を真にする（ページ上限・壁時計の残り不足での打ち切りも取得失敗でなく truncated）。--wait は取らない。例: bash observe-pr.sh --nonce manual --mode review-history --repo OWNER/REPO --pr 123
+#   added-files  PR が新規に追加したファイル（changeType ADDED）と、--peers の PR（同じランの先行 PR）の新規追加ファイル・--base の同じディレクトリの既存ファイルとの衝突を数える。GraphQL を 2 回だけ呼ぶ: 1 回目は自分と peers の state と files（PR ごとに先頭 100 件まで。超えた PR は truncated に数え先頭 100 件だけで比べる = 衝突を見逃す側）、
+#               2 回目は自分の連番ファイルのディレクトリの base の木（object(expression: "<base>:<dir>")。パスは GraphQL 変数で渡し、クエリへ埋め込まない。ディレクトリは 20 個まで・超えたら取得失敗）。判定は lib/added-files-lib.sh（連番 = basename 先頭の 3 桁以上の数字 + - / _、幹 = 最初の . の前。同じディレクトリで連番が同じで幹が違えば衝突）。payload は件数と peers の番号だけ（パスは含めない）。--peers は 30 個まで・自分と重複不可。--wait は取らない
+#   policy-paths  PR と base の差分（REST pulls/<pr>/files）に、方針パス（.github/workflows/ ・ .github/actions/ ・ CODEOWNERS）の変更が何件あり、うち --allow（計画が宣言した許可。完全一致、/ 終わりは接頭辞）に無いものが何件かを数える（fix が計画外の CI 構成を変えていないかのマージ前の確認。lib/policy-paths-lib.sh）。state が OPEN でなければ数えない。
+#               一覧が REST の上限で切り詰められた（changed_files が取得件数より多い）ときは truncated:1。payload は件数だけ。--allow は 20 個まで・[A-Za-z0-9._/-] だけ・先頭が - や / でなく .. を含まず重複不可。--wait は取らない
+#   fix-overlap  直前の fix が追加した行に、fix より後のコミットで新しい未解決スレッドが付いたかを数える（同じ行へ句を足し続ける fix の連鎖をホストが止める観測）。--from（fix の直前の HEAD。40 桁 16 進）が必須。GraphQL で PR の state・headRefOid・未解決スレッド（path・line・startLine・diffSide・最初のコメントの originalCommit）を取り、REST compare/<from>...<headRefOid> の commits と files（patch）を取って、
+#               lib/fix-overlap-lib.sh が判定する（新しいスレッド = originalCommit が compare のコミットに含まれる右側のスレッド。重なり = スレッドの範囲と patch の追加行の交差）。state が OPEN でない・compare の status が ahead でないときは数えず compare に語彙だけ返す。取得失敗・形の崩れ・from が見つからない（HTTP エラー）は err:1。
+#               重要度は本文にあり非信頼データなので読まず、本文は payload に入れない。payload は整数・固定語彙・40 桁 16 進と、重なったスレッドの ID（[A-Za-z0-9_-]{1,100}・20 件まで）だけ。--wait は取らない
+#   optin-record  マージ前の opt-in テスト記録ゲートの観測。PR 本文の記録節のマーカー行 `<!-- optin-test-record: <sha> <pass|fail|not-run> <コマンド> -->` を、PR の現在の HEAD sha に対して、--optin-cmd の宣言コマンドごとに数える（pass の件数と fail + not-run の件数）。--optin-cmd は繰り返し指定（1〜10 個・重複不可・先頭が英数字で [A-Za-z0-9 _./:=@+,-] だけ・200 文字以内。順序が payload の配列の添字）。
+#               gh pr view 1 回で body と headRefOid を取り、本文を lib/optin-record-lib.sh で正規化して固定文字列で数える（pass は行全体の一致、fail と not-run は行内の部分一致 = LC_ALL=C が削らない Unicode の空白が付いた行も数える）。payload は headSha と pass / nonPass（コマンドごとの整数の配列）だけ。取得失敗・headRefOid の形式不正・本文が文字列でも null でもない・grep の異常終了は err:1（0 件へ畳まない）。判定はホストの classifyOptinRecordGate。--wait は取らない
+# 出力: 標準出力に 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数・ASCII の固定語彙・40 桁 16 進だけで、外部由来の文字列（コメント本文・チェック名・context 名）は含めない。共通キー:
+#   mode / inputSha256（mode・pr・repo・base・branch・issue・slug・until を改行で連ねたものの SHA-256。ホストが同じ値を再計算して照合する）/ err（取得失敗 = 1。「0 件」「不足 0」へ畳まない。件数は 0 を入れるので err を先に見る。gh の制限超過・非 0 終了・HTTP エラー・出力サイズ超過が取得失敗。pr の bound は取得失敗のとき -1 で、想定外の PR（0）と区別できる）/
+#   outcome（observed = 待機なしで取得 / met / pending = 条件未成立または壁時計でこの起動では結論が出なかった（--attempt を持つモードは --attempt を 1 増やして同じコマンドを再実行。pr の --wait は --attempt を持たず pending は mergeable が UNKNOWN のまま）/ exhausted = --attempt が上限でも未成立 / error。pending・exhausted の件数は結論ではない。壁時計で打ち切った封筒は headSha が空）/ attempt・maxAttempts（--wait の何回目か・上限。待機なしは 0）
 # 時間の上限（遅い・ハングする gh を含めて保証する）:
-#       - gh 1 回ごとに OBSERVE_PR_GH_TIMEOUT_SEC 秒（既定 25）の制限を付ける。macOS に timeout(1) は無いので、gh を
-#         ジョブ制御つきのバックグラウンドで走らせ（自分のプロセスグループ）、別のウォッチャーが時間切れでグループごと kill
-#         する（gh が git などの孫プロセスを持っても残さない）。gh 自身の制限超過は取得失敗（err:1）
-#       - 1 回の起動の壁時計上限は OBSERVE_PR_WALL_SEC 秒（既定 90・最大 100）。個々の gh の制限は残り時間でさらに短くなり、
-#         残りが無ければ gh を呼ばない。後始末を含めても 90 秒 + 数秒で必ず返る（Bash ツールの既定タイムアウト 120 秒に収まる）
-#       - 次の観測は、残り時間が「それまでで最長の 1 観測 + 間隔 + 余裕 3 秒」に満たなければ始めずに pending を返す
-#         （観測時間は整数秒でしか測れず最大 1 秒ほど過小になるため余裕を足す）
-#       - 壁時計の残りで縮めた制限に掛かって gh を kill した（または残りが無く呼べなかった）場合は、待機つきなら取得失敗ではなく
-#         この起動では結論が出なかったものとして pending（--attempt が上限なら exhausted）を返す（件数は 0・headSha は空で、met
-#         ではない）。ただし、その起動の中で取得失敗（HTTP エラー等）があり、一度も取得に成功しないまま終わる場合は、「待ち切った」と
-#         読める封筒を出さず err:1・error にする。gh 自身の制限超過・非 0 終了・HTTP エラー・出力サイズ超過は本当の取得失敗（err:1）。
-#         待機なしの単発観測は pending が無いので err:1
-#       - gh 1 回の出力は OBSERVE_PR_MAX_OUT_BYTES（既定 16 MiB）まで。超えたら取得失敗（出力し続ける gh が一時ファイルを育てない）
-#       - グループを作れず pid 単独の kill に倒れた場合（macOS の bash が稀に setpgid に失敗する）、gh の孫プロセスは残り得る
-#       - スクリプトが TERM・INT・HUP を受けたときは、走らせている gh のグループを kill して一時ファイルを消す。ただし SIGKILL で
-#         本体が殺された場合は後始末できず、gh とウォッチャーが最大 gh の制限（25 秒）まで残り、一時ファイルが 1 個残る
-#       - 設計上の限界: 1 回の gh が 23 秒を超えるほど遅いと、gh を 4 回呼ぶ required は壁時計 90 秒内に観測を終えられず取得失敗または
-#         pending になり続ける。macOS の bash が稀に標準エラーへ出す "child setpgid ... Operation not permitted" は無視してよい（判定は
-#         標準出力の 1 行だけで行う。スクリプトは起動ブロックの標準エラーを捨てて抑止する）
-# 待機: 1 回の起動は上の壁時計で有界（OBSERVE_PR_POLLS 回まで観測し、観測の間に OBSERVE_PR_SLEEP_SEC 秒眠る）。長い
-#       foreground sleep はハーネスに拒否されるため 1 回を短くし、呼び出し側が「pending なら再実行」を最大 maxAttempts 回
-#       繰り返す。上限は --attempt で強制する（範囲外は exit 2）。--attempt を進めずに繰り返すこと自体は止められない。
-# 環境変数（テストが待機を短縮するために使う。範囲外は既定値へ戻す）:
-#       OBSERVE_PR_POLLS（既定 6・最大 10。push は 3、checks --until settled は 4）、
-#       OBSERVE_PR_SLEEP_SEC（既定 15・最大 30。push は 30、checks --until settled は 25）、
-#       OBSERVE_PR_WALL_SEC（既定 90・最大 100）、OBSERVE_PR_GH_TIMEOUT_SEC（既定 25・最大 60）、
-#       OBSERVE_PR_MAX_OUT_BYTES（既定 16777216・最小 1000）、
-#       OBSERVE_PR_MAX_ATTEMPTS（既定 7・最大 20。push は既定 4、checks --until settled は既定 30・最大 40）、
-#       OBSERVE_PR_SETTLE_SEC（pr の --wait の再取得間隔。既定 25・最大 30。最大 4 回観測）
-# 終了コード:
-#   0  封筒を出力した（観測の成否は payload.err / outcome で判断する）。threads-detail は取得できたとき 0
-#   2  使い方の誤り（引数不足・形式不正・未知の引数・--wait で --attempt が範囲外）。封筒は出力しない
-#   3  封筒を作れなかった（jq・sha256sum / shasum が無い等）。threads-detail は取得失敗でも 3
-#   5  review-history の取得失敗（err:1 の封筒だけを出す）
-#   4  threads-detail の --thread-id のスレッドが見つからない（{"threadId":…,"found":false} の行を出す）
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・GNU 専用フラグ・mapfile・連想配列は
-#       使わず、件数の合算は jq で行う。gh api の成否は終了コードで判定する（gh api は HTTP エラーの本文も標準出力に
-#       出すため、出力の有無では判定しない）。取得した JSON は jq で型を検査してから数える。複数ページは gh api --paginate
-#       の出力（ページごとの JSON の連なり）を jq -s で合算する（gh api --slurp = 新しい gh を要求する機能に依存しない）。
-# 副作用: gh の出力を受ける一時ファイルを TMPDIR（無ければ /tmp）に 1 つ作り、必ず消す。それ以外に書かない
-#       （gh pr comment・gh run rerun・mutation は実行しない）。
+#   gh 1 回ごとに OBSERVE_PR_GH_TIMEOUT_SEC 秒（既定 25）の制限を付ける。macOS に timeout(1) は無いので、gh をジョブ制御つきのバックグラウンド（自分のプロセスグループ）で走らせ、別のウォッチャーが時間切れでグループごと kill する。1 回の起動の壁時計上限は OBSERVE_PR_WALL_SEC 秒（既定 90・最大 100）で、個々の gh の制限は残り時間でさらに短くなり、残りが無ければ gh を呼ばない（Bash ツールの既定タイムアウト 120 秒に収まる）。
+#   次の観測は、残り時間が「それまでで最長の 1 観測 + 間隔 + 余裕 3 秒」に満たなければ始めずに pending を返す。壁時計の残りで縮めた制限に掛かって kill した（または残りが無く呼べなかった）場合は、待機つきなら取得失敗でなく pending（--attempt が上限なら exhausted。件数 0・headSha 空で met ではない）。ただし一度も取得に成功しないまま取得失敗があれば err:1・error。待機なしの単発観測は pending が無いので err:1
+#   gh 1 回の出力は OBSERVE_PR_MAX_OUT_BYTES（既定 16 MiB）まで（超えたら取得失敗）。限界: グループを作れず pid 単独の kill に倒れた場合（macOS の bash が稀に setpgid に失敗する）、gh の孫プロセスは残り得る。TERM・INT・HUP を受けたときは gh のグループを kill して一時ファイルを消すが、SIGKILL では後始末できず gh とウォッチャーが最大 25 秒残り一時ファイルが 1 個残る。
+#   1 回の gh が 23 秒を超えるほど遅いと、gh を 4 回呼ぶ required は 90 秒内に終えられず取得失敗か pending になり続ける。macOS の bash が稀に標準エラーへ出す "child setpgid ... Operation not permitted" は無視してよい（判定は標準出力の 1 行だけ。起動ブロックの標準エラーは捨てて抑止する）
+# 待機: 1 回の起動は上の壁時計で有界（OBSERVE_PR_POLLS 回まで観測し、観測の間に OBSERVE_PR_SLEEP_SEC 秒眠る）。長い foreground sleep はハーネスに拒否されるので 1 回を短くし、呼び出し側が「pending なら再実行」を最大 maxAttempts 回繰り返す。上限は --attempt で強制する（範囲外は exit 2）。--attempt を進めずに繰り返すこと自体は止められない
+# 環境変数（テストが待機を短縮するために使う。範囲外は既定値へ戻す）: OBSERVE_PR_POLLS（既定 6・最大 10。push は 3、checks --until settled は 4）/ OBSERVE_PR_SLEEP_SEC（既定 15・最大 30。push は 30、checks --until settled は 25）/ OBSERVE_PR_WALL_SEC（既定 90・最大 100）/ OBSERVE_PR_GH_TIMEOUT_SEC（既定 25・最大 60）/
+#   OBSERVE_PR_MAX_OUT_BYTES（既定 16777216・最小 1000）/ OBSERVE_PR_MAX_ATTEMPTS（既定 7・最大 20。push は既定 4、checks --until settled は既定 30・最大 40）/ OBSERVE_PR_SETTLE_SEC（pr の --wait の再取得間隔。既定 25・最大 30。最大 4 回観測）
+# 終了コード: 0 封筒を出力した（成否は payload.err / outcome。threads-detail は取得できたとき 0）/ 2 使い方の誤り（引数不足・形式不正・未知の引数・--wait で --attempt が範囲外。封筒なし）/ 3 封筒を作れなかった（jq・sha256sum / shasum が無い等。threads-detail は取得失敗でも 3）/ 4 threads-detail の --thread-id のスレッドが無い（{"threadId":…,"found":false} の行を出す）/ 5 review-history の取得失敗
+# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・GNU 専用フラグ・mapfile・連想配列は使わず、件数の合算は jq で行う。gh api の成否は終了コードで判定する（HTTP エラーの本文も標準出力に出るため）。取得した JSON は jq で型を検査してから数え、複数ページは gh api --paginate の出力を jq -s で合算する
+# 副作用: gh の出力を受ける一時ファイルを TMPDIR（無ければ /tmp）に 1 つ作り必ず消す。それ以外に書かない（gh pr comment・gh run rerun・mutation は実行しない）
 
 set -u
 LC_ALL=C
