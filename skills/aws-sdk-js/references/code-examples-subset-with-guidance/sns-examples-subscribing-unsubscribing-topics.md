@@ -338,6 +338,12 @@ export const snsClient = new SNSClient({});
 
 This example code can be found [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/sns/libs/snsClient.js).
 
+Adapted (not in the official docs): before subscribing a Lambda function, the function must allow Amazon SNS to invoke it. Add a resource-based policy statement that grants `lambda:InvokeFunction` to the `sns.amazonaws.com` principal and restricts it to the topic with `SourceArn`; replace {{LAMBDA\_FUNCTION\_NAME}} and {{TOPIC\_ARN}}.
+
+```bash
+aws lambda add-permission --function-name LAMBDA_FUNCTION_NAME --statement-id sns-invoke --action lambda:InvokeFunction --principal sns.amazonaws.com --source-arn TOPIC_ARN
+```
+
 Create a Node.js module with the file name `subscribe-lambda.js`. Configure the SDK as previously shown.
 
 Create an object containing the `Protocol` parameter, specifying the `lambda` protocol, the `TopicArn` for the topic to subscribe to, and the Amazon Resource Name (ARN) of an AWS Lambda function as the `Endpoint` parameter. Pass the parameters to the `SubscribeCommand` method of the `SNS` client class.

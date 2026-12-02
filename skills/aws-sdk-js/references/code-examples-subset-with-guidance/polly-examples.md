@@ -20,7 +20,7 @@ In this example, a series of Node.js modules are used to automatically upload au
 
 To set up and run this example, you must first complete these tasks:
 
-- Set up a project environment to run Node JavaScript examples by following the instructions on[GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/javascriptv3/example_code/s3/README.md).
+- Set up a project environment to run Node JavaScript examples by following the instructions on [GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/javascriptv3/example_code/polly/README.md).
 - Create a shared configurations file with your user credentials. For more information about providing a shared credentials file, see [Shared config and credentials files](https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html) in the *AWS SDKs and Tools Reference Guide*.
 - Create an AWS Identity and Access Management (IAM) Unauthenticated Amazon Cognito user role with `polly:SynthesizeSpeech`, `polly:StartSpeechSynthesisTask` and `s3:PutObject` (on the output bucket) permissions, and an Amazon Cognito identity pool with the IAM role attached to it.
 
@@ -83,6 +83,26 @@ To create the CloudFormation stack:
    For more information on the `create-stack` command parameters, see the [AWS CLI Command Reference guide](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack.html), and the [CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-cli-creating-stack.html).
 
 1. Navigate to the CloudFormation management console, choose **Stacks**, choose the stack name, and choose the **Resources** tab to view a list of the created resources.
+
+### Create the Polly client module
+
+Adapted (not in the official docs): the source does not show how `./libs/pollyClient.js` is created; it is added so that the import in the example resolves. Install `@aws-sdk/client-polly` and `@aws-sdk/credential-providers`, create a `libs` directory next to the example module, and create a Node.js module with the file name `pollyClient.js`. Replace {{REGION}} with your AWS Region and {{IDENTITY\_POOL\_ID}} with the `IdentityPoolId` of the Amazon Cognito identity pool created for this example. If you do not use Amazon Cognito, omit `credentials` and rely on the default provider chain (shared credentials file).
+
+```javascript
+import { PollyClient } from "@aws-sdk/client-polly";
+import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
+
+const REGION = "REGION"; // For example, "us-east-1".
+const IDENTITY_POOL_ID = "IDENTITY_POOL_ID"; // The IdentityPoolId of your identity pool.
+
+export const pollyClient = new PollyClient({
+  region: REGION,
+  credentials: fromCognitoIdentityPool({
+    clientConfig: { region: REGION },
+    identityPoolId: IDENTITY_POOL_ID,
+  }),
+});
+```
 
 ### Upload audio recorded using Amazon Polly to Amazon S3
 

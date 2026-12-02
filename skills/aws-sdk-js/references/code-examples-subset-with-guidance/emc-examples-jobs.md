@@ -42,6 +42,20 @@ To set up and run this example, first complete these tasks:
 > This example uses ECMAScript6 (ES6). This requires Node.js version 13.x or higher. To download and install the latest version of Node.js, see [Node.js downloads.](https://nodejs.org/en/download).
 > However, if you prefer to use CommonJS syntax, please refer to [JavaScript ES6/CommonJS syntax](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sdk-example-javascript-syntax.html).
 
+### Creating the MediaConvert client module
+
+Adapted (not in the official docs): the source does not show how `./libs/emcClient.js` is created; this client module is added so that the `import { emcClient } from "./libs/emcClient.js"` lines on this page resolve. Create a `libs` directory next to the example modules, and create a Node.js module with the file name `emcClient.js`. Replace {{REGION}} with your AWS Region.
+
+```javascript
+import { MediaConvertClient } from "@aws-sdk/client-mediaconvert";
+
+// Set the AWS Region, for example "us-east-1".
+const REGION = "REGION";
+
+// Credentials are resolved by the default provider chain (shared credentials file).
+export const emcClient = new MediaConvertClient({ region: REGION });
+```
+
 ### Defining a simple transcoding job
 
 Create a Node.js module with the file name `emc_createjob.js`. Be sure to configure the SDK as previously shown, including installing the required clients and packages. Create the JSON that defines the transcode job parameters.
