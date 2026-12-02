@@ -11,11 +11,11 @@ This tutorial shows you how you can create a React Native app using [React Nativ
 **This tutorial shows you:**
 
 - How to install and include the AWS SDK for JavaScript version 3 (V3) modules that your project uses.
-- How to write code that connects to Amazon Simple Storage Service (Amazon S3) to create and delete an Amazon S3 bucket.
+- How to write code that connects to Amazon Simple Storage Service (Amazon S3) to list Amazon S3 buckets.
 
 ### The Scenario
 
-Amazon S3 is a cloud service that enables you to store and retrieve any amount of data at any time, from anywhere on the web. React Native is a development framework that enables you to create mobile applications. This tutorial shows you how you can create a React Native app that connects to Amazon S3 to create and delete an Amazon S3 bucket.
+Amazon S3 is a cloud service that enables you to store and retrieve any amount of data at any time, from anywhere on the web. React Native is a development framework that enables you to create mobile applications. This tutorial shows you how you can create a React Native app that connects to Amazon S3 to list buckets.
 
 The app uses the following AWS SDK for JavaScript APIs:
 
@@ -39,7 +39,7 @@ This section provides the minimal setup needed to complete this tutorial. You sh
 - You must establish how your code authenticates with AWS when developing with AWS services. For more information, see [SDK authentication with AWS](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-your-credentials.html).
 
 > [!NOTE]
-> Adapted (not in the official docs): the official note recommends **AmazonS3FullAccess** for the IAM role. Do not grant it to the unauthenticated guest role; Step 2 uses a policy scoped to throwaway buckets instead.
+> Adapted (not in the official docs): the official note recommends **AmazonS3FullAccess** for the IAM role. Do not grant it to the unauthenticated guest role; Step 2 uses a read-only policy instead.
 
 ### Step 1: Create an Amazon Cognito Identity Pool
 
@@ -72,7 +72,7 @@ After you create your Amazon Cognito identity pool, you're ready to add permissi
 
 ### Step 2: Add a Policy to the Created IAM Role
 
-To enable browser script access to Amazon S3 to create and delete an Amazon S3 bucket, use the unauthenticated IAM role created for your Amazon Cognito identity pool. This requires you to add an IAM policy to the role. For more information about IAM roles, see [Creating a Role to Delegate Permissions to an AWS Service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
+To enable browser script access to Amazon S3 to list Amazon S3 buckets, use the unauthenticated IAM role created for your Amazon Cognito identity pool. This requires you to add an IAM policy to the role. For more information about IAM roles, see [Creating a Role to Delegate Permissions to an AWS Service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
 
 **To add an Amazon S3 policy to the IAM role associated with unauthenticated users**
 
@@ -84,9 +84,9 @@ To enable browser script access to Amazon S3 to create and delete an Amazon S3 b
 
 1. Choose **Add permissions**.
 
-1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to the bucket operations the app uses and to bucket names with a practice prefix (replace `getstarted-react-*` with your prefix):
+1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to the single read-only operation the app uses:
 
-   Adapted (not in the official docs): the official step attaches **AmazonS3ReadOnlyAccess**, which does not allow the `CreateBucket` / `DeleteBucket` calls the app makes; it is replaced with a policy scoped to those two operations on prefixed practice buckets.
+   Adapted (not in the official docs): the official step attaches **AmazonS3ReadOnlyAccess**, which is broader than needed; it is replaced with a policy that allows only `s3:ListAllMyBuckets`. Unauthenticated guests share one role, so the policy does not grant `CreateBucket` / `DeleteBucket`: any guest could delete buckets created by other guests.
 
    ```json
    {
@@ -94,8 +94,8 @@ To enable browser script access to Amazon S3 to create and delete an Amazon S3 b
      "Statement": [
        {
          "Effect": "Allow",
-         "Action": ["s3:CreateBucket", "s3:DeleteBucket"],
-         "Resource": "arn:aws:s3:::getstarted-react-*"
+         "Action": ["s3:ListAllMyBuckets"],
+         "Resource": "*"
        }
      ]
    }
@@ -142,14 +142,13 @@ Add the following code to the `App.tsx`. Replace {{identityPoolId}} and {{region
 
 ```javascript
 import React, { useCallback, useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { Button, StyleSheet, Text, View } from "react-native";
 import "react-native-get-random-values";
 import "react-native-url-polyfill/auto";
 
 import {
   S3Client,
-  CreateBucketCommand,
-  DeleteBucketCommand,
+  ListBucketsCommand,
 } from "@aws-sdk/client-s3";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
 
@@ -171,19 +170,18 @@ enum MessageType {
 }
 
 const App = () => {
-  const [bucketName, setBucketName] = useState("");
   const [msg, setMsg] = useState<{ message: string; type: MessageType }>({
     message: "",
     type: MessageType.EMPTY,
   });
 
-  const createBucket = useCallback(async () => {
+  const listBuckets = useCallback(async () => {
     setMsg({ message: "", type: MessageType.EMPTY });
 
     try {
-      await client.send(new CreateBucketCommand({ Bucket: bucketName }));
+      const { Buckets = [] } = await client.send(new ListBucketsCommand({}));
       setMsg({
-        message: `Bucket "${bucketName}" created.`,
+        message: Buckets.map((b) => b.Name).join(", ") || "No buckets found.",
         type: MessageType.SUCCESS,
       });
     } catch (e) {
@@ -193,24 +191,7 @@ const App = () => {
         type: MessageType.FAILURE,
       });
     }
-  }, [bucketName]);
-
-  const deleteBucket = useCallback(async () => {
-    setMsg({ message: "", type: MessageType.EMPTY });
-
-    try {
-      await client.send(new DeleteBucketCommand({ Bucket: bucketName }));
-      setMsg({
-        message: `Bucket "${bucketName}" deleted.`,
-        type: MessageType.SUCCESS,
-      });
-    } catch (e) {
-      setMsg({
-        message: e instanceof Error ? e.message : "Unknown error",
-        type: MessageType.FAILURE,
-      });
-    }
-  }, [bucketName]);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -226,14 +207,7 @@ const App = () => {
         </Text>
       )}
       <View>
-        <TextInput
-          onChangeText={(text) => setBucketName(text)}
-          autoCapitalize={"none"}
-          value={bucketName}
-          placeholder={"Enter Bucket Name"}
-        />
-        <Button color="#68a0cf" title="Create Bucket" onPress={createBucket} />
-        <Button color="#68a0cf" title="Delete Bucket" onPress={deleteBucket} />
+        <Button color="#68a0cf" title="List Buckets" onPress={listBuckets} />
       </View>
     </View>
   );
@@ -261,8 +235,8 @@ The code first imports required React, React Native, and AWS SDK dependencies.
 Inside the function App:
 
 - The S3Client object is created, specifying the credentials using Amazon Cognito Identity Pool created earlier.
-- The methods `createBucket` and `deleteBucket` create and delete the specified bucket, respectively.
-- The React Native View displays a text input field for the user to specify an Amazon S3 bucket name, and buttons to create and delete the specified Amazon S3 bucket.
+- The method `listBuckets` lists the buckets in the account.
+- The React Native View displays a button that lists the Amazon S3 buckets and the result or error message.
 
 The full JavaScript page is available [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/reactnative/ReactNativeApp/App.tsx).
 
@@ -337,22 +311,23 @@ info Starting the app on "emulator-5554"...
 Starting: Intent { cmp=com.reactnativeapp/.MainActivity }
 ```
 
-Enter the bucket name you want to create or delete and click on either **Create Bucket** or **Delete Bucket**. The respective command will be sent to Amazon S3, and success or error message will be displayed.
+Click **List Buckets**. The command will be sent to Amazon S3, and the bucket names or an error message will be displayed.
 
 ### Possible Enhancements
 
 Here are variations on this application you can use to further explore using the AWS SDK for JavaScript in a React Native app.
 
-- Add a button to list Amazon S3 buckets, and provide a delete button next to each bucket listed.
+- Add a button to list the objects in a bucket.
 - Add a button to put text object into a bucket.
 - Integrate an external identity provider like Facebook or Amazon to use with the authenticated IAM role.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
-- Adapted from the official docs: the guest role gets an inline policy limited to `s3:CreateBucket` / `s3:DeleteBucket` on `getstarted-react-*` buckets. The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2), which contradict each other and neither fits the app; both were replaced. Bucket names must start with the prefix, and `getstarted-react-*` is an example.
+- Adapted from the official docs: the guest role gets an inline policy limited to `s3:ListAllMyBuckets`. The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2); both were replaced. The official app creates and deletes buckets; because every unauthenticated guest shares one IAM role, allowing `CreateBucket` / `DeleteBucket` would let any guest delete buckets created by others, so the app lists buckets instead.
+- Create and delete operations must be authorized by a trusted backend (for example, authenticated identities with per-user scoping), not granted to the unauthenticated guest role.
 - Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
-- The app calls `CreateBucketCommand` and `DeleteBucketCommand`; the Delete Bucket button deletes the bucket whose name is typed in. Use a throwaway bucket name.
+- The app calls `ListBucketsCommand`.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 
 ## Related

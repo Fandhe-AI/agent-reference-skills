@@ -75,6 +75,8 @@ To build an application to use `webpack`, add the following to the `scripts` obj
 
 The following is an example `package.json` file that demonstrates adding `webpack`.
 
+Adapted (not in the official docs): `webpack-cli` is added to `devDependencies` because `npm run build` needs the CLI package.
+
 ```javascript
 {
   "name": "aws-webpack",
@@ -132,6 +134,8 @@ target: "node"
 ```
 
 This is useful when running a Node.js application in an environment where disk space is limited. Here is an example `webpack.config.js` configuration with Node.js specified as the output target.
+
+Adapted (not in the official docs): the missing closing brace of `resolve` is added.
 
 ```javascript
 // Import path for resolving file paths

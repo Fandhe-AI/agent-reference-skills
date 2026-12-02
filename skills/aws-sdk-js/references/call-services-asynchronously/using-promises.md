@@ -8,6 +8,8 @@ source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/using-
 
 Use the service client's AWS SDK for JavaScript v3 method ( `ListTablesCommand` )to make the service call and manage asynchronous flow instead of using callbacks. The following example shows how to get the names of your Amazon DynamoDB tables in `us-west-2`.
 
+Adapted (not in the official docs): the official example called the non-existent `dbClient.listtables(...)`; it is replaced with `dbClient.send(new ListTablesCommand({}))`.
+
 ```javascript
 import {
   DynamoDBClient,
@@ -31,6 +33,8 @@ In some situations, your code must make multiple asynchronous calls that require
 This method fulfills this umbrella promise if and when the array of promises that you pass into the method are fulfilled. The callback function is passed an array of the values of the promises passed to the `all` method.
 
 In the following example, an AWS Lambda function must make three asynchronous calls to Amazon DynamoDB but can only complete after the promises for each call are fulfilled.
+
+Adapted (not in the official docs): the official example concatenated the method reference instead of calling `toString()`; the calls are added.
 
 ```javascript
 const values = await Promise.all([firstPromise, secondPromise, thirdPromise]);

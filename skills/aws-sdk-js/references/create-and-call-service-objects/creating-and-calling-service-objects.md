@@ -39,6 +39,8 @@ Generated shapes' members are unioned with `undefined` for input shapes and are 
 
 If you would like to skip these steps, use the `AssertiveClient` or `UncheckedClient` type helpers. The following example uses the type helpers with Amazon S3 service.
 
+Adapted (not in the official docs): the official example did not await `s3.send(...)` and called `Body.TransformToString()`; it awaits the response and calls `transformToString()`.
+
 ```javascript
 import { S3 } from "@aws-sdk/client-s3";
 import type { AssertiveClient, UncheckedClient } from "@smithy/types";

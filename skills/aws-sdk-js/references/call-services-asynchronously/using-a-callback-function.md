@@ -32,8 +32,10 @@ function(error, data) {
 
 In the previous example, the details of either the error or the returned data are logged to the console. Here is an example that shows a callback function passed as part of calling a method on a service object.
 
+Adapted (not in the official docs): the official example passed only the callback; the v3 aggregated client method takes the input first, so `{}` is added. `ec2` is the aggregated `EC2` client from `@aws-sdk/client-ec2`.
+
 ```javascript
-ec2.describeInstances(function(error, data) {
+ec2.describeInstances({}, function(error, data) {
   if (error) {
     console.log(error); // an error occurred
   } else {
@@ -44,6 +46,7 @@ ec2.describeInstances(function(error, data) {
 
 ## Notes
 
+- Adapted from the official docs: `ec2.describeInstances(function...)` became `ec2.describeInstances({}, function...)` (input first, callback last).
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/using-a-callback-function.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/using-a-callback-function.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 
 ## Related

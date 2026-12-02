@@ -41,30 +41,32 @@ const s3Client = new S3Client({
 
 The optional `logins` property is a map of identity provider names to the identity tokens for those providers. How you get the token from your identity provider depends on the provider you use. For example, if you are using an Amazon Cognito user pool as your authentication provider, you could use a method similar to the one below.
 
+Adapted (not in the official docs): the official example assigned `window.getToken` after calling `getToken()`, which fails with a `ReferenceError`; `getToken` is now a function declaration placed before the call, and the client is built with `region`, `identityPoolId` and `logins`.
+
 ```javascript
-// Get the Amazon Cognito ID token for the user. 'getToken()' below.
+// Strips the token ID from the URL after authentication.
+function getToken() {
+  var idtoken = window.location.href;
+  var idtoken1 = idtoken.split("=")[1];
+  var idtoken2 = idtoken1.split("&")[0];
+  var idtoken3 = idtoken2.split("&")[0];
+  return idtoken3;
+}
+
+// Get the Amazon Cognito ID token for the user.
 let idToken = getToken();
 let COGNITO_ID = "COGNITO_ID"; // 'COGNITO_ID' has the format 'cognito-idp.{{REGION}}.amazonaws.com/{{COGNITO_USER_POOL_ID}}'
 let loginData = {
   [COGNITO_ID]: idToken,
 };
 const s3Client = new S3Client({
-    region: REGION,
-    credentials: fromCognitoIdentityPool({
+  region: REGION,
+  credentials: fromCognitoIdentityPool({
     clientConfig: { region: REGION }, // Configure the underlying CognitoIdentityClient.
-    identityPoolId: 'IDENTITY_POOL_ID',
+    identityPoolId: '{{IDENTITY_POOL_ID}}',
     logins: loginData
   })
 });
-
-// Strips the token ID from the URL after authentication.
-window.getToken = function () {
-  var idtoken = window.location.href;
-  var idtoken1 = idtoken.split("=")[1];
-  var idtoken2 = idtoken1.split("&")[0];
-  var idtoken3 = idtoken2.split("&")[0];
-  return idtoken3;
-};
 ```
 
 ### Switch Unauthenticated Users to Authenticated Users
@@ -124,6 +126,7 @@ There are several ways to supply your credentials to the SDK from browser script
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/loading-browser-credentials-cognito.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/loading-browser-credentials-cognito.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted from the official docs: the `getToken` example defines the function before calling it (the official example assigned `window.getToken` after the call).
 - Adapted from the official docs: the official "Switch to Authenticated User" example used the v2 `creds.params.Logins` / `creds.expired` properties; it now builds a new `fromCognitoIdentityPool` provider with `logins`.
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-browser.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-browser.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Set credentials in a web browser" (decision 2026-12-02).
 
