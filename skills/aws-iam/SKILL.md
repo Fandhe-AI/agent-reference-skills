@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-iam
 
-AWS (Amazon Web Services) の IAM / STS 系スキル。収録は STS・IAM Access Analyzer・Account Access・CredentialBroker・IAM Toolbox などの一部のみ。
+AWS (Amazon Web Services) の IAM / STS 系スキル。収録は IAM・STS・IAM Access Analyzer・Account Access・CredentialBroker・IAM Toolbox・Identity Store の API リファレンスと、IAM Roles Anywhere のデータ型。
 
 - 収録済み:
   - STS (`sts`): API operation 表（12 operation）とデータ型（Smithy モデル由来）、IAM アクション 18 件（アクション・説明・アクセスレベル・リソース型・condition key・operation と IAM アクションの対応・ポリシー例）
@@ -17,14 +17,18 @@ AWS (Amazon Web Services) の IAM / STS 系スキル。収録は STS・IAM Acces
   - CredentialBroker (`credentialbroker`): operation 表（4 operation）とデータ型。IAM アクションの対応はすべて `not listed`
   - CredentialBroker Control (`credentialbroker-control`): operation 表（13 operation）とデータ型。IAM アクションの対応はすべて `not listed`
   - IAM Toolbox (Preview) (`iam-toolbox`): operation 表（2 operation）とデータ型。IAM アクションは `iam:` プレフィックス
-  - IAM (`iam`): `operations-1.md`〜`operations-3.md` の operation 表（134 operation、`AcceptDelegationRequest`〜`PutUserPermissionsBoundary`）とデータ型。`operations-4.md` は未収録
-- 未収録（今後追加）: IAM（`iam`）の残りの operation（`operations-4.md`）、IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、IAM Identity Center、Organizations SCP
-- IAM（`iam`）・Access Analyzer・Account Access・IAM Toolbox（`iam:` プレフィックス）の iam-actions ページ（アクション単位の説明・リソース型・condition key）は未収録。operation ページの `IAM actions` 行にアクション名のみ載る
+  - IAM (`iam`): `operations-1.md`〜`operations-4.md` の operation 表（181 operation）とデータ型
+  - AWS SSO Identity Store (`identitystore`): operation 表（22 operation）とデータ型。IAM アクションは `identitystore:` と `sso-directory:` プレフィックス
+  - IAM Roles Anywhere (`rolesanywhere`): データ型のみ（operation は未収録）
+- 未収録（今後追加）: IAM Roles Anywhere の operation、IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、IAM Identity Center、Organizations SCP
+- iam-actions ページ（アクション単位の説明・リソース型・condition key）は `sts:` のみ。IAM（`iam:` プレフィックス）・Access Analyzer・Account Access・Identity Store は operation ページの `IAM actions` 行にアクション名のみ載る
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
 
 ## ディレクトリ構成
+
+各モデルのディレクトリは `README.md`（operation 一覧）・`operations-N.md`（入力・出力・エラー・IAM アクション・boto3 / CLI 名）・`shapes-N.md`（データ型・エラー型）を持つ。
 
 ```text
 skills/aws-iam/
@@ -33,41 +37,16 @@ skills/aws-iam/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      accessanalyzer/             # IAM Access Analyzer
-        README.md                 # operation 一覧（39）
-        operations-1.md
-        shapes-1.md
-      account-access/             # Account Access
-        README.md                 # operation 一覧（11）
-        operations-1.md
-        shapes-1.md
-      account-access-runtime/     # Account Access Runtime
-        README.md                 # operation 一覧（2）
-        operations-1.md
-        shapes-1.md
-      credentialbroker/           # CredentialBroker
-        README.md                 # operation 一覧（4）
-        operations-1.md
-        shapes-1.md
-      credentialbroker-control/   # CredentialBroker Control
-        README.md                 # operation 一覧（13）
-        operations-1.md
-        shapes-1.md
-      iam/                        # IAM（一部）
-        README.md                 # operation 一覧（134）
-        operations-1.md
-        operations-2.md
-        operations-3.md
-        shapes-1.md
-        shapes-2.md
-      iam-toolbox/                # IAM Toolbox (Preview)
-        README.md                 # operation 一覧（2）
-        operations-1.md
-        shapes-1.md
-      sts/
-        README.md                 # operation 一覧（12）
-        operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
-        shapes-1.md               # データ型・エラー型
+      accessanalyzer/             README.md operations-1.md shapes-1.md
+      account-access/             README.md operations-1.md shapes-1.md
+      account-access-runtime/     README.md operations-1.md shapes-1.md
+      credentialbroker/           README.md operations-1.md shapes-1.md
+      credentialbroker-control/   README.md operations-1.md shapes-1.md
+      iam/                        README.md operations-1.md operations-2.md operations-3.md operations-4.md shapes-1.md shapes-2.md
+      iam-toolbox/                README.md operations-1.md shapes-1.md
+      identitystore/              README.md operations-1.md shapes-1.md
+      rolesanywhere/              README.md shapes-1.md（データ型のみ）
+      sts/                        README.md operations-1.md shapes-1.md
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       sts.md                      # sts: プレフィックスのアクション・リソース型・condition key
@@ -83,7 +62,7 @@ skills/aws-iam/
 
 補足:
 
-- operation の入力・出力・エラー → `references/api/<model>/README.md`（`sts` / `accessanalyzer` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control` / `iam-toolbox` / `iam`）から `operations-N.md` のアンカーへ（`iam` は `operations-1.md`〜`operations-3.md` のみ）。型の定義は `shapes-N.md`
+- operation の入力・出力・エラー → `references/api/<model>/README.md`（`sts` / `accessanalyzer` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control` / `iam-toolbox` / `iam` / `identitystore`）から `operations-N.md` のアンカーへ。型の定義は `shapes-N.md`（`rolesanywhere` は `shapes-1.md` のみ）
 - IAM ポリシーに書くアクション名（`sts:AssumeRole` 等）・リソース ARN・condition key → `references/iam-actions/sts.md`
 - ページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol と HTTP バインディングから組み立てたもので値を含まない。`Snippet taken from <URL>` は、その URL の公式ドキュメントから借りたポリシー例（verbatim）
 - STS の operation はすべて IAM アクションを持つとは限らない。`not listed` はドキュメントが対応を記載していないことを示す
@@ -93,19 +72,17 @@ skills/aws-iam/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | STS の API 一覧から operation（AssumeRole・GetCallerIdentity 等）を探したい | api | [references/api/README.md](references/api/README.md) |
-| AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラーを知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
+| STS の AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラー、boto3 メソッド名・AWS CLI コマンド名、データ型（Credentials・AssumedRoleUser 等）を知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等）の入力・出力・エラーを知りたい | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
 | Account Access の operation を知りたい | api (account-access) | [references/api/account-access/README.md](references/api/account-access/README.md) |
 | GetRoleCredentials など Account Access Runtime の operation を知りたい | api (account-access-runtime) | [references/api/account-access-runtime/README.md](references/api/account-access-runtime/README.md) |
 | CredentialBroker の GetOAuthToken・GetApiKey 等の operation を知りたい | api (credentialbroker) | [references/api/credentialbroker/README.md](references/api/credentialbroker/README.md) |
 | CredentialBroker Control の CreateCredentialProvider 等の operation とデータ型を知りたい | api (credentialbroker-control) | [references/api/credentialbroker-control/README.md](references/api/credentialbroker-control/README.md) |
 | IAM Toolbox の GetRequestAuthorizationDetails・GetRequestAuthorizationPolicy を知りたい | api (iam-toolbox) | [references/api/iam-toolbox/README.md](references/api/iam-toolbox/README.md) |
-| IAM の CreateRole・AttachRolePolicy・CreatePolicy・GetRole・ListRoles・PutRolePolicy 等の operation とデータ型を知りたい | api (iam) | [references/api/iam/README.md](references/api/iam/README.md) |
-| operation の boto3 メソッド名・AWS CLI コマンド名を知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
-| STS のデータ型（Credentials・AssumedRoleUser 等）やエラー型を知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
-| ポリシーに書く `sts:*` アクションのアクセスレベル・リソース型・ARN を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
-| STS で使える condition key とその型を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
-| operation に必要な IAM アクションを知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
+| IAM の CreateRole・AttachRolePolicy・CreatePolicy・GetRole・ListRoles・PutRolePolicy・UpdateAssumeRolePolicy・SimulatePrincipalPolicy・TagRole・UpdateUser 等の operation とデータ型を知りたい | api (iam) | [references/api/iam/README.md](references/api/iam/README.md) |
+| Identity Store の CreateUser・ListUsers・ListGroupMemberships・IsMemberInGroups 等の operation とデータ型を知りたい | api (identitystore) | [references/api/identitystore/README.md](references/api/identitystore/README.md) |
+| IAM Roles Anywhere のデータ型を知りたい | api (rolesanywhere) | [references/api/rolesanywhere/README.md](references/api/rolesanywhere/README.md) |
+| `sts:*` アクションのアクセスレベル・リソース型・ARN・condition key、operation に必要な IAM アクションを知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
@@ -113,8 +90,8 @@ skills/aws-iam/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/sts/service/2011-06-15/sts-2011-06-15.json`、`models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json`、`models/account-access/service/2018-05-10/account-access-2018-05-10.json`、`models/account-access-runtime/service/2018-05-10/account-access-runtime-2018-05-10.json`、`models/credentialbroker-control/service/2026-09-30/credentialbroker-control-2026-09-30.json`、`models/credentialbroker/service/2026-07-01/credentialbroker-2026-07-01.json`、`models/iam-toolbox/service/2018-05-10/iam-toolbox-2018-05-10.json`、`models/iam/service/2010-05-08/iam-2010-05-08.json`
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_accessanalyzer.html` と `list_account-access-manager.html`、`list_iam.html`（iam-toolbox）を使い、credentialbroker と credentialbroker-control は対応する節が無く、account-access-runtime は対応する節が無い。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/sts/service/2011-06-15/sts-2011-06-15.json`、`models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json`、`models/account-access/service/2018-05-10/account-access-2018-05-10.json`、`models/account-access-runtime/service/2018-05-10/account-access-runtime-2018-05-10.json`、`models/credentialbroker-control/service/2026-09-30/credentialbroker-control-2026-09-30.json`、`models/credentialbroker/service/2026-07-01/credentialbroker-2026-07-01.json`、`models/iam-toolbox/service/2018-05-10/iam-toolbox-2018-05-10.json`、`models/iam/service/2010-05-08/iam-2010-05-08.json`、`models/identitystore/service/2020-06-15/identitystore-2020-06-15.json`、`models/rolesanywhere/service/2018-05-10/rolesanywhere-2018-05-10.json`
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_accessanalyzer.html` と `list_account-access-manager.html`、`list_iam.html`（iam-toolbox）、`list_identitystore.html` を使い、credentialbroker と credentialbroker-control は対応する節が無く、account-access-runtime は対応する節が無い。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ
 
