@@ -704,13 +704,13 @@ Now, consumers can subscribe to the topic, for example:
 
 ```javascript
 const queue = new sqs.Queue(this, 'NewImagesQueue');
-const images = new NotifyingBucket(this, '/images');
+const images = new NotifyingBucket(this, '/images', {});
 images.topic.addSubscription(new sns_sub.SqsSubscription(queue));
 ```
 
 ```javascript
 const queue = new sqs.Queue(this, 'NewImagesQueue');
-const images = new NotifyingBucket(this, '/images');
+const images = new NotifyingBucket(this, '/images', {});
 images.topic.addSubscription(new sns_sub.SqsSubscription(queue));
 ```
 
@@ -730,6 +730,7 @@ images.topic.add_subscription(sns_sub.SqsSubscription(queue))
 - Caution: `RemovalPolicy.DESTROY` deletes the resource, and the data it holds, when the stack is deleted (see the Removal policies table in `resources.md`: `RETAIN` is the default and keeps the resource). Use `RETAIN` or a snapshot policy for data you cannot recreate.
 - Caution: the L1 CORS example uses `allowedOrigins: ["*"]` (any origin) only to show the property types. Restrict it to the origins you serve in real workloads.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
+- Corrected from the official docs (round 2): the TypeScript and JavaScript subscription example now passes an empty props object (`{}`) to `NotifyingBucket`, because the constructor reads `props.prefix`.
 
 ## Related
 

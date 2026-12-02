@@ -88,19 +88,25 @@ You can directly pass any resource object of the proper type defined in the same
 ```javascript
 const cluster = new ecs.Cluster(this, 'Cluster', { /*...*/ });
 
-const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster });
+const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
+
+const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefinition: taskDefinition });
 ```
 
 ```javascript
 const cluster = new ecs.Cluster(this, 'Cluster', { /*...*/ });
 
-const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster });
+const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
+
+const service = new ecs.Ec2Service(this, 'Service', { cluster: cluster, taskDefinition: taskDefinition });
 ```
 
 ```python
 cluster = ecs.Cluster(self, "Cluster")
 
-service = ecs.Ec2Service(self, "Service", cluster=cluster)
+task_definition = ecs.Ec2TaskDefinition(self, "TaskDef")
+
+service = ecs.Ec2Service(self, "Service", cluster=cluster, task_definition=task_definition)
 ```
 
 #### Referencing resources in a different stack
@@ -355,6 +361,7 @@ s3.Bucket.fromBucketArn(this, 'MyBucket', 'arn:aws:s3:::amzn-s3-demo-bucket1');
 // Construct a proxy for an existing VPC from its attribute(s)
 ec2.Vpc.fromVpcAttributes(this, 'MyVpc', {
   vpcId: 'vpc-1234567890abcde',
+  availabilityZones: ['us-east-1a', 'us-east-1b'],
 });
 ```
 
@@ -367,7 +374,8 @@ s3.Bucket.fromBucketArn(this, 'MyBucket', 'arn:aws:s3:::amzn-s3-demo-bucket1');
 
 // Construct a proxy for an existing VPC from its attribute(s)
 ec2.Vpc.fromVpcAttributes(this, 'MyVpc', {
-  vpcId: 'vpc-1234567890abcde'
+  vpcId: 'vpc-1234567890abcde',
+  availabilityZones: ['us-east-1a', 'us-east-1b']
 });
 ```
 
@@ -379,7 +387,8 @@ s3.Bucket.from_bucket_name(self, "MyBucket", "amzn-s3-demo-bucket1")
 s3.Bucket.from_bucket_arn(self, "MyBucket", "arn:aws:s3:::amzn-s3-demo-bucket1")
 
 # Construct a proxy for an existing VPC from its attribute(s)
-ec2.Vpc.from_vpc_attributes(self, "MyVpc", vpc_id="vpc-1234567890abcdef")
+ec2.Vpc.from_vpc_attributes(self, "MyVpc", vpc_id="vpc-1234567890abcdef",
+    availability_zones=["us-east-1a", "us-east-1b"])
 ```
 
 Let’s take a closer look at the [`Vpc.fromLookup()`](https://docs.aws.amazon.com/cdk/api/v1/docs/@aws-cdk_aws-ec2.Vpc.html#static-fromwbrlookupscope-id-options) method. Because the `ec2.Vpc` construct is complex, there are many ways you might want to select the VPC to be used with your CDK app. To address this, the VPC construct has a `fromLookup` static method (Python: `from_lookup`) that lets you look up the desired Amazon VPC by querying your AWS account at synthesis time.
@@ -408,26 +417,23 @@ ec2.Vpc.fromLookup(this, 'DefaultVpc', {
 ec2.Vpc.from_lookup(self, "DefaultVpc", is_default=True)
 ```
 
-You can also use the `tags` property to query for VPCs by tag. You can add tags to the Amazon VPC at the time of its creation by using AWS CloudFormation or the AWS CDK. You can edit tags at any time after creation by using the AWS Management Console, the AWS CLI, or an AWS SDK. In addition to any tags you add yourself, the AWS CDK automatically adds the following tags to all VPCs it creates.
-- **Name** – The name of the VPC.
-- **aws-cdk:subnet-name** – The name of the subnet.
-- **aws-cdk:subnet-type** – The type of the subnet: Public, Private, or Isolated.
+You can also use the `tags` property to query for VPCs by tag. You can add tags to the Amazon VPC at the time of its creation by using AWS CloudFormation or the AWS CDK. You can edit tags at any time after creation by using the AWS Management Console, the AWS CLI, or an AWS SDK. The AWS CDK adds a **Name** tag (the name of the VPC) to the VPCs it creates. The `aws-cdk:subnet-name` and `aws-cdk:subnet-type` tags are applied to subnets, not to the VPC, so do not use them to look up a VPC.
 
 **Example**  
 
 ```javascript
-ec2.Vpc.fromLookup(this, 'PublicVpc',
-    {tags: {'aws-cdk:subnet-type': "Public"}});
+ec2.Vpc.fromLookup(this, 'TaggedVpc',
+    {tags: {'Environment': 'production'}});
 ```
 
 ```javascript
-ec2.Vpc.fromLookup(this, 'PublicVpc',
-    {tags: {'aws-cdk:subnet-type': "Public"}});
+ec2.Vpc.fromLookup(this, 'TaggedVpc',
+    {tags: {'Environment': 'production'}});
 ```
 
 ```python
-ec2.Vpc.from_lookup(self, "PublicVpc",
-    tags={"aws-cdk:subnet-type": "Public"})
+ec2.Vpc.from_lookup(self, "TaggedVpc",
+    tags={"Environment": "production"})
 ```
 
 Results of `Vpc.fromLookup()` are cached in the project’s `cdk.context.json` file. (See [Context values and the AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/context.html).) Commit this file to version control so that your app will continue to refer to the same Amazon VPC. This works even if you later change the attributes of your VPCs in a way that would result in a different VPC being selected. This is particularly important if you’re deploying the stack in an environment that doesn’t have access to the AWS account that defines the VPC, such as [CDK Pipelines](https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html).
@@ -496,19 +502,19 @@ These identifiers are available as attributes on the resources, such as the foll
 ```
 bucket.bucketName
 lambdaFunc.functionArn
-securityGroup.groupArn
+securityGroup.securityGroupId
 ```
 
 ```
 bucket.bucketName
 lambdaFunc.functionArn
-securityGroup.groupArn
+securityGroup.securityGroupId
 ```
 
 ```
 bucket.bucket_name
 lambda_func.function_arn
-security_group_arn
+security_group.security_group_id
 ```
 
 The following example shows how to pass a generated bucket name to an AWS Lambda function.
@@ -875,6 +881,7 @@ resource.apply_removal_policy(cdk.RemovalPolicy.DESTROY);
 - Caution: `RemovalPolicy.DESTROY` deletes the resource, and the data it holds, when the stack is deleted (see the Removal policies table in `resources.md`: `RETAIN` is the default and keeps the resource). Use `RETAIN` or a snapshot policy for data you cannot recreate.
 - Caution: the "Network traffic" examples (`Peer.anyIpv4()` on port 443 and `allowDefaultPortFromAnyIpv4('Allow public access')`) open traffic to any IPv4 address. They illustrate the API; restrict the peer or port to what the workload needs.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
+- Corrected from the official docs (round 2): `SecurityGroup` has no `groupArn`; the example uses `securityGroup.securityGroupId` (Python: `security_group.security_group_id`). `Vpc.fromVpcAttributes` requires `availabilityZones`, which was added. The `aws-cdk:subnet-name` / `aws-cdk:subnet-type` tags belong to subnets, not VPCs, so the `fromLookup` tag example now searches a tag (`Environment`) that you apply to the VPC yourself. The `Ec2Service` examples now pass the required `taskDefinition` (an `Ec2TaskDefinition`).
 
 ## Related
 

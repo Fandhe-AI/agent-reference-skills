@@ -50,20 +50,21 @@ const s3 = require('aws-cdk-lib/aws-s3');     // JavaScript
 const s3 = cdk.aws_s3;
 
 // Now use s3 to access the S3 types
-const bucket = s3.Bucket(...);
+const bucket = new s3.Bucket(...);
 
 // Selective import of s3.Bucket
 import { Bucket } from 'aws-cdk-lib/aws-s3';        // TypeScript
 const { Bucket } = require('aws-cdk-lib/aws-s3');   // JavaScript
 
 // Now use Bucket to instantiate an S3 bucket
-const bucket = Bucket(...);
+const bucket = new Bucket(...);
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/libraries.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/libraries.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/work-with.html (retrieved 2026-12-02): the page has no code, so the "Importing a module" example of the library guide (`getting-started/work-with.md`) is shown here to illustrate how the `aws-cdk-lib` library and its classes (`App`, `Stack`, the `aws_s3` namespace) are imported.
+- Corrected from the official docs: `new` was added to the JavaScript `s3.Bucket(...)` and `Bucket(...)` instantiation examples.
 
 ## Related
 

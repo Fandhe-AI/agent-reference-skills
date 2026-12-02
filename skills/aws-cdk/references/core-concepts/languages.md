@@ -39,7 +39,7 @@ const bucket = new s3.Bucket(this, 'amzn-s3-demo-bucket', {
 ```
 
 ```python
-bucket = s3.Bucket("amzn-s3-demo-bucket", bucket_name="amzn-s3-demo-bucket", versioned=True,
+bucket = s3.Bucket(self, "amzn-s3-demo-bucket", bucket_name="amzn-s3-demo-bucket", versioned=True,
             website_redirect=s3.RedirectTarget(host_name="aws.amazon.com"))
 ```
 
@@ -64,6 +64,7 @@ TypeScript was the first language supported by the AWS CDK, and much of the AWS 
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - The Java, C# and Go entries of the language list and of the links are kept as written because they describe the product's supported languages; only the Java, C# and Go code blocks were omitted.
+- Corrected from the official docs: the Python `s3.Bucket` example omitted the required `scope` and `id` arguments; `self` was added.
 
 ## Related
 
