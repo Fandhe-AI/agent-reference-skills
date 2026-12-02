@@ -86,18 +86,26 @@ for status in ec2.meta.client.describe_instance_status()['InstanceStatuses']:
 ### Working with EBS snapshots
 Snapshots provide a way to create a copy of an EBS volume, as well as make new volumes from the snapshot which can be attached to an instance:
 
-Adapted (not in the official docs): the Boto 2 `snapshot.create_volume` gets the Availability Zone `'us-west-2a'` (its `zone` parameter is an Availability Zone, not a Region).
+Adapted (not in the official docs): the Boto 2 `snapshot.create_volume` gets the Availability Zone `'us-west-2a'` (its `zone` parameter is an Availability Zone, not a Region), and both versions wait for the snapshot to complete and the volume to become available before the next step.
 
 ```
 # Boto 2.x
+import time
 snapshot = ec2_connection.create_snapshot('volume-id', 'Description')
+while snapshot.status != 'completed':
+    time.sleep(15)
+    snapshot.update()
 volume = snapshot.create_volume('us-west-2a')
+while volume.update() != 'available':
+    time.sleep(5)
 ec2_connection.attach_volume(volume.id, 'instance-id', '/dev/sdy')
 ec2_connection.delete_snapshot(snapshot.id)
 
 # Boto3
 snapshot = ec2.create_snapshot(VolumeId='volume-id', Description='description')
+snapshot.wait_until_completed()
 volume = ec2.create_volume(SnapshotId=snapshot.id, AvailabilityZone='us-west-2a')
+ec2.meta.client.get_waiter('volume_available').wait(VolumeIds=[volume.id])
 ec2.Instance('instance-id').attach_volume(VolumeId=volume.id, Device='/dev/sdy')
 snapshot.delete()
 ```
@@ -146,6 +154,7 @@ address.association.delete()
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/migrationec2.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migrationec2.rst, tag 1.44.15; retrieved 2026-12-02)
 - `delete_snapshot`, `snapshot.delete()` and `association.delete()` in the examples delete EC2 resources; run them only against resources you intend to remove.
+- Adapted from the official docs: the EBS snapshot example waits before each dependent call, because `create_snapshot` and `create_volume` return while the snapshot is `pending` and the volume is `creating`. Boto3 uses the `Snapshot.wait_until_completed()` resource waiter (boto3 1.44.15 `boto3/data/ec2/2016-11-15/resources-1.json`, waiter `SnapshotCompleted`) and the `volume_available` client waiter (botocore `waiters-2.json`, `VolumeAvailable`); Boto 2 polls `Snapshot.update()` / `Volume.update()` and their `status` (boto 2.49.0 `boto/ec2/snapshot.py`, `boto/ec2/volume.py`).
 - Adapted from the official docs: the Boto 2 `Address()` is created with `Address(connection=ec2_connection)` so that `associate()` and `disassociate()` have a connection (the official sample calls `Address()` without one).
 - Adapted from the official docs: the Boto3 `VpcAddress.associate` call passes `InstanceId=` as a keyword argument (the official sample passes it positionally).
 - Corrected from the official docs: the Boto 2 running-instances loop prints `instance.id`; the official sample uses `instance.instance_id`, which `boto.ec2.instance.Instance` does not define (boto 2.49.0 `boto/ec2/instance.py` sets `self.id` from `instanceId`: https://github.com/boto/boto/blob/2.49.0/boto/ec2/instance.py).
