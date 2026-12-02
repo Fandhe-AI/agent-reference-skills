@@ -714,11 +714,13 @@ describe("DeadLetterQueue", () => {
 });
 ```
 
+Adapted (not in the official docs): the `snapshot` fixture is supplied by the `syrupy` pytest plugin (`pip install syrupy`), and the import path follows the file location `state_machine/dead_letter_queue.py`.
+
 ```python
 import aws_cdk as cdk
 from aws_cdk.assertions import Match, Template
 
-from app.dead_letter_queue import DeadLetterQueue
+from state_machine.dead_letter_queue import DeadLetterQueue
 
 def test_snapshot(snapshot):
     stack = cdk.Stack()
@@ -742,7 +744,7 @@ Don’t try to do too much in one test. Preferably, a test should test one and o
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
-- Corrected from the official docs: Python `aws_cdk` has no `Construct` (use `from constructs import Construct`); the Python import name is `aws_cdk`, not `aws_cdk_lib`; the JavaScript test variable is `stateMachineStack` so it does not shadow the class; the expected runtime is `nodejs18.x` to match the stack's `NODEJS_18_X`; the Python import path follows the file location `state_machine/state_machine_stack.py`; the snapshot test is named `test_snapshot` so pytest collects it, and `snapshot` is a fixture argument that a snapshot plugin such as `syrupy` supplies (the page does not name the plugin).
+- Corrected from the official docs: Python `aws_cdk` has no `Construct` (use `from constructs import Construct`); the Python import name is `aws_cdk`, not `aws_cdk_lib`; the JavaScript test variable is `stateMachineStack` so it does not shadow the class; the expected runtime is `nodejs18.x` to match the stack's `NODEJS_18_X`; the Python import path follows the file location `state_machine/state_machine_stack.py`; the snapshot test is named `test_snapshot` so pytest collects it, and `snapshot` is a fixture argument supplied by the `syrupy` pytest plugin (`pip install syrupy`; pytest itself does not provide it); the `DeadLetterQueue` import path follows the file location `state_machine/dead_letter_queue.py`, not `app`.
 
 ## Related
 
