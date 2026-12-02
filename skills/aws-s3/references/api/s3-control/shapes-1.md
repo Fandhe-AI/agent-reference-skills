@@ -186,7 +186,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### BadRequestException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -195,14 +195,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### BucketAlreadyExists
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The requested Outposts bucket name is not available. The bucket namespace is shared by all users of the Outposts in this Region. Select a different name and try again.
 
 (no members)
 
 ### BucketAlreadyOwnedByYou
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The Outposts bucket you tried to create already exists, and you own it.
 
 (no members)
@@ -491,7 +491,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### IdempotencyException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -528,7 +528,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### InternalServiceException
 
-- Kind: structure (error, server, HTTP )
+- Kind: structure (error, server)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -537,7 +537,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### InvalidNextTokenException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -546,7 +546,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### InvalidRequestException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -767,7 +767,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### JobStatusException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
@@ -1109,7 +1109,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### NotFoundException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - 
 
 | Name | Type | Required | Constraints | Description |
