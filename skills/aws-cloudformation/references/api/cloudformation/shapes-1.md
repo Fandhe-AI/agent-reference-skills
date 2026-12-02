@@ -1464,6 +1464,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
 - Corrected from the official docs: the model documentation of `ResourceScanSummary` says "This is returned by the ListResourceScan API action."; the operation is `ListResourceScans`; the model has no operation `ListResourceScan`. The AWS CloudFormation API Reference (ListResourceScans) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ListResourceScans.html, retrieved 2026-12-02) states "List the resource scans from newest to oldest. By default it will return up to 10 resource scans.". The table keeps the model text.
+- Source inconsistency: the model documentation of `ResourceDetail.ResourceStatus` lists `InProgress`, `Complete`, `Pending` and `Failed`; the actual values of [GeneratedTemplateResourceStatus](shapes-1.md#generatedtemplateresourcestatus) are `IN_PROGRESS`, `COMPLETE`, `PENDING` and `FAILED`. The table keeps the model text.
 
 ## Related
 
