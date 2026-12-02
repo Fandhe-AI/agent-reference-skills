@@ -597,6 +597,8 @@ information about each event can be found in the corresponding sections below:
 
   This should output:
 
+  Adapted (not in the official docs): the expected output matches the adapted handler above (the official output is `request: <AWSPreparedRequest ... >`).
+
   ```
   method: GET
   url: ...

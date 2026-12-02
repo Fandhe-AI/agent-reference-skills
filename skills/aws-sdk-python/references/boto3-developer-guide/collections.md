@@ -71,6 +71,8 @@ associated operation parameters. For example, this allows you
 to build up multiple collections from a base which they all have
 in common:
 
+Adapted (not in the official docs): the appended EC2 filter uses `{'Name': ..., 'Values': [...]}` instead of the invalid lowercase `name` / `value` keys.
+
 ```
 # EC2 find instances
 ec2 = boto3.resource('ec2')

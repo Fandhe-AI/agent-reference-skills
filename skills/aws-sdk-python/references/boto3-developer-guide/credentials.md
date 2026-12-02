@@ -111,6 +111,8 @@ If you specify ``mfa_serial``, then the first time an ``AssumeRole`` call is mad
 
 Below is an example configuration for the minimal amount of configuration needed to configure an assume role profile:
 
+Adapted (not in the official docs): the second key of `[development]` is `aws_secret_access_key` (the official sample repeats `aws_access_key_id`).
+
 ```ini
 # In ~/.aws/credentials:
 [development]

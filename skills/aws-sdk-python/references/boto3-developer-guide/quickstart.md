@@ -56,6 +56,8 @@ pip install boto3
 If your project requires a specific version of Boto3, or has compatibility concerns with
 certain versions, you may provide constraints when installing:
 
+Adapted (not in the official docs): the version specifiers are quoted so the shell does not treat `>` / `<` as redirection.
+
 ```
 # Install Boto3 version 1.0 specifically
 pip install boto3==1.0.0

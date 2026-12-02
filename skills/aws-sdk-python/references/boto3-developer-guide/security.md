@@ -112,6 +112,8 @@ To ensure the AWS SDK for Python uses no TLS version earlier than TLS 1.2, you m
 
 First, create a self-signed certificate to use for the test server and the SDK using OpenSSL:
 
+Adapted (not in the official docs): the certificate adds `-addext 'subjectAltName=DNS:localhost'` so that hostname verification of `localhost` has a subjectAltName (the official command sets only the CN).
+
 ```
 openssl req -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -x509 -newkey rsa:4096 -nodes -keyout key.pem -out cert.pem -days 365
 ```
@@ -219,6 +221,8 @@ This will compile a version of Python that has a statically linked OpenSSL that 
 
 After you run this script, you should be able to use this newly installed version of Python:
 
+Adapted (not in the official docs): the path is `$HOME/opt/python-with-min-tls1_2` to match the adapted build script above (the official step uses `/opt/...`).
+
 ```
 "$HOME/opt/python-with-min-tls1_2/bin/python3" --version
 ```
@@ -281,7 +285,9 @@ make install > /dev/null
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
-- Adapted: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds; the official `-no_tls_3` note is corrected to `-no_tls1_3`.
+- Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds; the official `-no_tls_3` note is corrected to `-no_tls1_3`.
+- Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
+- Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related

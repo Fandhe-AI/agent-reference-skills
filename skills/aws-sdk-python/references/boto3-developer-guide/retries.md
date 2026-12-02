@@ -124,6 +124,8 @@ For consistency, consider using ``total_max_attempts`` in ``Config`` objects ins
 
 This first way to define your retry configuration is to update your global AWS configuration file. The default location for your AWS config file is ``~/.aws/config``. Here’s an example of an AWS config file with the retry configuration options used:
 
+Adapted (not in the official docs): the section header is `[profile myConfigProfile]` (a named profile in `~/.aws/config` needs the `profile` prefix).
+
 ```
 [profile myConfigProfile]
 region = us-east-1

@@ -26,6 +26,8 @@ Paginator, passing in any relevant operation parameters to apply to the
 underlying API operation. The ``paginate`` method then returns an iterable
 ``PageIterator``:
 
+Adapted (not in the official docs): `page.get('Contents', [])` replaces `page['Contents']`, which raises `KeyError` for an empty bucket or prefix.
+
 ```
 import boto3
 
@@ -79,6 +81,8 @@ through to each underlying API call. For example,
 :py:meth:`S3.Paginator.list_objects.paginate` accepts a ``Prefix`` parameter
 used to filter the paginated results by prefix server-side before sending them
 to the client:
+
+Adapted (not in the official docs): `page.get('Contents', [])` replaces `page['Contents']`, which raises `KeyError` for an empty bucket or prefix.
 
 ```
 import boto3

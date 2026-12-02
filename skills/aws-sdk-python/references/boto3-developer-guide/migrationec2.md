@@ -51,13 +51,15 @@ ec2.instances.filter(InstanceIds=ids).terminate()
 ### Checking what instances are running
 Boto3 collections come in handy when listing all your running instances as well. Every collection exposes a ``filter`` method that allows you to pass additional parameters to the underlying service API operation. The EC2 instances collection takes a parameter called ``Filters`` which is a list of names and values, for example:
 
+Adapted (not in the official docs): the Boto 2 loop prints `instance.id` (Boto 2 `boto.ec2.instance.Instance` has `id`, not `instance_id`).
+
 ```
 # Boto 2.x
 reservations = ec2_connection.get_all_reservations(
     filters={'instance-state-name': 'running'})
 for reservation in reservations:
     for instance in reservation.instances:
-        print(instance.instance_id, instance.instance_type)
+        print(instance.id, instance.instance_type)
 
 # Boto3
 # Use the filter() method of the instances collection to retrieve
@@ -84,10 +86,12 @@ for status in ec2.meta.client.describe_instance_status()['InstanceStatuses']:
 ### Working with EBS snapshots
 Snapshots provide a way to create a copy of an EBS volume, as well as make new volumes from the snapshot which can be attached to an instance:
 
+Adapted (not in the official docs): the Boto 2 `snapshot.create_volume` gets the Availability Zone `'us-west-2a'` (its `zone` parameter is an Availability Zone, not a Region).
+
 ```
 # Boto 2.x
 snapshot = ec2_connection.create_snapshot('volume-id', 'Description')
-volume = snapshot.create_volume('us-west-2')
+volume = snapshot.create_volume('us-west-2a')
 ec2_connection.attach_volume(volume.id, 'instance-id', '/dev/sdy')
 ec2_connection.delete_snapshot(snapshot.id)
 
@@ -144,6 +148,8 @@ address.association.delete()
 - `delete_snapshot`, `snapshot.delete()` and `association.delete()` in the examples delete EC2 resources; run them only against resources you intend to remove.
 - Adapted from the official docs: the Boto 2 `Address()` is created with `Address(connection=ec2_connection)` so that `associate()` and `disassociate()` have a connection (the official sample calls `Address()` without one).
 - Adapted from the official docs: the Boto3 `VpcAddress.associate` call passes `InstanceId=` as a keyword argument (the official sample passes it positionally).
+- Corrected from the official docs: the Boto 2 running-instances loop prints `instance.id`; the official sample uses `instance.instance_id`, which `boto.ec2.instance.Instance` does not define (boto 2.49.0 `boto/ec2/instance.py` sets `self.id` from `instanceId`: https://github.com/boto/boto/blob/2.49.0/boto/ec2/instance.py).
+- Corrected from the official docs: the Boto 2 `snapshot.create_volume` call passes the Availability Zone `'us-west-2a'`; the official sample passes the Region `'us-west-2'`, but the parameter is `zone` ("The availability zone in which the Volume will be created", boto 2.49.0 `boto/ec2/snapshot.py`: https://github.com/boto/boto/blob/2.49.0/boto/ec2/snapshot.py). Use an Availability Zone of the connection's Region, the same one as the instance the volume is attached to.
 
 ## Related
 
