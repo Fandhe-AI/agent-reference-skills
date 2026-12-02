@@ -1,7 +1,7 @@
 ---
 name: aws-iam
 description: >
-  AWS (Amazon Web Services) の IAM・STS (AWS Security Token Service)・IAM Access Analyzer・Account Access (account-access)・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetSessionToken・GetCallerIdentity・AssumeRoleWithWebIdentity・AssumeRoleWithSAML、CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess・GetRoleCredentials、IAM アクション (sts:*)・リソース型・condition key・アクセスレベル・ARN 形式、データ型、boto3 メソッド・AWS CLI コマンド。
+  AWS (Amazon Web Services) の IAM・STS (AWS Security Token Service)・IAM Access Analyzer・Account Access (account-access)・CredentialBroker・IAM Toolbox。CreateRole・ListRoles・AssumeRole・GetSessionToken・GetCallerIdentity・AssumeRoleWithWebIdentity・AssumeRoleWithSAML、CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess・GetRoleCredentials、IAM アクション(sts:*)・リソース型・condition key・アクセスレベル・ARN、データ型、boto3・AWS CLI コマンド名。
 user-invocable: false
 ---
 
@@ -17,8 +17,8 @@ AWS (Amazon Web Services) の IAM / STS 系スキル。収録は STS・IAM Acces
   - CredentialBroker (`credentialbroker`): operation 表（4 operation）とデータ型。IAM アクションの対応はすべて `not listed`
   - CredentialBroker Control (`credentialbroker-control`): operation 表（13 operation）とデータ型。IAM アクションの対応はすべて `not listed`
   - IAM Toolbox (Preview) (`iam-toolbox`): operation 表（2 operation）とデータ型。IAM アクションは `iam:` プレフィックス
-  - IAM (`iam`): `operations-1.md`・`operations-2.md` の operation 表（93 operation、`AcceptDelegationRequest`〜`GetUserPolicy`）とデータ型。`operations-3.md`・`operations-4.md` は未収録
-- 未収録（今後追加）: IAM（`iam`）の残りの operation（`operations-3.md`・`operations-4.md`）、IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、IAM Identity Center、Organizations SCP
+  - IAM (`iam`): `operations-1.md`〜`operations-3.md` の operation 表（134 operation、`AcceptDelegationRequest`〜`PutUserPermissionsBoundary`）とデータ型。`operations-4.md` は未収録
+- 未収録（今後追加）: IAM（`iam`）の残りの operation（`operations-4.md`）、IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、IAM Identity Center、Organizations SCP
 - IAM（`iam`）・Access Analyzer・Account Access・IAM Toolbox（`iam:` プレフィックス）の iam-actions ページ（アクション単位の説明・リソース型・condition key）は未収録。operation ページの `IAM actions` 行にアクション名のみ載る
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -54,9 +54,10 @@ skills/aws-iam/
         operations-1.md
         shapes-1.md
       iam/                        # IAM（一部）
-        README.md                 # operation 一覧（93）
+        README.md                 # operation 一覧（134）
         operations-1.md
         operations-2.md
+        operations-3.md
         shapes-1.md
         shapes-2.md
       iam-toolbox/                # IAM Toolbox (Preview)
@@ -82,7 +83,7 @@ skills/aws-iam/
 
 補足:
 
-- operation の入力・出力・エラー → `references/api/<model>/README.md`（`sts` / `accessanalyzer` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control` / `iam-toolbox` / `iam`）から `operations-N.md` のアンカーへ（`iam` は `operations-1.md`・`operations-2.md` のみ）。型の定義は `shapes-N.md`
+- operation の入力・出力・エラー → `references/api/<model>/README.md`（`sts` / `accessanalyzer` / `account-access` / `account-access-runtime` / `credentialbroker` / `credentialbroker-control` / `iam-toolbox` / `iam`）から `operations-N.md` のアンカーへ（`iam` は `operations-1.md`〜`operations-3.md` のみ）。型の定義は `shapes-N.md`
 - IAM ポリシーに書くアクション名（`sts:AssumeRole` 等）・リソース ARN・condition key → `references/iam-actions/sts.md`
 - ページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol と HTTP バインディングから組み立てたもので値を含まない。`Snippet taken from <URL>` は、その URL の公式ドキュメントから借りたポリシー例（verbatim）
 - STS の operation はすべて IAM アクションを持つとは限らない。`not listed` はドキュメントが対応を記載していないことを示す
@@ -99,7 +100,7 @@ skills/aws-iam/
 | CredentialBroker の GetOAuthToken・GetApiKey 等の operation を知りたい | api (credentialbroker) | [references/api/credentialbroker/README.md](references/api/credentialbroker/README.md) |
 | CredentialBroker Control の CreateCredentialProvider 等の operation とデータ型を知りたい | api (credentialbroker-control) | [references/api/credentialbroker-control/README.md](references/api/credentialbroker-control/README.md) |
 | IAM Toolbox の GetRequestAuthorizationDetails・GetRequestAuthorizationPolicy を知りたい | api (iam-toolbox) | [references/api/iam-toolbox/README.md](references/api/iam-toolbox/README.md) |
-| IAM の CreateRole・AttachRolePolicy・CreatePolicy・GetRole 等の operation とデータ型を知りたい | api (iam) | [references/api/iam/README.md](references/api/iam/README.md) |
+| IAM の CreateRole・AttachRolePolicy・CreatePolicy・GetRole・ListRoles・PutRolePolicy 等の operation とデータ型を知りたい | api (iam) | [references/api/iam/README.md](references/api/iam/README.md) |
 | operation の boto3 メソッド名・AWS CLI コマンド名を知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | STS のデータ型（Credentials・AssumedRoleUser 等）やエラー型を知りたい | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | ポリシーに書く `sts:*` アクションのアクセスレベル・リソース型・ARN を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
