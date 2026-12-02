@@ -226,7 +226,7 @@ information about each event can be found in the corresponding sections below:
 >
 > ``8 *`` - ``after-call`` is emitted once the API response is received.
 >
-> ``9 *`` - ``after-call-error`` is emitted when an exception is raised while making the HTTP call. A parsed service error response (for example an ``AccessDenied`` error) does not emit it; that response is emitted through ``after-call``.
+> ``9 *`` - ``after-call-error`` is emitted when an unsuccessful API response is received.
 
 | Event Name                  | Order | Emit Location                                                                                                                                            |
 | --- | --- | --- |
@@ -764,7 +764,7 @@ information about each event can be found in the corresponding sections below:
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/events.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/events.rst, tag 1.44.15; retrieved 2026-12-02)
 - Adapted from the official docs: the `before-send` example prints only `request.method` and `request.url` instead of the whole prepared request, because the signed request includes `X-Amz-Security-Token` (and signature headers) when temporary credentials are used. The `Keyword Arguments Emitted` reStructuredText field lists were converted to Markdown tables.
-- `after-call-error` is emitted when the HTTP call itself raises an exception (as in the example, where `before-send` raises); a service error response that the SDK parses (for example a `ClientError` for `NoSuchBucket`) is delivered through `after-call` with the parsed error body, not through `after-call-error`.
+- Source inconsistency: the event-order note says `after-call-error` "is emitted when an unsuccessful API response is received" (kept as written); per the `after-call-error` section and its example, `after-call-error` is emitted when the HTTP call itself raises an exception (as in the example, where `before-send` raises); a service error response that the SDK parses (for example a `ClientError` for `NoSuchBucket`) is delivered through `after-call` with the parsed error body, not through `after-call-error`.
 
 ## Related
 
