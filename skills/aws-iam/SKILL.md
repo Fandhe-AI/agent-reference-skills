@@ -1,7 +1,7 @@
 ---
 name: aws-iam
 description: >
-  AWS (Amazon Web Services) の IAM・STS (AWS Security Token Service)・IAM Access Analyzer・Account Access (account-access)・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetSessionToken・GetCallerIdentity・AssumeRoleWithWebIdentity・AssumeRoleWithSAML、CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess・GetRoleCredentials、IAM アクション (sts:*)・リソース型・condition key・アクセスレベル・ARN 形式、データ型、boto3 メソッド名・AWS CLI コマンド名。
+  AWS (Amazon Web Services) の IAM・STS (AWS Security Token Service)・IAM Access Analyzer・Account Access (account-access)・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetSessionToken・GetCallerIdentity・AssumeRoleWithWebIdentity・AssumeRoleWithSAML、CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess・GetRoleCredentials、IAM アクション (sts:*)・リソース型・condition key・アクセスレベル・ARN 形式、データ型、boto3 メソッド・AWS CLI コマンド。
 user-invocable: false
 ---
 
