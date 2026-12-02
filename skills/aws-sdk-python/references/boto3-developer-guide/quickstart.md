@@ -61,10 +61,10 @@ certain versions, you may provide constraints when installing:
 pip install boto3==1.0.0
 
 # Make sure Boto3 is no older than version 1.15.0
-pip install boto3>=1.15.0
+pip install 'boto3>=1.15.0'
 
 # Avoid versions of Boto3 newer than version 1.15.3
-pip install boto3<=1.15.3
+pip install 'boto3<=1.15.3'
 ```
 
 > [!NOTE]
@@ -184,6 +184,7 @@ sections.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/quickstart.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted from the official docs: version-constraint specifiers are quoted so the shell does not treat `>` / `<` as redirection.
 
 ## Related
 

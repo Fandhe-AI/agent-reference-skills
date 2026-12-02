@@ -113,7 +113,7 @@ To ensure the AWS SDK for Python uses no TLS version earlier than TLS 1.2, you m
 First, create a self-signed certificate to use for the test server and the SDK using OpenSSL:
 
 ```
-openssl req -subj '/CN=localhost' -x509 -newkey rsa:4096 -nodes -keyout key.pem -out cert.pem -days 365
+openssl req -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -x509 -newkey rsa:4096 -nodes -keyout key.pem -out cert.pem -days 365
 ```
 
 Then spin up a test server using OpenSSL:
@@ -159,7 +159,7 @@ openssl s_server -key key.pem -cert cert.pem -no_tls1_3 -no_tls1_2 -www
 ```
 
 > [!NOTE]
-> If you are using an older version of OpenSSL, you might not have the ``-no_tls_3`` flag available.
+> If you are using an older version of OpenSSL, you might not have the ``-no_tls1_3`` flag available.
 > In this case, just remove the flag because the version of OpenSSL you are using doesn't support TLS v1.3.
 
 Rerun the Python script:
@@ -187,9 +187,9 @@ Adapted (not in the official docs): the script below verifies each tarball with 
 set -euo pipefail
 
 OPENSSL_VERSION="3.5.7"
-OPENSSL_PREFIX="/opt/openssl-with-min-tls1_2"
+OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_2"
 PYTHON_VERSION="3.10.20"
-PYTHON_PREFIX="/opt/python-with-min-tls1_2"
+PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_2"
 # Expected SHA-256 of each tarball, taken from the distributor's published checksums
 : "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
 : "${PYTHON_SHA256:?set PYTHON_SHA256}"
@@ -202,7 +202,7 @@ tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
 cd "openssl-$OPENSSL_VERSION"
 ./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-shared
 make > /dev/null
-sudo make install_sw > /dev/null
+make install_sw > /dev/null
 
 
 cd "$WORKDIR"
@@ -212,7 +212,7 @@ tar -xzf "Python-$PYTHON_VERSION.tgz"
 cd "Python-$PYTHON_VERSION"
 ./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
 make > /dev/null
-sudo make install > /dev/null
+make install > /dev/null
 ```
 
 This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``.
@@ -250,9 +250,9 @@ Adapted (not in the official docs): the script below verifies each tarball with 
 set -euo pipefail
 
 OPENSSL_VERSION="3.5.7"
-OPENSSL_PREFIX="/opt/openssl-with-min-tls1_3"
+OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_3"
 PYTHON_VERSION="3.10.20"
-PYTHON_PREFIX="/opt/python-with-min-tls1_3"
+PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_3"
 # Expected SHA-256 of each tarball, taken from the distributor's published checksums
 : "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
 : "${PYTHON_SHA256:?set PYTHON_SHA256}"
@@ -265,7 +265,7 @@ tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
 cd "openssl-$OPENSSL_VERSION"
 ./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-tls1_2 no-shared
 make > /dev/null
-sudo make install_sw > /dev/null
+make install_sw > /dev/null
 
 
 cd "$WORKDIR"
@@ -275,13 +275,13 @@ tar -xzf "Python-$PYTHON_VERSION.tgz"
 cd "Python-$PYTHON_VERSION"
 ./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
 make > /dev/null
-sudo make install > /dev/null
+make install > /dev/null
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
-- Adapted: the official scripts download source tarballs with `curl` and run `sudo make install` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, and assume a disposable build environment.
+- Adapted: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds; the official `-no_tls_3` note is corrected to `-no_tls1_3`.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related

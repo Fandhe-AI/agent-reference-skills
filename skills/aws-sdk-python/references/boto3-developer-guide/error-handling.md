@@ -191,8 +191,10 @@ except botocore.exceptions.ClientError as error:
 
 Additionally, you can also access some of the dynamic service-side exceptions from the client’s exception property. Using the previous example, you would need to modify only the ``except`` clause.
 
+Adapted (not in the official docs): the exception class is `LimitExceededException`, matching the service exception named above.
+
 ```python
-except client.exceptions.LimitExceedException as error:
+except client.exceptions.LimitExceededException as error:
     logger.warn('API call limit exceeded; backing off and retrying...')
 ```
 
@@ -211,6 +213,8 @@ client.meta.client.exceptions.SomeServiceException
 
 Using Amazon S3 as an example resource service, you can use the client’s exception property to catch the ``BucketAlreadyExists`` exception. And you can still parse the error response to get the bucket name that's passed in the original request.
 
+Adapted (not in the official docs): `create_bucket` takes `Bucket=`, not `BucketName=`.
+
 ```python
 import botocore
 import boto3
@@ -218,7 +222,7 @@ import boto3
 client = boto3.resource('s3')
 
 try:
-    client.create_bucket(BucketName='amzn-s3-demo-bucket')
+    client.create_bucket(Bucket='amzn-s3-demo-bucket')
 
 except client.meta.client.exceptions.BucketAlreadyExists as err:
     print("Bucket {} already exists!".format(err.response['Error']['BucketName']))
@@ -261,6 +265,7 @@ except botocore.exceptions.ClientError as err:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/error-handling.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted from the official docs: `LimitExceedException` corrected to `LimitExceededException`, and `create_bucket(BucketName=...)` corrected to `create_bucket(Bucket=...)`; the original spellings would not catch the exception or would fail parameter validation.
 
 ## Related
 

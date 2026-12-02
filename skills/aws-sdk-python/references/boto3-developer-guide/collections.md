@@ -83,7 +83,7 @@ filters = [{
 filtered1 = base.filter(Filters=filters)
 
 # Note, this does NOT modify the filters in ``filtered1``!
-filters.append({'name': 'instance-type', 'value': 't1.micro'})
+filters.append({'Name': 'instance-type', 'Values': ['t1.micro']})
 filtered2 = base.filter(Filters=filters)
 
 print('All instances:')
@@ -148,6 +148,7 @@ s3.Bucket('amzn-s3-demo-bucket').objects.delete()
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/collections.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/collections.rst, tag 1.44.15; retrieved 2026-12-02)
 - `s3.Bucket('amzn-s3-demo-bucket').objects.delete()` and similar batch actions delete every matching object; the examples delete data, so run them only against buckets you intend to empty.
+- Adapted from the official docs: the appended EC2 filter uses `{'Name': ..., 'Values': [...]}` (`Values` is a list of strings); the original lowercase `name` / `value` keys are not valid EC2 filter keys.
 
 ## Related
 

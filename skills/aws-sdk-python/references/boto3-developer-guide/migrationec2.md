@@ -132,7 +132,7 @@ gateway.attach_to_vpc(VpcId=vpc.id)
 gateway.detach_from_vpc(VpcId=vpc.id)
 
 address = ec2.VpcAddress('eipalloc-35cf685d')
-address.associate('i-71b2f60b')
+address.associate(InstanceId='i-71b2f60b')
 address.association.delete()
 ```
 
@@ -140,6 +140,7 @@ address.association.delete()
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/migrationec2.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migrationec2.rst, tag 1.44.15; retrieved 2026-12-02)
 - `delete_snapshot`, `snapshot.delete()` and `association.delete()` in the examples delete EC2 resources; run them only against resources you intend to remove.
+- Adapted from the official docs: the Boto3 `VpcAddress.associate` call passes `InstanceId=` as a keyword argument (the official sample passes it positionally).
 
 ## Related
 

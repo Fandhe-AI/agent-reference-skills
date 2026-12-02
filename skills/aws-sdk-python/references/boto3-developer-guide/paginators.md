@@ -39,7 +39,7 @@ paginator = client.get_paginator('list_objects_v2')
 page_iterator = paginator.paginate(Bucket='amzn-s3-demo-bucket')
 
 for page in page_iterator:
-    print(page['Contents'])
+    print(page.get('Contents', []))
 ```
 
 #### Customizing page iterators
@@ -89,7 +89,7 @@ operation_parameters = {'Bucket': 'amzn-s3-demo-bucket',
                         'Prefix': 'foo/baz'}
 page_iterator = paginator.paginate(**operation_parameters)
 for page in page_iterator:
-    print(page['Contents'])
+    print(page.get('Contents', []))
 ```
 
 #### Filtering results with JMESPath
@@ -122,6 +122,7 @@ each key that has a ``Size`` greater than `100` is yielded by the
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/paginators.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/paginators.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted from the official docs: `page.get('Contents', [])` is used because `list_objects_v2` omits `Contents` for an empty bucket or prefix.
 
 ## Related
 

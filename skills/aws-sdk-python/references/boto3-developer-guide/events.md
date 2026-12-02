@@ -263,14 +263,10 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type class_attributes: ``dict``
-  :param class_attributes: A dictionary where the keys are the names of the
-    attributes of the class and the values are the actual attributes of
-    the class.
-
-  :type base_classes: ``list``
-  :param base_classes: A list of classes that the client class will inherit
-    from where the order of inheritance is the same as the order of the list.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `class_attributes` | ``dict`` | A dictionary where the keys are the names of the attributes of the class and the values are the actual attributes of the class. |
+  | `base_classes` | ``list`` | A list of classes that the client class will inherit from where the order of inheritance is the same as the order of the list. |
 
 :Expected Return Value: ``None``
 
@@ -338,14 +334,10 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type class_attributes: ``dict``
-  :param class_attributes: A dictionary where the keys are the names of the
-    attributes of the class and the values are the actual attributes of
-    the class.
-
-  :type base_classes: ``list``
-  :param base_classes: A list of classes that the resource class will inherit
-    from where the order of inheritance is the same as the order of the list.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `class_attributes` | ``dict`` | A dictionary where the keys are the names of the attributes of the class and the values are the actual attributes of the class. |
+  | `base_classes` | ``list`` | A list of classes that the resource class will inherit from where the order of inheritance is the same as the order of the list. |
 
 :Expected Return Value: ``None``
 
@@ -414,13 +406,10 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type params: ``dict``
-  :param params: A dictionary containing key value pairs consisting of the parameters
-    passed through to the client method.
-
-  :type model: ``botocore.model.OperationModel``
-  :param model: A model representing the underlying API operation of the
-    client method.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `params` | ``dict`` | A dictionary containing key value pairs consisting of the parameters passed through to the client method. |
+  | `model` | ``botocore.model.OperationModel`` | A model representing the underlying API operation of the client method. |
 
 :Expected Return Value: ``None`` or return a ``dict`` containing
   parameters to use when making the request.
@@ -463,18 +452,11 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type model: ``botocore.model.OperationModel``
-  :param model: A model representing the underlying API operation of the
-    client method.
-
-  :type params: ``dict``
-  :param params: A dictionary containing key value pairs for various components of
-    an HTTP request such as ``url_path``, ``host_prefix``, ``query_string``, ``headers``,
-    ``body``, and ``method``.
-
-  :type request_signer: ``botocore.signers.RequestSigner``
-  :param request_signer: An object to sign requests before they are sent over
-    the wire using one of the authentication mechanisms defined in ``auth.py``.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `model` | ``botocore.model.OperationModel`` | A model representing the underlying API operation of the client method. |
+  | `params` | ``dict`` | A dictionary containing key value pairs for various components of an HTTP request such as ``url_path``, ``host_prefix``, ``query_string``, ``headers``, ``body``, and ``method``. |
+  | `request_signer` | ``botocore.signers.RequestSigner`` | An object to sign requests before they are sent over the wire using one of the authentication mechanisms defined in ``auth.py``. |
 
 :Expected Return Value: ``None`` or a ``tuple`` that includes both the ``botocore.awsrequest.AWSResponse``
   and a ``dict`` that represents the parsed response described by the model.
@@ -518,12 +500,10 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type request: ``botocore.awsrequest.AWSRequest``
-  :param request: An AWSRequest object which represents the request that was
-    created given some params and an operation model.
-
-  :type operation_name: ``str``
-  :param operation_name: The name of the service operation model i.e. ``ListObjectsV2``.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `request` | ``botocore.awsrequest.AWSRequest`` | An AWSRequest object which represents the request that was created given some params and an operation model. |
+  | `operation_name` | ``str`` | The name of the service operation model i.e. ``ListObjectsV2``. |
 
 :Expected Return Value: ``None``
 
@@ -584,14 +564,17 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type request: ``botocore.awsrequest.AWSPreparedRequest``
-  :param request: A data class representing a finalized request to be sent over the wire.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `request` | ``botocore.awsrequest.AWSPreparedRequest`` | A data class representing a finalized request to be sent over the wire. |
 
 :Expected Return Value: ``None`` or an instance of ``botocore.awsrequest.AWSResponse``.
 
 :Example:
   Here is an example of how to register a function that allows you to inspect
   the prepared request before it's sent:
+
+  Adapted (not in the official docs): the example prints only the method and URL, because the signed request can carry `X-Amz-Security-Token`.
 
   ```
   import boto3
@@ -603,7 +586,8 @@ information about each event can be found in the corresponding sections below:
 
   # Create a function that inspects the prepared request.
   def inspect_request_before_send(request, **kwargs):
-      print(f'request: {request}')
+      print(f'method: {request.method}')
+      print(f'url: {request.url}')
 
   # Register the function to an event
   event_system.register('before-send.s3.ListBuckets', inspect_request_before_send)
@@ -630,28 +614,14 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type response: ``tuple``
-  :param response: A tuple that includes both the ``botocore.awsrequest.AWSResponse``
-    and a ``dict`` that represents the parsed response described by the model.
-
-  :type endpoint: ``botocore.endpoint.Endpoint``
-  :param endpoint:  Represents an endpoint for a particular service.
-
-  :type operation: ``botocore.model.OperationModel``
-  :param operation: A model representing the underlying API operation of the
-    client method.
-
-  :type attempts: ``int``
-  :param attempts: A number representing the amount of retries that have been attempted.
-
-  :type caught_exception: ``Exception`` | ``None``
-  :param caught_exception: The exception raised after making an api call. If there was no
-    exception, this will be None.
-
-  :type request_dict: ``dict``
-  :param request_dict: A dictionary containing key value pairs for various components of
-    an HTTP request such as ``url_path``, ``host_prefix``, ``query_string``, ``headers``,
-    ``body``, and ``method``.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `response` | ``tuple`` | A tuple that includes both the ``botocore.awsrequest.AWSResponse`` and a ``dict`` that represents the parsed response described by the model. |
+  | `endpoint` | ``botocore.endpoint.Endpoint`` | Represents an endpoint for a particular service. |
+  | `operation` | ``botocore.model.OperationModel`` | A model representing the underlying API operation of the client method. |
+  | `attempts` | ``int`` | A number representing the amount of retries that have been attempted. |
+  | `caught_exception` | ``Exception`` \| ``None`` | The exception raised after making an api call. If there was no exception, this will be None. |
+  | `request_dict` | ``dict`` | A dictionary containing key value pairs for various components of an HTTP request such as ``url_path``, ``host_prefix``, ``query_string``, ``headers``, ``body``, and ``method``. |
 
 :Expected Return Value: Return ``None`` if no retry is needed, or return an ``int`` representing the
   retry delay in seconds.
@@ -693,16 +663,12 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type http_response: ``botocore.awsrequest.AWSResponse``
-  :param http_response: A data class representing an HTTP response received from the server.
-
-  :type parsed: ``dict``
-  :param params: A parsed version of the AWSResponse in the form of
-    a python dictionary.
-
-  :type model: ``botocore.model.OperationModel``
-  :param model: A model representing the underlying API operation of the
-    client method.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `http_response` | ``botocore.awsrequest.AWSResponse`` | A data class representing an HTTP response received from the server. |
+  | `parsed` | ``dict`` | — |
+  | `params` | — | A parsed version of the AWSResponse in the form of a python dictionary. |
+  | `model` | ``botocore.model.OperationModel`` | A model representing the underlying API operation of the client method. |
 
 :Expected Return Value: ``None``
 
@@ -749,8 +715,9 @@ information about each event can be found in the corresponding sections below:
 
 :Keyword Arguments Emitted:
 
-  :type exception: ``Exception``
-  :param exception: The exception raised after making an api call.
+  | Argument | Type | Description |
+  | --- | --- | --- |
+  | `exception` | ``Exception`` | The exception raised after making an api call. |
 
 :Expected Return Value: ``None``
 
@@ -792,6 +759,8 @@ information about each event can be found in the corresponding sections below:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/events.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/events.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted from the official docs: the `before-send` example prints only `request.method` and `request.url` instead of the whole prepared request, because the signed request includes `X-Amz-Security-Token` (and signature headers) when temporary credentials are used. The `Keyword Arguments Emitted` reStructuredText field lists were converted to Markdown tables.
+- `after-call-error` is emitted when the HTTP call itself raises an exception (as in the example, where `before-send` raises); a service error response that the SDK parses (for example a `ClientError` for `NoSuchBucket`) is delivered through `after-call` with the parsed error body, not through `after-call-error`.
 
 ## Related
 

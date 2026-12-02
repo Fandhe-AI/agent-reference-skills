@@ -34,7 +34,7 @@ client = boto3.client('dynamodb')
 # High-level connections & resource objects
 from boto.s3.bucket import Bucket
 s3_conn = boto.connect_s3()
-boto2_bucket = Bucket('amzn-s3-demo-bucket')
+boto2_bucket = Bucket(s3_conn, 'amzn-s3-demo-bucket')
 
 s3 = boto3.resource('s3')
 boto3_bucket = s3.Bucket('amzn-s3-demo-bucket')
@@ -61,6 +61,7 @@ The rest of this document will describe specific common usage scenarios of Boto 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/migration.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migration.rst, tag 1.44.15; retrieved 2026-12-02)
+- Adapted from the official docs: the Boto 2 `Bucket` constructor takes the connection first (`Bucket(s3_conn, name)`).
 
 ## Related
 

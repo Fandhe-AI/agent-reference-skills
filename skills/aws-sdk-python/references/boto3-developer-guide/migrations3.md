@@ -38,11 +38,13 @@ s3.create_bucket(Bucket='amzn-s3-demo-bucket', CreateBucketConfiguration={
 ### Storing data
 Storing data from a file, stream, or string is easy:
 
+Adapted (not in the official docs): the Boto 2 example uses `Key(bucket, name)` and `set_contents_from_filename` for a path string.
+
 ```
 # Boto 2.x
 from boto.s3.key import Key
-key = Key('hello.txt')
-key.set_contents_from_file('/tmp/hello.txt')
+key = Key(bucket, 'hello.txt')
+key.set_contents_from_filename('/tmp/hello.txt')
 
 # Boto3
 s3.Object('amzn-s3-demo-bucket', 'hello.txt').put(Body=open('/tmp/hello.txt', 'rb'))
@@ -50,6 +52,8 @@ s3.Object('amzn-s3-demo-bucket', 'hello.txt').put(Body=open('/tmp/hello.txt', 'r
 
 ### Accessing a bucket
 Getting a bucket is easy with Boto3's resources, however these do not automatically validate whether a bucket exists:
+
+Adapted (not in the official docs): errors other than `404` are re-raised instead of being treated as "bucket exists".
 
 ```
 # Boto 2.x
@@ -68,6 +72,8 @@ except botocore.exceptions.ClientError as e:
     error_code = e.response['Error']['Code']
     if error_code == '404':
         exists = False
+    else:
+        raise
 ```
 
 ### Deleting a bucket
@@ -129,16 +135,20 @@ for grant in acl.grants:
 
 Boto3 lacks the grant shortcut methods present in Boto 2.x, but it is still fairly simple to add grantees:
 
+Adapted (not in the official docs): `bucket.Acl().put(...)` instead of `bucket.Acl.put(...)`.
+
 ```
 # Boto 2.x
 bucket.add_email_grant('READ', 'user@domain.tld')
 
 # Boto3
-bucket.Acl.put(GrantRead='emailAddress=user@domain.tld')
+bucket.Acl().put(GrantRead='emailAddress=user@domain.tld')
 ```
 
 ### Key metadata
 It's possible to set arbitrary metadata on keys:
+
+Adapted (not in the official docs): the Boto3 example updates metadata with `copy_from` and `MetadataDirective='REPLACE'`, because `Object.put` without `Body` replaces the object contents with an empty body.
 
 ```
 # Boto 2.x
@@ -146,7 +156,11 @@ key.set_metadata('meta1', 'This is my metadata value')
 print(key.get_metadata('meta1'))
 
 # Boto3
-key.put(Metadata={'meta1': 'This is my metadata value'})
+key = s3.Object('amzn-s3-demo-bucket', 'hello.txt')
+key.copy_from(
+    CopySource={'Bucket': 'amzn-s3-demo-bucket', 'Key': 'hello.txt'},
+    Metadata={'meta1': 'This is my metadata value'},
+    MetadataDirective='REPLACE')
 print(key.metadata['meta1'])
 ```
 
@@ -185,6 +199,7 @@ cors.delete()
 - `bucket.delete()`, `key.delete()`, `delete_cors()` and `cors.delete()` in the examples delete the bucket, object or CORS configuration; run them only against resources you intend to remove.
 - The `public-read` ACL examples make an object publicly readable on purpose; restrict the ACL in real use.
 - S3 here is Amazon S3; Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, Supabase Storage by supabase.
+- Adapted from the official docs: Boto 2 `Key(bucket, name)` and `set_contents_from_filename` (the original passed a path string to `set_contents_from_file`); `bucket.Acl().put(...)` (the original called `Acl.put` on the attribute without instantiating it); metadata is updated with `copy_from(..., MetadataDirective='REPLACE')` because `Object.put` without `Body` overwrites the object with an empty body; the `head_bucket` check treats only `404` as "does not exist" and re-raises other errors (for example `403`).
 
 ## Related
 
