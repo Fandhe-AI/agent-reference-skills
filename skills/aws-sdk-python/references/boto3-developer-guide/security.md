@@ -180,29 +180,37 @@ If you are able to make a connection, you need to recompile OpenSSL and Python t
 
 To ensure the SDK or CLI does not negotiate for anything earlier than TLS 1.2, you need to recompile OpenSSL and Python. First copy the following content to create a script and run it:
 
-```
+Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
+
+```bash
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 OPENSSL_VERSION="3.5.7"
 OPENSSL_PREFIX="/opt/openssl-with-min-tls1_2"
 PYTHON_VERSION="3.10.20"
 PYTHON_PREFIX="/opt/python-with-min-tls1_2"
+# Expected SHA-256 of each tarball, taken from the distributor's published checksums
+: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
+: "${PYTHON_SHA256:?set PYTHON_SHA256}"
 
-
+WORKDIR="$(mktemp -d)"
+cd "$WORKDIR"
 curl -LO "https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz"
+echo "$OPENSSL_SHA256  openssl-$OPENSSL_VERSION.tar.gz" | sha256sum -c -
 tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
-cd openssl-$OPENSSL_VERSION
-./config --prefix=$OPENSSL_PREFIX no-ssl3 no-tls1 no-tls1_1 no-shared
+cd "openssl-$OPENSSL_VERSION"
+./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-shared
 make > /dev/null
 sudo make install_sw > /dev/null
 
 
-cd /tmp
+cd "$WORKDIR"
 curl -O "https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz"
+echo "$PYTHON_SHA256  Python-$PYTHON_VERSION.tgz" | sha256sum -c -
 tar -xzf "Python-$PYTHON_VERSION.tgz"
-cd Python-$PYTHON_VERSION
-./configure --prefix=$PYTHON_PREFIX --with-openssl=$OPENSSL_PREFIX --disable-shared > /dev/null
+cd "Python-$PYTHON_VERSION"
+./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
 make > /dev/null
 sudo make install > /dev/null
 ```
@@ -235,29 +243,37 @@ TLS 1.3 is a prerequisite to enable post-quantum cryptography, which may require
 
 The following are the modified build instructions:
 
-```
+Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
+
+```bash
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 OPENSSL_VERSION="3.5.7"
 OPENSSL_PREFIX="/opt/openssl-with-min-tls1_3"
 PYTHON_VERSION="3.10.20"
 PYTHON_PREFIX="/opt/python-with-min-tls1_3"
+# Expected SHA-256 of each tarball, taken from the distributor's published checksums
+: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
+: "${PYTHON_SHA256:?set PYTHON_SHA256}"
 
-
+WORKDIR="$(mktemp -d)"
+cd "$WORKDIR"
 curl -LO "https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz"
+echo "$OPENSSL_SHA256  openssl-$OPENSSL_VERSION.tar.gz" | sha256sum -c -
 tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
-cd openssl-$OPENSSL_VERSION
-./config --prefix=$OPENSSL_PREFIX no-ssl3 no-tls1 no-tls1_1 no-tls1_2 no-shared
+cd "openssl-$OPENSSL_VERSION"
+./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-tls1_2 no-shared
 make > /dev/null
 sudo make install_sw > /dev/null
 
 
-cd /tmp
+cd "$WORKDIR"
 curl -O "https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz"
+echo "$PYTHON_SHA256  Python-$PYTHON_VERSION.tgz" | sha256sum -c -
 tar -xzf "Python-$PYTHON_VERSION.tgz"
-cd Python-$PYTHON_VERSION
-./configure --prefix=$PYTHON_PREFIX --with-openssl=$OPENSSL_PREFIX --disable-shared > /dev/null
+cd "Python-$PYTHON_VERSION"
+./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
 make > /dev/null
 sudo make install > /dev/null
 ```
@@ -265,7 +281,7 @@ sudo make install > /dev/null
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
-- The examples download source tarballs with `curl` and run `sudo make install` without verifying them; verify each download with the checksum or signature published by its distributor before building.
+- Adapted: the official scripts download source tarballs with `curl` and run `sudo make install` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, and assume a disposable build environment.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related
