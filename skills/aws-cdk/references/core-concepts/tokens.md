@@ -390,8 +390,6 @@ const functionName = `${bucket.bucketName}Function`;
 function_name = f"{bucket.bucket_name}Function"
 ```
 
-Use `fmt.Sprintf` for similar functionality:  
-
 Avoid manipulating the string in other ways. For example, taking a substring of a string is likely to break the string token.
 
 ### Working with list-encoded tokens
