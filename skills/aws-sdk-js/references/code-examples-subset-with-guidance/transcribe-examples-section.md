@@ -10,9 +10,11 @@ source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transc
 
 Amazon Transcribe makes it easy for developers to add speech to text capabilities to their applications.
 
-The JavaScript API for Amazon Transcribe is exposed through the [TranscribeService](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/Transcribe/) client class.
+Adapted (not in the official docs): the source names `TranscribeService`, which does not exist in SDK v3; the client is `TranscribeClient` (or the aggregated `Transcribe`) from `@aws-sdk/client-transcribe`.
 
-In this example, a series of Node.js modules are used to create,list, and delete transcription jobs using the following methods of the `TranscribeService` client class:
+The JavaScript API for Amazon Transcribe is exposed through the [TranscribeClient](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/Transcribe/) client class.
+
+In this example, a series of Node.js modules are used to create,list, and delete transcription jobs using the following methods of the `TranscribeClient` client class:
 
 - [`StartTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/StartTranscriptionJobCommand/)
 - [`ListTranscriptionJobsCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListTranscriptionJobsCommand/)
@@ -208,6 +210,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/Transcribe-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/Transcribe-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Transcribe examples" (decision 2026-12-02).
 - Adapted from the official docs: the source tells to start the job with `StartMedicalTranscriptionJobCommand` (the medical command, while the code uses `StartTranscriptionJobCommand`) and names the list command `ListTranscriptionJobCommand`; the text now matches the commands used in the code.
+- Adapted from the official docs: the source names the `TranscribeService` client class, which does not exist in SDK v3; the text now says `TranscribeClient`.
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: the last example calls `DeleteTranscriptionJobCommand`, which deletes the job named in `params`.
 

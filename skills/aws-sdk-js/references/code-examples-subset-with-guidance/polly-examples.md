@@ -12,7 +12,9 @@ source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/polly-
 
 ### The scenario
 
-In this example, a series of Node.js modules are used to automatically upload audio recorded using Amazon Polly to Amazon S3 using these methods of the Amazon S3 client class:
+In this example, a series of Node.js modules are used to automatically upload audio recorded using Amazon Polly to Amazon S3 using this method of the Amazon Polly client class (`PollyClient`); Amazon S3 is only the output destination (`OutputS3BucketName`):
+
+Adapted (not in the official docs): the source attributes the method to the Amazon S3 client class; `StartSpeechSynthesisTaskCommand` is an Amazon Polly operation, and the code uses `PollyClient`, not `S3Client`.
 
 - [`StartSpeechSynthesisTaskCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-polly/Class/StartSpeechSynthesisTaskCommand/)
 
@@ -150,3 +152,4 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 
 - [code-examples-subset-with-guidance](./README.md)
 - [SDK for JavaScript code examples](./sdk-code-samples.md)
+- Adapted from the official docs: the source attributes `StartSpeechSynthesisTaskCommand` to the Amazon S3 client class; it is an Amazon Polly operation (`PollyClient`), and S3 is only the output bucket.

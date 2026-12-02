@@ -6,7 +6,9 @@ source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transc
 
 ## Signature / Usage
 
-In this example, a series of Node.js modules are used to create,list, and delete medical transcription jobs using the following methods of the `TranscribeService` client class:
+Adapted (not in the official docs): the source names `TranscribeService`, which does not exist in SDK v3; the client is `TranscribeClient` (or the aggregated `Transcribe`).
+
+In this example, a series of Node.js modules are used to create,list, and delete medical transcription jobs using the following methods of the `TranscribeClient` client class:
 
 - [`StartMedicalTranscriptionJobCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/StartMedicalTranscriptionJobCommand/)
 - [`ListMedicalTranscriptionJobsCommand`](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-transcribe/Class/ListMedicalTranscriptionJobsCommand/)
@@ -203,6 +205,7 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-medical-examples-section.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/transcribe-medical-examples-section.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted from the official docs: the source names the `TranscribeService` client class, which does not exist in SDK v3; the text now says `TranscribeClient`.
 - Mechanical change (MD039): spaces inside link text such as `[ GitHub]` were removed; the wording is unchanged.
 - Destructive: the last example calls `DeleteMedicalTranscriptionJobCommand`, which deletes the job named in `params`.
 - Adapted from the official docs: the source names `ListTranscriptionMedicalJobsCommand`, `DeleteTranscriptionMedicalJobCommand` and `DeleteMedicalJobCommand` (none exist) and links the list and delete commands to the non-medical class pages; the names and links now point to `ListMedicalTranscriptionJobsCommand` and `DeleteMedicalTranscriptionJobCommand` used in the code.
