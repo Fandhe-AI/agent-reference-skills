@@ -108,6 +108,8 @@ The `<executable>` part of the command indicates the command that should be run 
 
 The CDK CLI can also interact directly with an already-synthesized cloud assembly. To do that, pass the directory in which the cloud assembly is stored in `--app`. The following example lists the stacks defined in the cloud assembly stored under `./my-cloud-assembly`.
 
+Adapted (not in the official docs): the source writes the directory as `<./my-cloud-assembly>`; the angle brackets are removed because a shell parses them as redirection.
+
 ```
 $ cdk --app ./my-cloud-assembly ls
 ```
@@ -151,6 +153,7 @@ During deployment, the CDK CLI reads the bootstrap version parameter to confirm 
 - The `cdk.json` `app` examples for the Java, .NET and Go tabs are `json` fences and are kept verbatim, as in the source.
 - Corrected from the official docs: `cdk.isUnresolved(value)` does not exist; the API is `Token.isUnresolved(value)` (Python: `Token.is_unresolved(value)`). The source's `cdk --app <./my-cloud-assembly> ls` is written without the angle brackets, which a shell parses as redirection.
 - Legacy wording: the `prepare`, `validate` and `synthesize` construct methods described in the app lifecycle are constructs v1 / CDK v1 era hooks and are removed in constructs v2 (used by CDK v2). In CDK v2 add validation with `node.addValidation()` and use Aspects for cross-cutting checks; the source text is kept verbatim.
+- Adapted (not in the official docs): `cdk --app ./my-cloud-assembly ls` is the source example with its angle brackets removed.
 - Omitted: images.
 - Only deploy a cloud assembly that you produced yourself or that comes from a trusted source (see `security.md`); `cdk --app ./my-cloud-assembly ...` runs against whatever assembly the directory contains.
 

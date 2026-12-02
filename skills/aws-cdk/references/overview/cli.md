@@ -306,11 +306,13 @@ cdk synth --context key=value MyStack
 cdk synth --context key1=value1 --context key2=value2 MyStack
 ```
 
-When deploying multiple stacks, the specified context values are normally passed to all of them. If you want, you can specify different values for each stack by prefixing the stack name to the context value.
+When deploying multiple stacks, the specified context values are passed to the whole app and are therefore visible to all stacks. To give each stack a different value, pass separate keys and read the key that applies to each stack in your app code.
+
+Adapted (not in the official docs): the source's per-stack `Stack1:key=value` prefix example is replaced; `--context` only passes `key=value` pairs to the app, and a bare `Stack2:key=value` would be parsed as a stack-selection argument.
 
 ```
-# different context values for each stack
-cdk synth --context Stack1:key=value Stack2:key=value Stack1 Stack2
+# different context values for each stack (the app reads stack1Key / stack2Key)
+cdk synth --context stack1Key=value1 --context stack2Key=value2 Stack1 Stack2
 ```
 
 #### Specify display format
@@ -363,7 +365,7 @@ For this reason, the CDK CLI lets you disable rollback by adding `--no-rollback`
 
 #### Hot swapping
 
-Use the `--hotswap` flag with `cdk deploy` to attempt to update your AWS resources directly instead of generating an AWS CloudFormation change set and deploying it. Deployment falls back to AWS CloudFormation deployment if hot swapping is not possible.
+Use the `--hotswap` flag with `cdk deploy` to attempt to update your AWS resources directly instead of generating an AWS CloudFormation change set and deploying it. With `--hotswap` alone, the deployment does not fall back to AWS CloudFormation when hot swapping is not possible (resources that cannot be hot swapped are left unchanged); add `--hotswap-fallback` to fall back to a full AWS CloudFormation deployment.
 
 Currently hot swapping supports Lambda functions, Step Functions state machines, and Amazon ECS container images. The `--hotswap` flag also disables rollback (i.e., implies `--no-rollback`).
 
@@ -374,7 +376,7 @@ Currently hot swapping supports Lambda functions, Step Functions state machines,
 
 The CDK CLI’s watch mode (`cdk deploy --watch`, or `cdk watch` for short) continuously monitors your CDK app’s source files and assets for changes. It immediately performs a deployment of the specified stacks when a change is detected.
 
-By default, these deployments use the `--hotswap` flag, which fast-tracks deployment of changes to Lambda functions. It also falls back to deploying through AWS CloudFormation if you have changed infrastructure configuration. To have `cdk watch` always perform full AWS CloudFormation deployments, add the `--no-hotswap` flag to `cdk watch`.
+By default, these deployments use the `--hotswap` flag, which fast-tracks deployment of changes to Lambda functions. Fallback to a full AWS CloudFormation deployment when infrastructure configuration has changed occurs only when the fallback is enabled (`--hotswap-fallback`). To have `cdk watch` always perform full AWS CloudFormation deployments, add the `--no-hotswap` flag to `cdk watch`.
 
 Any changes made while `cdk watch` is already performing a deployment are combined into a single deployment, which begins as soon as the in-progress deployment is complete.
 
@@ -565,6 +567,8 @@ Default values for many CDK CLI command line flags can be stored in a project’
 
 ## Notes
 
+- Corrected from the official docs: `--context` takes only `key=value` pairs and has no per-stack prefix form; a `Stack2:key=value` token without a preceding `--context` is a stack-selection argument. Use separate keys and read them per stack in the app.
+- Corrected from the official docs: `cdk deploy --hotswap` does not by itself fall back to AWS CloudFormation; `--hotswap-fallback` enables the fallback. The same applies to the `cdk watch` description of default hotswap behavior.
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/cli.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change (MD051): in-page fragment links in the `cdk.json` table were made absolute URLs of this page; the wording is unchanged.
 - The `cdk diff` sample output keeps `{aws}` where the real CLI prints `AWS` (for example `{aws}::S3::Bucket` stands for `AWS::S3::Bucket`, `${{aws}::Partition}` for `${AWS::Partition}`); this is how the source twin renders it and is kept verbatim.

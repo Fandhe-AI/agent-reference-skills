@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/cdk/v2/guide/troubleshooting.html
 
 ### After updating the AWS CDK, the AWS CDK Toolkit (CLI) reports a mismatch with the AWS Construct Library
 
-The version of the AWS CDK Toolkit (which provides the `cdk` command) must be at least equal to the version of the main AWS Construct Library module, `aws-cdk-lib`. The Toolkit is intended to be backward compatible. The latest 2.x version of the toolkit can be used with any 1.x or 2.x release of the library. For this reason, we recommend you install this component globally and keep it up to date.
+The AWS CDK Toolkit (which provides the `cdk` command) and the main AWS Construct Library module, `aws-cdk-lib`, are versioned independently, so their version numbers cannot be compared directly. Compatibility depends on release timing and the cloud assembly schema version that the library produces (see `versioning.md`); the Toolkit must support that schema version. The Toolkit is intended to be backward compatible, so the latest Toolkit version can be used with any supported release of the library. For this reason, we recommend you install this component globally and keep it up to date.
 
 ```
 npm update -g aws-cdk
@@ -196,6 +196,7 @@ class CdkTestStack(cdk.Stack):
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the "Toolkit version must be at least equal to `aws-cdk-lib`" numeric rule is not valid because the two are versioned independently; compatibility follows the cloud assembly schema and release timing (see `versioning.md`). The source text is replaced accordingly.
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Destructive example: `RemovalPolicy.DESTROY` and `autoDeleteObjects: true` make `cdk destroy` delete the bucket and all of its objects. Use them only for disposable resources, and keep the default `RETAIN` for data you need.
 - Corrected from the official docs: the Python example's base class `cdk.stack` is `cdk.Stack`; the home-directory config file is `~/.cdk.json` (the source bullet says `cdk.json` in your home directory, while its own error message says `~/.cdk.json`).
