@@ -136,5 +136,52 @@
 | `PutRolePermissionsBoundary` | Adds or updates the policy that is specified as the IAM role's permissions boundary. | [operations-3.md](operations-3.md#putrolepermissionsboundary) |
 | `PutRolePolicy` | Adds or updates an inline policy document that is embedded in the specified IAM role. | [operations-3.md](operations-3.md#putrolepolicy) |
 | `PutUserPermissionsBoundary` | Adds or updates the policy that is specified as the IAM user's permissions boundary. | [operations-3.md](operations-3.md#putuserpermissionsboundary) |
+| `PutUserPolicy` | Adds or updates an inline policy document that is embedded in the specified IAM user. | [operations-4.md](operations-4.md#putuserpolicy) |
+| `RejectDelegationRequest` | Rejects a delegation request, denying the requested temporary access. | [operations-4.md](operations-4.md#rejectdelegationrequest) |
+| `RemoveClientIDFromOpenIDConnectProvider` | Removes the specified client ID (also known as audience) from the list of client IDs registered for the specified IAM ... | [operations-4.md](operations-4.md#removeclientidfromopenidconnectprovider) |
+| `RemoveRoleFromInstanceProfile` | Removes the specified IAM role from the specified Amazon EC2 instance profile. | [operations-4.md](operations-4.md#removerolefrominstanceprofile) |
+| `RemoveUserFromGroup` | Removes the specified user from the specified group. | [operations-4.md](operations-4.md#removeuserfromgroup) |
+| `ResetServiceSpecificCredential` | Resets the password for a service-specific credential. | [operations-4.md](operations-4.md#resetservicespecificcredential) |
+| `ResyncMFADevice` | Synchronizes the specified MFA device with its IAM resource object on the Amazon Web Services servers. | [operations-4.md](operations-4.md#resyncmfadevice) |
+| `SendDelegationToken` | Sends the exchange token for an accepted delegation request. | [operations-4.md](operations-4.md#senddelegationtoken) |
+| `SetDefaultPolicyVersion` | Sets the specified version of the specified policy as the policy's default (operative) version. | [operations-4.md](operations-4.md#setdefaultpolicyversion) |
+| `SetSecurityTokenServicePreferences` | Sets the specified version of the global endpoint token as the token version used for the Amazon Web Services account. | [operations-4.md](operations-4.md#setsecuritytokenservicepreferences) |
+| `SimulateCustomPolicy` | Simulate how a set of IAM policies and optionally a resource-based policy works with a list of API operations and ... | [operations-4.md](operations-4.md#simulatecustompolicy) |
+| `SimulatePrincipalPolicy` | Simulate how a set of IAM policies attached to an IAM entity works with a list of API operations and Amazon Web ... | [operations-4.md](operations-4.md#simulateprincipalpolicy) |
+| `TagInstanceProfile` | Adds one or more tags to an IAM instance profile. | [operations-4.md](operations-4.md#taginstanceprofile) |
+| `TagMFADevice` | Adds one or more tags to an IAM virtual multi-factor authentication (MFA) device. | [operations-4.md](operations-4.md#tagmfadevice) |
+| `TagOpenIDConnectProvider` | Adds one or more tags to an OpenID Connect (OIDC)-compatible identity provider. | [operations-4.md](operations-4.md#tagopenidconnectprovider) |
+| `TagPolicy` | Adds one or more tags to an IAM customer managed policy. | [operations-4.md](operations-4.md#tagpolicy) |
+| `TagRole` | Adds one or more tags to an IAM role. | [operations-4.md](operations-4.md#tagrole) |
+| `TagSAMLProvider` | Adds one or more tags to a Security Assertion Markup Language (SAML) identity provider. | [operations-4.md](operations-4.md#tagsamlprovider) |
+| `TagServerCertificate` | Adds one or more tags to an IAM server certificate. | [operations-4.md](operations-4.md#tagservercertificate) |
+| `TagUser` | Adds one or more tags to an IAM user. | [operations-4.md](operations-4.md#taguser) |
+| `UntagInstanceProfile` | Removes the specified tags from the IAM instance profile. | [operations-4.md](operations-4.md#untaginstanceprofile) |
+| `UntagMFADevice` | Removes the specified tags from the IAM virtual multi-factor authentication (MFA) device. | [operations-4.md](operations-4.md#untagmfadevice) |
+| `UntagOpenIDConnectProvider` | Removes the specified tags from the specified OpenID Connect (OIDC)-compatible identity provider in IAM. | [operations-4.md](operations-4.md#untagopenidconnectprovider) |
+| `UntagPolicy` | Removes the specified tags from the customer managed policy. | [operations-4.md](operations-4.md#untagpolicy) |
+| `UntagRole` | Removes the specified tags from the role. | [operations-4.md](operations-4.md#untagrole) |
+| `UntagSAMLProvider` | Removes the specified tags from the specified Security Assertion Markup Language (SAML) identity provider in IAM. | [operations-4.md](operations-4.md#untagsamlprovider) |
+| `UntagServerCertificate` | Removes the specified tags from the IAM server certificate. | [operations-4.md](operations-4.md#untagservercertificate) |
+| `UntagUser` | Removes the specified tags from the user. | [operations-4.md](operations-4.md#untaguser) |
+| `UpdateAccessKey` | Changes the status of the specified access key from Active to Inactive, or vice versa. | [operations-4.md](operations-4.md#updateaccesskey) |
+| `UpdateAccountPasswordPolicy` | Updates the password policy settings for the Amazon Web Services account. | [operations-4.md](operations-4.md#updateaccountpasswordpolicy) |
+| `UpdateAssumeRolePolicy` | Updates the policy that grants an IAM entity permission to assume a role. | [operations-4.md](operations-4.md#updateassumerolepolicy) |
+| `UpdateDelegationRequest` | Updates an existing delegation request with additional information. | [operations-4.md](operations-4.md#updatedelegationrequest) |
+| `UpdateGroup` | Updates the name and/or the path of the specified IAM group. | [operations-4.md](operations-4.md#updategroup) |
+| `UpdateLoginProfile` | Changes the password or the maximum sign-in session duration for the specified IAM user. | [operations-4.md](operations-4.md#updateloginprofile) |
+| `UpdateOpenIDConnectProvider` | Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object. | [operations-4.md](operations-4.md#updateopenidconnectprovider) |
+| `UpdateOpenIDConnectProviderThumbprint` | Replaces the existing list of server certificate thumbprints associated with an OpenID Connect (OIDC) provider resource ... | [operations-4.md](operations-4.md#updateopenidconnectproviderthumbprint) |
+| `UpdateRole` | Updates the description, maximum session duration, or maximum sign-in session duration of a role. | [operations-4.md](operations-4.md#updaterole) |
+| `UpdateRoleDescription` | Use UpdateRole instead. | [operations-4.md](operations-4.md#updateroledescription) |
+| `UpdateSAMLProvider` | Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. | [operations-4.md](operations-4.md#updatesamlprovider) |
+| `UpdateSSHPublicKey` | Sets the status of an IAM user's SSH public key to active or inactive. | [operations-4.md](operations-4.md#updatesshpublickey) |
+| `UpdateServerCertificate` | Updates the name and/or the path of the specified server certificate stored in IAM. | [operations-4.md](operations-4.md#updateservercertificate) |
+| `UpdateServiceSpecificCredential` | Sets the status of a service-specific credential to `Active` or `Inactive`. | [operations-4.md](operations-4.md#updateservicespecificcredential) |
+| `UpdateSigningCertificate` | Changes the status of the specified user signing certificate from active to disabled, or vice versa. | [operations-4.md](operations-4.md#updatesigningcertificate) |
+| `UpdateUser` | Updates the name and/or the path of the specified IAM user. | [operations-4.md](operations-4.md#updateuser) |
+| `UploadSSHPublicKey` | Uploads an SSH public key and associates it with the specified IAM user. | [operations-4.md](operations-4.md#uploadsshpublickey) |
+| `UploadServerCertificate` | Uploads a server certificate entity for the Amazon Web Services account. | [operations-4.md](operations-4.md#uploadservercertificate) |
+| `UploadSigningCertificate` | Uploads an X.509 signing certificate and associates it with the specified IAM user. | [operations-4.md](operations-4.md#uploadsigningcertificate) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `iam`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `iam`. | [shapes-2.md](shapes-2.md) |
