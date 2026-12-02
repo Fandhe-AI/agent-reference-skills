@@ -1,29 +1,16 @@
 #!/usr/bin/env bash
-# human-result.sh — 反映の issue の前提にある人の作業（owner:human）の結果を、決まった規則で読む（読み取り専用。Issue #932）
-#
+# human-result.sh — 反映の issue の前提にある人の作業（owner:human）の結果を、決まった規則で読む（読み取り専用）
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立てる）:
 #   bash human-result.sh --nonce <nonce> --repo <owner/repo> --numbers <n,n,...>
-#   --numbers は前提の issue 番号（昇順・重複なし・1〜20 件）。--repo は必須（省くと gh がカレントのリポジトリへ倒れるため exit 2。Issue #808 と同じ）。
-#
-# 役割: 人の作業の結果の読み方を、反映の issue の本文の文章ではなくスクリプトに固定する。Plan が本文を言い換えて要約しても、判定の式は
-#       一字一句のまま実行される。判定はエンジンに依存しない規則（lib/human-result-lib.sh）で行い、fail-closed にする。
-# 規則（番号ごと）:
-#   - owner:human ラベル（ASCII の大文字小文字は区別しない）が無い（または PR）→ not-human（判定の対象外）
-#   - state が closed でない → open
-#   - assignee が 0 人 → no-assignee
-#   - コメントのうち、書き手が assignee・author_association が OWNER / MEMBER / COLLABORATOR・1 行目が「結果:」の報告のものだけを候補にし、
-#     id が最大の 1 件だけを採る。採った 1 件の種別がそのまま verdict（success / failure / not-done / malformed）。古い成功へはフォールバックしない
-#   - 候補が無い → missing。取得失敗・形の崩れ・候補の過多 → fetch-failed
+#   --numbers は前提の issue 番号（昇順・重複なし・1〜20 件）。--repo は必須（省くと gh がカレントのリポジトリへ倒れるため exit 2）
+# 役割: 結果の読み方を反映の issue の本文の文章ではなくスクリプトに固定する（Plan が本文を言い換えても判定の式は一字一句のまま実行される）。判定はエンジンに依存しない規則（lib/human-result-lib.sh）で、fail-closed
+# 規則（番号ごと）: owner:human ラベル（ASCII の大文字小文字は区別しない）が無い（または PR）→ not-human / state が closed でない → open / assignee が 0 人 → no-assignee /
+#   コメントのうち、書き手が assignee・author_association が OWNER / MEMBER / COLLABORATOR・1 行目が「結果:」の報告のものだけを候補にし、id が最大の 1 件だけを採る。その種別がそのまま verdict（success / failure / not-done / malformed。古い成功へはフォールバックしない）/
+#   候補が無い → missing / 取得失敗・形の崩れ・候補の過多 → fetch-failed
 # 出力: 成功時は封筒 {nonce, payload, sha256}（lib/signed-output.sh）の 1 行だけ。ホストが照合してから payload を使う。
-#   payload {"entries":[{"comment":C,"n":N,"verdict":"…"},…],"inputSha256":"…"}（entries は --numbers の順に全件。comment は採ったコメントの id、無ければ 0）
-#   inputSha256 = sha256("human-result\n" + repo + "\n" + numbers)
-# 終了コード:
-#   0  封筒を出力した（番号ごとの失敗は verdict に出る）
-#   2  使い方の誤り
-#   3  gh・sha256sum / shasum が無い、または封筒を作れない
-#   標準エラーには固定語彙だけを出す。コメント本文・login は出力しない（verdict と id だけ）。
-# 自衛: gh api の GET だけ。書き込み・ファイル作成をしない。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU）。
+#   payload {"entries":[{"comment":C,"n":N,"verdict":"…"},…],"inputSha256":"…"}（entries は --numbers の順に全件。comment は採ったコメントの id、無ければ 0。inputSha256 = sha256("human-result\n" + repo + "\n" + numbers)）
+# 終了コード: 0 封筒を出力した（番号ごとの失敗は verdict に出る）/ 2 使い方の誤り / 3 gh・sha256sum / shasum が無い、または封筒を作れない。標準エラーは固定語彙だけ（コメント本文・login は出さない）
+# 自衛: gh api の GET だけ。書き込み・ファイル作成をしない。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT

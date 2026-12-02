@@ -1,26 +1,16 @@
 #!/usr/bin/env bash
 # observe-checks-lib.sh — observe-pr.sh の checks --until settled の分類だけを持つ純関数（source 専用）
 #
-# 呼び出し元: observe-pr.sh（Issue #603 第 8 弾）。HEAD sha の check-run の配列と commit status の配列を受け取り、
-#             「合格 / 未完了 / 不合格」の件数に分類する。スクリプト本体から切り出した理由は、テストが 1 回の bash 起動で
-#             表の全ケースを渡せるようにするため（lib/pr-push-lib.sh と同じ）。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値だけで返す。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。
-# 語彙:
-#       check-run   (.conclusion // .status) が success / neutral / skipped なら合格、queued / in_progress / waiting /
-#                   pending / requested なら未完了、それ以外はすべて不合格（failure / cancelled / timed_out / action_required /
-#                   stale / startup_failure と、未知の語彙。未知を合格にも未完了にも倒さない = merge-gate.sh の
-#                   「SUCCESS / NEUTRAL / SKIPPED 以外は green ではない」と同じ側）。
-#       重複      同じ (app.id, name) の check-run は id が最大の 1 件だけを数える（REST の /commits/<sha>/check-runs は古い check suite の
-#                   cancelled を新しい success と並べて返す。gh pr checks と merge-gate.sh は最新だけを見るので、揃えないと新版だけが
-#                   failed になる）。commit status は同じ context の id 最大の 1 件。id（数値）か名前を持たない要素は畳まずそのまま数える。
-#       進行中    status が queued / in_progress / waiting / pending / requested の check-run は、conclusion を持っていても未完了。
-#       commit status  state が success なら合格、pending なら未完了、それ以外（failure / error / 未知）は不合格。
-#                   combined status の最上位の state は使わない（status が 0 件でも pending を返すため）。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# HEAD sha の check-run の配列と commit status の配列を、合格 / 未完了 / 不合格の件数に分類する（テストが表の全ケースを 1 回の bash 起動で渡せるよう切り出した）。
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値。set -e / set -u / trap / exit は置かない
+# - check-run: (.conclusion // .status) が success / neutral / skipped なら合格、queued / in_progress / waiting / pending / requested なら未完了、
+#   それ以外（failure / cancelled / timed_out / action_required / stale / startup_failure・未知の語彙）は不合格。未知を合格にも未完了にも倒さない（merge-gate.sh と同じ側）
+# - 重複: 同じ (app.id, name) の check-run は id が最大の 1 件だけを数える（REST は古い check suite の cancelled を新しい success と並べて返し、
+#   gh pr checks と merge-gate.sh は最新だけを見るため）。commit status は同じ context の id 最大の 1 件。id か名前を持たない要素は畳まずそのまま数える
+# - 進行中: status が未完了の語彙の check-run は conclusion を持っていても未完了
+# - commit status: state が success なら合格、pending なら未完了、それ以外は不合格。combined status の最上位の state は使わない（status が 0 件でも pending を返す）
+# - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # jq の共通定義（重複排除）。引数ではなく標準入力で JSON を渡す（Linux は 1 引数 128 KiB が上限で、大きな配列を --argjson で渡すと E2BIG になる）
 CHECKS_JQ_DEFS='

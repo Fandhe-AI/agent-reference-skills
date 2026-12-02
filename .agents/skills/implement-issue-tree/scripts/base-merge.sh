@@ -1,38 +1,18 @@
 #!/usr/bin/env bash
 # base-merge.sh — PR のブランチへ base ブランチを取り込んで push する（コンフリクトは解消せず報告する）
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、隔離 worktree のエージェントが 1 回実行する）:
 #   bash base-merge.sh --pr NUM --branch BRANCH --base BASE --repo OWNER/REPO
-#
-# 役割: baseMergePrompt（Issue #441）に文章で書いていた手順 0〜3 を、判断を挟まない決定的なコマンド列として持つ
-#       （Issue #603 第 3 弾）。レビュー指摘の修正・スレッドの resolve・PR 本文編集・マージ・クローズは行わない。
-#       担当するのは次だけである。
-#         0. worktree routing ガード: origin の fetch URL と push 先 URL の『全行』（git remote get-url --all / --push
-#            --all）が host github.com・owner/repo が --repo と完全一致（大文字小文字を区別しない）し、gh pr view -R の
-#            number と headRefName が --pr / --branch と一致すること。1 つでも外れたら fetch・checkout・merge・push を
-#            一切実行しない（git 2.7 以降。取得できない git では routingError に倒れる）
-#         1. 対象ブランチの fetch（refs/heads/ 修飾。保存先は worktree ごとの ref refs/worktree/base-merge/*。共有の
-#            refs/remotes/origin/* は読み書きも削除もしない）→ detached checkout → HEAD と取得した sha の照合
-#         2. base の fetch → 埋め込み subject でマージ。コンフリクトは解消せず abort して報告する
-#         3. push 前後のリモート head の突き合わせ（lib/push-verify.sh。pushed になるのは二条件を満たしたときだけ）
-# 入力: 引数は検証済みの値だけを渡す。--branch と --base は同じ値にできない（base 自身への push の防止）。--repo は
-#       小文字化して比較する。空の --repo は「期待リポジトリが未確定」として routingError で返す（常に不一致 = fail-closed）。
-# 出力: 標準出力の最後の 1 行が `BASE_MERGE_RESULT {…}` の 1 行 JSON（キーは BASE_MERGE_SCHEMA と同じ: pushed / summary /
-#       worktreePath、該当時だけ routingError / commitFailed / conflict / hookRejected が true）。summary は固定の語彙だけ
-#       で、hook の出力・gh の出力・URL・ブランチ名のような外部由来の文字列を入れない（診断は標準エラーへ出す）。
-#       結果を出せたときは、取り込み失敗・routing 不一致を含めて exit 0。ホストは pushed を『進捗』にしか使わない
-#       （マージ・push・削除の可否には使わない。references/script-trust-model.md）。
-# 終了コード:
-#   0  結果の行を出力した（成否は JSON の内容で判断する）
-#   2  使い方の誤り（引数不足・形式不正・未知の引数・--branch と --base が同じ）。結果の行は出力しない
-#   3  実行できる前提が無い（git が無い等）。結果の行は出力しない
-# 自衛: push の refspec は HEAD:refs/heads/<branch> の 1 形だけ（--no-follow-tags 付き。利用者設定 push.followTags でタグが
-#       origin へ出ない）。--force 系・--no-verify は使わない（hook を通す）。
-#       マージの subject は下の埋め込み定数を一時ファイルに書いて -F で渡す（commitlint 設定やコミット履歴を読まない =
-#       未信頼の読み取りを自動 base 取り込みの経路から排除する。PR #443 codex P0）。一時ファイルは trap で必ず消す。
-#       --no-ff でマージするため、merge.ff などの利用者設定でマージコミットの有無が変わらない。
-# 副作用: この worktree の detached HEAD を動かし、対象ブランチへ push する。それ以外のリポジトリ設定は変更しない。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
+# 担当: 0. worktree routing ガード: origin の fetch URL と push 先 URL の全行（--all / --push --all）が host github.com・owner/repo が --repo と完全一致し、
+#   gh pr view -R の number と headRefName が --pr / --branch と一致すること。1 つでも外れたら fetch・checkout・merge・push を一切しない
+#   1. 対象ブランチの fetch（refs/heads/ 修飾。保存先は worktree ごとの refs/worktree/base-merge/*。共有の refs/remotes/origin/* は読み書きも削除もしない）→ detached checkout → sha の照合
+#   2. base の fetch → 埋め込み subject でマージ。コンフリクトは解消せず abort して報告する
+#   3. push 前後のリモート head の突き合わせ（lib/push-verify.sh）。レビュー指摘の修正・resolve・PR 本文編集・マージ・クローズは行わない
+# 入力: 引数は検証済みの値だけを渡す。--branch と --base は同じ値にできない。--repo は小文字化して比較し、空は routingError（fail-closed）
+# 出力: 標準出力の最後の 1 行が `BASE_MERGE_RESULT {…}`（キーは BASE_MERGE_SCHEMA と同じ: pushed / summary / worktreePath、該当時だけ routingError / commitFailed / conflict / hookRejected が true）。
+#   summary は固定の語彙だけ（hook・gh の出力・URL・ブランチ名のような外部由来の文字列を入れない。診断は標準エラー）。取り込み失敗・routing 不一致を含め結果を出せたら exit 0。ホストは pushed を進捗にしか使わない（references/script-trust-model.md）
+# 終了コード: 0 結果の行を出力した（成否は JSON） / 2 使い方の誤り（結果の行なし） / 3 実行できる前提が無い（git が無い等。結果の行なし）
+# 自衛: push の refspec は HEAD:refs/heads/<branch> の 1 形だけ（--no-follow-tags 付き）。--force 系・--no-verify は使わない。マージの subject は埋め込み定数を一時ファイルに書いて -F で渡し
+#   （commitlint 設定やコミット履歴を読まない = 未信頼の読み取りを経路から排除。一時ファイルは trap で消す）、--no-ff でマージする。副作用: この worktree の detached HEAD を動かし、対象ブランチへ push する。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -123,11 +103,8 @@ fail_commit() {
 }
 
 # ---- 0. worktree routing ガード ----
-# remote の URL を照合する。fetch URL（`git remote get-url --all`）と push 先 URL（`--push --all`）の『全行』が、許可ホストと
-# 期待 owner/repo に一致しなければならない（1 行ごとの判定 url_allowed と、許す URL の形・拒否の根拠は lib/base-merge-lib.sh）。
-# 先頭 1 件だけを見ると、pushurl・pushInsteadOf・複数 url の追加で push だけが別のリポジトリへ届く（隔離 worktree は本体の
-# .git/config を共有するので、先行するエージェントが書ける位置にある）。URL はトークンを含み得るので、どの出力にも出さない。
-# 全行の照合は lib の routing_check_remotes（pr-push.sh と共有）。0 = 全行が許可、1 = 1 行でも外れた、2 = 取得できない
+# remote の URL 照合は lib の routing_check_remotes（pr-push.sh と共有。全行の判定と許す形の根拠は lib/base-merge-lib.sh）。
+# 0 = 全行が許可、1 = 1 行でも外れた、2 = 取得できない。URL はトークンを含み得るので出力しない
 
 [ -n "${repo}" ] || fail_routing "期待リポジトリが空" "期待リポジトリが未確定（--repo が空）"
 want=$(lower "${repo}")
@@ -149,11 +126,9 @@ fi
 # 作業ツリーに未コミットの変更があるとマージコミットへ混入し得る。隔離 worktree は clean のはず（clean でなければ中止）
 dirty=$(git status --porcelain --untracked-files=no 2>/dev/null) || fail_commit "git status が失敗" "worktree の状態を確認できない"
 [ -z "${dirty}" ] || fail_commit "作業ツリーに未コミットの変更がある" "worktree が clean でない"
-# fetch 元は refs/heads/ で修飾する（修飾しないと同名のタグが優先され、タグにしか無いコミットがブランチへ入る）。
-# 取得先は『この worktree だけの ref』（refs/worktree/ 配下は linked worktree 間で共有されない。pr-push.sh と同じ）。
-# refs/remotes/origin/ は並列 worktree が共有するため、読まず・書かず・消さない（別の worktree が参照中の ref を消すと、
-# そちらの checkout や取り込みが解決できず正常な作業を失敗終端させる）。失敗した fetch が古い ref を残して stale な内容を
-# merge しないよう、先に自分の ref だけを消す
+# fetch 元は refs/heads/ で修飾する（修飾しないと同名のタグが優先され、タグにしか無いコミットがブランチへ入る）。取得先はこの worktree だけの ref
+# （refs/worktree/ 配下は linked worktree 間で共有されない）。共有の refs/remotes/origin/ は読まず・書かず・消さない（参照中の別 worktree を壊す）。
+# 失敗した fetch が古い ref を残して stale な内容を merge しないよう、先に自分の ref だけを消す
 branch_ref="refs/worktree/base-merge/branch"
 git update-ref -d "${branch_ref}" >/dev/null 2>&1 || true
 git fetch origin "refs/heads/${branch}:${branch_ref}" >/dev/null || fail_commit "branch の fetch が失敗" "branch fetch 失敗"

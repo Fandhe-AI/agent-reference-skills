@@ -1,64 +1,22 @@
 #!/usr/bin/env bash
-# pr-push.sh — pr-create と fix の「base 取り込み・push・push の確認・PR 作成」を決定的に行う（Issue #603 第 4 弾）
-#
+# pr-push.sh — pr-create と fix の「base 取り込み・push・push の確認・PR 作成」を決定的に行う
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、隔離 worktree のエージェントが実行する）:
 #   bash pr-push.sh --mode prepare --origin pr-create|fix --branch B --base BASE [--repo O/R] [--subject-file FILE]
 #   bash pr-push.sh --mode push    --origin pr-create|fix --branch B --base BASE [--repo O/R]
 #   bash pr-push.sh --mode pr      --branch B --base BASE --title-file FILE --body-file FILE --issue N --expect-sha SHA [--repo O/R]
-#
-# 役割: prCreatePrompt / fixPrompt に文章で書いていた手順（起点の確立・push 前の base 最新化・差分ゼロ確認・push と反映の確認・
-#       既存 open PR の検出・PR 作成）を、判断を挟まない決定的なコマンド列として持つ。エージェントに残るのは判断だけである:
-#       base とのコンフリクトの解消・コミット subject の決定・opt-in テストの実行・PR のタイトルと本文の文面・既存 PR 本文の追記。
-#       レビュー指摘の修正・スレッドの resolve・マージ・クローズは行わない。
-#   prepare  1. --repo があれば remote の fetch / push URL の全行を照合する（lib の routing_check_remotes。base-merge.sh と共有。
-#               push・pr モードも変更系の操作の直前に同じ照合をする）。続いて作業ツリーに未コミットの変更が無いことを確かめる
-#               （tracked の変更。マージコミットへ混ざらせない）
-#            2. base の fetch（refs/heads/ 修飾）。保存先は『この worktree だけの ref』refs/worktree/pr-push/base で、並列 worktree が
-#               共有する refs/remotes/origin/<base> は読み書きも削除もしない。失敗なら何もせず止まる（stale な base を取り込まない）。
-#               取得した sha 以降の処理（取り込み・push の base 検査・差分ゼロ確認）はこの ref に固定される
-#            3. 起点を決めて detached HEAD にする。
-#               pr-create: リモートの branch の有無・sha・祖先関係から lib の pp_decide_origin が決める（ローカル起点 / リモート起点 /
-#                          remote-ahead・diverged・local-missing で中止）。HEAD が起点の sha と一致することを確かめる
-#               fix:       リモートの branch を fetch して refs/remotes/origin/<branch> を detach する
-#            4. base を取り込む。ブランチの先頭が base の祖先なら取り込む差分が無いので止まる（no-own-commits）。
-#               subject は --subject-file（エージェントが commitlint 等に合わせて決めたもの）か、無ければ埋め込み定数。
-#               コンフリクトは解消せず、マージを『途中のまま残して』conflict を返す（エージェントが解消し、git add のあと
-#               git commit -F <subject ファイル> で確定する）。commit hook が拒否したときは abort して hook-rejected を返す
-#               （エージェントが subject を決めて --subject-file つきで再実行する）
-#   push     MERGE_HEAD が残っていれば止まる。prepare が固定した base が HEAD の祖先でなければ止まる（base-not-merged。コンフリクトで
-#            merge --abort したまま push して base 未取り込みの head を送らない）。pr-create は base..HEAD の先行コミット数が 0 なら
-#            push せず止まる（no-diff）。HEAD:refs/heads/<branch> を push し、前後のリモート head の突き合わせで結果を決める
-#            （lib/push-verify.sh）。結果には HEAD の sha（headSha）を添える（pr モードの --expect-sha へ渡す）。
-#            fix だけの例外（Issue #696）: リモート head が HEAD の祖先でない（コミットメッセージの書き直し）とき、fetch で観測した
-#            リモート head のうち捨てるコミットがすべて tree と親を保って HEAD の履歴に残っている（lib の pp_rewrite_equivalent）と
-#            スクリプト自身が確かめられた場合だけ、観測した sha を期待値にした --force-with-lease で push する（pushed-rewritten。
-#            replacedSha = 置き換えたリモート head）。観測後にリモートが動いていれば race。判定できないときは通常の push に任せ、
-#            内容か親が変わる書き換え（内容を変える amend・rebase）は push せず push-failed。pr-create では lease を使わない
-#   pr       サーバー上のブランチ head が --expect-sha と一致することを確かめてから（push 後に第三者が積んだ未レビューのコミットを
-#            PR にしない。既存 PR の再利用でも同じ）、Closes 対象 Issue の milestone を確認し（create-pr スキル Step 2.5 と同じ判定。
-#            lib の pp_milestone_status）、open PR を検出し（gh pr list --head・同一リポジトリの head だけ）、base と head の sha が一致する
-#            PR は再利用、無ければ --title-file / --body-file で作成する（body に「Closes #N」があることを確かめる）。
-#            base だけ違う・head が動いている PR は再利用も新規作成もしない
-# 出力: 標準出力の最後の 1 行が `PR_PUSH_RESULT {…}` の 1 行 JSON。値は固定語彙・整数・40 桁 16 進の sha だけで、hook の出力・gh の
-#       出力・URL・ブランチ名のような外部由来の文字列を入れない（診断は標準エラーへ。URL は標準エラーにも出さない）。
-#       結果を出せたときは、失敗の status を含めて exit 0。ホストは結果を『進捗』にしか使わず、マージ・クローズ・削除の可否には
-#       使わない（references/script-trust-model.md）。
-#         prepare: status = merged | up-to-date | conflict | hook-rejected | no-own-commits | routing-error | dirty-worktree | base-fetch-failed |
-#                  branch-fetch-failed | local-missing | remote-ahead | diverged | checkout-failed | sha-mismatch | merge-failed | error
-#                  start（ok のとき）= local | remote。remote-ahead・diverged は localSha・remoteSha を添える
-#         push:    status = pushed | pushed-rewritten | noop | race | unverified | push-failed | no-diff | merge-in-progress | base-not-fetched |
-#                  base-not-merged | routing-error | error。pushed・pushed-rewritten・noop・race・unverified は headSha を、pushed-rewritten は replacedSha も添える
-#         pr:      status = created | reused | head-mismatch | base-mismatch | ambiguous | list-failed | create-failed | body-invalid |
-#                  title-invalid | routing-error | head-moved | remote-head-missing | remote-head-unknown | remote-head-mismatch |
-#                  milestone-check-failed | error。prNumber（整数）・milestone（assigned | unassigned | not-used | unknown）・cause（milestone の取得失敗の原因。
-#                  rate-limited | forbidden | not-found | server-error | network | other）・milestoneAttempts（再試行したときだけ）を添えることがある
-# 終了コード: 0 結果の行を出力した / 2 使い方の誤り（引数不足・形式不正・未知の引数）/ 3 実行できる前提が無い（git・gh が無い等）
-# 自衛: push の refspec は HEAD:refs/heads/<branch> の 1 形だけ（--no-follow-tags 付き）。--no-verify は使わない（hook を通す）。
-#       --force 系は、fix の書き直し push の lease 形（--force-with-lease=refs/heads/<branch>:<観測した sha>）の 1 形だけが例外で、
-#       tree と親の同等性をスクリプトが確かめたときに限る（--force・+ refspec・値なしの lease は使わない）。
-#       merge・approve・設定変更・クローズは実行しない。gh は pr list / pr create / issue view と、milestone 件数の読み取り（gh api の GET）だけ。
-#       milestone は割り当てない（自律運転ではユーザーの同意を取れないため、create-pr の『同意を得て付与』は行わず、未割当は PR 本文の警告で残す）
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・GNU 専用フラグを使わない。
+# 役割: 起点の確立・push 前の base 最新化・差分ゼロ確認・push と反映の確認・既存 open PR の検出・PR 作成を、判断を挟まないコマンド列として持つ。エージェントに残るのは判断だけ（base とのコンフリクトの解消・コミット subject の決定・opt-in テストの実行・PR の題名と本文の文面・既存 PR 本文の追記）。レビュー指摘の修正・resolve・マージ・クローズは行わない
+# prepare: (1) --repo があれば remote の fetch / push URL の全行を照合（lib の routing_check_remotes。push・pr も変更系の操作の直前に同じ照合をする）し、tracked の未コミット変更が無いことを確かめる。(2) base を refs/heads/ 修飾で fetch し、この worktree だけの refs/worktree/pr-push/base に保存する（共有の refs/remotes/origin/<base> は読み書きも削除もしない。失敗なら止まる。以降の取り込み・push の base 検査・差分ゼロ確認はこの ref に固定）。
+#   (3) 起点を決めて detached HEAD にする（pr-create: lib の pp_decide_origin がリモートの有無・sha・祖先関係から決め、remote-ahead・diverged・local-missing は中止。fix: リモートの branch を fetch して detach）。(4) base を取り込む（先頭が base の祖先なら no-own-commits で止まる。subject は --subject-file か埋め込み定数。コンフリクトは解消せずマージを途中のまま残して conflict を返し、エージェントが解消して git add → git commit -F <subject ファイル> で確定する。commit hook の拒否は abort して hook-rejected を返し、エージェントが --subject-file つきで再実行する）
+# push: MERGE_HEAD が残っていれば止まる。prepare が固定した base が HEAD の祖先でなければ止まる（base-not-merged）。pr-create は base..HEAD の先行コミットが 0 なら止まる（no-diff）。HEAD:refs/heads/<branch> を push し、前後のリモート head の突き合わせで結果を決める（lib/push-verify.sh）。結果には HEAD の sha（headSha）を添える（pr の --expect-sha へ渡す）。
+#   fix だけの例外: リモート head が HEAD の祖先でない（コミットメッセージの書き直し）とき、捨てるコミットがすべて tree と親を保って HEAD の履歴に残る（lib の pp_rewrite_equivalent）とスクリプト自身が確かめられた場合だけ、観測した sha を期待値にした --force-with-lease で push する（pushed-rewritten。replacedSha = 置き換えたリモート head。観測後にリモートが動いていれば race）。判定できないときは通常の push に任せ、内容か親が変わる書き換えは push-failed。pr-create では lease を使わない
+# pr: サーバー上のブランチ head が --expect-sha と一致することを確かめてから（push 後に第三者が積んだ未レビューのコミットを PR にしない。既存 PR の再利用でも同じ）、Closes 対象 Issue の milestone を確認し（lib の pp_milestone_status）、open PR を検出し（gh pr list --head・同一リポジトリの head だけ）、
+#   base と head の sha が一致する PR は再利用、無ければ --title-file / --body-file で作成する（body に「Closes #N」があることを確かめる）。base だけ違う・head が動いている PR は再利用も新規作成もしない
+# 出力: 標準出力の最後の 1 行が `PR_PUSH_RESULT {…}` の 1 行 JSON。値は固定語彙・整数・40 桁 16 進の sha だけで、外部由来の文字列（hook・gh の出力・URL・ブランチ名）を入れない（診断は標準エラーへ。URL は標準エラーにも出さない）。結果を出せたら失敗の status を含めて exit 0。ホストは結果を進捗にしか使わない（references/script-trust-model.md）
+#   prepare: status = merged | up-to-date | conflict | hook-rejected | no-own-commits | routing-error | dirty-worktree | base-fetch-failed | branch-fetch-failed | local-missing | remote-ahead | diverged | checkout-failed | sha-mismatch | merge-failed | error（start = local | remote。remote-ahead・diverged は localSha・remoteSha を添える）
+#   push: status = pushed | pushed-rewritten | noop | race | unverified | push-failed | no-diff | merge-in-progress | base-not-fetched | base-not-merged | routing-error | error（pushed・pushed-rewritten・noop・race・unverified は headSha を、pushed-rewritten は replacedSha も添える）
+#   pr: status = created | reused | head-mismatch | base-mismatch | ambiguous | list-failed | create-failed | body-invalid | title-invalid | routing-error | head-moved | remote-head-missing | remote-head-unknown | remote-head-mismatch | milestone-check-failed | error。prNumber・milestone（assigned | unassigned | not-used | unknown）・cause（rate-limited | forbidden | not-found | server-error | network | other）・milestoneAttempts（再試行したときだけ）を添えることがある
+# 終了コード: 0 結果の行を出力した / 2 使い方の誤り / 3 実行できる前提が無い（git・gh が無い等）。自衛: push の refspec は HEAD:refs/heads/<branch> の 1 形だけ（--no-follow-tags 付き）。--no-verify は使わない。--force 系は fix の書き直し push の lease 形（--force-with-lease=refs/heads/<branch>:<観測した sha>）だけが例外
+#   （--force・+ refspec・値なしの lease は使わない）。merge・approve・設定変更・クローズは実行しない。gh は pr list / pr create / issue view と milestone 件数の読み取り（gh api の GET）だけ。milestone は割り当てない（自律運転ではユーザーの同意を取れないため、未割当は PR 本文の警告で残す）。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -238,7 +196,7 @@ do_prepare() {
   # ---- 3. 起点の確立 ----
   # リモートの branch の有無は pv_remote_sha で決める。ls-remote のパターンは末尾一致なので、入れ子の ref
   # （refs/heads/x/refs/heads/<branch>）でも「あり」になり、続く fetch が失敗する。pv_remote_sha は ref 名が
-  # 完全一致する行だけを採る（Issue #770）。失敗 = 確認不能、成功で空 = なし
+  # 完全一致する行だけを採る。失敗 = 確認不能、成功で空 = なし
   rc=0
   pv_remote_sha "${branch}" || rc=$?
   if [ "${rc}" -ne 0 ]; then
@@ -350,10 +308,8 @@ EOF
   REV_LINES=${out}
 }
 
-# fix 限定: コミットメッセージだけの書き直し（リモート head が HEAD の祖先でない）を lease つきで反映する（Issue #696）。
-# 捨てるコミットがすべて tree と親を保って HEAD の履歴に残っているとスクリプト自身が確かめられたときだけ push する。
-# 判定できない（fetch 失敗・ブランチ無し）・祖先である場合は何もせず返り、従来の通常 push に任せる。
-# 不一致なら push せず push-failed。lease の期待値は、比較に使った fetch の結果（agent の申告値ではない）
+# fix 限定: コミットメッセージだけの書き直し（リモート head が HEAD の祖先でない）を lease つきで反映する。捨てるコミットがすべて tree と親を保って HEAD の履歴に残っているとスクリプト自身が確かめられたときだけ push する。
+# 判定できない（fetch 失敗・ブランチ無し）・祖先である場合は何もせず返り、通常の push に任せる。不一致なら push せず push-failed。lease の期待値は、比較に使った fetch の結果（agent の申告値ではない）
 try_rewrite_push() {
   local remote_sha anc=0 olines nlines head_now
   git update-ref -d "${branch_ref}" >/dev/null 2>&1 || true
@@ -388,8 +344,8 @@ do_push() {
   fi
   # prepare が固定した base（この worktree だけの ref）。無ければ prepare を通っていない
   pv_is_sha "$(git rev-parse -q --verify "${base_ref}^{commit}" 2>/dev/null)" || fail base-not-fetched "固定した base が無い（prepare を先に実行する）"
-  # base が HEAD の祖先であること（コンフリクトで merge --abort したあとの HEAD や、解消を飛ばした HEAD は base を取り込んでいない。
-  # base 未取り込みの head を push すると base とコンフリクトした PR になり、check-run が 0 件のまま監視が空転する。Issue #435）
+  # base が HEAD の祖先であること（コンフリクトで merge --abort したあとの HEAD や解消を飛ばした HEAD は base を取り込んでいない。
+  # base 未取り込みの head を push すると base とコンフリクトした PR になり、check-run が 0 件のまま監視が空転する）
   anc=0
   git merge-base --is-ancestor "${base_ref}" HEAD >/dev/null 2>&1 || anc=$?
   case "${anc}" in

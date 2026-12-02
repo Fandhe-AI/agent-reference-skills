@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # policy-paths-lib.sh — observe-pr.sh の policy-paths モードの判定だけを持つ純関数（source 専用）
 #
-# 呼び出し元: observe-pr.sh（Issue #760）。fix を経た PR が、計画で宣言していない「方針パス」を変更していないかを数える。
+# 呼び出し元: observe-pr.sh。fix を経た PR が、計画で宣言していない「方針パス」を変更していないかを数える。
 #             方針パスの定義をシェル側に置くのは、生成物（implement-issue-tree.js）のバイト予算を使わないためと、
 #             テストが 1 回の bash 起動で表の全ケースを検査できるようにするため（lib/added-files-lib.sh と同じ）。
 # 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値だけ。set -e / set -u / trap / exit は置かない。二重 source は無害。

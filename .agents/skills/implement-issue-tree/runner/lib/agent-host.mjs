@@ -114,6 +114,7 @@ const MODE_OF = Object.freeze({
   'observe-pr.sh': optionMode,
   'measure-residual-bytes.sh': noMode,
   'measure-free-disk.sh': noMode,
+  'measure-rate-limit.sh': noMode,
   'human-result.sh': noMode,
 })
 
@@ -138,6 +139,7 @@ export const EXEC_RULES = Object.freeze([
   rule('worktree:sweep', 'worktree-remove.sh', ['sweep'], 'line:WORKTREE_REMOVE_RESULT', FAIL_SWEEP),
   rule('worktree:residual-bytes', 'measure-residual-bytes.sh', [null], 'envelope', null),
   rule('worktree:free-disk-bytes', 'measure-free-disk.sh', [null], 'envelope', null),
+  rule('rate-limit:measure', 'measure-rate-limit.sh', [null], 'envelope', null),
   rule('detect:external-checks', 'repo-scan.sh', ['external-checks'], 'envelope', null),
   rule('plan:skip-labels', 'repo-scan.sh', ['skip-labels'], 'envelope', null),
   rule('plan:human-result:#\\d+', 'human-result.sh', [null], 'envelope', null),

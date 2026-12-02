@@ -1,24 +1,18 @@
 #!/usr/bin/env bash
 # human-result-lib.sh — human-result.sh の判定規則と封筒の payload 組み立てだけを持つ純関数と定数（source 専用）
 #
-# 呼び出し元: human-result.sh（Issue #932）。反映の issue の前提にある人の作業（owner:human）の issue から、
-#             「結果:」で始まる報告のコメントを決まった規則で読む。以前は読み方を反映の issue の本文へ文章で書いただけで、
-#             Plan が言い換えて要約するため判定の式が一字一句のまま実行される保証が無かった。
-# 役割: 1) gh api の --jq に渡すフィルタ（HR_ISSUE_JQ / HR_COMMENTS_JQ）、2) 外部由来の値の検査（番号・login・id）、
-#       3) 入力の束縛 inputSha256、4) 封筒の payload（キーを昇順に並べた空白なしの JSON。整数と ASCII の固定文字列だけ）の組み立て。
-# エンジンに依存しない規則: gh api の --jq は gojq、手元の jq は 1.7 で、正規表現の文字クラス（[[:space:]] など）に Unicode の空白が
-#       入るかどうかが違う。そのためフィルタは正規表現関数・文字クラス・バックスラッシュ記法を使わず、
-#       explode / implode によるコードポイントの比較と startswith / rtrimstr / split（文字列リテラルでの分割）だけで書く。
-#       tests/human-result-script.test.mjs が、フィルタに禁止の構文が無いことを静的に検査する。
-# 検出は緩く、成功の受理は厳密にする: 1 行目が空白・装飾（SP と DEC）を除いて「結果」+ コロンで始まるものはすべて報告とみなし、
-#       生の 1 行目が「結果: 成功」「結果: 失敗」「結果: 未実施」と完全一致するときだけそれぞれ success / failure / not-done にする。
-#       それ以外（先頭のタブ・Markdown の装飾・BOM・Unicode の空白・全角コロン・末尾の空白・前置きの空行）は malformed。
-#       書式の崩れた失敗報告が「報告ではない」と読まれ、より古い成功が採られるのを防ぐ。
-# 契約: どの関数も exit せず、gh・ネットワークを呼ばない。結果は stdout と return 値で返す。
-#       source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。二重 source は無害。signed-output.sh（so_sha256）を先に source しておくこと。
-# 互換: macOS（BSD userland・bash 3.2）と Linux。連想配列・mapfile・GNU 専用フラグを使わない。呼び出し側が LC_ALL=C にしている前提。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
+# 反映の issue の前提にある人の作業（owner:human）の issue から、「結果:」で始まる報告のコメントを決まった規則で読む。
+# 役割: 1) gh api の --jq のフィルタ（HR_ISSUE_JQ / HR_COMMENTS_JQ）、2) 外部由来の値の検査（番号・login・id）、
+#       3) 入力の束縛 inputSha256、4) 封筒の payload（キーを昇順に並べた空白なしの JSON。整数と ASCII の固定文字列だけ）の組み立て
+# - エンジン非依存: gh api の --jq は gojq、手元の jq は 1.7 で、文字クラス（[[:space:]] 等）に Unicode の空白が入るかが違う。
+#   フィルタは正規表現関数・文字クラス・バックスラッシュ記法を使わず、explode / implode のコードポイント比較と startswith / rtrimstr / split だけで書く
+#   （tests/human-result-script.test.mjs が静的に検査する）
+# - 検出は緩く、成功の受理は厳密: 1 行目が空白・装飾（SP と DEC）を除いて「結果」+ コロンで始まるものはすべて報告とみなし、生の 1 行目が
+#   「結果: 成功」「結果: 失敗」「結果: 未実施」と完全一致するときだけ success / failure / not-done にする。それ以外（先頭のタブ・装飾・BOM・
+#   Unicode の空白・全角コロン・末尾の空白・前置きの空行）は malformed（崩れた失敗報告が「報告ではない」と読まれ、古い成功が採られるのを防ぐ）
+# - 契約: exit せず、gh・ネットワークを呼ばない。結果は stdout と return 値。set -e / set -u / trap / exit は置かない。signed-output.sh（so_sha256）を先に source する
+# - 互換: macOS（bash 3.2）と Linux。連想配列・mapfile・GNU 専用フラグを使わない。呼び出し側が LC_ALL=C にしている前提
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。
 
 # 空白の集合 SP（コードポイントを明示する）: U+0009 U+000B U+000C U+0020 U+0085 U+00A0 U+1680 U+2000-U+200D U+2028 U+2029 U+202F U+205F U+2060 U+3000 U+FEFF。
 #   改行（U+000A）と CR（U+000D）は行の区切りとして別に扱う。

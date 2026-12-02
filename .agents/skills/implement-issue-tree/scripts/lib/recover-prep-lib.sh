@@ -1,16 +1,11 @@
 #!/usr/bin/env bash
 # recover-prep-lib.sh — recover-prep.sh の判断だけを持つ純関数（source 専用）
 #
-# 呼び出し元: recover-prep.sh（Issue #603 第 9 弾）。対象ブランチの解決、WIP コミットの要否と結果の分類、base との差分の三値判定を、
-#             git を呼ぶ本体から切り出したもの。切り出した理由は、テストが 1 回の bash 起動でこれらの関数へ表の全ケースを渡せるように
-#             するため（lib/pr-push-lib.sh・lib/worktree-remove-lib.sh と同じ）。
-# 契約: どの関数も exit せず、git・gh・ネットワークを呼ばない。結果は RP_* 変数・標準出力・return 値で返す。source 元のシェル状態を壊さないため
-#       set -e / set -u / trap / exit は置かない。二重 source は無害。
-#       入力の形式検証（wr_valid_branch など）と status の行数（wr_count_status）は lib/worktree-remove-lib.sh のものを使う（recover-prep.sh が両方を source する）。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・連想配列・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# 対象ブランチの解決、WIP コミットの要否と結果の分類、base との差分の三値判定を、git を呼ぶ本体から切り出した（テストが表の全ケースを 1 回の bash 起動で渡せるように）。
+# - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は RP_* 変数・標準出力・return 値。set -e / set -u / trap / exit は置かない
+# - 入力の形式検証（wr_valid_branch など）と status の行数（wr_count_status）は lib/worktree-remove-lib.sh のもの（recover-prep.sh が両方を source する）
+# - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・連想配列・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # shellcheck disable=SC2034  # RP_* は source 元のスクリプトが読む
 RP_RESOLVED=0
@@ -89,9 +84,8 @@ rp_resolve() {
   return 0
 }
 
-# ブランチを指さない（detached）live の worktree に残った子孫コミットの取り込み判定（Issue #731）。Review の fix が別 worktree の detached HEAD で
-# コミットし、ブランチの ref へ反映されないまま終わったとき、状態ファイルのブランチ先端が HEAD の祖先なら、ブランチを fast-forward して
-# worktree の HEAD を付け直せば継続・破棄の掃除（worktree-remove.sh --expect-branch）が通る。ここは判断だけを持ち、git は呼ばない。
+# ブランチを指さない（detached）live の worktree に残った子孫コミットの取り込み判定。fix が detached HEAD でコミットしブランチの ref へ反映されないまま終わったとき、
+# 状態ファイルのブランチ先端が HEAD の祖先ならブランチを fast-forward して HEAD を付け直せば、継続・破棄の掃除（worktree-remove.sh --expect-branch）が通る。ここは判断だけを持ち、git は呼ばない。
 
 # `git worktree list --porcelain` の出力 $1 に、ブランチ $2 を checkout 中の worktree があるか（0 = ある / 1 = 無い）。
 # 行全体の完全一致で比べる（feature/a と feature/ab の前方一致を取り違えない）
@@ -104,7 +98,7 @@ rp_branch_in_use() {
 }
 
 # `git worktree list --porcelain` の出力 $1 から、ブランチ $2 を checkout 中の、メイン以外の登録を 1 件 1 行（パス TAB HEAD の sha TAB lock の有無 0/1 TAB lock の理由）で
-# 標準出力へ返す（Issue #755）。先頭のエントリはメイン worktree なので除外する。ブランチ名は行全体の完全一致で比べる。パスは空白を含んでよい（TAB を含むパスは出さない）。
+# 標準出力へ返す。先頭のエントリはメイン worktree なので除外する。ブランチ名は行全体の完全一致で比べる。パスは空白を含んでよい（TAB を含むパスは出さない）。
 # lock の理由は最後の欄（空のことがある）
 rp_holder_entries() {
   local line cur="" idx=0 sha="" br=0 lk=0 reason="" tab=$'\t'
@@ -141,7 +135,7 @@ rp_holder_entries() {
   return 0
 }
 
-# 使用中ブランチの握り手を解放してよいかの判定（Issue #755）。引数: $1 = 握り手が回復対象の worktree 自身か（0 / 1）、$2 = 握り手の HEAD がブランチ先端と一致するか（0 / 1）、
+# 使用中ブランチの握り手を解放してよいかの判定。引数: $1 = 握り手が回復対象の worktree 自身か（0 / 1）、$2 = 握り手の HEAD がブランチ先端と一致するか（0 / 1）、
 # $3 = 汚れの行数（-1 = 確認できなかった）、$4 = マージ・cherry-pick・revert・rebase の途中か（0 / 1）、$5 = lock の理由、$6 = このランが所有する、または終了済みの握り手か
 # （0 / 1。lock の pid が死んでいる、またはこのスクリプトの祖先 = 同じセッション、のときだけ 1。確認できなければ 0）。標準出力は固定語:
 #   free（解放してよい）/ self / not-agent（lock が Claude Code の worktree の形でない = 利用者の worktree かもしれない）/ foreign（稼働中の別セッションかもしれない）/
