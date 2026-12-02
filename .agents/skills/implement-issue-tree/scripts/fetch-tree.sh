@@ -41,6 +41,8 @@
 #   2  使い方の誤り（引数の欠落・形式不正・未知の引数・モードの混在・--page で --nonce なし）、--page の範囲外
 #   3  封筒を作れない（sha256sum / shasum が無い・jq が無い）
 #   4  一時ディレクトリ・ファイルの作成、読み出し、--dir の検証の失敗
+#      （--dir に tree.tsv 以外の項目が混ざったときは「tree.tsv 以外の項目が N 件ある」と件数だけを出して区別する。名前・中身は出さない。
+#       混入したディレクトリは --release でも片づけず残す。Issue #1019）
 #   5  gh の失敗・応答が想定外の形（終了コードで判定する。gh は HTTP エラー本文も標準出力へ出すため内容では判定しない）
 #   6  不完全（取得した子の件数が subIssuesTotal と一致しない・番号の重複）
 #   7  出力が大きすぎる（ページ数が MAX_PAGES を超える。1 回の転記の現実的な限界として止める。
@@ -78,6 +80,16 @@ usage() {
   exit 2
 }
 
+# --dir の検証失敗の診断（標準エラー・固定語彙と件数だけ）。$1 = 失敗時の扱いの注記（空可）。tree.tsv 以外の項目の混入は別の文言にする（Issue #1019）。
+ft_dir_fail() {
+  local prob
+  prob=$(ft_page_dir_problem "${dir}")
+  case "${prob}" in
+    extra:*) echo "fetch-tree: --dir に tree.tsv 以外の項目が ${prob#extra:} 件ある（${1:-読まない}。ページ用ディレクトリへ書き込んでいないか確認する）" >&2 ;;
+    *) echo "fetch-tree: --dir の検証に失敗${1:+（$1）}" >&2 ;;
+  esac
+}
+
 nonce=""
 root=""
 repo=""
@@ -106,14 +118,15 @@ if [ -n "${page}" ] || [ "${release}" = "1" ]; then
     [ -z "${nonce}" ] || usage
     # 既に無ければ何もしない（失敗経路からの呼び出しでも安全にする）
     if [ ! -e "${dir}" ] && [ ! -L "${dir}" ]; then exit 0; fi
-    ft_is_page_dir "${dir}" || { echo "fetch-tree: --dir の検証に失敗（片づけない）" >&2; exit 4; }
+    ft_is_page_dir "${dir}" || { ft_dir_fail "片づけない"; exit 4; }
     rm -f "${dir}/tree.tsv" && rmdir "${dir}" || { echo "fetch-tree: 片づけに失敗" >&2; exit 4; }
     exit 0
   fi
   so_valid_nonce "${nonce}" || usage
   is_uint "${page}" && [ "${page}" -ge 1 ] || usage
   command -v jq >/dev/null 2>&1 || { echo "fetch-tree: jq が無い" >&2; exit 3; }
-  ft_is_page_dir "${dir}" && [ -f "${dir}/tree.tsv" ] || { echo "fetch-tree: --dir の検証に失敗" >&2; exit 4; }
+  if ! ft_is_page_dir "${dir}"; then ft_dir_fail ""; exit 4; fi
+  [ -f "${dir}/tree.tsv" ] || { echo "fetch-tree: --dir の検証に失敗" >&2; exit 4; }
   tsv_sha=$(so_sha256 <"${dir}/tree.tsv") || { echo "fetch-tree: tree.tsv のハッシュを計算できなかった" >&2; exit 3; }
   page_out=$(ft_page_slice "${PAGE_BYTES}" "${page}" <"${dir}/tree.tsv"; echo x) || true
   page_out=${page_out%x}

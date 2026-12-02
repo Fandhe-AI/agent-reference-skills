@@ -238,3 +238,18 @@ ft_is_page_dir() {
   esac
   return 1
 }
+
+# --dir が検証に落ちた理由を固定語彙 1 語で stdout へ返す（通るときは空）。ft_is_page_dir と同じ条件を同じ順で見る（許可条件は緩めない）。
+# 区別する理由: ページ取得役が --dir へ作業ファイルを置いた混入（extra:N）を、形・種別・所有者の失敗と分けて診断するため（Issue #1019）。
+#   name = 名前の形が不正 / type = ディレクトリでない・シンボリックリンク・他所有 / extra:N = tree.tsv 以外の項目が N 件ある。
+# 出力は件数だけ。項目の名前と中身はエージェントが作る未信頼の値なので出さない。件数は find の 1 項目 1 文字（改行入りの名前でも 1 件）で数える。
+ft_page_dir_problem() {
+  local n
+  ft_page_dir_name_ok "$1" || { printf 'name'; return 0; }
+  { [ -d "$1" ] && [ ! -L "$1" ] && [ -O "$1" ]; } || { printf 'type'; return 0; }
+  n=$(find "$1" -mindepth 1 -maxdepth 1 ! -name tree.tsv -exec printf x \; 2>/dev/null | wc -c | tr -d ' ') || n=0
+  case "${n}" in
+    '' | 0) return 0 ;;
+  esac
+  printf 'extra:%s' "${n}"
+}

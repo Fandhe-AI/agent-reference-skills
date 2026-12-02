@@ -59,6 +59,8 @@ node <skillDir>/runner/run.mjs --tool codex --args args.json
 | 3 | 前提の不足（gh 認証・アダプタの不在・`--tool opencode`・必要なスキルの不在・ガードが見つからない・`autoMerge` のときのリポジトリの解決・アダプタの起動失敗）。アダプタの生成・起動の失敗だけは `result.json` を書く |
 | 128 + N | シグナル N による中断（SIGINT は 130、SIGTERM は 143） |
 
+API 残量の測定（`rate-limit:measure`・`scripts/measure-rate-limit.sh`。Issue #1022）は、機械的な段の許可表（`runner/lib/agent-host.mjs` の `EXEC_RULES`）に含まれ、Workflow 版と同じゲートで動く。
+
 結果は stdout の 1 行 JSON と `<メイン worktree>/_/iit-runner/<runId>/result.json` に出る。
 
 ## 制約

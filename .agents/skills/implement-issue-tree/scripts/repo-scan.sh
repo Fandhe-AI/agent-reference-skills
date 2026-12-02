@@ -20,12 +20,16 @@
 #                         無視して部分結果を返す = 旧コマンドと同じ。check-runs は per_page=100 でページ送りする。Issue #809）
 #         - dropped       形式が slug でないため捨てた値の件数
 #         - inputSha256   sha256("repo-scan\nexternal-checks\n" + repo)
-#   skip-labels       payload {"absent":[i,…],"entries":[{"i":i,"numbers":[…]},…],"failed":[i,…],"inputSha256":"…"}
+#   skip-labels       payload {"absent":[i,…],"entries":[{"i":i,"numbers":[…]},…],"failed":[i,…],"inputSha256":"…","rateLimited":0|1,"resetAt":"…","waitSeconds":N}
 #         - i             ラベルの 1 始まりの添字（引数の順。ホストは添字だけでラベルを引き、スクリプトが返した文字列は使わない）
 #         - entries       取得できたラベルごとの open issue の番号のうち --numbers にあるもの（昇順・重複なし・PR を除く）。0 件でも行は出る。
 #                         リポジトリ全体の番号は形式を全行検査してから交わりへ絞る（数千件のラベルでも出力はツリーの open ノード数で抑えられる）
 #         - absent        リポジトリにラベルが存在しない添字（typo・未作成。ラベル一覧を取得できなかったときは判定しない）
 #         - failed        取得に失敗した添字（entries に含めない。ホストが欠落として再取得し、それでも取れなければ全 open ノードを待たせる）
+#         - rateLimited   failed が 1 件以上のとき gh api rate_limit（枠を消費しない）を 1 回だけ引き、core の残りが 0 なら 1。それ以外（failed が無い・
+#                         rate_limit の取得失敗・形の崩れ）は 0。ホストは 1 のときだけ復帰まで待って取り直す（Issue #1021）。secondary rate limit は検出できない
+#         - resetAt       core 枠の復帰時刻（ISO 8601 UTC）。rateLimited が 0 なら空文字
+#         - waitSeconds   復帰までの秒数（0〜86400）。rateLimited が 0 なら 0
 #         - inputSha256   sha256("repo-scan\nskip-labels\n" + repo + "\n" + numbers + 各ラベルを "\n" で連結)。ノード番号の集合とラベルの並びを束縛する（添字がラベルの意味を決める）
 # 終了コード:
 #   0  封筒を出力した（個々の gh の失敗は payload の errs / failed に出る）
@@ -191,5 +195,13 @@ for l in "$@"; do
     failed="${failed}${failed:+,}${i}"
   fi
 done
-emit "$(rs_payload_skip "[${absent}]" "[${entries}]" "[${failed}]" "${input_sha}")"
+# 失敗があるときだけ、原因が API 上限かを rate_limit（枠を消費しない）で 1 回確かめる。取得失敗・形の崩れは「レート制限なし」へ倒す
+RS_RATE_LIMITED=0
+RS_RATE_RESET_AT=""
+RS_RATE_WAIT=0
+if [ -n "${failed}" ]; then
+  rate_out=$(gh api rate_limit --jq "${RS_RATE_JQ}" 2>/dev/null </dev/null) || rate_out=""
+  rs_parse_rate "${rate_out}"
+fi
+emit "$(rs_payload_skip "[${absent}]" "[${entries}]" "[${failed}]" "${input_sha}" "${RS_RATE_LIMITED}" "${RS_RATE_RESET_AT}" "${RS_RATE_WAIT}")"
 exit 0

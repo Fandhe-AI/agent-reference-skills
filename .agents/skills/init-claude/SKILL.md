@@ -99,7 +99,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 | `security.md` | OWASP Top 10・秘密情報混入防止 |
 | `japanese-style.md` | 日本語出力スタイル |
 | `conventional-commits.md` | Conventional Commits 詳細規約 |
-| `code-comment-style.md` | コメント規約（役割・責務・呼び出し文脈を埋め込む）。規約（rule）は init-claude が生成し、規約に従ってコメントを追加・補強する `comment-code`（skill）は npx skills add で導入される |
+| `code-comment-style.md` | コメント規約（役割・契約・理由だけを短く・長さの目安・経緯は書かない）。規約（rule）は init-claude が生成し、規約に従ってコメントを追加・補強・整理する `comment-code`（skill）は npx skills add で導入される |
 | `out-of-scope-tracking.md` | 実装対象外の追跡規約（スコープ外事項を放置しない） |
 
 #### Skills 設計方針
@@ -114,7 +114,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 - `implement-review` — レビュー対応
 - `implement-review-pr` — PR レビュー対応
 - `update-docs` — CLAUDE.md 更新
-- `comment-code` — `code-comment-style.md` 規約に従ったコメント・ドキュメンテーションコメントの追加・補強
+- `comment-code` — `code-comment-style.md` 規約に従ったコメント・ドキュメンテーションコメントの追加・補強・整理（既存コメントの圧縮）
 
 #### hooks 設計方針
 
@@ -204,31 +204,44 @@ Step 2 で設計したルールを `.claude/rules/` に作成する。
 
 ##### code-comment-style.md の雛形骨子
 
+正本は Fandhe-AI/agent-cli-skills の `.claude/rules/code-comment-style.md`。対象リポの言語・構成に合わせて調整する（`paths` frontmatter で対象拡張子を絞ってよい）。
+
 ```markdown
 # コメント規約
 
-## 目的
+読み手は長いコメントを読み飛ばす。今のコードを読むのに要る要点だけを短く書く。
 
-後続の読み手（Claude を含む）は渡された情報からしか判断できない。
-コメントはパッケージ・サービス・モジュール視点での役割と、他ファイル・他サービスとの
-文脈を埋め込み、ファイル単体で文脈が伝わる状態にする。
+## 書くこと
 
-## 何を書くか
+- 役割: 1 行。自明なら省く
+- 契約: 前提・戻り値・エラーの意味・呼び出し元が守ること
+- 理由: コードから読めない why・制約（1〜2 行）
+- セキュリティ上の前提（認証・権限・信頼境界）: 短くても省かない
 
-- このファイル・モジュール・関数の役割と責務境界（1〜2行要約をドキュメンテーションコメントで）
-- 呼び出し元・呼び出し先の文脈（「〜から呼ばれる」「〜を呼んで〜を返す」）
-- 他ファイル・他サービスとの契約（インターフェース・プロトコル・前提条件）
-- 非自明な前提・副作用・エラー処理の意図
+## 書かないこと
 
-## 何を書かないか
+- 経緯（旧実装との比較・撤回の理由・修正の巡・レビュー指摘名・日付やタスク番号ごとの履歴）→ コミット本文・PR 本文へ
+- コードの言い換え・シグネチャの繰り返し
+- 起こり得る全ケースの散文での列挙 → テスト・references / docs へ
+- 他ファイルの内容の再掲 → パスで参照する
+- 自明なモジュールの「責務境界」節
 
-- コードを読めば分かる逐語説明（`i++  // i をインクリメント` 等）
-- 陳腐化しやすい実装詳細の重複（コードと2重に管理しない）
+## 長さの目安
 
-## ドキュメンテーションコメントの形式
+| 対象 | 上限 |
+|------|------|
+| 関数・型の doc | 要約 1 行 + 本文 5 行まで |
+| ファイル・モジュール冒頭 | 15 行まで |
+| 関数内 | 3 行まで |
 
-言語慣習に従う（Rust: `///`、TypeScript/JavaScript: `/** */`、Python: docstring 等）。
-パッケージ・モジュール・公開 API の入口には必ず1〜2行の役割要約を付ける。
+超える詳細は references / docs へ移し、コメントには 1 行の参照を残す。
+
+## 書き方
+
+- 1 文 1 要点。契約が 3 項目以上なら「- 前提:」「- 戻り値:」「- エラー:」のラベル付き箇条書き
+- 参照（Issue 番号・文書パス）は 1 つまで。経緯の説明には使わない
+- コードを変えたらコメントも直す。古くなった経緯は消す
+- 言語の doc 形式に従う（Rust: `///`、TypeScript / JavaScript: `/** */`、Python: docstring 等）。doc 内のコード例は消さず、長さの目安にも数えない
 ```
 
 ##### out-of-scope-tracking.md の雛形骨子
