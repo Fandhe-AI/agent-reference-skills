@@ -131,6 +131,8 @@ ddb.listTables({ Limit: 10 }, function (err, data) {
 
 v3 looks like the following.
 
+Adapted (not in the official docs): `new ListTablesCommand` is called with an empty input object (`new ListTablesCommand({})`).
+
 ```javascript
 import {
   DynamoDBClient,
@@ -140,7 +142,7 @@ import {
 const dbclient = new DynamoDBClient({ region: "us-west-2" });
 
 try {
-  const results = await dbclient.send(new ListTablesCommand);
+  const results = await dbclient.send(new ListTablesCommand({}));
 
   for (const item of results.TableNames) {
     console.log(item);
@@ -293,6 +295,7 @@ dbclient.send(new ListTablesCommand({}));
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted (not in the official docs): the v3 `ListTablesCommand` example passes an empty input object `{}`.
 - Corrected from the official docs: `async function run() => {` was a syntax error; the `CreateTable` examples now include the required `KeySchema` and `AttributeDefinitions` (and `BillingMode`); the middleware example sends `ListTablesCommand` from the DynamoDB client instead of S3 `PutObjectCommand`.
 
 ## Related

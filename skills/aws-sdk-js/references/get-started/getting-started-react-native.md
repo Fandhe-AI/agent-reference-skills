@@ -132,6 +132,8 @@ For more information about installing Node.js packages, see [Downloading and ins
 
 Install other dependencies required for authentication and the polyfills imported in `App.tsx`.
 
+Adapted (not in the official docs): the package list names `@aws-sdk/credential-providers` instead of `@aws-sdk/credential-provider-cognito-identity`, to match the imports in Step 5.
+
 ```javascript
 npm install @aws-sdk/client-cognito-identity @aws-sdk/credential-providers react-native-get-random-values react-native-url-polyfill
 ```
@@ -139,6 +141,8 @@ npm install @aws-sdk/client-cognito-identity @aws-sdk/credential-providers react
 ### Step 5: Write the React Native code
 
 Add the following code to the `App.tsx`. Replace {{identityPoolId}} and {{region}} with the identity pool ID and Region where your Amazon S3 bucket will be created.
+
+Adapted (not in the official docs): the official `App.tsx` creates and deletes buckets (`CreateBucketCommand` / `DeleteBucketCommand`); this version only lists buckets with `ListBucketsCommand`, because the guest role is limited to `s3:ListAllMyBuckets` (see Step 2), and it imports `fromCognitoIdentityPool` from `@aws-sdk/credential-providers`.
 
 ```javascript
 import React, { useCallback, useState } from "react";
@@ -327,7 +331,7 @@ Here are variations on this application you can use to further explore using the
 - Adapted from the official docs: the guest role gets an inline policy limited to `s3:ListAllMyBuckets`. The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2); both were replaced. The official app creates and deletes buckets; because every unauthenticated guest shares one IAM role, allowing `CreateBucket` / `DeleteBucket` would let any guest delete buckets created by others, so the app lists buckets instead.
 - Create and delete operations must be authorized by a trusted backend (for example, authenticated identities with per-user scoping), not granted to the unauthenticated guest role.
 - Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
-- The app calls `ListBucketsCommand`.
+- Adapted (not in the official docs): the `App.tsx` example was rewritten to call `ListBucketsCommand` instead of the official create / delete bucket operations, to match the read-only guest policy.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 
 ## Related

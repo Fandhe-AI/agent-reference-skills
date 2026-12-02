@@ -70,6 +70,8 @@ const body = await (
 
 When using the transform on non-aggregated client with the `Command` syntax, the input cannot be validated because it goes through another class as shown in the example below.
 
+Adapted (not in the official docs): the official example called `get.Body.TransformToString()` without awaiting the response; it awaits `s3.send(...)` and calls `transformToString()`.
+
 ```javascript
 import { S3Client, ListBucketsCommand, GetObjectCommand, GetObjectCommandInput } from "@aws-sdk/client-s3";
 import type { AssertiveClient, UncheckedClient, NoUndefined } from "@smithy/types";
