@@ -54,5 +54,45 @@
 | `GetTemplateSummary` | Returns information about a new or existing template. | [operations-1.md](operations-1.md#gettemplatesummary) |
 | `ImportStacksToStackSet` | Import existing stacks into a new StackSets. | [operations-1.md](operations-1.md#importstackstostackset) |
 | `ListChangeSets` | Returns the ID and status of each active change set for a stack. | [operations-1.md](operations-1.md#listchangesets) |
+| `ListExports` | Lists all exported output values in the account and Region in which you call this action. | [operations-2.md](operations-2.md#listexports) |
+| `ListGeneratedTemplates` | Lists your generated templates in this Region. | [operations-2.md](operations-2.md#listgeneratedtemplates) |
+| `ListHookResults` | Returns summaries of invoked Hooks. | [operations-2.md](operations-2.md#listhookresults) |
+| `ListImports` | Lists all stacks that are importing an exported output value. | [operations-2.md](operations-2.md#listimports) |
+| `ListResourceScanRelatedResources` | Lists the related resources for a list of resources from a resource scan. | [operations-2.md](operations-2.md#listresourcescanrelatedresources) |
+| `ListResourceScanResources` | Lists the resources from a resource scan. | [operations-2.md](operations-2.md#listresourcescanresources) |
+| `ListResourceScans` | List the resource scans from newest to oldest. | [operations-2.md](operations-2.md#listresourcescans) |
+| `ListStackInstanceResourceDrifts` | Returns drift information for resources in a stack instance. | [operations-2.md](operations-2.md#liststackinstanceresourcedrifts) |
+| `ListStackInstances` | Returns summary information about stack instances that are associated with the specified StackSet. | [operations-2.md](operations-2.md#liststackinstances) |
+| `ListStackRefactorActions` | Lists the stack refactor actions that will be taken after calling the ExecuteStackRefactor action. | [operations-2.md](operations-2.md#liststackrefactoractions) |
+| `ListStackRefactors` | Lists all account stack refactor operations and their statuses. | [operations-2.md](operations-2.md#liststackrefactors) |
+| `ListStackResources` | Returns descriptions of all resources of the specified stack. | [operations-2.md](operations-2.md#liststackresources) |
+| `ListStackSetAutoDeploymentTargets` | Returns summary information about deployment targets for a StackSet. | [operations-2.md](operations-2.md#liststacksetautodeploymenttargets) |
+| `ListStackSetOperationResults` | Returns summary information about the results of a StackSet operation. | [operations-2.md](operations-2.md#liststacksetoperationresults) |
+| `ListStackSetOperations` | Returns summary information about operations performed on a StackSet. | [operations-2.md](operations-2.md#liststacksetoperations) |
+| `ListStackSets` | Returns summary information about StackSets that are associated with the user. | [operations-2.md](operations-2.md#liststacksets) |
+| `ListStacks` | Returns the summary information for stacks whose status matches the specified `StackStatusFilter`. | [operations-2.md](operations-2.md#liststacks) |
+| `ListTypeRegistrations` | Returns a list of registration tokens for the specified extension(s). | [operations-2.md](operations-2.md#listtyperegistrations) |
+| `ListTypeVersions` | Returns summary information about the versions of an extension. | [operations-2.md](operations-2.md#listtypeversions) |
+| `ListTypes` | Returns summary information about all extensions, including your private resource types, modules, and Hooks as well as ... | [operations-2.md](operations-2.md#listtypes) |
+| `PublishType` | Publishes the specified extension to the CloudFormation registry as a public extension in this Region. | [operations-2.md](operations-2.md#publishtype) |
+| `RecordHandlerProgress` | Reports progress of a resource handler to CloudFormation. | [operations-2.md](operations-2.md#recordhandlerprogress) |
+| `RegisterPublisher` | Registers your account as a publisher of public extensions in the CloudFormation registry. | [operations-2.md](operations-2.md#registerpublisher) |
+| `RegisterType` | Registers an extension with the CloudFormation service. | [operations-2.md](operations-2.md#registertype) |
+| `RemoveAlias` | Removes an alias from a stack. | [operations-2.md](operations-2.md#removealias) |
+| `RollbackStack` | When specifying `RollbackStack`, you preserve the state of previously provisioned resources when an operation fails. | [operations-2.md](operations-2.md#rollbackstack) |
+| `SetAlias` | Assigns an alias to an existing stack. | [operations-2.md](operations-2.md#setalias) |
+| `SetStackPolicy` | Sets a stack policy for a specified stack. | [operations-2.md](operations-2.md#setstackpolicy) |
+| `SetTypeConfiguration` | Specifies the configuration data for a CloudFormation extension, such as a resource or Hook, in the given account and ... | [operations-2.md](operations-2.md#settypeconfiguration) |
+| `SetTypeDefaultVersion` | Specify the default version of an extension. | [operations-2.md](operations-2.md#settypedefaultversion) |
+| `SignalResource` | Sends a signal to the specified resource with a success or failure status. | [operations-2.md](operations-2.md#signalresource) |
+| `StartResourceScan` | Starts a scan of the resources in this account in this Region. | [operations-2.md](operations-2.md#startresourcescan) |
+| `StopStackSetOperation` | Stops an in-progress operation on a StackSet and its associated stack instances. | [operations-2.md](operations-2.md#stopstacksetoperation) |
+| `TestType` | Tests a registered extension to make sure it meets all necessary requirements for being published in the CloudFormation ... | [operations-2.md](operations-2.md#testtype) |
+| `UpdateGeneratedTemplate` | Updates a generated template. | [operations-2.md](operations-2.md#updategeneratedtemplate) |
+| `UpdateStack` | Updates a stack as specified in the template. | [operations-2.md](operations-2.md#updatestack) |
+| `UpdateStackInstances` | Updates the parameter values for stack instances for the specified accounts, within the specified Amazon Web Services ... | [operations-2.md](operations-2.md#updatestackinstances) |
+| `UpdateStackSet` | Updates the StackSet and associated stack instances in the specified accounts and Amazon Web Services Regions. | [operations-2.md](operations-2.md#updatestackset) |
+| `UpdateTerminationProtection` | Updates termination protection for the specified stack. | [operations-2.md](operations-2.md#updateterminationprotection) |
+| `ValidateTemplate` | Validates a specified template. | [operations-2.md](operations-2.md#validatetemplate) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `cloudformation`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `cloudformation`. | [shapes-2.md](shapes-2.md) |
