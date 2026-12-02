@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
-# merge-gate-lib.sh — merge-gate.sh の判定だけを切り出した純関数（source 専用。Issue #603 第 6 弾）
+# merge-gate-lib.sh — merge-gate.sh の判定だけを切り出した純関数（source 専用）
 #
-# 呼び出し元: merge-gate.sh（本体）と tests/merge-gate-unit.test.mjs（表で単体検査する）。
-# 役割: 取得済みの JSON を判定語・件数へ畳む部分だけを持つ。gh・ネットワーク・時間・ファイルに触れないので、
-#       テストは gh なしで JSON の表を 1 回の bash 起動で検査できる（実時間を待たない）。
-# 契約: 結果は stdout に 1 語（または整数）を出す。入力が想定外の形（型違い・欠落・jq の失敗）のときは非ゼロ return で
-#       何も出さない。呼び出し側はそれを判定不能として fail-closed に倒す（合格にしない）。
-#       rules は gh api --paginate の出力を平坦化した「ルールの配列」（[.[][]]）、rsc は required status checks の
-#       [{context, integration_id}] の配列。判定の根拠と各語の意味は references/automerge-design.md の G0 の節にある。
-# 互換: macOS（BSD userland・bash 3.2）と Linux の両方で動く。jq 1.5 以降の構文だけを使う。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、export -f した偽の関数が使われるのを防ぐ）。
+# 取得済みの JSON を判定語・件数へ畳む。gh・ネットワーク・時間・ファイルに触れないので、tests/merge-gate-unit.test.mjs は JSON の表を 1 回の bash 起動で検査できる。
+# - 契約: 結果は stdout に 1 語（または整数）。入力が想定外の形（型違い・欠落・jq の失敗）なら非ゼロ return で何も出さず、呼び出し側が判定不能として fail-closed に倒す
+# - 入力: rules は gh api --paginate の出力を平坦化したルールの配列（[.[][]]）、rsc は required status checks の [{context, integration_id}] の配列
+# - 判定の根拠と各語の意味: references/automerge-design.md の G0 の節
+# - 互換: macOS（bash 3.2）と Linux。jq 1.5 以降の構文だけを使う
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # 適用 ruleset 全体の分類。none = required status checks が 1 件も無い（classic のみ・保護なし）、
 # source = ruleset_id が数値でない、または Repository 以外のルールがある（ただし $2 の宣言に完全一致する workflows 規則だけの
@@ -96,6 +91,26 @@ mg_orgwf_run_ok() {
         | (.path | type) == "string" and (.event == "pull_request" or .event == "pull_request_target" or .event == "merge_group") and .head_sha == $head and .status == "completed" and .conclusion == "success"
             and (.path as $p | any($decl[]; .path == $p) and ([$local[] | select(. == $p)] | length) == 0))
     then "1" else "0" end'
+}
+
+# 非再帰のツリー応答（git/trees/<sha>。再帰取得は大規模リポで切り詰め・16 MiB 超になるため使わない）から、直下の子ツリー $2 の sha を返す。
+# 応答は .tree が配列かつ .truncated == false のときだけ受理し、それ以外（切り詰め・形の崩れ）は非ゼロ（判定不能）。
+# 子が無い・ツリーでない（同名のファイル等）ときは空文字（= 無い。成功）。sha が 40 桁 16 進でなければ非ゼロ
+mg_tree_child() {
+  printf '%s' "$1" | jq -er --arg n "$2" '
+    if ((.tree | type) == "array" and .truncated == false) then
+      ([.tree[] | select(.type == "tree" and .path == $n) | .sha] | first // "")
+      | if . == "" or (type == "string" and test("\\A[0-9a-f]{40}\\z")) then . else error("sha") end
+    else error("tree") end'
+}
+
+# 非再帰のツリー応答（HEAD の .github/workflows 直下）から、workflow として読まれるファイルの path（.github/workflows/<名前>）の JSON 配列を返す。
+# GitHub Actions が読むのは直下の *.yml / *.yaml だけなので、サブディレクトリ（tree）と他の拡張子は含めない。切り詰め・形の崩れは非ゼロ（判定不能）
+mg_tree_workflow_paths() {
+  printf '%s' "$1" | jq -ce '
+    if ((.tree | type) == "array" and .truncated == false) then
+      [.tree[] | select(.type == "blob") | .path | strings | select(test("\\.ya?ml\\z")) | ".github/workflows/" + .]
+    else error("tree") end'
 }
 
 # 検証済みの suite（$2 = id の配列）に属する宣言 workflow の成功 check-run を、check-run 単位で外した名前の配列。$1 = check-run の平坦な配列。

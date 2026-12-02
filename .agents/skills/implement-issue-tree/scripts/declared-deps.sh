@@ -1,36 +1,18 @@
 #!/usr/bin/env bash
 # declared-deps.sh — イシュー本文の依存宣言（Depends on #N 等）を機械抽出する
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、依存抽出エージェントが 1 回実行する）:
 #   bash declared-deps.sh --numbers N,N,… [--repo OWNER/REPO] [--table JSON] --input-sha256 HEX
 #   bash declared-deps.sh --rate-limit
 #   bash declared-deps.sh --print-filter [--table JSON]
-#
-# 役割: プロンプトに埋め込まれていた gh api + jq の長いコマンドを、スクリプトへ切り出したもの。エージェントが 3.9〜4.9 KB の
-#       コマンドを転記する際にバックスラッシュが半減する事故（`\\b` → `\b`。jq ではエラーにならずバックスペースとして通り、単語境界の判定が
-#       黙って false になる）を、フィルタ本体を lib/declared-deps-lib.sh に置いてハッシュで固定することで防ぐ。フィルタの文字列は
-#       固定した基準と同一（tests/declared-deps-script.test.mjs が、基準の文字列との文字単位の一致を固定する。#940 で HTML コメントの除外を足して基準を更新）。
-# モード:
-#   --numbers N,N,…   各イシューの本文を `gh api repos/<repo>/issues/<N>`（REST の core 枠。GraphQL 枠を消費しない）で 1 件ずつ読み、
-#                     jq で整数だけに正規化した 1 行の JSON を標準出力へ出す: {"number": N, "deps": [...], "sig": S}。
-#                     sig は number と deps から計算した検査値（ホストが deps から同じ式で再計算して照合する）。成功した
-#                     イシューの行だけを出し、gh か jq が失敗したイシューは行を出さず標準エラーへ `FAILED #N` を出す
-#                     （失敗を空の宣言と取り違えないため。欠落はホストの全件照合が検出して再試行する）。gh の標準エラーはそのまま通す。
-#                     本文そのもの（非信頼データ）は出力しない。--repo を省くと gh が現在のリポジトリを使う（{owner}/{repo}）。
-#                     --table は兄弟のタスク ID の表（ホストの siblingTaskTableFor。省くと表なし = 従来の抽出だけ）。
-#                     --input-sha256 は入力の束縛（必須）: sha256("declared-deps\n" + numbers + "\n" + repo + "\n" + table)。repo と table は
-#                     省いたとき空文字・末尾に改行を付けない。ホストが同じ定義で計算して起動行へ付け、スクリプトは受け取った引数から計算し直す。
-#                     エージェントが --table のエントリ・--repo・--numbers の番号を転記で落とすと（sig は number と deps だけから計算されるので
-#                     つじつまが合ったまま）兄弟の依存が解決されない・別のリポジトリの同じ番号を読む事故になるため、不一致は gh を呼ぶ前に
-#                     標準エラーへ INPUT_MISMATCH を出して exit 2 にする（期待値は出力しない = 転記し直しで通せない）。
-#   --rate-limit      gh api rate_limit の core 枠を読み、{"remaining":…,"resetAt":"…","waitSeconds":…} を 1 行で出す。
-#                     抽出が rate limit で失敗したときの復帰時刻の確認用。待機はホストが行う。
-#   --print-filter    --numbers で使う jq フィルタをそのまま標準出力へ出す（ネットワークを使わない。確認とテスト用）。
-# 終了コード: 0 完了（--numbers は一部が FAILED でも 0。判定はホストが全件照合で行う）/ 2 使い方の誤り・入力の不一致（INPUT_MISMATCH）/
-#             3 gh が無い・入力のハッシュを計算できない（sha256sum / shasum が無い）
-#             --rate-limit は gh の終了コードをそのまま返す。
-# 自衛: gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。
+# 役割: gh api + jq のコマンドをプロンプトで転記するとバックスラッシュが半減する（`\\b` が `\b` になり判定が黙って壊れる）ため、フィルタ本体を lib/declared-deps-lib.sh に置きハッシュで固定する
+# --numbers: 各イシューの本文を `gh api repos/<repo>/issues/<N>`（REST の core 枠。GraphQL 枠を消費しない）で 1 件ずつ読み、整数だけに正規化した 1 行 JSON {"number": N, "deps": [...], "sig": S} を出す。
+#   sig は number と deps から計算した検査値（ホストが同じ式で再計算して照合する）。成功した行だけを出し、失敗したイシューは行を出さず標準エラーへ `FAILED #N`（空の宣言と取り違えない。欠落はホストの全件照合が検出して再試行する）。
+#   本文（非信頼データ）は出力しない。--repo を省くと gh が現在のリポジトリを使う。--table は兄弟のタスク ID の表（ホストの siblingTaskTableFor。省くと表なし）
+# --input-sha256（必須）: sha256("declared-deps\n" + numbers + "\n" + repo + "\n" + table)（repo と table は省けば空文字・末尾改行なし）。受け取った引数から計算し直し、不一致なら
+#   gh を呼ぶ前に標準エラーへ INPUT_MISMATCH を出して exit 2（転記で --table・--repo・番号が落ちると、sig はつじつまが合ったまま兄弟の依存が解決されない・別リポジトリの同じ番号を読む。期待値は出力しない = 転記し直しで通せない）
+# --rate-limit: gh api rate_limit の core 枠を {"remaining":…,"resetAt":"…","waitSeconds":…} で出す（待機はホストが行う）。--print-filter: jq フィルタをそのまま出す（ネットワークを使わない。確認とテスト用）
+# 終了コード: 0 完了（--numbers は一部が FAILED でも 0。判定はホストの全件照合）/ 2 使い方の誤り・INPUT_MISMATCH / 3 gh が無い・入力のハッシュを計算できない。--rate-limit は gh の終了コードをそのまま返す
+# 自衛: gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT

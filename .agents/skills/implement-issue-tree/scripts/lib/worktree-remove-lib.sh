@@ -1,17 +1,12 @@
 #!/usr/bin/env bash
 # worktree-remove-lib.sh — worktree-remove.sh の判断と入力検証だけを持つ純関数（source 専用）
 #
-# 呼び出し元: worktree-remove.sh（Issue #603 第 7 弾）。削除してよいかの判断（モードと観測 → 削除・強制削除・保持）、lock の扱い、
-#             git の出力の読み取り、入力の形式検証を、git を呼ぶ本体から切り出したもの。切り出した理由は、テストが 1 回の
-#             bash 起動でこれらの関数へ表の全ケースを渡せるようにするため（lib/pr-push-lib.sh と同じ）。
-# 契約: どの関数も exit せず、gh・ネットワークを呼ばない。git を呼ぶのは wr_trust_cwd だけで、それもカレントの root と共通ディレクトリをファイルの読み取りだけで
-#       確かめた後に限る。付属 worktree の中では git を呼ばない（wr_gitlink_check はファイルの読み取りだけで照合する）。パスの実体化に cd / pwd -P を使う。
-#       結果は WR_* 変数・標準出力・return 値で返す。source 元のシェル状態を壊さないため set -e / set -u / trap / exit は置かない。
-#       二重 source は無害。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。paste・bc・mapfile・連想配列・GNU 専用フラグを使わない。
-#
-# このファイルは単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象に含む。
-# 読み込み済みを示す変数でのガードは置かない（環境から継承した変数で定義が飛ばされ、偽の関数が使われるのを防ぐ）。
+# 削除してよいかの判断（モードと観測 → 削除・強制削除・保持）、lock の扱い、git の出力の読み取り、入力の形式検証を、git を呼ぶ本体から切り出した（テストが表の全ケースを 1 回の bash 起動で渡せるように）。
+# - 契約: exit せず、gh・ネットワークを呼ばない。git を呼ぶのは wr_trust_cwd だけで、カレントの root と共通ディレクトリをファイルの読み取りだけで確かめた後に限る。
+#   付属 worktree の中では git を呼ばない（wr_gitlink_check はファイルの読み取りだけで照合する）。パスの実体化に cd / pwd -P を使う
+# - 結果は WR_* 変数・標準出力・return 値。set -e / set -u / trap / exit は置かない
+# - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・連想配列・GNU 専用フラグを使わない
+# 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # shellcheck disable=SC2034  # WR_* は source 元のスクリプトが読む
 WR_DIRTY=0
@@ -190,10 +185,8 @@ wr_lock_action() {
 #   plain             --force なしで消す（discard で汚れも初期化済み submodule も無い）
 #   force             --force で消す（superseded。汚れていても消すが、submodule に未記録の変更・初期化済み submodule があれば保持）
 #   retain-dirty      汚れがあるため保持する
-#   retain-unobservable  汚れを確認できなかった（$2 = -1。git status コマンドそのものの失敗）ため保持する。汚れの有無は分からないので、
-#                        retain-dirty（汚れを観測した）とは別の語にする。ホストは後者を恒久の試行済み記録にするが、前者は一過性かもしれず次のランで再試行させる
-#   retain-broken     git の対象が worktree 自身でない（$2 = -2。.git の破損・toplevel の不一致）ため保持する。再試行しても解消しない決定的な状態なので、
-#                     ホストは retain-dirty と同じく恒久の試行済み記録にする（区別できない一過性の失敗もここへ倒す。毎ラン再試行して枠を食い続けるより安全）
+#   retain-unobservable  汚れを確認できなかった（$2 = -1。git status そのものの失敗）ため保持する。一過性かもしれないので、ホストは恒久の試行済み記録にせず次のランで再試行させる
+#   retain-broken     git の対象が worktree 自身でない（$2 = -2。.git の破損・toplevel の不一致）ため保持する。再試行しても解消しない決定的な状態なので、ホストは retain-dirty と同じく恒久の試行済み記録にする（区別できない一過性の失敗もここへ倒す）
 #   retain-submodule  submodule に未記録の変更・初期化済み submodule があるため保持する（両モード。初期化済み submodule の中は観測しない〔その config は
 #                     エージェントが書ける場所にあり、中へ降りる git がそこのコマンドを実行し得る〕ので、superseded でも --force で消さない）
 wr_plan() {
@@ -430,7 +423,7 @@ wr_count_populated() {
   echo "${n}"
 }
 
-# index と HEAD の木の間の gitlink の差の件数（Issue #867）。$1 = その worktree での
+# index と HEAD の木の間の gitlink の差の件数。$1 = その worktree での
 # `git diff-index --cached --raw --no-renames --ignore-submodules=none <HEAD のコミット | 空の木>` の出力（行は `:<旧 mode> <新 mode> <旧 sha> <新 sha> <状態>\t<パス>`）。
 # どちらかの mode が 160000 の行（gitlink の付け替え・追加・削除・型の変更）を数える。status --ignore-submodules=all は、未初期化 submodule の
 # gitlink だけを index で付け替えた変更も隠すため、ここで補う。--cached の比較は index と木だけを読み、submodule の中へは降りない。

@@ -1,28 +1,16 @@
 #!/usr/bin/env bash
 # reply-resolve.sh — 修正したレビュースレッドへ定型の対応報告を返してから resolve する
-#
 # 使い方（通常は run-verified.sh 経由。ホストがコマンドを組み立て、Merge ループの fix が 1 回実行する）:
 #   bash reply-resolve.sh --pr NUM [--repo OWNER/REPO] --branch BRANCH --allow ID[,ID...] --thread-id ID [--thread-id ID ...]
-#
-# 役割: fixPrompt が文章で指示していた resolve（Issue #119）に、resolve の前の定型の返信（Issue #759）を足し、順序と本文を
-#       エージェントの判断ではなく機械的な実行にする。fix の push 後にレビューした人や bot が、どのコミットで直ったかを
-#       スレッドから辿れるようにするため。担当するのは次だけである。
-#         1. 前提の確認（読み取り）: origin が --repo と一致、ローカル HEAD・origin の refs/heads/<branch>・PR の headRefOid が
-#            全て一致、PR が OPEN で headRefName が --branch と一致。返信に載せる sha はこの観測値（fix の申告ではない）
-#         2. スレッドごと: 状態を読み、別 PR・別リポジトリ・resolve 済みなら何もしない。自分の同 sha の返信が既にあれば返信せず
-#            resolve だけ行う（返信後に resolve が失敗した再実行で二重投稿しない）。無ければ返信し、返信が SUBMITTED で
-#            成功したときだけ resolve する（返信に失敗したスレッドは resolve しない = 未解決のまま残る）
-#       リモートの refs/heads/<branch> は pv_remote_sha で完全一致に解決する。viewer の pending review があるスレッドは
-#       返信も resolve もせず replyFailed に残す（Issue #769）
-# 入力: --allow はホストが finding.unresolvedComments から検証して作る許可リスト（最大 20 件）。--thread-id は繰り返し可
-#       （最大 20 件）で、各 ID は形式検証を通り --allow に含まれていなければならない（違反は exit 2 で gh を 1 回も呼ばない）。
-# 返信本文: lib の定数テンプレートに sha とブランチ名だけを入れる。レビュー本文・Issue 本文・fix の自由文が入る経路は無い（Issue #145）。
-# 出力: 標準出力の最後の 1 行が `REPLY_RESOLVE_RESULT {…}`（封筒なしの進捗専用。references/script-trust-model.md）。値は固定語彙・
-#       40 桁 16 進・検証済みの thread id だけ。gh の出力・コメント本文は標準出力にも標準エラーにも出さない。
+# 役割: resolve の前に定型の返信を置き、順序と本文を機械的な実行にする（fix の push 後にレビューした人や bot が、どのコミットで直ったかをスレッドから辿れるように）。担当するのは次だけ:
+#   1. 前提の確認（読み取り）: origin が --repo と一致、ローカル HEAD・origin の refs/heads/<branch>（pv_remote_sha で完全一致に解決）・PR の headRefOid が全て一致、PR が OPEN で headRefName が --branch と一致。返信に載せる sha はこの観測値（fix の申告ではない）
+#   2. スレッドごと: 状態を読み、別 PR・別リポジトリ・resolve 済みなら何もしない。自分の同 sha の返信が既にあれば返信せず resolve だけ行う（再実行で二重投稿しない）。無ければ返信し、返信が SUBMITTED で成功したときだけ resolve する（失敗したスレッドは未解決のまま残る）。
+#      viewer の pending review があるスレッドは返信も resolve もせず replyFailed に残す
+# 入力: --allow はホストが finding.unresolvedComments から検証して作る許可リスト（最大 20 件）。--thread-id は繰り返し可（最大 20 件）で、各 ID は形式検証を通り --allow に含まれていなければならない（違反は exit 2 で gh を 1 回も呼ばない）
+# 返信本文: lib の定数テンプレートに sha とブランチ名だけを入れる。レビュー本文・Issue 本文・fix の自由文が入る経路は無い
+# 出力: 標準出力の最後の 1 行が `REPLY_RESOLVE_RESULT {…}`（封筒なしの進捗専用。references/script-trust-model.md）。値は固定語彙・40 桁 16 進・検証済みの thread id だけで、gh の出力・コメント本文は出さない
 # 終了コード: 0 結果の行を出力した（status が done 以外でも 0）/ 2 使い方の誤り（結果の行なし）/ 3 jq・gh・git が無い（結果の行なし）
-# 書き込み: 返信（addPullRequestReviewThreadReply）と resolve（resolveReviewThread）の 2 つの mutation だけ。query は下の定数で
-#       固定し、可変値は -f の変数で渡す（query に連結しない）。マージ・承認・設定変更・push は持たない。
-# 互換: macOS（BSD userland・bash 3.2）と Linux（GNU・busybox）。
+# 書き込み: 返信（addPullRequestReviewThreadReply）と resolve（resolveReviewThread）の 2 つの mutation だけ。query は定数で固定し、可変値は -f の変数で渡す（query に連結しない）。マージ・承認・設定変更・push は持たない。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -126,7 +114,7 @@ if [ -n "${repo}" ]; then routing_check_remotes "${want}" || rc=$?; fi
 
 local_head=$(git rev-parse HEAD 2>/dev/null) || fail observe-failed "git rev-parse HEAD が失敗"
 pv_is_sha "${local_head}" || fail observe-failed "HEAD の形式が不正"
-# ls-remote のパターンは末尾一致なので入れ子の ref（refs/heads/a/refs/heads/<branch>）にも当たる。ref 名が完全一致する行だけを採る（Issue #769）
+# ls-remote のパターンは末尾一致なので入れ子の ref（refs/heads/a/refs/heads/<branch>）にも当たる。ref 名が完全一致する行だけを採る
 pv_remote_sha "${branch}" || fail observe-failed "git ls-remote が失敗、またはリモートの sha の形式が不正"
 remote_head=${PV_SHA}
 pv_is_sha "${remote_head}" || fail observe-failed "リモートのブランチを解決できない"
@@ -195,7 +183,7 @@ for tid in ${threads}; do
       ;;
     resolve-only) ;;
     pending-review)
-      # 返信の行き先が viewer の下書きになり得るため、返信も resolve もしない（Issue #769）。固定文だけを出す
+      # 返信の行き先が viewer の下書きになり得るため、返信も resolve もしない。固定文だけを出す
       echo "reply-resolve: viewer の pending review があるため返信も resolve もしない" >&2
       reply_failed="${reply_failed:+${reply_failed} }${tid}"
       continue
