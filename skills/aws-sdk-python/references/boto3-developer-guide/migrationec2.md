@@ -116,13 +116,15 @@ gateway = ec2.create_internet_gateway()
 ### Attaching and detaching an elastic IP and gateway
 Elastic IPs and gateways provide a way for instances inside of a VPC to communicate with the outside world:
 
+Adapted (not in the official docs): `Address()` is given `connection=ec2_connection`.
+
 ```
 # Boto 2.x
 ec2_connection.attach_internet_gateway(gateway.id, vpc.id)
 ec2_connection.detach_internet_gateway(gateway.id, vpc.id)
 
 from boto.ec2.address import Address
-address = Address()
+address = Address(connection=ec2_connection)
 address.allocation_id = 'eipalloc-35cf685d'
 address.associate('i-71b2f60b')
 address.disassociate()
@@ -140,6 +142,7 @@ address.association.delete()
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/migrationec2.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migrationec2.rst, tag 1.44.15; retrieved 2026-12-02)
 - `delete_snapshot`, `snapshot.delete()` and `association.delete()` in the examples delete EC2 resources; run them only against resources you intend to remove.
+- Adapted from the official docs: the Boto 2 `Address()` is created with `Address(connection=ec2_connection)` so that `associate()` and `disassociate()` have a connection (the official sample calls `Address()` without one).
 - Adapted from the official docs: the Boto3 `VpcAddress.associate` call passes `InstanceId=` as a keyword argument (the official sample passes it positionally).
 
 ## Related

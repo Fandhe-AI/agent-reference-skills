@@ -215,12 +215,12 @@ make > /dev/null
 make install > /dev/null
 ```
 
-This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``.
+This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``$HOME/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``$HOME/opt/python-with-min-tls1_2``.
 
 After you run this script, you should be able to use this newly installed version of Python:
 
 ```
-/opt/python-with-min-tls1_2/bin/python3 --version
+"$HOME/opt/python-with-min-tls1_2/bin/python3" --version
 ```
 
 This should print out:
@@ -229,7 +229,7 @@ This should print out:
 Python 3.10.20
 ```
 
-To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``/opt/python-with-min-tls1_2/bin/python3``).
+To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``$HOME/opt/python-with-min-tls1_2/bin/python3``).
 
 ### Enforcing TLS 1.3
 

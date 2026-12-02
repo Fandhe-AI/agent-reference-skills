@@ -226,7 +226,7 @@ information about each event can be found in the corresponding sections below:
 >
 > ``8 *`` - ``after-call`` is emitted once the API response is received.
 >
-> ``9 *`` - ``after-call-error`` is emitted when an unsuccessful API response is received.
+> ``9 *`` - ``after-call-error`` is emitted when an exception is raised while making the HTTP call. A parsed service error response (for example an ``AccessDenied`` error) does not emit it; that response is emitted through ``after-call``.
 
 | Event Name                  | Order | Emit Location                                                                                                                                            |
 | --- | --- | --- |
@@ -666,8 +666,7 @@ information about each event can be found in the corresponding sections below:
   | Argument | Type | Description |
   | --- | --- | --- |
   | `http_response` | ``botocore.awsrequest.AWSResponse`` | A data class representing an HTTP response received from the server. |
-  | `parsed` | ``dict`` | — |
-  | `params` | — | A parsed version of the AWSResponse in the form of a python dictionary. |
+  | `parsed` | ``dict`` | A parsed version of the AWSResponse in the form of a python dictionary. |
   | `model` | ``botocore.model.OperationModel`` | A model representing the underlying API operation of the client method. |
 
 :Expected Return Value: ``None``
@@ -709,9 +708,11 @@ information about each event can be found in the corresponding sections below:
   ``'after-call-error.service-name.operation-name'``
 
 :Description:
-  This event is emitted upon receiving an error after making an API call.
-  This event provides information about any errors encountered during the
-  operation and allows listeners to take corrective actions if necessary.
+  This event is emitted when an exception is raised while making the HTTP
+  call of an API request. A parsed service error response is not an exception
+  at this stage and goes through ``after-call`` instead. This event provides
+  information about the exception and allows listeners to take corrective
+  actions if necessary.
 
 :Keyword Arguments Emitted:
 

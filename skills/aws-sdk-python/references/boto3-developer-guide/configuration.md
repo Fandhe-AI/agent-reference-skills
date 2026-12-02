@@ -565,9 +565,10 @@ session = boto3.Session(
 Setting an environment variable:
 
 ```shell
-export AWS_ACCESS_KEY_ID=<ACCESS_KEY>
-export AWS_SECRET_ACCESS_KEY=<SECRET_KEY>
-export AWS_ACCOUNT_ID=<ACCOUNT_ID>
+# Replace each YOUR_* dummy value with your own before running
+export AWS_ACCESS_KEY_ID='YOUR_ACCESS_KEY'
+export AWS_SECRET_ACCESS_KEY='YOUR_SECRET_KEY'
+export AWS_ACCOUNT_ID='YOUR_ACCOUNT_ID'
 ```
 
 Setting it in the shared credentials or config file:
