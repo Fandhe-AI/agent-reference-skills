@@ -54,3 +54,12 @@
 | aws lambda-web wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (6 waiters) | [lambda-web.md](./lambda-web.md) |
 | aws lambda wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (6 waiters) | [lambda.md](./lambda.md) |
 | aws lexv2-models wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (8 waiters) | [lexv2-models.md](./lexv2-models.md) |
+| aws machinelearning wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [machinelearning.md](./machinelearning.md) |
+| aws macie2 wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [macie2.md](./macie2.md) |
+| aws neptune-graph wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (11 waiters) | [neptune-graph.md](./neptune-graph.md) |
+| aws neptune wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [neptune.md](./neptune.md) |
+| aws network-firewall wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [network-firewall.md](./network-firewall.md) |
+| aws opensearchmemory wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [opensearchmemory.md](./opensearchmemory.md) |
+| aws polly wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [polly.md](./polly.md) |
+| aws rds wait (part 1 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [rds-1.md](./rds-1.md) |
+| aws rds wait (part 2 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [rds-2.md](./rds-2.md) |

@@ -9,11 +9,11 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 45 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 53 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
 
-- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 / emr / eventsv2 / glacier / iam / imagebuilder / inspector2 / interconnect / kinesis / lambda / lambda-core / lambda-web / lexv2-models の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md`・`dms-2.md`、ec2 は `ec2-1.md`〜`ec2-7.md` で全 waiter）
+- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 / emr / eventsv2 / glacier / iam / imagebuilder / inspector2 / interconnect / kinesis / lambda / lambda-core / lambda-web / lexv2-models / machinelearning / macie2 / neptune / neptune-graph / network-firewall / opensearchmemory / polly / rds の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md`・`dms-2.md`、ec2 は `ec2-1.md`〜`ec2-7.md`、rds は `rds-1.md`・`rds-2.md` で全 waiter）
 - 未収録（今後追加）: 残りのサービスの `wait`（後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
-- `references/cli-waiters/README.md` は現時点で上記 45 サービスだけを載せる部分索引
+- `references/cli-waiters/README.md` は現時点で上記 53 サービスだけを載せる部分索引
 
 参照本文は英語（AWS CLI v2 command reference からの生成物）。
 
@@ -22,10 +22,10 @@ AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録して�
 ```text
 skills/aws-cli/
   SKILL.md
-  LICENSE.md                        # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  LICENSE.md  # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
-    cli-waiters/                    # 機械生成: aws <service> wait
-      README.md                     # 索引（45 サービス）
+    cli-waiters/  # 機械生成: aws <service> wait
+      README.md  # 索引（53 サービス）
       abuse-signal.md
       account-access.md
       acm.md
@@ -78,6 +78,15 @@ skills/aws-cli/
       lambda-core.md
       lambda-web.md
       lexv2-models.md
+      machinelearning.md
+      macie2.md
+      neptune.md
+      neptune-graph.md
+      network-firewall.md
+      opensearchmemory.md
+      polly.md
+      rds-1.md
+      rds-2.md
 ```
 
 ## 探索手順
@@ -108,7 +117,7 @@ skills/aws-cli/
 | AppConfig のデプロイ完了を待ちたい（`aws appconfig wait deployment-complete` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | Cloud Control API のリソース要求の成功を待ちたい（`aws cloudcontrol wait resource-request-success`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DynamoDB のテーブル作成・削除、export / import の完了を待ちたい（`aws dynamodb wait table-exists` / `table-not-exists` / `export-completed` / `import-completed` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。bundle / conversion / export task・customer-gateway・`image-*` は `ec2-1.md`、`instance-*` は `ec2-2.md`、internet-gateway・key-pair・nat-gateway・network-interface・password-data・`secondary-network-acl-*` は `ec2-3.md`、`secondary-network-create-complete` / `secondary-network-delete-complete`・`secondary-subnet-*`・`security-group-exists`・`security-group-vpc-association-*`・`snapshot-completed` / `snapshot-imported` は `ec2-4.md`、`spot-instance-request-fulfilled`・`store-image-task-complete`・`subnet-available`・`system-status-ok`・`virtual-edge-network-gateway-create-complete` / `virtual-edge-network-gateway-delete-complete`・`virtual-edge-network-gateway-route-table-create-complete`・`virtual-edge-network-gateway-route-table-association-*` は `ec2-5.md`、`virtual-edge-network-gateway-route-table-delete-complete`・`virtual-edge-network-route-server-peer-*`・`volume-*`・`vpc-available` / `vpc-exists`・`vpc-peering-connection-deleted` は `ec2-6.md`、`vpc-peering-connection-exists`・`vpn-connection-available` / `vpn-connection-deleted` は `ec2-7.md`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。waiter 名の英字順に分割。各ページの先頭: `ec2-1.md` `bundle-task-complete` `ec2-2.md` `instance-exists` `ec2-3.md` `internet-gateway-exists` `ec2-4.md` `secondary-network-create-complete` `ec2-5.md` `spot-instance-request-fulfilled` `ec2-6.md` `virtual-edge-network-gateway-route-table-delete-complete` `ec2-7.md` `vpc-peering-connection-exists`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | コンテナ（ecs / eks / ecr / ecr-public）の状態を待ちたい（`aws ecs wait services-stable` / `tasks-running`、`aws eks wait cluster-active` / `nodegroup-active`、`aws ecr wait image-scan-complete`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | ロードバランサー（elb / elbv2 / elb-proxy）の状態を待ちたい（`aws elbv2 wait load-balancer-available` / `target-in-service`、`aws elb wait instance-in-service`、`aws elb-proxy wait proxy-active`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | ElastiCache / Elastic Beanstalk の状態を待ちたい（`aws elasticache wait replication-group-available` / `cache-cluster-available`、`aws elasticbeanstalk wait environment-updated`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
@@ -118,7 +127,8 @@ skills/aws-cli/
 | `dsql` のクラスター・ストリームの状態を待ちたい（`aws dsql wait cluster-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | IAM のロール等の存在、Lambda 関数の作成・更新の完了を待ちたい（`aws iam wait role-exists` / `instance-profile-exists`、`aws lambda wait function-active-v2` / `function-updated-v2`、`aws lambda-web wait web-function-active`、`aws lambda-core wait runtime-version-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | EMR・Kinesis・Lex V2 の状態を待ちたい（`aws emr wait cluster-running` / `step-complete`、`aws kinesis wait stream-exists`、`aws lexv2-models wait bot-locale-built` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds / eventsv2 / glacier / imagebuilder / inspector2 / interconnect の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| RDS・Neptune の DB・グラフの状態を待ちたい（`aws rds wait db-instance-available` / `db-cluster-available` 等の `db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`aws neptune wait db-instance-available`、`aws neptune-graph wait graph-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds / eventsv2 / glacier / imagebuilder / inspector2 / interconnect / machinelearning / macie2 / network-firewall / opensearchmemory / polly の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
