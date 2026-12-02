@@ -2,10 +2,10 @@
 name: aws-cli
 description: >
   AWS (Amazon Web Services) の AWS CLI v2 wait サブコマンド (waiter) リファレンス。
-  ec2 wait instance-running・cloudformation wait stack-create-complete・cloudfront wait distribution-deployed・
-  acm wait certificate-validated・cloudwatch wait alarm-exists・dynamodb wait table-exists・
-  dms wait replication-task-running 等のポーリング間隔・最大試行回数・Synopsis・Options・Examples。
-  acm-pca・amp・appconfig・cloudcontrol・deploy・docdb・dsql・ds 等。
+  ec2 wait instance-running/volume-available/vpc-available・cloudformation stack-create-complete・
+  cloudfront distribution-deployed・acm certificate-validated・cloudwatch alarm-exists・dynamodb table-exists・
+  dms replication-task-running のポーリング間隔・最大試行回数・Synopsis・Options・Examples。
+  acm-pca・amp・appconfig・cloudcontrol・deploy・docdb・dsql・ds。
 user-invocable: false
 ---
 
@@ -13,8 +13,8 @@ user-invocable: false
 
 AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 24 サービス（ec2 は一部）の `aws <service> wait` サブコマンド（waiter）のみ**。
 
-- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2（一部）の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md` と `dms-2.md` の 2 ページで全 waiter になる。ec2 は 7 分割のうち `ec2-1.md`〜`ec2-3.md`（part 1〜3）のみで、残りの ec2 waiter は未収録）
-- 未収録（今後追加）: 残りのサービスの `wait`（ec2 の part 4〜7 を含む。後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
+- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2（一部）の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md` と `dms-2.md` の 2 ページで全 waiter になる。ec2 は 7 分割のうち `ec2-1.md`〜`ec2-6.md`（part 1〜6）のみで、part 7（`ec2-7.md`）の waiter は未収録）
+- 未収録（今後追加）: 残りのサービスの `wait`（ec2 の part 7 を含む。後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
 - `references/cli-waiters/README.md` は現時点で上記 24 サービスだけを載せる部分索引
 
 参照本文は英語（AWS CLI v2 command reference からの生成物）。
@@ -55,6 +55,9 @@ skills/aws-cli/
       ec2-1.md
       ec2-2.md
       ec2-3.md
+      ec2-4.md
+      ec2-5.md
+      ec2-6.md
 ```
 
 ## 探索手順
@@ -71,7 +74,7 @@ skills/aws-cli/
 - ページは AWS CLI v2 command reference の Markdown twin（取得 2026-12-02）の転記。Global Options と、全コマンドに共通する `--cli-input-json` / `--generate-cli-skeleton` 等は省いている（各ページの Notes のとおり）
 - botocore 1.44.15 の `waiters-2.json` は照合だけに使い、ページには値を載せていない
 - CloudFormation・Cloud Control API の API operation 本体（DescribeStacks 等）は aws-cloudformation スキルの担当
-- ec2 の wait は 7 ページに分割されており、現時点では part 1〜3 のみ
+- ec2 の wait は 7 ページに分割されており、現時点では part 1〜6 のみ
 - DynamoDB の API operation 本体（DescribeTable 等）は aws-dynamodb スキルの担当
 
 ## タスク → カテゴリ マッピング
@@ -87,7 +90,7 @@ skills/aws-cli/
 | AppConfig のデプロイ完了を待ちたい（`aws appconfig wait deployment-complete` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | Cloud Control API のリソース要求の成功を待ちたい（`aws cloudcontrol wait resource-request-success`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DynamoDB のテーブル作成・削除、export / import の完了を待ちたい（`aws dynamodb wait table-exists` / `table-not-exists` / `export-completed` / `import-completed` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。bundle / conversion / export task・customer-gateway・`image-*` は `ec2-1.md`、`instance-*` は `ec2-2.md`、internet-gateway・key-pair・nat-gateway・network-interface・password-data・`secondary-network-acl-*` は `ec2-3.md`。ec2 の残りの waiter は未収録） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。bundle / conversion / export task・customer-gateway・`image-*` は `ec2-1.md`、`instance-*` は `ec2-2.md`、internet-gateway・key-pair・nat-gateway・network-interface・password-data・`secondary-network-acl-*` は `ec2-3.md`、`secondary-network-create-complete` / `secondary-network-delete-complete`・`secondary-subnet-*`・`security-group-exists`・`security-group-vpc-association-*`・`snapshot-completed` / `snapshot-imported` は `ec2-4.md`、`spot-instance-request-fulfilled`・`store-image-task-complete`・`subnet-available`・`system-status-ok`・`virtual-edge-network-gateway-create-complete` / `virtual-edge-network-gateway-delete-complete`・`virtual-edge-network-gateway-route-table-create-complete`・`virtual-edge-network-gateway-route-table-association-*` は `ec2-5.md`、`virtual-edge-network-gateway-route-table-delete-complete`・`virtual-edge-network-route-server-peer-*`・`volume-*`・`vpc-available` / `vpc-exists`・`vpc-peering-connection-deleted` は `ec2-6.md`。part 7（`ec2-7.md`）の waiter は未収録） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DMS のレプリケーションタスクの状態を待ちたい（`aws dms wait replication-task-ready` 等。`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、その他は `dms-1.md`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DocumentDB のインスタンス状態を待ちたい（`aws docdb wait db-instance-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | CodeDeploy (deploy) のデプロイ成功を待ちたい（`aws deploy wait deployment-successful`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
