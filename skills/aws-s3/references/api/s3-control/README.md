@@ -42,7 +42,7 @@
 | `GetAccessGrantsLocation` | Retrieves the details of a particular location registered in your S3 Access Grants instance. | [operations-1.md](operations-1.md#getaccessgrantslocation) |
 | `GetAccessPoint` | Returns configuration information about the specified access point. | [operations-1.md](operations-1.md#getaccesspoint) |
 | `GetAccessPointConfigurationForObjectLambda` | Returns configuration for an Object Lambda Access Point. | [operations-1.md](operations-1.md#getaccesspointconfigurationforobjectlambda) |
-| `GetAccessPointForObjectLambda` | - CreateAccessPointForObjectLambda | [operations-1.md](operations-1.md#getaccesspointforobjectlambda) |
+| `GetAccessPointForObjectLambda` | Returns configuration information about the specified Object Lambda Access Point | [operations-1.md](operations-1.md#getaccesspointforobjectlambda) |
 | `GetAccessPointPolicy` | Returns the access point policy associated with the specified access point. | [operations-1.md](operations-1.md#getaccesspointpolicy) |
 | `GetAccessPointPolicyForObjectLambda` | Returns the resource policy for an Object Lambda Access Point. | [operations-1.md](operations-1.md#getaccesspointpolicyforobjectlambda) |
 | `GetAccessPointPolicyStatus` | Indicates whether the specified access point currently has a policy that allows public access. | [operations-1.md](operations-1.md#getaccesspointpolicystatus) |
