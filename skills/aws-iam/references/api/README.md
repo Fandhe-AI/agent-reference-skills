@@ -5,5 +5,8 @@
 | Access Analyzer (`accessanalyzer`) | Identity and Access Management Access Analyzer helps you to set, verify, and refine your IAM policies by providing a ... | [accessanalyzer/README.md](accessanalyzer/README.md) |
 | Account Access (`account-access`) | Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals ... | [account-access/README.md](account-access/README.md) |
 | Account Access Runtime (`account-access-runtime`) | Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services ... | [account-access-runtime/README.md](account-access-runtime/README.md) |
+| AWS IAM CredentialBroker (`credentialbroker`) | AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. | [credentialbroker/README.md](credentialbroker/README.md) |
 | AWS IAM CredentialBroker Control (`credentialbroker-control`) | AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers ... | [credentialbroker-control/README.md](credentialbroker-control/README.md) |
+| AWS Identity and Access Management (`iam`) | Identity and Access Management (IAM) is a web service for securely controlling access to Amazon Web Services services. | [iam/README.md](iam/README.md) |
+| IAM Toolbox (Preview) (`iam-toolbox`) | Contains APIs to work with AWS Identity and Access Management (IAM). | [iam-toolbox/README.md](iam-toolbox/README.md) |
 | AWS Security Token Service (`sts`) | Amazon Web Services provides Security Token Service (STS) as a web service that enables you to request temporary, ... | [sts/README.md](sts/README.md) |
