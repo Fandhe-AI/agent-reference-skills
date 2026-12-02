@@ -101,7 +101,7 @@ Example from the model (`smithy.api#examples` of `AssumeRole`, lines 2658-2698 o
 - HTTP: `POST /` with `Action=AssumeRoleWithSAML`
 - CLI: `aws sts assume-role-with-saml`
 - boto3: `assume_role_with_saml` (client `sts`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sts:AssumeRoleWithSAML`
 
 Request (`AssumeRoleWithSAMLRequest`):
 
@@ -173,7 +173,7 @@ Example from the model (`smithy.api#examples` of `AssumeRoleWithSAML`, lines 286
 - HTTP: `POST /` with `Action=AssumeRoleWithWebIdentity`
 - CLI: `aws sts assume-role-with-web-identity`
 - boto3: `assume_role_with_web_identity` (client `sts`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sts:AssumeRoleWithWebIdentity`
 
 Request (`AssumeRoleWithWebIdentityRequest`):
 
@@ -322,6 +322,7 @@ Response (`GetAccessKeyInfoResponse`):
 - CLI: `aws sts get-caller-identity`
 - boto3: `get_caller_identity` (client `sts`)
 - IAM actions: `sts:GetCallerIdentity`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `iam:DeleteVirtualMFADevice`
 
 Request (`GetCallerIdentityRequest`):
 
@@ -606,9 +607,11 @@ Errors: [`JWTPayloadSizeExceededException`](shapes-1.md#jwtpayloadsizeexceededex
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `AssumeRoleWithSAML`: `sts:AssumeRoleWithSAML` (linked to https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html) | `AssumeRoleWithWebIdentity`: `sts:AssumeRoleWithWebIdentity` (linked to https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html).
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sts/2011-06-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Corrected from the official docs: the model documentation of `AssumeRoleWithWebIdentityResponse.AssumedRoleUser` says "that you specified when you called AssumeRole."; this is the response of `AssumeRoleWithWebIdentity`, and `RoleSessionName` is a request parameter of that operation; the sentence is the text of `AssumeRoleResponse.AssumedRoleUser`, and the API Reference page repeats the model text. The AWS STS API Reference (AssumeRoleWithWebIdentity, `RoleSessionName`) (https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html, retrieved 2026-12-02) states "An identifier for the assumed role session.". The table keeps the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sts/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 

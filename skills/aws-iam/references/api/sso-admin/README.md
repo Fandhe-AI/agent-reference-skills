@@ -61,4 +61,24 @@
 | `ListManagedPoliciesInPermissionSet` | Lists the Amazon Web Services managed policy that is attached to a specified permission set. | [operations-1.md](operations-1.md#listmanagedpoliciesinpermissionset) |
 | `ListPermissionSetProvisioningStatus` | Lists the status of the permission set provisioning requests for a specified IAM Identity Center instance. | [operations-1.md](operations-1.md#listpermissionsetprovisioningstatus) |
 | `ListPermissionSets` | Lists the PermissionSets in an IAM Identity Center instance. | [operations-1.md](operations-1.md#listpermissionsets) |
+| `ListPermissionSetsProvisionedToAccount` | Lists all the permission sets that are provisioned to a specified Amazon Web Services account. | [operations-2.md](operations-2.md#listpermissionsetsprovisionedtoaccount) |
+| `ListRegions` | Lists all enabled Regions of an IAM Identity Center instance, including those that are being added or removed. | [operations-2.md](operations-2.md#listregions) |
+| `ListTagsForResource` | Lists the tags that are attached to a specified resource. | [operations-2.md](operations-2.md#listtagsforresource) |
+| `ListTrustedTokenIssuers` | Lists all the trusted token issuers configured in an instance of IAM Identity Center. | [operations-2.md](operations-2.md#listtrustedtokenissuers) |
+| `ProvisionPermissionSet` | The process by which a specified permission set is provisioned to the specified target. | [operations-2.md](operations-2.md#provisionpermissionset) |
+| `PutApplicationAccessScope` | Adds or updates the list of authorized targets for an IAM Identity Center access scope for an application. | [operations-2.md](operations-2.md#putapplicationaccessscope) |
+| `PutApplicationAssignmentConfiguration` | Configure how users gain access to an application. | [operations-2.md](operations-2.md#putapplicationassignmentconfiguration) |
+| `PutApplicationAuthenticationMethod` | Adds or updates an authentication method for an application. | [operations-2.md](operations-2.md#putapplicationauthenticationmethod) |
+| `PutApplicationGrant` | Creates a configuration for an application to use grants. | [operations-2.md](operations-2.md#putapplicationgrant) |
+| `PutApplicationSessionConfiguration` | Updates the session configuration for an application in IAM Identity Center. | [operations-2.md](operations-2.md#putapplicationsessionconfiguration) |
+| `PutInlinePolicyToPermissionSet` | Attaches an inline policy to a permission set. | [operations-2.md](operations-2.md#putinlinepolicytopermissionset) |
+| `PutPermissionsBoundaryToPermissionSet` | Attaches an Amazon Web Services managed or customer managed policy to the specified PermissionSet as a permissions ... | [operations-2.md](operations-2.md#putpermissionsboundarytopermissionset) |
+| `RemoveRegion` | Removes an additional Region from an IAM Identity Center instance. | [operations-2.md](operations-2.md#removeregion) |
+| `TagResource` | Associates a set of tags with a specified resource. | [operations-2.md](operations-2.md#tagresource) |
+| `UntagResource` | Disassociates a set of tags from a specified resource. | [operations-2.md](operations-2.md#untagresource) |
+| `UpdateApplication` | Updates application properties. | [operations-2.md](operations-2.md#updateapplication) |
+| `UpdateInstance` | Update the details for the instance of IAM Identity Center that is owned by the Amazon Web Services account. | [operations-2.md](operations-2.md#updateinstance) |
+| `UpdateInstanceAccessControlAttributeConfiguration` | Updates the IAM Identity Center identity store attributes that you can use with the IAM Identity Center instance for ... | [operations-2.md](operations-2.md#updateinstanceaccesscontrolattributeconfiguration) |
+| `UpdatePermissionSet` | Updates an existing permission set. | [operations-2.md](operations-2.md#updatepermissionset) |
+| `UpdateTrustedTokenIssuer` | Updates the name of the trusted token issuer, or the path of a source attribute or destination attribute for a trusted ... | [operations-2.md](operations-2.md#updatetrustedtokenissuer) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `sso-admin`. | [shapes-1.md](shapes-1.md) |
