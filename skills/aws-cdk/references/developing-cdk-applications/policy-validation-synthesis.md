@@ -127,6 +127,8 @@ The communication protocol between the AWS CDK core module and your policy tool 
 
 The framework will call `validate()`, passing an `IPolicyValidationContext` object. The location of the templates to be validated is given by `templatePaths`. The plugin should return an instance of `PolicyValidationPluginReport`. This object represents the report that the user wil receive at the end of the synthesis.
 
+Adapted (not in the official docs): `locations` is given as an array (`string[]`) to match the `PolicyValidationPluginReport` type.
+
 ```javascript
 validate(context: IPolicyValidationContext): PolicyValidationPluginReport {
   // First read the templates using context.templatePaths...
@@ -141,7 +143,7 @@ validate(context: IPolicyValidationContext): PolicyValidationPluginReport {
       violatingResources: [{
         resourceName: 'MyFunction3BAA72D1',
         templatePath: '/home/johndoe/myapp/cdk.out/MyService.template.json',
-        locations: 'Properties/VpcConfig',
+        locations: ['Properties/VpcConfig'],
       }],
     }],
   };
@@ -170,6 +172,7 @@ See the existing plugins for example implementations.
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/policy-validation-synthesis.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/policy-validation-synthesis.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Corrected from the official docs: the example returned `locations: 'Properties/VpcConfig'` (a single string), but `violatingResources[].locations` is typed `string[]` in `PolicyValidationPluginReport`, so it is written as `['Properties/VpcConfig']`.
 - Caution: validation plugins run with full access to your machine (the source warning is kept); use only plugins from sources you trust.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 
