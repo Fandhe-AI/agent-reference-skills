@@ -38,7 +38,7 @@ To set up and run this example, you must first complete these tasks:
 ### Create the AWS resources
 
 This tutorial requires the following resources:
-- An Amazon DynamoDB table named `Employee` with a key named `Id` and the fields shown in the previous illustration. Make sure you enter the correct data, including a valid mobile phone that you want to test this use case with. For more information, see [Create a Table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.html).
+- An Amazon DynamoDB table named `Employee` with a key named `id` and the fields shown in the previous illustration. Make sure you enter the correct data, including a valid mobile phone that you want to test this use case with. For more information, see [Create a Table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.html).
 - An IAM role with attached permissions to execute Lambda functions.
 - An Amazon S3 bucket to host Lambda function.
 
@@ -85,7 +85,7 @@ module.exports = { dynamoClient };
 
 This code is available [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/cross-services/lambda-api-gateway/src/libs/dynamoClient.js).
 
-Next, create a file named `populate-table.js` in the root directory of your project folder, and copy the content [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/cross-services/lambda-api-gateway/src/helper-functions/populate-table.js) into it. For one of the items, replace the value for the `phone` property with a valid mobile phone number in the E.164 format, and the value for the `startDate` with today's date.
+Next, create a file named `populate-table.js` in the root directory of your project folder, and copy the content [here on GitHub](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/javascriptv3/example_code/cross-services/lambda-api-gateway/src/helper-functions/populate-table.js) into it. For one of the items, replace the value for the `phone` property with a valid mobile phone number in the E.164 format, and the value for the `startDate` with a date in an earlier year that has today's month and day (for example, one year ago today). The anniversary filter below matches only start dates earlier than today.
 
 Run the following command from the command line.
 
@@ -93,7 +93,7 @@ Run the following command from the command line.
 node populate-table.js
 ```
 
-Adapted (not in the official docs): the source imports `aws-sdk/client-dynamodb` (without the `@` scope) and calls `dbclient`, which is not defined in the module; the import is `@aws-sdk/client-dynamodb` and the call uses the imported `dynamoClient`. The `export` keywords are removed because the script otherwise mixes `require` with `export` and cannot run with `node populate-table.js`.
+Adapted (not in the official docs): the source imports `aws-sdk/client-dynamodb` (without the `@` scope) and calls `dbclient`, which is not defined in the module; the import is `@aws-sdk/client-dynamodb` and the call uses the imported `dynamoClient`. The `export` keywords are removed because the script otherwise mixes `require` with `export` and cannot run with `node populate-table.js`. The `phone` values are strings (`S`) beginning with `+` (E.164) so the number is valid for Amazon SNS, and the key attribute is `id`.
 
 ```javascript
 const { BatchWriteItemCommand } = require ( "@aws-sdk/client-dynamodb" );
@@ -108,7 +108,7 @@ const params = {
           Item: {
             id: { N: "1" },
             firstName: { S: "Bob" },
-            phone: { N: "155555555555654" },
+            phone: { S: "+155555555555654" },
             startDate: { S: "2019-12-20" },
           },
         },
@@ -118,7 +118,7 @@ const params = {
           Item: {
             id: { N: "2" },
             firstName: { S: "Xing" },
-            phone: { N: "155555555555653" },
+            phone: { S: "+155555555555653" },
             startDate: { S: "2019-12-17" },
           },
         },
@@ -128,7 +128,7 @@ const params = {
           Item: {
             id: { N: "55" },
             firstName: { S: "Harriette" },
-            phone: { N: "155555555555652" },
+            phone: { S: "+155555555555652" },
             startDate: { S: "2019-12-19" },
           },
         },
@@ -197,7 +197,7 @@ First, create an async/await function called `sendText` to publish a text messag
 
 The following code snippet shows this step. (See [Bundling the Lambda function](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/api-gateway-invoking-lambda-example.html#api-gateway-invoking-lambda-full) for the full example.)
 
-Adapted (not in the official docs): `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes; today's date and the scan parameters are computed inside the handler; the filter matches employees whose `startDate` has today's month and day in an earlier year (the source compared `startDate` with today's full date, so only employees who started today matched); and the scan follows `LastEvaluatedKey` so every page of the table is read.
+Adapted (not in the official docs): errors from the Amazon SNS publish and from the scan are re-thrown after logging so that Lambda reports a failed invocation; `element.phone.S` is passed to Amazon SNS; `sendText` is awaited so that the Lambda function does not return before the Amazon SNS publish completes; today's date and the scan parameters are computed inside the handler; the filter matches employees whose `startDate` has today's month and day in an earlier year (the source compared `startDate` with today's full date, so only employees who started today matched); and the scan follows `LastEvaluatedKey` so every page of the table is read.
 
 ```javascript
 exports.handler = async () => {
@@ -208,6 +208,7 @@ exports.handler = async () => {
       console.log("Message sent");
     } catch (err) {
       console.log("Error, message not sent ", err);
+      throw err;
     }
   }
 
@@ -240,7 +241,7 @@ exports.handler = async () => {
       );
       for (const element of data.Items) {
         const textParams = {
-          PhoneNumber: element.phone.N,
+          PhoneNumber: element.phone.S,
           Message: `Hi ${element.firstName.S}; congratulations on your work anniversary!`,
         };
         // Send message using Amazon SNS.
@@ -250,6 +251,7 @@ exports.handler = async () => {
     } while (exclusiveStartKey);
   } catch (err) {
     console.log("Error, could not scan table ", err);
+    throw err;
   }
 };
 ```
@@ -266,7 +268,7 @@ This topic describes how to bundle the `mylambdafunction.ts` and the required AW
 1. Run the following in the command line to bundle the JavaScript for this example into a file called `<index.js>` :
 
    ```javascript
-   webpack mylambdafunction.ts --mode development --target node --devtool false --output-library-target umd -o index.js
+   webpack mylambdafunction.ts --mode development --target node --devtool false --output-library-target umd --output-path . --output-filename index.js
    ```
 
 > [!IMPORTANT]
@@ -393,7 +395,7 @@ Congratulations\! You have invoked a Lambda function through Amazon API Gateway 
 - The CloudFormation step runs `aws cloudformation create-stack ... --capabilities CAPABILITY_IAM`, so the stack creates IAM resources. The template itself is not on this page (it is linked on GitHub); review it before running the command, and delete the stack when finished. The page lists console steps only for deleting resources; no destructive command is added here.
 - The `aws cloudformation create-stack` and `node ...` fences are tagged `javascript` in the source, and several code fences have no language tag; they are kept as written.
 - `Runtime: "nodejs12.x"` in the deploy script is kept as written from the source. Check the supported runtimes in the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) before deploying.
-- Adapted from the official docs: the `export` keywords are removed from `populate-table.js` (it uses `require`); the Lambda handler computes the date and scan parameters per invocation, matches anniversaries by month and day in an earlier year (the source matched only `startDate` equal to today's full date, so employees who started in earlier years were never notified), and follows `LastEvaluatedKey` across scan pages; `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited; the unterminated string in `lambda-function-setup.ts` is closed; the example account ID in a comment is replaced with the placeholder `111122223333`.
+- Adapted from the official docs: The `phone` attribute is stored as a string (`S`) with a leading `+` (E.164) instead of a number (`N`), because a number attribute drops the `+`, and the handler passes `element.phone.S` to Amazon SNS; the table key is `id` (the source says `Id` in the text but writes `id`); errors from Amazon SNS and the scan are re-thrown after logging so that Lambda reports the invocation as failed; and the `webpack` command sets `--output-path` and `--output-filename` because `-o` is the output directory in webpack 5. Also: the `export` keywords are removed from `populate-table.js` (it uses `require`); the Lambda handler computes the date and scan parameters per invocation, matches anniversaries by month and day in an earlier year (the source matched only `startDate` equal to today's full date, so employees who started in earlier years were never notified), and follows `LastEvaluatedKey` across scan pages; `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited; the unterminated string in `lambda-function-setup.ts` is closed; the example account ID in a comment is replaced with the placeholder `111122223333`.
 - Source inconsistency: the page says the DynamoDB table is named `Employee`, while `populate-table.js` writes to `Employees` and the scan uses `TableName: "Employees"`; both are kept as written, so use one table name consistently.
 - Boundary: the AWS Lambda, Amazon API Gateway and DynamoDB here are AWS. Other serverless platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills; Upstash Redis and Google Cloud's NoSQL databases by `upstash` and `gcp-databases-nosql`. The CloudFormation stack comes from AWS CDK; Google Cloud infrastructure as code is covered by the `gcp-iac` skill.
 
