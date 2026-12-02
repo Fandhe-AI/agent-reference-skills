@@ -1,7 +1,7 @@
 ---
 name: aws-iam
 description: >
-  AWS (Amazon Web Services) の IAM・STS (AWS Security Token Service)・IAM Access Analyzer・Account Access (account-access)・CredentialBroker・IAM Toolbox。CreateRole・ListRoles・AssumeRole・GetSessionToken・GetCallerIdentity・AssumeRoleWithWebIdentity・AssumeRoleWithSAML、CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess・GetRoleCredentials、IAM アクション(sts:*)・リソース型・condition key・アクセスレベル・ARN、データ型、boto3・AWS CLI コマンド名。
+  AWS (Amazon Web Services) の IAM・STS・IAM Roles Anywhere・IAM Identity Center (sso-admin)・Sign-In・Access Analyzer・Account Access・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetCallerIdentity・CreateTrustAnchor・CreateProfile・CreatePermissionSet・CreateAccountAssignment・CreateAnalyzer・ValidatePolicy・GetRoleCredentials、IAM アクション(sts:*)・condition key・ARN、データ型、boto3・AWS CLI 名。
 user-invocable: false
 ---
 
@@ -87,6 +87,8 @@ skills/aws-iam/
 | Sign-In の CreateOAuth2Token・ListSessions 等を知りたい | api (signin) | [references/api/signin/README.md](references/api/signin/README.md) |
 | IAM Identity Center 管理 API の CreatePermissionSet・CreateAccountAssignment・ListPermissionSets 等（一部）を知りたい | api (sso-admin) | [references/api/sso-admin/README.md](references/api/sso-admin/README.md) |
 | `sts:*` アクションのアクセスレベル・リソース型・ARN・condition key、operation に必要な IAM アクションを知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
+
+`samples/` と `scripts/` は本スキルに無い。
 
 ## 出典・ライセンス・改変
 
