@@ -384,9 +384,20 @@ if [ "${ow_eff}" != '[]' ]; then
     # リポジトリ自身の workflow の path（同じ path の通常の workflow の実行を組織規則の実行と取り違えないため。見分けられない path は除外しない）
     gh_api --paginate "${repo_path}/actions/workflows" || stop server-enforcement-missing g0 client-only-fetch 1
     local_wf=$(printf '%s' "${OUT}" | jq -sc '[.[].workflows[].path | strings]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
-    # 上の一覧は既定ブランチ側の登録で、PR が HEAD で足した workflow は載らない。HEAD のツリーの .github/workflows 配下も加える（切り詰め・形の崩れは判定不能）
-    gh_api "${repo_path}/git/trees/${HEAD}?recursive=1" || stop server-enforcement-missing g0 client-only-fetch 1
-    head_wf=$(printf '%s' "${OUT}" | jq -ce 'if (.tree | type) == "array" and .truncated == false then [.tree[] | select(.type == "blob") | .path | strings | select(startswith(".github/workflows/"))] else error("tree") end' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+    # 上の一覧は既定ブランチ側の登録で、PR が HEAD で足した workflow は載らない。HEAD の .github/workflows 直下も加える。
+    # GitHub Actions が読むのは直下の *.yml / *.yaml だけなので、再帰取得（大規模リポで切り詰め・16 MiB 超になり除外が効かなくなる）は使わず、
+    # 非再帰のツリーをルート → .github → workflows の 3 段で下りる。段が無い（ディレクトリが無い）のは空集合、取得失敗・切り詰め・形の崩れは判定不能
+    head_wf='[]'
+    gh_api "${repo_path}/git/trees/${HEAD}" || stop server-enforcement-missing g0 client-only-fetch 1
+    sub_sha=$(mg_tree_child "${OUT}" .github 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+    if [ -n "${sub_sha}" ]; then
+      gh_api "${repo_path}/git/trees/${sub_sha}" || stop server-enforcement-missing g0 client-only-fetch 1
+      sub_sha=$(mg_tree_child "${OUT}" workflows 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+    fi
+    if [ -n "${sub_sha}" ]; then
+      gh_api "${repo_path}/git/trees/${sub_sha}" || stop server-enforcement-missing g0 client-only-fetch 1
+      head_wf=$(mg_tree_workflow_paths "${OUT}" 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+    fi
     local_wf=$(jq -nc --argjson a "${local_wf}" --argjson b "${head_wf}" '$a + $b | unique') || stop server-enforcement-missing g0 client-only-fetch 1
     verified='[]'
     for sid in $(printf '%s' "${suites}" | jq -r '.[]'); do

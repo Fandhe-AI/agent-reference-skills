@@ -27,6 +27,9 @@ RS_APPS_JQ='(.check_runs | length), ([.check_runs[] | select(.app.slug != "githu
 RS_ISSUES_JQ='.[]|select(.pull_request==null)|.number'
 # リポジトリのラベル名の一覧。旧コマンドと同一
 RS_NAMES_JQ='.[].name'
+# gh api rate_limit の core 枠を「残り<TAB>復帰時刻（UTC）<TAB>復帰までの秒数」の 1 行にする。skip-labels の取得が失敗したとき、原因が API 上限かを
+# ホストが決定的に判断するための材料（Issue #1021）。rate_limit は枠を消費しない。
+RS_RATE_JQ='.resources.core | [.remaining, (.reset | todate), ([.reset - now, 0] | max | ceil)] | @tsv'
 
 # 検査の上限
 RS_SLUG_MAX=64         # App slug の長さ（GitHub の slug は小文字英数字とハイフン）
@@ -196,7 +199,34 @@ rs_payload_external() {
   printf '{"apps":%s,"dropped":%d,"errs":%d,"inputSha256":"%s","prs":%d}' "$1" "$4" "$3" "$5" "$2"
 }
 
-# skip-labels の payload（キー昇順の正規形）。$1 = absent の JSON 配列、$2 = entries の JSON 配列、$3 = failed の JSON 配列、$4 = inputSha256
+# rate_limit の 1 行（RS_RATE_JQ の出力。$1）を検査して RS_RATE_LIMITED（0 / 1）・RS_RATE_RESET_AT・RS_RATE_WAIT に入れる（Issue #1021）。
+# 残りが 0 のときだけ 1。形が崩れた出力は「レート制限なし」（0・空・0）へ倒す（待機を伸ばす方向へは倒さない）。復帰までの秒数は 1 日（86400）へ丸める。
+rs_parse_rate() {
+  RS_RATE_LIMITED=0
+  RS_RATE_RESET_AT=""
+  RS_RATE_WAIT=0
+  local tab rem at w
+  tab=$(printf '\t')
+  case "$1" in *"${tab}"*"${tab}"*) ;; *) return 0 ;; esac
+  rem=${1%%"${tab}"*}
+  at=${1#*"${tab}"}
+  w=${at#*"${tab}"}
+  at=${at%%"${tab}"*}
+  case "${rem}" in 0) ;; *) return 0 ;; esac
+  case "${w}" in ''|*[!0-9]*) return 0 ;; esac
+  # 復帰までが 1 日を超える（桁が多い場合を含む）ときは 86400 へ丸める。ホストの待ち上限（900 秒）を超えるので、待たずに停止する側へ働く
+  if [ "${#w}" -gt 5 ] || [ "$((10#${w}))" -gt 86400 ]; then w=86400; fi
+  case "${at}" in
+    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;;
+    *) return 0 ;;
+  esac
+  RS_RATE_LIMITED=1
+  RS_RATE_RESET_AT=${at}
+  RS_RATE_WAIT=$((10#${w}))
+}
+
+# skip-labels の payload（キー昇順の正規形）。$1 = absent の JSON 配列、$2 = entries の JSON 配列、$3 = failed の JSON 配列、$4 = inputSha256、
+# $5 = rateLimited（0 / 1）、$6 = resetAt（無ければ空文字）、$7 = waitSeconds（無ければ 0）
 rs_payload_skip() {
-  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s"}' "$1" "$2" "$3" "$4"
+  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s","rateLimited":%d,"resetAt":"%s","waitSeconds":%d}' "$1" "$2" "$3" "$4" "$5" "$6" "$7"
 }

@@ -98,6 +98,26 @@ mg_orgwf_run_ok() {
     then "1" else "0" end'
 }
 
+# 非再帰のツリー応答（git/trees/<sha>。再帰取得は大規模リポで切り詰め・16 MiB 超になるため使わない）から、直下の子ツリー $2 の sha を返す。
+# 応答は .tree が配列かつ .truncated == false のときだけ受理し、それ以外（切り詰め・形の崩れ）は非ゼロ（判定不能）。
+# 子が無い・ツリーでない（同名のファイル等）ときは空文字（= 無い。成功）。sha が 40 桁 16 進でなければ非ゼロ
+mg_tree_child() {
+  printf '%s' "$1" | jq -er --arg n "$2" '
+    if ((.tree | type) == "array" and .truncated == false) then
+      ([.tree[] | select(.type == "tree" and .path == $n) | .sha] | first // "")
+      | if . == "" or (type == "string" and test("\\A[0-9a-f]{40}\\z")) then . else error("sha") end
+    else error("tree") end'
+}
+
+# 非再帰のツリー応答（HEAD の .github/workflows 直下）から、workflow として読まれるファイルの path（.github/workflows/<名前>）の JSON 配列を返す。
+# GitHub Actions が読むのは直下の *.yml / *.yaml だけなので、サブディレクトリ（tree）と他の拡張子は含めない。切り詰め・形の崩れは非ゼロ（判定不能）
+mg_tree_workflow_paths() {
+  printf '%s' "$1" | jq -ce '
+    if ((.tree | type) == "array" and .truncated == false) then
+      [.tree[] | select(.type == "blob") | .path | strings | select(test("\\.ya?ml\\z")) | ".github/workflows/" + .]
+    else error("tree") end'
+}
+
 # 検証済みの suite（$2 = id の配列）に属する宣言 workflow の成功 check-run を、check-run 単位で外した名前の配列。$1 = check-run の平坦な配列。
 # 同名の別 suite・別 App・失敗・skipped の check-run は残る（名前の偽装で除外を得られない）
 mg_cr_names_kept() {
