@@ -108,12 +108,15 @@ This topic explains how to create a template from resources that were scanned us
 
    Adapted (not in the official docs): the `AWS::IAM::Role` `ResourceIdentifier` is corrected from `"RoleId": "arn:aws::iam::...:role/MyAppIAMRole"` (invalid ARN, and `RoleId` is not the primary identifier) to `"RoleName": "MyAppIAMRole"`, the primary identifier of `AWS::IAM::Role`.
 
+   Adapted (not in the official docs): the `AWS::EKS::Nodegroup` `ResourceIdentifier` additionally includes `"ClusterName": "MyAppClusterName"`, because the identifier of `AWS::EKS::Nodegroup` is `ClusterName` and `NodegroupName` together.
+
    ```json
    {
        "RelatedResources": [
            {
                "ResourceType": "AWS::EKS::Nodegroup",
                "ResourceIdentifier": {
+                   "ClusterName": "MyAppClusterName",
                    "NodegroupName": "MyAppNodegroupName"
                },
                "ManagedByStack": false
@@ -149,6 +152,8 @@ This topic explains how to create a template from resources that were scanned us
 
    Adapted (not in the official docs): the `AWS::IAM::Role` `ResourceIdentifier` is corrected from `"RoleId": "arn:aws::iam::...:role/MyAppIAMRole"` (invalid ARN, and `RoleId` is not the primary identifier) to `"RoleName": "MyAppIAMRole"`, the primary identifier of `AWS::IAM::Role`.
 
+   Adapted (not in the official docs): the `AWS::EKS::Nodegroup` `ResourceIdentifier` additionally includes `"ClusterName": "MyAppClusterName"`, because the identifier of `AWS::EKS::Nodegroup` is `ClusterName` and `NodegroupName` together.
+
    ```json
    [
        {
@@ -169,6 +174,7 @@ This topic explains how to create a template from resources that were scanned us
            "ResourceType": "AWS::EKS::Nodegroup",
            "LogicalResourceId":"MyNodegroup",
            "ResourceIdentifier": {
+               "ClusterName": "MyAppClusterName",
                "NodegroupName": "MyAppNodegroupName"
            }
        },
@@ -196,6 +202,7 @@ This topic explains how to create a template from resources that were scanned us
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source inconsistency: the source's example output shows `"RoleId": "arn:aws::iam::{{account-id}}:role/MyAppIAMRole"` (a doubled colon after `aws`, and an ARN under `RoleId`); the primary identifier of `AWS::IAM::Role` in the CloudFormation resource type reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html) is `RoleName`, so `ResourceIdentifier` takes `{"RoleName": "<role name>"}`. The two fences containing it are adapted to `"RoleName": "MyAppIAMRole"`.
+- Source inconsistency: the source's `AWS::EKS::Nodegroup` `ResourceIdentifier` examples give only `NodegroupName`; the primary identifier of `AWS::EKS::Nodegroup` is `ClusterName` plus `NodegroupName` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-nodegroup.html), so both fences add `"ClusterName": "MyAppClusterName"`.
 
 ## Related
 
