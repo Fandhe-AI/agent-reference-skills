@@ -32,3 +32,13 @@
 | aws ec2 wait (part 4 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-4.md](./ec2-4.md) |
 | aws ec2 wait (part 5 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-5.md](./ec2-5.md) |
 | aws ec2 wait (part 6 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-6.md](./ec2-6.md) |
+| aws ec2 wait (part 7 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (3 waiters) | [ec2-7.md](./ec2-7.md) |
+| aws ecr-public wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [ecr-public.md](./ecr-public.md) |
+| aws ecr wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [ecr.md](./ecr.md) |
+| aws ecs wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ecs.md](./ecs.md) |
+| aws eks wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [eks.md](./eks.md) |
+| aws elasticache wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [elasticache.md](./elasticache.md) |
+| aws elasticbeanstalk wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (3 waiters) | [elasticbeanstalk.md](./elasticbeanstalk.md) |
+| aws elb-proxy wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (3 waiters) | [elb-proxy.md](./elb-proxy.md) |
+| aws elb wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (3 waiters) | [elb.md](./elb.md) |
+| aws elbv2 wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (5 waiters) | [elbv2.md](./elbv2.md) |
