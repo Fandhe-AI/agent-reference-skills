@@ -31,10 +31,10 @@ done < "${tmp}/list"
 
 echo "対象 ${n} ファイル"
 echo "== 目安超えの塊・番号の羅列"
-LC_ALL=C awk -v mode=scan -f "${AWK}" "${files[@]}" > "${tmp}/scan" || { echo "エラー: awk（scan）が失敗" >&2; exit 2; }
+LC_ALL=C awk -v mode=scan -f "${AWK}" -- "${files[@]}" > "${tmp}/scan" || { echo "エラー: awk（scan）が失敗" >&2; exit 2; }
 cat "${tmp}/scan"
 echo "== 経緯語を含むコメント行（ファイル別の件数）"
-LC_ALL=C awk -v mode=words -f "${AWK}" "${files[@]}" > "${tmp}/words" || { echo "エラー: awk（words）が失敗" >&2; exit 2; }
+LC_ALL=C awk -v mode=words -f "${AWK}" -- "${files[@]}" > "${tmp}/words" || { echo "エラー: awk（words）が失敗" >&2; exit 2; }
 sort -rn "${tmp}/words" > "${tmp}/sorted" || { echo "エラー: sort が失敗" >&2; exit 2; }
 head -n 30 "${tmp}/sorted"
 exit 0

@@ -215,7 +215,7 @@ rs_parse_rate() {
 }
 
 # skip-labels の payload（キー昇順の正規形）。$1 = absent の JSON 配列、$2 = entries の JSON 配列、$3 = failed の JSON 配列、$4 = inputSha256、
-# $5 = rateLimited（0 / 1）、$6 = resetAt（無ければ空文字）、$7 = waitSeconds（無ければ 0）
+# $5 = rateLimited（0 / 1）、$6 = resetAt（無ければ印の -。空文字は出さない: 封筒を書き写すエージェントが空の欄を落とすと sha256 が合わない）、$7 = waitSeconds（無ければ 0）
 rs_payload_skip() {
-  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s","rateLimited":%d,"resetAt":"%s","waitSeconds":%d}' "$1" "$2" "$3" "$4" "$5" "$6" "$7"
+  printf '{"absent":%s,"entries":%s,"failed":%s,"inputSha256":"%s","rateLimited":%d,"resetAt":"%s","waitSeconds":%d}' "$1" "$2" "$3" "$4" "$5" "${6:--}" "$7"
 }

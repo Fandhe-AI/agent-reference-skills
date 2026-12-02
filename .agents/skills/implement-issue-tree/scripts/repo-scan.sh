@@ -11,7 +11,7 @@
 #     errs = gh の失敗の件数（PR 一覧の失敗 1 件 + check-runs のページの取得失敗・上限 10 ページで読み切れなかった PR。個々の失敗は無視して部分結果を返す。check-runs は per_page=100 でページ送り）/ dropped = slug の形式でないため捨てた値の件数 / inputSha256 = sha256("repo-scan\nexternal-checks\n" + repo)
 #   skip-labels payload {"absent":[i,…],"entries":[{"i":i,"numbers":[…]},…],"failed":[i,…],"inputSha256":"…","rateLimited":0|1,"resetAt":"…","waitSeconds":N}: i = ラベルの 1 始まりの添字（引数の順。ホストは添字だけでラベルを引き、返った文字列は使わない）/
 #     entries = 取得できたラベルごとの open issue の番号のうち --numbers にあるもの（昇順・重複なし・PR を除く。0 件でも行は出る。リポジトリ全体の番号は形式を全行検査してから交わりへ絞る）/ absent = リポジトリにラベルが存在しない添字（ラベル一覧を取得できなければ判定しない）/
-#     failed = 取得に失敗した添字（ホストが再取得し、それでも取れなければ全 open ノードを待たせる）/ rateLimited = failed があるとき gh api rate_limit を 1 回だけ引き core の残りが 0 なら 1（それ以外は 0。secondary rate limit は検出できない）/ resetAt = core 枠の復帰時刻（ISO 8601 UTC。rateLimited が 0 なら空）/ waitSeconds = 復帰までの秒数（0〜86400）/
+#     failed = 取得に失敗した添字（ホストが再取得し、それでも取れなければ全 open ノードを待たせる）/ rateLimited = failed があるとき gh api rate_limit を 1 回だけ引き core の残りが 0 なら 1（それ以外は 0。secondary rate limit は検出できない）/ resetAt = core 枠の復帰時刻（ISO 8601 UTC。rateLimited が 0 なら印の -）/ waitSeconds = 復帰までの秒数（0〜86400）/
 #     inputSha256 = sha256("repo-scan\nskip-labels\n" + repo + "\n" + numbers + 各ラベルを "\n" で連結)（ノード番号の集合とラベルの並びを束縛する）
 # 終了コード: 0 封筒を出力した（個々の gh の失敗は payload の errs / failed）/ 2 使い方の誤り / 3 gh・jq・sha256sum / shasum が無い、または封筒を作れない / 7 出力が大きすぎる（封筒が 1 回の Bash 出力に収まらない。ホストは取得できなかったものとして扱う）。標準エラーは固定語彙と添字だけ（ラベル名・slug は出さない）
 # 自衛: gh pr list と gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。互換: macOS（bash 3.2）と Linux

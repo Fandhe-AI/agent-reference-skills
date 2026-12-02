@@ -111,10 +111,10 @@ multiline_hint() {
   [ "${r}" -eq 0 ] && hint_why="複数行文字列・ヒアドキュメントの疑い。コメント風の行の変更を差分で確かめる。"
   return "${r}"
 }
-# .jsx/.tsx: JSX らしい行（<Tag）があるのに // 行を変更したか。JSX のテキストの // はコメントではない。0 疑いあり / 1 なし / 2 以上 失敗
+# .jsx/.tsx: JSX らしい行（<Tag・<>・</>）があるのに // 行を変更したか。JSX のテキストの // はコメントではない。0 疑いあり / 1 なし / 2 以上 失敗
 jsx_hint() {
   local d rc=0
-  grep -qE '(^|[^A-Za-z0-9_])<[A-Za-z]' "$2" || rc=$?
+  grep -qE '(^|[^A-Za-z0-9_])(<[A-Za-z]|<>|</>)' "$2" || rc=$?
   [ "${rc}" -le 1 ] || return 2
   [ "${rc}" -eq 0 ] || return 1
   d="$(git diff -U0 --no-color --no-ext-diff "${sha}" -- "$1")" || return 2
@@ -127,15 +127,15 @@ srcs=(); ns=0
 for f in "${mods[@]}"; do
   if [[ ! "${f}" =~ \.(${TRIM_EXT})$ ]]; then note_rev "${f}（ソース以外。差分を目視で確かめる）"; continue; fi
   ext="${BASH_REMATCH[1]}"; srcs[ns]="${f}"; ns=$((ns + 1))
-  base="${tmp}/base.${ext}"
+  base="${tmp}/base.${ext}"; wf="./${f}"
   git show "${sha}:${f}" > "${base}" 2>/dev/null || { note_fail "git show が失敗: ${f}"; continue; }
   LC_ALL=C awk -v mode=strip -v name="${f}" -f "${AWK}" "${base}" > "${tmp}/sb" || { note_fail "awk が失敗: ${f}"; continue; }
-  LC_ALL=C awk -v mode=strip -v name="${f}" -f "${AWK}" "${f}" > "${tmp}/sn" || { note_fail "awk が失敗: ${f}"; continue; }
+  LC_ALL=C awk -v mode=strip -v name="${f}" -f "${AWK}" -- "${wf}" > "${tmp}/sn" || { note_fail "awk が失敗: ${f}"; continue; }
   cmp -s "${tmp}/sb" "${tmp}/sn"; rc=$?
   if [ "${rc}" -gt 1 ]; then note_fail "cmp が失敗: ${f}"; continue; fi
   if [ "${rc}" -eq 1 ]; then note_ng "コード行に差分がある: ${f}"; continue; fi
   if [ ! -s "${tmp}/sb" ]; then note_rev "${f}（コード行が 0 行。全行コメントのファイルか。差分を目視で確かめる）"; continue; fi
-  syntax "${ext}" "${f}"; rn=$?
+  syntax "${ext}" "${wf}"; rn=$?
   if [ "${rn}" -eq 1 ]; then
     syntax "${ext}" "${base}"; rb=$?
     if [ "${rb}" -eq 0 ]; then note_ng "変更後に構文エラーになる（変更前は通る）: ${f}"; continue; fi
