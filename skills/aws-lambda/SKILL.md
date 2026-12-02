@@ -58,7 +58,7 @@ skills/aws-lambda/
 補足:
 
 - operation の入力・出力・エラー → `references/api/lambda-web/README.md`・`lambda-core/README.md`・`lambda-microvms/README.md` から各 `operations-1.md` のアンカーへ。型の定義は同じモデルの `shapes-1.md`
-- `ListTags` / `TagResource` / `UntagResource` は `lambda-core` と `lambda-microvms` の両方にあるため、必ずモデルを指定して引く
+- `ListTags` / `TagResource` / `UntagResource` は `lambda-web` と `lambda-microvms` の両方にあるため、必ずモデルを指定して引く
 - IAM ポリシーに書くアクション名（`lambda:CreateWebFunction` 等）・リソース ARN・condition key → `references/iam-actions/lambda.md`
 - `lambda-web` / `lambda-microvms` の `operations-1.md` の `Generated example (not in the official docs)` の要求行は、モデルの protocol と HTTP バインディング（method・URI）から組み立てたもので、値を含まない。`lambda-core` は要求行を持たず、モデルの `smithy.api#examples` を `Example from the model` として載せる
 - `IAM actions` 行には `iam:PassRole` など `lambda:` 以外のプレフィックスが並ぶ operation がある（`lambda-core` の `CreateNetworkConnector` 等）
