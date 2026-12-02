@@ -301,90 +301,46 @@ None
 
 ### bulk-operation-completed
 
-`--bulk-operation-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the bulk operation to describe.
-
-> Constraints:
-
-> - min: `37`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--bulk-operation-arn` | string | yes | The Amazon Resource Name (ARN) of the bulk operation to describe.<br>Constraints:<br>- min: `37`<br>- max: `1024` |
 
 ### contributor-insights-enabled
 
-`--table-name` (string) [required]
-
-> The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
-
-`--index-name` (string)
-
-> The name of the global secondary index to describe, if applicable.
-
-> Constraints:
-
-> - min: `3`
-> - max: `255`
-> - pattern: `[a-zA-Z0-9_.-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--table-name` | string | yes | The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
+| `--index-name` | string | no | The name of the global secondary index to describe, if applicable.<br>Constraints:<br>- min: `3`<br>- max: `255`<br>- pattern: `[a-zA-Z0-9_.-]+` |
 
 ### export-completed
 
-`--export-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) associated with the export.
-
-> Constraints:
-
-> - min: `37`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--export-arn` | string | yes | The Amazon Resource Name (ARN) associated with the export.<br>Constraints:<br>- min: `37`<br>- max: `1024` |
 
 ### import-completed
 
-`--import-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) associated with the table you’re importing to.
-
-> Constraints:
-
-> - min: `37`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--import-arn` | string | yes | The Amazon Resource Name (ARN) associated with the table you’re importing to.<br>Constraints:<br>- min: `37`<br>- max: `1024` |
 
 ### kinesis-streaming-destination-active
 
-`--table-name` (string) [required]
-
-> The name of the table being described. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--table-name` | string | yes | The name of the table being described. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
 
 ### table-exists
 
-`--table-name` (string) [required]
-
-> The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--table-name` | string | yes | The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
 
 ### table-not-exists
 
-`--table-name` (string) [required]
-
-> The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--table-name` | string | yes | The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
 
 ## Notes
 

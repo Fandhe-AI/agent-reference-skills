@@ -53,26 +53,11 @@ None
 
 ### hybrid-ad-updated
 
-`--directory-id` (string) [required]
-
-> The identifier of the hybrid directory for which to retrieve update information.
-
-> Constraints:
-
-> - pattern: `^d-[0-9a-f]{10}$`
-
-`--update-type` (string)
-
-> The type of update activities to retrieve. Valid values include `SelfManagedInstances` and `HybridAdministratorAccount` .
-
-> Possible values:
-
-> - `SelfManagedInstances`
-> - `HybridAdministratorAccount`
-
-`--next-token` (string)
-
-> The pagination token from a previous request to  DescribeHybridADUpdate . Pass null if this is the first request.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--directory-id` | string | yes | The identifier of the hybrid directory for which to retrieve update information.<br>Constraints:<br>- pattern: `^d-[0-9a-f]{10}$` |
+| `--update-type` | string | no | The type of update activities to retrieve. Valid values include `SelfManagedInstances` and `HybridAdministratorAccount` .<br>Possible values:<br>- `SelfManagedInstances`<br>- `HybridAdministratorAccount` |
+| `--next-token` | string | no | The pagination token from a previous request to  DescribeHybridADUpdate . Pass null if this is the first request. |
 
 ## Notes
 

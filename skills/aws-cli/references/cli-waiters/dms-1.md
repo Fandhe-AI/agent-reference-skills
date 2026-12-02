@@ -579,804 +579,122 @@ None
 
 ### endpoint-deleted
 
-`--filters` (list)
-
-> Filters applied to the endpoints.
-
-> Valid filter names: endpoint-arn | endpoint-type | endpoint-id | engine-name
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | Filters applied to the endpoints.<br>Valid filter names: endpoint-arn \| endpoint-type \| endpoint-id \| engine-name<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### extension-pack-associated
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the extension pack installation requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the extension pack installation requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-assessed
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model assessment requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model assessment requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-conversion-cancelled
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model conversion requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model conversion requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-converted
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model conversion requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model conversion requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-created
 
-`--filters` (list)
-
-> The filters to apply to the metadata model creation requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | The filters to apply to the metadata model creation requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### metadata-model-creation-cancelled
 
-`--filters` (list)
-
-> The filters to apply to the metadata model creation requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | The filters to apply to the metadata model creation requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` , `CANCELING` , `CANCELED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### metadata-model-exported-as-script
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model export requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model export requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-exported-to-target
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model export requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model export requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### metadata-model-imported
 
-`--migration-project-identifier` (string) [required]
-
-> The migration project name or Amazon Resource Name (ARN).
-
-> Constraints:
-
-> - max: `255`
-
-`--filters` (list)
-
-> The filters to apply to the metadata model import requests.
-
-> The following filter names are supported:
-
-> - `request-id` – The request identifier.
-> - `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--marker` (string)
-
-> Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .
-
-> If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.
-
-`--max-records` (integer)
-
-> The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--migration-project-identifier` | string | yes | The migration project name or Amazon Resource Name (ARN).<br>Constraints:<br>- max: `255` |
+| `--filters` | list | no | The filters to apply to the metadata model import requests.<br>The following filter names are supported:<br>- `request-id` – The request identifier.<br>- `status` – The request status. Valid values: `RECEIVED` , `IN_PROGRESS` , `SUCCESS` , `FAILED` .<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--marker` | string | no | Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by `MaxRecords` .<br>If `Marker` is returned by a previous response, there are more results available. The value of `Marker` is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged. |
+| `--max-records` | integer | no | The maximum number of records to include in the response. If more records exist than the specified `MaxRecords` value, DMS includes a pagination token in the response so that you can retrieve the remaining results. |
 
 ### replication-instance-available
 
-`--filters` (list)
-
-> Filters applied to replication instances.
-
-> Valid filter names: replication-instance-arn | replication-instance-id | replication-instance-class | engine-version
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | Filters applied to replication instances.<br>Valid filter names: replication-instance-arn \| replication-instance-id \| replication-instance-class \| engine-version<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### replication-instance-deleted
 
-`--filters` (list)
-
-> Filters applied to replication instances.
-
-> Valid filter names: replication-instance-arn | replication-instance-id | replication-instance-class | engine-version
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | Filters applied to replication instances.<br>Valid filter names: replication-instance-arn \| replication-instance-id \| replication-instance-class \| engine-version<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### replication-task-deleted
 
-`--filters` (list)
-
-> Filters applied to replication tasks.
-
-> Valid filter names: replication-task-arn | replication-task-id | migration-type | endpoint-arn | replication-instance-arn
-
-> (structure)
-
-> > Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.
-
-> > Name -> (string) [required]
-
-> > > The name of the filter as specified for a `Describe*` or similar operation.
-
-> > Values -> (list) [required]
-
-> > > The filter value, which can specify one or more values used to narrow the returned results.
-
-> > > (string)
-
-Shorthand Syntax:
-
-```
-Name=string,Values=string,string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Name": "string",
-    "Values": ["string", ...]
-  }
-  ...
-]
-```
-
-`--without-settings` | `--no-without-settings` (boolean)
-
-> An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose `true` ; otherwise, choose `false` (the default).
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--filters` | list | no | Filters applied to replication tasks.<br>Valid filter names: replication-task-arn \| replication-task-id \| migration-type \| endpoint-arn \| replication-instance-arn<br>(structure)<br>&nbsp;&nbsp;Identifies the name and value of a filter object. This filter is used to limit the number and type of DMS objects that are returned for a particular `Describe*` call or similar operation. Filters are used as an optional parameter for certain API operations.<br>&nbsp;&nbsp;Name -> (string) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The name of the filter as specified for a `Describe*` or similar operation.<br>&nbsp;&nbsp;Values -> (list) [required]<br>&nbsp;&nbsp;&nbsp;&nbsp;The filter value, which can specify one or more values used to narrow the returned results.<br>&nbsp;&nbsp;&nbsp;&nbsp;(string)<br>Shorthand Syntax:<br>`Name=string,Values=string,string ...`<br>JSON Syntax:<br>`[ { "Name": "string", "Values": ["string", ...] } ... ]`<br>`--without-settings` \| `--no-without-settings` (boolean)<br>An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose `true` ; otherwise, choose `false` (the default). |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ## Notes
 

@@ -52,25 +52,10 @@ None
 
 ### code-scan-succeeded
 
-`--environment-id` (string) [required]
-
-> Environment that owns the scan.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[a-z0-9]+`
-
-`--scan-run-id` (string) [required]
-
-> Scan to retrieve.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[a-z0-9]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--environment-id` | string | yes | Environment that owns the scan.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[a-z0-9]+` |
+| `--scan-run-id` | string | yes | Scan to retrieve.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[a-z0-9]+` |
 
 ## Notes
 

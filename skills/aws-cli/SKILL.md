@@ -83,7 +83,7 @@ skills/aws-cli/
 | AppConfig のデプロイ完了を待ちたい（`aws appconfig wait deployment-complete` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | Cloud Control API のリソース要求の成功を待ちたい（`aws cloudcontrol wait resource-request-success`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DynamoDB のテーブル作成・削除、export / import の完了を待ちたい（`aws dynamodb wait table-exists` / `table-not-exists` / `export-completed` / `import-completed` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| DMS のレプリケーションタスクの状態を待ちたい（`aws dms wait replication-task-running` 等。`replication-task-ready` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、その他は `dms-1.md`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| DMS のレプリケーションタスクの状態を待ちたい（`aws dms wait replication-task-ready` 等。`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、その他は `dms-1.md`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | DocumentDB のインスタンス状態を待ちたい（`aws docdb wait db-instance-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | CodeDeploy (deploy) のデプロイ成功を待ちたい（`aws deploy wait deployment-successful`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | `dsql` のクラスター・ストリームの状態を待ちたい（`aws dsql wait cluster-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |

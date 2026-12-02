@@ -170,71 +170,29 @@ None
 
 ### credential-provider-deleted
 
-`--credential-provider-pool-identifier` (string) [required]
-
-> Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
-
-`--credential-provider-identifier` (string) [required]
-
-> Identifies a credential provider. Accepts either the provider’s ARN or its service-generated ID; both refer to the same provider.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--credential-provider-pool-identifier` | string | yes | Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
+| `--credential-provider-identifier` | string | yes | Identifies a credential provider. Accepts either the provider’s ARN or its service-generated ID; both refer to the same provider.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
 
 ### credential-provider-pool-deleted
 
-`--credential-provider-pool-identifier` (string) [required]
-
-> Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--credential-provider-pool-identifier` | string | yes | Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
 
 ### credential-provider-pool-ready
 
-`--credential-provider-pool-identifier` (string) [required]
-
-> Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--credential-provider-pool-identifier` | string | yes | Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
 
 ### credential-provider-ready
 
-`--credential-provider-pool-identifier` (string) [required]
-
-> Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
-
-`--credential-provider-identifier` (string) [required]
-
-> Identifies a credential provider. Accepts either the provider’s ARN or its service-generated ID; both refer to the same provider.
-
-> Constraints:
-
-> - min: `1`
-> - max: `256`
-> - pattern: `(arn:aws(?:-cn|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}|[a-z0-9]{1,64})`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--credential-provider-pool-identifier` | string | yes | Identifies a credential provider pool. Accepts either the pool’s ARN or its service-generated ID; both refer to the same pool.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
+| `--credential-provider-identifier` | string | yes | Identifies a credential provider. Accepts either the provider’s ARN or its service-generated ID; both refer to the same provider.<br>Constraints:<br>- min: `1`<br>- max: `256`<br>- pattern: `(arn:aws(?:-cn\|-us-gov)?:credentialbroker:[a-z0-9-]+:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}\|[a-z0-9]{1,64})` |
 
 ## Notes
 

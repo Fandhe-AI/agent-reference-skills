@@ -170,59 +170,29 @@ None
 
 ### cluster-active
 
-`--identifier` (string) [required]
-
-> The ID of the cluster to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--identifier` | string | yes | The ID of the cluster to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
 
 ### cluster-not-exists
 
-`--identifier` (string) [required]
-
-> The ID of the cluster to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--identifier` | string | yes | The ID of the cluster to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
 
 ### stream-active
 
-`--cluster-identifier` (string) [required]
-
-> The ID of the cluster containing the stream to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
-
-`--stream-identifier` (string) [required]
-
-> The ID of the stream to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-identifier` | string | yes | The ID of the cluster containing the stream to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
+| `--stream-identifier` | string | yes | The ID of the stream to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
 
 ### stream-not-exists
 
-`--cluster-identifier` (string) [required]
-
-> The ID of the cluster containing the stream to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
-
-`--stream-identifier` (string) [required]
-
-> The ID of the stream to retrieve.
-
-> Constraints:
-
-> - pattern: `[a-z0-9]{26}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-identifier` | string | yes | The ID of the cluster containing the stream to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
+| `--stream-identifier` | string | yes | The ID of the stream to retrieve.<br>Constraints:<br>- pattern: `[a-z0-9]{26}` |
 
 ## Notes
 

@@ -66,9 +66,9 @@ None
 
 ### deployment-successful
 
-`--deployment-id` (string) [required]
-
-> The unique ID of a deployment associated with the user or Amazon Web Services account.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--deployment-id` | string | yes | The unique ID of a deployment associated with the user or Amazon Web Services account. |
 
 ## Notes
 
