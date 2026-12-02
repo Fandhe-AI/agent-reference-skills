@@ -7,9 +7,9 @@ user-invocable: false
 
 # aws-sdk-js
 
-AWS (Amazon Web Services) の AWS SDK for JavaScript v3 Developer Guide を収録するスキル。手書きガイドの全 4 部（14 カテゴリ 57 ページ、公式ガイド 75 ページ分）を収録している。
+AWS (Amazon Web Services) の AWS SDK for JavaScript v3 Developer Guide を収録するスキル。手書きガイドの全 4 部（14 カテゴリ 54 ページ、公式ガイド 72 ページ分。コンソール手順のチュートリアル 3 件は対象外）を収録している。
 
-- 収録済み: 下のディレクトリ構成の 14 カテゴリ（概要・認証・SDK の設定・service object・非同期呼び出し・リクエスト / レスポンス・JSON・ログ・DynamoDB の account-based endpoints・S3 checksum・サービス別と Lambda・Lex のコード例・セキュリティ・v3 移行の詳細）
+- 収録済み: 下のディレクトリ構成の 14 カテゴリ（概要・認証・SDK の設定・service object・非同期呼び出し・リクエスト / レスポンス・JSON・ログ・DynamoDB の account-based endpoints・S3 checksum・サービス別のコード例・セキュリティ・v3 移行の詳細）
 - 対象外: `@aws-sdk/client-*` の API リファレンス。各パッケージの API は AWS SDK for JavaScript v3 API Reference を参照する
 - `aws-services-index`（サービス名の逆引き）を別スキルとして追加予定
 
@@ -33,7 +33,7 @@ skills/aws-sdk-js/
     logging-aws-sdk-for-javascript-calls/     # logger、middleware ログ
     use-aws-account-based-endpoints-with/     # DynamoDB の accountIdEndpointMode
     amazon-s3-checksums/                      # S3 の ChecksumAlgorithm
-    code-examples-subset-with-guidance/       # サービス別のコード例、Lex のチュートリアル、ES6 / CommonJS、EC2 上の Node.js
+    code-examples-subset-with-guidance/       # サービス別のコード例、ES6 / CommonJS、EC2 上の Node.js
     security/                                 # IAM、データ保護・コンプライアンス・回復性、TLS の最小版の強制
     migrate-to-v3/                            # v2 → v3 の client constructor・credential provider・S3・DynamoDB document client・waiter / signer
 ```
@@ -54,7 +54,6 @@ skills/aws-sdk-js/
 - コードの無い公式ページには、同じスキルの関連ページから転記した例を `Snippet taken from <URL>` の行付きで置いてある（`setting-credentials.md`・`setting-credentials-node.md`・`calling-services-asynchronously.md`・`sdk-code-samples.md`）
 - 公式の誤記や食い違い（React Native の入門の IAM ポリシーなど）は原文のまま残し、`## Notes` に書く
 - コード例のカテゴリでは、サービスの索引ページを個別ページの `###` の節に統合してある（統合した URL は Notes の `- Source:` 行）。nvm の `curl | bash` は 3 段に分け、SNS の出力例の実在風の値はプレースホルダー化した（Adapted）
-- Lambda・Lex のチュートリアルは CloudFormation で IAM リソースを作り、Lex は guest 用の unauthenticated role を使うため、例示用の広い権限として扱い本番では絞る。公式コードの明らかな誤り（import の綴り・未定義変数・未 await）は Adapted で直し、`nodejs12.x` などの古い runtime は原文のまま `## Notes` に確認先を書く
 - `security/` は IAM・データ保護・コンプライアンス・回復性・インフラのセキュリティ（TLS 1.2 必須）を `security-iam.md` と `enforcing-tls.md` に統合した。`migrate-to-v3/` の `migrate-service-client-notes.md` は補足ドキュメントの表（`migrate-supp-docs`）を含む
 - 版の条件: DynamoDB の account-based endpoints は 3.656.0 以上、S3 の CRC32 既定は 3.729.0 以降
 - 版: ガイドの Document history の最新エントリは 2025-04-10、取得日は 2026-12-02
@@ -77,7 +76,6 @@ skills/aws-sdk-js/
 | DynamoDB の account-based endpoints（`accountIdEndpointMode`）を無効化したい | use-aws-account-based-endpoints-with | [README](references/use-aws-account-based-endpoints-with/README.md) |
 | S3 の checksum（`ChecksumAlgorithm`、事前計算、`@aws-sdk/lib-storage` の `Upload`）を使いたい | amazon-s3-checksums | [README](references/amazon-s3-checksums/README.md) |
 | ES6 の例を CommonJS（`require`）に変換、MediaConvert / Polly / Redshift / SES / SNS / Transcribe のコード例、EC2 に nvm で Node.js を用意 | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
-| Lex チャットボットのチュートリアル | code-examples-subset-with-guidance | [README](references/code-examples-subset-with-guidance/README.md) |
 | IAM・データ保護・コンプライアンスなどのセキュリティ、TLS の最小版（1.2 / 1.3）の強制・確認（`--tls-min-v1.2`、`minVersion`） | security | [README](references/security/README.md) |
 | v2 の config / credential provider / S3 / DynamoDB document client / waiter・signer を v3 に置き換えたい | migrate-to-v3 | [README](references/migrate-to-v3/README.md) |
 
