@@ -39,6 +39,8 @@ The following is an example of using the AWS CDK Constructs Library to create an
 
 **Example**  
 
+Adapted (not in the official docs): the default-value comment on `publicLoadBalancer` is corrected from false to true (the construct's default is true, so omitting it creates an internet-facing load balancer).
+
 ```javascript
 export class MyEcsConstructStack extends Stack {
   constructor(scope: App, id: string, props?: StackProps) {
@@ -59,11 +61,13 @@ export class MyEcsConstructStack extends Stack {
       desiredCount: 6, // Default is 1
       taskImageOptions: { image: ecs.ContainerImage.fromRegistry("amazon/amazon-ecs-sample") },
       memoryLimitMiB: 2048, // Default is 512
-      publicLoadBalancer: true // Default is false
+      publicLoadBalancer: true // Default is true
     });
   }
 }
 ```
+
+Adapted (not in the official docs): the default-value comment on `publicLoadBalancer` is corrected from false to true (the construct's default is true, so omitting it creates an internet-facing load balancer).
 
 ```javascript
 class MyEcsConstructStack extends Stack {
@@ -85,13 +89,15 @@ class MyEcsConstructStack extends Stack {
       desiredCount: 6, // Default is 1
       taskImageOptions: { image: ecs.ContainerImage.fromRegistry("amazon/amazon-ecs-sample") },
       memoryLimitMiB: 2048, // Default is 512
-      publicLoadBalancer: true // Default is false
+      publicLoadBalancer: true // Default is true
     });
   }
 }
 
 module.exports = { MyEcsConstructStack }
 ```
+
+Adapted (not in the official docs): the default-value comment on `public_load_balancer` is corrected from false to true (the construct's default is true, so omitting it creates an internet-facing load balancer).
 
 ```python
 class MyEcsConstructStack(Stack):
@@ -110,7 +116,7 @@ class MyEcsConstructStack(Stack):
       task_image_options=ecs_patterns.ApplicationLoadBalancedTaskImageOptions(
           image=ecs.ContainerImage.from_registry("amazon/amazon-ecs-sample")),
       memory_limit_mib=2048,      # Default is 512
-      public_load_balancer=True)  # Default is False
+      public_load_balancer=True)  # Default is True
 ```
 
 This class produces an AWS CloudFormation template of more than 500 lines. Deploying the AWS CDK app produces more than 50 resources of the following types:
@@ -173,6 +179,7 @@ Each sub-module has an overview that includes information about how to use its A
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/home.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/home.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/reference.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10): merged as "AWS CDK API reference" (decision 2026-12-02).
+- Corrected from the official docs: the example comments said the default of `publicLoadBalancer` / `public_load_balancer` is false, but the default is true. Pass `false` / `False` explicitly for an internal load balancer.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source code tabs of the ECS example are `javascript` (TypeScript), `javascript` (JavaScript) and `python`; the Java, C# and Go tabs were omitted.
 - Intentionally public: the example sets `publicLoadBalancer: true` / `public_load_balancer=True`, which exposes the load balancer to the internet. Narrow it (for example, an internal load balancer or restricted security groups) for real workloads.

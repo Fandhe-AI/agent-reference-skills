@@ -46,6 +46,8 @@ To learn more about AWS CDK core concepts, see the topics in this section.
 
 Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/home.html
 
+Adapted (not in the official docs): the default-value comment on `public_load_balancer` is corrected from false to true (the construct's default is true, so omitting it creates an internet-facing load balancer).
+
 ```python
 class MyEcsConstructStack(Stack):
 
@@ -63,12 +65,13 @@ class MyEcsConstructStack(Stack):
       task_image_options=ecs_patterns.ApplicationLoadBalancedTaskImageOptions(
           image=ecs.ContainerImage.from_registry("amazon/amazon-ecs-sample")),
       memory_limit_mib=2048,      # Default is 512
-      public_load_balancer=True)  # Default is False
+      public_load_balancer=True)  # Default is True
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/core-concepts.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/core-concepts.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the example comments said the default of `publicLoadBalancer` / `public_load_balancer` is false, but the default is true. Pass `false` / `False` explicitly for an internal load balancer.
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/home.html (retrieved 2026-12-02): the source page has no code, so the Python stack and construct example of the "What is the AWS CDK?" page (see `home.md`) is shown here to illustrate how a stack contains constructs.
 - Intentionally public: the borrowed example sets `public_load_balancer=True`, which exposes the load balancer to the internet. Narrow it for real workloads.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `**text **`) were removed; the wording is unchanged.
