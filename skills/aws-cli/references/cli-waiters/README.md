@@ -29,3 +29,6 @@
 | aws ec2 wait (part 1 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (10 waiters) | [ec2-1.md](./ec2-1.md) |
 | aws ec2 wait (part 2 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (5 waiters) | [ec2-2.md](./ec2-2.md) |
 | aws ec2 wait (part 3 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (10 waiters) | [ec2-3.md](./ec2-3.md) |
+| aws ec2 wait (part 4 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-4.md](./ec2-4.md) |
+| aws ec2 wait (part 5 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-5.md](./ec2-5.md) |
+| aws ec2 wait (part 6 of 7) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [ec2-6.md](./ec2-6.md) |
