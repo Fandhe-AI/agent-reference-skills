@@ -1,16 +1,17 @@
 ---
 name: aws-s3
 description: >
-  AWS (Amazon Web Services) の Amazon S3 Control API (s3-control)。CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・TagResource・UpdateJobStatus 等 operation 表・データ型、IAM アクション (s3: / s3-outposts: / s3express: / sso: / iam:PassRole)、boto3 メソッド名・AWS CLI コマンド名 (s3control)。
+  AWS (Amazon Web Services) の Amazon S3 Control API (s3-control) と Amazon S3 データ型 (s3 shapes: NoSuchBucket・StorageClass・LifecycleRule)。CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・TagResource・UpdateJobStatus 等 operation 表・データ型、IAM アクション (s3: / s3-outposts: / s3express: / sso: / iam:PassRole)、boto3 メソッド名・AWS CLI コマンド名 (s3control)。
 user-invocable: false
 ---
 
 # aws-s3
 
-AWS (Amazon Web Services) の Amazon S3 系スキル。**現時点で収録しているのは S3 Control API (`s3-control` モデル) の全 operation**。
+AWS (Amazon Web Services) の Amazon S3 系スキル。**現時点で収録しているのは S3 Control API (`s3-control` モデル) の全 operation と、S3 API 本体 (`s3` モデル) のデータ型**。
 
 - 収録済み: S3 Control の API operation 表（97 operation。`operations-1.md` = `AssociateAccessGrantsIdentityCenter` 〜 `ListAccessPointsForDirectoryBuckets`、`operations-2.md` = `ListAccessPointsForObjectLambda` 〜 `Update*`）、データ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）、各 operation の IAM アクション・boto3 メソッド名・AWS CLI コマンド名
-- 未収録（今後追加）: S3 API 本体（`s3` モデル）、`s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
+- 収録済み（S3 API 本体のデータ型）: `s3` モデルのデータ型・エラー型（`api/s3/shapes-1.md`・`shapes-2.md`。構造体・列挙型・エラー型。`NoSuchBucket`・`StorageClass`・`LifecycleRule` 等）
+- 未収録（今後追加）: S3 API 本体（`s3` モデル）の operation（`GetObject`・`PutObject` 等）、`s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
@@ -30,6 +31,10 @@ skills/aws-s3/
         operations-2.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名（part 2/2）
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
+      s3/
+        README.md                 # s3 のデータ型の索引
+        shapes-1.md               # S3 API 本体のデータ型・エラー型（part 1/2）
+        shapes-2.md               # S3 API 本体のデータ型・エラー型（part 2/2）
 ```
 
 ## 探索手順
@@ -43,7 +48,8 @@ skills/aws-s3/
 補足:
 
 - operation の入力・出力・エラー → `references/api/s3-control/README.md` から `operations-1.md` / `operations-2.md` のアンカーへ。型の定義は `shapes-1.md` / `shapes-2.md`
-- `s3-control/README.md` は S3 Control の全 operation の索引。`CreateBucket`・`GetBucket`・`DeleteBucket` は Outposts バケットの operation で、S3 API 本体（`s3` モデル）の同名 operation は未収録
+- S3 API 本体のデータ型・エラー型（`NoSuchBucket`・`BucketAlreadyExists`・`StorageClass`・`LifecycleRule` 等）→ `references/api/s3/README.md` から `shapes-1.md` / `shapes-2.md` のアンカーへ。`s3` の operation ページは未収録
+- `s3-control/README.md` は S3 Control の全 operation の索引。`CreateBucket`・`GetBucket`・`DeleteBucket` は Outposts バケットの operation で、S3 API 本体（`s3` モデル）の同名 operation は未収録（`s3` はデータ型のみ収録）
 - ページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol（`restXml`）と HTTP バインディング（`smithy.api#http`）から組み立てたもので、値と本文を含まない
 - `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（「API operations defined by」節の項目が、アクション表のリンクから別 API の同名 operation のものと分かった場合を含む。理由は各ページの Notes）。Outposts 上のバケットを対象にする operation（`PutBucketReplication`・`PutBucketTagging` 等）は `s3-outposts:` のアクションに対応する。アクション表がその operation 自身の API Reference ページへリンクしているアクション（`s3express:TagResource` 等）も併記し、Notes に「Added from the actions table」として根拠のリンクを書く。`Also named in the description` 行は、operation の説明文が名指ししているが Service Authorization Reference が対応づけていない権限（`iam:PassRole` 等）を示す。1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む。Access Grants 系は `sso:` / `identitystore:` のアクションも対応する）が対応する場合がある
 - `s3:` プレフィックスのアクション単位の説明・リソース型・condition key は未収録（今後追加）
@@ -66,13 +72,15 @@ skills/aws-s3/
 | operation に対応する IAM アクション（`s3:` / `s3-outposts:` / `s3express:`）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 | S3 Control のデータ型（構造体・列挙型・エラー型）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 
+| S3 のデータ型（`StorageClass`・`LifecycleRule`・`ReplicationRule`・`Tagging`・`NoSuchBucket` 等のエラー型）を知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
+
 `samples/` と `scripts/` は本スキルに無い。
 
 ## 出典・ライセンス・改変
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。S3 Control は `models/s3-control/service/2018-08-20/s3-control-2018-08-20.json`
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。S3 Control は `models/s3-control/service/2018-08-20/s3-control-2018-08-20.json`、S3 のデータ型は `models/s3/service/2006-03-01/s3-2006-03-01.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_s3.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `s3control/2018-08-20/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `s3control` ページに載るコマンドのみ
