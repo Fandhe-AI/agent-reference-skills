@@ -93,10 +93,10 @@ const getObjectInput: NoUndefined<GetObjectCommandInput> = {
   SSECustomerAlgorithm: undefined,
 };
 
-const get = s3.send(new GetObjectCommand(getObjectInput));
+const get = await s3.send(new GetObjectCommand(getObjectInput));
 
 // outputs are still transformed.
-await get.Body.TransformToString();
+await get.Body.transformToString();
 ```
 
 #### Scenario: narrowing a Smithy-TypeScript generated client's output payload blob types
@@ -128,6 +128,7 @@ const body2: SdkStream<IncomingMessage> = (await s3NarrowType.send(new GetObject
 ```
 
 ## Notes
+- Corrected from the official docs: the `GetObjectCommand` example did not await `s3.send(...)` and called `Body.TransformToString()`; the SDK method is `transformToString()` on the awaited response.
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/creating-and-calling-service-objects.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/creating-and-calling-service-objects.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 

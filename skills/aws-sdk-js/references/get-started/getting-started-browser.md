@@ -63,14 +63,29 @@ To enable access to a Amazon S3 bucket in your web app, use the unauthenticated 
 
 1. Choose the name of the role that you want to modify (for example, *getStartedRole*), and then choose the **Permissions** tab.
 
-1. Choose **Add permissions** and then choose **Attach policies**.
+1. Choose **Add permissions**.
 
-1. In the **Add permissions** page for this role, find and then select the check box for **AmazonS3ReadOnlyAccess**.
+1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to listing your example bucket (replace `getstartedbucket` with your bucket name):
+
+   Adapted (not in the official docs): the official step attaches the managed policy **AmazonS3ReadOnlyAccess** to the guest role; it is replaced with a policy scoped to one bucket and the `s3:ListBucket` operation.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": "s3:ListBucket",
+         "Resource": "arn:aws:s3:::getstartedbucket"
+       }
+     ]
+   }
+   ```
 
 > [!NOTE]
 > You can use this process to enable access to any AWS service.
 
-1. Choose **Add permissions**.
+1. Review and create the policy.
 
 After you create your Amazon Cognito identity pool and add permissions for Amazon S3 to your IAM role for unauthenticated users, you are ready to add and configure a Amazon S3 bucket.
 
@@ -189,7 +204,7 @@ To clean up the resources you created during this tutorial, do the following:
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-browser.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-browser.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - The CORS JSON in this page uses `"AllowedOrigins": ["*"]` and `"AllowedHeaders": ["*"]`. It is intentionally broad so the tutorial works from any origin; in a real bucket, list only your own origins.
-- The tutorial gives the unauthenticated (guest) Amazon Cognito role read access to Amazon S3 so that anyone who opens the page can list the bucket. Scope the policy to the operations and buckets you need in a real application.
+- Adapted from the official docs: the guest role gets an inline policy allowing only `s3:ListBucket` on the example bucket instead of **AmazonS3ReadOnlyAccess**, so guests cannot read other buckets. Anyone who opens the page can still list that bucket; scope it further in a real application.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 
 ## Related

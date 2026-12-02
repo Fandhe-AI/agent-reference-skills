@@ -15,7 +15,7 @@ import {
 } from "@aws-sdk/client-dynamodb";
 const dbClient = new DynamoDBClient({ region: 'us-west-2' });
 
-dbClient.listtables(new ListTablesCommand({}))
+dbClient.send(new ListTablesCommand({}))
   .then(response => {
     console.log(response.TableNames.join('\n'));
   })
@@ -35,9 +35,9 @@ In the following example, an AWS Lambda function must make three asynchronous ca
 ```javascript
 const values = await Promise.all([firstPromise, secondPromise, thirdPromise]);
 
-console.log("Value 0 is " + values[0].toString);
-console.log("Value 1 is " + values[1].toString);
-console.log("Value 2 is " + values[2].toString);
+console.log("Value 0 is " + values[0].toString());
+console.log("Value 1 is " + values[1].toString());
+console.log("Value 2 is " + values[2].toString());
 
 return values;
 ```
@@ -49,6 +49,7 @@ Support for native JavaScript promises (ECMAScript 2015) depends on the JavaScri
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/using-promises.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/using-promises.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Corrected from the official docs: the first example called the non-existent `dbClient.listtables(...)`; it is `dbClient.send(new ListTablesCommand({}))`. The `Promise.all` example now calls `toString()` instead of concatenating the method reference.
 
 ## Related
 

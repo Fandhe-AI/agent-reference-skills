@@ -16,8 +16,10 @@ For more information about `webpack`, see the [webpack module bundler](https://w
 
 To install the `webpack` module bundler, you must first have npm, the Node.js package manager, installed. Type the following command to install the `webpack` CLI and JavaScript module.
 
+Adapted (not in the official docs): `webpack-cli` is added because `npm run build` runs the `webpack` command, which needs the CLI package.
+
 ```javascript
-npm install --save-dev webpack
+npm install --save-dev webpack webpack-cli
 ```
 
 To use the `path` module for working with file and directory paths, which is installed automatically with webpack, you might need to install the Node.js `path-browserify` package.
@@ -90,7 +92,8 @@ The following is an example `package.json` file that demonstrates adding `webpac
     "@aws-sdk/client-s3": "^3.32.0"
   },
   "devDependencies": {
-    "webpack": "^5.0.0"
+    "webpack": "^5.0.0",
+    "webpack-cli": "^5.0.0"
   }
 }
 ```
@@ -146,6 +149,7 @@ module.exports = {
    // Enable WebPack to use the 'path' package.
    resolve:{
   fallback: { path: require.resolve("path-browserify")}
+  },
    /**
    * In Webpack version v2.0.0 and earlier, you must tell
    * webpack how to use "json-loader" to load 'json' files.
@@ -174,6 +178,7 @@ If you work with the SDK outside of an environment that enforces CORS in your br
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/webpack.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/webpack.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/building-sdk-for-browsers.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/building-sdk-for-browsers.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Build the SDK for Browsers" (decision 2026-12-02).
+- Corrected from the official docs: the Node.js `webpack.config.js` example left `resolve` unclosed (closing brace added), and `webpack-cli` was added to the install command and `devDependencies` of the `package.json` example (the `webpack` command used by `npm run build` is provided by it).
 
 ## Related
 

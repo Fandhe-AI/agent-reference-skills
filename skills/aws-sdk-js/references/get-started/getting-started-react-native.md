@@ -39,7 +39,7 @@ This section provides the minimal setup needed to complete this tutorial. You sh
 - You must establish how your code authenticates with AWS when developing with AWS services. For more information, see [SDK authentication with AWS](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-your-credentials.html).
 
 > [!NOTE]
-> The IAM role for this example should be set to use **AmazonS3FullAccess** permissions.
+> Adapted (not in the official docs): the official note recommends **AmazonS3FullAccess** for the IAM role. Do not grant it to the unauthenticated guest role; Step 2 uses a policy scoped to throwaway buckets instead.
 
 ### Step 1: Create an Amazon Cognito Identity Pool
 
@@ -82,14 +82,29 @@ To enable browser script access to Amazon S3 to create and delete an Amazon S3 b
 
 1. Choose the name of the role that you want to modify (for example, *getStartedRole*), and then choose the **Permissions** tab.
 
-1. Choose **Add permissions** and then choose **Attach policies**.
+1. Choose **Add permissions**.
 
-1. In the **Add permissions** page for this role, find and then select the check box for **AmazonS3ReadOnlyAccess**.
+1. Instead of attaching a managed policy, choose **Create inline policy**, switch to the **JSON** tab, and enter a policy limited to the bucket operations the app uses and to bucket names with a practice prefix (replace `getstarted-react-*` with your prefix):
+
+   Adapted (not in the official docs): the official step attaches **AmazonS3ReadOnlyAccess**, which does not allow the `CreateBucket` / `DeleteBucket` calls the app makes; it is replaced with a policy scoped to those two operations on prefixed practice buckets.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["s3:CreateBucket", "s3:DeleteBucket"],
+         "Resource": "arn:aws:s3:::getstarted-react-*"
+       }
+     ]
+   }
+   ```
 
 > [!NOTE]
 > You can use this process to enable access to any AWS service.
 
-1. Choose **Add permissions**.
+1. Review and create the policy.
 
 After you create your Amazon Cognito identity pool and add permissions for Amazon S3 to your IAM role for unauthenticated users, you are ready to build the app.
 
@@ -115,10 +130,10 @@ These packages and their associated code are installed in the `node_modules` sub
 
 For more information about installing Node.js packages, see [Downloading and installing packages locally](https://docs.npmjs.com/downloading-and-installing-packages-locally) and [Creating Node.js modules](https://docs.npmjs.com/creating-node-js-modules) on the [npm (Node.js package manager) website](https://www.npmjs.com/). For information about downloading and installing the AWS SDK for JavaScript, see [Install the SDK for JavaScript](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-up.html#installing-jssdk).
 
-Install other dependencies required for authentication.
+Install other dependencies required for authentication and the polyfills imported in `App.tsx`.
 
 ```javascript
-npm install @aws-sdk/client-cognito-identity @aws-sdk/credential-provider-cognito-identity
+npm install @aws-sdk/client-cognito-identity @aws-sdk/credential-providers react-native-get-random-values react-native-url-polyfill
 ```
 
 ### Step 5: Write the React Native code
@@ -335,8 +350,8 @@ Here are variations on this application you can use to further explore using the
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-react-native.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
-- The tutorial gives the unauthenticated (guest) Amazon Cognito role Amazon S3 access so that anyone who runs the app can use it. Scope the policy to the operations and buckets you need in a real application.
-- Source inconsistency: the Note under "Prerequisite tasks" says the IAM role should use `AmazonS3FullAccess`, while Step 2 attaches `AmazonS3ReadOnlyAccess`. Both statements are kept as written.
+- Adapted from the official docs: the guest role gets an inline policy limited to `s3:CreateBucket` / `s3:DeleteBucket` on `getstarted-react-*` buckets. The official text recommends **AmazonS3FullAccess** (Prerequisite note) and attaches **AmazonS3ReadOnlyAccess** (Step 2), which contradict each other and neither fits the app; both were replaced. Bucket names must start with the prefix, and `getstarted-react-*` is an example.
+- Adapted from the official docs: Step 4 installs `@aws-sdk/credential-providers`, `react-native-get-random-values` and `react-native-url-polyfill` (the official list named `@aws-sdk/credential-provider-cognito-identity`), matching the imports in Step 5.
 - The app calls `CreateBucketCommand` and `DeleteBucketCommand`; the Delete Bucket button deletes the bucket whose name is typed in. Use a throwaway bucket name.
 - Boundary: the Amazon S3 here is AWS. Cloudflare R2, Google Cloud Storage and Supabase Storage are covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills.
 

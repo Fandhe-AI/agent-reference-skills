@@ -185,11 +185,16 @@ To call these commands in the recommended async/await pattern, use the following
 
 For example, the following example creates a DynamoDB table using the recommended async/await pattern.
 
+Adapted (not in the official docs): `KeySchema`, `AttributeDefinitions` and `BillingMode` are added to `tableParams` because `CreateTable` requires them (the official example only set `TableName`).
+
 ```javascript
 import { DynamoDB, CreateTableCommand } from "@aws-sdk/client-dynamodb";
 const dynamodb = new DynamoDB({ region: "us-west-2" });
 const tableParams = {
-  TableName: {{TABLE_NAME}}
+  TableName: {{TABLE_NAME}},
+  KeySchema: [{ AttributeName: "id", KeyType: "HASH" }],
+  AttributeDefinitions: [{ AttributeName: "id", AttributeType: "S" }],
+  BillingMode: "PAY_PER_REQUEST"
 };
 
 try {
@@ -216,13 +221,18 @@ const { DynamoDB } = require('@aws-sdk/client-dynamodb');
 
 The following example uses the v2 `createTable` command to create a DynamoDB table using the recommended async/await pattern.
 
+Adapted (not in the official docs): `async function run() => {` is a syntax error and is `async function run() {`; `KeySchema`, `AttributeDefinitions` and `BillingMode` are added because `CreateTable` requires them.
+
 ```javascript
 const { DynamoDB } = require('@aws-sdk/client-dynamodb');
 const dynamoDB = new DynamoDB({ region: 'us-west-2' });
 var tableParams = {
-  TableName: {{TABLE_NAME}}
+  TableName: {{TABLE_NAME}},
+  KeySchema: [{ AttributeName: "id", KeyType: "HASH" }],
+  AttributeDefinitions: [{ AttributeName: "id", AttributeType: "S" }],
+  BillingMode: "PAY_PER_REQUEST"
 };
-async function run() => {
+async function run() {
   try {
     const data = await dynamoDB.createTable(tableParams);
     console.log("Success", data);
@@ -262,6 +272,8 @@ In v3, you can use a new middleware stack to control the lifecycle of an operati
 
 The following example adds a custom header to a Amazon DynamoDB client (which we created and showed earlier) using middleware. The first argument is a function that accepts `next`, which is the next middleware stage in the stack to call, and `context`, which is an object that contains some information about the operation being called. The function returns a function that accepts `args`, which is an object that contains the parameters passed to the operation and the request. It returns the result from calling the next middleware with `args`.
 
+Adapted (not in the official docs): the example sent an Amazon S3 `PutObjectCommand` through a DynamoDB client; it now sends `ListTablesCommand` (import it from `@aws-sdk/client-dynamodb`).
+
 ```javascript
 dbclient.middlewareStack.add(
   (next, context) => args => {
@@ -275,12 +287,13 @@ dbclient.middlewareStack.add(
   }
 );
 
-dbclient.send(new PutObjectCommand(params));
+dbclient.send(new ListTablesCommand({}));
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Corrected from the official docs: `async function run() => {` was a syntax error; the `CreateTable` examples now include the required `KeySchema` and `AttributeDefinitions` (and `BillingMode`); the middleware example sends `ListTablesCommand` from the DynamoDB client instead of S3 `PutObjectCommand`.
 
 ## Related
 

@@ -12,6 +12,8 @@ This lets you set an upper bound on the number of concurrent requests to a given
 
 The following example shows how to set `maxSockets` for a DynamoDB client.
 
+Adapted (not in the official docs): the semicolon after `new NodeHttpHandler({...})` inside the client config object is a syntax error and is replaced with a comma.
+
 ```javascript
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { NodeHttpHandler } from "@smithy/node-http-handler";
@@ -24,7 +26,7 @@ let dynamodbClient = new DynamoDBClient({
   requestHandler: new NodeHttpHandler({
     requestTimeout: 3_000,
     httpsAgent: agent
-  });
+  }),
 });
 ```
 
@@ -46,6 +48,7 @@ const client = new DynamoDBClient({
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/node-configuring-maxsockets.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/node-configuring-maxsockets.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Corrected from the official docs: `}); });` after `new NodeHttpHandler({...` was a syntax error; it is `}), });`.
 
 ## Related
 

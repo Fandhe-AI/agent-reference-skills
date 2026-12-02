@@ -87,17 +87,25 @@ const creds = fromCognitoIdentityPool({
 
 #### Switch to Authenticated User
 
-When an unauthenticated user logs in to an identity provider and you have a token, you can switch the user from unauthenticated to authenticated by calling a custom function that updates the credentials object and adds the `logins` token.
+When an unauthenticated user logs in to an identity provider and you have a token, you can switch the user from unauthenticated to authenticated by calling a custom function that creates a new credentials provider with the `logins` token.
+
+Adapted (not in the official docs): the official example mutated `creds.params.Logins` and `creds.expired`, which are AWS SDK for JavaScript v2 properties that the v3 provider does not have. In v3, create a new `fromCognitoIdentityPool` provider with `logins` and use it for new clients.
 
 ```javascript
 // Called when an identity provider has a token for a logged in user
 function userLoggedIn(providerName, token) {
-  creds.params.Logins = creds.params.logins || {};
-  creds.params.Logins[providerName] = token;
-
-  // Expire credentials to refresh them on the next request
-  creds.expired = true;
+  return fromCognitoIdentityPool({
+    identityPoolId: '{{IDENTITY_POOL_ID}}',
+    clientConfig: { region: {{REGION}} }, // Configure the underlying CognitoIdentityClient.
+    logins: { [providerName]: token },
+  });
 }
+
+// Use the returned provider for clients created after login.
+const s3Client = new S3Client({
+  region: {{REGION}},
+  credentials: userLoggedIn(providerName, token),
+});
 ```
 
 ### Set credentials in a web browser
@@ -116,6 +124,7 @@ There are several ways to supply your credentials to the SDK from browser script
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/loading-browser-credentials-cognito.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/loading-browser-credentials-cognito.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10)
+- Adapted from the official docs: the official "Switch to Authenticated User" example used the v2 `creds.params.Logins` / `creds.expired` properties; it now builds a new `fromCognitoIdentityPool` provider with `logins`.
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-browser.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-browser.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Set credentials in a web browser" (decision 2026-12-02).
 
 ## Related
