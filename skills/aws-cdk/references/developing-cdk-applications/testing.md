@@ -275,7 +275,7 @@ app.synth()
 
 Our example stack includes a Lambda function that starts our state machine. We must provide the source code for this function so the CDK can bundle and deploy it as part of creating the Lambda function resource.
 - Create the folder `start-state-machine` in the app’s main directory.
-- In this folder, create at least one file. For example, you can save the following code in `start-state-machines/index.js`.
+- In this folder, create at least one file. For example, you can save the following code in `start-state-machine/index.js`.
 
   ```javascript
   exports.handler = async function (event, context) {
@@ -626,7 +626,13 @@ For example, if we have this `DeadLetterQueue` construct:
 
 **Example**
 
+Adapted (not in the official docs): imports added so each definition is self-contained.
+
 ```javascript
+import { Construct } from 'constructs';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
+
 export class DeadLetterQueue extends sqs.Queue {
   public readonly messagesInQueueAlarm: cloudwatch.IAlarm;
 
@@ -645,6 +651,9 @@ export class DeadLetterQueue extends sqs.Queue {
 ```
 
 ```javascript
+const sqs = require('aws-cdk-lib/aws-sqs');
+const cloudwatch = require('aws-cdk-lib/aws-cloudwatch');
+
 class DeadLetterQueue extends sqs.Queue {
 
   constructor(scope, id) {
@@ -664,6 +673,10 @@ module.exports = { DeadLetterQueue }
 ```
 
 ```python
+from constructs import Construct
+from aws_cdk import aws_cloudwatch as cloudwatch, aws_sqs as sqs
+
+
 class DeadLetterQueue(sqs.Queue):
     def __init__(self, scope: Construct, id: str):
         super().__init__(scope, id)
