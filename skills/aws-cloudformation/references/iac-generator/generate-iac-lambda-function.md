@@ -39,13 +39,13 @@ To include `AWS::Lambda::Function` resources in a generated template, you must d
 
 1. Open the generated template in the IaC generator console and choose the **Import edited template** button.
 
-****If you store your Lambda code as in a zip file**, you can update your template using the following instructions:**
+****If you store your Lambda code as a zip file**, you can update your template using the following instructions:**
 
 1. Download the generated template.
 
 1. Remove the properties and corresponding parameters for the `Code/S3Bucket` and `Code/S3Key` properties from the generated template.
 
-1. Replace the removed properties in the generated template with the `Code/ZipFile` property.
+1. Replace the removed properties in the generated template with the `Code/S3Bucket` and `Code/S3Key` properties of the uploaded zip package (`Code/ZipFile` is only for inline source code, not for a zip package).
 
 1. Open the generated template in the IaC generator console and choose the **Import edited template** button.
 
@@ -53,13 +53,11 @@ To include `AWS::Lambda::Function` resources in a generated template, you must d
 
 1. Use the AWS Lambda [`GetFunction`](https://docs.aws.amazon.com/lambda/latest/api/API_GetFunction.html) API action (for example, by using the [`aws lambda get-function`](https://docs.aws.amazon.com/cli/latest/reference/lambda/get-function.html) AWS CLI command.
 
-1. In the response, the `RepositoryType` parameter is `S3` if the code is in a Amazon S3 bucket, or `ECR` if the code is in an Amazon ECR repository.
+1. In the response, check the `Code/RepositoryType` value. It is `S3` if the code is a zip package, or `ECR` if the code is a container image in an Amazon ECR repository.
 
-1. In the response, the `Location` parameter contains a pre-signed URL that you can use to download the deployment package for 10 minutes. Download the code.
+1. If `RepositoryType` is `S3`: the `Code/Location` value contains a pre-signed URL that you can use to download the deployment package for 10 minutes. Download the code, upload it to an Amazon S3 bucket, then run an import operation with the generated template and provide the bucket name and key as parameter values.
 
-1. Upload the code to a Amazon S3 bucket.
-
-1. Run an import operation with t he generated template and provide the bucket name and key as parameter values.
+1. If `RepositoryType` is `ECR`: there is no `Code/Location` download URL for a zip package. Use the `Code/ImageUri` (or `Code/ResolvedImageUri`) value from the response, set it as the `Code/ImageUri` property in the generated template in place of `Code/S3Bucket` and `Code/S3Key`, and run the import operation.
 
 Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.html
 
@@ -72,6 +70,7 @@ aws cloudformation create-generated-template --region {{us-east-1}} \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/generate-IaC-lambda-function.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/generate-IaC-lambda-function.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the zip-file steps use `Code/S3Bucket` and `Code/S3Key` instead of `Code/ZipFile` (which is for inline source code only), and the no-copy steps branch on `RepositoryType` because ECR image functions have no zip download `Location`.
 - Scope: the Lambda function itself (code, runtimes, deployment) is not covered here; for serverless runtimes on other platforms see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.html (retrieved 2026-12-02): the command that generates the template whose Lambda function warnings this page resolves. The source page has no code of its own.
 

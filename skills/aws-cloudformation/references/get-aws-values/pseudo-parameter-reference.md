@@ -75,7 +75,7 @@ The following examples create two resources: an Amazon SNS topic and a CloudWatc
                 "EvaluationPeriods": 1,
                 "Threshold": 80,
                 "ComparisonOperator": "GreaterThanThreshold",
-                "AlarmActions": [{ "Fn::Sub": "arn:aws:sns:${AWS::Region}:${AWS::AccountId}:${MyNotificationTopic}" }]
+                "AlarmActions": [{ "Ref": "MyNotificationTopic" }]
             }
         }
     }
@@ -103,7 +103,7 @@ Resources:
       Threshold: 80
       ComparisonOperator: GreaterThanThreshold
       AlarmActions:
-        - !Sub arn:aws:sns:${AWS::Region}:${AWS::AccountId}:${MyNotificationTopic}
+        - !Ref MyNotificationTopic
 ```
 
 #### Using AWS::NotificationARNs
@@ -265,6 +265,7 @@ This parameter is particularly useful when constructing URLs for AWS service end
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Adapted (not in the official docs): the `AlarmActions` examples in the CloudWatch alarm example use `Ref` on the `AWS::SNS::Topic` resource directly, because `Ref` on an `AWS::SNS::Topic` returns the topic ARN; the source builds an ARN from `${MyNotificationTopic}`, which would duplicate the ARN prefix.
 
 ## Related
 

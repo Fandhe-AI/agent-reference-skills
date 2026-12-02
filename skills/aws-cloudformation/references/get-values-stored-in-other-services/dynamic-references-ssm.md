@@ -80,7 +80,7 @@ Resources:
 
 #### Custom AMI ID parameter
 
-The following example creates an EC2 launch template that references a custom AMI ID stored in the Parameter Store. The dynamic reference retrieves the AMI ID from version {{`2`}} of the `{{golden-ami}}` parameter any time an instance is launched from the launch template.
+The following example creates an EC2 launch template that references a custom AMI ID stored in the Parameter Store. The dynamic reference retrieves the AMI ID from version {{`2`}} of the `{{golden-ami}}` parameter when CloudFormation processes the stack operation.
 
 ##### JSON
 
@@ -120,6 +120,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: `{{resolve:ssm:...}}` is resolved by CloudFormation during the stack create or update operation, and the launch template stores the resolved AMI ID. Parameter Store is not queried each time an instance is launched; to pick up a new parameter value, run a stack update. Resolution of a Systems Manager parameter at EC2 instance launch time is a separate Amazon EC2 launch template feature (the `resolve:ssm:` prefix without CloudFormation's double braces) and is not what this dynamic reference does.
 
 ## Related
 
