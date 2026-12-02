@@ -36,5 +36,42 @@
 | `GetBucketAnalyticsConfiguration` | This implementation of the GET action returns an analytics configuration (identified by the analytics configuration ID) ... | [operations-1.md](operations-1.md#getbucketanalyticsconfiguration) |
 | `GetBucketCors` | Returns the Cross-Origin Resource Sharing (CORS) configuration information set for the bucket. | [operations-1.md](operations-1.md#getbucketcors) |
 | `GetBucketDefaultStorageClass` | Returns the default storage class of the general purpose bucket. | [operations-1.md](operations-1.md#getbucketdefaultstorageclass) |
+| `GetBucketEncryption` | Returns the default encryption configuration for an Amazon S3 bucket. | [operations-2.md](operations-2.md#getbucketencryption) |
+| `GetBucketIntelligentTieringConfiguration` | Gets the S3 Intelligent-Tiering configuration from the specified bucket. | [operations-2.md](operations-2.md#getbucketintelligenttieringconfiguration) |
+| `GetBucketInventoryConfiguration` | Returns an S3 Inventory configuration (identified by the inventory configuration ID) from the bucket. | [operations-2.md](operations-2.md#getbucketinventoryconfiguration) |
+| `GetBucketLifecycleConfiguration` | Returns the lifecycle configuration information set on the bucket. | [operations-2.md](operations-2.md#getbucketlifecycleconfiguration) |
+| `GetBucketLocation` | Returns the Region the bucket resides in. | [operations-2.md](operations-2.md#getbucketlocation) |
+| `GetBucketLogging` | Returns the logging status of a bucket and the permissions users have to view and modify that status. | [operations-2.md](operations-2.md#getbucketlogging) |
+| `GetBucketMetadataConfiguration` | Retrieves the S3 Metadata configuration for a general purpose bucket. | [operations-2.md](operations-2.md#getbucketmetadataconfiguration) |
+| `GetBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-2.md](operations-2.md#getbucketmetadatatableconfiguration) |
+| `GetBucketMetricsConfiguration` | Gets a metrics configuration (specified by the metrics configuration ID) from the bucket. | [operations-2.md](operations-2.md#getbucketmetricsconfiguration) |
+| `GetBucketNotificationConfiguration` | Returns the notification configuration of a bucket. | [operations-2.md](operations-2.md#getbucketnotificationconfiguration) |
+| `GetBucketOwnershipControls` | Retrieves `OwnershipControls` for an Amazon S3 bucket. | [operations-2.md](operations-2.md#getbucketownershipcontrols) |
+| `GetBucketPolicy` | Returns the policy of a specified bucket. | [operations-2.md](operations-2.md#getbucketpolicy) |
+| `GetBucketPolicyStatus` | Retrieves the policy status for an Amazon S3 bucket, indicating whether the bucket is public. | [operations-2.md](operations-2.md#getbucketpolicystatus) |
+| `GetBucketReplication` | Returns the replication configuration of a bucket. | [operations-2.md](operations-2.md#getbucketreplication) |
+| `GetBucketRequestPayment` | Returns the request payment configuration of a bucket. | [operations-2.md](operations-2.md#getbucketrequestpayment) |
+| `GetBucketTagging` | Returns the tag set associated with the general purpose bucket. | [operations-2.md](operations-2.md#getbuckettagging) |
+| `GetBucketVersioning` | Returns the versioning state of a bucket. | [operations-2.md](operations-2.md#getbucketversioning) |
+| `GetBucketWebsite` | Returns the website configuration for a bucket. | [operations-2.md](operations-2.md#getbucketwebsite) |
+| `GetObject` | Retrieves an object from Amazon S3. | [operations-2.md](operations-2.md#getobject) |
+| `GetObjectAcl` | Returns the access control list (ACL) of an object. | [operations-2.md](operations-2.md#getobjectacl) |
+| `GetObjectAnnotation` | Retrieves an annotation from an Amazon S3 object. | [operations-2.md](operations-2.md#getobjectannotation) |
+| `GetObjectAttributes` | Retrieves all of the metadata from an object without returning the object itself. | [operations-2.md](operations-2.md#getobjectattributes) |
+| `GetObjectLegalHold` | Gets an object's current legal hold status. | [operations-2.md](operations-2.md#getobjectlegalhold) |
+| `GetObjectLockConfiguration` | Gets the Object Lock configuration for a bucket. | [operations-2.md](operations-2.md#getobjectlockconfiguration) |
+| `GetObjectRetention` | Retrieves an object's retention settings. | [operations-2.md](operations-2.md#getobjectretention) |
+| `GetObjectTagging` | Returns the tag-set of an object. | [operations-2.md](operations-2.md#getobjecttagging) |
+| `GetObjectTorrent` | Returns torrent files from a bucket. | [operations-2.md](operations-2.md#getobjecttorrent) |
+| `GetPart` | Retrieves a single part of an in-progress or completed multipart upload. | [operations-2.md](operations-2.md#getpart) |
+| `GetPublicAccessBlock` | Retrieves the `PublicAccessBlock` configuration for an Amazon S3 bucket. | [operations-2.md](operations-2.md#getpublicaccessblock) |
+| `HeadBucket` | You can use this operation to determine if a bucket exists and if you have permission to access it. | [operations-2.md](operations-2.md#headbucket) |
+| `HeadObject` | The `HEAD` operation retrieves metadata from an object without returning the object itself. | [operations-2.md](operations-2.md#headobject) |
+| `ListBucketAnalyticsConfigurations` | Lists the analytics configurations for the bucket. | [operations-2.md](operations-2.md#listbucketanalyticsconfigurations) |
+| `ListBucketIntelligentTieringConfigurations` | Lists the S3 Intelligent-Tiering configuration from the specified bucket. | [operations-2.md](operations-2.md#listbucketintelligenttieringconfigurations) |
+| `ListBucketInventoryConfigurations` | Returns a list of S3 Inventory configurations for the bucket. | [operations-2.md](operations-2.md#listbucketinventoryconfigurations) |
+| `ListBucketMetricsConfigurations` | Lists the metrics configurations for the bucket. | [operations-2.md](operations-2.md#listbucketmetricsconfigurations) |
+| `ListBuckets` | Returns a list of all buckets owned by the authenticated sender of the request. | [operations-2.md](operations-2.md#listbuckets) |
+| `ListDirectoryBuckets` | Returns a list of all Amazon S3 directory buckets owned by the authenticated sender of the request. | [operations-2.md](operations-2.md#listdirectorybuckets) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `s3`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `s3`. | [shapes-2.md](shapes-2.md) |
