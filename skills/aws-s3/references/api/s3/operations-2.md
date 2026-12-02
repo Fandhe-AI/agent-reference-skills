@@ -314,7 +314,9 @@ Response (`GetBucketPolicyOutput`):
 |---|---|---|---|---|
 | `Policy` | string | payload |  | The bucket policy as a JSON document. |
 
-Example from the model (`smithy.api#examples` of `GetBucketPolicy`, lines 34103-34112 of the model file, verbatim): To get bucket policy
+Example from the model (`smithy.api#examples` of `GetBucketPolicy`, lines 34103-34112 of the model file): To get bucket policy
+
+Adapted (not in the official docs): the model file has a stray entity-like token (TCX5-2025-waiver) between `Version` and `Id` in the `Policy` string, which is removed here so the string is valid JSON.
 
 ```json
           {
@@ -324,7 +326,7 @@ Example from the model (`smithy.api#examples` of `GetBucketPolicy`, lines 34103-
               "Bucket": "examplebucket"
             },
             "output": {
-              "Policy": "{\"Version\":\"2008-10-17\",&TCX5-2025-waiver;\"Id\":\"LogPolicy\",\"Statement\":[{\"Sid\":\"Enables the log delivery group to publish logs to your bucket \",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"111122223333\"},\"Action\":[\"s3:GetBucketAcl\",\"s3:GetObjectAcl\",\"s3:PutObject\"],\"Resource\":[\"arn:aws:s3:::policytest1/*\",\"arn:aws:s3:::policytest1\"]}]}"
+              "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"LogPolicy\",\"Statement\":[{\"Sid\":\"Enables the log delivery group to publish logs to your bucket \",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"111122223333\"},\"Action\":[\"s3:GetBucketAcl\",\"s3:GetObjectAcl\",\"s3:PutObject\"],\"Resource\":[\"arn:aws:s3:::policytest1/*\",\"arn:aws:s3:::policytest1\"]}]}"
             }
           }
 ```
