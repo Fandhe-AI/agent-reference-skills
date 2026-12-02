@@ -1,7 +1,7 @@
 ---
 name: aws-cloudformation
 description: >
-  AWS (Amazon Web Services) の AWS CloudFormation / AWS Cloud Control API (cloudformation / cloudcontrol)。CreateStack・CreateChangeSet・DescribeStacks・DeleteStack、CreateResource・GetResource・UpdateResource・ListResources・GetResourceRequestStatus 等 UpdateStack・ListStacks・ValidateTemplate の operation 表・データ型・IAM アクション対応、cloudformation: リソース型・condition key、IaC (Infrastructure as Code)、boto3 名・AWS CLI 名。
+  AWS (Amazon Web Services) の AWS CloudFormation / AWS Cloud Control API (cloudformation / cloudcontrol)。CreateStack・CreateChangeSet・DescribeStacks・DeleteStack、CreateResource・GetResource・UpdateResource・ListResources・GetResourceRequestStatus、UpdateStack・ListStacks・ValidateTemplate 等の operation 表・データ型・IAM アクション対応、cloudformation: リソース型・condition key、IaC (Infrastructure as Code)、boto3 名・AWS CLI 名。
 user-invocable: false
 ---
 
