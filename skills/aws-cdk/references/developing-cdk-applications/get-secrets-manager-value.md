@@ -10,7 +10,10 @@ To use values from AWS Secrets Manager in your AWS CDK app, use the [`fromSecret
 
 **Example**
 
+Adapted (not in the official docs): the example adds the missing `aws-cdk-lib` import (the source references `cdk` without importing it).
+
 ```javascript
+import * as cdk from "aws-cdk-lib";
 import * as sm from "aws-cdk-lib/aws-secretsmanager";
 
 export class SecretsManagerStack extends cdk.Stack {
@@ -29,6 +32,7 @@ export class SecretsManagerStack extends cdk.Stack {
 ```
 
 ```javascript
+const cdk = require("aws-cdk-lib");
 const sm = require("aws-cdk-lib/aws-secretsmanager");
 
 class SecretsManagerStack extends cdk.Stack {
@@ -47,9 +51,10 @@ class SecretsManagerStack extends cdk.Stack {
 module.exports = { SecretsManagerStack }
 ```
 
-Adapted (not in the official docs): `super().__init__` receives `id` (the source passes the undefined name `name`).
+Adapted (not in the official docs): `super().__init__` receives `id` (the source passes the undefined name `name`), and `import aws_cdk as cdk` is added.
 
 ```python
+import aws_cdk as cdk
 import aws_cdk.aws_secretsmanager as sm
 
 class SecretsManagerStack(cdk.Stack):
@@ -78,6 +83,7 @@ Once you have created a `Secret` instance, you can get the secret’s value from
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/get-secrets-manager-value.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/get-secrets-manager-value.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
+- Adapted from the official docs: the examples add the missing `cdk` import (`aws-cdk-lib` / `aws_cdk`).
 - Corrected from the official docs: in the Python example `super().__init__` receives `id` (the source passes the undefined name `name`).
 - The `--secret-string` value and the ARN in the examples are placeholders; do not put real secrets in shell history or in source files.
 

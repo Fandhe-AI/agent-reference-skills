@@ -278,8 +278,10 @@ fi
 ```
 Save the script as `cdk-deploy-to.sh`, then execute `chmod +x cdk-deploy-to.sh` to make it executable.
 
+Adapted (not in the official docs): the batch and PowerShell paths are double-quoted and passed with `-File`.
+
 ```bat
-@findstr /B /V @ %~dpnx0 > %~dpn0.ps1 && powershell -ExecutionPolicy Bypass %~dpn0.ps1 %*
+@findstr /B /V @ "%~dpnx0" > "%~dpn0.ps1" && powershell -ExecutionPolicy Bypass -File "%~dpn0.ps1" %*
 @exit /B %ERRORLEVEL%
 if ($args.length -ge 2) {
     $env:CDK_DEPLOY_ACCOUNT, $args = $args
@@ -307,7 +309,7 @@ We can then write additional scripts that use the `cdk-deploy-to` script to depl
 ```bat
 @echo off
 rem cdk-deploy-to-test.bat
-cdk-deploy-to 135792469 us-east-1 %*
+call cdk-deploy-to 135792469 us-east-1 %*
 ```
 
 The following is an example that uses the `cdk-deploy-to` script to deploy to multiple environments. If the first deployment fails, the process stops:
@@ -324,8 +326,8 @@ The following is an example that uses the `cdk-deploy-to` script to deploy to mu
 ```bat
 @echo off
 rem cdk-deploy-to-prod.bat
-cdk-deploy-to 135792469 us-west-1 %* || exit /B
-cdk-deploy-to 245813579 eu-west-1 %*
+call cdk-deploy-to 135792469 us-west-1 %* || exit /B
+call cdk-deploy-to 245813579 eu-west-1 %*
 ```
 
 ## Notes
@@ -337,6 +339,7 @@ cdk-deploy-to 245813579 eu-west-1 %*
 - Caution: `removalPolicy: cdk.RemovalPolicy.DESTROY` in the examples deletes the bucket when the stack is deleted; do not use it for buckets that hold data you need to keep.
 - Source inconsistency: this page says to use the `AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION` environment variables (description and precedence list), while its "Specify environments using environment variables" section and the Environments page (https://docs.aws.amazon.com/cdk/v2/guide/environments.html) use `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION`; both texts are kept verbatim.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
+- Adapted from the official docs: the Windows wrapper double-quotes its paths and passes the script with `-File`; the `.bat` examples call `cdk-deploy-to` with `call` so that control returns to the calling batch file.
 - Corrected from the official docs: the Python `aws_cdk` package has no `Construct`; the example uses `scope: Construct` with `from constructs import Construct`.
 
 ## Related
