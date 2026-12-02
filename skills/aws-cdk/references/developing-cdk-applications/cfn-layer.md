@@ -153,7 +153,7 @@ new s3.CfnBucket(this, 'amzn-s3-demo-bucket', {
 
 ```python
 s3.CfnBucket(self, "amzn-s3-demo-bucket",
-    analytics_configurations: [
+    analytics_configurations=[
         dict(id="Config",
              # ...
              )
@@ -198,7 +198,7 @@ new cdk.CfnResource(this, 'amzn-s3-demo-bucket', {
 ```python
 cdk.CfnResource(self, 'amzn-s3-demo-bucket',
   type="AWS::S3::Bucket",
-  properties=dict(
+  properties={
     # Note the PascalCase here! These are CloudFormation identifiers.
     "AnalyticsConfigurations": [
       {
@@ -206,7 +206,7 @@ cdk.CfnResource(self, 'amzn-s3-demo-bucket',
         # ...
       }
     ]
-  )
+  }
 )
 ```
 
@@ -225,7 +225,7 @@ The basic approach to get access to the L1 construct is to use `construct.node.d
 const cfnBucket = bucket.node.defaultChild as s3.CfnBucket;
 
 // Change its properties
-cfnBucket.analyticsConfiguration = [
+cfnBucket.analyticsConfigurations = [
   {
     id: 'Config',
     // ...
@@ -238,7 +238,7 @@ cfnBucket.analyticsConfiguration = [
 const cfnBucket = bucket.node.defaultChild;
 
 // Change its properties
-cfnBucket.analyticsConfiguration = [
+cfnBucket.analyticsConfigurations = [
   {
     id: 'Config'
     // ...
@@ -251,7 +251,7 @@ cfnBucket.analyticsConfiguration = [
 cfn_bucket = bucket.node.default_child
 
 # Change its properties
-cfn_bucket.analytics_configuration = [
+cfn_bucket.analytics_configurations = [
     {
         "id": "Config",
         # ...
@@ -300,7 +300,7 @@ b2 = s3.Bucket.fromCfnBucket(b1);
 
 ```python
 b1 = s3.CfnBucket(self, "buck09", ...)
- b2 = s3.from_cfn_bucket(b1)
+b2 = s3.Bucket.from_cfn_bucket(b1)
 ```
 
 L2 constructs created from L1 constructs are proxy objects that refer to the L1 resource, similar to those created from resource names, ARNs, or lookups. Modifications to these constructs do not affect the final synthesized AWS CloudFormation template (since you have the L1 resource, however, you can modify that instead). For more information on proxy objects, see [Referencing resources in your AWS account](https://docs.aws.amazon.com/cdk/v2/guide/resources.html#resources-external).
@@ -391,6 +391,7 @@ The subject is too broad to cover completely here, but the following links shoul
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: the L1 property is `analyticsConfigurations` (Python `analytics_configurations`), not the singular form, in the escape hatch examples. The Python keyword-argument syntax, the `properties` dictionary literal and `s3.Bucket.from_cfn_bucket(b1)` were fixed as well.
 
 ## Related
 

@@ -22,10 +22,10 @@ The following is a sample AWS CloudFormation template that we will use to provid
 ```json
 {
   "Resources": {
-    "amzn-s3-demo-bucket": {
+    "DemoBucket": {
       "Type": "AWS::S3::Bucket",
       "Properties": {
-        "BucketName": "amzn-s3-demo-bucket",
+        "BucketName": "amzn-s3-demo-bucket"
       }
     }
   }
@@ -147,15 +147,15 @@ The name `template` in the example code represents the imported AWS CloudFormati
 **Example**
 
 ```javascript
-const cfnBucket = template.getResource('amzn-s3-demo-bucket') as s3.CfnBucket;
+const cfnBucket = template.getResource('DemoBucket') as s3.CfnBucket;
 ```
 
 ```javascript
-const cfnBucket = template.getResource('amzn-s3-demo-bucket');
+const cfnBucket = template.getResource('DemoBucket');
 ```
 
 ```python
-cfn_bucket = template.get_resource("amzn-s3-demo-bucket")
+cfn_bucket = template.get_resource("DemoBucket")
 ```
 
 From this example, `cfnBucket` is now an instance of the [`aws-s3.CfnBucket`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3.Bucket.html) class. This is an L1 construct that represents the corresponding AWS CloudFormation resource. You can treat it like any other resource of its type. For example, you can get its ARN value with the `bucket.attrArn` property.
@@ -263,7 +263,7 @@ const mainTemplate = new cfninc.CfnInclude(this, 'MainStack', {
 });
 
 // or add it some time after importing the main stack
-const nestedTemplate = mainTemplate.loadNestedStack('NestedTemplate', {
+const nestedTemplate = mainTemplate.loadNestedStack('NestedStack', {
   templateFile: 'nested-template.json',
 });
 ```
@@ -319,6 +319,7 @@ The `getNestedStack()` method returns an [`IncludedNestedStack`](https://docs.aw
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
+- Corrected from the official docs: the trailing comma after `BucketName` in `my-template.json` was removed (invalid JSON); the logical ID `amzn-s3-demo-bucket` (hyphens are not allowed in logical IDs) was changed to `DemoBucket`, with the `getResource` / `get_resource` arguments matched; `loadNestedStack('NestedTemplate', ...)` was changed to `'NestedStack'` to match the logical ID in the main template.
 
 ## Related
 

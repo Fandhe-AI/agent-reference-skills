@@ -201,9 +201,11 @@ class CdkAppStack extends cdk.Stack {
 ```
 
 ```python
+from constructs import Construct
+
 class CdkAppStack(cdk.Stack):
 
-    def __init__(self, scope: cdk.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # Create the S3 bucket
@@ -335,6 +337,7 @@ cdk-deploy-to 245813579 eu-west-1 %*
 - Caution: `removalPolicy: cdk.RemovalPolicy.DESTROY` in the examples deletes the bucket when the stack is deleted; do not use it for buckets that hold data you need to keep.
 - Source inconsistency: this page says to use the `AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION` environment variables (description and precedence list), while its "Specify environments using environment variables" section and the Environments page (https://docs.aws.amazon.com/cdk/v2/guide/environments.html) use `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION`; both texts are kept verbatim.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
+- Corrected from the official docs: the Python `aws_cdk` package has no `Construct`; the example uses `scope: Construct` with `from constructs import Construct`.
 
 ## Related
 

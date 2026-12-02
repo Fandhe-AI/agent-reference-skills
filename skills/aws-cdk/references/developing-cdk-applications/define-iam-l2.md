@@ -10,7 +10,7 @@ Define AWS Identity and Access Management (IAM) roles and policies for L2 constr
 
 ### Use grant methods to define permissions
 
-When you define your infrastructure using L2 constructs from the AWS Construct Library, you can use the provided *grant methods* to specify the permissions your resources will require. The AWS CDK will automatically create the IAM roles needed for all AWS resources that require them.
+When you define your infrastructure using L2 constructs from the AWS Construct Library, you can use the provided *grant methods* to specify the permissions your resources will require. The AWS CDK will automatically create the IAM roles needed for all AWS resources that require them. (Grant methods add policies to the role of the principal being granted; a role is created for that principal only if it has none, not once per grant.)
 
 > [!TIP]
 > Grant methods also work with L1 constructs through Grants classes. For more information, see [Facades](https://docs.aws.amazon.com/cdk/v2/guide/facades.html).
@@ -170,7 +170,7 @@ Constructs that require a role have an optional `role` property that you can use
 1. Pass the pre-existing role when defining your resource. The following is an example:
 
    ```javascript
-   const handler = new lambda.Function(stack, 'Handler', { runtime: lambda.Runtime.NODEJS_20_XZ, handler:
+   const handler = new lambda.Function(stack, 'Handler', { runtime: lambda.Runtime.NODEJS_20_X, handler:
             'index.handler', code: lambda.Code.fromAsset(path.join(__dirname, 'lambda-handler')), // Pass in pre-existing role
             role: existingRole, });
    ```
@@ -271,6 +271,8 @@ The AWS CDK *role customization* feature generates a report of roles and policie
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Distance: IAM itself (policies, roles, the IAM service) is covered by the aws-iam skill; this page covers how the AWS Construct Library expresses grants and roles.
+- Corrected from the official docs: `lambda.Runtime.NODEJS_20_XZ` in the pre-existing role example does not exist; it was changed to `lambda.Runtime.NODEJS_20_X`.
+- Adapted from the official docs: the sentence on automatic role creation was clarified in place. A grant adds a policy to the existing role of the grantee; it does not create a new IAM role per grant.
 
 ## Related
 

@@ -40,7 +40,7 @@ const metric = new cloudwatch.Metric({
 metric = cloudwatch.Metric(
     namespace="MyNamespace",
     metric_name="MyMetric",
-    dimensionsMap=dict(MyDimension="MyDimensionValue")
+    dimensions_map=dict(MyDimension="MyDimensionValue")
 )
 ```
 
@@ -103,6 +103,7 @@ metric.create_alarm(self, "Alarm",
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
+- Corrected from the official docs: the Python `Metric` argument `dimensionsMap` does not exist; it was changed to `dimensions_map`.
 
 ## Related
 

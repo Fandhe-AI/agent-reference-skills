@@ -194,11 +194,12 @@ import aws_cdk.aws_sns as sns
 import aws_cdk.aws_sns_subscriptions as sns_subscriptions
 import aws_cdk.aws_stepfunctions as sfn
 import aws_cdk as cdk
+from constructs import Construct
 
 class StateMachineStack(cdk.Stack):
     def __init__(
         self,
-        scope: cdk.Construct,
+        scope: Construct,
         construct_id: str,
         *,
         topics: List[sns.Topic],
@@ -362,7 +363,7 @@ describe("StateMachineStack", () => {
     const topics = [new sns.Topic(topicsStack, "Topic1", {})];
 
     // Create the StateMachineStack.
-    const StateMachineStack = new StateMachineStack(app, "StateMachineStack", {
+    const stateMachineStack = new StateMachineStack(app, "StateMachineStack", {
       topics: topics, // Cross-stack reference
     });
 
@@ -377,7 +378,7 @@ from aws_cdk import aws_sns as sns
 import aws_cdk as cdk
 from aws_cdk.assertions import Template
 
-from app.state_machine_stack import StateMachineStack
+from state_machine.state_machine_stack import StateMachineStack
 
 def test_synthesizes_properly():
     app = cdk.App()
@@ -408,7 +409,7 @@ Now we can assert that the Lambda function and the Amazon SNS subscription were 
     // Assert it creates the function with the correct properties...
     template.hasResourceProperties("AWS::Lambda::Function", {
       Handler: "handler",
-      Runtime: "nodejs14.x",
+      Runtime: "nodejs18.x",
     });
 
     // Creates the subscription...
@@ -421,7 +422,7 @@ Now we can assert that the Lambda function and the Amazon SNS subscription were 
         "AWS::Lambda::Function",
         {
             "Handler": "handler",
-            "Runtime": "nodejs14.x",
+            "Runtime": "nodejs18.x",
         },
     )
 
@@ -714,12 +715,12 @@ describe("DeadLetterQueue", () => {
 ```
 
 ```python
-import aws_cdk_lib as cdk
-from aws_cdk_lib.assertions import Match, Template
+import aws_cdk as cdk
+from aws_cdk.assertions import Match, Template
 
 from app.dead_letter_queue import DeadLetterQueue
 
-def snapshot_test():
+def test_snapshot(snapshot):
     stack = cdk.Stack()
     DeadLetterQueue(stack, "DeadLetterQueue")
 
@@ -741,6 +742,7 @@ Don’t try to do too much in one test. Preferably, a test should test one and o
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: Python `aws_cdk` has no `Construct` (use `from constructs import Construct`); the Python import name is `aws_cdk`, not `aws_cdk_lib`; the JavaScript test variable is `stateMachineStack` so it does not shadow the class; the expected runtime is `nodejs18.x` to match the stack's `NODEJS_18_X`; the Python import path follows the file location `state_machine/state_machine_stack.py`; the snapshot test is named `test_snapshot` so pytest collects it, and `snapshot` is a fixture argument that a snapshot plugin such as `syrupy` supplies (the page does not name the plugin).
 
 ## Related
 

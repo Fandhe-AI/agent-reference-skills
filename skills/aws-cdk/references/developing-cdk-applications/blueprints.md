@@ -106,6 +106,7 @@ Alternatively, you can use the `PropertyInjectors.of()` method:
 
 ```typescript
 import { App, Stack, PropertyInjectors } from 'aws-cdk-lib';
+import { Bucket } from 'aws-cdk-lib/aws-s3';
 import { SecureBucketDefaults } from './secure-bucket-defaults';
 
 const app = new App();
@@ -128,6 +129,7 @@ For more detailed information about property injection, including implementation
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/blueprints.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/blueprints.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Distance: CDK Aspects and AWS CloudFormation Guard mentioned here are covered by the core-concepts category of this skill and by aws-cloudformation; Blueprints are a default-configuration mechanism, not a compliance check.
+- Adapted from the official docs: the second (alternative) example adds `import { Bucket } from 'aws-cdk-lib/aws-s3';`, which it uses but did not import.
 
 ## Related
 
