@@ -53,13 +53,15 @@ This topic explains how to create a template from resources that were scanned us
 
    The following is an example response, where `ManagedByStack` indicates whether CloudFormation manages the resource already. Copy the output. You need it for the next step.
 
+   Adapted (not in the official docs): the `AWS::EKS::Cluster` `ResourceIdentifier` is corrected from `"ClusterName": "MyAppClusterName"` to `"Name": "MyAppClusterName"`, because the primary identifier of `AWS::EKS::Cluster` is `Name`.
+
    ```json
    {
        "Resources": [
            {
                "ResourceType": "AWS::EKS::Cluster",
                "ResourceIdentifier": {
-                   "ClusterName": "MyAppClusterName"
+                   "Name": "MyAppClusterName"
                },
                "ManagedByStack": false
            },
@@ -78,13 +80,15 @@ This topic explains how to create a template from resources that were scanned us
 
 1. Use the `cat` command to store the resource types and identifiers in a JSON file named `resources.json` in your home directory. The following is example JSON based on the example output in the previous step.
 
+   Adapted (not in the official docs): the `AWS::EKS::Cluster` `ResourceIdentifier` is corrected from `"ClusterName": "MyAppClusterName"` to `"Name": "MyAppClusterName"`, because the primary identifier of `AWS::EKS::Cluster` is `Name`.
+
    ```json
    $ cat > resources.json
    [
        {
            "ResourceType": "AWS::EKS::Cluster",
            "ResourceIdentifier": {
-               "ClusterName": "MyAppClusterName"
+               "Name": "MyAppClusterName"
            }
        },
        {
@@ -154,13 +158,15 @@ This topic explains how to create a template from resources that were scanned us
 
    Adapted (not in the official docs): the `AWS::EKS::Nodegroup` `ResourceIdentifier` additionally includes `"ClusterName": "MyAppClusterName"`, because the identifier of `AWS::EKS::Nodegroup` is `ClusterName` and `NodegroupName` together.
 
+   Adapted (not in the official docs): the `AWS::EKS::Cluster` `ResourceIdentifier` is corrected from `"ClusterName": "MyAppClusterName"` to `"Name": "MyAppClusterName"`, because the primary identifier of `AWS::EKS::Cluster` is `Name`.
+
    ```json
    [
        {
            "ResourceType": "AWS::EKS::Cluster",
            "LogicalResourceId":"MyCluster",
            "ResourceIdentifier": {
-               "ClusterName": "MyAppClusterName"
+               "Name": "MyAppClusterName"
            }
        },
        {
@@ -203,6 +209,7 @@ This topic explains how to create a template from resources that were scanned us
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source inconsistency: the source's example output shows `"RoleId": "arn:aws::iam::{{account-id}}:role/MyAppIAMRole"` (a doubled colon after `aws`, and an ARN under `RoleId`); the primary identifier of `AWS::IAM::Role` in the CloudFormation resource type reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html) is `RoleName`, so `ResourceIdentifier` takes `{"RoleName": "<role name>"}`. The two fences containing it are adapted to `"RoleName": "MyAppIAMRole"`.
 - Source inconsistency: the source's `AWS::EKS::Nodegroup` `ResourceIdentifier` examples give only `NodegroupName`; the primary identifier of `AWS::EKS::Nodegroup` is `ClusterName` plus `NodegroupName` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-nodegroup.html), so both fences add `"ClusterName": "MyAppClusterName"`.
+- Source inconsistency: the source's `AWS::EKS::Cluster` `ResourceIdentifier` examples use `ClusterName`; the primary identifier of `AWS::EKS::Cluster` is `Name` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-cluster.html), so the three fences use `"Name": "MyAppClusterName"`. The `ClusterName` in `AWS::EKS::Nodegroup` identifiers is unchanged.
 
 ## Related
 

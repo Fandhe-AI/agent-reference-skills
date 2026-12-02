@@ -57,6 +57,8 @@ The following [AWS::RDS::DBInstance](https://docs.aws.amazon.com/AWSCloudFormati
 
 ##### JSON
 
+Adapted (not in the official docs): `DBInstanceClass` `db.t2.micro` is replaced with `db.t3.micro`, because the `db.t2` instance class is no longer offered by Amazon RDS.
+
 ```json
 {
     "MyRDSInstance": {
@@ -64,7 +66,7 @@ The following [AWS::RDS::DBInstance](https://docs.aws.amazon.com/AWSCloudFormati
         "Properties": {
             "DBName": "MyRDSInstance",
             "AllocatedStorage": "20",
-            "DBInstanceClass": "db.t2.micro",
+            "DBInstanceClass": "db.t3.micro",
             "Engine": "mysql",
             "MasterUsername": "{{resolve:secretsmanager:{{MySecret}}:SecretString:{{username}}}}",
             "MasterUserPassword": "{{resolve:secretsmanager:{{MySecret}}:SecretString:{{password}}}}"
@@ -75,13 +77,15 @@ The following [AWS::RDS::DBInstance](https://docs.aws.amazon.com/AWSCloudFormati
 
 ##### YAML
 
+Adapted (not in the official docs): `DBInstanceClass` `db.t2.micro` is replaced with `db.t3.micro`, because the `db.t2` instance class is no longer offered by Amazon RDS.
+
 ```yaml
   MyRDSInstance:
     Type: AWS::RDS::DBInstance
     Properties:
       DBName: MyRDSInstance
       AllocatedStorage: '20'
-      DBInstanceClass: db.t2.micro
+      DBInstanceClass: db.t3.micro
       Engine: mysql
       MasterUsername: '{{resolve:secretsmanager:{{MySecret}}:SecretString:{{username}}}}'
       MasterUserPassword: '{{resolve:secretsmanager:{{MySecret}}:SecretString:{{password}}}}'
@@ -141,6 +145,7 @@ When using `secretsmanager` dynamic references, there are important consideratio
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - Corrected from the official docs: the source names the property `MasterPassword`, which does not exist on `AWS::RDS::DBInstance`; the property is `MasterUserPassword`, so the Considerations example uses that name.
+- Adapted from the official docs: the JSON and YAML examples use `db.t3.micro` instead of `db.t2.micro` (the `db.t2` instance class is no longer offered by Amazon RDS); the dynamic reference behavior is unchanged.
 
 ## Related
 
