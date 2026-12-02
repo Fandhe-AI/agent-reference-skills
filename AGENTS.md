@@ -74,7 +74,15 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   ポリシー例が見つかるサービスは標本で約半数（30 prefix 中 14）。残りは無関係なページからの借用か捏造でしか
   fence を満たせず、どちらも禁止のため。免除するのは fence の有無だけで、例があるサービスは必ず
   `Snippet taken from <URL>` で載せ、無関係な借用は P1 のまま）。
-  この 2 つの範囲を超える生成（値・本文・ポリシー JSON を作る等）は P0 で指摘する
+  この 2 つの範囲を超える生成（値・本文・ポリシー JSON を作る等）は P0 で指摘する。
+  `azure-*` にも 2 つの例外がある（2026-12-02 のユーザー判断）。(1) Microsoft Learn から転記するガイドページは
+  `gcp-architecture` と同じく、公式ページ自身にコードがあるページだけにコードを載せる（転記対象 15,495 ページ中
+  6,746 ページは公式ページにコードが無く、借用か捏造でしか fence を満たせないため）。C# / Java / Go のコードは
+  対象言語外として転記しない。(2) 機械生成ページのうち `references/rest/` は、公式例（仕様の `x-ms-examples`）を
+  載せない決定のため、`Azure/azure-rest-api-specs` の仕様から組んだ要求行（メソッド・パス・`api-version` だけで、
+  利用者の値や本文は入れない）を `Generated example (not in the official docs): ...` 行付きで fence にしてよい。
+  `references/rbac/` と `azure-services-index` のページは、公式例が無ければ fence を省いてよい。どちらも免除するのは
+  fence の有無だけで、無関係なページからの借用は P1、範囲を超える生成と捏造は P0 のまま
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
