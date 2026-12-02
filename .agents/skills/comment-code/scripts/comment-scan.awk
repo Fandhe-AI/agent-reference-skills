@@ -10,7 +10,7 @@
 # Go の `// +build` と `//go:build` の直後の空行・`import "C"` の直前のコメント（cgo preamble。CGO）。
 # 追わないもの: Ruby・PHP のヒアドキュメント、Java・Kotlin 等の複数行文字列、言語の全文字列形式（trim-verify.sh が要目視にする）。
 # パターンは ERE で、小文字化した行に当てる（小文字で書く）。ここが保護語の唯一の定義。
-# 照合は isprot() が行う。doc コメント（///・//!・/** */ とその * 継続行・docstring）の行だけは、バッククォートで囲んだ言及（`// nolint` 等）を外して判定する。
+# 照合は isprot() が行う。doc コメント（///・//!・/** */ とその * 継続行・docstring。`////`・`/***`・`/**/` は doc ではない）の行だけは、バッククォートで囲んだ言及（`// nolint` 等）を外して判定する。
 # 普通の行コメントとブロックコメントの非 doc 行は、バッククォート入りでも元の行で判定する（`# `coding: latin-1`` は有効な宣言）。
 # 移植性: BSD awk・mawk・gawk で動かす。区間式 {n} と gawk 拡張は使わない。呼び出し側は LC_ALL=C で流す。
 BEGIN {
@@ -27,7 +27,7 @@ mode == "del" {
   else if ($0 ~ /^@@ /) { hunk = 1; ol = $2; sub(/^-/, "", ol); sub(/,.*$/, "", ol); ol += 0 }
   else if (hunk && substr($0, 1, 1) == "-") {
     t = tolower(substr($0, 2))
-    if (isprot(t, t ~ /^[[:space:]]*(\/\/[\/!]|\/\*[*!]|\*([^\/]|$))/)) np++
+    if (isprot(t, docline(t) || doccont(t))) np++
     if (match(t, SEC)) { ns++; if (ns <= 100) det = det "  " df ":" ol ": " substr(t, RSTART, RLENGTH) "\n" }
     ol++
   } else if (hunk && substr($0, 1, 1) == " ") ol++
@@ -54,7 +54,10 @@ function init(  k, part) {
 }
 # 保護語を含むか。`...` で囲んだ言及は地の文として外す（閉じていない `  は外さない）。
 function isprot(line, doc,  t) { t = tolower(line); if (doc) gsub(/`[^`]*`/, "", t); return t ~ PROT }
-function docstart(line) { return line ~ /^[[:space:]]*\/\*[*!]/ && line !~ /^[[:space:]]*\/\*\*\// }
+# doc コメントの開始行（Rust・JSDoc の慣習）。`///`・`//!`・`/**`・`/*!` の直後が続く形だけで、`////`・`/***`・`/**/` は doc ではない（バナー）。
+function docline(line) { return line ~ /^[[:space:]]*(\/\/\/([^\/]|$)|\/\/!|\/\*\*([^*\/]|$)|\/\*!)/ }
+# `/** */` の ` * ` 継続行（del は行単位なので、継続行は行頭の * だけで見る。` *** ` のバナーの行は含めない）。
+function doccont(line) { return line ~ /^[[:space:]]*\*([^*\/]|$)/ }
 # 経緯語を含むか。カタカナはバイト単位で境界を引けないので、「ラウンド」を含む既知の複合語を先に取り除く。
 function ishist(line,  t) { t = tolower(line); gsub(/グラウンド|ラウンドトリップ|ラウンドロビン|ラウンドアップ|ラウンドダウン|ラウンドテーブル/, "", t); return t ~ HIST }
 function cnt(str, d,  t) { t = str; return gsub(d, "", t) }
@@ -186,9 +189,9 @@ function classify(line,  w, m, lead, t, nh, nx, q) {
   }
   if (line ~ /^[[:space:]]*#!/) { code(line); if (FNR == 1) seen = 0; return }
   if (hash && line ~ /^[[:space:]]*#/ && line !~ /^[[:space:]]*#\[/) { addc(line, 0); return }
-  if (slash && line ~ /^[[:space:]]*\/\//) { addc(line, line ~ /^[[:space:]]*\/\/[\/!]/); return }
+  if (slash && line ~ /^[[:space:]]*\/\//) { addc(line, docline(line)); return }
   if (slash && line ~ /^[[:space:]]*\/\*/) {
-    dblk = docstart(line)
+    dblk = docline(line)
     if (!index(line, "*/")) { addc(line, dblk); blk = "c"; return }
     if (after(line) ~ /^[[:space:]]*(\/\/.*)?$/) { addc(line, dblk); brk[N] = 1 } else { code(line); trk(after(line)) }
     return
@@ -232,7 +235,7 @@ function fin(  i, j, k, first, hp, gen, rp, cp, prot, n, lim, kind, ids, hc, t) 
         n++; t = txt[k]; ids += gsub(/#[0-9][0-9]*/, "&", t)
         if (ishist(txt[k])) hc++
       }
-      kind = (i < first) ? "head" : (txt[i] ~ /^[[:space:]]*(\/\/\/|\/\/!|\/\*\*|\/\*!|[rbRBuU]?("""|'''))/) ? "doc" : "inline"
+      kind = (i < first) ? "head" : (docline(txt[i]) || txt[i] ~ /^[[:space:]]*[rbRBuU]?("""|''')/) ? "doc" : "inline"
       lim = (kind == "head") ? 15 : (kind == "doc") ? 6 : 3
       if (mode == "scan" && n > lim) printf "%s:%d-%d: %s %d行（上限 %d）\n", fn, i, j - 1, kind, n, lim
       if (mode == "scan" && ids >= 2) printf "%s:%d-%d: 番号 %d 件（経緯の羅列の兆候）\n", fn, i, j - 1, ids
