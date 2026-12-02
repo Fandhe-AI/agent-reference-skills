@@ -1,19 +1,21 @@
 ---
 name: aws-dynamodb
 description: >
-  AWS (Amazon Web Services) の Amazon DynamoDB Streams API (dynamodb-streams) の DescribeStream・GetRecords・GetShardIterator・ListStreams、StreamRecord、dynamodb: アクション・リソース型・condition key、ShardIteratorType・StreamViewType 等のデータ型、boto3 メソッド名・AWS CLI コマンド名。DynamoDB 本体 API・PartiQL・DAX は未収録。
+  AWS (Amazon Web Services) の Amazon DynamoDB Streams API (dynamodb-streams) の DescribeStream・GetRecords・GetShardIterator・ListStreams、DAX (dax) の CreateCluster・DescribeClusters・IncreaseReplicationFactor、DynamoDB 本体 (dynamodb) の AttributeValue 等のデータ型、StreamRecord、ShardIteratorType・StreamViewType、dynamodb: アクション・リソース型・condition key、boto3 メソッド名・AWS CLI コマンド名。DynamoDB 本体 operation・PartiQL は未収録。
 user-invocable: false
 ---
 
 # aws-dynamodb
 
-AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。**現時点で収録しているのは DynamoDB Streams API（`dynamodb-streams` モデル）と、`dynamodb` プレフィックスの IAM アクションのみ**。
+AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。**現時点で収録しているのは DynamoDB Streams API（`dynamodb-streams` モデル）、DAX API（`dax` モデル）、DynamoDB 本体のデータ型（`dynamodb` モデル）と、`dynamodb` プレフィックスの IAM アクション**。
 
-- 収録済み: DynamoDB Streams の API operation 表（4 operation）とデータ型 21 件（Smithy モデル由来）、`dynamodb` の IAM アクション 85 件（アクション・説明・アクセスレベル・リソース型・condition key・ARN 形式・operation と IAM アクションの対応・ポリシー例）
-- 未収録（今後追加）: DynamoDB 本体の API（`dynamodb` モデル）、データモデリング、PartiQL、DAX、各種ガイド
+- 収録済み: DynamoDB Streams の API operation 表とデータ型（Smithy モデル由来）、`dynamodb` の IAM アクション 85 件（アクション・説明・アクセスレベル・リソース型・condition key・ARN 形式・operation と IAM アクションの対応・ポリシー例）
+- 収録済み（DAX）: `dax` モデルの operation 21 件（入力・出力・エラー・`dax:` の IAM アクション・boto3 / CLI 名）とデータ型
+- 収録済み（DynamoDB 本体）: `dynamodb` モデルのデータ型のみ（`shapes-1.md`・`shapes-2.md`）
+- 未収録（今後追加）: DynamoDB 本体の operation、`dax:` プレフィックスの IAM アクション・リソース型・condition key のページ、データモデリング、PartiQL、各種ガイド
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
-`dynamodb:` プレフィックスの IAM ページは、`dynamodb`（DynamoDB 本体）と `dynamodbstreams`（DynamoDB Streams）の両 SDK クライアントの operation を対応表に載せる（ページ末尾の表の「SDK client」列）。本体 API の operation 名と IAM アクションの対応は引けるが、本体 API の入力・出力・エラーのページは未収録。
+`dynamodb:` プレフィックスの IAM ページは、`dynamodb`（DynamoDB 本体）と `dynamodbstreams`（DynamoDB Streams）の両 SDK クライアントの operation を対応表に載せる（ページ末尾の表の「SDK client」列）。本体 API の operation 名と IAM アクションの対応は引けるが、本体 API の operation のページは未収録（データ型は収録）。
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
 
@@ -26,6 +28,14 @@ skills/aws-dynamodb/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
+      dax/
+        README.md                 # operation 一覧と Data types
+        operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
+        shapes-1.md               # データ型（Cluster・ParameterGroup・SubnetGroup 等）
+      dynamodb/
+        README.md                 # データ型のみ（operation は未収録）
+        shapes-1.md               # データ型 part 1/2（AttributeValue・KeySchemaElement・GlobalSecondaryIndex 等）
+        shapes-2.md               # データ型 part 2/2（TableDescription・TransactWriteItem 等）
       dynamodb-streams/
         README.md                 # operation 一覧（4）
         operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
@@ -46,19 +56,25 @@ skills/aws-dynamodb/
 補足:
 
 - Streams operation の入力・出力・エラー → `references/api/dynamodb-streams/README.md` から `operations-1.md` のアンカーへ。型の定義（`Record`・`StreamRecord`・`ShardIteratorType`・`StreamViewType` 等）は `shapes-1.md`
+- DAX の operation（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）→ `references/api/dax/README.md` から `operations-1.md` のアンカーへ。型は `dax/shapes-1.md`。CLI 名は `aws dax ...`、boto3 の client は `dax`。各 operation の `IAM actions` 行に `dax:` アクションが載る（CreateCluster には `iam:PassRole` も付く）。`dax:` のアクション単位の説明・リソース型は未収録
+- DynamoDB 本体のデータ型（`AttributeValue`・`KeySchemaElement`・`TableDescription`・`GlobalSecondaryIndex` 等）→ `references/api/dynamodb/README.md` から `shapes-1.md` / `shapes-2.md` へ。本体の operation は未収録
 - IAM ポリシーに書くアクション名（`dynamodb:GetItem`・`dynamodb:GetRecords` 等）・リソース ARN（table / index / stream）・condition key → `references/iam-actions/dynamodb.md`
 - ページ内の `Snippet taken from <URL>` は、その URL から借りたコード（verbatim）。IAM ページのポリシー例は IAM ユーザーガイドから、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
-- `Generated example (not in the official docs)` は、モデルの protocol と HTTP バインディングから組み立てた要求行（値を含まない）を示す注記。現時点のページには含まれない
+- `Generated example (not in the official docs)` は、モデルの protocol と HTTP バインディングから組み立てた要求行（値を含まない）を示す注記。`dax/operations-1.md` に `awsJson1_1` の要求行（`X-Amz-Target`）の例がある
 - operation はすべて IAM アクションを持つとは限らない。`not listed` はドキュメントが対応を記載していないことを示す
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| DynamoDB Streams の API 一覧から operation（DescribeStream・GetRecords 等）を探したい | api | [references/api/README.md](references/api/README.md) |
+| DynamoDB Streams・DAX・DynamoDB 本体の API 一覧から operation（DescribeStream・GetRecords・CreateCluster 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | GetRecords / GetShardIterator / DescribeStream / ListStreams の入力・出力・エラーを知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
 | Streams operation の boto3 メソッド名・AWS CLI コマンド名を知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
 | ストリームレコード（StreamRecord・StreamViewType・OperationType）やシャードのデータ型を知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
+| DAX のクラスター・パラメータグループ・サブネットグループの操作（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）の入力・出力・エラーを知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
+| DAX operation の boto3 メソッド名（client `dax`）・AWS CLI コマンド名・IAM アクションを知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
+| DAX のデータ型（Cluster・ParameterGroup・SubnetGroup 等）を知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
+| DynamoDB 本体のデータ型（AttributeValue・KeySchemaElement・TableDescription・GlobalSecondaryIndex 等）を知りたい | api (dynamodb) | [references/api/dynamodb/README.md](references/api/dynamodb/README.md) |
 | ポリシーに書く `dynamodb:*` アクションのアクセスレベル・リソース型・ARN を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 | `dynamodb:LeadingKeys` 等の condition key とその型を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 | operation（GetItem・Query・TransactWriteItems 等）に必要な IAM アクションを知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
@@ -69,10 +85,10 @@ skills/aws-dynamodb/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0、2026-11-30）。DynamoDB Streams は `models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json`
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`、Apache-2.0）の `dynamodbstreams/2012-08-10/service-2.json` から、botocore の `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `dynamodbstreams` ページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0、2026-11-30）。DynamoDB Streams は `models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json`、DAX は `models/dax/service/2017-04-19/dax-2017-04-19.json`、DynamoDB 本体は `models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json`
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。DAX operation の `IAM actions` 行は `list_dax.html`（取得 2026-12-01）。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`、Apache-2.0）の `dynamodbstreams/2012-08-10/service-2.json`・`dax/2017-04-19/service-2.json` から、botocore の `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `dynamodbstreams`・`dax` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

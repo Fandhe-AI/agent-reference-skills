@@ -39,14 +39,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SS` | list<string> | no |  | An attribute of type String Set. For example:<br>`"SS": ["Giraffe", "Hippo" ,"Zebra"]` |
 | `NS` | list<string> | no |  | An attribute of type Number Set. For example:<br>`"NS": ["42.2", "-19", "7.5", "3.14"]`<br>Numbers are sent across the network to DynamoDB as strings, to maximize compatibility across languages and libraries. However, DynamoDB treats them as number type attributes for mathematical operations. |
 | `BS` | list<blob> | no |  | An attribute of type Binary Set. For example:<br>`"BS": ["U3Vubnk=", "UmFpbnk=", "U25vd3k="]` |
-| `M` | map<string, AttributeValue> | no |  | An attribute of type Map. For example:<br>`"M": {"Name": {"S": "Joe"}, "Age": {"N": "35"}}` |
+| `M` | map<string, [AttributeValue](shapes-1.md#attributevalue)> | no |  | An attribute of type Map. For example:<br>`"M": {"Name": {"S": "Joe"}, "Age": {"N": "35"}}` |
 | `L` | list<[AttributeValue](shapes-1.md#attributevalue)> | no |  | An attribute of type List. For example:<br>`"L": [ {"S": "Cookies"} , {"S": "Coffee"}, {"N": "3.14159"}]` |
 | `NULL` | boolean | no |  | An attribute of type Null. For example:<br>`"NULL": true` |
 | `BOOL` | boolean | no |  | An attribute of type Boolean. For example:<br>`"BOOL": true` |
 
 ### ExpiredIteratorException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The shard iterator has expired and can no longer be used to retrieve stream records. A shard iterator expires 15 minutes after it is retrieved using the `GetShardIterator` action.
 
 | Name | Type | Required | Constraints | Description |
@@ -65,7 +65,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### InternalServerError
 
-- Kind: structure (error, server, HTTP )
+- Kind: structure (error, server)
 - An error occurred on the server side.
 
 | Name | Type | Required | Constraints | Description |
@@ -93,7 +93,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### LimitExceededException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - There is no limit to the number of daily on-demand backups that can be taken.<br>For most purposes, up to 500 simultaneous table operations are allowed per account. These operations include `CreateTable`, `UpdateTable`, `DeleteTable`,`UpdateTimeToLive`, `RestoreTableFromBackup`, and `RestoreTableToPointInTime`.<br>When you are creating a table with one or more secondary indexes, you can have up to 250 such requests running at a time. However, if the table or index specifications are complex, then DynamoDB might temporarily reduce the number of concurrent operations.<br>When importing into DynamoDB, up to 50 simultaneous import table operations are allowed per account.<br>There is a soft account quota of 2,500 tables.<br>GetRecords was called with a value of more than 1000 for the limit request parameter.<br>More than 2 processes are reading from the same streams shard at the same time. Exceeding this limit may result in request throttling.
 
 | Name | Type | Required | Constraints | Description |
@@ -127,7 +127,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### ResourceNotFoundException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The operation tried to access a nonexistent table or index. The resource might not be specified correctly, or its status might not be `ACTIVE`.
 
 | Name | Type | Required | Constraints | Description |
@@ -221,9 +221,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ApproximateCreationDateTime` | timestamp | no |  | The approximate date and time when the stream record was created, in [UNIX epoch time](http://www.epochconverter.com/) format and rounded down to the closest second. Some tools and SDKs may convert this value to a different format, such as [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html). |
-| `Keys` | map<string, AttributeValue> | no |  | The primary key attribute(s) for the DynamoDB item that was modified. |
-| `NewImage` | map<string, AttributeValue> | no |  | The item in the DynamoDB table as it appeared after it was modified. |
-| `OldImage` | map<string, AttributeValue> | no |  | The item in the DynamoDB table as it appeared before it was modified. |
+| `Keys` | map<string, [AttributeValue](shapes-1.md#attributevalue)> | no |  | The primary key attribute(s) for the DynamoDB item that was modified. |
+| `NewImage` | map<string, [AttributeValue](shapes-1.md#attributevalue)> | no |  | The item in the DynamoDB table as it appeared after it was modified. |
+| `OldImage` | map<string, [AttributeValue](shapes-1.md#attributevalue)> | no |  | The item in the DynamoDB table as it appeared before it was modified. |
 | `SequenceNumber` | string | no | length 21..40 | The sequence number of the stream record. |
 | `SizeBytes` | long | no | range 1.. | The size of the stream record, in bytes. |
 | `StreamViewType` | [StreamViewType](shapes-1.md#streamviewtype) | no |  | The type of data from the modified DynamoDB item that was captured in this stream record:<br>- `KEYS_ONLY` - only the key attributes of the modified item.<br>- `NEW_IMAGE` - the entire item, as it appeared after it was modified.<br>- `OLD_IMAGE` - the entire item, as it appeared before it was modified.<br>- `NEW_AND_OLD_IMAGES` - both the new and the old item images of the item. |
@@ -252,7 +252,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### TrimmedDataAccessException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The operation attempted to read past the oldest stream record in a shard.<br>In DynamoDB Streams, there is a 24 hour limit on data retention. Stream records whose age exceeds this limit are subject to removal (trimming) from the stream. You might receive a TrimmedDataAccessException if:<br>- You request a shard iterator with a sequence number older than the trim point (24 hours).<br>- You obtain a shard iterator, but before you use the iterator in a `GetRecords` request, a stream record in the shard exceeds the 24 hour period and is trimmed. This causes the iterator to access a record that no longer exists.
 
 | Name | Type | Required | Constraints | Description |
