@@ -15,3 +15,11 @@
 | AWS CDK bootstrapping | Bootstrapping is the process of preparing your AWS environment for usage with the AWS Cloud Development Kit (AWS CDK). | [bootstrapping.md](./bootstrapping.md) |
 | Resources and the AWS CDK | Resources are what you configure to use AWS services in your applications. | [resources.md](./resources.md) |
 | Identifiers and the AWS CDK | When building AWS Cloud Development Kit (AWS CDK) apps, you will use many types of identifiers and names. | [identifiers.md](./identifiers.md) |
+| Tokens and the AWS CDK | In the AWS Cloud Development Kit (AWS CDK), tokens are placeholders for values that aren’t known when defining constructs or synthesizing stacks. | [tokens.md](./tokens.md) |
+| Parameters and the AWS CDK | Parameters are custom values that are supplied at deployment time. | [parameters.md](./parameters.md) |
+| Tags and the AWS CDK | Tags are informational key-value elements that you can add to constructs in your AWS CDK app. | [tagging.md](./tagging.md) |
+| Assets and the AWS CDK | Assets are local files, directories, or Docker images. | [assets.md](./assets.md) |
+| Permissions and the AWS CDK | The AWS Construct Library uses a few common, widely implemented idioms to manage access and permissions. | [permissions.md](./permissions.md) |
+| Context values and the AWS CDK | Context values are key-value pairs that can be associated with an app, stack, or construct. | [context.md](./context.md) |
+| AWS CDK feature flags | The AWS CDK uses feature flags to enable potentially breaking behaviors in a release. | [featureflags.md](./featureflags.md) |
+| Aspects and the AWS CDK | Aspects are a way to apply an operation to all constructs in a given scope. | [aspects.md](./aspects.md) |
