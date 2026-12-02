@@ -88,7 +88,7 @@ In this step, you create a new CDK project using the AWS CDK CLI `cdk init` comm
    Activate the virtual environment:
 
    ```
-   $ source .venv/bin/activate # On Windows, run '.\venv\Scripts\activate' instead
+   $ source .venv/bin/activate # On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
    ```
 
    Install AWS CDK libraries and project dependencies:
@@ -846,7 +846,7 @@ When invoking the deployed Lambda function, you receive this error. This error c
  **To troubleshoot further**   
 Use the AWS CLI to invoke your Lambda function.  
 
-1. Modify your stack file to capture the output value of your deployed Lambda function name. The following is an example:
+1. Modify your stack file to capture the output value of your deployed Lambda function name. Also add `CfnOutput` to the destructured `require('aws-cdk-lib')` import at the top of the file (for example, `const { Stack, Duration, CfnOutput } = require('aws-cdk-lib');`). The following is an example:
 
    ```javascript
    ...
@@ -919,6 +919,8 @@ For more examples of AWS CDK stacks and apps in your favorite supported programm
 - Adapted from the official docs: the Python starter stack uses a `#` comment with the indentation of the method body (the source shows `//`); the Lambda directory step is shown once for TypeScript, JavaScript and Python, and the Step 4 build step is labeled per language (only TypeScript needs `npm run build`); the CloudFormation output references now point at the logical IDs defined in the template (`HelloWorldApiunique-identifier`, `HelloWorldApiDeploymentStageprod012345ABC`).
 - Caution: the tutorial's API Gateway methods use `AuthorizationType: NONE`, so the deployed REST API is an unauthenticated public endpoint, and the deployed resources can incur charges. Add authentication and authorization before using it beyond the tutorial, and run `cdk destroy` (Step 7) when finished, which deletes the resources of the stack.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
+- Adapted from the official docs: the troubleshooting step tells the reader to add `CfnOutput` to the `require('aws-cdk-lib')` destructuring, because the generated stack file does not import it.
 
 ## Related
 

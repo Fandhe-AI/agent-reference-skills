@@ -41,7 +41,7 @@ cdk init --language=javascript
 mkdir multistack
 cd multistack
 cdk init --language=python
-source .venv/bin/activate # On Windows, run '.\venv\Scripts\activate' instead
+source .venv/bin/activate # On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
 pip install -r requirements.txt
 ```
 
@@ -303,6 +303,7 @@ The destroy operation fails if there is anything stored in the stack’s bucket.
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels ("Located in ...", "File: ...") and their one-line prose were omitted.
 - Destructive: the example sets `RemovalPolicy.DESTROY` (`removal_policy=RemovalPolicy.DESTROY`) on the S3 bucket, so deleting the stack deletes the bucket, and `cdk destroy MyEastCdkStack` deletes the resources of that stack. Run them only in a test account.
 - Corrected from the official docs: the JavaScript example requires `aws-cdk-lib` (the source says `aws-cdk-stack`, which is not a CDK package); the TypeScript import quotes the module (`'constructs'`). `encryptBucket: false` does not create an unencrypted bucket: Amazon S3 applies SSE-S3 to all new objects by default, so the example contrasts SSE-KMS with that default (the source calls the bucket "unencrypted").
+- Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
 
 ## Related
 

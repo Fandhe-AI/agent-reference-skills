@@ -56,7 +56,7 @@ cdk init --language javascript
 mkdir MyEcsConstruct
 cd MyEcsConstruct
 cdk init --language python
-source .venv/bin/activate # On Windows, run '.\venv\Scripts\activate' instead
+source .venv/bin/activate # On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
 pip install -r requirements.txt
 ```
 
@@ -196,6 +196,7 @@ cdk destroy
 - Adapted from the official docs: `publicLoadBalancer` is `true` in the JavaScript / TypeScript examples so that it matches the default noted in the comment and the Python example (the source sets `false`).
 - Destructive and costly: the source warns that the constructs include components with non-trivial costs if left provisioned; `cdk destroy` deletes the resources of the stack.
 - Distance: the container image is only pulled from a registry here; building images is covered by the `docker` skill.
+- Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
 
 ## Related
 

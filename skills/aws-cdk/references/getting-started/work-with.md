@@ -104,14 +104,14 @@ const s3 = require('aws-cdk-lib/aws-s3');     // JavaScript
 const s3 = cdk.aws_s3;
 
 // Now use s3 to access the S3 types
-const bucket = s3.Bucket(...);
+const bucket = new s3.Bucket(...);
 
 // Selective import of s3.Bucket
 import { Bucket } from 'aws-cdk-lib/aws-s3';        // TypeScript
 const { Bucket } = require('aws-cdk-lib/aws-s3');   // JavaScript
 
 // Now use Bucket to instantiate an S3 bucket
-const bucket = Bucket(...);
+const bucket = new Bucket(...);
 ```
 Like TypeScript, Python supports namespaced module imports and selective imports. Namespaces in Python look like **aws\_cdk.** *xxx*, where *xxx* represents an AWS service name, such as **s3** for Amazon S3. (Amazon S3 is used in these examples).  
 
@@ -236,6 +236,7 @@ Go structs do not need to explicitly declare which interfaces they implement. Th
 - The Markdown twin flattened the language tabs of several examples into consecutive unlabeled blocks. The Java, C# and Go blocks, the prose written for those languages and their rows and links in the package-manager list were omitted; the remaining prose and code are verbatim.
 - The "Import the AWS CDK Library" example was flattened into six unlabeled install / import tables. The first three (`npm install aws-cdk-lib` with `import * as cdk`, `npm install aws-cdk-lib` with `require`, and `python -m pip install aws-cdk-lib`) are kept; the `pom.xml`, `dotnet add package` and `go get` tables were omitted as language tabs.
 - Corrected from the official docs: `IConstruct` is exported by the `constructs` package (not `aws-cdk-lib` / `aws_cdk`); the Python module is `aws_cdk.aws_s3` (not `aws_cdk.s3`); `versioned=True` uses the Python boolean; the `website_redirect` property takes `s3.RedirectTarget(host_name=...)` (there is no `s3.WebsiteRedirect`).
+- Corrected from the official docs: the JavaScript / TypeScript examples instantiate constructs with `new` (`new s3.Bucket(...)`, `new Bucket(...)`); the source omits it.
 
 ## Related
 

@@ -65,7 +65,7 @@ In this step, you create a new CDK project. A CDK project should be in its own d
    After the app has been created, also enter the following two commands. These activate the app’s Python virtual environment and installs the AWS CDK core dependencies.
 
    ```bash
-   $ source .venv/bin/activate # On Windows, run `.\venv\Scripts\activate` instead
+   $ source .venv/bin/activate # On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
    $ python -m pip install -r requirements.txt
    ```
 
@@ -285,8 +285,10 @@ $ npm run build
 > hello-cdk@0.1.0 build
 > tsc
 ```
-No build step is necessary.
-No build step is necessary.
+
+JavaScript: No build step is necessary.
+
+Python: No build step is necessary.
 
 ### Step 5: List the CDK stacks in your app
 
@@ -891,6 +893,8 @@ HelloCdkStack: destroying... [1/1]
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Mechanical change (MD051): in-page links such as `(#hello-world-delete)` were rewritten to absolute URLs of this page with the same fragment; the wording is unchanged.
 - Omitted: the "Next steps" section at the end of the source page. The diagram text is not reproduced.
+- Corrected from the official docs: the "No build step is necessary." lines are labeled per language (the `npm run build` example is TypeScript; JavaScript and Python need no build step), and the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
+- Abbreviated output: the synthesized-template excerpt in Step 6 omits the `Conditions` section that defines `CDKMetadataAvailable` (the region-availability `Fn::Or` condition referenced by the `CDKMetadata` resource, as shown in full in the serverless example); the excerpt is not a complete template.
 
 ## Related
 

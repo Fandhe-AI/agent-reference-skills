@@ -55,7 +55,7 @@ $ source .venv/bin/activate
 ```
 
 > [!NOTE]
-> You may recognize this as the Mac/Linux command to activate a virtual environment. The Python templates include a batch file, `source.bat`, that allows the same command to be used on Windows. The traditional Windows command, `.\venv\Scripts\activate`, works, too.  
+> You may recognize this as the Mac/Linux command to activate a virtual environment. The Python templates include a batch file, `source.bat`, that allows the same command to be used on Windows. The traditional Windows commands, `.venv\Scripts\activate.bat` (cmd) and `.venv\Scripts\Activate.ps1` (PowerShell), work, too.  
 > If you initialized your AWS CDK project using CDK Toolkit v1.70.0 or earlier, your virtual environment is in the `.env` directory instead of `.venv`.
 
 > [!IMPORTANT]
@@ -134,7 +134,7 @@ python -m pip <command options>
 
 The `python -m pip` invocation works on most systems; `pip` requires that PIP’s executable be on the system path. If `pip` doesn’t work, try replacing it with `python -m pip`.
 
-The `cdk init --language python` command creates a virtual environment for your new project. This lets each project have its own versions of dependencies, and also a basic `requirements.txt` file. You must activate this virtual environment by running `source .venv/bin/activate` each time you begin working with the project. On Windows, run `.\venv\Scripts\activate` instead
+The `cdk init --language python` command creates a virtual environment for your new project. This lets each project have its own versions of dependencies, and also a basic `requirements.txt` file. You must activate this virtual environment by running `source .venv/bin/activate` each time you begin working with the project. On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
 
 #### CDK applications
 
@@ -310,6 +310,7 @@ pyright app.py
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Corrected from the official docs: `Construct` and `IConstruct` are defined in the `constructs` package, not `aws_cdk` (`App` and `IAspect` stay in `aws_cdk`). The `MyConstruct` example takes `scope` and calls `super().__init__(scope, id, **kwargs)`; the source passes `self` instead.
+- Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
 
 ## Related
 

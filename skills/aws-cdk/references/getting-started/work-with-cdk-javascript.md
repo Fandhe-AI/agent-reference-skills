@@ -63,7 +63,7 @@ doskey cdk=npx aws-cdk $*
 
 Use the Node Package Manager (`npm`) to install and update AWS Construct Library modules for use by your apps, as well as other packages you need. (You may use `yarn` instead of `npm` if you prefer.) `npm` also installs the dependencies for those modules automatically.
 
-Most AWS CDK constructs are in the main CDK package, named `aws-cdk-lib`, which is a default dependency in new projects created by `cdk init`. "Experimental" AWS Construct Library modules, where higher-level constructs are still under development, are named like `aws-cdk-lib/<SERVICE-NAME>-alpha`. The service name has an *aws-* prefix. If you’re unsure of a module’s name, [search for it on NPM](https://www.npmjs.com/search?q=%40aws-cdk).
+Most AWS CDK constructs are in the main CDK package, named `aws-cdk-lib`, which is a default dependency in new projects created by `cdk init`. "Experimental" AWS Construct Library modules, where higher-level constructs are still under development, are distributed as separate packages named like `@aws-cdk/<SERVICE-NAME>-alpha`. The service name has an *aws-* prefix. If you’re unsure of a module’s name, [search for it on NPM](https://www.npmjs.com/search?q=%40aws-cdk).
 
 > [!NOTE]
 > The [CDK API Reference](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-construct-library.html) also shows the package names.
@@ -363,6 +363,7 @@ The easiest way to migrate an existing JavaScript AWS CDK app to TypeScript is t
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-javascript.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-javascript.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Corrected from the official docs: the S3 module is imported as `const s3 = require('aws-cdk-lib/aws-s3');` (the source destructures `{ s3 }`, which leaves `s3` undefined).
+- Corrected from the official docs: experimental modules are separate packages named `@aws-cdk/<SERVICE-NAME>-alpha` (as in the `npm install @aws-cdk/aws-codestar-alpha` example below); the source writes `aws-cdk-lib/<SERVICE-NAME>-alpha`, which is not an import path of `aws-cdk-lib`.
 
 ## Related
 
