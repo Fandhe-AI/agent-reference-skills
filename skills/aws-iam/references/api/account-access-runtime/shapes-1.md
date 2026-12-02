@@ -65,7 +65,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### InternalServerException
 
-- Kind: structure (error, server, HTTP )
+- Kind: structure (error, server, HTTP 500)
 - An internal server error occurred. Retry the request. If the problem persists, contact Amazon Web Services Support. This error returns an HTTP 500 status code.
 
 | Name | Type | Required | Constraints | Description |

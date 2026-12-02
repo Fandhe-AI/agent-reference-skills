@@ -38,7 +38,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ### AlreadyCreatedException
 
-- Kind: structure (error, client, HTTP )
+- Kind: structure (error, client)
 - The resource you are trying to create already exists. To retrieve the existing resource, use the corresponding Get operation.
 
 | Name | Type | Required | Constraints | Description |
