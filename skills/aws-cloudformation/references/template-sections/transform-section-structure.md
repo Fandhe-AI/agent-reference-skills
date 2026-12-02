@@ -14,13 +14,15 @@ CloudFormation also supports *transforms*, which are macros hosted by CloudForma
 
 To declare multiple macros, use a list format and specify one or more macros.
 
-For example, in the template sample below, CloudFormation evaluates `MyMacro` and then `AWS::Serverless`, both of which can process the contents of the entire template because of their inclusion in the `Transform` section.
+For example, in the template sample below, CloudFormation evaluates `MyMacro` and then `AWS::Serverless-2016-10-31`, both of which can process the contents of the entire template because of their inclusion in the `Transform` section.
+
+Adapted (not in the official docs): the SAM transform identifier is `AWS::Serverless-2016-10-31`; the official example's `AWS::Serverless` is not a valid transform name.
 
 ```yaml
-# Start of processable content for MyMacro and AWS::Serverless
+# Start of processable content for MyMacro and AWS::Serverless-2016-10-31
 Transform:
   - MyMacro
-  - 'AWS::Serverless'
+  - 'AWS::Serverless-2016-10-31'
 Resources:
   WaitCondition:
     Type: AWS::CloudFormation::WaitCondition
@@ -34,11 +36,12 @@ Resources:
     Type: AWS::EC2::Instance 
     Properties:
       ImageId: {{ami-1234567890abcdef0}}
-# End of processable content for MyMacro and AWS::Serverless
+# End of processable content for MyMacro and AWS::Serverless-2016-10-31
 ```
 
 ## Notes
 
+- Corrected from the official docs: the example used `AWS::Serverless`, but the AWS SAM transform is named `AWS::Serverless-2016-10-31`; the code and the surrounding sentence use the full name.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

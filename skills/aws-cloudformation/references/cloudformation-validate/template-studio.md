@@ -12,6 +12,8 @@ The template text is authoritative. The diagram is a visual representation of th
 
 Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (a template of the kind you edit in template studio; the `Ref` connections below are what the diagram draws)
 
+Adapted (not in the official docs): `CidrIp` is `203.0.113.0/24` (a documentation-range placeholder) instead of the official example's `0.0.0.0/0`, which would expose SSH to the internet.
+
 ```yaml
 Resources:
   Ec2Instance:
