@@ -102,6 +102,8 @@ Within our stack, we add the following code:
 
 **Example**  
 
+Adapted (not in the official docs): `publicLoadBalancer` is set to `true`, which matches the comment "Default is true" (the source sets `false`).
+
 ```javascript
     const vpc = new ec2.Vpc(this, "MyVpc", {
       maxAzs: 3 // Default is all AZs in region
@@ -121,6 +123,8 @@ Within our stack, we add the following code:
       publicLoadBalancer: true // Default is true
     });
 ```
+
+Adapted (not in the official docs): `publicLoadBalancer` is set to `true`, which matches the comment "Default is true" (the source sets `false`).
 
 ```javascript
     const vpc = new ec2.Vpc(this, "MyVpc", {
@@ -189,6 +193,7 @@ cdk destroy
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels ("Located in ...", "File: ...") and their one-line prose were omitted.
 - Intentionally public: the example sets `publicLoadBalancer: true` / `public_load_balancer=True`, which exposes the load balancer to the internet. Narrow it (for example, an internal load balancer or restricted security groups) for real workloads.
+- Adapted from the official docs: `publicLoadBalancer` is `true` in the JavaScript / TypeScript examples so that it matches the default noted in the comment and the Python example (the source sets `false`).
 - Destructive and costly: the source warns that the constructs include components with non-trivial costs if left provisioned; `cdk destroy` deletes the resources of the stack.
 - Distance: the container image is only pulled from a registry here; building images is covered by the `docker` skill.
 

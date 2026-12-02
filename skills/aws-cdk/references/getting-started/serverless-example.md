@@ -205,75 +205,7 @@ app.synth()
 Within your CDK project, create a `lambda` directory that includes a new `hello.js` file. The following is an example:
 
 **Example**  
-From the root of your project, run the following:  
-
-```
-$ mkdir lambda && cd lambda
-$ touch hello.js
-```
-The following should now be added to your CDK project:  
-
-```
-cdk-hello-world
-└── lambda
-    └── hello.js
-```
-From the root of your project, run the following:  
-
-```
-$ mkdir lambda && cd lambda
-$ touch hello.js
-```
-The following should now be added to your CDK project:  
-
-```
-cdk-hello-world
-└── lambda
-    └── hello.js
-```
-From the root of your project, run the following:  
-
-```
-$ mkdir lambda && cd lambda
-$ touch hello.js
-```
-The following should now be added to your CDK project:  
-
-```
-cdk-hello-world
-└── lambda
-    └── hello.js
-```
-From the root of your project, run the following:  
-
-```
-$ mkdir -p src/main/resources/lambda
-$ cd src/main/resources/lambda
-$ touch hello.js
-```
-The following should now be added to your CDK project:  
-
-```
-cdk-hello-world
-└── src
-    └── main
-        └──resources
-            └──lambda
-                └──hello.js
-```
-From the root of your project, run the following:  
-
-```
-$ mkdir lambda && cd lambda
-$ touch hello.js
-```
-The following should now be added to your CDK project:  
-
-```
-cdk-hello-world
-└── lambda
-    └── hello.js
-```
+*TypeScript, JavaScript and Python* (the same steps apply to all three)  
 From the root of your project, run the following:  
 
 ```
@@ -354,7 +286,7 @@ class CdkHelloWorldStack(Stack):
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-          // Your constructs will go here
+        # Your constructs will go here
 ```
 
 In this file, the AWS CDK is doing the following:
@@ -540,17 +472,13 @@ In this step you prepare your application for deployment by building, if necessa
 If necessary, build your application:
 
 **Example**  
+*TypeScript*  
 From the root of your project, run the following:  
 
 ```
 $ npm run build
 ```
-Building is not required.
-Building is not required.
-From the root of your project, run the following:  
-
-From the root of your project, run the following:  
-
+*JavaScript and Python*  
 Building is not required.
 
 Run `cdk synth` to synthesize an AWS CloudFormation template from your CDK code. By using L2 constructs, many of the configuration details required by AWS CloudFormation to facilitate the interaction between your Lambda function and REST API are provisioned for you by the AWS CDK.
@@ -672,9 +600,9 @@ Resources:
             - ":"
             - Ref: AWS::AccountId
             - ":"
-            - Ref: HelloWorldApi9E278160
+            - Ref: HelloWorldApiunique-identifier
             - /
-            - Ref: HelloWorldApiDeploymentStageprodunique-identifier
+            - Ref: HelloWorldApiDeploymentStageprod012345ABC
             - /GET/hello
     Metadata:
       aws:cdk:path: CdkHelloWorldStack/HelloWorldApi/Default/hello/GET/ApiPermission.CdkHelloWorldStackHelloWorldApiunique-identifier.GET..hello
@@ -746,7 +674,7 @@ Outputs:
           - "."
           - Ref: AWS::URLSuffix
           - /
-          - Ref: HelloWorldApiDeploymentStageprodunique-identifier
+          - Ref: HelloWorldApiDeploymentStageprod012345ABC
           - /
 Conditions:
   CDKMetadataAvailable:
@@ -988,6 +916,7 @@ For more examples of AWS CDK stacks and apps in your favorite supported programm
 - Dropped languages: C#, Go, Java, csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels ("Located in ...", "File: ...") and their one-line prose were omitted.
 - Mechanical change (MD037): spaces just inside the emphasis markers of the first bullet (`** AWS Lambda function**`) were removed; the wording is unchanged.
+- Adapted from the official docs: the Python starter stack uses a `#` comment with the indentation of the method body (the source shows `//`); the Lambda directory step is shown once for TypeScript, JavaScript and Python, and the Step 4 build step is labeled per language (only TypeScript needs `npm run build`); the CloudFormation output references now point at the logical IDs defined in the template (`HelloWorldApiunique-identifier`, `HelloWorldApiDeploymentStageprod012345ABC`).
 - Caution: the tutorial's API Gateway methods use `AuthorizationType: NONE`, so the deployed REST API is an unauthenticated public endpoint, and the deployed resources can incur charges. Add authentication and authorization before using it beyond the tutorial, and run `cdk destroy` (Step 7) when finished, which deletes the resources of the stack.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 

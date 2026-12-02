@@ -13,7 +13,7 @@ In this example, we cover the following:
 - How to use properties to determine which resources the stack contains and their configuration.
 - How to instantiate multiple stacks from this class.
 
-The example in this topic uses a Boolean property, named `encryptBucket` (Python: `encrypt_bucket`). It indicates whether an Amazon S3 bucket should be encrypted. If so, the stack enables encryption using a key managed by AWS Key Management Service (AWS KMS). The app creates two instances of this stack, one with encryption and one without.
+The example in this topic uses a Boolean property, named `encryptBucket` (Python: `encrypt_bucket`). It indicates whether an Amazon S3 bucket should be encrypted with an AWS KMS key. If so, the stack enables encryption using a key managed by AWS Key Management Service (AWS KMS). The app creates two instances of this stack, one with SSE-KMS encryption and one with the S3 default encryption.
 
 ### Prerequisites
 
@@ -74,7 +74,7 @@ File: `lib/multistack-stack.js`
 JavaScript doesn’t have an interface feature; we don’t need to add any code.  
 
 ```javascript
-const cdk = require('aws-cdk-stack');
+const cdk = require('aws-cdk-lib');
 
 class MultistackStack extends cdk.Stack {
   constructor(scope, id, props) {
@@ -104,7 +104,7 @@ class MultistackStack(cdk.Stack):
         # The code that defines our stack goes here
 ```
 
-The new property is optional. If `encryptBucket` (Python: `encrypt_bucket`) is not present, its value is `undefined`, or the local equivalent. The bucket will be unencrypted by default.
+The new property is optional. If `encryptBucket` (Python: `encrypt_bucket`) is not present, its value is `undefined`, or the local equivalent. The bucket will use the default S3 server-side encryption (SSE-S3) rather than SSE-KMS.
 
 ### Define the stack class
 
@@ -115,7 +115,7 @@ File: `lib/multistack-stack.ts`
 
 ```javascript
 import * as cdk from 'aws-cdk-lib';
-import { Construct } from constructs;
+import { Construct } from 'constructs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 
 interface MultistackProps extends cdk.StackProps {
@@ -127,7 +127,7 @@ export class MultistackStack extends cdk.Stack {
     super(scope, id, props);
 
     // Add a Boolean property "encryptBucket" to the stack constructor.
-    // If true, creates an encrypted bucket. Otherwise, the bucket is unencrypted.
+    // If true, creates a bucket encrypted with SSE-KMS. Otherwise, the S3 default encryption (SSE-S3) applies.
     // Encrypted bucket uses KMS-managed keys (SSE-KMS).
     if (props && props.encryptBucket) {
       new s3.Bucket(this, "MyGroovyBucket", {
@@ -152,7 +152,7 @@ class MultistackStack extends cdk.Stack {
     super(scope, id, props);
 
     // Add a Boolean property "encryptBucket" to the stack constructor.
-    // If true, creates an encrypted bucket. Otherwise, the bucket is unencrypted.
+    // If true, creates a bucket encrypted with SSE-KMS. Otherwise, the S3 default encryption (SSE-S3) applies.
     // Encrypted bucket uses KMS-managed keys (SSE-KMS).
     if ( props && props.encryptBucket) {
       new s3.Bucket(this, "MyGroovyBucket", {
@@ -184,7 +184,7 @@ class MultistackStack(cdk.Stack):
         super().__init__(scope, id, **kwargs)
 
         # Add a Boolean property "encryptBucket" to the stack constructor.
-        # If true, creates an encrypted bucket. Otherwise, the bucket is unencrypted.
+        # If true, creates a bucket encrypted with SSE-KMS. Otherwise, the S3 default encryption (SSE-S3) applies.
         # Encrypted bucket uses KMS-managed keys (SSE-KMS).
         if encrypt_bucket:
             s3.Bucket(self, "MyGroovyBucket",
@@ -266,7 +266,7 @@ app.synth()
 
 This code uses the new `encryptBucket` (Python: `encrypt_bucket`) property on the `MultistackStack` class to instantiate the following:
 - One stack with an encrypted Amazon S3 bucket in the `us-east-1` AWS Region.
-- One stack with an unencrypted Amazon S3 bucket in the `us-west-1` AWS Region.
+- One stack with an Amazon S3 bucket that uses the S3 default encryption (SSE-S3) in the `us-west-1` AWS Region.
 
 ### Synthesize and deploy the stack
 
@@ -302,6 +302,7 @@ The destroy operation fails if there is anything stored in the stack’s bucket.
 - Dropped languages: csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels ("Located in ...", "File: ...") and their one-line prose were omitted.
 - Destructive: the example sets `RemovalPolicy.DESTROY` (`removal_policy=RemovalPolicy.DESTROY`) on the S3 bucket, so deleting the stack deletes the bucket, and `cdk destroy MyEastCdkStack` deletes the resources of that stack. Run them only in a test account.
+- Corrected from the official docs: the JavaScript example requires `aws-cdk-lib` (the source says `aws-cdk-stack`, which is not a CDK package); the TypeScript import quotes the module (`'constructs'`). `encryptBucket: false` does not create an unencrypted bucket: Amazon S3 applies SSE-S3 to all new objects by default, so the example contrasts SSE-KMS with that default (the source calls the bucket "unencrypted").
 
 ## Related
 

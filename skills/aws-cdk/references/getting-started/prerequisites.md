@@ -33,16 +33,9 @@ For more information on supported Node.js versions, see [Supported Node versions
 Other programming language prerequisites depend on the language that you will use to develop AWS CDK applications:
 
 **Example**  
-- TypeScript 3.8 or later (`npm -g install typescript`)
-- No additional requirements
-- Python 3.9 or later including `pip` and `virtualenv` 
-- Java Development Kit (JDK) 8 (a.k.a. 1.8) or later
-- Apache Maven 3.5 or later
-
-  Java IDE recommended (we use Eclipse` in some examples in this guide). IDE must be able to import Maven projects. Check to make sure that your project is set to use Java 1.8. Set the JAVA\_HOME environment variable to the path where you have installed the JDK.
-.NET 8.0 or later.  
-Visual Studio 2019 (any edition) or Visual Studio Code recommended.
-Go 1.23 or later.
+- *TypeScript*: TypeScript 3.8 or later (`npm -g install typescript`)
+- *JavaScript*: No additional requirements
+- *Python*: Python 3.9 or later including `pip` and `virtualenv`
 
 **Third-party language deprecation**  
 Each language version is only supported until it is EOL (End Of Life) and is subject to change with prior notice.
@@ -56,7 +49,7 @@ $ npm install -g typescript
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/prerequisites.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/prerequisites.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
-- The Markdown twin flattened the language tabs of the "Example" list, so the per-language prerequisites are reproduced without their language labels, as in the source.
+- The Markdown twin flattened the language tabs of the "Example" list, so the language labels (TypeScript, JavaScript, Python) were restored in order; the Java, C# and Go entries were omitted as dropped languages (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-typescript.html (retrieved 2026-12-02): the source page has no code, so the TypeScript install command from the "Work with the AWS CDK in TypeScript" page (see `work-with-cdk-typescript.md`) is shown here to illustrate the TypeScript prerequisite.
 - Mechanical change (MD037): spaces just inside the emphasis markers (`* text*`) around the book titles were removed; the wording is unchanged.
 - Omitted: the "Next steps" link to the getting-started page.

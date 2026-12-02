@@ -97,7 +97,7 @@ In JavaScript, you import modules into your code under the same name you use to 
 - Generally, import AWS Construct Libraries using short namespace aliases.
 
   ```javascript
-  const { s3 } = require('aws-cdk-lib/aws-s3');
+  const s3 = require('aws-cdk-lib/aws-s3');
   ```
 
 ### Managing dependencies in JavaScript
@@ -362,6 +362,7 @@ The easiest way to migrate an existing JavaScript AWS CDK app to TypeScript is t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-javascript.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-javascript.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the S3 module is imported as `const s3 = require('aws-cdk-lib/aws-s3');` (the source destructures `{ s3 }`, which leaves `s3` undefined).
 
 ## Related
 

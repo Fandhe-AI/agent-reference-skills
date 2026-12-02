@@ -97,7 +97,8 @@ We recommend the following practices when importing AWS CDK classes and AWS Cons
 - Generally, import individual classes from top-level `aws_cdk`.
 
   ```python
-  from aws_cdk import App, Construct
+  from aws_cdk import App
+from constructs import Construct
   ```
 - If you need many classes from the `aws_cdk`, you may use a namespace alias of `cdk` instead of importing individual classes. Avoid doing both.
 
@@ -213,8 +214,8 @@ When extending a class or overriding a method, you may want to accept additional
 
 ```python
 class MyConstruct(Construct):
-    def __init__(self, id, *, MyProperty=42, **kwargs):
-        super().__init__(self, id, **kwargs)
+    def __init__(self, scope: Construct, id: str, *, MyProperty=42, **kwargs):
+        super().__init__(scope, id, **kwargs)
         # ...
 ```
 
@@ -238,7 +239,8 @@ Python doesn’t have an interface feature as some other languages do, though it
 To indicate that a class implements a particular interface, you can use the `@jsii.implements` decorator:
 
 ```python
-from aws_cdk import IAspect, IConstruct
+from aws_cdk import IAspect
+from constructs import IConstruct
 import jsii
 
 @jsii.implements(IAspect)
@@ -307,6 +309,7 @@ pyright app.py
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: `Construct` and `IConstruct` are defined in the `constructs` package, not `aws_cdk` (`App` and `IAspect` stay in `aws_cdk`). The `MyConstruct` example takes `scope` and calls `super().__init__(scope, id, **kwargs)`; the source passes `self` instead.
 
 ## Related
 

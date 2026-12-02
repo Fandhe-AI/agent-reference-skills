@@ -129,7 +129,7 @@ import aws_cdk.aws_s3 as s3
 bucket = s3.Bucket(...)
 
 # Selective import of s3.Bucket into current namespace
-from aws_cdk.s3 import Bucket
+from aws_cdk.aws_s3 import Bucket
 
 # Bucket can now be used to instantiate a bucket
 bucket = Bucket(...)
@@ -166,10 +166,10 @@ In Python, the current instance is passed to methods as the first argument, whic
 bucket = s3.Bucket(self, "amzn-s3-demo-bucket")
 
 # Instantiate Bucket with bucket_name and versioned properties
-bucket = s3.Bucket(self, "amzn-s3-demo-bucket", bucket_name="amzn-s3-demo-bucket", versioned=true)
+bucket = s3.Bucket(self, "amzn-s3-demo-bucket", bucket_name="amzn-s3-demo-bucket", versioned=True)
 
 # Instantiate Bucket with website_redirect, which has its own sub-properties
-bucket = s3.Bucket(self, "amzn-s3-demo-bucket", website_redirect=s3.WebsiteRedirect(
+bucket = s3.Bucket(self, "amzn-s3-demo-bucket", website_redirect=s3.RedirectTarget(
             host_name="aws.amazon.com"))
 ```
 
@@ -205,7 +205,8 @@ The AWS CDK uses TypeScript object interfaces to indicate that a class implement
 JavaScript doesn’t have an interface feature. You can ignore the `implements` keyword and the class names following it.
 
 ```javascript
-import { IAspect, IConstruct } from 'aws-cdk-lib';
+import { IAspect } from 'aws-cdk-lib';
+import { IConstruct } from 'constructs';
 
 class MyAspect implements IAspect {
   public visit(node: IConstruct) {
@@ -216,7 +217,8 @@ class MyAspect implements IAspect {
 Python doesn’t have an interface feature. However, for the AWS CDK you can indicate interface implementation by decorating your class with `@jsii.implements(interface)`.  
 
 ```python
-from aws_cdk import IAspect, IConstruct
+from aws_cdk import IAspect
+from constructs import IConstruct
 import jsii
 
 @jsii.implements(IAspect)
@@ -233,6 +235,7 @@ Go structs do not need to explicitly declare which interfaces they implement. Th
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs of several examples into consecutive unlabeled blocks. The Java, C# and Go blocks, the prose written for those languages and their rows and links in the package-manager list were omitted; the remaining prose and code are verbatim.
 - The "Import the AWS CDK Library" example was flattened into six unlabeled install / import tables. The first three (`npm install aws-cdk-lib` with `import * as cdk`, `npm install aws-cdk-lib` with `require`, and `python -m pip install aws-cdk-lib`) are kept; the `pom.xml`, `dotnet add package` and `go get` tables were omitted as language tabs.
+- Corrected from the official docs: `IConstruct` is exported by the `constructs` package (not `aws-cdk-lib` / `aws_cdk`); the Python module is `aws_cdk.aws_s3` (not `aws_cdk.s3`); `versioned=True` uses the Python boolean; the `website_redirect` property takes `s3.RedirectTarget(host_name=...)` (there is no `s3.WebsiteRedirect`).
 
 ## Related
 
