@@ -182,6 +182,8 @@ This Python script first uses the AWS SDK for Python (Boto3) to create a connect
 
 Copy and paste the following code into a file named `lambda_function.py`.
 
+Adapted (not in the official docs): the pagination scan uses `IndexName='Date-index'` (the official example has `DateIndex` there, which does not match the index defined in the template).
+
 ```python
 import boto3
 from datetime import datetime, timedelta
@@ -232,7 +234,7 @@ def lambda_handler(event, context):
     # Check if there are more items to scan
     while 'LastEvaluatedKey' in response:
         response = table.scan(
-            IndexName='DateIndex',
+            IndexName='Date-index',
             FilterExpression='#date < :one_year_ago',
             ExpressionAttributeNames={
                 '#date': 'Date'
@@ -310,7 +312,9 @@ Resources:
               Action:
                 - dynamodb:Scan
                 - dynamodb:BatchWriteItem
-              Resource: !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable'
+              Resource:
+                - !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable'
+                - !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable/index/Date-index'
 
   LambdaLogGroup:
     Type: AWS::Logs::LogGroup
@@ -347,7 +351,7 @@ import json
 dynamodb = boto3.resource('dynamodb')
 
 # Specify your table name
-table_name = 'YourTableName'
+table_name = 'MyOrderTable'
 table = dynamodb.Table(table_name)
 
 # Get the current date
@@ -388,7 +392,7 @@ while 'LastEvaluatedKey' in response:
     old_records.extend(response['Items'])
 
 for record in old_records:
-    print(json.dumps(record))
+    print(json.dumps(record, default=str))
 
 # The total number of old records should be zero.
 print(f"Total number of old records: {len(old_records)}")
@@ -588,7 +592,10 @@ To give your function the permissions it needs to read and delete DynamoDB items
                    "dynamodb:DeleteItem",
                    "dynamodb:BatchWriteItem"
                ],
-               "Resource": "arn:aws:dynamodb:*:*:table/{{MyOrderTable}}"
+               "Resource": [
+                   "arn:aws:dynamodb:*:*:table/{{MyOrderTable}}",
+                   "arn:aws:dynamodb:*:*:table/{{MyOrderTable}}/index/Date-index"
+               ]
            }
        ]
    }
@@ -697,6 +704,7 @@ To give your function the permissions it needs to read and delete DynamoDB items
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 2 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
+- Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`); the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
 - Destructive: the example function deletes items older than 12 months from the DynamoDB table, and the Python test script reads that table; run them only against the example table created in this tutorial.
 - Intentionally broad: the example AWS SAM template attaches the AWS managed policy `CloudWatchLogsFullAccess` to the function role; in real use scope the role to the function's own log group.
 - Distance: Amazon DynamoDB here is AWS's database service; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`. The AWS SAM template is CloudFormation-based (`aws-cloudformation`); for Google Cloud infrastructure as code see `gcp-iac`.

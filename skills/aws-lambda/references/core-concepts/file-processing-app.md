@@ -34,6 +34,8 @@ Expand the following sections to view the code and to learn more about the role 
 
 Copy and paste the following code into a file named `lambda_function.py`.
 
+Adapted (not in the official docs): the PDF processing is wrapped in `try` / `finally` so that the temporary files in `/tmp` are always removed.
+
 ```Python
 from pypdf import PdfReader, PdfWriter
 import uuid
@@ -54,10 +56,16 @@ def lambda_handler(event, context):
         
         # If the file is a PDF, encrypt it and upload it to the destination S3 bucket
         if key.lower().endswith('.pdf'):
-            s3_client.download_file(bucket, key, download_path)
-            encrypt_pdf(download_path, upload_path)
-            encrypted_key = add_encrypted_suffix(key)
-            s3_client.upload_file(upload_path, f'{bucket}-encrypted', encrypted_key)
+            try:
+                s3_client.download_file(bucket, key, download_path)
+                encrypt_pdf(download_path, upload_path)
+                encrypted_key = add_encrypted_suffix(key)
+                s3_client.upload_file(upload_path, f'{bucket}-encrypted', encrypted_key)
+            finally:
+                # Remove both temporary files, even if a step above failed
+                for path in (download_path, upload_path):
+                    if os.path.exists(path):
+                        os.remove(path)
 
 # Define the function to encrypt the PDF file with a password
 def encrypt_pdf(file_path, encrypted_file_path):
@@ -224,6 +232,12 @@ An execution role is an IAM role that grants a Lambda function permission to acc
 
    ```
    aws iam attach-role-policy --role-name LambdaS3Role --policy-arn arn:aws:iam::aws:policy/AmazonS3FullAccess
+   ```
+
+1. Adapted (not in the official docs): to let the function write logs to CloudWatch Logs, also attach the `AWSLambdaBasicExecutionRole` managed policy.
+
+   ```
+   aws iam attach-role-policy --role-name LambdaS3Role --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
    ```
 
 ##### Create the function deployment package
@@ -750,6 +764,7 @@ To run the tests do the following:
 - Omitted: 3 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 - Intentionally broad: the example attaches the AWS managed policy `AmazonS3FullAccess` to the execution role to keep the tutorial short; in real use scope the role to the two buckets (`s3:GetObject` on the source bucket, `s3:PutObject` on the destination bucket).
+- Adapted from the official docs: the PDF processing in the function code removes its `/tmp` files in a `finally` block; the AWS CLI steps also attach `AWSLambdaBasicExecutionRole` (the console's Lambda use case and the SAM template's function role already include CloudWatch Logs permissions through their own paths; the source's CLI steps attach only S3 access).
 - Caution: the example function code uses a hard-coded sample password string for the PDF encryption. Treat it as a placeholder only; the source recommends storing secrets with AWS Secrets Manager (see the note in the page body) instead of in code.
 - Destructive: the automated test script deletes the S3 objects it uploaded during the test (`cleanup`); run it only against the buckets created in this tutorial.
 - Distance: Amazon S3 here is AWS object storage; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`. The AWS SAM template is CloudFormation-based (`aws-cloudformation`); for Google Cloud infrastructure as code see `gcp-iac`.

@@ -142,7 +142,9 @@ Resources:
               Action:
                 - dynamodb:Scan
                 - dynamodb:BatchWriteItem
-              Resource: !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable'
+              Resource:
+                - !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable'
+                - !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/MyOrderTable/index/Date-index'
 
   LambdaLogGroup:
     Type: AWS::Logs::LogGroup
