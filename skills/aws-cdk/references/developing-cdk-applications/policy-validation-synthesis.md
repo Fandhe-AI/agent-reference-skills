@@ -23,8 +23,10 @@ The validation performed by the AWS CDK at synthesis time is a best-effort valid
 
 Validation is performed by validation plugins. A default plugin that uses a comprehensive rule set for AWS resources is automatically added to your application, based on [@aws/cloudformation-validate](https://github.com/aws-cloudformation/cloudformation-validate). If you want to add additional plugins to your application, use the `Validations` class:
 
+Adapted (not in the official docs): the `aws-cdk-lib` import adds `App` and `Stage`, which the example uses.
+
 ```javascript
-import { Validations } from 'aws-cdk-lib';
+import { App, Stage, Validations } from 'aws-cdk-lib';
 import { CfnGuardValidator } from '@cdklabs/cdk-validator-cfnguard';
 
 const app = new App();
@@ -173,6 +175,7 @@ See the existing plugins for example implementations.
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/policy-validation-synthesis.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/policy-validation-synthesis.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Corrected from the official docs: the example returned `locations: 'Properties/VpcConfig'` (a single string), but `violatingResources[].locations` is typed `string[]` in `PolicyValidationPluginReport`, so it is written as `['Properties/VpcConfig']`.
+- Adapted from the official docs: the first `Validations` example imports `App` and `Stage` in addition to `Validations`, because the example uses them.
 - Caution: validation plugins run with full access to your machine (the source warning is kept); use only plugins from sources you trust.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 
