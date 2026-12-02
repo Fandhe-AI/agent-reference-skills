@@ -7,13 +7,12 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` プレフィックスの IAM アクション表、ガイド第 1 部（`overview` / `getting-started`）のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜2 部（`overview` / `getting-started` / `template-sections` / `cloudformation-validate`）のみ**。
 
-- 収録済み: Cloud Control API (`cloudcontrol` モデル) の 8 operation と、データ型・エラー型（`operations-1.md`・`shapes-1.md`、Smithy モデル由来）、各 operation の boto3 メソッド名・AWS CLI コマンド名。operation ページの `IAM actions` 行は `not listed`。Cloud Control の operation に要る IAM アクション（`cloudformation:` プレフィックス）は `references/iam-actions/cloudformation.md` の operation 対応表を見る
-- 収録済み: CloudFormation (`cloudformation` モデル、sdkId `CloudFormation`、protocol `awsQuery`、service version `2010-05-15`) の 92 operation（`operations-1.md`・`operations-2.md`）と、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）。各 operation の IAM アクションは Service Authorization Reference の対応表から引いている
-- 収録済み: `cloudformation:` プレフィックスの IAM アクション 104 件、リソース型 8 件、condition key 13 件と、operation に要る IAM アクションの対応表（`references/iam-actions/cloudformation.md`、Cloud Control も含む）
-- 収録済み: CloudFormation User Guide の概要・ベストプラクティス・クォータ・トラブルシューティング・スタック / StackSets / Git sync / registry / EventBridge の概要（`references/overview/`）と、仕組み・テンプレート書式・正規表現・最初のスタック作成（`references/getting-started/`）。残りのガイドは今後追加
-- `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
+- 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名。`IAM actions` 行は `not listed`。要る IAM アクションは `references/iam-actions/cloudformation.md` の対応表を見る
+- 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型。IAM アクションは Service Authorization Reference の対応表由来
+- 収録済み: `cloudformation:` の IAM アクション 104 件・リソース型 8 件・condition key 13 件と operation 対応表（`references/iam-actions/cloudformation.md`）
+- 収録済み: CloudFormation User Guide の概要・ベストプラクティス・クォータ・トラブルシューティング・スタック / StackSets / Git sync / registry / EventBridge の概要（`references/overview/`）と、仕組み・テンプレート書式・正規表現・最初のスタック作成（`references/getting-started/`）、テンプレートの各セクション（`references/template-sections/`）、検証ツール（`references/cloudformation-validate/`）。残りのガイドは今後追加
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、User Guide の Markdown twin の転記）。
 
@@ -22,25 +21,27 @@ AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で�
 ```text
 skills/aws-cloudformation/
   SKILL.md
-  LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  LICENSE.md                      # ライセンス・帰属表示
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       cloudcontrol/
         README.md                 # operation 一覧とデータ型
-        operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
+        operations-1.md           # operation
         shapes-1.md               # データ型・エラー型
       cloudformation/
         README.md                 # operation 一覧とデータ型
-        operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名（前半）
-        operations-2.md           # 同（後半）
+        operations-1.md           # operation（前半）
+        operations-2.md           # operation（後半）
         shapes-1.md               # データ型・エラー型（part 1/2）
         shapes-2.md               # データ型・エラー型（part 2/2）
     overview/                     # ガイド: 概要・ベストプラクティス・クォータ・トラブルシューティング・スタック等の入口（README + 12 ページ）
     getting-started/              # ガイド: 仕組み・テンプレート書式・正規表現・最初のスタック（README + 4 ページ）
+    template-sections/            # ガイド: テンプレートの各セクション（README + 12 ページ）
+    cloudformation-validate/      # ガイド: Language Server・cfn-lint・cloudformation-validate・Guard・template studio（README + 5 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
-      cloudformation.md           # cloudformation: アクション・リソース型・condition key・operation 対応表
+      cloudformation.md           # アクション・リソース型・condition key・対応表
 ```
 
 ## 探索手順
@@ -54,10 +55,10 @@ skills/aws-cloudformation/
 補足:
 
 - operation の入力・出力・エラー → 各 `references/api/<cloudcontrol|cloudformation>/README.md` から `operations-*.md` のアンカーへ。型は `shapes-*.md`
-- `cloudcontrol` ページの `Generated example (not in the official docs)` の要求行はモデルの protocol と `X-Amz-Target` から組んだもの（値・本文なし）。`cloudformation` ページはモデルの `smithy.api#examples` を `Example from the model` として一部に載せる
-- `IAM actions` 行は Service Authorization Reference の対応表由来（`cloudcontrol` は全 operation が `not listed`、`cloudformation` には `iam:CreateServiceLinkedRole` のように他プレフィックスもある）。`Also named in the description` は説明文のみが挙げる権限
-- ガイド: 短いページ 3 件は統合済み（Template Reference Guide の案内 → `overview/template-guide.md`、Getting started の概要 → `getting-started/cloudformation-overview.md`、AWS アカウント作成 → `getting-started/gettingstarted-walkthrough.md`）。コードの無いページの fence は同じガイドの関連ページから借りたもので、`Snippet taken from` と Notes に出典を書く。版は取得 2026-12-02、Document history 最新 2026-11-29
-- IAM ポリシーのアクション・リソース型・condition key（例: `cloudformation:TemplateUrl`）→ `references/iam-actions/cloudformation.md`（Cloud Control の operation 対応表も含む）
+- `cloudcontrol` ページの `Generated example` の要求行はモデルから組んだもの（値・本文なし）。`cloudformation` ページはモデルの `smithy.api#examples` を一部に載せる
+- `IAM actions` 行は Service Authorization Reference の対応表由来（`cloudformation` には `iam:CreateServiceLinkedRole` のように他プレフィックスもある）。`Also named in the description` は説明文のみが挙げる権限
+- ガイド: 短いページ 3 件は統合済み（`overview/template-guide.md`・`getting-started/cloudformation-overview.md`・`getting-started/gettingstarted-walkthrough.md`）。コードの無いページ（`template-anatomy`・`template-studio` を含む）の fence は関連ページから借りたもので、`Snippet taken from` と Notes に出典を書く。Guard のインストールは `Adapted`（download → inspect → run）。版は取得 2026-12-02、Document history 最新 2026-11-29
+- IAM アクション・リソース型・condition key（例: `cloudformation:TemplateUrl`）→ `references/iam-actions/cloudformation.md`
 
 ## タスク → カテゴリ マッピング
 
@@ -66,6 +67,8 @@ skills/aws-cloudformation/
 | CloudFormation とは・ベストプラクティス・クォータ・トラブルシューティング（AWS assistant 含む）を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | スタック・StackSets・Git sync・registry・EventBridge 連携・セキュリティの概要を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | 仕組み・テンプレートの書式（YAML / JSON）・正規表現・最初のスタック作成を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| テンプレートのセクション（Resources・Parameters・Outputs・Mappings・Metadata・Rules・Conditions・Transform・形式バージョン・Description・`AWS::CloudFormation::Interface`）を書きたい | template-sections | [references/template-sections/README.md](references/template-sections/README.md) |
+| テンプレートを検証したい（cfn-lint・Guard・cloudformation-validate・Language Server・template studio） | cloudformation-validate | [references/cloudformation-validate/README.md](references/cloudformation-validate/README.md) |
 | 収録済みのモデル（Cloud Control API・CloudFormation）から目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | Cloud Control API の operation（CreateResource・GetResource・UpdateResource・DeleteResource・ListResources・GetResourceRequestStatus 等）とデータ型 | api (cloudcontrol) | [references/api/cloudcontrol/README.md](references/api/cloudcontrol/README.md) |
 | CloudFormation の operation（スタック・change set・StackSet・drift・registry・UpdateStack・ListStacks・ValidateTemplate・SignalResource・RegisterType 等）とデータ型 | api (cloudformation) | [references/api/cloudformation/README.md](references/api/cloudformation/README.md) |
@@ -93,8 +96,8 @@ skills/aws-cloudformation/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行、`references/iam-actions/`、`references/overview/`・`references/getting-started/`、データ型ページの Notes の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/iam-actions/cloudformation.md`、`references/overview/`、`references/getting-started/` に収録）
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行、`references/iam-actions/`、`references/overview/`・`getting-started/`・`template-sections/`・`cloudformation-validate/`、データ型ページの Notes の引用）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/cloudformation.md` とガイドの 4 カテゴリに収録）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
