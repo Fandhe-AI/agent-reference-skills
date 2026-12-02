@@ -147,9 +147,9 @@ This sample code can be found [here on GitHub](https://github.com/awsdocs/aws-do
 - Adapted from the official docs: the source text says `StartSpeechSynthesisCommand` (does not exist) and grants only `polly:SynthesizeSpeech`, while the code calls `StartSpeechSynthesisTaskCommand`; the text now names the command used in the code and the policy and prerequisite add `polly:StartSpeechSynthesisTask` and `s3:PutObject` on the output bucket.
 - The `aws cloudformation create-stack` fence is tagged `javascript` in the source; it is kept as written.
 - The sentence in the third prerequisite that links to the "Create the AWS resources using the CloudFormation" section is omitted (the in-page anchor would break markdownlint MD051); the section itself is below.
+- Adapted from the official docs: the source attributes `StartSpeechSynthesisTaskCommand` to the Amazon S3 client class; it is an Amazon Polly operation (`PollyClient`), and S3 is only the output bucket.
 
 ## Related
 
 - [code-examples-subset-with-guidance](./README.md)
 - [SDK for JavaScript code examples](./sdk-code-samples.md)
-- Adapted from the official docs: the source attributes `StartSpeechSynthesisTaskCommand` to the Amazon S3 client class; it is an Amazon Polly operation (`PollyClient`), and S3 is only the output bucket.
