@@ -72,7 +72,7 @@ skills/aws-iam/
 
 補足:
 
-- operation の入力・出力・エラー → `references/api/<model>/README.md`から各モデルの README、`operations-N.md` のアンカーへ。型の定義は `shapes-N.md`
+- operation の入力・出力・エラー → `references/api/<model>/README.md`（`<model>` は `references/api/README.md` の表の ID。sts / accessanalyzer / account-access / iam / identitystore / rolesanywhere / signin / sso / sso-admin / sso-oidc 等）から `operations-N.md` のアンカーへ。型の定義は `shapes-N.md`
 - IAM ポリシーに書くアクション名（`sts:AssumeRole` 等）・リソース ARN・condition key → `references/iam-actions/README.md` から prefix 別ページ
 - `Generated example` の要求行は値無し。`Snippet taken from <URL>` は借用ポリシー例。`not listed` は IAM アクション対応の記載なし
 
