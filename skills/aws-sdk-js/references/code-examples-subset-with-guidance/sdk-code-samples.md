@@ -48,7 +48,7 @@ The JavaScript API for Amazon Lex is exposed through the [Lex Runtime Service](h
 - Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/lex-examples.html (Markdown twin https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/lex-examples.md; retrieved 2026-12-02; guide Document history latest entry 2025-04-10): merged as "Amazon Lex examples" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/sdk-example-javascript-syntax.html (retrieved 2026-12-02): this page has no code of its own; the Important callout sends readers to that page for the ES6 to CommonJS conversion, and the snippet is the ES6 `import` pair it converts.
 - Adapted from the official docs: the source names the `LambdaService` client class, which does not exist in SDK v3; the text now says `LambdaClient`.
-- Merged: the Lambda and Lex index pages are `###` sections below; the example pages they list (API Gateway, scheduled events, Lex chatbot) are not part of this category.
+- Merged: the Lambda and Lex index pages are `###` sections below; the example pages they list (the two Lambda tutorials and the Lex chatbot tutorial) are linked to the official pages only and are not included in this skill: they are console-procedure tutorials that deploy an unauthenticated endpoint, send SMS, or build an Amazon Lex V1 bot.
 - Source inconsistency: the Important callout says "Node.js version 14.17 or higher", while `sdk-example-javascript-syntax.html` and the example pages in this category say "Node.js version 13.x or higher" (retrieved 2026-12-02). Both are kept as written.
 
 ## Related
