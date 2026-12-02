@@ -12,7 +12,7 @@ An environment consists of the AWS account and AWS Region that you deploy an AWS
 When you create an AWS account, you receive an account ID. This ID is a 12-digit number, such as **012345678901**, that uniquely identifies your account. To learn more, see [View AWS account identifiers](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html) in the *AWS Account Management Reference Guide*.
 
  **AWS Region**   
- AWS Regions are named by using a combination of geographical location and a number that represents an Availability Zone in the Region. For example, **us-east-1** represents an Availability Zone in the US East (N. Virginia) Region. To learn more about AWS Regions, see [Regions and Availability Zones](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/). For a list of Region codes, see [Regional endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) in the *AWS General Reference* Reference Guide.
+ AWS Regions are named by using a combination of geographical location and a number. For example, **us-east-1** is the US East (N. Virginia) Region. An Availability Zone is a separate location within a Region and is named by appending a letter to the Region code, such as **us-east-1a**. To learn more about AWS Regions, see [Regions and Availability Zones](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/). For a list of Region codes, see [Regional endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) in the *AWS General Reference* Reference Guide.
 
 The AWS CDK can determine environments from your credentials and configuration files. These files can be created and managed with the AWS Command Line Interface (AWS CLI). The following is a basic example of these files:
 
@@ -57,7 +57,7 @@ new MyDevStack(app, 'dev', {
 The following is an example of passing values associated with the `user1` profile from your credentials and configuration files to the CDK CLI using the `--profile` option. Values from these files will be passed to your environment variables:
 
 ```bash
-$ cdk deploy <myStack> --profile <user1>
+$ cdk deploy myStack --profile user1
 ```
 
 Instead of using values from the credentials and configuration files, you can also hard-code environment values in your CDK code. The following is an example:
@@ -73,6 +73,7 @@ new MyFirstStack(app, 'first-stack-eu', { env: envEU });
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/environments.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/environments.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the source says the number in a Region code represents an Availability Zone and that us-east-1 is an Availability Zone; us-east-1 is a Region, and Availability Zones are named like us-east-1a (see https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html). The `--profile` example had its placeholder angle brackets removed because `<...>` is shell redirection syntax.
 - Caution: the credentials-file example uses the placeholder key values of the AWS documentation (`...EXAMPLE`, `...EXAMPLEKEY`) and the account IDs `238383838383` and `837873873873` are example values. Never commit real access keys or session tokens.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.
 

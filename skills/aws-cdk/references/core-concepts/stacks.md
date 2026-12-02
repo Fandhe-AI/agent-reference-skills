@@ -158,7 +158,7 @@ When you run the `cdk synth` command for an app with multiple stacks, the cloud 
 You can synthesize each template by specifying the stack name in the `cdk synth` command. The following example synthesizes the template for `stack1`:
 
 ```bash
-$ cdk synth <stack1>
+$ cdk synth stack1
 ```
 
 This approach is conceptually different from how AWS CloudFormation templates are normally used, where a template can be deployed multiple times and parameterized through [AWS CloudFormation parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html). Although AWS CloudFormation parameters can be defined in the AWS CDK, they are generally discouraged because AWS CloudFormation parameters are resolved only during deployment. This means that you cannot determine their value in your code.
@@ -307,6 +307,7 @@ References between parent stacks and nested stacks are automatically translated 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/stacks.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/stacks.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the angle brackets around the stack name in the `cdk synth` example were removed because `<...>` is shell redirection syntax.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.

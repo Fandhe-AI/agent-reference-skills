@@ -340,7 +340,7 @@ Prod/DatabaseStack (Prod-DatabaseStack)
 To deploy a specific stage, we run `cdk deploy` and provide the stacks to deploy. The following is an example that uses the `/*` wildcard to deploy both stacks in our `Dev` stage:  
 
 ```
-$ cdk deploy <"Dev/*">
+$ cdk deploy 'Dev/*'
 
 ✨  Synthesis time: 3.18s
 
@@ -372,6 +372,7 @@ Stack ARN:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/stages.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/stages.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the angle brackets around the stack pattern were removed because `<...>` is shell redirection syntax; the pattern is quoted so the shell does not expand the wildcard.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - The untagged blocks that show the `cdk list` output and the project trees of the JavaScript / TypeScript and Python projects were kept; the project trees of the Java, C# and Go projects were omitted.

@@ -17,7 +17,7 @@ To create an instance of a resource using its corresponding construct, pass in t
 **Example**  
 
 ```javascript
-import * as sqs from '@aws-cdk/aws-sqs';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 
 new sqs.Queue(this, 'MyQueue', {
     encryption: sqs.QueueEncryption.KMS_MANAGED
@@ -25,7 +25,7 @@ new sqs.Queue(this, 'MyQueue', {
 ```
 
 ```javascript
-const sqs = require('@aws-cdk/aws-sqs');
+const sqs = require('aws-cdk-lib/aws-sqs');
 
 new sqs.Queue(this, 'MyQueue', {
     encryption: sqs.QueueEncryption.KMS_MANAGED
@@ -47,14 +47,14 @@ Most resources in the AWS Construct Library expose attributes, which are resolve
 **Example**  
 
 ```javascript
-import * as sqs from '@aws-cdk/aws-sqs';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 
 const queue = new sqs.Queue(this, 'MyQueue');
 const url = queue.queueUrl; // => A string representing a deploy-time value
 ```
 
 ```javascript
-const sqs = require('@aws-cdk/aws-sqs');
+const sqs = require('aws-cdk-lib/aws-sqs');
 
 const queue = new sqs.Queue(this, 'MyQueue');
 const url = queue.queueUrl; // => A string representing a deploy-time value
@@ -460,7 +460,7 @@ const bucket = new s3.Bucket(this, 'MyBucket', {
 bucket = s3.Bucket(self, "MyBucket", bucket_name="amzn-s3-demo-bucket")
 ```
 
-Assigning physical names to resources has some disadvantages in AWS CloudFormation. Most importantly, any changes to deployed resources that require a resource replacement, such as changes to a resource’s properties that are immutable after creation, will fail if a resource has a physical name assigned. If you end up in that state, the only solution is to delete the AWS CloudFormation stack, then deploy the AWS CDK app again. See the [AWS CloudFormation documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html) for details.
+Assigning physical names to resources has some disadvantages in AWS CloudFormation. Most importantly, any changes to deployed resources that require a resource replacement, such as changes to a resource’s properties that are immutable after creation, will fail if a resource has a physical name assigned. If you end up in that state, consider changing the physical name (or removing the explicit name so that AWS CloudFormation generates one), migrating or backing up the data, and using a retention policy or re-importing the resource, rather than deleting the stack, which can delete the data held by its resources. See the [AWS CloudFormation documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html) for details.
 
 In some cases, such as when creating an AWS CDK app with cross-environment references, physical names are required for the AWS CDK to function correctly. In those cases, if you don’t want to bother with coming up with a physical name yourself, you can let the AWS CDK name it for you. To do so, use the special value `PhysicalName.GENERATE_IF_NEEDED`, as follows.
 
@@ -540,7 +540,9 @@ new lambda.Function(this, 'MyLambda', {
 ```python
 bucket = s3.Bucket(self, "Bucket")
 
-lambda.Function(self, "MyLambda", environment=dict(BUCKET_NAME=bucket.bucket_name))
+lambda_.Function(self, "MyLambda",
+    # ...
+    environment=dict(BUCKET_NAME=bucket.bucket_name))
 ```
 
 ### Granting permissions between resources
@@ -603,9 +605,9 @@ The following example shows how to define an alarm when the `ApproximateNumberOf
 **Example**  
 
 ```javascript
-import * as cw from '@aws-cdk/aws-cloudwatch';
-import * as sqs from '@aws-cdk/aws-sqs';
-import { Duration } from '@aws-cdk/core';
+import * as cw from 'aws-cdk-lib/aws-cloudwatch';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { Duration } from 'aws-cdk-lib';
 
 const queue = new sqs.Queue(this, 'MyQueue');
 
@@ -622,9 +624,9 @@ metric.createAlarm(this, 'TooManyMessagesAlarm', {
 ```
 
 ```javascript
-const cw = require('@aws-cdk/aws-cloudwatch');
-const sqs = require('@aws-cdk/aws-sqs');
-const { Duration } = require('@aws-cdk/core');
+const cw = require('aws-cdk-lib/aws-cloudwatch');
+const sqs = require('aws-cdk-lib/aws-sqs');
+const { Duration } = require('aws-cdk-lib');
 
 const queue = new sqs.Queue(this, 'MyQueue');
 
@@ -643,7 +645,7 @@ metric.createAlarm(this, 'TooManyMessagesAlarm', {
 ```python
 import aws_cdk.aws_cloudwatch as cw
 import aws_cdk.aws_sqs as sqs
-from aws_cdk.core import Duration
+from aws_cdk import Duration
 
 queue = sqs.Queue(self, "MyQueue")
 metric = queue.metric_approximate_number_of_messages_not_visible(
@@ -673,42 +675,38 @@ You enable data to flow on a given network path by using `allow` methods. The fo
 **Example**  
 
 ```javascript
-import * as asg from '@aws-cdk/aws-autoscaling';
-import * as ec2 from '@aws-cdk/aws-ec2';
+import * as asg from 'aws-cdk-lib/aws-autoscaling';
+import * as ec2 from 'aws-cdk-lib/aws-ec2';
 
-const fleet1: asg.AutoScalingGroup = asg.AutoScalingGroup(/*...*/);
+// fleet1 and fleet2 are existing asg.AutoScalingGroup instances
+declare const fleet1: asg.AutoScalingGroup;
+declare const fleet2: asg.AutoScalingGroup;
 
 // Allow surfing the (secure) web
-fleet1.connections.allowTo(new ec2.Peer.anyIpv4(), new ec2.Port({ fromPort: 443, toPort: 443 }));
+fleet1.connections.allowTo(ec2.Peer.anyIpv4(), ec2.Port.tcp(443));
 
-const fleet2: asg.AutoScalingGroup = asg.AutoScalingGroup(/*...*/);
-fleet1.connections.allowFrom(fleet2, ec2.Port.AllTraffic());
+fleet1.connections.allowFrom(fleet2, ec2.Port.allTraffic());
 ```
 
 ```javascript
-const asg = require('@aws-cdk/aws-autoscaling');
-const ec2 = require('@aws-cdk/aws-ec2');
+const ec2 = require('aws-cdk-lib/aws-ec2');
 
-const fleet1 = asg.AutoScalingGroup();
+// fleet1 and fleet2 are existing AutoScalingGroup instances
 
 // Allow surfing the (secure) web
-fleet1.connections.allowTo(new ec2.Peer.anyIpv4(), new ec2.Port({ fromPort: 443, toPort: 443 }));
+fleet1.connections.allowTo(ec2.Peer.anyIpv4(), ec2.Port.tcp(443));
 
-const fleet2 = asg.AutoScalingGroup();
-fleet1.connections.allowFrom(fleet2, ec2.Port.AllTraffic());
+fleet1.connections.allowFrom(fleet2, ec2.Port.allTraffic());
 ```
 
 ```python
-import aws_cdk.aws_autoscaling as asg
 import aws_cdk.aws_ec2 as ec2
 
-fleet1 = asg.AutoScalingGroup( ... )
+# fleet1 and fleet2 are existing autoscaling.AutoScalingGroup instances
 
 # Allow surfing the (secure) web
-fleet1.connections.allow_to(ec2.Peer.any_ipv4(),
-  ec2.Port(PortProps(from_port=443, to_port=443)))
+fleet1.connections.allow_to(ec2.Peer.any_ipv4(), ec2.Port.tcp(443))
 
-fleet2 = asg.AutoScalingGroup( ... )
 fleet1.connections.allow_from(fleet2, ec2.Port.all_traffic())
 ```
 
@@ -745,7 +743,7 @@ The following example shows how to trigger a Lambda function when an object is a
 **Example**  
 
 ```javascript
-import * as s3nots from '@aws-cdk/aws-s3-notifications';
+import * as s3nots from 'aws-cdk-lib/aws-s3-notifications';
 
 const handler = new lambda.Function(this, 'Handler', { /*…*/ });
 const bucket = new s3.Bucket(this, 'Bucket');
@@ -753,7 +751,7 @@ bucket.addObjectCreatedNotification(new s3nots.LambdaDestination(handler));
 ```
 
 ```javascript
-const s3nots = require('@aws-cdk/aws-s3-notifications');
+const s3nots = require('aws-cdk-lib/aws-s3-notifications');
 
 const handler = new lambda.Function(this, 'Handler', { /*…*/ });
 const bucket = new s3.Bucket(this, 'Bucket');
@@ -789,11 +787,12 @@ Following is an example of creating an Amazon S3 bucket with `RemovalPolicy` of 
 **Example**  
 
 ```javascript
-import * as cdk from '@aws-cdk/core';
-import * as s3 from '@aws-cdk/aws-s3';
+import * as cdk from 'aws-cdk-lib';
+import { Construct } from 'constructs';
+import * as s3 from 'aws-cdk-lib/aws-s3';
 
 export class CdkTestStack extends cdk.Stack {
-  constructor(scope: cdk.Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
     const bucket = new s3.Bucket(this, 'Bucket', {
@@ -805,8 +804,8 @@ export class CdkTestStack extends cdk.Stack {
 ```
 
 ```javascript
-const cdk = require('@aws-cdk/core');
-const s3 = require('@aws-cdk/aws-s3');
+const cdk = require('aws-cdk-lib');
+const s3 = require('aws-cdk-lib/aws-s3');
 
 class CdkTestStack extends cdk.Stack {
   constructor(scope, id, props) {
@@ -823,11 +822,12 @@ module.exports = { CdkTestStack }
 ```
 
 ```python
-import aws_cdk.core as cdk
+import aws_cdk as cdk
 import aws_cdk.aws_s3 as s3
+from constructs import Construct
 
-class CdkTestStack(cdk.stack):
-    def __init__(self, scope: cdk.Construct, id: str, **kwargs):
+class CdkTestStack(cdk.Stack):
+    def __init__(self, scope: Construct, id: str, **kwargs):
         super().__init__(scope, id, **kwargs)
 
         bucket = s3.Bucket(self, "Bucket",
@@ -867,13 +867,13 @@ resource.apply_removal_policy(cdk.RemovalPolicy.DESTROY);
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/resources.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: (1) the source's imports use the v1 packages (`@aws-cdk/aws-*`, `@aws-cdk/core`, `aws_cdk.core`); they were rewritten to the v2 forms (`aws-cdk-lib/aws-*`, `aws-cdk-lib`, `aws_cdk`, `constructs`), per migrating-v2.md. (2) Python `lambda.Function` uses the reserved word `lambda`; it is written `lambda_.Function` (module alias `aws_cdk.aws_lambda as lambda_`), and the omitted required settings are marked `# ...`. (3) "Network traffic": `Port.AllTraffic()` does not exist (it is `Port.allTraffic()`); `new` was removed from the static factory `Peer.anyIpv4()` and from the `AutoScalingGroup` calls (the fleets are now declared as existing instances); `new ec2.Port({ fromPort: 443, toPort: 443 })` lacks the required `protocol`, so `ec2.Port.tcp(443)` is used; Python's undefined `PortProps` is replaced by `ec2.Port.tcp(443)`. (4) Python `cdk.stack` is `cdk.Stack`, and `Construct` is imported from `constructs`. (5) The "Resource physical names" paragraph said that deleting the stack is the only solution; it now lists alternatives, since deletion can remove data.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - The "Removal policies" section is placed under `## Options / Props` because it holds the page's only table; its order within the page is unchanged (it is the last section).
 - The Java getter-method sentence of "Passing unique resource identifiers" and the untagged C# and Go attribute blocks were omitted.
 - Caution: `RemovalPolicy.DESTROY` deletes the resource, and the data it holds, when the stack is deleted (see the Removal policies table in `resources.md`: `RETAIN` is the default and keeps the resource). Use `RETAIN` or a snapshot policy for data you cannot recreate.
 - Caution: the "Network traffic" examples (`Peer.anyIpv4()` on port 443 and `allowDefaultPortFromAnyIpv4('Allow public access')`) open traffic to any IPv4 address. They illustrate the API; restrict the peer or port to what the workload needs.
-- Source inconsistency: the JavaScript / TypeScript example of "Network traffic" writes `new ec2.Peer.anyIpv4()`, while the Python example of the same section calls `ec2.Peer.any_ipv4()` without `new`; the source is kept verbatim.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 
 ## Related

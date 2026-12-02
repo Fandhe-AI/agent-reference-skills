@@ -59,7 +59,7 @@ new MyStack(app, 'Stack2');
 ```
 
 ```python
-from aws_cdk import App, Construct, Stack, StackProps
+from aws_cdk import App, Stack, StackProps
 from constructs import Construct
 from aws_cdk import aws_s3 as s3
 
@@ -298,6 +298,7 @@ Avoid changing the logical ID of a resource after it has been created. AWS Cloud
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/identifiers.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the Python example imported `Construct` from `aws_cdk` (which raises ImportError in v2); `Construct` is imported only from `constructs`.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.

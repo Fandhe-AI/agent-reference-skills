@@ -28,12 +28,13 @@ You can also customize bootstrapping by modifying the template or by using CDK C
 Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html
 
 ```bash
-$ cdk bootstrap <aws://123456789012/us-east-1>
+$ cdk bootstrap aws://123456789012/us-east-1
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the angle brackets around the placeholder were removed because `<...>` is shell redirection syntax; replace `123456789012` and `us-east-1` with your account ID and Region.
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html (retrieved 2026-12-02): the page has no code, so the `cdk bootstrap` command of the bootstrapping-environment guide is shown here to illustrate how an environment is bootstrapped.
 - Distance: the bootstrap stack's Amazon ECR repository stores container images; building and running images is covered by the docker skill.
 - Mechanical change (MD037): spaces just inside emphasis markers (`* text*`, `** text**`) were removed; the wording is unchanged.

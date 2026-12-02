@@ -716,13 +716,14 @@ images.topic.addSubscription(new sns_sub.SqsSubscription(queue));
 
 ```python
 queue = sqs.Queue(self, "NewImagesQueue")
-images = NotifyingBucket(self, prefix="Images")
+images = NotifyingBucket(self, "Images", prefix="Images")
 images.topic.add_subscription(sns_sub.SqsSubscription(queue))
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/constructs.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/constructs.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the Python call `NotifyingBucket(self, prefix="Images")` omitted the required `id` argument; `"Images"` was added as the id.
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - The paragraphs that describe L1 property types only for Java, C# and Go, the Go-only explanation of `NotifyingBucket`, and the file labels of the Java examples were omitted.

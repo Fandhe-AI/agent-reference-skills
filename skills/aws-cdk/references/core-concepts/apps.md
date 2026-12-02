@@ -67,7 +67,7 @@ The construct tree is separate from the constructs that you define in your AWS C
 
 1. `node.scopes` – All parents of the construct, up to the root.
 
-1. `node.uniqueId` – The unique alphanumeric identifier for this construct within the tree (by default, generated from `node.path` and a hash).
+1. `Names.uniqueId(construct)` – The unique alphanumeric identifier for this construct within the tree (by default, generated from the construct path and a hash).
 
 The construct tree defines an implicit order in which constructs are synthesized to resources in the final AWS CloudFormation template. Where one resource must be created before another, AWS CloudFormation or the AWS Construct Library generally infers the dependency. They then make sure that the resources are created in the right order.
 
@@ -78,6 +78,7 @@ The AWS CDK provides a simple way to visit every node in the construct tree and 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/apps.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/apps.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the source lists `node.uniqueId`, which does not exist on `Node` in aws-cdk-lib v2; the unique ID is obtained with `Names.uniqueId(construct)` (see identifiers.md).
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened some language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks, their one-line labels and their one-line prose were omitted.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
