@@ -28,12 +28,13 @@ Use `sso-oauth:<Action>` in the `Action` element of an IAM policy. The tables be
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
-| `CreateToken` | not listed | `sso-oauth:CreateTokenWithIAM` |
+| `CreateToken` | not listed | not listed |
 | `CreateTokenWithIAM` | not listed | `sso-oauth:CreateTokenWithIAM` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except for the correction below. "not listed" means the documentation has no value.
+- Corrected from the source: the Service Authorization Reference maps `sso-oauth:CreateTokenWithIAM` to `CreateToken` (`POST /token`, client-secret authentication). That action belongs to `CreateTokenWithIAM` (`POST /token?aws_iam=t`, SigV4 authentication), so `CreateToken` is shown as `not listed`, consistent with `references/api/sso-oidc/operations-1.md` and SKILL.md.
 - No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `sso-oauth:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
