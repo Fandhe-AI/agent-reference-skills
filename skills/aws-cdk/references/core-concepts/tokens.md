@@ -849,18 +849,20 @@ connectionString: jdbc:mysql://mydb.cluster.amazonaws.com:${Token[TOKEN.242]}/my
 
 In addition to representing deploy-time values, such as AWS CloudFormation [parameters](https://docs.aws.amazon.com/cdk/v2/guide/parameters.html), tokens are also commonly used to represent synthesis-time lazy values. These are values for which the final value will be determined before synthesis has completed, but not at the point where the value is constructed. Use tokens to pass a literal string or number value to another construct, while the actual value at synthesis time might depend on some calculation that has yet to occur.
 
-You can construct tokens representing synth-time lazy values using static methods on the `Lazy` class, such as [`Lazy.string`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Lazy.html#static-stringproducer-options) and [`Lazy.number`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Lazy.html#static-numberproducer). These methods accept an object whose `produce` property is a function that accepts a context argument and returns the final value when called.
+You can construct tokens representing synth-time lazy values using static methods on the `Lazy` class, such as [`Lazy.string`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Lazy.html#static-stringproducer-options) and [`Lazy.number`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Lazy.html#static-numberproducer). These methods accept an object whose `produce` property is a function that takes no arguments and returns the final value when called.
 
 The following example creates an Auto Scaling group whose capacity is determined after its creation.
 
 **Example**  
+
+Adapted (not in the official docs): `produce` takes no arguments, and the Python producer implements `IStableNumberProducer` via `jsii.implements`.
 
 ```javascript
 let actualValue: number;
 
 new AutoScalingGroup(this, 'Group', {
   desiredCapacity: Lazy.number({
-    produce(context) {
+    produce() {
       return actualValue;
     }
   })
@@ -875,7 +877,7 @@ let actualValue;
 
 new AutoScalingGroup(this, 'Group', {
   desiredCapacity: Lazy.number({
-    produce(context) {
+    produce() {
       return (actualValue);
     }
   })
@@ -886,14 +888,18 @@ actualValue = 10;
 ```
 
 ```python
+@jsii.implements(IStableNumberProducer)
 class Producer:
     def __init__(self, func):
-        self.produce = func
+        self._func = func
+
+    def produce(self):
+        return self._func()
 
 actual_value = None
 
 AutoScalingGroup(self, "Group",
-    desired_capacity=Lazy.number(Producer(lambda context: actual_value))
+    desired_capacity=Lazy.number(Producer(lambda: actual_value))
 )
 
 # At some later point
@@ -930,7 +936,7 @@ string = stack.to_json_string(dict(value=bucket.bucket_name))
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/tokens.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/tokens.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
-- Corrected from the official docs: `Lazy.numberValue` / `Lazy.number_value` do not exist in CDK v2; the API is `Lazy.number` with a producer object whose `produce(context)` returns the value.
+- Corrected from the official docs: `Lazy.numberValue` / `Lazy.number_value` do not exist in CDK v2; the API is `Lazy.number` with a producer object whose `produce()` takes no arguments and returns the value (`IStableNumberProducer`). The Python example implements the interface with `jsii.implements`, and its lambda takes no argument.
 - Corrected from the official docs: the Python name-length check used `len(my_bucket_name) < 10`, which contradicts the error message and the TypeScript / JavaScript examples; it is `> 10`.
 
 ## Related
