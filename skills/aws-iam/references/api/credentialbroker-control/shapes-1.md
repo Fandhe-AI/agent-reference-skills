@@ -30,7 +30,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
-| `reason` | AccessDeniedReason | no |  |  |
+| `reason` | [AccessDeniedReason](shapes-1.md#accessdeniedreason) | no |  |  |
+
+### AccessDeniedReason
+
+- Kind: enum
+- Identifies what denied the request. New values may be added over time, so treat an unrecognized value as a generic authorization failure and rely on `message` for detail.
+
+| Value | Description |
+|---|---|
+| `SECRET_ACCESS_DENIED` | The service was denied access to a Secrets Manager secret you own. Check the secret's resource policy and, if it is encrypted with a customer-managed key, that key's policy. |
+| `IDENTITY_CENTER_ACCESS_DENIED` | The service was denied access to the IAM Identity Center instance or application the request needed. |
+| `KMS_KEY_ACCESS_DENIED` | Caller does not have permission to use the customer-managed KMS key (key policy missing required grants such as kms:Encrypt, kms:Decrypt, kms:ReEncrypt\*). |
+| `IDENTITY_CENTER_GRANT_MISSING` | The required IAM Identity Center application grant is not configured. |
+| `IDENTITY_CENTER_SESSION_EXPIRED` | The IAM Identity Center session has expired. Re-authenticate. |
+| `EXTERNAL_IDP_INVALID_REQUEST` | The external IdP rejected the request as malformed or invalid (RFC 6749 §5.2 `invalid_request`). |
+| `EXTERNAL_IDP_INVALID_CLIENT` | The external IdP failed client authentication — unknown client, bad secret, or unsupported auth method (RFC 6749 §5.2 `invalid_client`). |
+| `EXTERNAL_IDP_UNAUTHORIZED_CLIENT` | The external IdP determined the authenticated client is not authorized to use this grant type (RFC 6749 §5.2 `unauthorized_client`). |
+| `EXTERNAL_IDP_INVALID_GRANT` | The external IdP rejected the provided grant as invalid, expired, or revoked (RFC 6749 §5.2 `invalid_grant`). |
+| `EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE` | The external IdP does not support the requested grant type (RFC 6749 §5.2 `unsupported_grant_type`). |
+| `EXTERNAL_IDP_INVALID_SCOPE` | The external IdP rejected the requested scope as invalid, unknown, or exceeding what was granted (RFC 6749 §5.2 `invalid_scope`). |
+| `EXTERNAL_IDP_INVALID_TARGET` | The external IdP rejected the requested resource or audience (RFC 8707 `invalid_target`). |
+| `EXTERNAL_IDP_REQUEST_DENIED` | The external IdP rejected the token request for another configuration-related reason not covered by a more specific code. See logs for the upstream error detail. |
+| `IDENTITY_CENTER_SESSION_ACCESS_DENIED` | The IAM Identity Center token associated with the request's session is not authorized to perform this operation. |
+| `SESSION_BINDING_IDENTITY_MISMATCH` | The identity that completed the session-binding call is not the identity that started the consent flow. The same identity must do both. |
+| `SUBJECT_TOKEN_MISSING` | No stored user token is available to exchange for the requested target. The end user must complete the consent flow for this provider before a token can be issued on their behalf. |
 
 ### ActorTokenContent
 
@@ -196,7 +220,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `message` | string | yes |  |  |
 | `resourceId` | string | no |  | The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource. |
 | `resourceType` | string | no |  | The type of the resource named by `resourceId`, when present. |
-| `reason` | ConflictExceptionReason | yes |  |  |
+| `reason` | [ConflictExceptionReason](shapes-1.md#conflictexceptionreason) | yes |  |  |
+
+### ConflictExceptionReason
+
+- Kind: enum
+- Identifies the kind of state conflict that caused the request to be rejected. New values may be added over time, so treat an unrecognized value as a generic conflict and rely on `message`.
+
+| Value | Description |
+|---|---|
+| `RESOURCE_ALREADY_EXISTS` | A resource with the requested name already exists in the same scope. Choose a different name. |
+| `CONCURRENT_MODIFICATION` | Another request modified the resource at the same time. Read the resource again and retry. |
+| `RESOURCE_STATE_CONFLICT` | The resource's current status does not permit this operation. Wait until it reaches a settled state and retry. |
+| `KEY_TRANSITION_IN_PROGRESS` | The resource's stored credentials are being re-encrypted under a different key. The operation conflicts with that transition and can be retried once it completes. |
+| `SESSION_STATE_CONFLICT` | The user consent session is already bound, has expired, or is not waiting to be bound, so it cannot be bound again. Start a new consent session. |
 
 ### CredentialBrokerSelfSubjectTokenSource
 
@@ -743,7 +780,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
-| `reason` | ValidationExceptionReason | yes |  |  |
+| `reason` | [ValidationExceptionReason](shapes-1.md#validationexceptionreason) | yes |  |  |
+
+### ValidationExceptionReason
+
+- Kind: enum
+- Identifies which validation check a request failed. New values may be added over time, so treat an unrecognized value as a generic validation failure and rely on `message` for detail.
+
+| Value | Description |
+|---|---|
+| `MISSING_REQUIRED_FIELD` | A required or conditionally-required field is absent. |
+| `INVALID_FIELD_VALUE` | A single field's value violates a format/length/pattern rule. |
+| `INVALID_SECRET_REFERENCE` | The referenced AWS Secrets Manager secret could not be found or read, the JSON key named in the reference is absent from the secret, or the secret's value is not valid JSON. |
+| `FIELD_COMBINATION_INVALID` | Two fields were supplied that are mutually exclusive, or a field that requires exactly one of several alternatives received none or more than one — for example how the secret is supplied, how endpoints are discovered, or how the requester is identified for an on-behalf-of exchange. |
+| `UNSUPPORTED_CONFIGURATION` | Every field is individually valid, but the service does not support this combination — for example a capability the chosen vendor does not offer, or a feature not yet available in this Region. |
+| `IMMUTABLE_FIELD_CHANGE` | The update tried to change a field that is fixed once the resource is created, such as its vendor or its provider type. |
+| `IDEMPOTENT_PARAMETER_MISMATCH` | The same idempotency token was reused with different request parameters. Use a new token, or resend the original request unchanged. |
+| `INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE` | The referenced IAM Identity Center instance does not exist or is not accessible. |
+| `KMS_KEY_NOT_FOUND` | The customer-managed KMS key ARN is malformed or does not exist. |
+| `KMS_KEY_DISABLED` | The customer-managed KMS key is disabled. |
+| `KMS_KEY_INVALID_STATE` | The customer-managed KMS key is in an invalid state (e.g. pending deletion or pending import). |
+| `KMS_KEY_INVALID_USAGE` | The customer-managed KMS key usage is not compatible (must support ENCRYPT_DECRYPT). |
+| `INVALID_DISCOVERY_METADATA` | The OAuth discovery document is missing, unparseable, or lacks required fields (e.g. token_endpoint). Fix the discovery URL or the IdP's .well-known document. |
+| `INVALID_IDP_RESPONSE` | The external IdP returned an HTTP 200 token response that violates RFC 6749 §5.1 — the body is unparseable or is missing the required access_token. |
+| `SESSION_BINDING_URL_NOT_ALLOWED` | The supplied `sessionBindingUrl` is not one of the provider's `allowedSessionBindingUrls`. Add the URL to the provider, or use one that is already allowed. |
+| `GRANT_TYPE_NOT_ALLOWED` | The provider's `allowedGrantTypes` does not include `AUTHORIZATION_CODE`, so it cannot start a user consent flow. Update the provider to allow that grant type. |
+| `EXTERNAL_IDP_UNAVAILABLE` | The external identity provider that the caller configured did not return a usable response to the token or discovery request — for example its endpoint could not be reached, or it answered with something other than the expected token or metadata. This is a problem with the caller's IdP configuration or that external dependency, surfaced as a client-side validation error — it is not a failure or unavailability of this service. Verify the configured IdP endpoint is correct and responding as expected. |
 
 ## Notes
 

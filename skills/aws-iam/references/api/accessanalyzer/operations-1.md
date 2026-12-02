@@ -261,7 +261,7 @@ Request (`CreateAccessPreviewRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `analyzerArn` | string | body | yes | pattern `^[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}$` | The [ARN of the account analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources) used to generate the access preview. You can only create an access preview for analyzers with an `Account` type and `Active` status. |
-| `configurations` | map<string, Configuration> | body | yes |  | Access control configuration for your resource that is used to generate the access preview. The access preview includes findings for external access allowed to the resource with the proposed access control configuration. The configuration must contain exactly one element. |
+| `configurations` | map<string, [Configuration](shapes-1.md#configuration)> | body | yes |  | Access control configuration for your resource that is used to generate the access preview. The access preview includes findings for external access allowed to the resource with the proposed access control configuration. The configuration must contain exactly one element. |
 | `clientToken` | string | body | no |  | A client token. |
 
 Response (`CreateAccessPreviewResponse`):
@@ -315,7 +315,7 @@ Request (`CreateArchiveRuleRequest`):
 |---|---|---|---|---|---|
 | `analyzerName` | string | uri | yes | length 1..255; pattern `^[A-Za-z_][A-Za-z0-9_.-]*$` | The name of the created analyzer. |
 | `ruleName` | string | body | yes | length 1..255; pattern `^[A-Za-z][A-Za-z0-9_.-]*$` | The name of the rule to create. |
-| `filter` | map<string, Criterion> | body | yes |  | The criteria for the rule. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | body | yes |  | The criteria for the rule. |
 | `clientToken` | string | body | no |  | A client token. |
 
 Response: none
@@ -817,7 +817,7 @@ Request (`ListAccessPreviewFindingsRequest`):
 |---|---|---|---|---|---|
 | `accessPreviewId` | string | uri | yes | pattern `^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$` | The unique ID for the access preview. |
 | `analyzerArn` | string | body | yes | pattern `^[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}$` | The [ARN of the analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources) used to generate the access. |
-| `filter` | map<string, Criterion> | body | no |  | Criteria to filter the returned findings. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | body | no |  | Criteria to filter the returned findings. |
 | `nextToken` | string | body | no |  | A token used for pagination of results returned. |
 | `maxResults` | integer | body | no |  | The maximum number of results to return in the response. |
 
@@ -954,7 +954,7 @@ Request (`ListFindingsRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `analyzerArn` | string | body | yes | pattern `^[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}$` | The [ARN of the analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources) to retrieve findings from. |
-| `filter` | map<string, Criterion> | body | no |  | A filter to match for the findings to return. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | body | no |  | A filter to match for the findings to return. |
 | `sort` | [SortCriteria](shapes-1.md#sortcriteria) | body | no |  | The sort order for the findings returned. |
 | `nextToken` | string | body | no |  | A token used for pagination of results returned. |
 | `maxResults` | integer | body | no |  | The maximum number of results to return in the response. |
@@ -983,7 +983,7 @@ Request (`ListFindingsV2Request`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `analyzerArn` | string | body | yes | pattern `^[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}$` | The [ARN of the analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html#permission-resources) to retrieve findings from. |
-| `filter` | map<string, Criterion> | body | no |  | A filter to match for the findings to return. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | body | no |  | A filter to match for the findings to return. |
 | `maxResults` | integer | body | no |  | The maximum number of results to return in the response. |
 | `nextToken` | string | body | no |  | A token used for pagination of results returned. |
 | `sort` | [SortCriteria](shapes-1.md#sortcriteria) | body | no |  |  |
@@ -1175,7 +1175,7 @@ Request (`UpdateArchiveRuleRequest`):
 |---|---|---|---|---|---|
 | `analyzerName` | string | uri | yes | length 1..255; pattern `^[A-Za-z_][A-Za-z0-9_.-]*$` | The name of the analyzer to update the archive rules for. |
 | `ruleName` | string | uri | yes | length 1..255; pattern `^[A-Za-z][A-Za-z0-9_.-]*$` | The name of the rule to update. |
-| `filter` | map<string, Criterion> | body | yes |  | A filter to match for the rules to update. Only rules that match the filter are updated. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | body | yes |  | A filter to match for the rules to update. Only rules that match the filter are updated. |
 | `clientToken` | string | body | no |  | A client token. |
 
 Response: none

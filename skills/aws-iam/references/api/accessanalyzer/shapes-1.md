@@ -50,7 +50,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `id` | string | yes | pattern `^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$` | The unique ID for the access preview. |
 | `analyzerArn` | string | yes | pattern `^[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}$` | The ARN of the analyzer used to generate the access preview. |
-| `configurations` | map<string, Configuration> | yes |  | A map of resource ARNs for the proposed resource configuration. |
+| `configurations` | map<string, [Configuration](shapes-1.md#configuration)> | yes |  | A map of resource ARNs for the proposed resource configuration. |
 | `createdAt` | timestamp | yes |  | The time at which the access preview was created. |
 | `status` | string | yes |  | The status of the access preview.<br>- `Creating` - The access preview creation is in progress.<br>- `Completed` - The access preview is complete. You can preview findings for external access to the resource.<br>- `Failed` - The access preview creation has failed. |
 | `statusReason` | [AccessPreviewStatusReason](shapes-1.md#accesspreviewstatusreason) | no |  | Provides more details about the current status of the access preview.<br>For example, if the creation of the access preview fails, a `Failed` status is returned. This failure can be due to an internal issue with the analysis or due to an invalid resource configuration. |
@@ -197,7 +197,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ruleName` | string | yes | length 1..255; pattern `^[A-Za-z][A-Za-z0-9_.-]*$` | The name of the archive rule. |
-| `filter` | map<string, Criterion> | yes |  | A filter used to define the archive rule. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | yes |  | A filter used to define the archive rule. |
 | `createdAt` | timestamp | yes |  | The time at which the archive rule was created. |
 | `updatedAt` | timestamp | yes |  | The time at which the archive rule was last updated. |
 
@@ -337,7 +337,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `resourceTypeStatistics` | map<string, ResourceTypeDetails> | no |  | The total number of active cross-account and public findings for each resource type of the specified external access analyzer. |
+| `resourceTypeStatistics` | map<string, [ResourceTypeDetails](shapes-1.md#resourcetypedetails)> | no |  | The total number of active cross-account and public findings for each resource type of the specified external access analyzer. |
 | `totalActiveFindings` | integer | no |  | The number of active findings for the specified external access analyzer. |
 | `totalArchivedFindings` | integer | no |  | The number of archived findings for the specified external access analyzer. |
 | `totalResolvedFindings` | integer | no |  | The number of resolved findings for the specified external access analyzer. |
@@ -509,7 +509,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ruleName` | string | yes | length 1..255; pattern `^[A-Za-z][A-Za-z0-9_.-]*$` | The name of the rule. |
-| `filter` | map<string, Criterion> | yes |  | The condition and values for a criterion. |
+| `filter` | map<string, [Criterion](shapes-1.md#criterion)> | yes |  | The condition and values for a criterion. |
 
 ### InternalAccessAnalysisRule
 
@@ -564,7 +564,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `resourceTypeStatistics` | map<string, InternalAccessResourceTypeDetails> | no |  | The total number of active findings for each resource type of the specified internal access analyzer. |
+| `resourceTypeStatistics` | map<string, [InternalAccessResourceTypeDetails](shapes-1.md#internalaccessresourcetypedetails)> | no |  | The total number of active findings for each resource type of the specified internal access analyzer. |
 | `totalActiveFindings` | integer | no |  | The number of active findings for the specified internal access analyzer. |
 | `totalArchivedFindings` | integer | no |  | The number of archived findings for the specified internal access analyzer. |
 | `totalResolvedFindings` | integer | no |  | The number of resolved findings for the specified internal access analyzer. |
@@ -743,7 +743,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `attributes` | map<string, RdsDbClusterSnapshotAttributeValue> | no |  | The names and values of manual DB cluster snapshot attributes. Manual DB cluster snapshot attributes are used to authorize other Amazon Web Services accounts to restore a manual DB cluster snapshot. The only valid value for `AttributeName` for the attribute map is `restore` |
+| `attributes` | map<string, [RdsDbClusterSnapshotAttributeValue](shapes-1.md#rdsdbclustersnapshotattributevalue)> | no |  | The names and values of manual DB cluster snapshot attributes. Manual DB cluster snapshot attributes are used to authorize other Amazon Web Services accounts to restore a manual DB cluster snapshot. The only valid value for `AttributeName` for the attribute map is `restore` |
 | `kmsKeyId` | string | no |  | The KMS key identifier for an encrypted Amazon RDS DB cluster snapshot. The KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.<br>- If the configuration is for an existing Amazon RDS DB cluster snapshot and you do not specify the `kmsKeyId`, or you specify an empty string, then the access preview uses the existing `kmsKeyId` of the snapshot.<br>- If the access preview is for a new resource and you do not specify the specify the `kmsKeyId`, then the access preview considers the snapshot as unencrypted. |
 
 ### RdsDbSnapshotAttributeValue
@@ -762,7 +762,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `attributes` | map<string, RdsDbSnapshotAttributeValue> | no |  | The names and values of manual DB snapshot attributes. Manual DB snapshot attributes are used to authorize other Amazon Web Services accounts to restore a manual DB snapshot. The only valid value for `attributeName` for the attribute map is restore. |
+| `attributes` | map<string, [RdsDbSnapshotAttributeValue](shapes-1.md#rdsdbsnapshotattributevalue)> | no |  | The names and values of manual DB snapshot attributes. Manual DB snapshot attributes are used to authorize other Amazon Web Services accounts to restore a manual DB snapshot. The only valid value for `attributeName` for the attribute map is restore. |
 | `kmsKeyId` | string | no |  | The KMS key identifier for an encrypted Amazon RDS DB snapshot. The KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.<br>- If the configuration is for an existing Amazon RDS DB snapshot and you do not specify the `kmsKeyId`, or you specify an empty string, then the access preview uses the existing `kmsKeyId` of the snapshot.<br>- If the access preview is for a new resource and you do not specify the specify the `kmsKeyId`, then the access preview considers the snapshot as unencrypted. |
 
 ### ReasonSummary
@@ -848,7 +848,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `bucketPolicy` | string | no |  | The proposed bucket policy for the Amazon S3 bucket. |
 | `bucketAclGrants` | list<[S3BucketAclGrantConfiguration](shapes-1.md#s3bucketaclgrantconfiguration)> | no |  | The proposed list of ACL grants for the Amazon S3 bucket. You can propose up to 100 ACL grants per bucket. If the proposed grant configuration is for an existing bucket, the access preview uses the proposed list of grant configurations in place of the existing grants. Otherwise, the access preview uses the existing grants for the bucket. |
 | `bucketPublicAccessBlock` | [S3PublicAccessBlockConfiguration](shapes-1.md#s3publicaccessblockconfiguration) | no |  | The proposed block public access configuration for the Amazon S3 bucket. |
-| `accessPoints` | map<string, S3AccessPointConfiguration> | no |  | The configuration of Amazon S3 access points or multi-region access points for the bucket. You can propose up to 10 new access points per bucket. |
+| `accessPoints` | map<string, [S3AccessPointConfiguration](shapes-1.md#s3accesspointconfiguration)> | no |  | The configuration of Amazon S3 access points or multi-region access points for the bucket. You can propose up to 10 new access points per bucket. |
 
 ### S3ExpressDirectoryAccessPointConfiguration
 
@@ -868,7 +868,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `bucketPolicy` | string | no |  | The proposed bucket policy for the Amazon S3 directory bucket. |
-| `accessPoints` | map<string, S3ExpressDirectoryAccessPointConfiguration> | no |  | The proposed access points for the Amazon S3 directory bucket. |
+| `accessPoints` | map<string, [S3ExpressDirectoryAccessPointConfiguration](shapes-1.md#s3expressdirectoryaccesspointconfiguration)> | no |  | The proposed access points for the Amazon S3 directory bucket. |
 
 ### S3PublicAccessBlockConfiguration
 
@@ -1115,7 +1115,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
 | `reason` | string | yes |  | The reason for the exception. |
-| `fieldList` | list<ValidationExceptionField> | no |  | A list of fields that didn't validate. |
+| `fieldList` | list<[ValidationExceptionField](shapes-1.md#validationexceptionfield)> | no |  | A list of fields that didn't validate. |
+
+### ValidationExceptionField
+
+- Kind: structure
+- Contains information about a validation exception.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `name` | string | yes |  | The name of the validation exception. |
+| `message` | string | yes |  | A message about the validation exception. |
 
 ### VpcConfiguration
 
