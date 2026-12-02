@@ -71,7 +71,6 @@ skills/aws-s3/
 | operation の boto3 メソッド名（client `s3control`）・AWS CLI コマンド名を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 | operation に対応する IAM アクション（`s3:` / `s3-outposts:` / `s3express:`）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 | S3 Control のデータ型（構造体・列挙型・エラー型）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
-
 | S3 のデータ型（`StorageClass`・`LifecycleRule`・`ReplicationRule`・`Tagging`・`NoSuchBucket` 等のエラー型）を知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
