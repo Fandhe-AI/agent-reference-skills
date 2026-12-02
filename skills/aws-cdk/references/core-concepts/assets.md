@@ -8,8 +8,6 @@ source: https://docs.aws.amazon.com/cdk/v2/guide/assets.html
 
 Assets are local files, directories, or Docker images that can be bundled into AWS CDK libraries and apps. For example, an asset might be a directory that contains the handler code for an AWS Lambda function. Assets can represent any artifact that the app needs to operate.
 
-The following tutorial video provides a comprehensive overview of CDK assets, and explains how you can use them in your infrastructure as code (IaC).
-
 You add assets through APIs that are exposed by specific AWS constructs. For example, when you define a [`lambda.Function`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html) construct, the [`code`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html#code) property lets you pass an [`asset`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Code.html#static-fromwbrassetpath-options) (directory). `Function` uses assets to bundle the contents of the directory and use it for the function’s code. Similarly, [`ecs.ContainerImage.fromAsset`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs.ContainerImage.html#static-fromwbrassetdirectory-props) uses a Docker image built from a local directory when defining an Amazon ECS task definition.
 
 ### Assets in detail
@@ -503,7 +501,7 @@ To add these metadata entries to a resource, use the `asset.addResourceMetadata`
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/assets.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/assets.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
-- The embedded tutorial video (an image link) was omitted; its one-line introduction was kept.
+- The embedded tutorial video (an image link) and its one-line introduction ("The following tutorial video ...") were omitted, because the video is not reproduced here.
 - Distance: Docker image assets are built from a local Docker context; building and running images is covered by the docker skill. The Lambda function examples use AWS Lambda; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Corrected from the official docs: in CDK v2 the default `DefaultStackSynthesizer` writes asset locations (bucket, object key, ECR image) directly into the template and does not use CloudFormation parameters; parameters apply only to `LegacyStackSynthesizer`-style synthesis.
 - Corrected from the official docs: the Python `grant_read` example is de-indented (the source indentation raised an IndentationError at top level).
