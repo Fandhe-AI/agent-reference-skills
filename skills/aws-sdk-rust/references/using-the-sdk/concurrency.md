@@ -54,7 +54,7 @@ async fn build_client_and_list_objects_to_download() -> (Client, Vec<String>) {
         .flat_map(|page| page.contents().to_vec())
         .flat_map(|object| object.key().map(ToString::to_string))
         // Keep only plain file names: no path separators, "." or "..".
-        .filter(|key| !key.is_empty() && key != "." && key != ".." && !key.contains(['/', '\\']))
+        .filter(|key| !key.is_empty() && key != "." && key != ".." && !key.contains(['/', '\\', ':']))
         .collect();
 
     (client, objects_to_download)
@@ -62,7 +62,14 @@ async fn build_client_and_list_objects_to_download() -> (Client, Vec<String>) {
 
 // Saves into a dedicated directory and never overwrites an existing file.
 async fn save_new_file(key: &str, body: impl AsRef<[u8]>) {
+    use std::path::{Component, Path};
     use tokio::io::AsyncWriteExt;
+    // Accept only a single normal path component (rejects drive prefixes such as `C:`).
+    let mut components = Path::new(key).components();
+    assert!(
+        matches!(components.next(), Some(Component::Normal(_))) && components.next().is_none() && !key.contains(':'),
+        "unsafe object key"
+    );
     tokio::fs::create_dir_all(DOWNLOAD_DIR).await.expect("create dir succeeds");
     let mut file = tokio::fs::OpenOptions::new()
         .write(true)
@@ -74,7 +81,7 @@ async fn save_new_file(key: &str, body: impl AsRef<[u8]>) {
 }
 ```
 
-Adapted (not in the official docs): the listing is paginated with `into_paginator()` so buckets with more than 1,000 objects are fully listed, and `save_new_file` replaces the `write` calls in the examples below.
+Adapted (not in the official docs): keys must be a single normal path component with no `:` (blocks Windows drive prefixes and alternate data streams), and the listing is paginated with `into_paginator()` so buckets with more than 1,000 objects are fully listed, and `save_new_file` replaces the `write` calls in the examples below.
 
 ```rust
 #[tokio::main]
@@ -290,7 +297,7 @@ In addition to the guided examples that are in the *AWS Lambda Developer Guide*,
 
 ## Notes
 
-- Adapted from the official docs: the single-threaded `join_all` example uses `async move` so the future owns `req` and `object`; keys are restricted to plain file names, files are written into `downloads/` with `create_new` (no overwrite), and the listing uses `into_paginator()` so buckets with more than 1,000 objects are fully listed.
+- Adapted from the official docs: the single-threaded `join_all` example uses `async move` so the future owns `req` and `object`; keys are restricted to a single normal path component without `:` (also enforced in `save_new_file`), files are written into `downloads/` with `create_new` (no overwrite), and the listing uses `into_paginator()` so buckets with more than 1,000 objects are fully listed.
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Creating Lambda functions in the AWS SDK for Rust" (decision 2026-12-02).
 - Distance: the Lambda section covers only the SDK for Rust side of AWS Lambda; other platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills, and Lambda function development itself by the `aws-lambda` skill.

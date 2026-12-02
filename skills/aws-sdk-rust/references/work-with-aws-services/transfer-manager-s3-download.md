@@ -51,6 +51,8 @@ The transfer manager writes to a temporary file in the destination's directory a
 
 Call `initiate` to get a `DownloadHandle` that you read yourself. The `initiate` method is synchronous. Read chunks from the handle's body in order with `body_mut().next()`, then call `join` after the body is fully read:
 
+Adapted (not in the official docs): on a chunk error the loop stops instead of returning early with `?`, so `join` runs and returns the transfer's root cause.
+
 ```rust
 use aws_s3_transfer::Client;
 
@@ -63,12 +65,13 @@ async fn download_to_memory(client: &Client) -> Result<Vec<u8>, Box<dyn std::err
 
     let mut buffer = Vec::new();
     while let Some(chunk) = handle.body_mut().next().await {
-        let chunk = chunk?;
+        let Ok(chunk) = chunk else { break };
         for segment in chunk.data.into_segments() {
             buffer.extend_from_slice(&segment);
         }
     }
 
+    // On a chunk error the loop stops; join returns the root cause.
     let _output = handle.join().await?;
     Ok(buffer)
 }
@@ -107,6 +110,8 @@ The transfer manager takes ownership of the file, so clone it first if you need 
 
 To download part of an object, set `range` to a single HTTP range header value. Amazon S3 doesn't support more than one range per request:
 
+Adapted (not in the official docs): on a chunk error the loop stops instead of returning early with `?`, so `join` runs and returns the transfer's root cause.
+
 ```rust
 use aws_s3_transfer::Client;
 
@@ -120,11 +125,13 @@ async fn download_range(client: &Client) -> Result<Vec<u8>, Box<dyn std::error::
 
     let mut buffer = Vec::new();
     while let Some(chunk) = handle.body_mut().next().await {
-        for segment in chunk?.data.into_segments() {
+        let Ok(chunk) = chunk else { break };
+        for segment in chunk.data.into_segments() {
             buffer.extend_from_slice(&segment);
         }
     }
 
+    // On a chunk error the loop stops; join returns the root cause.
     let _output = handle.join().await?;
     Ok(buffer)
 }
@@ -155,6 +162,8 @@ async fn download_version(client: &Client) -> Result<(), Box<dyn std::error::Err
 
 Call `object_meta` on the handle to read the object's metadata, such as its total size, before you consume the body. This method waits for the transfer manager to finish discovery:
 
+Adapted (not in the official docs): on a chunk error the loop stops instead of returning early with `?`, so `join` runs and returns the transfer's root cause.
+
 ```rust
 use aws_s3_transfer::Client;
 
@@ -170,11 +179,13 @@ async fn download_with_size(client: &Client) -> Result<(), Box<dyn std::error::E
 
     let mut buffer = Vec::new();
     while let Some(chunk) = handle.body_mut().next().await {
-        for segment in chunk?.data.into_segments() {
+        let Ok(chunk) = chunk else { break };
+        for segment in chunk.data.into_segments() {
             buffer.extend_from_slice(&segment);
         }
     }
 
+    // On a chunk error the loop stops; join returns the root cause.
     let _output = handle.join().await?;
     Ok(())
 }
@@ -317,3 +328,4 @@ async fn adjust_read_ahead(client: &Client) -> Result<(), Box<dyn std::error::Er
 - [Upload directories and download prefixes with the Transfer Manager for Amazon S3](./transfer-manager-s3-directories.md)
 - [Monitor and control transfers with the Transfer Manager for Amazon S3](./transfer-manager-s3-control.md)
 - [Configure the Transfer Manager for Amazon S3](./transfer-manager-s3-configure.md)
+- Adapted from the official docs: chunk errors from `next` break the read loop so that `join` returns the root cause (the examples that read chunks with `initiate`).

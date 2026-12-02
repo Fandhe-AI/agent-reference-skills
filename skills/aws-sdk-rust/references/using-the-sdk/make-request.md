@@ -16,8 +16,11 @@ The `Client` exposes one method for each API operation exposed by the service. T
 
 The following example demonstrates a basic operation using Amazon S3 to create a bucket in the `us-west-2` AWS Region:
 
+Adapted (not in the official docs): `.region("us-west-2")` is set explicitly so the client Region matches the `LocationConstraint`, regardless of `AWS_REGION` or the profile.
+
 ```rust
 let config = aws_config::defaults(BehaviorVersion::latest())
+    .region("us-west-2")
     .load()
     .await;
 
@@ -62,6 +65,7 @@ For more information on configuring operation timeouts, see [Configuring timeout
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/make-request.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/make-request.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/best-practices.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Best practices for using AWS SDK for Rust" (decision 2026-12-02).
+- Adapted from the official docs: the `create_bucket` example sets `.region("us-west-2")` on the config so the client Region matches the `LocationConstraint`.
 - Source inconsistency: the source says "The SDK provides default values for some timeout options, such as connection timeout and socket timeouts, but not for API call timeouts or individual API call attempts."; https://docs.aws.amazon.com/sdk-for-rust/latest/dg/timeouts.html (retrieved 2026-12-02) lists "Read timeout | None" and says "The SDK for Rust provides a default timeout for establishing a connection for a request."
 
 ## Related
