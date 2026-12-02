@@ -4,8 +4,8 @@ description: >
   AWS (Amazon Web Services) の AWS CLI v2 wait サブコマンド (waiter) リファレンス。
   ec2 wait instance-running/volume-available/vpc-available・cloudformation stack-create-complete・
   cloudfront distribution-deployed・acm certificate-validated・cloudwatch alarm-exists・dynamodb table-exists・
-  dms replication-task-running 等のポーリング間隔・最大試行回数・Synopsis・Options・Examples。
-  acm-pca・amp・appconfig・cloudcontrol・deploy・docdb・dsql・ds 等。
+  dms replication-task-running のポーリング間隔・最大試行回数・Synopsis・Options・Examples。
+  acm-pca・amp・appconfig・cloudcontrol・deploy・docdb・dsql・ds。
 user-invocable: false
 ---
 
