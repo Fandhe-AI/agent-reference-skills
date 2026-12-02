@@ -1,0 +1,184 @@
+---
+source: https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/index.html
+---
+
+# aws arc-region-switch wait
+
+## Signature / Usage
+
+Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met.
+
+### plan-evaluation-status-passed
+
+Wait until JMESPath query evaluationState returns passed when polling with `get-plan-evaluation-status`. It will poll every 30 seconds until a successful state has been reached. This will exit with a return code of 255 after 5 failed checks.
+
+See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/arc-region-switch-2022-07-26/GetPlanEvaluationStatus)
+
+`plan-evaluation-status-passed` is a paginated operation. Multiple API calls may be issued in order to retrieve the entire data set of results. You can disable pagination by providing the `--no-paginate` argument.
+When using `--output text` and the `--query` argument on a paginated response, the `--query` argument must extract data from the results of the following query expressions: `warnings`
+
+#### Synopsis
+
+```
+  plan-evaluation-status-passed
+--plan-arn <value>
+[--starting-token <value>]
+[--page-size <value>]
+[--max-items <value>]
+[--cli-input-json | --cli-input-yaml]
+[--generate-cli-skeleton <value>]
+[--debug]
+[--endpoint-url <value>]
+[--no-verify-ssl]
+[--no-paginate]
+[--output <value>]
+[--query <value>]
+[--profile <value>]
+[--region <value>]
+[--version <value>]
+[--color <value>]
+[--no-sign-request]
+[--ca-bundle <value>]
+[--cli-read-timeout <value>]
+[--cli-connect-timeout <value>]
+[--cli-binary-format <value>]
+[--no-cli-pager]
+[--cli-auto-prompt]
+[--no-cli-auto-prompt]
+[--cli-error-format <value>]
+[--help]
+```
+
+#### Output
+
+None
+
+### plan-execution-completed
+
+Wait until JMESPath query executionState returns completed when polling with `get-plan-execution`. It will poll every 30 seconds until a successful state has been reached. This will exit with a return code of 255 after 5 failed checks.
+
+See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/arc-region-switch-2022-07-26/GetPlanExecution)
+
+`plan-execution-completed` is a paginated operation. Multiple API calls may be issued in order to retrieve the entire data set of results. You can disable pagination by providing the `--no-paginate` argument.
+When using `--output text` and the `--query` argument on a paginated response, the `--query` argument must extract data from the results of the following query expressions: `stepStates`
+
+#### Synopsis
+
+```
+  plan-execution-completed
+--plan-arn <value>
+--execution-id <value>
+[--starting-token <value>]
+[--page-size <value>]
+[--max-items <value>]
+[--cli-input-json | --cli-input-yaml]
+[--generate-cli-skeleton <value>]
+[--debug]
+[--endpoint-url <value>]
+[--no-verify-ssl]
+[--no-paginate]
+[--output <value>]
+[--query <value>]
+[--profile <value>]
+[--region <value>]
+[--version <value>]
+[--color <value>]
+[--no-sign-request]
+[--ca-bundle <value>]
+[--cli-read-timeout <value>]
+[--cli-connect-timeout <value>]
+[--cli-binary-format <value>]
+[--no-cli-pager]
+[--cli-auto-prompt]
+[--no-cli-auto-prompt]
+[--cli-error-format <value>]
+[--help]
+```
+
+#### Output
+
+None
+
+## Options / Props
+
+### plan-evaluation-status-passed
+
+`--plan-arn` (string) [required]
+
+> The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.
+
+> Constraints:
+
+> - pattern: `arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})`
+
+`--starting-token` (string)
+
+> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+`--page-size` (integer)
+
+> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+> Constraints:
+
+> - min: `1`
+> - max: `100`
+
+`--max-items` (integer)
+
+> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+### plan-execution-completed
+
+`--plan-arn` (string) [required]
+
+> The Amazon Resource Name (ARN) of the plan with the execution to retrieve.
+
+> Constraints:
+
+> - pattern: `arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})`
+
+`--execution-id` (string) [required]
+
+> The execution identifier of a plan execution.
+
+`--starting-token` (string)
+
+> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+`--page-size` (integer)
+
+> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+> Constraints:
+
+> - min: `1`
+> - max: `100`
+
+`--max-items` (integer)
+
+> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/index.md; AWS CLI v2 command reference; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/plan-evaluation-status-passed.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/plan-evaluation-status-passed.md; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/plan-execution-completed.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/arc-region-switch/wait/plan-execution-completed.md; retrieved 2026-12-02)
+- Generated from the AWS CLI v2 command reference pages above: descriptions, synopses, options, examples and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each Examples section are omitted because they are the same on every command page.
+- Cross-checked against the waiter definitions of botocore 1.44.15 (`botocore/data/arc-region-switch/2022-07-26/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
+
+## Related
+
+- [cli-waiters](./README.md)
