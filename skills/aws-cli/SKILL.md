@@ -9,11 +9,11 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 33 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 45 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
 
-- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md` と `dms-2.md` の 2 ページで全 waiter になる。ec2 は 7 ページ（`ec2-1.md`〜`ec2-7.md`）で全 waiter になる）
+- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 / emr / eventsv2 / glacier / iam / imagebuilder / inspector2 / interconnect / kinesis / lambda / lambda-core / lambda-web / lexv2-models の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md`・`dms-2.md`、ec2 は `ec2-1.md`〜`ec2-7.md` で全 waiter）
 - 未収録（今後追加）: 残りのサービスの `wait`（後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
-- `references/cli-waiters/README.md` は現時点で上記 33 サービスだけを載せる部分索引
+- `references/cli-waiters/README.md` は現時点で上記 45 サービスだけを載せる部分索引
 
 参照本文は英語（AWS CLI v2 command reference からの生成物）。
 
@@ -25,7 +25,7 @@ skills/aws-cli/
   LICENSE.md                        # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     cli-waiters/                    # 機械生成: aws <service> wait
-      README.md                     # 索引（33 サービス）
+      README.md                     # 索引（45 サービス）
       abuse-signal.md
       account-access.md
       acm.md
@@ -66,6 +66,18 @@ skills/aws-cli/
       elb.md
       elb-proxy.md
       elbv2.md
+      emr.md
+      eventsv2.md
+      glacier.md
+      iam.md
+      imagebuilder.md
+      inspector2.md
+      interconnect.md
+      kinesis.md
+      lambda.md
+      lambda-core.md
+      lambda-web.md
+      lexv2-models.md
 ```
 
 ## 探索手順
@@ -81,9 +93,7 @@ skills/aws-cli/
 - 各ページの `## Signature / Usage` に waiter ごとの説明（ポーリング間隔・最大試行回数・失敗時の終了コード 255）と Synopsis・Examples・Output、`## Options / Props` に waiter ごとのオプションがある
 - ページは AWS CLI v2 command reference の Markdown twin（取得 2026-12-02）の転記。Global Options と、全コマンドに共通する `--cli-input-json` / `--generate-cli-skeleton` 等は省いている（各ページの Notes のとおり）
 - botocore 1.44.15 の `waiters-2.json` は照合だけに使い、ページには値を載せていない
-- CloudFormation・Cloud Control API の API operation 本体（DescribeStacks 等）は aws-cloudformation スキルの担当
-- ec2 の wait は 7 ページ（`ec2-1.md`〜`ec2-7.md`）に分割されており、全 waiter が揃っている
-- DynamoDB の API operation 本体（DescribeTable 等）は aws-dynamodb スキルの担当
+- API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、lambda / lambda-web / lambda-core は aws-lambda
 
 ## タスク → カテゴリ マッピング
 
@@ -106,7 +116,9 @@ skills/aws-cli/
 | DocumentDB のインスタンス状態を待ちたい（`aws docdb wait db-instance-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | CodeDeploy (deploy) のデプロイ成功を待ちたい（`aws deploy wait deployment-successful`） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | `dsql` のクラスター・ストリームの状態を待ちたい（`aws dsql wait cluster-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| IAM のロール等の存在、Lambda 関数の作成・更新の完了を待ちたい（`aws iam wait role-exists` / `instance-profile-exists`、`aws lambda wait function-active-v2` / `function-updated-v2`、`aws lambda-web wait web-function-active`、`aws lambda-core wait runtime-version-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| EMR・Kinesis・Lex V2 の状態を待ちたい（`aws emr wait cluster-running` / `step-complete`、`aws kinesis wait stream-exists`、`aws lexv2-models wait bot-locale-built` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds / eventsv2 / glacier / imagebuilder / inspector2 / interconnect の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
