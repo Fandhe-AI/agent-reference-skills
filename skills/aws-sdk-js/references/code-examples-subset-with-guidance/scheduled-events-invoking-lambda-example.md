@@ -340,9 +340,9 @@ exports.handler = async (event, context, callback) => {
 
 ### Deploy the Lambda function
 
-Adapted (not in the official docs): the deploy script requires `./libs/lambdaClient.js`, but this page never creates it; the file below (taken from the "Invoking Lambda with API Gateway" example of the same guide) is added.
-
 In the `libs` directory, create a file named `lambdaClient.js`, and paste the content below into it.
+
+Adapted (not in the official docs): the deploy script requires `./libs/lambdaClient.js`, but this page never creates it; the file below (taken from the "Invoking Lambda with API Gateway" example of the same guide) is added.
 
 ```javascript
 const { LambdaClient } = require("@aws-sdk/client-lambda");
@@ -357,7 +357,7 @@ In the root of your project, create a `lambda-function-setup.js` file, and paste
 
 Replace {{BUCKET\_NAME}} with the name of the Amazon S3 bucket you uploaded the ZIP version of your Lambda function to. Replace {{ZIP\_FILE\_NAME}} with the name of name the ZIP version of your Lambda function. Replace {{IAM\_ROLE\_ARN}} with the Amazon Resource Number (ARN) of the IAM role you created in the [Create the AWS resources](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/scheduled-events-invoking-lambda-example.html#scheduled-events-invoking-lambda-provision-resources) topic of this tutorial. Replace {{LAMBDA\_FUNCTION\_NAME}} with a name for the Lambda function.
 
-Adapted (not in the official docs): the path `..libs/lambdaClient.js` is `./libs/lambdaClient.js`; the call uses the imported `lambdaClient` instead of an undefined `LambdaClient` constructor; and the example account ID in the comment is replaced with the placeholder `111122223333`.
+Adapted (not in the official docs): the path `..libs/lambdaClient.js` is `./libs/lambdaClient.js`; the call uses the imported `lambdaClient` instead of an undefined `LambdaClient` constructor; the example account ID in the comment is replaced with the placeholder `111122223333`; and `Runtime` is `nodejs24.x` (the source's `nodejs12.x` is not a supported runtime).
 
 ```javascript
 // Load the required Lambda client and commands.
@@ -377,7 +377,7 @@ const params = {
   FunctionName: "LAMBDA_FUNCTION_NAME",
   Handler: "index.handler",
   Role: "IAM_ROLE_ARN", // IAM_ROLE_ARN; e.g., arn:aws:iam::111122223333:role/v3-lambda-tutorial-lambda-role
-  Runtime: "nodejs12.x",
+  Runtime: "nodejs24.x",
   Description:
     "Scans a DynamoDB table of employee details and using Amazon Simple Notification Services (Amazon SNS) to " +
     "send employees an email the each anniversary of their start-date.",
@@ -446,9 +446,10 @@ Congratulations\! You have invoked a Lambda function through Amazon CloudWatch s
 - Screenshots and diagrams in the source are not reproduced; the surrounding text is unchanged.
 - The CloudFormation step runs `aws cloudformation create-stack ... --capabilities CAPABILITY_IAM`, so the stack creates IAM resources. The template itself is not on this page (it is linked on GitHub); review it before running the command, and delete the stack when finished. The page lists console steps only for deleting resources; no destructive command is added here.
 - The `aws cloudformation create-stack` and `node ...` fences are tagged `javascript` in the source, and several code fences have no language tag; they are kept as written.
-- `Runtime: "nodejs12.x"` in the deploy script is kept as written from the source. Check the supported runtimes in the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) before deploying.
+- Corrected from the official docs: the deploy script sets `Runtime: "nodejs24.x"`; the source uses `nodejs12.x`, which is not in the supported runtimes table of the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html, retrieved 2026-12-02; it lists `nodejs24.x` and `nodejs22.x` for Node.js), so `CreateFunctionCommand` cannot create a function with it.
 - Adapted from the official docs: The `phone` attribute is stored as a string (`S`) with a leading `+` (E.164) instead of a number (`N`), because a number attribute drops the `+`, and the handler passes `element.phone.S` to Amazon SNS; the table key is `id` (the source says `Id` in the text but writes `id`); errors from Amazon SNS and the scan are re-thrown after logging so that Lambda reports the invocation as failed; and the `webpack` command sets `--output-path` and `--output-filename` because `-o` is the output directory in webpack 5. Also: the `export` keywords are removed from `populate-table.js` (it uses `require`); the `forEach` callback that used `await` is a `for...of` loop; the handler computes the date and scan parameters per invocation, matches anniversaries by month and day in an earlier year (the source matched only `startDate` equal to today's full date) and follows `LastEvaluatedKey` across scan pages; the `webpack` command uses `mylambdafunction.js` (source typo `mylamdbafunction.js`), the ZIP name is unified to `mylambdafunction.zip`, and the missing `libs/lambdaClient.js` step is added; `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited in both listings of the function; `lambda-function-setup.js` used the path `..libs/lambdaClient.js` and constructed an unimported `LambdaClient`, so it now uses `./libs/lambdaClient.js` and the imported `lambdaClient`; the example account ID in a comment is replaced with the placeholder `111122223333`.
-- Source inconsistency: the page says the DynamoDB table is named `Employee`, while the populate and scan code use `Employees`; both are kept as written, so use one table name consistently.
+- Source inconsistency: the page says the DynamoDB table is named `Employee`, while the CloudFormation template that the page recommends (`setup.yaml` in awsdocs/aws-doc-sdk-examples, commit bd3713ff4a9b856c6742e4f392aa7329e4fcd52e, https://github.com/awsdocs/aws-doc-sdk-examples/blob/bd3713ff4a9b856c6742e4f392aa7329e4fcd52e/javascriptv3/example_code/cross-services/lambda-scheduled-events/setup.yaml) creates `TableName: Employees`, and the populate and scan code use `Employees`. The code matches the stack and is kept as written; if you create the table manually instead of with the stack, name it `Employees`.
+- Deleting the stack does not delete the resources this tutorial creates outside it: the Lambda function created by the deploy script and the scheduled rule created in the CloudWatch console. Delete them separately so the schedule stops invoking the function. The ZIP file you uploaded is in the stack's S3 bucket; Amazon S3 deletes only empty buckets (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html), so empty the bucket before you delete the stack.
 - Boundary: the AWS Lambda, Amazon API Gateway and DynamoDB here are AWS. Other serverless platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills; Upstash Redis and Google Cloud's NoSQL databases by `upstash` and `gcp-databases-nosql`. The CloudFormation stack comes from AWS CDK; Google Cloud infrastructure as code is covered by the `gcp-iac` skill.
 
 ## Related

@@ -267,6 +267,8 @@ This topic describes how to bundle the `mylambdafunction.ts` and the required AW
 
 1. Run the following in the command line to bundle the JavaScript for this example into a file called `<index.js>` :
 
+   Adapted (not in the official docs): `-o index.js` is replaced with `--output-path . --output-filename index.js`, because in webpack 5 `-o` sets the output directory.
+
    ```javascript
    webpack mylambdafunction.ts --mode development --target node --devtool false --output-library-target umd --output-path . --output-filename index.js
    ```
@@ -284,7 +286,7 @@ In the root of your project, create a `lambda-function-setup.ts` file, and paste
 
 Replace {{BUCKET\_NAME}} with the name of the Amazon S3 bucket you uploaded the ZIP version of your Lambda function to. Replace {{ZIP\_FILE\_NAME}} with the name of name the ZIP version of your Lambda function. Replace {{ROLE}} with the Amazon Resource Number (ARN) of the IAM role you created in the [Create the AWS resources](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/api-gateway-invoking-lambda-example.html#api-gateway-invoking-lambda-provision-resources) topic of this tutorial. Replace {{LAMBDA\_FUNCTION\_NAME}} with a name for the Lambda function.
 
-Adapted (not in the official docs): the string `"./libs/lambdaClient.js` is closed, and the example account ID in the comment is replaced with the placeholder `111122223333`.
+Adapted (not in the official docs): the string `"./libs/lambdaClient.js` is closed, the example account ID in the comment is replaced with the placeholder `111122223333`, and `Runtime` is `nodejs24.x` (the source's `nodejs12.x` is not a supported runtime).
 
 ```
 // Load the required Lambda client and commands.
@@ -302,7 +304,7 @@ const params = {
   FunctionName: "LAMBDA_FUNCTION_NAME",
   Handler: "index.handler",
   Role: "IAM_ROLE_ARN", // IAM_ROLE_ARN; e.g., arn:aws:iam::111122223333:role/v3-lambda-tutorial-lambda-role
-  Runtime: "nodejs12.x",
+  Runtime: "nodejs24.x",
   Description:
     "Scans a DynamoDB table of employee details and using Amazon Simple Notification Services (Amazon SNS) to " +
     "send employees an email on each anniversary of their start-date.",
@@ -394,9 +396,11 @@ Congratulations\! You have invoked a Lambda function through Amazon API Gateway 
 - Screenshots and diagrams in the source are not reproduced; the surrounding text is unchanged.
 - The CloudFormation step runs `aws cloudformation create-stack ... --capabilities CAPABILITY_IAM`, so the stack creates IAM resources. The template itself is not on this page (it is linked on GitHub); review it before running the command, and delete the stack when finished. The page lists console steps only for deleting resources; no destructive command is added here.
 - The `aws cloudformation create-stack` and `node ...` fences are tagged `javascript` in the source, and several code fences have no language tag; they are kept as written.
-- `Runtime: "nodejs12.x"` in the deploy script is kept as written from the source. Check the supported runtimes in the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html) before deploying.
+- Corrected from the official docs: the deploy script sets `Runtime: "nodejs24.x"`; the source uses `nodejs12.x`, which is not in the supported runtimes table of the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html, retrieved 2026-12-02; it lists `nodejs24.x` and `nodejs22.x` for Node.js), so `CreateFunctionCommand` cannot create a function with it.
 - Adapted from the official docs: The `phone` attribute is stored as a string (`S`) with a leading `+` (E.164) instead of a number (`N`), because a number attribute drops the `+`, and the handler passes `element.phone.S` to Amazon SNS; the table key is `id` (the source says `Id` in the text but writes `id`); errors from Amazon SNS and the scan are re-thrown after logging so that Lambda reports the invocation as failed; and the `webpack` command sets `--output-path` and `--output-filename` because `-o` is the output directory in webpack 5. Also: the `export` keywords are removed from `populate-table.js` (it uses `require`); the Lambda handler computes the date and scan parameters per invocation, matches anniversaries by month and day in an earlier year (the source matched only `startDate` equal to today's full date, so employees who started in earlier years were never notified), and follows `LastEvaluatedKey` across scan pages; `populate-table.js` imported `aws-sdk/client-dynamodb` and called an undefined `dbclient` (now `@aws-sdk/client-dynamodb` and `dynamoClient`); `sendText` is now awaited; the unterminated string in `lambda-function-setup.ts` is closed; the example account ID in a comment is replaced with the placeholder `111122223333`.
-- Source inconsistency: the page says the DynamoDB table is named `Employee`, while `populate-table.js` writes to `Employees` and the scan uses `TableName: "Employees"`; both are kept as written, so use one table name consistently.
+- Source inconsistency: the page says the DynamoDB table is named `Employee`, while the CloudFormation template that the page recommends (`setup.yaml` in awsdocs/aws-doc-sdk-examples, commit bd3713ff4a9b856c6742e4f392aa7329e4fcd52e, https://github.com/awsdocs/aws-doc-sdk-examples/blob/bd3713ff4a9b856c6742e4f392aa7329e4fcd52e/javascriptv3/example_code/cross-services/lambda-api-gateway/setup.yaml) creates `TableName: Employees`, and the populate and scan code use `Employees`. The code matches the stack and is kept as written; if you create the table manually instead of with the stack, name it `Employees`.
+- The API Gateway steps create the `GET` method without authorization, so anyone with the invoke URL can run the function, which sends SMS messages to the employees in the table. This is example-only: for real use, control access to the method (IAM authorization or an authorizer; see https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html) and delete the API when you finish the tutorial.
+- Deleting the stack does not delete the resources this tutorial creates outside it: the Lambda function created by `lambda-function-setup.ts` and the API created in the API Gateway console. Delete them separately. The ZIP file you uploaded is in the stack's S3 bucket; Amazon S3 deletes only empty buckets (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html), so empty the bucket before you delete the stack.
 - Boundary: the AWS Lambda, Amazon API Gateway and DynamoDB here are AWS. Other serverless platforms are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills; Upstash Redis and Google Cloud's NoSQL databases by `upstash` and `gcp-databases-nosql`. The CloudFormation stack comes from AWS CDK; Google Cloud infrastructure as code is covered by the `gcp-iac` skill.
 
 ## Related
