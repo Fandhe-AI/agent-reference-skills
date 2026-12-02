@@ -91,37 +91,16 @@ None
 
 ### registry-ready
 
-`--registry-id` (string) [required]
-
-> The identifier of the registry to retrieve (ARN or ID)
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registry-id` | string | yes | The identifier of the registry to retrieve (ARN or ID)<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}` |
 
 ### registry-record-approved
 
-`--registry-id` (string) [required]
-
-> The identifier of the registry containing the record (ARN or ID)
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}`
-
-`--record-id` (string) [required]
-
-> The identifier of the registry record to retrieve (ARN or ID)
-
-> Constraints:
-
-> - min: `1`
-> - max: `2048`
-> - pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/)?[a-zA-Z0-9]{12}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registry-id` | string | yes | The identifier of the registry containing the record (ARN or ID)<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/)?[a-zA-Z0-9]{12,16}` |
+| `--record-id` | string | yes | The identifier of the registry record to retrieve (ARN or ID)<br>Constraints:<br>- min: `1`<br>- max: `2048`<br>- pattern: `(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/)?[a-zA-Z0-9]{12}` |
 
 ## Notes
 

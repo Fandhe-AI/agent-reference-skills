@@ -93,47 +93,18 @@ None
 
 ### deployment-complete
 
-`--application-id` (string) [required]
-
-> The ID of the application that includes the deployment you want to get.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-
-`--environment-id` (string) [required]
-
-> The ID of the environment that includes the deployment you want to get.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-
-`--deployment-number` (integer) [required]
-
-> The sequence number of the deployment.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-id` | string | yes | The ID of the application that includes the deployment you want to get.<br>Constraints:<br>- min: `1`<br>- max: `64` |
+| `--environment-id` | string | yes | The ID of the environment that includes the deployment you want to get.<br>Constraints:<br>- min: `1`<br>- max: `64` |
+| `--deployment-number` | integer | yes | The sequence number of the deployment. |
 
 ### environment-ready-for-deployment
 
-`--application-id` (string) [required]
-
-> The ID of the application that includes the environment you want to get.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-
-`--environment-id` (string) [required]
-
-> The ID of the environment that you want to get.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-id` | string | yes | The ID of the application that includes the environment you want to get.<br>Constraints:<br>- min: `1`<br>- max: `64` |
+| `--environment-id` | string | yes | The ID of the environment that you want to get.<br>Constraints:<br>- min: `1`<br>- max: `64` |
 
 ## Notes
 

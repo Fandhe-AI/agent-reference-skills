@@ -51,15 +51,9 @@ None
 
 ### application-active
 
-`--application-arn` (string) [required]
-
-> Specifies the ARN of the application to retrieve.
-
-> Constraints:
-
-> - min: `49`
-> - max: `2048`
-> - pattern: `arn:[a-z0-9-]+:account-access:[a-z0-9]+(-[a-z0-9]+)*:[0-9]{12}:application/[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-arn` | string | yes | Specifies the ARN of the application to retrieve.<br>Constraints:<br>- min: `49`<br>- max: `2048`<br>- pattern: `arn:[a-z0-9-]+:account-access:[a-z0-9]+(-[a-z0-9]+)*:[0-9]{12}:application/[a-zA-Z0-9-]+` |
 
 ## Notes
 

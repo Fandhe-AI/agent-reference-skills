@@ -52,25 +52,10 @@ None
 
 ### transformer-job-succeeded
 
-`--transformer-job-id` (string) [required]
-
-> Specifies the unique, system-generated identifier for a transformer run.
-
-> Constraints:
-
-> - min: `25`
-> - max: `25`
-> - pattern: `[a-zA-Z0-9_-]+`
-
-`--transformer-id` (string) [required]
-
-> Specifies the system-assigned unique identifier for the transformer.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[a-zA-Z0-9_-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--transformer-job-id` | string | yes | Specifies the unique, system-generated identifier for a transformer run.<br>Constraints:<br>- min: `25`<br>- max: `25`<br>- pattern: `[a-zA-Z0-9_-]+` |
+| `--transformer-id` | string | yes | Specifies the system-assigned unique identifier for the transformer.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[a-zA-Z0-9_-]+` |
 
 ## Notes
 

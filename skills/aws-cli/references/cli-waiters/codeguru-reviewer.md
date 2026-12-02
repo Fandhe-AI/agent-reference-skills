@@ -90,27 +90,15 @@ None
 
 ### code-review-completed
 
-`--code-review-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the [CodeReview](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_CodeReview.html) object.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1600`
-> - pattern: `^arn:aws[^:\s]*:codeguru-reviewer:[^:\s]+:[\d]{12}:[a-z-]+:[\w-]+$`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--code-review-arn` | string | yes | The Amazon Resource Name (ARN) of the [CodeReview](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_CodeReview.html) object.<br>Constraints:<br>- min: `1`<br>- max: `1600`<br>- pattern: `^arn:aws[^:\s]*:codeguru-reviewer:[^:\s]+:[\d]{12}:[a-z-]+:[\w-]+$` |
 
 ### repository-association-succeeded
 
-`--association-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the [RepositoryAssociation](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html) object. You can retrieve this ARN by calling [ListRepositoryAssociations](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_ListRepositoryAssociations.html) .
-
-> Constraints:
-
-> - min: `1`
-> - max: `1600`
-> - pattern: `^arn:aws[^:\s]*:codeguru-reviewer:[^:\s]+:[\d]{12}:association:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--association-arn` | string | yes | The Amazon Resource Name (ARN) of the [RepositoryAssociation](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html) object. You can retrieve this ARN by calling [ListRepositoryAssociations](https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_ListRepositoryAssociations.html) .<br>Constraints:<br>- min: `1`<br>- max: `1600`<br>- pattern: `^arn:aws[^:\s]*:codeguru-reviewer:[^:\s]+:[\d]{12}:association:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$` |
 
 ## Notes
 

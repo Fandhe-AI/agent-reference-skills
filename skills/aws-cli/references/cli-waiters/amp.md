@@ -248,95 +248,41 @@ None
 
 ### anomaly-detector-active
 
-`--workspace-id` (string) [required]
-
-> The identifier of the workspace containing the anomaly detector.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*`
-
-`--anomaly-detector-id` (string) [required]
-
-> The identifier of the anomaly detector to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `ad-[0-9A-Za-z][-.0-9A-Z_a-z]*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--workspace-id` | string | yes | The identifier of the workspace containing the anomaly detector.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*` |
+| `--anomaly-detector-id` | string | yes | The identifier of the anomaly detector to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `ad-[0-9A-Za-z][-.0-9A-Z_a-z]*` |
 
 ### anomaly-detector-deleted
 
-`--workspace-id` (string) [required]
-
-> The identifier of the workspace containing the anomaly detector.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*`
-
-`--anomaly-detector-id` (string) [required]
-
-> The identifier of the anomaly detector to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `ad-[0-9A-Za-z][-.0-9A-Z_a-z]*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--workspace-id` | string | yes | The identifier of the workspace containing the anomaly detector.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*` |
+| `--anomaly-detector-id` | string | yes | The identifier of the anomaly detector to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `ad-[0-9A-Za-z][-.0-9A-Z_a-z]*` |
 
 ### scraper-active
 
-`--scraper-id` (string) [required]
-
-> The ID of the scraper to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[0-9A-Za-z][-.0-9A-Z_a-z]*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--scraper-id` | string | yes | The ID of the scraper to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[0-9A-Za-z][-.0-9A-Z_a-z]*` |
 
 ### scraper-deleted
 
-`--scraper-id` (string) [required]
-
-> The ID of the scraper to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[0-9A-Za-z][-.0-9A-Z_a-z]*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--scraper-id` | string | yes | The ID of the scraper to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `[0-9A-Za-z][-.0-9A-Z_a-z]*` |
 
 ### workspace-active
 
-`--workspace-id` (string) [required]
-
-> The ID of the workspace to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--workspace-id` | string | yes | The ID of the workspace to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*` |
 
 ### workspace-deleted
 
-`--workspace-id` (string) [required]
-
-> The ID of the workspace to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--workspace-id` | string | yes | The ID of the workspace to describe.<br>Constraints:<br>- min: `1`<br>- max: `64`<br>- pattern: `.*[0-9A-Za-z][-.0-9A-Z_a-z]*.*` |
 
 ## Notes
 

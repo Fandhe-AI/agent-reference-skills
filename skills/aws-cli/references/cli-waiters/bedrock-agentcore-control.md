@@ -250,113 +250,43 @@ None
 
 ### memory-created
 
-`--memory-id` (string) [required]
-
-> The unique identifier of the memory to retrieve.
-
-> Constraints:
-
-> - min: `12`
-> - pattern: `[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}`
-
-`--view` (string)
-
-> The level of detail to return for the memory.
-
-> Possible values:
-
-> - `full`
-> - `without_decryption`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--memory-id` | string | yes | The unique identifier of the memory to retrieve.<br>Constraints:<br>- min: `12`<br>- pattern: `[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}` |
+| `--view` | string | no | The level of detail to return for the memory.<br>Possible values:<br>- `full`<br>- `without_decryption` |
 
 ### policy-active
 
-`--policy-engine-id` (string) [required]
-
-> The identifier of the policy engine that manages the policy to be retrieved.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
-
-`--policy-id` (string) [required]
-
-> The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--policy-engine-id` | string | yes | The identifier of the policy engine that manages the policy to be retrieved.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
+| `--policy-id` | string | yes | The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
 
 ### policy-deleted
 
-`--policy-engine-id` (string) [required]
-
-> The identifier of the policy engine that manages the policy to be retrieved.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
-
-`--policy-id` (string) [required]
-
-> The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--policy-engine-id` | string | yes | The identifier of the policy engine that manages the policy to be retrieved.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
+| `--policy-id` | string | yes | The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
 
 ### policy-engine-active
 
-`--policy-engine-id` (string) [required]
-
-> The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--policy-engine-id` | string | yes | The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
 
 ### policy-engine-deleted
 
-`--policy-engine-id` (string) [required]
-
-> The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--policy-engine-id` | string | yes | The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
 
 ### policy-generation-completed
 
-`--policy-generation-id` (string) [required]
-
-> The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous [StartPolicyGeneration](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html) call.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
-
-`--policy-engine-id` (string) [required]
-
-> The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.
-
-> Constraints:
-
-> - min: `12`
-> - max: `59`
-> - pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--policy-generation-id` | string | yes | The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous [StartPolicyGeneration](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html) call.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
+| `--policy-engine-id` | string | yes | The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.<br>Constraints:<br>- min: `12`<br>- max: `59`<br>- pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}` |
 
 ## Notes
 

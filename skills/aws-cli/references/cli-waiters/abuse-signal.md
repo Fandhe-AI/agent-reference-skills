@@ -51,15 +51,9 @@ None
 
 ### report-processing
 
-`--report-id` (string) [required]
-
-> The unique identifier of the abuse report to retrieve status for. This is the `reportId` that is returned by  CreateAbuseReport .
-
-> Constraints:
-
-> - min: `20`
-> - max: `64`
-> - pattern: `[a-zA-Z0-9]{20,64}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--report-id` | string | yes | The unique identifier of the abuse report to retrieve status for. This is the `reportId` that is returned by  CreateAbuseReport .<br>Constraints:<br>- min: `20`<br>- max: `64`<br>- pattern: `[a-zA-Z0-9]{20,64}` |
 
 ## Notes
 

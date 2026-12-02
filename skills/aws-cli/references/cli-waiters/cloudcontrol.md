@@ -51,17 +51,9 @@ None
 
 ### resource-request-success
 
-`--request-token` (string) [required]
-
-> A unique token used to track the progress of the resource operation request.
-
-> Request tokens are included in the `ProgressEvent` type returned by a resource operation request.
-
-> Constraints:
-
-> - min: `1`
-> - max: `128`
-> - pattern: `[-A-Za-z0-9+/=]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--request-token` | string | yes | A unique token used to track the progress of the resource operation request.<br>Request tokens are included in the `ProgressEvent` type returned by a resource operation request.<br>Constraints:<br>- min: `1`<br>- max: `128`<br>- pattern: `[-A-Za-z0-9+/=]+` |
 
 ## Notes
 

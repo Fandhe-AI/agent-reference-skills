@@ -560,246 +560,91 @@ None
 
 ### change-set-create-complete
 
-`--change-set-name` (string) [required]
-
-> The name or Amazon Resource Name (ARN) of the change set that you want to describe.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1600`
-> - pattern: `[a-zA-Z][-a-zA-Z0-9]*|arn:[-a-zA-Z0-9:/]*`
-
-`--stack-name` (string)
-
-> If you specified the name of a change set, specify the stack name or ID (ARN) of the change set you want to describe.
-
-> Constraints:
-
-> - min: `1`
-> - pattern: `([a-zA-Z][-a-zA-Z0-9]*)|(arn:\b(aws|aws-us-gov|aws-cn)\b:[-a-zA-Z0-9:/._+]*)`
-
-`--include-property-values` | `--no-include-property-values` (boolean)
-
-> If `true` , the returned changes include detailed changes in the property values.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--change-set-name` | string | yes | The name or Amazon Resource Name (ARN) of the change set that you want to describe.<br>Constraints:<br>- min: `1`<br>- max: `1600`<br>- pattern: `[a-zA-Z][-a-zA-Z0-9]*\|arn:[-a-zA-Z0-9:/]*` |
+| `--stack-name` | string | no | If you specified the name of a change set, specify the stack name or ID (ARN) of the change set you want to describe.<br>Constraints:<br>- min: `1`<br>- pattern: `([a-zA-Z][-a-zA-Z0-9]*)\|(arn:\b(aws\|aws-us-gov\|aws-cn)\b:[-a-zA-Z0-9:/._+]*)` |
+| `--include-property-values` \| `--no-include-property-values` | boolean | no | If `true` , the returned changes include detailed changes in the property values. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-create-complete
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-delete-complete
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-exists
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-import-complete
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-refactor-create-complete
 
-`--stack-refactor-id` (string) [required]
-
-> The ID associated with the stack refactor created from the  CreateStackRefactor action.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-refactor-id` | string | yes | The ID associated with the stack refactor created from the  CreateStackRefactor action. |
 
 ### stack-refactor-execute-complete
 
-`--stack-refactor-id` (string) [required]
-
-> The ID associated with the stack refactor created from the  CreateStackRefactor action.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-refactor-id` | string | yes | The ID associated with the stack refactor created from the  CreateStackRefactor action. |
 
 ### stack-rollback-complete
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### stack-update-complete
 
-`--stack-name` (string)
+Adapted (not in the official docs): the IAM policy example in the `--stack-name` description is rewritten with straight quotes and a whitespace-free `NotResource` ARN so that it is valid JSON; the source rendering has typographic quotes and spaces inside the ARN.
 
-> #### NOTE
-> If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.
-
-> Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .
-
-> The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:
-
-> { “Version”: “2012-10-17”, “Statement”: [{ “Effect”: “Deny”, “Action”: “cloudformation:DescribeStacks”, “NotResource”: “arn:aws:cloudformation: *:*:stack/ */*” }] }
-
-> The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:
-
-> - Running stacks: You can specify either the stack’s name or its unique stack ID.
-> - Deleted stacks: You must specify the unique stack ID.
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--stack-name` | string | no | NOTE<br>If you don’t pass a parameter to `StackName` , the API returns a response that describes all resources in the account, which can impact performance. This requires `ListStacks` and `DescribeStacks` permissions.<br>Consider using the  ListStacks API if you’re not passing a parameter to `StackName` .<br>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:<br>`{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }`<br>The name or the unique stack ID that’s associated with the stack, which aren’t always interchangeable:<br>- Running stacks: You can specify either the stack’s name or its unique stack ID.<br>- Deleted stacks: You must specify the unique stack ID. |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### type-registration-complete
 
-`--registration-token` (string) [required]
-
-> The identifier for this registration request.
-
-> This registration token is generated by CloudFormation when you initiate a registration request using  RegisterType .
-
-> Constraints:
-
-> - min: `1`
-> - max: `128`
-> - pattern: `[a-zA-Z0-9][-a-zA-Z0-9]*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registration-token` | string | yes | The identifier for this registration request.<br>This registration token is generated by CloudFormation when you initiate a registration request using  RegisterType .<br>Constraints:<br>- min: `1`<br>- max: `128`<br>- pattern: `[a-zA-Z0-9][-a-zA-Z0-9]*` |
 
 ## Notes
 
@@ -816,6 +661,8 @@ None
 - Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/wait/type-registration-complete.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudformation/wait/type-registration-complete.md; retrieved 2026-12-02)
 - Generated from the AWS CLI v2 command reference pages above: descriptions, synopses, options, examples and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each Examples section are omitted because they are the same on every command page.
 - Cross-checked against the waiter definitions of botocore 1.44.15 (`botocore/data/cloudformation/2010-05-15/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
+
+- Adapted from the official docs: the IAM policy example in the `--stack-name` description of the stack waiters is rewritten with straight quotes and a whitespace-free `NotResource` ARN (`arn:aws:cloudformation:*:*:stack/*/*`) so that it is valid JSON.
 
 ## Related
 

@@ -131,67 +131,23 @@ None
 
 ### audit-report-created
 
-`--certificate-authority-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the private CA. This must be of the form:
-
-> > \`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\` .
-
-> Constraints:
-
-> - min: `5`
-> - max: `200`
-> - pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*`
-
-`--audit-report-id` (string) [required]
-
-> The report ID returned by calling the [CreateCertificateAuthorityAuditReport](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html) action.
-
-> Constraints:
-
-> - min: `36`
-> - max: `36`
-> - pattern: `[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--certificate-authority-arn` | string | yes | The Amazon Resource Name (ARN) of the private CA. This must be of the form:<br>\`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\` .<br>Constraints:<br>- min: `5`<br>- max: `200`<br>- pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*` |
+| `--audit-report-id` | string | yes | The report ID returned by calling the [CreateCertificateAuthorityAuditReport](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html) action.<br>Constraints:<br>- min: `36`<br>- max: `36`<br>- pattern: `[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}` |
 
 ### certificate-authority-csr-created
 
-`--certificate-authority-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) that was returned when you called the [CreateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) action. This must be of the form:
-
-> > \`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\`
-
-> Constraints:
-
-> - min: `5`
-> - max: `200`
-> - pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--certificate-authority-arn` | string | yes | The Amazon Resource Name (ARN) that was returned when you called the [CreateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) action. This must be of the form:<br>\`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\`<br>Constraints:<br>- min: `5`<br>- max: `200`<br>- pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*` |
 
 ### certificate-issued
 
-`--certificate-authority-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) that was returned when you called [CreateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) . This must be of the form:
-
-> > \`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\` .
-
-> Constraints:
-
-> - min: `5`
-> - max: `200`
-> - pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*`
-
-`--certificate-arn` (string) [required]
-
-> The ARN of the issued certificate. The ARN contains the certificate serial number and must be in the following form:
-
-> > \`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* /certificate/*286535153982981100925020015808220737245* \`\`
-
-> Constraints:
-
-> - min: `5`
-> - max: `200`
-> - pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--certificate-authority-arn` | string | yes | The Amazon Resource Name (ARN) that was returned when you called [CreateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html) . This must be of the form:<br>\`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* \`\` .<br>Constraints:<br>- min: `5`<br>- max: `200`<br>- pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*` |
+| `--certificate-arn` | string | yes | The ARN of the issued certificate. The ARN contains the certificate serial number and must be in the following form:<br>\`\`arn:aws:acm-pca:*region* :*account* :certificate-authority/*12345678-1234-1234-1234-123456789012* /certificate/*286535153982981100925020015808220737245* \`\`<br>Constraints:<br>- min: `5`<br>- max: `200`<br>- pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*` |
 
 ## Notes
 

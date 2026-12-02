@@ -235,398 +235,54 @@ None
 
 ### alarm-exists
 
-`--alarm-names` (list)
-
-> The names of the alarms to retrieve information about.
-
-> Constraints:
-
-> - max: `100`
-
-> (string)
-
-> > Constraints:
-
-> > - min: `1`
-> > - max: `255`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--alarm-name-prefix` (string)
-
-> An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.
-
-> If this parameter is specified, you cannot specify `AlarmNames` .
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--alarm-types` (list)
-
-> Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.
-
-> For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.
-
-> If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.
-
-> If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.
-
-> (string)
-
-> > Possible values:
-
-> > - `CompositeAlarm`
-> > - `MetricAlarm`
-> > - `LogAlarm`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--children-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.
-
-> If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--parents-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.
-
-> If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--state-value` (string)
-
-> Specify this parameter to receive information only about alarms that are currently in the state that you specify.
-
-> Possible values:
-
-> - `OK`
-> - `ALARM`
-> - `INSUFFICIENT_DATA`
-
-`--action-prefix` (string)
-
-> Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--alarm-names` | list | no | The names of the alarms to retrieve information about.<br>Constraints:<br>- max: `100`<br>(string)<br>Constraints:<br>- min: `1`<br>- max: `255`<br>Syntax:<br>`"string" "string" ...` |
+| `--alarm-name-prefix` | string | no | An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.<br>If this parameter is specified, you cannot specify `AlarmNames` .<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--alarm-types` | list | no | Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.<br>For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.<br>If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.<br>If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.<br>(string)<br>Possible values:<br>- `CompositeAlarm`<br>- `MetricAlarm`<br>- `LogAlarm`<br>Syntax:<br>`"string" "string" ...` |
+| `--children-of-alarm-name` | string | no | If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.<br>If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--parents-of-alarm-name` | string | no | If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.<br>If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--state-value` | string | no | Specify this parameter to receive information only about alarms that are currently in the state that you specify.<br>Possible values:<br>- `OK`<br>- `ALARM`<br>- `INSUFFICIENT_DATA` |
+| `--action-prefix` | string | no | Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### alarm-mute-rule-exists
 
-`--alarm-mute-rule-name` (string) [required]
-
-> The name of the alarm mute rule to retrieve.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--alarm-mute-rule-name` | string | yes | The name of the alarm mute rule to retrieve.<br>Constraints:<br>- min: `1`<br>- max: `255` |
 
 ### composite-alarm-exists
 
-`--alarm-names` (list)
-
-> The names of the alarms to retrieve information about.
-
-> Constraints:
-
-> - max: `100`
-
-> (string)
-
-> > Constraints:
-
-> > - min: `1`
-> > - max: `255`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--alarm-name-prefix` (string)
-
-> An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.
-
-> If this parameter is specified, you cannot specify `AlarmNames` .
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--alarm-types` (list)
-
-> Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.
-
-> For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.
-
-> If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.
-
-> If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.
-
-> (string)
-
-> > Possible values:
-
-> > - `CompositeAlarm`
-> > - `MetricAlarm`
-> > - `LogAlarm`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--children-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.
-
-> If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--parents-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.
-
-> If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--state-value` (string)
-
-> Specify this parameter to receive information only about alarms that are currently in the state that you specify.
-
-> Possible values:
-
-> - `OK`
-> - `ALARM`
-> - `INSUFFICIENT_DATA`
-
-`--action-prefix` (string)
-
-> Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--alarm-names` | list | no | The names of the alarms to retrieve information about.<br>Constraints:<br>- max: `100`<br>(string)<br>Constraints:<br>- min: `1`<br>- max: `255`<br>Syntax:<br>`"string" "string" ...` |
+| `--alarm-name-prefix` | string | no | An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.<br>If this parameter is specified, you cannot specify `AlarmNames` .<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--alarm-types` | list | no | Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.<br>For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.<br>If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.<br>If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.<br>(string)<br>Possible values:<br>- `CompositeAlarm`<br>- `MetricAlarm`<br>- `LogAlarm`<br>Syntax:<br>`"string" "string" ...` |
+| `--children-of-alarm-name` | string | no | If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.<br>If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--parents-of-alarm-name` | string | no | If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.<br>If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--state-value` | string | no | Specify this parameter to receive information only about alarms that are currently in the state that you specify.<br>Possible values:<br>- `OK`<br>- `ALARM`<br>- `INSUFFICIENT_DATA` |
+| `--action-prefix` | string | no | Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ### log-alarm-exists
 
-`--alarm-names` (list)
-
-> The names of the alarms to retrieve information about.
-
-> Constraints:
-
-> - max: `100`
-
-> (string)
-
-> > Constraints:
-
-> > - min: `1`
-> > - max: `255`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--alarm-name-prefix` (string)
-
-> An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.
-
-> If this parameter is specified, you cannot specify `AlarmNames` .
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--alarm-types` (list)
-
-> Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.
-
-> For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.
-
-> If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.
-
-> If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.
-
-> (string)
-
-> > Possible values:
-
-> > - `CompositeAlarm`
-> > - `MetricAlarm`
-> > - `LogAlarm`
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--children-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.
-
-> If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--parents-of-alarm-name` (string)
-
-> If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.
-
-> If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.
-
-> #### NOTE
-> Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.
-
-> Constraints:
-
-> - min: `1`
-> - max: `255`
-
-`--state-value` (string)
-
-> Specify this parameter to receive information only about alarms that are currently in the state that you specify.
-
-> Possible values:
-
-> - `OK`
-> - `ALARM`
-> - `INSUFFICIENT_DATA`
-
-`--action-prefix` (string)
-
-> Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.
-
-> Constraints:
-
-> - min: `1`
-> - max: `1024`
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-> Constraints:
-
-> - min: `1`
-> - max: `100`
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--alarm-names` | list | no | The names of the alarms to retrieve information about.<br>Constraints:<br>- max: `100`<br>(string)<br>Constraints:<br>- min: `1`<br>- max: `255`<br>Syntax:<br>`"string" "string" ...` |
+| `--alarm-name-prefix` | string | no | An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.<br>If this parameter is specified, you cannot specify `AlarmNames` .<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--alarm-types` | list | no | Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.<br>For example, if you omit this parameter or specify `MetricAlarms` , the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.<br>If you specify `CompositeAlarms` , the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.<br>If you specify `LogAlarms` , the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.<br>(string)<br>Possible values:<br>- `CompositeAlarm`<br>- `MetricAlarm`<br>- `LogAlarm`<br>Syntax:<br>`"string" "string" ...` |
+| `--children-of-alarm-name` | string | no | If you use this parameter and specify the name of a composite alarm, the operation returns information about the “children” alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the `AlarmRule` field of the composite alarm that you specify in `ChildrenOfAlarmName` . Information about the composite alarm that you name in `ChildrenOfAlarmName` is not returned.<br>If you specify `ChildrenOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the `Alarm Name` , `ARN` , `StateValue` (OK/ALARM/INSUFFICIENT_DATA), and `StateUpdatedTimestamp` information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--parents-of-alarm-name` | string | no | If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the “parent” alarms of the alarm you specify. These are the composite alarms that have `AlarmRule` parameters that reference the alarm named in `ParentsOfAlarmName` . Information about the alarm that you specify in `ParentsOfAlarmName` is not returned.<br>If you specify `ParentsOfAlarmName` , you cannot specify any other parameters in the request except for `MaxRecords` and `NextToken` . If you do so, you receive a validation error.<br>NOTE<br>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another `DescribeAlarms` operation and specify the parent alarm names in the `AlarmNames` parameter.<br>Constraints:<br>- min: `1`<br>- max: `255` |
+| `--state-value` | string | no | Specify this parameter to receive information only about alarms that are currently in the state that you specify.<br>Possible values:<br>- `OK`<br>- `ALARM`<br>- `INSUFFICIENT_DATA` |
+| `--action-prefix` | string | no | Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.<br>Constraints:<br>- min: `1`<br>- max: `1024` |
+| `--starting-token` | string | no | A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
+| `--page-size` | integer | no | The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .<br>Constraints:<br>- min: `1`<br>- max: `100` |
+| `--max-items` | integer | no | The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.<br>For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* . |
 
 ## Notes
 

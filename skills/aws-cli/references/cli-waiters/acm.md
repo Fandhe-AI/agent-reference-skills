@@ -207,67 +207,33 @@ None
 
 ### acme-domain-validation-deleted
 
-`--acme-domain-validation-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the ACME domain validation.
-
-> Constraints:
-
-> - min: `1`
-> - max: `200`
-> - pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--acme-domain-validation-arn` | string | yes | The Amazon Resource Name (ARN) of the ACME domain validation.<br>Constraints:<br>- min: `1`<br>- max: `200`<br>- pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+` |
 
 ### acme-domain-validation-validated
 
-`--acme-domain-validation-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the ACME domain validation.
-
-> Constraints:
-
-> - min: `1`
-> - max: `200`
-> - pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--acme-domain-validation-arn` | string | yes | The Amazon Resource Name (ARN) of the ACME domain validation.<br>Constraints:<br>- min: `1`<br>- max: `200`<br>- pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+/acme-domain-validation/[a-zA-Z0-9-]+` |
 
 ### acme-endpoint-active
 
-`--acme-endpoint-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the ACME endpoint.
-
-> Constraints:
-
-> - min: `1`
-> - max: `200`
-> - pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--acme-endpoint-arn` | string | yes | The Amazon Resource Name (ARN) of the ACME endpoint.<br>Constraints:<br>- min: `1`<br>- max: `200`<br>- pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+` |
 
 ### acme-endpoint-deleted
 
-`--acme-endpoint-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the ACME endpoint.
-
-> Constraints:
-
-> - min: `1`
-> - max: `200`
-> - pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--acme-endpoint-arn` | string | yes | The Amazon Resource Name (ARN) of the ACME endpoint.<br>Constraints:<br>- min: `1`<br>- max: `200`<br>- pattern: `arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+` |
 
 ### certificate-validated
 
-`--certificate-arn` (string) [required]
-
-> The Amazon Resource Name (ARN) of the ACM certificate. The ARN must have the following form:
-
-> > `arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012`
-
-> For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) .
-
-> Constraints:
-
-> - min: `20`
-> - max: `2048`
-> - pattern: `arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*`
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--certificate-arn` | string | yes | The Amazon Resource Name (ARN) of the ACM certificate. The ARN must have the following form:<br>`arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012`<br>For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) .<br>Constraints:<br>- min: `20`<br>- max: `2048`<br>- pattern: `arn:[\w+=/,.@-]+:acm:[\w+=/,.@-]*:[0-9]+:[\w+=,.@-]+(/[\w+=,.@-]+)*` |
 
 ## Notes
 

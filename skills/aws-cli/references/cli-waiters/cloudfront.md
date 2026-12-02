@@ -170,35 +170,29 @@ None
 
 ### distribution-deployed
 
-`--id` (string) [required]
-
-> The distribution’s ID. If the ID is empty, an empty distribution configuration is returned.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--id` | string | yes | The distribution’s ID. If the ID is empty, an empty distribution configuration is returned. |
 
 ### invalidation-completed
 
-`--distribution-id` (string) [required]
-
-> The distribution’s ID.
-
-`--id` (string) [required]
-
-> The identifier for the invalidation request, for example, `IDFDVBD632BHDS5` .
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--distribution-id` | string | yes | The distribution’s ID. |
+| `--id` | string | yes | The identifier for the invalidation request, for example, `IDFDVBD632BHDS5` . |
 
 ### invalidation-for-distribution-tenant-completed
 
-`--distribution-tenant-id` (string) [required]
-
-> The ID of the distribution tenant.
-
-`--id` (string) [required]
-
-> The ID of the invalidation to retrieve.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--distribution-tenant-id` | string | yes | The ID of the distribution tenant. |
+| `--id` | string | yes | The ID of the invalidation to retrieve. |
 
 ### streaming-distribution-deployed
 
-`--id` (string) [required]
-
-> The streaming distribution’s ID.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--id` | string | yes | The streaming distribution’s ID. |
 
 ## Notes
 
