@@ -49,7 +49,7 @@ To use conditions, follow these steps:
 
 1. **Add a parameter definition** – Define the inputs that your conditions will evaluate in the `Parameters` section of your template. The conditions evaluate to true or false based on these input parameter values. Note that pseudo parameters are automatically available and don't require explicit definition in the `Parameters` section. For more information about pseudo parameters, see [Get AWS values using pseudo parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html).
 
-1. **Add a condition definition** – Define conditions in the `Conditions` section using intrinsic functions such as `Fn::If` or `Fn::Equals`. These conditions determine when CloudFormation creates the associated resources. The conditions can be based on:
+1. **Add a condition definition** – Define conditions in the `Conditions` section using condition functions such as `Fn::Equals`, `Fn::And`, `Fn::Or`, or `Fn::Not`. These conditions determine when CloudFormation creates the associated resources. The conditions can be based on:
    - Input or pseudo parameter values
    - Other conditions
    - Mapping values
@@ -65,11 +65,10 @@ CloudFormation evaluates conditions when creating or updating a stack. CloudForm
 
 ### Condition intrinsic functions
 
-You can use the following intrinsic functions to define conditions:
+You can use the following intrinsic functions to define conditions (`Fn::If` is not one of them; it selects values based on an already-defined condition, see the note below):
 - [Fn::And](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html#intrinsic-function-reference-conditions-and)
 - [Fn::Equals](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html#intrinsic-function-reference-conditions-equals)
 - [Fn::ForEach](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-foreach.html)
-- [Fn::If](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html#intrinsic-function-reference-conditions-if)
 - [Fn::Not](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html#intrinsic-function-reference-conditions-not)
 - [Fn::Or](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html#intrinsic-function-reference-conditions-or)
 
@@ -336,7 +335,7 @@ Resources:
 
 #### Multi-condition resource provisioning
 
-The following examples conditionally create an S3 bucket if a bucket name is provided, and attach a bucket policy only when the environment is set to `prod`. If no bucket name is given or the environment is `test`, no resources are created.
+The following examples conditionally create an S3 bucket if a bucket name is provided, and attach a bucket policy only when the environment is set to `prod`. If no bucket name is given, no resources are created; in `test`, only the bucket is created (the bucket depends only on `CreateBucket`, and `IsProduction` controls the policy).
 
 ##### JSON
 
@@ -458,6 +457,7 @@ In this example, the `CreateBucketPolicy` condition demonstrates how to referenc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `Fn::If` entry was removed from the list of condition-definition functions (and the step 2 example) because the note below it states `Fn::If` is not supported in the `Conditions` section; the multi-condition example description now states that the bucket is also created in `test`.
 - Omitted: the Topics link list (page navigation).
 - Corrected from the official docs: the JSON syntax example had a stray `[` after `{{...}}` in the first condition; it was removed.
 

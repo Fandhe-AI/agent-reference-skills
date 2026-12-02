@@ -197,7 +197,7 @@ Resources:
 
 #### Referencing other resources with the `Ref` function
 
-The following examples show a resource declaration that defines an EC2 instance and a security group. The `Ec2Instance` resource references the `InstanceSecurityGroup` resource as part of its `SecurityGroupIds` property using the `Ref` function. It also includes an existing security group (`sg-12a4c434`) that's not declared in the template. You use literal strings to refer to existing AWS resources.
+The following examples show a resource declaration that defines an EC2 instance and a security group. The `Ec2Instance` resource references the `InstanceSecurityGroup` resource as part of its `SecurityGroupIds` property using the `Fn::GetAtt` function (`GroupId`). It also includes an existing security group (`sg-12a4c434`) that's not declared in the template. You use literal strings to refer to existing AWS resources.
 
 ##### JSON
 
@@ -211,7 +211,7 @@ Adapted (not in the official docs): the SSH ingress source is the documentation 
             "Properties": {
                 "SecurityGroupIds": [
                     {
-                        "Ref": "InstanceSecurityGroup"
+                        "Fn::GetAtt": ["InstanceSecurityGroup", "GroupId"]
                     },
                     "sg-12a4c434"
                 ],
@@ -247,7 +247,7 @@ Resources:
     Type: AWS::EC2::Instance
     Properties:
       SecurityGroupIds:
-        - !Ref InstanceSecurityGroup
+        - !GetAtt InstanceSecurityGroup.GroupId
         - sg-12a4c434
       KeyName: MyKey
       ImageId: ami-1234567890abcdef0
@@ -333,6 +333,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: `SecurityGroupIds` used `Ref` on `InstanceSecurityGroup`, which has no `VpcId` and therefore returns the group name, not the ID; the examples now use `Fn::GetAtt` / `!GetAtt` with `GroupId`.
 - Adapted from the official docs: the SSH (TCP 22) security group example opened the port to `0.0.0.0/0`; it now uses the placeholder administrator range `203.0.113.0/24` so the example does not expose SSH to the internet.
 
 ## Related

@@ -10,9 +10,9 @@ The template text is authoritative. The diagram is a visual representation of th
 
 ## Signature / Usage
 
-Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (a template of the kind you edit in template studio; the `Ref` connections below are what the diagram draws)
+Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (a template of the kind you edit in template studio; the resource connections below are what the diagram draws)
 
-Adapted (not in the official docs): `CidrIp` is `203.0.113.0/24` (a documentation-range placeholder) instead of the official example's `0.0.0.0/0`, which would expose SSH to the internet.
+Adapted (not in the official docs): `CidrIp` is `203.0.113.0/24` (a documentation-range placeholder) instead of the official example's `0.0.0.0/0`, which would expose SSH to the internet. Also, `SecurityGroupIds` uses `!GetAtt InstanceSecurityGroup.GroupId` instead of `!Ref InstanceSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
 
 ```yaml
 Resources:
@@ -20,7 +20,7 @@ Resources:
     Type: AWS::EC2::Instance
     Properties:
       SecurityGroupIds:
-        - !Ref InstanceSecurityGroup
+        - !GetAtt InstanceSecurityGroup.GroupId
         - sg-12a4c434
       KeyName: MyKey
       ImageId: ami-1234567890abcdef0
