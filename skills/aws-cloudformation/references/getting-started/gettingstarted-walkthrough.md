@@ -31,6 +31,8 @@ For this example, the CloudFormation template is written in YAML. YAML is a huma
 
    1. Copy and paste the following CloudFormation template into the template editor:
 
+      Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
+
       ```yaml
       AWSTemplateFormatVersion: 2010-09-09
       Description: CloudFormation Template for WebServer with Security Group and EC2 Instance
@@ -76,7 +78,7 @@ For this example, the CloudFormation template is written in YAML. YAML is a huma
             ImageId: !Ref LatestAmiId
             InstanceType: !Ref InstanceType
             SecurityGroupIds:
-              - !Ref WebServerSecurityGroup
+              - !GetAtt WebServerSecurityGroup.GroupId
             UserData: !Base64 |
               #!/bin/bash
               yum update -y
@@ -193,6 +195,27 @@ The template in this walkthrough requires a default VPC. If your stack creation 
       Type: AWS::EC2::Subnet::Id
   ```
 
+  Also add a `VpcId` parameter and set it on the security group so that the group is created in the same VPC as the subnet:
+
+  ```yaml
+    VpcId:
+      Description: The VPC that contains the subnet
+      Type: AWS::EC2::VPC::Id
+  ```
+
+  ```yaml
+    WebServerSecurityGroup:
+      Type: AWS::EC2::SecurityGroup
+      Properties:
+        GroupDescription: Allow HTTP access via my IP address
+        VpcId: !Ref VpcId
+        SecurityGroupIngress:
+          - IpProtocol: tcp
+            FromPort: 80
+            ToPort: 80
+            CidrIp: !Ref MyIP
+  ```
+
   Then, update the `WebServer` resource to include the subnet ID:
 
   ```yaml
@@ -202,7 +225,7 @@ The template in this walkthrough requires a default VPC. If your stack creation 
         ImageId: !Ref LatestAmiId
         InstanceType: !Ref InstanceType
         SecurityGroupIds:
-          - !Ref WebServerSecurityGroup
+          - !GetAtt WebServerSecurityGroup.GroupId
         SubnetId: !Ref SubnetId
         UserData: !Base64 |
           #!/bin/bash
@@ -274,6 +297,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/gettingstarted.walkthrough.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/gettingstarted.walkthrough.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-sign-up-for-aws.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-sign-up-for-aws.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Signing up for an AWS account" (decision 2026-12-02).
 - Omitted: the Topics link list (page navigation and thumbnails).
+- Adapted from the official docs: `SecurityGroupIds` takes `!GetAtt WebServerSecurityGroup.GroupId` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set). The non-default VPC workaround also adds a `VpcId` parameter that is set on `WebServerSecurityGroup` (not in the official docs).
 - Intentionally public: the walkthrough template's `MyIP` parameter defaults to `0.0.0.0/0`, which opens HTTP port 80 (plaintext) of the web server to all IPv4 addresses. Use this only for the tutorial and pass your own `/32` address as `MyIP` in practice.
 - Deletes resources: the Clean up section deletes the stack and empties and deletes the Amazon S3 bucket it created.
 

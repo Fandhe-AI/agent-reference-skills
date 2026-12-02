@@ -93,7 +93,7 @@ For more information on StackSets see [StackSets concepts](https://docs.aws.amaz
 
 ### Verify quotas for all resource types
 
-Before launching a stack, ensure that you can create all the resources that you want without hitting your AWS account limits. If you hit a limit, CloudFormation won't create your stack successfully until you increase your quota or delete extra resources. Each service can have various limits that you should be aware of before launching a stack. For example, by default, you can only launch 2000 CloudFormation stacks per Region in your AWS account. For more information about limits and how to increase the default limits, see [AWS service quotas](https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html) in the *AWS General Reference*.
+Before launching a stack, ensure that you can create all the resources that you want without hitting your AWS account limits. If you hit a limit, CloudFormation won't create your stack successfully until you increase your quota or delete extra resources. Each service can have various limits that you should be aware of before launching a stack. For example, each AWS account has a default maximum number of CloudFormation stacks per Region (see the Stacks quota in the CloudFormation quotas page and check your account's current quota). For more information about limits and how to increase the default limits, see [AWS service quotas](https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html) in the *AWS General Reference*.
 
 ### Reuse templates to replicate stacks in multiple environments
 
@@ -185,14 +185,13 @@ Use YAML when
 - You prioritize human readability and maintainability
 - You want to include comments to document your template
 - You're working on complex templates with nested structures
-- You want to use YAML-specific features like anchors and aliases to reduce repetition
 
 Use JSON when:
 - You need to integrate with tools or systems that prefer JSON
 - You're working with programmatic template generation or manipulation
 - You require strict data validation
 
-YAML is generally recommended for manual template authoring due to its readability and comment support. It's particularly useful for complex templates where the indentation-based structure helps visualize resource hierarchies. JSON can be advantageous in automated workflows or when working with APIs that expect JSON input. It's also beneficial when you need to ensure strict adherence to a specific structure. Regardless of the format you choose, focus on creating well-structured, documented, and maintainable templates. If using YAML, leverage its features like anchors and aliases to reduce repetition and improve maintainability.
+YAML is generally recommended for manual template authoring due to its readability and comment support. It's particularly useful for complex templates where the indentation-based structure helps visualize resource hierarchies. JSON can be advantageous in automated workflows or when working with APIs that expect JSON input. It's also beneficial when you need to ensure strict adherence to a specific structure. Regardless of the format you choose, focus on creating well-structured, documented, and maintainable templates.
 
 ### Implement a comprehensive tagging strategy
 
@@ -212,7 +211,7 @@ For more information on using macros in your templates, see [Overview of CloudFo
 
 ### Manage all stack resources through CloudFormation
 
-After you launch a stack, use the CloudFormation [console](https://console.aws.amazon.com/cloudformation/home), [API](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/), or [AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html) to update resources in your stack. Don't make changes to stack resources outside of CloudFormation. Doing so can create a mismatch between your stack's template and the current state of your stack resources, which can cause errors if you update or delete the stack. This is known as drift. If a change is made to a resource outside of the CloudFormation template and you update the stack, the changes made directly to the resource will be discarded, and the resource configuration will revert to the configuration in the template.
+After you launch a stack, use the CloudFormation [console](https://console.aws.amazon.com/cloudformation/home), [API](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/), or [AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html) to update resources in your stack. Don't make changes to stack resources outside of CloudFormation. Doing so can create a mismatch between your stack's template and the current state of your stack resources, which can cause errors if you update or delete the stack. This is known as drift. If a change is made to a resource outside of the CloudFormation template and you update the stack, changes made directly to resource properties that the template defines can be overwritten by the template values, but properties that your template change does not touch can keep their drifted values in a regular stack update. To bring drifted resources back to the template definition, use a drift-aware change set (`DeploymentMode` `REVERT_DRIFT`).
 
 For more information on drift, see [What is drift?](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html#what-is-drift).
 
@@ -245,7 +244,7 @@ Your stack templates describe the configuration of your AWS resources, such as t
 
 ### Update your Amazon EC2 instances regularly
 
-On all your Amazon EC2 Windows instances and Amazon EC2 Linux instances created with CloudFormation, regularly run the `yum update` command to update the RPM package. This ensures that you get the latest fixes and security updates.
+On your Amazon EC2 Linux instances created with CloudFormation that use the yum package manager, regularly run the `yum update` command to update the RPM package. For Windows instances, use the Windows update mechanism of your choice (for example, AWS Systems Manager Patch Manager). This ensures that you get the latest fixes and security updates.
 
 ### Use drift detection regularly
 
@@ -344,6 +343,7 @@ For setup and usage examples, see [Validate templates with Guard](https://docs.a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs (source inconsistencies): the source recommends YAML anchors and aliases, but `getting-started/template-formats.md` states that CloudFormation does not support aliases and hash merges, so those sentences were removed. The source says a stack update reverts out-of-band changes and that Windows instances should run `yum update` (yum applies to Linux only); both were narrowed. The source gives a default of 2000 stacks per Region, while `overview/cloudformation-limits.md` lists 300,000 stacks, so the fixed number was removed.
 
 ## Related
 

@@ -23,11 +23,13 @@ Additionally, all provisionable AWS resource types available in the CloudFormati
 
 Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-activate-extension.html
 
+Adapted (not in the official docs): `--auto-update {{true}}` is written as the value-less boolean flag `--auto-update` (use `--no-auto-update` to disable).
+
 ```sh
 aws cloudformation activate-type \
   --public-type-arn {{public_extension_ARN}} \
   --execution-role-arn {{arn:aws:iam::123456789012:role/my-execution-role}} \
-  --auto-update {{true}} --region {{us-west-2}}
+  --auto-update --region {{us-west-2}}
 ```
 
 ## Notes
@@ -35,6 +37,7 @@ aws cloudformation activate-type \
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-activate-extension.html (retrieved 2026-12-02): the source page has no code, so the activate-type command from the related registry page is borrowed because the page introduces activating public extensions.
+- Corrected from the official docs: `--auto-update` is a boolean flag in the AWS CLI and takes no value; the official example's `--auto-update true` was changed to `--auto-update`, and `--no-auto-update` disables it.
 
 ## Related
 
