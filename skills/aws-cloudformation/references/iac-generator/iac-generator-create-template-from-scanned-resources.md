@@ -106,7 +106,7 @@ This topic explains how to create a template from resources that were scanned us
 
    The following is an example response, where `ManagedByStack` indicates whether CloudFormation manages the resource already. Add these resources to the JSON file you created in the previous step. You'll need it to create your template.
 
-   Adapted (not in the official docs): the `RoleId` ARN is corrected from `arn:aws::iam::` to `arn:aws:iam::` (the source has a doubled colon after `aws`, which is not a valid ARN).
+   Adapted (not in the official docs): the `AWS::IAM::Role` `ResourceIdentifier` is corrected from `"RoleId": "arn:aws::iam::...:role/MyAppIAMRole"` (invalid ARN, and `RoleId` is not the primary identifier) to `"RoleName": "MyAppIAMRole"`, the primary identifier of `AWS::IAM::Role`.
 
    ```json
    {
@@ -121,7 +121,7 @@ This topic explains how to create a template from resources that were scanned us
            {
                "ResourceType": "AWS::IAM::Role",
                "ResourceIdentifier": {
-                   "RoleId": "arn:aws:iam::{{account-id}}:role/MyAppIAMRole"
+                   "RoleName": "MyAppIAMRole"
                },
                "ManagedByStack": false
            }
@@ -147,7 +147,7 @@ This topic explains how to create a template from resources that were scanned us
 
    The following is an example `resources.json` file.
 
-   Adapted (not in the official docs): the `RoleId` ARN is corrected from `arn:aws::iam::` to `arn:aws:iam::` (the source has a doubled colon after `aws`, which is not a valid ARN).
+   Adapted (not in the official docs): the `AWS::IAM::Role` `ResourceIdentifier` is corrected from `"RoleId": "arn:aws::iam::...:role/MyAppIAMRole"` (invalid ARN, and `RoleId` is not the primary identifier) to `"RoleName": "MyAppIAMRole"`, the primary identifier of `AWS::IAM::Role`.
 
    ```json
    [
@@ -176,7 +176,7 @@ This topic explains how to create a template from resources that were scanned us
            "ResourceType": "AWS::IAM::Role",
            "LogicalResourceId":"MyRole",
            "ResourceIdentifier": {
-               "RoleId": "arn:aws:iam::{{account-id}}:role/MyAppIAMRole"
+               "RoleName": "MyAppIAMRole"
            }
        }
    ]
@@ -195,7 +195,7 @@ This topic explains how to create a template from resources that were scanned us
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/iac-generator-create-template-from-scanned-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source's example output shows `"RoleId": "arn:aws::iam::{{account-id}}:role/MyAppIAMRole"` (a doubled colon after `aws`); the IAM Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html, retrieved 2026-12-01) gives the role ARN format as `arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}`. The two fences containing it are adapted to `arn:aws:iam::` (partition `aws`; use `aws-cn` or `aws-us-gov` in other partitions).
+- Source inconsistency: the source's example output shows `"RoleId": "arn:aws::iam::{{account-id}}:role/MyAppIAMRole"` (a doubled colon after `aws`, and an ARN under `RoleId`); the primary identifier of `AWS::IAM::Role` in the CloudFormation resource type reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html) is `RoleName`, so `ResourceIdentifier` takes `{"RoleName": "<role name>"}`. The two fences containing it are adapted to `"RoleName": "MyAppIAMRole"`.
 
 ## Related
 

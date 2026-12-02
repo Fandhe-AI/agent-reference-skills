@@ -162,6 +162,8 @@ myASG:
 
 #### Conditional properties with AWS::NoValue
 
+Adapted (not in the official docs): `DBInstanceClass` `db.t2.small` and `EngineVersion` `5.5` are replaced with `db.t3.small` and `8.0` (and `Engine` `MySQL` with `mysql`), because MySQL 5.5 and the `db.t2` instance class are no longer offered by Amazon RDS.
+
 The following examples create an Amazon RDS DB instance that uses a snapshot only if a snapshot ID is provided. If the `UseDBSnapshot` condition evaluates to true, CloudFormation uses the `DBSnapshotName` parameter value for the `DBSnapshotIdentifier` property. If the condition evaluates to false, CloudFormation removes the `DBSnapshotIdentifier` property.
 
 ##### JSON
@@ -171,9 +173,9 @@ The following examples create an Amazon RDS DB instance that uses a snapshot onl
   "Type" : "AWS::RDS::DBInstance",
   "Properties" : {
     "AllocatedStorage" : "5",
-    "DBInstanceClass" : "db.t2.small",
-    "Engine" : "MySQL",
-    "EngineVersion" : "5.5",
+    "DBInstanceClass" : "db.t3.small",
+    "Engine" : "mysql",
+    "EngineVersion" : "8.0",
     "MasterUsername" : { "Ref" : "DBUser" },
     "MasterUserPassword" : { "Ref" : "DBPassword" },
     "DBParameterGroupName" : { "Ref" : "MyRDSParamGroup" },
@@ -195,9 +197,9 @@ MyDB:
   Type: AWS::RDS::DBInstance
   Properties:
     AllocatedStorage: '5'
-    DBInstanceClass: db.t2.small
-    Engine: MySQL
-    EngineVersion: '5.5'
+    DBInstanceClass: db.t3.small
+    Engine: mysql
+    EngineVersion: '8.0'
     MasterUsername:
       Ref: DBUser
     MasterUserPassword:
@@ -257,6 +259,7 @@ The stack name is commonly used to create unique resource names that are easily 
 This parameter is particularly useful when constructing URLs for AWS service endpoints.
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the `AWS::NoValue` RDS examples use `db.t3.small` / `mysql` / `8.0` instead of `db.t2.small` / `MySQL` / `5.5` (no longer available in RDS); the pseudo parameter behavior is unchanged.
 - Omitted: the Topics link list (page navigation).
 - Adapted (not in the official docs): the `AlarmActions` examples in the CloudWatch alarm example use `Ref` on the `AWS::SNS::Topic` resource directly, because `Ref` on an `AWS::SNS::Topic` returns the topic ARN; the source builds an ARN from `${MyNotificationTopic}`, which would duplicate the ARN prefix.
 
