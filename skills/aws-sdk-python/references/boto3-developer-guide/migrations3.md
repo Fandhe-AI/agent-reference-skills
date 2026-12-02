@@ -121,6 +121,8 @@ obj.Acl().put(ACL='public-read')
 
 It's also possible to retrieve the policy grant information:
 
+Adapted (not in the official docs): the Boto3 loop reads `DisplayName`, `URI` or `ID` with `.get`, because Group grantees (such as the `public-read` grant) have no `DisplayName`.
+
 ```
 # Boto 2.x
 acp = bucket.get_acl()
@@ -130,7 +132,8 @@ for grant in acp.acl.grants:
 # Boto3
 acl = bucket.Acl()
 for grant in acl.grants:
-    print(grant['Grantee']['DisplayName'], grant['Permission'])
+    grantee = grant['Grantee']
+    print(grantee.get('DisplayName') or grantee.get('URI') or grantee.get('ID'), grant['Permission'])
 ```
 
 Boto3 lacks the grant shortcut methods present in Boto 2.x, but it is still fairly simple to add grantees:
@@ -199,7 +202,7 @@ cors.delete()
 - `bucket.delete()`, `key.delete()`, `delete_cors()` and `cors.delete()` in the examples delete the bucket, object or CORS configuration; run them only against resources you intend to remove.
 - The `public-read` ACL examples make an object publicly readable on purpose; restrict the ACL in real use.
 - S3 here is Amazon S3; Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, Supabase Storage by supabase.
-- Adapted from the official docs: Boto 2 `Key(bucket, name)` and `set_contents_from_filename` (the original passed a path string to `set_contents_from_file`); `bucket.Acl().put(...)` (the original called `Acl.put` on the attribute without instantiating it); metadata is updated with `copy_from(..., MetadataDirective='REPLACE')` because `Object.put` without `Body` overwrites the object with an empty body; the `head_bucket` check treats only `404` as "does not exist" and re-raises other errors (for example `403`).
+- Adapted from the official docs: the grant listing uses `.get` on `Grantee` because Group grantees are identified by `URI` and have no `DisplayName`; Boto 2 `Key(bucket, name)` and `set_contents_from_filename` (the original passed a path string to `set_contents_from_file`); `bucket.Acl().put(...)` (the original called `Acl.put` on the attribute without instantiating it); metadata is updated with `copy_from(..., MetadataDirective='REPLACE')` because `Object.put` without `Body` overwrites the object with an empty body; the `head_bucket` check treats only `404` as "does not exist" and re-raises other errors (for example `403`).
 
 ## Related
 
