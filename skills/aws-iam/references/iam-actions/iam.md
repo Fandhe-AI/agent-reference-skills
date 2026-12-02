@@ -226,9 +226,9 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | Resource type | ARN | Condition keys |
 |---|---|---|
 | `access-report` | `arn:${Partition}:iam::${Account}:access-report/${EntityPath}` | not listed |
-| `assumed-role` | `arn:${Partition}:iam::${Account}:assumed-role/${RoleName}/${RoleSessionName}` | not listed |
+| `assumed-role` | `arn:${Partition}:sts::${Account}:assumed-role/${RoleName}/${RoleSessionName}` | not listed |
 | `delegation-request` | `arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}` | `iam:DelegationRequestOwner` |
-| `federated-user` | `arn:${Partition}:iam::${Account}:federated-user/${UserName}` | not listed |
+| `federated-user` | `arn:${Partition}:sts::${Account}:federated-user/${UserName}` | not listed |
 | `group` | `arn:${Partition}:iam::${Account}:group/${GroupNameWithPath}` | not listed |
 | `instance-profile` | `arn:${Partition}:iam::${Account}:instance-profile/${InstanceProfileNameWithPath}` | `aws:ResourceTag/${TagKey}` |
 | `mfa` | `arn:${Partition}:iam::${Account}:mfa/${MfaTokenIdWithPath}` | `aws:ResourceTag/${TagKey}` |
@@ -460,6 +460,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
+- Corrected from the source: the Service Authorization Reference writes the `assumed-role` and `federated-user` ARNs with the `iam` service segment. Session principals live in the `sts` namespace (see `arn:aws:sts::123456789012:assumed-role/demo/Bob` in the STS API examples and the `federated-user` resource type in `sts.md`), so both ARNs are shown with `sts`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

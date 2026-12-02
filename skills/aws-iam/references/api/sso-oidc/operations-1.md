@@ -16,7 +16,7 @@ Operations of `sso-oidc` (sdkId `SSO OIDC`, protocol `restJson1`), from the Smit
 - HTTP: `POST /token` (success 200)
 - CLI: `aws sso-oidc create-token`
 - boto3: `create_token` (client `sso-oidc`)
-- IAM actions: `sso-oauth:CreateTokenWithIAM`
+- IAM actions: not listed in the Service Authorization Reference
 
 Request (`CreateTokenRequest`):
 
@@ -176,6 +176,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Inva
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sso-oidc/service/2019-06-10/sso-oidc-2019-06-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sso-oidc/2019-06-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Corrected from the source: the generated mapping attached `sso-oauth:CreateTokenWithIAM` to `CreateToken` (`POST /token`, client-secret authentication). That action belongs to `CreateTokenWithIAM` (`POST /token?aws_iam=t`, SigV4 authentication); `CreateToken` is therefore `not listed`, consistent with SKILL.md.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 7 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sso-oidc/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
