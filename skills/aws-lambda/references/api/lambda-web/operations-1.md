@@ -94,7 +94,7 @@ Response (`CreateWebFunctionEndpointResponse`):
 | `stateReason` | string | body |  | The reason for the current state of the endpoint. |
 | `updateStatus` | [EndpointUpdateStatus](shapes-1.md#endpointupdatestatus) | body |  |  |
 | `updateStatusReason` | string | body |  | The reason for the endpoint's most recent update status. |
-| `regionalEndpoints` | map<string, RegionalEndpoint> | body |  | The list of regional endpoint configurations. |
+| `regionalEndpoints` | map<string, [RegionalEndpoint](shapes-1.md#regionalendpoint)> | body |  | The list of regional endpoint configurations. |
 | `createdAt` | timestamp | body |  | The date and time the endpoint was created. |
 | `updatedAt` | timestamp | body |  | The date and time the endpoint was last updated. |
 
@@ -325,7 +325,7 @@ Response (`GetWebFunctionEndpointResponse`):
 | `stateReason` | string | body |  | The reason for the current state of the endpoint. |
 | `updateStatus` | [EndpointUpdateStatus](shapes-1.md#endpointupdatestatus) | body |  |  |
 | `updateStatusReason` | string | body |  | The reason for the endpoint's most recent update status. |
-| `regionalEndpoints` | map<string, RegionalEndpoint> | body |  | The list of regional endpoint configurations. |
+| `regionalEndpoints` | map<string, [RegionalEndpoint](shapes-1.md#regionalendpoint)> | body |  | The list of regional endpoint configurations. |
 | `createdAt` | timestamp | body |  | The date and time the endpoint was created. |
 | `updatedAt` | timestamp | body |  | The date and time the endpoint was last updated. |
 
@@ -579,7 +579,7 @@ Response (`UpdateWebFunctionEndpointResponse`):
 | `stateReason` | string | body |  | The reason for the current state of the endpoint. |
 | `updateStatus` | [EndpointUpdateStatus](shapes-1.md#endpointupdatestatus) | body |  |  |
 | `updateStatusReason` | string | body |  | The reason for the endpoint's most recent update status. |
-| `regionalEndpoints` | map<string, RegionalEndpoint> | body |  | The list of regional endpoint configurations. |
+| `regionalEndpoints` | map<string, [RegionalEndpoint](shapes-1.md#regionalendpoint)> | body |  | The list of regional endpoint configurations. |
 | `createdAt` | timestamp | body |  | The date and time the endpoint was created. |
 | `updatedAt` | timestamp | body |  | The date and time the endpoint was last updated. |
 
