@@ -114,6 +114,8 @@ In this model, each developer has their own set of limits for the account, so th
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html
 
+Adapted (not in the official docs): the function's execution role also allows `dynamodb:Scan` on the `Date-index` global secondary index (`table/MyOrderTable/index/Date-index`), which a scan of the index requires.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31

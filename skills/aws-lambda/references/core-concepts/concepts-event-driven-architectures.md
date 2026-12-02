@@ -154,6 +154,7 @@ aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket}}
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/file-processing-app.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page is about event-driven architectures, and the borrowed AWS CLI command configures an Amazon S3 event notification that invokes a Lambda function.
 - Omitted: 9 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Corrected from the official docs: the source lists Amazon SQS among the services that invoke Lambda asynchronously and points to Lambda DLQs for failed events. An Amazon SQS event source mapping invokes the function synchronously (poll-based), so failed messages are not sent to the Lambda asynchronous-invocation DLQ or destinations; configure a dead-letter queue (redrive policy) on the SQS source queue instead. Lambda DLQs and on-failure destinations apply to asynchronous invocations such as those from Amazon S3 or Amazon SNS. See https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html and https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html.
 - Omitted: the Topics link list (page navigation).
 
 ## Related

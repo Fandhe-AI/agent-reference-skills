@@ -284,6 +284,8 @@ For this example, your function code has only one dependency that isn't part of 
 
 Copy and paste the following code into a file named `template.yaml`.
 
+Adapted (not in the official docs): the function's execution role also allows `dynamodb:Scan` on the `Date-index` global secondary index (`table/MyOrderTable/index/Date-index`), which a scan of the index requires.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
@@ -341,6 +343,8 @@ In addition to the Lambda function and the EventBridge Scheduler schedule, we al
 #### Test script
 
 Copy and paste the following code into a file named `test_app.py`.
+
+Adapted (not in the official docs): the table name is `MyOrderTable` (the source has a placeholder name), and the printed records use `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
 
 ```python
 import boto3
@@ -581,6 +585,8 @@ To give your function the permissions it needs to read and delete DynamoDB items
 1. Use the JSON editor and enter the following policy:  
 ****  
 
+   Adapted (not in the official docs): the policy also allows the actions on the `Date-index` global secondary index (`table/{{MyOrderTable}}/index/Date-index`), which a scan of the index requires.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -687,9 +693,12 @@ To give your function the permissions it needs to read and delete DynamoDB items
 
 1. In your command line, navigate to the folder where you saved `test_app.py`. 
 
-1. Run the script.
+1. Reactivate the virtual environment you created for the load script (boto3 is installed only there), then run the script.
+
+   Adapted (not in the official docs): the step to reactivate the virtual environment is added, because an earlier step deactivated it and boto3 is not installed outside it.
 
    ```bash
+   source venv/bin/activate   # Windows: venv\Scripts\activate
    python test_app.py
    ```
 
