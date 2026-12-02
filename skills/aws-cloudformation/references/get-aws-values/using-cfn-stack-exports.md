@@ -111,6 +111,19 @@ Once you know which stacks are importing a particular exported value, you need t
 
 ## Options / Props
 
+Comparison of Export with `Fn::ImportValue` and `Fn::GetStackOutput`:
+
+| Capability | Export \+ `Fn::ImportValue` | `Fn::GetStackOutput` |
+| --- | --- | --- |
+| Same account, same Region | Supported | Supported |
+| Cross-account | Not supported | Supported |
+| Cross-Region | Not supported | Supported |
+| Requires explicit Export | Yes | No |
+| Reference type | Strong (blocks deletion of exporting stack) | Weak (resolved at deploy time) |
+| Referential integrity | Enforced | Not enforced |
+
+## Notes
+
 ### Considerations
 
 The following restrictions apply to cross-stack references:
@@ -127,24 +140,11 @@ In addition to using `Export` and `Fn::ImportValue` for cross-stack references, 
 
 The following table compares the two approaches:
 
-**Comparison of Export with Fn::ImportValue and Fn::GetStackOutput**  
-
-| Capability | Export \+ `Fn::ImportValue` | `Fn::GetStackOutput` |
-| --- | --- | --- |
-| Same account, same Region | Supported | Supported |
-| Cross-account | Not supported | Supported |
-| Cross-Region | Not supported | Supported |
-| Requires explicit Export | Yes | No |
-| Reference type | Strong (blocks deletion of exporting stack) | Weak (resolved at deploy time) |
-| Referential integrity | Enforced | Not enforced |
-
 When to use each approach:
 - Use `Export` and `Fn::ImportValue` when you need strong referential integrity. With this approach, CloudFormation prevents you from deleting a stack that exports values consumed by other stacks, protecting you from accidentally breaking dependencies.
 - Use `Fn::GetStackOutput` when you need to reference outputs across accounts or Regions, or when you prefer not to manage explicit exports. Be aware that `Fn::GetStackOutput` creates a weak reference. If the referenced stack or output is deleted, the consuming stack is not notified, and subsequent operations that re-resolve the reference will fail.
 
 For more information, see [Fn::GetStackOutput](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getstackoutput.html) in the *CloudFormation Template Reference Guide*.
-
-## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Cross-check: export names must be unique per account and Region, as in `overview/best-practices.md`; referencing outputs without exports through `Fn::GetStackOutput` is also described in `template-sections/outputs-section-structure.md`.

@@ -169,6 +169,42 @@ To use a parameter type that accepts a list of strings , such as `List<AWS::EC2:
 
 ## Options / Props
 
+AWS-specific parameter types:
+
+| Type | Description |
+| --- | --- |
+| `AWS::EC2::AvailabilityZone::Name` | An Availability Zone, such as `us-west-2a`. |
+| `AWS::EC2::Image::Id` | An Amazon EC2 image ID, such as `ami-0ff8a91507f77f867`. Note that the CloudFormation console doesn't show a drop-down list of values for this parameter type. |
+| `AWS::EC2::Instance::Id` | An Amazon EC2 instance ID, such as `i-1e731a32`. |
+| `AWS::EC2::KeyPair::KeyName` | An Amazon EC2 key pair name. |
+| `AWS::EC2::SecurityGroup::GroupName` | A default VPC security group name, such as `my-sg-abc`. |
+| `AWS::EC2::SecurityGroup::Id` | A security group ID, such as `sg-a123fd85`. |
+| `AWS::EC2::Subnet::Id` | A subnet ID, such as `subnet-123a351e`. |
+| `AWS::EC2::Volume::Id` | An Amazon EBS volume ID, such as `vol-3cdd3f56`. |
+| `AWS::EC2::VPC::Id` | A VPC ID, such as `vpc-a123baa3`. |
+| `AWS::Route53::HostedZone::Id` | An Amazon Route 53 hosted zone ID, such as `Z23YXV4OVPL04A`. |
+| `List<AWS::EC2::AvailabilityZone::Name>` | An array of Availability Zones for a region, such as `us-west-2a, us-west-2b`. |
+| `List<AWS::EC2::Image::Id>` | An array of Amazon EC2 image IDs, such as `ami-0ff8a91507f77f867, ami-0a584ac55a7631c0c`. Note that the CloudFormation console doesn't show a drop-down list of values for this parameter type. |
+| `List<AWS::EC2::Instance::Id>` | An array of Amazon EC2 instance IDs, such as `i-1e731a32, i-1e731a34`. |
+| `List<AWS::EC2::SecurityGroup::GroupName>` | An array of default VPC security group names, such as `my-sg-abc, my-sg-def`. |
+| `List<AWS::EC2::SecurityGroup::Id>` | An array of security group IDs, such as `sg-a123fd85, sg-b456fd85`. |
+| `List<AWS::EC2::Subnet::Id>` | An array of subnet IDs, such as `subnet-123a351e, subnet-456b351e`. |
+| `List<AWS::EC2::Volume::Id>` | An array of Amazon EBS volume IDs, such as `vol-3cdd3f56, vol-4cdd3f56`. |
+| `List<AWS::EC2::VPC::Id>` | An array of VPC IDs, such as `vpc-a123baa3, vpc-b456baa3`. |
+| `List<AWS::Route53::HostedZone::Id>` | An array of Amazon Route 53 hosted zone IDs, such as `Z23YXV4OVPL04A, Z23YXV4OVPL04B`. |
+
+Systems Manager parameter types:
+
+| Type | Description |
+| --- | --- |
+| `AWS::SSM::Parameter::Name` | The name of a Systems Manager parameter key. Use this parameter type only to check that a required parameter exists. CloudFormation won't retrieve the actual value associated with the parameter. |
+| `AWS::SSM::Parameter::Value<String>` | A Systems Manager parameter whose value is a string. This corresponds to the `String` parameter type in Parameter Store. |
+| `AWS::SSM::Parameter::Value<List<String>>` or `AWS::SSM::Parameter::Value<CommaDelimitedList>` | A Systems Manager parameter whose value is a list of strings. This corresponds to the `StringList` parameter type in Parameter Store. |
+| `AWS::SSM::Parameter::Value<{{AWS-specific parameter type}}>` | A Systems Manager parameter whose value is an AWS-specific parameter type. For example, the following specifies the `AWS::EC2::KeyPair::KeyName` type: `AWS::SSM::Parameter::Value<AWS::EC2::KeyPair::KeyName>` |
+| `AWS::SSM::Parameter::Value<List<{{AWS-specific parameter type}}>>` | A Systems Manager parameter whose value is a list of AWS-specific parameter types. For example: `AWS::SSM::Parameter::Value<List<AWS::EC2::KeyPair::KeyName>>` |
+
+## Notes
+
 ### Considerations
 
 It's strongly recommended that you use dynamic references to restrict access to sensitive configuration definitions, such as third-party credentials. For more information, see [Get values stored in other services using dynamic references](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html).
@@ -183,98 +219,12 @@ There are a few things to keep in mind with Systems Manager parameter types:
 - When you execute a change set, CloudFormation uses the values that are specified in the change set. You should review these values before executing the change set because they might change in Parameter Store between the time that you create the change set and run it.
 - For Parameter Store parameters stored in the same AWS account, you must provide the parameter name. For Parameter Store parameters shared by another AWS account, you must provide the full parameter ARN.
 
-### Supported AWS-specific parameter types
-
-CloudFormation supports the following AWS-specific types:
-
-`AWS::EC2::AvailabilityZone::Name`  
-An Availability Zone, such as `us-west-2a`.
-
-`AWS::EC2::Image::Id`  
-An Amazon EC2 image ID, such as `ami-0ff8a91507f77f867`. Note that the CloudFormation console doesn't show a drop-down list of values for this parameter type.
-
-`AWS::EC2::Instance::Id`  
-An Amazon EC2 instance ID, such as `i-1e731a32`.
-
-`AWS::EC2::KeyPair::KeyName`  
-An Amazon EC2 key pair name.
-
-`AWS::EC2::SecurityGroup::GroupName`  
-A default VPC security group name, such as `my-sg-abc`.
-
-`AWS::EC2::SecurityGroup::Id`  
-A security group ID, such as `sg-a123fd85`.
-
-`AWS::EC2::Subnet::Id`  
-A subnet ID, such as `subnet-123a351e`.
-
-`AWS::EC2::Volume::Id`  
-An Amazon EBS volume ID, such as `vol-3cdd3f56`.
-
-`AWS::EC2::VPC::Id`  
-A VPC ID, such as `vpc-a123baa3`.
-
-`AWS::Route53::HostedZone::Id`  
-An Amazon Route 53 hosted zone ID, such as `Z23YXV4OVPL04A`.
-
-`List<AWS::EC2::AvailabilityZone::Name>`  
-An array of Availability Zones for a region, such as `us-west-2a, us-west-2b`.
-
-`List<AWS::EC2::Image::Id>`  
-An array of Amazon EC2 image IDs, such as `ami-0ff8a91507f77f867, ami-0a584ac55a7631c0c`. Note that the CloudFormation console doesn't show a drop-down list of values for this parameter type.
-
-`List<AWS::EC2::Instance::Id>`  
-An array of Amazon EC2 instance IDs, such as `i-1e731a32, i-1e731a34`.
-
-`List<AWS::EC2::SecurityGroup::GroupName>`  
-An array of default VPC security group names, such as `my-sg-abc, my-sg-def`.
-
-`List<AWS::EC2::SecurityGroup::Id>`  
-An array of security group IDs, such as `sg-a123fd85, sg-b456fd85`.
-
-`List<AWS::EC2::Subnet::Id>`  
-An array of subnet IDs, such as `subnet-123a351e, subnet-456b351e`.
-
-`List<AWS::EC2::Volume::Id>`  
-An array of Amazon EBS volume IDs, such as `vol-3cdd3f56, vol-4cdd3f56`.
-
-`List<AWS::EC2::VPC::Id>`  
-An array of VPC IDs, such as `vpc-a123baa3, vpc-b456baa3`.
-
-`List<AWS::Route53::HostedZone::Id>`  
-An array of Amazon Route 53 hosted zone IDs, such as `Z23YXV4OVPL04A, Z23YXV4OVPL04B`.
-
-### Supported Systems Manager parameter types
-
-CloudFormation supports the following Systems Manager parameter types:
-
-`AWS::SSM::Parameter::Name`  
-The name of a Systems Manager parameter key. Use this parameter type only to check that a required parameter exists. CloudFormation won't retrieve the actual value associated with the parameter.
-
-`AWS::SSM::Parameter::Value<String>`  
-A Systems Manager parameter whose value is a string. This corresponds to the `String` parameter type in Parameter Store.
-
-`AWS::SSM::Parameter::Value<List<String>>` or `AWS::SSM::Parameter::Value<CommaDelimitedList>`  
-A Systems Manager parameter whose value is a list of strings. This corresponds to the `StringList` parameter type in Parameter Store.
-
-`AWS::SSM::Parameter::Value<{{AWS-specific parameter type}}>`  
-A Systems Manager parameter whose value is an AWS-specific parameter type.
-For example, the following specifies the `AWS::EC2::KeyPair::KeyName` type:  
-- `AWS::SSM::Parameter::Value<AWS::EC2::KeyPair::KeyName>`
-
-`AWS::SSM::Parameter::Value<List<{{AWS-specific parameter type}}>>`  
-A Systems Manager parameter whose value is a list of AWS-specific parameter types.
-For example, the following specifies a list of `AWS::EC2::KeyPair::KeyName` types:  
-- `AWS::SSM::Parameter::Value<List<AWS::EC2::KeyPair::KeyName>>`
-
 ### Unsupported Systems Manager parameter types
 
 CloudFormation doesn't support the following Systems Manager parameter type:
 - Lists of Systems Manager parameter types—for example: `List<AWS::SSM::Parameter::Value<String>>`
 
 In addition, CloudFormation doesn't support defining template parameters as `SecureString` Systems Manager parameter types. However, you can specify secure strings as parameter *values* for certain resources. For more information, see [Get values stored in other services using dynamic references](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html).
-
-## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-parameter-types.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
