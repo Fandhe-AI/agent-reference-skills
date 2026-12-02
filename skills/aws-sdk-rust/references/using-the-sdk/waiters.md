@@ -16,6 +16,8 @@ The following example uses Amazon S3. However, the concepts are the same for any
 
 The following code example shows using a waiter function instead of writing polling logic to wait for a bucket to exist after being created.
 
+Adapted (not in the official docs): `.region("us-east-1")` is set explicitly so `create_bucket` succeeds without a `CreateBucketConfiguration` `LocationConstraint`, regardless of `AWS_REGION` or the profile.
+
 ```rust
 use std::time::Duration;
 use aws_config::BehaviorVersion;
@@ -24,6 +26,7 @@ use aws_sdk_s3::client::Waiters;
 
 
 let config = aws_config::defaults(BehaviorVersion::latest())
+    .region("us-east-1")
     .load()
     .await;
 
@@ -50,6 +53,7 @@ s3.wait_until_bucket_exists()
 ## Notes
 
 - Source: https://docs.aws.amazon.com/sdk-for-rust/latest/dg/waiters.html (Markdown twin https://docs.aws.amazon.com/sdk-for-rust/latest/dg/waiters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
+- Adapted from the official docs: the example sets `.region("us-east-1")` on the config so `create_bucket` works without a `LocationConstraint`.
 
 ## Related
 
