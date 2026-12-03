@@ -120,8 +120,8 @@ Alerts should include, but not be limited to, the email address for the root use
 
 The following services can help evaluate MFA compliance for root user credentials.
 
-**MFA-related rules return noncompliant if you follow the best practice of removing root user credentials.**  
-We recommend removing root user credentials from member accounts in your organization to help prevent unauthorized use. After you remove root user credentials, including MFA, these member accounts are evaluated as **not applicable**.
+**MFA-related rules can return noncompliant or not applicable if you follow the best practice of removing root user credentials.**  
+We recommend removing root user credentials from member accounts in your organization to help prevent unauthorized use. After you remove root user credentials, including MFA, a service that recognizes the account as having no root user credentials evaluates these member accounts as **not applicable**, while a rule that only checks whether MFA is enabled can still return **noncompliant**; check the behavior of each rule you use.
 - AWS Config provides rules to monitor compliance with root user best practices. You can use AWS Config managed rules to help you [enforce MFA for root user credentials](https://docs.aws.amazon.com/config/latest/developerguide/root-account-mfa-enabled.html). AWS Config can also [identify access keys for the root user](https://docs.aws.amazon.com/config/latest/developerguide/iam-root-access-key-check.html).
 - Security Hub CSPM provides you with a comprehensive view of your security state in AWS and helps you assess your AWS environment against security industry standards and best practices, such as having MFA on the root user and not having root user access keys. For details on the rules available, see [AWS Identity and Access Management controls](https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-4) in the *Security Hub CSPM User Guide*.
 - Trusted Advisor provides a security check so you know if MFA isn't enabled on the root user account. For more information, see [MFA on Root Account](https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html#mfa-root-account) in the *AWS Support User Guide*. 
@@ -133,6 +133,7 @@ If you need to report a security issue on your account, see [Report Suspicious E
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_delete-key.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the "Don't create access keys for the root user" section recommends not having root user access keys, and the borrowed command deletes an access key, from the page on deleting access keys for the root user.
 - Caution: the borrowed command permanently deletes an access key; confirm the access key ID before running it.
+- Corrected from the official docs: the source says both that MFA-related rules return noncompliant and that member accounts are evaluated as not applicable after root user credentials are removed. The two statements conflict, so the result is described as depending on the service and rule.
 
 ## Related
 

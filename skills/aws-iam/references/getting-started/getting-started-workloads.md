@@ -104,7 +104,7 @@ To perform the following steps, you must have at least the following IAM permiss
    > [!IMPORTANT]
    > Service-specific credentials are long-term credentials associated with a specific IAM user and can only be used for the service they were created for. To give IAM roles or federated identities permissions to access all your AWS resources using temporary credentials, use AWS authentication with the SigV4 authentication plugin for Amazon Keyspaces. For more information see, [Using temporary credentials to connect to Amazon Keyspaces (for Apache Cassandra) using an IAM role and the SigV4 plugin](https://docs.aws.amazon.com/keyspaces/latest/devguide/access.credentials.html#temporary.credentials.IAM) in the *Amazon Keyspaces (for Apache Cassandra) Developer Guide*. 
 
-   - **X.509 Signing certificates**–Select **Create X.509 Certificate** if you need to make secure SOAP-protocol requests and are in a Region that's not supported by AWS Certificate Manager. ACM is the preferred tool to provision, manage, and deploy your server certificates. For more information about using ACM, see the [*AWS Certificate Manager User Guide*](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html).
+   - **X.509 Signing certificates**–Select **Create X.509 Certificate** if you need to make secure SOAP-protocol requests. An X.509 signing certificate signs SOAP requests; it is not a TLS server certificate, which is what AWS Certificate Manager (ACM) provisions and manages. For more information about ACM, see the [*AWS Certificate Manager User Guide*](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html).
 
 You have created a user with programmatic access and configured it with the **PowerUserAccess** job function. This user's permissions policy grants full access to every service except for IAM and AWS Organizations.
 
@@ -178,7 +178,7 @@ You can use this same process to give additional workloads programmatic access t
      ```
    - **Upload an X.509 signing certificate**–[aws iam upload-signing-certificate](https://docs.aws.amazon.com/cli/latest/reference/iam/upload-signing-certificate.html)
 
-     Upload an X.509 certificate if you need to make secure SOAP-protocol requests and are in a Region that's not supported by AWS Certificate Manager. ACM is the preferred tool to provision, manage, and deploy your server certificates. For more information about using ACM, see the [*AWS Certificate Manager User Guide*](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html).
+     Upload an X.509 certificate if you need to make secure SOAP-protocol requests. An X.509 signing certificate signs SOAP requests; it is not a TLS server certificate, which is what AWS Certificate Manager (ACM) provisions and manages. For more information about ACM, see the [*AWS Certificate Manager User Guide*](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html).
 
      The following example assumes that you have your X.509 signing certificate stored in the file `certificate.pem`.
 
@@ -193,6 +193,7 @@ You can use this same process to give additional workloads programmatic access t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-workloads.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-workloads.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says an IAM X.509 signing certificate is for SOAP requests "in a Region that's not supported by AWS Certificate Manager" and presents ACM as the alternative. IAM X.509 signing certificates are credentials that sign SOAP requests, whereas ACM certificates are TLS server certificates, so ACM Region support does not determine which to use; both mentions were reworded.
 - Corrected from the official docs: the source says "aws upload-ssh-public-key"; `aws upload-ssh-public-key help` fails with "Found invalid choice", while `aws iam upload-ssh-public-key help` (AWS CLI 2.34.38, retrieved 2026-12-03) and https://docs.aws.amazon.com/cli/latest/reference/iam/upload-ssh-public-key.html show the `iam` service name, so the missing `iam` was added.
 - Caution: the example attaches the `PowerUserAccess` managed policy, which grants broad access; the page itself recommends a more restrictive policy for least privilege. The access keys created here are long-term credentials: store them securely and delete them after testing.
 

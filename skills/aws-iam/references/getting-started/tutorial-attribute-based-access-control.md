@@ -207,7 +207,7 @@ The following policy allows principals to create, read, edit, and delete resourc
 - The `AllActionsSecretsManagerSameProjectSameTeam` statement allows all of this service's actions on all related resources, but only if the resource tags match the principal tags. By adding `"Action": "secretsmanager:*"` to the policy, the policy grows as Secrets Manager grows. If Secrets Manager adds a new API operation, you are not required to add that action to the statement. The statement implements ABAC using three condition blocks. The request is allowed only if all three blocks return true.
   - The first condition block of this statement returns true if the specified tag keys are present on the resource, and their values match the principal's tags. This block returns false for mismatched tags, or for actions that don't support resource tagging. To learn which actions are not allowed by this block, see [Actions, Resources, and Condition Keys for AWS Secrets Manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awssecretsmanager.html). That page shows that actions performed on the [**Secret** resource type](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awssecretsmanager.html#awssecretsmanager-resources-for-iam-policies) support the `secretsmanager:ResourceTag/tag-key` condition key. Some [Secrets Manager actions](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awssecretsmanager.html#awssecretsmanager-actions-as-permissions) don't support that resource type, including `GetRandomPassword` and `ListSecrets`. You must create additional statements to allow those actions.
   - The second condition block returns true if every tag key passed in the request is included in the specified list. This is done using `ForAllValues` with the `StringEquals` condition operator. If no keys or a subset of the set of keys is passed, then the condition returns true. This allows `Get*` operations that do not allow passing tags in the request. If the requester includes a tag key that is not in the list, the condition returns false. Every tag key that is passed in the request must match a member of this list. For more information, see [Set operators for multivalued context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html#reference_policies_condition-multi-valued-context-keys).
-  - The third condition block returns true if the request supports passing tags, if all three of the tags are present, and if they match the principal tag values. This block also returns true if the request does not support passing tags. This is thanks to [`...IfExists`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IfExists) in the condition operator. The block returns false if there is no tag passed during an action that supports it, or if the tag keys and values don't match.
+  - The third condition block returns true if each of the three `aws:RequestTag` keys that is present in the request matches the principal tag value. This block also returns true for a request in which a key is not present, including requests that do not pass tags. This is thanks to [`...IfExists`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IfExists) in the condition operator. The block returns false only if a passed tag key is present with a value that doesn't match. It does not by itself require that all three tags are passed; for example, a request that adds only a `Name` tag satisfies this block, and the tags on a new secret are enforced together with the other condition blocks and statements, not by this block alone.
 - The `AllResourcesSecretsManagerNoTags` statement allows the `GetRandomPassword` and `ListSecrets` actions that are not allowed by the first statement.
 - The `ReadSecretsManagerSameTeam` statement allows read-only operations if the principal is tagged with the same access-team tag as the resource. This is allowed regardless of the project or cost-center tag. 
 - The `DenyUntagSecretsManagerReservedTags` statement denies requests to remove tags with keys that begin with "access-" from Secrets Manager. These tags are used to control access to resources, therefore removing tags might remove permissions.
@@ -370,11 +370,13 @@ An important reason for using attribute-based access control (ABAC) over role-ba
 1. Add the following inline policy named `access-assume-specific-roles`. For more information about adding an inline policy to a user, see [To embed an inline policy for a user or role (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html#embed-inline-policy-console).
 
 **ABAC policy: Assume only specific roles**  
-This policy allows Saanvi to assume the engineering roles for the **Pegasus** and **Centaur** projects. It is necessary to create this custom policy because IAM does not support multivalued tags. You can't tag Saanvi's user with `access-project` = `peg` and `access-project` = `cen`. Additionally, the AWS authorization model can't match both values. For more information, see [Rules for tagging in IAM and AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html#id_tags_rules). Instead, you must manually specify the two roles that she can assume.
+This policy allows Saanvi to assume the engineering roles for the **Unicorn**, **Pegasus** and **Centaur** projects. It is necessary to create this custom policy because IAM does not support multivalued tags. You can't tag Saanvi's user with `access-project` = `peg` and `access-project` = `cen`. Additionally, the AWS authorization model can't match both values. For more information, see [Rules for tagging in IAM and AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html#id_tags_rules). Instead, you must manually specify the roles that she can assume.
 
    To use this policy, replace the *italicized placeholder text* with your account information.
 
 *JSON*
+
+   Adapted (not in the official docs): the `access-uni-engineering` role was added to `Resource` so that Saanvi keeps access to the **Unicorn** project she continues to work on.
 
    ```json
    {
@@ -385,6 +387,7 @@ This policy allows Saanvi to assume the engineering roles for the **Pegasus** an
                "Effect": "Allow",
                "Action": "sts:AssumeRole",
                "Resource": [
+                   "arn:aws:iam::{{111122223333}}:role/access-uni-engineering",
                    "arn:aws:iam::{{111122223333}}:role/access-peg-engineering",
                    "arn:aws:iam::{{111122223333}}:role/access-cen-engineering"
                ]
@@ -393,7 +396,7 @@ This policy allows Saanvi to assume the engineering roles for the **Pegasus** an
    }
    ```
 
-1. Use the procedures in [Step 4: Test creating secrets](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html#tutorial_abac_step4) and [Step 5: Test viewing secrets](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html#tutorial_abac_step5). In another browser window, confirm that Saanvi can assume both roles. Check that she can create secrets for only her project, team, and cost center, depending on the role's tags. Also confirm that she can view details about any secrets owned by the engineering team, including the ones that she just created.
+1. Use the procedures in [Step 4: Test creating secrets](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html#tutorial_abac_step4) and [Step 5: Test viewing secrets](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html#tutorial_abac_step5). In another browser window, confirm that Saanvi can assume all three roles. Check that she can create secrets for only her project, team, and cost center, depending on the role's tags. Also confirm that she can view details about any secrets owned by the engineering team, including the ones that she just created.
 
 ### Step 7: Test updating and deleting secrets
 
@@ -431,9 +434,10 @@ The `access-same-project-team` policy that is attached to the roles allows the e
   <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
   <tr><td rowspan="3">access-peg-quality-assurance</td><td>test-access-peg-qas</td><td>Allowed</td></tr>
   <tr><td>test-access-uni-eng</td><td>Denied</td></tr>
+  <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
   <tr><td rowspan="2">access-uni-engineering</td><td>test-access-uni-eng</td><td>Allowed</td></tr>
   <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
-  <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
+  <tr><td rowspan="1">access-uni-quality-assurance</td><td>test-access-uni-qas</td><td>Allowed</td></tr>
 </tbody>
 </table>
 
@@ -450,6 +454,8 @@ You've now successfully completed all of the steps necessary to use tags for att
 - Images: the source page has diagrams or screenshots that are not reproduced here.
 - Caution: the example policy uses `"Resource": "*"` (including `secretsmanager:*`), and relies on tag conditions to restrict access; review the conditions before reusing it, because a broader policy applied to the same identities removes the restriction.
 - Corrected from the official docs: the source's update/delete expected-results table lists `access-peg-quality-assurance` as Allowed on `test-access-uni-qas`, and its role-switching list repeats `access-peg-quality-assurance` where `access-uni-quality-assurance` is meant. The policy requires `access-project`, `access-team` and `cost-center` to match, so the Pegasus QA role is Denied on the Unicorn QA secret; both places are corrected.
+- Adapted (not in the official docs): the `access-assume-specific-roles` policy also lists `access-uni-engineering` (the source lists only the Pegasus and Centaur roles, which would remove Saanvi's access to the Unicorn role she keeps using); the surrounding text was changed to match.
+- Corrected from the official docs: the source says the third condition block (`StringEqualsIfExists` on `aws:RequestTag/*`) returns false if no tag is passed during an action that supports tagging. `...IfExists` returns true when the condition key is absent from the request context, so this block does not enforce that the tags are present; it only requires that any of the three tags that is passed matches the principal tag. Presence of tags and matching of values are separate concerns.
 
 ## Related
 

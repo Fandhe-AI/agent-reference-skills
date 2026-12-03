@@ -176,11 +176,11 @@ Next, modify the permissions for the Developer role.
 
 At this point, both Analysts and Developers have permissions that allow them to manage data in the **Originating** account. Use the following required steps for adding permissions to allow switching to the role.
 
-**To modify the Developers role to allow them to switch to the UpdateData role**
+**To modify the Developers group to allow them to switch to the UpdateData role**
 
 1. Sign in as an administrator in the **Originating** account, and open the IAM console.
 
-1. Choose **Roles**, and then choose **Developers**.
+1. Choose **User groups**, and then choose **Developers**.
 
 1. Choose the **Permissions** tab, choose **Add permissions**, and then choose **Create inline policy**.
 
@@ -211,9 +211,9 @@ At this point, both Analysts and Developers have permissions that allow them to 
 
 In most environments, you may not need the following procedure. If, however, you use PowerUserAccess permissions, then some groups might already be able to switch roles. The following procedure shows how to add a `"Deny"` permission to the Analysts group to ensure that they cannot assume the role. If you do not need this procedure in your environment, then we recommend that you do not add it. `"Deny"` permissions make the overall permissions picture more complicated to manage and understand. Use `"Deny"` permissions only when you do not have a better option.
 
-**To modify the Analysts role to deny permission to assume the `UpdateData` role**
+**To modify the Analysts group to deny permission to assume the `UpdateData` role**
 
-1. Choose **Roles**, and then choose **Analysts**.
+1. Choose **User groups**, and then choose **Analysts**.
 
 1. Choose the **Permissions** tab, choose **Add permissions**, and then choose **Create inline policy**.
 
@@ -242,7 +242,7 @@ In most environments, you may not need the following procedure. If, however, you
 
 1. Choose **Create policy**.
 
-The Developers role now has permissions to use the `UpdateData` role in the Destination account. The Analysts role is prevented from using the `UpdateData` role.
+The Developers group now has permissions to use the `UpdateData` role in the Destination account. The Analysts group is prevented from using the `UpdateData` role.
 
 Next, you can see how David, a developer, can access the `amzn-s3-demo-bucket-shared-container` bucket in the Destination account. David can access the bucket from the AWS Management Console, the AWS CLI, or the AWS API.
 
@@ -352,8 +352,10 @@ Note that all access keys and tokens are examples only and cannot be used as sho
 
 1. Run the command to access the resources in the Destination account. In this example, David lists the contents of their S3 bucket with the following command.
 
+   Adapted (not in the official docs): the bucket name was changed from `shared-container` to `amzn-s3-demo-bucket-shared-container`, the bucket the role policy allows.
+
    ```
-   aws s3 ls s3://shared-container
+   aws s3 ls s3://amzn-s3-demo-bucket-shared-container
    ```
 
    Because Amazon S3 bucket names are universally unique, there is no need to specify the account ID that owns the bucket. To access resources for other AWS services, refer to the AWS CLI documentation for that service for the commands and syntax required to reference its resources.
@@ -382,6 +384,8 @@ You have completed the cross-account API access tutorial. You created a role to 
 - Corrected from the official docs: the source says to pass the credentials to the `PutObject` call as an `AuthParams` parameter, which is not a parameter of that API; the temporary credentials are set on the SDK client or credentials provider that signs the request.
 - Caution: the example policy uses `"Resource": "*"` for `s3:ListAllMyBuckets`, which does not support resource-level restriction in this example; the example account IDs and credentials (`AKIAIOSFODNN7EXAMPLE` and similar) are placeholders from the page.
 - Source inconsistency: the source says "arn:aws:iam::{{111122223333}}:role/UpdateData" in its deny policies; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) states in the same page that "The Destination account has an account ID of 999999999999, so the role ARN is `arn:aws:iam::999999999999:role/UpdateData`", so the placeholder stands for the Destination account ID.
+- Adapted (not in the official docs): the command `aws s3 ls s3://shared-container` now names the bucket `amzn-s3-demo-bucket-shared-container` that the role policy allows.
+- Adapted (not in the official docs): the source attaches the `AssumeRole` allow and deny policies to the "Developers" and "Analysts" roles, but IAM permissions of a role are not inherited by the users who sign in as David or Jane, and the same section calls them groups; the steps now attach the inline policies to the IAM groups Developers and Analysts (or the users directly) so that they apply to the callers who assume `UpdateData`.
 - Source inconsistency: the source says "aws s3 ls s3://shared-container"; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) names the bucket `amzn-s3-demo-bucket-shared-container` everywhere else in the same page.
 <!-- markdownlint-disable-next-line MD037 -->
 - Adapted (not in the official docs): the source says "**Destination **role"; the misplaced space next to the emphasis marker was moved so that the emphasis renders correctly.
