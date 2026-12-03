@@ -152,6 +152,7 @@ To configure auto-prompt you can use the following methods in order of precedenc
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
+- Source inconsistency: the Fuzzy searching text says that auto-prompt suggests Regions that contain `eu` after entering `--region eu`, but the example in the same source enters `--region west` and lists Regions that contain `west` (including `us-west-1`); both are kept as in the source.
 - Corrected from the official docs: the source shows `--item` for `aws ec2 run-instances`, which has no such parameter; the example uses `aws dynamodb put-item`, which does. The source also writes the environment variable as lowercase `aws_cli_auto_prompt`; the variable is `AWS_CLI_AUTO_PROMPT`.
 
 ## Related

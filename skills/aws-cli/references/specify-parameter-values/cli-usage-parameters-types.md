@@ -44,7 +44,7 @@ $ aws ec2 describe-spot-price-history {{--instance-types m1.xlarge m1.medium}}
 
 ### Boolean
 
-Binary flag that turns an option on or off. For example, `ec2 describe-spot-price-history` has a Boolean `--dry-run` parameter that, when specified, validates the query with the service without actually running the query.
+Binary flag that turns an option on or off. For example, `ec2 describe-spot-price-history` has a Boolean `--dry-run` parameter that, when specified, checks whether you have the required permissions for the action without actually running the query.
 
 ```
 $ aws ec2 describe-spot-price-history {{--dry-run}}
@@ -185,6 +185,7 @@ Due to the flexible nature of document types, there are multiple valid value typ
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the source describes Integer as "An unsigned, whole number", but some parameters accept negative values (for example `-1` in EC2 `FromPort` / `ToPort` for all ICMP types and codes); the text is changed to a whole number whose range depends on each parameter's constraints.
+- Corrected from the official docs: the source says "validates the query with the service"; https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSpotPriceHistory.html (retrieved 2026-12-03) shows that `DryRun` "Checks whether you have the required permissions for the action, without actually making the request" and returns `DryRunOperation` or `UnauthorizedOperation`.
 - Corrected from the official docs: the second Object example is missing the final closing brace of the outer JSON object; `}` is added after `"key6": {"value5": "value6"}`.
 
 ## Related
