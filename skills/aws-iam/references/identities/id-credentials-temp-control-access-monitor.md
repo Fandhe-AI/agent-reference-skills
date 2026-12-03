@@ -127,8 +127,8 @@ Using the credentials for the IAM user `DevUser`, the user attempts to assume th
 ```http
 aws sts assume-role \
 --role-arn arn:aws:iam::123456789012:role/Developer_Role \
---role-session-name Dev-project \ 
---source-identity DevUser \
+--role-session-name Dev-project \
+--source-identity DevUser
 ```
 
 When AWS evaluates the request, the request context contains the `sts:SourceIdentity` of `DevUser`.
@@ -141,15 +141,15 @@ For example, if you use IAM roles to give IAM users access to AWS resources that
 
 ### Using source identity with AssumeRole
 
-The `AssumeRole` operation returns a set of temporary credentials that you can use to access AWS resources. You can use IAM user or role credentials to call `AssumeRole`. To pass source identity while assuming a role, use the `-–source-identity` AWS CLI option or the `SourceIdentity` AWS API parameter. The following example shows how to specify the source identity using the AWS CLI.
+The `AssumeRole` operation returns a set of temporary credentials that you can use to access AWS resources. You can use IAM user or role credentials to call `AssumeRole`. To pass source identity while assuming a role, use the `--source-identity` AWS CLI option or the `SourceIdentity` AWS API parameter. The following example shows how to specify the source identity using the AWS CLI.
 
 **Example AssumeRole CLI request**
 
 ```http
 aws sts assume-role \
 --role-arn arn:aws:iam::123456789012:role/developer \
---role-session-name Audit \ 
---source-identity Admin \
+--role-session-name Audit \
+--source-identity Admin
 ```
 
 ### Using source identity with AssumeRoleWithSAML
@@ -211,6 +211,8 @@ Imagine that you want to require your developers to set a source identity to ass
 
 **Example role trust policy for source identity (SAML)**
 
+Adapted (not in the official docs): the `sts:AssumeRoleWithSAML` statement also requires the `sts:SourceIdentity` condition, so only Saanvi and Diego can assume the role.
+
 #### JSON
 
 ```json
@@ -229,6 +231,12 @@ Imagine that you want to require your developers to set a source identity to ass
       "Condition": {
         "StringEquals": {
           "SAML:aud": "https://{{region-code}}.signin.aws.amazon.com/saml"
+        },
+        "StringLike": {
+          "sts:SourceIdentity": [
+            "Saanvi",
+            "Diego"
+          ]
         }
       }
     },
@@ -350,9 +358,9 @@ The user makes the following call using role session credentials obtained from a
 **Example AssumeRole CLI request**
 
 ```http
-aws sts assume-role \ 
+aws sts assume-role \
 --role-arn arn:aws:iam::{{222222222222}}:role/CriticalRole_2 \
---role-session-name Audit \
+--role-session-name Audit
 ```
 
 When the calling principal assumes the role, the source identity in the request persists from the first assumed role session. Therefore, both the `aws:SourceIdentity` and `sts:SourceIdentity` keys are present in the request context.
@@ -421,6 +429,7 @@ To see example AWS STS API events in CloudTrail logs, see [Example IAM API event
 
 ## Notes
 
+- Adapted from the official docs: the SAML trust policy's `sts:AssumeRoleWithSAML` statement also carries the `sts:SourceIdentity` condition (otherwise an assertion without a source identity could assume the role without needing `sts:SetSourceIdentity`); the CLI examples drop the trailing whitespace after `\` and the dangling final continuation; `-–source-identity` (en dash) is written as `--source-identity`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related

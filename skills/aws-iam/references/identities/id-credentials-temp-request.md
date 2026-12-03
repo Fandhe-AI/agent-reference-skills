@@ -45,7 +45,7 @@ https://sts.amazonaws.com/
 &Action=AssumeRole
 &RoleSessionName=John-session
 &RoleArn=arn:aws:iam::123456789012:role/demo
-&Policy=%7B%22Version%22%3A%222012-10-17		 	 	 %22%2C%22Statement%22%3A%5B%7B%22Sid%22%3A%20%22Stmt1%22%2C%22Effect%22%3A%20%22Allow%22%2C%22Action%22%3A%20%22s3%3A*%22%2C%22Resource%22%3A%20%22*%22%7D%5D%7D
+&Policy=%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Sid%22%3A%20%22Stmt1%22%2C%22Effect%22%3A%20%22Allow%22%2C%22Action%22%3A%20%22s3%3A*%22%2C%22Resource%22%3A%20%22*%22%7D%5D%7D
 &DurationSeconds=1800
 &Tags.member.1.Key=Project
 &Tags.member.1.Value=Pegasus
@@ -168,7 +168,7 @@ https://sts.amazonaws.com/
 ?Version=2011-06-15
 &Action=GetFederationToken
 &Name=Jane-session
-&PolicyArns.member.1.arn==arn%3Aaws%3Aiam%3A%3A123456789012%3Apolicy%2FRole1policy
+&PolicyArns.member.1.arn=arn%3Aaws%3Aiam%3A%3A123456789012%3Apolicy%2FRole1policy
 &DurationSeconds=1800
 &Tags.member.1.Key=Project
 &Tags.member.1.Value=Pegasus
@@ -384,6 +384,7 @@ Important notes:
 
 ## Notes
 
+- Corrected from the official docs: removed tab and space characters inside the URL-encoded `Policy` value of the `AssumeRole` example (after `2012-10-17`), and removed the extra `=` in `PolicyArns.member.1.arn==` of the `GetFederationToken` example.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The decoded example session policy in the first request (`{"Effect":"Allow","Action":"s3:*","Resource":"*"}`) is an intentionally broad documentation example; scope a session policy to the minimum `Action` and `Resource` that the session needs.
 - `wJalr...EXAMPLEKEY` style values and the `AUTHPARAMS` placeholder in the examples are AWS documentation placeholders, not real credentials.

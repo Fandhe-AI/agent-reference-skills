@@ -104,7 +104,7 @@ For more information about how multiple policy types are combined and evaluated 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_assumerole.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_assumerole.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `Deny` statement with `"Principal": {"AWS": "*"}` is a guardrail for the bucket that is narrowed by its `Condition` block; it is not an example to copy as an `Allow`.
+- Caution: the `Deny` statement with `"Principal": {"AWS": "*"}` has no `Condition` block, so it applies to every principal (including all assumed-role sessions and administrators) for `s3:DeleteObject` on `productionapp/*`; apply it deliberately and do not copy it as an `Allow`.
 - The diagram of permissions when passing roles is not reproduced.
 
 ## Related

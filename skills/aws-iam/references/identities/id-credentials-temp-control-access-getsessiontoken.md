@@ -39,8 +39,8 @@ If `GetSessionToken` is called with the credentials of an IAM user, the temporar
 > We recommend that you do not call `GetSessionToken` with root user credentials. Instead, follow our [best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices-use-cases.html) and create IAM users with the permissions they need. Then use these IAM users for everyday interaction with AWS.
 
 The temporary credentials that you get when you call `GetSessionToken` have the following capabilities and limitations:
-- You can use the credentials to access the AWS Management Console by passing the credentials to the federation single sign-on endpoint at `https://signin.aws.amazon.com/federation`. For more information, see [Enable custom identity broker access to the AWS console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html).
-- You **cannot** use the credentials to call IAM or AWS STS API operations. You **can** use them to call API operations for other AWS services.
+- Corrected from the official docs: the credentials **cannot** be used with the federation single sign-on endpoint at `https://signin.aws.amazon.com/federation` to access the AWS Management Console. Use `AssumeRole` or `GetFederationToken` credentials for a custom identity broker. For more information, see [Enable custom identity broker access to the AWS console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html).
+- Corrected from the official docs: you **cannot** use the credentials to call IAM or AWS STS API operations, with these exceptions: you can call IAM API operations if the credentials include MFA information, and you can call the AWS STS operations `AssumeRole`, `GetCallerIdentity`, `GetScopedCredentials`, `GetWebIdentityToken`, and `GetDelegatedAccessToken`. You **can** use them to call API operations for other AWS services.
 
 Compare this API operation and its limitations and capability with the other API operations that create temporary security credentials at [Compare AWS STS credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html)
 
@@ -49,6 +49,7 @@ For more information about MFA-protected API access using `GetSessionToken`, see
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_getsessiontoken.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_getsessiontoken.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source page says `GetSessionToken` credentials can sign in to the console through the federation endpoint and cannot call any IAM or STS API; this contradicts the AWS STS credential comparison (`id_credentials_sts-comparison.html`, footnote 6) and the `GetSessionToken` API reference, which allow the MFA-context IAM API calls and the listed STS operations and do not support console access.
 - Caution: `sts:GetSessionToken` has no resource types in `references/iam-actions/sts.md`, so `"Resource": "*"` is required in the `Allow` statement; restrict through the principals the policy is attached to.
 
 ## Related

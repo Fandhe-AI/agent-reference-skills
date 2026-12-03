@@ -9,8 +9,8 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_con
 By default, IAM users do not have permission to create temporary security credentials for AWS STS federated user sessions and roles. You must use a policy to provide your users with these permissions. Although you can grant permissions directly to a user, we strongly recommend that you grant permissions to a group. This makes management of the permissions much easier. When someone no longer needs to perform the tasks associated with the permissions, you simply remove them from the group. If someone else needs to perform that task, add them to the group to grant the permissions.
 
 To grant an IAM group permission to create temporary security credentials for AWS STS federated user sessions or roles, you attach a policy that grants one or more of the following privileges:
-- For OIDC and SAML federated principals to access an IAM role, grant access to AWS STS `AssumeRole`.
-+For AWS STS federated users that don't need a role, grant access to AWS STS `GetFederationToken`.
+- For IAM users or roles that assume an IAM role with AWS credentials, grant access to AWS STS `AssumeRole`. For OIDC federated principals, the role trust policy must allow `sts:AssumeRoleWithWebIdentity`; for SAML federated principals, it must allow `sts:AssumeRoleWithSAML` (these are granted in the role's trust policy, not in an identity-based policy).
+- For AWS STS federated users that don't need a role, grant access to AWS STS `GetFederationToken`.
 - For principals that need to scope down the permissions of a session they already hold, grant access to AWS STS `GetScopedCredentials`.
 
  For more information about the differences between the `AssumeRole` and `GetFederationToken` API operations, see [Request temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html).
@@ -83,6 +83,7 @@ The following sample policy grants permission to call `GetScopedCredentials`. Be
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_enable-create.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_enable-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says OIDC and SAML federated principals are granted `AssumeRole`; those flows use `AssumeRoleWithWebIdentity` / `AssumeRoleWithSAML` allowed in the role trust policy, so the first bullet distinguishes the paths.
 - Caution: the `Allow` statements that use `"Resource": "*"` for `sts:GetFederationToken` and `sts:GetScopedCredentials` are official examples; `sts:GetScopedCredentials` has no resource types in `references/iam-actions/sts.md`, so `*` is required for it, while the other examples are intentionally broad and should be narrowed before use outside a sandbox account.
 
 ## Related

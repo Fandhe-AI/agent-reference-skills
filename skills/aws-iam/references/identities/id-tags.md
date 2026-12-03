@@ -56,19 +56,19 @@ Observe the following conventions when formulating a tag naming convention for I
 
 **Character requirements** – Tag keys and values can include any combination of letters, numbers, spaces, and \_ . : / = \+ - @ symbols.
 
-**Case sensitivity** – Case sensitivity for tag keys differs depending on the type of IAM resource that is tagged. Tag key values for IAM users and roles are not case sensitive, but case is preserved. This means that you cannot have separate **Department** and **department** tag keys. If you have tagged a user with the **Department=finance** tag and you add the **department=hr** tag, it replaces the first tag. A second tag is not added.
+**Case sensitivity** – Case sensitivity for tag keys differs depending on the type of IAM resource that is tagged. Tag keys for IAM users and roles are not case sensitive, but case is preserved. This means that you cannot have separate **Department** and **department** tag keys. If you have tagged a user with the **Department=finance** tag and you add the **department=hr** tag, it replaces the first tag. A second tag is not added.
 
-For other IAM resource types, tag key values are case sensitive. That means you can have separate **Costcenter** and **costcenter** tag keys. For example, if you have tagged a customer managed policy with the **Costcenter = 1234** tag and you add the **costcenter = 5678** tag, the policy will have both the **Costcenter** and **costcenter** tag keys.
+For other IAM resource types, tag keys are case sensitive. That means you can have separate **Costcenter** and **costcenter** tag keys. For example, if you have tagged a customer managed policy with the **Costcenter = 1234** tag and you add the **costcenter = 5678** tag, the policy will have both the **Costcenter** and **costcenter** tag keys.
 
 As a best practice, we recommend that you avoid using similar tags with inconsistent case treatment. We recommend that you decide on a strategy for capitalizing tags, and consistently implement that strategy across all resource types. To learn more about best practices for tagging, see [Tagging AWS Resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html) in the AWS General Reference.
 
 The following lists show the differences in case sensitivity for tag keys that are attached to IAM resources.
 
-Tag key values are **not** case sensitive:
+Tag keys are **not** case sensitive:
 - IAM roles
 - IAM users
 
-Tag key values are case sensitive:
+Tag keys are case sensitive:
 - Customer managed policies
 - Instance profiles
 - OpenID Connect identity providers
@@ -111,6 +111,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_user
 
 ## Notes
 
+- Corrected from the official docs: the source wrote "tag key values" in the case-sensitivity passage; the rule describes tag keys. Case handling of tag values is a separate matter: case is preserved, and comparison in policy conditions depends on the condition operator (for example `StringEquals` is case sensitive, `StringEqualsIgnoreCase` is not).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.html (retrieved 2026-12-02): a policy that grants permission to tag an IAM resource, the subject of this page.
 - Adapted (not in the official docs): the source says "= **."; the space inside the closing emphasis marker was moved outside it (markdownlint MD037).

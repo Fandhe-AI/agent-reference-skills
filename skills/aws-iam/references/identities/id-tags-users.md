@@ -43,7 +43,7 @@ Add the following statement to the permissions policy for users to allow users t
         "iam:TagUser",
         "iam:UntagUser"
     ],
-    "Resource": "arn:aws:iam::user/${aws:username}"
+    "Resource": "arn:aws:iam::{{<account-number>}}:user/${aws:username}"
 }
 ```
 
@@ -106,6 +106,7 @@ For information about using tags to set more granular permissions with IAM permi
 
 ## Notes
 
+- Corrected from the official docs: the self-management example's `Resource` was `arn:aws:iam::user/${aws:username}` (no account field); it is now `arn:aws:iam::<account-number>:user/${aws:username}`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related
