@@ -158,7 +158,7 @@ Service-specific endpoints can be specified in the following ways:
   - `AWS\_IGNORE\_CONFIGURED\_ENDPOINT\_URLS` - Ignore all configured endpoint URLs, unless specified on the command line.
   - `AWS\_ENDPOINT\_URL\_<SERVICE>` - Specifies a custom endpoint that is used for a specific service, where `<SERVICE>` is replace with the AWS service identifier. For all service-specific variables, see [Service-specific endpoints: List of service-specific identifiers](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-service-specific-table).
 - `config` file:
-  - `ignore\_configured\_endpoint\_urls` - Ignore all configured endpoint URLs, unless specified using environment variables or on the command line.
+  - `ignore\_configured\_endpoint\_urls` - Ignore all configured endpoint URLs, unless specified on the command line.
   - The [`services`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-format-services) section of the `config` file combined with the `endpoint\_url` file setting.
 
 #### Service-specific endpoints: Environment variables
@@ -756,6 +756,7 @@ The following table lists all service-specific identifiers, `config` file keys, 
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the table "Service-specific endpoints: List of service-specific identifiers" is placed under Options / Props, after the account-based endpoint and precedence sections that follow it in the source; the text is unchanged.
 - Corrected from the official docs: the source writes the `config` file setting as `ignore_configure_endpoint_urls`, but the valid name is `ignore_configured_endpoint_urls` (matching `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`); the setting name is corrected in the description and example.
+- Corrected from the official docs: the source says the `ignore_configured_endpoint_urls` config setting ignores configured endpoint URLs unless specified using environment variables or on the command line; the setting also ignores `AWS_ENDPOINT_URL` and `AWS_ENDPOINT_URL_<SERVICE>`, and only an explicit `--endpoint-url` is an exception. The environment-variable exception is removed to match the precedence list.
 - Adapted from the official docs: in the first `services` example the profile referenced `s3-specific` while the section was defined as `[services testing-s3]`; the reference is changed to `testing-s3`.
 
 ## Related

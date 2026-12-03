@@ -108,10 +108,16 @@ To identify which shell you're using, you can use one of the following commands.
    - **Zsh**– `.zshrc`
    - **Tcsh**– `.tcshrc`, `.cshrc`, or `.login`
 
-1. Add an export command at the end of your profile script that's similar to the following example. Replace `{{/usr/local/bin/}}` with the folder that you discovered in the previous section.
+1. Add a command that sets `PATH` at the end of your profile script that's similar to the following example. Replace `{{/usr/local/bin/}}` with the folder that you discovered in the previous section. For Bash and Zsh, use `export`:
 
    ```
    export PATH={{/usr/local/bin/}}:$PATH
+   ```
+
+   Adapted (not in the official docs): for Tcsh, which has no `export` command, use `set path` or `setenv`:
+
+   ```
+   set path = ({{/usr/local/bin/}} $path)
    ```
 
 1. Reload the profile into the current session to put those changes into effect. Replace `{{.bash_profile}}` with the name of the shell script you discovered in the first section.
@@ -223,6 +229,8 @@ To enable command completion for PowerShell on Windows, complete the following s
    ```
 
 ## Notes
+
+- Corrected from the official docs: the source gives only the Bash/Zsh `export PATH=...` command for all listed shells, including Tcsh; Tcsh has no `export` command, so a `set path` example is added for Tcsh.
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-completion.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-completion.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.

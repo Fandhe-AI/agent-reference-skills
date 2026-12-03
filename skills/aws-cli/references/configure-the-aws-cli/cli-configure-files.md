@@ -17,7 +17,7 @@ You can override an individual setting by either setting one of the supported en
 
 ### Format of the configuration and credential files
 
-The `config` and `credentials` files are organized into sections. Sections include *profiles*, *sso-sessions*, and *services*. A section is a named collection of settings, and continues until another section definition line is encountered. Multiple profiles and sections can be stored in the `config` and `credentials` files.
+The `config` and `credentials` files are organized into sections. Sections include *profiles*, *sso-sessions*, and *services*; `sso-session` and `services` sections are read from the `config` file only. A section is a named collection of settings, and continues until another section definition line is encountered. Multiple profiles can be stored in both files.
 
 These files are plaintext files that use the following format:
 - Section names are enclosed in brackets [] such as `[default]`, `[profile {{user1}}]`, and `[sso-session]`.
@@ -462,7 +462,7 @@ SSO registration scopes [None]: {{sso:account:access}}
 ```
 
 **`aws configure sso-session`**  
-Run this command to quickly set and view your AWS IAM Identity Center credentials, Region, and output format in the `sso-session` section of the `credentials` and `config` files. The following example shows sample values.  
+Run this command to quickly set and view the SSO start URL, SSO Region, and registration scopes of an `sso-session` section in the `config` file. It does not set the Region or output format of a profile. The following example shows sample values.  
 
 ```
 $ aws configure sso-session
@@ -908,7 +908,7 @@ Specifies the Amazon Resource Name (ARN) of an IAM role that you want to use to 
 ```
 role_arn = arn:aws:iam::{{123456789012}}:role/{{role-name}}
 ```
-The environment variable [`AWS_ROLE_ARN`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_ARN) overrides this setting.  
+For web identity (`web_identity_token_file`), the environment variable [`AWS_ROLE_ARN`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_ARN) overrides this setting. It does not apply to `AssumeRole` that uses `source_profile` or `credential_source`.  
 For more information on using web identities, see [Assume role with web identity](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc).
 
 **`role\_session\_name`**  
@@ -917,7 +917,7 @@ Specifies the name to attach to the role session. This value is provided to the 
 ```
 role_session_name = {{maria_garcia_role}}
 ```
-The environment variable [`AWS_ROLE_SESSION_NAME`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_SESSION_NAME) overrides this setting.  
+For web identity (`web_identity_token_file`), the environment variable [`AWS_ROLE_SESSION_NAME`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_SESSION_NAME) overrides this setting. It does not apply to `AssumeRole` that uses `source_profile` or `credential_source`.  
 For more information on using web identities, see [Assume role with web identity](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc).
 
 **`services`**  
@@ -1112,6 +1112,8 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - The access key IDs and secret keys in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`); replace them with your own, and do not commit real credentials.
 - Corrected from the official docs: the source writes some setting names as bold text with spaces inside the markers (`** `name` **`); the spaces are removed so that the text renders as bold. The wording is unchanged.
 - Adapted (not in the official docs): the role-profile example adds `--profile user1` to each `aws configure set` command. Without it the commands write to the `default` profile, change the identity used by later commands without `--profile`, and can make `source_profile` refer to itself.
+- Corrected from the official docs: `AWS_ROLE_ARN` and `AWS_ROLE_SESSION_NAME` override `role_arn` and `role_session_name` only for web identity, not for `AssumeRole` through `source_profile` or `credential_source` (see the environment variables page).
+- Corrected from the official docs: `aws configure sso-session` configures only an `sso-session` section of the `config` file (not profile Region or output format), and `sso-session` / `services` sections in the `credentials` file are not read as SSO session or service settings.
 - Corrected from the official docs: in the `services` setting description, the source states that the `AWS_ROLE_SESSION_NAME` environment variable overrides the setting and repeats the web identity pointer; both belong to `role_session_name` only and are removed from the `services` setting. Use the endpoint environment variables (`AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_<SERVICE>`) for endpoint overrides.
 - Corrected from the official docs: the `retry_mode` description lists both `standard` and `legacy` as the default; the default is `standard` for the AWS CLI version 2 and `legacy` for version 1, as described in the AWS CLI retries page.
 - Corrected from the official docs: the `sso_region` example `us_west-2` is written `us-west-2` (Region names use hyphens).
