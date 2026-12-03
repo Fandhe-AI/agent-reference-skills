@@ -1,0 +1,191 @@
+---
+source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-access-keys.html
+---
+
+# Managing IAM access keys
+
+## Signature / Usage
+
+This Python example shows you how to manage the access keys of your users.
+
+### The scenario
+
+Users need their own access keys to make programmatic calls to AWS from the Amazon Web Services (AWS)
+SDK for Python. To fill this need, you can create, modify, view, or rotate access keys
+(access key IDs and secret access keys) for IAM users. By default, when you create an access key, its
+status is Active, which means the user can use the access key for API calls.
+
+In this example, Python code is used to manage access keys in IAM. The code uses the AWS SDK for Python
+to manage IAM access keys using these methods of the IAM client class:
+
+- `create_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/create_access_key.html>`_.
+
+- `get_paginator <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_paginator.html>`_.
+
+- `get_access_key_last_used <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_access_key_last_used.html>`_.
+
+- `update_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/update_access_key.html>`_.
+
+- `delete_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_access_key.html>`_.
+
+For more information about IAM access keys, see `Managing Access Keys <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html>`_
+in the *IAM User Guide*.
+
+All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
+
+### Prerequisite tasks
+
+To set up and run this example, you must first configure your AWS credentials, as described in :doc:`quickstart`.
+
+### Create access keys for a user
+
+Create a new AWS secret access key and corresponding AWS access key ID for the specified user. The
+default status for new keys is :code:`Active`.
+
+The example below shows how to:
+
+- Create a new AWS access key using
+  `create_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/create_access_key.html>`_.
+
+#### Example
+
+Adapted (not in the official docs): `create_access_key` prints only `AccessKeyId` and `Status`, because the full `AccessKey` structure contains `SecretAccessKey`.
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Create an access key
+response = iam.create_access_key(
+    UserName='IAM_USER_NAME'
+)
+
+access_key = response['AccessKey']
+print(access_key['AccessKeyId'], access_key['Status'])
+```
+
+### List a user's access keys
+
+List information about the access key IDs associated with the specified IAM user. If there are none,
+the action returns an empty list.
+
+If the UserName field is not specified, the UserName is determined implicitly based on the AWS access
+key ID used to sign the request. Because this action works for access keys under the AWS account,
+you can use this action to manage root credentials even if the AWS account has no associated users.
+
+The example below shows how to:
+
+- List a user's access keys using
+  `get_paginator <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_paginator.html>`_.
+
+For more information about paginators see, :doc:`paginators`
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# List access keys through the pagination interface.
+paginator = iam.get_paginator('list_access_keys')
+for response in paginator.paginate(UserName='IAM_USER_NAME'):
+    print(response)
+```
+
+### Get the access key last used
+
+Get information about when the specified access key was last used. The information includes the
+date and time of last use, along with the AWS service and region that were specified in the last request
+made with that key.
+
+The example below shows how to:
+
+- Get the access key last used using
+  `get_access_key_last_used <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_access_key_last_used.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Get last use of access key
+response = iam.get_access_key_last_used(
+    AccessKeyId='ACCESS_KEY_ID'
+)
+
+print(response['AccessKeyLastUsed'])
+```
+
+### Update access key status
+
+Change the status of the specified access key from Active to Inactive, or vice versa. This action
+can be used to disable a user's key as part of a key rotation work flow.
+
+The example below shows how to:
+
+- Change the status of an access key to :code:`Active` using
+  `update_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/update_access_key.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Update access key to be active
+iam.update_access_key(
+    AccessKeyId='ACCESS_KEY_ID',
+    Status='Active',
+    UserName='IAM_USER_NAME'
+)
+```
+
+### Delete an access key
+
+Delete the access key pair associated with the specified IAM user.
+
+If you do not specify a user name, IAM determines the user name implicitly based on the AWS access
+key ID signing the request. Because this action works for access keys under the AWS account, you can
+use this action to manage root credentials even if the AWS account has no associated users.
+
+The example below shows how to:
+
+- Delete an access key using
+  `delete_access_key <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_access_key.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Delete access key
+iam.delete_access_key(
+    AccessKeyId='ACCESS_KEY_ID',
+    UserName='IAM_USER_NAME'
+)
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-access-keys.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-example-managing-access-keys.rst, tag 1.44.15; retrieved 2026-12-02)
+- `delete_access_key` in the example deletes the access key; run it only against a key you intend to remove.
+- Adapted from the official docs: the `create_access_key` example prints only `AccessKeyId` and `Status` instead of the whole `AccessKey` structure, because the structure contains `SecretAccessKey`, which would be written to standard output and logs. The secret access key is returned only in this response; store it in a secrets manager rather than printing it.
+
+## Related
+
+- [boto3-examples](./README.md)
+- [iam-examples](./iam-examples.md)
+- [paginators](../boto3-developer-guide/paginators.md)

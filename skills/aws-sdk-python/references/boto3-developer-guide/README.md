@@ -16,3 +16,4 @@
 | Resources | Resources represent an object-oriented interface to Amazon Web Services (AWS). | [resources.md](./resources.md) |
 | Security | Cloud security at Amazon Web Services (AWS) is the highest priority. | [security.md](./security.md) |
 | Session | A session manages state about a particular configuration. | [session.md](./session.md) |
+| Upgrading notes | Notes to refer to when upgrading ``boto3`` versions. | [upgrading.md](./upgrading.md) |
