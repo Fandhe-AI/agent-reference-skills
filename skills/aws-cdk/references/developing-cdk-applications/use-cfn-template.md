@@ -19,6 +19,8 @@ The `cloudformation-include.CfnInclude` construct essentially adds an AWS CDK AP
 
 The following is a sample AWS CloudFormation template that we will use to provide examples in this topic. Copy and save the template as `my-template.json` to follow along. After working through these examples, you can explore further by using any of your existing deployed AWS CloudFormation templates. You can obtain them from the AWS CloudFormation console.
 
+Adapted (not in the official docs): the logical ID is `DemoBucket` (hyphens are not allowed in logical IDs) and the trailing comma after `BucketName` is removed (invalid JSON).
+
 ```json
 {
   "Resources": {
@@ -146,13 +148,19 @@ The name `template` in the example code represents the imported AWS CloudFormati
 
 **Example**
 
+Adapted (not in the official docs): the logical ID passed to `getResource` is `'DemoBucket'`, matching `my-template.json`.
+
 ```javascript
 const cfnBucket = template.getResource('DemoBucket') as s3.CfnBucket;
 ```
 
+Adapted (not in the official docs): the logical ID passed to `getResource` is `'DemoBucket'`, matching `my-template.json`.
+
 ```javascript
 const cfnBucket = template.getResource('DemoBucket');
 ```
+
+Adapted (not in the official docs): the logical ID passed to `get_resource` is `"DemoBucket"`, matching `my-template.json`.
 
 ```python
 cfn_bucket = template.get_resource("DemoBucket")
@@ -250,6 +258,8 @@ Given this resource definition in the main template, the following code shows ho
 ```
 
 **Example**
+
+Adapted (not in the official docs): `loadNestedStack` uses the logical ID `'NestedStack'` of the main template (the source passes `'NestedTemplate'`).
 
 ```javascript
 // include nested stack when importing main stack

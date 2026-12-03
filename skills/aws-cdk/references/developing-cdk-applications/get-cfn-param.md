@@ -168,9 +168,9 @@ For CDK apps that contain multiple stacks, you can do the following:
 
 #### Provide parameter values with `cdk deploy` for applications with nested stacks
 
-The CDK CLI behavior when working with applications containing nested stacks is similar to multi-stack applications. The main difference is, if you want to deploy all stacks in a hierarchy, use the `'**'` wildcard. The `'*'` wildcard deploys all top-level stacks but will not select stacks nested in a hierarchy. The `'**'` wildcard selects all stacks, including stacks nested in a hierarchy. Note that a `NestedStack` is not a separately deployable stack: it is deployed together with its parent stack, so pass its parameter values from the parent stack.
+The CDK CLI behavior when working with applications containing nested stacks is similar to multi-stack applications. The main difference is, if you want to deploy all nested stacks, use the `'**'` wildcard. The `'*'` wildcard deploys all stacks but will not deploy nested stacks. The `'**'` wildcard deploys all stacks, including nested stacks.
 
-The following is an example that deploys stacks in a hierarchy while specifying the parameter value for one of them:
+The following is an example that deploys nested stacks while specifying the parameter value for one nested stack:
 
 ```
 $ cdk deploy '**' --parameters <MultiStackCdkApp/SecondStack>:<bucketNameParam>='<mysecondstackbucketname>'
@@ -185,8 +185,8 @@ For more information on `cdk deploy` command options, see [cdk deploy](https://d
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - The Markdown twin flattened the language tabs of the property table into consecutive tables. Only the tables for JavaScript / TypeScript and Python were kept (the second, identical JavaScript table was omitted).
 - Caution: `cdk deploy '*'` and `cdk deploy '**'` deploy every stack (the second also stacks nested in a hierarchy, not `NestedStack` constructs) with the parameter values given; check the target stacks before running them.
-- Corrected from the official docs: the source says `'**'` deploys nested stacks and lets the CLI set their parameters; a `NestedStack` is not an independent artifact (see core-concepts/stacks.md) and is deployed with its parent, so only stacks selected through the `'**'` hierarchy wildcard take `--parameters` from the CLI.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
+- Source inconsistency: the source says "if you want to deploy all nested stacks, use the `'**'` wildcard" and shows `--parameters` for one nested stack; https://docs.aws.amazon.com/cdk/v2/guide/stacks.html (retrieved 2026-12-02; core-concepts/stacks.md of this skill) describes a `NestedStack` as deployed with its parent stack rather than as an independent artifact, so the `'**'` wildcard and `--parameters` apply to stacks selected in a stack hierarchy, not to `NestedStack` constructs.
 
 ## Related
 

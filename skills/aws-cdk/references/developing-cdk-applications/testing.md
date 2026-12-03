@@ -186,6 +186,8 @@ module.exports = { StateMachineStack }
 ```
 Place the following code in `state_machine/state_machine_stack.py`:
 
+Adapted (not in the official docs): `Construct` is imported from `constructs` and `scope` is typed `Construct` (the Python `aws_cdk` package has no `Construct`).
+
 ```python
 from typing import List
 
@@ -275,7 +277,7 @@ app.synth()
 
 Our example stack includes a Lambda function that starts our state machine. We must provide the source code for this function so the CDK can bundle and deploy it as part of creating the Lambda function resource.
 - Create the folder `start-state-machine` in the app’s main directory.
-- In this folder, create at least one file. For example, you can save the following code in `start-state-machine/index.js`.
+- In this folder, create at least one file. For example, you can save the following code in `start-state-machines/index.js`.
 
   ```javascript
   exports.handler = async function (event, context) {
@@ -343,6 +345,8 @@ describe("StateMachineStack", () => {
 })
 ```
 
+Adapted (not in the official docs): the test variable is `stateMachineStack` so that it does not shadow the `StateMachineStack` class.
+
 ```javascript
 const { Capture, Match, Template } = require("aws-cdk-lib/assertions");
 const cdk = require("aws-cdk-lib");
@@ -372,6 +376,8 @@ describe("StateMachineStack", () => {
   })
 })
 ```
+
+Adapted (not in the official docs): the import path is `state_machine.state_machine_stack`, matching the file location of the stack.
 
 ```python
 from aws_cdk import aws_sns as sns
@@ -405,6 +411,8 @@ Now we can assert that the Lambda function and the Amazon SNS subscription were 
 
 **Example**
 
+Adapted (not in the official docs): the expected runtime is `nodejs18.x` to match `NODEJS_18_X` in the stack (the source expects `nodejs14.x`).
+
 ```javascript
     // Assert it creates the function with the correct properties...
     template.hasResourceProperties("AWS::Lambda::Function", {
@@ -415,6 +423,8 @@ Now we can assert that the Lambda function and the Amazon SNS subscription were 
     // Creates the subscription...
     template.resourceCountIs("AWS::SNS::Subscription", 1);
 ```
+
+Adapted (not in the official docs): the expected runtime is `nodejs18.x` to match `NODEJS_18_X` in the stack (the source expects `nodejs14.x`).
 
 ```python
 # Assert that we have created the function with the correct properties
@@ -650,6 +660,8 @@ export class DeadLetterQueue extends sqs.Queue {
 }
 ```
 
+Adapted (not in the official docs): `require` lines for `aws-cdk-lib/aws-sqs` and `aws-cdk-lib/aws-cloudwatch` are added so the definition is self-contained.
+
 ```javascript
 const sqs = require('aws-cdk-lib/aws-sqs');
 const cloudwatch = require('aws-cdk-lib/aws-cloudwatch');
@@ -671,6 +683,8 @@ class DeadLetterQueue extends sqs.Queue {
 
 module.exports = { DeadLetterQueue }
 ```
+
+Adapted (not in the official docs): imports of `Construct`, `aws_cloudwatch` and `aws_sqs` are added so the definition is self-contained.
 
 ```python
 from constructs import Construct
@@ -758,6 +772,8 @@ Don’t try to do too much in one test. Preferably, a test should test one and o
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Distance: AWS Lambda here is the AWS service; for Cloudflare Workers, Vercel Functions and Google Cloud Run functions see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 - Corrected from the official docs: Python `aws_cdk` has no `Construct` (use `from constructs import Construct`); the Python import name is `aws_cdk`, not `aws_cdk_lib`; the JavaScript test variable is `stateMachineStack` so it does not shadow the class; the expected runtime is `nodejs18.x` to match the stack's `NODEJS_18_X`; the Python import path follows the file location `state_machine/state_machine_stack.py`; the snapshot test is named `test_snapshot` so pytest collects it, and `snapshot` is a fixture argument supplied by the `syrupy` pytest plugin (`pip install syrupy`; pytest itself does not provide it); the `DeadLetterQueue` import path follows the file location `state_machine/dead_letter_queue.py`, not `app`.
+- Caution: the source creates the folder `start-state-machine` and then saves the code in `start-state-machines/index.js` (kept as written); save the file in the folder that the stack's `lambda.Code.fromAsset` call uses.
+- Caution: `cdk init --language=typescript` and `cdk init --language=javascript` generate a `jest.config.js` (core-concepts/projects.md of this skill). Jest stops with "Multiple configurations found" when both a config file and a `jest` key in `package.json` exist ("Implicit config resolution does not allow multiple configuration files."; https://github.com/jestjs/jest/blob/aa88f7cf0bfc7a3a2efbfcab97914886b22d4454/packages/jest-config/src/resolveConfigPath.ts, retrieved 2026-12-03). In a project created by `cdk init`, put the `jest` settings shown here into the generated `jest.config.js` instead of adding a `jest` key to `package.json`.
 
 ## Related
 

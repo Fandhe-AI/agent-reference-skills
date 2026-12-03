@@ -151,6 +151,8 @@ new s3.CfnBucket(this, 'amzn-s3-demo-bucket', {
 });
 ```
 
+Adapted (not in the official docs): the keyword argument is written `analytics_configurations=[` (the source has `analytics_configurations: [`, which is not valid Python).
+
 ```python
 s3.CfnBucket(self, "amzn-s3-demo-bucket",
     analytics_configurations=[
@@ -195,6 +197,8 @@ new cdk.CfnResource(this, 'amzn-s3-demo-bucket', {
 });
 ```
 
+Adapted (not in the official docs): the `properties` value is a dictionary literal `{...}` instead of `dict(...)` with `"Key": value` entries, which is not valid Python.
+
 ```python
 cdk.CfnResource(self, 'amzn-s3-demo-bucket',
   type="AWS::S3::Bucket",
@@ -220,6 +224,8 @@ The basic approach to get access to the L1 construct is to use `construct.node.d
 
 **Example**
 
+Adapted (not in the official docs): the L1 property is `analyticsConfigurations` (the source has the singular `analyticsConfiguration`).
+
 ```javascript
 // Get the CloudFormation resource
 const cfnBucket = bucket.node.defaultChild as s3.CfnBucket;
@@ -233,6 +239,8 @@ cfnBucket.analyticsConfigurations = [
 ];
 ```
 
+Adapted (not in the official docs): the L1 property is `analyticsConfigurations` (the source has the singular `analyticsConfiguration`).
+
 ```javascript
 // Get the CloudFormation resource
 const cfnBucket = bucket.node.defaultChild;
@@ -245,6 +253,8 @@ cfnBucket.analyticsConfigurations = [
   }
 ];
 ```
+
+Adapted (not in the official docs): the L1 property is `analytics_configurations` (the source has the singular `analytics_configuration`).
 
 ```python
 # Get the CloudFormation resource
@@ -297,6 +307,8 @@ b2 = s3.Bucket.fromCfnBucket(b1);
 b1 = new s3.CfnBucket(this, "buck09", { ...} );
 b2 = s3.Bucket.fromCfnBucket(b1);
 ```
+
+Adapted (not in the official docs): `from_cfn_bucket` is called on `s3.Bucket` (the source calls `s3.from_cfn_bucket` with a leading space).
 
 ```python
 b1 = s3.CfnBucket(self, "buck09", ...)

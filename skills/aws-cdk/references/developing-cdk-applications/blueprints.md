@@ -104,6 +104,8 @@ const myBucket = new Bucket(stack, 'MyBucket');
 
 Alternatively, you can use the `PropertyInjectors.of()` method:
 
+Adapted (not in the official docs): `import { Bucket } from 'aws-cdk-lib/aws-s3';` is added because the example uses `Bucket`.
+
 ```typescript
 import { App, Stack, PropertyInjectors } from 'aws-cdk-lib';
 import { Bucket } from 'aws-cdk-lib/aws-s3';

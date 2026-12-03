@@ -31,6 +31,8 @@ export class SecretsManagerStack extends cdk.Stack {
 }
 ```
 
+Adapted (not in the official docs): `const cdk = require("aws-cdk-lib");` is added because the example uses `cdk` (the source does not import it).
+
 ```javascript
 const cdk = require("aws-cdk-lib");
 const sm = require("aws-cdk-lib/aws-secretsmanager");

@@ -200,6 +200,8 @@ class CdkAppStack extends cdk.Stack {
 }
 ```
 
+Adapted (not in the official docs): `Construct` is imported from `constructs` and `scope` is typed `Construct` (the Python `aws_cdk` package has no `Construct`).
+
 ```python
 from constructs import Construct
 
@@ -306,6 +308,8 @@ We can then write additional scripts that use the `cdk-deploy-to` script to depl
 ./cdk-deploy-to.sh 123457689 us-east-1 "$@"
 ```
 
+Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file.
+
 ```bat
 @echo off
 rem cdk-deploy-to-test.bat
@@ -322,6 +326,8 @@ The following is an example that uses the `cdk-deploy-to` script to deploy to mu
 ./cdk-deploy-to.sh 135792468 us-west-1 "$@" || exit
 ./cdk-deploy-to.sh 246813579 eu-west-1 "$@"
 ```
+
+Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file.
 
 ```bat
 @echo off
@@ -341,6 +347,7 @@ call cdk-deploy-to 245813579 eu-west-1 %*
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Adapted from the official docs: the Windows wrapper double-quotes its paths and passes the script with `-File`; the `.bat` examples call `cdk-deploy-to` with `call` so that control returns to the calling batch file.
 - Corrected from the official docs: the Python `aws_cdk` package has no `Construct`; the example uses `scope: Construct` with `from constructs import Construct`.
+- Caution: the account IDs in the examples (`2383838383`, `8373873873`, `123457689`, `135792469`, `245813579`) are as written in the source and are not 12 digits; an AWS account ID is "A 12-digit number, such as 012345678901" (https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html, retrieved 2026-12-03). Replace them with your own 12-digit account IDs.
 
 ## Related
 

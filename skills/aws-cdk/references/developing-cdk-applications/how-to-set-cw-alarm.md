@@ -36,6 +36,8 @@ const metric = new cloudwatch.Metric({
 });
 ```
 
+Adapted (not in the official docs): the Python argument is `dimensions_map` (the source has `dimensionsMap`, which the Python `Metric` does not accept).
+
 ```python
 metric = cloudwatch.Metric(
     namespace="MyNamespace",
