@@ -906,16 +906,18 @@ The following example describes all instances with a `test` tag. As long as ther
 
 The below expression to return all tags with the `test` tag in an array. Any tags that are not the `test` tag contain a `null` value.
 
+Adapted (not in the official docs): the query filters the parent volumes (`Volumes[?Tags[?Value == `test`]]`) so that volumes with a matching tag are returned; the official `Volumes[*].Tags[?Value == `test`]` extracts only the matching tags.
+
 ```BASH
 $ aws ec2 describe-volumes \
-    --query 'Volumes[*].Tags[?Value == `test`]'
+    --query 'Volumes[?Tags[?Value == `test`]]'
 ```
 
 **To exclude volumes with the specified tag**
 
 The following example describes all instances without a `test` tag. Using a simple `?Value != `test`` expression does not work for excluding a volume as volumes can have multiple tags. As long as there is another tag beside `test` attached to the volume, the volume is still returned in the results.
 
-To exclude all volumes with the `test` tag, start with the below expression to return all tags with the `test` tag in an array. Any tags that are not the `test` tag contain a `null` value.
+To exclude all volumes with the `test` tag, start with the below expression, which extracts for each volume an array of its tags that have the `test` value. It does not return the volumes themselves: a volume without a `test` tag yields an empty array (`[]`), not `null`.
 
 ```BASH
 $ aws ec2 describe-volumes \
@@ -1015,6 +1017,7 @@ The `jq` utility provides you a way to transform your output on the client-side 
 - Corrected from the official docs: the filter-expression syntax is `<listName>[?<expression> <comparator> <expression>]` (the source omits `<listName>[` and the `?` is detached), the pipe syntax is `<expression> | <expression>` (the source has a stray `]`), and the `describe-volumes` server-side filter is `attachment.status` (the source uses `status`).
 - Corrected from the official docs: example outputs are aligned with the expressions shown (the `Volumes[*]` output includes the middle volume `vol-2e410a47`, the `InstanceId` array output is wrapped in `[` `]`, trailing commas that made the JSON invalid are removed, and the label names `Id` / `VId` and `VolumeType` match the `--query` expressions).
 - Corrected from the official docs: `--output yaml-stream` streams page by page and applies `--query` to each page, unlike `json` / `yaml` (the source groups all three as a single query run).
+- Adapted from the official docs: the first `test` tag example filters the parent volumes (`Volumes[?Tags[?Value == `test`]]`) because the official `Volumes[*].Tags[?Value == `test`]` returns only the matching tags, and non-matching tags are dropped by the filter projection (volumes without a match give `[]`, not `null`).
 
 ## Related
 

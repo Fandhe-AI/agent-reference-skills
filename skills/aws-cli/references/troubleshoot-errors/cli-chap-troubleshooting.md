@@ -225,10 +225,15 @@ command not found: aws
 If the `aws` command cannot be found after first installing or updating the AWS CLI, it might not have been fully installed. Try reinstalling by following the steps for your platform in [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).  
 
 **Possible cause: The AWS CLI does not have permissions (Linux)**  
-If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Run the following command with the `PATH` to your AWS CLI installation,to provide `[chmod](https://en.wikipedia.org/wiki/Chmod)` permissions to the AWS CLI:  
+If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Check the permissions of the installed files and of the `PATH` entry first, then fix only the file or directory that lacks `execute` permission using `[chmod](https://en.wikipedia.org/wiki/Chmod)`:  
+
+Adapted (not in the official docs): the recursive `sudo chmod -R 755 /usr/local/aws-cli/` is replaced by inspecting the target and changing only the entries that lack execute permission.
 
 ```
-$ sudo chmod -R 755 {{/usr/local/aws-cli/}}
+$ command -v aws
+$ ls -ld {{/usr/local/aws-cli/}} {{/usr/local/bin/aws}}
+$ sudo chmod 755 {{/usr/local/aws-cli/}}
+$ sudo chmod 755 {{/usr/local/bin/aws}}
 ```
 
 **Possible cause: The operating system `PATH` was not updated during installation**  
@@ -568,7 +573,7 @@ For additional help with your AWS CLI issues, visit the [AWS CLI community](http
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the Topics list is omitted, the "Back to top" links are omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the source says "Possible cause: Your TLS version needs to be updated **"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
-- Safety: `sudo chmod -R 755` changes the permissions of the installation directory as root; replace the path with the installation location of your own AWS CLI. The `ntpd` / `ntpdate` commands operate the system time service as root.
+- Adapted from the official docs: the recursive `sudo chmod -R 755` over the whole installation directory is replaced by checking the permissions and PATH and changing only the entries that lack execute permission. Replace the example paths with your own installation. The `ntpd` / `ntpdate` commands operate the system time service as root.
 - Caution: the source keeps the typographical oddities `CERTIFICATE_ VERIFY_FAILED` and the trailing space in "Your TLS version needs to be updated ", and the deliberately malformed JSON of the Invalid JSON section; they are kept as written.
 
 ## Related
