@@ -10,7 +10,7 @@ Many AWS service operations can return more results than fit in a single respons
 
 ### How pagination works
 
-When you call a paginated API operation, the service returns a fixed maximum number of items per response. If the total number of items exceeds this maximum, the service includes a pagination token in the response. The specific name of this token varies by service—common names include `NextToken`, `Marker`, `ContinuationToken`, and `ExclusiveStartKey`. To request the next page, you pass this token value in the corresponding request parameter of your next call.
+When you call a paginated API operation, the service returns a fixed maximum number of items per response. If the total number of items exceeds this maximum, the service includes a pagination token in the response. The specific name of this token varies by service—common names include `NextToken`, `Marker`, `ContinuationToken`, and `LastEvaluatedKey` (the response-side name in DynamoDB; its value is passed to the next request as `ExclusiveStartKey`). To request the next page, you pass this token value in the corresponding request parameter of your next call.
 
 Most paginated operations also support a parameter that controls the maximum number of items returned per page. Common names for this parameter include `MaxResults`, `MaxItems`, `MaxKeys`, `MaxRecords`, and `Limit`.
 
@@ -30,10 +30,12 @@ Consult your specific SDK's developer guide for the paginator syntax and usage p
 
 Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html
 
+Adapted (not in the official docs): the `{{...}}` highlight markup around the option is removed so the command is runnable.
+
 ```
 $ aws s3api list-objects \
     --bucket amzn-s3-demo-bucket \
-    {{--no-paginate}}
+    --no-paginate
 {
     "Contents": [
 ...
@@ -72,6 +74,8 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (retrieved 2026-12-02): the source page has no code; the AWS CLI v2 row of the support table names `--no-paginate`, and this example shows that option.
+- Adapted from the official docs: the source example wraps `--no-paginate` in `{{...}}` highlight markup, which the shell does not expand and the AWS CLI would reject as an unknown argument; the markup is removed.
+- The token name in a response can differ from the request parameter that receives it (for example DynamoDB returns `LastEvaluatedKey` and the next request takes it as `ExclusiveStartKey`). The text of the source page lists `ExclusiveStartKey` among the token names; it is the request-side name, and the response-side name was corrected here.
 
 ## Related
 
