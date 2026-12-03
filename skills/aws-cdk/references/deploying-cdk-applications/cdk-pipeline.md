@@ -269,14 +269,6 @@ MyPipelineStack(app, "MyPipelineStack",
 app.synth()
 ```
 
-In `src/main/java/com/myorg/MyPipelineStack.java` (may vary if your project folder isn’t named `my-pipeline`):
-
-In `src/main/java/com/myorg/MyPipelineApp.java` (may vary if your project folder isn’t named `my-pipeline`):
-
-In `src/MyPipeline/MyPipelineStack.cs` (may vary if your project folder isn’t named `my-pipeline`):
-
-In `src/MyPipeline/Program.cs` (may vary if your project folder isn’t named `my-pipeline`):
-
 You must deploy a pipeline manually once. After that, the pipeline keeps itself up to date from the source code repository. So be sure that the code in the repo is the code you want deployed. Check in your changes and push to GitHub, then deploy:
 
 ```
@@ -492,18 +484,6 @@ class MyPipelineStack(cdk.Stack):
         pipeline.add_stage(MyPipelineAppStage(self, "test",
             env=cdk.Environment(account="111111111111", region="eu-west-1")))
 ```
-
-Create the new file `src/main/java/com.myorg/MyPipelineLambdaStack.java` to hold our application stack containing a Lambda function.
-
-Create the new file `src/main/java/com.myorg/MyPipelineAppStage.java` to hold our stage.
-
-Edit `src/main/java/com.myorg/MyPipelineStack.java` to add the stage to our pipeline.
-
-Create the new file `src/MyPipeline/MyPipelineLambdaStack.cs` to hold our application stack containing a Lambda function.
-
-Create the new file `src/MyPipeline/MyPipelineAppStage.cs` to hold our stage.
-
-Edit `src/MyPipeline/MyPipelineStack.cs` to add the stage to our pipeline.
 
 Every application stage added by `addStage()` results in the addition of a corresponding pipeline stage, represented by a ` [StageDeployment](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines.StageDeployment.html) ` instance returned by the `addStage()` call. You can add pre-deployment or post-deployment actions to the stage by calling its `addPre()` or `addPost()` method.
 
