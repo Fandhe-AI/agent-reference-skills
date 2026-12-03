@@ -304,7 +304,7 @@ When you use this synthesizer, the following process is performed during deploym
 | IAM role | Lookup role | cdk-hnb659fds-lookup-role-<ACCOUNT>-<REGION> | This role is used when the CDK CLI needs to perform environmental context lookups.<br />The trust policy of this role controls who can look up information in the environment. |
 | IAM role | File publishing role | cdk-hnb659fds-file-publishing-role-<ACCOUNT>-<REGION> | This role is used to upload assets to the Amazon S3 staging bucket. It is assumed from the deploy role. |
 | IAM role | Image publishing role | cdk-hnb659fds-image-publishing-role-<ACCOUNT>-<REGION> | This role is used to upload Docker images to the Amazon ECR staging repository. It is assumed from the deploy role. |
-| SSM parameter | Bootstrap version parameter | /cdk-bootstrap/hnb659fds/<version> | The version of the bootstrap template. It is used by the bootstrap template and the CDK CLI to validate requirements. |
+| SSM parameter | Bootstrap version parameter | /cdk-bootstrap/hnb659fds/version | The version of the bootstrap template. It is used by the bootstrap template and the CDK CLI to validate requirements. |
 
 One way to customize CDK stack synthesis, is by modifying the [`DefaultStackSynthesizer`](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.DefaultStackSynthesizer.html). You can customize this synthesizer for a single CDK stack using the `synthesizer` property of your `Stack` instance. You can also modify `DefaultStackSynthesizer` for all stacks in your CDK app using the `defaultStackSynthesizer` property of your `App` instance.
 
@@ -343,6 +343,7 @@ The default bootstrap template satisfies the `LegacyStackSynthesizer` bootstrap 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/customize-synth.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/customize-synth.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The image of the deployment process using `CliCredentialsStackSynthesizer` is not reproduced.
+- Corrected from the official docs: the source says "/cdk-bootstrap/hnb659fds/<version>"; the same skill's bootstrapping-env.md page (https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html, retrieved 2026-12-02) shows the error "SSM parameter /cdk-bootstrap/hnb659fds/version not found", so the parameter name ends in the literal `version`. The bootstrap template version number is stored as the parameter's value.
 
 ## Related
 

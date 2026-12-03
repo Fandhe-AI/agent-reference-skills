@@ -72,11 +72,13 @@ aws s3 ls --profile <my-dev-profile>
 
 After completing this step, our `config` file will look like the following:
 
+Adapted (not in the official docs): changed `sso_role_name = <fullAccess>` to `<FullAccess>` to match the **FullAccess** permission set selected in the earlier step.
+
 ```
 [profile <my-dev-profile>]
 sso_session = <my-sso>
 sso_account_id = <123456789011>
-sso_role_name = <fullAccess>
+sso_role_name = <FullAccess>
 region = <us-west-2>
 output = <json>
 
@@ -144,6 +146,7 @@ $ aws sso login --profile <my-dev-profile>
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "the * AWS Command Line Interface User Guide*"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Adapted (not in the official docs): `sso_role_name` in the example `config` file is `<FullAccess>`, matching the permission set name selected with the arrow keys earlier on this page (the source writes `<fullAccess>`; role names are case-sensitive).
 
 ## Related
 

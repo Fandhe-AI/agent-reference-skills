@@ -229,7 +229,7 @@ new MyPipelineStack(app, 'MyPipelineStack', {
 app.synth();
 ```
 
-In `my-pipeline/my-pipeline-stack.py` (may vary if your project folder isn’t named `my-pipeline`):
+In `my_pipeline/my_pipeline_stack.py` (may vary if your project folder isn’t named `my-pipeline`):
 
 ```python
 import aws_cdk as cdk
@@ -464,7 +464,7 @@ class MyPipelineAppStage(cdk.Stage):
         lambdaStack = MyLambdaStack(self, "LambdaStack")
 ```
 
-Edit `my_pipeline/my-pipeline-stack.py` to add the stage to our pipeline.
+Edit `my_pipeline/my_pipeline_stack.py` to add the stage to our pipeline.
 
 ```python
 import aws_cdk as cdk
@@ -592,11 +592,13 @@ stage.addPost(new ShellStep("validate", {
 }));
 ```
 
+Adapted (not in the official docs): fixed the doubled quotes in `commands=[''../tests/validate.sh'']` (a Python syntax error) to `commands=['../tests/validate.sh']`.
+
 ```python
 # stage was returned by pipeline.add_stage
 
 stage.add_post(ShellStep("validate",
-  commands=[''../tests/validate.sh'']
+  commands=['../tests/validate.sh']
 ))
 ```
 
@@ -606,40 +608,46 @@ To use outputs, expose the `CfnOutput` object you’re interested in. Then, pass
 
 **Example**
 
+Adapted (not in the official docs): the `CfnOutput` is held in a local variable `loadBalancerAddress` and that variable is passed to `envFromCfnOutputs` (the source assigns it to `this.loadBalancerAddress` but reads `lbStack.loadBalancerAddress`, which is a different object and is undefined).
+
 ```javascript
 // given a stack lbStack that exposes a load balancer construct as loadBalancer
-this.loadBalancerAddress = new cdk.CfnOutput(lbStack, 'LbAddress', {
+const loadBalancerAddress = new cdk.CfnOutput(lbStack, 'LbAddress', {
   value: `https://${lbStack.loadBalancer.loadBalancerDnsName}/`
 });
 
 // pass the load balancer address to a shell step
 stage.addPost(new ShellStep("lbaddr", {
-  envFromCfnOutputs: {lb_addr: lbStack.loadBalancerAddress},
+  envFromCfnOutputs: {lb_addr: loadBalancerAddress},
   commands: ['echo $lb_addr']
 }));
 ```
 
+Adapted (not in the official docs): the `CfnOutput` is held in a local variable `loadBalancerAddress` and that variable is passed to `envFromCfnOutputs` (the source assigns it to `this.loadBalancerAddress` but reads `lbStack.loadBalancerAddress`, which is a different object and is undefined).
+
 ```javascript
 // given a stack lbStack that exposes a load balancer construct as loadBalancer
-this.loadBalancerAddress = new cdk.CfnOutput(lbStack, 'LbAddress', {
+const loadBalancerAddress = new cdk.CfnOutput(lbStack, 'LbAddress', {
   value: `https://${lbStack.loadBalancer.loadBalancerDnsName}/`
 });
 
 // pass the load balancer address to a shell step
 stage.addPost(new ShellStep("lbaddr", {
-  envFromCfnOutputs: {lb_addr: lbStack.loadBalancerAddress},
+  envFromCfnOutputs: {lb_addr: loadBalancerAddress},
   commands: ['echo $lb_addr']
 }));
 ```
+
+Adapted (not in the official docs): the `CfnOutput` is held in a local variable `load_balancer_address` and that variable is passed to `env_from_cfn_outputs` (the source reads `lb_stack.load_balancer_address`, which was never set), and the missing comma after the `env_from_cfn_outputs` argument was added.
 
 ```python
 # given a stack lb_stack that exposes a load balancer construct as load_balancer
-self.load_balancer_address = cdk.CfnOutput(lb_stack, "LbAddress",
+load_balancer_address = cdk.CfnOutput(lb_stack, "LbAddress",
     value=f"https://{lb_stack.load_balancer.load_balancer_dns_name}/")
 
 # pass the load balancer address to a shell step
 stage.add_post(ShellStep("lbaddr",
-    env_from_cfn_outputs={"lb_addr": lb_stack.load_balancer_address}
+    env_from_cfn_outputs={"lb_addr": load_balancer_address},
     commands=["echo $lb_addr"]))
 ```
 
@@ -649,26 +657,7 @@ Bringing in files from the source repository is appropriate if the files are dir
 
 **Example**
 
-```javascript
-const source = CodePipelineSource.gitHub('OWNER/REPO', 'main');
-
-const pipeline = new CodePipeline(this, 'Pipeline', {
-  pipelineName: 'MyPipeline',
-  synth: new ShellStep('Synth', {
-    input: source,
-    commands: ['npm ci', 'npm run build', 'npx cdk synth']
-  })
-});
-
-const stage = pipeline.addStage(new MyPipelineAppStage(this, 'test', {
-  env: { account: '111111111111', region: 'eu-west-1' }
-}));
-
-stage.addPost(new ShellStep('validate', {
-  input: source,
-  commands: ['sh ../tests/validate.sh']
-}));
-```
+Adapted (not in the official docs): changed `sh ../tests/validate.sh` to `sh tests/validate.sh`, because a step with `input: source` runs in the root of the source fileset, so `../tests/validate.sh` is outside the input.
 
 ```javascript
 const source = CodePipelineSource.gitHub('OWNER/REPO', 'main');
@@ -687,9 +676,34 @@ const stage = pipeline.addStage(new MyPipelineAppStage(this, 'test', {
 
 stage.addPost(new ShellStep('validate', {
   input: source,
-  commands: ['sh ../tests/validate.sh']
+  commands: ['sh tests/validate.sh']
 }));
 ```
+
+Adapted (not in the official docs): changed `sh ../tests/validate.sh` to `sh tests/validate.sh`, because a step with `input: source` runs in the root of the source fileset, so `../tests/validate.sh` is outside the input.
+
+```javascript
+const source = CodePipelineSource.gitHub('OWNER/REPO', 'main');
+
+const pipeline = new CodePipeline(this, 'Pipeline', {
+  pipelineName: 'MyPipeline',
+  synth: new ShellStep('Synth', {
+    input: source,
+    commands: ['npm ci', 'npm run build', 'npx cdk synth']
+  })
+});
+
+const stage = pipeline.addStage(new MyPipelineAppStage(this, 'test', {
+  env: { account: '111111111111', region: 'eu-west-1' }
+}));
+
+stage.addPost(new ShellStep('validate', {
+  input: source,
+  commands: ['sh tests/validate.sh']
+}));
+```
+
+Adapted (not in the official docs): changed `sh ../tests/validate.sh` to `sh tests/validate.sh`, because a step with `input: source` runs in the root of the source fileset, so `../tests/validate.sh` is outside the input.
 
 ```python
 source   = CodePipelineSource.git_hub("OWNER/REPO", "main")
@@ -706,13 +720,15 @@ stage = pipeline.add_stage(MyApplicationStage(self, "test",
             env=cdk.Environment(account="111111111111", region="eu-west-1")))
 
 stage.add_post(ShellStep("validate", input=source,
-    commands=["sh ../tests/validate.sh"],
+    commands=["sh tests/validate.sh"],
 ))
 ```
 
 Getting the additional files from the synth step is appropriate if your tests need to be compiled, which is done as part of synthesis.
 
 **Example**
+
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
 
 ```javascript
 const synthStep = new ShellStep('Synth', {
@@ -731,10 +747,12 @@ const stage = pipeline.addStage(new MyPipelineAppStage(this, 'test', {
 
 // run a script that was transpiled from TypeScript during synthesis
 stage.addPost(new ShellStep('validate', {
-  input: synthStep,
+  input: synthStep.addOutputDirectory('tests'),
   commands: ['node tests/validate.js']
 }));
 ```
+
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
 
 ```javascript
 const synthStep = new ShellStep('Synth', {
@@ -753,10 +771,12 @@ const stage = pipeline.addStage(new MyPipelineAppStage(this, "test", {
 
 // run a script that was transpiled from TypeScript during synthesis
 stage.addPost(new ShellStep('validate', {
-  input: synthStep,
+  input: synthStep.addOutputDirectory('tests'),
   commands: ['node tests/validate.js']
 }));
 ```
+
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `add_output_directory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
 
 ```python
 synth_step = ShellStep("Synth",
@@ -774,8 +794,8 @@ stage = pipeline.add_stage(MyApplicationStage(self, "test",
 
 # run a script that was compiled during synthesis
 stage.add_post(ShellStep("validate",
-    input=synth_step,
-    commands=["node test/validate.js"],
+    input=synth_step.add_output_directory("tests"),
+    commands=["node tests/validate.js"],
 ))
 ```
 
@@ -831,6 +851,10 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Caution: the `AdministratorAccess` execution policy and `--trust <PIPELINE-ACCOUNT-NUMBER>` in the bootstrap examples are intentionally broad. Narrow `--cloudformation-execution-policies` for real use, and trust only a pipeline account that deploys code you trust, as the page's own warning says.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac; CDK for Terraform is out of scope.
 - The GitHub connection in the examples uses a personal access token stored in Secrets Manager under the name `github-token`; no token value is included on the page.
+- Adapted (not in the official docs): the `CfnOutput` examples pass a local variable (`loadBalancerAddress` / `load_balancer_address`) to `envFromCfnOutputs` / `env_from_cfn_outputs`, and the Python example has the missing comma after that argument.
+- Adapted (not in the official docs): the validation examples with `input: source` use `sh tests/validate.sh` instead of `sh ../tests/validate.sh` (the working directory is the root of the input), and the synth-step examples publish the `tests` directory with `addOutputDirectory('tests')` / `add_output_directory("tests")` (the method is documented in the `aws-cdk-lib` pipelines README, https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/pipelines/README.md, retrieved 2026-12-04) and run `node tests/validate.js` (the Python example's `test/validate.js` was changed to `tests/validate.js` to match). The Python `commands=[''../tests/validate.sh'']` quoting error was fixed to `['../tests/validate.sh']`.
+- Corrected from the official docs: the source says "my-pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
+- Corrected from the official docs: the source says "my_pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
 
 ## Related
 

@@ -67,6 +67,8 @@ App
 
 The following is an example of our application code:
 
+Adapted (not in the official docs): replaced the reserved word `function` used as a variable name with `lambdaFunction`.
+
 ```typescript
 const app = new cdk.App();
 const myStack = new cdk.Stack(app, 'MyStack');
@@ -75,7 +77,7 @@ const bucket = new s3.Bucket(myStack, 'Bucket');
 const distribution = new cloudfront.Distribution(myStack, 'Distribution', {
   defaultBehavior: { origin: new origins.S3Origin(bucket) }
 });
-const function = new lambda.Function(myStack, 'Function', {
+const lambdaFunction = new lambda.Function(myStack, 'Function', {
   // function properties
 });
 
@@ -102,6 +104,8 @@ App
 
 And the refactored code would be:
 
+Adapted (not in the official docs): replaced the reserved word `function` used as a variable name with `lambdaFunction`.
+
 ```typescript
 // Refactored structure
 const app = new cdk.App();
@@ -115,7 +119,7 @@ const distribution = new cloudfront.Distribution(webStack, 'Distribution', {
 
 // Original MyStack with just the function
 const myStack = new cdk.Stack(app, 'MyStack');
-const function = new lambda.Function(myStack, 'Function', {
+const lambdaFunction = new lambda.Function(myStack, 'Function', {
   // function properties
 });
 
@@ -129,8 +133,10 @@ Without CDK refactoring, these changes would cause AWS CloudFormation to create 
 
 With CDK refactoring, the CDK CLI detects these path changes and uses AWS CloudFormation’s refactoring capabilities to preserve the underlying resources. When you run `cdk refactor`, the CLI shows you the changes it will make:
 
+Adapted (not in the official docs): added `--unstable=refactor`, which the source says all commands that use this feature require.
+
 ```
-$ cdk refactor
+$ cdk refactor --unstable=refactor
 
 The following resources were moved or renamed:
 
@@ -221,8 +227,10 @@ In this file:
 - Values represent the new locations in the same format.
 To use an override file with the CDK CLI:
 
+Adapted (not in the official docs): added `--unstable=refactor`, which the source says all commands that use this feature require.
+
 ```bash
-cdk refactor --override-file=overrides.json
+cdk refactor --unstable=refactor --override-file=overrides.json
 ```
 
 ### Refactoring stacks across multiple environments
@@ -276,9 +284,11 @@ cdk deploy <stack filter>
 
 If you want to include refactoring as part of the workflow, the following is a basic example:
 
+Adapted (not in the official docs): added `--unstable=refactor`, which the source says all commands that use this feature require.
+
 ```bash
 ...
-cdk refactor <stack filter>
+cdk refactor --unstable=refactor <stack filter>
 cdk deploy <stack filter>
 ...
 ```
@@ -288,17 +298,21 @@ You can also have refactoring as a separate step in your pipeline.
  **Handling refactor failures**
 Be aware that `cdk refactor` will fail if your code includes actual resource modifications alongside refactoring. Since you’re calling refactor automatically in your pipeline, you need to handle potential failures:
 
+Adapted (not in the official docs): added `--unstable=refactor`; replaced `|| true` (which ran `cdk deploy` after a failed refactor) with a stop on failure, so the pipeline halts until the changes are separated or the mapping is fixed.
+
 ```bash
-# Allow refactoring to fail but continue the pipeline
-cdk refactor <stack filter> || true
+# Stop the pipeline if refactoring fails; separate the changes or fix the mapping, then retry
+cdk refactor --unstable=refactor <stack filter> || { echo "cdk refactor failed: separate resource changes from the refactor or fix the mapping" >&2; exit 1; }
 cdk deploy <stack filter>
 ```
 
 Alternatively, you might want to ensure that no deployment happens until you’ve run a successful refactor:
 
+Adapted (not in the official docs): added `--unstable=refactor`.
+
 ```bash
 # Only deploy if refactoring succeeds
-cdk refactor <stack filter> && cdk deploy <stack filter>
+cdk refactor --unstable=refactor <stack filter> && cdk deploy <stack filter>
 ```
 
  **Best practices for CI/CD environments**
@@ -317,6 +331,8 @@ To get started with the CDK Toolkit Library’s `refactor` action, see [Perform 
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/refactor.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/refactor.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac; CDK for Terraform is out of scope.
+- Adapted (not in the official docs): the examples use `lambdaFunction` instead of `function` (a reserved word in JavaScript / TypeScript), and every `cdk refactor` example includes `--unstable=refactor`, which the source says "You must provide the `--unstable=refactor` option with all commands that use this feature."
+- Adapted (not in the official docs): the "Handling refactor failures" example no longer uses `|| true`; the pipeline stops when `cdk refactor` fails, because continuing to `cdk deploy` after a failed refactor would deploy the changes that the refactor rejected (replacement of the renamed or moved resources).
 
 ## Related
 

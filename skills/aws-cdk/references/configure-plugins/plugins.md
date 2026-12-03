@@ -151,9 +151,12 @@ await toolkit.pluginHost.load('./path/to/another-plugin');
 // The plugin's functionality will be available to the toolkit
 ```
 
+Adapted (not in the official docs): wrapped the CommonJS (`require`) example in an `async` function, because top-level `await` is not available in CommonJS modules.
+
 ```javascript
 const { Toolkit } = require('@aws-cdk/toolkit-lib');
 
+async function main() {
 // Create a Toolkit instance
 const toolkit = new Toolkit();
 
@@ -166,6 +169,12 @@ await toolkit.pluginHost.load('./path/to/another-plugin');
 
 // Now proceed with other CDK Toolkit Library operations
 // The plugin's functionality will be available to the toolkit
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
 ```
 
 The `load()` method takes a single parameter, `moduleSpec`, which is the name or path of the plugin module to load. This can be either:
@@ -432,6 +441,7 @@ To learn more about CDK Toolkit plugins, see the [AWS CDK Toolkit Plugin Contrac
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "the * AWS SDK for JavaScript v3 documentation*"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Adapted (not in the official docs): the CommonJS `require` example runs inside `async function main()` instead of using top-level `await`, which CommonJS modules do not support.
 
 ## Related
 

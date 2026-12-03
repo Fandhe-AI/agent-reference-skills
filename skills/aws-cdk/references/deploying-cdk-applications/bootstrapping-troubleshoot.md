@@ -46,7 +46,7 @@ If a bucket with the same name exists and you don’t want to delete it, determi
 - Use the AWS CLI `aws cloudformation describe-stack-resources --stack-name <CDKToolkit> --region <Region>` command to view the resources in your bootstrap stack and check if the bucket is listed.
 - In the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation), locate the `CDKToolkit` stack. Then, on the **Resources** tab, check if the bucket exists.
 
-If the bucket is associated with a bootstrap stack, determine if the bootstrap stack is in the same Region that you are attempting to bootstrap. If it is, your environment is already bootstrapped and you should be able to start using the CDK to deploy applications into your environment. If the Amazon S3 bucket is associated with a bootstrap stack in a different Region, you’ll need to determine what to do. Possible resolutions include renaming the existing Amazon S3 bucket, deleting the current Amazon S3 bucket if its not being used, or using a new name for the Amazon S3 bucket you are attempting to create.
+If the bucket is associated with a bootstrap stack, determine if the bootstrap stack is in the same Region that you are attempting to bootstrap. If it is, your environment is already bootstrapped and you should be able to start using the CDK to deploy applications into your environment. If the Amazon S3 bucket is associated with a bootstrap stack in a different Region, you’ll need to determine what to do. Possible resolutions include deleting the current Amazon S3 bucket if its not being used, or using a new name for the Amazon S3 bucket you are attempting to create.
 
 If you are unable to locate an Amazon S3 bucket with the same name in your account, it may exist in a different account. To resolve this, you’ll need to customize bootstrapping to create new names for all of your bootstrap resources or for just your Amazon S3 bucket. To create new names for all bootstrap resources, you can modify the qualifier. To create a new name for only your Amazon S3 bucket, you can provide a new bucket name.
 
@@ -142,6 +142,7 @@ We recommend that you proactively bootstrap each AWS environment that you plan t
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-troubleshoot.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept.
+- Corrected from the official docs: the source says "renaming the existing Amazon S3 bucket, deleting the current Amazon S3 bucket"; the words "renaming the existing Amazon S3 bucket, " were removed; https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html (retrieved 2026-12-04) states that "After you create a general purpose bucket, you can't change its name or Region." The existing bucket therefore cannot be renamed; use a new qualifier or a new bucket name (`--bootstrap-bucket-name`) as described on this page.
 
 ## Related
 

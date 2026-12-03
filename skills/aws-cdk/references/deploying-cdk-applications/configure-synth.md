@@ -131,13 +131,15 @@ When you synthesize a CDK stack to produce a CloudFormation template, logical ID
 
 #### TypeScript
 
+Adapted (not in the official docs): changed `scope: cdk.Construct` (not available in AWS CDK v2) to `scope: Construct`, imported from `constructs`.
+
 ```javascript
 import * as cdk from 'aws-cdk-lib';
 import { Construct} from 'constructs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 
 export class MyCdkAppStack extends cdk.Stack {
-  constructor(scope: cdk.Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
     // Define the S3 bucket
@@ -172,6 +174,8 @@ module.exports = { MyCdkAppStack }
 
 #### Python
 
+Adapted (not in the official docs): restored the return annotation `-> None` (the Markdown twin shows `- None`).
+
 ```python
 import aws_cdk as cdk
 from constructs import Construct
@@ -179,7 +183,7 @@ from aws_cdk import Stack
 from aws_cdk import aws_s3 as s3
 
 class MyCdkAppStack(Stack):
-  def __init__(self, scope: Construct, construct_id: str, **kwargs) - None:
+  def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
     super().__init__(scope, construct_id, **kwargs)
 
     s3.Bucket(self, 'MyBucket',
@@ -292,6 +296,8 @@ module.exports = { MyCustomAppStack }
 
 #### Python
 
+Adapted (not in the official docs): restored the return annotation `-> None` (the Markdown twin shows `- None`).
+
 ```python
 import aws_cdk as cdk
 from constructs import Construct
@@ -303,7 +309,7 @@ from aws_cdk import (
 
 # Define the Bar construct
 class Bar(Construct):
-    def __init__(self, scope: Construct, id: str) - None:
+    def __init__(self, scope: Construct, id: str) -> None:
         super().__init__(scope, id)
 
         # Define an S3 bucket inside of Bar
@@ -314,7 +320,7 @@ class Bar(Construct):
 
 # Define the Foo construct
 class Foo(Construct):
-    def __init__(self, scope: Construct, id: str) - None:
+    def __init__(self, scope: Construct, id: str) -> None:
         super().__init__(scope, id)
 
         # Create an instance of Bar inside Foo
@@ -322,7 +328,7 @@ class Foo(Construct):
 
 # Define the CDK stack
 class MyCustomAppStack(Stack):
-    def __init__(self, scope: Construct, id: str, **kwargs) - None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # Instantiate Foo construct in the stack
@@ -352,6 +358,8 @@ If the default CDK synthesis behavior doesn’t suit your needs, you can customi
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: C#, Go, Java, csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin rendered the language tabs as `#### [ Label ]` groups. Each kept tab (TypeScript, JavaScript, Python) is written as a subsection named after its label; the Java, C# and Go tabs, their file-name label lines and their one-line prose were omitted.
+- Corrected from the official docs: the source says "scope: cdk.Construct"; `Construct` is exported by the `constructs` package in AWS CDK v2 (the page's other examples import it with `import { Construct } from 'constructs'`), so the example uses `scope: Construct`.
+- Adapted (not in the official docs): the Python examples use `-> None` for the `__init__` return annotation; the Markdown twin shows `- None`, which is a syntax error.
 
 ## Related
 

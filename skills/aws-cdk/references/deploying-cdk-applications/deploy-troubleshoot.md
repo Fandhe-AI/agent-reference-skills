@@ -14,6 +14,8 @@ When deploying CDK applications that contain AWS Identity and Access Management 
 
 The following is a basic example of creating an IAM role that can be assumed by Amazon CloudWatch Logs using its service principal:
 
+Adapted (not in the official docs): changed the managed policy name `CloudWatchLogsFullAccess` (no such AWS managed policy) to `CloudWatchLogsFullAccess`.
+
 ```javascript
 import * as cdk from 'aws-cdk-lib';
 import * as iam from 'aws-cdk-lib/aws-iam';
@@ -27,7 +29,7 @@ export class MyCdkProjectStack extends cdk.Stack {
     const cloudWatchLogsRole = new iam.Role(this, 'CloudWatchLogsRole', {
       assumedBy: new iam.ServicePrincipal('logs.amazonaws.com'), // This is for CloudWatch Logs
       managedPolicies: [
-        iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSCloudWatchLogsFullAccess')
+        iam.ManagedPolicy.fromAwsManagedPolicyName('CloudWatchLogsFullAccess')
       ]
     });
 
@@ -55,6 +57,8 @@ If you are unable to upgrade to AWS CDK v2.150.0 or newer, you must upgrade to a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/deploy-troubleshoot.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/deploy-troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the example's `fromAwsManagedPolicyName('service-role/AWSCloudWatchLogsFullAccess')` names a policy that does not exist; the AWS managed policy is `CloudWatchLogsFullAccess` (arn:aws:iam::aws:policy/CloudWatchLogsFullAccess). The example uses it, and the policy grants full CloudWatch Logs access, so narrow it for real use.
+- Adapted (not in the official docs): the example fence uses `CloudWatchLogsFullAccess` instead of `service-role/AWSCloudWatchLogsFullAccess`.
 
 ## Related
 
