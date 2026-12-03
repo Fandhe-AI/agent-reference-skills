@@ -108,7 +108,7 @@
 | `PutObjectTagging` | Sets the supplied tag-set to an object that already exists in a bucket. | [operations-4.md](operations-4.md#putobjecttagging) |
 | `PutPublicAccessBlock` | Creates or modifies the `PublicAccessBlock` configuration for an Amazon S3 bucket. | [operations-4.md](operations-4.md#putpublicaccessblock) |
 | `RenameObject` | Renames an existing object in a directory bucket that uses the S3 Express One Zone storage class. | [operations-4.md](operations-4.md#renameobject) |
-| `RestoreObject` | This functionality is not supported for Amazon S3 on Outposts. | [operations-4.md](operations-4.md#restoreobject) |
+| `RestoreObject` | Restores an archived copy of an object back into Amazon S3 (not supported for Amazon S3 on Outposts). | [operations-4.md](operations-4.md#restoreobject) |
 | `SelectObjectContent` | This action filters the contents of an Amazon S3 object based on a simple structured query language (SQL) statement. | [operations-4.md](operations-4.md#selectobjectcontent) |
 | `UpdateBucketMetadataAnnotationTableConfiguration` | Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. | [operations-4.md](operations-4.md#updatebucketmetadataannotationtableconfiguration) |
 | `UpdateBucketMetadataInventoryTableConfiguration` | Enables or disables a live inventory table for an S3 Metadata configuration on a general purpose bucket. | [operations-4.md](operations-4.md#updatebucketmetadatainventorytableconfiguration) |
