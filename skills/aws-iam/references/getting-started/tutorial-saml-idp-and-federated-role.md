@@ -190,6 +190,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### JSON
 
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
@@ -208,6 +210,7 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
     },
     "IdentityProviderAddPrivateKey": {
       "Type": "String",
+      "NoEcho": true,
       "Description": "Optional private key for decrypting SAML assertions. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.",
       "Default": ""
     },
@@ -307,7 +310,7 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
                 "Federated": {"Ref": "SAMLProvider"}
               },
               "Action": [
-                "sts:AssumeRole",
+                "sts:AssumeRoleWithSAML",
                 "sts:SetSourceIdentity",
                 "sts:TagSession"
               ],
@@ -360,6 +363,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### YAML
 
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Description: '[AWSDocs] IAM: tutorial_saml-idp-and-federated-role'
@@ -378,6 +383,7 @@ Parameters:
 
   IdentityProviderAddPrivateKey:
     Type: String
+    NoEcho: true
     Description: Optional private key for decrypting SAML assertions. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.
     Default: ""
 
@@ -487,7 +493,7 @@ Resources:
             Principal:
               Federated: !Ref SAMLProvider
             Action:
-              - 'sts:AssumeRole'
+              - 'sts:AssumeRoleWithSAML'
               - 'sts:SetSourceIdentity'
               - 'sts:TagSession'
             Condition:
@@ -520,7 +526,8 @@ Outputs:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp-and-federated-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp-and-federated-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the template parameter `IdentityProviderAddPrivateKey` has no `NoEcho` attribute. The CloudFormation documentation (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02) says that setting `NoEcho` to `true` makes CloudFormation return the parameter value masked as asterisks for calls that describe the stack or stack events, so without it a private key entered as a parameter value is not masked; treat the key as a secret.
+- Adapted from the official docs: `NoEcho: true` was added to `IdentityProviderAddPrivateKey` (the official template has no `NoEcho`, so the key would be shown in describe-stack output; CloudFormation documentation https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02). Do not embed a real private key in the template body or its `Default`; pass it as a parameter value at stack creation and treat it as a secret.
+- Adapted from the official docs: the role trust policy `Action` was changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML` (JSON and YAML); the official template allows `sts:AssumeRole` for a `Federated` SAML provider principal, which does not permit SAML sign-in (IAM documentation: a trust policy for SAML federation uses `sts:AssumeRoleWithSAML`).
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
 

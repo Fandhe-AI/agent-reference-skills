@@ -160,6 +160,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### JSON
 
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
@@ -178,6 +180,7 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
     },
     "IdentityProviderAddPrivateKey": {
       "Type": "String",
+      "NoEcho": true,
       "Description": "Optional private key for decrypting SAML assertions. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.",
       "Default": ""
     },
@@ -231,6 +234,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### YAML
 
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Description: '[AWSDocs] IAM: tutorial_saml-idp'
@@ -249,6 +254,7 @@ Parameters:
 
   IdentityProviderAddPrivateKey:
     Type: String
+    NoEcho: true
     Description: Optional private key for decrypting SAML assertions. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.
     Default: ""
 
@@ -311,7 +317,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the source says the `ProviderName` output is `my-saml-stack-saml-provider` "if you used the default naming", while the `IdentityProviderName` parameter description in the template says an empty name gives an auto-generated name like '{StackName}-{UniqueId}' (the `Name` property is `AWS::NoValue` when empty; the `ProviderName` output and the `Name` tag use `${AWS::StackName}-saml-provider`). The text is kept verbatim.
-- Caution: the template parameter `IdentityProviderAddPrivateKey` has no `NoEcho` attribute. The CloudFormation documentation (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02) says that setting `NoEcho` to `true` makes CloudFormation return the parameter value masked as asterisks for calls that describe the stack or stack events, so without it a private key entered as a parameter value is not masked; treat the key as a secret.
+- Adapted from the official docs: `NoEcho: true` was added to `IdentityProviderAddPrivateKey` (the official template has no `NoEcho`, so the key would be shown in describe-stack output; CloudFormation documentation https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02). Do not embed a real private key in the template body or its `Default`; pass it as a parameter value at stack creation and treat it as a secret.
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
 
