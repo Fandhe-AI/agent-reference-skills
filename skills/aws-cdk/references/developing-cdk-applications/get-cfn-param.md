@@ -166,11 +166,11 @@ For CDK apps that contain multiple stacks, you can do the following:
   $ cdk deploy <--all> --parameters <MySecondDeployedStack>:<bucketNameParam>='<mynewbucketname>'
   ```
 
-#### Provide parameter values with `cdk deploy` for applications with nested stacks
+#### Provide parameter values with `cdk deploy` for applications with stack hierarchies
 
-The CDK CLI behavior when working with applications containing nested stacks is similar to multi-stack applications. The main difference is, if you want to deploy all nested stacks, use the `'**'` wildcard. The `'*'` wildcard deploys all stacks but will not deploy nested stacks. The `'**'` wildcard deploys all stacks, including nested stacks.
+The CDK CLI behavior when working with applications containing a hierarchy of stacks (for example, the stages of a CDK Pipelines app) is similar to multi-stack applications. The main difference is, if you want to deploy all stacks in the hierarchy, use the `'**'` wildcard. The `'*'` wildcard deploys all top-level stacks but will not deploy the stacks below them in the hierarchy. The `'**'` wildcard deploys all stacks, including the stacks in the hierarchy. Parameters do not propagate to nested stacks (`NestedStack` constructs); pass their values from the parent stack with the `parameters` property of `NestedStack`.
 
-The following is an example that deploys nested stacks while specifying the parameter value for one nested stack:
+The following is an example that deploys all stacks in the hierarchy while specifying the parameter value for one stack:
 
 ```
 $ cdk deploy '**' --parameters <MultiStackCdkApp/SecondStack>:<bucketNameParam>='<mysecondstackbucketname>'
@@ -186,7 +186,8 @@ For more information on `cdk deploy` command options, see [cdk deploy](https://d
 - The Markdown twin flattened the language tabs of the property table into consecutive tables. Only the tables for JavaScript / TypeScript and Python were kept (the second, identical JavaScript table was omitted).
 - Caution: `cdk deploy '*'` and `cdk deploy '**'` deploy every stack (the second also stacks nested in a hierarchy, not `NestedStack` constructs) with the parameter values given; check the target stacks before running them.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
-- Source inconsistency: the source says "if you want to deploy all nested stacks, use the `'**'` wildcard" and shows `--parameters` for one nested stack; https://docs.aws.amazon.com/cdk/v2/guide/stacks.html (retrieved 2026-12-02; core-concepts/stacks.md of this skill) describes a `NestedStack` as deployed with its parent stack rather than as an independent artifact, so the `'**'` wildcard and `--parameters` apply to stacks selected in a stack hierarchy, not to `NestedStack` constructs.
+- Corrected from the official docs: the source says "applications containing nested stacks is similar to multi-stack applications. The main difference is, if you want to deploy all nested stacks, use the `'**'` wildcard. The `'*'` wildcard deploys all stacks but will not deploy nested stacks. The `'**'` wildcard deploys all stacks, including nested stacks."; the `cdk deploy` reference (https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html, retrieved 2026-12-03) says that `--all` and `*` "will only match stacks on the top level" of a hierarchy of stacks, that `**` matches all stacks in the hierarchy, and that "Parameters do not propagate to nested stacks. To pass parameters to nested stacks, use the `NestedStack` construct."; aws-cdk-lib v2.278.0 `NestedStack` (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/nested-stack.ts) takes them in its `parameters` property. This shows that `'**'` and `--parameters` apply to stacks in a hierarchy, not to `NestedStack` constructs (the heading "for applications with nested stacks" is changed accordingly).
+- Corrected from the official docs: the source says "deploys nested stacks while specifying the parameter value for one nested stack"; the same `cdk deploy` reference shows that the example deploys all stacks in the hierarchy and sets the parameter of one of those stacks.
 
 ## Related
 

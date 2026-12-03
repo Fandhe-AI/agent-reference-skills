@@ -30,7 +30,7 @@ Once you have your `credentials` and `config` files configured, you can specify 
 
 You can specify the environment for each stack by using the ` [env](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.Stack.html#env) ` property of the `Stack` construct. This property defines an account and Region to use. You can pass hard-coded values to this property or pass environment variables that are offered by the CDK.
 
-To pass environment variables, use the `AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION` environment variables. These environment variables can pass values from your `credentials` and `config` files. You can also use logic within your CDK code to determine the values of these environment variables.
+To pass environment variables, use the `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION` environment variables. These environment variables can pass values from your `credentials` and `config` files. You can also use logic within your CDK code to determine the values of these environment variables.
 
 ### Environment precedence with the AWS CDK
 
@@ -38,7 +38,7 @@ If you use multiple methods of specifying environments, the AWS CDK adheres to t
 
 1. Hard-coded values specified with the `env` property of the `Stack` construct.
 
-1. `AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION` environment variables specified with the `env` property of the `Stack` construct.
+1. `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION` environment variables specified with the `env` property of the `Stack` construct.
 
 1. Environment information associated with the profile from your `credentials` and `config` files and passed to the CDK CLI using the `--profile` option.
 
@@ -78,17 +78,21 @@ Use the `env` property of the `Stack` construct to specify AWS environment value
 
 **Example**
 
+Adapted (not in the official docs): the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
+
 ```javascript
-const envEU  = { account: '2383838383', region: 'eu-west-1' };
-const envUSA = { account: '8373873873', region: 'us-west-2' };
+const envEU  = { account: '238383838383', region: 'eu-west-1' };
+const envUSA = { account: '837873873873', region: 'us-west-2' };
 
 new MyFirstStack(app, 'first-stack-us', { env: envUSA });
 new MyFirstStack(app, 'first-stack-eu', { env: envEU });
 ```
 
+Adapted (not in the official docs): the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
+
 ```python
-env_EU = cdk.Environment(account="8373873873", region="eu-west-1")
-env_USA = cdk.Environment(account="2383838383", region="us-west-2")
+env_EU = cdk.Environment(account="837873873873", region="eu-west-1")
+env_USA = cdk.Environment(account="238383838383", region="us-west-2")
 
 MyFirstStack(app, "first-stack-us", env=env_USA)
 MyFirstStack(app, "first-stack-eu", env=env_EU)
@@ -302,38 +306,42 @@ We can then write additional scripts that use the `cdk-deploy-to` script to depl
 
 **Example**
 
+Adapted (not in the official docs): the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
+
 ```bash
 #!/usr/bin/env bash
 # cdk-deploy-to-test.sh
-./cdk-deploy-to.sh 123457689 us-east-1 "$@"
+./cdk-deploy-to.sh 123456789012 us-east-1 "$@"
 ```
 
-Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file.
+Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file, and the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
 
 ```bat
 @echo off
 rem cdk-deploy-to-test.bat
-call cdk-deploy-to 135792469 us-east-1 %*
+call cdk-deploy-to 135792469012 us-east-1 %*
 ```
 
 The following is an example that uses the `cdk-deploy-to` script to deploy to multiple environments. If the first deployment fails, the process stops:
 
 **Example**
 
+Adapted (not in the official docs): the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
+
 ```bash
 #!/usr/bin/env bash
 # cdk-deploy-to-prod.sh
-./cdk-deploy-to.sh 135792468 us-west-1 "$@" || exit
-./cdk-deploy-to.sh 246813579 eu-west-1 "$@"
+./cdk-deploy-to.sh 135792468012 us-west-1 "$@" || exit
+./cdk-deploy-to.sh 246813579012 eu-west-1 "$@"
 ```
 
-Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file.
+Adapted (not in the official docs): `cdk-deploy-to` is run with `call` so that control returns to this batch file, and the account IDs are 12-digit placeholders (the source uses IDs that are not 12 digits).
 
 ```bat
 @echo off
 rem cdk-deploy-to-prod.bat
-call cdk-deploy-to 135792469 us-west-1 %* || exit /B
-call cdk-deploy-to 245813579 eu-west-1 %*
+call cdk-deploy-to 135792469012 us-west-1 %* || exit /B
+call cdk-deploy-to 245813579012 eu-west-1 %*
 ```
 
 ## Notes
@@ -343,11 +351,11 @@ call cdk-deploy-to 245813579 eu-west-1 %*
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - One reference-only sentence ("To learn more about these files, see Configuration and credential file settings in the AWS Command Line Interface User Guide.") was omitted because its emphasis markers cannot be made valid without changing the wording.
 - Caution: `removalPolicy: cdk.RemovalPolicy.DESTROY` in the examples deletes the bucket when the stack is deleted; do not use it for buckets that hold data you need to keep.
-- Source inconsistency: this page says to use the `AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION` environment variables (description and precedence list), while its "Specify environments using environment variables" section and the Environments page (https://docs.aws.amazon.com/cdk/v2/guide/environments.html) use `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION`; both texts are kept verbatim.
+- Corrected from the official docs: the source says "`AWS_DEFAULT_ACCOUNT` and `AWS_DEFAULT_REGION`"; aws-cdk-lib v2.278.0 `cx-api` (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/cx-api/lib/cxapi.ts, retrieved 2026-12-03) defines `DEFAULT_ACCOUNT_ENV = 'CDK_DEFAULT_ACCOUNT'` and `DEFAULT_REGION_ENV = 'CDK_DEFAULT_REGION'`, which shows that the variables in the description and the precedence list are `CDK_DEFAULT_ACCOUNT` and `CDK_DEFAULT_REGION` (as in the "Specify environments using environment variables" section of this page).
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Adapted from the official docs: the Windows wrapper double-quotes its paths and passes the script with `-File`; the `.bat` examples call `cdk-deploy-to` with `call` so that control returns to the calling batch file.
 - Corrected from the official docs: the Python `aws_cdk` package has no `Construct`; the example uses `scope: Construct` with `from constructs import Construct`.
-- Caution: the account IDs in the examples (`2383838383`, `8373873873`, `123457689`, `135792469`, `245813579`) are as written in the source and are not 12 digits; an AWS account ID is "A 12-digit number, such as 012345678901" (https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html, retrieved 2026-12-03). Replace them with your own 12-digit account IDs.
+- Corrected from the official docs: the source uses the account IDs `2383838383`, `8373873873`, `123457689`, `135792469`, `135792468`, `246813579` and `245813579`; the AWS Account Management reference (https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html, retrieved 2026-12-03) defines the AWS account ID as "A 12-digit number, such as 012345678901", so the examples use 12-digit placeholders (replace them with your own account IDs).
 
 ## Related
 
