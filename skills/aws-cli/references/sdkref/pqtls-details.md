@@ -96,7 +96,9 @@ On Linux, Python dynamically links against the system's shared libssl. Having Op
 
 For Amazon Linux 2023 (AL2023.12 or higher), enable PQ TLS with:
 
-`sudo update-crypto-policies --set DEFAULT:PQ`
+Adapted (not in the official docs): `sudo` is removed from the command; it changes the system-wide crypto policy and must be run as root (for example from a root shell), after confirming the change is intended.
+
+`update-crypto-policies --set DEFAULT:PQ`
 
 For more information, see [Enable Post-Quantum Cryptography (PQC) on AL2023](https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html).
 
@@ -127,6 +129,7 @@ There are currently no plans to support the following language SDKs and tools:
 - Mechanical change: the tabbed content of the Python section is written as headings; the text is unchanged.
 - Mechanical change: the Topics list of the source is omitted; its entries are the sections of this page.
 - Caution: the example link labelled "AWS Promotional Credit's" points to https://crates.io/crates/aws-sdk-paymentcryptography/versions.
+- Adapted from the official docs: the AL2023 example `sudo update-crypto-policies --set DEFAULT:PQ` is shown without `sudo`; the command requires root privileges because it changes the system-wide crypto policy.
 
 ## Related
 

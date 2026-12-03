@@ -76,6 +76,7 @@ The following SDKs support the features and settings described in this topic. An
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (retrieved 2026-12-02): the source page has no code; the AWS CLI v2 row of the support table names `--no-paginate`, and this example shows that option.
 - Adapted from the official docs: the source example wraps `--no-paginate` in `{{...}}` highlight markup, which the shell does not expand and the AWS CLI would reject as an unknown argument; the markup is removed.
 - The token name in a response can differ from the request parameter that receives it (for example DynamoDB returns `LastEvaluatedKey` and the next request takes it as `ExclusiveStartKey`). The text of the source page lists `ExclusiveStartKey` among the token names; it is the request-side name, and the response-side name was corrected here.
+- Source inconsistency: the source text says "all AWS SDKs provide paginator abstractions", but its own support table lists SDK for C++ and SDK for JavaScript 2.x as not supported (manual token handling required); the intro is kept verbatim, and paginators are not available in those two SDKs.
 
 ## Related
 
