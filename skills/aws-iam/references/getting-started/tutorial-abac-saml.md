@@ -36,11 +36,11 @@ When you use the ABAC tutorial for SAML, you must perform additional steps to cr
 
 #### Step 3A: Create the SAML role
 
-Create a single role that trusts your SAML identity provider and the `test-session-tags` user that you created in step 1. The ABAC tutorial uses separate roles with different role tags. Because you are passing session tags from your SAML IdP, you need only one role. To learn how to create a SAML-based role, see [Create a role for SAML 2.0 federation (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html). 
+Create a single role that trusts your SAML identity provider. The ABAC tutorial uses separate roles with different role tags. Because you are passing session tags from your SAML IdP, you need only one role. To learn how to create a SAML-based role, see [Create a role for SAML 2.0 federation (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html). 
 
 Name the role `access-session-tags`. Attach the `access-same-project-team` permissions policy to the role. Edit the role trust policy to use the following policy. For detailed instructions on how to edit the trust relationship of a role, see [Update a role trust policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html).
 
-The following role trust policy allows your SAML identity provider and the `test-session-tags` user to assume the role. When they assume the role, they must pass the three specified session tags. The `sts:TagSession` action is required to allow passing session tags.
+The following role trust policy allows your SAML identity provider to assume the role. When it assumes the role, it must pass the three specified session tags. The `sts:TagSession` action is required to allow passing session tags.
 
 *JSON*
 
@@ -128,6 +128,7 @@ You've now successfully completed all of the steps necessary to use SAML session
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_abac-saml.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_abac-saml.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source asks to trust the `test-session-tags` user from step 1, but step 1 skips IAM user creation and the trust policy shown contains only a Federated principal, so both places now describe trusting only the SAML identity provider.
 - Distance: this page describes SAML session tags in IAM only; for GitHub Actions OIDC federation see `github-docs`, and for organization administration of other vendors see `anthropic-admin-platform` and `openai-platform-ops`.
 
 ## Related

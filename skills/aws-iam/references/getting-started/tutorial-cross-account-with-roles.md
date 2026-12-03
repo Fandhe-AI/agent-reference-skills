@@ -368,7 +368,7 @@ When David needs to make an update to the **Destination** account from code, he 
 
    The response from the `AssumeRole` call includes the temporary credentials with an `AccessKeyId` and a `SecretAccessKey`. It also includes an `Expiration` time that indicates when the credentials expire and you must request new ones. When you set up role chaining with the AWS SDK, many credential providers automatically refresh credentials before they expire.
 
-1. With the temporary credentials, David makes an `s3:PutObject` call to update the `amzn-s3-demo-bucket-shared-container` bucket. They would pass the credentials to the API call as the `AuthParams` parameter. Because the temporary role credentials have only read and write access to the `amzn-s3-demo-bucket-shared-container` bucket, any other actions in the Destination account are denied.
+1. With the temporary credentials, David makes an `s3:PutObject` call to update the `amzn-s3-demo-bucket-shared-container` bucket. They would configure the `AccessKeyId`, `SecretAccessKey` and `SessionToken` from the temporary credentials on the SDK client or credentials provider, which then signs the request. Because the temporary role credentials have only read and write access to the `amzn-s3-demo-bucket-shared-container` bucket, any other actions in the Destination account are denied.
 
 For a code example (using Python), see [Switch to an IAM role (AWS API)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-api.html).
 
@@ -379,6 +379,7 @@ You have completed the cross-account API access tutorial. You created a role to 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says to pass the credentials to the `PutObject` call as an `AuthParams` parameter, which is not a parameter of that API; the temporary credentials are set on the SDK client or credentials provider that signs the request.
 - Caution: the example policy uses `"Resource": "*"` for `s3:ListAllMyBuckets`, which does not support resource-level restriction in this example; the example account IDs and credentials (`AKIAIOSFODNN7EXAMPLE` and similar) are placeholders from the page.
 - Source inconsistency: the source says "arn:aws:iam::{{111122223333}}:role/UpdateData" in its deny policies; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) states in the same page that "The Destination account has an account ID of 999999999999, so the role ARN is `arn:aws:iam::999999999999:role/UpdateData`", so the placeholder stands for the Destination account ID.
 - Source inconsistency: the source says "aws s3 ls s3://shared-container"; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) names the bucket `amzn-s3-demo-bucket-shared-container` everywhere else in the same page.

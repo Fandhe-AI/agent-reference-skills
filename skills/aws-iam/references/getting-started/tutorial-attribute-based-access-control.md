@@ -412,7 +412,7 @@ The `access-same-project-team` policy that is attached to the roles allows the e
    - `access-peg-engineering`
    - `access-peg-quality-assurance`
    - `access-uni-engineering`
-   - `access-peg-quality-assurance`
+   - `access-uni-quality-assurance`
    - `access-cen-engineering`
 
    For more information about switching roles in the AWS Management Console, see [Switch from a user to an IAM role (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html).
@@ -429,11 +429,11 @@ The `access-same-project-team` policy that is attached to the roles allows the e
   <tr><td rowspan="3">access-peg-engineering</td><td>test-access-peg-eng</td><td>Allowed</td></tr>
   <tr><td>test-access-uni-eng</td><td>Denied</td></tr>
   <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
-  <tr><td rowspan="2">access-peg-quality-assurance</td><td>test-access-peg-qas</td><td>Allowed</td></tr>
+  <tr><td rowspan="3">access-peg-quality-assurance</td><td>test-access-peg-qas</td><td>Allowed</td></tr>
   <tr><td>test-access-uni-eng</td><td>Denied</td></tr>
   <tr><td rowspan="2">access-uni-engineering</td><td>test-access-uni-eng</td><td>Allowed</td></tr>
   <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
-  <tr><td>access-peg-quality-assurance</td><td>test-access-uni-qas</td><td>Allowed</td></tr>
+  <tr><td>test-access-uni-qas</td><td>Denied</td></tr>
 </tbody>
 </table>
 
@@ -449,6 +449,7 @@ You've now successfully completed all of the steps necessary to use tags for att
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Images: the source page has diagrams or screenshots that are not reproduced here.
 - Caution: the example policy uses `"Resource": "*"` (including `secretsmanager:*`), and relies on tag conditions to restrict access; review the conditions before reusing it, because a broader policy applied to the same identities removes the restriction.
+- Corrected from the official docs: the source's update/delete expected-results table lists `access-peg-quality-assurance` as Allowed on `test-access-uni-qas`, and its role-switching list repeats `access-peg-quality-assurance` where `access-uni-quality-assurance` is meant. The policy requires `access-project`, `access-team` and `cost-center` to match, so the Pegasus QA role is Denied on the Unicorn QA secret; both places are corrected.
 
 ## Related
 
