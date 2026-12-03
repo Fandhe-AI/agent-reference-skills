@@ -182,7 +182,7 @@ If you are able to make a connection, you need to recompile OpenSSL and Python t
 
 To ensure the SDK or CLI does not negotiate for anything earlier than TLS 1.2, you need to recompile OpenSSL and Python. First copy the following content to create a script and run it:
 
-Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
+Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building (set `OPENSSL_SHA256` / `PYTHON_SHA256` to the published values first), uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
 
 ```bash
 #!/usr/bin/env bash
@@ -192,9 +192,11 @@ OPENSSL_VERSION="3.5.7"
 OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_2"
 PYTHON_VERSION="3.10.20"
 PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_2"
-# Expected SHA-256 of each tarball, taken from the distributor's published checksums
-: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
-: "${PYTHON_SHA256:?set PYTHON_SHA256}"
+# Expected SHA-256 of each tarball: copy the published values (see Notes) before running
+#   OpenSSL: https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz.sha256
+#   Python:  https://www.python.org/downloads/release/python-31020/ ("SHA-256 checksum" of the Gzipped source tarball)
+OPENSSL_SHA256="<SHA-256 published by openssl.org>"
+PYTHON_SHA256="<SHA-256 published by python.org>"
 
 WORKDIR="$(mktemp -d)"
 cd "$WORKDIR"
@@ -247,7 +249,7 @@ TLS 1.3 is a prerequisite to enable post-quantum cryptography, which may require
 
 The following are the modified build instructions:
 
-Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
+Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building (set `OPENSSL_SHA256` / `PYTHON_SHA256` to the published values first), uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
 
 ```bash
 #!/usr/bin/env bash
@@ -257,9 +259,11 @@ OPENSSL_VERSION="3.5.7"
 OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_3"
 PYTHON_VERSION="3.10.20"
 PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_3"
-# Expected SHA-256 of each tarball, taken from the distributor's published checksums
-: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
-: "${PYTHON_SHA256:?set PYTHON_SHA256}"
+# Expected SHA-256 of each tarball: copy the published values (see Notes) before running
+#   OpenSSL: https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz.sha256
+#   Python:  https://www.python.org/downloads/release/python-31020/ ("SHA-256 checksum" of the Gzipped source tarball)
+OPENSSL_SHA256="<SHA-256 published by openssl.org>"
+PYTHON_SHA256="<SHA-256 published by python.org>"
 
 WORKDIR="$(mktemp -d)"
 cd "$WORKDIR"
@@ -292,6 +296,7 @@ make install > /dev/null
 - Adapted (not in the official docs): the source says "install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``"; changed to ``$HOME/opt/openssl-with-min-tls1_2`` and ``$HOME/opt/python-with-min-tls1_2`` to match the adapted build script, which installs without sudo.
 - Adapted (not in the official docs): the source says "(that is, ``/opt/python-with-min-tls1_2/bin/python3``)"; changed to ``$HOME/opt/python-with-min-tls1_2/bin/python3`` to match the adapted build script, which installs without sudo.
 <!-- markdownlint-disable-file MD049 -->
+- Adapted from the official docs: `OPENSSL_SHA256` and `PYTHON_SHA256` in the build scripts are placeholders; replace them with the SHA-256 values that the distributors publish for the tarballs: `https://www.openssl.org/source/openssl-3.5.7.tar.gz.sha256` (the `.sha256` file next to the tarball) and the "SHA-256 checksum" column of the "Gzipped source tarball" row on https://www.python.org/downloads/release/python-31020/ (both retrieved 2026-12-03). `sha256sum -c` stops the script while a placeholder is left in place.
 
 ## Related
 
