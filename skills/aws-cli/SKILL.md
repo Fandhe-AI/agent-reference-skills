@@ -9,11 +9,11 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1 部（概要・ガイドの表記・インストールと初期設定）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1・2 部（概要・表記・インストール・初期設定・設定・環境変数・補完・リトライ・プロキシ・エンドポイント）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
 
-- 収録済み（ガイド）: 下の 3 カテゴリ（overview 7・about-the-aws-cli 2・get-started 8 ページ。"Examples for the AWS CLI" は `cli-chap-using.md` に統合）
+- 収録済み（ガイド）: 下の 4 カテゴリ（overview 7・about-the-aws-cli 2・get-started 8・configure-the-aws-cli 7 ページ。"Examples for the AWS CLI" は `cli-chap-using.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（各ページの全 waiter。dms / ec2 / rds は分割ページ。サービス一覧は `references/cli-waiters/README.md`）
-- 未収録（今後追加）: 設定ファイル・環境変数・SSO・認証の各手順、出力形式・ページネーション・`--query` 等の使い方、高レベルコマンド（`aws s3` 等）のガイド
+- 未収録（今後追加）: SSO・認証の各手順、出力形式・ページネーション・`--query` 等の使い方、高レベルコマンド（`aws s3` 等）のガイド
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記、waiter は AWS CLI v2 command reference からの生成物）。
 
@@ -27,6 +27,7 @@ skills/aws-cli/
     overview/            # ガイド: CLI とは・設定と認証の概要・使い方・v1 → v2 移行・アンインストール
     about-the-aws-cli/   # ガイド: 例の表記規約・関連リソース
     get-started/         # ガイド: 前提条件・インストール・過去版・ソースビルド・Docker・Credential Daemon・初期設定
+    configure-the-aws-cli/  # ガイド: 設定・環境変数・補完・リトライ・プロキシ・エンドポイント
     cli-waiters/         # 機械生成: aws <service> wait（<service>.md。dms / ec2 / rds は -1 / -2 ... に分割）
 ```
 
@@ -45,6 +46,7 @@ skills/aws-cli/
 - waiter ページの `## Signature / Usage` に waiter ごとの説明（ポーリング間隔・最大試行回数・失敗時の終了コード 255）と Synopsis・Examples・Output、`## Options / Props` に waiter ごとのオプションがある。Global Options と全コマンド共通の `--cli-input-json` / `--generate-cli-skeleton` 等は省いている（各ページの Notes のとおり）
 - 短いページは関連ページの `###` の節に統合してある（統合した URL は Notes の `- Source:` 行）。コードの無いページには同スキルの関連ページから `Snippet taken from <URL>` の行付きで転記してある
 - `curl ... | bash` と `irm ... | iex` の install script は、ダウンロード・内容確認・実行の 3 段に分けてある。公式 fence の誤り（署名の `curl`、PowerShell の出力名、Dockerfile の行番号）も直してある（いずれも `Adapted` 行付き）
+- ロール例の `--profile user1` は quickstart と同じ `Adapted`。PowerShell のタブは外してある
 - 版: ガイドの Document history の最新エントリは 2025-03-20、取得日は 2026-12-02
 - API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、lambda / lambda-web / lambda-core は aws-lambda
 
@@ -55,11 +57,13 @@ skills/aws-cli/
 | AWS CLI のインストール・更新（Linux / macOS / Windows。install script・snap・PKG・MSI・`aws update`）、過去版、ソースビルド（autotools・MSYS2）、公式 Docker イメージ（ECR Public / Docker Hub）、前提条件（AWS アカウント・IAM 認証情報） | get-started | [README](references/get-started/README.md) |
 | 初回設定（`aws configure` / `aws configure sso` / `aws login`、credentials / config ファイルの手動編集）、AWS Credential Daemon（credsd・`credential_process`） | get-started | [README](references/get-started/README.md) |
 | アンインストール、AWS CLI とは、設定と認証情報の優先順位（オプション・環境変数・assume role・SSO・credentials / config ファイル）、認証方式の選び方、Examples for the AWS CLI、v1 → v2 移行（upgrade debug mode・v1-to-v2 Migration Tool） | overview | [README](references/overview/README.md) |
+| `~/.aws/config` / `credentials` の書式・named profile・`aws configure set/get/list`・設定項目一覧、環境変数、グローバルオプション（`--no-verify-ssl` 等） | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
+| コマンド補完（bash / zsh / tcsh / PowerShell）、リトライ（standard / adaptive）、HTTP プロキシ、エンドポイント（`--endpoint-url`・`AWS_ENDPOINT_URL_<SERVICE>`・FIPS・dual-stack・account-based） | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
 | ガイドの例の表記規約（プロンプト・置換テキスト・出力）、関連ドキュメント・SDK・ツールのリンク | about-the-aws-cli | [README](references/about-the-aws-cli/README.md) |
 | CloudFormation・CloudFront・ACM / ACM PCA・CloudWatch・Cloud Control・AppConfig・CodeDeploy (deploy)・Prometheus (amp)・Bedrock AgentCore control の完了・検証・存在を待ちたい（`aws cloudformation wait stack-create-complete`、`aws cloudfront wait distribution-deployed`、`aws acm wait certificate-validated`、`aws cloudwatch wait alarm-exists`、`aws cloudcontrol wait resource-request-success`、`aws appconfig wait deployment-complete`、`aws deploy wait deployment-successful`、`aws amp wait workspace-active` 等） | cli-waiters | [README](references/cli-waiters/README.md) |
 | DynamoDB のテーブル・export / import（`aws dynamodb wait table-exists` / `table-not-exists` / `export-completed` / `import-completed`）、DocumentDB（`aws docdb wait db-instance-available`）、`aws dsql wait cluster-active` の完了を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
-| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。waiter 名の英字順に分割。各ページの先頭: `ec2-1.md` `bundle-task-complete` `ec2-2.md` `instance-exists` `ec2-3.md` `internet-gateway-exists` `ec2-4.md` `secondary-network-create-complete` `ec2-5.md` `spot-instance-request-fulfilled` `ec2-6.md` `virtual-edge-network-gateway-route-table-delete-complete` `ec2-7.md` `vpc-peering-connection-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| コンテナ・ロードバランサー・キャッシュの状態を待ちたい（`aws ecs wait services-stable` / `tasks-running`、`aws eks wait cluster-active` / `nodegroup-active`、`aws ecr wait image-scan-complete`、`aws elbv2 wait load-balancer-available` / `target-in-service`、`aws elb wait instance-in-service`、`aws elb-proxy wait proxy-active`、`aws elasticache wait replication-group-available`、`aws elasticbeanstalk wait environment-updated`） | cli-waiters | [README](references/cli-waiters/README.md) |
+| EC2 のインスタンス・AMI・NAT ゲートウェイ等の状態を待ちたい（`aws ec2 wait instance-running` / `instance-stopped` / `image-available` / `nat-gateway-available` 等。waiter 名の英字順に `ec2-1.md`〜`ec2-7.md` へ分割。先頭の waiter は README） | cli-waiters | [README](references/cli-waiters/README.md) |
+| コンテナ・ロードバランサー・キャッシュの状態を待ちたい（`aws ecs wait services-stable` / `tasks-running`、`aws eks wait cluster-active` / `nodegroup-active`、`aws ecr wait image-scan-complete`、`aws elbv2 wait load-balancer-available` / `target-in-service`、`aws elb wait instance-in-service`、`aws elasticache wait replication-group-available`、`aws elasticbeanstalk wait environment-updated`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | DMS のレプリケーションタスクの状態を待ちたい（`aws dms wait replication-task-ready` 等。`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、その他は `dms-1.md`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | RDS・Neptune の DB・グラフの状態を待ちたい（`aws rds wait db-instance-available` / `db-cluster-available` 等の `db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`aws neptune wait db-instance-available`、`aws neptune-graph wait graph-available` 等） | cli-waiters | [README](references/cli-waiters/README.md) |
 | IAM のロール等の存在、Lambda 関数の作成・更新の完了を待ちたい（`aws iam wait role-exists` / `instance-profile-exists`、`aws lambda wait function-active-v2` / `function-updated-v2`、`aws lambda-web wait web-function-active`、`aws lambda-core wait runtime-version-active` 等） | cli-waiters | [README](references/cli-waiters/README.md) |
