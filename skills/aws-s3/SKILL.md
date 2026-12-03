@@ -1,18 +1,18 @@
 ---
 name: aws-s3
 description: >
-  AWS (Amazon Web Services) の Amazon S3 API (s3)・S3 Control API (s3-control) operation 表・データ型 (shapes: NoSuchBucket・StorageClass・LifecycleRule)。CopyObject・DeleteObjects・CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・TagResource・UpdateJobStatus 等、IAM アクション (s3:/s3-outposts:/s3express:/sso:/iam:PassRole)、boto3 メソッド名・AWS CLI コマンド名 (s3api/s3control)。
+  AWS (Amazon Web Services) の Amazon S3・S3 Control API (s3/s3-control) operation・データ型 (shapes: NoSuchBucket・StorageClass・LifecycleRule)。GetObject・HeadObject・CopyObject・DeleteObjects・CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・UpdateJobStatus、IAM アクション (s3:/s3-outposts:/s3express:/sso:/iam:PassRole)、boto3 メソッド名・AWS CLI コマンド名 (s3api/s3control)。
 user-invocable: false
 ---
 
 # aws-s3
 
-AWS (Amazon Web Services) の Amazon S3 系スキル。**現時点で収録しているのは S3 Control API (`s3-control` モデル) の全 operation と、S3 API 本体 (`s3` モデル) のデータ型・operation の一部**。
+AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-control` モデル) の全 operation とデータ型、S3 API 本体 (`s3` モデル) のデータ型と operation の一部を収録する。
 
 - 収録済み: S3 Control の API operation 表（97 operation。`operations-1.md` = `AssociateAccessGrantsIdentityCenter` 〜 `ListAccessPointsForDirectoryBuckets`、`operations-2.md` = `ListAccessPointsForObjectLambda` 〜 `Update*`）、データ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）、各 operation の IAM アクション・boto3 メソッド名・AWS CLI コマンド名
 - 収録済み（S3 API 本体のデータ型）: `s3` モデルのデータ型・エラー型（`api/s3/shapes-1.md`・`shapes-2.md`。`NoSuchBucket`・`StorageClass`・`LifecycleRule` 等）
-- 収録済み（一部）: S3 API 本体の operation 表 34 operation（`api/s3/operations-1.md` = `AbortMultipartUpload` 〜 `GetBucketDefaultStorageClass`。part 2〜4 は未収録）
-- 未収録（今後追加）: `s3` モデルの残りの operation（`operations-2`〜`4`。`GetObject`・`PutObject`・`UploadPart` 等）、`s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
+- 収録済み（一部）: `s3` の operation 表 71 operation（`api/s3/operations-1.md` = `AbortMultipartUpload` 〜 `GetBucketDefaultStorageClass`、`operations-2.md` = `GetBucketEncryption` 〜 `ListDirectoryBuckets`。part 3〜4 は未収録）
+- 未収録（今後追加）: `s3` モデルの残りの operation（`operations-3`〜`4`。`PutObject`・`UploadPart` 等）、`s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
@@ -35,6 +35,7 @@ skills/aws-s3/
       s3/
         README.md                 # s3 の operation とデータ型の索引
         operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名（part 1/4）
+        operations-2.md           # 同上（part 2/4）
         shapes-1.md               # S3 API 本体のデータ型・エラー型（part 1/2）
         shapes-2.md               # S3 API 本体のデータ型・エラー型（part 2/2）
 ```
@@ -49,11 +50,11 @@ skills/aws-s3/
 
 補足:
 
-- operation の入力・出力・エラー → `references/api/s3-control/README.md` から `operations-1.md` / `operations-2.md` のアンカーへ（`s3` の operation は `s3/README.md` から `operations-1.md` のアンカーへ。part 1 のみ収録）。型の定義は `shapes-1.md` / `shapes-2.md`
+- operation の入力・出力・エラー → `references/api/s3-control/README.md` から `operations-1.md` / `operations-2.md` のアンカーへ（`s3` の operation は `s3/README.md` から `operations-1.md` / `operations-2.md` のアンカーへ。part 1〜2 を収録）。型の定義は `shapes-1.md` / `shapes-2.md`
 - S3 API 本体のデータ型・エラー型（`NoSuchBucket`・`BucketAlreadyExists`・`StorageClass`・`LifecycleRule` 等）→ `references/api/s3/README.md` から `shapes-1.md` / `shapes-2.md` のアンカーへ
 - `s3-control/README.md` は S3 Control の全 operation の索引。`CreateBucket`・`GetBucket`・`DeleteBucket` は Outposts バケットの operation で、汎用・ディレクトリバケットの `CreateBucket`・`DeleteBucket` は `s3/operations-1.md`
 - s3-control のページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol（`restXml`）と HTTP バインディング（`smithy.api#http`）から組み立てたもので、値と本文を含まない。`s3` のページの例は `Example from the model (smithy.api#examples ...) verbatim` 形式で、要求行の生成は無い
-- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（「API operations defined by」節の項目が、アクション表のリンクから別 API の同名 operation のものと分かった場合を含む。理由は各ページの Notes）。`s3` では `s3-object-lambda:` のアクションもある。Outposts 上のバケットを対象にする operation（`PutBucketReplication`・`PutBucketTagging` 等）は `s3-outposts:` のアクションに対応する。アクション表がその operation 自身の API Reference ページへリンクしているアクション（`s3express:TagResource` 等）も併記し、Notes に「Added from the actions table」として根拠のリンクを書く。`Also named in the description` 行は、operation の説明文が名指ししているが Service Authorization Reference が対応づけていない権限（`iam:PassRole`・`kms:Decrypt`・`kms:GenerateDataKey`・`s3express:CreateSession` 等）を示す。1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む。Access Grants 系は `sso:` / `identitystore:` のアクションも対応する）が対応する場合がある
+- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（理由は各ページの Notes）。`s3-object-lambda:` と `s3-outposts:`（Outposts 上のバケットを対象にする operation）のアクションもある。アクション表がその operation 自身の API Reference ページへリンクしているアクション（`s3express:TagResource` 等）も併記し、Notes に「Added from the actions table」として根拠のリンクを書く。`Also named in the description` 行は、operation の説明文が名指ししているが Service Authorization Reference が対応づけていない権限（`iam:PassRole`・`kms:Decrypt`・`s3express:CreateSession` 等）を示す。1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む。Access Grants 系は `sso:` / `identitystore:` のアクションも対応する）が対応する場合がある
 - `s3:` プレフィックスのアクション単位の説明・リソース型・condition key は未収録（今後追加）
 
 ## タスク → カテゴリ マッピング
@@ -72,6 +73,7 @@ skills/aws-s3/
 | CopyObject / DeleteObject / DeleteObjects / DeleteObjectTagging の入力・出力・エラーを知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 | CreateBucket / DeleteBucket / DeleteBucketPolicy / GetBucketAcl / GetBucketCors（汎用・ディレクトリバケット）の入力・出力・エラーを知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 | CreateSession（ディレクトリバケットのセッション認証）の入力・出力・エラーを知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
+| GetObject / HeadObject / ListBuckets / ListDirectoryBuckets / GetBucketEncryption / GetBucketVersioning の入力・出力・エラーを知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 | `s3` operation の boto3 メソッド名（client `s3`）・AWS CLI コマンド名（`aws s3api`）・IAM アクションを知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 | S3 のデータ型（`StorageClass`・`LifecycleRule`・`ReplicationRule`・`Tagging`・`NoSuchBucket` 等のエラー型）を知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
 
