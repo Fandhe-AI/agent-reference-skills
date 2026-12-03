@@ -7,7 +7,7 @@
 | `CopyObject` | Creates a copy of an object that is already stored in Amazon S3. | [operations-1.md](operations-1.md#copyobject) |
 | `CreateBucket` | Creates a new S3 bucket. | [operations-1.md](operations-1.md#createbucket) |
 | `CreateBucketMetadataConfiguration` | Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. | [operations-1.md](operations-1.md#createbucketmetadataconfiguration) |
-| `CreateBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-1.md](operations-1.md#createbucketmetadatatableconfiguration) |
+| `CreateBucketMetadataTableConfiguration` | Creates a V1 S3 Metadata configuration for a general purpose bucket. | [operations-1.md](operations-1.md#createbucketmetadatatableconfiguration) |
 | `CreateMultipartUpload` | This action initiates a multipart upload and returns an upload ID. | [operations-1.md](operations-1.md#createmultipartupload) |
 | `CreateSession` | Creates a session that establishes temporary security credentials to support fast authentication and authorization for ... | [operations-1.md](operations-1.md#createsession) |
 | `DeleteBucket` | Deletes the S3 bucket. | [operations-1.md](operations-1.md#deletebucket) |
@@ -18,7 +18,7 @@
 | `DeleteBucketInventoryConfiguration` | Deletes an S3 Inventory configuration (identified by the inventory ID) from the bucket. | [operations-1.md](operations-1.md#deletebucketinventoryconfiguration) |
 | `DeleteBucketLifecycle` | Deletes the lifecycle configuration from the specified bucket. | [operations-1.md](operations-1.md#deletebucketlifecycle) |
 | `DeleteBucketMetadataConfiguration` | Deletes an S3 Metadata configuration from a general purpose bucket. | [operations-1.md](operations-1.md#deletebucketmetadataconfiguration) |
-| `DeleteBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-1.md](operations-1.md#deletebucketmetadatatableconfiguration) |
+| `DeleteBucketMetadataTableConfiguration` | Deletes a V1 S3 Metadata configuration from a general purpose bucket. | [operations-1.md](operations-1.md#deletebucketmetadatatableconfiguration) |
 | `DeleteBucketMetricsConfiguration` | Deletes a metrics configuration for the Amazon CloudWatch request metrics (specified by the metrics configuration ID) ... | [operations-1.md](operations-1.md#deletebucketmetricsconfiguration) |
 | `DeleteBucketOwnershipControls` | Removes `OwnershipControls` for an Amazon S3 bucket. | [operations-1.md](operations-1.md#deletebucketownershipcontrols) |
 | `DeleteBucketPolicy` | Deletes the policy of a specified bucket. | [operations-1.md](operations-1.md#deletebucketpolicy) |
@@ -43,7 +43,7 @@
 | `GetBucketLocation` | Returns the Region the bucket resides in. | [operations-2.md](operations-2.md#getbucketlocation) |
 | `GetBucketLogging` | Returns the logging status of a bucket and the permissions users have to view and modify that status. | [operations-2.md](operations-2.md#getbucketlogging) |
 | `GetBucketMetadataConfiguration` | Retrieves the S3 Metadata configuration for a general purpose bucket. | [operations-2.md](operations-2.md#getbucketmetadataconfiguration) |
-| `GetBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-2.md](operations-2.md#getbucketmetadatatableconfiguration) |
+| `GetBucketMetadataTableConfiguration` | Retrieves the V1 S3 Metadata configuration for a general purpose bucket. | [operations-2.md](operations-2.md#getbucketmetadatatableconfiguration) |
 | `GetBucketMetricsConfiguration` | Gets a metrics configuration (specified by the metrics configuration ID) from the bucket. | [operations-2.md](operations-2.md#getbucketmetricsconfiguration) |
 | `GetBucketNotificationConfiguration` | Returns the notification configuration of a bucket. | [operations-2.md](operations-2.md#getbucketnotificationconfiguration) |
 | `GetBucketOwnershipControls` | Retrieves `OwnershipControls` for an Amazon S3 bucket. | [operations-2.md](operations-2.md#getbucketownershipcontrols) |
@@ -100,7 +100,7 @@
 | `PutBucketVersioning` | Sets the versioning state of an existing bucket. | [operations-3.md](operations-3.md#putbucketversioning) |
 | `PutBucketWebsite` | Sets the configuration of the website that is specified in the `website` subresource. | [operations-3.md](operations-3.md#putbucketwebsite) |
 | `PutObject` | Adds an object to a bucket. | [operations-3.md](operations-3.md#putobject) |
-| `PutObjectAcl` | Uses the acl subresource to set the access control list (ACL) permissions for a new or existing object in an S3 bucket. | [operations-3.md](operations-3.md#putobjectacl) |
+| `PutObjectAcl` | Uses the `acl` subresource to set the access control list (ACL) permissions for a new or existing object in an S3 ... | [operations-3.md](operations-3.md#putobjectacl) |
 | `PutObjectAnnotation` | Attaches an annotation to an Amazon S3 object. | [operations-4.md](operations-4.md#putobjectannotation) |
 | `PutObjectLegalHold` | Applies a legal hold configuration to the specified object. | [operations-4.md](operations-4.md#putobjectlegalhold) |
 | `PutObjectLockConfiguration` | Places an Object Lock configuration on the specified bucket. | [operations-4.md](operations-4.md#putobjectlockconfiguration) |
@@ -108,7 +108,7 @@
 | `PutObjectTagging` | Sets the supplied tag-set to an object that already exists in a bucket. | [operations-4.md](operations-4.md#putobjecttagging) |
 | `PutPublicAccessBlock` | Creates or modifies the `PublicAccessBlock` configuration for an Amazon S3 bucket. | [operations-4.md](operations-4.md#putpublicaccessblock) |
 | `RenameObject` | Renames an existing object in a directory bucket that uses the S3 Express One Zone storage class. | [operations-4.md](operations-4.md#renameobject) |
-| `RestoreObject` | Restores an archived copy of an object back into Amazon S3 (not supported for Amazon S3 on Outposts). | [operations-4.md](operations-4.md#restoreobject) |
+| `RestoreObject` | Restores an archived copy of an object back into Amazon S3 | [operations-4.md](operations-4.md#restoreobject) |
 | `SelectObjectContent` | This action filters the contents of an Amazon S3 object based on a simple structured query language (SQL) statement. | [operations-4.md](operations-4.md#selectobjectcontent) |
 | `UpdateBucketMetadataAnnotationTableConfiguration` | Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. | [operations-4.md](operations-4.md#updatebucketmetadataannotationtableconfiguration) |
 | `UpdateBucketMetadataInventoryTableConfiguration` | Enables or disables a live inventory table for an S3 Metadata configuration on a general purpose bucket. | [operations-4.md](operations-4.md#updatebucketmetadatainventorytableconfiguration) |

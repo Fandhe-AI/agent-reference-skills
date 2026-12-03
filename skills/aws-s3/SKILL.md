@@ -1,20 +1,20 @@
 ---
 name: aws-s3
 description: >
-  AWS の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API(s3/s3-control/s3files/s3tables/s3vectors) 型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・TagResource・UpdateJobStatus・CreateTable・PutVectors、IAM アクション(s3:/s3-outposts:/s3express:/s3files:/sso:/iam:PassRole)、boto3・AWS CLI 名(s3api/s3control)。
+  AWS (Amazon Web Services) の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API(s3-control) 型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAM アクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI 名(s3api/s3control)。
 user-invocable: false
 ---
 
 # aws-s3
 
-AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-control` モデル) と S3 API 本体 (`s3` モデル)、S3 Files API (`s3files` モデル)、S3 Tables API (`s3tables` モデル)、S3 Vectors API (`s3vectors` モデル) の全 operation とデータ型を収録する。
+AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-control` モデル) と S3 API 本体 (`s3` モデル)、S3 Files API (`s3files` モデル)、S3 Tables API (`s3tables` モデル)、S3 Vectors API (`s3vectors` モデル) の全 operation とデータ型、`s3:`・`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` の IAM アクションを収録する。
 
 - 収録済み: S3 Control の全 operation（`operations-1.md`・`operations-2.md`）、データ型・エラー型（`shapes-1.md`・`shapes-2.md`）
 - 収録済み: `s3` の全 115 operation（`operations-1.md`〜`operations-4.md`）とデータ型・エラー型（`shapes-1.md`・`shapes-2.md`）
-- 収録済み: `s3files` の全 22 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
+- 収録済み: `s3files`・`s3vectors` の各全 22 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
 - 収録済み: `s3tables` の全 64 operation（`operations-1.md`・`operations-2.md`）とデータ型（`shapes-1.md`）
-- 収録済み: `s3vectors` の全 22 operation（`operations-1.md`）とデータ型（`shapes-1.md`）
-- 未収録（今後追加）: `s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
+- 収録済み（IAM）: `s3:` の IAM アクション 180 件（`s3-1.md`・`s3-2.md`）、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
+- 未収録: `s3-outposts:` の IAM ページ。今後追加: S3 のガイド
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
@@ -24,18 +24,18 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-contr
 ```text
 skills/aws-s3/
   SKILL.md
-  LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  LICENSE.md                      # ライセンス・帰属表示
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       s3-control/
-        README.md                 # operation 一覧
+        README.md
         operations-1.md
         operations-2.md
         shapes-1.md
         shapes-2.md
       s3/
-        README.md                 # 索引
+        README.md
         operations-1.md
         operations-2.md
         operations-3.md
@@ -43,18 +43,27 @@ skills/aws-s3/
         shapes-1.md
         shapes-2.md
       s3files/
-        README.md                 # 索引
-        operations-1.md           # operation ページ
-        shapes-1.md               # データ型・エラー型
+        README.md
+        operations-1.md
+        shapes-1.md
       s3tables/
-        README.md                 # 索引
+        README.md
         operations-1.md
         operations-2.md
-        shapes-1.md               # データ型・エラー型
+        shapes-1.md
       s3vectors/
-        README.md                 # 索引
-        operations-1.md           # operation ページ
-        shapes-1.md               # データ型・エラー型
+        README.md
+        operations-1.md
+        shapes-1.md
+    iam-actions/                  # 機械生成: Service Authorization Reference
+      README.md
+      s3-1.md
+      s3-2.md
+      s3-object-lambda.md
+      s3express.md
+      s3files.md
+      s3tables.md
+      s3vectors.md
 ```
 
 ## 探索手順
@@ -71,8 +80,9 @@ skills/aws-s3/
 - `s3-control` の `CreateBucket`・`GetBucket`・`DeleteBucket`・`PutBucketPolicy`・`PutBucketVersioning` は Outposts バケットの operation。汎用・ディレクトリバケットの `CreateBucket`・`DeleteBucket` は `s3/operations-1.md`、`PutBucketPolicy`・`PutBucketVersioning` は `s3/operations-3.md`
 - `s3files` の `CreateAccessPoint`・`GetAccessPoint`・`ListAccessPoints`・`TagResource` は S3 Files（`s3files:`）の operation で、S3 Control の同名 operation とは別物。`TagResource`・`UntagResource`・`ListTagsForResource` は `s3tables`（`s3tables:`）・`s3vectors`（`s3vectors:`）にもあり、モデルごとに別物
 - `s3tables` の `GetStorageLensConfiguration`・`PutStorageLensConfiguration`・`DeleteStorageLensConfiguration`・`ListStorageLensConfigurations`（S3 Storage Lens for Tables）は、S3 Control の Storage Lens operation とは別物
-- `Generated example (not in the official docs)` の要求行は、モデルの protocol と HTTP バインディング（`smithy.api#http`）から組み立てたもので、値と本文を含まない。`s3-control`（`restXml`）・`s3files`・`s3vectors`（`restJson1`）・`s3tables/operations-2.md` のページにある。`s3` と `s3tables/operations-1.md`（`GetTableBucketLogging`・`PutTableBucketLogging`）の例は `Example from the model (smithy.api#examples ...) verbatim` 形式
-- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は対応するアクションを確かめられる形で記載していないことを示す（理由は各ページの Notes）。`s3-object-lambda:`・`s3-outposts:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:`、Access Grants 系の `sso:` / `identitystore:` もあり、1 つの operation に複数のアクションが対応しうる。`Also named in the description` 行は、説明文が名指しするが対応表に無い権限（`iam:PassRole`・`kms:Decrypt`・`kms:GenerateDataKey`・`iam:CreateServiceLinkedRole` 等）を示す
+- `Generated example (not in the official docs)` の要求行（`s3-control`・`s3files`・`s3vectors`・`s3tables/operations-2.md`）は、モデルの protocol と `smithy.api#http` から組み立てたもので、値と本文を含まない。`s3` と `s3tables/operations-1.md` の例は `Example from the model (smithy.api#examples ...) verbatim` 形式
+- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は対応するアクションを確かめられる形で記載していないことを示す（理由は各ページの Notes）。`s3:` 以外のプレフィックスや Access Grants 系の `sso:` / `identitystore:` もあり、1 つの operation に複数のアクションが対応しうる。`Also named in the description` 行は、説明文が名指しするが対応表に無い権限（`iam:PassRole`・`kms:Decrypt`・`kms:GenerateDataKey`・`iam:CreateServiceLinkedRole` 等）を示す
+- IAM ポリシーのアクション・リソース ARN・condition key → `references/iam-actions/`。`s3:` のリソース型以降は `s3-2.md`
 
 ## タスク → カテゴリ マッピング
 
@@ -87,6 +97,7 @@ skills/aws-s3/
 | CreateFileSystem / CreateMountTarget / CreateAccessPoint / PutSynchronizationConfiguration / PutFileSystemPolicy（S3 Files）の入力・出力・エラー、データ型を知りたい | api (s3files) | [references/api/s3files/README.md](references/api/s3files/README.md) |
 | CreateTableBucket / CreateNamespace / CreateTable / GetTableMetadataLocation / UpdateTableMetadataLocation / PutTableMaintenanceConfiguration / StartTableMigration / PutRows（Iceberg テーブル・マイグレーション・レプリケーション）の入力・出力・エラー、データ型（`IcebergSchema` 等）を知りたい | api (s3tables) | [references/api/s3tables/README.md](references/api/s3tables/README.md) |
 | CreateVectorBucket / CreateIndex / PutVectors / QueryVectors / GetVectors / DeleteVectors / UpdateMetadataConfiguration（S3 Vectors）の入力・出力・エラー、データ型（`DistanceMetric`・`IndexMode` 等）を知りたい | api (s3vectors) | [references/api/s3vectors/README.md](references/api/s3vectors/README.md) |
+| ポリシーに書く S3 系 IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応（`s3`・`s3files`・`s3tables`）を知りたい | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
@@ -94,15 +105,15 @@ skills/aws-s3/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。S3 Control は `models/s3-control/service/2018-08-20/s3-control-2018-08-20.json`、S3 API 本体は `models/s3/service/2006-03-01/s3-2006-03-01.json`、S3 Files は `models/s3files/service/2025-05-05/s3files-2025-05-05.json`、S3 Tables は `models/s3tables/service/2018-05-10/s3tables-2018-05-10.json`、S3 Vectors は `models/s3vectors/service/2025-07-15/s3vectors-2025-07-15.json`
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_s3.html`・`list_s3-object-lambda.html`・`list_s3outposts.html`・`list_s3express.html`・`list_s3files.html`・`list_s3tables.html`・`list_s3vectors.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `s3control/2018-08-20/service-2.json`・`s3/2006-03-01/service-2.json`・`s3files/2025-05-05/service-2.json`・`s3tables/2018-05-10/service-2.json`・`s3vectors/2025-07-15/service-2.json` から、botocore の `xform_name` で導出
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`s3-control` 2018-08-20・`s3` 2006-03-01・`s3files` 2025-05-05・`s3tables` 2018-05-10・`s3vectors` 2025-07-15）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_s3.html`・`list_s3-object-lambda.html`・`list_s3outposts.html`・`list_s3express.html`・`list_s3files.html`・`list_s3tables.html`・`list_s3vectors.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（`s3control`・`s3`・`s3files`・`s3tables`・`s3vectors`、版は上記と同じ）から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `s3control` / `s3api` / `s3files` / `s3tables` / `s3vectors` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（現在の収録ページにポリシー例は無い）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` のみ）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
