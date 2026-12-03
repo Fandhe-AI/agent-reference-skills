@@ -164,7 +164,7 @@ Creating a role from the AWS API involves multiple steps. When you use the conso
 
 1. Create a role: [CreateRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html)
 
-   For the role's trust policy, you can specify a file location.
+   For the role's trust policy, you must provide a JSON policy that has been converted to a string.
 
 1. Attach a managed permission policy to the role: [AttachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachRolePolicy.html)
 
@@ -194,6 +194,7 @@ For more information about IAM templates in AWS CloudFormation, see [AWS Identit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says "you can specify a file location"; https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html (retrieved 2026-12-03) shows that `AssumeRolePolicyDocument` is a string ("you must provide a JSON policy that has been converted to a string"); reading the policy from a file with `file://` is an AWS CLI feature (https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-file.html, retrieved 2026-12-03).
 
 ## Related
 

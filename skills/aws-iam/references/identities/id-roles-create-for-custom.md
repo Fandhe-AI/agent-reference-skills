@@ -44,7 +44,7 @@ You can use the AWS Management Console to create a role that an IAM user can ass
 
 1. Review the role and then choose **Create role**.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html (a permissions policy statement for the caller that assumes the role, not a trust policy):
+Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html
 
 ```json
 {

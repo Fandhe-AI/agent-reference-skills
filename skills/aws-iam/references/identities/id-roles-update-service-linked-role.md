@@ -66,6 +66,7 @@ You can use the AWS API to edit the description of a service-linked role.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted (not in the official docs): the source says "Yes **in"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
+- Adapted (not in the official docs): the `--description` placeholder in the `update-role` fence is quoted (`"{{OPTIONAL-DESCRIPTION}}"`) so that a description with spaces is passed as one argument.
 - Caution: in the source the `aws iam` command in the code block contains a rendered link (`[update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html)`) in place of the plain subcommand name; the fences use the plain subcommand names `get-role` / `update-role` (Adapted from the official docs).
 
 ## Related

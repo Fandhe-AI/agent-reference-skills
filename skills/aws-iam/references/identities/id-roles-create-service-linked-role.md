@@ -184,9 +184,9 @@ Before creating a service-linked role in IAM, find out whether the linked servic
 
 **To create a service-linked role (AWS CLI)**
 
-Adapted (not in the official docs): the subcommand is written as plain text in the command because the source rendered it as a Markdown link ([create-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-service-linked-role.html)).
-
 Run the following command:
+
+Adapted (not in the official docs): the subcommand is written as plain text in the command because the source rendered it as a Markdown link ([create-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-service-linked-role.html)).
 
 ```
 aws iam create-service-linked-role --aws-service-name {{SERVICE-NAME}}.amazonaws.com

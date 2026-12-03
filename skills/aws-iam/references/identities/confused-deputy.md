@@ -102,6 +102,8 @@ The following example policy grants the service principal `cloudtrail.amazonaws.
 
 #### JSON
 
+Adapted (not in the official docs): the `s3:PutObject` resource path uses `AWSLogs/` instead of `Logs/`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -123,7 +125,7 @@ The following example policy grants the service principal `cloudtrail.amazonaws.
             "Effect": "Allow",
             "Principal": {"Service": "cloudtrail.amazonaws.com"},
             "Action": "s3:PutObject",
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket1/[optionalPrefix]/Logs/myAccountID/*}}",
+            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket1/[optionalPrefix]/AWSLogs/myAccountID/*}}",
             "Condition": {
                 "StringEquals": {
                     "aws:SourceAccount": "111122223333"
@@ -202,6 +204,7 @@ This policy applies the control only on requests by service principals (`"Bool":
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says "/Logs/" in the `s3:PutObject` resource of the CloudTrail bucket policy; https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html (retrieved 2026-12-03) shows `[optionalPrefix]/AWSLogs/<account ID>/*`.
 - The images in the source are not reproduced; text that refers to a figure stays as written.
 - The resource control policy example uses `"Principal": "*"`, `"Resource": "*"` and `"s3:*"` in a `Deny` statement that applies only to requests that fail the `aws:SourceOrgID` condition; `{{o-ExampleOrg}}` is a placeholder. These examples are intentionally broad templates: replace the placeholders and narrow them to your own accounts and resources before real use.
 

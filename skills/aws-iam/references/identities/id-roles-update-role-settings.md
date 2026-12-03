@@ -158,6 +158,7 @@ aws iam update-role --role-name {{ROLE-NAME}} --description "{{OPTIONAL-DESCRIPT
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-settings.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the AWS CLI command that updates the description of a role.
+- Adapted (not in the official docs): the `--description` placeholder in the `update-role` fence is quoted (`"{{OPTIONAL-DESCRIPTION}}"`) so that a description with spaces is passed as one argument.
 - Caution: in the source the `aws iam` command in the code block contains a rendered link (`[update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html)`) in place of the plain subcommand name; the fence uses the plain subcommand `update-role` (Adapted from the official docs).
 
 ## Related
