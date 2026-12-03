@@ -11,7 +11,7 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-
 
 This tutorial teaches you how to use a role to delegate access to resources in different AWS accounts called **Destination** and **Originating**. You share resources in one account with users in a different account. By setting up cross-account access in this way, you don't have to create individual IAM users in each account. In addition, users don't have to sign out of one account and sign in to another account to access resources in different AWS accounts. After configuring the role, you see how to use the role from the AWS Management Console, the AWS CLI, and the API.
 
-In this tutorial, the **Destination** account manages application data accessed by different applications and teams. In each account, you store application information in Amazon S3 buckets. You manage IAM users in the **Originating** account, where you have two IAM user roles: **Developers** and **Analysts**. Developers and Analysts use the **Originating** account to generate data shared by multiple microservices. Both roles have permissions to work in the Originating account and access resources there. From time to time, a developer must update the shared data in the **Destination** account. The developers store this data in an Amazon S3 bucket called `amzn-s3-demo-bucket-shared-container`. 
+In this tutorial, the **Destination** account manages application data accessed by different applications and teams. In each account, you store application information in Amazon S3 buckets. You manage IAM users in the **Originating** account, where you have two IAM groups: **Developers** and **Analysts**. Developers and Analysts use the **Originating** account to generate data shared by multiple microservices. Both groups have permissions to work in the Originating account and access resources there. From time to time, a developer must update the shared data in the **Destination** account. The developers store this data in an Amazon S3 bucket called `amzn-s3-demo-bucket-shared-container`. 
 
 At the end of this tutorial, you have the following:
 - Users in the **Originating** account (the trusted account) allowed to assume a specific role in the **Destination** account.
@@ -45,18 +45,19 @@ Before you use IAM roles to delegate resource access across AWS accounts, it's i
 
 This tutorial assumes that you have the following already in place:
 - **Two** separate AWS accounts that you can use, one to represent the **Originating** account, and one to represent the **Destination** account.
-- Users and roles in the **Originating** account created and configured as follows:
+- Users and IAM groups in the **Originating** account created and configured as follows:
 
 <table>
 <thead>
   <tr><th>Job title</th><th>User</th><th>Permissions</th></tr>
 </thead>
 <tbody>
-  <tr><td>Developer</td><td>David</td><td rowspan="2">Both users can sign in and use the AWS Management Console in the <b>Originating</b> account.</td></tr>
-  <tr><td>Analyst</td><td>Jane</td></tr>
+  <tr><td>Developer</td><td>David (member of the <b>Developers</b> group)</td><td rowspan="2">Both users can sign in and use the AWS Management Console in the <b>Originating</b> account.</td></tr>
+  <tr><td>Analyst</td><td>Jane (member of the <b>Analysts</b> group)</td></tr>
 </tbody>
 </table>
 
+- IAM groups named **Developers** and **Analysts** in the **Originating** account, with David added to Developers and Jane added to Analysts. The group policies in this tutorial apply only to users who are members of these groups.
 - You do not need to create any users in the **Destination** account.
 - An Amazon S3 bucket created in the **Destination** account. You can call it `amzn-s3-demo-bucket-shared-container` in this tutorial, but because S3 bucket names must be globally unique, you must use a bucket with a different name.
 
@@ -156,7 +157,7 @@ Before you can create a role, you need the *account ID* of the **Originating** A
 
    The `UpdateData` role appears in the list of roles.
 
-Now you must obtain the Amazon Resource Name (ARN) of the role, a unique identifier for the role. When you modify the Developer's role in the Originating account, you specify the role ARN from the Destination account to grant or deny permissions.
+Now you must obtain the Amazon Resource Name (ARN) of the role, a unique identifier for the role. When you modify the Developers group in the Originating account, you specify the role ARN from the Destination account to grant or deny permissions.
 
 **To obtain the ARN for UpdateData**
 
@@ -170,7 +171,7 @@ Now you must obtain the Amazon Resource Name (ARN) of the role, a unique identif
 
 At this point, you have established trust between the **Destination** and **Originating** accounts. You did this by creating a role in the **Destination** account that identifies the **Originating** account as a trusted principal. You also defined what the users who switch to the `UpdateData` role can do.
 
-Next, modify the permissions for the Developer role.
+Next, modify the permissions for the Developers group.
 
 ### Grant access to the role
 
@@ -385,6 +386,7 @@ You have completed the cross-account API access tutorial. You created a role to 
 - Caution: the example policy uses `"Resource": "*"` for `s3:ListAllMyBuckets`, which does not support resource-level restriction in this example; the example account IDs and credentials (`AKIAIOSFODNN7EXAMPLE` and similar) are placeholders from the page.
 - Source inconsistency: the source says "arn:aws:iam::{{111122223333}}:role/UpdateData" in its deny policies; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) states in the same page that "The Destination account has an account ID of 999999999999, so the role ARN is `arn:aws:iam::999999999999:role/UpdateData`", so the placeholder stands for the Destination account ID.
 - Adapted (not in the official docs): the command `aws s3 ls s3://shared-container` now names the bucket `amzn-s3-demo-bucket-shared-container` that the role policy allows.
+- Corrected from the official docs: the source describes Developers and Analysts as roles in its introduction and prerequisites but selects them as IAM groups in the steps; the prerequisites now state that both are IAM groups with David and Jane as members, which the group policies require.
 - Adapted (not in the official docs): the source attaches the `AssumeRole` allow and deny policies to the "Developers" and "Analysts" roles, but IAM permissions of a role are not inherited by the users who sign in as David or Jane, and the same section calls them groups; the steps now attach the inline policies to the IAM groups Developers and Analysts (or the users directly) so that they apply to the callers who assume `UpdateData`.
 - Source inconsistency: the source says "aws s3 ls s3://shared-container"; https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html (retrieved 2026-12-02) names the bucket `amzn-s3-demo-bucket-shared-container` everywhere else in the same page.
 <!-- markdownlint-disable-next-line MD037 -->
