@@ -29,14 +29,14 @@ Linux/macOS example of setting environment variables via command line:
 
 ```
 export AWS_SDK_UA_APP_ID=ABCDEF
-export AWS_SDK_UA_APP_ID="ABC DEF"
+export AWS_SDK_UA_APP_ID="ABC-DEF"
 ```
 
 Windows example of setting environment variables via command line:
 
 ```
 setx AWS_SDK_UA_APP_ID ABCDEF
-setx AWS_SDK_UA_APP_ID="ABC DEF"
+setx AWS_SDK_UA_APP_ID ABC-DEF
 ```
 
 If you include symbols that have a special meaning to the shell being used, escape the value as appropriate.
@@ -74,6 +74,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Corrected from the official docs: the source examples use `ABC DEF`, which contains a space that the valid values of this setting do not allow; they are written as `ABC-DEF`. The Windows example `setx AWS_SDK_UA_APP_ID="ABC DEF"` is also written in the `setx NAME VALUE` form.
 
 ## Related
 

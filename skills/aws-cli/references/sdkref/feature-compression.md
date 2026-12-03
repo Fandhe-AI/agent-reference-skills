@@ -27,14 +27,12 @@ Sets the minimum size in bytes of the request body that the SDK or tool should c
 **Default value:** 10240 bytes  
 **Valid values:** Integer value between 0 and 10485760 bytes inclusive.
 
-Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html
+Adapted (not in the official docs): the source page has no code; this places the settings of this page in a profile of the shared `config` file.
 
 ```
-[profile test]
-region = us-west-2
-s3 =
-    max_concurrent_requests=10
-    max_queue_size=1000
+[default]
+disable_request_compression = false
+request_min_compression_size_bytes = 10240
 ```
 
 ## Options / Props
@@ -70,7 +68,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
-- Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html (retrieved 2026-12-02): the source page has no code; the compression settings are placed in a profile of the shared `config` file, and this shows the profile format.
+- Adapted (not in the official docs): the source page has no code; the example shows the `disable_request_compression` and `request_min_compression_size_bytes` settings (default values) in a `config` file profile. The previous example (S3 transfer settings) did not configure this feature.
 
 ## Related
 

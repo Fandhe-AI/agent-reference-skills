@@ -28,11 +28,11 @@ This setting controls whether the SDK potentially attempts cross-Region requests
 - **`true`** – Stops the use of cross-Region requests.
 - **`false`** – Enables cross-Region requests using Multi-Region Access Points.
 
-Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/feature-s3-express.html
+Adapted (not in the official docs): the source page has no code; this places the setting of this page in a profile of the shared `config` file.
 
 ```
 [default]
-s3_disable_express_session_auth=true
+s3_disable_multiregion_access_points = true
 ```
 
 ## Options / Props
@@ -68,7 +68,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
-- Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/feature-s3-express.html (retrieved 2026-12-02): the source page has no code; S3 specific settings are set in the shared `config` file in the same way.
+- Adapted (not in the official docs): the source page has no code; the example shows the `s3_disable_multiregion_access_points` setting in a `config` file profile. The previous example (S3 Express session authentication) did not configure this feature.
 - Scope: this page covers how AWS SDKs and tools resolve Amazon S3 Multi-Region Access Points; the S3 API itself is covered by `aws-s3`, and other object stores by `cloudflare-storage` and `gcp-storage`.
 - Corrected from the official docs: the source says "specific SDK directly. **"; the stray space before the closing emphasis marker is removed (markdownlint MD037); the text is otherwise unchanged.
 

@@ -22,13 +22,13 @@ The example sets a specific API version for two AWS services in the `config` fil
 ```
 api_versions =
     ec2 = {{2015-03-01}}
-    cloudfront = {{2015-09-017}}
+    cloudfront = {{2015-09-17}}
 ```
 
 **`ca_bundle` - shared AWS `config` file setting`AWS_CA_BUNDLE` - environment variable**  
 Specifies the path to a custom certificate bundle (a file with a `.pem` extension) to use when establishing SSL/TLS connections.  
 **Default value:** none  
-**Valid values:** Specify either the full path or a base file name. If there is a base file name, the system attempts to find the program within folders specified by the `PATH` environment variable.  
+**Valid values:** Specify either the relative or the full path to the certificate file.  
 Example of setting this value in the `config` file:  
 
 ```
@@ -102,6 +102,8 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Corrected from the official docs: the `api_versions` example says `2015-09-017` for CloudFront, which is not a valid API version; it is written as `2015-09-17`.
+- Corrected from the official docs: the source says the `ca_bundle` value can be a base file name that is searched for within the folders in `PATH`; `ca_bundle` specifies a certificate file, so it is written as a relative or full path to the certificate file.
 
 ## Related
 

@@ -20,14 +20,11 @@ Endpoint discovery is required in Timestream and optional in Amazon DynamoDB. Th
 - **`true`** – The SDK should automatically attempt to discover an endpoint for services where endpoint discovery is optional.
 - **`false`** – The SDK should not automatically attempt to discover an endpoint for services where endpoint discovery is optional.
 
-Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html
+Adapted (not in the official docs): the source page has no code; this places the setting of this page in a profile of the shared `config` file.
 
 ```
-[profile test]
-region = us-west-2
-s3 =
-    max_concurrent_requests=10
-    max_queue_size=1000
+[default]
+endpoint_discovery_enabled = true
 ```
 
 ## Options / Props
@@ -63,7 +60,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
-- Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html (retrieved 2026-12-02): the source page has no code; the `endpoint_discovery_enabled` setting is placed in a profile of the shared `config` file, and this shows the profile format.
+- Adapted (not in the official docs): the source page has no code; the example shows the `endpoint_discovery_enabled` setting in a `config` file profile. The previous example (S3 transfer settings) did not configure this feature.
 - Corrected from the official docs: the source says "specific SDK directly. **"; the stray space before the closing emphasis marker is removed (markdownlint MD037); the text is otherwise unchanged.
 
 ## Related

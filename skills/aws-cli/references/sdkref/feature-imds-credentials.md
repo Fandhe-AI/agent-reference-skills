@@ -73,7 +73,7 @@ $ set AWS_EC2_METADATA_DISABLED=true
 If you want this setting to be persistent across multiple shell sessions and system restarts can use the following command instead:
 
 ```
-$ setx AWS_EC2_METADATA_DISABLED=true
+$ setx AWS_EC2_METADATA_DISABLED true
 ```
 
 > [!NOTE]
@@ -113,6 +113,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: in-page links (`#fragment`) are written as absolute URLs of this page (markdownlint MD051); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Corrected from the official docs: the source writes `setx AWS_EC2_METADATA_DISABLED=true`; `setx` takes the variable name and value separated by a space, so it is written as `setx AWS_EC2_METADATA_DISABLED true`.
 
 ## Related
 

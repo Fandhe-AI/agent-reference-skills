@@ -52,7 +52,7 @@ Linux/macOS example of setting environment variables via command line:
 
 ```
 export AWS_CONTAINER_CREDENTIALS_FULL_URI={{http://localhost/get-credential}}
-export AWS_CONTAINER_AUTHORIZATION_TOKEN={{Basic abcd}}
+export AWS_CONTAINER_AUTHORIZATION_TOKEN="{{Basic abcd}}"
 ```
 
 **`AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE` - environment variable**  
@@ -100,6 +100,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
 - Corrected from the official docs: the source says "is not set. *"; the stray space before the closing emphasis marker is removed (markdownlint MD037); the text is otherwise unchanged.
+- Corrected from the official docs: the source writes `AWS_CONTAINER_AUTHORIZATION_TOKEN={{Basic abcd}}` unquoted, which the shell splits at the space; the whole value is enclosed in double quotes.
 
 ## Related
 

@@ -271,7 +271,7 @@ The retry quota tracks tokens at all times, but only blocks retries when the bud
 
 A successful retry restores only its own token cost (14 or 5 tokens), not the cost of earlier failed retries in the same request. For example, if the first retry fails and the second succeeds, the budget loses 14 tokens net. The budget drains fastest when retries exhaust all attempts without succeeding, but it also drains gradually when requests need multiple retries before succeeding.
 
-With the default of 3 max attempts, the quota begins to drain when more than approximately **22%** of requests result in sustained transient failures, or more than approximately **32%** for throttling errors. Below these rates, successful requests replenish the budget faster than failed retries drain it.
+With the default of 3 max attempts, the quota begins to drain when more than approximately **3.45%** of requests result in sustained transient failures, or more than approximately **9.09%** for throttling errors. These figures assume that each request either succeeds on the first attempt or fails all 3 attempts: a failed request deducts 2 retries x 14 = 28 tokens (transient) or 2 x 5 = 10 tokens (throttling), and a first-try success restores 1 token, so the budget drains when 28p > 1 - p (p > 1/29) or 10p > 1 - p (p > 1/11). Below these rates, successful requests replenish the budget faster than failed retries drain it.
 
 The budget's starting balance of 500 tokens provides a buffer that absorbs short bursts of failures. A brief spike in errors, even a severe one, does not block retries unless it persists long enough to drain the buffer.
 
@@ -336,6 +336,7 @@ The following table lists the availability of the updated retry behavior in each
 - Mechanical change: the source's bold callout labels (Important, Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: in-page links (`#fragment`) are written as absolute URLs of this page (markdownlint MD051); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Corrected from the official docs: the source says the quota begins to drain at approximately 22% (transient) or 32% (throttling) failures; with the quota table on this page (14 / 5 tokens per retry, 1 token per first-try success, 3 max attempts, requests that either succeed first try or fail all attempts) the boundary is approximately 3.45% / 9.09%, so the text is corrected and the failure model is stated.
 
 ## Related
 
