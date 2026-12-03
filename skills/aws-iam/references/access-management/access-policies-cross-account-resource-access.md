@@ -170,7 +170,8 @@ For information about permissions, policies, and the permission policy language 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Corrected from the official docs: the source says AccountB can perform "any action on BucketA", but the `Resource` is only `arn:aws:s3:::BucketA/*`. Bucket-level actions such as `s3:ListBucket` or bucket configuration operations require the bucket ARN (`arn:aws:s3:::BucketA`) and are not allowed by this policy.
+- Corrected from the official docs: the source says "any action on BucketA"; AccountB cannot perform any action on BucketA, because the `Resource` is only `arn:aws:s3:::BucketA/*`. Bucket-level actions such as `s3:ListBucket` or bucket configuration operations require the bucket ARN (`arn:aws:s3:::BucketA`) and are not allowed by this policy.
+- Corrected from the official docs: the source says "full access to BucketA"; for the same reason, the AccountB root user has full access only to the objects in BucketA.
 - Caution: the example policies allow `s3:*` and name whole accounts as principals; they are intentionally broad official examples, so narrow `Action`, `Resource` and `Principal` before using them outside a sandbox account.
 
 ## Related

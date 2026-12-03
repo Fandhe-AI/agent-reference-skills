@@ -72,7 +72,7 @@ The following example shows how you can configure the policy to allow access to 
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_resource_account_data_exch.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_resource_account_data_exch.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the `Deny` statements use `NotAction` and `"Resource": "*"`, limited only by their `Condition`; they are intentionally broad official examples, so check the condition and the identities they are attached to before real use.
-- Corrected from the official docs: the source says the policy denies the excepted actions on Data Exchange-created resources, which is the reverse of the example code. The three S3 actions are outside the first `Deny`, and the second `Deny` does not apply when `aws:CalledVia` contains `dataexchange.amazonaws.com`. Operations through Data Exchange are therefore not denied by this policy, but still need an `Allow` from another policy.
+- Corrected from the official docs: the source says "These actions are the exception to this statement because if the actions are performed on resources created by AWS Data Exchange, the policy denies them"; this is the reverse of the example code. The three S3 actions are outside the first `Deny`, and the second `Deny` does not apply when `aws:CalledVia` contains `dataexchange.amazonaws.com`. Operations through Data Exchange are therefore not denied by this policy, but still need an `Allow` from another policy.
 
 ## Related
 

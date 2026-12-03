@@ -169,7 +169,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_resource_account_data_exch.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; a resource perimeter example (`aws:ResourceAccount` and `aws:CalledVia`); the `Sid` spelling `Reource` is as in the source.
 - Caution: the borrowed policy is a `Deny` statement with `NotAction` and `"Resource": "*"` whose scope is set only by its `Condition`; it is an intentionally broad official example, so check the condition keys and the identities it is attached to before real use.
 
-- Corrected from the official docs: the source lists `aws:SourceOrgPath` in the identity perimeter condition keys; the condition key is `aws:SourceOrgPaths` (plural), as used elsewhere on the same page.
+- Corrected from the official docs: the source says "aws:SourceOrgPath"; in the identity perimeter condition keys the condition key is `aws:SourceOrgPaths` (plural), as used elsewhere on the same page.
 
 ## Related
 
