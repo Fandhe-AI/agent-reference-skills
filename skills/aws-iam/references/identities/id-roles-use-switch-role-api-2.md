@@ -33,6 +33,17 @@ function iam_create_user_assume_role() {
     fi
   }
 
+  # Save the caller's credentials (value and whether each was set) so they can be restored.
+  local orig_key_id_set="${AWS_ACCESS_KEY_ID+x}" orig_key_id="${AWS_ACCESS_KEY_ID-}"
+  local orig_secret_set="${AWS_SECRET_ACCESS_KEY+x}" orig_secret="${AWS_SECRET_ACCESS_KEY-}"
+  local orig_token_set="${AWS_SESSION_TOKEN+x}" orig_token="${AWS_SESSION_TOKEN-}"
+
+  function restore_original_credentials() {
+    if [[ -n "$orig_key_id_set" ]]; then export AWS_ACCESS_KEY_ID="$orig_key_id"; else unset AWS_ACCESS_KEY_ID; fi
+    if [[ -n "$orig_secret_set" ]]; then export AWS_SECRET_ACCESS_KEY="$orig_secret"; else unset AWS_SECRET_ACCESS_KEY; fi
+    if [[ -n "$orig_token_set" ]]; then export AWS_SESSION_TOKEN="$orig_token"; else unset AWS_SESSION_TOKEN; fi
+  }
+
   echo_repeat "*" 88
   echo "Welcome to the IAM create user and assume role demo."
   echo
@@ -165,6 +176,8 @@ function iam_create_user_assume_role() {
   export AWS_ACCESS_KEY_ID=$key_name
   # bashsupport disable=BP2001
   export AWS_SECRET_ACCESS_KEY=$key_secret
+  # Drop any session token inherited from the caller; it does not belong to the new user.
+  unset AWS_SESSION_TOKEN
 
   local buckets
   buckets=$(s3_list_buckets)
@@ -192,8 +205,7 @@ function iam_create_user_assume_role() {
     echo "Assumed role $iam_role_name"
   else
     errecho "Failed to assume role."
-    export AWS_ACCESS_KEY_ID=""
-    export AWS_SECRET_ACCESS_KEY=""
+    restore_original_credentials
     clean_up "$user_name" "$key_name" "$iam_role_name" "$policy_arn" "$policy_arn" "$assume_role_policy_arn"
     return 1
   fi
@@ -215,16 +227,13 @@ function iam_create_user_assume_role() {
     echo "the assumed role."
   else
     errecho "Failed to list buckets. This should not happen."
-    export AWS_ACCESS_KEY_ID=""
-    export AWS_SECRET_ACCESS_KEY=""
-    export AWS_SESSION_TOKEN=""
+    restore_original_credentials
     clean_up "$user_name" "$key_name" "$iam_role_name" "$policy_arn" "$policy_arn" "$assume_role_policy_arn"
     return 1
   fi
 
   local result=0
-  export AWS_ACCESS_KEY_ID=""
-  export AWS_SECRET_ACCESS_KEY=""
+  restore_original_credentials
 
   echo
   echo_repeat "*" 88
@@ -242,6 +251,8 @@ function iam_create_user_assume_role() {
   return $result
 }
 ```
+Adapted (not in the official docs): `iam_create_user_access_key` selects only the key ID and secret with `--query` and reads them with `read` instead of expanding the response unquoted, and `iam_create_user_assume_role` saves and restores `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` (unsetting the inherited token for the new user) before every `clean_up`.
+
 The IAM functions used in this scenario.  
 
 ```bash
@@ -413,6 +424,7 @@ function iam_create_user_access_key() {
 
   response=$(aws iam create-access-key \
     --user-name "$user_name" \
+    --query '[AccessKey.AccessKeyId, AccessKey.SecretAccessKey]' \
     --output text)
 
   local error_code=${?}
@@ -428,10 +440,7 @@ function iam_create_user_access_key() {
   fi
 
   local key_id key_secret
-  # shellcheck disable=SC2086
-  key_id=$(echo $response | cut -f 2 -d ' ')
-  # shellcheck disable=SC2086
-  key_secret=$(echo $response | cut -f 4 -d ' ')
+  read -r key_id key_secret <<<"$response"
 
   echo "$key_id $key_secret"
 
@@ -1044,6 +1053,7 @@ function iam_delete_user() {
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Parts 3 and 4 of this page (source lines 1964-3278: the C++ and Go tabs) are not written: every line in them is out of the language scope (decision 2026-12-02).
 - Caution: the Bash scenario creates an IAM user, an access key, a role and a policy, exports the access key to `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, and then deletes them with `delete-user`, `delete-role`, `delete-policy` and `delete-access-key`. Run it only in a disposable test account, and see the Warning in part 1 about not using IAM users for authentication.
+- Adapted from the official docs: the unquoted `echo $response | cut` parsing was replaced by `--query` plus `read` to avoid word splitting and globbing of CLI output, and the caller's three credential variables are saved and restored on every exit path so that the session token does not leak into the new user's calls and cleanup runs with the original credentials. With `--query`, the `-f` output file now contains only the key ID and secret.
 - Caution: the example policy that lets the role list S3 buckets uses `"Resource": "arn:aws:s3:::*"` for `s3:ListAllMyBuckets`; this is intentionally broad, so narrow it before using it outside a test account.
 
 ## Related
