@@ -59,7 +59,13 @@ function docline(line) { return line ~ /^[[:space:]]*(\/\/\/([^\/]|$)|\/\/!|\/\*
 # `/** */` の ` * ` 継続行（del は行単位なので、継続行は行頭の * だけで見る。` *** ` のバナーの行は含めない）。
 function doccont(line) { return line ~ /^[[:space:]]*\*([^*\/]|$)/ }
 # 経緯語を含むか。カタカナはバイト単位で境界を引けないので、「ラウンド」を含む既知の複合語を先に取り除く。
-function ishist(line,  t) { t = tolower(line); gsub(/グラウンド|ラウンドトリップ|ラウンドロビン|ラウンドアップ|ラウンドダウン|ラウンドテーブル/, "", t); return t ~ HIST }
+# 受け身の `is used to parse` は経緯語ではないので、照合の前に取り除く。
+function ishist(line,  t) {
+  t = tolower(line)
+  gsub(/グラウンド|ラウンドトリップ|ラウンドロビン|ラウンドテーブル/, "", t)
+  gsub(/(^|[^a-z0-9_])(is|are|was|were|be|been|being) used to/, " ", t)
+  return t ~ HIST
+}
 function cnt(str, d,  t) { t = str; return gsub(d, "", t) }
 # バッククォートの数。js 系は \` をエスケープとして除く（Go の raw string にエスケープは無い）。
 function ticks(line,  t) { t = line; if (ext != "go") gsub(/\\./, "", t); return cnt(t, "`") }
