@@ -189,6 +189,8 @@ app.synth();
 
 In `lib/my-pipeline-stack.js` (may vary if your project folder isn’t named `my-pipeline`):
 
+Adapted (not in the official docs): removed `'npm run build'` from the synth commands, because a project created with `cdk init app --language javascript` has no `build` script (the script exists only in the TypeScript template).
+
 ```javascript
 const cdk = require('aws-cdk-lib');
 const { CodePipeline, CodePipelineSource, ShellStep } = require('aws-cdk-lib/pipelines');
@@ -201,7 +203,7 @@ const { CodePipeline, CodePipelineSource, ShellStep } = require('aws-cdk-lib/pip
       pipelineName: 'MyPipeline',
       synth: new ShellStep('Synth', {
         input: CodePipelineSource.gitHub('OWNER/REPO', 'main'),
-        commands: ['npm ci', 'npm run build', 'npx cdk synth']
+        commands: ['npm ci', 'npx cdk synth']
       })
     });
   }
@@ -405,6 +407,8 @@ module.exports = { MyPipelineAppStage };
 
 Edit `lib/my-pipeline-stack.js` to add the stage to our pipeline.
 
+Adapted (not in the official docs): removed `'npm run build'` from the synth commands, because a project created with `cdk init app --language javascript` has no `build` script (the script exists only in the TypeScript template).
+
 ```javascript
 const cdk = require('aws-cdk-lib');
 const { CodePipeline, CodePipelineSource, ShellStep } = require('aws-cdk-lib/pipelines');
@@ -418,7 +422,7 @@ const { MyPipelineAppStage } = require('./my-pipeline-app-stage');
       pipelineName: 'MyPipeline',
       synth: new ShellStep('Synth', {
         input: CodePipelineSource.gitHub('OWNER/REPO', 'main'),
-        commands: ['npm ci', 'npm run build', 'npx cdk synth']
+        commands: ['npm ci', 'npx cdk synth']
       })
     });
 
@@ -685,6 +689,8 @@ stage.addPost(new ShellStep('validate', {
 
 Adapted (not in the official docs): changed `sh ../tests/validate.sh` to `sh tests/validate.sh`, because a step with `input: source` runs in the root of the source fileset, so `../tests/validate.sh` is outside the input.
 
+Adapted (not in the official docs): removed `'npm run build'` from the synth commands, because a project created with `cdk init app --language javascript` has no `build` script (the script exists only in the TypeScript template).
+
 ```javascript
 const source = CodePipelineSource.gitHub('OWNER/REPO', 'main');
 
@@ -692,7 +698,7 @@ const pipeline = new CodePipeline(this, 'Pipeline', {
   pipelineName: 'MyPipeline',
   synth: new ShellStep('Synth', {
     input: source,
-    commands: ['npm ci', 'npm run build', 'npx cdk synth']
+    commands: ['npm ci', 'npx cdk synth']
   })
 });
 
@@ -757,10 +763,12 @@ stage.addPost(new ShellStep('validate', {
 
 Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it); the contents of `tests` become the root of the new input, so the script runs as `validate.js`.
 
+Adapted (not in the official docs): removed `'npm run build'` from the synth commands, because a project created with `cdk init app --language javascript` has no `build` script (the script exists only in the TypeScript template).
+
 ```javascript
 const synthStep = new ShellStep('Synth', {
   input: CodePipelineSource.gitHub('OWNER/REPO', 'main'),
-  commands: ['npm ci', 'npm run build', 'npx cdk synth'],
+  commands: ['npm ci', 'npx cdk synth'],
 });
 
 const pipeline = new CodePipeline(this, 'Pipeline', {
@@ -862,6 +870,7 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Corrected from the official docs: the source says the `ShellStep` takes additional files via the `inputs` property, but the property is `additionalInputs` (a map of directory to input, set in the constructor); the primary input is `input`.
 - Corrected from the official docs: the source tells you to delete the legacy S3 bucket right after upgrading; `bootstrapping-env.md` states that all AWS CDK applications in the environment must be re-deployed at least once before deleting it, so the page now says so.
 - Corrected from the official docs: the Windows bootstrap example had `aws://<ACCOUNT-NUMBER></REGION> --profile< ADMIN-PROFILE>`; the corrected form is `aws://<ACCOUNT-NUMBER>/<REGION> --profile <ADMIN-PROFILE>`.
+- Corrected from the official docs: the JavaScript examples ran `npm run build` in the synth step, but `cdk init app --language javascript` creates no `build` script (`npm run build` fails with a missing-script error), so it is removed from the JavaScript examples and kept in the TypeScript ones.
 
 ## Related
 
