@@ -93,7 +93,7 @@ To complete the stack, in the `Properties` section of the Amazon EC2 instance de
 
 Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
 
-Adapted (not in the official docs): `error_exit` is defined in UserData (it reports failure with `cfn-signal` and exits) because the official snippet calls it without defining it.
+Adapted (not in the official docs): `error_exit` is defined in UserData (it writes the message to stderr, reports failure with `cfn-signal` without a positional argument, and exits) because the official snippet calls it without defining it.
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
@@ -146,7 +146,8 @@ Resources:
         Fn::Base64: !Sub |
           #!/bin/bash -xe
           error_exit() {
-            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region} "$1"
+            echo "$1" >&2
+            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region}
             exit 1
           }
           # Get the latest CloudFormation package
@@ -286,17 +287,19 @@ To see the set of resources that were updated, go to the CloudFormation console.
 
 This simple update illustrates the process. However, you can make much more complex changes to the files and packages that are deployed to your Amazon EC2 instances. For example, you might decide that you need to add MySQL to the instance, along with PHP support for MySQL. To do so, simply add the additional packages and files along with any additional services to the configuration and then update the stack to deploy the changes.
 
+Adapted (not in the official docs): the double-brace emphasis markers were removed from the MySQL package and service additions, and omitted parts are shown as a YAML comment.
+
 ```yaml
 packages:
   yum:
     httpd: []
     php: []
-    {{mysql: []}}
-    {{php-mysql: []}}
-    {{mysql-server: []}}
-    {{mysql-libs: []}}
+    mysql: []
+    php-mysql: []
+    mysql-server: []
+    mysql-libs: []
 
-  {{...}}
+  # ... (other settings omitted)
 
 services:
   systemd:
@@ -309,9 +312,9 @@ services:
       files:
         - /etc/cfn/cfn-hup.conf
         - /etc/cfn/hooks.d/cfn-auto-reloader.conf
-    {{mysqld:}}
-      {{enabled: true}}
-      {{ensureRunning: true}}
+    mysqld:
+      enabled: true
+      ensureRunning: true
 ```
 
 You can update the CloudFormation metadata to update to new versions of the packages used by the application. In the previous examples, the version property for each package is empty, indicating that `cfn-init` should install the latest version of the package.
@@ -436,7 +439,7 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSe
 
 Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
 
-Adapted (not in the official docs): `error_exit` is defined in UserData (it reports failure with `cfn-signal` and exits) because the official snippet calls it without defining it.
+Adapted (not in the official docs): `error_exit` is defined in UserData (it writes the message to stderr, reports failure with `cfn-signal` without a positional argument, and exits) because the official snippet calls it without defining it.
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
@@ -503,7 +506,8 @@ Resources:
         Fn::Base64: !Sub |
           #!/bin/bash -xe
           error_exit() {
-            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region} "$1"
+            echo "$1" >&2
+            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region}
             exit 1
           }
           # Get the latest CloudFormation package
@@ -614,7 +618,7 @@ Different properties have different impacts on the resources in the stack. You c
 - Omitted: the Topics link list (page navigation) and the Related resources section (links to whitepapers).
 - Adapted from the official docs: `SecurityGroupIds` (Step 1 template, the Step 3 instance snippet and the Step 5 template) uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set).
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed (Step 3 snippet and Step 5 template) so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
-- Adapted from the official docs: the double-brace emphasis markers around the added `echo` line in the Step 2 PHP snippet were removed, and `error_exit` (called by the UserData of Step 1 and Step 5 but undefined in the official text) is defined to signal failure with `cfn-signal` and exit.
+- Adapted from the official docs: the double-brace emphasis markers around the added `echo` line in the Step 2 PHP snippet were removed, and `error_exit` (called by the UserData of Step 1 and Step 5 but undefined in the official text) is defined to write the message to stderr, signal failure with `cfn-signal` (no positional argument, which would be read as a WaitCondition handle URL) and exit. The double-brace emphasis markers in the Step 2 MySQL package and service YAML were also removed, with omissions shown as a YAML comment.
 - Intentionally public: the security group opens HTTP port 80 (plaintext) of the tutorial web server to `0.0.0.0/0`. Restrict it outside the tutorial.
 - Deletes resources: Step 5 changes the AMI, which replaces the instance; CloudFormation deletes the old instance after the new one is running.
 - The links to Step 2 use the page URL plus the anchor, because the anchor is not a heading in this reference.
