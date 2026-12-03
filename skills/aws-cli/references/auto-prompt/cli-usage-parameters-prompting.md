@@ -78,11 +78,13 @@ $ aws ec2 run-instances
 ```
 
 **File completion**
-When filling out parameters in `aws` commands, auto-complete suggests local filenames after using the prefix `file://` or `fileb://`. In the following example, auto-prompt suggests local files after entering in `--item file://` for the `aws ec2 run-instances` command.
+When filling out parameters in `aws` commands, auto-complete suggests local filenames after using the prefix `file://` or `fileb://`. In the following example, auto-prompt suggests local files after entering in `--item file://` for the `aws dynamodb put-item` command.
+
+Adapted (not in the official docs): `aws ec2 run-instances` has no `--item` parameter, so the example uses `aws dynamodb put-item`.
 
 ```
-$ aws ec2 run-instances
-> aws ec2 run-instances {{--item file:// }}
+$ aws dynamodb put-item
+> aws dynamodb put-item {{--item file:// }}
                          item1.txt
                          file1.json
                          file2.json
@@ -143,13 +145,14 @@ Auto-prompt for the AWS CLI version 2 has 2 modes that can be configured:
 
 To configure auto-prompt you can use the following methods in order of precedence:
 - **Command line options** enable or disable auto-prompt for a single command. Use `--cli-auto-prompt` to call auto-prompt and `--no-cli-auto-prompt` to disable auto-prompt.
-- **Environment variables** use the `aws\_cli\_auto\_prompt` variable.
+- **Environment variables** use the `AWS_CLI_AUTO_PROMPT` variable.
 - **Shared config files** use the `cli\_auto\_prompt` setting.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
+- Corrected from the official docs: the source shows `--item` for `aws ec2 run-instances`, which has no such parameter; the example uses `aws dynamodb put-item`, which does. The source also writes the environment variable as lowercase `aws_cli_auto_prompt`; the variable is `AWS_CLI_AUTO_PROMPT`.
 
 ## Related
 

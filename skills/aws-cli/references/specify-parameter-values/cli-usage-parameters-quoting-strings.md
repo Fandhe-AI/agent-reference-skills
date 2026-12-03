@@ -48,10 +48,18 @@ For more advanced JSON usage in the command line, consider using a command line 
 
 For Linux and macOS to interpret strings literally use single quotation marks `' '` to enclose the JSON data structure, as in the following example. You do not need to escape double quotation marks embedded in the JSON string, as they are being treated literally. Since the JSON is enclosed in single quotation marks, any single quotation marks in the string will need to be escaped, this is usually accomplished using a backslash before the single quote `\'`.
 
+Adapted (not in the official docs): a backslash does not escape a single quotation mark inside single quotation marks in Linux and macOS shells. To include one, close the single-quoted string, add an escaped quote, and reopen it (`'\''`), or read the JSON from a file with `file://`.
+
+```
+$ aws dynamodb put-item \
+    --table-name {{my-table}} \
+    --item '{"id":{"S":"it'\''s"}}'
+```
+
 ```
 $ aws ec2 run-instances \
     --image-id ami-12345678 \
-    --block-device-mappings {{'}}[{"DeviceName":"/dev/sdb","Ebs":{"VolumeSize":20,"DeleteOnTermination":false,"VolumeType":"standard"}}]{{'}}
+    --block-device-mappings '[{"DeviceName":"/dev/sdb","Ebs":{"VolumeSize":20,"DeleteOnTermination":false,"VolumeType":"standard"}}]'
 ```
 
 For more information on using quotes, see the user documentation for your preferred shell.
@@ -63,7 +71,7 @@ The Windows command prompt requires double quotation marks `" "` to enclose the 
 ```
 C:\> aws ec2 run-instances ^
     --image-id ami-12345678 ^
-    --block-device-mappings {{"}}[{{{\"}}DeviceName{{\"}}:{{\"}}/dev/sdb{{\"}},{{\"}}Ebs{{\"}}:{{{\"}}VolumeSize{{\"}}:20,{{\"}}DeleteOnTermination{{\"}}:false,{{\"}}VolumeType{{\"}}:{{\"}}standard{{\"}}}}]{{"}}
+    --block-device-mappings "[{\"DeviceName\":\"/dev/sdb\",\"Ebs\":{\"VolumeSize\":20,\"DeleteOnTermination\":false,\"VolumeType\":\"standard\"}}]"
 ```
 
 Only the outermost double quotation marks are not escaped.
@@ -74,6 +82,8 @@ Only the outermost double quotation marks are not escaped.
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Caution: `aws ec2 delete-key-pair --key-name=-mykey` deletes the named key pair in your account; use a throwaway key name when trying the example.
+- Corrected from the official docs: the source says to escape a single quotation mark inside single quotation marks with a backslash (`\'`); that does not work in Linux and macOS shells. Close and reopen the single quotes (`'\''`) or use `file://` input instead.
+- Corrected from the official docs: the Windows command prompt and Linux / macOS `--block-device-mappings` examples are written as plain quoted JSON without placeholder markers inside the quotes and escapes.
 
 ## Related
 

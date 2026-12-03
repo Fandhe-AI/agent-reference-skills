@@ -17,8 +17,8 @@ Formatting for command can vary between terminals. For example, most terminals a
 However, PowerShell would process these requests as the same as it sees `MyFile*.txt` and `myfile*.txt` as the **same** parameters. The following command example demonstrates these paramaters using the `aws s3 cp` command:
 
 ```
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include {{"MyFile*.txt"}}
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include {{"myfile*.txt"}}
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include {{"MyFile*.txt"}}
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include {{"myfile*.txt"}}
 ```
 
 For more information on PowerShell's case insensitivy, see [about\_Case-Sensitivity](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_case-sensitivity) in the *PowerShell documentation*.
@@ -31,6 +31,7 @@ These topics cover the most common terminal formatting rules. If you are having 
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
+- Corrected from the official docs: the `aws s3 cp . ...` examples copy a directory (`.`) without `--recursive`; they are written `--recursive --exclude "*" --include ...` so that only the matching files are copied.
 
 ## Related
 

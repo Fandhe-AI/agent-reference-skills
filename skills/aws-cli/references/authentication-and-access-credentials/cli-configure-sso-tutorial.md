@@ -184,7 +184,7 @@ $ aws sso login --profile {{my-dev-profile}} --use-device-code
 To list the buckets you created earlier, use the [`aws s3 ls`](https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html) command. The following example lists all of your Amazon S3 buckets.
 
 ```
-$ aws s3 ls
+$ aws s3 ls --profile {{my-dev-profile}}
 2018-12-11 17:08:50 my-bucket
 2018-12-14 14:55:44 my-bucket2
 ```
@@ -227,6 +227,7 @@ Additional resources are as follows.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
+- Corrected from the official docs: the `aws s3 ls` example adds `--profile {{my-dev-profile}}`, since the tutorial's profile is not the default profile.
 
 ## Related
 

@@ -103,8 +103,10 @@ $ export AWS_PROFILE=marketingadmin
 
 **Windows**
 
+Adapted (not in the official docs): `setx` does not change the current session, so the example uses `set`.
+
 ```BASH
-C:\> setx AWS_PROFILE marketingadmin
+C:\> set AWS_PROFILE=marketingadmin
 ```
 
 For more information about configuring users and roles, see [IAM Identities (users, user groups, and roles)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html) and [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-roles.html) in the *IAM User Guide*.
@@ -203,8 +205,10 @@ role_session_name = {{Session_Maria_Garcia}}
 
 This results in the role session having the following ARN.
 
+Adapted (not in the official docs): the service in the assumed-role session ARN is `sts`, not `iam`.
+
 ```NONE
-arn:aws:iam::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}
+arn:aws:sts::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}
 ```
 
 Also, all AWS CloudTrail logs include the role session name in the information captured for each operation.
@@ -277,7 +281,8 @@ C:\> del /s /q %UserProfile%\.aws\cli\cache
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Adapted (not in the official docs): the source says "role_arn=arn:aws:iam:{{123456789012}}:role/{{RoleNameToAssume}}"; an IAM role ARN has an empty Region field, so the example is written `arn:aws:iam::{{123456789012}}:role/{{RoleNameToAssume}}` as in every other `role_arn` example on this page.
-- Corrected from the official docs: the source says `setx` sets `AWS_PROFILE` for the current session; it does not. `setx` takes effect only in sessions started afterwards, so use `set` for the current command prompt session (same correction as the environment variables and proxy pages).
+- Corrected from the official docs: the source says `setx` sets `AWS_PROFILE` for the current session; it does not. `setx` takes effect only in sessions started afterwards, so the Windows example is written `set AWS_PROFILE=marketingadmin`, which applies to the current command prompt session (same correction as the environment variables and proxy pages).
+- Corrected from the official docs: the source writes the role session ARN with the `iam` service (`arn:aws:iam::...:assumed-role/...`); an assumed-role session ARN uses `sts`, so the example is written `arn:aws:sts::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}`, as in the environment variables page.
 - Caution: `rm -r ~/.aws/cli/cache` deletes the AWS CLI cache directory (cached temporary credentials) and cannot be undone; check the path before running it.
 - Scope: this page covers how the AWS CLI uses IAM roles / users as credentials; creating and managing IAM roles, users and policies is covered by the `aws-iam` skill.
 

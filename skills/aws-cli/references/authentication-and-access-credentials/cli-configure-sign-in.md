@@ -176,7 +176,7 @@ Additional resources are as follows.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
-- Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
+- Scope: this page covers `aws login`, which signs in with AWS Management Console credentials (root user, IAM user, or IAM federation) through a browser-based flow. IAM Identity Center sign-in uses `aws sso login` and is covered by `cli-configure-sso.md` and `cli-configure-sso-tutorial.md`. Neither is related to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
 
 ## Related
 
