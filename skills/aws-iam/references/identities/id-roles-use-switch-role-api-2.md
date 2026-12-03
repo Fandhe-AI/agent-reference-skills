@@ -1060,5 +1060,7 @@ function iam_delete_user() {
 
 - [identities](./README.md)
 - [id-roles-use-switch-role-api-1](./id-roles-use-switch-role-api-1.md)
+- [id-roles-use-switch-role-api-5](./id-roles-use-switch-role-api-5.md)
+- [id-roles-use-switch-role-api-6](./id-roles-use-switch-role-api-6.md)
 - [id-roles-use-switch-role-cli](./id-roles-use-switch-role-cli.md)
 - [id-roles-manage-assume](./id-roles-manage-assume.md)

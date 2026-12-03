@@ -60,6 +60,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use
 
 - [identities](./README.md)
 - [id-roles-use-switch-role-api-2](./id-roles-use-switch-role-api-2.md)
+- [id-roles-use-switch-role-api-5](./id-roles-use-switch-role-api-5.md)
+- [id-roles-use-switch-role-api-6](./id-roles-use-switch-role-api-6.md)
 - [id-roles-use-switch-role-console](./id-roles-use-switch-role-console.md)
 - [id-roles-use-switch-role-cli](./id-roles-use-switch-role-cli.md)
 - [id-roles-use-permissions-to-switch](./id-roles-use-permissions-to-switch.md)
