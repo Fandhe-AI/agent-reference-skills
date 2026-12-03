@@ -16,9 +16,12 @@ For more information about egress-only internet gateways, see [Enable outbound I
 
 #### JSON
 
+Adapted (not in the official docs): `VPCIpv6CidrBlock` (`AWS::EC2::VPCCidrBlock` with `AmazonProvidedIpv6CidrBlock`), `Subnet` and `SubnetRouteTableAssociation` were added and `DefaultIpv6Route` depends on `VPCIpv6CidrBlock`, because the `::/0` route needs an IPv6 CIDR on the VPC.
+
 ```json
 "DefaultIpv6Route": {
     "Type": "AWS::EC2::Route",
+    "DependsOn": "VPCIpv6CidrBlock",
     "Properties": {
         "DestinationIpv6CidrBlock": "::/0",
         "EgressOnlyInternetGatewayId": {
@@ -50,14 +53,51 @@ For more information about egress-only internet gateways, see [Enable outbound I
     "Properties": {
         "CidrBlock": "10.0.0.0/16"
     }
+},
+"VPCIpv6CidrBlock": {
+    "Type": "AWS::EC2::VPCCidrBlock",
+    "Properties": {
+        "VpcId": {
+            "Ref": "VPC"
+        },
+        "AmazonProvidedIpv6CidrBlock": true
+    }
+},
+"Subnet": {
+    "Type": "AWS::EC2::Subnet",
+    "DependsOn": "VPCIpv6CidrBlock",
+    "Properties": {
+        "VpcId": {
+            "Ref": "VPC"
+        },
+        "CidrBlock": "10.0.0.0/24",
+        "Ipv6CidrBlock": {
+            "Fn::Select": [0, {"Fn::Cidr": [{"Fn::Select": [0, {"Fn::GetAtt": ["VPC", "Ipv6CidrBlocks"]}]}, 1, 64]}]
+        },
+        "AssignIpv6AddressOnCreation": true
+    }
+},
+"SubnetRouteTableAssociation": {
+    "Type": "AWS::EC2::SubnetRouteTableAssociation",
+    "Properties": {
+        "SubnetId": {
+            "Ref": "Subnet"
+        },
+        "RouteTableId": {
+            "Ref": "RouteTable"
+        }
+    }
 }
 ```
 
 #### YAML
 
+Adapted (not in the official docs): `VPCIpv6CidrBlock` (`AWS::EC2::VPCCidrBlock` with `AmazonProvidedIpv6CidrBlock`), `Subnet` and `SubnetRouteTableAssociation` were added and `DefaultIpv6Route` depends on `VPCIpv6CidrBlock`, because the `::/0` route needs an IPv6 CIDR on the VPC.
+
 ```yaml
 DefaultIpv6Route:
   Type: AWS::EC2::Route
+  DependsOn: VPCIpv6CidrBlock
   Properties:
     DestinationIpv6CidrBlock: "::/0"
     EgressOnlyInternetGatewayId:
@@ -78,6 +118,28 @@ VPC:
   Type: AWS::EC2::VPC
   Properties:
     CidrBlock: "10.0.0.0/16"
+VPCIpv6CidrBlock:
+  Type: AWS::EC2::VPCCidrBlock
+  Properties:
+    VpcId:
+      Ref: "VPC"
+    AmazonProvidedIpv6CidrBlock: true
+Subnet:
+  Type: AWS::EC2::Subnet
+  DependsOn: VPCIpv6CidrBlock
+  Properties:
+    VpcId:
+      Ref: "VPC"
+    CidrBlock: "10.0.0.0/24"
+    Ipv6CidrBlock: !Select [0, !Cidr [!Select [0, !GetAtt VPC.Ipv6CidrBlocks], 1, 64]]
+    AssignIpv6AddressOnCreation: true
+SubnetRouteTableAssociation:
+  Type: AWS::EC2::SubnetRouteTableAssociation
+  Properties:
+    SubnetId:
+      Ref: "Subnet"
+    RouteTableId:
+      Ref: "RouteTable"
 ```
 
 ### Elastic network interface (ENI) template snippets
@@ -397,6 +459,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-vpc.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-vpc.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs: the SSH (port 22) ingress rule used `0.0.0.0/0`; `203.0.113.0/24` (a documentation CIDR) is used instead and must be replaced with your administrator CIDR.
+- Adapted from the official docs: the egress-only IPv6 snippet gained `AWS::EC2::VPCCidrBlock` (Amazon-provided IPv6 CIDR), a dual-stack `Subnet` with `Ipv6CidrBlock`, `SubnetRouteTableAssociation`, and `DependsOn: VPCIpv6CidrBlock` on `DefaultIpv6Route`, since the official snippet created a VPC with only an IPv4 CIDR.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
 ## Related
