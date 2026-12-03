@@ -16,7 +16,7 @@ If SAML encryption is required, the URL must include the unique identifier AWS a
 
  `https://{{region-code}}.signin.aws.amazon.com/static/saml/{{IdP-ID}}/saml-metadata.xml` 
 
-For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html). For the AWS value, you can also use the non-Regional endpoint `https://signin.aws.amazon.com/saml`.
+For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html). For the AWS value, you can also use the non-Regional endpoint `https://signin.aws.amazon.com/static/saml-metadata.xml`.
 
 If you can't specify a URL directly, then download the XML document from the preceding URL and import it into your IdP software. 
 

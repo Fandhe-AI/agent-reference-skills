@@ -221,13 +221,15 @@ def list_buckets_from_assumed_role(user_key, assume_role_arn, session_name):
         )
         raise
 
-def teardown(user, role, policy=None):
+def teardown(user, role, policy=None, user_key=None):
     """
     Removes all resources created during setup.
 
     :param user: The demo user, or None if it was not created.
     :param role: The demo role, or None if it was not created.
     :param policy: The demo policy, or None if it was not created.
+    :param user_key: The demo user's key pair recorded at creation, or None. It is
+                     deleted directly so it is removed even if listing keys fails.
     """
     errors = []
 
@@ -258,14 +260,24 @@ def teardown(user, role, policy=None):
     if user is not None:
         try:
             user_policies = list(user.policies.all())
+        except ClientError as error:
+            user_policies = []
+            errors.append(f"Listing user policies failed: {error.response['Error']['Message']}")
+        try:
             access_keys = list(user.access_keys.all())
         except ClientError as error:
-            user_policies, access_keys = [], []
-            errors.append(f"Listing user policies or keys failed: {error.response['Error']['Message']}")
+            access_keys = []
+            errors.append(f"Listing user access keys failed: {error.response['Error']['Message']}")
         for user_pol in user_policies:
             attempt("Deleted inline user policy.", user_pol.delete)
+        listed_ids = {key.id for key in access_keys}
         for key in access_keys:
             attempt("Deleted user's access key.", key.delete)
+        if user_key is not None and user_key.id not in listed_ids:
+            attempt(
+                "Deleted user's recorded access key.",
+                lambda: user.AccessKey(user_key.id).delete(),
+            )
         attempt(f"Deleted {user.name}.", user.delete)
 
     if errors:
@@ -289,7 +301,12 @@ def usage_demo():
         print("Something went wrong!")
     finally:
         if created:
-            teardown(created.get("user"), created.get("role"), created.get("policy"))
+            teardown(
+                created.get("user"),
+                created.get("role"),
+                created.get("policy"),
+                created.get("user_key"),
+            )
         print("Thanks for watching!")
 
 if __name__ == "__main__":
