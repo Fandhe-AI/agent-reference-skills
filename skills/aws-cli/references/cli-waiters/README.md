@@ -63,3 +63,19 @@
 | aws polly wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [polly.md](./polly.md) |
 | aws rds wait (part 1 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (9 waiters) | [rds-1.md](./rds-1.md) |
 | aws rds wait (part 2 of 2) | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [rds-2.md](./rds-2.md) |
+| aws redshift wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [redshift.md](./redshift.md) |
+| aws rekognition wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [rekognition.md](./rekognition.md) |
+| aws resiliencehubv2 wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [resiliencehubv2.md](./resiliencehubv2.md) |
+| aws route53-recovery-control-config wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (6 waiters) | [route53-recovery-control-config.md](./route53-recovery-control-config.md) |
+| aws route53 wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (3 waiters) | [route53.md](./route53.md) |
+| aws s3api wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (4 waiters) | [s3api.md](./s3api.md) |
+| aws sagemaker wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (13 waiters) | [sagemaker.md](./sagemaker.md) |
+| aws schemas wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [schemas.md](./schemas.md) |
+| aws ses wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [ses.md](./ses.md) |
+| aws signer wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [signer.md](./signer.md) |
+| aws simpledbv2 wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [simpledbv2.md](./simpledbv2.md) |
+| aws ssm-incidents wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [ssm-incidents.md](./ssm-incidents.md) |
+| aws ssm wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [ssm.md](./ssm.md) |
+| aws transcribe wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (7 waiters) | [transcribe.md](./transcribe.md) |
+| aws transfer wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (2 waiters) | [transfer.md](./transfer.md) |
+| aws wellarchitected wait | Wait until a particular condition is satisfied. Each subcommand polls an API until the listed requirement is met. (1 waiters) | [wellarchitected.md](./wellarchitected.md) |
