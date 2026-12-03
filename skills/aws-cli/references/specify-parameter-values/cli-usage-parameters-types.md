@@ -54,7 +54,7 @@ The output indicates whether the command was well formed. This command also incl
 
 ### Integer
 
-An unsigned, whole number.
+A whole number. The accepted range depends on each parameter's constraints (some parameters accept negative values, for example `-1` for `FromPort` / `ToPort` in EC2 security group rules).
 
 ```
 $ aws ec2 describe-spot-price-history {{--max-items 5}}
@@ -184,6 +184,7 @@ Due to the flexible nature of document types, there are multiple valid value typ
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
+- Corrected from the official docs: the source describes Integer as "An unsigned, whole number", but some parameters accept negative values (for example `-1` in EC2 `FromPort` / `ToPort` for all ICMP types and codes); the text is changed to a whole number whose range depends on each parameter's constraints.
 - Corrected from the official docs: the second Object example is missing the final closing brace of the outer JSON object; `}` is added after `"key6": {"value5": "value6"}`.
 
 ## Related
