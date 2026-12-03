@@ -59,8 +59,10 @@ $ rm -r ~/.aws/cli/cache
 
 **Windows**
 
+Adapted (not in the official docs): the path is quoted.
+
 ```
-C:\> del /s /q %UserProfile%\.aws\cli\cache
+C:\> del /s /q "%UserProfile%\.aws\cli\cache"
 ```
 
 ### Revoking session permissions before a specified time
@@ -97,15 +99,18 @@ $ rm -r ~/.aws/cli/cache
 
 **Windows**
 
+Adapted (not in the official docs): the path is quoted.
+
 ```
-C:\> del /s /q %UserProfile%\.aws\cli\cache
+C:\> del /s /q "%UserProfile%\.aws\cli\cache"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The Deny policy that revokes sessions uses `"Action": "*"` and `"Resource": "*"` with a condition on the token issue time; it is intentionally broad because it denies everything the role session could do.
-- `rm -r ~/.aws/cli/cache` and `del /s /q %UserProfile%\.aws\cli\cache` delete the local AWS CLI credential cache on your machine; run them only in the profile you intend to reset.
+- Adapted (not in the official docs): the `del` target path is quoted so that a `%UserProfile%` path with spaces stays one argument.
+- `rm -r ~/.aws/cli/cache` and `del /s /q "%UserProfile%\.aws\cli\cache"` delete the local AWS CLI credential cache on your machine; run them only in the profile you intend to reset.
 
 ## Related
 
