@@ -116,7 +116,7 @@ You can use the AWS Management Console to add permissions to an identity (user, 
 
 ### Removing IAM identity permissions (console)
 
-You can use the AWS Management Console to remove permissions from an identity (user, user group, or role). To do this, detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html). You can also delete an inline policy.
+You can use the AWS Management Console to remove permissions from an identity (user, user group, or role). To do this, detach managed policies that control permissions. You can also delete an inline policy.
 
 **To detach a managed policy used as a permissions policy (console)**
 
@@ -129,6 +129,9 @@ You can use the AWS Management Console to remove permissions from an identity (u
 1. Choose **Actions**, and then choose **Detach**.
 
 1. Select the identities to detach the policy from. You can use the search box to filter the list of identities. After selecting the identities, choose **Detach policy**.
+
+> [!WARNING]
+> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (console)**
 
@@ -189,7 +192,7 @@ To embed an inline policy to an identity (user, user group, or role that is not 
 
 ### Removing IAM policies (AWS CLI)
 
-You can use the AWS CLI to detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html). You can also delete an inline policy.
+You can use the AWS CLI to detach managed policies that control permissions. You can also delete an inline policy.
 
 **To detach a managed policy used as a permissions policy (AWS CLI)**
 
@@ -209,6 +212,9 @@ You can use the AWS CLI to detach managed policies that control permissions, or 
    - [aws iam detach-user-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-user-policy.html)
    - [aws iam detach-group-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-group-policy.html)
    - [aws iam detach-role-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-role-policy.html)
+
+> [!WARNING]
+> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (AWS CLI)**
 
@@ -277,7 +283,7 @@ To embed an inline policy in an identity (user, user group, or role that is not 
 
 ### Removing IAM policies (AWS API)
 
-You can use the AWS API to detach managed policies that control permissions or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html). You can also delete an inline policy.
+You can use the AWS API to detach managed policies that control permissions. You can also delete an inline policy.
 
 **To detach a managed policy used as a permissions policy (AWS API)**
 
@@ -297,6 +303,9 @@ You can use the AWS API to detach managed policies that control permissions or r
    - [DetachUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html)
    - [DetachGroupPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html)
    - [DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html)
+
+> [!WARNING]
+> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (AWS API)**
 

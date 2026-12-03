@@ -43,7 +43,7 @@ If this policy is used in combination with other policies (such as the [AmazonS3
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_deny-except-bucket.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_deny-except-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the policy uses wildcard actions (`s3:*`); it is an intentionally broad official example, so review the granted actions before use.
-- Corrected from the official docs: the source says "This policy grants permission to perform all Amazon S3 actions"; the `Allow` statement covers only the named bucket and its objects. S3 actions on other buckets are not allowed by this policy (the `Deny` statement does not match them either).
+- Caution: this policy does not restrict the principal to a single bucket. The `Deny` statement's `NotAction: s3:*` excludes all S3 actions from the deny, so S3 actions on other buckets are not denied by it. What it does is allow `s3:*` on the named bucket and deny non-S3 actions (outside the named bucket's ARNs). If another policy (such as `AmazonS3FullAccess`) allows S3 actions on other buckets, those remain permitted, including reads, writes, and deletes. To block other buckets, add an explicit `Deny` for `s3:*` with `NotResource` set to the bucket ARNs.
 - Caution: the `Deny` statement uses `NotAction` and `NotResource`, which the source marks with a warning as advanced policy elements; check the identities it is attached to before real use.
 
 ## Related
