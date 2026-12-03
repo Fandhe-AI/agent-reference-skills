@@ -7,10 +7,9 @@ user-invocable: false
 
 # aws-cdk
 
-AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜6 部（overview・getting-started・core-concepts・developing-cdk-applications・deploying-cdk-applications・configure-security-credentials・configure-plugins の 7 カテゴリ 74 ページ）**。
+AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜7 部（overview・getting-started・core-concepts・developing-cdk-applications・deploying-cdk-applications・configure-security-credentials・configure-plugins・aws-cdk-cli-command-reference・cdk-toolkit-library の 9 カテゴリ 104 ページ）**。
 
-- 収録済み: 概要・CLI・Toolkit Library・セキュリティ・versioning・v1 → v2 移行・トラブルシューティング、前提条件・言語別ガイド・サンプル、core-concepts（app・stack・stage・construct・環境・bootstrap・resource・token・permissions・context・aspects ほか）、developing-cdk-applications（escape hatch・IAM grant・validation・Blueprints・テスト・各種 how-to・best practices）
-- 収録済み: deploying-cdk-applications（synthesis と synthesizer、bootstrap の設定・カスタマイズ・permissions boundary、CDK Pipelines、コンテナイメージ asset、`cdk refactor`、`cdk migrate`、deploy のトラブルシュート）、configure-security-credentials（IAM Identity Center の自動トークン更新）、configure-plugins（CDK Toolkit plugin・credential provider）
+- 収録済み: 概要・入門・core-concepts・developing-cdk-applications・deploying-cdk-applications（synthesis・bootstrap・CDK Pipelines・`cdk refactor` / `cdk migrate`）・認証情報・plugin・CDK CLI の全コマンドリファレンス・CDK Toolkit Library
 - 未収録（今後追加）: 残りのガイドの unit と AWS Construct Library のモジュール README。Java・C# の言語別ガイドは言語方針により収録しない
 - 公式の短いページ 5 件は関連ページの `###` の節に統合してある。統合した URL は統合先の `## Notes` の `- Source:` 行にある
 
@@ -30,6 +29,8 @@ skills/aws-cdk/
     deploying-cdk-applications/               # synthesis・bootstrap のカスタマイズ・CDK Pipelines・asset・refactor・migrate・deploy のトラブルシュート
     configure-security-credentials/           # CDK CLI の認証情報・IAM Identity Center の例
     configure-plugins/                        # CDK Toolkit plugin（credential provider）
+    aws-cdk-cli-command-reference/            # `cdk` 各コマンドの引数・オプション・例、グローバルオプション
+    cdk-toolkit-library/                      # `@aws-cdk/toolkit-lib` の actions・cloud assembly source・IoHost・messages
 ```
 
 カテゴリに `README.md`（索引表）がある。
@@ -62,6 +63,8 @@ skills/aws-cdk/
 | コード変更時にリソースを保持する `cdk refactor`、既存リソース・テンプレートを CDK へ取り込む `cdk migrate`、deploy 時のエラーの調べ方を知りたい | deploying-cdk-applications | [references/deploying-cdk-applications/README.md](references/deploying-cdk-applications/README.md) |
 | CDK CLI の認証情報の設定、IAM Identity Center（`aws configure sso`）での自動トークン更新の例を知りたい | configure-security-credentials | [references/configure-security-credentials/README.md](references/configure-security-credentials/README.md) |
 | CDK Toolkit の plugin（credential provider など）の作り方・読み込み方を知りたい | configure-plugins | [references/configure-plugins/README.md](references/configure-plugins/README.md) |
+| `cdk deploy` / `diff` / `destroy` / `drift` / `gc` / `orphan` / `rollback` / `watch` / `flags` / `notices` / `bootstrap` ほか各コマンドの全オプション、グローバルオプションを知りたい | aws-cdk-cli-command-reference | [references/aws-cdk-cli-command-reference/README.md](references/aws-cdk-cli-command-reference/README.md) |
+| Toolkit Library でプログラムから synth / deploy / destroy / watch、cloud assembly source、メッセージ（IoHost）と interaction、CI/CD 例を知りたい | cdk-toolkit-library | [references/cdk-toolkit-library/README.md](references/cdk-toolkit-library/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
