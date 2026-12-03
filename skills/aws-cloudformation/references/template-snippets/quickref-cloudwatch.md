@@ -223,13 +223,15 @@ The following example creates a dashboard with two metric widgets that appear si
 
 #### JSON
 
+Adapted (not in the official docs): the `AWS/S3` `BucketSizeBytes` metric of the second widget adds the `StorageType` dimension (`StandardStorage`).
+
 ```json
 {
     "DashboardSideBySide": {
         "Type": "AWS::CloudWatch::Dashboard",
         "Properties": {
             "DashboardName": "Dashboard1",
-            "DashboardBody": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/EC2\",\"CPUUtilization\",\"InstanceId\",\"{{i-012345}}\"]],\"period\":300,\"stat\":\"Average\",\"region\":\"us-east-1\",\"title\":\"EC2 Instance CPU\"}},{\"type\":\"metric\",\"x\":12,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/S3\",\"BucketSizeBytes\",\"BucketName\",\"{{amzn-s3-demo-bucket}}\"]],\"period\":86400,\"stat\":\"Maximum\",\"region\":\"us-east-1\",\"title\":\"{{amzn-s3-demo-bucket}} bytes\"}}]}"
+            "DashboardBody": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/EC2\",\"CPUUtilization\",\"InstanceId\",\"{{i-012345}}\"]],\"period\":300,\"stat\":\"Average\",\"region\":\"us-east-1\",\"title\":\"EC2 Instance CPU\"}},{\"type\":\"metric\",\"x\":12,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/S3\",\"BucketSizeBytes\",\"BucketName\",\"{{amzn-s3-demo-bucket}}\",\"StorageType\",\"StandardStorage\"]],\"period\":86400,\"stat\":\"Maximum\",\"region\":\"us-east-1\",\"title\":\"{{amzn-s3-demo-bucket}} bytes\"}}]}"
         }
     }
 }
@@ -237,12 +239,14 @@ The following example creates a dashboard with two metric widgets that appear si
 
 #### YAML
 
+Adapted (not in the official docs): the `AWS/S3` `BucketSizeBytes` metric of the second widget adds the `StorageType` dimension (`StandardStorage`).
+
 ```yaml
 DashboardSideBySide:
   Type: AWS::CloudWatch::Dashboard
   Properties:
     DashboardName: Dashboard1
-    DashboardBody: '{"widgets":[{"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/EC2","CPUUtilization","InstanceId","{{i-012345}}"]],"period":300,"stat":"Average","region":"us-east-1","title":"EC2 Instance CPU"}},{"type":"metric","x":12,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/S3","BucketSizeBytes","BucketName","{{amzn-s3-demo-bucket}}"]],"period":86400,"stat":"Maximum","region":"us-east-1","title":"{{amzn-s3-demo-bucket}} bytes"}}]}'
+    DashboardBody: '{"widgets":[{"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/EC2","CPUUtilization","InstanceId","{{i-012345}}"]],"period":300,"stat":"Average","region":"us-east-1","title":"EC2 Instance CPU"}},{"type":"metric","x":12,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/S3","BucketSizeBytes","BucketName","{{amzn-s3-demo-bucket}}","StorageType","StandardStorage"]],"period":86400,"stat":"Maximum","region":"us-east-1","title":"{{amzn-s3-demo-bucket}} bytes"}}]}'
 ```
 
 ## Notes
@@ -250,6 +254,7 @@ DashboardSideBySide:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatch.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Adapted (not in the official docs): the YAML templates wrote the short form of `Ref` as `!Ref:` (a tag followed by a colon), which is not the `!Ref logicalName` short form of https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html; each `!Ref:` is `!Ref`, as in the JSON templates (`{ "Ref": ... }`).
+- Adapted (not in the official docs): "Create a dashboard with side-by-side widgets": the S3 widget's metric was `["AWS/S3","BucketSizeBytes","BucketName","{{amzn-s3-demo-bucket}}"]` without the `StorageType` dimension; `"StorageType","StandardStorage"` (objects in the `STANDARD` storage class) is added. https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-dimensions.html (retrieved 2026-12-03) lists `StorageType` as the dimension of `BucketSizeBytes`, and https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html (retrieved 2026-12-03) says "You can only retrieve statistics using combinations of dimensions that you specifically published." Use another `StorageType` value for other storage classes.
 
 ## Related
 
