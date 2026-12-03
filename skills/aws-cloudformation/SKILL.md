@@ -7,9 +7,9 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜4 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜5 部のみ**。
 
-- 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名。`IAM actions` 行は `not listed`（IAM は `references/iam-actions/cloudformation.md`）
+- 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名。`IAM actions` 行は `not listed`（IAM は `iam-actions/cloudformation.md`）
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
 - 収録済み: `cloudformation:` の IAM アクション 104 件・リソース型 8 件・condition key 13 件と対応表
 - 収録済み: User Guide のガイド系カテゴリ（マッピング表参照）。残りは今後追加
@@ -43,6 +43,7 @@ skills/aws-cloudformation/
     get-values-stored-in-other-services/  # ガイド: dynamic references（README + 4 ページ）
     get-aws-values/               # ガイド: pseudo parameters・exports・パラメータ型（README + 3 ページ）
     walkthroughs/                 # ガイド: cross-stack・EC2 ブートストラップ・更新・Auto Scaling・VPC peering・blue/green（README + 9 ページ）
+    template-snippets/            # ガイド: スニペット集（README + 9 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       cloudformation.md           # アクション・リソース型・condition key・対応表
@@ -61,8 +62,7 @@ skills/aws-cloudformation/
 - operation の入力・出力・エラー → `references/api/<cloudcontrol|cloudformation>/README.md` から `operations-*.md`、型は `shapes-*.md`
 - `cloudcontrol` ページの `Generated example` はモデルから組んだ要求行。`cloudformation` ページはモデルの `smithy.api#examples` を一部に載せる
 - `IAM actions` 行は Service Authorization Reference の対応表由来（`iam:CreateServiceLinkedRole` のように他プレフィックスもある）。`Also named in the description` は説明文のみが挙げる権限
-- ガイド: 短いページは統合済み（統合先 Notes に 2 本目の `- Source:`）。コードの無いページの fence は関連ページから借りたもので、`Snippet taken from` と Notes に出典を書く。Guard のインストールは `Adapted`（download → inspect → run）。SSH ingress（`get-aws-values/cloudformation-supplied-parameter-types.md`・`walkthroughs/` 4 ページ）と SSHLocation の既定値削除・SG の `!GetAtt` 化も `Adapted`。`walkthroughs/` の統合先は `walkthrough-crossstackref`・`about-blue-green-deployments`。版は取得 2026-12-02、Document history 最新 2026-11-29
-- IAM アクション・リソース型・condition key → `references/iam-actions/cloudformation.md`
+- ガイド: 短いページは統合済み（統合先 Notes に 2 本目の `- Source:`）。コードの無いページは関連ページの fence を借用（`Snippet taken from`）。安全性・正しさのための変更は `Adapted`（Guard の download → inspect → run、SSH ingress・SSHLocation / RDPLocation の既定値削除・SG の `!GetAtt` 化等は各ページ Notes）
 
 ## タスク → カテゴリ マッピング
 
@@ -77,6 +77,7 @@ skills/aws-cloudformation/
 | SSM Parameter Store・Secrets Manager の値を dynamic references で参照したい | get-values-stored-in-other-services | [references/get-values-stored-in-other-services/README.md](references/get-values-stored-in-other-services/README.md) |
 | pseudo parameters・stack exports・`AWS::EC2::*::Id` / SSM のパラメータ型を使いたい | get-aws-values | [references/get-aws-values/README.md](references/get-aws-values/README.md) |
 | cross-stack 参照・cfn-init 配置・スタック更新・Auto Scaling + ALB・VPC peering・ECS blue/green の手順例を見たい | walkthroughs | [references/walkthroughs/README.md](references/walkthroughs/README.md) |
+| テンプレートのスニペット例（UserData・Auto Scaling・CloudFront・CloudWatch・nested stack・wait condition）を見たい | template-snippets | [references/template-snippets/README.md](references/template-snippets/README.md) |
 | 収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | Cloud Control API の operation（CreateResource・GetResource・UpdateResource・DeleteResource・ListResources・GetResourceRequestStatus 等）とデータ型 | api (cloudcontrol) | [references/api/cloudcontrol/README.md](references/api/cloudcontrol/README.md) |
 | CloudFormation の operation（スタック・change set・StackSet・drift・registry・UpdateStack・ListStacks・ValidateTemplate 等）とデータ型 | api (cloudformation) | [references/api/cloudformation/README.md](references/api/cloudformation/README.md) |
