@@ -1,16 +1,17 @@
 ---
 name: aws-sdk-python
 description: >
-  AWS (Amazon Web Services) の AWS SDK for Python (Boto3 / botocore)。client / resource / session / collections / paginators / waiters、credentials 解決順・~/.aws/config・環境変数・Config、retries (legacy / standard / adaptive)、ClientError のエラー処理、event system、TLS 1.2 / 1.3、Boto 2・Python 3 からの移行。JS SDK は aws-sdk-js、CLI は aws-cli とは別。
+  AWS (Amazon Web Services) の AWS SDK for Python (Boto3 / botocore)。client / resource / session / collections / paginators / waiters、credentials 解決順・~/.aws/config・環境変数・Config、retries 設定 (legacy / standard / adaptive)、ClientError のエラー処理、TLS 1.2 / 1.3、Boto 2・Python 3 からの移行。JS SDK は aws-sdk-js、CLI は aws-cli とは別。
 user-invocable: false
 ---
 
 # aws-sdk-python
 
-AWS (Amazon Web Services) の AWS SDK for Python (Boto3) のユーザーガイドを収録するスキル。**現時点で収録しているのは手書きガイドの第 1 部（1 カテゴリ 17 ページ）**。
+AWS (Amazon Web Services) の AWS SDK for Python (Boto3) のユーザーガイドを収録するスキル。**現時点で収録しているのは手書きガイドの第 1 部（1 カテゴリ 14 ページ）**。
 
-- 収録済み: boto3 developer guide 17 ページ（quickstart・clients・resources・collections・session・paginators・configuration・credentials・retries・error-handling・events・security・What's new・Boto 2 / Python 3 からの移行）
+- 収録済み: boto3 developer guide 14 ページ（quickstart・clients・resources・collections・session・paginators・configuration・credentials・error-handling・security・What's new・Boto 2（S3）/ Python 3 からの移行）
 - 未収録（今後追加）: 残りのガイド（upgrading など）、コード例、API リファレンス
+- 収録しない: Extensibility guide（events）・Retries・Boto 2 からの移行の Amazon EC2 編（migrationec2）。原文の書き換えを求めるレビュー指摘が Notes の補足で収束しなかったため除外（2026-12-03 のユーザー判断）。retry の設定項目は configuration に残る
 
 参照本文は英語（boto3 リポジトリの reStructuredText の転記）。reStructuredText の行内記法（`:ref:` / `:py:meth:` のロール、`` `text <url>`_ `` のリンク、二重バッククォートのリテラル）は原文のまま残してある。
 
@@ -21,7 +22,7 @@ skills/aws-sdk-python/
   SKILL.md
   LICENSE.md                      # ライセンス・帰属表示
   references/
-    boto3-developer-guide/        # boto3 ユーザーガイド 17 ページ
+    boto3-developer-guide/        # boto3 ユーザーガイド 14 ページ
 ```
 
 ## 探索手順
@@ -34,7 +35,7 @@ skills/aws-sdk-python/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| インストール、client / resource の作成、session、credentials・Region・Config・retries・paginators・waiters・event・エラー処理・TLS の設定、Boto 2 / Python 3 からの移行を知りたい | boto3-developer-guide | [references/boto3-developer-guide/README.md](references/boto3-developer-guide/README.md) |
+| インストール、client / resource の作成、session、credentials・Region・Config・retries 設定・paginators・waiters・エラー処理・TLS の設定、Boto 2 / Python 3 からの移行を知りたい | boto3-developer-guide | [references/boto3-developer-guide/README.md](references/boto3-developer-guide/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 

@@ -21,7 +21,7 @@ For details about credential configuration, see the :ref:`guide_credentials` gui
 ### Using the Config object
 This option is for configuring client-specific configurations that affect the behavior of your specific client object only. As described earlier, there are options used here that will supersede those found in other configuration locations:
 
-- ``region_name`` (string) - The AWS Region used in instantiating the client. If used, this takes precedence over environment variable and configuration file values. A ``region_name`` value *explicitly* passed to ``boto3.client()`` (or ``session.client()``) takes precedence over this ``Config`` value.
+- ``region_name`` (string) - The AWS Region used in instantiating the client. If used, this takes precedence over environment variable and configuration file values. But it doesn't overwrite a ``region_name`` value *explicitly* passed to individual service methods.
 - ``signature_version`` (string) - The signature version used when signing requests. Note that the default version is Signature Version 4. If you're using a presigned URL with an expiry of greater than 7 days, you should specify Signature Version 2.
 - ``s3`` (related configurations; dictionary) - Amazon S3 service-specific configurations. For more information, see the `Botocore config reference <https://docs.aws.amazon.com/botocore/latest/reference/config.html>`_.
 - ``proxies`` (dictionary) - Each entry maps a protocol name to the proxy server Boto3 should use to communicate using that protocol. See :ref:`specify_proxies` for more information.
@@ -625,7 +625,7 @@ account_id_endpoint_mode=disabled
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/configuration.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/configuration.rst, tag 1.44.15; retrieved 2026-12-02)
-- Corrected from the official docs: the source says an explicit ``region_name`` overrides the ``Config`` value for "individual service methods", but the Region is fixed at client creation and service operations do not accept ``region_name``; the text now refers to ``boto3.client(..., region_name=...)``.
+- Source inconsistency: the source says an explicit ``region_name`` is not overwritten when it is "passed to individual service methods"; service operations do not take ``region_name`` (the Region is fixed when the client is created), and botocore 1.44.15 `Session.create_client` uses ``Config.region_name`` only when no ``region_name`` argument is given ("if region_name is None: if config and config.region_name is not None: region_name = config.region_name"; https://github.com/boto/botocore/blob/1.44.15/botocore/session.py, retrieved 2026-12-03), so a ``region_name`` passed to ``boto3.client()`` / ``session.client()`` takes precedence over this ``Config`` value.
 - Adapted (not in the official docs): in the environment-variable snippet for the account ID, the unquoted placeholders were replaced with quoted `YOUR_*` dummy values; replace them with your own values.
 - Link targets in the source: IAM Roles for Amazon EC2 → http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html; Using IAM Roles → http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html; Sourcing Credentials with an External Process → https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sourcing-external.html
 
