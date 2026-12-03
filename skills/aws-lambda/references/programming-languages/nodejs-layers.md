@@ -195,7 +195,7 @@ For more complex native dependencies, you might need to compile them in a Linux 
    ```json
    {
      "statusCode": 200,
-     "body": "{\"message\":\"Order validated successfully\",\"order\":{\"productId\":\"ABC123\",\"quantity\":2,\"shippingPriority\":\"express\""
+     "body": "{\"message\":\"Order validated successfully\",\"order\":{\"productId\":\"ABC123\",\"quantity\":2,\"shippingPriority\":\"express\"}}"
    }
    ```
 

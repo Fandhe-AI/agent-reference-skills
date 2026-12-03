@@ -91,11 +91,15 @@ To complete the steps in this section, you must have the following:
    Note that the example Dockerfile does not include a [USER instruction](https://docs.docker.com/reference/dockerfile/#user). When you deploy a container image to Lambda, Lambda automatically defines a default Linux user with least-privileged permissions. This is different from standard Docker behavior which defaults to the `root` user when no `USER` instruction is provided.  
 **Example Dockerfile**  
 
+   Adapted (not in the official docs): copies `package*.json` and installs the production dependencies with `npm install --omit=dev` so that libraries added with npm are present in `node_modules` of the image.
+
    ```dockerfile
    FROM public.ecr.aws/lambda/nodejs:22
    
    # Copy function code
    COPY index.js ${LAMBDA_TASK_ROOT}
+   COPY package*.json ${LAMBDA_TASK_ROOT}/
+   RUN cd ${LAMBDA_TASK_ROOT} && npm install --omit=dev
      
    # Set the CMD to your handler (could also be done as a parameter override outside of the Dockerfile)
    CMD [ "index.handler" ]
@@ -565,6 +569,7 @@ aws lambda update-function-code \
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted from the official docs: the example Dockerfile also copies `package*.json` and runs `npm install --omit=dev` in `${LAMBDA_TASK_ROOT}`; the official Dockerfile copies only `index.js`, so dependencies added with npm would be missing from the image.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 
 ## Related

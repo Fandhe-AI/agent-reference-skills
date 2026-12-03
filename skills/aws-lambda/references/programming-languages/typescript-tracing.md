@@ -228,8 +228,9 @@ To complete the steps in this section, you must have the following:
 
 1. Deploy your application.
 
+   Adapted (not in the official docs): the unconditional `cd ..` is removed because it fails when the current directory is already the project root; run `cdk deploy` from the project root (the directory that contains `cdk.json`), and run `cd ..` first only if you are in the **lib** directory.
+
    ```
-   cd ..
    cdk deploy
    ```
 
@@ -284,6 +285,7 @@ After you've configured active tracing, you can observe specific requests throug
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/typescript-tracing.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/typescript-tracing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Adapted from the official docs: the unconditional `cd ..` before `cdk deploy` is removed; `cdk deploy` runs from the directory that contains `cdk.json`.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 

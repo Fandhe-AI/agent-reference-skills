@@ -176,6 +176,8 @@ To complete the steps in this section, you must have the following:
 
 1. Open **hello-world.ts** and add the following code to the file. This contains the [NodejsFunction construct](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda_nodejs-readme.html), which creates the Lambda function, configures environment variables for Powertools, and sets log retention to one week. It also includes the [LambdaRestApi construct](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.LambdaRestApi.html), which creates the REST API.
 
+   Adapted (not in the official docs): the environment variable name is `POWERTOOLS_SERVICE_NAME`; the official sample writes `Powertools_SERVICE_NAME`.
+
    ```
    import { Construct } from 'constructs';
    import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
@@ -301,6 +303,7 @@ Each log stream corresponds to an [instance of your function](https://docs.aws.a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/typescript-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/typescript-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the CDK sample sets `POWERTOOLS_SERVICE_NAME`; the official sample writes `Powertools_SERVICE_NAME`.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 
