@@ -698,7 +698,7 @@ To give your function the permissions it needs to read and delete DynamoDB items
    Adapted (not in the official docs): the step to reactivate the virtual environment is added, because an earlier step deactivated it and boto3 is not installed outside it.
 
    ```bash
-   source venv/bin/activate   # Windows: venv\Scripts\activate
+   source venv/bin/activate
    python test_app.py
    ```
 
@@ -715,6 +715,8 @@ To give your function the permissions it needs to read and delete DynamoDB items
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 - Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`); the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
 - Adapted from the official docs: the testing steps reactivate the `venv` virtual environment before running `test_app.py`, because the earlier step deactivates it and boto3 is installed only there.
+- On Windows, reactivate the virtual environment with `venv\Scripts\activate` instead of `source venv/bin/activate`.
+- The schedule name `DynamoDBCleanupSchedule` is the name given to the schedule in the console procedure. If you deployed with the AWS SAM template, the `ScheduleV2` event in the template does not set a schedule name, so AWS SAM generates one; in the **Triggers** section, choose the EventBridge Scheduler trigger that AWS SAM created for the function (or find the generated schedule in the EventBridge Scheduler console) instead of looking for `DynamoDBCleanupSchedule`.
 - Destructive: the example function deletes items older than 12 months from the DynamoDB table, and the Python test script reads that table; run them only against the example table created in this tutorial.
 - Intentionally broad: the example AWS SAM template attaches the AWS managed policy `CloudWatchLogsFullAccess` to the function role; in real use scope the role to the function's own log group.
 - Distance: Amazon DynamoDB here is AWS's database service; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`. The AWS SAM template is CloudFormation-based (`aws-cloudformation`); for Google Cloud infrastructure as code see `gcp-iac`.

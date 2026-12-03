@@ -254,6 +254,7 @@ Avoid global variables for context-specific information. If your function has a 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- The `require('aws-sdk/clients/dynamodb')` and `DynamoDB.DocumentClient()` import example in the static-initialization section is specific to AWS SDK for JavaScript v2 (kept verbatim from the source). AWS SDK for JavaScript v2 reached end of support on 2025-09-08, and the current Lambda Node.js runtimes include AWS SDK for JavaScript v3; with v3, import only the needed client package instead (for example `@aws-sdk/client-dynamodb`). Source: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrating-to-v3.html (retrieved 2026-12-03).
 - Omitted: 5 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the Topics link lists (page navigation).
 - The source text writes `**INVOKE WITH ERROR **` with a space inside the closing emphasis markers; it is kept verbatim and the markdownlint rule MD037 is disabled for this file by the comment at the end of this page.
