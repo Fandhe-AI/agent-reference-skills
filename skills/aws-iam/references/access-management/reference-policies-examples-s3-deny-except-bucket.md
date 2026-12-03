@@ -2,9 +2,12 @@
 source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_deny-except-bucket.html
 ---
 
-# Amazon S3: Restrict management to a specific S3 bucket
+# Amazon S3: Allow a specific S3 bucket and deny non-S3 actions (official title: Restrict management to a specific S3 bucket)
 
 ## Signature / Usage
+
+> [!CAUTION]
+> Despite the official title and the sentence below, this policy does not limit S3 access to a single bucket. It allows `s3:*` on the named bucket and denies non-S3 actions. S3 permissions granted by other policies (such as `AmazonS3FullAccess`) on other buckets are not restricted by it.
 
 This example shows how you might create an identity-based policy that restricts management of an Amazon S3 bucket to that specific bucket. This policy grants permission to perform all Amazon S3 actions, but deny access to every AWS service except Amazon S3. See the following example. According to this policy, you can only access Amazon S3 actions that you can perform on an S3 bucket or S3 object resource. This policy grants the permissions necessary to complete this action programmatically from the AWS API or AWS CLI. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) or [edit a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html).
 
