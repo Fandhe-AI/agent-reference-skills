@@ -25,9 +25,11 @@ Before you can run any of the below examples, the following things need to be co
 
 This example is written as a function in the shell script file `change_ec2_instance_type.sh` that you can `source` from another script or from the command line. Each script file contains comments describing each of the functions. Once the function is in memory, you can invoke it from the command line. For example, the following commands change the type of the specified instance to `t2.nano`:
 
+Adapted (not in the official docs): the sourced function is called by name, without `./`, because `./change_ec2_instance_type` would look for an executable file.
+
 ```
 $ source ./change_ec2_instance_type.sh
-$ ./change_ec2_instance_type -i *instance-id* -t new-type
+$ change_ec2_instance_type -i *instance-id* -t new-type
 ```
 
 For the full example and downloadable script files, see [Change Amazon EC2 Instance Type](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/aws-cli/bash-linux/ec2/change-ec2-instance-type) in the *AWS Code Examples Repository* on *GitHub*.
@@ -82,6 +84,7 @@ View the code for `[awsdocs\_general.sh](https://github.com/awsdocs/aws-doc-sdk-
 
 ## Notes
 
+- Corrected from the official docs: the source invokes the sourced function as `./change_ec2_instance_type`; a shell function is called by name.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-instance-type-script.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-instance-type-script.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.

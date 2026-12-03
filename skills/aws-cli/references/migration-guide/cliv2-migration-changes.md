@@ -93,7 +93,7 @@ For example, the following command no longer tries to retrieve the contents of t
 $ aws ssm put-parameter \
     --value http://www.example.com \
     --name prod.microservice1.db.secret \
-    --type String 2
+    --type String
 ```
 
 If you need to retrieve and use the contents of a web URL as a parameter, you can do the following in version 2.
@@ -122,7 +122,7 @@ To see timestamps in the format returned by the HTTP API response, use the `wire
 
 #### Improved handling of CloudFormation deployments that result in no changes
 
-By default in the AWS CLI version 1, if you deploy a CloudFormation template that results in no changes, the AWS CLI returns a failed error code. This causes problems if you don't consider that to be an error and you want your script to continue. You can work around this in the AWS CLI version 1 by adding the flag `-–no-fail-on-empty-changeset`, which returns `0`.
+By default in the AWS CLI version 1, if you deploy a CloudFormation template that results in no changes, the AWS CLI returns a failed error code. This causes problems if you don't consider that to be an error and you want your script to continue. You can work around this in the AWS CLI version 1 by adding the flag `--no-fail-on-empty-changeset`, which returns `0`.
 
 Since this is a common use case, the AWS CLI version 2 defaults to returning a successful exit code of `0` when there is no change caused by a deployment and the operation returns an empty changeset.
 
@@ -216,7 +216,7 @@ The AWS CLI version 2 doesn't support earlier signature algorithms to cryptograp
 
 #### AWS CLI version 2 is more consistent with paging parameters
 
-In the AWS CLI version 1, if you specify pagination parameters on the command line, then automatic pagination is turned off as expected. However, when you specify pagination parameters by using a file with the `‐‐cli-input-json` parameter, automatic pagination was not turned off, which could result in unexpected output. The AWS CLI version 2 turns off automatic pagination regardless of how you provide the parameters.
+In the AWS CLI version 1, if you specify pagination parameters on the command line, then automatic pagination is turned off as expected. However, when you specify pagination parameters by using a file with the `--cli-input-json` parameter, automatic pagination was not turned off, which could result in unexpected output. The AWS CLI version 2 turns off automatic pagination regardless of how you provide the parameters.
 
 #### AWS CLI version 2 provides more consistent return codes across all commands
 
@@ -236,6 +236,7 @@ For more information, see [AWS CLI version 2 Amazon S3 FAQ](https://docs.aws.ama
 
 ## Notes
 
+- Corrected from the official docs: the source writes `-–no-fail-on-empty-changeset` (en dash) and `‐‐cli-input-json` (Unicode hyphens); both are written here with ASCII `--` so they can be copied and run. The `put-parameter` example in the source ends with a stray `2` after `--type String`; it is removed.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-changes.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 

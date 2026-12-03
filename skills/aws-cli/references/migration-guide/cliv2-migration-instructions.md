@@ -56,12 +56,15 @@ To have both versions installed, use your operating system's ability to create a
 
    [`DOSKEY`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey) on Windows.
 
+   Adapted (not in the official docs): the executable path is quoted and `$*` forwards the command-line arguments to it.
+
    ```
-   C:\> doskey aws2={{PATH}}
+   C:\> doskey aws2="{{PATH}}" $*
    ```
 
 ## Notes
 
+- Adapted from the official docs: the source's `doskey aws2={{PATH}}` is written as `doskey aws2="{{PATH}}" $*` so paths with spaces work and arguments are passed through.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-instructions.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cliv2-migration-instructions.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.

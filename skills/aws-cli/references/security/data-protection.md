@@ -36,6 +36,8 @@ By default, all data transmitted from the client computer running the AWS CLI an
 
 You don't need to do anything to enable the use of HTTPS/TLS. It is always enabled unless you explicitly disable it for an individual command by using the `--no-verify-ssl` command line option.
 
+Adapted (not in the official docs): `--no-verify-ssl` does not turn TLS off; the connection stays HTTPS and encrypted, but the server certificate is not verified, which removes protection against impersonation (man-in-the-middle). Do not use it by default.
+
 Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
 
 ```
@@ -96,6 +98,7 @@ The AWS [shared responsibility model](https://aws.amazon.com/compliance/shared-r
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/disaster-recovery-resiliency.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/disaster-recovery-resiliency.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20): merged as "Resilience for this AWS Product or Service" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/infrastructure-security.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/infrastructure-security.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20): merged as "Infrastructure Security for this AWS Product or Service" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-security-enforcing-tls.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-security-enforcing-tls.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20): merged as "Enforcing a minimum version of TLS for the AWS CLI" (decision 2026-12-02).
+- Corrected from the official docs: the source says HTTPS/TLS is disabled with `--no-verify-ssl`; the option only disables certificate verification, the traffic is still encrypted but the server is not authenticated.
 - The `--no-verify-ssl` option mentioned in "Encryption in transit" disables TLS certificate verification for a command; do not use it by default, and prefer fixing the certificate trust instead (see the troubleshooting page for SSL certificate errors).
 - The "Encryption at rest" text names `cli_history`; the snippet shows how the setting is written in the configuration file.
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (retrieved 2026-12-02): the source page has no code; the `cli_history = enabled` setting is the optional feature named in "Encryption at rest" above.

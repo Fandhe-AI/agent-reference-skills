@@ -61,11 +61,10 @@ File C:\temp\largefile is created
 
 Next, split the file into 1 MiB (1,048,576 byte) chunks using a file splitter.
 
+Adapted (not in the official docs): `--verbose` is removed because it is not available in the BSD `split` shipped with macOS, and the verbose output is dropped accordingly.
+
 ```
-$ split -b 1048576 --verbose {{largefile}} chunk
-creating file `chunkaa'
-creating file `chunkab'
-creating file `chunkac'
+$ split -b 1048576 {{largefile}} chunk
 ```
 
 ### Initiate a multipart upload and upload files
@@ -97,15 +96,15 @@ C:\> set UPLOADID="{{19gaRezEXAMPLES6Ry5YYdqthHOC_kGRCT03L9yetr220UmPtBYKk-OssZt
 Next, use the `[upload-multipart-part](https://docs.aws.amazon.com/cli/latest/reference/glacier/upload-multipart-part.html)` command to upload each of the three parts.
 
 ```
-$ aws glacier upload-multipart-part --upload-id $UPLOADID --body {{chunkaa}} --range 'bytes 0-1048575/*' --account-id - --vault-name {{myvault}}
+$ aws glacier upload-multipart-part --upload-id "${UPLOADID}" --body {{chunkaa}} --range 'bytes 0-1048575/*' --account-id - --vault-name {{myvault}}
 {
     "checksum": "e1f2a7cd6e047fa606fe2f0280350f69b9f8cfa602097a9a026360a7edc1f553"
 }
-$ aws glacier upload-multipart-part --upload-id $UPLOADID --body {{chunkab}} --range 'bytes 1048576-2097151/*' --account-id - --vault-name {{myvault}}
+$ aws glacier upload-multipart-part --upload-id "${UPLOADID}" --body {{chunkab}} --range 'bytes 1048576-2097151/*' --account-id - --vault-name {{myvault}}
 {
     "checksum": "e1f2a7cd6e047fa606fe2f0280350f69b9f8cfa602097a9a026360a7edc1f553"
 }
-$ aws glacier upload-multipart-part --upload-id $UPLOADID --body {{chunkac}} --range 'bytes 2097152-3145727/*' --account-id - --vault-name {{myvault}}
+$ aws glacier upload-multipart-part --upload-id "${UPLOADID}" --body {{chunkac}} --range 'bytes 2097152-3145727/*' --account-id - --vault-name {{myvault}}
 {
     "checksum": "e1f2a7cd6e047fa606fe2f0280350f69b9f8cfa602097a9a026360a7edc1f553"
 }
@@ -131,11 +130,10 @@ The key to calculating a tree hash correctly when using command line utilities i
 
 1. If you haven't already, split the original file into 1 MiB parts.
 
+   Adapted (not in the official docs): `--bytes=` and `--verbose` are GNU-only; `-b` works in both GNU and BSD `split`.
+
    ```
-   $ split --bytes=1048576 --verbose largefile chunk
-   creating file `chunkaa'
-   creating file `chunkab'
-   creating file `chunkac'
+   $ split -b 1048576 largefile chunk
    ```
 
 1. Calculate and store the binary SHA-256 hash of each chunk.
@@ -165,7 +163,7 @@ The key to calculating a tree hash correctly when using command line utilities i
 Finally, complete the upload with the `[complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html)` command. This command takes the original file's size in bytes, the final tree hash value in hexadecimal, and your account ID and vault name.
 
 ```
-$ aws glacier complete-multipart-upload --checksum $TREEHASH --archive-size 3145728 --upload-id $UPLOADID --account-id - --vault-name myvault
+$ aws glacier complete-multipart-upload --checksum "${TREEHASH}" --archive-size 3145728 --upload-id "${UPLOADID}" --account-id - --vault-name myvault
 {
     "archiveId": "d3AbWhE0YE1m6f_fI1jPG82F8xzbMEEZmrAlLGAAONJAzo5QdP-N83MKqd96Unspoa5H5lItWX-sK8-QS0ZhwsyGiu9-R-kwWUyS1dSBlmgPPWkEbeFfqDSav053rU7FvVLHfRc6hg",
     "checksum": "9628195fcdbcbbe76cdde932d4646fa7de5f219fb39823836d81f0cc0e18aa67",
@@ -192,8 +190,10 @@ $ aws glacier describe-vault --account-id - --vault-name myvault
 
 Now it's safe to remove the chunk and hash files that you created.
 
+Adapted (not in the official docs): the files created by this tutorial are listed explicitly instead of using the `chunk* hash*` wildcards, which would also delete unrelated files with matching names.
+
 ```
-$ rm chunk* hash*
+$ rm chunkaa chunkab chunkac hash1 hash2 hash3 hash12 hash12hash hash123
 ```
 
 For more information on multipart uploads, see [Uploading Large Archives in Parts](https://docs.aws.amazon.com/amazonglacier/latest/dev/uploading-archive-mpu.html) and [Computing Checksums](https://docs.aws.amazon.com/amazonglacier/latest/dev/checksum-calculations.html) in the *Amazon Glacier Developer Guide*. 
@@ -219,7 +219,8 @@ For more information on multipart uploads, see [Uploading Large Archives in Part
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the introductory video (an image link in a table) is omitted.
-- The `rm chunk* hash*` command in the cleanup step deletes only the temporary files created in the working directory by the tutorial; run it in the directory where you created them.
+- The cleanup step lists the temporary files created by the tutorial explicitly (the source uses `rm chunk* hash*`, whose wildcards can match unrelated files); run it in the directory where you created them.
+- The source uses GNU `split --verbose` / `--bytes=`, which the BSD `split` on macOS does not support; this page uses the portable `split -b`.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
 
 ## Related

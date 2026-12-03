@@ -145,7 +145,7 @@ $ aws s3 rb {{s3://amzn-s3-demo-bucket}} --force
 
 ### Delete objects
 
-To delete objects in a bucket or your local directory, use the [`s3 rm`](https://docs.aws.amazon.com/cli/latest/reference/s3/rm.html) command. 
+To delete objects in a bucket, use the [`s3 rm`](https://docs.aws.amazon.com/cli/latest/reference/s3/rm.html) command. 
 
 **Syntax**
 
@@ -188,8 +188,10 @@ For a few common options to use with this command, and examples, see [Frequently
 
 The following example moves all objects from `s3://amzn-s3-demo-bucket/example` to `s3://amzn-s3-demo-bucket/`.
 
+Adapted (not in the official docs): `--recursive` is added because the command applies to multiple objects or a directory.
+
 ```
-$ aws s3 mv s3://amzn-s3-demo-bucket/example s3://amzn-s3-demo-bucket/
+$ aws s3 mv s3://amzn-s3-demo-bucket/example s3://amzn-s3-demo-bucket/ --recursive
 ```
 
 The following example moves a local file from your current working directory to the Amazon S3 bucket with the `s3 mv` command.
@@ -241,8 +243,10 @@ For a few common options to use with this command, and examples, see [Frequently
 
 The following example copies all objects from `s3://amzn-s3-demo-bucket/example` to `s3://amzn-s3-demo-bucket/`.
 
+Adapted (not in the official docs): `--recursive` is added because the command applies to multiple objects or a directory.
+
 ```
-$ aws s3 cp s3://amzn-s3-demo-bucket/example s3://amzn-s3-demo-bucket/
+$ aws s3 cp s3://amzn-s3-demo-bucket/example s3://amzn-s3-demo-bucket/ --recursive
 ```
 
 The following example copies a local file from your current working directory to the Amazon S3 bucket with the `s3 cp` command.
@@ -328,6 +332,8 @@ $ aws s3 sync . s3://amzn-s3-demo-bucket/path --storage-class STANDARD_IA
 
 When using the `--delete` option, the `--exclude` and `--include` options can filter files or objects to delete during an `s3 sync` operation. In this case, the parameter string must specify files to exclude from, or include for, deletion in the context of the target directory or bucket. The following shows an example.
 
+Adapted (not in the official docs): the `--exclude` patterns are relative to the sync root (`MyFile?.txt`, `MyFile2.rtf`), and the first example assumes `MyFile88.txt` exists only in the bucket, not in the local directory, so that `--delete` has something to delete.
+
 ```
 Assume local directory and s3://amzn-s3-demo-bucket/path currently in sync and each contains 3 files:
 MyFile1.txt
@@ -336,12 +342,12 @@ MyFile88.txt
 '''
 
 // Sync with delete, excluding files that match a pattern. MyFile88.txt is deleted, while remote MyFile1.txt is not.
-$ aws s3 sync . s3://amzn-s3-demo-bucket/path --delete --exclude "path/MyFile?.txt"
+$ aws s3 sync . s3://amzn-s3-demo-bucket/path --delete --exclude "MyFile?.txt"
 delete: s3://amzn-s3-demo-bucket/path/MyFile88.txt
 '''
 
 // Sync with delete, excluding MyFile2.rtf - local file is NOT deleted
-$ aws s3 sync s3://amzn-s3-demo-bucket/path . --delete --exclude "./MyFile2.rtf"
+$ aws s3 sync s3://amzn-s3-demo-bucket/path . --delete --exclude "MyFile2.rtf"
 download: s3://amzn-s3-demo-bucket/path/MyFile1.txt to MyFile1.txt
 '''
 
@@ -364,6 +370,8 @@ $ aws s3 sync . s3://amzn-s3-demo-bucket/path --acl public-read
 **exclude**  
 When you use the `s3 cp`, `s3 mv`, `s3 sync`, or `s3 rm` command, you can filter the results by using the `--exclude` or `--include` option. The `--exclude` option sets rules to only exclude objects from the command, and the options apply in the order specified. This is shown in the following example.  
 
+Adapted (not in the official docs): `--recursive` is added because the source is a directory.
+
 ```
 Local directory contains 3 files:
 MyFile1.txt
@@ -371,17 +379,19 @@ MyFile2.rtf
 MyFile88.txt
 
 // Exclude all .txt files, resulting in only MyFile2.rtf being copied
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --exclude "*.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*.txt"
 
 // Exclude all .txt files but include all files with the "MyFile*.txt" format, resulting in, MyFile1.txt, MyFile2.rtf, MyFile88.txt being copied
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --exclude "*.txt" --include "MyFile*.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*.txt" --include "MyFile*.txt"
 
 // Exclude all .txt files, but include all files with the "MyFile*.txt" format, but exclude all files with the "MyFile?.txt" format resulting in, MyFile2.rtf and MyFile88.txt being copied
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --exclude "*.txt" --include "MyFile*.txt" --exclude "MyFile?.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*.txt" --include "MyFile*.txt" --exclude "MyFile?.txt"
 ```
 
 **include**  
 When you use the `s3 cp`, `s3 mv`, `s3 sync`, or `s3 rm` command, you can filter the results using the `--exclude` or `--include` option. The `--include` option sets rules to only include objects specified for the command, and the options apply in the order specified. This is shown in the following example.  
+
+Adapted (not in the official docs): `--recursive` is added because the source is a directory, and `--exclude "*"` is placed first because `--include` alone does not narrow the set (all files match by default).
 
 ```
 Local directory contains 3 files:
@@ -390,14 +400,14 @@ MyFile2.rtf
 MyFile88.txt
 
 // Include all .txt files, resulting in MyFile1.txt and MyFile88.txt being copied
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include "*.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include "*.txt"
 
 // Include all .txt files but exclude all files with the "MyFile*.txt" format, resulting in no files being copied
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include "*.txt" --exclude "MyFile*.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include "*.txt" --exclude "MyFile*.txt"
 
 // Include all .txt files, but exclude all files with the "MyFile*.txt" format, but include all files with the "MyFile?.txt" format resulting in MyFile1.txt being copied
 
-$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include "*.txt" --exclude "MyFile*.txt" --include "MyFile?.txt"
+$ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include "*.txt" --exclude "MyFile*.txt" --include "MyFile?.txt"
 ```
 
 **grant**  
@@ -490,6 +500,7 @@ The AWS CLI provides two tiers of commands for accessing Amazon S3:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Adapted from the official docs: `--recursive` is added to `cp`/`mv` examples that act on multiple objects; `--include`-only examples start with `--exclude "*"`; `sync --delete` `--exclude` patterns are relative to the sync root (the source used `path/MyFile?.txt` and `./MyFile2.rtf`); `s3 rm` applies to S3 objects only (the source also mentioned local directories).
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the introductory video (an image link in a table) is omitted.

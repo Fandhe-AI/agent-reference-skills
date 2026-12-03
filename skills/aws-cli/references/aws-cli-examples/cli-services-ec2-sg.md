@@ -32,7 +32,7 @@ $ aws ec2 create-security-group --group-name {{my-sg}} --description "{{My secur
 }
 ```
 
-To view the initial information for a security group, run the `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)` command. You can reference an EC2-VPC security group only by its `vpc-id`, not its name.
+To view the initial information for a security group, run the `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)` command. You can reference an EC2-VPC security group only by its security group ID (`group-id`, for example `sg-903004f8`), not its name.
 
 ```
 $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
@@ -161,6 +161,7 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 
 ## Notes
 
+- Corrected from the official docs: the source says an EC2-VPC security group is referenced by its `vpc-id`; a security group is identified by its security group ID (`--group-ids` / `--group-id`), while `vpc-id` identifies the VPC.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
