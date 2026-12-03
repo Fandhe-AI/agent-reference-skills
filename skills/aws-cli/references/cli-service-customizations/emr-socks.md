@@ -58,6 +58,8 @@ Additional SSH options passed directly to the ssh/scp command. Multiple options 
 
 The following `socks` example opens a socks connection with the master instance in a cluster with the cluster ID `j-3SD91U2E1L2QX`.
 
+Adapted (not in the official docs): `--ssh-options StrictHostKeyChecking=accept-new` is added to the command so the host key is verified after the first connection.
+
 ```bash
 aws emr socks \
     --cluster-id j-3SD91U2E1L2QX \
