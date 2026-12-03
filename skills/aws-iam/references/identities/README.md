@@ -1,0 +1,34 @@
+# identities
+
+| Name | Description | Path |
+| --- | --- | --- |
+| AWS account root user | When you first create an Amazon Web Services (AWS) account, you begin with a single sign-in identity that has complete access to all AWS services and resources in the account. | [id-root-user.md](./id-root-user.md) |
+| Centralize root access for member accounts | Learn how to secure the root user credentials of your AWS accounts managed using AWS Organizations. | [id-root-enable-root-access.md](./id-root-enable-root-access.md) |
+| Perform a privileged task on an AWS Organizations member account | The AWS Organizations management account or a delegated administrator account for IAM can perform some privileged tasks on member accounts that would otherwise require root user credentials. | [id-root-user-privileged-task.md](./id-root-user-privileged-task.md) |
+| Multi-factor authentication for AWS account root user | Multi-factor authentication (MFA) is a simple and effective mechanism to enhance your security. | [enable-mfa-for-root.md](./enable-mfa-for-root.md) |
+| Enable a passkey or security key for the root user (console) | You can configure and enable a passkey for your root user from the AWS Management Console only, not from the AWS CLI or AWS API. | [enable-fido-mfa-for-root.md](./enable-fido-mfa-for-root.md) |
+| Enable a virtual MFA device for the root user (console) | You can use the AWS Management Console to configure and enable a virtual MFA device for your root user. | [enable-virt-mfa-for-root.md](./enable-virt-mfa-for-root.md) |
+| Enable a hardware TOTP token for the root user (console) | You can configure and enable a physical MFA device for your root user from the AWS Management Console only, not from the AWS CLI or AWS API. | [enable-hw-mfa-for-root.md](./enable-hw-mfa-for-root.md) |
+| Change the password for the AWS account root user | Learn how to change the password for the AWS account root user. | [root-user-password.md](./root-user-password.md) |
+| Reset a lost or forgotten root user password | When you first created your AWS account, you provided an email address and password. | [reset-root-password.md](./reset-root-password.md) |
+| Create access keys for the root user | Although we don't recommend it, you can create access keys for your root user so that you can run commands in the AWS Command Line Interface (AWS CLI) or use API operations from one of the AWS SDKs using root user credentials. | [id-root-user-manage-add-key.md](./id-root-user-manage-add-key.md) |
+| Delete access keys for the root user | You can use the AWS Management Console, the AWS CLI or the AWS API to delete the root user access keys. | [id-root-user-manage-delete-key.md](./id-root-user-manage-delete-key.md) |
+| IAM users | An IAM user is an entity that you create in your AWS account. | [id-users.md](./id-users.md) |
+| How IAM users sign in to AWS | To sign in to the AWS Management Console as an IAM user, you must provide your account ID or account alias in addition to your user name and password. | [id-users-sign-in.md](./id-users-sign-in.md) |
+| MFA enabled sign-in | Learn how multi-factor authentication (MFA) works with the AWS Management Console. | [console-sign-in-mfa.md](./console-sign-in-mfa.md) |
+| Create an IAM user in your AWS account | Basic overview of the process used to create an IAM user and credentials in AWS Identity and Access Management. | [id-users-create.md](./id-users-create.md) |
+| View IAM users | Learn how to list, rename, delete, or deactivate an IAM user in AWS Identity and Access Management. | [id-users-list.md](./id-users-list.md) |
+| Rename an IAM user | Learn how to list, rename, delete, or deactivate an IAM user in AWS Identity and Access Management. | [id-users-rename.md](./id-users-rename.md) |
+| Remove or deactivate an IAM user | Learn how to remove or deactivate an IAM user in AWS Identity and Access Management. | [id-users-remove.md](./id-users-remove.md) |
+| Control IAM user access to the AWS Management Console | Learn what permissions IAM users need in order to access the AWS Management Console, AWS resources, forums, billing information, account information, and security credentials. | [console-controlling-access.md](./console-controlling-access.md) |
+| Change permissions for an IAM user | Use the AWS Management Console to change permissions associated with an IAM user. | [id-users-change-permissions.md](./id-users-change-permissions.md) |
+| Update the sign-in duration for an IAM user | Configure the maximum length of time an IAM user can maintain an authenticated AWS Sign-In session. | [id-users-signin-duration.md](./id-users-signin-duration.md) |
+| Set an account password policy for IAM users | Set a password policy to help users create strong passwords, and learn about password strength, minimum length, and rotation requirements. | [id-credentials-passwords-account-policy.md](./id-credentials-passwords-account-policy.md) |
+| Manage passwords for IAM users | Use AWS CLI or AWS API commands to create, change, or delete the password for an IAM user in your AWS account. | [id-credentials-passwords-admin-change-user.md](./id-credentials-passwords-admin-change-user.md) |
+| Permit IAM users to change their own passwords | Grant permissions to IAM users so they can change their own passwords. | [id-credentials-passwords-enable-user-change.md](./id-credentials-passwords-enable-user-change.md) |
+| How an IAM user changes their own password | Change your own password as an IAM user if you have received the appropriate permissions. | [id-credentials-passwords-user-change-own.md](./id-credentials-passwords-user-change-own.md) |
+| Manage access keys for IAM users | Access keys are long-term credentials for an IAM user or the AWS account root user. | [id-credentials-access-keys.md](./id-credentials-access-keys.md) |
+| Control the use of access keys by attaching an inline policy to an IAM user | As a best practice we recommend that workloads use temporary credentials with IAM roles to access AWS. | [access-keys-inline-policy.md](./access-keys-inline-policy.md) |
+| Permissions required to manage access keys | To create access keys for your own IAM user, you must have the permissions from the following policy: | [access-keys-required-permissions.md](./access-keys-required-permissions.md) |
+| How IAM users can manage their own access keys | IAM administrators can grant IAM users the permission to self-manage their access keys by attaching the policy described in Permissions required to manage access keys. | [access-key-self-managed.md](./access-key-self-managed.md) |
+| How an IAM administrator can manage IAM user access keys | IAM administrators can create, activate, deactivate, and delete the access keys associated with individual IAM users. | [access-keys-admin-managed.md](./access-keys-admin-managed.md) |
