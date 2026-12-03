@@ -359,7 +359,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_contr
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; an identity-based policy that allows `iam:AttachGroupPolicy` and `iam:AttachRolePolicy`, restricted to groups and roles under the `TEAM-A` path. The `Resource` restricts the attachment targets only; it has no `iam:PolicyARN` condition, so it does not limit which managed policy can be attached.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; an identity-based policy that allows `iam:AttachGroupPolicy` and `iam:AttachRolePolicy`, restricted to groups and roles under the `TEAM-A` path. The `Resource` restricts the attachment targets, and the `ArnLike` condition on `iam:PolicyARN` limits which managed policies can be attached to policies under the `TEAM-A` path.
 - Source inconsistency: in "Removing IAM policies (AWS CLI)" the link text `aws iam delete-user-permissions-boundary` points to the `detach-user-policy` CLI reference page; the text is kept verbatim.
 
 ## Related
