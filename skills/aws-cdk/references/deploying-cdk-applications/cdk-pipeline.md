@@ -126,7 +126,7 @@ $ cdk init app --language python
 After the app has been created, also enter the following two commands. These activate the app’s Python virtual environment and install the AWS CDK core dependencies.
 
 ```
-$ source .venv/bin/activate # On Windows, run `.\venv\Scripts\activate` instead
+$ source .venv/bin/activate # On Windows, run `.venv\Scripts\activate.bat` (cmd) or `.venv\Scripts\Activate.ps1` (PowerShell) instead
 $ python -m pip install -r requirements.txt
 ```
 
@@ -544,29 +544,29 @@ You can add stages to a ` [Wave](https://docs.aws.amazon.com/cdk/api/v2/docs/aws
 
 ```javascript
 const wave = pipeline.addWave('wave');
-wave.addStage(new MyApplicationStage(this, 'MyAppEU', {
+wave.addStage(new MyPipelineAppStage(this, 'MyAppEU', {
   env: { account: '111111111111', region: 'eu-west-1' }
 }));
-wave.addStage(new MyApplicationStage(this, 'MyAppUS', {
+wave.addStage(new MyPipelineAppStage(this, 'MyAppUS', {
   env: { account: '111111111111', region: 'us-west-1' }
 }));
 ```
 
 ```javascript
 const wave = pipeline.addWave('wave');
-wave.addStage(new MyApplicationStage(this, 'MyAppEU', {
+wave.addStage(new MyPipelineAppStage(this, 'MyAppEU', {
   env: { account: '111111111111', region: 'eu-west-1' }
 }));
-wave.addStage(new MyApplicationStage(this, 'MyAppUS', {
+wave.addStage(new MyPipelineAppStage(this, 'MyAppUS', {
   env: { account: '111111111111', region: 'us-west-1' }
 }));
 ```
 
 ```python
 wave = pipeline.add_wave("wave")
-wave.add_stage(MyApplicationStage(self, "MyAppEU",
+wave.add_stage(MyPipelineAppStage(self, "MyAppEU",
     env=cdk.Environment(account="111111111111", region="eu-west-1")))
-wave.add_stage(MyApplicationStage(self, "MyAppUS",
+wave.add_stage(MyPipelineAppStage(self, "MyAppUS",
     env=cdk.Environment(account="111111111111", region="us-west-1")))
 ```
 
@@ -725,7 +725,7 @@ pipeline =  CodePipeline(self, "Pipeline",
                         "python -m pip install -r requirements.txt",
                         "cdk synth"]))
 
-stage = pipeline.add_stage(MyApplicationStage(self, "test",
+stage = pipeline.add_stage(MyPipelineAppStage(self, "test",
             env=cdk.Environment(account="111111111111", region="eu-west-1")))
 
 stage.add_post(ShellStep("validate", input=source,
@@ -800,7 +800,7 @@ pipeline   = CodePipeline(self, "Pipeline",
                 pipeline_name="MyPipeline",
                 synth=synth_step)
 
-stage = pipeline.add_stage(MyApplicationStage(self, "test",
+stage = pipeline.add_stage(MyPipelineAppStage(self, "test",
             env=cdk.Environment(account="111111111111", region="eu-west-1")))
 
 # run a script that was compiled during synthesis
@@ -859,6 +859,8 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/cdk-pipeline.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Dropped languages: csharp, go, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the Java, C# and Go blocks and their one-line prose were omitted.
+- Corrected from the official docs: the Windows virtual environment path is `.venv\Scripts\...` (the source writes `.\venv\Scripts\activate`; `cdk init` creates `.venv`), with the cmd and PowerShell scripts shown separately.
+- Corrected from the official docs: the later stage examples use `MyApplicationStage`, which the page never defines; they now use `MyPipelineAppStage`, the class defined and imported earlier on the page.
 - Caution: the `AdministratorAccess` execution policy and `--trust <PIPELINE-ACCOUNT-NUMBER>` in the bootstrap examples are intentionally broad. Narrow `--cloudformation-execution-policies` for real use, and trust only a pipeline account that deploys code you trust, as the page's own warning says.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac; CDK for Terraform is out of scope.
 - The GitHub connection in the examples uses a personal access token stored in Secrets Manager under the name `github-token`; no token value is included on the page.
