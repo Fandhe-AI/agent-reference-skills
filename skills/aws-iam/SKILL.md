@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の IAM / STS 系スキル。IAM Identity Center は�
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `sts`・`accessanalyzer`・`account-access`・`account-access-runtime`・`credentialbroker`・`credentialbroker-control`・`iam-toolbox`・`iam`・`identitystore`・`rolesanywhere`・`signin`・`sso-admin`・`sso`・`sso-oidc`（件数・prefix は各 README）
   - IAM アクション（アクション・説明・アクセスレベル・リソース型・condition key・ポリシー例）: `references/iam-actions/README.md` の全 prefix
-  - ガイド（IAM User Guide）: `overview`（概要・Identities・Access management・account access manager・Access Analyzer・Query API・トラブルシューティング）、`getting-started`（入門・identities・ABAC・account alias・最小権限・ベストプラクティス・チュートリアル）、`identities`（root user・MFA・IAM ユーザー・サインイン・パスワードポリシー・アクセスキー）
+  - ガイド（IAM User Guide）: `overview`（概要・Identities・Access management・account access manager・Access Analyzer・Query API・トラブルシューティング）、`getting-started`（入門・identities・ABAC・account alias・最小権限・ベストプラクティス・チュートリアル）、`identities`（root user・MFA・IAM ユーザー・サインイン・パスワードポリシー・アクセスキー・認証情報・IAM グループ・ロール概要）
 - 未収録（今後追加）: ポリシー文法、評価ロジック、ロール、SCP などガイドの残り
 - 名前対応: iam-actions の `access-analyzer` は API モデル `accessanalyzer`、`sso` は `sso-admin`、`sso-oauth` は `sso-oidc`。`sso-directory` は `identitystore` の一部 operation が使う。`identity-sync`・`identitystore-auth`・`user-subscriptions` に対応する API モデルは本スキルに無い
 - `credentialbroker`・`credentialbroker-control`・`account-access-runtime`・`sso` の IAM アクション対応はすべて `not listed`（対応節が無い）
@@ -33,7 +33,7 @@ skills/aws-iam/
       <model>/                    14 モデル（README・operations-N・shapes-N。iam は operations-1〜4・shapes-1〜2、sso-admin は operations-1・2）
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
     getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
-    identities/                   # 手書きガイド: root user・IAM ユーザー・パスワード・アクセスキー（README + 30）
+    identities/                   # 手書きガイド: root user・IAM ユーザー・パスワード・アクセスキー・MFA・グループ（README + 58）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       <prefix>.md                 全 prefix は README
@@ -59,7 +59,7 @@ skills/aws-iam/
 |--------|---------|------------|
 | IAM の概要・Identities・Access management・account access manager・Access Analyzer の概要・Query API・トラブルシューティング | overview | [references/overview/README.md](references/overview/README.md) |
 | IAM の入門・identities・ABAC・account ID / alias・緊急用 / workload 用 IAM ユーザー・最小権限・ベストプラクティス・チュートリアル | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| root user の一元化・privileged task・root の MFA / パスワード / アクセスキー、IAM ユーザーの作成・削除・サインイン・パスワードポリシー・アクセスキー管理 | identities | [references/identities/README.md](references/identities/README.md) |
+| root user の一元化・privileged task・root の MFA / パスワード / アクセスキー、IAM ユーザー・MFA・認証情報レポート・IAM グループ・ロール概要・サインイン・パスワードポリシー・アクセスキー管理 | identities | [references/identities/README.md](references/identities/README.md) |
 | STS の API 一覧から operation（AssumeRole・GetCallerIdentity 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | STS の AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラー・boto3 / CLI 名・データ型 | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等） | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
@@ -96,7 +96,7 @@ skills/aws-iam/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、`references/overview/`・`references/getting-started/`・`references/identities/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/overview/`・`references/getting-started/`・`references/identities/` に収録）
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（ガイド 3 カテゴリに収録）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
