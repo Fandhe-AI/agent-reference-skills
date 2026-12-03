@@ -35,6 +35,8 @@ This policy does not allow users to view the **Users** page in the IAM console o
 
 ### JSON
 
+Adapted (not in the official docs): `iam:GetMFADevice` is added to the `AllowManageOwnUserMFA` statement, because `NotAction` in the `Deny` statement only exempts an action from the explicit deny and grants no permission.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -118,6 +120,7 @@ This policy does not allow users to view the **Users** page in the IAM console o
             "Action": [
                 "iam:DeactivateMFADevice",
                 "iam:EnableMFADevice",
+                "iam:GetMFADevice",
                 "iam:ListMFADevices",
                 "iam:ResyncMFADevice"
             ],
@@ -150,6 +153,7 @@ This policy does not allow users to view the **Users** page in the IAM console o
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: `iam:GetMFADevice` is added to `AllowManageOwnUserMFA` so the page's claim of viewing the user's own MFA device information holds; the official policy lists it only in the `NotAction` of the `Deny` statement, which grants no permission.
 - Caution: the `Allow` statements use `"Resource": "*"` and the `Deny` statement uses `NotAction`; this is an intentionally broad official example, so check the statements and the identities it is attached to before real use.
 
 ## Related
