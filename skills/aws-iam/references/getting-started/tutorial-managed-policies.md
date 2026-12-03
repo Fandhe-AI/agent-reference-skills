@@ -6,24 +6,24 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-polici
 
 ## Signature / Usage
 
-In this tutorial, you use the AWS Management Console to create a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) and then attach that policy to an IAM user in your AWS account. The policy you create allows an IAM test user to sign in directly to the AWS Management Console with read-only permissions. 
+In this tutorial, you use the AWS Management Console to create a [customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) and then attach that policy to an IAM user in your AWS account. The policy you create grants an IAM test user read-only permissions to IAM data in the AWS Management Console. Signing in is authentication and requires a console password (login profile) for the user; the policy only authorizes what the user can do after signing in.
 
 This workflow has three basic steps:
 
 **[Step 1: Create the policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.html#step1-create-policy)**  
-By default, IAM users do not have permissions to do anything. They cannot access the AWS Management Console or manage the data within unless you allow it. In this step, you create a customer managed policy that allows any attached user to sign in to the console.
+By default, IAM users do not have permissions to do anything. They cannot manage the data within the console unless you allow it. In this step, you create a customer managed policy that allows any attached user to read IAM data (authorization). Console sign-in itself (authentication) needs a password set for the user separately.
 
 **[Step 2: Attach the policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.html#step2-attach-policy)**  
 When you attach a policy to a user, the user inherits all of the access permissions that are associated with that policy. In this step, you attach the new policy to a test user.
 
 **[Step 3: Test user access](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.html#step3-test-access)**  
-Once the policy is attached, you can sign in as the user and test the policy. 
+Once the policy is attached, you can sign in as the user (using the console password) and test the policy. 
 
 ### Prerequisites
 
 To perform the steps in this tutorial, you need to already have the following:
 - An AWS account that you can sign in to as an IAM user with administrative permissions.
-- A test IAM user that has no permissions assigned or group memberships as follows:
+- A test IAM user that has no permissions assigned or group memberships as follows, and that already has a console password set (a login profile) so that you can sign in as that user in Step 3:
 
 <table>
 <thead>
@@ -36,7 +36,7 @@ To perform the steps in this tutorial, you need to already have the following:
 
 ### Step 1: Create the policy
 
-In this step, you create a customer managed policy that allows any attached user to sign in to the AWS Management Console with read-only access to IAM data.
+In this step, you create a customer managed policy that grants any attached user read-only access to IAM data in the AWS Management Console (authorization; the user still needs a console password to sign in).
 
 **To create the policy for your test user**
 
@@ -92,7 +92,7 @@ Next you attach the policy you just created to your test IAM user.
 
 1. Choose **Attach policy**. 
 
-You have attached the policy to your IAM test user, which means that user now has read-only access to the IAM console. 
+You have attached the policy to your IAM test user, which means that user is now authorized for read-only access to IAM data in the console. 
 
 ### Step 3: Test user access
 
@@ -110,6 +110,7 @@ You've now successfully completed all of the steps necessary to create and attac
 
 ## Notes
 
+- Corrected from the official docs: the source says the policy lets the user sign in to the console. The policy is authorization only; console sign-in (authentication) requires a login profile (password) for `PolicyUser`, which this page adds to the prerequisites.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the example policy uses `"Resource": "*"` with `iam:Get*` and `iam:List*`; it grants read-only access to IAM and is intended for a test user in this tutorial.
 

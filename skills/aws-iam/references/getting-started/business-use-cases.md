@@ -46,22 +46,22 @@ A company like Example Corp typically uses IAM to interact with services like Am
 
 #### Amazon EC2 permissions for the user groups
 
-To provide "perimeter" control, Nikki attaches a policy to the AllUsers user group. This policy denies any AWS request from a user if the originating IP address is outside Example Corp's corporate network.
+To provide "perimeter" control, Nikki adds a statement to the permission sets (and therefore to the roles that IAM Identity Center creates from them) that Example Corp assigns to its Active Directory groups. The statement denies any AWS request if the originating IP address is outside Example Corp's corporate network.
 
-At Example Corp, different IAM groups require different permissions:
-- **System administrators** – Need permission to create and manage AMIs, instances, snapshots, volumes, security groups, and so on. Nikki attaches the `AmazonEC2FullAccess` AWS managed policy to the SysAdmins user group that gives members of the group permission to use all the Amazon EC2 actions.
-- **Developers** – Need the ability to work with instances only. Mateo therefore creates and attaches a policy to the Developers user group that allows developers to call `DescribeInstances`, `RunInstances`, `StopInstances`, `StartInstances`, and `TerminateInstances`. 
+At Example Corp, different Active Directory groups, through their permission sets, require different permissions:
+- **System administrators** – Need permission to create and manage AMIs, instances, snapshots, volumes, security groups, and so on. Nikki attaches the `AmazonEC2FullAccess` AWS managed policy to the permission set assigned to the SysAdmins group, which gives members of the group permission to use all the Amazon EC2 actions.
+- **Developers** – Need the ability to work with instances only. Mateo therefore adds a policy to the Developers permission set that allows developers to call `DescribeInstances`, `RunInstances`, `StopInstances`, `StartInstances`, and `TerminateInstances`. 
 
 > [!NOTE]
 > Amazon EC2 uses SSH keys, Windows passwords, and security groups to control who has access to the operating system of specific Amazon EC2 instances. There's no method in the IAM system to allow or deny access to the operating system of a specific instance.
 
-- **Support users** – Should not be able to perform any Amazon EC2 actions except listing the Amazon EC2 resources currently available. Therefore, Nikki creates and attaches a policy to the Support users group that only lets them call Amazon EC2 "Describe" API operations.
+- **Support users** – Should not be able to perform any Amazon EC2 actions except listing the Amazon EC2 resources currently available. Therefore, Nikki adds a policy to the Support users permission set that only lets them call Amazon EC2 "Describe" API operations.
 
 For examples of what these policies might look like, see [Example IAM identity-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_examples.html) and [Using AWS Identity and Access Management](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/index.html?UsingIAM.html) in the *Amazon EC2 User Guide*.
 
 #### User's job function change
 
-At some point, one of the developers, Paulo Santos, changes job functions and becomes a manager. As a manager, Paulo becomes part of the Support users group so that he can open support cases for his developers. Mateo moves Paulo from the Developers user group to the Support users group. As a result of this move, his ability to interact with Amazon EC2 instances is limited. He can't launch or start instances. He also can't stop or terminate existing instances, even if he was the user who launched or started the instance. He can list only the instances that Example Corp users have launched.
+At some point, one of the developers, Paulo Santos, changes job functions and becomes a manager. As a manager, Paulo becomes part of the Support users group so that he can open support cases for his developers. Mateo moves Paulo from the Developers Active Directory group to the Support users group, so that IAM Identity Center assigns him the Support users permission set instead. As a result of this move, his ability to interact with Amazon EC2 instances is limited. He can't launch or start instances. He also can't stop or terminate existing instances, even if he was the user who launched or started the instance. He can list only the instances that Example Corp users have launched.
 
 ### Use case for IAM with Amazon S3
 
@@ -106,6 +106,7 @@ Nikki updates existing policies or adds new ones to accommodate the partner Widg
 
 ## Notes
 
+- Corrected from the official docs: the source describes the perimeter Deny and the EC2 permissions as policies attached to IAM user groups (AllUsers, SysAdmins, Developers, Support users). Employees in this scenario sign in through Active Directory and IAM Identity Center, and IAM group policies do not apply to those role sessions, so the text above attaches them to the permission sets (and the roles created from them). In an IAM-user setup, the same policies would instead be attached to IAM user groups.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/business-use-cases.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/business-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related
