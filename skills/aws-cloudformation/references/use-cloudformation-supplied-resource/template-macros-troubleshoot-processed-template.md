@@ -32,6 +32,8 @@ To resolve this issue, consider doing the following:
 
 Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/macros-example.html
 
+Adapted (not in the official docs): the logical ID `2a` is renamed to `WaitHandle`; see Notes.
+
 ```json
 {
     "Parameters": {
@@ -41,7 +43,7 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
         }
     },
     "Resources": {
-        "2a": {
+        "WaitHandle": {
             "Type": "AWS::CloudFormation::WaitConditionHandle"
         }
     }
@@ -52,6 +54,7 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-troubleshoot-processed-template.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-troubleshoot-processed-template.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/macros-example.html (retrieved 2026-12-02): it shows a processed template, the result of macro processing that this page tells you to use for troubleshooting.
+- Adapted (not in the official docs): the logical ID `2a` in the source starts with a digit, which is not a valid CloudFormation logical ID (alphanumeric only is allowed, and the example needs a name to start with a letter by convention); it is renamed to `WaitHandle`.
 
 ## Related
 

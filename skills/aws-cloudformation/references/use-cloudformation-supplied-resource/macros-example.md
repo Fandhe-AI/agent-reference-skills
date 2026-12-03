@@ -20,6 +20,8 @@ In this example, assume that the stack created from this template is named `Java
 
 Adapted (not in the official docs): `Resources` is aligned with the top-level key; see Notes.
 
+Adapted (not in the official docs): the logical ID `2a` is renamed to `WaitHandle`; see Notes.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Resources:
@@ -44,7 +46,7 @@ Parameters:
     Default: 'SampleMacro'
 
 Resources:
-  2a:
+  WaitHandle:
     Fn::Transform:
       Name: "JavaMacroFunc"
       Parameters:
@@ -55,7 +57,7 @@ Resources:
 - The macro to invoke is specified as `JavaMacroFunc`, which is from the previous macro definition example.
 - The macro is passed two parameters, `target` and `replacement`, which represent the target string and its desired replacement value.
 - The macro can operate on the contents of the `Type` node because `Type` is a sibling of the `Fn::Transform` function referencing the macro.
-- The resulting `AWS::CloudFormation::WaitConditionHandle` is named `2a`.
+- The resulting `AWS::CloudFormation::WaitConditionHandle` is named `WaitHandle`.
 - The template also contains a template parameter, `ExampleParameter`, which the macro also has access to (but doesn't use in this case).
 
 ### Lambda input data
@@ -120,7 +122,7 @@ Below is the resulting processed template for our example. The `Fn::Transform` i
         }
     },
     "Resources": {
-        "2a": {
+        "WaitHandle": {
             "Type": "AWS::CloudFormation::WaitConditionHandle"
         }
     }
@@ -134,6 +136,7 @@ Below is the resulting processed template for our example. The `Fn::Transform` i
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Caution: in the first YAML example (the macro definition) `Resources:` and the lines under it are indented below `AWSTemplateFormatVersion`; align them with the top-level keys when you copy the template.
 - Corrected from the official docs: in the macro definition template, `Resources` was indented under `AWSTemplateFormatVersion`; it is now a top-level key.
+- Adapted (not in the official docs): the logical ID `2a` in the source starts with a digit, which is not a valid CloudFormation logical ID (alphanumeric only is allowed, and the example needs a name to start with a letter by convention); it is renamed to `WaitHandle`.
 
 ## Related
 

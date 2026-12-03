@@ -109,7 +109,7 @@ Macros referenced in an `Fn::Transform` function can process the contents of any
 
 For example, in the template sample below, `AWS::Include` can process the `MyBucket` properties, based on the location of the `Fn::Transform` function that contains it. `MyMacro` can process the contents of the entire template because of its inclusion in the `Transform` section.
 
-Adapted (not in the official docs): corrected `ImageId`, `Tags` Key/Value, `Fn::Transform` mapping and YAML indentation; see Notes.
+Adapted (not in the official docs): corrected `ImageId`, `Tags` Key/Value, `Fn::Transform` mapping, the `AWS::Serverless-2016-10-31` transform name and YAML indentation; see Notes.
 
 ```yaml
 # Start of processable content for MyMacro
@@ -147,11 +147,11 @@ Transforms such as `AWS::Include` and `AWS::Serverless` are treated the same as 
 
 For example, in the template sample below, CloudFormation evaluates the `PolicyAdder` macro first, because it's the most deeply-nested macro in the template. CloudFormation then evaluates `MyMacro` before evaluating `AWS::Serverless` because it's listed before `AWS::Serverless` in the `Transform` section.
 
-Adapted (not in the official docs): corrected `ImageId`, `Tags` Key/Value, `Fn::Transform` mapping and YAML indentation; see Notes.
+Adapted (not in the official docs): corrected `ImageId`, `Tags` Key/Value, `Fn::Transform` mapping, the `AWS::Serverless-2016-10-31` transform name and YAML indentation; see Notes.
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
-Transform: [MyMacro, AWS::Serverless]
+Transform: [MyMacro, AWS::Serverless-2016-10-31]
 Resources:
     WaitCondition:
       Type: AWS::CloudFormation::WaitCondition
@@ -174,7 +174,7 @@ Resources:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-author.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-author.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Corrected from the official docs: the two YAML examples ("Macro template scope" and "Macro evaluation order") had `Transform` / `Resources` indented by one space under the top-level `AWSTemplateFormatVersion`; the indentation is aligned here.
-- Corrected from the official docs: `ImageID` is `ImageId` in `AWS::EC2::Instance`; S3 `Tags` entries are `Key` / `Value` pairs; `Fn::Transform` takes a mapping with `Name` and `Parameters` (not a list with misaligned `Parameters`); the source text says `AWS::Transform`, which does not exist, and is changed to `AWS::Serverless`.
+- Corrected from the official docs: `ImageID` is `ImageId` in `AWS::EC2::Instance`; S3 `Tags` entries are `Key` / `Value` pairs; `Fn::Transform` takes a mapping with `Name` and `Parameters` (not a list with misaligned `Parameters`); the source text says `AWS::Transform`, which does not exist, and is changed to the SAM transform `AWS::Serverless-2016-10-31` (the identifier used in `Transform`).
 
 ## Related
 

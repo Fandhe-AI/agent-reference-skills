@@ -24,6 +24,8 @@ For an introduction to custom resources and how they work, see [How custom resou
 
    The custom resource type is declared with a service token, optional provider-specific properties, and optional [Fn::GetAtt](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html#resource-properties-getatt) attributes that are defined by the custom resource provider. These properties and attributes can be used to pass information from the template developer to the custom resource provider and vice-versa. The service token specifies an Amazon SNS topic that the resource provider has configured.
 
+   Adapted (not in the official docs): the second `Fn::GetAtt` in `Outputs` is corrected to `["{{MySeleniumTest}}", "{{lastUpdate}}"]`; see Notes.
+
    ```json
    {
       "AWSTemplateFormatVersion" : "2010-09-09",
@@ -44,7 +46,7 @@ For an introduction to custom resources and how they work, see [How custom resou
             "Value" : { "Fn::GetAtt" : ["{{MySeleniumTest}}", "{{resultsPage}}"] }
          },
          "{{numRespondents}}" : {
-            "Value" : { "Fn::GetAtt" : ["{{MySeleniumTest"}}, "{{lastUpdate}}"] }
+            "Value" : { "Fn::GetAtt" : ["{{MySeleniumTest}}", "{{lastUpdate}}"] }
          }
       }
    }
@@ -259,7 +261,7 @@ You can update custom resources that require a replacement of the underlying phy
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-sns.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-sns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
-- Caution: in the first sample template the second `Fn::GetAtt` reads `["{{MySeleniumTest"}}, "{{lastUpdate}}"]` with a misplaced quote; the `Outputs` snippet later on the page writes it as `["{{MySeleniumTest}}", "{{lastUpdate}}"]`.
+- Adapted (not in the official docs): in the first sample template the second `Fn::GetAtt` read `["{{MySeleniumTest"}}, "{{lastUpdate}}"]` with a misplaced quote; it is corrected to `["{{MySeleniumTest}}", "{{lastUpdate}}"]`, as the `Outputs` snippet later on the page writes it.
 - Adapted (not in the official docs): the source says "1.CloudFormation"; a space is inserted after the number so that the step renders as a numbered list item (the Markdown twin dropped it).
 - Adapted (not in the official docs): the source says "1.The"; a space is inserted after the number so that the step renders as a numbered list item (the Markdown twin dropped it).
 
