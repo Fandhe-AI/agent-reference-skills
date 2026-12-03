@@ -100,3 +100,7 @@ aws iam enable-outbound-web-identity-federation
 - [Understanding token claims](./id-roles-providers-outbound-token-claims.md)
 - [Controlling access with IAM policies](./id-roles-providers-outbound-policies.md)
 - [Trusted identity propagation with IAM](./id-roles-providers-tip.md)
+- [Federating AWS identities across AWS partitions](./id-roles-providers-outbound-cross-partition.md)
+- [Setting up cross-partition identity federation](./id-roles-providers-outbound-cross-partition-setup.md)
+- [Controls for cross-partition identity federation](./id-roles-providers-outbound-cross-partition-controls.md)
+- [Auditing cross-partition identity federation](./id-roles-providers-outbound-cross-partition-auditing.md)
