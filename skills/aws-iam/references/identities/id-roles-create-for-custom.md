@@ -44,7 +44,7 @@ You can use the AWS Management Console to create a role that an IAM user can ass
 
 1. Review the role and then choose **Create role**.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html
+Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html (a permissions policy statement for the caller that assumes the role, not a trust policy):
 
 ```json
 {
@@ -57,7 +57,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_upd
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is a trust policy statement for sts:AssumeRole, the kind of statement a custom trust policy contains.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is a permissions policy statement (it has no `Principal`) that allows a caller to assume the role named in `Resource`, so it is not a trust policy and cannot be pasted into the custom trust policy box.
 
 ## Related
 

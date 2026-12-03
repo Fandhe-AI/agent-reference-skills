@@ -184,10 +184,12 @@ Before creating a service-linked role in IAM, find out whether the linked servic
 
 **To create a service-linked role (AWS CLI)**
 
+Adapted (not in the official docs): the subcommand is written as plain text in the command because the source rendered it as a Markdown link ([create-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-service-linked-role.html)).
+
 Run the following command:
 
 ```
-aws iam [create-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-service-linked-role.html) --aws-service-name {{SERVICE-NAME}}.amazonaws.com
+aws iam create-service-linked-role --aws-service-name {{SERVICE-NAME}}.amazonaws.com
 ```
 
 #### Creating a service-linked role (AWS API)
@@ -205,6 +207,8 @@ For example, to create the **Lex Bots** service-linked role, use `lex.amazonaws.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted (not in the official docs): the source says "Yes **in"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
 - `"Resource": "*"` is used for `iam:ListRoles` because list actions do not support resource-level permissions (see `references/iam-actions/iam.md`); do not replace it with an ARN. The `iam:PassRole` statement is limited to a specific role ARN; keep it that narrow.
+- Adapted from the official docs: the source command in the code block contains a rendered link in place of the subcommand name; the fence uses the plain subcommand `create-service-linked-role`.
+- Caution: replace `{{SERVICE-NAME}}` with the service name before running; the command creates a role in your account.
 
 ## Related
 

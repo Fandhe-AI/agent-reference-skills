@@ -32,16 +32,20 @@ You can use IAM commands from the AWS CLI to edit the description of a service-l
 
 1. (Optional) To view the current description for a role, run the following commands:
 
+   Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link.
+
    ```
-   aws iam [get-role](https://docs.aws.amazon.com/cli/latest/reference/iam/get-role.html) --role-name {{ROLE-NAME}}
+   aws iam get-role --role-name {{ROLE-NAME}}
    ```
 
    Use the role name, not the ARN, to refer to roles with the CLI commands. For example, if a role has the following ARN: `arn:aws:iam::123456789012:role/myrole`, you refer to the role as **myrole**.
 
 1. To update a service-linked role's description, run the following command:
 
+   Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link.
+
    ```
-   aws iam [update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html) --role-name {{ROLE-NAME}} --description {{OPTIONAL-DESCRIPTION}}
+   aws iam update-role --role-name {{ROLE-NAME}} --description {{OPTIONAL-DESCRIPTION}}
    ```
 
 ### Editing a service-linked role description (AWS API)
@@ -62,7 +66,7 @@ You can use the AWS API to edit the description of a service-linked role.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted (not in the official docs): the source says "Yes **in"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.
-- Caution: in the source the `aws iam` command in the code block contains a rendered link (`[update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html)`) in place of the plain subcommand name; the fence is copied as in the source, so type the subcommand as `update-role` when you run it.
+- Caution: in the source the `aws iam` command in the code block contains a rendered link (`[update-role](https://docs.aws.amazon.com/cli/latest/reference/iam/update-role.html)`) in place of the plain subcommand name; the fences use the plain subcommand names `get-role` / `update-role` (Adapted from the official docs).
 
 ## Related
 
