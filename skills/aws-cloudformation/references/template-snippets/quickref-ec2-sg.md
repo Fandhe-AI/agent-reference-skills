@@ -108,7 +108,7 @@ For more information about creating Amazon EBS volumes, see [Create an Amazon EB
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "Ec2Instance": {
@@ -119,7 +119,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
                 "Ref": "InstanceSecurityGroup"
             }
         ],
-        "ImageId": "{{ami-1234567890abcdef0}}"
+        "ImageId": "ami-1234567890abcdef0"
     }
 },
 "InstanceSecurityGroup": {
@@ -131,7 +131,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
                 "IpProtocol": "tcp",
                 "FromPort": "22",
                 "ToPort": "22",
-                "CidrIp": "{{192.0.2.0/24}}"
+                "CidrIp": "192.0.2.0/24"
             }
         ]
     }
@@ -164,7 +164,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 Ec2Instance:
@@ -172,7 +172,7 @@ Ec2Instance:
   Properties:
     SecurityGroups:
       - !Ref InstanceSecurityGroup
-    ImageId: {{ami-1234567890abcdef0}}
+    ImageId: ami-1234567890abcdef0
 InstanceSecurityGroup:
   Type: AWS::EC2::SecurityGroup
   Properties:
@@ -181,7 +181,7 @@ InstanceSecurityGroup:
       - IpProtocol: tcp
         FromPort: 22
         ToPort: 22
-        CidrIp: {{192.0.2.0/24}}
+        CidrIp: 192.0.2.0/24
 NewVolume:
   Type: AWS::EC2::Volume
   Properties:
@@ -209,7 +209,7 @@ For more information about security groups, see [Amazon EC2 security groups for 
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "SecurityGroup": {
@@ -222,7 +222,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
                 "FromPort": "22",
                 "ToPort": "22",
                 "SourceSecurityGroupName": "MyAdminSecurityGroup",
-                "SourceSecurityGroupOwnerId": "{{1111-2222-3333}}"
+                "SourceSecurityGroupOwnerId": "1111-2222-3333"
             },
             {
                 "IpProtocol": "tcp",
@@ -239,7 +239,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 SecurityGroup:
@@ -251,7 +251,7 @@ SecurityGroup:
         FromPort: '22'
         ToPort: '22'
         SourceSecurityGroupName: MyAdminSecurityGroup
-        SourceSecurityGroupOwnerId: '{{1111-2222-3333}}'
+        SourceSecurityGroupOwnerId: '1111-2222-3333'
       - IpProtocol: tcp
         FromPort: '80'
         ToPort: '80'
@@ -267,7 +267,7 @@ For more information about security groups, see [Amazon EC2 security groups for 
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "ServerSecurityGroup": {
@@ -279,13 +279,13 @@ Adapted (not in the official docs): the display line numbers at the start of eac
         "IpProtocol": "tcp",
         "FromPort": "80",
         "ToPort": "80",
-        "CidrIp": "{{192.0.2.0/24}}"
+        "CidrIp": "192.0.2.0/24"
       },
       {
         "IpProtocol": "tcp",
         "FromPort": "22",
         "ToPort": "22",
-        "CidrIp": "{{192.0.2.0/24}}"
+        "CidrIp": "192.0.2.0/24"
       }
     ]
   }
@@ -294,7 +294,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 ServerSecurityGroup:
@@ -305,11 +305,11 @@ ServerSecurityGroup:
       - IpProtocol: tcp
         FromPort: 80
         ToPort: 80
-        CidrIp: {{192.0.2.0/24}}
+        CidrIp: 192.0.2.0/24
       - IpProtocol: tcp
         FromPort: 22
         ToPort: 22
-        CidrIp: {{192.0.2.0/24}}
+        CidrIp: 192.0.2.0/24
 ```
 
 #### Create cross-referencing security groups with ingress rules
@@ -406,6 +406,8 @@ For more information about load balancing, see the [Elastic Load Balancing User 
 
 #### JSON
 
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
+
 ```json
 {
     "AWSTemplateFormatVersion": "2010-09-09",
@@ -414,7 +416,7 @@ For more information about load balancing, see the [Elastic Load Balancing User 
             "Type": "AWS::ElasticLoadBalancing::LoadBalancer",
             "Properties": {
                 "AvailabilityZones": [
-                    "{{aa-example-1a}}"
+                    "aa-example-1a"
                 ],
                 "Listeners": [
                     {
@@ -456,6 +458,8 @@ For more information about load balancing, see the [Elastic Load Balancing User 
 
 #### YAML
 
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Resources:
@@ -463,7 +467,7 @@ Resources:
     Type: AWS::ElasticLoadBalancing::LoadBalancer
     Properties:
       AvailabilityZones:
-        - {{aa-example-1a}}
+        - aa-example-1a
       Listeners:
         - LoadBalancerPort: '80'
           InstancePort: '80'
@@ -490,6 +494,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-sg.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-sg.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 8 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the source marks example values with double braces (for example `{{t3.micro}}`); the markers were removed from the code blocks, because an unquoted `{{...}}` in YAML is parsed as a flow mapping and in UserData it would end up in the script. The values are examples to replace; the `{{resolve:ssm:...}}` dynamic references are real CloudFormation syntax and are kept.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
 ## Related

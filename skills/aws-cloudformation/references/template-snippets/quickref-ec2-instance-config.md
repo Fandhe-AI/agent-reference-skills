@@ -18,28 +18,28 @@ The following snippet creates an Amazon EC2 instance in the specified Availabili
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "Ec2Instance": {
     "Type": "AWS::EC2::Instance",
     "Properties": {
-        "AvailabilityZone": "{{aa-example-1a}}",
-        "ImageId": "{{ami-1234567890abcdef0}}"
+        "AvailabilityZone": "aa-example-1a",
+        "ImageId": "ami-1234567890abcdef0"
     }
 }
 ```
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 Ec2Instance:
   Type: AWS::EC2::Instance
   Properties:
-    AvailabilityZone: {{aa-example-1a}}
-    ImageId: {{ami-1234567890abcdef0}}
+    AvailabilityZone: aa-example-1a
+    ImageId: ami-1234567890abcdef0
 ```
 
 #### Configure a tagged Amazon EC2 instance with an EBS volume and user data
@@ -54,7 +54,7 @@ For information about user data, see [Use instance metadata to manage your EC2 i
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "Ec2Instance": {
@@ -72,9 +72,9 @@ Adapted (not in the official docs): the display line numbers at the start of eac
         ]
       }
     },
-    "InstanceType": "{{aa.size}}",
-    "AvailabilityZone": "{{aa-example-1a}}",
-    "ImageId": "{{ami-1234567890abcdef0}}",
+    "InstanceType": "aa.size",
+    "AvailabilityZone": "aa-example-1a",
+    "ImageId": "ami-1234567890abcdef0",
     "Volumes": [
       {
         "VolumeId": { "Ref": "MyVolumeResource" },
@@ -88,7 +88,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 Ec2Instance:
@@ -104,9 +104,9 @@ Ec2Instance:
           - - "PORT=80"
             - "TOPIC="
             - !Ref MySNSTopic
-    InstanceType: {{aa.size}}
-    AvailabilityZone: {{aa-example-1a}}
-    ImageId: {{ami-1234567890abcdef0}}
+    InstanceType: aa.size
+    AvailabilityZone: aa-example-1a
+    ImageId: ami-1234567890abcdef0
     Volumes:
       - VolumeId: !Ref MyVolumeResource
         Device: "/dev/sdk"
@@ -123,7 +123,7 @@ For more information about user data, see [Use instance metadata to manage your 
 
 ##### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "Ec2Instance": {
@@ -142,15 +142,15 @@ Adapted (not in the official docs): the display line numbers at the start of eac
                 ]
             }
         },
-        "AvailabilityZone": "{{aa-example-1a}}",
-        "ImageId": "{{ami-1234567890abcdef0}}"
+        "AvailabilityZone": "aa-example-1a",
+        "ImageId": "ami-1234567890abcdef0"
     }
 }
 ```
 
 ##### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 Ec2Instance:
@@ -162,13 +162,13 @@ Ec2Instance:
           - ''
           - - 'TableName='
             - Ref: DynamoDBTableName
-    AvailabilityZone: {{aa-example-1a}}
-    ImageId: {{ami-1234567890abcdef0}}
+    AvailabilityZone: aa-example-1a
+    ImageId: ami-1234567890abcdef0
 ```
 
 #### Create an Amazon EBS volume with `DeletionPolicy`
 
-The following snippets create an Amazon EBS volume using an Amazon EC2 [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource. You can use the `Size` or `SnapshotID` properties to define the volume, but not both. A `DeletionPolicy` attribute is set to create a snapshot of the volume when the stack is deleted. 
+The following snippets create an Amazon EBS volume using an Amazon EC2 [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource. You can use the `Size` and `SnapshotId` properties to define the volume; when both are specified, `Size` must be equal to or larger than the snapshot size. A `DeletionPolicy` attribute is set to create a snapshot of the volume when the stack is deleted. 
 
 For more information about the `DeletionPolicy` attribute, see [DeletionPolicy attribute](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html).
 
@@ -176,7 +176,7 @@ For more information about creating Amazon EBS volumes, see [Create an Amazon EB
 
 ##### JSON
 
-This snippet creates an Amazon EBS volume with a specified **size**. The size is set to 10, but you can adjust it as needed. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify either the size or a snapshot ID but not both.
+This snippet creates an Amazon EBS volume with a specified **size**. The size is set to 10, but you can adjust it as needed. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify the size, a snapshot ID, or both; when both are specified, the size must be equal to or larger than the snapshot size.
 
 Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
 
@@ -193,7 +193,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 }
 ```
 
-This snippet creates an Amazon EBS volume using a provided **snapshot ID**. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify either the size or a snapshot ID but not both.
+This snippet creates an Amazon EBS volume using a provided **snapshot ID**. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify the size, a snapshot ID, or both; when both are specified, the size must be equal to or larger than the snapshot size.
 
 Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
 
@@ -212,7 +212,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 ##### YAML
 
-This snippet creates an Amazon EBS volume with a specified **size**. The size is set to 10, but you can adjust it as needed. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify either the size or a snapshot ID but not both.
+This snippet creates an Amazon EBS volume with a specified **size**. The size is set to 10, but you can adjust it as needed. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify the size, a snapshot ID, or both; when both are specified, the size must be equal to or larger than the snapshot size.
 
 Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
 
@@ -226,7 +226,7 @@ MyEBSVolume:
   DeletionPolicy: Snapshot
 ```
 
-This snippet creates an Amazon EBS volume using a provided **snapshot ID**. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify either the size or a snapshot ID but not both.
+This snippet creates an Amazon EBS volume using a provided **snapshot ID**. The [AWS::EC2::Volume](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html) resource allows you to specify the size, a snapshot ID, or both; when both are specified, the size must be equal to or larger than the snapshot size.
 
 Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
 
@@ -252,6 +252,8 @@ For more information about block device mappings, see [Block device mappings for
 
 ##### JSON
 
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
+
 ```json
 "Ec2Instance": {
     "Type": "AWS::EC2::Instance",
@@ -262,12 +264,12 @@ For more information about block device mappings, see [Block device mappings for
       "SecurityGroups": [{ "Ref": "Ec2SecurityGroup" }],
       "BlockDeviceMappings": [
         {
-          "DeviceName": "{{/dev/sda1}}",
-          "Ebs": { "VolumeSize": "{{50}}" }
+          "DeviceName": "/dev/sda1",
+          "Ebs": { "VolumeSize": "50" }
         },
         {
-          "DeviceName": "{{/dev/sdm}}",
-          "Ebs": { "VolumeSize": "{{100}}" }
+          "DeviceName": "/dev/sdm",
+          "Ebs": { "VolumeSize": "100" }
         }
       ]
     }
@@ -276,6 +278,8 @@ For more information about block device mappings, see [Block device mappings for
 ```
 
 ##### YAML
+
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 EC2Instance:
@@ -288,18 +292,20 @@ EC2Instance:
         - !Ref Ec2SecurityGroup
       BlockDeviceMappings:
         -
-          DeviceName: {{/dev/sda1}}
+          DeviceName: /dev/sda1
           Ebs:
-            VolumeSize: {{50}}
+            VolumeSize: 50
         -
-          DeviceName: {{/dev/sdm}}
+          DeviceName: /dev/sdm
           Ebs:
-            VolumeSize: {{100}}
+            VolumeSize: 100
 ```
 
 #### Specify the block device mapping for an instance store volume
 
 ##### JSON
+
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```json
 "Ec2Instance" : {
@@ -311,8 +317,8 @@ EC2Instance:
     "SecurityGroups" : [{ "Ref" : "Ec2SecurityGroup" }],
     "BlockDeviceMappings" : [
       {
-        "DeviceName"  : "{{/dev/sdc}}",
-        "VirtualName" : "{{ephemeral0}}"
+        "DeviceName"  : "/dev/sdc",
+        "VirtualName" : "ephemeral0"
       }
     ]
   }
@@ -320,6 +326,8 @@ EC2Instance:
 ```
 
 ##### YAML
+
+Adapted (not in the official docs): Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept).
 
 ```yaml
 EC2Instance:
@@ -331,14 +339,17 @@ EC2Instance:
     SecurityGroups:
       - !Ref Ec2SecurityGroup
     BlockDeviceMappings:
-      - DeviceName: {{/dev/sdc}}
-        VirtualName: {{ephemeral0}}
+      - DeviceName: /dev/sdc
+        VirtualName: ephemeral0
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-instance-config.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-instance-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 10 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the source marks example values with double braces (for example `{{t3.micro}}`); the markers were removed from the code blocks, because an unquoted `{{...}}` in YAML is parsed as a flow mapping and in UserData it would end up in the script. The values are examples to replace; the `{{resolve:ssm:...}}` dynamic references are real CloudFormation syntax and are kept.
+- Corrected from the official docs: the source says "`Size` or `SnapshotID` properties to define the volume, but not both"; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html (retrieved 2026-12-04) states that `Size` is "Optional for volumes created from snapshots and volume copies" and that you "can optionally specify a size that is equal to or larger than the size of the source snapshot or volume", and names the property `SnapshotId`.
+- Corrected from the official docs: the source says "allows you to specify either the size or a snapshot ID but not both"; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-volume.html (retrieved 2026-12-04) states that `Size` is "Optional for volumes created from snapshots and volume copies" and that you "can optionally specify a size that is equal to or larger than the size of the source snapshot or volume", and names the property `SnapshotId`.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
 ## Related

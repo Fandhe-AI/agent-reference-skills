@@ -19,7 +19,7 @@ The security group of the mount target enables a network connection to TCP port 
 
 ### JSON
 
-Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
+Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet. `MountPoint` has an `AllowedPattern` because it is expanded into commands that `cfn-init` runs as root; the `MountTargetSecurityGroup` allows TCP 2049 only from `InstanceSecurityGroup`; `cg1.4xlarge` was removed from `InstanceType` because `AWSInstanceType2Arch` has no entry for it.
 
 ```json
 {
@@ -83,8 +83,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
         "hi1.4xlarge", 
         "hs1.8xlarge", 
         "cr1.8xlarge", 
-        "cc2.8xlarge", 
-        "cg1.4xlarge"
+        "cc2.8xlarge"
       ],
       "ConstraintDescription" : "must be a valid EC2 instance type."
     },
@@ -115,6 +114,8 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
       "Description" : "The Linux mount point for the EFS volume",
       "Type": "String",
       "MinLength": "1",
+      "AllowedPattern": "[a-zA-Z0-9_-]+",
+      "ConstraintDescription": "must contain only letters, digits, underscores and hyphens.",
       "Default": "myEFSvolume"
     }
   },
@@ -311,7 +312,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
             "IpProtocol": "tcp",
             "FromPort": 2049,
             "ToPort": 2049,
-            "CidrIp": "0.0.0.0/0"
+            "SourceSecurityGroupId": { "Ref": "InstanceSecurityGroup" }
           }
         ]
       }
@@ -432,7 +433,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
           "mount" : {
             "commands" : {
               "01_mount" : {
-                "command" : { "Fn::Sub": "sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 ${FileSystem}.efs.${AWS::Region}.amazonaws.com:/ /${MountPoint}"}
+                "command" : { "Fn::Sub": "mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 ${FileSystem}.efs.${AWS::Region}.amazonaws.com:/ /${MountPoint}"}
               },
               "02_permissions" : {
                 "command" : {"Fn::Join" : [ "", [ "chown ec2-user:ec2-user /", { "Ref" : "MountPoint" }]]}
@@ -509,7 +510,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
 
 ### YAML
 
-Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
+Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet. `MountPoint` has an `AllowedPattern` because it is expanded into commands that `cfn-init` runs as root; the `MountTargetSecurityGroup` allows TCP 2049 only from `InstanceSecurityGroup`; `cg1.4xlarge` was removed from `InstanceType` because `AWSInstanceType2Arch` has no entry for it.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -576,7 +577,6 @@ Parameters:
       - hs1.8xlarge
       - cr1.8xlarge
       - cc2.8xlarge
-      - cg1.4xlarge
     ConstraintDescription: must be a valid EC2 instance type.
   KeyName:
     Type: AWS::EC2::KeyPair::KeyName
@@ -603,6 +603,8 @@ Parameters:
     Description: The Linux mount point for the EFS volume
     Type: String
     MinLength: '1'
+    AllowedPattern: "[a-zA-Z0-9_-]+"
+    ConstraintDescription: must contain only letters, digits, underscores and hyphens.
     Default: myEFSvolume
 Mappings:
   AWSInstanceType2Arch:
@@ -883,7 +885,8 @@ Resources:
       - IpProtocol: tcp
         FromPort: 2049
         ToPort: 2049
-        CidrIp: 0.0.0.0/0
+        SourceSecurityGroupId:
+          Ref: InstanceSecurityGroup
   FileSystem:
     Type: AWS::EFS::FileSystem
     Properties:
@@ -1056,7 +1059,8 @@ Outputs:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-efs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-efs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `**Note**` callout of the source is written as a GitHub alert (`> [!NOTE]`).
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
-- Intentionally broad: the `CloudWatch_PutMetricData` policy uses `"Resource": "*"` and the `MountTargetSecurityGroup` allows TCP 2049 from `0.0.0.0/0`, both as in the source; narrow them (for example to the VPC CIDR or the instance security group) for real use.
+- Adapted from the official docs: `MountPoint` gained `AllowedPattern` `[a-zA-Z0-9_-]+` (and `ConstraintDescription`) because its value is expanded into `mkdir`, `mount` and `chown` commands run as root by `cfn-init`; the `MountTargetSecurityGroup` ingress for TCP 2049 uses `SourceSecurityGroupId` of `InstanceSecurityGroup` instead of `0.0.0.0/0`; `cg1.4xlarge` was removed from the `InstanceType` `AllowedValues` because `AWSInstanceType2Arch` has no key for it (it would fail `Fn::FindInMap`); the `sudo` prefix was removed from the JSON `01_mount` command to match the YAML template (`cfn-init` already runs as root).
+- Intentionally broad: the `CloudWatch_PutMetricData` policy uses `"Resource": "*"` as in the source; narrow it for real use.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
 ## Related

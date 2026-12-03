@@ -22,7 +22,7 @@ The launch template also includes an IAM role that allows applications running o
 
 #### JSON
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept). The customer managed policy ARN is built with `AWS::Partition` and `AWS::AccountId` (the `aws` account segment in the official example only matches AWS managed policies); replace `myCustomerManagedPolicy` with your policy name.
 
 ```json
 {
@@ -32,8 +32,8 @@ Adapted (not in the official docs): the display line numbers at the start of eac
       "Properties":{
         "LaunchTemplateName":{ "Fn::Sub": "${AWS::StackName}-launch-template" },
         "LaunchTemplateData":{
-          "ImageId":"{{ami-02354e95b3example}}",
-          "InstanceType":"{{t3.micro}}",
+          "ImageId":"ami-02354e95b3example",
+          "InstanceType":"t3.micro",
           "IamInstanceProfile":{
             "Name":{
               "Ref":"myInstanceProfile"
@@ -41,19 +41,19 @@ Adapted (not in the official docs): the display line numbers at the start of eac
           },
           "SecurityGroupIds":[
             {
-              "Ref":"{{myNewEC2SecurityGroup}}"
+              "Ref":"myNewEC2SecurityGroup"
             },
-            "{{sg-083cd3bfb8example}}"
+            "sg-083cd3bfb8example"
           ],
           "UserData":{
             "Fn::Base64":{
               "Fn::Join": [
                 "", [
-                  "{{#!/bin/bash\n}}",
-                  "{{cd /tmp\n}}",
-                  "{{yum install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm\n}}",
-                  "{{systemctl enable amazon-ssm-agent\n}}",
-                  "{{systemctl start amazon-ssm-agent\n}}"
+                  "#!/bin/bash\n",
+                  "cd /tmp\n",
+                  "yum install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm\n",
+                  "systemctl enable amazon-ssm-agent\n",
+                  "systemctl start amazon-ssm-agent\n"
                 ]
               ]
             }
@@ -63,8 +63,8 @@ Adapted (not in the official docs): the display line numbers at the start of eac
               "ResourceType":"instance",
               "Tags":[
                 {
-                  "Key":"{{environment}}",
-                  "Value":"{{development}}"
+                  "Key":"environment",
+                  "Value":"development"
                 }
               ]
             },
@@ -72,8 +72,8 @@ Adapted (not in the official docs): the display line numbers at the start of eac
               "ResourceType":"volume",
               "Tags":[
                 {
-                  "Key":"{{environment}}",
-                  "Value":"{{development}}"
+                  "Key":"environment",
+                  "Value":"development"
                 }
               ]
             }
@@ -102,7 +102,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
           ]
         },
         "ManagedPolicyArns":[
-          "arn:aws:iam::aws:policy/{{myCustomerManagedPolicy}}"
+          {"Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/myCustomerManagedPolicy"}
         ]
       }
     },
@@ -123,7 +123,7 @@ Adapted (not in the official docs): the display line numbers at the start of eac
 
 #### YAML
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed. Placeholder markers written as double braces around example values were removed (the values are examples to replace; `{{resolve:ssm:...}}` dynamic references are kept). The customer managed policy ARN is built with `AWS::Partition` and `AWS::AccountId` (the `aws` account segment in the official example only matches AWS managed policies); replace `myCustomerManagedPolicy` with your policy name.
 
 ```yaml
 ---
@@ -133,29 +133,29 @@ Resources:
     Properties:
       LaunchTemplateName: !Sub ${AWS::StackName}-launch-template
       LaunchTemplateData:
-        ImageId: {{ami-02354e95b3example}}
-        InstanceType: {{t3.micro}}
+        ImageId: ami-02354e95b3example
+        InstanceType: t3.micro
         IamInstanceProfile:
           Name: !Ref myInstanceProfile
         SecurityGroupIds:
-        - !Ref {{myNewEC2SecurityGroup}}
-        - {{sg-083cd3bfb8example}}
+        - !Ref myNewEC2SecurityGroup
+        - sg-083cd3bfb8example
         UserData:
           Fn::Base64: !Sub |
-            {{#!/bin/bash
+            #!/bin/bash
             cd /tmp
             yum install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm
             systemctl enable amazon-ssm-agent
-            systemctl start amazon-ssm-agent}}
+            systemctl start amazon-ssm-agent
         TagSpecifications:
         - ResourceType: instance
           Tags:
-          - Key: {{environment}}
-            Value: {{development}}
+          - Key: environment
+            Value: development
         - ResourceType: volume
           Tags:
-          - Key: {{environment}}
-            Value: {{development}}
+          - Key: environment
+            Value: development
   myInstanceRole:
     Type: AWS::IAM::Role
     Properties:
@@ -170,7 +170,7 @@ Resources:
           Action:
           - 'sts:AssumeRole'
       ManagedPolicyArns:
-        - 'arn:aws:iam::aws:policy/{{myCustomerManagedPolicy}}'
+        - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/myCustomerManagedPolicy'
   myInstanceProfile:
     Type: AWS::IAM::InstanceProfile
     Properties:
@@ -183,6 +183,8 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-launch-templates.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-launch-templates.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the source marks example values with double braces (for example `{{t3.micro}}`); the markers were removed from the code blocks, because an unquoted `{{...}}` in YAML is parsed as a flow mapping and in UserData it would end up in the script. The values are examples to replace; the `{{resolve:ssm:...}}` dynamic references are real CloudFormation syntax and are kept.
+- Adapted (not in the official docs): `ManagedPolicyArns` used `arn:aws:iam::aws:policy/{{myCustomerManagedPolicy}}`, which only resolves AWS managed policies; it is now built with `AWS::Partition` and `AWS::AccountId` (`Fn::Sub`) for a customer managed policy named `myCustomerManagedPolicy`.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
 ## Related

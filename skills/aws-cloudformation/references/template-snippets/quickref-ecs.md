@@ -17,6 +17,8 @@ Define a cluster that uses a capacity provider that launches AL2023 instances on
 
 #### JSON
 
+Adapted (not in the official docs): The `Outputs` return `Ref` of `ECSCluster` and `CapacityProvider` and `Fn::GetAtt` `Arn` of `ECSTaskExecutionRole` instead of fixed strings, so a service template receives the real cluster name, role ARN and capacity provider name. The `cfn-init` call (and the `aws-cfn-bootstrap` install it needed) was removed from the launch template `UserData` because the `ContainerInstances` resource has no `AWS::CloudFormation::Init` metadata and no `full_install` configSet.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
@@ -141,7 +143,7 @@ Define a cluster that uses a capacity provider that launches AL2023 instances on
                   ],
                   "UserData": {
                       "Fn::Base64": {
-                          "Fn::Sub": "#!/bin/bash -xe\n echo ECS_CLUSTER=${ECSCluster} >> /etc/ecs/ecs.config\n yum install -y aws-cfn-bootstrap\n /opt/aws/bin/cfn-init -v --stack ${AWS::StackId} --resource ContainerInstances --configsets full_install --region ${AWS::Region} &\n"
+                          "Fn::Sub": "#!/bin/bash -xe\n echo ECS_CLUSTER=${ECSCluster} >> /etc/ecs/ecs.config\n"
                       }
                   },
                   "MetadataOptions": {
@@ -276,21 +278,23 @@ Define a cluster that uses a capacity provider that launches AL2023 instances on
   "Outputs": {
       "ClusterName": {
           "Description": "The ECS cluster into which to launch resources",
-          "Value": "ECSCluster"
+          "Value": { "Ref": "ECSCluster" }
       },
       "ECSTaskExecutionRole": {
           "Description": "The role used to start up a task",
-          "Value": "ECSTaskExecutionRole"
+          "Value": { "Fn::GetAtt": [ "ECSTaskExecutionRole", "Arn" ] }
       },
       "CapacityProvider": {
           "Description": "The cluster capacity provider that the service should use to request capacity when it wants to start up a task",
-          "Value": "CapacityProvider"
+          "Value": { "Ref": "CapacityProvider" }
       }
   }
 }
 ```
 
 #### YAML
+
+Adapted (not in the official docs): The `Outputs` return `Ref` of `ECSCluster` and `CapacityProvider` and `Fn::GetAtt` `Arn` of `ECSTaskExecutionRole` instead of fixed strings, so a service template receives the real cluster name, role ARN and capacity provider name. The `cfn-init` call (and the `aws-cfn-bootstrap` install it needed) was removed from the launch template `UserData` because the `ContainerInstances` resource has no `AWS::CloudFormation::Init` metadata and no `full_install` configSet.
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
@@ -398,8 +402,6 @@ Resources:
           Fn::Base64: !Sub |
            #!/bin/bash -xe
             echo ECS_CLUSTER=${ECSCluster} >> /etc/ecs/ecs.config
-            yum install -y aws-cfn-bootstrap
-            /opt/aws/bin/cfn-init -v --stack ${AWS::StackId} --resource ContainerInstances --configsets full_install --region ${AWS::Region} &
          # Disable IMDSv1, and require IMDSv2
         MetadataOptions:
           HttpEndpoint: enabled
@@ -492,14 +494,14 @@ Resources:
 Outputs:
   ClusterName:
     Description: The ECS cluster into which to launch resources
-    Value: ECSCluster
+    Value: !Ref ECSCluster
   ECSTaskExecutionRole:
     Description: The role used to start up a task
-    Value: ECSTaskExecutionRole
+    Value: !GetAtt ECSTaskExecutionRole.Arn
   CapacityProvider:
     Description: The cluster capacity provider that the service should use to
       request capacity when it wants to start up a task
-    Value: CapacityProvider
+    Value: !Ref CapacityProvider
 ```
 
 ### Deploy a service
@@ -998,6 +1000,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ecs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ecs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `**Important**` callout of the source is written as a GitHub alert (`> [!IMPORTANT]`).
+- Adapted from the official docs: in the cluster template the `Outputs` now return `Ref` of the cluster and the capacity provider and `Fn::GetAtt` `Arn` of the execution role (the source returned the logical names as fixed strings); the `cfn-init` call and the `aws-cfn-bootstrap` install were removed from the launch template `UserData` because the template defines no `AWS::CloudFormation::Init` metadata (`full_install` configSet), so `cfn-init` would fail at every boot.
 - Adapted from the official docs: the `PublicLoadBalancerSG` ingress rule allowed all protocols and ports from `0.0.0.0/0`; it allows only TCP port 80, the port of the load balancer listener in this template.
 - Distance: this page is about CloudFormation templates for Amazon ECS; Dockerfile, Docker Engine and Compose are covered by the `docker` skill, and `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation.
 
