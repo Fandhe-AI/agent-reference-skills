@@ -9,9 +9,9 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜4 部（概要・表記・インストール・初期設定・設定・認証・ヘルプ・コマンド構造・パラメーター値・自動プロンプト・出力制御・リターンコード・wizard・alias・トラブルシューティング）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜5 部（概要・インストール・設定・認証・コマンド構造・パラメーター値・出力制御・wizard・alias・トラブルシューティング・サービス別コマンド例・セキュリティ・v1→v2 移行）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
 
-- 収録済み（ガイド）: 下の 14 カテゴリ（overview 7・about-the-aws-cli 2・get-started 8・configure-the-aws-cli 7・authentication-and-access-credentials 10・get-help 1・command-structure 1・specify-parameter-values 6・auto-prompt 1・control-command-output 5・return-codes 1・wizards 1・aliases 1・troubleshoot-errors 1 ページ。"Examples for the AWS CLI" は `cli-chap-using.md` に統合）
+- 収録済み（ガイド）: 下の 17 カテゴリ（ページ数は各 README。"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（全 waiter。dms / ec2 / rds は分割ページ。一覧は `references/cli-waiters/README.md`）
 - 未収録（今後追加）: 高レベルコマンド（`aws s3` 等）のガイド
 
@@ -31,6 +31,7 @@ skills/aws-cli/
     get-help/  command-structure/  auto-prompt/  # ガイド: aws help・コマンド構造・--cli-auto-prompt
     specify-parameter-values/  # ガイド: 型・引用符・file://・スケルトン・shorthand
     control-command-output/  return-codes/  wizards/  aliases/  troubleshoot-errors/  # ガイド: 出力形式・ページネーション・--query・リターンコード・wizard・alias・エラー対処
+    aws-cli-examples/  security/  migration-guide/  # ガイド: DynamoDB・EC2・Glacier・IAM・S3・SNS の例・データ保護・IAM・v1 → v2 の変更点と移行ツール
     cli-waiters/         # 機械生成: aws <service> wait（<service>.md。dms / ec2 / rds は -1 / -2 ... に分割）
 ```
 
@@ -46,37 +47,38 @@ skills/aws-cli/
 
 補足:
 
-- waiter ページの `## Signature / Usage` に説明（ポーリング間隔・最大試行回数・失敗時の終了コード 255）・Synopsis・Examples・Output、`## Options / Props` に waiter 固有のオプションがある。共通オプションは省略（各ページの Notes のとおり）
+- waiter ページの Signature / Usage に説明（ポーリング間隔・最大試行回数・終了コード 255）・Synopsis・Examples、Options / Props に固有オプション。共通オプションは省略
 - 短いページは関連ページの `###` の節に統合（URL は Notes の `- Source:` 行）。コードの無いページには `Snippet taken from <URL>` 付きで転記
-- install script（`curl ... | bash` / `irm ... | iex`）はダウンロード・内容確認・実行の 3 段に分け、公式 fence の誤りは `Adapted` 行付きで直してある。PowerShell・CS のタブは外してある
-- 版: ガイドの Document history 最新 2025-03-20、取得日 2026-12-02
-- API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、lambda / lambda-web / lambda-core は aws-lambda
+- install script（`curl ... | bash` / `irm ... | iex`）はダウンロード・内容確認・実行の 3 段に分け、公式 fence の誤りは `Adapted` 行付きで直してある
+- API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、S3 は aws-s3、lambda / lambda-web / lambda-core は aws-lambda
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| AWS CLI のインストール・更新（install script・snap・PKG・MSI・`aws update`）、ソースビルド、公式 Docker イメージ、前提条件 | get-started | [README](references/get-started/README.md) |
+| AWS CLI のインストール・更新（install script・snap・PKG・MSI・`aws update`）、ソースビルド、Docker イメージ | get-started | [README](references/get-started/README.md) |
 | 初回設定（`aws configure` / `aws configure sso` / `aws login`）、AWS Credential Daemon（credsd） | get-started | [README](references/get-started/README.md) |
 | アンインストール、AWS CLI とは、設定と認証情報の優先順位、認証方式の選び方、Examples for the AWS CLI、v1 → v2 移行 | overview | [README](references/overview/README.md) |
-| `~/.aws/config` / `credentials` の書式・named profile・`aws configure set/get/list`、環境変数、グローバルオプション | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
+| `~/.aws/config` / `credentials` の書式・named profile、環境変数、グローバルオプション | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
 | コマンド補完、リトライ、HTTP プロキシ、エンドポイント（`--endpoint-url`・FIPS・dual-stack） | configure-the-aws-cli | [README](references/configure-the-aws-cli/README.md) |
-| サインインと認証情報（`aws login`、IAM Identity Center の `aws configure sso` / `aws sso login`、短期認証情報、IAM ロール・MFA・`credential_source`、アクセスキー、インスタンスメタデータ、`credential_process`） | authentication-and-access-credentials | [README](references/authentication-and-access-credentials/README.md) |
+| サインインと認証情報（`aws login`、IAM Identity Center の `aws configure sso`、短期認証情報、IAM ロール・MFA、アクセスキー、インスタンスメタデータ、`credential_process`） | authentication-and-access-credentials | [README](references/authentication-and-access-credentials/README.md) |
 | `aws help` / `help` サブコマンドと組み込みヘルプ | get-help | [README](references/get-help/README.md) |
 | コマンド構造（command / subcommand / parameters、`wait` コマンド） | command-structure | [README](references/command-structure/README.md) |
-| パラメーター値の指定（型・Blob・引用符の規則・`file://` / `fileb://`・`--cli-input-json` / `--generate-cli-skeleton`・shorthand 構文） | specify-parameter-values | [README](references/specify-parameter-values/README.md) |
-| `--cli-auto-prompt` の自動プロンプト（コマンド・パラメーターの対話補完） | auto-prompt | [README](references/auto-prompt/README.md) |
+| パラメーター値の指定（型・引用符・`file://` / `fileb://`・`--cli-input-json` / `--generate-cli-skeleton`・shorthand） | specify-parameter-values | [README](references/specify-parameter-values/README.md) |
+| `--cli-auto-prompt` の自動プロンプト | auto-prompt | [README](references/auto-prompt/README.md) |
 | ガイドの例の表記規約、関連ドキュメント・SDK・ツールのリンク | about-the-aws-cli | [README](references/about-the-aws-cli/README.md) |
-| 出力制御（`--output` json / yaml / yaml-stream / text / table / off、`--cli-error-format`、`--page-size` / `--max-items` / `--starting-token` / `--no-paginate`、pager、`--query` の JMESPath・サーバー側 `--filter`） | control-command-output | [README](references/control-command-output/README.md) |
-| リターンコード（`echo $?`、0 / 1 / 2 / 130 / 252〜255） | return-codes | [README](references/return-codes/README.md) |
+| 出力制御（`--output`、`--cli-error-format`、`--page-size` / `--max-items` / `--no-paginate`、pager、`--query` の JMESPath・`--filter`） | control-command-output | [README](references/control-command-output/README.md) |
+| リターンコード（`echo $?`、0〜255） | return-codes | [README](references/return-codes/README.md) |
 | `aws <service> wizard`、`aws configure wizard` | wizards | [README](references/wizards/README.md) |
 | alias（`~/.aws/cli/alias`、サブコマンド alias、bash alias） | aliases | [README](references/aliases/README.md) |
-| エラー対処（`--debug`、command not found、Access denied、署名不一致、SSL 証明書、Invalid JSON、コマンド履歴ログ） | troubleshoot-errors | [README](references/troubleshoot-errors/README.md) |
-| 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`cloudcontrol`、`appconfig`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は waiter 名の英字順に `ec2-1.md`〜`ec2-7.md`、先頭の waiter は README。`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`、`neptune-graph`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
-| IAM・Lambda・EMR・Kinesis・Lex V2・S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`iam wait role-exists`、`lambda wait function-active-v2`、`lambda-web`、`lambda-core`、`emr wait cluster-running`、`kinesis`、`s3api`、`sagemaker`、`redshift`、`route53`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| 上記以外のサービスの wait を知りたい | cli-waiters | [README](references/cli-waiters/README.md) |
+| エラー対処（`--debug`、command not found、Access denied、SSL 証明書） | troubleshoot-errors | [README](references/troubleshoot-errors/README.md) |
+| サービス別のコマンド例（DynamoDB・EC2 キーペア / セキュリティグループ / インスタンス・インスタンスタイプ変更スクリプト・Glacier・IAM・`aws s3` / `aws s3api`・バケットライフサイクル・SNS） | aws-cli-examples | [README](references/aws-cli-examples/README.md) |
+| セキュリティ（データ保護・`cli_history`・TLS 1.2 / 1.3・IAM・コンプライアンス・回復性・インフラ） | security | [README](references/security/README.md) |
+| v1 → v2 の変更点・移行手順・upgrade debug mode・v1-to-v2 Migration Tool | migration-guide | [README](references/migration-guide/README.md) |
+| 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
+| EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
+| DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
+| IAM・Lambda・EMR・Kinesis・Lex V2・S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`iam wait role-exists`、`lambda wait function-active-v2`、`lambda-web`、`lambda-core`、`emr wait cluster-running`、`kinesis`、`s3api`、`sagemaker`、`redshift`、`route53`。上記以外のサービスは README） | cli-waiters | [README](references/cli-waiters/README.md) |
 
 `samples/` `scripts/` は無い。
 
