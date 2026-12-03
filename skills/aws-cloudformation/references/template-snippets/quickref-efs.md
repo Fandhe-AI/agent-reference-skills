@@ -465,7 +465,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
     },
     "AutoScalingGroup": {
       "Type": "AWS::AutoScaling::AutoScalingGroup",
-      "DependsOn": ["MountTarget", "GatewayToInternet"],
+      "DependsOn": ["MountTarget", "GatewayToInternet", "InternetGatewayRoute", "SubnetRouteTableAssoc"],
       "CreationPolicy" : {
         "ResourceSignal" : {
           "Timeout" : "PT15M",
@@ -994,6 +994,8 @@ Resources:
     DependsOn:
     - MountTarget
     - GatewayToInternet
+    - InternetGatewayRoute
+    - SubnetRouteTableAssoc
     CreationPolicy:
       ResourceSignal:
         Timeout: PT15M
@@ -1032,7 +1034,7 @@ Outputs:
 - Adapted from the official docs: the legacy `m1.*`, `m2.*` and `c1.*` instance types were removed from the `InstanceType` `AllowedValues` and the architecture mapping because they cannot launch the HVM AMI used here. `t1.micro` was removed from the `InstanceType` `AllowedValues` and the architecture mapping because it is a paravirtual (PV) instance type and cannot launch an HVM AMI.
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
 - Adapted from the official docs: `MountPoint` gained `AllowedPattern` `[a-zA-Z0-9_-]+` (and `ConstraintDescription`) because its value is expanded into `mkdir`, `mount` and `chown` commands run as root by `cfn-init`; the `MountTargetSecurityGroup` ingress for TCP 2049 uses `SourceSecurityGroupId` of `InstanceSecurityGroup` instead of `0.0.0.0/0`; `cg1.4xlarge` was removed from the `InstanceType` `AllowedValues` because `AWSInstanceType2Arch` has no key for it (it would fail `Fn::FindInMap`); the `sudo` prefix was removed from the JSON `01_mount` command to match the YAML template (`cfn-init` already runs as root).
-- Adapted from the official docs: `g2.2xlarge` and `g2.8xlarge` were removed from the `InstanceType` `AllowedValues` because their `HVMG2` AMI is `NOT_SUPPORTED` in several Regions (for example `eu-west-2`), which would make the launch configuration fail; `InternetGatewayRoute` gained `DependsOn: GatewayToInternet`; `AsgMinSize` and `AsgDesiredCapacity` parameters were added (the source tied `MinSize` to 1 and `DesiredCapacity` to `AsgMaxSize`) so that the stop-instances step in the note above can set both to 0 in an update, and the `CreationPolicy` signal `Count` follows `AsgDesiredCapacity`.
+- Adapted from the official docs: `g2.2xlarge` and `g2.8xlarge` were removed from the `InstanceType` `AllowedValues` because their `HVMG2` AMI is `NOT_SUPPORTED` in several Regions (for example `eu-west-2`), which would make the launch configuration fail; `InternetGatewayRoute` gained `DependsOn: GatewayToInternet`; `AutoScalingGroup` gained `DependsOn` on `InternetGatewayRoute` and `SubnetRouteTableAssoc` so instances launch only after the subnet has a route to the internet (the `yum install` in UserData needs it); `AsgMinSize` and `AsgDesiredCapacity` parameters were added (the source tied `MinSize` to 1 and `DesiredCapacity` to `AsgMaxSize`) so that the stop-instances step in the note above can set both to 0 in an update, and the `CreationPolicy` signal `Count` follows `AsgDesiredCapacity`.
 - Intentionally broad: the `CloudWatch_PutMetricData` policy uses `"Resource": "*"` as in the source; narrow it for real use.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 
