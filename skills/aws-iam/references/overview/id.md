@@ -57,7 +57,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentia
       "Effect": "Allow",
       "Action": [
         "s3:GetObject",
-        "s3:PutObject"
+        "s3:PutObject",
+        "s3:DeleteObject"
       ],
       "Resource": "arn:aws:s3:::productionapp/*"
     }
