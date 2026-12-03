@@ -282,8 +282,10 @@ i-6fc67758
 >
 > Each value on its own line by putting `[GroupName]` in brackets:  
 >
+> Adapted (not in the official docs): the source's highlight markers around the brackets are removed, because `[` and `]` are fixed JMESPath syntax (`Groups[].[GroupName]`), not values to replace.
+>
 > ```BASH
-> $ aws iam list-groups-for-user --user-name susan  --output text --query "Groups[].{{[}}GroupName{{]}}"
+> $ aws iam list-groups-for-user --user-name susan  --output text --query "Groups[].[GroupName]"
 > ```
 >
 > ```NONE
@@ -382,6 +384,7 @@ fi
 - Corrected from the official docs: the source says "Using the `--output` option on the command line ** –"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
 - Safety: the `modify-instance-attribute` loop in the `text` output example changes the instance type of every `stopped` instance that `describe-instances` returns; run it only against instances you intend to change.
 - Caution: the source's example output contains `-4b41a37c` where the other instance IDs start with `i-`; it is kept as written, because the official page was not verified against a live account.
+- Adapted (not in the official docs): the bracketed `--query` example of the Tip is written as `Groups[].[GroupName]`; the source marks the brackets as `{{[}}GroupName{{]}}`, which this skill's `{{...}}` placeholder convention would read as replaceable values and which is not a valid JMESPath expression.
 - Corrected from the official docs: the source says "If you specify `--output json`, `--output yaml`, or `--output yaml-stream` the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output."; the AWS CLI v2 source (https://github.com/aws/aws-cli/blob/2.43.2/awscli/formatter.py, tag 2.43.2, retrieved 2026-12-03) shows that only `json` and `yaml` (`FullyBufferedFormatter`) build the full result before running `--query` once, while `yaml-stream` (`StreamedYAMLFormatter`) runs `--query` on each page of a paginated response.
 
 ## Related
