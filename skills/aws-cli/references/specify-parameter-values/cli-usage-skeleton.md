@@ -506,6 +506,7 @@ Instances:
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the reduced `run-instances` input examples drop the required `MinCount` and `MaxCount`; they are restored with the value 1.
+- Corrected from the official docs: the two YAML `run-instances` output examples contain JSON syntax; the trailing comma after `ReservationId: 'r-d94a2b1'` is removed, the stray quotation mark in `Groups":` is removed, and the empty-string list item `- ''` is written as the empty list `Groups: []`.
 
 ## Related
 
