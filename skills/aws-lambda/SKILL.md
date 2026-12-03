@@ -7,13 +7,14 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1 部（`overview` / `core-concepts`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1・2 部（`overview` / `core-concepts` / `programming-languages`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
   - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 16 件、operation と IAM アクションの対応
   - ガイド第 1 部（Lambda Developer Guide）: `overview`（概要・Event Functions / Web Functions / MicroVMs・クォータ・セキュリティ・エージェント設定）と `core-concepts`（仕組み・実行環境ライフサイクル・イベント駆動設計・入門・サンプルアプリ）
-- 未収録（今後追加）: ガイドの残りの部（Lambda@Edge を含む）
+  - ガイド第 2 部（Lambda Developer Guide）: `programming-languages`（Node.js / TypeScript の handler・.zip・コンテナイメージ・layer・context・ログ・X-Ray トレース、Python の導入ページ）
+- 未収録（今後追加）: ガイドの残りの部（Python の handler 以降・Rust 等の他言語・Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
@@ -51,6 +52,7 @@ skills/aws-lambda/
       lambda.md                   # lambda: プレフィックスのアクション・リソース型・condition key
     overview/                     # 手書きガイド: 概要・クォータ・セキュリティ（README + 8）
     core-concepts/                # 手書きガイド: 仕組み・ライフサイクル・入門・サンプル（README + 10）
+    programming-languages/        # 手書きガイド: Node.js / TypeScript / Python 導入（README + 16）
 ```
 
 ## 探索手順
@@ -76,6 +78,7 @@ skills/aws-lambda/
 |--------|---------|------------|
 | Lambda の概要・Event Functions / Web Functions / MicroVMs の違い・クォータ・セキュリティ・エージェント設定 | overview | [references/overview/README.md](references/overview/README.md) |
 | Lambda の仕組み・実行環境ライフサイクル・イベント駆動設計・最初の関数・サンプルアプリ | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| Node.js / TypeScript の Lambda 関数（handler・.zip / コンテナイメージのデプロイ・layer・context・ログ・X-Ray トレース）、Python のランタイム概要 | programming-languages | [references/programming-languages/README.md](references/programming-languages/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
@@ -85,6 +88,7 @@ skills/aws-lambda/
 
 - 他社の FaaS は `cloudflare-workers`・`vercel`、Google Cloud Run は `gcp-run`
 - SAM / CloudFormation テンプレートは `aws-cloudformation`、Google Cloud の IaC は `gcp-iac`
+- AWS SDK for JavaScript は `aws-sdk-js`、Dockerfile・Buildx は `docker`、TypeScript の言語・tsc は `typescript`
 - S3 は `aws-s3`、DynamoDB は `aws-dynamodb`、IAM は `aws-iam`、AWS CLI 全般は `aws-cli`
 
 ## 出典・ライセンス・改変
@@ -100,8 +104,8 @@ skills/aws-lambda/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、`references/overview/`・`core-concepts/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/overview/` と `references/core-concepts/` に収録）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、`references/overview/`・`core-concepts/`・`programming-languages/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/overview/`・`core-concepts/`・`programming-languages/` に収録）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
