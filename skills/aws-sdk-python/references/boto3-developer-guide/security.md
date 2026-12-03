@@ -182,49 +182,39 @@ If you are able to make a connection, you need to recompile OpenSSL and Python t
 
 To ensure the SDK or CLI does not negotiate for anything earlier than TLS 1.2, you need to recompile OpenSSL and Python. First copy the following content to create a script and run it:
 
-Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
-
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
+set -e
 
 OPENSSL_VERSION="3.5.7"
-OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_2"
+OPENSSL_PREFIX="/opt/openssl-with-min-tls1_2"
 PYTHON_VERSION="3.10.20"
-PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_2"
-# Expected SHA-256 of each tarball, taken from the distributor's published checksums
-: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
-: "${PYTHON_SHA256:?set PYTHON_SHA256}"
+PYTHON_PREFIX="/opt/python-with-min-tls1_2"
 
-WORKDIR="$(mktemp -d)"
-cd "$WORKDIR"
+
 curl -LO "https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz"
-echo "$OPENSSL_SHA256  openssl-$OPENSSL_VERSION.tar.gz" | sha256sum -c -
 tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
-cd "openssl-$OPENSSL_VERSION"
-./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-shared
+cd openssl-$OPENSSL_VERSION
+./config --prefix=$OPENSSL_PREFIX no-ssl3 no-tls1 no-tls1_1 no-shared
 make > /dev/null
-make install_sw > /dev/null
+sudo make install_sw > /dev/null
 
 
-cd "$WORKDIR"
+cd /tmp
 curl -O "https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz"
-echo "$PYTHON_SHA256  Python-$PYTHON_VERSION.tgz" | sha256sum -c -
 tar -xzf "Python-$PYTHON_VERSION.tgz"
-cd "Python-$PYTHON_VERSION"
-./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
+cd Python-$PYTHON_VERSION
+./configure --prefix=$PYTHON_PREFIX --with-openssl=$OPENSSL_PREFIX --disable-shared > /dev/null
 make > /dev/null
-make install > /dev/null
+sudo make install > /dev/null
 ```
 
 This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``.
 
 After you run this script, you should be able to use this newly installed version of Python:
 
-Adapted (not in the official docs): the path is `$HOME/opt/python-with-min-tls1_2` to match the adapted build script above (the official step uses `/opt/...`).
-
 ```
-"$HOME/opt/python-with-min-tls1_2/bin/python3" --version
+/opt/python-with-min-tls1_2/bin/python3 --version
 ```
 
 This should print out:
@@ -247,49 +237,39 @@ TLS 1.3 is a prerequisite to enable post-quantum cryptography, which may require
 
 The following are the modified build instructions:
 
-Adapted (not in the official docs): the script below verifies each tarball with SHA-256 before building, uses a private `mktemp -d` work directory instead of `/tmp`, quotes variables, and should be run only in a disposable build environment.
-
 ```bash
 #!/usr/bin/env bash
-set -euo pipefail
+set -e
 
 OPENSSL_VERSION="3.5.7"
-OPENSSL_PREFIX="$HOME/opt/openssl-with-min-tls1_3"
+OPENSSL_PREFIX="/opt/openssl-with-min-tls1_3"
 PYTHON_VERSION="3.10.20"
-PYTHON_PREFIX="$HOME/opt/python-with-min-tls1_3"
-# Expected SHA-256 of each tarball, taken from the distributor's published checksums
-: "${OPENSSL_SHA256:?set OPENSSL_SHA256}"
-: "${PYTHON_SHA256:?set PYTHON_SHA256}"
+PYTHON_PREFIX="/opt/python-with-min-tls1_3"
 
-WORKDIR="$(mktemp -d)"
-cd "$WORKDIR"
+
 curl -LO "https://www.openssl.org/source/openssl-$OPENSSL_VERSION.tar.gz"
-echo "$OPENSSL_SHA256  openssl-$OPENSSL_VERSION.tar.gz" | sha256sum -c -
 tar -xzf "openssl-$OPENSSL_VERSION.tar.gz"
-cd "openssl-$OPENSSL_VERSION"
-./config --prefix="$OPENSSL_PREFIX" no-ssl3 no-tls1 no-tls1_1 no-tls1_2 no-shared
+cd openssl-$OPENSSL_VERSION
+./config --prefix=$OPENSSL_PREFIX no-ssl3 no-tls1 no-tls1_1 no-tls1_2 no-shared
 make > /dev/null
-make install_sw > /dev/null
+sudo make install_sw > /dev/null
 
 
-cd "$WORKDIR"
+cd /tmp
 curl -O "https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz"
-echo "$PYTHON_SHA256  Python-$PYTHON_VERSION.tgz" | sha256sum -c -
 tar -xzf "Python-$PYTHON_VERSION.tgz"
-cd "Python-$PYTHON_VERSION"
-./configure --prefix="$PYTHON_PREFIX" --with-openssl="$OPENSSL_PREFIX" --disable-shared > /dev/null
+cd Python-$PYTHON_VERSION
+./configure --prefix=$PYTHON_PREFIX --with-openssl=$OPENSSL_PREFIX --disable-shared > /dev/null
 make > /dev/null
-make install > /dev/null
+sudo make install > /dev/null
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
-- Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds.
 - Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
-- Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).
 - Corrected from the official docs: the source says "you might not have the ``-no_tls_3`` flag available."; the `openssl s_server` manual (https://docs.openssl.org/3.5/man1/openssl-s_server/, retrieved 2026-12-03) lists the option as ``-no_tls1_3`` (no ``-no_tls_3``), which is also the flag that the command above uses.
-- Caution: the text (the install directory sentence and the re-check step) keeps the source's install directories ``/opt/openssl-with-min-tls1_2`` and ``/opt/python-with-min-tls1_2``, which match the official build script (`sudo make install` into `/opt`); the adapted build script on this page installs under ``$HOME/opt/`` without `sudo`, so use ``$HOME/opt/python-with-min-tls1_2/bin/python3`` when you follow the adapted script.
+- Caution: the build scripts are kept as in the source: they download the tarballs with `curl` without checking them against published checksums and run `sudo make install` into `/opt`. To install elsewhere, change `OPENSSL_PREFIX` / `PYTHON_PREFIX` in both scripts and use the same directory in the version check and the re-check step.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related
