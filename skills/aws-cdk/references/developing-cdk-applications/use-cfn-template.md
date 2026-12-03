@@ -126,12 +126,15 @@ const app = new cdk.App();
 new MyStack(app, 'MyStack');
 ```
 
+Adapted (not in the official docs): `app.synth()` is added after the stack, as in the Python app examples of core-concepts/apps.md, so that the Python app produces a cloud assembly for `cdk diff`.
+
 ```python
 import aws_cdk as cdk
 from mystack.my_stack import MyStack
 
 app = cdk.App()
 MyStack(app, "MyStack")
+app.synth()
 ```
 
 To verify that there won’t be any unintended changes to the AWS resources in the stack, you can perform a diff. Use the AWS CDK CLI `cdk diff` command and omit any AWS CDK-specific metadata. The following is an example:
@@ -330,6 +333,8 @@ The `getNestedStack()` method returns an [`IncludedNestedStack`](https://docs.aw
 - The Markdown twin flattened the language tabs into consecutive unlabeled blocks. Only the blocks for JavaScript / TypeScript, Python and shell were kept; the blocks of the dropped languages and their one-line labels or prose were omitted.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac.
 - Corrected from the official docs: the trailing comma after `BucketName` in `my-template.json` was removed (invalid JSON); the logical ID `amzn-s3-demo-bucket` (hyphens are not allowed in logical IDs) was changed to `DemoBucket`, with the `getResource` / `get_resource` arguments matched; `loadNestedStack('NestedTemplate', ...)` was changed to `'NestedStack'` to match the logical ID in the main template.
+- Adapted from the official docs: the Python entry point example adds `app.synth()` after `MyStack(app, "MyStack")`.
+- Source inconsistency: the source says "To wrap the L1 `CfnBucket` resource in an L2 `aws-s3.CfnBucket` instance" and links both `aws-s3.CfnBucket` mentions to the `Bucket` page; the methods it lists (`fromBucketArn()`, `fromBucketAttributes()`, `fromBucketName()`) are static methods of the L2 class `aws-s3.Bucket` (https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3.Bucket.html, the page the source links; the following example uses `s3.Bucket.fromBucketName`), so the L2 class is `aws-s3.Bucket`, while `aws-s3.CfnBucket` is the L1 class.
 
 ## Related
 
