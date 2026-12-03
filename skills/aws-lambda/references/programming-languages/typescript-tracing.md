@@ -289,6 +289,7 @@ After you've configured active tracing, you can observe specific requests throug
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Caution: the `sam init` command passes `--no-tracing`, kept as in the source. The `hello-world-powertools-typescript` template (https://github.com/aws/aws-sam-cli-app-templates/blob/db18bc9832f83ea519065b7e7ae24840d04c5a99/nodejs/hello-ts-pt/%7B%7Bcookiecutter.project_name%7D%7D/template.yaml, retrieved 2026-12-03) adds `Tracing: Active` to the function when its "Powertools for AWS Lambda (TypeScript) Tracing" option is `enabled` (the first choice in its `cookiecutter.json`); check that the generated `template.yaml` has `Tracing: Active` before you deploy, and add it if it is missing.
 
 ## Related
 
