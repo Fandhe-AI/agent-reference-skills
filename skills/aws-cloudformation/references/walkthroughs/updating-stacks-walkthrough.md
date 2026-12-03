@@ -439,6 +439,8 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSe
 
 Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
 
+Adapted (not in the official docs): when you update the stack with the Step 2 procedure, leave **Use existing value** unselected for `LatestAmiId` and enter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-x86_64`; with **Use existing value**, the stack keeps the earlier Amazon Linux 2 Parameter Store key (`amzn2-ami-hvm-x86_64-gp2`) and the template `Default` is not applied.
+
 Adapted (not in the official docs): `error_exit` is defined in UserData (it writes the message to stderr, reports failure with `cfn-signal` without a positional argument, and exits) because the official snippet calls it without defining it.
 
 ```yaml
@@ -619,6 +621,7 @@ Different properties have different impacts on the resources in the stack. You c
 - Adapted from the official docs: `SecurityGroupIds` (Step 1 template, the Step 3 instance snippet and the Step 5 template) uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set).
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed (Step 3 snippet and Step 5 template) so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
 - Adapted from the official docs: the double-brace emphasis markers around the added `echo` line in the Step 2 PHP snippet were removed, and `error_exit` (called by the UserData of Step 1 and Step 5 but undefined in the official text) is defined to write the message to stderr, signal failure with `cfn-signal` (no positional argument, which would be read as a WaitCondition handle URL) and exit. The double-brace emphasis markers in the Step 2 MySQL package and service YAML were also removed, with omissions shown as a YAML comment.
+- Source inconsistency: the source says Step 5 updates the stack "to use Amazon Linux 2023" by changing the AMI parameter default, but with the Step 2 procedure (existing parameter values kept) a changed `Default` does not take effect; the CloudFormation-supplied parameter types page (`../get-aws-values/cloudformation-supplied-parameter-types.md`) states that **Use existing value** keeps the same Parameter Store key. Step 5 therefore adds an Adapted line telling the reader to override `LatestAmiId` explicitly.
 - Intentionally public: the security group opens HTTP port 80 (plaintext) of the tutorial web server to `0.0.0.0/0`. Restrict it outside the tutorial.
 - Deletes resources: Step 5 changes the AMI, which replaces the instance; CloudFormation deletes the old instance after the new one is running.
 - The links to Step 2 use the page URL plus the anchor, because the anchor is not a heading in this reference.
