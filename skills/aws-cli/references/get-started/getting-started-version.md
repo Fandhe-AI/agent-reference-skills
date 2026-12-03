@@ -104,10 +104,10 @@ sudo ./aws/install --bin-dir {{/usr/local/bin}} --install-dir {{/usr/local/aws-c
 
      To specify a version, append a hyphen and the version number to the filename. For this example the filename for version {{2.0.30}} would be `awscli-exe-linux-aarch64-2.0.30.zip` resulting in the following command:
 
+     Adapted (not in the official docs): the `unzip` and `sudo ./aws/install` lines are removed from this download-only step so that nothing is installed before the signature verification that follows; unzip and install after the verification succeeds.
+
      ```
      $ curl "https://awscli.amazonaws.com/{{awscli-exe-linux-aarch64-2.0.30.zip}}" -o "awscliv2.zip"
-     unzip awscliv2.zip
-     sudo ./aws/install
      ```
    - **Downloading from the URL** – 
 
@@ -503,6 +503,7 @@ If you come across issues after installing or uninstalling the AWS CLI, see [Tro
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the source says "**For the latest version of the AWS CLI, **use the following command block:"; the closing `**` is moved before the space (`CLI,** use`) so that the bold text renders; the wording is unchanged. <!-- markdownlint-disable-line MD037 -->
 - Corrected from the official docs: the source says "**For a specific version of the AWS CLI, **append a hyphen and the version number to the filename."; the closing `**` is moved before the space (`CLI,** append`) so that the bold text renders; the wording is unchanged. <!-- markdownlint-disable-line MD037 -->
+- Adapted from the official docs: in the Linux ARM download step the source's `curl` block also runs `unzip` and `sudo ./aws/install` before the signature verification step; those two lines are removed so the download step only downloads.
 - Mechanical change: the sentences "To locate the existing symlink and installation directory, use the following steps:" and the two "Use the `which` / `ls` command ..." lines are indented to match the code blocks that follow them; the text is unchanged.
 
 ## Related
