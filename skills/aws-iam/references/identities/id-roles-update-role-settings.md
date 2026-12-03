@@ -148,10 +148,10 @@ To specify the maximum AWS sign-in duration for IAM roles that authenticate thro
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-service-linked-role.html
 
-Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link.
+Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link. The description placeholder is quoted so that a description containing spaces is passed as one argument (for example `--description "My role description"`; in PowerShell and cmd.exe also use double quotes).
 
 ```
-aws iam update-role --role-name {{ROLE-NAME}} --description {{OPTIONAL-DESCRIPTION}}
+aws iam update-role --role-name {{ROLE-NAME}} --description "{{OPTIONAL-DESCRIPTION}}"
 ```
 
 ## Notes

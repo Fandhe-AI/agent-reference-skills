@@ -42,10 +42,10 @@ You can use IAM commands from the AWS CLI to edit the description of a service-l
 
 1. To update a service-linked role's description, run the following command:
 
-   Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link.
+   Adapted (not in the official docs): the subcommand is plain text; the source rendered it as a Markdown link. The description placeholder is quoted so that a description containing spaces is passed as one argument (for example `--description "My role description"`; in PowerShell and cmd.exe also use double quotes).
 
    ```
-   aws iam update-role --role-name {{ROLE-NAME}} --description {{OPTIONAL-DESCRIPTION}}
+   aws iam update-role --role-name {{ROLE-NAME}} --description "{{OPTIONAL-DESCRIPTION}}"
    ```
 
 ### Editing a service-linked role description (AWS API)

@@ -53,6 +53,8 @@ To change the permissions allowed by the role, modify the role's permissions pol
    To update a managed policy, run the following command to create a new version of the managed policy:
    - [aws iam create-policy-version](https://docs.aws.amazon.com/cli/latest/reference/iam/create-policy-version.html)
 
+   Adapted (not in the official docs): pass `--set-as-default` to `create-policy-version`; otherwise the new version is not the default (`SetAsDefault` defaults to `false`) and the previous permissions stay in effect until you run `aws iam set-default-policy-version`.
+
    To update an inline policy, run the following command:
    - [aws iam put-role-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/put-role-policy.html)
 
@@ -72,6 +74,8 @@ To change the permissions allowed by the role, modify the role's permissions pol
 
    To update a managed policy, call the following operation to create a new version of the managed policy:
    - [CreatePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicyVersion.html)
+
+   Adapted (not in the official docs): set `SetAsDefault=true` in `CreatePolicyVersion`; otherwise the new version is not the default (`SetAsDefault` defaults to `false`) and the previous permissions stay in effect until you call `SetDefaultPolicyVersion`.
 
    To update an inline policy, call the following operation:
    - [PutRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html)
@@ -134,6 +138,7 @@ $ aws iam attach-role-policy --role-name Test-UserAccess-Role --policy-arn arn:a
 
 ## Notes
 
+- Adapted from the official docs: the managed-policy steps add `--set-as-default` / `SetAsDefault=true` (or a later `SetDefaultPolicyVersion`), because a new policy version is not the default version unless requested.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-permissions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the AWS CLI commands that attach a permissions policy to a role.
 - Adapted (not in the official docs): the source says "Yes **in"; changed only the spacing next to the emphasis or list marker (markdownlint MD037 / list syntax); the wording is unchanged.

@@ -139,6 +139,8 @@ Account A's bucket policy might look like the following policy. In this example,
 
 #### JSON
 
+Adapted (not in the official docs): `Resource` lists both the bucket ARN and the object ARN so that the deny also covers bucket-level actions such as `s3:ListBucket`; the source listed only the object ARN.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -147,7 +149,10 @@ Account A's bucket policy might look like the following policy. In this example,
     "Effect": "Deny",
     "Principal": {"AWS": "111122223333"},
     "Action": "s3:*",
-    "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
+    "Resource": [
+      "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+      "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
+    ]
   }
 }
 ```
@@ -156,6 +161,7 @@ This explicit deny overrides any policies in account B that provide permission t
 
 ## Notes
 
+- Adapted from the official docs: the `AccountBDeny` bucket policy lists both the bucket ARN and the object ARN in `Resource`; with only the object ARN, bucket-level actions such as `s3:ListBucket` would not be denied.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - `"Action": "s3:*"` and `"sqs:*"` in the examples grant every action of the service on the named bucket or queue to the other account; these are intentionally broad examples, so narrow the actions to what is needed before real use.
 
