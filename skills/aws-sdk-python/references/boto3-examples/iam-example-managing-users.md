@@ -1,0 +1,151 @@
+---
+source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-users.html
+---
+
+# Managing IAM users
+
+## Signature / Usage
+
+This Python example shows you how to create a user, list users, update a user name and delete a user.
+
+### The scenario
+
+In this example Python code is used to create and manage users in IAM. The code uses the
+Amazon Web Services (AWS) SDK for Python to manage users using these methods of the
+IAM client class:
+
+- `create_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/create_user.html>`_
+
+- `get_paginator('list_users') <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_paginator.html>`_.
+
+- `update_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/update_user.html>`_.
+
+- `delete_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_user.html>`_.
+
+All the example code for the Amazon Web Services (AWS) SDK for Python is available `here on GitHub <https://github.com/awsdocs/aws-doc-sdk-examples/tree/master/python/example_code>`_.
+
+For more information about IAM users, see `IAM Users <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html>`_
+in the *IAM User Guide*.
+
+### Prerequisite tasks
+
+To set up and run this example, you must first configure your AWS credentials, as described in :doc:`quickstart`.
+
+### Create a user
+
+Create a new IAM user for your AWS account.
+
+For information about limitations on the number of IAM users you can create, see
+`Limitations on IAM Entities <http://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html>`_
+in the *IAM User Guide*.
+
+The example below shows how to:
+
+- Create a new IAM user using
+  `create_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/create_user.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Create user
+response = iam.create_user(
+    UserName='IAM_USER_NAME'
+)
+
+print(response)
+```
+
+### List users in your account
+
+List the IAM users.
+
+The example below shows how to:
+
+- List the IAM users using
+  `get_paginator('list_users') <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_paginator.html>`_.
+
+For more information about paginators see, :doc:`paginators`
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# List users with the pagination interface
+paginator = iam.get_paginator('list_users')
+for response in paginator.paginate():
+    print(response)
+```
+
+### Update a user's name
+
+Update the name and/or the path of the specified IAM user.
+
+To change a user's name or path, you must use the AWS CLI, Tools for Windows PowerShell, or AWS API.
+There is no option in the console to rename a user. For information about the permissions that you
+need in order to rename a user, see
+`Delegating Permissions to Administer IAM Users, Groups, and Credentials <http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_renaming>`_
+in the *IAM User Guide*.
+
+The example below shows how to:
+
+- Update an IAM user name using
+  `update_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/update_user.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Update a user name
+iam.update_user(
+    UserName='IAM_USER_NAME',
+    NewUserName='NEW_IAM_USER_NAME'
+)
+```
+
+### Delete a user
+
+Delete the specified IAM user. The user must not belong to any groups or have any access keys, signing
+certificates, or attached policies.
+
+The example below shows how to:
+
+- Delete an IAM user name using
+  `delete_user <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/delete_user.html>`_.
+
+#### Example
+
+```python
+import boto3
+
+# Create IAM client
+iam = boto3.client('iam')
+
+# Delete a user
+iam.delete_user(
+    UserName='IAM_USER_NAME'
+)
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-users.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-example-managing-users.rst, tag 1.44.15; retrieved 2026-12-02)
+- `delete_user` in the example deletes the IAM user; run it only against a user you intend to remove.
+
+## Related
+
+- [boto3-examples](./README.md)
+- [iam-examples](./iam-examples.md)
+- [paginators](../boto3-developer-guide/paginators.md)
