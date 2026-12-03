@@ -1,17 +1,19 @@
 ---
 name: aws-cdk
 description: >
-  AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2。aws-cdk-lib・construct・App・Stack、CDK CLI (cdk init / synth / deploy / bootstrap / --hotswap / cdk.json)、CDK Toolkit Library。v1 から v2 への移行・トラブルシューティング (NoSuchBucket / removalPolicy)・OpenPGP 鍵・versioning と安定性・telemetry。CloudFormation テンプレートは aws-cloudformation、Google Cloud の IaC は gcp-iac とは別。
+  AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2。aws-cdk-lib・construct(Mixins・Facades)・App・Stack・Stage・環境、CDK CLI(cdk init/synth/deploy/bootstrap/--hotswap/cdk.json)、CDK Toolkit Library。入門(Lambda・複数 stack・Fargate)・TS/JS/Python/Go。v1→v2移行・トラブルシューティング(NoSuchBucket/removalPolicy)・OpenPGP鍵・versioning・安定性・telemetry。CloudFormation テンプレートは aws-cloudformation、Google Cloud IaC は gcp-iac とは別。
 user-invocable: false
 ---
 
 # aws-cdk
 
-AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1 部（overview 1 カテゴリ 13 ページ）**。
+AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜4 部（overview・getting-started・core-concepts の 3 カテゴリ 45 ページ）**。
 
 - 収録済み: 下のディレクトリ構成の overview カテゴリ（CDK の概要、Getting started、core concepts、開発と deploy の流れ、CDK CLI、CDK Toolkit Library、セキュリティ、versioning と telemetry、v1 → v2 移行、トラブルシューティング、OpenPGP 鍵、AWS CDK Agent Skill）
-- 未収録（今後追加）: 残りのガイドの unit（constructs・stacks・bootstrapping・環境・テスト・各言語のガイドなど）と AWS Construct Library のモジュール README
-- 公式の短いページ 3 件は関連ページの `###` の節に統合してある（`reference` は `home.md`、`tools` は `toolkit-library.md`、`cdktelemetry` は `versioning.md`）。統合した URL は統合先の `## Notes` の `- Source:` 行にある
+- 収録済み: getting-started カテゴリ（前提条件、最初の CDK app（Lambda function URL）、CDK ライブラリの使い方、TypeScript / JavaScript / Python / Go 別のガイド、サーバーレス（API Gateway + Lambda）・複数 stack・ECS Fargate の各サンプル、動画一覧）
+- 収録済み: core-concepts カテゴリ（対応言語と jsii、`aws-cdk-lib` / `constructs` ライブラリ、プロジェクト構成（`cdk init` の出力）、app、stack と nested stack、stage、construct（L1 / L2 / L3、Mixins、Facades）、環境と bootstrap、resource の参照・grant・removal policy、construct ID・path・論理 ID、token・CfnParameter・tags・assets・permissions（IAM grant）・context・feature flags・aspects）
+- 未収録（今後追加）: 残りのガイドの unit（テスト・deploy の設定など）と AWS Construct Library のモジュール README。Java・C# の言語別ガイドは言語方針により収録しない
+- 公式の短いページ 4 件は関連ページの `###` の節に統合してある（`reference` は `home.md`、`tools` は `toolkit-library.md`、`cdktelemetry` は `versioning.md`、`how-tos` は `getting-started/serverless-example.md`）。統合した URL は統合先の `## Notes` の `- Source:` 行にある
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
 
@@ -23,6 +25,8 @@ skills/aws-cdk/
   LICENSE.md                                  # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     overview/                                 # CDK の概要・CLI・deploy・移行・トラブルシューティング・セキュリティ・versioning
+    getting-started/                          # 前提条件・最初の CDK app・言語別ガイド・サーバーレス / 複数 stack / Fargate のサンプル
+    core-concepts/                            # 言語・ライブラリ・project・app・stack・stage・construct・環境・bootstrap・resource・識別子・token・tags・assets・permissions・context・feature flags・aspects
 ```
 
 カテゴリに `README.md`（索引表）がある。
@@ -37,8 +41,8 @@ skills/aws-cdk/
 
 補足:
 
-- 言語は JavaScript / TypeScript、Python、Rust、AWS CLI / シェルのみ収録。Java・C#・Go のコードは省いてあり、省いた言語は各ページの `## Notes` の `- Dropped languages:` 行にある
-- コードの無い公式ページ（`core-concepts.md`・`develop.md`・`security.md`）には、同じスキルの関連ページから転記した例を `Snippet taken from <URL>` の行付きで置いてある
+- 言語は JavaScript / TypeScript、Python、Rust、AWS CLI / シェルのみ収録。Java・C#・Go のコードは省いてあり（Go は `work-with-cdk-go.md` の散文のみ収録）、省いた言語は各ページの `## Notes` の `- Dropped languages:` 行にある
+- コードの無い公式ページ（`overview/core-concepts.md`・`develop.md`・`security.md`・`getting-started/prerequisites.md`・`getting-started/videos.md`・`core-concepts/libraries.md`・`core-concepts/bootstrapping.md`・`core-concepts/parameters.md`）には、同じスキルの関連ページから転記した例を `Snippet taken from <URL>` の行付きで置いてある
 - `skill.md` は AWS が公開している同名のエージェントスキル（`aws-cdk`）のインストール方法を述べるページで、本スキルとは別物（Notes に距離線）
 - 版: ガイドの Document history の最新エントリは 2026-10-10、取得日は 2026-12-02
 
@@ -54,6 +58,14 @@ skills/aws-cdk/
 | CDK Toolkit Library（`@aws-cdk/toolkit-lib`）でプログラムから deploy したい | overview | [references/overview/README.md](references/overview/README.md) |
 | CDK v1 から v2 へ移行したい（`aws-cdk-lib`、`constructs`、feature flags、再 bootstrap） | overview | [references/overview/README.md](references/overview/README.md) |
 | `NoSuchBucket`、`--app is required`、resource 数の上限、`cdk destroy` で消えない resource などのエラーを調べたい | overview | [references/overview/README.md](references/overview/README.md) |
+| CDK の前提条件（アカウント・AWS CLI・Node.js・各言語の要件）、最初の CDK app（`hello-cdk`、Lambda function URL）を作って deploy したい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| TypeScript / JavaScript / Python / Go で CDK を使う（プロジェクト作成、依存関係、props・enum・インターフェースの言語差）| getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| API Gateway + Lambda のサーバーレス例、複数 stack の CDK app、ECS Fargate サービスの例を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| CDK の公式動画一覧を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| CDK の対応言語と jsii、`aws-cdk-lib` / `constructs` ライブラリの構成、`cdk init` が作る project のファイル構成、CDK app と construct tree を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| stack の定義、stack API、nested stack、stage で複数 stack をまとめて deploy する方法を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| construct の階層（L1 / L2 / L3）、Mixins、Facades、自作 construct、`Default` ID を使った論理 ID の維持を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| 環境（account / Region）の指定と bootstrap、resource の参照（cross-stack・別アカウント）・grant・removal policy・識別子（construct ID・path・unique ID・logical ID）、token・CfnParameter・tags・assets・permissions / grant・context・feature flags・aspects を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
 | CDK のセキュリティ（共有責任モデル、信頼できる環境での実行、cloud assembly の扱い）を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | CDK の versioning・安定性（Beta / alpha モジュール、semver の例外）、telemetry の設定先を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | CDK と jsii のリリース検証用 OpenPGP 鍵を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
@@ -66,6 +78,7 @@ skills/aws-cdk/
 - CloudFormation テンプレート（JSON / YAML）そのものは `aws-cloudformation`。本スキルは CDK がテンプレートを合成して deploy する側
 - Google Cloud の Infrastructure as Code（Terraform / Infrastructure Manager）は `gcp-iac`
 - CDK for Terraform（CDKtf）・CDK for Kubernetes（CDK8s）・Projen は対象外（CDK と同じ Construct Programming Model を使う別ツール）
+- Lambda を使うサンプル（`hello-world.md`・`serverless-example.md`）の AWS Lambda は AWS のサービスで、Cloudflare Workers・Vercel・Cloud Run functions は `cloudflare-workers`・`vercel`・`gcp-run`
 - コンテナイメージのビルドは `docker`、AWS CLI のコマンドは `aws-cli`、IAM は `aws-iam`
 - AWS が公開している同名のエージェントスキル（`npx skills add https://github.com/aws/agent-toolkit-for-aws --skill aws-cdk` で入る）は本スキルとは別物
 
