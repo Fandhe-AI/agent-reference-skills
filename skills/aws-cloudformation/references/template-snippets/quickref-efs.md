@@ -31,7 +31,6 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
       "Type" : "String",
       "Default" : "t2.small",
       "AllowedValues" : [ 
-        "t1.micro", 
         "t2.nano", 
         "t2.micro", 
         "t2.small", 
@@ -131,7 +130,6 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
   },
   "Mappings" : {
     "AWSInstanceType2Arch" : {
-      "t1.micro"    : { "Arch" : "HVM64"  },
       "t2.nano"     : { "Arch" : "HVM64"  },
       "t2.micro"    : { "Arch" : "HVM64"  },
       "t2.small"    : { "Arch" : "HVM64"  },
@@ -535,7 +533,6 @@ Parameters:
     Type: String
     Default: t2.small
     AllowedValues:
-      - t1.micro
       - t2.nano
       - t2.micro
       - t2.small
@@ -627,8 +624,6 @@ Parameters:
     Default: myEFSvolume
 Mappings:
   AWSInstanceType2Arch:
-    t1.micro:
-      Arch: HVM64
     t2.nano:
       Arch: HVM64
     t2.micro:
@@ -1079,6 +1074,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-efs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-efs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `**Note**` callout of the source is written as a GitHub alert (`> [!NOTE]`).
+- Adapted from the official docs: `t1.micro` was removed from the `InstanceType` `AllowedValues` and the architecture mapping because it is a paravirtual (PV) instance type and cannot launch an HVM AMI.
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
 - Adapted from the official docs: `MountPoint` gained `AllowedPattern` `[a-zA-Z0-9_-]+` (and `ConstraintDescription`) because its value is expanded into `mkdir`, `mount` and `chown` commands run as root by `cfn-init`; the `MountTargetSecurityGroup` ingress for TCP 2049 uses `SourceSecurityGroupId` of `InstanceSecurityGroup` instead of `0.0.0.0/0`; `cg1.4xlarge` was removed from the `InstanceType` `AllowedValues` because `AWSInstanceType2Arch` has no key for it (it would fail `Fn::FindInMap`); the `sudo` prefix was removed from the JSON `01_mount` command to match the YAML template (`cfn-init` already runs as root).
 - Adapted from the official docs: `g2.2xlarge` and `g2.8xlarge` were removed from the `InstanceType` `AllowedValues` because their `HVMG2` AMI is `NOT_SUPPORTED` in several Regions (for example `eu-west-2`), which would make the launch configuration fail; `InternetGatewayRoute` gained `DependsOn: GatewayToInternet`; `AsgMinSize` and `AsgDesiredCapacity` parameters were added (the source tied `MinSize` to 1 and `DesiredCapacity` to `AsgMaxSize`) so that the stop-instances step in the note above can set both to 0 in an update, and the `CreationPolicy` signal `Count` follows `AsgDesiredCapacity`.

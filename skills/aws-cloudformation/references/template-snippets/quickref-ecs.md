@@ -29,7 +29,6 @@ Adapted (not in the official docs): The `Outputs` return `Ref` of `ECSCluster` a
           "Description": "EC2 instance type",
           "Default": "t2.medium",
           "AllowedValues": [
-              "t1.micro",
               "t2.2xlarge",
               "t2.large",
               "t2.medium",
@@ -169,7 +168,7 @@ Adapted (not in the official docs): The `Outputs` return `Ref` of `ECSCluster` a
           "Properties": {
               "AutoScalingGroupProvider": {
                   "AutoScalingGroupArn": {
-                      "Fn::Sub": "arn:${AWS::Partition}:autoscaling:${AWS::Region}:${AWS::AccountId}:autoScalingGroup:*:autoScalingGroupName/${ECSAutoScalingGroup}"
+                      "Ref": "ECSAutoScalingGroup"
                   },
                   "ManagedScaling": {
                       "InstanceWarmupPeriod": 60,
@@ -307,7 +306,6 @@ Parameters:
     Description: EC2 instance type
     Default: "t2.medium"
     AllowedValues:
-      - t1.micro
       - t2.2xlarge
       - t2.large
       - t2.medium
@@ -418,7 +416,7 @@ Resources:
     Type: AWS::ECS::CapacityProvider
     Properties:
       AutoScalingGroupProvider:
-        AutoScalingGroupArn: !Sub arn:${AWS::Partition}:autoscaling:${AWS::Region}:${AWS::AccountId}:autoScalingGroup:*:autoScalingGroupName/${ECSAutoScalingGroup}
+        AutoScalingGroupArn: !Ref ECSAutoScalingGroup
         ManagedScaling:
           InstanceWarmupPeriod: 60
           MinimumScalingStepSize: 1
@@ -1001,6 +999,8 @@ Resources:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ecs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ecs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `**Important**` callout of the source is written as a GitHub alert (`> [!IMPORTANT]`).
 - Adapted from the official docs: in the cluster template the `Outputs` now return `Ref` of the cluster and the capacity provider and `Fn::GetAtt` `Arn` of the execution role (the source returned the logical names as fixed strings); the `cfn-init` call and the `aws-cfn-bootstrap` install were removed from the launch template `UserData` because the template defines no `AWS::CloudFormation::Init` metadata (`full_install` configSet), so `cfn-init` would fail at every boot.
+- Adapted from the official docs: `t1.micro` was removed from the `InstanceType` `AllowedValues` because it is a paravirtual (PV) instance type and cannot launch the HVM Amazon Linux 2023 AMI used here.
+- The capacity provider `AutoScalingGroupArn` is kept as `Ref` of the Auto Scaling group: this property accepts the group name that `Ref` returns, and a constructed ARN with `*` in the group-id segment is not a real group ARN.
 - Adapted from the official docs: the `PublicLoadBalancerSG` ingress rule allowed all protocols and ports from `0.0.0.0/0`; it allows only TCP port 80, the port of the load balancer listener in this template.
 - Distance: this page is about CloudFormation templates for Amazon ECS; Dockerfile, Docker Engine and Compose are covered by the `docker` skill, and `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation.
 
