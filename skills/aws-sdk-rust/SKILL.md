@@ -1,16 +1,16 @@
 ---
 name: aws-sdk-rust
 description: >
-  AWS (Amazon Web Services) の AWS SDK for Rust (aws-config / aws-sdk-* crate, Tokio)。認証(IAM Identity Center)・credential provider chain・Region(RegionProviderChain)・SdkConfig と service client の設定・BehaviorVersion・retry/timeout/stalled stream protection・tracing ログ(RUST_LOG)・endpoint_url/ResolveEndpoint・customize による operation 単位の上書き・HTTP(TLS provider/FIPS/DNS resolver)・Interceptor。言語本体・Cargo は rust スキル。
+  AWS (Amazon Web Services) の AWS SDK for Rust(aws-config/aws-sdk-* crate,Tokio)。認証(IAM Identity Center)・credential provider chain・Region(RegionProviderChain)・SdkConfig/service client 設定・BehaviorVersion・retry/timeout/stalled stream protection・tracing ログ(RUST_LOG)・endpoint_url/ResolveEndpoint・customize(operation 単位上書き)・HTTP(TLS provider/FIPS/DNS resolver)・Interceptor・paginator。言語本体・Cargo は rust スキル
 user-invocable: false
 ---
 
 # aws-sdk-rust
 
-AWS (Amazon Web Services) の AWS SDK for Rust Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1 部（12 カテゴリ 14 ページ）**。
+AWS (Amazon Web Services) の AWS SDK for Rust Developer Guide を収録するスキル。手書きガイドの全 15 カテゴリ 30 ページ（README を除く）を収録している。
 
-- 収録済み: 下のディレクトリ構成の 12 カテゴリ（入門・SDK の概要と Smithy crates・service client の設定・Region・credential provider・behavior version・retry・timeout・ログ・endpoint・operation 単位の上書き・HTTP・Interceptor）
-- 未収録（今後追加）: Using the SDK（リクエスト、ページネーション、waiter、エラー処理、テスト、presigned URL、Lambda など）、Amazon S3 の Transfer Manager、Security の各ページ（guide 2/2 で追加予定）。`aws-sdk-*` crate の API リファレンスは対象外で、各 crate の API は docs.rs を参照する
+- 収録済み: 下のディレクトリ構成の 15 カテゴリ（入門・SDK の概要と Smithy crates・service client の設定・Region・credential provider・behavior version・retry・timeout・ログ・endpoint・operation 単位の上書き・HTTP・Interceptor・Using the SDK・S3 Transfer Manager・Security）
+- `aws-sdk-*` crate の API リファレンスは対象外で、各 crate の API は docs.rs を参照する
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
 
@@ -33,6 +33,9 @@ skills/aws-sdk-rust/
     overriding-an-operation-configuration/    # customize と config_override
     http/                                     # TLS provider、FIPS、DNS resolver、root CA
     interceptors/                             # Intercept trait の登録
+    using-the-sdk/                            # リクエスト送信、並行処理、presigned URL、エラー処理、pagination、unit test（mockall / static replay / aws-smithy-mocks）、waiter
+    work-with-aws-services/                   # Amazon S3 の Transfer Manager（upload / download / directories / 進捗・キャンセル / 設定）
+    security/                                 # 最小 TLS バージョンの強制
 ```
 
 各カテゴリに `README.md`（索引表）がある。
@@ -47,7 +50,7 @@ skills/aws-sdk-rust/
 
 補足:
 
-- 公式ガイドの短いページは、関連するページの `###` の節に統合してある。SDK の概要・Smithy crates・Work with AWS services・Security の概要は `getting-started/fundamentals.md`、service client の設定の概要と外部設定（環境変数・shared config）は `client-configuration-in-code/config-code.md`、observability の概要は `observability/logging.md`。統合した URL は統合先の `## Notes` の `- Source:` 行にある
+- 公式ガイドの短いページは、関連するページの `###` の節に統合してある。SDK の概要・Smithy crates・Work with AWS services・Security の概要ページ（各カテゴリの個別ページとは別）は `getting-started/fundamentals.md`、service client の設定の概要と外部設定（環境変数・shared config）は `client-configuration-in-code/config-code.md`、observability の概要は `observability/logging.md`、best practices は `using-the-sdk/make-request.md`、Lambda は `using-the-sdk/concurrency.md`、unit testing の概要は `using-the-sdk/testing-automock.md`、Amazon S3 の概要は `work-with-aws-services/transfer-manager-s3.md`、data protection / compliance validation / infrastructure security は `security/enforcing-tls.md`。統合した URL は統合先の `## Notes` の `- Source:` 行にある
 - 公式の region のページは、Rust のコードブロック 2 つに ruby のタグを付けている。本スキルでは rust のタグに直し、`Adapted` 行と Notes に記録した。H1 の "the the" など公式原文の誤記は原文のまま残す
 - Windows 向けの PowerShell のタブ（ログの `RUST_LOG`）は省略した（Notes の `Dropped languages`）
 - 版: ガイドの Document history の最新エントリは 2026-11-10、取得日は 2026-12-02
@@ -71,13 +74,18 @@ skills/aws-sdk-rust/
 | 1 回の operation だけ設定を上書きしたい（`customize()`、`config_override`） | overriding-an-operation-configuration | [references/overriding-an-operation-configuration/README.md](references/overriding-an-operation-configuration/README.md) |
 | TLS provider の変更・FIPS・DNS resolver・root CA・post-quantum 鍵交換を設定したい | http | [references/http/README.md](references/http/README.md) |
 | リクエスト / レスポンスに処理を挟みたい（`Intercept` trait、`interceptor()`） | interceptors | [references/interceptors/README.md](references/interceptors/README.md) |
+| リクエスト送信・ベストプラクティス（fluent builder、`send()`、クライアントの再利用）、並行処理（Tokio のタスク）、presigned URL（`PresigningConfig`）を知りたい | using-the-sdk | [references/using-the-sdk/README.md](references/using-the-sdk/README.md) |
+| エラー処理（`SdkError`、`DisplayErrorContext`）・pagination（`into_paginator`）・waiter を使いたい | using-the-sdk | [references/using-the-sdk/README.md](references/using-the-sdk/README.md) |
+| unit test（`mockall` / `StaticReplayClient` / `aws-smithy-mocks`）を書きたい | using-the-sdk | [references/using-the-sdk/README.md](references/using-the-sdk/README.md) |
+| S3 の Transfer Manager（`aws-s3-transfer`。upload / download / directories / 進捗・キャンセル / 設定）を使いたい | work-with-aws-services | [references/work-with-aws-services/README.md](references/work-with-aws-services/README.md) |
+| 最小 TLS バージョンを強制したい | security | [references/security/README.md](references/security/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
 ## 他スキルとの使い分け
 
 - Rust 言語・Cargo・rustc は `rust`。本スキルは AWS SDK for Rust の使い方のみ
-- AWS CLI のコマンドは `aws-cli`、JavaScript の SDK は `aws-sdk-js`、IAM は `aws-iam`、DynamoDB は `aws-dynamodb`、S3 は `aws-s3`
+- Lambda 関数の開発は `aws-lambda`、AWS CLI のコマンドは `aws-cli`、JavaScript の SDK は `aws-sdk-js`、IAM は `aws-iam`、DynamoDB は `aws-dynamodb`、S3 は `aws-s3`
 - 他クラウド・他プラットフォームは `cloudflare-storage` / `gcp-storage` / `supabase`
 
 ## 出典・ライセンス・改変
@@ -92,6 +100,6 @@ skills/aws-sdk-rust/
 - AWS ドキュメント中のコード（各ページの fenced code）は MIT-0
 - Apache-2.0 の素材（Smithy モデルや botocore 由来のページ）は本スキルの現在の収録範囲に無い。LICENSE.md の Apache-2.0 の章は他の `aws-*` スキルと共通の草案どおり
 
-改変内容: 抜粋、トピック単位のページへの再構成、短い公式ページの統合、region のコードブロックの言語タグの修正（ruby から rust、`Adapted` 行付き）、PowerShell タブの省略、callout の GitHub alert 記法への変換、Topics 一覧・画像・フィードバックの文の省略、markdownlint に合わせた機械的変更（リンク文字列・強調記号内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、短い公式ページの統合（best practices・Lambda・unit testing の概要・Amazon S3 の概要・data protection・compliance validation・infrastructure security）、region のコードブロックの言語タグの修正（ruby から rust、`Adapted` 行付き）、PowerShell タブの省略、callout の GitHub alert 記法への変換、Topics 一覧・画像・フィードバックの文の省略、markdownlint に合わせた機械的変更（リンク文字列・強調記号内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
