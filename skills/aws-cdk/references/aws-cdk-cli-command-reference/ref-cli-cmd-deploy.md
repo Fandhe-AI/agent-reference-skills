@@ -101,10 +101,12 @@ $ cdk deploy --parameters "MyStackName:TopicNameParam=parameterName" --force
 
 Define outputs in your CDK stack file. The following is an example that creates an output for a function ARN:
 
+Adapted (not in the official docs): the inline code is a plain string with a valid `exports.handler`, because the source's escaped `\${handler.toString()}` is never interpolated and is a syntax error.
+
 ```javascript
 const fn = new lambda.Function(this, "fn", {
   handler: "index.handler",
-  code: lambda.Code.fromInline(`exports.handler = \${handler.toString()}`),
+  code: lambda.Code.fromInline(`exports.handler = async () => ({ statusCode: 200 });`),
   runtime: lambda.Runtime.NODEJS_LATEST
 });
 
@@ -203,6 +205,7 @@ For a list of global options that work with all CDK CLI commands, see [Global op
 <!-- markdownlint-enable MD037 -->
 - Corrected from the official docs: the source says "blob/main/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts#L648-L668"; https://github.com/aws/aws-cdk-cli/blob/66286b861f1aea6ca7103654ae0e539209d64b50/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts (retrieved 2026-12-03) shows the `RESOURCE_TYPE_ATTRIBUTES_FORMATS` table at L831-L851 and the link is pinned to that commit (aws-cdk-cli `main` of 2026-12-02).
 - Corrected from the official docs: the source says "tree/main/packages/aws-cdk#import-existing-resources"; the link is pinned to the aws-cdk-cli commit 66286b861f1aea6ca7103654ae0e539209d64b50 (`main` of 2026-12-02), where the "Import existing resources" heading exists in packages/aws-cdk/README.md (retrieved 2026-12-03).
+- Adapted from the official docs: the Lambda inline-code example in "Write stack outputs to a file" used `\${handler.toString()}` (not interpolated, invalid JavaScript); it now uses a literal handler body.
 - Caution: `--force` always deploys even when no changes are detected, `--no-rollback` leaves a failed deployment partly applied (use `cdk rollback` afterwards), `--require-approval never` skips the approval prompt for security-sensitive changes, and `--hotswap` / `--watch` update resources outside CloudFormation (development only). The account IDs in the examples are placeholders.
 - Distance: building Docker image assets uses Docker (the docker skill); Lambda hotswap targets AWS Lambda only.
 

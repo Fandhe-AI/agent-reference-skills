@@ -170,7 +170,7 @@ const watcher = await toolkit.watch(cloudAssemblySource, {
   exclude: ["**/*.test.ts"], // Ignore test files
   deploymentMethod: { method: "hotswap" }, // This is the default, shown here for clarity
   stacks: {
-    strategy: StackSelectionStrategy.ALL // Watch all stacks
+    strategy: StackSelectionStrategy.ALL_STACKS // Watch all stacks
   }
 });
 
@@ -202,6 +202,7 @@ await toolkit.destroy(cloudAssemblySource, {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-actions.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-actions.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the `watch` example uses `StackSelectionStrategy.ALL`, which does not exist; it is replaced with `ALL_STACKS` (see toolkit-library-configure).
 - Caution: the `destroy` action removes resources without prompting for confirmation, unlike the CLI command, and hotswap updates resources outside CloudFormation (not for production).
 
 ## Related
