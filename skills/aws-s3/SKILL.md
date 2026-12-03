@@ -1,7 +1,7 @@
 ---
 name: aws-s3
 description: >
-  AWS (Amazon Web Services) の Amazon S3・S3 Control API (s3/s3-control) operation・データ型 (shapes: NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・HeadObject・ListObjectsV2・CopyObject・DeleteObjects・CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・UpdateJobStatus、IAM アクション (s3:/s3-outposts:/s3express:/sso:/iam:PassRole)、boto3 メソッド名・AWS CLI コマンド名 (s3api/s3control)。
+  AWS (Amazon Web Services) の Amazon S3・S3 Control API (s3/s3-control) operation・型 (NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・HeadObject・ListObjectsV2・CreateAccessGrant・CreateJob・GetDataAccess・ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・TagResource・UpdateJobStatus、IAM アクション (s3:/s3-outposts:/s3express:/sso:/iam:PassRole)、boto3 メソッド名・AWS CLI 名 (s3api/s3control)。
 user-invocable: false
 ---
 
