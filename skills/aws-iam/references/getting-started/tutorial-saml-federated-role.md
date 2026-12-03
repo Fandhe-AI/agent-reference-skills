@@ -30,7 +30,7 @@ To create the SAML federated role, you'll create a CloudFormation template and u
 
 First, create the CloudFormation template.
 
-1. In the [Template](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.html#tutorial_saml-federated-role-template) section, click the copy icon on the **JSON** or **YAML** tab to copy the template contents.
+1. In the [CloudFormation template](#cloudformation-template) section of this page, copy the **JSON** or **YAML** template contents. Do not use the template on the official AWS page, because it passes `[""]` as `ManagedPolicyArns` when no managed policy is specified, which makes role creation fail.
 
 1. Paste the template contents into a new file.
 
@@ -406,6 +406,7 @@ Outputs:
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the steps name the parameters `ManagedPolicy1-5` (and "Example for ManagedPolicy1"), while the template declares `RoleManagedPolicy1` to `RoleManagedPolicy5`. The text is kept verbatim.
 - Adapted from the official docs: `ManagedPolicyArns` was changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries resolving to `AWS::NoValue` for empty `RoleManagedPolicy1` to `RoleManagedPolicy5` (the official template yields `[""]` when all five are empty, which is not a valid managed policy ARN and makes role creation fail).
+- Adapted (not in the official docs): the source says "In the [Template](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.html#tutorial_saml-federated-role-template) section, click the copy icon on the **JSON** or **YAML** tab to copy the template contents."; changed to a pointer to the template on this page, with a warning not to use the official page's template, to match the Adapted `ManagedPolicyArns` on this page.
 - Caution: the Prerequisites list Python 3.6 or later for formatting SAML metadata, but this tutorial has no step that runs a Python command.
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
