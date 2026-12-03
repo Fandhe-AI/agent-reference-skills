@@ -144,11 +144,9 @@ The following options are compatible with all CDK CLI commands.
 
 `plugin` in `cdk.json`:
 
-```jsonc
+```json
 {
-  // ...
-  "plugin": [ "module_1", "module_2" ],
-  // ...
+  "plugin": [ "module_1", "module_2" ]
 }
 ```
 

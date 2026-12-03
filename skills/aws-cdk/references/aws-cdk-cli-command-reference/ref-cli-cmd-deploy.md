@@ -201,10 +201,9 @@ For a list of global options that work with all CDK CLI commands, see [Global op
 
 `outputsFile` in `cdk.json`:
 
-```jsonc
+```json
 {
   "app": "npx ts-node bin/myproject.ts",
-  // ...
   "outputsFile": "outputs.json"
 }
 ```

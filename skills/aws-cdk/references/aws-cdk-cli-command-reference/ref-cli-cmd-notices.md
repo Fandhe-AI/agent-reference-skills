@@ -22,10 +22,7 @@ You can suppress notices in the following ways:
 
   ```json
   {
-    "notices": false,
-    "context": {
-      // ...
-    }
+    "notices": false
   }
   ```
 - Acknowledge each notice with the `cdk acknowledge` command.

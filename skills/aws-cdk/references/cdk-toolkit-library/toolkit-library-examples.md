@@ -13,7 +13,7 @@ Learn how to use advanced features of the AWS CDK Toolkit Library through practi
 The following example demonstrates how to combine cloud assembly sources, custom io host implementation, and deployment options:
 
 ```typescript
-import { Toolkit, StackSelectionStrategy, IIoHost } from '@aws-cdk/toolkit-lib';
+import { Toolkit, StackSelectionStrategy, StackParameters, IIoHost } from '@aws-cdk/toolkit-lib';
 
 async function deployApplication(appPath, environment, options = {}) {
   // Create toolkit with custom message handling
@@ -50,7 +50,7 @@ async function deployApplication(appPath, environment, options = {}) {
       console.log(`Deploying to ${environment} environment`);
       return await toolkit.deploy(cloudAssembly, {
         stacks: options.stacks || { strategy: StackSelectionStrategy.ALL_STACKS },
-        parameters: options.parameters || {},
+        parameters: StackParameters.exactly(options.parameters || {}),
         tags: {
           Environment: environment,
           DeployedBy: 'CDK-Toolkit-Library',
@@ -208,7 +208,7 @@ try {
 Integrate the CDK Toolkit Library into a CI/CD pipeline:
 
 ```typescript
-import { Toolkit, StackSelectionStrategy, IIoHost } from '@aws-cdk/toolkit-lib';
+import { Toolkit, StackSelectionStrategy, StackParameters, IIoHost } from '@aws-cdk/toolkit-lib';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -252,7 +252,7 @@ async function cicdDeploy() {
       // Deploy with CI/CD specific options
       const result = await toolkit.deploy(cloudAssembly, {
         stacks: { strategy: StackSelectionStrategy.ALL_STACKS },
-        parameters,
+        parameters: StackParameters.exactly(parameters),
         tags: {
           Environment: environment,
           BuildId: process.env.BUILD_ID || 'unknown',
@@ -288,6 +288,7 @@ cicdDeploy().then(() => {
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-examples.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Adapted (not in the official docs): in "Tracking deployment progress", the custom `ioHost` adds `requestResponse` returning `msg.defaultResponse`, because the `IIoHost` interface requires it in addition to `notify`.
+- Adapted (not in the official docs): `deploy` takes `StackParameters`, not a plain object, so the `parameters` passed to `toolkit.deploy` (in the environment-specific and CI/CD examples) are wrapped in `StackParameters.exactly(...)` and `StackParameters` is added to the imports, matching `toolkit-library-actions.md`.
 
 ## Related
 
