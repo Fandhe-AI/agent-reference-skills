@@ -7,26 +7,27 @@ user-invocable: false
 
 # aws-iam
 
-AWS (Amazon Web Services) の IAM / STS 系スキル。収録は IAM・STS・IAM Access Analyzer・Account Access・CredentialBroker・IAM Toolbox・Identity Store の API リファレンスと、IAM Roles Anywhere・Sign-In の API リファレンス、IAM Identity Center の管理 API (sso-admin)・ポータル API (sso)・OIDC (sso-oidc)。
+AWS (Amazon Web Services) の IAM / STS 系スキル。IAM Identity Center は管理 API (sso-admin)・ポータル API (sso)・OIDC (sso-oidc)。
 
 - 収録済み:
   - STS (`sts`): API operation 表（12 operation）とデータ型（Smithy モデル由来）、`sts:` の IAM アクション 18 件
   - IAM Access Analyzer (`accessanalyzer`): operation 表（39 operation）とデータ型
   - Account Access (`account-access`): operation 表（11 operation）とデータ型
-  - Account Access Runtime (`account-access-runtime`): operation 表（2 operation）とデータ型。IAM アクションの対応はすべて `not listed`（Service Authorization Reference に対応節が無い）
-  - CredentialBroker (`credentialbroker`): operation 表（4 operation）とデータ型。IAM アクションの対応はすべて `not listed`
-  - CredentialBroker Control (`credentialbroker-control`): operation 表（13 operation）とデータ型。IAM アクションの対応はすべて `not listed`
+  - Account Access Runtime (`account-access-runtime`): operation 表（2 operation）とデータ型
+  - CredentialBroker (`credentialbroker`): operation 表（4 operation）とデータ型
+  - CredentialBroker Control (`credentialbroker-control`): operation 表（13 operation）とデータ型
   - IAM Toolbox (Preview) (`iam-toolbox`): operation 表（2 operation）とデータ型。IAM アクションは `iam:` プレフィックス
   - IAM (`iam`): `operations-1.md`〜`operations-4.md` の operation 表（181 operation）とデータ型
   - AWS SSO Identity Store (`identitystore`): operation 表（22 operation）とデータ型。IAM アクションは `identitystore:` と `sso-directory:` プレフィックス
   - IAM Roles Anywhere (`rolesanywhere`): operation 表（30 operation）とデータ型。IAM アクションは `rolesanywhere:` と一部 `iam:`
   - AWS Sign-In Service (`signin`): operation 表（16 operation）とデータ型。IAM アクションは `signin:`
   - AWS Single Sign-On Admin (`sso-admin`、IAM Identity Center の管理 API): `operations-1.md`・`operations-2.md` の operation 表（79 operation）とデータ型。IAM アクションは `sso:`
-  - AWS Single Sign-On (`sso`、IAM Identity Center のポータル API): operation 表（4 operation）とデータ型。IAM アクションの対応はすべて `not listed`（Service Authorization Reference に対応節が無い）
+  - AWS Single Sign-On (`sso`、IAM Identity Center のポータル API): operation 表（4 operation）とデータ型
   - AWS SSO OIDC (`sso-oidc`): operation 表（4 operation）とデータ型。IAM アクションは `sso-oauth:`（CreateToken・RegisterClient は `not listed`）
 - 未収録（今後追加）: IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、Organizations SCP
-- iam-actions ページ（アクション・説明・アクセスレベル・リソース型・condition key・ポリシー例）の収録は `sts`・`access-analyzer`・`account-access`・`iam`・`identity-sync`・`identitystore`・`identitystore-auth`。`rolesanywhere`・`signin`・`sso`・`sso-directory`・`sso-oauth`・`user-subscriptions` は未収録で、operation ページの `IAM actions` 行にアクション名のみ載る
-- 名前対応: iam-actions の `access-analyzer` は API モデル `accessanalyzer`、`identity-sync`・`identitystore-auth` に対応する API モデルは本スキルに無い。IAM Toolbox のアクションは `iam:` プレフィックス
+- iam-actions ページ（アクション・説明・アクセスレベル・リソース型・condition key・ポリシー例）は `references/iam-actions/README.md` の全 prefix を収録
+- 名前対応: iam-actions の `access-analyzer` は API モデル `accessanalyzer`、`sso` は `sso-admin`、`sso-oauth` は `sso-oidc`。`sso-directory` は `identitystore` の一部 operation が使う。`identity-sync`・`identitystore-auth`・`user-subscriptions` に対応する API モデルは本スキルに無い。IAM Toolbox のアクションは `iam:` プレフィックス
+- `credentialbroker`・`credentialbroker-control`・`account-access-runtime`・`sso` の operation の IAM アクション対応はすべて `not listed`（Service Authorization Reference に対応節が無い）
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
 
@@ -60,6 +61,7 @@ skills/aws-iam/
       sts.md                      # sts: プレフィックスのアクション・リソース型・condition key
       access-analyzer.md account-access.md iam.md
       identity-sync.md identitystore.md identitystore-auth.md
+      rolesanywhere.md signin.md sso.md sso-directory.md sso-oauth.md user-subscriptions.md
 ```
 
 ## 探索手順
@@ -72,7 +74,7 @@ skills/aws-iam/
 
 補足:
 
-- operation の入力・出力・エラー → `references/api/<model>/README.md`（`<model>` は `references/api/README.md` の表の ID。sts / accessanalyzer / account-access / iam / identitystore / rolesanywhere / signin / sso / sso-admin / sso-oidc 等）から `operations-N.md` のアンカーへ。型の定義は `shapes-N.md`
+- operation の入力・出力・エラー → `references/api/<model>/README.md`（`<model>` は `references/api/README.md` の表の ID）から `operations-N.md` のアンカーへ。型の定義は `shapes-N.md`
 - IAM ポリシーに書くアクション名（`sts:AssumeRole` 等）・リソース ARN・condition key → `references/iam-actions/README.md` から prefix 別ページ
 - `Generated example` の要求行は値無し。`Snippet taken from <URL>` は借用ポリシー例。`not listed` は IAM アクション対応の記載なし
 
@@ -95,7 +97,7 @@ skills/aws-iam/
 | IAM Identity Center ポータルの GetRoleCredentials・ListAccounts・ListAccountRoles・Logout | api (sso) | [references/api/sso/README.md](references/api/sso/README.md) |
 | SSO OIDC の CreateToken・CreateTokenWithIAM・RegisterClient・StartDeviceAuthorization | api (sso-oidc) | [references/api/sso-oidc/README.md](references/api/sso-oidc/README.md) |
 | IAM Identity Center 管理 API の CreatePermissionSet・CreateAccountAssignment・ProvisionPermissionSet・PutInlinePolicyToPermissionSet 等 | api (sso-admin) | [references/api/sso-admin/README.md](references/api/sso-admin/README.md) |
-| `sts:` / `iam:` / `access-analyzer:` / `identitystore:` 等のアクションのアクセスレベル・リソース型・ARN・condition key | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
+| `sts:` / `iam:` / `access-analyzer:` / `identitystore:` / `sso:` / `rolesanywhere:` / `signin:` 等のアクションのアクセスレベル・リソース型・ARN・condition key | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
@@ -104,7 +106,7 @@ skills/aws-iam/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_rolesanywhere.html`・`list_signin.html`・`list_iam-identity-center.html`・`list_accessanalyzer.html`・`list_account-access-manager.html`・`list_iam.html`・`list_identitystore.html`・`list_identity-sync.html`・`list_identitystore-auth.html`・`list_sso-oidc.html` を使い、credentialbroker・credentialbroker-control・account-access-runtime・sso は対応する節が無い。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_rolesanywhere.html`・`list_signin.html`・`list_iam-identity-center.html`・`list_accessanalyzer.html`・`list_account-access-manager.html`・`list_iam.html`・`list_identitystore.html`・`list_identity-sync.html`・`list_identitystore-auth.html`・`list_sso-oidc.html`・`list_sso-directory.html`・`list_user-subscriptions.html` を使い、credentialbroker・credentialbroker-control・account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM ユーザーガイドまたは IAM Identity Center User Guide の該当ページ（取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ
 
