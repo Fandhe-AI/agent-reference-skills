@@ -39,7 +39,8 @@ As explained in the [configuration](https://docs.aws.amazon.com/cli/latest/userg
 > [!IMPORTANT]
 > The output type you specify changes how the `--query` option operates:  
 > If you specify `--output text`, the output is paginated *before* the `--query` filter is applied, and the AWS CLI runs the query once on *each page* of the output. Due to this, the query includes the first matching element on each page which can result in unexpected extra output. To additionally filter the output, you can use other command line tools such as `head` or `tail`.
-> If you specify `--output json`, `--output yaml`, or `--output yaml-stream` the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.
+> If you specify `--output json` or `--output yaml`, the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.
+> If you specify `--output yaml-stream`, the output is streamed page by page, and the `--query` filter is applied to *each page* individually. Expressions such as `sort_by`, `length`, or `[0]` therefore produce per-page results rather than one result for the whole response.
 
 ### JSON output format
 
@@ -382,6 +383,7 @@ fi
 - Corrected from the official docs: the source says "Using the `--output` option on the command line ** –"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
 - Safety: the `modify-instance-attribute` loop in the `text` output example changes the instance type of every `stopped` instance that `describe-instances` returns; run it only against instances you intend to change.
 - Caution: the source's example output contains `-4b41a37c` where the other instance IDs start with `i-`; it is kept as written, because the official page was not verified against a live account.
+- Corrected from the official docs: `--output yaml-stream` streams page by page and applies `--query` to each page, unlike `json` / `yaml` (the source groups all three as a single query run).
 
 ## Related
 

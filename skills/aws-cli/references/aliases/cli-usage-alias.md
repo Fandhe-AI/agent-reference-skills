@@ -250,15 +250,9 @@ Adapted (not in the official docs): positional parameters and variables are quot
 
 ```
 $ aws textalert "$phone" "$message"
-usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
-To see help text, you can run:
-
-  aws help
-  aws <command> help
-  aws <command> <subcommand> help
-
-Unknown options: text
 ```
+
+Adapted (not in the official docs): the official error output (`Unknown options: text`) is omitted. With quoted positional parameters the message is not split on spaces, so that error does not occur; the exact error text returned for the invalid phone number depends on the service and is not reproduced here.
 
 ### Alias repository examples
 
@@ -327,6 +321,7 @@ The [AWS CLI alias repository](https://github.com/awslabs/awscli-aliases) on *Gi
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Safety: the `cp` / `copy` commands of the repository example overwrite an existing `alias` file in the configuration folder, as the Warning states; change the destination if you already have one.
 - Safety: the `authorize-my-ip` alias calls `aws ec2 authorize-security-group-ingress`, which adds an ingress rule (tcp/22 from your current IP, `/32`) to the security group whose ID you pass as the first argument; pass your own group ID. The bash aliases quote `"${1}"` / `"${2}"` / `"${ip}"` (Adapted from the source, which leaves them unquoted).
+- Adapted from the official docs: the `Unknown options: text` output of the reversed-argument `textalert` example is omitted, because quoted positional parameters are not split on spaces; the invalid phone number is rejected by the service instead.
 
 ## Related
 

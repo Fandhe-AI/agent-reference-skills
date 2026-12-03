@@ -30,7 +30,8 @@ Querying uses [JMESPath syntax](https://jmespath.org/) to create expressions for
 > [!IMPORTANT]
 > The output type you specify changes how the `--query` option operates:  
 > If you specify `--output text`, the output is paginated *before* the `--query` filter is applied, and the AWS CLI runs the query once on *each page* of the output. Due to this, the query includes the first matching element on each page which can result in unexpected extra output. To additionally filter the output, you can use other command line tools such as `head` or `tail`.
-> If you specify `--output json`, `--output yaml`, or `--output yaml-stream` the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.
+> If you specify `--output json` or `--output yaml`, the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.
+> If you specify `--output yaml-stream`, the output is streamed page by page, and the `--query` filter is applied to *each page* individually. Expressions such as `sort_by`, `length`, or `[0]` therefore produce per-page results rather than one result for the whole response.
 
 #### Before you start
 
@@ -214,6 +215,25 @@ $ aws ec2 describe-volumes \
     "SnapshotId": "snap-f23ec1c8",
     "CreateTime": "2013-09-17T00:55:03.000Z",
     "Size": 30
+  },
+  {
+    "AvailabilityZone": "us-west-2a",
+    "Attachments": [
+      {
+        "AttachTime": "2013-09-18T20:26:16.000Z",
+        "InstanceId": "i-4b41a37c",
+        "VolumeId": "vol-2e410a47",
+        "State": "attached",
+        "DeleteOnTermination": true,
+        "Device": "/dev/sda1"
+      }
+    ],
+    "VolumeType": "standard",
+    "VolumeId": "vol-2e410a47",
+    "State": "in-use",
+    "SnapshotId": "snap-708e8348",
+    "CreateTime": "2013-09-18T20:26:15.000Z",
+    "Size": 8
   },
   {
     "AvailabilityZone": "us-west-2a",
@@ -587,9 +607,11 @@ This example does this by first creating the array from the following expression
 ```BASH
 $ aws ec2 describe-volumes \
     --query 'Volumes[*].Attachments[].InstanceId'
-"i-a071c394",
+[
+  "i-a071c394",
   "i-4b41a37c",
   "i-1jd73kv8"
+]
 ```
 
 And then returns the first element in that array.
@@ -716,13 +738,13 @@ $ aws ec2 describe-volumes \
     --query 'Volumes[].{VolumeType: VolumeType}'
 [
   {
-    "VolumeType": "standard",
+    "VolumeType": "standard"
   },
   {
-    "VolumeType": "standard",
+    "VolumeType": "standard"
   },
   {
-    "VolumeType": "standard",
+    "VolumeType": "standard"
   }
 ]
 ```
@@ -828,8 +850,8 @@ $ aws ec2 describe-snapshots --owner self \
     --query 'Snapshots[?StartTime>=`2018-02-07`].{Id:SnapshotId,VId:VolumeId,Size:VolumeSize}'
 [
     {
-        "id": "snap-0effb42b7a1b2c3d4",
-        "vid": "vol-0be9bb0bf12345678",
+        "Id": "snap-0effb42b7a1b2c3d4",
+        "VId": "vol-0be9bb0bf12345678",
         "Size": 8
     }
 ]
@@ -925,7 +947,7 @@ Adapted (not in the official docs): the server-side filter name `status` (volume
 ```BASH
 $ aws ec2 describe-volumes \
     --filters "Name=availability-zone,Values=us-west-2a" "Name=attachment.status,Values=attached" \
-    --query 'Volumes[?Size > `50`].{Id:VolumeId,Size:Size,Type:VolumeType}'
+    --query 'Volumes[?Size > `50`].{Id:VolumeId,Size:Size,VolumeType:VolumeType}'
 [
     {
         "Id": "vol-0be9bb0bf12345678",
@@ -991,6 +1013,8 @@ The `jq` utility provides you a way to transform your output on the client-side 
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the filter-expression syntax is `<listName>[?<expression> <comparator> <expression>]` (the source omits `<listName>[` and the `?` is detached), the pipe syntax is `<expression> | <expression>` (the source has a stray `]`), and the `describe-volumes` server-side filter is `attachment.status` (the source uses `status`).
+- Corrected from the official docs: example outputs are aligned with the expressions shown (the `Volumes[*]` output includes the middle volume `vol-2e410a47`, the `InstanceId` array output is wrapped in `[` `]`, trailing commas that made the JSON invalid are removed, and the label names `Id` / `VId` and `VolumeType` match the `--query` expressions).
+- Corrected from the official docs: `--output yaml-stream` streams page by page and applies `--query` to each page, unlike `json` / `yaml` (the source groups all three as a single query run).
 
 ## Related
 
