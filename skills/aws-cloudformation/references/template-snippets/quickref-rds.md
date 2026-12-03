@@ -166,7 +166,7 @@ Adapted (not in the official docs): the SSH (port 22) ingress rule allowed `0.0.
    "Properties": {
       "DBSecurityGroupIngress": {
          "EC2SecurityGroupName": {
-            "Fn::GetAtt": ["WebServerSecurityGroup", "GroupName"]
+            "Ref": "WebServerSecurityGroup"
          }
       },
       "GroupDescription" : "Frontend Access"
@@ -379,6 +379,7 @@ DBInstance:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-rds.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-rds.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 6 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 - Adapted (not in the official docs): the source marks example values with double braces (for example `{{192.168.0.0/32}}`); the markers were removed from the code blocks, because an unquoted `{{...}}` in YAML is parsed as a flow mapping and in UserData it would end up in the script. The values are examples to replace; the `{{resolve:ssm:...}}` dynamic references are real CloudFormation syntax and are kept.
+- Adapted (not in the official docs): in the first `DBSecurityGroup` example, the JSON `EC2SecurityGroupName` of `DBSecurityGroupIngress` used `Fn::GetAtt` with `GroupName` while the YAML used `Ref`; the JSON now uses `"Ref": "WebServerSecurityGroup"` like the YAML, because `GroupName` is not an attribute you can read with `Fn::GetAtt` on `AWS::EC2::SecurityGroup` (it supports `GroupId` and `VpcId`). Note that `Ref` returns the security group name only for a security group in the default VPC (EC2-Classic style); for a security group in a non-default VPC it returns the ID, so use `AWS::RDS::DBInstance` with `VPCSecurityGroups` and `Fn::GetAtt` `GroupId` (as in the later VPC example) there.
 - Adapted (not in the official docs): the SSH (port 22) ingress rule of `WebServerSecurityGroup` allowed `0.0.0.0/0` in both code blocks; it uses the documentation CIDR `203.0.113.0/24` (replace it with your administrator CIDR). The HTTP (80) rule is unchanged.
 
 ## Related

@@ -135,18 +135,15 @@ myaccesskey:
       !Ref myuser
 ```
 
-You can get the secret key for an `AWS::IAM::AccessKey` resource using the `Fn::GetAtt` function. One way to retrieve the secret key is to put it into an `Output` value. You can get the access key using the `Ref` function. The following `Output` value declarations get the access key and secret key for `myaccesskey`.
+Adapted (not in the official docs): the source also shows `Outputs` that return `SecretAccessKey` and an instance `UserData` that embeds it; both are removed because CloudFormation does not redact `Outputs` and `UserData` is readable from the instance. Only the access key ID (`Ref`) is output below.
+
+You can get the access key ID for an `AWS::IAM::AccessKey` resource using the `Ref` function. The following `Output` value declaration gets the access key ID for `myaccesskey`.
 
 #### JSON
 
 ```json
 "AccessKeyformyaccesskey" : {
    "Value" : { "Ref" : "myaccesskey" }
-},
-"SecretKeyformyaccesskey" : {
-   "Value" : {
-      "Fn::GetAtt" : [ "myaccesskey", "SecretAccessKey" ]
-   }
 }
 ```
 
@@ -156,54 +153,9 @@ You can get the secret key for an `AWS::IAM::AccessKey` resource using the `Fn::
 AccessKeyformyaccesskey:
   Value:
     !Ref myaccesskey
-SecretKeyformyaccesskey:
-  Value: !GetAtt myaccesskey.SecretAccessKey
 ```
 
-You can also pass the AWS access key and secret key to an Amazon EC2 instance or Auto Scaling group defined in the template. The following [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-instance.html) declaration uses the `UserData` property to pass the access key and secret key for the `myaccesskey` resource.
-
-#### JSON
-
-```json
-"myinstance" : {
-   "Type" : "AWS::EC2::Instance",
-   "Properties" : {
-      "AvailabilityZone" : "us-east-1a",
-      "ImageId" : "ami-0ff8a91507f77f867",
-      "UserData" : {
-         "Fn::Base64" : {
-            "Fn::Join" : [
-               "", [
-                  "ACCESS_KEY=", {
-                     "Ref" : "myaccesskey"
-                  },
-                  "&",
-                  "SECRET_KEY=",
-                  {
-                     "Fn::GetAtt" : [
-                        "myaccesskey",
-                        "SecretAccessKey"
-                     ]
-                  }
-               ]
-            ]
-         }
-      }
-   }
-}
-```
-
-#### YAML
-
-```yaml
-myinstance:
-  Type: AWS::EC2::Instance
-  Properties:
-    AvailabilityZone: "us-east-1a"
-    ImageId: ami-0ff8a91507f77f867
-    UserData:
-      Fn::Base64: !Sub "ACCESS_KEY=${myaccesskey}&SECRET_KEY=${myaccesskey.SecretAccessKey}"
-```
+To give an Amazon EC2 instance or Auto Scaling group credentials, attach an IAM role through an instance profile (see "IAM role template examples") instead of passing an access key.
 
 ### Declaring an IAM group resource
 
@@ -501,6 +453,8 @@ For more information, see [IAM roles for Amazon EC2](https://docs.aws.amazon.com
 
 In this example, the instance profile is referenced by the `IamInstanceProfile` property of the EC2 instance. Both the instance policy and role policy reference [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html).
 
+Adapted (not in the official docs): the `root` policy grants only `s3:GetObject` on one bucket instead of `"Action": "*"` / `"Resource": "*"`, and the resource-level `Version` attribute (not valid on a resource) is removed.
+
 ##### JSON
 
 ```json
@@ -509,7 +463,6 @@ In this example, the instance profile is referenced by the `IamInstanceProfile` 
    "Resources": {
       "myEC2Instance": {
          "Type": "AWS::EC2::Instance",
-         "Version": "2009-05-15",
          "Properties": {
             "ImageId": "ami-0ff8a91507f77f867",
             "InstanceType": "m1.small",
@@ -544,8 +497,8 @@ In this example, the instance profile is referenced by the `IamInstanceProfile` 
                "Version": "2012-10-17",
                "Statement": [ {
                   "Effect": "Allow",
-                  "Action": "*",
-                  "Resource": "*"
+                  "Action": "s3:GetObject",
+                  "Resource": "arn:aws:s3:::amzn-s3-demo-bucket/*"
                } ]
             },
             "Roles": [ { "Ref": "RootRole" } ]
@@ -569,7 +522,6 @@ AWSTemplateFormatVersion: '2010-09-09'
 Resources:
   myEC2Instance:
     Type: AWS::EC2::Instance
-    Version: '2009-05-15'
     Properties:
       ImageId: ami-0ff8a91507f77f867
       InstanceType: m1.small
@@ -598,8 +550,8 @@ Resources:
         Version: '2012-10-17'
         Statement:
         - Effect: Allow
-          Action: "*"
-          Resource: "*"
+          Action: "s3:GetObject"
+          Resource: "arn:aws:s3:::amzn-s3-demo-bucket/*"
       Roles:
       - !Ref RootRole
   RootInstanceProfile:
@@ -614,6 +566,8 @@ Resources:
 
 In this example, the instance profile is referenced by the `IamInstanceProfile` property of an Amazon EC2 Auto Scaling launch configuration.
 
+Adapted (not in the official docs): the `root` policy grants only `s3:GetObject` on one bucket instead of `"Action": "*"` / `"Resource": "*"`, and the resource-level `Version` attribute (not valid on a resource) is removed.
+
 ##### JSON
 
 ```json
@@ -622,7 +576,6 @@ In this example, the instance profile is referenced by the `IamInstanceProfile` 
    "Resources": {
       "myLCOne": {
          "Type": "AWS::AutoScaling::LaunchConfiguration",
-         "Version": "2009-05-15",
          "Properties": {
             "ImageId": "ami-0ff8a91507f77f867",
             "InstanceType": "m1.small",
@@ -632,7 +585,6 @@ In this example, the instance profile is referenced by the `IamInstanceProfile` 
       },
       "myASGrpOne": {
          "Type": "AWS::AutoScaling::AutoScalingGroup",
-         "Version": "2009-05-15",
          "Properties": {
             "AvailabilityZones": [ "us-east-1a" ],
             "LaunchConfigurationName": { "Ref": "myLCOne" },
@@ -666,8 +618,8 @@ In this example, the instance profile is referenced by the `IamInstanceProfile` 
                "Version": "2012-10-17",
                "Statement": [ {
                   "Effect": "Allow",
-                  "Action": "*",
-                  "Resource": "*"
+                  "Action": "s3:GetObject",
+                  "Resource": "arn:aws:s3:::amzn-s3-demo-bucket/*"
                } ]
             },
             "Roles": [ { "Ref": "RootRole" } ]
@@ -691,7 +643,6 @@ AWSTemplateFormatVersion: '2010-09-09'
 Resources:
   myLCOne:
     Type: AWS::AutoScaling::LaunchConfiguration
-    Version: '2009-05-15'
     Properties:
       ImageId: ami-0ff8a91507f77f867
       InstanceType: m1.small
@@ -700,7 +651,6 @@ Resources:
         !Ref RootInstanceProfile
   myASGrpOne:
     Type: AWS::AutoScaling::AutoScalingGroup
-    Version: '2009-05-15'
     Properties:
       AvailabilityZones:
       - "us-east-1a"
@@ -731,8 +681,8 @@ Resources:
         Version: '2012-10-17'
         Statement:
         - Effect: Allow
-          Action: "*"
-          Resource: "*"
+          Action: "s3:GetObject"
+          Resource: "arn:aws:s3:::amzn-s3-demo-bucket/*"
       Roles:
       - !Ref RootRole
   RootInstanceProfile:
@@ -749,8 +699,8 @@ Resources:
 - Adapted (not in the official docs): the source says "(`myP@ssW0rd`)"; changed to "(`{{resolve:ssm-secure:IAMUserPassword:10}}`)" to match the Adapted `LoginProfile` code blocks, which use an `ssm-secure` dynamic reference instead of the hard-coded sample password. The form follows https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm-secure-strings.html (retrieved 2026-12-04); create the SecureString parameter `IAMUserPassword` in Systems Manager Parameter Store beforehand.
 - Adapted (not in the official docs): in the Amazon SQS policy example the source writes the queue URL as `https://sqs.us-east-2{{aws-region}}.amazonaws.com/...` (JSON) and `https://sqs.{{aws-region}}.amazonaws.com/...` (YAML); both use `https://sqs.us-east-2.amazonaws.com/123456789012/myexistingqueue` so that the URL is valid and the two formats match.
 - Source structure: the Markdown twin lost the heading text of three subsections under "Declaring an IAM access key resource" (empty `###` headings); the empty headings are dropped and their paragraphs stay under that section.
-- Caution: the access key examples put `SecretAccessKey` in an `Outputs` value and in the instance `UserData`, as in the source. The `Outputs` documentation (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html, retrieved 2026-12-04) states "CloudFormation doesn't redact or obfuscate any information you include in the `Outputs` section. We strongly recommend you don't use this section to output sensitive information, such as passwords or secrets." Do not use these two examples for real credentials.
-- Caution: the `root` policies in the "IAM role with EC2" and "IAM role with Auto Scaling group" examples use `"Action": "*"` and `"Resource": "*"`, and the Amazon SNS and Amazon SQS policy examples use `"Resource": "*"`; they are intentionally broad sample policies, so narrow the actions and resources before you use them.
+- Adapted (not in the official docs): the access key section drops the `SecretAccessKey` `Outputs` and `UserData` examples. The `Outputs` documentation (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html, retrieved 2026-12-04) states "CloudFormation doesn't redact or obfuscate any information you include in the `Outputs` section. We strongly recommend you don't use this section to output sensitive information, such as passwords or secrets."
+- Adapted (not in the official docs): the `root` policies in the two IAM role examples are narrowed from `"Action": "*"` / `"Resource": "*"` to `s3:GetObject` on `arn:aws:s3:::amzn-s3-demo-bucket/*`; the source also places `Version: 2009-05-15` beside `Type` on the EC2 instance, launch configuration and Auto Scaling group, which is not a resource attribute, so it is removed. The Amazon SNS and Amazon SQS policy examples keep `"Resource": "*"` as in the source; narrow them before real use.
 - The `**Important**` callout of the source is written as a GitHub alert (`> [!IMPORTANT]`).
 
 ## Related

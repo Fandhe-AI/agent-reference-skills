@@ -237,7 +237,6 @@ For more information about using a custom domain, see [Tutorial: Configuring a s
                 "BucketName": {
                     "Fn::Join": ["", ["www.", {"Ref":"RootDomainName"}]]
                 },
-                "AccessControl": "BucketOwnerFullControl",
                 "WebsiteConfiguration": {
                     "RedirectAllRequestsTo": {
                         "HostName": {"Ref": "RootBucket"}
@@ -268,7 +267,7 @@ For more information about using a custom domain, see [Tutorial: Configuring a s
                         "Type": "CNAME",
                         "TTL" : "900",
                         "ResourceRecords" : [
-                            {"Fn::GetAtt":["WWWBucket", "DomainName"]}
+                            {"Fn::Select": [2, {"Fn::Split": ["/", {"Fn::GetAtt": ["WWWBucket", "WebsiteURL"]}]}]}
                         ]
                     }
                 ]
@@ -336,7 +335,6 @@ Resources:
       BucketName: !Sub
         - www.${Domain}
         - Domain: !Ref RootDomainName
-      AccessControl: BucketOwnerFullControl
       WebsiteConfiguration:
         RedirectAllRequestsTo:
           HostName: !Ref RootBucket
@@ -359,7 +357,7 @@ Resources:
           Type: CNAME
           TTL: 900
           ResourceRecords:
-            - !GetAtt WWWBucket.DomainName
+            - !Select [2, !Split ['/', !GetAtt WWWBucket.WebsiteURL]]
 Outputs:
   WebsiteURL:
     Value: !GetAtt RootBucket.WebsiteURL
@@ -370,6 +368,8 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-s3.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 4 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the `WWWBucket` of the website example had `AccessControl: BucketOwnerFullControl`; it is removed, because a bucket created without an `OwnershipControls` setting has ACLs disabled (Object Ownership `BucketOwnerEnforced`) and a canned ACL other than the default fails the stack creation.
+- Adapted (not in the official docs): the `www` CNAME record pointed at `WWWBucket.DomainName` (the S3 REST endpoint), which does not apply the `RedirectAllRequestsTo` website configuration; it now points at the host name of the website endpoint, taken from `WWWBucket.WebsiteURL` with `Fn::Select` / `Fn::Split` (the attribute is a URL, and a CNAME value must be a host name only). A CNAME to an S3 website endpoint works only when the record name equals the bucket name, as here (`www.<RootDomainName>`).
 - The `**Note**` callout of the source is written as a GitHub alert (`> [!NOTE]`).
 - Intentionally public: the website-hosting examples disable Block Public Access and attach a bucket policy with `"Principal": "*"` (public read), as the source describes for website hosting; for other uses keep Block Public Access on and grant access to specific principals.
 - Distance: this page is about CloudFormation templates for Amazon S3; other object storage is covered by the `cloudflare-storage`, `gcp-storage` and `supabase` skills, and `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation.

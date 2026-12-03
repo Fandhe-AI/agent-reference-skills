@@ -10,6 +10,8 @@ The following template uses an AWS Lambda (Lambda) function and custom resource 
 
 In the example, when CloudFormation creates the `AllSecurityGroups` custom resource, CloudFormation invokes the `AppendItemToListFunction` Lambda function. CloudFormation passes the list of existing security groups and a new security group (`NewSecurityGroup`) to the function, which appends the new security group to the list and then returns the modified list. CloudFormation uses the modified list to associate all security groups with the `MyEC2Instance` resource.
 
+Adapted (not in the official docs): the `ExistingSubnet` parameter and the `SubnetId` property of `MyEC2Instance` are added, in both the JSON and the YAML, so that the instance is launched in the VPC given by `ExistingVPC`; the security groups in `ExistingSecurityGroups` and the subnet must belong to that same VPC.
+
 ### JSON
 
 ```json
@@ -22,6 +24,10 @@ In the example, when CloudFormation creates the `AllSecurityGroups` custom resou
         "ExistingVPC": {
             "Type": "AWS::EC2::VPC::Id",
             "Description": "The VPC ID that includes the security groups in the ExistingSecurityGroups parameter."
+        },
+        "ExistingSubnet": {
+            "Type": "AWS::EC2::Subnet::Id",
+            "Description": "A subnet in the VPC given by the ExistingVPC parameter."
         },
         "InstanceType": {
             "Type": "String",
@@ -108,6 +114,9 @@ In the example, when CloudFormation creates the `AllSecurityGroups` custom resou
             "Type": "AWS::EC2::Instance",
             "Properties": {
                 "ImageId": "{{resolve:ssm:/aws/service/ami-amazon-linux-latest/amzn2-ami-hvm-x86_64-gp2}}",
+                "SubnetId": {
+                    "Ref": "ExistingSubnet"
+                },
                 "SecurityGroupIds": {
                     "Fn::GetAtt": [
                         "AllSecurityGroups",
@@ -188,6 +197,9 @@ Parameters:
   ExistingVPC:
     Type: AWS::EC2::VPC::Id
     Description: The VPC ID that includes the security groups in the ExistingSecurityGroups parameter.
+  ExistingSubnet:
+    Type: AWS::EC2::Subnet::Id
+    Description: A subnet in the VPC given by the ExistingVPC parameter.
   InstanceType:
     Type: String
     Default: t2.micro
@@ -235,6 +247,7 @@ Resources:
     Type: AWS::EC2::Instance
     Properties:
       ImageId: '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/amzn2-ami-hvm-x86_64-gp2}}'
+      SubnetId: !Ref ExistingSubnet
       SecurityGroupIds: !GetAtt AllSecurityGroups.Value
       InstanceType: !Ref InstanceType
   LambdaExecutionRole:
@@ -270,6 +283,7 @@ Outputs:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-lambda.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): without `SubnetId`, the instance is placed in the default VPC, which does not match the new security group created in `ExistingVPC`. Condition for the example to work: `ExistingSubnet`, `ExistingVPC` and all `ExistingSecurityGroups` belong to the same VPC.
 - Caution: the execution role grants `logs:*` on `arn:aws:logs:*:*:*` and the security group opens port 80 to `0.0.0.0/0`, as in the source; they are intentionally broad sample values, so narrow them before you use them.
 - Distance: this page is about CloudFormation templates for AWS Lambda; other serverless runtimes are covered by the `cloudflare-workers`, `vercel` and `gcp-run` skills, and `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation.
 

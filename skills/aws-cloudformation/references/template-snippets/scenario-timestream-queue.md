@@ -606,10 +606,10 @@ This example template dynamically alters the network resources based on the para
     "PubliclyAccessible": {
       "Description": "Configures the DB instance with a public IP to facilitate access.",
       "Type": "String",
-      "Default": true,
+      "Default": "true",
       "AllowedValues": [
-        true,
-        false
+        "true",
+        "false"
       ]
     }
   },
@@ -623,7 +623,7 @@ This example template dynamically alters the network resources based on the para
     "IsPublic": {
       "Fn::Equals": [
         {"Ref": "PubliclyAccessible"},
-        true
+        "true"
       ]
     }
   },
@@ -1027,14 +1027,14 @@ Parameters:
   PubliclyAccessible:
     Description: Configures the DB instance with a public IP to facilitate access.
     Type: String
-    Default: true
+    Default: 'true'
     AllowedValues:
-      - true
-      - false
+      - 'true'
+      - 'false'
 
 Conditions:
   IsMultiAZ: !Equals [!Ref DeploymentType, WITH_MULTIAZ_STANDBY]
-  IsPublic: !Equals [!Ref PubliclyAccessible, true]
+  IsPublic: !Equals [!Ref PubliclyAccessible, 'true']
 
 Resources:
   VPC:
@@ -1194,6 +1194,7 @@ Outputs:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/scenario-timestream-queue.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/scenario-timestream-queue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the `PubliclyAccessible` parameter has `Type: String`, but the source gave it the boolean `true` / `false` for `Default` and `AllowedValues` and compared it with the boolean `true` in the `IsPublic` condition, so the condition never matched; the default, the allowed values and the comparison are now the strings `"true"` / `"false"` in both the JSON and the YAML.
 - Intentionally public: the examples open port 8086 to `0.0.0.0/0` and set `PubliclyAccessible` to `true` (the source describes a publicly accessible instance); narrow `CidrIp` or use a private instance when public access is not needed.
 - The bucket policy statements with `"Principal": "*"` use `"Effect": "Deny"` on requests where `aws:SecureTransport` is false, so they restrict access to HTTPS and do not make the bucket public.
 

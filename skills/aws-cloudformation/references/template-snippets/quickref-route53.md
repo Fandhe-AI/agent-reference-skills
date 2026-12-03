@@ -230,11 +230,11 @@ myDNS:
 
 #### JSON for version 2 load balancer
 
-Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed, and the load balancer `Type` is changed from `AWS::ElasticLoadBalancing::LoadBalancer` to `AWS::ElasticLoadBalancingV2::LoadBalancer` as in the YAML, because only the Version 2 type has the `CanonicalHostedZoneID` attribute.
 
 ```json
       "myELB" : {
-        "Type" : "AWS::ElasticLoadBalancing::LoadBalancer",
+        "Type" : "AWS::ElasticLoadBalancingV2::LoadBalancer",
         "Properties" : {
             "Subnets" : [ 
                 {"Ref": "SubnetAZ1"}, 
@@ -351,6 +351,7 @@ myDNS:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-route53.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-route53.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 12 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the source JSON for a version 2 load balancer used `AWS::ElasticLoadBalancing::LoadBalancer` (Classic) while reading `CanonicalHostedZoneID`; it now uses `AWS::ElasticLoadBalancingV2::LoadBalancer`, matching the YAML. A real Application or Network Load Balancer also needs its other properties (for example subnets as shown, and a security group for an Application Load Balancer).
 - The `**Note**` callout of the source is written as a GitHub alert (`> [!NOTE]`).
 
 ## Related
