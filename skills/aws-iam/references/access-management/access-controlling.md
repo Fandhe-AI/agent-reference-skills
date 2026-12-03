@@ -316,7 +316,7 @@ You can directly grant IAM users in your own account access to your resources. I
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the example policies allow service-wide actions (`cloudwatch:*`, `dynamodb:*`, `ec2:*`, `s3:*`) or use `"Resource": "*"` in `Allow` statements; they are intentionally broad official examples, so narrow `Action` and `Resource` before using them outside a sandbox account.
+- Caution: the example policies allow service-wide actions (`cloudwatch:*`, `dynamodb:*`, `ec2:*`, `s3:*`) or use `"Resource": "*"` in `Allow` statements; they are intentionally broad official examples, so narrow `Action`, and narrow `Resource` only for actions that support resource-level permissions (keep `"Resource": "*"` for actions such as `iam:ListPolicies` that do not), before using them outside a sandbox account.
 
 ## Related
 

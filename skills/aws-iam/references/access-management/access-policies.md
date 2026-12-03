@@ -255,7 +255,7 @@ For more information, see the following policy topics for individual services, w
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted (not in the official docs): the source says "](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session)"; the in-page link `(#policies_session)` in the first bullet of the policy types list has no matching heading in this page, so the same page's absolute URL is used for it to keep the anchor valid (MD051).
-- Caution: the example policies use `"Resource": "*"`, and the resource-based example allows `s3:*` to an account root principal; they are intentionally broad official examples, so narrow `Action`, `Resource` and `Principal` before using them outside a sandbox account.
+- Caution: the example policies use `"Resource": "*"`, and the resource-based example allows `s3:*` to an account root principal; they are intentionally broad official examples, so narrow `Action` and `Principal`, and narrow `Resource` only for actions that support resource-level permissions (keep `"Resource": "*"` for actions such as `s3:ListAllMyBuckets` that do not), before using them outside a sandbox account.
 
 ## Related
 

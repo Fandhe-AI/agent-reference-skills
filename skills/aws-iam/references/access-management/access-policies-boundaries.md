@@ -102,7 +102,7 @@ To enforce these rules, María completes the following tasks, for which details 
 
 **Task 1:** María must first create a managed policy to define the boundary for the new users. María will allow Zhang to give users the permissions policies they need, but she wants those users to be restricted. To do this, she creates the following customer managed policy with the name `XCompanyBoundaries`. This policy does the following:
 - Allows users full access to several services
-- Allows limited self-managing access in the IAM console. This means they can change their password after signing into the console. They can't set their initial password. To allow this, add the `"*LoginProfile"` action to the `AllowManageOwnPasswordAndAccessKeys` statement.
+- Allows limited self-managing access in the IAM console. This means they can change their password after signing into the console. They can't set their initial password. To allow this, add the `"iam:*LoginProfile"` action to the `AllowManageOwnPasswordAndAccessKeys` statement.
 - Denies users access to the Amazon S3 logs bucket or the `i-1234567890abcdef0` Amazon EC2 instance
 
 #### JSON
@@ -363,7 +363,8 @@ However, if a resource-based policy attached to a Secrets Manager secret allows 
 - Corrected from the official docs: the source says "*Resource-based policies for IAM roles *"; the space just inside the closing emphasis marker was removed (MD037).
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "** AmazonS3ReadOnlyAccess**"; the space just inside the opening emphasis markers was removed (MD037).
-- Caution: several example policies allow service-wide actions (for example `iam:*` and `s3:*`) or use `NotAction` in `Deny` statements, with `"Resource": "*"` in some statements; they are intentionally broad official examples, so narrow `Action` and `Resource` before using them outside a sandbox account.
+- Caution: several example policies allow service-wide actions (for example `iam:*` and `s3:*`) or use `NotAction` in `Deny` statements, with `"Resource": "*"` in some statements; they are intentionally broad official examples, so narrow `Action`, and narrow `Resource` only for actions that support resource-level permissions (keep `"Resource": "*"` for actions such as `iam:GetAccountPasswordPolicy` that do not), before using them outside a sandbox account.
+- Corrected from the official docs: the source says to add the `"*LoginProfile"` action, which has no service prefix and is not a valid IAM action specifier; it is written here as `"iam:*LoginProfile"` (or list the needed actions such as `iam:CreateLoginProfile` explicitly).
 
 ## Related
 

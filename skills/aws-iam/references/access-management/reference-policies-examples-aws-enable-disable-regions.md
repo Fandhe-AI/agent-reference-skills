@@ -44,7 +44,7 @@ This example shows how you might create an identity-based policy that allows an 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws-enable-disable-regions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws-enable-disable-regions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `Allow` statements use `"Resource": "*"`; they are intentionally broad official examples, so narrow `Resource` before using them outside a sandbox account.
+- Caution: the `Allow` statements use `"Resource": "*"`; they are intentionally broad official examples, so narrow `Resource` only where the action supports resource-level permissions (keep `"Resource": "*"` for actions such as `account:ListRegions` that do not) before using them outside a sandbox account.
 
 ## Related
 

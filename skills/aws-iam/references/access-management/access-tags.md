@@ -142,7 +142,7 @@ This example shows how you might create an identity-based policy that allows cre
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**Yes **in"; the space just inside the closing emphasis markers was moved outside (MD037).
-- Caution: the example policies use `"Resource": "*"` in `Allow` statements; they are intentionally broad official examples, so narrow `Resource` before using them outside a sandbox account.
+- Caution: the example policies use `"Resource": "*"` in `Allow` statements; they are intentionally broad official examples, so narrow `Resource` where the action supports resource-level permissions (for example, keep `"Resource": "*"` for actions such as `ec2:DescribeInstances` that do not) before using them outside a sandbox account.
 
 ## Related
 
