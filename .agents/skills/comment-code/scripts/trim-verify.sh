@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# trim-verify.sh <TARGET> [BASE]: 整理の差分がコメントだけであることを検証する（読み取り専用）。
-# - TARGET: リポジトリルート相対のパス。BASE: 作業前のコミット（既定 HEAD。形式と存在を確かめる）
+# trim-verify.sh <TARGET>... [--base BASE] / <TARGET> [BASE]: 整理の差分がコメントだけであることを検証する（読み取り専用）。
+# - TARGET: リポジトリルート相対のパス（複数可）。BASE: 作業前のコミット（既定 HEAD。形式と存在を確かめる）
+# - 引数: --base があれば位置引数はすべて TARGET。無ければ 1 個は TARGET、2 個は旧形式の `TARGET BASE`、3 個以上は誤り
 # - 見ること: TARGET 外・未追跡・追加削除改名がないこと、コメントと空行を除いたコードが BASE と一致すること、
 #   変更ファイルの構文（py・sh・bash・js・mjs・cjs・rb・php）、削除行のディレクティブ・doctest・保護語
 # - 要目視に数えるもの: ソース以外の変更・構文検査の未実行・全行コメントのファイル・複数行文字列の疑い・削除行のセキュリティ語
@@ -15,10 +16,22 @@ AWK="${HERE}/comment-scan.awk"
 # shellcheck source=trim-lib.sh
 source "${HERE}/trim-lib.sh" || { echo "エラー: trim-lib.sh を読めない" >&2; exit 2; }
 
-{ [ "$#" -eq 1 ] || [ "$#" -eq 2 ]; } || { echo "使い方: trim-verify.sh <TARGET> [BASE]" >&2; exit 2; }
-TARGET="$1"; BASE="HEAD"
-[ "$#" -eq 2 ] && BASE="$2"
-trim_validate_target "${TARGET}" || exit 2
+USAGE="使い方: trim-verify.sh <TARGET>... [--base BASE]（旧形式: <TARGET> [BASE]）"
+TARGETS=(); nt=0; BASE="HEAD"; have_base=0
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = "--base" ]; then
+    { [ "${have_base}" -eq 0 ] && [ "$#" -ge 2 ]; } || { echo "${USAGE}" >&2; exit 2; }
+    BASE="$2"; have_base=1; shift 2
+  else
+    TARGETS[nt]="$1"; nt=$((nt + 1)); shift
+  fi
+done
+if [ "${have_base}" -eq 0 ]; then
+  [ "${nt}" -le 2 ] || { echo "${USAGE}。TARGET を複数渡すときは --base を付ける" >&2; exit 2; }
+  if [ "${nt}" -eq 2 ]; then BASE="${TARGETS[1]}"; TARGETS=("${TARGETS[0]}"); nt=1; fi
+fi
+[ "${nt}" -ge 1 ] || { echo "${USAGE}" >&2; exit 2; }
+for t in "${TARGETS[@]}"; do trim_validate_target "${t}" || exit 2; done
 trim_validate_base "${BASE}" || exit 2
 [ -r "${AWK}" ] || { echo "エラー: ${AWK} が読めない" >&2; exit 2; }
 trim_awk_selftest "${AWK}" || { echo "エラー: 補助 awk の自己テストに失敗。停止する" >&2; exit 2; }
@@ -52,7 +65,7 @@ change_list() {
   done < "${tmp}/un.raw"
 }
 change_list "${tmp}/all" 0 || { echo "検査失敗: git diff か git ls-files が異常終了" >&2; exit 2; }
-change_list "${tmp}/in" 1 "${TARGET}" || { echo "検査失敗: git diff か git ls-files（TARGET 内）が異常終了" >&2; exit 2; }
+change_list "${tmp}/in" 1 "${TARGETS[@]}" || { echo "検査失敗: git diff か git ls-files（TARGET 内）が異常終了" >&2; exit 2; }
 LC_ALL=C sort "${tmp}/all" > "${tmp}/all.s" && LC_ALL=C sort "${tmp}/in" > "${tmp}/in.s" \
   && LC_ALL=C comm -23 "${tmp}/all.s" "${tmp}/in.s" > "${tmp}/out" || { echo "検査失敗: 状態の比較が異常終了" >&2; exit 2; }
 while IFS="$(printf '\t')" read -r xy p; do note_ng "TARGET 外か除外対象の変更・未追跡: ${p}"; done < "${tmp}/out"
