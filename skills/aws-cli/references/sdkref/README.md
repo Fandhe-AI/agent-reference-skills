@@ -52,3 +52,5 @@
 | Service-specific endpoints | For help in understanding the layout of settings pages, or in interpreting the **Support by AWS SDKs and tools** table that follows, see [Understanding the settings pages of this guide](https://docs.aws.amazon.com/sdkref/latest/guide/settings-reference.html#settingsPages). | [feature-ss-endpoints.md](./feature-ss-endpoints.md) |
 | Identifiers for service-specific endpoints | Complete list of all environment variables and service identifier keys for the configuration of service-specific endpoints. | [ss-endpoints-table.md](./ss-endpoints-table.md) |
 | Smart configuration defaults | With the smart configuration defaults feature, AWS SDKs can provide predefined, optimized default values for other configuration settings. | [feature-smart-config-defaults.md](./feature-smart-config-defaults.md) |
+| Pagination | Many AWS service operations return results in pages. | [feature-pagination.md](./feature-pagination.md) |
+| Enabling hybrid post-quantum TLS | AWS SDKs and tools have cryptographic capabilities and configuration that differ across language and runtime. | [pqtls-details.md](./pqtls-details.md) |
