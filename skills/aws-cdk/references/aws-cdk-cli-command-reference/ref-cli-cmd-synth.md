@@ -27,32 +27,6 @@ The construct ID of the CDK stack from your app to synthesize.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--exclusively, -e <BOOLEAN>`   
-Only synthesize requested stacks, don’t include dependencies.
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk synthesize` command.
-
- `--quiet, -q <BOOLEAN>`   
-Do not output the CloudFormation template to `stdout`.  
-This option can be configured in the CDK project’s `cdk.json` file. The following is an example:  
-
-```json
-{
-   "quiet": true
-}
-```
- *Default value*: `false`
-
- `--validation <BOOLEAN>`   
-Validate the generated CloudFormation templates after synthesis by performing additional checks.  
-You can also configure this option through the `validateOnSynth` attribute or `CDK_VALIDATION` environment variable.  
- *Default value*: `true` 
-
 ### Examples
 
 #### Synthesize the cloud assembly for a CDK stack with logical ID MyStackName and output the CloudFormation template to stdout
@@ -78,6 +52,17 @@ $ cdk synth MyStackName --exclusively
 ```
 $ cdk synth MyStackName --quiet
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--exclusively, -e` | BOOLEAN | — | Only synthesize requested stacks, don’t include dependencies. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk synthesize` command. |
+| `--quiet, -q` | BOOLEAN | `false` | Do not output the CloudFormation template to `stdout`.<br>This option can be configured in the CDK project’s `cdk.json` file. The following is an example:<br>`{ "quiet": true }` |
+| `--validation` | BOOLEAN | `true` | Validate the generated CloudFormation templates after synthesis by performing additional checks.<br>You can also configure this option through the `validateOnSynth` attribute or `CDK_VALIDATION` environment variable. |
 
 ## Notes
 

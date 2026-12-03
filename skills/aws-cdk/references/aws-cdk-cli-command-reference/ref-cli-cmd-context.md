@@ -19,22 +19,16 @@ Manage cached context values for your AWS CDK application.
 $ cdk context <options>
 ```
 
-### Options
+## Options / Props
 
 For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
 
- `--clear <BOOLEAN>`   
-Clear all context.
-
- `--force, -f <BOOLEAN>`   
-Ignore missing key error.  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk context` command.
-
- `--reset, -e <STRING>`   
-The context key, or its index, to reset.
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--clear` | BOOLEAN | — | Clear all context. |
+| `--force, -f` | BOOLEAN | `false` | Ignore missing key error. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk context` command. |
+| `--reset, -e` | STRING | — | The context key, or its index, to reset. |
 
 ## Notes
 

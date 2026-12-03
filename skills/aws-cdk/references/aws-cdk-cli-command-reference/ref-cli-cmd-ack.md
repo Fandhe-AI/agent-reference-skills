@@ -25,13 +25,6 @@ The ID of the notice.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk acknowledge` command.
-
 ### Examples
 
 #### Acknowledge and hide a notice that displays when running another CDK CLI command
@@ -66,6 +59,14 @@ NOTICES
 
 $ cdk acknowledge 16603
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk acknowledge` command. |
 
 ## Notes
 

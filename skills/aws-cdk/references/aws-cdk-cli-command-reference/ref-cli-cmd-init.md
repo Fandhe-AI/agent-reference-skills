@@ -23,24 +23,6 @@ The CDK template type to initialize a new CDK project from.
 - `sample-app` – Example CDK application that includes some constructs.
  *Valid values*: `app`, `lib`, `sample-app` 
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--generate-only <BOOLEAN>`   
-Specify this option to generate project files without initiating additional operations such as setting up a git repository, installing dependencies, or compiling the project.  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk init` command.
-
- `--language, -l <STRING>`   
-The language to be used for the new project. This option can be configured in the project’s `cdk.json` configuration file or at `~/.cdk.json` on your local development machine.  
- *Valid values*: `csharp`, `fsharp`, `go`, `java`, `javascript`, `python`, `typescript`
-
- `--list <BOOLEAN>`   
-List the available template types and languages.
-
 ### Examples
 
 #### List the available template types and languages
@@ -61,6 +43,17 @@ Available templates:
 ```
 $ cdk init lib --language=typescript
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--generate-only` | BOOLEAN | `false` | Specify this option to generate project files without initiating additional operations such as setting up a git repository, installing dependencies, or compiling the project. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk init` command. |
+| `--language, -l` | STRING | — | The language to be used for the new project. This option can be configured in the project’s `cdk.json` configuration file or at `~/.cdk.json` on your local development machine.<br>*Valid values*: `csharp`, `fsharp`, `go`, `java`, `javascript`, `python`, `typescript` |
+| `--list` | BOOLEAN | — | List the available template types and languages. |
 
 ## Notes
 

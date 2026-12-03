@@ -70,13 +70,6 @@ All paths must reference the same stack.
  *Type*: String  
  *Required*: Yes
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk orphan` command.
-
 ### Examples
 
 #### Orphan a single resource
@@ -96,6 +89,14 @@ $ cdk orphan MyStack/MyTable MyStack/MyBucket --unstable=orphan
 ```bash
 $ cdk orphan MyStack/MyTable --unstable=orphan --yes
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk orphan` command. |
 
 ## Notes
 

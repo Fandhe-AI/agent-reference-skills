@@ -35,17 +35,6 @@ The name of the stack that you want to check for drift. The stack must be previo
  *Required*: No  
 If no stack is specified, drift detection will be performed on all stacks defined in your CDK app.
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--fail <BOOLEAN>`   
-Return with exit code 1 if drift is detected.  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk drift` command.
-
 ### Examples
 
 #### Check drift for a specific stack
@@ -97,6 +86,15 @@ $ cdk drift MyStackName --fail
 ```
 
 This is useful in CI/CD pipelines to automatically detect and respond to infrastructure drift.
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--fail` | BOOLEAN | `false` | Return with exit code 1 if drift is detected. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk drift` command. |
 
 ## Notes
 

@@ -79,150 +79,6 @@ Synthesize a CDK app to produce a cloud assembly, including an AWS CloudFormatio
  ` watch `   
 Continuously watch a local CDK project for changes to perform deployments and hotswaps.
 
-### Global options
-
-The following options are compatible with all CDK CLI commands.
-
- `--app, -a <STRING>`   
-Provide the command for running your app or cloud assembly directory.  
- *Required*: Yes
-
- `--asset-metadata <BOOLEAN>`   
-Include `aws:asset:*` AWS CloudFormation metadata for resources that use assets.  
- *Required*: No  
- *Default value*: `true`
-
- `--build <STRING>`   
-Command for running a pre-synthesis build.  
- *Required*: No
-
- `--ca-bundle-path <STRING>`   
-Path to a CA certificate to use when validating HTTPS requests.  
-If this option is not provided, the CDK CLI will read from the `AWS_CA_BUNDLE` environment variable.  
- *Required*: Yes
-
- `--ci <BOOLEAN>`   
-Indicate that CDK CLI commands are being run in a continuous integration (CI) environment.  
-This option modifies the behavior of the CDK CLI to better suit automated operations that are typical in CI pipelines.  
-When you provide this option, logs are sent to `stdout` instead of `stderr`.  
- *Required*: No  
- *Default value*: `false`
-
- `--context, -c <ARRAY>`   
-Add contextual string parameters as key-value pairs.
-
- `--debug <BOOLEAN>`   
-Enable detailed debugging information. This option produces a verbose output that includes a lot more detail about what the CDK CLI is doing behind the scenes.  
- *Required*: No  
- *Default value*: `false`
-
- `--ec2creds, -i <BOOLEAN>`   
-Force the CDK CLI to try and fetch Amazon EC2 instance credentials.  
-By default, the CDK CLI guesses the Amazon EC2 instance status.  
- *Required*: No  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the CDK CLI.  
- *Required*: No  
- *Default value*: `false`
-
- `--ignore-errors <BOOLEAN>`   
-Ignore synthesis errors, which will likely produce an output that is not valid.  
- *Required*: No  
- *Default value*: `false`
-
- `--json, -j <BOOLEAN>`   
-Use JSON instead of YAML for AWS CloudFormation templates that are printed to standard output (`stdout`).  
- *Required*: No  
- *Default value*: `false`
-
- `--lookups <BOOLEAN>`   
-Perform context lookups.  
-Synthesis will fail if this value is `false` and context lookups need to be performed.  
- *Required*: No  
- *Default value*: `true`
-
- `--no-color <BOOLEAN>`   
-Remove color and other styling from the console output.  
- *Required*: No  
- *Default value*: `false`
-
- `--notices <BOOLEAN>`   
-Show relevant notices.  
- *Required*: No  
- *Default value*: `false`
-
- `--output, -o <STRING>`   
-Specify the directory to output the synthesized cloud assembly to.  
- *Required*: Yes  
- *Default value*: `cdk.out`
-
- `--path-metadata <BOOLEAN>`   
-Include `aws::cdk::path` AWS CloudFormation metadata for each resource.  
- *Required*: No  
- *Default value*: `true`
-
- `--plugin, -p <ARRAY>`   
-Name or path of a node package that extends CDK features. This option can be provided multiple times in a single command.  
-You can configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:  
-
-```json
-{
-   // ...
-   "plugin": [
-      "module_1",
-      "module_2"
-   ],
-   // ...
-}
-```
- *Required*: No
-
- `--profile <STRING>`   
-Specify the name of the AWS profile, containing your AWS environment information, to use with the CDK CLI.  
- *Required*: Yes
-
- `--proxy <STRING>`   
-Use the indicated proxy.  
-If this option is not provided, the CDK CLI will read from the `HTTPS_PROXY` environment variable.  
- *Required*: Yes  
- *Default value*: Read from `HTTPS_PROXY` environment variable.
-
- `--role-arn, -r <STRING>`   
-The ARN of the IAM role that the CDK CLI will assume when interacting with AWS CloudFormation.  
- *Required*: No
-
- `--staging <BOOLEAN>`   
-Copy assets to the output directory.  
-Specify `false` to prevent the copying of assets to the output directory. This allows the AWS SAM CLI to reference the original source files when performing local debugging.  
- *Required*: No  
- *Default value*: `true`
-
- `--strict <BOOLEAN>`   
-Do not construct stacks that contain warnings.  
- *Required*: No  
- *Default value*: `false`
-
- `--trace <BOOLEAN>`   
-Print trace for stack warnings.  
- *Required*: No  
- *Default value*: `false`
-
- `--verbose, -v <COUNT>`   
-Show debug logs. You can specify this option multiple times to increase verbosity.  
- *Required*: No
-
- `--version <BOOLEAN>`   
-Show the CDK CLI version number.  
- *Required*: No  
- *Default value*: `false`
-
- `--version-reporting <BOOLEAN>`   
-Include the ` AWS::CDK::Metadata` resource in synthesized AWS CloudFormation templates.  
- *Required*: No  
- *Default value*: `true` 
-
 ### Providing and configuring options
 
 You can pass options through command-line arguments. For most options, you can configure them in a `cdk.json` configuration file. When you use multiple configuration sources, the CDK CLI adheres to the following precedence:
@@ -250,6 +106,39 @@ For options that accept a boolean value, you can specify them in the following w
   $ cdk deploy --no-watch
   ```
 - For options that default to `true` or `false`, you don’t have to provide the option unless you want to change from the default.
+
+## Options / Props
+
+The following options are compatible with all CDK CLI commands.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--app, -a` | STRING | — | Provide the command for running your app or cloud assembly directory.<br>*Required*: Yes |
+| `--asset-metadata` | BOOLEAN | `true` | Include `aws:asset:*` AWS CloudFormation metadata for resources that use assets.<br>*Required*: No |
+| `--build` | STRING | — | Command for running a pre-synthesis build.<br>*Required*: No |
+| `--ca-bundle-path` | STRING | — | Path to a CA certificate to use when validating HTTPS requests.<br>If this option is not provided, the CDK CLI will read from the `AWS_CA_BUNDLE` environment variable.<br>*Required*: Yes |
+| `--ci` | BOOLEAN | `false` | Indicate that CDK CLI commands are being run in a continuous integration (CI) environment.<br>This option modifies the behavior of the CDK CLI to better suit automated operations that are typical in CI pipelines.<br>When you provide this option, logs are sent to `stdout` instead of `stderr`.<br>*Required*: No |
+| `--context, -c` | ARRAY | — | Add contextual string parameters as key-value pairs. |
+| `--debug` | BOOLEAN | `false` | Enable detailed debugging information. This option produces a verbose output that includes a lot more detail about what the CDK CLI is doing behind the scenes.<br>*Required*: No |
+| `--ec2creds, -i` | BOOLEAN | `false` | Force the CDK CLI to try and fetch Amazon EC2 instance credentials.<br>By default, the CDK CLI guesses the Amazon EC2 instance status.<br>*Required*: No |
+| `--help, -h` | BOOLEAN | `false` | Show command reference information for the CDK CLI.<br>*Required*: No |
+| `--ignore-errors` | BOOLEAN | `false` | Ignore synthesis errors, which will likely produce an output that is not valid.<br>*Required*: No |
+| `--json, -j` | BOOLEAN | `false` | Use JSON instead of YAML for AWS CloudFormation templates that are printed to standard output (`stdout`).<br>*Required*: No |
+| `--lookups` | BOOLEAN | `true` | Perform context lookups.<br>Synthesis will fail if this value is `false` and context lookups need to be performed.<br>*Required*: No |
+| `--no-color` | BOOLEAN | `false` | Remove color and other styling from the console output.<br>*Required*: No |
+| `--notices` | BOOLEAN | `false` | Show relevant notices.<br>*Required*: No |
+| `--output, -o` | STRING | `cdk.out` | Specify the directory to output the synthesized cloud assembly to.<br>*Required*: Yes |
+| `--path-metadata` | BOOLEAN | `true` | Include `aws::cdk::path` AWS CloudFormation metadata for each resource.<br>*Required*: No |
+| `--plugin, -p` | ARRAY | — | Name or path of a node package that extends CDK features. This option can be provided multiple times in a single command.<br>You can configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:<br>`{ // ... "plugin": [ "module_1", "module_2" ], // ... }`<br>*Required*: No |
+| `--profile` | STRING | — | Specify the name of the AWS profile, containing your AWS environment information, to use with the CDK CLI.<br>*Required*: Yes |
+| `--proxy` | STRING | Read from `HTTPS_PROXY` environment variable. | Use the indicated proxy.<br>If this option is not provided, the CDK CLI will read from the `HTTPS_PROXY` environment variable.<br>*Required*: Yes |
+| `--role-arn, -r` | STRING | — | The ARN of the IAM role that the CDK CLI will assume when interacting with AWS CloudFormation.<br>*Required*: No |
+| `--staging` | BOOLEAN | `true` | Copy assets to the output directory.<br>Specify `false` to prevent the copying of assets to the output directory. This allows the AWS SAM CLI to reference the original source files when performing local debugging.<br>*Required*: No |
+| `--strict` | BOOLEAN | `false` | Do not construct stacks that contain warnings.<br>*Required*: No |
+| `--trace` | BOOLEAN | `false` | Print trace for stack warnings.<br>*Required*: No |
+| `--verbose, -v` | COUNT | — | Show debug logs. You can specify this option multiple times to increase verbosity.<br>*Required*: No |
+| `--version` | BOOLEAN | `false` | Show the CDK CLI version number.<br>*Required*: No |
+| `--version-reporting` | BOOLEAN | `true` | Include the ` AWS::CDK::Metadata` resource in synthesized AWS CloudFormation templates.<br>*Required*: No |
 
 ## Notes
 

@@ -23,54 +23,6 @@ The construct ID of the CDK stack from your app to perform a diff.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--method, -m <STRING>`   
-Specifies how to compute the diff.  
-- `auto` – Default. Creates an AWS CloudFormation change set to display accurate replacement information. If the change set can’t be created (for example, due to missing permissions), falls back to a template-only diff. Uses the deploy role.
-- `change-set` – Always creates a change set and fails if it can’t be created. Use this when you need guaranteed accuracy. Uses the deploy role.
-- `template` – Compares CloudFormation templates directly. Faster, but less accurate. Any change detected to properties that require resource replacement is displayed as a resource replacement, even if the change is purely cosmetic. Uses the lookup role.
-
-   *Default value*: `auto`
-
- `--change-set <BOOLEAN>` *(deprecated)*   
-Specifies whether to create a change set to analyze resource replacements. Use `--method` instead.  
- `--change-set` maps to `--method=auto`. `--no-change-set` maps to `--method=template`.
-
- `--context-lines <NUMBER>`   
-Number of context lines to include in arbitrary JSON diff rendering.  
- *Default value*: `3`
-
- `--exclusively, -e <BOOLEAN>`   
-Only diff requested stacks and don’t include dependencies.
-
- `--fail <BOOLEAN>`   
-Fail and exit with a code of `1` if differences are detected.
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk diff` command.
-
- `--processed <BOOLEAN>`   
-Specify whether to compare against the template with CloudFormation transforms already processed.  
- *Default value*: `false`
-
- `--quiet, -q <BOOLEAN>`   
-Do not print the CDK stack name and default `cdk diff` message to `stdout` when no changes are detected.  
- *Default value*: `false`
-
- `--security-only <BOOLEAN>`   
-Only diff for broadened security changes.  
- *Default value*: `false`
-
- `--strict <BOOLEAN>`   
-Modify `cdk diff` behavior to be more precise or stringent. When true, the CDK CLI will not filter out ` AWS::CDK::Metadata` resources or unreadable non-ASCII characters.  
- *Default value*: `false`
-
- `--template <STRING>`   
-The path to the CloudFormation template to compare a CDK stack with. Implies `--method=template`.
-
 ### Examples
 
 #### Diff against the currently deployed stack named MyStackName
@@ -122,7 +74,7 @@ A `[~]` indicator for resources that will be modified does not always mean a ful
 #### Diff against a specific CloudFormation template
 
 ```
-$ cdk diff MyStackName --app='node bin/main.js' --template-path='./MyStackNameTemplate.yaml'
+$ cdk diff MyStackName --app='node bin/main.js' --template='./MyStackNameTemplate.yaml'
 ```
 
 #### Diff a local stack with its deployed stack. don’t print to stdout if no changes are detected
@@ -131,9 +83,29 @@ $ cdk diff MyStackName --app='node bin/main.js' --template-path='./MyStackNameTe
 $ cdk diff MyStackName --app='node bin/main.js' --quiet
 ```
 
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--method, -m` | STRING | `auto` | Specifies how to compute the diff.<br>- `auto` – Default. Creates an AWS CloudFormation change set to display accurate replacement information. If the change set can’t be created (for example, due to missing permissions), falls back to a template-only diff. Uses the deploy role.<br>- `change-set` – Always creates a change set and fails if it can’t be created. Use this when you need guaranteed accuracy. Uses the deploy role.<br>- `template` – Compares CloudFormation templates directly. Faster, but less accurate. Any change detected to properties that require resource replacement is displayed as a resource replacement, even if the change is purely cosmetic. Uses the lookup role. |
+| `--change-set` | BOOLEAN | — | *(deprecated)*<br>Specifies whether to create a change set to analyze resource replacements. Use `--method` instead. |
+| `--change-set` | — | — | maps to `--method=auto`. `--no-change-set` maps to `--method=template`. |
+| `--context-lines` | NUMBER | `3` | Number of context lines to include in arbitrary JSON diff rendering. |
+| `--exclusively, -e` | BOOLEAN | — | Only diff requested stacks and don’t include dependencies. |
+| `--fail` | BOOLEAN | — | Fail and exit with a code of `1` if differences are detected. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk diff` command. |
+| `--processed` | BOOLEAN | `false` | Specify whether to compare against the template with CloudFormation transforms already processed. |
+| `--quiet, -q` | BOOLEAN | `false` | Do not print the CDK stack name and default `cdk diff` message to `stdout` when no changes are detected. |
+| `--security-only` | BOOLEAN | `false` | Only diff for broadened security changes. |
+| `--strict` | BOOLEAN | `false` | Modify `cdk diff` behavior to be more precise or stringent. When true, the CDK CLI will not filter out ` AWS::CDK::Metadata` resources or unreadable non-ASCII characters. |
+| `--template` | STRING | — | The path to the CloudFormation template to compare a CDK stack with. Implies `--method=template`. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-diff.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-diff.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the example used `--template-path`, which is not a `cdk diff` option; it was changed to `--template` as listed in the options table.
 
 ## Related
 

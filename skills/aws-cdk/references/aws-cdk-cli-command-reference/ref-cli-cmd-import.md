@@ -49,40 +49,20 @@ The construct ID of the CDK stack from your app to import resources to. This arg
  *Type*: String  
  *Required*: No
 
-### Options
+## Options / Props
 
 For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
 
- `--change-set-name <STRING>`   
-The name of the CloudFormation change set to create.
-
- `--execute <BOOLEAN>`   
-Specify whether to execute change set.  
- *Default value*: `true`
-
- `--force, -f <BOOLEAN>`   
-By default, the CDK CLI exits the process if the template diff includes updates or deletions. Specify `true` to override this behavior and always continue with importing.
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk import` command.
-
- `--record-resource-mapping, -r <STRING>`   
-Use this option to generate a mapping of existing physical resources to the CDK resources that will be imported. The mapping will be written to the file path that you provide. No actual import operations will be performed.
-
- `--resource-mapping, -m <STRING>`   
-Use this option to specify a file that defines your resource mapping. The CDK CLI will use this file to map physical resources to resources for import instead of interactively asking you.  
-This option can be run from scripts.
-
- `--rollback <BOOLEAN>`   
-Roll back the stack to stable state on failure.  
-To specify `false`, you can use `--no-rollback` or `-R`.  
-Specify `false` to iterate more rapidly. Deployments containing resource replacements will always fail.  
- *Default value*: `true`
-
- `--toolkit-stack-name <STRING>`   
-The name of the CDK Toolkit stack to create.  
-By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.  
-The CDK CLI uses this value to verify your bootstrap stack version.
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--change-set-name` | STRING | — | The name of the CloudFormation change set to create. |
+| `--execute` | BOOLEAN | `true` | Specify whether to execute change set. |
+| `--force, -f` | BOOLEAN | — | By default, the CDK CLI exits the process if the template diff includes updates or deletions. Specify `true` to override this behavior and always continue with importing. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk import` command. |
+| `--record-resource-mapping, -r` | STRING | — | Use this option to generate a mapping of existing physical resources to the CDK resources that will be imported. The mapping will be written to the file path that you provide. No actual import operations will be performed. |
+| `--resource-mapping, -m` | STRING | — | Use this option to specify a file that defines your resource mapping. The CDK CLI will use this file to map physical resources to resources for import instead of interactively asking you.<br>This option can be run from scripts. |
+| `--rollback` | BOOLEAN | `true` | Roll back the stack to stable state on failure.<br>To specify `false`, you can use `--no-rollback` or `-R`.<br>Specify `false` to iterate more rapidly. Deployments containing resource replacements will always fail. |
+| `--toolkit-stack-name` | STRING | — | The name of the CDK Toolkit stack to create.<br>By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.<br>The CDK CLI uses this value to verify your bootstrap stack version. |
 
 ## Notes
 

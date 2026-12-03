@@ -43,42 +43,17 @@ If you don’t provide any stack IDs, all stacks in the app will be considered f
  *Type*: String  
  *Required*: No
 
-### Options
+## Options / Props
 
 For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
 
- `--dry-run`   
-Print the mapping to the console without applying it.  
-This option is useful for validating your changes before actually performing the refactoring, especially when working with complex applications. It shows you exactly what changes would be made without modifying any resources.
-
- `--force`   
-Proceed with refactoring without prompting the user for confirmation.  
-This is useful in interactive environments when you’re confident about the changes. In non-interactive environments such as CI/CD pipelines, the CDK CLI automatically proceeds without prompting, so this option isn’t necessary.
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk refactor` command.
-
- `--override-file <FILE>`   
-Provide overrides when the CDK CLI is unable to determine a refactoring resolution for resources. This file contains resource mappings in JSON format. The following is an example:  
-
-```json
-{
-    "environments": [
-        {
-            "account": "123456789012",
-            "region": "us-east-2",
-            "resources": {
-                "StackA.OldName": "StackB.NewName",
-                "StackC.Foo": "StackC.Bar"
-            }
-        }
-    ]
-}
-```
-
- `--revert <FILE>`   
-Revert a previous refactor. You must provide an override file with resource mappings.  
-This doesn’t completely undo a previous refactor operation. To fully revert a refactor, you need to rollback your app to a previous state and run the refactor process again.
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--dry-run` | — | — | Print the mapping to the console without applying it.<br>This option is useful for validating your changes before actually performing the refactoring, especially when working with complex applications. It shows you exactly what changes would be made without modifying any resources. |
+| `--force` | — | — | Proceed with refactoring without prompting the user for confirmation.<br>This is useful in interactive environments when you’re confident about the changes. In non-interactive environments such as CI/CD pipelines, the CDK CLI automatically proceeds without prompting, so this option isn’t necessary. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk refactor` command. |
+| `--override-file` | FILE | — | Provide overrides when the CDK CLI is unable to determine a refactoring resolution for resources. This file contains resource mappings in JSON format. The following is an example:<br>`{ "environments": [ { "account": "123456789012", "region": "us-east-2", "resources": { "StackA.OldName": "StackB.NewName", "StackC.Foo": "StackC.Bar" } } ] }` |
+| `--revert` | FILE | — | Revert a previous refactor. You must provide an override file with resource mappings.<br>This doesn’t completely undo a previous refactor operation. To fully revert a refactor, you need to rollback your app to a previous state and run the refactor process again. |
 
 ## Notes
 

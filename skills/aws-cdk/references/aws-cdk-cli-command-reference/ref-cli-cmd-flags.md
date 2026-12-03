@@ -26,35 +26,6 @@ The name of the specific feature flag that you want to view or modify.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--set <BOOLEAN>`   
-Modify a feature flag configuration.
-
- `--all <BOOLEAN>`   
-Modify or view all feature flags.
-
- `--recommended <BOOLEAN>`   
-Change flags to recommended states.
-
- `--default <BOOLEAN>`   
-Change flags to default states.
-
- `--unconfigured <BOOLEAN>`   
-Modify unconfigured feature flags.
-
- `--value <STRING>`   
-The value to set the feature flag configuration to.  
- *requiresArg*: true
-
- `--safe <BOOLEAN>`   
-Enable all feature flags that do not impact your application.
-
- `--interactive, -i <BOOLEAN>`   
-Interactive option for the flags command.
-
 ### Examples
 
 #### View feature flag configurations
@@ -195,6 +166,21 @@ $ cdk flags --unstable=flags --set "@aws-cdk/aws-cloudfront:defaultSecurityPolic
   Do you want to accept these changes? (y/n) y
   Resynthesizing...
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--set` | BOOLEAN | — | Modify a feature flag configuration. |
+| `--all` | BOOLEAN | — | Modify or view all feature flags. |
+| `--recommended` | BOOLEAN | — | Change flags to recommended states. |
+| `--default` | BOOLEAN | — | Change flags to default states. |
+| `--unconfigured` | BOOLEAN | — | Modify unconfigured feature flags. |
+| `--value` | STRING | — | The value to set the feature flag configuration to.<br>*requiresArg*: true |
+| `--safe` | BOOLEAN | — | Enable all feature flags that do not impact your application. |
+| `--interactive, -i` | BOOLEAN | — | Interactive option for the flags command. |
 
 ## Notes
 

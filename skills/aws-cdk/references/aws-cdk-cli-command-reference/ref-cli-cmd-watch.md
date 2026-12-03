@@ -42,69 +42,6 @@ The construct ID of the CDK stack from your app to watch.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--build-exclude, -E <ARRAY>`   
-Do not rebuild asset with the given ID.  
-This option can be specified multiple times in a single command.  
- *Default value*: `[]`
-
- `--change-set-name <STRING>`   
-The name of the CloudFormation change set to create.
-
- `--concurrency <NUMBER>`   
-Deploy and hotswap multiple stacks in parallel while accounting for inter-stack dependencies. Use this option to speed up deployments. You must still factor in CloudFormation and other AWS account rate limiting.  
-Provide a number to specify the maximum number of simultaneous deployments (dependency permitting) to perform.  
- *Default value*: `1`
-
- `--exclusively, -e <BOOLEAN>`   
-Only deploy requested stacks and don’t include dependencies.
-
- `--force, -f <BOOLEAN>`   
-Always deploy stacks, even if templates are identical.  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk watch` command.
-
- `--hotswap <BOOLEAN>`   
-By default, `cdk watch` uses hotswap deployments when possible to update your resources. The CDK CLI will attempt to perform a hotswap deployment and will not fall back to a full CloudFormation deployment if unsuccessful. Any changes detected that cannot be updated through a hotswap are ignored.  
- *Default value*: `true`
-
- `--hotswap-fallback <BOOLEAN>`   
-By default, `cdk watch` attempts to perform hotswap deployments and ignores changes that require CloudFormation deployments. Provide `--hotswap-fallback` to fall back and perform a full CloudFormation deployment if the hotswap deployment is unsuccessful.
-
- `--logs <BOOLEAN>`   
-By default, `cdk watch` monitors all CloudWatch log groups in your application and streams the log events locally to `stdout`.  
- *Default value*: `true`
-
- `--progress <STRING>`   
-Configure how the CDK CLI displays deployment progress.  
-- `bar` – Display stack deployment events as a progress bar, with the events for the resource currently being deployed.
-- `events` – Provide a complete history, including all CloudFormation events.
-You can also configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:  
-
-```json
-{
-   "progress": "events"
-}
-```
- *Valid values*: `bar`, `events`   
- *Default value*: `bar`
-
- `--rollback <BOOLEAN>`   
-During deployment, if a resource fails to be created or updated, the deployment will roll back to the latest stable state before the CDK CLI returns. All changes made up to that point will be undone. Resources that were created will be deleted and updates that were made will be rolled back.  
-Use `--no-rollback` or `-R` to deactivate this behavior. If a resource fails to be created or updated, the CDK CLI will leave changes made up to that point in place and return. This may be helpful in development environments where you are iterating quickly.  
-When `false`, deployments that cause resource replacements will always fail. You can only use this value for deployments that update or create new resources.
- *Default value*: `true`
-
- `--toolkit-stack-name <STRING>`   
-The name of the existing CDK Toolkit stack.  
-By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.  
-The CDK CLI uses this value to verify your bootstrap stack version.
-
 ### Examples
 
 #### Watch a CDK stack with logical ID DevelopmentStack for changes
@@ -141,6 +78,25 @@ DevelopmentStack: deploying...
   }
 }
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--build-exclude, -E` | ARRAY | `[]` | Do not rebuild asset with the given ID.<br>This option can be specified multiple times in a single command. |
+| `--change-set-name` | STRING | — | The name of the CloudFormation change set to create. |
+| `--concurrency` | NUMBER | `1` | Deploy and hotswap multiple stacks in parallel while accounting for inter-stack dependencies. Use this option to speed up deployments. You must still factor in CloudFormation and other AWS account rate limiting.<br>Provide a number to specify the maximum number of simultaneous deployments (dependency permitting) to perform. |
+| `--exclusively, -e` | BOOLEAN | — | Only deploy requested stacks and don’t include dependencies. |
+| `--force, -f` | BOOLEAN | `false` | Always deploy stacks, even if templates are identical. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk watch` command. |
+| `--hotswap` | BOOLEAN | `true` | By default, `cdk watch` uses hotswap deployments when possible to update your resources. The CDK CLI will attempt to perform a hotswap deployment and will not fall back to a full CloudFormation deployment if unsuccessful. Any changes detected that cannot be updated through a hotswap are ignored. |
+| `--hotswap-fallback` | BOOLEAN | — | By default, `cdk watch` attempts to perform hotswap deployments and ignores changes that require CloudFormation deployments. Provide `--hotswap-fallback` to fall back and perform a full CloudFormation deployment if the hotswap deployment is unsuccessful. |
+| `--logs` | BOOLEAN | `true` | By default, `cdk watch` monitors all CloudWatch log groups in your application and streams the log events locally to `stdout`. |
+| `--progress` | STRING | `bar` | Configure how the CDK CLI displays deployment progress.<br>- `bar` – Display stack deployment events as a progress bar, with the events for the resource currently being deployed.<br>- `events` – Provide a complete history, including all CloudFormation events.<br>You can also configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:<br>`{ "progress": "events" }`<br>*Valid values*: `bar`, `events` |
+| `--rollback` | BOOLEAN | `true` | During deployment, if a resource fails to be created or updated, the deployment will roll back to the latest stable state before the CDK CLI returns. All changes made up to that point will be undone. Resources that were created will be deleted and updates that were made will be rolled back.<br>Use `--no-rollback` or `-R` to deactivate this behavior. If a resource fails to be created or updated, the CDK CLI will leave changes made up to that point in place and return. This may be helpful in development environments where you are iterating quickly.<br>When `false`, deployments that cause resource replacements will always fail. You can only use this value for deployments that update or create new resources. |
+| `--toolkit-stack-name` | STRING | — | The name of the existing CDK Toolkit stack.<br>By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.<br>The CDK CLI uses this value to verify your bootstrap stack version. |
 
 ## Notes
 

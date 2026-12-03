@@ -16,13 +16,6 @@ This information can help with troubleshooting CDK issues and should be provided
 $ cdk doctor <options>
 ```
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk doctor` command.
-
 ### Examples
 
 #### Simple example of the `cdk doctor` command
@@ -34,6 +27,14 @@ $ cdk doctor
   - AWS_EC2_METADATA_DISABLED = 1
   - AWS_SDK_LOAD_CONFIG = 1
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk doctor` command. |
 
 ## Notes
 

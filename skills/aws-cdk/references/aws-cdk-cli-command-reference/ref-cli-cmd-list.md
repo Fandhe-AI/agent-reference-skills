@@ -21,21 +21,6 @@ The construct ID of the CDK stack from your app to perform this command against.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk list` command.
-
- `--long, -l <BOOLEAN>`   
-Display AWS environment information for each stack.  
- *Default value*: `false`
-
- `--show-dependencies, -d <BOOLEAN>`   
-Display stack dependency information for each stack.  
- *Default value*: `false` 
-
 ### Examples
 
 #### List all stacks in the CDK app "node bin/main.js"
@@ -70,6 +55,16 @@ $ cdk list --app='node bin/main.js' --long
         account: '333333333333'
         region: bermuda-triangle-3
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk list` command. |
+| `--long, -l` | BOOLEAN | `false` | Display AWS environment information for each stack. |
+| `--show-dependencies, -d` | BOOLEAN | `false` | Display stack dependency information for each stack. |
 
 ## Notes
 

@@ -26,28 +26,6 @@ The construct ID of the CDK stack from your app to publish assets for.
  *Type*: String  
  *Required*: No
 
-### Options
-
-For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
-
- `--all <BOOLEAN>`   
-Publish assets for all stacks in your CDK app.  
- *Default value*: `false`
-
- `--concurrency <NUMBER>`   
-Specify the maximum number of simultaneous asset publishing operations to perform.  
- *Default value*: `4`
-
- `--exclusively, -e <BOOLEAN>`   
-Only publish assets for requested stacks and don’t include dependencies.
-
- `--force <BOOLEAN>`   
-Re-publish all assets, even if they already exist at the destination.  
- *Default value*: `false`
-
- `--help, -h <BOOLEAN>`   
-Show command reference information for the `cdk publish-assets` command.
-
 ### Examples
 
 #### Publish assets for a specific stack
@@ -81,6 +59,18 @@ Then, deploy the stack:
 ```
 $ cdk deploy MyStack
 ```
+
+## Options / Props
+
+For a list of global options that work with all CDK CLI commands, see [Global options](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html#ref-cli-cmd-options).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--all` | BOOLEAN | `false` | Publish assets for all stacks in your CDK app. |
+| `--concurrency` | NUMBER | `4` | Specify the maximum number of simultaneous asset publishing operations to perform. |
+| `--exclusively, -e` | BOOLEAN | — | Only publish assets for requested stacks and don’t include dependencies. |
+| `--force` | BOOLEAN | `false` | Re-publish all assets, even if they already exist at the destination. |
+| `--help, -h` | BOOLEAN | — | Show command reference information for the `cdk publish-assets` command. |
 
 ## Notes
 
