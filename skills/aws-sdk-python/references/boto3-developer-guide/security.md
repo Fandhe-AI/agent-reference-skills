@@ -161,7 +161,7 @@ openssl s_server -key key.pem -cert cert.pem -no_tls1_3 -no_tls1_2 -www
 ```
 
 > [!NOTE]
-> If you are using an older version of OpenSSL, you might not have the ``-no_tls_3`` flag available.
+> If you are using an older version of OpenSSL, you might not have the ``-no_tls1_3`` flag available.
 > In this case, just remove the flag because the version of OpenSSL you are using doesn't support TLS v1.3.
 
 Rerun the Python script:
@@ -217,7 +217,7 @@ make > /dev/null
 make install > /dev/null
 ```
 
-This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``.
+This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``$HOME/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``$HOME/opt/python-with-min-tls1_2``.
 
 After you run this script, you should be able to use this newly installed version of Python:
 
@@ -233,7 +233,7 @@ This should print out:
 Python 3.10.20
 ```
 
-To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``/opt/python-with-min-tls1_2/bin/python3``).
+To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``$HOME/opt/python-with-min-tls1_2/bin/python3``).
 
 ### Enforcing TLS 1.3
 
@@ -285,11 +285,11 @@ make install > /dev/null
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/security.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/security.rst, tag 1.44.15; retrieved 2026-12-02)
-- Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds; the official `-no_tls_3` note is corrected to `-no_tls1_3`.
+- Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds.
 - Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
 - Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).
-- Source inconsistency: the note on older OpenSSL versions names the flag ``-no_tls_3`` (kept as written in the source); the flag that the `openssl s_server` command above uses, and that the note means, is ``-no_tls1_3``.
-- Caution: the text (the install directory sentence and the re-check step) keeps the source's install directories ``/opt/openssl-with-min-tls1_2`` and ``/opt/python-with-min-tls1_2``; the adapted build script on this page installs under ``$HOME/opt/`` instead, so use ``$HOME/opt/python-with-min-tls1_2/bin/python3`` when you follow the adapted script.
+- Corrected from the official docs: the source says "you might not have the ``-no_tls_3`` flag available."; the `openssl s_server` manual (https://docs.openssl.org/3.5/man1/openssl-s_server/, retrieved 2026-12-03) lists the option as ``-no_tls1_3`` (no ``-no_tls_3``), which is also the flag that the command above uses.
+- Adapted from the official docs: the install directory sentence and the re-check step name ``$HOME/opt/openssl-with-min-tls1_2`` / ``$HOME/opt/python-with-min-tls1_2`` (the source says ``/opt/...``) to match the adapted build script, which installs under ``$HOME/opt`` without `sudo`.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related
