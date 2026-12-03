@@ -37,7 +37,7 @@ $ aws --cli-auto-prompt
 $ aws dynamodb --cli-auto-prompt
 $ aws dynamodb describe-table --cli-auto-prompt
 ```
-This option overrides the `aws\_cli\_auto\_prompt` environment variable and the `cli\_auto\_prompt` profile setting.  
+This option overrides the `AWS\_CLI\_AUTO\_PROMPT` environment variable and the `cli\_auto\_prompt` profile setting.  
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **--cli-binary-format**  
@@ -95,7 +95,7 @@ Disables auto-prompt mode for a single command.
 ```
 $ aws dynamodb describe-table --table-name Table1 --no-cli-auto-prompt
 ```
-This option overrides the `aws\_cli\_auto\_prompt` environment variable and the `cli\_auto\_prompt` profile setting.  
+This option overrides the `AWS\_CLI\_AUTO\_PROMPT` environment variable and the `cli\_auto\_prompt` profile setting.  
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **--no-cli-pager**  
@@ -165,6 +165,7 @@ $ aws ec2 describe-instances --output table --region {{us-west-2}}
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
+- Corrected from the official docs: the `--cli-auto-prompt` description writes the environment variable name in lowercase; the variable is `AWS_CLI_AUTO_PROMPT`.
 
 ## Related
 

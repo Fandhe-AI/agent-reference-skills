@@ -35,7 +35,7 @@ C:\> setx HTTPS_PROXY http://{{10.15.20.25:5678}}
 C:\> setx HTTPS_PROXY http://{{proxy.example.com:5678}}
 ```
 
-Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in both the current command prompt session and all command prompt sessions that you create after running the command. It does ***not*** affect other command shells that are already running at the time you run the command.
+Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in command prompt sessions that you create after running the command. It does ***not*** affect the current command prompt session or other command shells that are already running at the time you run the command; use `set` to also change the current session.
 
 **To set for current session only**
 
@@ -113,6 +113,7 @@ If you come across issues with the AWS CLI, see [Troubleshooting errors for the 
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - The proxy URL in the examples is a placeholder; credentials in a proxy URL remain in environment variables and shell history in plain text, so do not write real values into scripts or repositories.
+- Corrected from the official docs: the source says `setx` changes the value in the current command prompt session; it does not. `setx` takes effect only in sessions started afterwards, so use `set` for the current session.
 
 ## Related
 

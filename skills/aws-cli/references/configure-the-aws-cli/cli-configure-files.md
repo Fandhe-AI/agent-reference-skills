@@ -815,11 +815,11 @@ s3 =
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
 
-**`ignore_configure_endpoint_urls`**  
+**`ignore_configured_endpoint_urls`**  
 If enabled, the AWS CLI ignores all custom endpoint configurations specified in the `config` file. Valid values are `true` and `false`.  
 
 ```
-ignore_configure_endpoint_urls = true
+ignore_configured_endpoint_urls = true
 ```
 **Endpoint precedence**  
 Endpoint configuration settings are located in multiple places, such as the system or user environment variables, local AWS configuration files, or explicitly declared on the command line as a parameter. The AWS CLI checks these endpoint settings in a particular order, and uses the endpoint setting with the highest precedence. For the endpoint precedence list, see [Endpoint configuration and settings precedence](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html#endpoints-precedence).
@@ -893,7 +893,7 @@ response_checksum_validation = {{when_supported}}
 The environment variable [`AWS_RESPONSE_CHECKSUM_VALIDATION`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_RESPONSE_CHECKSUM_VALIDATION) overrides this setting.
 
 **`retry\_mode`**  
-Specifies which retry mode AWS CLI uses. There are three retry modes available: `standard` (default), `legacy` (default), and `adaptive`. For more information on retries, see [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html).  
+Specifies which retry mode AWS CLI uses. There are three retry modes available: `standard`, `legacy`, and `adaptive`. The default is `standard` for the AWS CLI version 2 and `legacy` for the AWS CLI version 1. For more information on retries, see [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html).  
 You can override this value by using the `AWS_RETRY_MODE` environment variable.  
 
 ```
@@ -933,8 +933,6 @@ s3 =
   endpoint_url = {{http://localhost:4567}}
 ```
 For more information on the `services` section, see [Section type: `services`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-format-services).  
-The environment variable [`AWS_ROLE_SESSION_NAME`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html#envvars-list-AWS_ROLE_SESSION_NAME) overrides this setting.  
-For more information on using web identities, see [Assume role with web identity](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc).
 
 **`sdk_ua_app_id`**  
 A single AWS account can be used by multiple customer applications to make calls to AWS services. Application ID identifies which source application made a set of calls using an AWS service. AWS SDKs and services don't use or interpret this value other than to surface it back in customer communications. For example, this value can be included in operational emails to uniquely identify which of your applications is associated with the notification.  
@@ -974,7 +972,7 @@ Specifies the AWS Region that contains the AWS access portal host. This is separ
 This setting does not have an environment variable or command line option.  
 
 ```
-sso_region = us_west-2
+sso_region = us-west-2
 ```
 
 **`sso\_registration\_scopes`**  
@@ -1114,6 +1112,10 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - The access key IDs and secret keys in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`); replace them with your own, and do not commit real credentials.
 - Corrected from the official docs: the source writes some setting names as bold text with spaces inside the markers (`** `name` **`); the spaces are removed so that the text renders as bold. The wording is unchanged.
 - Adapted (not in the official docs): the role-profile example adds `--profile user1` to each `aws configure set` command. Without it the commands write to the `default` profile, change the identity used by later commands without `--profile`, and can make `source_profile` refer to itself.
+- Corrected from the official docs: in the `services` setting description, the source states that the `AWS_ROLE_SESSION_NAME` environment variable overrides the setting and repeats the web identity pointer; both belong to `role_session_name` only and are removed from the `services` setting. Use the endpoint environment variables (`AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_<SERVICE>`) for endpoint overrides.
+- Corrected from the official docs: the `retry_mode` description lists both `standard` and `legacy` as the default; the default is `standard` for the AWS CLI version 2 and `legacy` for version 1, as described in the AWS CLI retries page.
+- Corrected from the official docs: the `sso_region` example `us_west-2` is written `us-west-2` (Region names use hyphens).
+- Corrected from the official docs: the source writes the `config` file setting as `ignore_configure_endpoint_urls`, but the valid name is `ignore_configured_endpoint_urls` (matching `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`); the setting name is corrected in the description and example.
 
 ## Related
 

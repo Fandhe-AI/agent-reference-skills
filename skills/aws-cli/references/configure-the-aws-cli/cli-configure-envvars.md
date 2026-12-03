@@ -38,7 +38,7 @@ C:\> setx AWS_SECRET_ACCESS_KEY {{wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY}}
 C:\> setx AWS_DEFAULT_REGION {{us-west-2}}
 ```
 
-Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in both the current command prompt session and all command prompt sessions that you create after running the command. It does ***not*** affect other command shells that are already running at the time you run the command. You may need to restart you terminal for settings to load.
+Using [`setx`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in command prompt sessions that you create after running the command. It does ***not*** affect the current command prompt session or other command shells that are already running at the time you run the command. To also set the variable in the current session, use `set` as well (for example, `C:\> set AWS_DEFAULT_REGION=us-west-2`).
 
 **To set for current session only**
 
@@ -86,7 +86,7 @@ If defined, this environment variable overrides the value for the `cli\_auto\_pr
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **`AWS_CLI_FILE_ENCODING`**  
-Specifies the encoding used for text files. By default encoding matches your locale. To set encoding different from the locale, use the `aws_cli_file_encoding` environment variable. For example, if you use Windows with default encoding `CP1252`, setting `aws_cli_file_encoding=UTF-8` sets the CLI to open text files using `UTF-8`.
+Specifies the encoding used for text files. By default encoding matches your locale. To set encoding different from the locale, use the `AWS_CLI_FILE_ENCODING` environment variable. For example, if you use Windows with default encoding `CP1252`, setting `AWS_CLI_FILE_ENCODING=UTF-8` sets the CLI to open text files using `UTF-8`.
 
 **`AWS_CLI_HISTORY_FILE`**  
 Overrides the default location for storing command history when the `cli_history` feature is enabled. The default path is `~/.aws/cli/history/history.db`. You can use this variable to specify an alternative storage location.
@@ -172,7 +172,7 @@ Specifies when checksum validation is performed for response payloads, and has t
 If defined, this environment variable overrides the value for the profiles setting [`response_checksum_validation`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-config-response_checksum_validation).
 
 **[`AWS_RETRY_MODE`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-config-retry_mode)**  
-Specifies which retry mode AWS CLI uses. There are three retry modes available: legacy (default), standard, and adaptive. For more information on retries, see [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html).  
+Specifies which retry mode AWS CLI uses. There are three retry modes available: legacy, standard, and adaptive. The default is standard for the AWS CLI version 2 and legacy for the AWS CLI version 1. For more information on retries, see [AWS CLI retries in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-retries.html).  
 If defined, this environment variable overrides the value for the profiles setting `retry_mode`.
 
 **`AWS_ROLE_ARN`**  
@@ -241,6 +241,9 @@ This environment variable only applies to an assumed role with web identity prov
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - The access key IDs and secret keys in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`); replace them with your own, and do not commit real credentials.
+- Corrected from the official docs: the source says `setx` changes the value in the current command prompt session; it does not. `setx` takes effect only in sessions started afterwards, so use `set` for the current session.
+- Corrected from the official docs: the `AWS_CLI_FILE_ENCODING` description writes the variable name in lowercase; the environment variable is `AWS_CLI_FILE_ENCODING`.
+- Corrected from the official docs: the retry mode default is `standard` for the AWS CLI version 2 and `legacy` for version 1 (source says only `legacy (default)`).
 
 ## Related
 
