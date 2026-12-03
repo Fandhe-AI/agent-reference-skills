@@ -50,27 +50,52 @@ Creates an Amazon EMR cluster with the specified configurations.
 [--extended-support | --no-extended-support]
 ```
 
-### Options
+## Options / Props
 
-`--release-label` (string)
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--release-label` | string | no | Specifies the Amazon EMR release version, which determines the versions of application software that are installed on the cluster. For example, `--release-label emr-5.15.0` installs the application versions and features available in that version. For details about application versions and features available in each release, see the Amazon EMR Release Guide: |
+| `--os-release-label` | string | no | Specifies a particular Amazon Linux release for all nodes in a cluster launch request. If a release is not specified, EMR uses the latest validated Amazon Linux release for cluster launch. |
+| `--ami-version` | string | no | Applies only to Amazon EMR release versions earlier than 4.0. Use `--release-label` for 4.0 and later. Specifies the version of Amazon Linux Amazon Machine Image (AMI) to use when launching Amazon EC2 instances in the cluster. For example, `--ami-version 3.1.0` . |
+| `--instance-groups` | list | no | Specifies the number and type of Amazon EC2 instances to create for each node type in a cluster, using uniform instance groups. You can specify either `--instance-groups` or `--instance-fleets` but not both. For more information, see the following topic in the EMR Management Guide: |
+| `--instance-type` | string | no | Shortcut parameter as an alternative to `--instance-groups` . Specifies the type of Amazon EC2 instance to use in a cluster. If used without the `--instance-count` parameter, the cluster consists of a single master node running on the EC2 instance type specified. When used together with `--instance-count` , one instance is used for the master node, and the remainder are used for the core node type. |
+| `--instance-count` | string | no | Shortcut parameter as an alternative to `--instance-groups` when used together with `--instance-type` . Specifies the number of Amazon EC2 instances to create for a cluster. One instance is used for the master node, and the remainder are used for the core node type. |
+| `--auto-terminate` \| `--no-auto-terminate` | boolean | no | Specifies whether the cluster should terminate after completing all the steps. Auto termination is off by default. |
+| `--instance-fleets` | list | no | Applies only to Amazon EMR release version 5.0 and later. Specifies the number and type of Amazon EC2 instances to create for each node type in a cluster, using instance fleets. You can specify either `--instance-fleets` or `--instance-groups` but not both. For more information and examples, see the following topic in the Amazon EMR Management Guide: |
+| `--name` | string | no | The name of the cluster. If not provided, the default is “Development Cluster”. |
+| `--log-uri` | string | no | Specifies the location in Amazon S3 to which log files are periodically written. If a value is not provided, logs files are not written to Amazon S3 from the master node and are lost if the master node terminates. |
+| `--log-encryption-kms-key-id` | string | no | Specifies the KMS Id utilized for log encryption. If a value is not provided, log files will be encrypted by default encryption method AES-256. This attribute is only available with EMR version 5.30.0 and later, excluding EMR 6.0.0. |
+| `--service-role` | string | no | Specifies an IAM service role, which Amazon EMR requires to call other AWS services on your behalf during cluster operation. This parameter is usually specified when a customized service role is used. To specify the default service role, as well as the default instance profile, use the `--use-default-roles` parameter. If the role and instance profile do not already exist, use the `aws emr create-default-roles` command to create them. |
+| `--auto-scaling-role` | string | no | Specify `--auto-scaling-role EMR_AutoScaling_DefaultRole` if an automatic scaling policy is specified for an instance group using the `--instance-groups` parameter. This default IAM role allows the automatic scaling feature to launch and terminate Amazon EC2 instances during scaling operations. |
+| `--use-default-roles` | boolean | no | Specifies that the cluster should use the default service role (EMR_DefaultRole) and instance profile (EMR_EC2_DefaultRole) for permissions to access other AWS services. |
+| `--configurations` | string | no | Specifies a JSON file that contains configuration classifications, which you can use to customize applications that Amazon EMR installs when cluster instances launch. Applies only to Amazon EMR 4.0 and later. The file referenced can either be stored locally (for example, `--configurations file://configurations.json` ) or stored in Amazon S3 (for example, `--configurations https://s3.amazonaws.com/myBucket/configurations.json` ). Each classification usually corresponds to the xml configuration file for an application, such as `yarn-site` for YARN. For a list of available configuration classifications and example JSON, see the following topic in the Amazon EMR Release Guide: |
+| `--ec2-attributes` | structure | no | Configures cluster and Amazon EC2 instance configurations. Accepts the following arguments: |
+| `--termination-protected` \| `--no-termination-protected` | boolean | no | Specifies whether to lock the cluster to prevent the Amazon EC2 instances from being terminated by API call, user intervention, or an error. |
+| `--unhealthy-node-replacement` \| `--no-unhealthy-node-replacement` | boolean | no | Unhealthy node replacement for an Amazon EMR cluster. |
+| `--scale-down-behavior` | string | no | Specifies the way that individual Amazon EC2 instances terminate when an automatic scale-in activity occurs or an instance group is resized. |
+| `--visible-to-all-users` \| `--no-visible-to-all-users` | boolean | no | Specifies whether the cluster is visible to all IAM users of the AWS account associated with the cluster. If a user has the proper policy permissions set, they can also manage the cluster. |
+| `--enable-debugging` \| `--no-enable-debugging` | boolean | no | Specifies that the debugging tool is enabled for the cluster, which allows you to browse log files using the Amazon EMR console. Turning debugging on requires that you specify `--log-uri` because log files must be stored in Amazon S3 so that Amazon EMR can index them for viewing in the console. Effective January 23, 2023, Amazon EMR will discontinue the debugging tool for all versions. |
+| `--tags` | list | no | A list of tags to associate with a cluster, which apply to each Amazon EC2 instance in the cluster. Tags are key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters. |
+| `--bootstrap-actions` | list | no | Specifies a list of bootstrap actions to run on each EC2 instance when a cluster is created. Bootstrap actions run on each instance immediately after Amazon EMR provisions the EC2 instance and before Amazon EMR installs specified applications. |
+| `--applications` | list | no | Specifies the applications to install on the cluster. Available applications and their respective versions vary by Amazon EMR release. For more information, see the Amazon EMR Release Guide: |
+| `--emrfs` | structure | no | Specifies EMRFS configuration options, such as consistent view and Amazon S3 encryption parameters. |
+| `--steps` | list | no | Specifies a list of steps to be executed by the cluster. Steps run only on the master node after applications are installed and are used to submit work to a cluster. A step can be specified using the shorthand syntax, by referencing a JSON file or by specifying an inline JSON structure. `Args` supplied with steps should be a comma-separated list of values (`Args=arg1,arg2,arg3` ) or a bracket-enclosed list of values and key-value pairs (`Args=[arg1,arg2=value,arg4` ). |
+| `--additional-info` | string | no | Specifies additional information during cluster creation. To set development mode when starting your EMR cluster, set this parameter to `{"clusterType":"development"}` . |
+| `--restore-from-hbase-backup` | structure | no | Applies only when using Amazon EMR release versions earlier than 4.0. Launches a new HBase cluster and populates it with data from a previous backup of an HBase cluster. HBase must be installed using the `--applications` option. |
+| `--security-configuration` | string | no | Specifies the name of a security configuration to use for the cluster. A security configuration defines data encryption settings and other security options. For more information, see the following topic in the Amazon EMR Management Guide: |
+| `--custom-ami-id` | string | no | Applies only to Amazon EMR release version 5.7.0 and later. Specifies the AMI ID of a custom AMI to use when Amazon EMR provisions EC2 instances. A custom AMI can be used to encrypt the Amazon EBS root volume. It can also be used instead of bootstrap actions to customize cluster node configurations. For more information, see the following topic in the Amazon EMR Management Guide: |
+| `--ebs-root-volume-size` | string | no | This option is available only with Amazon EMR version 4.x and later. Specifies the size, in GiB, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster. |
+| `--ebs-root-volume-iops` | string | no | This option is available only with Amazon EMR version 6.15.0 and later. Specifies the IOPS, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster. |
+| `--ebs-root-volume-throughput` | string | no | This option is available only with Amazon EMR version 6.15.0 and later. Specifies the throughput, in MiB/s, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster. |
+| `--repo-upgrade-on-boot` | string | no | Applies only when a `--custom-ami-id` is specified. On first boot, by default, Amazon Linux AMIs connect to package repositories to install security updates before other services start. You can set this parameter using `--repo-upgrade-on-boot NONE` to disable these updates. CAUTION: This creates additional security risks. |
 
-> Specifies the Amazon EMR release version, which determines the versions of application software that are installed on the cluster. For example, `--release-label emr-5.15.0` installs the application versions and features available in that version. For details about application versions and features available in each release, see the Amazon EMR Release Guide:
+### `--release-label`
 
 > [https://docs.aws.amazon.com/emr/latest/ReleaseGuide](https://docs.aws.amazon.com/emr/latest/ReleaseGuide)
 
 > Use `--release-label` only for Amazon EMR release version 4.0 and later. Use `--ami-version` for earlier versions. You cannot specify both a release label and AMI version.
 
-`--os-release-label` (string)
-
-> Specifies a particular Amazon Linux release for all nodes in a cluster launch request. If a release is not specified, EMR uses the latest validated Amazon Linux release for cluster launch.
-
-`--ami-version` (string)
-
-> Applies only to Amazon EMR release versions earlier than 4.0. Use `--release-label` for 4.0 and later. Specifies the version of Amazon Linux Amazon Machine Image (AMI) to use when launching Amazon EC2 instances in the cluster. For example, `--ami-version 3.1.0` .
-
-`--instance-groups` (list)
-
-> Specifies the number and type of Amazon EC2 instances to create for each node type in a cluster, using uniform instance groups. You can specify either `--instance-groups` or `--instance-fleets` but not both. For more information, see the following topic in the EMR Management Guide:
+### `--instance-groups`
 
 > [https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-instance-group-configuration.html](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-instance-group-configuration.html)
 
@@ -406,21 +431,7 @@ JSON Syntax:
 ]
 ```
 
-`--instance-type` (string)
-
-> Shortcut parameter as an alternative to `--instance-groups` . Specifies the type of Amazon EC2 instance to use in a cluster. If used without the `--instance-count` parameter, the cluster consists of a single master node running on the EC2 instance type specified. When used together with `--instance-count` , one instance is used for the master node, and the remainder are used for the core node type.
-
-`--instance-count` (string)
-
-> Shortcut parameter as an alternative to `--instance-groups` when used together with `--instance-type` . Specifies the number of Amazon EC2 instances to create for a cluster. One instance is used for the master node, and the remainder are used for the core node type.
-
-`--auto-terminate` | `--no-auto-terminate` (boolean)
-
-> Specifies whether the cluster should terminate after completing all the steps. Auto termination is off by default.
-
-`--instance-fleets` (list)
-
-> Applies only to Amazon EMR release version 5.0 and later. Specifies the number and type of Amazon EC2 instances to create for each node type in a cluster, using instance fleets. You can specify either `--instance-fleets` or `--instance-groups` but not both. For more information and examples, see the following topic in the Amazon EMR Management Guide:
+### `--instance-fleets`
 
 > [https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-instance-fleet.html](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-instance-fleet.html)
 
@@ -784,41 +795,15 @@ JSON Syntax:
 ]
 ```
 
-`--name` (string)
-
-> The name of the cluster. If not provided, the default is “Development Cluster”.
-
-`--log-uri` (string)
-
-> Specifies the location in Amazon S3 to which log files are periodically written. If a value is not provided, logs files are not written to Amazon S3 from the master node and are lost if the master node terminates.
-
-`--log-encryption-kms-key-id` (string)
-
-> Specifies the KMS Id utilized for log encryption. If a value is not provided, log files will be encrypted by default encryption method AES-256. This attribute is only available with EMR version 5.30.0 and later, excluding EMR 6.0.0.
-
-`--service-role` (string)
-
-> Specifies an IAM service role, which Amazon EMR requires to call other AWS services on your behalf during cluster operation. This parameter is usually specified when a customized service role is used. To specify the default service role, as well as the default instance profile, use the `--use-default-roles` parameter. If the role and instance profile do not already exist, use the `aws emr create-default-roles` command to create them.
-
-`--auto-scaling-role` (string)
-
-> Specify `--auto-scaling-role EMR_AutoScaling_DefaultRole` if an automatic scaling policy is specified for an instance group using the `--instance-groups` parameter. This default IAM role allows the automatic scaling feature to launch and terminate Amazon EC2 instances during scaling operations.
-
-`--use-default-roles` (boolean)
-
-> Specifies that the cluster should use the default service role (EMR_DefaultRole) and instance profile (EMR_EC2_DefaultRole) for permissions to access other AWS services.
+### `--use-default-roles`
 
 > Make sure that the role and instance profile exist first. To create them, use the `create-default-roles` command.
 
-`--configurations` (string)
-
-> Specifies a JSON file that contains configuration classifications, which you can use to customize applications that Amazon EMR installs when cluster instances launch. Applies only to Amazon EMR 4.0 and later. The file referenced can either be stored locally (for example, `--configurations file://configurations.json` ) or stored in Amazon S3 (for example, `--configurations https://s3.amazonaws.com/myBucket/configurations.json` ). Each classification usually corresponds to the xml configuration file for an application, such as `yarn-site` for YARN. For a list of available configuration classifications and example JSON, see the following topic in the Amazon EMR Release Guide:
+### `--configurations`
 
 > [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-configure-apps.html](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-configure-apps.html)
 
-`--ec2-attributes` (structure)
-
-> Configures cluster and Amazon EC2 instance configurations. Accepts the following arguments:
+### `--ec2-attributes`
 
 > - `KeyName` - Specifies the name of the AWS EC2 key pair that will be used for SSH connections to the master node and other instances on the cluster.
 > - `AvailabilityZone` - Applies to clusters that use the uniform instance group configuration. Specifies the availability zone in which to launch the cluster. For example, `us-west-1b` . `AvailabilityZone` is used for uniform instance groups, while `AvailabilityZones` (plural) is used for instance fleets.
@@ -908,36 +893,18 @@ JSON Syntax:
 }
 ```
 
-`--termination-protected` | `--no-termination-protected` (boolean)
-
-> Specifies whether to lock the cluster to prevent the Amazon EC2 instances from being terminated by API call, user intervention, or an error.
-
-`--unhealthy-node-replacement` | `--no-unhealthy-node-replacement` (boolean)
-
-> Unhealthy node replacement for an Amazon EMR cluster.
-
-`--scale-down-behavior` (string)
-
-> Specifies the way that individual Amazon EC2 instances terminate when an automatic scale-in activity occurs or an instance group is resized.
+### `--scale-down-behavior`
 
 > Accepted values:
 
 > - `TERMINATE_AT_TASK_COMPLETION` - Specifies that Amazon EMR blacklists and drains tasks from nodes before terminating the instance.
 > - `TERMINATE_AT_INSTANCE_HOUR` - Specifies that Amazon EMR terminate EC2 instances at the instance-hour boundary, regardless of when the request to terminate was submitted.
 
-`--visible-to-all-users` | `--no-visible-to-all-users` (boolean)
-
-> Specifies whether the cluster is visible to all IAM users of the AWS account associated with the cluster. If a user has the proper policy permissions set, they can also manage the cluster.
+### `--visible-to-all-users` | `--no-visible-to-all-users`
 
 > Visibility is on by default. The `--no-visible-to-all-users` option is no longer supported. To restrict cluster visibility, use an IAM policy.
 
-`--enable-debugging` | `--no-enable-debugging` (boolean)
-
-> Specifies that the debugging tool is enabled for the cluster, which allows you to browse log files using the Amazon EMR console. Turning debugging on requires that you specify `--log-uri` because log files must be stored in Amazon S3 so that Amazon EMR can index them for viewing in the console. Effective January 23, 2023, Amazon EMR will discontinue the debugging tool for all versions.
-
-`--tags` (list)
-
-> A list of tags to associate with a cluster, which apply to each Amazon EC2 instance in the cluster. Tags are key-value pairs that consist of a required key string with a maximum of 128 characters, and an optional value string with a maximum of 256 characters.
+### `--tags`
 
 > You can specify tags in `key=value` format or you can add a tag without a value using only the key name, for example `key` . Use a space to separate multiple tags.
 
@@ -949,9 +916,7 @@ Syntax:
 "string" "string" ...
 ```
 
-`--bootstrap-actions` (list)
-
-> Specifies a list of bootstrap actions to run on each EC2 instance when a cluster is created. Bootstrap actions run on each instance immediately after Amazon EMR provisions the EC2 instance and before Amazon EMR installs specified applications.
+### `--bootstrap-actions`
 
 > You can specify a bootstrap action as an inline JSON structure enclosed in single quotation marks, or you can use a shorthand syntax, specifying multiple bootstrap actions, each separated by a space. When using the shorthand syntax, each bootstrap action takes the following parameters, separated by commas with no trailing space. Optional parameters are shown in [square brackets].
 
@@ -992,9 +957,7 @@ JSON Syntax:
 ]
 ```
 
-`--applications` (list)
-
-> Specifies the applications to install on the cluster. Available applications and their respective versions vary by Amazon EMR release. For more information, see the Amazon EMR Release Guide:
+### `--applications`
 
 > [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/)
 
@@ -1042,9 +1005,7 @@ JSON Syntax:
 ]
 ```
 
-`--emrfs` (structure)
-
-> Specifies EMRFS configuration options, such as consistent view and Amazon S3 encryption parameters.
+### `--emrfs`
 
 > When you use Amazon EMR release version 4.8.0 or later, we recommend that you use the `--configurations` option together with the `emrfs-site` configuration classification to configure EMRFS, and use security configurations to configure encryption for EMRFS data in Amazon S3 instead. For more information, see the following topic in the Amazon EMR Management Guide:
 
@@ -1125,9 +1086,7 @@ JSON Syntax:
 }
 ```
 
-`--steps` (list)
-
-> Specifies a list of steps to be executed by the cluster. Steps run only on the master node after applications are installed and are used to submit work to a cluster. A step can be specified using the shorthand syntax, by referencing a JSON file or by specifying an inline JSON structure. `Args` supplied with steps should be a comma-separated list of values (`Args=arg1,arg2,arg3` ) or a bracket-enclosed list of values and key-value pairs (`Args=[arg1,arg2=value,arg4` ).
+### `--steps`
 
 > (structure)
 
@@ -1208,13 +1167,7 @@ JSON Syntax:
 ]
 ```
 
-`--additional-info` (string)
-
-> Specifies additional information during cluster creation. To set development mode when starting your EMR cluster, set this parameter to `{"clusterType":"development"}` .
-
-`--restore-from-hbase-backup` (structure)
-
-> Applies only when using Amazon EMR release versions earlier than 4.0. Launches a new HBase cluster and populates it with data from a previous backup of an HBase cluster. HBase must be installed using the `--applications` option.
+### `--restore-from-hbase-backup`
 
 > Dir -> (string)
 
@@ -1239,35 +1192,15 @@ JSON Syntax:
 }
 ```
 
-`--security-configuration` (string)
-
-> Specifies the name of a security configuration to use for the cluster. A security configuration defines data encryption settings and other security options. For more information, see the following topic in the Amazon EMR Management Guide:
+### `--security-configuration`
 
 > [https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-encryption-enable-security-configuration.html](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-encryption-enable-security-configuration.html)
 
 > Use `list-security-configurations` to get a list of available security configurations in the active account.
 
-`--custom-ami-id` (string)
-
-> Applies only to Amazon EMR release version 5.7.0 and later. Specifies the AMI ID of a custom AMI to use when Amazon EMR provisions EC2 instances. A custom AMI can be used to encrypt the Amazon EBS root volume. It can also be used instead of bootstrap actions to customize cluster node configurations. For more information, see the following topic in the Amazon EMR Management Guide:
+### `--custom-ami-id`
 
 > [https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-custom-ami.html](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-custom-ami.html)
-
-`--ebs-root-volume-size` (string)
-
-> This option is available only with Amazon EMR version 4.x and later. Specifies the size, in GiB, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster.
-
-`--ebs-root-volume-iops` (string)
-
-> This option is available only with Amazon EMR version 6.15.0 and later. Specifies the IOPS, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster.
-
-`--ebs-root-volume-throughput` (string)
-
-> This option is available only with Amazon EMR version 6.15.0 and later. Specifies the throughput, in MiB/s, of the EBS root device volume of the Amazon Linux AMI that is used for each EC2 instance in the cluster.
-
-`--repo-upgrade-on-boot` (string)
-
-> Applies only when a `--custom-ami-id` is specified. On first boot, by default, Amazon Linux AMIs connect to package repositories to install security updates before other services start. You can set this parameter using `--repo-upgrade-on-boot NONE` to disable these updates. CAUTION: This creates additional security risks.
 
 ## Notes
 
@@ -1275,7 +1208,7 @@ JSON Syntax:
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - This command page is split into three parts at option and example boundaries; the content keeps the source order.
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 

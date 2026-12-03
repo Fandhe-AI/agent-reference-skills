@@ -58,12 +58,14 @@ Output:
 
 The following `create-cluster` example creates an Amazon EMR cluster that uses the `--instance-fleets` configuration, specifying two instance types for each fleet and two EC2 Subnets.
 
+Adapted (not in the official docs): `TimeoutAction` uses the valid value `SWITCH_TO_ONDEMAND` (the source has `SWITCH_TO_ON_DEMAND`).
+
 ```bash
 aws emr create-cluster \
     --release-label emr-5.14.0 \
     --service-role EMR_DefaultRole \
     --ec2-attributes InstanceProfile=EMR_EC2_DefaultRole,SubnetIds=['subnet-ab12345c','subnet-de67890f'] \
-    --instance-fleets InstanceFleetType=MASTER,TargetOnDemandCapacity=1,InstanceTypeConfigs=['{InstanceType=m4.large}'] InstanceFleetType=CORE,TargetSpotCapacity=11,InstanceTypeConfigs=['{InstanceType=m4.large,BidPrice=0.5,WeightedCapacity=3}','{InstanceType=m4.2xlarge,BidPrice=0.9,WeightedCapacity=5}'],LaunchSpecifications={SpotSpecification='{TimeoutDurationMinutes=120,TimeoutAction=SWITCH_TO_ON_DEMAND}'}
+    --instance-fleets InstanceFleetType=MASTER,TargetOnDemandCapacity=1,InstanceTypeConfigs=['{InstanceType=m4.large}'] InstanceFleetType=CORE,TargetSpotCapacity=11,InstanceTypeConfigs=['{InstanceType=m4.large,BidPrice=0.5,WeightedCapacity=3}','{InstanceType=m4.2xlarge,BidPrice=0.9,WeightedCapacity=5}'],LaunchSpecifications={SpotSpecification='{TimeoutDurationMinutes=120,TimeoutAction=SWITCH_TO_ONDEMAND}'}
 ```
 
 Output:
@@ -169,12 +171,14 @@ The following `create-cluster` examples use the `--configurations` parameter to 
 
 Contents of `configurations.json`:
 
+Adapted (not in the official docs): the `Properties` values `2` and `2048` are strings, because EMR configuration `Properties` is a string map.
+
 ```json
 [
     {
         "Classification": "mapred-site",
         "Properties": {
-            "mapred.tasktracker.map.tasks.maximum": 2
+            "mapred.tasktracker.map.tasks.maximum": "2"
         }
     },
     {
@@ -184,7 +188,7 @@ Contents of `configurations.json`:
             {
                 "Classification": "export",
                 "Properties": {
-                    "HADOOP_DATANODE_HEAPSIZE": 2048,
+                    "HADOOP_DATANODE_HEAPSIZE": "2048",
                     "HADOOP_NAMENODE_OPTS": "-XX:GCTimeRatio=19"
                 }
             }
@@ -417,19 +421,19 @@ aws emr create-cluster \
 
 Contents of `ec2_attributes.json`:
 
+Adapted (not in the official docs): `ec2_attributes.json` is a single JSON object (the source wraps it in an array).
+
 ```json
-[
-    {
-        "SubnetId": "subnet-xxxxx",
-        "KeyName": "myKey",
-        "InstanceProfile":"myRole",
-        "EmrManagedMasterSecurityGroup": "sg-master1",
-        "EmrManagedSlaveSecurityGroup": "sg-slave1",
-        "ServiceAccessSecurityGroup": "sg-service-access",
-        "AdditionalMasterSecurityGroups": ["sg-addMaster1","sg-addMaster2","sg-addMaster3","sg-addMaster4"],
-        "AdditionalSlaveSecurityGroups": ["sg-addSlave1","sg-addSlave2","sg-addSlave3","sg-addSlave4"]
-    }
-]
+{
+    "SubnetId": "subnet-xxxxx",
+    "KeyName": "myKey",
+    "InstanceProfile":"myRole",
+    "EmrManagedMasterSecurityGroup": "sg-master1",
+    "EmrManagedSlaveSecurityGroup": "sg-slave1",
+    "ServiceAccessSecurityGroup": "sg-service-access",
+    "AdditionalMasterSecurityGroups": ["sg-addMaster1","sg-addMaster2","sg-addMaster3","sg-addMaster4"],
+    "AdditionalSlaveSecurityGroups": ["sg-addSlave1","sg-addSlave2","sg-addSlave3","sg-addSlave4"]
+}
 ```
 
 Output:
@@ -766,9 +770,11 @@ Output:
 
 The following `create-cluster` example adds Hive steps when creating a cluster. Hive steps require parameters `Type` and `Args`. Hive steps optional parameters are `Name` and `ActionOnFailure`.
 
+Adapted (not in the official docs): the duplicated `ActionOnFailure` in `--steps` is reduced to `ActionOnFailure=CONTINUE` (the source specifies both `CONTINUE` and `TERMINATE_CLUSTER`).
+
 ```bash
 aws emr create-cluster \
-    --steps Type=HIVE,Name='Hive program',ActionOnFailure=CONTINUE,ActionOnFailure=TERMINATE_CLUSTER,Args=[-f,s3://elasticmapreduce/samples/hive-ads/libs/model-build.q,-d,INPUT=s3://elasticmapreduce/samples/hive-ads/tables,-d,OUTPUT=s3://amzn-s3-demo-bucket/hive-ads/output/2014-04-18/11-07-32,-d,LIBS=s3://elasticmapreduce/samples/hive-ads/libs] \
+    --steps Type=HIVE,Name='Hive program',ActionOnFailure=CONTINUE,Args=[-f,s3://elasticmapreduce/samples/hive-ads/libs/model-build.q,-d,INPUT=s3://elasticmapreduce/samples/hive-ads/tables,-d,OUTPUT=s3://amzn-s3-demo-bucket/hive-ads/output/2014-04-18/11-07-32,-d,LIBS=s3://elasticmapreduce/samples/hive-ads/libs] \
     --applications Name=Hive \
     --release-label emr-5.3.1 \
     --instance-groups InstanceGroupType=MASTER,InstanceCount=1,InstanceType=m4.large InstanceGroupType=CORE,InstanceCount=2,InstanceType=m4.large
@@ -912,11 +918,13 @@ aws emr create-cluster \
 
 Contents of `kerberos_attributes.json`:
 
+Adapted (not in the official docs): the trailing comma is removed to make the JSON valid.
+
 ```json
 {
     "Realm": "EC2.INTERNAL",
     "KdcAdminPassword": "123",
-    "CrossRealmTrustPrincipalPassword": "123",
+    "CrossRealmTrustPrincipalPassword": "123"
 }
 ```
 
@@ -1060,6 +1068,7 @@ Output:
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - This command page is split into three parts at option and example boundaries; the content keeps the source order.
 - The shared note at the top of the Examples section is omitted because it is the same on every command page.
+- Adapted examples: Example 3 (`TimeoutAction` value), Example 8 (string `Properties` values), Example 11 (`ec2_attributes.json` as one object), Example 19 (duplicate `ActionOnFailure`) and the `kerberos_attributes.json` trailing comma.
 - Example 23 uses the source's placeholder passwords (`123`) for Kerberos; replace them with your own values and do not reuse them.
 
 ## Related

@@ -39,12 +39,6 @@ If you do not have a Service Role and Instance Profile variable set for your cre
 [--help]
 ```
 
-### Options
-
-`--iam-endpoint` (string)
-
-> The IAM endpoint to call for creating the roles. This is optional and should only be specified when a custom endpoint should be called for IAM operations.
-
 ### Examples
 
 #### NOTE
@@ -196,11 +190,17 @@ Output:
 
 For more information, see [Configure IAM service roles for Amazon EMR permissions to AWS services and resources](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-iam-roles.html) in the *Amazon EMR Management Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--iam-endpoint` | string | no | The IAM endpoint to call for creating the roles. This is optional and should only be specified when a custom endpoint should be called for IAM operations. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/create-default-roles.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/create-default-roles.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 - The default role policies shown in the Output use broad wildcards (such as `"Resource": "*"`, `s3:*`, and `dynamodb:*`) because they are what the command creates; narrow them for real use.
 
 ## Related

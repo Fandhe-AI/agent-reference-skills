@@ -39,17 +39,6 @@ Get a token for authentication with an Amazon EKS cluster. This can be used as a
 [--help]
 ```
 
-### Options
-
-`--cluster-name` (string)
-Specify the name of the Amazon EKS cluster to create a token for. (Note: for local clusters on AWS Outposts, please use –cluster-id parameter)
-
-`--role-arn` (string)
-Assume this role for credentials when signing the token. Use this optional parameter when the credentials for signing the token differ from that of the current role session. Using this parameter results in new role session credentials that are used to sign the token.
-
-`--cluster-id` (string)
-Specify the id of the Amazon EKS cluster to create a token for. (Note: for local clusters on AWS Outposts only)
-
 ### Examples
 
 #### NOTE
@@ -108,11 +97,19 @@ Output:
 
 For more information, see [Connect kubectl to an EKS cluster by creating a kubeconfig file](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html) in the *Amazon EKS User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | no | Specify the name of the Amazon EKS cluster to create a token for. (Note: for local clusters on AWS Outposts, please use –cluster-id parameter) |
+| `--role-arn` | string | no | Assume this role for credentials when signing the token. Use this optional parameter when the credentials for signing the token differ from that of the current role session. Using this parameter results in new role session credentials that are used to sign the token. |
+| `--cluster-id` | string | no | Specify the id of the Amazon EKS cluster to create a token for. (Note: for local clusters on AWS Outposts only) |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/eks/get-token.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/eks/get-token.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 

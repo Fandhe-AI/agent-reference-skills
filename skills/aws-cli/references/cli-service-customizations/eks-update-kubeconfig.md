@@ -63,35 +63,6 @@ You can use the `--dry-run` option to print the resulting configuration to stdou
 [--help]
 ```
 
-### Options
-
-`--name` (string) [required]
-The name of the cluster for which to create a kubeconfig entry. This cluster must exist in your account and in the specified or configured default Region for your AWS CLI installation.
-
-`--kubeconfig` (string)
-Optionally specify a kubeconfig file to append with your configuration. By default, the configuration is written to the first file path in the KUBECONFIG environment variable (if it is set) or the default kubeconfig path (.kube/config) in your home directory.
-
-`--role-arn` (string)
-To assume a role for cluster authentication, specify an IAM role ARN with this option. For example, if you created a cluster while assuming an IAM role, then you must also assume that role to connect to the cluster the first time.
-
-`--proxy-url` (string)
-Optionally specify a proxy url to route traffic via when connecting to a cluster.
-
-`--dry-run` (boolean)
-Print the merged kubeconfig to stdout instead of writing it to the specified file.
-
-`--verbose` (boolean)
-Print more detailed output when writing to the kubeconfig file, including the appended entries.
-
-`--alias` (string)
-Alias for the cluster context name. Defaults to match cluster ARN.
-
-`--user-alias` (string)
-Alias for the generated user name. Defaults to match cluster ARN.
-
-`--assume-role-arn` (string)
-To assume a role for retrieving cluster information, specify an IAM role ARN with this option. Use this for cross-account access to get cluster details from the account where the cluster resides.
-
 ### Examples
 
 #### NOTE
@@ -203,11 +174,25 @@ name: arn:aws:eks:us-west-2:123456789012:cluster/my-eks-cluster
 
 For more information, see [Creating or updating a kubeconfig file for an Amazon EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html) in the *Amazon EKS User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--name` | string | yes | The name of the cluster for which to create a kubeconfig entry. This cluster must exist in your account and in the specified or configured default Region for your AWS CLI installation. |
+| `--kubeconfig` | string | no | Optionally specify a kubeconfig file to append with your configuration. By default, the configuration is written to the first file path in the KUBECONFIG environment variable (if it is set) or the default kubeconfig path (.kube/config) in your home directory. |
+| `--role-arn` | string | no | To assume a role for cluster authentication, specify an IAM role ARN with this option. For example, if you created a cluster while assuming an IAM role, then you must also assume that role to connect to the cluster the first time. |
+| `--proxy-url` | string | no | Optionally specify a proxy url to route traffic via when connecting to a cluster. |
+| `--dry-run` | boolean | no | Print the merged kubeconfig to stdout instead of writing it to the specified file. |
+| `--verbose` | boolean | no | Print more detailed output when writing to the kubeconfig file, including the appended entries. |
+| `--alias` | string | no | Alias for the cluster context name. Defaults to match cluster ARN. |
+| `--user-alias` | string | no | Alias for the generated user name. Defaults to match cluster ARN. |
+| `--assume-role-arn` | string | no | To assume a role for retrieving cluster information, specify an IAM role ARN with this option. Use this for cross-account access to get cluster details from the account where the cluster resides. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 

@@ -62,26 +62,6 @@ You can use the **–service-account-name** option to dissociate a custom servic
 [--help]
 ```
 
-### Options
-
-`--cluster-name` (string) [required]
-Specify the name of the Amazon EKS cluster with which the IAM Role would be dissociated.
-
-`--namespace` (string) [required]
-Specify the job/application namespace from the Amazon EKS cluster with which the IAM Role would be dissociated.
-
-`--role-name` (string) [required]
-Specify the IAM Role name that you want to dissociate with Amazon EMR on EKS.
-
-`--type` (string)
-Specify the Amazon EMR on EKS submission model and choose service accounts that you want to dissociate from Amazon EMR on EKS. The default is start_job_run. Supported types: start_job_run, interactive_endpoint, spark_operator, flink_operator, livy.
-
-`--operator-namespace` (string)
-Specify the namespace under which you want to dissociate the operator service account from the IAM role. Default to the job/application namespace specified. Note: If jobs are running in a different namespace than the operator installation namespace, this parameter needs to be set as the namespace that the operator is running on.
-
-`--service-account-name` (string)
-Specify the service account name that you want to dissociate with the IAM role. By default, Amazon EMR on EKS service accounts will be used for association.
-
 ### Examples
 
 #### NOTE
@@ -145,11 +125,22 @@ Output:
 
 For more information, see [Option 1: Enable EKS Pod Identity on the EKS Cluster](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-enable-IAM.html) in the *Amazon EMR on EKS Development Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | Specify the name of the Amazon EKS cluster with which the IAM Role would be dissociated. |
+| `--namespace` | string | yes | Specify the job/application namespace from the Amazon EKS cluster with which the IAM Role would be dissociated. |
+| `--role-name` | string | yes | Specify the IAM Role name that you want to dissociate with Amazon EMR on EKS. |
+| `--type` | string | no | Specify the Amazon EMR on EKS submission model and choose service accounts that you want to dissociate from Amazon EMR on EKS. The default is start_job_run. Supported types: start_job_run, interactive_endpoint, spark_operator, flink_operator, livy. |
+| `--operator-namespace` | string | no | Specify the namespace under which you want to dissociate the operator service account from the IAM role. Default to the job/application namespace specified. Note: If jobs are running in a different namespace than the operator installation namespace, this parameter needs to be set as the namespace that the operator is running on. |
+| `--service-account-name` | string | no | Specify the service account name that you want to dissociate with the IAM role. By default, Amazon EMR on EKS service accounts will be used for association. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr-containers/delete-role-associations.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr-containers/delete-role-associations.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 - This command deletes the EKS Pod Identity associations it targets; confirm the cluster, namespace, and role before running it.
 
 ## Related

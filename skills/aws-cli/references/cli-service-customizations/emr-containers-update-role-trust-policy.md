@@ -79,23 +79,6 @@ You can use the **–dry-run** option to print the merged trust policy document 
 [--help]
 ```
 
-### Options
-
-`--cluster-name` (string) [required]
-Specify the name of the Amazon EKS cluster with which the IAM Role would be used.
-
-`--namespace` (string) [required]
-Specify the namespace from the Amazon EKS cluster with which the IAM Role would be used.
-
-`--role-name` (string) [required]
-Specify the IAM Role name that you want to usewith Amazon EMR on EKS.
-
-`--iam-endpoint` (string)
-The IAM endpoint to call for updating the role trust policy. This is optional and should only bespecified when a custom endpoint should be calledfor IAM operations.
-
-`--dry-run` (boolean)
-Print the merged trust policy document tostdout instead of updating the role trustpolicy directly.
-
 ### Examples
 
 #### NOTE
@@ -133,11 +116,21 @@ Successfully updated trust policy of role example_iam_role.
 
 For more information, see [Update the trust policy of the job execution role](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-trust-policy.html) in the *Amazon EMR on EKS Development Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-name` | string | yes | Specify the name of the Amazon EKS cluster with which the IAM Role would be used. |
+| `--namespace` | string | yes | Specify the namespace from the Amazon EKS cluster with which the IAM Role would be used. |
+| `--role-name` | string | yes | Specify the IAM Role name that you want to usewith Amazon EMR on EKS. |
+| `--iam-endpoint` | string | no | The IAM endpoint to call for updating the role trust policy. This is optional and should only bespecified when a custom endpoint should be calledfor IAM operations. |
+| `--dry-run` | boolean | no | Print the merged trust policy document tostdout instead of updating the role trustpolicy directly. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr-containers/update-role-trust-policy.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr-containers/update-role-trust-policy.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 - This command modifies the trust policy of an IAM role; review the resulting trust relationship before using the role.
 
 ## Related

@@ -6,11 +6,23 @@ source: https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html
 
 ## Signature / Usage
 
-### Options
+The synopsis and the first options of `create-cluster` are in part 1; this part continues the options.
 
-`--kerberos-attributes` (structure)
+## Options / Props
 
-> Specifies required cluster attributes for Kerberos when Kerberos authentication is enabled in the specified `--security-configuration` . Takes the following arguments:
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--kerberos-attributes` | structure | no | Specifies required cluster attributes for Kerberos when Kerberos authentication is enabled in the specified `--security-configuration` . Takes the following arguments: |
+| `--step-concurrency-level` | integer | no | This command specifies the step concurrency level of the cluster.Default is 1 which is non-concurrent. |
+| `--step-execution-role-arn` | string | no | The IAM role ARN that will be used to execute steps on the cluster. This parameter applies only to steps included in the `Steps` parameter of this RunJobFlow request. It does not apply to steps added later to the cluster. |
+| `--managed-scaling-policy` | structure | no | Managed scaling policy for an Amazon EMR cluster. The policy specifies the limits for resources that can be added or terminated from a cluster. You can specify the ComputeLimits which include the MaximumCapacityUnits, MaximumCoreCapacityUnits, MinimumCapacityUnits, MaximumOnDemandCapacityUnits and UnitType. For an InstanceFleet cluster, the UnitType must be InstanceFleetUnits. For InstanceGroup clusters, the UnitType can be either VCPU or Instances. |
+| `--placement-group-configs` | list | no | Placement group configuration for an Amazon EMR cluster. The configuration specifies the EC2 placement group strategy associated with each EMR Instance Role. |
+| `--auto-termination-policy` | structure | no | Auto termination policy for an Amazon EMR cluster. The configuration specifies the termination idle timeoutthreshold for an cluster. |
+| `--monitoring-configuration` | structure | no | Monitoring configuration for an Amazon EMR cluster. The configuration specifies CloudWatch logging settings and S3 logging settings for the cluster. You can configure the CloudWatchLogConfiguration which includes the Enabled flag (required), LogGroupName, LogStreamNamePrefix, EncryptionKeyArn, and LogTypes. The LogTypes parameter is a map of log type categories (e.g., “STEP_LOGS”, “SPARK_DRIVER”, “SPARK_EXECUTOR”) to a list of file names (e.g., “STDOUT”, “STDERR”).You can also configure the S3LoggingConfiguration which includes the LogTypeUploadPolicy parameter. The LogTypeUploadPolicy is a map of log type categories (e.g., “system-logs”, “application-logs”, “persistent-ui-logs”) to upload policies (e.g., “emr-managed”, “on-customer-s3only”, “disabled”). |
+| `--extended-support` \| `--no-extended-support` | boolean | no | Reserved. |
+| `--session-enabled` \| `--no-session-enabled` | boolean | no | Indicates whether Spark Connect sessions are enabled on the cluster. When set, you can start Spark Connect sessions on this cluster using the `start-session` command. This setting is immutable after cluster creation. Requires EMR release emr-spark-8.0.0 or later. |
+
+### `--kerberos-attributes`
 
 > - `Realm` - Specifies the name of the Kerberos realm to which all nodes in a cluster belong. For example, `Realm=EC2.INTERNAL` .
 > - `KdcAdminPassword` - Specifies the password used within the cluster for the kadmin service, which maintains Kerberos principals, password policies, and keytabs for the cluster.
@@ -56,16 +68,7 @@ JSON Syntax:
 }
 ```
 
-`--step-concurrency-level` (integer)
-This command specifies the step concurrency level of the cluster.Default is 1 which is non-concurrent.
-
-`--step-execution-role-arn` (string)
-
-> The IAM role ARN that will be used to execute steps on the cluster. This parameter applies only to steps included in the `Steps` parameter of this RunJobFlow request. It does not apply to steps added later to the cluster.
-
-`--managed-scaling-policy` (structure)
-
-> Managed scaling policy for an Amazon EMR cluster. The policy specifies the limits for resources that can be added or terminated from a cluster. You can specify the ComputeLimits which include the MaximumCapacityUnits, MaximumCoreCapacityUnits, MinimumCapacityUnits, MaximumOnDemandCapacityUnits and UnitType. For an InstanceFleet cluster, the UnitType must be InstanceFleetUnits. For InstanceGroup clusters, the UnitType can be either VCPU or Instances.
+### `--managed-scaling-policy`
 
 > ComputeLimits -> (structure)
 
@@ -132,9 +135,7 @@ JSON Syntax:
 }
 ```
 
-`--placement-group-configs` (list)
-
-> Placement group configuration for an Amazon EMR cluster. The configuration specifies the EC2 placement group strategy associated with each EMR Instance Role.
+### `--placement-group-configs`
 
 > Currently, we support placement group only for `MASTER` role with `SPREAD` strategy by default. You can opt-in by passing `--placement-group-configs InstanceRole=MASTER` during cluster creation.
 
@@ -179,9 +180,7 @@ JSON Syntax:
 ]
 ```
 
-`--auto-termination-policy` (structure)
-
-> Auto termination policy for an Amazon EMR cluster. The configuration specifies the termination idle timeoutthreshold for an cluster.
+### `--auto-termination-policy`
 
 > > IdleTimeout -> (long)
 
@@ -201,9 +200,7 @@ JSON Syntax:
 }
 ```
 
-`--monitoring-configuration` (structure)
-
-> Monitoring configuration for an Amazon EMR cluster. The configuration specifies CloudWatch logging settings and S3 logging settings for the cluster. You can configure the CloudWatchLogConfiguration which includes the Enabled flag (required), LogGroupName, LogStreamNamePrefix, EncryptionKeyArn, and LogTypes. The LogTypes parameter is a map of log type categories (e.g., “STEP_LOGS”, “SPARK_DRIVER”, “SPARK_EXECUTOR”) to a list of file names (e.g., “STDOUT”, “STDERR”).You can also configure the S3LoggingConfiguration which includes the LogTypeUploadPolicy parameter. The LogTypeUploadPolicy is a map of log type categories (e.g., “system-logs”, “application-logs”, “persistent-ui-logs”) to upload policies (e.g., “emr-managed”, “on-customer-s3only”, “disabled”).
+### `--monitoring-configuration`
 
 > CloudWatchLogConfiguration -> (structure)
 
@@ -274,21 +271,13 @@ JSON Syntax:
 }
 ```
 
-`--extended-support` | `--no-extended-support` (boolean)
-
-> Reserved.
-
-`--session-enabled` | `--no-session-enabled` (boolean)
-
-> Indicates whether Spark Connect sessions are enabled on the cluster. When set, you can start Spark Connect sessions on this cluster using the `start-session` command. This setting is immutable after cluster creation. Requires EMR release emr-spark-8.0.0 or later.
-
 ## Notes
 
 - Part 2 of 3 of https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - This command page is split into three parts at option and example boundaries; the content keeps the source order.
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 - `--kerberos-attributes` takes password values; the examples in part 3 use placeholder passwords, so supply your own secrets instead of copying them.
 
 ## Related

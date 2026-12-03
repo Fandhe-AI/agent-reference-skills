@@ -40,20 +40,6 @@ Monitors the progress of resource creation for an ECS Express Gateway Service. T
 [--help]
 ```
 
-### Options
-
-`--service-arn` (string) [required]
-The short name or full Amazon Resource Name (ARN) of the service to monitor.
-
-`--resource-view` (string)
-Specifies which resources to display during monitoring. RESOURCE (default) - Combines resources from all active configurations of the service and displays the live status of load balancers, security groups, target groups, etc. DEPLOYMENT - Determines the resources that are being added or removed as part of the latest service deployment, and displays their live statuses.
-
-`--mode` (string)
-Display mode for monitoring output. INTERACTIVE (default if TTY available) - Real-time display with spinner and keyboard navigation. TEXT-ONLY - Text output with timestamps and change detection (works without TTY).
-
-`--timeout` (integer)
-Maximum time in minutes to monitor the service. Default is 30 minutes.
-
 ### Examples
 
 #### NOTE
@@ -108,11 +94,20 @@ The command requires a terminal (TTY) and will continue monitoring until manuall
 
 For more information, see [Express Gateway Service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html) in the *Amazon Elastic Container Service Developer Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--service-arn` | string | yes | The short name or full Amazon Resource Name (ARN) of the service to monitor. |
+| `--resource-view` | string | no | Specifies which resources to display during monitoring. RESOURCE (default) - Combines resources from all active configurations of the service and displays the live status of load balancers, security groups, target groups, etc. DEPLOYMENT - Determines the resources that are being added or removed as part of the latest service deployment, and displays their live statuses. |
+| `--mode` | string | no | Display mode for monitoring output. INTERACTIVE (default if TTY available) - Real-time display with spinner and keyboard navigation. TEXT-ONLY - Text output with timestamps and change detection (works without TTY). |
+| `--timeout` | integer | no | Maximum time in minutes to monitor the service. Default is 30 minutes. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/monitor-express-gateway-service.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/ecs/monitor-express-gateway-service.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 

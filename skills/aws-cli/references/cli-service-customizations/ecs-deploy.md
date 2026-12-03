@@ -42,35 +42,28 @@ Deploys a new task definition to the specified ECS service. Only services that u
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`--service` (string) [required]
-The short name or full Amazon Resource Name (ARN) of the service to update
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--service` | string | yes | The short name or full Amazon Resource Name (ARN) of the service to update |
+| `--task-definition` | string | yes | The file path where your task definition file is located. The format of the file must be the same as the JSON output of: |
+| `--codedeploy-appspec` | string | yes | The file path where your AWS CodeDeploy appspec file is located. The appspec file may be in JSON or YAML format. The `TaskDefinition` property will be updated within the appspec with the newly registered task definition ARN, overwriting any placeholder values in the file. |
+| `--cluster` | string | no | The short name or full Amazon Resource Name (ARN) of the cluster that your service is running within. If you do not specify a cluster, the “default” cluster is assumed. |
+| `--codedeploy-application` | string | no | The name of the AWS CodeDeploy application to use for the deployment. The specified application must use the ‘ECS’ compute platform. If you do not specify an application, the application name `AppECS-[CLUSTER_NAME]-[SERVICE_NAME]` is assumed. |
+| `--codedeploy-deployment-group` | string | no | The name of the AWS CodeDeploy deployment group to use for the deployment. The specified deployment group must be associated with the specified ECS service and cluster. If you do not specify a deployment group, the deployment group name `DgpECS-[CLUSTER_NAME]-[SERVICE_NAME]` is assumed. |
 
-`--task-definition` (string) [required]
-The file path where your task definition file is located. The format of the file must be the same as the JSON output of:
+### `--task-definition`
 
 ```bash
 aws ecs register-task-definition --generate-cli-skeleton
 ```
 
-`--codedeploy-appspec` (string) [required]
-The file path where your AWS CodeDeploy appspec file is located. The appspec file may be in JSON or YAML format. The `TaskDefinition` property will be updated within the appspec with the newly registered task definition ARN, overwriting any placeholder values in the file.
-
-`--cluster` (string)
-The short name or full Amazon Resource Name (ARN) of the cluster that your service is running within. If you do not specify a cluster, the “default” cluster is assumed.
-
-`--codedeploy-application` (string)
-The name of the AWS CodeDeploy application to use for the deployment. The specified application must use the ‘ECS’ compute platform. If you do not specify an application, the application name `AppECS-[CLUSTER_NAME]-[SERVICE_NAME]` is assumed.
-
-`--codedeploy-deployment-group` (string)
-The name of the AWS CodeDeploy deployment group to use for the deployment. The specified deployment group must be associated with the specified ECS service and cluster. If you do not specify a deployment group, the deployment group name `DgpECS-[CLUSTER_NAME]-[SERVICE_NAME]` is assumed.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/deploy.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/ecs/deploy.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 

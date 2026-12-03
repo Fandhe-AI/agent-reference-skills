@@ -39,99 +39,6 @@ Add a list of steps to a cluster.
 [--help]
 ```
 
-### Options
-
-`--cluster-id` (string) [required]
-
-> A unique string that identifies a cluster. The `create-cluster` command returns this identifier. You can use the `list-clusters` command to get cluster IDs.
-
-`--steps` (list) [required]
-
-> Specifies a list of steps to be executed by the cluster. Steps run only on the master node after applications are installed and are used to submit work to a cluster. A step can be specified using the shorthand syntax, by referencing a JSON file or by specifying an inline JSON structure. `Args` supplied with steps should be a comma-separated list of values (`Args=arg1,arg2,arg3` ) or a bracket-enclosed list of values and key-value pairs (`Args=[arg1,arg2=value,arg4` ).
-
-> (structure)
-
-> > Type -> (string)
-
-> > > The type of a step to be added to the cluster.
-
-> > > Possible values:
-
-> > > - `CUSTOM_JAR`
-> > > - `STREAMING`
-> > > - `HIVE`
-> > > - `PIG`
-> > > - `IMPALA`
-
-> > Name -> (string)
-
-> > > The name of the step.
-
-> > ActionOnFailure -> (string)
-
-> > > The action to take if the cluster step fails.
-
-> > > Possible values:
-
-> > > - `TERMINATE_CLUSTER`
-> > > - `CANCEL_AND_WAIT`
-> > > - `CONTINUE`
-
-> > Jar -> (string)
-
-> > > A path to a JAR file run during the step.
-
-> > Args -> (list)
-
-> > > A list of command line arguments to pass to the step.
-
-> > > (string)
-
-> > MainClass -> (string)
-
-> > > The name of the main class in the specified Java file. If not specified, the JAR file should specify a Main-Class in its manifest file.
-
-> > Properties -> (string)
-
-> > > A list of Java properties that are set when the step runs. You can use these properties to pass key value pairs to your main function.
-
-> > LogUri -> (string)
-
-> > > The Amazon S3 destination URI for log publishing. If not specified, the cluster logging location is used.
-
-> > EncryptionKeyArn -> (string)
-
-> > > The KMS key ARN to encrypt the logs published to the given Amazon S3 destination. If not specified, the cluster KMS key is used.
-
-Shorthand Syntax:
-
-```
-Type=string,Name=string,ActionOnFailure=string,Jar=string,Args=string,string,MainClass=string,Properties=string,LogUri=string,EncryptionKeyArn=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Type": "CUSTOM_JAR"|"STREAMING"|"HIVE"|"PIG"|"IMPALA",
-    "Name": "string",
-    "ActionOnFailure": "TERMINATE_CLUSTER"|"CANCEL_AND_WAIT"|"CONTINUE",
-    "Jar": "string",
-    "Args": ["string", ...],
-    "MainClass": "string",
-    "Properties": "string",
-    "LogUri": "string",
-    "EncryptionKeyArn": "string"
-  }
-  ...
-]
-```
-
-`--execution-role-arn` (string)
-
-> You must grant the execution role the permissions needed to access the same IAM resources that the step can access. The execution role can be a cross-account IAM Role.
-
 ### Examples
 
 #### NOTE
@@ -369,11 +276,100 @@ Output:
 
 For more information, see [Submit work to an Amazon EMR cluster](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-work-with-steps.html) in the *Amazon EMR Management Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--cluster-id` | string | yes | A unique string that identifies a cluster. The `create-cluster` command returns this identifier. You can use the `list-clusters` command to get cluster IDs. |
+| `--steps` | list | yes | Specifies a list of steps to be executed by the cluster. Steps run only on the master node after applications are installed and are used to submit work to a cluster. A step can be specified using the shorthand syntax, by referencing a JSON file or by specifying an inline JSON structure. `Args` supplied with steps should be a comma-separated list of values (`Args=arg1,arg2,arg3` ) or a bracket-enclosed list of values and key-value pairs (`Args=[arg1,arg2=value,arg4` ). |
+| `--execution-role-arn` | string | no | You must grant the execution role the permissions needed to access the same IAM resources that the step can access. The execution role can be a cross-account IAM Role. |
+
+### `--steps`
+
+> (structure)
+
+> > Type -> (string)
+
+> > > The type of a step to be added to the cluster.
+
+> > > Possible values:
+
+> > > - `CUSTOM_JAR`
+> > > - `STREAMING`
+> > > - `HIVE`
+> > > - `PIG`
+> > > - `IMPALA`
+
+> > Name -> (string)
+
+> > > The name of the step.
+
+> > ActionOnFailure -> (string)
+
+> > > The action to take if the cluster step fails.
+
+> > > Possible values:
+
+> > > - `TERMINATE_CLUSTER`
+> > > - `CANCEL_AND_WAIT`
+> > > - `CONTINUE`
+
+> > Jar -> (string)
+
+> > > A path to a JAR file run during the step.
+
+> > Args -> (list)
+
+> > > A list of command line arguments to pass to the step.
+
+> > > (string)
+
+> > MainClass -> (string)
+
+> > > The name of the main class in the specified Java file. If not specified, the JAR file should specify a Main-Class in its manifest file.
+
+> > Properties -> (string)
+
+> > > A list of Java properties that are set when the step runs. You can use these properties to pass key value pairs to your main function.
+
+> > LogUri -> (string)
+
+> > > The Amazon S3 destination URI for log publishing. If not specified, the cluster logging location is used.
+
+> > EncryptionKeyArn -> (string)
+
+> > > The KMS key ARN to encrypt the logs published to the given Amazon S3 destination. If not specified, the cluster KMS key is used.
+
+Shorthand Syntax:
+
+```
+Type=string,Name=string,ActionOnFailure=string,Jar=string,Args=string,string,MainClass=string,Properties=string,LogUri=string,EncryptionKeyArn=string ...
+```
+
+JSON Syntax:
+
+```json
+[
+  {
+    "Type": "CUSTOM_JAR"|"STREAMING"|"HIVE"|"PIG"|"IMPALA",
+    "Name": "string",
+    "ActionOnFailure": "TERMINATE_CLUSTER"|"CANCEL_AND_WAIT"|"CONTINUE",
+    "Jar": "string",
+    "Args": ["string", ...],
+    "MainClass": "string",
+    "Properties": "string",
+    "LogUri": "string",
+    "EncryptionKeyArn": "string"
+  }
+  ...
+]
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/add-steps.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/add-steps.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are in the Options / Props table (one row per option, first paragraph of the description); the remaining paragraphs, lists and code of an option are kept verbatim under a `###` heading named after the option.
 
 ## Related
 
