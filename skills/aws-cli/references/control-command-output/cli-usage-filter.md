@@ -513,8 +513,10 @@ To filter for specific values in a list, you use a filter expression as shown in
 
 **Syntax**
 
+Adapted (not in the official docs): the opening bracket and list name are added to the syntax (`<listName>[?<expression> <comparator> <expression>]`).
+
 ```
-? <expression> <comparator> <expression>]
+<listName>[?<expression> <comparator> <expression>]
 ```
 
 Expression comparators include `==`, `!=`, `<`, `<=`, `>`, and `>=` . The following example filters for the `VolumeIds` for all `Volumes` in an `Attached``State`.
@@ -566,8 +568,10 @@ You can pipe results of a filter to a new list, and then filter the result with 
 
 **Syntax**
 
+Adapted (not in the official docs): the stray trailing `]` is removed from the syntax.
+
 ```
-<expression> | <expression>] 
+<expression> | <expression>
 ```
 
 The following example takes the filter results of the `Volumes[*].Attachments[].InstanceId` expression and outputs the first result in the array. 
@@ -916,9 +920,11 @@ You can use server-side and client-side filtering together. Server-side filterin
 
 The following example lists Amazon EC2 volumes using both server-side and client-side filtering. The service filters a list of all attached volumes in the `us-west-2a` Availability Zone. The `--query` parameter further limits the output to only those volumes with a `Size` value that is larger than 50, and shows only the specified fields with user-defined names.
 
+Adapted (not in the official docs): the server-side filter name `status` (volume state, which is never `attached`) is changed to `attachment.status`.
+
 ```BASH
 $ aws ec2 describe-volumes \
-    --filters "Name=availability-zone,Values=us-west-2a" "Name=status,Values=attached" \
+    --filters "Name=availability-zone,Values=us-west-2a" "Name=attachment.status,Values=attached" \
     --query 'Volumes[?Size > `50`].{Id:VolumeId,Size:Size,Type:VolumeType}'
 [
     {
@@ -984,6 +990,7 @@ The `jq` utility provides you a way to transform your output on the client-side 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
+- Corrected from the official docs: the filter-expression syntax is `<listName>[?<expression> <comparator> <expression>]` (the source omits `<listName>[` and the `?` is detached), the pipe syntax is `<expression> | <expression>` (the source has a stray `]`), and the `describe-volumes` server-side filter is `attachment.status` (the source uses `status`).
 
 ## Related
 

@@ -90,8 +90,8 @@ AWS CLI version 2 provides the use of a client-side pager program for output. By
 
 In order of precedence, you can specify the output pager in the following ways:
 
-- Using the `cli_pager` setting in the `config` file in the `default` or named profile.
 - Using the `AWS_PAGER` environment variable.
+- Using the `cli_pager` setting in the `config` file in the `default` or named profile.
 - Using the `PAGER` environment variable.
 
 In order of precedence, you can disable all use of an external paging program in the following ways:
@@ -182,6 +182,7 @@ For more information on `more` flags, see `[more](https://docs.microsoft.com/en-
 
 ## Notes
 
+- Corrected from the official docs: this page lists `cli_pager` above `AWS_PAGER`, but the environment-variables page states that `AWS_PAGER` overrides the `cli_pager` profile setting, so the order here is `AWS_PAGER`, `cli_pager`, `PAGER` (see `configure-the-aws-cli/cli-configure-envvars.md`).
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings or labels, the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.

@@ -282,7 +282,9 @@ You might need to add the `aws` executable to your operating system's `PATH` env
 
 1. Choose **PATH**, and then choose **Edit**.
 
-1. Add the path you found in the first step into the **Variable value** field, for example, **{{C:\\Program Files\\Amazon\\AWSCLIV2\\aws.exe}}**.
+Adapted (not in the official docs): the example is the parent directory of `aws.exe`, because `PATH` entries must be directories, not the executable file.
+
+1. Add the directory containing `aws.exe` into the **Variable value** field, for example, **{{C:\\Program Files\\Amazon\\AWSCLIV2}}**.
 
 1. Choose **OK** twice to apply the new settings.
 
@@ -561,6 +563,7 @@ For additional help with your AWS CLI issues, visit the [AWS CLI community](http
 
 ## Notes
 
+- Adapted from the official docs: the Windows `PATH` example uses the directory `C:\Program Files\Amazon\AWSCLIV2` instead of the path to `aws.exe`.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the Topics list is omitted, the "Back to top" links are omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.

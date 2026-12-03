@@ -159,20 +159,24 @@ myip =
 
 The following script example calls the previous `aws myip` alias to authorize your IP address for an Amazon EC2 security group ingress.
 
+Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+
 ```
 authorize-my-ip =
   !f() {
     ip=$(aws myip)
-    aws ec2 authorize-security-group-ingress --group-id ${1} --cidr $ip/32 --protocol tcp --port 22
+    aws ec2 authorize-security-group-ingress --group-id "${1}" --cidr "${ip}/32" --protocol tcp --port 22
   }; f
 ```
 
 When you call aliases that use bash scripting, the variables are always passed in the order that you entered them. In bash scripting, the variable names are not taken into consideration, only the order they appear. In the following `textalert` alias example, the variable for the `--message` option is first and `--phone-number` option is second.
 
+Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+
 ```
 textalert =
   !f() {
-    aws sns publish --message "${1}" --phone-number ${2}
+    aws sns publish --message "${1}" --phone-number "${2}"
   }; f
 ```
 
@@ -220,17 +224,21 @@ $ aws ec2 regions
 
 When you call aliases that use bash scripting, variables are passed in the order they are entered. In bash scripting, the name of the variables are not taken into consideration, only the order they appear. For example, in the following `textalert` alias, the variable for the option `--message` is first and `--phone-number` is second.
 
+Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+
 ```
 textalert =
   !f() {
-    aws sns publish --message "${1}" --phone-number ${2}
+    aws sns publish --message "${1}" --phone-number "${2}"
   }; f
 ```
 
 When you call the `textalert` alias, you need to pass variables in the same order as they are run in the alias. In the following example we use the variables `$message` and `$phone`. The `$message` variable is passed as `${1}` for the `--message` option and the `$phone` variable is passed as `${2}` for the `--phone-number` option. This results in successfully calling the `textalert` alias to send a message.
 
+Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+
 ```
-$ aws textalert $message $phone
+$ aws textalert "$message" "$phone"
 {
     "MessageId": "1ab2cd3e4-fg56-7h89-i01j-2klmn34567"
 }
@@ -238,8 +246,10 @@ $ aws textalert $message $phone
 
 In the following example, the order is switched when calling the alias to `$phone` and `$message`. The `$phone` variable is passed as `${1}` for the `--message` option and the `$message` variable is passed as `${2}` for the `--phone-number` option. Since the variables are out of order, the alias passes the variables incorrectly. This causes an error because the contents of `$message` do not match the phone number formatting requirements for the `--phone-number` option.
 
+Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+
 ```
-$ aws textalert $phone $message
+$ aws textalert "$phone" "$message"
 usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
 To see help text, you can run:
 
@@ -316,7 +326,7 @@ The [AWS CLI alias repository](https://github.com/awslabs/awscli-aliases) on *Gi
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings or labels, the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Safety: the `cp` / `copy` commands of the repository example overwrite an existing `alias` file in the configuration folder, as the Warning states; change the destination if you already have one.
-- Safety: the `authorize-my-ip` alias calls `aws ec2 authorize-security-group-ingress`, which adds an ingress rule (tcp/22 from your current IP, `/32`) to the security group whose ID you pass as the first argument; pass your own group ID. The bash aliases use unquoted `${1}` / `$ip` as written in the source.
+- Safety: the `authorize-my-ip` alias calls `aws ec2 authorize-security-group-ingress`, which adds an ingress rule (tcp/22 from your current IP, `/32`) to the security group whose ID you pass as the first argument; pass your own group ID. The bash aliases quote `"${1}"` / `"${2}"` / `"${ip}"` (Adapted from the source, which leaves them unquoted).
 
 ## Related
 

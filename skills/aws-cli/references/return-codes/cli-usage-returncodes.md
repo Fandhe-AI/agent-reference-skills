@@ -48,7 +48,7 @@ The following are the return code values that can be returned at the end of runn
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-returncodes.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings or labels; the text is unchanged.
-- The `wait` pages under `cli-waiters` state that a waiter exits with return code 255 after 5 failed checks, which matches the 255 row above.
+- The `wait` pages under `cli-waiters` state that a waiter exits with return code 255 when it fails (for example, when the maximum number of attempts is exceeded), which matches the 255 row above. The maximum number of attempts differs per waiter (for example, 40 for the `ec2` waiters in `cli-waiters/ec2-1.md`).
 
 ## Related
 

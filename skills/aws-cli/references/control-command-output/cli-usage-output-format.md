@@ -243,12 +243,14 @@ i-6fc67758
 
 The following example goes a step further and shows not only how to filter the output, but how to use that output to automate changing instance types for each stopped instance.
 
+Adapted (not in the official docs): `$line` is quoted as `"${line}"`.
+
 ```BASH
 $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].[State.Name, InstanceId]' --output text |
 > grep stopped |
 > awk '{print $2}' |
 > while read line;
-> do aws ec2 modify-instance-attribute --instance-id $line --instance-type '{"Value": "m1.medium"}';
+> do aws ec2 modify-instance-attribute --instance-id "${line}" --instance-type '{"Value": "m1.medium"}';
 > done
 ```
 
@@ -357,12 +359,14 @@ $ echo $?
 
 This is particularly useful in shell scripts where you want to verify a resource exists without capturing output:
 
+Adapted (not in the official docs): stderr is no longer discarded and the failure message does not claim the bucket is missing, because `head-bucket` also fails on access-denied, network, and credential errors.
+
 ```BASH
 #!/bin/bash
-if aws s3api head-bucket --bucket my-bucket --output off 2>/dev/null; then
+if aws s3api head-bucket --bucket my-bucket --output off; then
     echo "Bucket exists"
 else
-    echo "Bucket does not exist"
+    echo "Could not confirm that the bucket exists (see the error above for the cause)"
 fi
 ```
 
