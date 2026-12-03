@@ -76,6 +76,8 @@ The following summarizes the flow for creating a stack from the template:
 
    The following sample data shows what a custom resource might include in a response:
 
+   Adapted (not in the official docs): the trailing comma after `"OutputName2"` is removed so the JSON is valid.
+
    ```json
    {
       "Status" : "SUCCESS",
@@ -85,7 +87,7 @@ The following summarizes the flow for creating a stack from the template:
       "PhysicalResourceId" : "TestResource1",
       "Data" : {
          "OutputName1" : "Value1",
-         "OutputName2" : "Value2",
+         "OutputName2" : "Value2"
       }
    }
    ```
@@ -124,6 +126,7 @@ These resource types include:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-resource-types.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-supplied-resource-types.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Extend your template's capabilities with CloudFormation-supplied resource types" (decision 2026-12-02).
+- Corrected from the official docs: the example response JSON had a trailing comma after the last `Data` entry (invalid JSON); it is removed.
 
 ## Related
 

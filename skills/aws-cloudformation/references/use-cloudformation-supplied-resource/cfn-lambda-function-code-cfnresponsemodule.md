@@ -128,6 +128,8 @@ ZipFile: |
 
 The following is the response module source code for the Node.js functions if the handler is asynchronous. Review it to understand what the module does and for help with implementing your own response functions.
 
+Adapted (not in the official docs): the example converts the error with `String(error)` before masking and uses `Buffer.byteLength(responseBody, "utf8")` for `content-length`; see Notes.
+
 ```js
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
@@ -162,7 +164,7 @@ exports.send = function(event, context, responseStatus, responseData, physicalRe
             method: "PUT",
             headers: {
                 "content-type": "",
-                "content-length": responseBody.length
+                "content-length": Buffer.byteLength(responseBody, "utf8")
             }
         };
 
@@ -172,7 +174,7 @@ exports.send = function(event, context, responseStatus, responseData, physicalRe
         });
 
         request.on("error", function(error) {
-            console.log("send(..) failed executing https.request(..): " + maskCredentialsAndSignature(error));
+            console.log("send(..) failed executing https.request(..): " + maskCredentialsAndSignature(String(error)));
             reject(context.done(error));
         });
 
@@ -190,6 +192,8 @@ function maskCredentialsAndSignature(message) {
 #### Node.js source code
 
 The following is the response module source code for the Node.js functions if the handler is not asynchronous. Review it to understand what the module does and for help with implementing your own response functions.
+
+Adapted (not in the official docs): the example adds the missing `maskCredentialsAndSignature` definition, converts the error with `String(error)` before masking and uses `Buffer.byteLength(responseBody, "utf8")` for `content-length`; see Notes.
 
 ```js
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -224,7 +228,7 @@ exports.send = function(event, context, responseStatus, responseData, physicalRe
         method: "PUT",
         headers: {
             "content-type": "",
-            "content-length": responseBody.length
+            "content-length": Buffer.byteLength(responseBody, "utf8")
         }
     };
 
@@ -234,18 +238,25 @@ exports.send = function(event, context, responseStatus, responseData, physicalRe
     });
 
     request.on("error", function(error) {
-        console.log("send(..) failed executing https.request(..): " + maskCredentialsAndSignature(error));
+        console.log("send(..) failed executing https.request(..): " + maskCredentialsAndSignature(String(error)));
         context.done();
     });
 
     request.write(responseBody);
     request.end();
 }
+
+function maskCredentialsAndSignature(message) {
+    return message.replace(/X-Amz-Credential=[^&\s]+/i, 'X-Amz-Credential=*****')
+        .replace(/X-Amz-Signature=[^&\s]+/i, 'X-Amz-Signature=*****');
+}
 ```
 
 #### Python source code
 
 The following is the response module source code for Python functions:
+
+Adapted (not in the official docs): the example converts the exception with `str(e)` before masking.
 
 ```python
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -293,7 +304,7 @@ def send(event, context, responseStatus, responseData, physicalResourceId=None, 
 
     except Exception as e:
 
-        print("send(..) failed executing http.request(..):", mask_credentials_and_signature(e))
+        print("send(..) failed executing http.request(..):", mask_credentials_and_signature(str(e)))
 
 
 def mask_credentials_and_signature(message):
@@ -305,6 +316,7 @@ def mask_credentials_and_signature(message):
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lambda-function-code-cfnresponsemodule.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lambda-function-code-cfnresponsemodule.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the source tags the `import cfnresponse` block with `js` although the statement is the Python import described in the sentence above it; the language tag is kept as in the source.
+- Corrected from the official docs: the non-asynchronous Node.js source calls `maskCredentialsAndSignature` without defining it (definition added); the error object is converted with `String(error)` (Node.js) / `str(e)` (Python) before the string-only masking helper runs; `content-length` uses `Buffer.byteLength(responseBody, "utf8")` because `responseBody.length` counts characters, not bytes.
 
 ## Related
 

@@ -41,6 +41,8 @@ The following example illustrates how to specify parameter values in a module th
 
 This first module, `My::S3::SampleBucketPrivate::MODULE`, will be the child module. It defines two parameters: `BucketName` and `AccessControl`. The values specified for these parameters are used to specify the `BucketName` and `AccessControl` properties of the `AWS::S3::Bucket` resource the module contains. Below is the template fragment for `My::S3::SampleBucketPrivate::MODULE`.
 
+Adapted (not in the official docs): `DeletionPolicy` is moved out of `Properties` to the resource-attribute level (same level as `Type` and `Properties`).
+
 ```yaml
 # My::S3::SampleBucketPrivate::MODULE
 AWSTemplateFormatVersion: 2010-09-09
@@ -55,10 +57,10 @@ Parameters:
 Resources:
   S3Bucket:
     Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
     Properties:
       BucketName: !Ref BucketName
       AccessControl: !Ref AccessControl
-      DeletionPolicy: Retain
       VersioningConfiguration:
         Status: Enabled
 ```
@@ -90,6 +92,7 @@ Module parameters don't support constraint enforcement. To perform constraint ch
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/module-using-params.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/module-using-params.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source places `DeletionPolicy: Retain` under `Properties`, but it is a resource attribute and must sit at the same level as `Type` and `Properties`.
 
 ## Related
 

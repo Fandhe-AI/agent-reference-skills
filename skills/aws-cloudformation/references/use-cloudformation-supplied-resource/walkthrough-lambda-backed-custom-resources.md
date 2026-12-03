@@ -29,6 +29,8 @@ It also defines two outputs:
 
 ### Sample template
 
+Adapted (not in the official docs): the samples below use `WaitSeconds` for the sleep time, a separate `ServiceTimeout`, a narrowed `AllowLogs` policy and a corrected `ZipFile` indentation; see Notes.
+
 You can see the Lambda-backed custom resource sample template with the delay mechanism below:
 
 #### JSON
@@ -53,8 +55,8 @@ You can see the Lambda-backed custom resource sample template with the delay mec
           "PolicyDocument": {
             "Statement": [{
               "Effect": "Allow",
-              "Action": ["logs:*"],
-              "Resource": "*"
+              "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+              "Resource": { "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/*" }
             }]
           }
         }]
@@ -78,7 +80,7 @@ You can see the Lambda-backed custom resource sample template with the delay mec
             "  wait_seconds = 0",
             "  id = str(uuid.uuid1())",
             "  if event[\"RequestType\"] in [\"Create\", \"Update\"]:",
-            "    wait_seconds = int(event[\"ResourceProperties\"].get(\"ServiceTimeout\", 0))",
+            "    wait_seconds = int(event[\"ResourceProperties\"].get(\"WaitSeconds\", 0))",
             "    sleep(wait_seconds)",
             "  response = {",
             "    \"TimeWaited\": wait_seconds,",
@@ -93,7 +95,8 @@ You can see the Lambda-backed custom resource sample template with the delay mec
       "Type": "AWS::CloudFormation::CustomResource",
       "Properties": {
         "ServiceToken": { "Fn::GetAtt": ["CFNWaiter", "Arn"] },
-        "ServiceTimeout": 60
+        "WaitSeconds": 60,
+        "ServiceTimeout": 120
       }
     }
   },
@@ -133,8 +136,10 @@ Resources:
             Statement:
               - Effect: "Allow"
                 Action:
-                  - "logs:*"
-                Resource: "*"
+                  - "logs:CreateLogGroup"
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/*"
   CFNWaiter:
     Type: AWS::Lambda::Function
     Properties:
@@ -143,29 +148,29 @@ Resources:
       Timeout: 900
       Role: !GetAtt LambdaExecutionRole.Arn
       Code:
-        ZipFile:
-          !Sub |
-          from time import sleep
-          import json
-          import cfnresponse
-          import uuid
+        ZipFile: !Sub |
+            from time import sleep
+            import json
+            import cfnresponse
+            import uuid
 
-          def handler(event, context):
-            wait_seconds = 0
-            id = str(uuid.uuid1())
-            if event["RequestType"] in ["Create", "Update"]:
-              wait_seconds = int(event["ResourceProperties"].get("ServiceTimeout", 0))
-              sleep(wait_seconds)
-            response = {
-              "TimeWaited": wait_seconds,
-              "Id": id
-            }
-            cfnresponse.send(event, context, cfnresponse.SUCCESS, response, "Waiter-"+id)
+            def handler(event, context):
+              wait_seconds = 0
+              id = str(uuid.uuid1())
+              if event["RequestType"] in ["Create", "Update"]:
+                wait_seconds = int(event["ResourceProperties"].get("WaitSeconds", 0))
+                sleep(wait_seconds)
+              response = {
+                "TimeWaited": wait_seconds,
+                "Id": id
+              }
+              cfnresponse.send(event, context, cfnresponse.SUCCESS, response, "Waiter-"+id)
   CFNWaiterCustomResource:
     Type: AWS::CloudFormation::CustomResource
     Properties:
       ServiceToken: !GetAtt CFNWaiter.Arn
-      ServiceTimeout: 60
+      WaitSeconds: 60
+      ServiceTimeout: 120
 Outputs:
   TimeWaited:
     Value: !GetAtt CFNWaiterCustomResource.TimeWaited
@@ -190,7 +195,7 @@ The `Role` property uses the `Fn::GetAtt` function to get the ARN of the `Lambda
 The `Code` property defines the function code inline using a Python function. The Python function in the sample template does the following:  
 - Create a unique ID using the UUID
 - Check if the request is a create or update request
-- Sleep for the duration specified for `ServiceTimeout` during `Create` or `Update` requests
+- Sleep for the duration specified for `WaitSeconds` during `Create` or `Update` requests
 - Return the wait time and unique ID
 
 #### JSON
@@ -215,7 +220,7 @@ The `Code` property defines the function code inline using a Python function. Th
             "  wait_seconds = 0",
             "  id = str(uuid.uuid1())",
             "  if event[\"RequestType\"] in [\"Create\", \"Update\"]:",
-            "    wait_seconds = int(event[\"ResourceProperties\"].get(\"ServiceTimeout\", 0))",
+            "    wait_seconds = int(event[\"ResourceProperties\"].get(\"WaitSeconds\", 0))",
             "    sleep(wait_seconds)",
             "  response = {",
             "    \"TimeWaited\": wait_seconds,",
@@ -241,24 +246,23 @@ The `Code` property defines the function code inline using a Python function. Th
       Timeout: 900
       Role: !GetAtt LambdaExecutionRole.Arn
       Code:
-        ZipFile:
-          !Sub |
-          from time import sleep
-          import json
-          import cfnresponse
-          import uuid
+        ZipFile: !Sub |
+            from time import sleep
+            import json
+            import cfnresponse
+            import uuid
 
-          def handler(event, context):
-            wait_seconds = 0
-            id = str(uuid.uuid1())
-            if event["RequestType"] in ["Create", "Update"]:
-              wait_seconds = int(event["ResourceProperties"].get("ServiceTimeout", 0))
-              sleep(wait_seconds)
-            response = {
-              "TimeWaited": wait_seconds,
-              "Id": id
-            }
-            cfnresponse.send(event, context, cfnresponse.SUCCESS, response, "Waiter-"+id)
+            def handler(event, context):
+              wait_seconds = 0
+              id = str(uuid.uuid1())
+              if event["RequestType"] in ["Create", "Update"]:
+                wait_seconds = int(event["ResourceProperties"].get("WaitSeconds", 0))
+                sleep(wait_seconds)
+              response = {
+                "TimeWaited": wait_seconds,
+                "Id": id
+              }
+              cfnresponse.send(event, context, cfnresponse.SUCCESS, response, "Waiter-"+id)
 ...
 ```
 
@@ -285,8 +289,8 @@ The `AWS::IAM:Role` resource creates an execution role for the Lambda function, 
           "PolicyDocument": {
             "Statement": [{
               "Effect": "Allow",
-              "Action": ["logs:*"],
-              "Resource": "*"
+              "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+              "Resource": { "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/*" }
             }]
           }
         }]
@@ -317,13 +321,15 @@ The `AWS::IAM:Role` resource creates an execution role for the Lambda function, 
             Statement:
               - Effect: "Allow"
                 Action:
-                  - "logs:*"
-                Resource: "*"
+                  - "logs:CreateLogGroup"
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/*"
 ...
 ```
 
 [AWS::CloudFormation::CustomResource](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudformation-customresource.html) resource `CFNWaiterCustomResource`  
-The custom resource links to the Lambda function with its ARN using `!GetAtt CFNWaiter.Arn`. It will implement a 60 second wait time for create and update operations, as set in `ServiceTimeout`. The resource will only be invoked for an update operation if the properties are modified.
+The custom resource links to the Lambda function with its ARN using `!GetAtt CFNWaiter.Arn`. It will implement a 60 second wait time for create and update operations, as set in `WaitSeconds` (`ServiceTimeout` is the separate limit on how long CloudFormation waits for the function's response and is set to 120 seconds here so that it exceeds the sleep time). The resource will only be invoked for an update operation if the properties are modified.
 
 #### JSON
 
@@ -333,7 +339,8 @@ The custom resource links to the Lambda function with its ARN using `!GetAtt CFN
       "Type": "AWS::CloudFormation::CustomResource",
       "Properties": {
         "ServiceToken": { "Fn::GetAtt": ["CFNWaiter", "Arn"] },
-        "ServiceTimeout": 60
+        "WaitSeconds": 60,
+        "ServiceTimeout": 120
       }
     }
   },
@@ -348,7 +355,8 @@ The custom resource links to the Lambda function with its ARN using `!GetAtt CFN
     Type: AWS::CloudFormation::CustomResource
     Properties:
       ServiceToken: !GetAtt CFNWaiter.Arn
-      ServiceTimeout: 60
+      WaitSeconds: 60
+      ServiceTimeout: 120
 ...
 ```
 
@@ -421,7 +429,7 @@ It might take several minutes for CloudFormation to create your stack. To monito
 
 If stack creation succeeds, all resources in the stack, such as the Lambda function and custom resource, were created. You have successfully used a Lambda function and custom resource.
 
-If the Lambda function returns an error, view the function's logs in the CloudWatch Logs [console](https://console.aws.amazon.com/cloudwatch/home#logs:). The name of the log stream is the physical ID of the custom resource, which you can find by viewing the stack's resources. For more information, see [View log data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#ViewingLogData) in the *Amazon CloudWatch User Guide*.
+If the Lambda function returns an error, view the function's logs in the CloudWatch Logs [console](https://console.aws.amazon.com/cloudwatch/home#logs:). The log stream name is not the physical ID of the custom resource; open the function's log group (`/aws/lambda/<function name>`, the function name is shown in the stack's resources) and pick the log stream whose time matches the failed request. For more information, see [View log data](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#ViewingLogData) in the *Amazon CloudWatch User Guide*.
 
 ### Cleaning up resources
 
@@ -453,7 +461,7 @@ For an introduction to custom resources and how they work, see [How custom resou
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-lambda-backed-custom-resources.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-lambda-backed-custom-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-lambda.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Lambda-backed custom resources" (decision 2026-12-02).
-- The sample IAM policy `AllowLogs` grants `logs:*` on `"Resource": "*"` (all resources); it is an intentionally broad sample value and should be narrowed to the log group of the function for real use.
+- Adapted from the official docs: the source sample uses `logs:*` on `"Resource": "*"` and a single `ServiceTimeout` property for both the sleep time and the CloudFormation response timeout. Here the IAM policy is limited to `logs:CreateLogGroup` / `logs:CreateLogStream` / `logs:PutLogEvents` on Lambda log groups in the stack's account and Region, the sleep time is a separate `WaitSeconds` property, `ServiceTimeout` is 120 seconds, the YAML `ZipFile: !Sub |` block is indented under its key, and the log-stream explanation no longer claims the stream name is the physical ID.
 
 ## Related
 

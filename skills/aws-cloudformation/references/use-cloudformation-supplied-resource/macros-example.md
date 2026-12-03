@@ -18,15 +18,17 @@ The following sample template contains the definition for our example macro. To 
 
 In this example, assume that the stack created from this template is named `JavaMacroFunc`. Because the macro `Name` property is set to the stack name, the resulting macro is named `JavaMacroFunc` as well.
 
+Adapted (not in the official docs): `Resources` is aligned with the top-level key; see Notes.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
-  Resources:
-    Macro:
-      Type: AWS::CloudFormation::Macro
-      Properties:
-        Name: {{!Sub '${AWS::StackName}'}}
-        Description: {{Adds a blank WaitConditionHandle named WaitHandle}}
-        FunctionName: {{'arn:aws:lambda:us-east-1:012345678910:function:JavaMacroFunc'}}
+Resources:
+  Macro:
+    Type: AWS::CloudFormation::Macro
+    Properties:
+      Name: {{!Sub '${AWS::StackName}'}}
+      Description: {{Adds a blank WaitConditionHandle named WaitHandle}}
+      FunctionName: {{'arn:aws:lambda:us-east-1:012345678910:function:JavaMacroFunc'}}
 ```
 
 ### Using the macro
@@ -131,6 +133,7 @@ Below is the resulting processed template for our example. The `Fn::Transform` i
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Caution: in the first YAML example (the macro definition) `Resources:` and the lines under it are indented below `AWSTemplateFormatVersion`; align them with the top-level keys when you copy the template.
+- Corrected from the official docs: in the macro definition template, `Resources` was indented under `AWSTemplateFormatVersion`; it is now a top-level key.
 
 ## Related
 
