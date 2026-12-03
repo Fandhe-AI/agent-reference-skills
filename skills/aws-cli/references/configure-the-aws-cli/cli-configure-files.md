@@ -715,7 +715,7 @@ Enables the auto-prompt for the AWS CLI version 2. There are two settings that c
   ```
   cli_auto_prompt = on-partial
   ```
-You can override this setting by using the `aws\_cli\_auto\_prompt` environment variable or the `--cli-auto-prompt` and `--no-cli-auto-prompt` command line parameters.  
+You can override this setting by using the `AWS_CLI_AUTO_PROMPT` environment variable or the `--cli-auto-prompt` and `--no-cli-auto-prompt` command line parameters.  
 For information on the AWS CLI version 2 auto-prompt feature, see [Enabling and using command prompts in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-prompting.html).
 
 **`cli_binary_format`**  
@@ -865,7 +865,7 @@ parameter_validation = false
 **`region`**  
 Specifies the AWS Region to send requests to for commands requested using this profile.  
 - You can specify any of the Region codes available for the chosen service as listed in [AWS Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *Amazon Web Services General Reference*.
-- `aws_global` enables you to specify the global endpoint for services that support a global endpoint in addition to Regional endpoints, such as AWS Security Token Service (AWS STS) and Amazon Simple Storage Service (Amazon S3).
+- `aws-global` enables you to specify the global endpoint for services that support a global endpoint in addition to Regional endpoints, such as AWS Security Token Service (AWS STS) and Amazon Simple Storage Service (Amazon S3).
 You can override this value by using the `AWS_REGION` environment variable, `AWS_DEFAULT_REGION` environment variable, or the `--region` command line option.  
 
 ```
@@ -1116,6 +1116,8 @@ When uploading, downloading, or copying a file, the Amazon S3 commands switch to
 - Corrected from the official docs: the `retry_mode` description lists both `standard` and `legacy` as the default; the default is `standard` for the AWS CLI version 2 and `legacy` for version 1, as described in the AWS CLI retries page.
 - Corrected from the official docs: the `sso_region` example `us_west-2` is written `us-west-2` (Region names use hyphens).
 - Corrected from the official docs: the source writes the `config` file setting as `ignore_configure_endpoint_urls`, but the valid name is `ignore_configured_endpoint_urls` (matching `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`); the setting name is corrected in the description and example.
+- Corrected from the official docs: the `region` setting writes the global endpoint value as `aws_global`; the value is `aws-global` (hyphen).
+- Corrected from the official docs: the `cli_auto_prompt` description writes the environment variable as lowercase `aws_cli_auto_prompt`; the variable is `AWS_CLI_AUTO_PROMPT`.
 
 ## Related
 
