@@ -708,6 +708,16 @@ To give your function the permissions it needs to read and delete DynamoDB items
    Total number of old records: 0
    ```
 
+**To restore the recurring schedule**
+
+Adapted (not in the official docs): this restore procedure is added because the one-time change made for testing stays in effect, and running `sam deploy` again does not restore it (the template has not changed, so CloudFormation sees no difference). It applies to both the AWS SAM and the console paths; the console path has no AWS SAM stack to redeploy.
+
+1. Open the [Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console and choose your function (`ScheduledDBMaintenance`).
+
+1. In the **Triggers** section, choose the EventBridge Scheduler trigger you changed (`DynamoDBCleanupSchedule`, or the generated schedule name if you deployed with AWS SAM), then choose **Edit**.
+
+1. For **Schedule type**, choose **Recurring schedule**, enter the cron expression **cron(0 3 1 \* ? \*)**, and choose **Save**.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
@@ -715,6 +725,7 @@ To give your function the permissions it needs to read and delete DynamoDB items
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 - Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`); the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
 - Adapted from the official docs: the testing steps reactivate the `venv` virtual environment before running `test_app.py`, because the earlier step deactivates it and boto3 is installed only there.
+- Adapted from the official docs: the "To restore the recurring schedule" steps are added; the one-time schedule used for testing is not reverted by redeploying with `sam deploy`.
 - On Windows, reactivate the virtual environment with `venv\Scripts\activate` instead of `source venv/bin/activate`.
 - The schedule name `DynamoDBCleanupSchedule` is the name given to the schedule in the console procedure. If you deployed with the AWS SAM template, the `ScheduleV2` event in the template does not set a schedule name, so AWS SAM generates one; in the **Triggers** section, choose the EventBridge Scheduler trigger that AWS SAM created for the function (or find the generated schedule in the EventBridge Scheduler console) instead of looking for `DynamoDBCleanupSchedule`.
 - Destructive: the example function deletes items older than 12 months from the DynamoDB table, and the Python test script reads that table; run them only against the example table created in this tutorial.

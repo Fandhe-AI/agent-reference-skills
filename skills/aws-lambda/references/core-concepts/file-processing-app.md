@@ -721,10 +721,12 @@ This is needed to specify the order in which the tests in the `test_pdf_encrypt.
 
 To run the tests do the following:
 
-1. Ensure that the `pytest` module is installed in your local environment. You can install `pytest` by running the following command:
+1. Ensure that the `pytest` and `boto3` modules are installed in your local environment. The test script imports `boto3` and uses the `order` marker. You can install them by running the following command:
+
+   Adapted (not in the official docs): `boto3` and `pytest-order` are added to the install command, because the test script imports `boto3` and uses `@pytest.mark.order`, and the packages bundled in the Lambda function are not available to the local Python.
 
    ```
-   pip install pytest
+   pip install pytest boto3 pytest-order
    ```
 
 1. Save a PDF file named `test.pdf` in the directory containing the `test_pdf_encrypt.py` and `pytest.ini` files.
