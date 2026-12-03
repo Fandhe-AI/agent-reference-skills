@@ -32,3 +32,15 @@
 | ec2-instance-connect ssh | Connect to your EC2 instance using your OpenSSH client. | [ec2-instance-connect-ssh.md](./ec2-instance-connect-ssh.md) |
 | ecr-public get-login-password | Gets a password for logging in to an Amazon ECR public registry, for use with `docker login --password-stdin`. | [ecr-public-get-login-password.md](./ecr-public-get-login-password.md) |
 | ecr get-login-password | Gets a password for logging in to an Amazon ECR registry, for use with `docker login --password-stdin`. | [ecr-get-login-password.md](./ecr-get-login-password.md) |
+| ecs deploy | Deploys a new task definition to the specified ECS service. | [ecs-deploy.md](./ecs-deploy.md) |
+| ecs monitor-express-gateway-service | Monitors the progress of resource creation for an ECS Express Gateway Service. | [ecs-monitor-express-gateway-service.md](./ecs-monitor-express-gateway-service.md) |
+| eks get-token | Get a token for authentication with an Amazon EKS cluster. | [eks-get-token.md](./eks-get-token.md) |
+| eks update-kubeconfig | Configures kubectl so that you can connect to an Amazon EKS cluster. | [eks-update-kubeconfig.md](./eks-update-kubeconfig.md) |
+| emr-containers create-role-associations | Creates role associations of given IAM role with EMR service accounts such that it can be used with Amazon EMR on EKS with the given namespace from the given EKS cluster. | [emr-containers-create-role-associations.md](./emr-containers-create-role-associations.md) |
+| emr-containers delete-role-associations | Deletes role associations of given IAM role with EMR service accounts such that it will be removed from Amazon EMR on EKS with the given namespace from the given EKS cluster. | [emr-containers-delete-role-associations.md](./emr-containers-delete-role-associations.md) |
+| emr-containers update-role-trust-policy | Updates the trust policy of given IAM role such that it can be used with Amazon EMR on EKS with the given namespace from the given EKS cluster. | [emr-containers-update-role-trust-policy.md](./emr-containers-update-role-trust-policy.md) |
+| emr add-steps | Add a list of steps to a cluster. | [emr-add-steps.md](./emr-add-steps.md) |
+| emr create-cluster (part 1 of 3) | Creates an Amazon EMR cluster with the specified configurations. | [emr-create-cluster-part-1.md](./emr-create-cluster-part-1.md) |
+| emr create-cluster (part 2 of 3) | Creates an Amazon EMR cluster with the specified configurations. | [emr-create-cluster-part-2.md](./emr-create-cluster-part-2.md) |
+| emr create-cluster (part 3 of 3) | Creates an Amazon EMR cluster with the specified configurations. | [emr-create-cluster-part-3.md](./emr-create-cluster-part-3.md) |
+| emr create-default-roles | Creates the default IAM role EMR_EC2_DefaultRole and EMR_DefaultRole which can be used when creating the cluster using the create-cluster command. | [emr-create-default-roles.md](./emr-create-default-roles.md) |
