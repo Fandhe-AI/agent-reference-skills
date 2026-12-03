@@ -63,9 +63,11 @@ For more information on configuring your system using environment variables, see
 
 #### Use JVM system properties
 
+Adapted (not in the official docs): the `aws.sharedCredentialsFile` label below is corrected from "environment variable" to "JVM system property".
+
 For the SDK for Kotlin running on the JVM and for SDK for Java 2.x, you can set the following JVM system properties to change the location or name of these files from the default to a custom value:
 - `config` file JVM system property: **`aws.configFile`**
-- `credentials` file environment variable: **`aws.sharedCredentialsFile`**
+- `credentials` file JVM system property: **`aws.sharedCredentialsFile`**
 
 For instructions on how to set JVM system properties, see [How to set JVM system properties](https://docs.aws.amazon.com/sdkref/latest/guide/jvm-system-properties.html#jvm-sys-props-set). The SDK for Java 1.x does not support these system properties.
 
@@ -74,6 +76,7 @@ For instructions on how to set JVM system properties, see [How to set JVM system
 - Source: https://docs.aws.amazon.com/sdkref/latest/guide/file-location.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/file-location.md; retrieved 2026-12-02; guide Document history latest entry 2026-08-14)
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
+- Corrected from the official docs: the `aws.sharedCredentialsFile` line in the JVM system properties list is labeled "environment variable" in the source, but it is a JVM system property (the environment variable is `AWS_SHARED_CREDENTIALS_FILE`).
 - Corrected from the official docs: the source says a basic file is automatically created by the SDK or tool when the files do not exist. Reading and creating are different: loading does not create the files, and creating them needs an explicit operation such as `aws configure`.
 
 ## Related
