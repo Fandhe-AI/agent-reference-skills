@@ -1,0 +1,34 @@
+# cli-service-customizations
+
+| Name | Description | Path |
+| --- | --- | --- |
+| agent-registry install-skill | Downloads a skill from a registry, verifies it against the SHA-256 digest published on the record, and extracts it into the skills folder of every detected AI coding agent, the agent named by `--agent`, or `--target-directory`. | [agent-registry-install-skill.md](./agent-registry-install-skill.md) |
+| agent-registry list-skills | Lists the skills a registry offers: the name, record id, description and version of each of its `SKILL` records, read with `ListDiscoverableRegistryRecords`, and in `installedFor` the AI coding agents it is installed for. | [agent-registry-list-skills.md](./agent-registry-list-skills.md) |
+| agent-registry sign-out | Signs out of registries that use a custom JWT authorizer. | [agent-registry-sign-out.md](./agent-registry-sign-out.md) |
+| agent-registry uninstall-skill | Uninstalls a skill installed with `install-skill` from the skills folder of every detected AI coding agent, the agent named by `--agent`, or `--target-directory`. | [agent-registry-uninstall-skill.md](./agent-registry-uninstall-skill.md) |
+| cloudformation deploy | Deploys the specified AWS CloudFormation template by creating and then executing a change set. | [cloudformation-deploy.md](./cloudformation-deploy.md) |
+| cloudformation package | Packages the local artifacts (local paths) that your AWS CloudFormation template references. | [cloudformation-package.md](./cloudformation-package.md) |
+| cloudfront sign | Sign a given url. | [cloudfront-sign.md](./cloudfront-sign.md) |
+| cloudfront sign-cookies | Generate CloudFront signed cookies for a given resource. | [cloudfront-sign-cookies.md](./cloudfront-sign-cookies.md) |
+| cloudtrail validate-logs | Validates CloudTrail logs for a given period of time. | [cloudtrail-validate-logs.md](./cloudtrail-validate-logs.md) |
+| cloudtrail verify-query-results | Validates CloudTrail Lake query’s export files. | [cloudtrail-verify-query-results.md](./cloudtrail-verify-query-results.md) |
+| codeartifact login | Sets up the idiomatic tool for your package format to use your CodeArtifact repository. | [codeartifact-login.md](./codeartifact-login.md) |
+| codecommit credential-helper | Provides a SigV4 compatible user name and password for git smart HTTP. These commands are consumed by git and should not be used directly. | [codecommit-credential-helper.md](./codecommit-credential-helper.md) |
+| codecommit credential-helper get | Gets a username SigV4 credential pair based on protocol, host and path provided from standard in. | [codecommit-credential-helper-get.md](./codecommit-credential-helper-get.md) |
+| configservice get-status | Reports the status of all of configuration recorders and delivery channels. | [configservice-get-status.md](./configservice-get-status.md) |
+| configservice subscribe | Subscribes user to AWS Config by creating an AWS Config delivery channel and configuration recorder to track AWS resource configurations. | [configservice-subscribe.md](./configservice-subscribe.md) |
+| datapipeline list-runs | Lists the times the specified pipeline has run. | [datapipeline-list-runs.md](./datapipeline-list-runs.md) |
+| deploy deregister | Removes any tags from the on-premises instance; deregisters the on-premises instance from AWS CodeDeploy; and, unless requested otherwise, deletes the IAM user for the on-premises instance. | [deploy-deregister.md](./deploy-deregister.md) |
+| deploy install | Configures and installs the AWS CodeDeploy Agent on the on-premises instance. | [deploy-install.md](./deploy-install.md) |
+| deploy push | Bundles and uploads to Amazon Simple Storage Service (Amazon S3) an application revision, which is a zip archive file that contains deployable content and an accompanying Application Specification file (AppSpec file). | [deploy-push.md](./deploy-push.md) |
+| deploy register | Creates an IAM user for the on-premises instance, if not provided, and saves the user’s credentials to an on-premises instance configuration file; registers the on-premises instance with AWS CodeDeploy; and optionally adds tags to the on-premises instance. | [deploy-register.md](./deploy-register.md) |
+| deploy uninstall | Uninstalls the AWS CodeDeploy Agent from the on-premises instance. | [deploy-uninstall.md](./deploy-uninstall.md) |
+| dlm create-default-role | Creates the default IAM role which will be used by Lifecycle service. | [dlm-create-default-role.md](./dlm-create-default-role.md) |
+| dsql generate-db-connect-admin-auth-token | Generates an Admin authorization token used to connect to a DSQL database with IAM credentials. | [dsql-generate-db-connect-admin-auth-token.md](./dsql-generate-db-connect-admin-auth-token.md) |
+| dsql generate-db-connect-auth-token | Generates an authorization token used to connect to a DSQL database with IAM credentials. | [dsql-generate-db-connect-auth-token.md](./dsql-generate-db-connect-auth-token.md) |
+| dynamodb wizard | Interactive command for creating and configuring AWS resources. | [dynamodb-wizard.md](./dynamodb-wizard.md) |
+| dynamodb wizard new-table | Wizard that creates a new Amazon DynamoDB table. | [dynamodb-wizard-new-table.md](./dynamodb-wizard-new-table.md) |
+| ec2-instance-connect open-tunnel | Opens a websocket tunnel to the specified EC2 Instance or IP address. | [ec2-instance-connect-open-tunnel.md](./ec2-instance-connect-open-tunnel.md) |
+| ec2-instance-connect ssh | Connect to your EC2 instance using your OpenSSH client. | [ec2-instance-connect-ssh.md](./ec2-instance-connect-ssh.md) |
+| ecr-public get-login-password | Gets a password for logging in to an Amazon ECR public registry, for use with `docker login --password-stdin`. | [ecr-public-get-login-password.md](./ecr-public-get-login-password.md) |
+| ecr get-login-password | Gets a password for logging in to an Amazon ECR registry, for use with `docker login --password-stdin`. | [ecr-get-login-password.md](./ecr-get-login-password.md) |
