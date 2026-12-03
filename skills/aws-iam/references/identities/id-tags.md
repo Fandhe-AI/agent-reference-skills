@@ -113,6 +113,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_user
 
 - Corrected from the official docs: the source says "Tag key values"; the rule and its examples describe tag keys. Case handling of tag values is a separate matter: case is preserved, and comparison in policy conditions depends on the condition operator (for example `StringEquals` is case sensitive, `StringEqualsIgnoreCase` is not).
 - Corrected from the official docs: the source says "tag key values"; corrected to "tag keys" for the same reason.
+- Source inconsistency: IAM workload identity providers and templates reject tag keys that differ only in case (`InvalidInput`); see [Tag agent and workload identity resources](./id-tags-workload-identity.md) (preview).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.html (retrieved 2026-12-02): a policy that grants permission to tag an IAM resource, the subject of this page.
 - Adapted (not in the official docs): the source says "= **."; the space inside the closing emphasis marker was moved outside it (markdownlint MD037).
