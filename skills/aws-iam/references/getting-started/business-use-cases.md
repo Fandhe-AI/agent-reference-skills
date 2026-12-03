@@ -67,6 +67,8 @@ At some point, one of the developers, Paulo Santos, changes job functions and be
 
 Companies like Example Corp would also typically use IAM with Amazon S3. John has created an Amazon S3 bucket for the company called *amzn-s3-demo-bucket*.
 
+This section uses a separate configuration of IAM users and IAM user groups, as in the source. The policies below apply to those IAM users and groups, not to the IAM Identity Center role sessions described in the initial setup. For employees who sign in through IAM Identity Center, attach equivalent policies to permission sets instead.
+
 #### Creation of other users and user groups
 
 As employees, Zhang Wei and Mary Major each need to be able to create their own data in the company's bucket. They also need to read and write shared data that all developers work on. To enable this, Mateo logically arranges the data in amzn-s3-demo-bucket using an Amazon S3 key prefix scheme as shown in the following figure.
@@ -107,6 +109,7 @@ Nikki updates existing policies or adds new ones to accommodate the partner Widg
 ## Notes
 
 - Corrected from the official docs: the source describes the perimeter Deny and the EC2 permissions as policies attached to IAM user groups (AllUsers, SysAdmins, Developers, Support users). Employees in this scenario sign in through Active Directory and IAM Identity Center, and IAM group policies do not apply to those role sessions, so the text above attaches them to the permission sets (and the roles created from them). In an IAM-user setup, the same policies would instead be attached to IAM user groups.
+- Clarified: the Amazon S3 use case (home directories, shared directories, job function change, WidgetCo) is an independent setup that uses IAM users and IAM user groups. Policies attached to IAM users and groups do not apply to IAM Identity Center role sessions.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/business-use-cases.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/business-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related
