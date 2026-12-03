@@ -859,6 +859,9 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Corrected from the official docs: the JavaScript steps say to edit `lib/my-pipeline-stack.ts`, but the JavaScript project creates `lib/my-pipeline-stack.js` and `bin/my-pipeline.js` requires it, so the edit target is `lib/my-pipeline-stack.js`.
 - Corrected from the official docs: the source says "my-pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
 - Corrected from the official docs: the source says "my_pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
+- Corrected from the official docs: the source says the `ShellStep` takes additional files via the `inputs` property, but the property is `additionalInputs` (a map of directory to input, set in the constructor); the primary input is `input`.
+- Corrected from the official docs: the source tells you to delete the legacy S3 bucket right after upgrading; `bootstrapping-env.md` states that all AWS CDK applications in the environment must be re-deployed at least once before deleting it, so the page now says so.
+- Corrected from the official docs: the Windows bootstrap example had `aws://<ACCOUNT-NUMBER></REGION> --profile< ADMIN-PROFILE>`; the corrected form is `aws://<ACCOUNT-NUMBER>/<REGION> --profile <ADMIN-PROFILE>`.
 
 ## Related
 
