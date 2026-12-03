@@ -44,3 +44,31 @@
 | emr create-cluster (part 2 of 3) | Creates an Amazon EMR cluster with the specified configurations. | [emr-create-cluster-part-2.md](./emr-create-cluster-part-2.md) |
 | emr create-cluster (part 3 of 3) | Creates an Amazon EMR cluster with the specified configurations. | [emr-create-cluster-part-3.md](./emr-create-cluster-part-3.md) |
 | emr create-default-roles | Creates the default IAM role EMR_EC2_DefaultRole and EMR_DefaultRole which can be used when creating the cluster using the create-cluster command. | [emr-create-default-roles.md](./emr-create-default-roles.md) |
+| emr create-hbase-backup | Creates a HBase backup in S3. | [emr-create-hbase-backup.md](./emr-create-hbase-backup.md) |
+| emr disable-hbase-backups | Add a step to disable automated HBase backups. | [emr-disable-hbase-backups.md](./emr-disable-hbase-backups.md) |
+| emr get | Get file from master node. | [emr-get.md](./emr-get.md) |
+| emr install-applications | Installs applications on a running cluster. | [emr-install-applications.md](./emr-install-applications.md) |
+| emr modify-cluster-attributes | Modifies the cluster attributes ‘visible-to-all-users’,  ‘termination-protected’ and ‘unhealthy-node-replacement’. | [emr-modify-cluster-attributes.md](./emr-modify-cluster-attributes.md) |
+| emr put | Put file onto the master node. | [emr-put.md](./emr-put.md) |
+| emr restore-from-hbase-backup | Restores HBase from S3. | [emr-restore-from-hbase-backup.md](./emr-restore-from-hbase-backup.md) |
+| emr schedule-hbase-backup | Adds a step to schedule automated HBase backup. | [emr-schedule-hbase-backup.md](./emr-schedule-hbase-backup.md) |
+| emr socks | Create a socks tunnel on port 8157 from your machine to the master. | [emr-socks.md](./emr-socks.md) |
+| emr ssh | SSH into master node of the cluster. | [emr-ssh.md](./emr-ssh.md) |
+| emr terminate-clusters | Shuts down one or more clusters, each specified by cluster ID. | [emr-terminate-clusters.md](./emr-terminate-clusters.md) |
+| events wizard | Interactive command for creating and configuring AWS resources. | [events-wizard.md](./events-wizard.md) |
+| events wizard new-rule | This wizard will create a new EventBridge rule with target | [events-wizard-new-rule.md](./events-wizard-new-rule.md) |
+| iam wizard | Interactive command for creating and configuring AWS resources. | [iam-wizard.md](./iam-wizard.md) |
+| iam wizard new-role | This wizard will create a new IAM role for you | [iam-wizard-new-role.md](./iam-wizard-new-role.md) |
+| lambda-web deploy | Deploys a local HTTP server to an AWS Lambda Web Function. | [lambda-web-deploy.md](./lambda-web-deploy.md) |
+| lambda wizard | Interactive command for creating and configuring AWS resources. | [lambda-wizard.md](./lambda-wizard.md) |
+| lambda wizard new-function | This wizard will create a new AWS Lambda function for you | [lambda-wizard-new-function.md](./lambda-wizard-new-function.md) |
+| lightsail push-container-image | Push container image for use in a service deployment. | [lightsail-push-container-image.md](./lightsail-push-container-image.md) |
+| logs tail | Tails the logs for a CloudWatch Logs group. | [logs-tail.md](./logs-tail.md) |
+| rds add-option-to-option-group | Modifies an existing option group. | [rds-add-option-to-option-group.md](./rds-add-option-to-option-group.md) |
+| rds generate-db-auth-token | Generates an auth token used to connect to a db with IAM credentials. | [rds-generate-db-auth-token.md](./rds-generate-db-auth-token.md) |
+| rds remove-option-from-option-group | Modifies an existing option group. | [rds-remove-option-from-option-group.md](./rds-remove-option-from-option-group.md) |
+| servicecatalog generate | Generate a Service Catalog product or provisioning artifact using a CloudFormation template specified as a local file path | [servicecatalog-generate.md](./servicecatalog-generate.md) |
+| servicecatalog generate product | Create a new product using a CloudFormation template specified as a local file path | [servicecatalog-generate-product.md](./servicecatalog-generate-product.md) |
+| servicecatalog generate provisioning-artifact | Create a new provisioning artifact for the specified product using a CloudFormation template specified as a local file path | [servicecatalog-generate-provisioning-artifact.md](./servicecatalog-generate-provisioning-artifact.md) |
+| signin create-oauth2-token-with-token-exchange | Exchanges a supported token for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from applications. | [signin-create-oauth2-token-with-token-exchange.md](./signin-create-oauth2-token-with-token-exchange.md) |
+| sso login | Retrieves and caches an AWS IAM Identity Center access token to exchange for AWS credentials. | [sso-login.md](./sso-login.md) |
