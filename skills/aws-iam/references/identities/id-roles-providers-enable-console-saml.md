@@ -78,7 +78,7 @@ If SAML encryption is required, the sign-in URL must include the unique identifi
 > [!NOTE]
 > SAML IDPs used in a role trust policy must be in the same account that the role is in.
 
-We recommend using regional endpoints for the `saml:aud` attribute at `https://{{region-code}}.signin.aws.amazon.com/static/saml-metadata.xml`. For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html).
+We recommend using regional endpoints for the `saml:aud` attribute at `https://{{region-code}}.signin.aws.amazon.com/saml`. For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html).
 
 For the [permission policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) in the role, you specify permissions as you would for any role, user, or group. For example, if users from your organization are allowed to administer Amazon EC2 instances, you explicitly allow Amazon EC2 actions in the permission policy. You can do this by assigning a [managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html), such as the **Amazon EC2 Full Access** managed policy. 
 
@@ -98,7 +98,7 @@ You also configure the information that you want the IdP to pass as SAML attribu
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Figure not reproduced: the source page has an image (Single sign-on (SSO) to the AWS Management Console using SAML); the text around it describes the same content.
-- Source inconsistency: the source recommends the regional endpoint for the `saml:aud` attribute "at `https://{{region-code}}.signin.aws.amazon.com/static/saml-metadata.xml`", which is the SAML metadata document; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (retrieved 2026-12-02) states that the value of `saml:aud` "comes from the `SAML Recipient` field in the assertion", and the trust policy example on this page sets `saml:aud` to `https://{{region-code}}.signin.aws.amazon.com/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}`.
+- Corrected from the official docs: the source says "https://{{region-code}}.signin.aws.amazon.com/static/saml-metadata.xml"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (retrieved 2026-12-02) states that the value of `saml:aud` "comes from the `SAML Recipient` field in the assertion", and https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (retrieved 2026-12-02) shows this sign-in URL as `https://{{region-code}}.signin.aws.amazon.com/saml`; when SAML encryption is required, the sentence above this note and the trust policy example on this page use `/saml/acs/` with the unique identifier.
 
 ## Related
 
