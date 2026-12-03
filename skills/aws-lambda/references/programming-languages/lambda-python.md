@@ -60,9 +60,9 @@ The following table lists Python features which are disabled in the Lambda manag
 
 ### Response format
 
-In Python 3.12 and later Python runtimes, functions return Unicode characters as part of their JSON response. Earlier Python runtimes return escaped sequences for Unicode characters in responses. For example, in Python 3.11, if you return a Unicode string such as "(hiragana greeting)", it escapes the Unicode characters and returns "\\u3053\\u3093\\u306b\\u3061\\u306f". The Python 3.12 runtime returns the original "(hiragana greeting)".
+In Python 3.12 and later Python runtimes, functions return Unicode characters as part of their JSON response. Earlier Python runtimes return escaped sequences for Unicode characters in responses. For example, in Python 3.11, if you return a Unicode string such as the five-character hiragana greeting "konnichiwa" (written in hiragana), it escapes the Unicode characters and returns "\\u3053\\u3093\\u306b\\u3061\\u306f". The Python 3.12 runtime returns the original five hiragana characters. In this example, the input string, the escaped output, and the size comparison below all refer to that same five-character string.
 
-Using Unicode responses reduces the size of Lambda responses, making it easier to fit larger responses into the 6 MB maximum payload size for synchronous functions. In the previous example, the escaped version is 32 bytes—compared to 17 bytes with the Unicode string.
+Using Unicode responses reduces the size of Lambda responses, making it easier to fit larger responses into the 6 MB maximum payload size for synchronous functions. In the previous example, the escaped version is 32 bytes (five 6-byte `\uXXXX` sequences plus 2 quotation marks), compared to 17 bytes with the Unicode string (five 3-byte UTF-8 characters plus 2 quotation marks).
 
 When you upgrade to Python 3.12 or later Python runtimes, you might need to adjust your code to account for the new response format. If the caller expects escaped Unicode, you must either add code to the returning function to escape the Unicode manually, or adjust the caller to handle the Unicode return.
 

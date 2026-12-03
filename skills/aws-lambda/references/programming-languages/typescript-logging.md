@@ -64,7 +64,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl {{<URL_FROM_PREVIOUS_STEP>}}
+   curl <URL_FROM_PREVIOUS_STEP>
    ```
 
    If successful, you'll see this response:
@@ -188,7 +188,7 @@ To complete the steps in this section, you must have the following:
        super(scope, id);
        const helloFunction = new NodejsFunction(this, 'function', {
          environment: {
-           Powertools_SERVICE_NAME: 'helloWorld',
+           POWERTOOLS_SERVICE_NAME: 'helloWorld',
            LOG_LEVEL: 'INFO',
          },
          logRetention: RetentionDays.ONE_WEEK,
@@ -219,10 +219,12 @@ To complete the steps in this section, you must have the following:
    }
    ```
 
-1. Go back to the project directory.
+1. Go back to the project directory (the root that contains `cdk.json`). Run the following command from the **lib** directory; if you are already in the project root, skip it.
+
+   Adapted (not in the official docs): the official text runs `cd hello-world` from a directory that is already inside `hello-world`; `cd ..` returns from **lib** to the project root.
 
    ```
-   cd hello-world
+   cd ..
    ```
 
 1. Deploy your application.
@@ -240,7 +242,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl {{<URL_FROM_PREVIOUS_STEP>}}
+   curl <URL_FROM_PREVIOUS_STEP>
    ```
 
    If successful, you'll see this response:
@@ -290,7 +292,7 @@ You can use the Amazon CloudWatch console to view logs for all Lambda Event Func
 
 1. Open the [Log groups page](https://console.aws.amazon.com/cloudwatch/home?#logs:) on the CloudWatch console.
 
-1. Choose the log group for your function (**/aws/lambda/{{your-function-name}}**).
+1. Choose the log group for your function (**/aws/lambda/your-function-name**).
 
 1. Choose a log stream.
 

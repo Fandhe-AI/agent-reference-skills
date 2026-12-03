@@ -92,19 +92,19 @@ To complete the steps in this section, you must have the following:
 **Example Dockerfile**  
 
    ```dockerfile
-   FROM {{public.ecr.aws/lambda/nodejs:22}}
+   FROM public.ecr.aws/lambda/nodejs:22
    
    # Copy function code
-   COPY {{index.js}} ${LAMBDA_TASK_ROOT}
+   COPY index.js ${LAMBDA_TASK_ROOT}
      
    # Set the CMD to your handler (could also be done as a parameter override outside of the Dockerfile)
-   CMD [ "{{index.handler}}" ]
+   CMD [ "index.handler" ]
    ```
 
 1. Build the Docker image with the [docker build](https://docs.docker.com/engine/reference/commandline/build/) command. The following example names the image `docker-image` and gives it the `test` [tag](https://docs.docker.com/engine/reference/commandline/build/#tag). To make your image compatible with Lambda, you must use the `--provenance=false` option.
 
    ```
-   docker buildx build --platform linux/amd64 --provenance=false -t {{docker-image}}:{{test}} .
+   docker buildx build --platform linux/amd64 --provenance=false -t docker-image:test .
    ```
 
    > [!NOTE]
@@ -115,13 +115,13 @@ To complete the steps in this section, you must have the following:
 1. Start the Docker image with the **docker run** command. In this example, `docker-image` is the image name and `test` is the tag.
 
    ```
-   docker run --platform linux/amd64 -p 9000:8080 {{docker-image}}:{{test}}
+   docker run --platform linux/amd64 -p 9000:8080 docker-image:test
    ```
 
    This command runs the image as a container and creates a local endpoint at `localhost:9000/2015-03-31/functions/function/invocations`.
 
    > [!NOTE]
-   > If you built the Docker image for the ARM64 instruction set architecture, be sure to use the `--platform linux/{{arm64}}` option instead of `--platform linux/{{amd64}}`.
+   > If you built the Docker image for the ARM64 instruction set architecture, be sure to use the `--platform linux/arm64` option instead of `--platform linux/amd64`.
 
 1. From a new terminal window, post an event to the local endpoint.
 
@@ -136,7 +136,7 @@ To complete the steps in this section, you must have the following:
    This command invokes the function with an empty event and returns a response. If you're using your own function code rather than the sample function code, you might want to invoke the function with a JSON payload. Example:
 
    ```
-   curl "http://localhost:9000/2015-03-31/functions/function/invocations" -d '{{{"payload":"hello world!"}}}'
+   curl "http://localhost:9000/2015-03-31/functions/function/invocations" -d '{"payload":"hello world!"}'
    ```
 
 1. Get the container ID.
@@ -148,7 +148,7 @@ To complete the steps in this section, you must have the following:
 1. Use the [docker kill](https://docs.docker.com/engine/reference/commandline/kill/) command to stop the container. In this command, replace `3766c4ab331c` with the container ID from the previous step.
 
    ```
-   docker kill {{3766c4ab331c}}
+   docker kill 3766c4ab331c
    ```
 
 #### Deploying the image
@@ -160,13 +160,13 @@ To complete the steps in this section, you must have the following:
    - Replace `111122223333` with your AWS account ID.
 
    ```
-   aws ecr get-login-password --region {{us-east-1}} | docker login --username AWS --password-stdin {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com
+   aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 111122223333.dkr.ecr.us-east-1.amazonaws.com
    ```
 
 1. Create a repository in Amazon ECR using the [create-repository](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ecr/create-repository.html) command.
 
    ```
-   aws ecr create-repository --repository-name {{hello-world}} --region {{us-east-1}} --image-scanning-configuration scanOnPush=true --image-tag-mutability MUTABLE
+   aws ecr create-repository --repository-name hello-world --region us-east-1 --image-scanning-configuration scanOnPush=true --image-tag-mutability MUTABLE
    ```
 
    > [!NOTE]
@@ -200,19 +200,19 @@ To complete the steps in this section, you must have the following:
    - Replace `<ECRrepositoryUri>` with the `repositoryUri` that you copied. Make sure to include `:latest` at the end of the URI.
 
    ```
-   docker tag docker-image:test {{<ECRrepositoryUri>}}:latest
+   docker tag docker-image:test <ECRrepositoryUri>:latest
    ```
 
    Example:
 
    ```
-   docker tag {{docker-image}}:{{test}} {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest
+   docker tag docker-image:test 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest
    ```
 
 1. Run the [docker push](https://docs.docker.com/engine/reference/commandline/push/) command to deploy your local image to the Amazon ECR repository. Make sure to include `:latest` at the end of the repository URI.
 
    ```
-   docker push {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest
+   docker push 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest
    ```
 
 1. [Create an execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html#permissions-executionrole-api) for the function, if you don't already have one. You need the Amazon Resource Name (ARN) of the role in the next step.
@@ -221,10 +221,10 @@ To complete the steps in this section, you must have the following:
 
    ```
    aws lambda create-function \
-     --function-name {{hello-world}} \
+     --function-name hello-world \
      --package-type Image \
-     --code ImageUri={{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest \
-     --role {{arn:aws:iam::111122223333:role/lambda-ex}}
+     --code ImageUri=111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest \
+     --role arn:aws:iam::111122223333:role/lambda-ex
    ```
 
    > [!NOTE]
@@ -233,7 +233,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the function.
 
    ```
-   aws lambda invoke --function-name {{hello-world}} response.json
+   aws lambda invoke --function-name hello-world response.json
    ```
 
    You should see a response like this:
@@ -255,8 +255,8 @@ To deploy the new image to the same Lambda function, you must use the [update-fu
 
 ```
 aws lambda update-function-code \
-  --function-name {{hello-world}} \
-  --image-uri {{111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest}} \
+  --function-name hello-world \
+  --image-uri 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest \
   --publish
 ```
 
@@ -327,7 +327,7 @@ To complete the steps in this section, you must have the following:
    # Define custom function directory
    ARG FUNCTION_DIR="/function"
    
-   FROM {{node:20-bookworm}} as build-image
+   FROM node:20-bookworm as build-image
    
    # Include global arg in this stage of the build
    ARG FUNCTION_DIR
@@ -354,7 +354,7 @@ To complete the steps in this section, you must have the following:
    RUN npm install aws-lambda-ric
    
    # Grab a fresh slim copy of the image to reduce the final size
-   FROM {{node:20-bookworm-slim}}
+   FROM node:20-bookworm-slim
    
    # Required for Node runtimes which use npm@8.6.0+ because
    # by default npm writes logs under /home/.npm and Lambda fs is read-only
@@ -370,15 +370,15 @@ To complete the steps in this section, you must have the following:
    COPY --from=build-image ${FUNCTION_DIR} ${FUNCTION_DIR}
    
    # Set runtime interface client as default command for the container runtime
-   ENTRYPOINT ["{{/usr/local/bin/npx", "aws-lambda-ric"}}]
+   ENTRYPOINT ["/usr/local/bin/npx", "aws-lambda-ric"]
    # Pass the name of the function handler as an argument to the runtime
-   CMD ["{{index.handler}}"]
+   CMD ["index.handler"]
    ```
 
 1. Build the Docker image with the [docker build](https://docs.docker.com/engine/reference/commandline/build/) command. The following example names the image `docker-image` and gives it the `test` [tag](https://docs.docker.com/engine/reference/commandline/build/#tag). To make your image compatible with Lambda, you must use the `--provenance=false` option.
 
    ```
-   docker buildx build --platform linux/amd64 --provenance=false -t {{docker-image}}:{{test}} .
+   docker buildx build --platform linux/amd64 --provenance=false -t docker-image:test .
    ```
 
    > [!NOTE]
@@ -415,14 +415,14 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
    ```
    docker run --platform linux/amd64 -d -v ~/.aws-lambda-rie:/aws-lambda -p 9000:8080 \
        --entrypoint /aws-lambda/aws-lambda-rie \
-       {{docker-image:test}} \
-           {{/usr/local/bin/npx aws-lambda-ric index.handler}}
+       docker-image:test \
+           /usr/local/bin/npx aws-lambda-ric index.handler
    ```
 
    This command runs the image as a container and creates a local endpoint at `localhost:9000/2015-03-31/functions/function/invocations`.
 
    > [!NOTE]
-   > If you built the Docker image for the ARM64 instruction set architecture, be sure to use the `--platform linux/{{arm64}}` option instead of `--platform linux/{{amd64}}`.
+   > If you built the Docker image for the ARM64 instruction set architecture, be sure to use the `--platform linux/arm64` option instead of `--platform linux/amd64`.
 
 1. Post an event to the local endpoint.
 
@@ -437,7 +437,7 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
    This command invokes the function with an empty event and returns a response. If you're using your own function code rather than the sample function code, you might want to invoke the function with a JSON payload. Example:
 
    ```
-   curl "http://localhost:9000/2015-03-31/functions/function/invocations" -d '{{{"payload":"hello world!"}}}'
+   curl "http://localhost:9000/2015-03-31/functions/function/invocations" -d '{"payload":"hello world!"}'
    ```
 
 1. Get the container ID.
@@ -449,7 +449,7 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
 1. Use the [docker kill](https://docs.docker.com/engine/reference/commandline/kill/) command to stop the container. In this command, replace `3766c4ab331c` with the container ID from the previous step.
 
    ```
-   docker kill {{3766c4ab331c}}
+   docker kill 3766c4ab331c
    ```
 
 #### Deploying the image
@@ -461,13 +461,13 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
    - Replace `111122223333` with your AWS account ID.
 
    ```
-   aws ecr get-login-password --region {{us-east-1}} | docker login --username AWS --password-stdin {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com
+   aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 111122223333.dkr.ecr.us-east-1.amazonaws.com
    ```
 
 1. Create a repository in Amazon ECR using the [create-repository](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ecr/create-repository.html) command.
 
    ```
-   aws ecr create-repository --repository-name {{hello-world}} --region {{us-east-1}} --image-scanning-configuration scanOnPush=true --image-tag-mutability MUTABLE
+   aws ecr create-repository --repository-name hello-world --region us-east-1 --image-scanning-configuration scanOnPush=true --image-tag-mutability MUTABLE
    ```
 
    > [!NOTE]
@@ -501,19 +501,19 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
    - Replace `<ECRrepositoryUri>` with the `repositoryUri` that you copied. Make sure to include `:latest` at the end of the URI.
 
    ```
-   docker tag docker-image:test {{<ECRrepositoryUri>}}:latest
+   docker tag docker-image:test <ECRrepositoryUri>:latest
    ```
 
    Example:
 
    ```
-   docker tag {{docker-image}}:{{test}} {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest
+   docker tag docker-image:test 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest
    ```
 
 1. Run the [docker push](https://docs.docker.com/engine/reference/commandline/push/) command to deploy your local image to the Amazon ECR repository. Make sure to include `:latest` at the end of the repository URI.
 
    ```
-   docker push {{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest
+   docker push 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest
    ```
 
 1. [Create an execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html#permissions-executionrole-api) for the function, if you don't already have one. You need the Amazon Resource Name (ARN) of the role in the next step.
@@ -522,10 +522,10 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
 
    ```
    aws lambda create-function \
-     --function-name {{hello-world}} \
+     --function-name hello-world \
      --package-type Image \
-     --code ImageUri={{111122223333}}.dkr.ecr.{{us-east-1}}.amazonaws.com/{{hello-world}}:latest \
-     --role {{arn:aws:iam::111122223333:role/lambda-ex}}
+     --code ImageUri=111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest \
+     --role arn:aws:iam::111122223333:role/lambda-ex
    ```
 
    > [!NOTE]
@@ -534,7 +534,7 @@ Use the [runtime interface emulator](https://github.com/aws/aws-lambda-runtime-i
 1. Invoke the function.
 
    ```
-   aws lambda invoke --function-name {{hello-world}} response.json
+   aws lambda invoke --function-name hello-world response.json
    ```
 
    You should see a response like this:
@@ -556,8 +556,8 @@ To deploy the new image to the same Lambda function, you must use the [update-fu
 
 ```
 aws lambda update-function-code \
-  --function-name {{hello-world}} \
-  --image-uri {{111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest}} \
+  --function-name hello-world \
+  --image-uri 111122223333.dkr.ecr.us-east-1.amazonaws.com/hello-world:latest \
   --publish
 ```
 

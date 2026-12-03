@@ -20,7 +20,7 @@ To create a layer, bundle your packages into a .zip file archive that meets the 
 - Build the layer using the same Node.js version that you plan to use for the Lambda function. For example, if you build your layer using Node.js 24, use the Node.js 24 runtime for your function.
 - Your layer's .zip file must use one of these directory structures:
   - `nodejs/node_modules`
-  - `nodejs/node{{X}}/node_modules` (where {{X}} is your Node.js version, for example `node22`)
+  - `nodejs/nodeX/node_modules` (where X is your Node.js version, for example `node22`)
 
   For more information, see [Layer paths for each Lambda runtime](https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html#packaging-layers-paths).
 - The packages in your layer must be compatible with Linux. Lambda functions run on Amazon Linux.
@@ -137,6 +137,7 @@ For more complex native dependencies, you might need to compile them in a Linux 
    *Linux/macOS*
 
    ```
+   cd ../../..
    zip -r layer.zip nodejs/
    ```
 
@@ -194,7 +195,7 @@ For more complex native dependencies, you might need to compile them in a Linux 
    ```json
    {
      "statusCode": 200,
-     "body": "{\"message\":\"Order validated successfully\",\"order\":{\"productId\":\"ABC123\",\"quantity\":2,\"shippingPriority\":\"express\"}}"
+     "body": "{\"message\":\"Order validated successfully\",\"order\":{\"productId\":\"ABC123\",\"quantity\":2,\"shippingPriority\":\"express\""
    }
    ```
 
@@ -207,7 +208,7 @@ You can publish your layer using either the AWS CLI or the Lambda console.
 Run the [publish-layer-version](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/publish-layer-version.html) AWS CLI command to create the Lambda layer:
 
 ```
-aws lambda publish-layer-version --layer-name {{my-layer}} --zip-file fileb://layer.zip --compatible-runtimes {{nodejs24.x}}
+aws lambda publish-layer-version --layer-name my-layer --zip-file fileb://layer.zip --compatible-runtimes nodejs24.x
 ```
 
 The [compatible runtimes](https://docs.aws.amazon.com/lambda/latest/api/API_PublishLayerVersion.html#lambda-PublishLayerVersion-request-CompatibleRuntimes) parameter is optional. When specified, Lambda uses this parameter to filter layers in the Lambda console.
@@ -230,10 +231,10 @@ The [compatible runtimes](https://docs.aws.amazon.com/lambda/latest/api/API_Publ
 
 #### AWS CLI
 
-To attach the layer to your function, run the [update-function-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-function-configuration.html) AWS CLI command. For the `--layers` parameter, use the layer ARN. The ARN must specify the version (for example, `arn:aws:lambda:us-east-1:123456789012:layer:my-layer:{{1}}`). For more information, see [Layers and layer versions](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html#lambda-layer-versions).
+To attach the layer to your function, run the [update-function-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-function-configuration.html) AWS CLI command. For the `--layers` parameter, use the layer ARN. The ARN must specify the version (for example, `arn:aws:lambda:us-east-1:123456789012:layer:my-layer:1`). For more information, see [Layers and layer versions](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html#lambda-layer-versions).
 
 ```
-aws lambda update-function-configuration --function-name {{my-function}} --cli-binary-format raw-in-base64-out --layers "{{arn:aws:lambda:us-east-1:123456789012:layer:my-layer:{{1}}}}"
+aws lambda update-function-configuration --function-name my-function --cli-binary-format raw-in-base64-out --layers "arn:aws:lambda:us-east-1:123456789012:layer:my-layer:1"
 ```
 
 The **cli-binary-format** option is required if you're using AWS CLI version 2. To make this the default setting, run `aws configure set cli-binary-format raw-in-base64-out`. For more information, see [AWS CLI supported global command line options](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-list) in the *AWS Command Line Interface User Guide for Version 2*.

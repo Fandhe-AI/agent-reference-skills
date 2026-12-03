@@ -257,7 +257,7 @@ aws lambda update-function-code --function-name myFunction \
 
 ```
 aws lambda update-function-code --function-name myFunction \
---s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObject Version
+--s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObjectVersion
 ```
 
 #### Creating and updating functions with .zip files using the Lambda API
@@ -290,7 +290,7 @@ In your CloudFormation template, the `AWS::Lambda::Function` resource specifies 
 - `Code` - Enter the Amazon S3 bucket name and the .zip file name in the `S3Bucket` and `S3Key` fields
 - `Runtime` - Set to your chosen runtime
 
- The .zip file that CloudFormation generates cannot exceed 4MB. To learn more about deploying functions using .zip file in CloudFormation, see [AWS::Lambda::Function](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html) in the *CloudFormation User Guide*. 
+ The 4MB limit applies only when you define the function code inline with `Code.ZipFile`, where the .zip file that CloudFormation generates cannot exceed 4MB. It does not apply to a .zip file that you upload to Amazon S3 and reference with `S3Bucket` and `S3Key`; the limits for S3 deployment packages are described in the Lambda quotas. To learn more about deploying functions using .zip file in CloudFormation, see [AWS::Lambda::Function](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html) in the *CloudFormation User Guide*. 
 
 ## Notes
 

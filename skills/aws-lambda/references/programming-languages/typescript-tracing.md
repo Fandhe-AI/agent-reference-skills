@@ -63,7 +63,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl {{<URL_FROM_PREVIOUS_STEP>}}
+   curl <URL_FROM_PREVIOUS_STEP>
    ```
 
    If successful, you'll see this response:
@@ -242,7 +242,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl {{<URL_FROM_PREVIOUS_STEP>}}
+   curl <URL_FROM_PREVIOUS_STEP>
    ```
 
    If successful, you'll see this response:

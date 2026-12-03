@@ -117,7 +117,7 @@ For this function to work properly, its [execution role](https://docs.aws.amazon
 
 Node.js supports two module systems: CommonJS and ECMAScript modules (ES modules). Lambda recommends using ES modules as it supports top-level await, which enables asynchronous tasks to be completed during [execution environment initialization](https://docs.aws.amazon.com/lambda/latest/dg/typescript-handler.html#typescript-initialization).
 
-Node.js treats files with a `.cjs` file name extension as CommonJS modules while a `.mjs` extension denotes ES modules. By default, Node.js treats files with the `.js` file name extension as CommonJS modules. You can configure Node.js to treat `.js` files as ES modules by specifying the `type` as `module` in the function's `package.json` file. You can configure Node.js in Lambda to detect automatically whether a `.js` file should be treated as CommonJS or as an ES module by adding the `—experimental-detect-module` flag to the `NODE_OPTIONS` environment variable. For more information, see [Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html#nodejs-experimental-features).
+Node.js treats files with a `.cjs` file name extension as CommonJS modules while a `.mjs` extension denotes ES modules. By default, Node.js treats files with the `.js` file name extension as CommonJS modules. You can configure Node.js to treat `.js` files as ES modules by specifying the `type` as `module` in the function's `package.json` file. You can configure Node.js in Lambda to detect automatically whether a `.js` file should be treated as CommonJS or as an ES module by adding the `--experimental-detect-module` flag to the `NODE_OPTIONS` environment variable. For more information, see [Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html#nodejs-experimental-features).
 
 The following examples show function handlers written using both ES modules and CommonJS modules. The remaining examples on this page all use ES modules.
 
@@ -202,11 +202,11 @@ The `async` keyword marks a function as asynchronous, and the `await` keyword pa
 Here are the valid signatures for the async/await pattern:
 
 ```typescript
-export const handler = async {{(event: S3Event)}}: Promise<void> => { };
+export const handler = async (event: S3Event): Promise<void> => { };
 ```
 
 ```typescript
-export const handler = async {{(event: S3Event, context: Context)}}: Promise<void> => { };
+export const handler = async (event: S3Event, context: Context): Promise<void> => { };
 ```
 
 > [!NOTE]
@@ -244,7 +244,7 @@ Callback-based function handlers can use the event, context, and callback argume
 Here is the valid signature for the callback handler pattern:
 
 ```typescript
-export const handler = {{(event: S3Event, context: Context, callback: Callback<void>)}}: void => { };
+export const handler = (event: S3Event, context: Context, callback: Callback<void>): void => { };
 ```
 
 The function continues to execute until the [event loop](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick) is empty or the function times out. The response isn't sent to the invoker until all event loop tasks are finished. If the function times out, an error is returned instead. You can configure the runtime to send the response immediately by setting [context.callbackWaitsForEmptyEventLoop](https://docs.aws.amazon.com/lambda/latest/dg/typescript-context.html) to false.

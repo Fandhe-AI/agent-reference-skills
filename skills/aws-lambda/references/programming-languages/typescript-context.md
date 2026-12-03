@@ -35,7 +35,7 @@ To enable type checking for the context object, you must add the [@types/aws-lam
   - `env.make`
   - `env.model`
   - `env.locale`
-  - `Custom` – Custom values that are set by the client application. 
+  - `custom` – Custom values that are set by the client application. 
 - `callbackWaitsForEmptyEventLoop` – By default (`true`), when using a callback-based function handler, Lambda waits for the event loop to be empty after the callback runs before ending the function invoke. Set to `false` to send the response and end the invoke immediately after the callback runs instead of waiting for the event loop to be empty. Outstanding events continue to run during the next invocation. Note that Lambda supports callback-based function handlers for Node.js 22 and earlier runtimes only.
 
 **Example index.ts file**  

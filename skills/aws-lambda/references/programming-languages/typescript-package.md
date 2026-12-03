@@ -37,11 +37,15 @@ To complete the steps in this section, you must have the following:
 
 1. (Optional) The sample application includes configurations for commonly used tools, such as [ESLlint](https://eslint.org/) for code linting and [Jest](https://jestjs.io/) for unit testing. To run lint and test commands:
 
+   Adapted (not in the official docs): the commands run in a subshell so the working directory stays at the directory that contains `sam-app` for the next step.
+
    ```bash
-   cd sam-app/hello-world
-   npm install
-   npm run lint
-   npm run test
+   (
+     cd sam-app/hello-world
+     npm install
+     npm run lint
+     npm run test
+   )
    ```
 
 1. Build the app.
@@ -264,7 +268,7 @@ To complete the steps in this section, you must have the following:
 1. Create a Lambda function using the .zip deployment package. Replace the highlighted text with the Amazon Resource Name (ARN) of your [execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html).
 
    ```bash
-   aws lambda create-function --function-name hello-world --runtime "nodejs24.x" --role {{arn:aws:iam::123456789012:role/lambda-ex}} --zip-file "fileb://dist/index.zip" --handler index.handler
+   aws lambda create-function --function-name hello-world --runtime "nodejs24.x" --role arn:aws:iam::123456789012:role/lambda-ex --zip-file "fileb://dist/index.zip" --handler index.handler
    ```
 
 1. [Run a test event](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html) to confirm that the function returns the following response. If you want to invoke this function using API Gateway, [create and configure a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-create-api.html).

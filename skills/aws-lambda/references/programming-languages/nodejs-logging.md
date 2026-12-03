@@ -19,9 +19,24 @@ To output logs from your function code, you can use methods on the [console obje
 
 **Example index.js file – Logging**  
 
+Adapted (not in the official docs): the official example logs the whole `process.env`, which includes `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`. This version logs only an allowlist of non-secret variables.
+
 ```javascript
+const LOGGED_ENV_KEYS = [
+  "AWS_LAMBDA_FUNCTION_VERSION",
+  "AWS_LAMBDA_LOG_GROUP_NAME",
+  "AWS_LAMBDA_LOG_STREAM_NAME",
+  "AWS_EXECUTION_ENV",
+  "AWS_LAMBDA_FUNCTION_NAME",
+  "PATH",
+  "NODE_PATH",
+]
+
 exports.handler = async function(event, context) {
-  console.log("ENVIRONMENT VARIABLES\n" + JSON.stringify(process.env, null, 2))
+  const safeEnv = Object.fromEntries(
+    LOGGED_ENV_KEYS.filter((key) => key in process.env).map((key) => [key, process.env[key]])
+  )
+  console.log("ENVIRONMENT VARIABLES\n" + JSON.stringify(safeEnv, null, 2))
   console.info("EVENT\n" + JSON.stringify(event, null, 2))
   console.warn("Event not processed.")
   return context.logStreamName
@@ -285,7 +300,7 @@ You can use the Amazon CloudWatch console to view logs for all Lambda Event Func
 
 1. Open the [Log groups page](https://console.aws.amazon.com/cloudwatch/home?#logs:) on the CloudWatch console.
 
-1. Choose the log group for your function (**/aws/lambda/{{your-function-name}}**).
+1. Choose the log group for your function (**/aws/lambda/your-function-name**).
 
 1. Choose a log stream.
 
@@ -325,7 +340,7 @@ You should see the following output:
 
 ```
 START RequestId: 57f231fb-1730-4395-85cb-4f71bd2b87b8 Version: $LATEST
-"AWS_SESSION_TOKEN": "AgoJb3JpZ2luX2VjELj...", "_X_AMZN_TRACE_ID": "Root=1-5d02e5ca-f5792818b6fe8368e5b51d50;Parent=191db58857df8395;Sampled=0"",ask/lib:/opt/lib",
+"_X_AMZN_TRACE_ID": "Root=1-5d02e5ca-f5792818b6fe8368e5b51d50;Parent=191db58857df8395;Sampled=0"",ask/lib:/opt/lib",
 END RequestId: 57f231fb-1730-4395-85cb-4f71bd2b87b8
 REPORT RequestId: 57f231fb-1730-4395-85cb-4f71bd2b87b8  Duration: 79.67 ms      Billed Duration: 80 ms         Memory Size: 128 MB     Max Memory Used: 73 MB
 ```
@@ -341,7 +356,7 @@ The **cli-binary-format** option is required if you're using AWS CLI version 2. 
 aws lambda invoke --function-name my-function --cli-binary-format raw-in-base64-out --payload '{"key": "value"}' out
 sed -i'' -e 's/"//g' out
 sleep 15
-aws logs get-log-events --log-group-name /aws/lambda/{{my-function}} --log-stream-name {{stream1}} --limit 5
+aws logs get-log-events --log-group-name /aws/lambda/my-function --log-stream-name stream1 --limit 5
 ```
 
 **Example macOS and Linux (only)**  
@@ -404,6 +419,7 @@ Log groups aren't deleted automatically when you delete a function. To avoid sto
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the logging example emits an allowlist of environment variables instead of `process.env`, which holds `AWS_SESSION_TOKEN` and other credentials.
 
 ## Related
 
