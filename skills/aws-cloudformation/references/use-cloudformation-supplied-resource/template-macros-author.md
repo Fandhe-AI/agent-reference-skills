@@ -95,7 +95,7 @@ CloudFormation expects the Lambda function to return a response in the following
 
 1. Create a CloudFormation template containing an `AWS::CloudFormation::Macro` resource type and specify the `Name` and `FunctionName` properties. The `FunctionName` property must contain the ARN of the Lambda function to invoke when CloudFormation runs the macro.
 
-1. (Optional) To aid in debugging, you can also specify the `LogGroupName` and `LogRoleArn` properties when creating the `AWS::CloudFormation::Macro` resource type for your macro. These properties enable you to specify the CloudWatch Logs log group to which CloudFormation sends error logging information when invoking the macro's underlying Lambda function, and the role CloudFormation should assume when sending log entries to those logs.
+1. (Optional) To aid in debugging, you can also specify the `LogGroupName` and `LogRoleARN` properties when creating the `AWS::CloudFormation::Macro` resource type for your macro. These properties enable you to specify the CloudWatch Logs log group to which CloudFormation sends error logging information when invoking the macro's underlying Lambda function, and the role CloudFormation should assume when sending log entries to those logs.
 
 1. [Create a stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) using the template with the macro in the account you want to use it in. Or, [create a stack set with self-managed permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html) using the template with the macro in the administrator account, and then create stack instances in the target accounts.
 
@@ -175,6 +175,7 @@ Resources:
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Corrected from the official docs: the two YAML examples ("Macro template scope" and "Macro evaluation order") had `Transform` / `Resources` indented by one space under the top-level `AWSTemplateFormatVersion`; the indentation is aligned here.
 - Corrected from the official docs: `ImageID` is `ImageId` in `AWS::EC2::Instance`; S3 `Tags` entries are `Key` / `Value` pairs; `Fn::Transform` takes a mapping with `Name` and `Parameters` (not a list with misaligned `Parameters`); the source text says `AWS::Transform`, which does not exist, and is changed to the SAM transform `AWS::Serverless-2016-10-31` (the identifier used in `Transform`).
+- Corrected from the official docs: the source text says `LogRoleArn`, but the `AWS::CloudFormation::Macro` property is `LogRoleARN` (see `macros-example.md`); it is changed to `LogRoleARN`.
 
 ## Related
 
