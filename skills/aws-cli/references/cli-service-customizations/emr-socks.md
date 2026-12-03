@@ -61,14 +61,15 @@ The following `socks` example opens a socks connection with the master instance 
 ```bash
 aws emr socks \
     --cluster-id j-3SD91U2E1L2QX \
-    --key-pair-file ~/.ssh/mykey.pem
+    --key-pair-file ~/.ssh/mykey.pem \
+    --ssh-options StrictHostKeyChecking=accept-new
 ```
 
 The key pair file option takes a local path to a private key file. The command displays the `ssh` command that it runs and keeps the tunnel open on local port 8157 until you press Ctrl+C.
 
 Output:
 
-Adapted (not in the official docs): `StrictHostKeyChecking=no` in the source output example is replaced with `accept-new` so the host key is still verified after the first connection.
+Adapted (not in the official docs): `StrictHostKeyChecking=no` in the source output example is replaced with `accept-new`, and the command passes `--ssh-options StrictHostKeyChecking=accept-new`, so the host key is still verified after the first connection.
 
 ```
 ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=10 -ND 8157 -i /home/local/user/.ssh/mykey.pem hadoop@ec2-52-52-41-150.us-west-2.compute.amazonaws.com
@@ -82,7 +83,7 @@ For more information, see [Option 2, part 1: Set up an SSH tunnel to the primary
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/socks.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/socks.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
-- Adapted from the official docs: the source Output example uses `StrictHostKeyChecking=no`, which connects without verifying the host key; it is changed to `accept-new` for safety, and the Output example above shows `accept-new`. The `--ssh-options` description keeps the source's `StrictHostKeyChecking=no` text, which should not be used in production.
+- Adapted from the official docs: the source Output example uses `StrictHostKeyChecking=no`, which connects without verifying the host key; it is changed to `accept-new` for safety; the command above passes `--ssh-options StrictHostKeyChecking=accept-new` and the Output example shows `accept-new`. The `--ssh-options` description keeps the source's `StrictHostKeyChecking=no` text, which should not be used in production.
 
 ## Related
 

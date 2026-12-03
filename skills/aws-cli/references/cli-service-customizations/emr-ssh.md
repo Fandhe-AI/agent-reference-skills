@@ -65,15 +65,18 @@ The following `ssh` example opens an ssh connection with the master instance in 
 ```bash
 aws emr ssh \
     --cluster-id j-3SD91U2E1L2QX \
-    --key-pair-file ~/.ssh/mykey.pem
+    --key-pair-file ~/.ssh/mykey.pem \
+    --ssh-options StrictHostKeyChecking=accept-new
 ```
 
 The key pair file option takes a local path to a private key file.
 
 Output:
 
+Adapted (not in the official docs): `StrictHostKeyChecking=no` in the source output example is replaced with `accept-new`, and the command passes `--ssh-options StrictHostKeyChecking=accept-new`, so the host key is still verified after the first connection.
+
 ```
-ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=10 -i /home/local/user/.ssh/mykey.pem hadoop@ec2-52-52-41-150.us-west-2.compute.amazonaws.com
+ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=10 -i /home/local/user/.ssh/mykey.pem hadoop@ec2-52-52-41-150.us-west-2.compute.amazonaws.com
 Warning: Permanently added 'ec2-52-52-41-150.us-west-2.compute.amazonaws.com,52.52.41.150' (ECDSA) to the list of known hosts.
 Last login: Mon Jun  1 23:15:38 2015
 
@@ -109,7 +112,7 @@ For more information, see [Connect to the Amazon EMR cluster primary node using 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/ssh.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/ssh.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
-- Caution: the source text and example use `StrictHostKeyChecking=no`, which connects without verifying the host key; it is shown as the source's example only and should not be used in production. The Output examples on the other EMR SSH-based pages use `accept-new`.
+- Adapted from the official docs: the source Output example uses `StrictHostKeyChecking=no`, which connects without verifying the host key; the command here passes `--ssh-options StrictHostKeyChecking=accept-new` and the Output example shows `accept-new`. The `--ssh-options` description keeps the source's `StrictHostKeyChecking=no` text, which should not be used in production.
 
 ## Related
 
