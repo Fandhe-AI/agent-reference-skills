@@ -65,8 +65,6 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
         "c4.2xlarge", 
         "c4.4xlarge", 
         "c4.8xlarge", 
-        "g2.2xlarge", 
-        "g2.8xlarge", 
         "r3.large", 
         "r3.xlarge", 
         "r3.2xlarge", 
@@ -91,9 +89,21 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
       "Type": "AWS::EC2::KeyPair::KeyName",
       "Description": "Name of an existing EC2 key pair to enable SSH access to the EC2 instances"
     },
+    "AsgMinSize": {
+      "Type": "Number",
+      "Description": "Minimum size of Auto Scaling Group (set to 0 together with AsgDesiredCapacity to stop the instances)",
+      "Default": "1",
+      "MinValue": "0"
+    },
+    "AsgDesiredCapacity": {
+      "Type": "Number",
+      "Description": "Desired capacity of Auto Scaling Group (must be between AsgMinSize and AsgMaxSize)",
+      "Default": "2",
+      "MinValue": "0"
+    },
     "AsgMaxSize": {
       "Type": "Number",
-      "Description": "Maximum size and initial desired capacity of Auto Scaling Group",
+      "Description": "Maximum size of Auto Scaling Group",
       "Default": "2"
     },
     "SSHLocation" : {
@@ -277,6 +287,7 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
     },
     "InternetGatewayRoute": {
         "Type":"AWS::EC2::Route",
+        "DependsOn": "GatewayToInternet",
         "Properties":{
             "DestinationCidrBlock":"0.0.0.0/0",
             "RouteTableId":{"Ref":"RouteTable"},
@@ -478,15 +489,15 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
       "CreationPolicy" : {
         "ResourceSignal" : {
           "Timeout" : "PT15M",
-          "Count"   : { "Ref": "AsgMaxSize" }
+          "Count"   : { "Ref": "AsgDesiredCapacity" }
         }
       },
       "Properties": {
         "VPCZoneIdentifier": [ { "Ref": "Subnet" } ],
         "LaunchConfigurationName": { "Ref": "LaunchConfiguration" },
-        "MinSize": "1",
+        "MinSize": { "Ref": "AsgMinSize" },
         "MaxSize": { "Ref": "AsgMaxSize" },
-        "DesiredCapacity": { "Ref": "AsgMaxSize" },
+        "DesiredCapacity": { "Ref": "AsgDesiredCapacity" },
         "Tags": [ {
           "Key": "Name",
           "Value": "EFS FileSystem Mounted Instance",
@@ -558,8 +569,6 @@ Parameters:
       - c4.2xlarge
       - c4.4xlarge
       - c4.8xlarge
-      - g2.2xlarge
-      - g2.8xlarge
       - r3.large
       - r3.xlarge
       - r3.2xlarge
@@ -582,9 +591,19 @@ Parameters:
     Type: AWS::EC2::KeyPair::KeyName
     Description: Name of an existing EC2 key pair to enable SSH access to the ECS
       instances
+  AsgMinSize:
+    Type: Number
+    Description: Minimum size of Auto Scaling Group (set to 0 together with AsgDesiredCapacity to stop the instances)
+    Default: '1'
+    MinValue: 0
+  AsgDesiredCapacity:
+    Type: Number
+    Description: Desired capacity of Auto Scaling Group (must be between AsgMinSize and AsgMaxSize)
+    Default: '2'
+    MinValue: 0
   AsgMaxSize:
     Type: Number
-    Description: Maximum size and initial desired capacity of Auto Scaling Group
+    Description: Maximum size of Auto Scaling Group
     Default: '2'
   SSHLocation:
     Description: The IP address range that can be used to connect to the EC2 instances
@@ -843,6 +862,7 @@ Resources:
         Ref: Subnet
   InternetGatewayRoute:
     Type: AWS::EC2::Route
+    DependsOn: GatewayToInternet
     Properties:
       DestinationCidrBlock: 0.0.0.0/0
       RouteTableId:
@@ -1028,17 +1048,18 @@ Resources:
       ResourceSignal:
         Timeout: PT15M
         Count:
-          Ref: AsgMaxSize
+          Ref: AsgDesiredCapacity
     Properties:
       VPCZoneIdentifier:
       - Ref: Subnet
       LaunchConfigurationName:
         Ref: LaunchConfiguration
-      MinSize: '1'
+      MinSize:
+        Ref: AsgMinSize
       MaxSize:
         Ref: AsgMaxSize
       DesiredCapacity:
-        Ref: AsgMaxSize
+        Ref: AsgDesiredCapacity
       Tags:
       - Key: Name
         Value: EFS FileSystem Mounted Instance
@@ -1060,6 +1081,7 @@ Outputs:
 - The `**Note**` callout of the source is written as a GitHub alert (`> [!NOTE]`).
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
 - Adapted from the official docs: `MountPoint` gained `AllowedPattern` `[a-zA-Z0-9_-]+` (and `ConstraintDescription`) because its value is expanded into `mkdir`, `mount` and `chown` commands run as root by `cfn-init`; the `MountTargetSecurityGroup` ingress for TCP 2049 uses `SourceSecurityGroupId` of `InstanceSecurityGroup` instead of `0.0.0.0/0`; `cg1.4xlarge` was removed from the `InstanceType` `AllowedValues` because `AWSInstanceType2Arch` has no key for it (it would fail `Fn::FindInMap`); the `sudo` prefix was removed from the JSON `01_mount` command to match the YAML template (`cfn-init` already runs as root).
+- Adapted from the official docs: `g2.2xlarge` and `g2.8xlarge` were removed from the `InstanceType` `AllowedValues` because their `HVMG2` AMI is `NOT_SUPPORTED` in several Regions (for example `eu-west-2`), which would make the launch configuration fail; `InternetGatewayRoute` gained `DependsOn: GatewayToInternet`; `AsgMinSize` and `AsgDesiredCapacity` parameters were added (the source tied `MinSize` to 1 and `DesiredCapacity` to `AsgMaxSize`) so that the stop-instances step in the note above can set both to 0 in an update, and the `CreationPolicy` signal `Count` follows `AsgDesiredCapacity`.
 - Intentionally broad: the `CloudWatch_PutMetricData` policy uses `"Resource": "*"` as in the source; narrow it for real use.
 - Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
 

@@ -169,7 +169,7 @@ Adapted (not in the official docs): The `Outputs` return `Ref` of `ECSCluster` a
           "Properties": {
               "AutoScalingGroupProvider": {
                   "AutoScalingGroupArn": {
-                      "Ref": "ECSAutoScalingGroup"
+                      "Fn::Sub": "arn:${AWS::Partition}:autoscaling:${AWS::Region}:${AWS::AccountId}:autoScalingGroup:*:autoScalingGroupName/${ECSAutoScalingGroup}"
                   },
                   "ManagedScaling": {
                       "InstanceWarmupPeriod": 60,
@@ -418,7 +418,7 @@ Resources:
     Type: AWS::ECS::CapacityProvider
     Properties:
       AutoScalingGroupProvider:
-        AutoScalingGroupArn: !Ref ECSAutoScalingGroup
+        AutoScalingGroupArn: !Sub arn:${AWS::Partition}:autoscaling:${AWS::Region}:${AWS::AccountId}:autoScalingGroup:*:autoScalingGroupName/${ECSAutoScalingGroup}
         ManagedScaling:
           InstanceWarmupPeriod: 60
           MinimumScalingStepSize: 1

@@ -273,7 +273,6 @@ Adapted (not in the official docs): Placeholder markers written as double braces
         }
       ]
     }
-  }
 }
 ```
 
