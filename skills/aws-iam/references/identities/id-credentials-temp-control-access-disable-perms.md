@@ -108,6 +108,8 @@ You can use condition context key [aws:PrincipalArn](https://docs.aws.amazon.com
 
    *JSON*
 
+   Adapted (not in the official docs): the `federated-user` ARN uses `arn:aws:sts::`.
+
    ```json
    {
      "Version":"2012-10-17",
@@ -210,9 +212,9 @@ To restrict access to a specific principal with a resource-based policy, you can
 
 When you use the `aws:PrincipalARN` context key, specify the ARN of the IAM user, role, or AWS STS federated user session associated with the temporary security credentials in the Condition element of a policy. The following example policy demonstrates how to use the `aws:PrincipalARN` context key in a resource-based policy:
 
-Adapted (not in the official docs): `Resource` lists both the bucket ARN and `bucket/*` so object-level actions are also denied (here and in the `aws:SourceIdentity` example below).
-
 #### JSON
+
+Adapted (not in the official docs): `Resource` adds `bucket/*` so object-level actions are also denied.
 
 ```json
 {
@@ -241,6 +243,8 @@ Adapted (not in the official docs): `Resource` lists both the bucket ARN and `bu
 When you use the `aws:SourceIdentity` context key, specify the source identity value associated with the role's temporary security credentials in the `Condition` element of a policy. This applies as long as the role session was issued by setting the `SourceIdentity` request parameter when the principal assumed a role using any AWS STS `assume-role`\* CLI commands, or AWS STS `AssumeRole`\* API operations. The following example demonstrates how to use the `aws:SourceIdentity` context key in a resource-based policy:
 
 #### JSON
+
+Adapted (not in the official docs): `Resource` adds `bucket/*` so object-level actions are also denied.
 
 ```json
 {
@@ -293,6 +297,7 @@ If you only update the identity-based policy for a principal, they can still per
 
 ## Notes
 
+- Corrected from the official docs: the source says "`AssumeRoleWithWebIdentity`, `GetFederationToken`, or `GetSessionToken`, you"; those two operations issue credentials from an IAM user, so editing a role does not revoke them.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted from the official docs: the identity-based example now uses the `arn:aws:sts::` ARN for `federated-user` (the source showed `arn:aws:iam::`), and the two S3 resource-based examples list both the bucket ARN and `bucket/*` so that object-level actions are denied too (the source listed the bucket ARN only, which does not match `s3:GetObject` and similar actions).
 - Caution: the `Deny` statements that use `"Action": "*"` / `"Resource": "*"` (and `"Principal": "*"` with `s3:*`) revoke or block sessions by design; apply them deliberately, because they deny every matching request including your own administrators' sessions.

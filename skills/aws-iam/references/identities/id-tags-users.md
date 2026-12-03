@@ -35,6 +35,8 @@ Add the following statement to the permissions policy for the IAM user that need
 **To allow an IAM user to self-manage tags**
 Add the following statement to the permissions policy for users to allow users to manage their own tags. To learn how to create a policy using this example JSON policy document, see [Creating policies using the JSON editor](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html#access_policies_create-json-editor).
 
+Adapted (not in the official docs): the `Resource` ARN adds the account field.
+
 ```json
 {
     "Effect": "Allow",

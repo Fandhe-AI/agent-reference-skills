@@ -211,9 +211,9 @@ Imagine that you want to require your developers to set a source identity to ass
 
 **Example role trust policy for source identity (SAML)**
 
-Adapted (not in the official docs): the `sts:AssumeRoleWithSAML` statement also requires the `sts:SourceIdentity` condition, so only Saanvi and Diego can assume the role.
-
 #### JSON
+
+Adapted (not in the official docs): the `sts:AssumeRoleWithSAML` statement also requires the `sts:SourceIdentity` condition, so only Saanvi and Diego can assume the role.
 
 ```json
 {
@@ -429,7 +429,9 @@ To see example AWS STS API events in CloudTrail logs, see [Example IAM API event
 
 ## Notes
 
-- Adapted from the official docs: the SAML trust policy's `sts:AssumeRoleWithSAML` statement also carries the `sts:SourceIdentity` condition (otherwise an assertion without a source identity could assume the role without needing `sts:SetSourceIdentity`); the CLI examples drop the trailing whitespace after `\` and the dangling final continuation; `-–source-identity` (en dash) is written as `--source-identity`.
+- Adapted from the official docs: the SAML trust policy's `sts:AssumeRoleWithSAML` statement also carries the `sts:SourceIdentity` condition (otherwise an assertion without a source identity could assume the role without needing `sts:SetSourceIdentity`); the CLI examples drop the trailing whitespace after `\` and the dangling final continuation.
+- Corrected from the official docs: the source says "`-–source-identity`"; the AWS CLI option uses two ASCII hyphens.
+- Corrected from the official docs: the source says "`[https://aws.amazon.com/](https://aws.amazon.com/)source_identity`"; the claim name is `https://aws.amazon.com/source_identity`, as in the decoded JWT example.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related

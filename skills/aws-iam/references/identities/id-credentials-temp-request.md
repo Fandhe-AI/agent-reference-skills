@@ -39,6 +39,8 @@ The following example shows a sample request and response using `AssumeRole`. Th
 
 **Example request**
 
+Adapted (not in the official docs): whitespace inside the encoded `Policy` value is removed.
+
 ```http
 https://sts.amazonaws.com/
 ?Version=2011-06-15
@@ -162,6 +164,8 @@ The `GetFederationToken` call returns temporary security credentials that consis
 The following example shows a sample request and response that uses `GetFederationToken`. This example request federates the calling user for the specified duration with the [session policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session) ARN and [session tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html). The resulting session is named `Jane-session`.
 
 **Example request**
+
+Adapted (not in the official docs): the extra `=` after `PolicyArns.member.1.arn` is removed.
 
 ```http
 https://sts.amazonaws.com/
