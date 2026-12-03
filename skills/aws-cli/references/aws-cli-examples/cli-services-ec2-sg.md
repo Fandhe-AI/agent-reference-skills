@@ -87,7 +87,9 @@ You can then add the IP address to your security group by running the `[aws ec2 
 $ aws ec2 authorize-security-group-ingress --group-id {{sg-903004f8}} --protocol tcp --port 3389 --cidr {{x.x.x.x/x}}
 ```
 
-The following command adds another rule to enable SSH to instances in the same security group.
+Adapted (not in the official docs): the source describes this rule as SSH between instances in the same security group, but `--cidr` allows SSH from the specified address range, not from group members.
+
+The following command adds another rule to enable SSH to instances in the security group from the specified CIDR address range.
 
 ```
 $ aws ec2 authorize-security-group-ingress --group-id {{sg-903004f8}} --protocol tcp --port 22 --cidr {{x.x.x.x/x}}
@@ -165,6 +167,7 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
+- Corrected from the official docs: the SSH rule uses `--cidr`, so it allows SSH from that address range; the source's "same security group" wording is changed (to allow members of a group as the source, use `--source-group` instead of `--cidr`).
 - `aws ec2 delete-security-group` deletes the security group; the example in the source uses a placeholder group ID, so check the ID before running it.
 - The `"CidrIp": "0.0.0.0/0"` values in the output examples are default rules that allow all destinations (egress) as displayed by the command. Do not copy `0.0.0.0/0` into an ingress rule you create; restrict ingress rules to the address range you need, as the page's `checkip` note describes.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.

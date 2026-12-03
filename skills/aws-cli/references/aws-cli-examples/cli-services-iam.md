@@ -89,11 +89,13 @@ The policy in this example provides the user with "Power User Access".
 
 **To attach an IAM managed policy to a user**
 
+Adapted (not in the official docs): the policy ARN variable is double-quoted in `echo` and `attach-user-policy`.
+
 1. Determine the Amazon Resource Name (ARN) of the policy to attach. The following command uses `list-policies` to find the ARN of the policy with the name `PowerUserAccess`. It then stores that ARN in an environment variable.
 
    ```
    $ export {{POLICYARN}}=$(aws iam list-policies --query 'Policies[?PolicyName==`PowerUserAccess`].{ARN:Arn}' --output text)
-   $ echo ${{POLICYARN}}
+   $ echo "${{POLICYARN}}"
    arn:aws:iam::aws:policy/PowerUserAccess
    ```
 
@@ -171,7 +173,7 @@ $ aws iam delete-access-key --user-name {{MyUser}} --access-key-id AKIAIOSFODNN7
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the introductory video (an image link in a table) is omitted.
 - Corrected from the official docs: a stray trailing `~` after the `export` command in the source is removed.
-- Adapted from the official docs: the policy ARN variable is double-quoted when passed to `attach-user-policy`.
+- Adapted from the official docs: the policy ARN variable is double-quoted when passed to `echo` and `attach-user-policy`.
 - The `PowerUserAccess` policy in the source is an intentionally broad managed policy used as an example; in real use attach the narrowest policy that fits the task.
 - `aws iam delete-access-key` permanently deletes the access key. `AKIAIOSFODNN7EXAMPLE`, and `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` are AWS's documented placeholder values, not real credentials; never store real keys in files or commit them.
 - IAM itself (users, roles, policies) is covered by the aws-iam skill; this page shows only the CLI commands.

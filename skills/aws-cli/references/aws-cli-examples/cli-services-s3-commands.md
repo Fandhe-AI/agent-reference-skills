@@ -102,17 +102,21 @@ $ aws s3 ls {{s3://amzn-s3-demo-bucket/example/}}
 2018-12-06 18:59:32          3 MyFile1.txt
 ```
 
-To display only the buckets and objects in a specific region, use the `--region` options
+Adapted (not in the official docs): the source uses `--region`, which selects the Region the request is sent to and does not filter the listing; `--bucket-region` lists only the buckets located in that Region.
+
+To list only the buckets located in a specific Region, use the `--bucket-region` option.
 
 ```
-$ aws s3 ls {{--region us-east-2}}
-2018-12-06 18:59:32          3 MyFile1.txt
+$ aws s3 ls --bucket-region {{us-east-2}}
+2018-12-06 18:59:32 amzn-s3-demo-bucket
 ```
 
-If you have a large list of buckets and objects, you can paginated the results using the `--max-items` or `--page-size` options. The `--max-items` option limits how many total buckets and objects are returned in a call and the `--page-size` option limits how many of those are listed on a page.
+Adapted (not in the official docs): `aws s3 ls` does not accept `--max-items`; the source's example is replaced by `aws s3api list-objects-v2`, which supports `--max-items` and `--page-size`.
+
+If you have a large list of objects, you can paginate the results with the `--max-items` and `--page-size` options of `aws s3api list-objects-v2`. The `--max-items` option limits how many total objects are returned in a call and the `--page-size` option limits how many of those are requested per page.
 
 ```
-$ aws s3 ls {{--max-items 100 --page-size 10}}
+$ aws s3api list-objects-v2 --bucket {{amzn-s3-demo-bucket}} {{--max-items 100 --page-size 10}}
 ```
 
 For more information on pagination, see [How to use the --page-size parameter](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html#cli-usage-pagination-pagesize) and [How to use the --max-items parameter](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html#cli-usage-pagination-maxitems).
@@ -332,25 +336,23 @@ $ aws s3 sync . s3://amzn-s3-demo-bucket/path --storage-class STANDARD_IA
 
 When using the `--delete` option, the `--exclude` and `--include` options can filter files or objects to delete during an `s3 sync` operation. In this case, the parameter string must specify files to exclude from, or include for, deletion in the context of the target directory or bucket. The following shows an example.
 
-Adapted (not in the official docs): the `--exclude` patterns are relative to the sync root (`MyFile?.txt`, `MyFile2.rtf`), and the first example assumes `MyFile88.txt` exists only in the bucket, not in the local directory, so that `--delete` has something to delete.
+Adapted (not in the official docs): the `--exclude` patterns are relative to the sync root (`MyFile?.txt`, `MyFile2.rtf`), and each example states its own starting state of the local directory and the bucket prefix, because the source's single shared "in sync" state contradicts its outputs.
 
 ```
-Assume local directory and s3://amzn-s3-demo-bucket/path currently in sync and each contains 3 files:
-MyFile1.txt
-MyFile2.rtf
-MyFile88.txt
-'''
-
+// Starting state: local directory has MyFile1.txt and MyFile2.rtf;
+// s3://amzn-s3-demo-bucket/path has MyFile1.txt, MyFile2.rtf and MyFile88.txt
 // Sync with delete, excluding files that match a pattern. MyFile88.txt is deleted, while remote MyFile1.txt is not.
 $ aws s3 sync . s3://amzn-s3-demo-bucket/path --delete --exclude "MyFile?.txt"
 delete: s3://amzn-s3-demo-bucket/path/MyFile88.txt
-'''
 
+// Starting state: local directory has MyFile2.rtf only;
+// s3://amzn-s3-demo-bucket/path has MyFile1.txt only
 // Sync with delete, excluding MyFile2.rtf - local file is NOT deleted
 $ aws s3 sync s3://amzn-s3-demo-bucket/path . --delete --exclude "MyFile2.rtf"
 download: s3://amzn-s3-demo-bucket/path/MyFile1.txt to MyFile1.txt
-'''
 
+// Starting state: local directory has MyFile1.txt and MyFile2.rtf;
+// s3://amzn-s3-demo-bucket/path has MyFile1.txt only
 // Sync with delete, local copy of MyFile2.rtf is deleted
 $ aws s3 sync s3://amzn-s3-demo-bucket/path . --delete
 delete: MyFile2.rtf
@@ -500,7 +502,7 @@ The AWS CLI provides two tiers of commands for accessing Amazon S3:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
-- Adapted from the official docs: `--recursive` is added to `cp`/`mv` examples that act on multiple objects; `--include`-only examples start with `--exclude "*"`; `sync --delete` `--exclude` patterns are relative to the sync root (the source used `path/MyFile?.txt` and `./MyFile2.rtf`); `s3 rm` applies to S3 objects only (the source also mentioned local directories).
+- Adapted from the official docs: `--recursive` is added to `cp`/`mv` examples that act on multiple objects; `--include`-only examples start with `--exclude "*"`; `sync --delete` `--exclude` patterns are relative to the sync root (the source used `path/MyFile?.txt` and `./MyFile2.rtf`); `s3 rm` applies to S3 objects only (the source also mentioned local directories); `s3 ls --region` is replaced by `--bucket-region` (the source's `--region` selects the request Region and does not filter), and the `s3 ls --max-items` example is replaced by `s3api list-objects-v2` (`s3 ls` does not accept `--max-items`); the `sync --delete` examples state their starting states explicitly (the source's shared "in sync" state contradicts its outputs).
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the introductory video (an image link in a table) is omitted.

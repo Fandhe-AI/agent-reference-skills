@@ -93,6 +93,8 @@ $ UPLOADID="{{19gaRezEXAMPLES6Ry5YYdqthHOC_kGRCT03L9yetr220UmPtBYKk-OssZtLqyFu7s
 C:\> set UPLOADID="{{19gaRezEXAMPLES6Ry5YYdqthHOC_kGRCT03L9yetr220UmPtBYKk-OssZtLqyFu7sY1_lR7vgFuJV6NtcV5zpsJ}}"
 ```
 
+Adapted (not in the official docs): `$UPLOADID` is written as `"${UPLOADID}"` in the commands below.
+
 Next, use the `[upload-multipart-part](https://docs.aws.amazon.com/cli/latest/reference/glacier/upload-multipart-part.html)` command to upload each of the three parts.
 
 ```
@@ -160,6 +162,8 @@ The key to calculating a tree hash correctly when using command line utilities i
    $ TREEHASH={{9628195fcdbcbbe76cdde932d4646fa7de5f219fb39823836d81f0cc0e18aa67}}
    ```
 
+Adapted (not in the official docs): `$UPLOADID` and `$TREEHASH` are written as `"${UPLOADID}"` and `"${TREEHASH}"`.
+
 Finally, complete the upload with the `[complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/glacier/complete-multipart-upload.html)` command. This command takes the original file's size in bytes, the final tree hash value in hexadecimal, and your account ID and vault name.
 
 ```
@@ -219,6 +223,7 @@ For more information on multipart uploads, see [Uploading Large Archives in Part
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the introductory video (an image link in a table) is omitted.
+- Adapted from the official docs: `$UPLOADID` and `$TREEHASH` are double-quoted (`"${UPLOADID}"`, `"${TREEHASH}"`) in the `upload-multipart-part` and `complete-multipart-upload` commands.
 - The cleanup step lists the temporary files created by the tutorial explicitly (the source uses `rm chunk* hash*`, whose wildcards can match unrelated files); run it in the directory where you created them.
 - The source uses GNU `split --verbose` / `--bytes=`, which the BSD `split` on macOS does not support; this page uses the portable `split -b`.
 - The commands in this page are examples run against your own AWS account and incur the usual charges. Resource names, IDs, and ARNs in the examples are placeholders; replace them with your own values and run the commands only in an account and Region where changes are acceptable.
