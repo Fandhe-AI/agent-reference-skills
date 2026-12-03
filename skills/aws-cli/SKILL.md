@@ -76,10 +76,10 @@ skills/aws-cli/
 | セキュリティ（データ保護・`cli_history`・TLS 1.2 / 1.3・IAM・コンプライアンス・回復性・インフラ） | security | [README](references/security/README.md) |
 | v1 → v2 の変更点・移行手順・upgrade debug mode・v1-to-v2 Migration Tool | migration-guide | [README](references/migration-guide/README.md) |
 | SDK 共通の config / credentials（`AWS_PROFILE`）・settings reference、認証（Roles Anywhere・web identity・TIP）、認証情報プロバイダー（static・assume role・container・IAM Identity Center・IMDS・process）、リトライ・Region・FIPS / dual-stack・service-specific endpoints（`AWS_ENDPOINT_URL_<SERVICE>`）・request compression・checksum、CRT、保守ポリシー、Smithy RPC v2 CBOR | sdkref | [README](references/sdkref/README.md) |
-| 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| DMS（`replication-task-ready` / `replication-task-running` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
-| IAM・Lambda・EMR・Kinesis・Lex V2・S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`iam wait role-exists`、`lambda wait function-active-v2`、`lambda-web`、`lambda-core`、`emr wait cluster-running`。上記以外のサービスは README） | cli-waiters | [README](references/cli-waiters/README.md) |
+| 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
+| EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
+| DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
+| IAM・Lambda・EMR・Kinesis・Lex V2・S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`iam wait role-exists`、`lambda wait function-active-v2`、`lambda-web`、`lambda-core`、`emr wait cluster-running`、`kinesis`、`s3api`、`sagemaker`、`redshift`、`route53`。上記以外のサービスは README） | cli-waiters | [README](references/cli-waiters/README.md) |
 
 `samples/` `scripts/` は無い。
 
