@@ -12,8 +12,8 @@ AWS (Amazon Web Services) の IAM / STS 系スキル。IAM Identity Center は�
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `sts`・`accessanalyzer`・`account-access`・`account-access-runtime`・`credentialbroker`・`credentialbroker-control`・`iam-toolbox`・`iam`・`identitystore`・`rolesanywhere`・`signin`・`sso-admin`・`sso`・`sso-oidc`（operation 数・IAM アクションの prefix は各 README）
   - IAM アクション（アクション・説明・アクセスレベル・リソース型・condition key・ポリシー例）: `references/iam-actions/README.md` の全 prefix
-  - ガイド第 1 部（IAM User Guide）: `overview`（What is IAM・Identities・Access management・account access manager・Access Analyzer の概要・Query API・トラブルシューティング・Resources）
-- 未収録（今後追加）: IAM ポリシー文法、ポリシー評価ロジック、IAM ロール、Organizations SCP などガイドの残り
+  - ガイド（IAM User Guide）: `overview`（概要・Identities・Access management・account access manager・Access Analyzer・Query API・トラブルシューティング）、`getting-started`（入門・identities・ABAC・account alias・最小権限・ベストプラクティス・チュートリアル）
+- 未収録（今後追加）: ポリシー文法、評価ロジック、ロール、SCP などガイドの残り
 - 名前対応: iam-actions の `access-analyzer` は API モデル `accessanalyzer`、`sso` は `sso-admin`、`sso-oauth` は `sso-oidc`。`sso-directory` は `identitystore` の一部 operation が使う。`identity-sync`・`identitystore-auth`・`user-subscriptions` に対応する API モデルは本スキルに無い
 - `credentialbroker`・`credentialbroker-control`・`account-access-runtime`・`sso` の operation の IAM アクション対応はすべて `not listed`（Service Authorization Reference に対応節が無い）
 
@@ -45,6 +45,7 @@ skills/aws-iam/
       sso-oidc/
       sts/
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
+    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 26）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       sts.md                      # sts: プレフィックスのアクション・リソース型・condition key
@@ -72,6 +73,7 @@ skills/aws-iam/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | IAM の概要・Identities・Access management・account access manager・Access Analyzer の概要・Query API・トラブルシューティング | overview | [references/overview/README.md](references/overview/README.md) |
+| IAM の入門・identities・ABAC・account ID / alias・緊急用 / workload 用 IAM ユーザー・最小権限・ベストプラクティス・チュートリアル | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | STS の API 一覧から operation（AssumeRole・GetCallerIdentity 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | STS の AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラー・boto3 / CLI 名・データ型 | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等） | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
@@ -100,15 +102,15 @@ skills/aws-iam/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。パスは `models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_rolesanywhere.html`・`list_signin.html`・`list_iam-identity-center.html`・`list_accessanalyzer.html`・`list_account-access-manager.html`・`list_iam.html`・`list_identitystore.html`・`list_identity-sync.html`・`list_identitystore-auth.html`・`list_sso-oidc.html`・`list_sso-directory.html`・`list_user-subscriptions.html` を使い、credentialbroker・credentialbroker-control・account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM ユーザーガイドまたは IAM Identity Center User Guide の該当ページ（取得 2026-12-01、コードは MIT-0）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、credentialbroker・credentialbroker-control・account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM ユーザーガイドまたは IAM Identity Center User Guide の該当ページ（取得 2026-12-01、コードは MIT-0）
 - 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、`references/overview/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/overview/` に収録）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、`references/overview/`・`references/getting-started/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`references/overview/`・`references/getting-started/` に収録）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
