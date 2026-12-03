@@ -57,11 +57,13 @@ You must still escape JSON documents that are embedded as the value of another J
 $ aws sqs create-queue --queue-name my-queue --attributes {{file://attributes.json}}
 ```
 
+Adapted (not in the official docs): the account ID in `deadLetterTargetArn` is 12 digits (`123456789012`); the source's `0123456789012` has 13 digits and is not a valid ARN.
+
 **attributes.json**
 
 ```
 {
-  "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-west-2:0123456789012:deadletter\", \"maxReceiveCount\":\"5\"}"
+  "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-west-2:123456789012:deadletter\", \"maxReceiveCount\":\"5\"}"
 }
 ```
 
@@ -126,6 +128,7 @@ For more information on shorthand syntax, see [Using shorthand syntax in the AWS
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the escaped JSON quotes in the `RedrivePolicy` example are restored so the value is valid JSON.
+- Adapted (not in the official docs): the source's `deadLetterTargetArn` account ID `0123456789012` has 13 digits and is not a valid ARN; it is written as the 12-digit example ID `123456789012`.
 
 ## Related
 

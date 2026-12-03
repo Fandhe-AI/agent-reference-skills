@@ -146,12 +146,14 @@ source_profile=cli-user
 region = us-west-2
 role_arn= arn:aws:iam::128716708097:role/cli-role
 source_profile = cli-user
-mfa_serial = arn:aws:iam::128716708097:mfa/cli-user
+mfa_serial = arn:aws:iam::123456789012:mfa/anika
 
 [profile cli-user]
 region = us-west-2
 output = json
 ```
+
+Adapted (not in the official docs): the source writes the `mfa_serial` as `arn:aws:iam::128716708097:mfa/cli-user`; the MFA device belongs to the user `anika` in account `123456789012` (the trust policy principal), so the `mfa_serial` and the prompt use `arn:aws:iam::123456789012:mfa/anika`.
 
 The `mfa_serial` setting can take an ARN, as shown, or the serial number of a hardware MFA token.
 
@@ -167,7 +169,7 @@ The second profile entry, `role-with-mfa`, identifies an MFA device to use. When
 
 ```
 $ aws iam list-users --profile role-with-mfa
-Enter MFA code for arn:aws:iam::123456789012:mfa/cli-user:
+Enter MFA code for arn:aws:iam::123456789012:mfa/anika:
 {
     "Users": [
         {
@@ -283,6 +285,7 @@ C:\> del /s /q %UserProfile%\.aws\cli\cache
 - Adapted (not in the official docs): the source says "role_arn=arn:aws:iam:{{123456789012}}:role/{{RoleNameToAssume}}"; an IAM role ARN has an empty Region field, so the example is written `arn:aws:iam::{{123456789012}}:role/{{RoleNameToAssume}}` as in every other `role_arn` example on this page.
 - Corrected from the official docs: the source says `setx` sets `AWS_PROFILE` for the current session; it does not. `setx` takes effect only in sessions started afterwards, so the Windows example is written `set AWS_PROFILE=marketingadmin`, which applies to the current command prompt session (same correction as the environment variables and proxy pages).
 - Corrected from the official docs: the source writes the role session ARN with the `iam` service (`arn:aws:iam::...:assumed-role/...`); an assumed-role session ARN uses `sts`, so the example is written `arn:aws:sts::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}`, as in the environment variables page.
+- Adapted (not in the official docs): the source's `role-with-mfa` profile and MFA prompt use the MFA device `arn:aws:iam::128716708097:mfa/cli-user`, in a different account from the trust policy principal (`arn:aws:iam::123456789012:user/anika`); the MFA device must belong to the calling user, so both are written as `arn:aws:iam::123456789012:mfa/anika`.
 - Caution: `rm -r ~/.aws/cli/cache` deletes the AWS CLI cache directory (cached temporary credentials) and cannot be undone; check the path before running it.
 - Scope: this page covers how the AWS CLI uses IAM roles / users as credentials; creating and managing IAM roles, users and policies is covered by the `aws-iam` skill.
 
