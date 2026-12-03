@@ -110,14 +110,13 @@ credential_process = {{./aws_signing_helper credential-process --certificate /pa
 In the previous example, the `A` profile tells the SDK or tool to automatically look up the credentials for the linked `B` profile. In this case, the `B` profile uses the credential helper tool provided by [Using IAM Roles Anywhere to authenticate AWS SDKs and tools](https://docs.aws.amazon.com/sdkref/latest/guide/access-rolesanywhere.html) to get credentials for the AWS SDK. Those temporary credentials are then used by your code to access AWS resources. The specified role must have attached IAM permissions policies that allow the requested code to run, such as the command, AWS service, or API method. Every action that is taken by profile `A` has the role session name included in CloudTrail logs.  
 For a second example of role chaining, the following configuration can be used if you have an application on an Amazon Elastic Compute Cloud instance, and you want to have that application assume another role.  
 
+Adapted (not in the official docs): profile `B` is removed and `credential_source` is set directly in profile `A`, because `credential_source` alone cannot serve as a `source_profile` target.
+
 ```
 [profile {{A}}]
-source_profile = {{B}}
+credential_source = Ec2InstanceMetadata
 role_arn =  arn:aws:iam::{{123456789012}}:role/{{RoleA}}
 role_session_name = {{ProfileARoleSession}}
-
-[profile {{B}}]
-credential_source=Ec2InstanceMetadata
 ```
 Profile `A` will use the credentials from the Amazon EC2 instance to assume the specified role and will renew the credentials automatically.  
 
@@ -160,6 +159,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Adapted from the official docs: the second role-chaining example (EC2) originally pointed `source_profile` at a profile `B` that had only `credential_source` and no `role_arn`; `credential_source` and `source_profile` cannot be combined in one profile, so the example sets `credential_source` in profile `A` directly (compare `cli-configure-role.md`).
 - Scope: this page covers the assume role credential provider of AWS SDKs and tools; a web identity token from an external identity provider (for example GitHub OIDC, see `github-docs`) is only one of its token sources.
 
 ## Related

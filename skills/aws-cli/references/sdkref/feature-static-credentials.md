@@ -13,6 +13,8 @@ AWS access keys for an IAM user can be used as your AWS credentials. The AWS SDK
 
 > [!NOTE]
 > If AWS becomes unable to refresh these temporary credentials, AWS may extend the validity of the credentials so that your workloads are not impacted.
+>
+> Adapted (not in the official docs): this applies to credentials that AWS refreshes. Static temporary credentials set in environment variables or the shared `credentials` file have no refresh source, so you must replace them yourself before they expire.
 
 The shared AWS `credentials` file is the recommended location for storing credentials information because it is safely outside of application source directories and separate from the SDK-specific settings of the shared `config` file.
 

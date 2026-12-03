@@ -17,6 +17,8 @@ All SDKs have a series of places (or sources) that they check in order to find v
 
 When using one of the standardized credential providers, the AWS SDKs always attempt to renew credentials automatically when they expire. The built-in credential provider chain provides your application with the ability to refresh your credentials regardless of which provider you are using in the chain. No additional code is required for the SDK to do this.
 
+Adapted (not in the official docs): automatic renewal applies only to providers that have a refresh mechanism (for example assume role, IAM Identity Center, container, and IMDS providers). Static temporary credentials in environment variables or the shared `credentials` file have no refresh source, so you must replace them yourself before they expire.
+
 Although the distinct chain used by each SDK varies, they most often include sources such as the following:
 
 | Credential provider | Description |

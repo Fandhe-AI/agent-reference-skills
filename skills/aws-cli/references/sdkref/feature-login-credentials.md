@@ -6,15 +6,17 @@ source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-login-credential
 
 ## Signature / Usage
 
-You can [use your existing AWS Management Console sign-in credentials](https://docs.amazon.aws.com/sdkref/latest/guide/access-login.html) to acquire short-term credentials that can be used for programmatic access. After you complete the browser-based authentication flow, AWS generates temporary credentials that work across local development tools like the AWS CLI, AWS Tools for PowerShell and AWS SDKs.
+You can [use your existing AWS Management Console sign-in credentials](https://docs.aws.amazon.com/sdkref/latest/guide/access-login.html) to acquire short-term credentials that can be used for programmatic access. After you complete the browser-based authentication flow, AWS generates temporary credentials that work across local development tools like the AWS CLI, AWS Tools for PowerShell and AWS SDKs.
 
 To generate these credentials, run the `aws login` command in the AWS CLI, or the `Invoke-AWSLogin` cmdlet in AWS Tools for PowerShell. The resulting short-term credentials will be cached locally, where they can be reused by the AWS SDKs. The short-term credentials expire in 15 minutes, but the CLI and SDKs will automatically refresh them as needed up to 12 hours. When the refresh token expires, you'll be prompted to log in again via the CLI or PowerShell.
 
 The login command will update the profile you specify with the `login_session` setting, which stores the identity of the management console session that you selected during the login workflow.
 
+Adapted (not in the official docs): the account ID below is a 12-digit placeholder; use the `login_session` value that `aws login` writes to your profile.
+
 ```
 [profile console]
-login_session = arn:aws:iam::0123456789012:user/username
+login_session = arn:aws:iam::123456789012:user/username
 region = us-west-2
 ```
 
@@ -56,6 +58,7 @@ The following SDKs support the features and settings described in this topic. An
 
 ## Notes
 
+- Adapted from the official docs: the sign-in guide link host (`docs.amazon.aws.com`) is corrected to `docs.aws.amazon.com`, and the `login_session` example account ID is changed from 13 digits to a 12-digit placeholder.
 - Source: https://docs.aws.amazon.com/sdkref/latest/guide/feature-login-credentials.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/feature-login-credentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-08-14)
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
