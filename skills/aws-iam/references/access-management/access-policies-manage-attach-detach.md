@@ -130,8 +130,7 @@ You can use the AWS Management Console to remove permissions from an identity (u
 
 1. Select the identities to detach the policy from. You can use the search box to filter the list of identities. After selecting the identities, choose **Detach policy**.
 
-> [!WARNING]
-> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
+Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (console)**
 
@@ -213,8 +212,7 @@ You can use the AWS CLI to detach managed policies that control permissions. You
    - [aws iam detach-group-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-group-policy.html)
    - [aws iam detach-role-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-role-policy.html)
 
-> [!WARNING]
-> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
+Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (AWS CLI)**
 
@@ -304,8 +302,7 @@ You can use the AWS API to detach managed policies that control permissions. You
    - [DetachGroupPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html)
    - [DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html)
 
-> [!WARNING]
-> Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
+Adapted (not in the official docs): removing a permissions boundary does not reduce permissions. A boundary only caps the permissions that identity-based policies can grant, so removing it can expand the effective permissions of the user or role (for example, a role whose boundary limited an `AdministratorAccess` policy). Review the attached permissions policies before removing a boundary.
 
 **To remove a permissions boundary (AWS API)**
 
@@ -369,6 +366,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_contr
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; an identity-based policy that allows `iam:AttachGroupPolicy` and `iam:AttachRolePolicy`, restricted to groups and roles under the `TEAM-A` path. The `Resource` restricts the attachment targets, and the `ArnLike` condition on `iam:PolicyARN` limits which managed policies can be attached to policies under the `TEAM-A` path.
+- Corrected from the official docs: the source says "detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)."; [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) (retrieved 2026-12-04) shows that a boundary only sets the maximum permissions, so removing it does not remove permissions; the console and AWS CLI introductions to "Removing IAM policies" drop the boundary clause.
+- Corrected from the official docs: the source says "detach managed policies that control permissions or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)."; [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) (retrieved 2026-12-04) shows the same for the AWS API introduction to "Removing IAM policies", which drops the boundary clause.
 - Caution: removing a permissions boundary (the "remove a permissions boundary" procedures) does not reduce permissions. A boundary is the maximum permissions an entity can have, so deleting it lifts that limit and can expand effective permissions (for example, a role whose boundary restricts an attached `AdministratorAccess` policy gains full administrator access). To reduce permissions, detach managed policies or delete inline policies instead; see the intersection contract in [Permissions boundaries for IAM entities](./access-policies-boundaries.md).
 - Source inconsistency: in "Removing IAM policies (AWS CLI)" the link text `aws iam delete-user-permissions-boundary` points to the `detach-user-policy` CLI reference page; the text is kept verbatim.
 
