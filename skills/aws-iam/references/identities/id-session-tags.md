@@ -36,7 +36,7 @@ Before you use session tags, review the following details about sessions and tag
 - When you request a session, you can specify principal tags as the session tags. The tags apply to requests that you make using the session's credentials.
 - Session tags use key-value pairs. For example, to add contact information to a session, you can add the session tag key `email` and the tag value `johndoe@example.com`.
 - Session tags must follow the [rules for naming tags in IAM and AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html#id_tags_rules_creating). This topic includes information about case sensitivity and restricted prefixes that apply to your session tags.
-- New session tags override existing assumed role or federated user session tags with the same tag key, regardless of character case.
+- A session tag overrides a role tag with the same tag key, regardless of character case. Passing a session tag with the same key as an inherited transitive session tag fails the request instead of overriding it.
 - You cannot pass session tags using the AWS Management Console.
 - Session tags are valid only for the current session.
 - Session tags support [role chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role-chaining). By default, AWS STS does not pass tags to subsequent role sessions. However, you can set session tags as transitive. Transitive tags persist during role chaining and replace matching `ResourceTag` values after the evaluation of the role trust policy. For more information, see [Chaining roles with session tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html#id_session-tags_role-chaining).
@@ -302,7 +302,7 @@ The following example shows how AWS STS passes session tags, transitive tags, an
 
 In this example role chaining scenario, you use an IAM user access key in the AWS CLI to assume a role named `Role1`. You then use the resulting session credentials to assume a second role named `Role2`. You can then use the second session credentials to assume a third role named `Role3`. These requests occur as three separate operations. Each role is already tagged in IAM. And during each request, you pass additional session tags.
 
-When you chain roles, you can ensure that tags from an earlier session persist to the later sessions. To do this using the `assume-role` CLI command, you must pass the tag as a session tag and set the tag as transitive. You pass the tag `Star` = `1` as a session tag. The command also attaches the tag `Heart` = `1` to the role and applies as a principal tag when you use the session. However, you also want the `Heart` = `1` tag to automatically pass to the second or third session. To do that, you manually include it as a session tag. The resulting session principal tags include both of these tags, and sets them as transitive.
+When you chain roles, you can ensure that tags from an earlier session persist to the later sessions. To do this using the `assume-role` CLI command, you must pass the tag as a session tag and set the tag as transitive. You pass the tag `Star` = `1` as a session tag. `Role1` already has the role tag `Heart` = `1` set beforehand (the command does not change role tags), and it applies as a principal tag when you use the session. However, you also want the `Heart` = `1` tag to automatically pass to the second or third session. To do that, you manually include it as a session tag with `--tags`. The resulting session principal tags include both of these tags, and sets them as transitive.
 
 You perform this request using the following AWS CLI command:
 
@@ -316,7 +316,7 @@ aws sts assume-role \
 --transitive-tag-keys Star Heart
 ```
 
-You then use the credentials for that session to assume `Role2`. The command attaches the tag `Sun` = `2` to the second role and applies as a principal tag when you use the second session. The `Heart` and `Star` tags inherit the transitive session tags in the first session. The second session resulting principal tags are `Heart` = `1`, `Star` = `1`, and `Sun` = `2`. `Heart` and `Star` continue to be transitive. The `Sun` tag attached to `Role2` is not marked as transitive because it is not a session tag. Future sessions do not inherit this tag.
+You then use the credentials for that session to assume `Role2`. `Role2` already has the role tag `Sun` = `2` set beforehand (the command does not change role tags), and it applies as a principal tag when you use the second session. The `Heart` and `Star` tags inherit the transitive session tags in the first session. The second session resulting principal tags are `Heart` = `1`, `Star` = `1`, and `Sun` = `2`. `Heart` and `Star` continue to be transitive. The `Sun` tag attached to `Role2` is not marked as transitive because it is not a session tag. Future sessions do not inherit this tag.
 
 You perform this second request using the following AWS CLI command:
 
