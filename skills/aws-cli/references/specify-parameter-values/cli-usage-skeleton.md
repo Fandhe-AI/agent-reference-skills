@@ -409,11 +409,12 @@ LicenseSpecifications: # The license configurations.
    $ aws ec2 run-instances --cli-input-yaml file://ec2runinst.yaml --output yaml
    ```
 
+   Adapted (not in the official docs): the trailing comma after `ReservationId: 'r-d94a2b1'` is removed and the empty group list is written `Groups: []`, as the AWS CLI YAML formatter emits.
+
    ```YAML
    OwnerId: '123456789012'
-   ReservationId: 'r-d94a2b1',
-   Groups":
-   - ''
+   ReservationId: 'r-d94a2b1'
+   Groups: []
    Instances:
    ...
    ```
@@ -509,11 +510,12 @@ $ aws ec2 run-instances --cli-input-json file://ec2runinst.json {{--no-dry-run}}
 $ aws ec2 run-instances --cli-input-yaml file://ec2runinst.yaml {{--no-dry-run}} --output yaml
 ```
 
+Adapted (not in the official docs): the trailing comma after `ReservationId: 'r-d94a2b1'` is removed and the empty group list is written `Groups: []`, as the AWS CLI YAML formatter emits.
+
 ```YAML
 OwnerId: '123456789012'
-ReservationId: 'r-d94a2b1',
-Groups":
-- ''
+ReservationId: 'r-d94a2b1'
+Groups: []
 Instances:
 ...
 ```
@@ -526,7 +528,7 @@ Instances:
 - Corrected from the official docs: the source says "ImageId"; the reduced `run-instances` input examples have no `MinCount` or `MaxCount`, but https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) shows both as "Required: Yes"; they are added with the value 1.
 - Corrected from the official docs: the source says "the parameter values are valid"; https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) shows that `DryRun` "Checks whether you have the required permissions for the operation, without actually making the request" and that the error response is `DryRunOperation` if you have the required permissions; the text says that you have the required permissions for the action.
 - Corrected from the official docs: the source says "permissions and have filled out the file with valid values"; the `DryRun` description in https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) covers only the required permissions; the text says "permissions".
-- Caution: the two YAML `run-instances` output examples are kept as in the source and contain JSON syntax (the trailing comma after `ReservationId: 'r-d94a2b1'` and the quotation mark in `Groups":`).
+- Corrected from the official docs: the source says "ReservationId: 'r-d94a2b1',"; https://github.com/aws/aws-cli/blob/2.43.2/awscli/formatter.py (tag 2.43.2, retrieved 2026-12-03) shows that `--output yaml` serializes the parsed response with `ruamel.yaml` (`YAML(typ='safe')`, block style), so the output has no JSON commas and uses the response key `Groups`; the JSON output of the same response on this page shows `"Groups": []`, so the YAML examples use `ReservationId: 'r-d94a2b1'` and `Groups: []` instead of the source's `Groups":` and `- ''`.
 
 ## Related
 
