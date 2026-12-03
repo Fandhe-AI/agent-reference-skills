@@ -258,13 +258,13 @@ The function continues to execute until the [event loop](https://nodejs.org/lear
 **Example TypeScript function with callback**  
 The following example uses `APIGatewayProxyCallback`, which is a specialized callback type specific to API Gateway integrations. Most AWS event sources use the generic `Callback` type shown in the signatures above.  
 
-Adapted (not in the official docs): the handler logs the request ID, method and path instead of the whole API Gateway event, which can include credentials.
+Adapted (not in the official docs): the handler logs the Lambda request ID (`context.awsRequestId`), method and path instead of the whole API Gateway event, which can include credentials.
 
 ```typescript
 import { Context, APIGatewayProxyCallback, APIGatewayEvent } from 'aws-lambda';
 
 export const lambdaHandler = (event: APIGatewayEvent, context: Context, callback: APIGatewayProxyCallback): void => {
-    console.log(`Request ID: ${event.requestContext.requestId}, method: ${event.httpMethod}, path: ${event.path}`);
+    console.log(`Request ID: ${context.awsRequestId}, method: ${event.httpMethod}, path: ${event.path}`);
     console.log(`Context: ${JSON.stringify(context, null, 2)}`);
     callback(null, {
         statusCode: 200,
@@ -354,7 +354,7 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 - Corrected from the official docs: the source says "`—experimental-detect-module`"; with an em dash, this is not an option name: the Node.js CLI documentation (https://nodejs.org/api/cli.html, retrieved 2026-12-03) lists `--experimental-detect-module` among the options allowed in `NODE_OPTIONS`, which shows that the option starts with two ASCII hyphens.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: in the handler signature examples, the parameter lists are wrapped in the twin's `{{` `}}` replaceable-value markers (for example `async {{(event)}} => { }`), which is not valid JavaScript / TypeScript; the markers are removed there.
-- Adapted from the official docs: the API Gateway examples log only `requestContext.requestId`, `httpMethod` and `path` instead of `JSON.stringify(event)`, because the full event carries request headers (such as `Authorization` and `Cookie`) and the body, which would be written to CloudWatch Logs.
+- Adapted from the official docs: the API Gateway examples log only `context.awsRequestId`, `event.httpMethod` and `event.path` instead of `JSON.stringify(event)` (these do not throw for a test event such as `{}`, which has no `requestContext`), because the full event carries request headers (such as `Authorization` and `Cookie`) and the body, which would be written to CloudWatch Logs.
 
 ## Related
 
