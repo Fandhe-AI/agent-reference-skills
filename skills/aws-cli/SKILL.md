@@ -13,7 +13,6 @@ AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 
 
 - 収録済み（ガイド）: 下の 17 カテゴリ（ページ数は各 README。"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（全 waiter。dms / ec2 / rds は分割ページ。一覧は `references/cli-waiters/README.md`）
-- 未収録（今後追加）: 高レベルコマンド（`aws s3` 等）のガイド
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記、waiter は AWS CLI v2 command reference からの生成）。
 

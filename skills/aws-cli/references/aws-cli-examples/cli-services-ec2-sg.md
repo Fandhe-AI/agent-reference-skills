@@ -50,7 +50,7 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
                     "UserIdGroupPairs": []
                 }
             ],
-            "Description": "My security group"
+            "Description": "My security group",
             "IpPermissions": [],
             "GroupName": "my-sg",
             "VpcId": "vpc-1a2b3c4d",
@@ -115,7 +115,7 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
                     "UserIdGroupPairs": []
                 }
             ],
-            "Description": "My security group"
+            "Description": "My security group",
             "IpPermissions": [
                 {
                     "ToPort": 3389,
@@ -124,7 +124,7 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
                         {
                             "CidrIp": "{{x.x.x.x/x}}"
                         }
-                    ]
+                    ],
                     "UserIdGroupPairs": [],
                     "FromPort": 3389
                 },
@@ -135,7 +135,7 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
                         {
                             "CidrIp": "{{x.x.x.x/x}}"
                         }
-                    ]
+                    ],
                     "UserIdGroupPairs": [],
                     "FromPort": 22
                 }
@@ -181,6 +181,7 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
+- Corrected from the official docs: the sample `describe-security-groups` outputs omit commas after the `Description` value and after the `IpRanges` arrays, which makes them invalid JSON; the commas are added.
 - Corrected from the official docs: the SSH rule uses `--cidr`, so it allows SSH from that address range; the source's "same security group" wording is changed (to allow members of a group as the source, use `--source-group` instead of `--cidr`).
 - `aws ec2 delete-security-group` deletes the security group; the example in the source uses a placeholder group ID, so check the ID before running it.
 - The `"CidrIp": "0.0.0.0/0"` values in the output examples are default rules that allow all destinations (egress) as displayed by the command. Do not copy `0.0.0.0/0` into an ingress rule you create; restrict ingress rules to the address range you need, as the page's `checkip` note describes.
