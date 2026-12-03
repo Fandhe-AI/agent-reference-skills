@@ -24,6 +24,8 @@ Adapted (not in the official docs): `SSHLocation` has no `Default` so the admini
 
 Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["WebServerSecurityGroup", "GroupId"]}` instead of `{"Ref": "WebServerSecurityGroup"}`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
 
+Adapted (not in the official docs): `cfn-signal` reports a failure when `cfn-init`, `mkdir` or the CloudWatch agent start fails (`STATUS`), not only the exit code of the last command; the 404 alarm uses `Period` 120 and `EvaluationPeriods` 1 (the sum over 2 minutes).
+
 ```json
 {
     "AWSTemplateFormatVersion": "2010-09-09",
@@ -224,18 +226,19 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
                 "IamInstanceProfile": {"Ref": "LogRoleInstanceProfile"},
                 "UserData": {"Fn::Base64": {"Fn::Join": [ "", [
                     "#!/bin/bash\n",
+                    "STATUS=0\n",
                     "dnf update -y aws-cfn-bootstrap\n",
                     "dnf install -y amazon-cloudwatch-agent\n",
-                    "/opt/aws/bin/cfn-init -v --stack ", {"Ref": "AWS::StackName"}, " --resource WebServerHost --region ", {"Ref": "AWS::Region"}, "\n",
+                    "/opt/aws/bin/cfn-init -v --stack ", {"Ref": "AWS::StackName"}, " --resource WebServerHost --region ", {"Ref": "AWS::Region"}, " || STATUS=1\n",
                     "\n",
                     "# Verify Apache log directory exists and create if needed\n",
-                    "mkdir -p /var/log/httpd\n",
+                    "mkdir -p /var/log/httpd || STATUS=1\n",
                     "\n",
                     "# Start CloudWatch agent\n",
-                    "/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json -s\n",
+                    "/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json -s || STATUS=1\n",
                     "\n",
                     "# Signal success\n",
-                    "/opt/aws/bin/cfn-signal -e $? --stack ", {"Ref": "AWS::StackName"}, " --resource WebServerHost --region ", {"Ref": "AWS::Region"}, "\n"
+                    "/opt/aws/bin/cfn-signal -e $STATUS --stack ", {"Ref": "AWS::StackName"}, " --resource WebServerHost --region ", {"Ref": "AWS::Region"}, "\n"
                 ]]}}
             }
         },
@@ -282,8 +285,8 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
                 "MetricName": "test404Count",
                 "Namespace": "test/404s",
                 "Statistic": "Sum",
-                "Period": "60",
-                "EvaluationPeriods": "2",
+                "Period": "120",
+                "EvaluationPeriods": "1",
                 "Threshold": "2",
                 "AlarmActions": [{"Ref": "AlarmNotificationTopic"}],
                 "ComparisonOperator": "GreaterThanThreshold"
@@ -337,6 +340,8 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
 Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
 
 Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
+
+Adapted (not in the official docs): `cfn-signal` reports a failure when `cfn-init`, `mkdir` or the CloudWatch agent start fails (`STATUS`), not only the exit code of the last command; the 404 alarm uses `Period` 120 and `EvaluationPeriods` 1 (the sum over 2 minutes).
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
@@ -478,18 +483,19 @@ Resources:
       UserData: !Base64
         Fn::Sub: |
           #!/bin/bash
+          STATUS=0
           dnf update -y aws-cfn-bootstrap
           dnf install -y amazon-cloudwatch-agent
-          /opt/aws/bin/cfn-init -v --stack ${AWS::StackName} --resource WebServerHost --region ${AWS::Region}
+          /opt/aws/bin/cfn-init -v --stack ${AWS::StackName} --resource WebServerHost --region ${AWS::Region} || STATUS=1
           
           # Verify Apache log directory exists and create if needed
-          mkdir -p /var/log/httpd
+          mkdir -p /var/log/httpd || STATUS=1
           
           # Start CloudWatch agent
-          /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json -s
+          /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -c file:/etc/amazon-cloudwatch-agent/amazon-cloudwatch-agent.json -s || STATUS=1
           
           # Signal success
-          /opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} --resource WebServerHost --region ${AWS::Region}
+          /opt/aws/bin/cfn-signal -e $STATUS --stack ${AWS::StackName} --resource WebServerHost --region ${AWS::Region}
           echo "Done"
   WebServerLogGroup:
     Type: AWS::Logs::LogGroup
@@ -523,8 +529,8 @@ Resources:
       MetricName: test404Count
       Namespace: test/404s
       Statistic: Sum
-      Period: '60'
-      EvaluationPeriods: '2'
+      Period: '120'
+      EvaluationPeriods: '1'
       Threshold: '2'
       AlarmActions:
         - !Ref AlarmNotificationTopic
@@ -576,6 +582,8 @@ The CloudWatch Logs agent on Windows (SSM agent on Windows 2012R2 and Windows 20
 Adapted (not in the official docs): `RDPLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes RDP to the internet.
 
 Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["WebServerSecurityGroup", "GroupId"]}` instead of `{"Ref": "WebServerSecurityGroup"}`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
+
+Adapted (not in the official docs): the 404 alarm uses `Period` 120 and `EvaluationPeriods` 1 (the sum over 2 minutes); the role policy allows `cloudwatch:PutMetricData` for the `Windows/Default` namespace that the `MemoryPerformanceCounter` flow writes to.
 
 ```json
 {
@@ -661,6 +669,16 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
                                         "arn:aws:logs:*:*:*",
                                         "arn:aws:s3:::*"
                                     ]
+                                },
+                                {
+                                    "Effect": "Allow",
+                                    "Action": "cloudwatch:PutMetricData",
+                                    "Resource": "*",
+                                    "Condition": {
+                                        "StringEquals": {
+                                            "cloudwatch:namespace": "Windows/Default"
+                                        }
+                                    }
                                 }
                             ]
                         }
@@ -958,8 +976,8 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
                 "MetricName": "test404Count",
                 "Namespace": "test/404s",
                 "Statistic": "Sum",
-                "Period": "60",
-                "EvaluationPeriods": "2",
+                "Period": "120",
+                "EvaluationPeriods": "1",
                 "Threshold": "2",
                 "AlarmActions": [{"Ref": "AlarmNotificationTopic"}],
                 "ComparisonOperator": "GreaterThanThreshold"
@@ -1000,6 +1018,10 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `{"Fn::GetAtt": ["We
 - Adapted from the official docs: `SecurityGroupIds` uses `Fn::GetAtt` / `!GetAtt WebServerSecurityGroup.GroupId` instead of `Ref` / `!Ref WebServerSecurityGroup` (the official text uses `Ref`, which returns the group name when `VpcId` is not set).
 - Intentionally broad: the `LogRole` policy uses `"Resource": "*"` (Linux) and `arn:aws:logs:*:*:*` (Windows) as in the source; scope these to your log group ARNs in real use.
 - Part 1 of 2 of https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatchlogs.html: this part holds the Linux JSON and YAML templates and the Windows JSON template.
+- Adapted (not in the official docs): the Linux `UserData` (JSON and YAML) ran `cfn-signal -e $?` after `mkdir` and the CloudWatch agent start, so a failed `cfn-init` could still be reported as success; `STATUS=0` is set first, `|| STATUS=1` is added to `cfn-init`, `mkdir -p /var/log/httpd` and `amazon-cloudwatch-agent-ctl`, and `cfn-signal -e $STATUS` sends the result.
+- Adapted (not in the official docs): the `404Alarm` (Linux JSON and YAML, Windows JSON) used `Period` 60 with `EvaluationPeriods` 2 and `Threshold` 2, which needs more than two 404s in each of two consecutive minutes; it uses `Period` 120 and `EvaluationPeriods` 1 to match its description "The number of 404s is greater than 2 over 2 minutes".
+- Adapted (not in the official docs): in the Windows template, `MemoryPerformanceCounter` sends a metric to the `Windows/Default` namespace (`"MemoryPerformanceCounter,CloudWatch"` in `Flows`), but the instance role had only `AmazonSSMManagedInstanceCore` and the `logs` / `s3` statement, neither of which includes `cloudwatch:PutMetricData` (https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSSMManagedInstanceCore.html, retrieved 2026-12-03); a statement allowing `cloudwatch:PutMetricData` is added, limited with the `cloudwatch:namespace` condition key (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatch.html, retrieved 2026-12-03; its resource type `dataset` is not required, so `"Resource": "*"` is used).
+- Caution: the `BandwidthAlarm` (Linux JSON and YAML) is described as "greater 3500 KB", but its metric value is the `size` field of the Apache access log (`$size`), the seventh field of Apache's Common Log Format, `%b`, which https://httpd.apache.org/docs/2.4/mod/mod_log_config.html (retrieved 2026-12-03) describes as "Size of response in bytes, excluding HTTP headers.", and `Threshold` is `3500`, so the alarm compares against 3,500 bytes. Set `Threshold` in bytes for the size you want to monitor.
 
 ## Related
 

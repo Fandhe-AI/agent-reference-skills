@@ -45,6 +45,8 @@ In the following sample, Amazon CloudWatch sends an email notification when char
 
 #### YAML
 
+Adapted (not in the official docs): `!Ref:` is `!Ref`.
+
 ```yaml
 SpendingAlarm:
   Type: AWS::CloudWatch::Alarm
@@ -53,7 +55,7 @@ SpendingAlarm:
       'Fn::Join':
         - ''
         - - Alarm if AWS spending is over $
-          - !Ref: AlarmThreshold
+          - !Ref AlarmThreshold
     Namespace: AWS/Billing
     MetricName: EstimatedCharges
     Dimensions:
@@ -63,12 +65,12 @@ SpendingAlarm:
     Period: '21600'
     EvaluationPeriods: '1'
     Threshold:
-      !Ref: "{{AlarmThreshold}}"
+      !Ref "{{AlarmThreshold}}"
     ComparisonOperator: GreaterThanThreshold
     AlarmActions:
-    - !Ref: "{{BillingAlarmNotification}}"
+    - !Ref "{{BillingAlarmNotification}}"
     InsufficientDataActions:
-    - !Ref: "{{BillingAlarmNotification}}"
+    - !Ref "{{BillingAlarmNotification}}"
 ```
 
 ### CPU utilization alarm
@@ -77,46 +79,50 @@ The following sample snippet creates an alarm that sends a notification when the
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "CPUAlarm" : {
- 2.   "Type" : "AWS::CloudWatch::Alarm",
- 3.   "Properties" : {
- 4.     "AlarmDescription" : "CPU alarm for my instance",
- 5.     "AlarmActions" : [ { "Ref" : "{{logical name of an AWS::SNS::Topic resource}}" } ],
- 6.     "MetricName" : "CPUUtilization",
- 7.     "Namespace" : "AWS/EC2",
- 8.     "Statistic" : "Average",
- 9.     "Period" : "60",
-10.     "EvaluationPeriods" : "3",
-11.     "Threshold" : "90",
-12.     "ComparisonOperator" : "GreaterThanThreshold",
-13.     "Dimensions" : [ {
-14.       "Name" : "InstanceId",
-15.       "Value" : { "Ref" : "{{logical name of an AWS::EC2::Instance resource}}" }
-16.     } ]
-17.   }
-18. }
+"CPUAlarm" : {
+  "Type" : "AWS::CloudWatch::Alarm",
+  "Properties" : {
+    "AlarmDescription" : "CPU alarm for my instance",
+    "AlarmActions" : [ { "Ref" : "{{logical name of an AWS::SNS::Topic resource}}" } ],
+    "MetricName" : "CPUUtilization",
+    "Namespace" : "AWS/EC2",
+    "Statistic" : "Average",
+    "Period" : "60",
+    "EvaluationPeriods" : "3",
+    "Threshold" : "90",
+    "ComparisonOperator" : "GreaterThanThreshold",
+    "Dimensions" : [ {
+      "Name" : "InstanceId",
+      "Value" : { "Ref" : "{{logical name of an AWS::EC2::Instance resource}}" }
+    } ]
+  }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; `!Ref:` is `!Ref`.
+
 ```yaml
- 1. CPUAlarm:
- 2.   Type: AWS::CloudWatch::Alarm
- 3.   Properties:
- 4.     AlarmDescription: CPU alarm for my instance
- 5.     AlarmActions:
- 6.     - !Ref: "{{logical name of an AWS::SNS::Topic resource}}"
- 7.     MetricName: CPUUtilization
- 8.     Namespace: AWS/EC2
- 9.     Statistic: Average
-10.     Period: '60'
-11.     EvaluationPeriods: '3'
-12.     Threshold: '90'
-13.     ComparisonOperator: GreaterThanThreshold
-14.     Dimensions:
-15.     - Name: InstanceId
-16.       Value: !Ref: "{{logical name of an AWS::EC2::Instance resource}}"
+CPUAlarm:
+  Type: AWS::CloudWatch::Alarm
+  Properties:
+    AlarmDescription: CPU alarm for my instance
+    AlarmActions:
+    - !Ref "{{logical name of an AWS::SNS::Topic resource}}"
+    MetricName: CPUUtilization
+    Namespace: AWS/EC2
+    Statistic: Average
+    Period: '60'
+    EvaluationPeriods: '3'
+    Threshold: '90'
+    ComparisonOperator: GreaterThanThreshold
+    Dimensions:
+    - Name: InstanceId
+      Value: !Ref "{{logical name of an AWS::EC2::Instance resource}}"
 ```
 
 ### Recover an Amazon Elastic Compute Cloud instance
@@ -156,6 +162,8 @@ The following CloudWatch alarm recovers an EC2 instance when it has status check
 
 #### YAML
 
+Adapted (not in the official docs): `!Ref:` is `!Ref`.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Parameters:
@@ -178,7 +186,7 @@ Resources:
       AlarmActions: [ !Sub "arn:aws:automate:${AWS::Region}:ec2:recover" ]
       Dimensions:
       - Name: InstanceId
-        Value: !Ref: RecoveryInstance
+        Value: !Ref RecoveryInstance
 ```
 
 ### Create a basic dashboard
@@ -240,6 +248,8 @@ DashboardSideBySide:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatch.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 2 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): the YAML templates wrote the short form of `Ref` as `!Ref:` (a tag followed by a colon), which is not the `!Ref logicalName` short form of https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html; each `!Ref:` is `!Ref`, as in the JSON templates (`{ "Ref": ... }`).
 
 ## Related
 

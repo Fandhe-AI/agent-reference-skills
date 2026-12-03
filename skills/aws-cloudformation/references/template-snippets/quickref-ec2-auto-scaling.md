@@ -27,43 +27,47 @@ This example shows an [`AWS::AutoScaling::AutoScalingGroup`](https://docs.aws.am
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "myASG" : {
- 2.    "Type" : "AWS::AutoScaling::AutoScalingGroup",
- 3.    "Properties" : {
- 4.       "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
- 5.       "LaunchTemplate" : {
- 6.         "LaunchTemplateId" : {
- 7.           "Ref" : "{{myLaunchTemplate}}"
- 8.         },
- 9.         "Version" : {
-10.           "Fn::GetAtt" : [
-11.             "{{myLaunchTemplate}}",
-12.             "LatestVersionNumber"
-13.           ]
-14.         }
-15.       },
-16.       "MaxSize" : "1",
-17.       "MinSize" : "1"
-18.    }
-19. }
+"myASG" : {
+   "Type" : "AWS::AutoScaling::AutoScalingGroup",
+   "Properties" : {
+      "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
+      "LaunchTemplate" : {
+        "LaunchTemplateId" : {
+          "Ref" : "{{myLaunchTemplate}}"
+        },
+        "Version" : {
+          "Fn::GetAtt" : [
+            "{{myLaunchTemplate}}",
+            "LatestVersionNumber"
+          ]
+        }
+      },
+      "MaxSize" : "1",
+      "MinSize" : "1"
+   }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. myASG:
- 2.   Type: AWS::AutoScaling::AutoScalingGroup
- 3.   Properties:
- 4.     VPCZoneIdentifier:
- 5.       - {{subnetIdAz1}}
- 6.       - {{subnetIdAz2}}
- 7.       - {{subnetIdAz3}}
- 8.     LaunchTemplate:
- 9.       LaunchTemplateId: !Ref {{myLaunchTemplate}}
-10.       Version: !GetAtt {{myLaunchTemplate}}.LatestVersionNumber
-11.     MaxSize: '1'
-12.     MinSize: '1'
+myASG:
+  Type: AWS::AutoScaling::AutoScalingGroup
+  Properties:
+    VPCZoneIdentifier:
+      - {{subnetIdAz1}}
+      - {{subnetIdAz2}}
+      - {{subnetIdAz3}}
+    LaunchTemplate:
+      LaunchTemplateId: !Ref {{myLaunchTemplate}}
+      Version: !GetAtt {{myLaunchTemplate}}.LatestVersionNumber
+    MaxSize: '1'
+    MinSize: '1'
 ```
 
 ### Create an Auto Scaling group with an attached load balancer
@@ -78,45 +82,49 @@ This example shows an [`AWS::AutoScaling::AutoScalingGroup`](https://docs.aws.am
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "myServerGroup" : {
- 2.    "Type" : "AWS::AutoScaling::AutoScalingGroup",
- 3.    "Properties" : {
- 4.       "VPCZoneIdentifier" : [ { "Ref" : "{{myPublicSubnet1}}" }, { "Ref" : "{{myPublicSubnet2}}" } ],
- 5.       "LaunchTemplate" : {
- 6.         "LaunchTemplateId" : {
- 7.           "Ref" : "{{myLaunchTemplate}}"
- 8.         },
- 9.         "Version" : {
-10.           "Fn::GetAtt" : [
-11.             "{{myLaunchTemplate}}",
-12.             "LatestVersionNumber"
-13.           ]
-14.         }
-15.       },
-16.       "MaxSize" : "5",
-17.       "MinSize" : "1",
-18.       "TargetGroupARNs" : [ { "Ref" : "{{myTargetGroup}}" } ]
-19.    }
-20. }
+"myServerGroup" : {
+   "Type" : "AWS::AutoScaling::AutoScalingGroup",
+   "Properties" : {
+      "VPCZoneIdentifier" : [ { "Ref" : "{{myPublicSubnet1}}" }, { "Ref" : "{{myPublicSubnet2}}" } ],
+      "LaunchTemplate" : {
+        "LaunchTemplateId" : {
+          "Ref" : "{{myLaunchTemplate}}"
+        },
+        "Version" : {
+          "Fn::GetAtt" : [
+            "{{myLaunchTemplate}}",
+            "LatestVersionNumber"
+          ]
+        }
+      },
+      "MaxSize" : "5",
+      "MinSize" : "1",
+      "TargetGroupARNs" : [ { "Ref" : "{{myTargetGroup}}" } ]
+   }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. myServerGroup:
- 2.   Type: AWS::AutoScaling::AutoScalingGroup
- 3.   Properties:
- 4.     VPCZoneIdentifier:
- 5.       - !Ref {{myPublicSubnet1}}
- 6.       - !Ref {{myPublicSubnet2}}
- 7.     LaunchTemplate:
- 8.       LaunchTemplateId: !Ref {{myLaunchTemplate}}
- 9.       Version: !GetAtt {{myLaunchTemplate}}.LatestVersionNumber
-10.     MaxSize: '5'
-11.     MinSize: '1'
-12.     TargetGroupARNs:
-13.       - !Ref {{myTargetGroup}}
+myServerGroup:
+  Type: AWS::AutoScaling::AutoScalingGroup
+  Properties:
+    VPCZoneIdentifier:
+      - !Ref {{myPublicSubnet1}}
+      - !Ref {{myPublicSubnet2}}
+    LaunchTemplate:
+      LaunchTemplateId: !Ref {{myLaunchTemplate}}
+      Version: !GetAtt {{myLaunchTemplate}}.LatestVersionNumber
+    MaxSize: '5'
+    MinSize: '1'
+    TargetGroupARNs:
+      - !Ref {{myTargetGroup}}
 ```
 
 ### Create an Auto Scaling group with notifications
@@ -127,68 +135,72 @@ The `VPCZoneIdentifier` property of the Auto Scaling group specifies a list of e
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "myASG" : {
- 2.   "Type" : "AWS::AutoScaling::AutoScalingGroup",
- 3.   "DependsOn": [
- 4.     "snsTopicForAutoScalingGroup"
- 5.   ],
- 6.   "Properties" : {
- 7.     "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
- 8.     "LaunchTemplate" : {
- 9.       "LaunchTemplateId" : {
-10.         "Ref" : "{{logicalName}}"
-11.       },
-12.       "Version" : {
-13.         "Fn::GetAtt" : [
-14.           "{{logicalName}}",
-15.           "LatestVersionNumber"
-16.         ]
-17.       }
-18.     },
-19.     "MaxSize" : "5",
-20.     "MinSize" : "1",
-21.     "NotificationConfigurations" : [
-22.       {
-23.         "TopicARN" : { "Ref" : "snsTopicForAutoScalingGroup" },
-24.         "NotificationTypes" : [
-25.           "autoscaling:EC2_INSTANCE_LAUNCH",
-26.           "autoscaling:EC2_INSTANCE_LAUNCH_ERROR",
-27.           "autoscaling:EC2_INSTANCE_TERMINATE",
-28.           "autoscaling:EC2_INSTANCE_TERMINATE_ERROR",
-29.           "autoscaling:TEST_NOTIFICATION"
-30.         ]
-31.       }
-32.     ]
-33.   }
-34. }
+"myASG" : {
+  "Type" : "AWS::AutoScaling::AutoScalingGroup",
+  "DependsOn": [
+    "snsTopicForAutoScalingGroup"
+  ],
+  "Properties" : {
+    "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
+    "LaunchTemplate" : {
+      "LaunchTemplateId" : {
+        "Ref" : "{{logicalName}}"
+      },
+      "Version" : {
+        "Fn::GetAtt" : [
+          "{{logicalName}}",
+          "LatestVersionNumber"
+        ]
+      }
+    },
+    "MaxSize" : "5",
+    "MinSize" : "1",
+    "NotificationConfigurations" : [
+      {
+        "TopicARN" : { "Ref" : "snsTopicForAutoScalingGroup" },
+        "NotificationTypes" : [
+          "autoscaling:EC2_INSTANCE_LAUNCH",
+          "autoscaling:EC2_INSTANCE_LAUNCH_ERROR",
+          "autoscaling:EC2_INSTANCE_TERMINATE",
+          "autoscaling:EC2_INSTANCE_TERMINATE_ERROR",
+          "autoscaling:TEST_NOTIFICATION"
+        ]
+      }
+    ]
+  }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. myASG:
- 2.   Type: AWS::AutoScaling::AutoScalingGroup
- 3.   DependsOn:
- 4.     - snsTopicForAutoScalingGroup
- 5.   Properties:
- 6.     VPCZoneIdentifier:
- 7.       - {{subnetIdAz1}}
- 8.       - {{subnetIdAz2}}
- 9.       - {{subnetIdAz3}}
-10.     LaunchTemplate:
-11.       LaunchTemplateId: !Ref {{logicalName}}
-12.       Version: !GetAtt {{logicalName}}.LatestVersionNumber
-13.     MaxSize: '5'
-14.     MinSize: '1'
-15.     NotificationConfigurations:
-16.       - TopicARN: !Ref snsTopicForAutoScalingGroup
-17.         NotificationTypes:
-18.           - autoscaling:EC2_INSTANCE_LAUNCH
-19.           - autoscaling:EC2_INSTANCE_LAUNCH_ERROR
-20.           - autoscaling:EC2_INSTANCE_TERMINATE
-21.           - autoscaling:EC2_INSTANCE_TERMINATE_ERROR
-22.           - autoscaling:TEST_NOTIFICATION
+myASG:
+  Type: AWS::AutoScaling::AutoScalingGroup
+  DependsOn:
+    - snsTopicForAutoScalingGroup
+  Properties:
+    VPCZoneIdentifier:
+      - {{subnetIdAz1}}
+      - {{subnetIdAz2}}
+      - {{subnetIdAz3}}
+    LaunchTemplate:
+      LaunchTemplateId: !Ref {{logicalName}}
+      Version: !GetAtt {{logicalName}}.LatestVersionNumber
+    MaxSize: '5'
+    MinSize: '1'
+    NotificationConfigurations:
+      - TopicARN: !Ref snsTopicForAutoScalingGroup
+        NotificationTypes:
+          - autoscaling:EC2_INSTANCE_LAUNCH
+          - autoscaling:EC2_INSTANCE_LAUNCH_ERROR
+          - autoscaling:EC2_INSTANCE_TERMINATE
+          - autoscaling:EC2_INSTANCE_TERMINATE_ERROR
+          - autoscaling:TEST_NOTIFICATION
 ```
 
 ### Create an Auto Scaling group that uses a `CreationPolicy` and an `UpdatePolicy`
@@ -299,78 +311,82 @@ The [`AWS::CloudWatch::Alarm`](https://docs.aws.amazon.com/AWSCloudFormation/lat
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. {
- 2.   "Resources":{
- 3.     "ASGScalingPolicyHigh":{
- 4.       "Type":"AWS::AutoScaling::ScalingPolicy",
- 5.       "Properties":{
- 6.         "AutoScalingGroupName":{ "Ref":"{{logicalName}}" },
- 7.         "PolicyType":"StepScaling",
- 8.         "AdjustmentType":"ChangeInCapacity",
- 9.         "StepAdjustments":[
-10.           {
-11.             "MetricIntervalLowerBound":0,
-12.             "ScalingAdjustment":1
-13.           }
-14.         ]
-15.       }
-16.     },
-17.     "CPUAlarmHigh":{
-18.       "Type":"AWS::CloudWatch::Alarm",
-19.       "Properties":{
-20.         "EvaluationPeriods":"2",
-21.         "Statistic":"Average",
-22.         "Threshold":"90",
-23.         "AlarmDescription":"Scale out if CPU > 90% for 2 minutes",
-24.         "Period":"60",
-25.         "AlarmActions":[ { "Ref":"ASGScalingPolicyHigh" } ],
-26.         "Namespace":"AWS/EC2",
-27.         "Dimensions":[
-28.           {
-29.             "Name":"AutoScalingGroupName",
-30.             "Value":{ "Ref":"{{logicalName}}" }
-31.           }
-32.         ],
-33.         "ComparisonOperator":"GreaterThanThreshold",
-34.         "MetricName":"CPUUtilization"
-35.       }
-36.     }
-37.   }
-38. }
+{
+  "Resources":{
+    "ASGScalingPolicyHigh":{
+      "Type":"AWS::AutoScaling::ScalingPolicy",
+      "Properties":{
+        "AutoScalingGroupName":{ "Ref":"{{logicalName}}" },
+        "PolicyType":"StepScaling",
+        "AdjustmentType":"ChangeInCapacity",
+        "StepAdjustments":[
+          {
+            "MetricIntervalLowerBound":0,
+            "ScalingAdjustment":1
+          }
+        ]
+      }
+    },
+    "CPUAlarmHigh":{
+      "Type":"AWS::CloudWatch::Alarm",
+      "Properties":{
+        "EvaluationPeriods":"2",
+        "Statistic":"Average",
+        "Threshold":"90",
+        "AlarmDescription":"Scale out if CPU > 90% for 2 minutes",
+        "Period":"60",
+        "AlarmActions":[ { "Ref":"ASGScalingPolicyHigh" } ],
+        "Namespace":"AWS/EC2",
+        "Dimensions":[
+          {
+            "Name":"AutoScalingGroupName",
+            "Value":{ "Ref":"{{logicalName}}" }
+          }
+        ],
+        "ComparisonOperator":"GreaterThanThreshold",
+        "MetricName":"CPUUtilization"
+      }
+    }
+  }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. ---
- 2. Resources:
- 3.   ASGScalingPolicyHigh:
- 4.     Type: AWS::AutoScaling::ScalingPolicy
- 5.     Properties:
- 6.       AutoScalingGroupName: !Ref {{logicalName}}
- 7.       PolicyType: StepScaling
- 8.       AdjustmentType: ChangeInCapacity
- 9.       StepAdjustments: 
-10.         - MetricIntervalLowerBound: 0
-11.           ScalingAdjustment: 1
-12.   CPUAlarmHigh:
-13.     Type: AWS::CloudWatch::Alarm
-14.     Properties:
-15.       EvaluationPeriods: 2
-16.       Statistic: Average
-17.       Threshold: 90
-18.       AlarmDescription: 'Scale out if CPU > 90% for 2 minutes'
-19.       Period: 60
-20.       AlarmActions:
-21.         - !Ref ASGScalingPolicyHigh
-22.       Namespace: AWS/EC2
-23.       Dimensions:
-24.         - Name: AutoScalingGroupName
-25.           Value:
-26.             !Ref {{logicalName}}
-27.       ComparisonOperator: GreaterThanThreshold
-28.       MetricName: CPUUtilization
+---
+Resources:
+  ASGScalingPolicyHigh:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref {{logicalName}}
+      PolicyType: StepScaling
+      AdjustmentType: ChangeInCapacity
+      StepAdjustments: 
+        - MetricIntervalLowerBound: 0
+          ScalingAdjustment: 1
+  CPUAlarmHigh:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      EvaluationPeriods: 2
+      Statistic: Average
+      Threshold: 90
+      AlarmDescription: 'Scale out if CPU > 90% for 2 minutes'
+      Period: 60
+      AlarmActions:
+        - !Ref ASGScalingPolicyHigh
+      Namespace: AWS/EC2
+      Dimensions:
+        - Name: AutoScalingGroupName
+          Value:
+            !Ref {{logicalName}}
+      ComparisonOperator: GreaterThanThreshold
+      MetricName: CPUUtilization
 ```
 
 ### Mixed instances group examples
@@ -383,79 +399,83 @@ The `VPCZoneIdentifier` property of the Auto Scaling group specifies a list of e
 
 ##### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. {
- 2.   "Resources":{
- 3.     "myASG":{
- 4.       "Type":"AWS::AutoScaling::AutoScalingGroup",
- 5.       "Properties":{
- 6.         "VPCZoneIdentifier":[
- 7.           "{{subnetIdAz1}}",
- 8.           "{{subnetIdAz2}}",
- 9.           "{{subnetIdAz3}}"
-10.         ],
-11.         "MixedInstancesPolicy":{
-12.           "LaunchTemplate":{
-13.             "LaunchTemplateSpecification":{
-14.               "LaunchTemplateId":{
-15.                 "Ref":"{{logicalName}}"
-16.               },
-17.               "Version":{
-18.                 "Fn::GetAtt":[
-19.                   "{{logicalName}}",
-20.                   "LatestVersionNumber"
-21.                 ]
-22.               }
-23.             },
-24.             "Overrides":[
-25.               {
-26.                 "InstanceRequirements":{
-27.                   "VCpuCount":{
-28.                     "Min":{{2}},
-29.                     "Max":{{4}}
-30.                   },
-31.                   "MemoryMiB":{
-32.                     "Min":{{2048}}
-33.                   }
-34.                 }
-35.               }
-36.             ]
-37.           }
-38.         },
-39.         "MaxSize":"5",
-40.         "MinSize":"1"
-41.       }
-42.     }
-43.   }
-44. }
+{
+  "Resources":{
+    "myASG":{
+      "Type":"AWS::AutoScaling::AutoScalingGroup",
+      "Properties":{
+        "VPCZoneIdentifier":[
+          "{{subnetIdAz1}}",
+          "{{subnetIdAz2}}",
+          "{{subnetIdAz3}}"
+        ],
+        "MixedInstancesPolicy":{
+          "LaunchTemplate":{
+            "LaunchTemplateSpecification":{
+              "LaunchTemplateId":{
+                "Ref":"{{logicalName}}"
+              },
+              "Version":{
+                "Fn::GetAtt":[
+                  "{{logicalName}}",
+                  "LatestVersionNumber"
+                ]
+              }
+            },
+            "Overrides":[
+              {
+                "InstanceRequirements":{
+                  "VCpuCount":{
+                    "Min":{{2}},
+                    "Max":{{4}}
+                  },
+                  "MemoryMiB":{
+                    "Min":{{2048}}
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "MaxSize":"5",
+        "MinSize":"1"
+      }
+    }
+  }
+}
 ```
 
 ##### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. ---
- 2. Resources:
- 3.   myASG:
- 4.     Type: AWS::AutoScaling::AutoScalingGroup
- 5.     Properties:
- 6.       VPCZoneIdentifier:
- 7.         - {{subnetIdAz1}}
- 8.         - {{subnetIdAz2}}
- 9.         - {{subnetIdAz3}}
-10.       MixedInstancesPolicy:
-11.         LaunchTemplate:
-12.           LaunchTemplateSpecification:
-13.             LaunchTemplateId: !Ref {{logicalName}}
-14.             Version: !GetAtt {{logicalName}}.LatestVersionNumber
-15.           Overrides:
-16.             - InstanceRequirements:
-17.                 VCpuCount:
-18.                   Min: {{2}}
-19.                   Max: {{4}}
-20.                 MemoryMiB:
-21.                   Min: {{2048}}
-22.       MaxSize: '5'
-23.       MinSize: '1'
+---
+Resources:
+  myASG:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      VPCZoneIdentifier:
+        - {{subnetIdAz1}}
+        - {{subnetIdAz2}}
+        - {{subnetIdAz3}}
+      MixedInstancesPolicy:
+        LaunchTemplate:
+          LaunchTemplateSpecification:
+            LaunchTemplateId: !Ref {{logicalName}}
+            Version: !GetAtt {{logicalName}}.LatestVersionNumber
+          Overrides:
+            - InstanceRequirements:
+                VCpuCount:
+                  Min: {{2}}
+                  Max: {{4}}
+                MemoryMiB:
+                  Min: {{2048}}
+      MaxSize: '5'
+      MinSize: '1'
 ```
 
 ### Launch configuration examples
@@ -466,28 +486,32 @@ This example shows an [`AWS::AutoScaling::LaunchConfiguration`](https://docs.aws
 
 ##### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "mySimpleConfig" : {
-2.    "Type" : "AWS::AutoScaling::LaunchConfiguration",
-3.    "Properties" : {
-4.       "ImageId" : "{{ami-02354e95b3example}}",
-5.       "InstanceType" : "{{t3.micro}}",
-6.       "SecurityGroups" : [ { "Ref" : "{{logicalName}}" }, "{{myExistingEC2SecurityGroup}}" ]
-7.    }
-8. }
+"mySimpleConfig" : {
+   "Type" : "AWS::AutoScaling::LaunchConfiguration",
+   "Properties" : {
+      "ImageId" : "{{ami-02354e95b3example}}",
+      "InstanceType" : "{{t3.micro}}",
+      "SecurityGroups" : [ { "Ref" : "{{logicalName}}" }, "{{myExistingEC2SecurityGroup}}" ]
+   }
+}
 ```
 
 ##### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. mySimpleConfig:
-2.   Type: AWS::AutoScaling::LaunchConfiguration
-3.   Properties:
-4.     ImageId: {{ami-02354e95b3example}}
-5.     InstanceType: {{t3.micro}}
-6.     SecurityGroups:
-7.       - !Ref {{logicalName}}
-8.       - {{myExistingEC2SecurityGroup}}
+mySimpleConfig:
+  Type: AWS::AutoScaling::LaunchConfiguration
+  Properties:
+    ImageId: {{ami-02354e95b3example}}
+    InstanceType: {{t3.micro}}
+    SecurityGroups:
+      - !Ref {{logicalName}}
+      - {{myExistingEC2SecurityGroup}}
 ```
 
 #### Create an Auto Scaling group that uses a launch configuration
@@ -496,37 +520,42 @@ This example shows an [`AWS::AutoScaling::AutoScalingGroup`](https://docs.aws.am
 
 ##### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "myASG" : {
-2.    "Type" : "AWS::AutoScaling::AutoScalingGroup",
-3.    "Properties" : {
-4.       "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
-5.       "LaunchConfigurationName" : { "Ref" : "{{mySimpleConfig}}" },
-6.       "MaxSize" : "1",
-7.       "MinSize" : "1"
-8.    }
-9. }
+"myASG" : {
+   "Type" : "AWS::AutoScaling::AutoScalingGroup",
+   "Properties" : {
+      "VPCZoneIdentifier" : [ "{{subnetIdAz1}}", "{{subnetIdAz2}}", "{{subnetIdAz3}}" ],
+      "LaunchConfigurationName" : { "Ref" : "{{mySimpleConfig}}" },
+      "MaxSize" : "1",
+      "MinSize" : "1"
+   }
+}
 ```
 
 ##### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. myASG:
- 2.   Type: AWS::AutoScaling::AutoScalingGroup
- 3.   Properties:
- 4.     VPCZoneIdentifier:
- 5.       - {{subnetIdAz1}}
- 6.       - {{subnetIdAz2}}
- 7.       - {{subnetIdAz3}}
- 8.     LaunchConfigurationName: !Ref {{mySimpleConfig}}
- 9.     MaxSize: '1'
-10.     MinSize: '1'
+myASG:
+  Type: AWS::AutoScaling::AutoScalingGroup
+  Properties:
+    VPCZoneIdentifier:
+      - {{subnetIdAz1}}
+      - {{subnetIdAz2}}
+      - {{subnetIdAz3}}
+    LaunchConfigurationName: !Ref {{mySimpleConfig}}
+    MaxSize: '1'
+    MinSize: '1'
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-auto-scaling.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-ec2-auto-scaling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-autoscaling.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-autoscaling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Auto scaling CloudFormation template snippets" (decision 2026-12-02).
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 14 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
 
 ## Related
 

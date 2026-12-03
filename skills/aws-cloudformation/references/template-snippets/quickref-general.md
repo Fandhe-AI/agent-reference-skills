@@ -14,51 +14,31 @@ This example shows the assembly of a `UserData` property using the `Fn::Base64` 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "UserData" : {
-2.     "Fn::Base64" : {
-3.         "Fn::Join" : [ ",", [
-4.             { "Ref" : "MyValue" },
-5.             { "Ref" : "MyName" },
-6.             "Hello World" ] ]
-7.     }
-8. }
+"UserData" : {
+    "Fn::Base64" : {
+        "Fn::Join" : [ ",", [
+            { "Ref" : "MyValue" },
+            { "Ref" : "MyName" },
+            "Hello World" ] ]
+    }
+}
 ```
 
 #### YAML
 
-```yaml
-1. UserData:
-2.   Fn::Base64: !Sub |
-3.      Ref: MyValue
-4.      Ref: MyName
-5.      Hello World
-```
-
-### Base64 encoded UserData property with AccessKey and SecretKey
-
-This example shows the assembly of a `UserData` property using the `Fn::Base64` and `Fn::Join` functions. It includes the `AccessKey` and `SecretKey` information. The references `AccessKey` and `SecretKey` are parameters that must be defined in the Parameters section of the template.
-
-#### JSON
-
-```json
-1. "UserData" : {
-2.     "Fn::Base64" : {
-3.         "Fn::Join" : [ "", [
-4.             "ACCESS_KEY=", { "Ref" : "AccessKey" },
-5.             "SECRET_KEY=", { "Ref" : "SecretKey" } ]
-6.         ]
-7.     }
-8. }
-```
-
-#### YAML
+Adapted (not in the official docs): the source's YAML wrote `Ref: MyValue` and `Ref: MyName` as literal text inside a `!Sub |` block (no parameter is referenced); this block is the JSON example above written in YAML (`Fn::Join` with `Ref`).
 
 ```yaml
-1. UserData:
-2.   Fn::Base64: !Sub |
-3.      ACCESS_KEY=${AccessKey}
-4.      SECRET_KEY=${SecretKey}
+UserData:
+  Fn::Base64:
+    Fn::Join:
+      - ","
+      - - Ref: MyValue
+        - Ref: MyName
+        - Hello World
 ```
 
 ### Parameters section with one literal string parameter
@@ -67,24 +47,28 @@ The following example depicts a valid Parameters section declaration in which a 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Parameters" : {
-2.     "UserName" : {
-3.         "Type" : "String",
-4.         "Default" : "nonadmin",
-5.         "Description" : "Assume a vanilla user if no command-line spec provided"
-6.     }
-7. }
+"Parameters" : {
+    "UserName" : {
+        "Type" : "String",
+        "Default" : "nonadmin",
+        "Description" : "Assume a vanilla user if no command-line spec provided"
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Parameters:
-2.   UserName:
-3.     Type: String
-4.     Default: nonadmin
-5.     Description: Assume a vanilla user if no command-line spec provided
+Parameters:
+  UserName:
+    Type: String
+    Default: nonadmin
+    Description: Assume a vanilla user if no command-line spec provided
 ```
 
 ### Parameters section with string parameter with regular expression constraint
@@ -93,32 +77,36 @@ The following example depicts a valid Parameters section declaration in which a 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "Parameters" : {
- 2.     "AdminUserAccount": {
- 3.       "Default": "admin",
- 4.       "NoEcho": "true",
- 5.       "Description" : "The admin account user name",
- 6.       "Type": "String",
- 7.       "MinLength": "1",
- 8.       "MaxLength": "16",
- 9.       "AllowedPattern" : "[a-zA-Z][a-zA-Z0-9]*"
-10.     }
-11. }
+"Parameters" : {
+    "AdminUserAccount": {
+      "Default": "admin",
+      "NoEcho": "true",
+      "Description" : "The admin account user name",
+      "Type": "String",
+      "MinLength": "1",
+      "MaxLength": "16",
+      "AllowedPattern" : "[a-zA-Z][a-zA-Z0-9]*"
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Parameters:
-2.   AdminUserAccount:
-3.     Default: admin
-4.     NoEcho: true
-5.     Description: The admin account user name
-6.     Type: String
-7.     MinLength: 1
-8.     MaxLength: 16
-9.     AllowedPattern: '[a-zA-Z][a-zA-Z0-9]*'
+Parameters:
+  AdminUserAccount:
+    Default: admin
+    NoEcho: true
+    Description: The admin account user name
+    Type: String
+    MinLength: 1
+    MaxLength: 16
+    AllowedPattern: '[a-zA-Z][a-zA-Z0-9]*'
 ```
 
 ### Parameters section with number parameter with MinValue and MaxValue constraints
@@ -127,28 +115,32 @@ The following example depicts a valid Parameters section declaration in which a 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Parameters" : {
-2.     "WebServerPort": {
-3.       "Default": "80",
-4.       "Description" : "TCP/IP port for the web server",
-5.       "Type": "Number",
-6.       "MinValue": "1",
-7.       "MaxValue": "65535"
-8.     }
-9. }
+"Parameters" : {
+    "WebServerPort": {
+      "Default": "80",
+      "Description" : "TCP/IP port for the web server",
+      "Type": "Number",
+      "MinValue": "1",
+      "MaxValue": "65535"
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Parameters:
-2.   WebServerPort:
-3.     Default: 80
-4.     Description: TCP/IP port for the web server
-5.     Type: Number
-6.     MinValue: 1
-7.     MaxValue: 65535
+Parameters:
+  WebServerPort:
+    Default: 80
+    Description: TCP/IP port for the web server
+    Type: Number
+    MinValue: 1
+    MaxValue: 65535
 ```
 
 ### Parameters section with number parameter with AllowedValues constraint
@@ -157,28 +149,32 @@ The following example depicts a valid Parameters section declaration in which a 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Parameters" : {
-2.     "WebServerPortLimited": {
-3.       "Default": "80",
-4.       "Description" : "TCP/IP port for the web server",
-5.       "Type": "Number",
-6.       "AllowedValues" : ["80", "8888"]
-7.     }
-8. }
+"Parameters" : {
+    "WebServerPortLimited": {
+      "Default": "80",
+      "Description" : "TCP/IP port for the web server",
+      "Type": "Number",
+      "AllowedValues" : ["80", "8888"]
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Parameters:
-2.   WebServerPortLimited:
-3.     Default: 80
-4.     Description: TCP/IP port for the web server
-5.     Type: Number
-6.     AllowedValues:
-7.     - 80
-8.     - 8888
+Parameters:
+  WebServerPortLimited:
+    Default: 80
+    Description: TCP/IP port for the web server
+    Type: Number
+    AllowedValues:
+    - 80
+    - 8888
 ```
 
 ### Parameters section with one literal CommaDelimitedList parameter
@@ -198,24 +194,28 @@ The following example depicts a valid `Parameters` section declaration in which 
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Parameters" : {
-2.     "UserRoles" : {
-3.         "Type" : "CommaDelimitedList",
-4.         "Default" : "guest,newhire",
-5.         "NoEcho" : "TRUE"
-6.     }
-7. }
+"Parameters" : {
+    "UserRoles" : {
+        "Type" : "CommaDelimitedList",
+        "Default" : "guest,newhire",
+        "NoEcho" : "TRUE"
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Parameters:
-2.   UserRoles:
-3.     Type: CommaDelimitedList
-4.     Default: "guest,newhire"
-5.     NoEcho: true
+Parameters:
+  UserRoles:
+    Type: CommaDelimitedList
+    Default: "guest,newhire"
+    NoEcho: true
 ```
 
 ### Parameters section with parameter value based on pseudo parameter
@@ -224,33 +224,37 @@ The following example shows commands in the EC2 user data that use the pseudo pa
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1.           "UserData"       : { "Fn::Base64" : { "Fn::Join" : ["", [
- 2.              "#!/bin/bash -xe\n",
- 3.              "yum install -y aws-cfn-bootstrap\n",
- 4. 
- 5.              "/opt/aws/bin/cfn-init -v ",
- 6.              "         --stack ", { "Ref" : "AWS::StackName" },
- 7.              "         --resource LaunchConfig ",
- 8.              "         --region ", { "Ref" : "AWS::Region" }, "\n",
- 9. 
-10.              "/opt/aws/bin/cfn-signal -e $? ",
-11.              "         --stack ", { "Ref" : "AWS::StackName" },
-12.              "         --resource WebServerGroup ",
-13.              "         --region ", { "Ref" : "AWS::Region" }, "\n"
-14.         ]]}}
-15.       }
+          "UserData"       : { "Fn::Base64" : { "Fn::Join" : ["", [
+             "#!/bin/bash -xe\n",
+             "yum install -y aws-cfn-bootstrap\n",
+
+             "/opt/aws/bin/cfn-init -v ",
+             "         --stack ", { "Ref" : "AWS::StackName" },
+             "         --resource LaunchConfig ",
+             "         --region ", { "Ref" : "AWS::Region" }, "\n",
+
+             "/opt/aws/bin/cfn-signal -e $? ",
+             "         --stack ", { "Ref" : "AWS::StackName" },
+             "         --resource WebServerGroup ",
+             "         --region ", { "Ref" : "AWS::Region" }, "\n"
+        ]]}}
+      }
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. UserData:
-2.   Fn::Base64: !Sub |
-3.      #!/bin/bash -xe
-4.      yum update -y aws-cfn-bootstrap
-5.      /opt/aws/bin/cfn-init -v --stack ${AWS::StackName} --resource LaunchConfig --region ${AWS::Region}
-6.      /opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} --resource WebServerGroup --region ${AWS::Region}
+UserData:
+  Fn::Base64: !Sub |
+     #!/bin/bash -xe
+     yum update -y aws-cfn-bootstrap
+     /opt/aws/bin/cfn-init -v --stack ${AWS::StackName} --resource LaunchConfig --region ${AWS::Region}
+     /opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} --resource WebServerGroup --region ${AWS::Region}
 ```
 
 ### Mapping section with three mappings
@@ -259,39 +263,43 @@ The following example depicts a valid `Mapping` section declaration that contain
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "Mappings" : {
- 2.     "LightColor" : {
- 3.         "Stop" : {
- 4.             "Description" : "red",
- 5.             "RGBColor" : "RED 255 GREEN 0 BLUE 0"
- 6.         },
- 7.         "SlowDown" : {
- 8.             "Description" : "yellow",
- 9.             "RGBColor" : "RED 255 GREEN 255 BLUE 0"
-10.         },
-11.         "Go" : {
-12.             "Description" : "green",
-13.             "RGBColor" : "RED 0 GREEN 128 BLUE 0"
-14.         }
-15.     }
-16. }
+"Mappings" : {
+    "LightColor" : {
+        "Stop" : {
+            "Description" : "red",
+            "RGBColor" : "RED 255 GREEN 0 BLUE 0"
+        },
+        "SlowDown" : {
+            "Description" : "yellow",
+            "RGBColor" : "RED 255 GREEN 255 BLUE 0"
+        },
+        "Go" : {
+            "Description" : "green",
+            "RGBColor" : "RED 0 GREEN 128 BLUE 0"
+        }
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
- 1. Mappings:
- 2.   LightColor:
- 3.     Stop:
- 4.       Description: red
- 5.       RGBColor: "RED 255 GREEN 0 BLUE 0"
- 6.     SlowDown:
- 7.       Description: yellow
- 8.       RGBColor: "RED 255 GREEN 255 BLUE 0"
- 9.     Go:
-10.       Description: green
-11.       RGBColor: "RED 0 GREEN 128 BLUE 0"
+Mappings:
+  LightColor:
+    Stop:
+      Description: red
+      RGBColor: "RED 255 GREEN 0 BLUE 0"
+    SlowDown:
+      Description: yellow
+      RGBColor: "RED 255 GREEN 255 BLUE 0"
+    Go:
+      Description: green
+      RGBColor: "RED 0 GREEN 128 BLUE 0"
 ```
 
 ### Description based on literal string
@@ -300,14 +308,18 @@ The following example depicts a valid `Description` section declaration where th
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Description" : "{{Replace this value}}"
+"Description" : "{{Replace this value}}"
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Description: "{{Replace this value}}"
+Description: "{{Replace this value}}"
 ```
 
 ### Outputs section with one literal string output
@@ -316,22 +328,26 @@ This example shows a output assignment based on a literal string.
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Outputs" : {
-2.     "MyPhone" : {
-3.         "Value" : "Please call 555-5555",
-4.         "Description" : "A random message for aws cloudformation describe-stacks"
-5.     }
-6. }
+"Outputs" : {
+    "MyPhone" : {
+        "Value" : "Please call 555-5555",
+        "Description" : "A random message for aws cloudformation describe-stacks"
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Outputs:
-2.   MyPhone:
-3.     Value: Please call 555-5555
-4.     Description: A random message for aws cloudformation describe-stacks
+Outputs:
+  MyPhone:
+    Value: Please call 555-5555
+    Description: A random message for aws cloudformation describe-stacks
 ```
 
 ### Outputs section with one resource reference and one pseudo reference output
@@ -340,21 +356,25 @@ This example shows an `Outputs` section with two output assignments. One is base
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Outputs" : {
-2.    "SNSTopic" : { "Value" : { "Ref" : "MyNotificationTopic" } },
-3.    "StackName" : { "Value" : { "Ref" : "AWS::StackName" } }
-4. }
+"Outputs" : {
+   "SNSTopic" : { "Value" : { "Ref" : "MyNotificationTopic" } },
+   "StackName" : { "Value" : { "Ref" : "AWS::StackName" } }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Outputs:
-2.   SNSTopic:
-3.     Value: !Ref MyNotificationTopic
-4.   StackName:
-5.     Value: !Ref AWS::StackName
+Outputs:
+  SNSTopic:
+    Value: !Ref MyNotificationTopic
+  StackName:
+    Value: !Ref AWS::StackName
 ```
 
 ### Outputs section with an output based on a function, a literal string, a reference, and a pseudo parameter
@@ -363,22 +383,26 @@ This example shows an Outputs section with one output assignment. The Join funct
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "Outputs" : {
-2.     "MyOutput" : {
-3.         "Value" : { "Fn::Join" :
-4.             [ "%", [ "A-string", {"Ref" : "AWS::StackName" } ] ]
-5.         }
-6.     }
-7. }
+"Outputs" : {
+    "MyOutput" : {
+        "Value" : { "Fn::Join" :
+            [ "%", [ "A-string", {"Ref" : "AWS::StackName" } ] ]
+        }
+    }
+}
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed; the `%` delimiter is quoted (`'%'`); an unquoted `%` cannot start a YAML plain scalar.
+
 ```yaml
-1. Outputs:
-2.   MyOutput:
-3.     Value: !Join [ %, [ 'A-string', !Ref 'AWS::StackName' ]]
+Outputs:
+  MyOutput:
+    Value: !Join [ '%', [ 'A-string', !Ref 'AWS::StackName' ]]
 ```
 
 ### Template format version
@@ -387,14 +411,18 @@ The following snippet depicts a valid `AWSTemplateFormatVersion` section declara
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
-1. "AWSTemplateFormatVersion" : "2010-09-09"
+"AWSTemplateFormatVersion" : "2010-09-09"
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: '2010-09-09'
 ```
 
 ### AWS Tags property
@@ -403,35 +431,42 @@ This example shows an AWS `Tags` property. You would specify this property withi
 
 #### JSON
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```json
- 1. "Tags" : [
- 2.       {
- 3.         "Key" : "keyname1",
- 4.         "Value" : "value1"
- 5.       },
- 6.       {
- 7.         "Key" : "keyname2",
- 8.         "Value" : "value2"
- 9.       }
-10.     ]
+"Tags" : [
+      {
+        "Key" : "keyname1",
+        "Value" : "value1"
+      },
+      {
+        "Key" : "keyname2",
+        "Value" : "value2"
+      }
+    ]
 ```
 
 #### YAML
 
+Adapted (not in the official docs): the display line numbers at the start of each line of the source code are removed.
+
 ```yaml
-1. Tags: 
-2.   - 
-3.     Key: "keyname1"
-4.     Value: "value1"
-5.   - 
-6.     Key: "keyname2"
-7.     Value: "value2"
+Tags: 
+  - 
+    Key: "keyname1"
+    Value: "value1"
+  - 
+    Key: "keyname2"
+    Value: "value2"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-general.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-general.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the "Base64 encoded UserData property with AccessKey and SecretKey" example passes access keys through `UserData`; this page's own Important note says "Rather than embedding sensitive information directly in your CloudFormation templates, we recommend you use dynamic parameters in the stack template to reference sensitive information that is stored and managed outside of CloudFormation, such as in the AWS Systems Manager Parameter Store or AWS Secrets Manager."
+- Omitted: the "Base64 encoded UserData property with AccessKey and SecretKey" example, which passes long-term access keys through `UserData` (readable from the instance and by anyone allowed to view the instance's user data); this page's own Important note says "Rather than embedding sensitive information directly in your CloudFormation templates, we recommend you use dynamic parameters in the stack template to reference sensitive information that is stored and managed outside of CloudFormation, such as in the AWS Systems Manager Parameter Store or AWS Secrets Manager."
+- Adapted (not in the official docs): the Markdown twin of the source puts display line numbers (`1.`, `2.`, ...) at the start of every line of 27 code blocks; they are removed so the templates can be copied as they are (the rendered page shows the same code without them). The code is otherwise unchanged unless another Adapted line says so.
+- Adapted (not in the official docs): "Base64 encoded UserData property" (YAML): the source's YAML is `Fn::Base64: !Sub |` followed by the lines `Ref: MyValue`, `Ref: MyName` and `Hello World`, which `Fn::Sub` passes through as literal text; it is replaced by the `Fn::Join` / `Ref` structure of the JSON example on the same page.
+- Adapted (not in the official docs): "Outputs section with an output based on a function, a literal string, a reference, and a pseudo parameter" (YAML): `!Join [ %, ...]` becomes `!Join [ '%', ...]`; `%` is a YAML indicator character and cannot start a plain scalar (YAML 1.2.2, https://yaml.org/spec/1.2.2/#53-indicator-characters), and the JSON example on the same page uses the string `"%"`.
 
 ## Related
 
