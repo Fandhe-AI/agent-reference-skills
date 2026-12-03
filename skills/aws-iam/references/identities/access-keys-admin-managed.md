@@ -258,7 +258,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_required-permissions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers managing the access keys of IAM users, and the borrowed fence is the policy that grants the access key management permissions.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_required-permissions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers managing the access keys of IAM users, and the borrowed fence is the self-management policy for access keys.
+- Caution: the borrowed policy is a self-management example, not an administrator policy. Its `Resource` is `arn:aws:iam::*:user/${aws:username}`, so it only permits a user to manage that user's own access keys; it does not permit an administrator to manage the access keys of other IAM users, and `${aws:username}` is not available to a role session. An administrator needs a policy whose `Resource` covers the managed users, which this page does not provide.
 - Caution: deleting an access key cannot be undone; deactivate the key first and confirm that nothing uses it before deleting.
 
 ## Related

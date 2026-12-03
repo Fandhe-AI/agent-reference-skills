@@ -39,10 +39,15 @@ You can configure the maximum sign-in session duration when creating a new IAM u
 
 1. To configure the sign-in session duration when creating a login profile for an existing IAM user, run the following command with the `--max-signin-session-duration` parameter:
 
-   Adapted (not in the official docs): `--password` is required for `create-login-profile` outside an `AssumeRoot` session, so the password is read without echo and `--password-reset-required` is added. The command creates a console login profile for an existing IAM user; it does not create the IAM user itself (use `aws iam create-user` first).
+   Adapted (not in the official docs): `--password` is required for `create-login-profile` outside an `AssumeRoot` session, so the password is read without echo (run this line on its own and type the password at the prompt). The command creates a console login profile for an existing IAM user; it does not create the IAM user itself (use `aws iam create-user` first).
 
    ```bash
    read -r -s -p "Initial password: " INITIAL_PASSWORD; echo
+   ```
+
+   Adapted (not in the official docs): the command that uses `$INITIAL_PASSWORD` is a separate fence, with `--password-reset-required` added, so that pasted lines are not read as the password.
+
+   ```bash
    aws iam create-login-profile --user-name ExampleUser --password "$INITIAL_PASSWORD" --password-reset-required --max-signin-session-duration 7776000
    unset INITIAL_PASSWORD
    ```
@@ -66,7 +71,9 @@ For more information, see [Sign-in session management](https://docs.aws.amazon.c
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_signin-duration.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_signin-duration.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Corrected from the official docs: the official `create-login-profile` example omits the required `--password` (and describes the call as creating an IAM user, but it only creates the login profile of an existing user); the example reads the password without echo and adds `--password-reset-required`.
+- Corrected from the official docs: the source says "creating an IAM user"; https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateLoginProfile.html (retrieved 2026-12-02) shows that CreateLoginProfile creates a password (login profile) for an existing IAM user, so the step reads "creating a login profile for an existing IAM user". The official example also omits the required `--password`; see the Adapted lines below.
+- Adapted (not in the official docs): `--password` is required for `create-login-profile` outside an `AssumeRoot` session, so the password is read without echo (run this line on its own and type the password at the prompt). The command creates a console login profile for an existing IAM user; it does not create the IAM user itself (use `aws iam create-user` first).
+- Adapted (not in the official docs): the command that uses `$INITIAL_PASSWORD` is a separate fence, with `--password-reset-required` added, so that pasted lines are not read as the password.
 
 ## Related
 
