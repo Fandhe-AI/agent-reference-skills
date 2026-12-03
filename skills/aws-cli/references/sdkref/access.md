@@ -165,6 +165,8 @@ Authenticating via the login command is supported by both AWS CLI and Tools for 
 
 Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/access-assume-role.html
 
+The first section below is a `credentials` file section (no `profile` prefix); the `[profile dev]` section belongs in the shared `config` file. In a `config` file, the source profile section would be named `[profile {{profile-with-user-that-can-assume-role}}]`.
+
 ```
 [{{profile-with-user-that-can-assume-role}}]
 aws_access_key_id={{AKIAIOSFODNN7EXAMPLE}}
@@ -187,6 +189,7 @@ role_session_name = {{my_session}}
 - Mechanical change: the Topics list of the merged page is omitted; the merged page is appended as a sub-section after the text of this page.
 - Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/access-assume-role.html (retrieved 2026-12-02): the source page has no code; this is an assume-role profile in the shared `config` file, an example of the authentication settings summarized on this page.
 - Mechanical change: the space before the closing `**` of the two bold labels "Authentication methods for code running within an AWS environment" and "Authentication methods for code running locally (not in AWS)" is removed so that the emphasis renders (markdownlint MD037); the text is unchanged.
+- Corrected from the official docs: the example mixes two files. `[profile-with-user-that-can-assume-role]` is valid only in the `credentials` file; in the `config` file a named profile requires the `profile ` prefix. `source_profile` refers to the profile name without the prefix.
 
 ## Related
 

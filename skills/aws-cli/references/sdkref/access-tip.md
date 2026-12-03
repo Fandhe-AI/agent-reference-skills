@@ -57,10 +57,10 @@ The TIP plugin takes the following input parameters:
 
 When configuring the TIP plugin, consider the following permission requirements based on which parameters you provide:
 - If you are providing `ssoOidcClient` and `stsClient`:
-  - Credentials on the `ssoOidcClient` should have `oauth:CreateTokenWithIAM` permission for calling identity center to get the identity center specific user context.
+  - Credentials on the `ssoOidcClient` should have `sso-oauth:CreateTokenWithIAM` permission for calling identity center to get the identity center specific user context.
   - Credentials on `stsClient` should have `sts:AssumeRole`, and `sts:SetContext` permissions on `accessRole`. `accessRole` also needs to be configured with a trust relationship with the credentials on `stsClient`.
 - If you are providing `applicationRoleArn`:
-  - `applicationRole` should have the `oauth:CreateTokenWithIAM`, `sts:AssumeRole` and `sts:SetContext` permissions on the required resources (IdC instance, `accessRole`) as it will be used to build OIDC and STS clients.
+  - `applicationRole` should have the `sso-oauth:CreateTokenWithIAM`, `sts:AssumeRole` and `sts:SetContext` permissions on the required resources (IdC instance, `accessRole`) as it will be used to build OIDC and STS clients.
   - `applicationRole` should have a trust relationship with the identity provider that is used to generate the `webToken`, as the `webToken` will be used to assume the applicationRole via the [AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) call by the plugin.
 
 **Example ApplicationRole configuration:**
@@ -277,6 +277,7 @@ For additional details and source, see [trusted-identity-propagation-js](https:/
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for AWS SDKs and tools; it is unrelated to GitHub OIDC (see `github-docs`).
 - The permission policy example grants `sso-oauth:CreateTokenWithIAM` on `"*"` as written in the source; narrow the resource, and the `sts:AssumeRole` and `sts:SetContext` access role, to what your application needs.
+- Corrected from the official docs: the source writes the required action as `oauth:CreateTokenWithIAM` in the parameter considerations; the IAM action is `sso-oauth:CreateTokenWithIAM`, as in the policy example on the same page.
 
 ## Related
 

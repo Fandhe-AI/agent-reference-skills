@@ -36,7 +36,7 @@ C:\> setx AWS_SESSION_TOKEN {{AQoEXAMPLEH4aoAH0gNCAPy...truncated...zrkuWJOgQs8I
 C:\> setx AWS_REGION {{us-west-2}}
 ```
 
-Using `[set](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)` to set an environment variable changes the value used until the end of the current Command Prompt session, or until you set the variable to a different value. Using [`setx`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in both the current Command Prompt session and all Command Prompt sessions that you create after running the command. It does ***not*** affect other command shells that are already running at the time you run the command.
+Using [`set`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1) to set an environment variable changes the value used until the end of the current Command Prompt session, or until you set the variable to a different value. Using [`setx`](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx) to set an environment variable changes the value used in Command Prompt sessions that you create after running the command. It does ***not*** affect the current Command Prompt session or other command shells that are already running at the time you run the command. To also set the variable in the current session, use `set` as well.
 
 ### Serverless environment variable setup
 
@@ -55,6 +55,7 @@ Regardless of which mechanism you use to set container environment variables, th
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
 - The access key IDs, secret keys, session tokens and account IDs in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`, `123456789012` etc.); replace them with your own, and do not commit real credentials.
+- Corrected from the official docs: the source says `setx` changes the value in the current Command Prompt session; it does not. Use `set` for the current session and `setx` for sessions started afterwards.
 
 ## Related
 

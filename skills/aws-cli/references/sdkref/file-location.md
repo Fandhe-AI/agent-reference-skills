@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/sdkref/latest/guide/file-location.html
 
 The shared AWS `config` and `credentials` files are plaintext files that hold configuration information for the AWS SDKs and tools. The files reside locally in your environment and used automatically by SDK code or by AWS CLI commands that you run in that environment. For example, on your own computer or when developing on an Amazon Elastic Compute Cloud instance.
 
-When the SDK or tool runs, it checks for these files and loads any available configuration settings. If the files do not already exist, then a basic file is automatically created by the SDK or tool.
+When the SDK or tool runs, it checks for these files and loads any available configuration settings. If the files do not exist, the SDK or tool loads no settings from them. The SDK does not guarantee that it creates them; create them yourself or by an explicit operation such as `aws configure`.
 
 By default, the files are in a folder named `.aws` that is placed in your `home` or user folder.
 
@@ -74,6 +74,7 @@ For instructions on how to set JVM system properties, see [How to set JVM system
 - Source: https://docs.aws.amazon.com/sdkref/latest/guide/file-location.html (Markdown twin https://docs.aws.amazon.com/sdkref/latest/guide/file-location.md; retrieved 2026-12-02; guide Document history latest entry 2026-08-14)
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
+- Corrected from the official docs: the source says a basic file is automatically created by the SDK or tool when the files do not exist. Reading and creating are different: loading does not create the files, and creating them needs an explicit operation such as `aws configure`.
 
 ## Related
 

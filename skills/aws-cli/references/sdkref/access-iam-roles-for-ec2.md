@@ -68,6 +68,8 @@ If you're using an AWS Toolkit, you can often also connect to the instance by us
 
    1. Run the application again and confirm that it returns an authorization error.
 
+The steps above need no profile settings: the SDK uses the instance role automatically. The following snippet is a separate scenario, not part of those steps. It configures a profile that calls AssumeRole on another role, using the instance role as the source; it additionally requires `sts:AssumeRole` permission on the instance role and a trust policy on `my-role-name` that allows it.
+
 Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/access-assume-role.html
 
 ```
@@ -81,6 +83,7 @@ credential_source = {{Ec2InstanceMetadata}}
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/access-assume-role.html (retrieved 2026-12-02): the source page has no code; this is the `credential_source = Ec2InstanceMetadata` setting that makes a profile use the IAM role attached to an EC2 instance.
+- Clarified: the snippet is a separate AssumeRole scenario (`role_arn` with `credential_source = Ec2InstanceMetadata`), not required to use the instance role attached in the steps above.
 
 ## Related
 

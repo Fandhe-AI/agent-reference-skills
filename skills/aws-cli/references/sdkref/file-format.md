@@ -99,9 +99,9 @@ s3 =
 
 Example section definition line: `[sso-session {{my-sso}}]`
 
-The `sso-session` section definition line names a group of settings that you use to configure a profile to resolve AWS credentials using AWS IAM Identity Center. For more information on configuring single sign-on authentication, see [Using IAM Identity Center to authenticate AWS SDK and tools](https://docs.aws.amazon.com/sdkref/latest/guide/access-sso.html). A profile is linked to a `sso-session` section by a key-value pair where `sso-session` is the key and the name of your `sso-session` section is the value, such as `sso-session = <name-of-sso-session-section>`.
+The `sso-session` section definition line names a group of settings that you use to configure a profile to resolve AWS credentials using AWS IAM Identity Center. For more information on configuring single sign-on authentication, see [Using IAM Identity Center to authenticate AWS SDK and tools](https://docs.aws.amazon.com/sdkref/latest/guide/access-sso.html). A profile is linked to a `sso-session` section by a key-value pair where `sso_session` is the key and the name of your `sso-session` section is the value, such as `sso_session = <name-of-sso-session-section>`.
 
-The following example configures a profile that will get short-term AWS credentials for the "SampleRole" IAM role in the "111122223333" account using a token from the "my-sso". The "my-sso" `sso-session` section is referenced in the `profile` section by name using the `sso-session` key.
+The following example configures a profile that will get short-term AWS credentials for the "SampleRole" IAM role in the "111122223333" account using a token from the "my-sso". The "my-sso" `sso-session` section is referenced in the `profile` section by name using the `sso_session` key.
 
 ```
 [profile {{dev}}]
@@ -180,6 +180,7 @@ However, the AWS SDKs and tools support common settings from primary sources bey
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the Topics list of the merged page is omitted; the merged page is appended as a sub-section after the text of this page.
 - The access key IDs, secret keys, session tokens and account IDs in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`, `123456789012` etc.); replace them with your own, and do not commit real credentials.
+- Corrected from the official docs: the source writes the profile key that links to an `sso-session` section as `sso-session`; the key is `sso_session` (underscore), as the example on the same page shows. The section type name `sso-session` is unchanged.
 
 ## Related
 

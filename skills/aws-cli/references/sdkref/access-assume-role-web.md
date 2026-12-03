@@ -27,7 +27,7 @@ To configure federation with an external IdP, use an IAM identity provider to in
 
 #### Step 2: Configure the SDK or tool
 
-Configure the SDK or tool to use a JSON Web Token (JWT) from AWS STS for authentication.
+Configure the SDK or tool to use a JSON Web Token (JWT) issued by an external identity provider (IdP) for authentication. The JWT is obtained from the IdP, not from AWS STS; AWS STS receives it in the `AssumeRoleWithWebIdentity` call and returns temporary credentials.
 
 When you specify this in a profile, the SDK or tool automatically makes the corresponding AWS STS [`AssumeRoleWithWebIdentity`](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) API call for you. To retrieve and use temporary credentials using web identity federation, specify the following configuration values in the shared AWS `config` file. For more details on each of these settings, see the [Assume role credential provider settings](https://docs.aws.amazon.com/sdkref/latest/guide/feature-assume-role-credentials.html#feature-assume-role-credentials-settings) section.
 - `role_arn` - From the IAM role you created in Step 1
@@ -54,6 +54,7 @@ For details on all assume role credential provider settings, see [Assume role cr
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: web identity / OpenID Connect here means `AssumeRoleWithWebIdentity` for AWS SDKs and tools; it is not the GitHub Actions OIDC setup (see `github-docs`).
+- Corrected from the official docs: the source says the JWT is "from AWS STS". The JWT is issued by the external identity provider; AWS STS exchanges it for temporary credentials through `AssumeRoleWithWebIdentity`.
 
 ## Related
 

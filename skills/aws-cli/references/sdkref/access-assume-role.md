@@ -46,6 +46,8 @@ role_arn = arn:aws:iam::{{123456789012}}:role/{{my-role-name}}
 credential_source = {{Ec2InstanceMetadata}}
 ```
 
+The first section below is a `credentials` file section (no `profile` prefix); the `[profile dev]` section belongs in the shared `config` file. In a `config` file, the source profile section would be named `[profile {{profile-with-user-that-can-assume-role}}]`.
+
 ```
 [{{profile-with-user-that-can-assume-role}}]
 aws_access_key_id={{AKIAIOSFODNN7EXAMPLE}}
@@ -68,6 +70,7 @@ For details on all assume role credential provider settings, see [Assume role cr
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - The access key IDs, secret keys, session tokens and account IDs in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`, `123456789012` etc.); replace them with your own, and do not commit real credentials.
+- Corrected from the official docs: the example mixes two files. `[profile-with-user-that-can-assume-role]` is valid only in the `credentials` file; in the `config` file a named profile requires the `profile ` prefix. `source_profile` refers to the profile name without the prefix.
 
 ## Related
 
