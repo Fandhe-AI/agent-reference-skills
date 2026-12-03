@@ -55,12 +55,14 @@ $ aws s3api list-objects \
 
 To include fewer items at a time in the AWS CLI output, use the `--max-items` option. The AWS CLI still handles pagination with the service as described previously, but prints out only the number of items at a time that you specify.
 
+Adapted (not in the official docs): the `NextToken` value is the token that `--max-items 100` returns (`boto_truncate_amount` 100); the official token (`boto_truncate_amount` 1) resumes after the first item.
+
 ```
 $ aws s3api list-objects \
     --bucket amzn-s3-demo-bucket \
     --max-items 100
 {
-    "NextToken": "eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxfQ==",
+    "NextToken": "eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxMDB9",
     "Contents": [
 ...
 ```
@@ -72,11 +74,13 @@ If the number of items output (`--max-items`) is fewer than the total number of 
 > [!NOTE]
 > The parameter `--starting-token` cannot be null or empty. If the previous command does not return a `NextToken` value, there are no more items to return and you do not need to call the command again.
 
+Adapted (not in the official docs): the `--starting-token` value is the `NextToken` of the previous example (`boto_truncate_amount` 100); the official token (`boto_truncate_amount` 1) resumes after the first item.
+
 ```
 $ aws s3api list-objects \
     --bucket amzn-s3-demo-bucket \
     --max-items 100 \
-    {{--starting-token eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxfQ==}}
+    {{--starting-token eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxMDB9}}
 {
     "Contents": [
 ...
@@ -182,10 +186,11 @@ For more information on `more` flags, see `[more](https://docs.microsoft.com/en-
 
 ## Notes
 
-- Corrected from the official docs: this page lists `cli_pager` above `AWS_PAGER`, but the environment-variables page states that `AWS_PAGER` overrides the `cli_pager` profile setting, so the order here is `AWS_PAGER`, `cli_pager`, `PAGER` (see `configure-the-aws-cli/cli-configure-envvars.md`).
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings or labels, the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
+- Corrected from the official docs: this page lists `cli_pager` above `AWS_PAGER`, but the environment-variables page states that `AWS_PAGER` overrides the `cli_pager` profile setting, so the order here is `AWS_PAGER`, `cli_pager`, `PAGER` (see `configure-the-aws-cli/cli-configure-envvars.md`).
+- Adapted (not in the official docs): the official `NextToken` / `--starting-token` value decodes to `{"Marker": null, "boto_truncate_amount": 1}`, which resumes after the first item, not after the 100 items of `--max-items 100`. The AWS CLI v2 paginator (https://github.com/aws/aws-cli/blob/2.43.2/awscli/botocore/paginate.py, tag 2.43.2, retrieved 2026-12-03) sets `boto_truncate_amount` to the number of items kept, so both examples use `eyJNYXJrZXIiOiBudWxsLCAiYm90b190cnVuY2F0ZV9hbW91bnQiOiAxMDB9` (`{"Marker": null, "boto_truncate_amount": 100}`), the token that a first service page of more than 100 objects gives; running the botocore 1.44.18 `PageIterator` on a stubbed `ListObjects` response returned this token and resumed at the 101st item. Use the `NextToken` that your own command returns.
 
 ## Related
 

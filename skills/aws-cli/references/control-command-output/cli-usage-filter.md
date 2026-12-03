@@ -30,8 +30,7 @@ Querying uses [JMESPath syntax](https://jmespath.org/) to create expressions for
 > [!IMPORTANT]
 > The output type you specify changes how the `--query` option operates:  
 > If you specify `--output text`, the output is paginated *before* the `--query` filter is applied, and the AWS CLI runs the query once on *each page* of the output. Due to this, the query includes the first matching element on each page which can result in unexpected extra output. To additionally filter the output, you can use other command line tools such as `head` or `tail`.
-> If you specify `--output json` or `--output yaml`, the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output.
-> If you specify `--output yaml-stream`, the output is streamed page by page, and the `--query` filter is applied to *each page* individually. Expressions such as `sort_by`, `length`, or `[0]` therefore produce per-page results rather than one result for the whole response.
+> If you specify `--output json` or `--output yaml`, the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output. If you specify `--output yaml-stream`, the output is streamed page by page, and the `--query` filter is applied to *each page* individually, so expressions such as `sort_by`, `length`, or `[0]` produce per-page results.
 
 #### Before you start
 
@@ -192,6 +191,8 @@ A list or array is an identifier that is followed by a square bracket "`[`" such
 To filter through all output from an array, you can use the wildcard notation. [Wildcard](http://jmespath.org/specification.html#wildcard-expressions) expressions are expressions used to return elements using the `*` notation. 
 
 The following example queries all `Volumes` content.
+
+Adapted (not in the official docs): the output includes the middle volume `vol-2e410a47`, which the official output omits although `Volumes[*]` returns every volume.
 
 ```BASH
 $ aws ec2 describe-volumes \
@@ -604,6 +605,8 @@ $ aws ec2 describe-volumes \
 
 This example does this by first creating the array from the following expression.
 
+Adapted (not in the official docs): the output array is wrapped in `[` `]`, which the official output omits.
+
 ```BASH
 $ aws ec2 describe-volumes \
     --query 'Volumes[*].Attachments[].InstanceId'
@@ -733,6 +736,8 @@ To make this output easier to read, use a multiselect hash with the following sy
 
 Your identifier label does not need to be the same as the name of the identifier. The following example uses the label `VolumeType` for the `VolumeType` values.
 
+Adapted (not in the official docs): the trailing commas that made the official JSON output invalid are removed.
+
 ```BASH
 $ aws ec2 describe-volumes \
     --query 'Volumes[].{VolumeType: VolumeType}'
@@ -844,6 +849,8 @@ $ aws --region us-east-1 ec2 describe-vpc-endpoint-services \
 
 The following example shows how to list all of your snapshots that were created after a specified date, including only a few of the available fields in the output.
 
+Adapted (not in the official docs): the output labels are `Id` and `VId` as in the `--query` expression (the official output shows `id` and `vid`).
+
 ```BASH
 $ aws ec2 describe-snapshots --owner self \
     --output json \
@@ -902,11 +909,11 @@ $ aws autoscaling describe-auto-scaling-groups \
 
 **To include volumes with the specified tag**
 
-The following example describes all instances with a `test` tag. As long as there is another tag beside `test` attached to the volume, the volume is still returned in the results.
+The following example describes all volumes with a `test` tag. As long as there is another tag beside `test` attached to the volume, the volume is still returned in the results.
 
-The below expression to return all tags with the `test` tag in an array. Any tags that are not the `test` tag contain a `null` value.
+The below expression returns the volumes that have at least one tag with the value `test`.
 
-Adapted (not in the official docs): the query filters the parent volumes (`Volumes[?Tags[?Value == `test`]]`) so that volumes with a matching tag are returned; the official `Volumes[*].Tags[?Value == `test`]` extracts only the matching tags.
+Adapted (not in the official docs): the query filters the volumes (`` Volumes[?Tags[?Value == `test`]] ``) instead of extracting the matching tags (`` Volumes[*].Tags[?Value == `test`] ``), so that the example returns the volumes that the heading describes.
 
 ```BASH
 $ aws ec2 describe-volumes \
@@ -915,9 +922,9 @@ $ aws ec2 describe-volumes \
 
 **To exclude volumes with the specified tag**
 
-The following example describes all instances without a `test` tag. Using a simple `?Value != `test`` expression does not work for excluding a volume as volumes can have multiple tags. As long as there is another tag beside `test` attached to the volume, the volume is still returned in the results.
+The following example describes all volumes without a `test` tag. Using a simple `?Value != `test`` expression does not work for excluding a volume as volumes can have multiple tags. As long as there is another tag beside `test` attached to the volume, the volume is still returned in the results.
 
-To exclude all volumes with the `test` tag, start with the below expression, which extracts for each volume an array of its tags that have the `test` value. It does not return the volumes themselves: a volume without a `test` tag yields an empty array (`[]`), not `null`.
+To exclude all volumes with the `test` tag, start with the below expression, which returns, for each volume that has tags, an array of its tags with the value `test`; the array is empty (`[]`) for a volume without such a tag.
 
 ```BASH
 $ aws ec2 describe-volumes \
@@ -944,7 +951,7 @@ You can use server-side and client-side filtering together. Server-side filterin
 
 The following example lists Amazon EC2 volumes using both server-side and client-side filtering. The service filters a list of all attached volumes in the `us-west-2a` Availability Zone. The `--query` parameter further limits the output to only those volumes with a `Size` value that is larger than 50, and shows only the specified fields with user-defined names.
 
-Adapted (not in the official docs): the server-side filter name `status` (volume state, which is never `attached`) is changed to `attachment.status`.
+Adapted (not in the official docs): the server-side filter name `status` (volume state, which is never `attached`) is changed to `attachment.status`, and the `--query` label `Type:VolumeType` is changed to `VolumeType:VolumeType` so that it matches the `VolumeType` label of the output.
 
 ```BASH
 $ aws ec2 describe-volumes \
@@ -1016,8 +1023,10 @@ The `jq` utility provides you a way to transform your output on the client-side 
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the filter-expression syntax is `<listName>[?<expression> <comparator> <expression>]` (the source omits `<listName>[` and the `?` is detached), the pipe syntax is `<expression> | <expression>` (the source has a stray `]`), and the `describe-volumes` server-side filter is `attachment.status` (the source uses `status`).
 - Corrected from the official docs: example outputs are aligned with the expressions shown (the `Volumes[*]` output includes the middle volume `vol-2e410a47`, the `InstanceId` array output is wrapped in `[` `]`, trailing commas that made the JSON invalid are removed, and the label names `Id` / `VId` and `VolumeType` match the `--query` expressions).
-- Corrected from the official docs: `--output yaml-stream` streams page by page and applies `--query` to each page, unlike `json` / `yaml` (the source groups all three as a single query run).
-- Adapted from the official docs: the first `test` tag example filters the parent volumes (`Volumes[?Tags[?Value == `test`]]`) because the official `Volumes[*].Tags[?Value == `test`]` returns only the matching tags, and non-matching tags are dropped by the filter projection (volumes without a match give `[]`, not `null`).
+- Corrected from the official docs: the source says "If you specify `--output json`, `--output yaml`, or `--output yaml-stream` the output is completely processed as a single, native structure before the `--query` filter is applied. The AWS CLI runs the query only once against the entire structure, producing a filtered result that is then output."; the AWS CLI v2 source (https://github.com/aws/aws-cli/blob/2.43.2/awscli/formatter.py, tag 2.43.2, retrieved 2026-12-03) shows that only `json` and `yaml` (`FullyBufferedFormatter`) build the full result before running `--query` once, while `yaml-stream` (`StreamedYAMLFormatter`) runs `--query` on each page of a paginated response.
+- Adapted (not in the official docs): the first `test` tag example filters the volumes (`` Volumes[?Tags[?Value == `test`]] ``); the official `` Volumes[*].Tags[?Value == `test`] `` returns only the matching tags, not the volumes.
+- Corrected from the official docs: the source says "describes all instances with"; both tag examples run `aws ec2 describe-volumes`, so they describe volumes (the same correction is applied to "describes all instances without").
+- Corrected from the official docs: the source says "to return all tags with the `test` tag in an array. Any tags that are not the `test` tag contain a `null` value."; a JMESPath filter expression (https://jmespath.org/specification.html#filter-expressions, retrieved 2026-12-03) drops the elements that do not match instead of returning `null`. Evaluating `` Volumes[*].Tags[?Value == `test`] `` with jmespath 1.0.1 (the JMESPath library of the AWS CLI) gives `[]` for a volume whose tags do not include `test` and omits a volume without a `Tags` key; the first example now returns the volumes themselves.
 
 ## Related
 

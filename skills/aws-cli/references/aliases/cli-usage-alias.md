@@ -246,13 +246,11 @@ $ aws textalert "$message" "$phone"
 
 In the following example, the order is switched when calling the alias to `$phone` and `$message`. The `$phone` variable is passed as `${1}` for the `--message` option and the `$message` variable is passed as `${2}` for the `--phone-number` option. Since the variables are out of order, the alias passes the variables incorrectly. This causes an error because the contents of `$message` do not match the phone number formatting requirements for the `--phone-number` option.
 
-Adapted (not in the official docs): positional parameters and variables are quoted (`"${1}"`, `"${2}"`, `"${ip}"`) so that values containing spaces are not split.
+Adapted (not in the official docs): the variables are quoted (`"$phone"`, `"$message"`) so that values containing spaces are not split, and the official error output (`Unknown options: text`), which came from the unquoted message being split, is omitted; the service's error for the invalid phone number is not reproduced.
 
 ```
 $ aws textalert "$phone" "$message"
 ```
-
-Adapted (not in the official docs): the official error output (`Unknown options: text`) is omitted. With quoted positional parameters the message is not split on spaces, so that error does not occur; the exact error text returned for the invalid phone number depends on the service and is not reproduced here.
 
 ### Alias repository examples
 

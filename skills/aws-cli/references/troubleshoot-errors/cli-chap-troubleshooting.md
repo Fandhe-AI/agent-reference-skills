@@ -31,8 +31,8 @@ For more information on how a specific command should be structured, see the [AW
 Errors or unexpected results might occur if an AWS service isn't available for your specified AWS Region or your resources are located in a different AWS Region. In order of precedence, the AWS Region is set in the following ways:
 
 - The `--region` command line option.
-- The SDK compatible `AWS\_REGION` environment variable.
-- The `AWS\_DEFAULT\_REGION` environment variable.
+- The SDK compatible `AWS_REGION` environment variable.
+- The `AWS_DEFAULT_REGION` environment variable.
 - The [`region`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-config-region) profile setting.
 
 Confirm you're using the correct AWS Region for your resources. 
@@ -168,7 +168,7 @@ b'<ListGroupsResponse xmlns="https://iam.amazonaws.com/doc/2010-05-08/">\n  <Lis
 
 #### Enable and review the AWS CLI command history logs
 
-You can enable the AWS CLI command history logs using the `cli\_history` file setting. After enabling this setting, the AWS CLI records the history of `aws` commands.
+You can enable the AWS CLI command history logs using the `cli_history` file setting. After enabling this setting, the AWS CLI records the history of `aws` commands.
 
 You can this list your history using the `aws history list` command, and use the resulting command\_ids in the `aws history show` command for details. For more information see [`aws history`](https://docs.aws.amazon.com/cli/latest/reference/history/index.html) in the *AWS CLI reference guide*.
 
@@ -225,9 +225,9 @@ command not found: aws
 If the `aws` command cannot be found after first installing or updating the AWS CLI, it might not have been fully installed. Try reinstalling by following the steps for your platform in [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).  
 
 **Possible cause: The AWS CLI does not have permissions (Linux)**  
-If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Check the permissions of the installed files and of the `PATH` entry first, then fix only the file or directory that lacks `execute` permission using `[chmod](https://en.wikipedia.org/wiki/Chmod)`:  
+If the `aws` command cannot be found after first installing or updating the AWS CLI on Linux, it might not have `execute` permissions for the folder it installed in. Check whether `aws` is found on your `PATH` and the permissions of your AWS CLI installation, then use `[chmod](https://en.wikipedia.org/wiki/Chmod)` only on the file or directory that lacks `execute` permission:  
 
-Adapted (not in the official docs): the recursive `sudo chmod -R 755 /usr/local/aws-cli/` is replaced by inspecting the target and changing only the entries that lack execute permission.
+Adapted (not in the official docs): the recursive `sudo chmod -R 755 {{/usr/local/aws-cli/}}` is replaced by checking `PATH` and the permissions first and running a non-recursive `chmod 755` only on the directory or file that lacks `execute` permission; run only the `chmod` line you need and replace the example paths with your own.
 
 ```
 $ command -v aws
@@ -286,8 +286,6 @@ You might need to add the `aws` executable to your operating system's `PATH` env
 1. From the list of suggestions, choose **Edit environment variables for your account**.
 
 1. Choose **PATH**, and then choose **Edit**.
-
-Adapted (not in the official docs): the example is the parent directory of `aws.exe`, because `PATH` entries must be directories, not the executable file.
 
 1. Add the directory containing `aws.exe` into the **Variable value** field, for example, **{{C:\\Program Files\\Amazon\\AWSCLIV2}}**.
 
@@ -484,7 +482,7 @@ $ aws s3 ls
 [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed
 ```
 When you use a AWS CLI command, you receive an `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` error message. This is caused by the AWS CLI not trusting your proxy's certificate due to factors such as your proxy's certificate being self-signed, with your company set as the Certification Authority (CA). This prevents the AWS CLI from finding your companies CA root certificate in the local CA registry.  
-To fix this, instruct the AWS CLI where to find your companies `.pem` file using the `ca\_bundle` configuration file setting, **[--ca-bundle](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-ca-bundle)** command line option, or the `AWS\_CA\_BUNDLE` environment variable.  
+To fix this, instruct the AWS CLI where to find your companies `.pem` file using the `ca_bundle` configuration file setting, **[--ca-bundle](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-ca-bundle)** command line option, or the `AWS_CA_BUNDLE` environment variable.  
 
 **Possible cause: Your configuration isn't pointing to the correct CA root certificate location**  
 *Example error text:*  
@@ -493,7 +491,7 @@ To fix this, instruct the AWS CLI where to find your companies `.pem` file using
 $ aws s3 ls
 SSL validation failed for {{regionname}} [Errno 2] No such file or directory
 ```
-This is caused by your Certification Authority (CA) bundle file location being configured incorrectly in the AWS CLI. To fix this, confirm where your companies `.pem` file is located and update the AWS CLI configuration by using the `ca\_bundle` configuration file setting, **[--ca-bundle](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-ca-bundle)** command line option, or the `AWS\_CA\_BUNDLE` environment variable.  
+This is caused by your Certification Authority (CA) bundle file location being configured incorrectly in the AWS CLI. To fix this, confirm where your companies `.pem` file is located and update the AWS CLI configuration by using the `ca_bundle` configuration file setting, **[--ca-bundle](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-ca-bundle)** command line option, or the `AWS_CA_BUNDLE` environment variable.  
 
 **Possible cause: Your configuration isn't using the correct AWS Region**  
 *Example error text:*  
@@ -568,12 +566,17 @@ For additional help with your AWS CLI issues, visit the [AWS CLI community](http
 
 ## Notes
 
-- Adapted from the official docs: the Windows `PATH` example uses the directory `C:\Program Files\Amazon\AWSCLIV2` instead of the path to `aws.exe`.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the Topics list is omitted, the "Back to top" links are omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Tip, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
+- Corrected from the official docs: the source says "the path you found in the first step into the **Variable value** field, for example, **{{C:\\Program Files\\Amazon\\AWSCLIV2\\aws.exe}}**"; the Windows `path` command reference (https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/path, retrieved 2026-12-03) says that `PATH` specifies "the set of directories used to search for executable (.exe) files", so the entry is the directory that contains `aws.exe`.
+- Corrected from the official docs: the source says "`AWS\_REGION`"; a backslash inside a code span is shown literally, so it is removed (the names are `AWS_REGION`, `AWS_DEFAULT_REGION`, `cli_history`, `ca_bundle` and `AWS_CA_BUNDLE` in the AWS CLI configuration references https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html, retrieved 2026-12-02).
+- Corrected from the official docs: the source says "`AWS\_DEFAULT\_REGION`"; a backslash inside a code span is shown literally, so it is removed (the names are `AWS_REGION`, `AWS_DEFAULT_REGION`, `cli_history`, `ca_bundle` and `AWS_CA_BUNDLE` in the AWS CLI configuration references https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html, retrieved 2026-12-02).
+- Corrected from the official docs: the source says "`cli\_history`"; a backslash inside a code span is shown literally, so it is removed (the names are `AWS_REGION`, `AWS_DEFAULT_REGION`, `cli_history`, `ca_bundle` and `AWS_CA_BUNDLE` in the AWS CLI configuration references https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html, retrieved 2026-12-02).
+- Corrected from the official docs: the source says "`ca\_bundle` configuration file setting, **[--ca-bundle](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-ca-bundle)** command line option, or the `AWS\_CA\_BUNDLE`"; a backslash inside a code span is shown literally, so it is removed (the names are `AWS_REGION`, `AWS_DEFAULT_REGION`, `cli_history`, `ca_bundle` and `AWS_CA_BUNDLE` in the AWS CLI configuration references https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html, retrieved 2026-12-02).
 - Corrected from the official docs: the source says "Possible cause: Your TLS version needs to be updated **"; the space before the closing `**` is removed so that the bold text renders (markdownlint MD037).
-- Adapted from the official docs: the recursive `sudo chmod -R 755` over the whole installation directory is replaced by checking the permissions and PATH and changing only the entries that lack execute permission. Replace the example paths with your own installation. The `ntpd` / `ntpdate` commands operate the system time service as root.
+- Adapted (not in the official docs): the source says "Run the following command with the `PATH` to your AWS CLI installation,to provide `[chmod](https://en.wikipedia.org/wiki/Chmod)` permissions to the AWS CLI:"; its `sudo chmod -R 755` changes every file under the installation directory, so the example checks `PATH` (`command -v aws`) and the permissions (`ls -ld`) first and runs a non-recursive `chmod 755` only on the directory or file that lacks `execute` permission. Replace the example paths with your own installation.
+- Safety: the `ntpd` / `ntpdate` commands operate the system time service as root.
 - Caution: the source keeps the typographical oddities `CERTIFICATE_ VERIFY_FAILED` and the trailing space in "Your TLS version needs to be updated ", and the deliberately malformed JSON of the Invalid JSON section; they are kept as written.
 
 ## Related
