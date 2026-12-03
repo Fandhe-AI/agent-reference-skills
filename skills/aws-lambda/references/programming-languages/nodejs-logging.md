@@ -19,7 +19,7 @@ To output logs from your function code, you can use methods on the [console obje
 
 **Example index.js file – Logging**  
 
-Adapted (not in the official docs): the official example logs the whole `process.env`, which includes `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`. This version logs only an allowlist of non-secret variables.
+Adapted (not in the official docs): the official example logs the whole `process.env`, which includes `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`. This version logs only an allowlist of non-secret variables, and only the keys of the event.
 
 ```javascript
 const LOGGED_ENV_KEYS = [
@@ -37,13 +37,15 @@ exports.handler = async function(event, context) {
     LOGGED_ENV_KEYS.filter((key) => key in process.env).map((key) => [key, process.env[key]])
   )
   console.log("ENVIRONMENT VARIABLES\n" + JSON.stringify(safeEnv, null, 2))
-  console.info("EVENT\n" + JSON.stringify(event, null, 2))
+  console.info("EVENT KEYS\n" + JSON.stringify(Object.keys(event), null, 2))
   console.warn("Event not processed.")
   return context.logStreamName
 }
 ```
 
 **Example log format**  
+
+Adapted (not in the official docs): the output shows the event keys that the adapted function logs instead of the whole event.
 
 ```
 START RequestId: c793869b-ee49-115b-a5b6-4fd21e8dedac Version: $LATEST
@@ -58,10 +60,10 @@ START RequestId: c793869b-ee49-115b-a5b6-4fd21e8dedac Version: $LATEST
   "NODE_PATH": "/opt/nodejs/node10/node_modules:/opt/nodejs/node_modules:/var/runtime/node_modules",
   ...
 }
-2019-06-07T19:11:20.563Z	c793869b-ee49-115b-a5b6-4fd21e8dedac	INFO	EVENT
-{
-  "key": "value"
-}
+2019-06-07T19:11:20.563Z	c793869b-ee49-115b-a5b6-4fd21e8dedac	INFO	EVENT KEYS
+[
+  "key"
+]
 2019-06-07T19:11:20.564Z	c793869b-ee49-115b-a5b6-4fd21e8dedac	WARN	Event not processed.
 END RequestId: c793869b-ee49-115b-a5b6-4fd21e8dedac
 REPORT RequestId: c793869b-ee49-115b-a5b6-4fd21e8dedac	Duration: 128.83 ms	Billed Duration: 296 ms	Memory Size: 128 MB	Max Memory Used: 74 MB	Init Duration: 166.62 ms	XRAY TraceId: 1-5d9d007f-0a8c7fd02xmpl480aed55ef0	SegmentId: 3d752xmpl1bbe37e	Sampled: true
@@ -423,6 +425,7 @@ Log groups aren't deleted automatically when you delete a function. To avoid sto
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: the logging example emits an allowlist of environment variables instead of `process.env`, which holds `AWS_SESSION_TOKEN` and other credentials.
 - Caution: in `get-logs.sh`, `{{my-function}}` and `{{stream1}}` are placeholders of the official example (the twin's replaceable values), not literal names; replace them with the function name and an existing log stream name of the log group `/aws/lambda/<function name>` before running the script.
+- Adapted from the official docs: the function logs only the keys of the event (`Object.keys(event)`) instead of `JSON.stringify(event)`, because an event can carry credentials or personal data (for example, API Gateway headers such as `Authorization`) that would be written to CloudWatch Logs; the example log output shows `EVENT KEYS` accordingly.
 
 ## Related
 

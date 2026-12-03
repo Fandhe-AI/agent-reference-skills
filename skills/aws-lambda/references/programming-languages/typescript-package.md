@@ -115,11 +115,13 @@ To complete the steps in this section, you must have the following:
    > [!NOTE]
    > The `import` statement imports the type definitions from [@types/aws-lambda](https://www.npmjs.com/package/@types/aws-lambda). It does not import the `aws-lambda` NPM package, which is an unrelated third-party tool. For more information, see [aws-lambda](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/aws-lambda) in the DefinitelyTyped GitHub repository.
 
+   Adapted (not in the official docs): the handler logs the request ID, method and path instead of the whole API Gateway event, which can include credentials.
+
    ```typescript
    import { Context, APIGatewayProxyResult, APIGatewayEvent } from 'aws-lambda';
    
    export const handler = async (event: APIGatewayEvent, context: Context): Promise<APIGatewayProxyResult> => {
-       console.log(`Event: ${JSON.stringify(event, null, 2)}`);
+       console.log(`Request ID: ${event.requestContext.requestId}, method: ${event.httpMethod}, path: ${event.path}`);
        console.log(`Context: ${JSON.stringify(context, null, 2)}`);
        return {
            statusCode: 200,
@@ -220,11 +222,13 @@ To complete the steps in this section, you must have the following:
    > [!NOTE]
    > The `import` statement imports the type definitions from [@types/aws-lambda](https://www.npmjs.com/package/@types/aws-lambda). It does not import the `aws-lambda` NPM package, which is an unrelated third-party tool. For more information, see [aws-lambda](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/aws-lambda) in the DefinitelyTyped GitHub repository.
 
+   Adapted (not in the official docs): the handler logs the request ID, method and path instead of the whole API Gateway event, which can include credentials.
+
    ```typescript
    import { Context, APIGatewayProxyResult, APIGatewayEvent } from 'aws-lambda';
    
    export const handler = async (event: APIGatewayEvent, context: Context): Promise<APIGatewayProxyResult> => {
-     console.log(`Event: ${JSON.stringify(event, null, 2)}`);
+     console.log(`Request ID: ${event.requestContext.requestId}, method: ${event.httpMethod}, path: ${event.path}`);
      console.log(`Context: ${JSON.stringify(context, null, 2)}`);
      return {
          statusCode: 200,
@@ -287,6 +291,7 @@ To complete the steps in this section, you must have the following:
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Adapted from the official docs: the optional `npm install` / `npm run lint` / `npm run test` commands run in a subshell, so the following `cd sam-app` still runs from the directory that contains `sam-app`.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: the API Gateway examples log only `requestContext.requestId`, `httpMethod` and `path` instead of `JSON.stringify(event)`, because the full event carries request headers (such as `Authorization` and `Cookie`) and the body, which would be written to CloudWatch Logs.
 
 ## Related
 

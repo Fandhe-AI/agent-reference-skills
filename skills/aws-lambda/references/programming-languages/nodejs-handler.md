@@ -369,7 +369,7 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: a space before the closing emphasis marker was moved after it (`. **` to `.**`, `. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
-- Corrected from the official docs: the source says "`—experimental-detect-module`" (with an em dash); the Node.js CLI documentation (https://nodejs.org/api/cli.html, retrieved 2026-12-03) lists `--experimental-detect-module` among the options allowed in `NODE_OPTIONS`, which shows that the option starts with two ASCII hyphens.
+- Corrected from the official docs: the source says "`—experimental-detect-module`"; with an em dash, this is not an option name: the Node.js CLI documentation (https://nodejs.org/api/cli.html, retrieved 2026-12-03) lists `--experimental-detect-module` among the options allowed in `NODE_OPTIONS`, which shows that the option starts with two ASCII hyphens.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: in the handler signature examples, the parameter lists are wrapped in the twin's `{{` `}}` replaceable-value markers (for example `async {{(event)}} => { }`), which is not valid JavaScript / TypeScript; the markers are removed there.
 
