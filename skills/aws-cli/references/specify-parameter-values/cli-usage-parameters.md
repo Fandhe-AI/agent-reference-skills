@@ -12,9 +12,9 @@ Many parameters used in the AWS Command Line Interface (AWS CLI) are simple stri
 $ aws ec2 create-key-pair --key-name {{my-key-pair}}
 ```
 
-Formatting for command can vary between terminals. For example, most terminals are case sensitive but Powershell is case insensitive. This means the two following command examples would yield different results for case sensitive terminals as they view `MyFile*.txt` and `myfile*.txt` as **different** parameters.
+Formatting for command can vary between terminals. For example, most terminals are case sensitive but Windows file paths and PowerShell are case insensitive. This means the two following command examples would yield different results on case sensitive systems, which view `MyFile*.txt` and `myfile*.txt` as **different** patterns.
 
-However, PowerShell would process these requests as the same as it sees `MyFile*.txt` and `myfile*.txt` as the **same** parameters. The following command example demonstrates these paramaters using the `aws s3 cp` command:
+However, on a case insensitive file system such as Windows, the same patterns can match the same files. The `--include` pattern is matched by the AWS CLI itself, not by PowerShell, so the result depends on the platform's path matching rather than on the shell. The following command example demonstrates these patterns using the `aws s3 cp` command:
 
 ```
 $ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include {{"MyFile*.txt"}}

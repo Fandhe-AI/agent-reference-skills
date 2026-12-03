@@ -399,9 +399,8 @@ LicenseSpecifications: # The license configurations.
 
    ```YAML
    OwnerId: '123456789012'
-   ReservationId: 'r-d94a2b1',
-   Groups":
-   - ''
+   ReservationId: 'r-d94a2b1'
+   Groups: []
    Instances:
    ...
    ```
@@ -495,9 +494,8 @@ $ aws ec2 run-instances --cli-input-yaml file://ec2runinst.yaml {{--no-dry-run}}
 
 ```YAML
 OwnerId: '123456789012'
-ReservationId: 'r-d94a2b1',
-Groups":
-- ''
+ReservationId: 'r-d94a2b1'
+Groups: []
 Instances:
 ...
 ```

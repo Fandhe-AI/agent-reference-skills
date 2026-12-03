@@ -91,13 +91,13 @@ For more information on the AWS CloudFormation `wait` commands, see [`wait`](htt
 
 **AWS CodeDeploy**
 
-The following [`wait deployment-successful`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/wait/change-set-create-complete.html) command examples pauses until the {{d-A1B2C3111}} deployment completes successfully.
+The following [`wait deployment-successful`](https://docs.aws.amazon.com/cli/latest/reference/deploy/wait/deployment-successful.html) command examples pauses until the {{d-A1B2C3111}} deployment completes successfully.
 
 ```
 $ aws deploy wait deployment-successful --deployment-id {{d-A1B2C3111}}
 ```
 
-For more information on the AWS CodeDeploy `wait` commands, see [`wait`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/wait/index.html) in the *AWS CLI Command Reference*.
+For more information on the AWS CodeDeploy `wait` commands, see [`wait`](https://docs.aws.amazon.com/cli/latest/reference/deploy/wait/index.html) in the *AWS CLI Command Reference*.
 
 ## Notes
 

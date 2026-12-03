@@ -46,7 +46,7 @@ For more advanced JSON usage in the command line, consider using a command line 
 
 #### Linux and macOS
 
-For Linux and macOS to interpret strings literally use single quotation marks `' '` to enclose the JSON data structure, as in the following example. You do not need to escape double quotation marks embedded in the JSON string, as they are being treated literally. Since the JSON is enclosed in single quotation marks, any single quotation marks in the string will need to be escaped, this is usually accomplished using a backslash before the single quote `\'`.
+For Linux and macOS to interpret strings literally use single quotation marks `' '` to enclose the JSON data structure, as in the following example. You do not need to escape double quotation marks embedded in the JSON string, as they are being treated literally. Since the JSON is enclosed in single quotation marks, any single quotation marks in the string cannot be escaped with a backslash; instead, close the single-quoted string, add an escaped single quote, and reopen the string (`'\''`).
 
 Adapted (not in the official docs): a backslash does not escape a single quotation mark inside single quotation marks in Linux and macOS shells. To include one, close the single-quoted string, add an escaped quote, and reopen it (`'\''`), or read the JSON from a file with `file://`.
 

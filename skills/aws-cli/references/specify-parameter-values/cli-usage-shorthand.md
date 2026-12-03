@@ -32,8 +32,10 @@ Is equivalent to the following example, formatted in JSON.
 
 Is equivalent to the following example, formatted in JSON.
 
+Adapted (not in the official docs): the Windows command prompt does not treat single quotation marks as quoting, so the JSON is enclosed in double quotation marks with the embedded double quotation marks escaped by backslashes.
+
 ```
---option {{'{"key1":"value1","key2":"value2","key3":"value3"}'}}
+--option {{"{\"key1\":\"value1\",\"key2\":\"value2\",\"key3\":\"value3\"}"}}
 ```
 
 There must be no white space between each comma-separated key-value pair. Here is an example of the Amazon DynamoDB `update-table` command with the `--provisioned-throughput` option specified in shorthand.
@@ -129,6 +131,7 @@ $ aws ec2 create-tags \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-shorthand.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-shorthand.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Adapted from the official docs: the Windows JSON example uses outer double quotation marks with escaped inner quotes (the source uses single quotation marks, which the Windows command prompt does not support).
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 
 ## Related

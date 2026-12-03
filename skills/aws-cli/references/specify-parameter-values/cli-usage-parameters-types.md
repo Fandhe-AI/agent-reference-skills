@@ -176,7 +176,7 @@ Due to the flexible nature of document types, there are multiple valid value typ
 
 ```
 --option {{'{"key": "value"}'}}
---option {{'{"key1": "value1", "key2": 123, "key3": true, "key4": null, "key5": ["value3", "value4"], "key6": {"value5": "value6"}'}}
+--option {{'{"key1": "value1", "key2": 123, "key3": true, "key4": null, "key5": ["value3", "value4"], "key6": {"value5": "value6"}}'}}
 ```
 
 ## Notes
