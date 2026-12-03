@@ -11,6 +11,8 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-rol
 **AWS CLI with Bash script**  
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/aws-cli/bash-linux/iam#code-examples). 
 
+Adapted (not in the official docs): `iam_create_user_access_key` selects only the key ID and secret with `--query` and reads them with `read` instead of expanding the response unquoted, `iam_create_user_assume_role` saves and restores `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` (unsetting the inherited token for the new user) before every `clean_up`, and the policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` because that action does not support resource-level permissions.
+
 ```bash
 ###############################################################################
 # function iam_create_user_assume_role
@@ -119,7 +121,7 @@ function iam_create_user_assume_role() {
                 \"Statement\": [{
                     \"Effect\": \"Allow\",
                     \"Action\": \"s3:ListAllMyBuckets\",
-                    \"Resource\": \"arn:aws:s3:::*\"}]}"
+                    \"Resource\": \"*\"}]}"
 
   local policy_arn
   policy_arn=$(iam_create_policy -n "$policy_name" -p "$policy_document")
@@ -251,8 +253,6 @@ function iam_create_user_assume_role() {
   return $result
 }
 ```
-Adapted (not in the official docs): `iam_create_user_access_key` selects only the key ID and secret with `--query` and reads them with `read` instead of expanding the response unquoted, and `iam_create_user_assume_role` saves and restores `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` (unsetting the inherited token for the new user) before every `clean_up`.
-
 The IAM functions used in this scenario.  
 
 ```bash
@@ -1054,7 +1054,7 @@ function iam_delete_user() {
 - Parts 3 and 4 of this page (source lines 1964-3278: the C++ and Go tabs) are not written: every line in them is out of the language scope (decision 2026-12-02).
 - Caution: the Bash scenario creates an IAM user, an access key, a role and a policy, exports the access key to `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, and then deletes them with `delete-user`, `delete-role`, `delete-policy` and `delete-access-key`. Run it only in a disposable test account, and see the Warning in part 1 about not using IAM users for authentication.
 - Adapted from the official docs: the unquoted `echo $response | cut` parsing was replaced by `--query` plus `read` to avoid word splitting and globbing of CLI output, and the caller's three credential variables are saved and restored on every exit path so that the session token does not leak into the new user's calls and cleanup runs with the original credentials. With `--query`, the `-f` output file now contains only the key ID and secret.
-- Caution: the example policy that lets the role list S3 buckets uses `"Resource": "arn:aws:s3:::*"` for `s3:ListAllMyBuckets`; this is intentionally broad, so narrow it before using it outside a test account.
+- Adapted from the official docs: the example policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions and the original ARN would not grant it; the policy is still broad, so narrow it before using it outside a test account.
 
 ## Related
 

@@ -73,22 +73,11 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use
 
 ## Options / Props
 
-### Role sessions
-
-When you switch roles, your AWS Management Console session lasts for 1 hour by default. IAM user sessions are 12 hours by default, other users might have different session durations defined. When you switch roles in the console, you are granted the role maximum session duration, or the remaining time in your user session, whichever is less. You can't extend your session duration by assuming a role.
-
-For example, assume that a maximum session duration of 10 hours is set for a role. You have been signed in to the console for 8 hours when you decide to switch to the role. There are 4 hours remaining in your user session, so the allowed role session duration is 4 hours, not the maximum session duration of 10 hours. The following table shows how to determine the session duration for an IAM user when switching roles in the console.
-
 | IAM user session time remaining is… | Role session duration is… | 
 | --- | --- | 
 | Less than role maximum session duration | Time remaining in user session | 
 | Greater than role maximum session duration | Maximum session duration value | 
 | Equal to role maximum session duration | Maximum session duration value (approximate) | 
-
-Using the credentials from one role to assume a different role is called [role chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role-chaining). When you use role chaining, the session duration is limited to one hour, regardless of the maximum session duration setting configured for individual roles. This applies to AWS Management Console role switching, AWS CLI, and API operations.
-
-> [!NOTE]
-> Some AWS service consoles can autorenew your role session when it expires without you taking any action. Some might prompt you to reload your browser page to reauthenticate your session.
 
 ## Notes
 
@@ -96,6 +85,17 @@ Using the credentials from one role to assume a different role is called [role c
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the policy that grants a user the `sts:AssumeRole` permission that the Considerations section says is required to switch roles.
 - The source page has a figure after the "Switch back" example (`role-stop-using.png`); it is not reproduced here.
 - Source inconsistency: the source says "When you switch roles in the console, you are granted the role maximum session duration, or the remaining time in your user session, whichever is less."; https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-cli.html (retrieved 2026-12-02) states that "If you switch roles in the console, your session duration is limited to maximum of one hour."
+
+### Role sessions
+
+When you switch roles, your AWS Management Console session lasts for 1 hour by default. IAM user sessions are 12 hours by default, other users might have different session durations defined. When you switch roles in the console, you are granted the role maximum session duration, or the remaining time in your user session, whichever is less. You can't extend your session duration by assuming a role.
+
+For example, assume that a maximum session duration of 10 hours is set for a role. You have been signed in to the console for 8 hours when you decide to switch to the role. There are 4 hours remaining in your user session, so the allowed role session duration is 4 hours, not the maximum session duration of 10 hours. The following table shows how to determine the session duration for an IAM user when switching roles in the console.
+
+Using the credentials from one role to assume a different role is called [role chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role-chaining). When you use role chaining, the session duration is limited to one hour, regardless of the maximum session duration setting configured for individual roles. This applies to AWS Management Console role switching, AWS CLI, and API operations.
+
+> [!NOTE]
+> Some AWS service consoles can autorenew your role session when it expires without you taking any action. Some might prompt you to reload your browser page to reauthenticate your session.
 
 ## Related
 

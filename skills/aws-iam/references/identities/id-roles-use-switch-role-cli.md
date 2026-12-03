@@ -71,6 +71,8 @@ Imagine that you are using two AWS accounts, and you want to allow an applicatio
 
 ***Account 111111111111 `abcd` role permissions policy***
 
+Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -84,7 +86,7 @@ Imagine that you are using two AWS accounts, and you want to allow an applicatio
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
             ],
-            "Resource": "arn:aws:s3:::*"
+            "Resource": "*"
         },
         {
             "Sid": "AllowListAndReadS3ActionOnMyBucket",
@@ -112,6 +114,8 @@ Assume that the `efgh` cross-account role allows read-only Amazon S3 tasks on th
 
 ***Account 222222222222 `efgh` role permissions policy***
 
+Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -125,7 +129,7 @@ Assume that the `efgh` cross-account role allows read-only Amazon S3 tasks on th
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
             ],
-            "Resource": "arn:aws:s3:::*"
+            "Resource": "*"
         },
         {
             "Sid": "AllowListAndReadS3ActionOnMyBucket",
@@ -192,7 +196,8 @@ For more information, see [Assuming a Role](https://docs.aws.amazon.com/cli/late
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-cli.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the `[profile ...]` blocks are tagged `json` in the source, but they are AWS CLI configuration file (INI) syntax, not JSON.
-- Caution: the example permissions policies are intentionally broad (`"Resource": "arn:aws:s3:::*"` for the account-level S3 actions, and `s3:Get*` / `s3:List*` on the bucket). Narrow the actions and resources to what the application needs before using them outside a test account.
+- Adapted from the official docs: the `AllowAccountLevelS3Actions` statements use `"Resource": "*"` instead of `"arn:aws:s3:::*"` because account-level S3 actions such as `s3:ListAllMyBuckets` do not support resource-level permissions, so the original ARN would not grant them.
+- Caution: the example permissions policies are intentionally broad (`"Resource": "*"` for the account-level S3 actions, and `s3:Get*` / `s3:List*` on the bucket). Narrow the actions and resources to what the application needs before using them outside a test account.
 - Caution: the sentence after `aws s3 ls amzn-s3-demo-bucket2 --profile instancecrossaccount` says the command works if the `efgh` role allows "listing the users in the current AWS account", but the command lists the contents of an S3 bucket; the source text is kept unchanged.
 - The access key pair in the `aws configure` example is the AWS documentation placeholder; do not put real credentials in documentation or shell history.
 - Source inconsistency: the source says "If you switch roles in the console, your session duration is limited to maximum of one hour."; https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html (retrieved 2026-12-02) states that "When you switch roles in the console, you are granted the role maximum session duration, or the remaining time in your user session, whichever is less."
