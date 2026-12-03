@@ -9,11 +9,10 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 53 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**現時点で収録しているのは 69 サービスの `aws <service> wait` サブコマンド（waiter）のみ**。
 
-- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 / emr / eventsv2 / glacier / iam / imagebuilder / inspector2 / interconnect / kinesis / lambda / lambda-core / lambda-web / lexv2-models / machinelearning / macie2 / neptune / neptune-graph / network-firewall / opensearchmemory / polly / rds の `wait` コマンド（各ページの全 waiter。dms は `dms-1.md`・`dms-2.md`、ec2 は `ec2-1.md`〜`ec2-7.md`、rds は `rds-1.md`・`rds-2.md` で全 waiter）
-- 未収録（今後追加）: 残りのサービスの `wait`（後続 unit）、設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
-- `references/cli-waiters/README.md` は現時点で上記 53 サービスだけを載せる部分索引
+- 収録済み: abuse-signal / account-access / acm / acm-pca / agent-registry-control / amp / appconfig / arc-region-switch / b2bi / bedrock-agentcore-control / cloudcontrol / cloudformation / cloudfront / cloudwatch / codeguru-reviewer / continuum / credentialbroker-control / deploy / dms / docdb / ds / dsql / dynamodb / ec2 / ecr / ecr-public / ecs / eks / elasticache / elasticbeanstalk / elb / elb-proxy / elbv2 / emr / eventsv2 / glacier / iam / imagebuilder / inspector2 / interconnect / kinesis / lambda / lambda-core / lambda-web / lexv2-models / machinelearning / macie2 / neptune / neptune-graph / network-firewall / opensearchmemory / polly / rds / redshift / rekognition / resiliencehubv2 / route53 / route53-recovery-control-config / s3api / sagemaker / schemas / ses / signer / simpledbv2 / ssm / ssm-incidents / transcribe / transfer / wellarchitected の `wait` コマンド（各ページの全 waiter。dms / ec2 / rds は分割ページ）
+- 未収録（今後追加）: 設定・認証・SSO・出力形式・ページネーション・`--query`・高レベルコマンド（`aws s3` / `aws configure` 等）のガイド
 
 参照本文は英語（AWS CLI v2 command reference からの生成物）。
 
@@ -25,68 +24,24 @@ skills/aws-cli/
   LICENSE.md  # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     cli-waiters/  # 機械生成: aws <service> wait
-      README.md  # 索引（53 サービス）
-      abuse-signal.md
-      account-access.md
-      acm.md
-      acm-pca.md
-      agent-registry-control.md
-      amp.md
-      appconfig.md
-      arc-region-switch.md
-      b2bi.md
-      bedrock-agentcore-control.md
-      cloudcontrol.md
-      cloudformation.md
-      cloudfront.md
-      cloudwatch.md
-      codeguru-reviewer.md
-      continuum.md
-      credentialbroker-control.md
-      deploy.md
-      dms-1.md
-      dms-2.md
-      docdb.md
-      ds.md
-      dsql.md
-      dynamodb.md
-      ec2-1.md
-      ec2-2.md
-      ec2-3.md
-      ec2-4.md
-      ec2-5.md
-      ec2-6.md
-      ec2-7.md
-      ecr.md
-      ecr-public.md
-      ecs.md
-      eks.md
-      elasticache.md
-      elasticbeanstalk.md
-      elb.md
-      elb-proxy.md
-      elbv2.md
-      emr.md
-      eventsv2.md
+      README.md  # 索引（69 サービス）
+      abuse-signal.md account-access.md acm-pca.md acm.md agent-registry-control.md amp.md appconfig.md arc-region-switch.md
+      b2bi.md bedrock-agentcore-control.md
+      cloudcontrol.md cloudformation.md cloudfront.md cloudwatch.md codeguru-reviewer.md continuum.md credentialbroker-control.md
+      deploy.md dms-1.md dms-2.md docdb.md ds.md dsql.md dynamodb.md
+      ec2-1.md ec2-2.md ec2-3.md ec2-4.md ec2-5.md ec2-6.md ec2-7.md ecr-public.md ecr.md ecs.md eks.md elasticache.md elasticbeanstalk.md elb-proxy.md elb.md elbv2.md emr.md eventsv2.md
       glacier.md
-      iam.md
-      imagebuilder.md
-      inspector2.md
-      interconnect.md
+      iam.md imagebuilder.md inspector2.md interconnect.md
       kinesis.md
-      lambda.md
-      lambda-core.md
-      lambda-web.md
-      lexv2-models.md
-      machinelearning.md
-      macie2.md
-      neptune.md
-      neptune-graph.md
-      network-firewall.md
+      lambda-core.md lambda-web.md lambda.md lexv2-models.md
+      machinelearning.md macie2.md
+      neptune-graph.md neptune.md network-firewall.md
       opensearchmemory.md
       polly.md
-      rds-1.md
-      rds-2.md
+      rds-1.md rds-2.md redshift.md rekognition.md resiliencehubv2.md route53-recovery-control-config.md route53.md
+      s3api.md sagemaker.md schemas.md ses.md signer.md simpledbv2.md ssm-incidents.md ssm.md
+      transcribe.md transfer.md
+      wellarchitected.md
 ```
 
 ## 探索手順
@@ -101,7 +56,6 @@ skills/aws-cli/
 
 - 各ページの `## Signature / Usage` に waiter ごとの説明（ポーリング間隔・最大試行回数・失敗時の終了コード 255）と Synopsis・Examples・Output、`## Options / Props` に waiter ごとのオプションがある
 - ページは AWS CLI v2 command reference の Markdown twin（取得 2026-12-02）の転記。Global Options と、全コマンドに共通する `--cli-input-json` / `--generate-cli-skeleton` 等は省いている（各ページの Notes のとおり）
-- botocore 1.44.15 の `waiters-2.json` は照合だけに使い、ページには値を載せていない
 - API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、lambda / lambda-web / lambda-core は aws-lambda
 
 ## タスク → カテゴリ マッピング
@@ -128,7 +82,8 @@ skills/aws-cli/
 | IAM のロール等の存在、Lambda 関数の作成・更新の完了を待ちたい（`aws iam wait role-exists` / `instance-profile-exists`、`aws lambda wait function-active-v2` / `function-updated-v2`、`aws lambda-web wait web-function-active`、`aws lambda-core wait runtime-version-active` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | EMR・Kinesis・Lex V2 の状態を待ちたい（`aws emr wait cluster-running` / `step-complete`、`aws kinesis wait stream-exists`、`aws lexv2-models wait bot-locale-built` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 | RDS・Neptune の DB・グラフの状態を待ちたい（`aws rds wait db-instance-available` / `db-cluster-available` 等の `db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`aws neptune wait db-instance-available`、`aws neptune-graph wait graph-available` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
-| abuse-signal / account-access / agent-registry-control / arc-region-switch / b2bi / codeguru-reviewer / continuum / credentialbroker-control / ds / eventsv2 / glacier / imagebuilder / inspector2 / interconnect / machinelearning / macie2 / network-firewall / opensearchmemory / polly の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`aws s3api wait bucket-exists` / `object-exists`、`aws sagemaker wait endpoint-in-service`、`aws redshift wait cluster-available`、`aws route53 wait resource-record-sets-changed` 等） | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
+| 上記以外のサービス（収録済みの一覧を参照）の wait を知りたい | cli-waiters | [references/cli-waiters/README.md](references/cli-waiters/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
 
