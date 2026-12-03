@@ -136,6 +136,8 @@ First, you can choose to modify the trust relationship on the IAM role to requir
 
 Next, add a line to the role profile that specifies the ARN of the user's MFA device. The following sample `config` file entries show two role profiles that both use the access keys for the user `anika` to request temporary credentials for the role `cli-role`. The user `anika` has permissions to assume the role, granted by the role's trust policy.
 
+Adapted (not in the official docs): the `mfa_serial` account ID is `123456789012`, the account of the user `anika` whose access keys the profiles use, as in the MFA prompt below (the source writes `128716708097`).
+
 ```INI
 [profile role-without-mfa]
 region = us-west-2
@@ -146,7 +148,7 @@ source_profile=cli-user
 region = us-west-2
 role_arn= arn:aws:iam::128716708097:role/cli-role
 source_profile = cli-user
-mfa_serial = arn:aws:iam::128716708097:mfa/cli-user
+mfa_serial = arn:aws:iam::123456789012:mfa/cli-user
 
 [profile cli-user]
 region = us-west-2
@@ -283,7 +285,7 @@ C:\> del /s /q %UserProfile%\.aws\cli\cache
 - Adapted (not in the official docs): the source says "role_arn=arn:aws:iam:{{123456789012}}:role/{{RoleNameToAssume}}"; an IAM role ARN has an empty Region field, so the example is written `arn:aws:iam::{{123456789012}}:role/{{RoleNameToAssume}}` as in every other `role_arn` example on this page.
 - Corrected from the official docs: the source says "C:\> setx AWS_PROFILE marketingadmin"; https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx (retrieved 2026-12-03) shows that "Variables set with setx variables are available in future command windows only, not in the current command window."; the Windows example for the current session uses `set AWS_PROFILE=marketingadmin` (same correction as the environment variables and proxy pages).
 - Corrected from the official docs: the source says "arn:aws:iam::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-03) shows the assumed-role session ARN form `arn:aws:sts::123456789012:assumed-role/Accounting-Role/Mary`; the example uses `arn:aws:sts::{{234567890123}}:assumed-role/{{SomeRole}}/{{Session_Maria_Garcia}}`, as in the environment variables page.
-- Source inconsistency: the source's trust policy names the principal `arn:aws:iam::123456789012:user/anika`, the `role-with-mfa` profile sets `mfa_serial = arn:aws:iam::128716708097:mfa/cli-user`, and the MFA prompt shows `arn:aws:iam::123456789012:mfa/cli-user`; all three are kept as in the source.
+- Corrected from the official docs: the source says "mfa_serial = arn:aws:iam::128716708097:mfa/cli-user"; https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html (retrieved 2026-12-03) shows that `SerialNumber` is "The identification number of the MFA device that is associated with the user who is making the AssumeRole call", and the source says that both profiles "use the access keys for the user `anika`" in account `123456789012` (the trust policy principal); the `mfa_serial` uses `arn:aws:iam::123456789012:mfa/cli-user`, the ARN in the source's MFA prompt.
 - Caution: `rm -r ~/.aws/cli/cache` deletes the AWS CLI cache directory (cached temporary credentials) and cannot be undone; check the path before running it.
 - Scope: this page covers how the AWS CLI uses IAM roles / users as credentials; creating and managing IAM roles, users and policies is covered by the `aws-iam` skill.
 

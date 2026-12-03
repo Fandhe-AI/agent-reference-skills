@@ -182,11 +182,13 @@ These steps result in creating the `sso-session` section and named profile in th
 
 ##### IAM Identity Center
 
+Adapted (not in the official docs): `sso_role_name` is `ReadOnly`, the role selected in the wizard example (the source writes `readOnly`).
+
 ```
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{readOnly}}
+sso_role_name = {{ReadOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -198,11 +200,13 @@ sso_registration_scopes = {{sso:account:access}}
 
 For dual-stack support:
 
+Adapted (not in the official docs): `sso_role_name` is `ReadOnly`, the role selected in the wizard example (the source writes `readOnly`).
+
 ```
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{readOnly}}
+sso_role_name = {{ReadOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -214,11 +218,13 @@ sso_registration_scopes = {{sso:account:access}}
 
 For a vanity URL, the AWS CLI writes `sso_region` automatically after the first successful login. The AWS CLI derives the Region from the redirect:
 
+Adapted (not in the official docs): `sso_role_name` is `ReadOnly`, the role selected in the wizard example (the source writes `readOnly`).
+
 ```
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{readOnly}}
+sso_role_name = {{ReadOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -230,24 +236,28 @@ sso_registration_scopes = {{sso:account:access}}
 
 ##### Legacy IAM Identity Center
 
+Adapted (not in the official docs): `sso_role_name` is `ReadOnly`, the role selected in the wizard example (the source writes `readOnly`).
+
 ```
 [profile {{my-dev-profile}}]
 sso_start_url = {{https://my-sso-portal.awsapps.com/start}}
 sso_region = {{us-east-1}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{readOnly}}
+sso_role_name = {{ReadOnly}}
 region = {{us-west-2}}
 output = {{json}}
 ```
 
 For dual-stack support:
 
+Adapted (not in the official docs): `sso_role_name` is `ReadOnly`, the role selected in the wizard example (the source writes `readOnly`).
+
 ```
 [profile {{my-dev-profile}}]
 sso_start_url = {{https://ssoins-1234567890abcdef.portal.us-east-1.app.aws}}
 sso_region = {{us-east-1}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{readOnly}}
+sso_role_name = {{ReadOnly}}
 region = {{us-west-2}}
 output = {{json}}
 ```
@@ -401,10 +411,12 @@ output = {{json}}
 
 For dual-stack support:
 
+Adapted (not in the official docs): `sso_region` is `us-east-1`, the Region of the `us-east-1` access portal host (the source writes `us-west-2`).
+
 ```
 [profile {{my-sso-profile}}]
 sso_start_url = {{https://ssoins-1234567890abcdef.portal.us-east-1.app.aws}}
-sso_region = {{us-west-2}}
+sso_region = {{us-east-1}}
 sso_account_id = {{111122223333}}
 sso_role_name = {{SSOReadOnlyRole}}
 region = {{us-west-2}}
@@ -524,8 +536,8 @@ Additional resources are as follows.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
-- Source inconsistency: the source's wizard example selects the role `ReadOnly`, but the generated-configuration examples in the same source write `sso_role_name = {{readOnly}}`; both are kept as in the source.
-- Source inconsistency: the source's dual-stack `my-sso-profile` example uses the `us-east-1` portal URL with `sso_region = {{us-west-2}}`, while the other dual-stack examples in the same source pair that URL with `sso_region = {{us-east-1}}`; both are kept as in the source.
+- Corrected from the official docs: the source says "sso_role_name = {{readOnly}}"; the wizard example selects `ReadOnly`, and https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/configure/sso_commands.py (tag 2.43.2, retrieved 2026-12-03) shows that `aws configure sso` writes the selected `roleName` as `sso_role_name`; the generated-configuration examples use `sso_role_name = {{ReadOnly}}`.
+- Corrected from the official docs: the source says "sso_region = {{us-west-2}}"; this is the dual-stack `my-sso-profile` example, and https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html (retrieved 2026-12-03) shows that `sso_region` "Specifies the AWS Region that contains the AWS access portal host", and https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/sso/resolve.py (tag 2.43.2, retrieved 2026-12-03) reads the host form as `{idcInstanceId}.portal.{region}.app.aws`; the example uses `sso_region = {{us-east-1}}` for the `us-east-1` portal URL.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
 
 ## Related
