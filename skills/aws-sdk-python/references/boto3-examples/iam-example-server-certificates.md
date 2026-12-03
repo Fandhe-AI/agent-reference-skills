@@ -18,7 +18,7 @@ In this example, python code is used to handle server certificates in IAM. The c
 Amazon Web Services (AWS) SDK for Python to manage server certificates using these methods of the
 IAM client class:
 
-- `get_paginator('list_server_certificates') <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/update_access_key.html>`_.
+- `get_paginator('list_server_certificates') <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_paginator.html>`_.
 
 - `get_server_certificate <https://docs.aws.amazon.com/boto3/latest/reference/services/iam/client/get_server_certificate.html>`_.
 

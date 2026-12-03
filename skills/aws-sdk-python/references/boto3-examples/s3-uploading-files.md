@@ -13,9 +13,12 @@ The ``upload_file`` method accepts a file name, a bucket name, and an object
 name. The method handles large files by splitting them into smaller chunks
 and uploading each chunk in parallel.
 
+Adapted (not in the official docs): `except` also catches `boto3.exceptions.S3UploadFailedError`, which `upload_file` raises in place of `ClientError` for failed transfers.
+
 ```python
 import logging
 import boto3
+from boto3.exceptions import S3UploadFailedError
 from botocore.exceptions import ClientError
 import os
 
@@ -37,7 +40,7 @@ def upload_file(file_name, bucket, object_name=None):
     s3_client = boto3.client('s3')
     try:
         response = s3_client.upload_file(file_name, bucket, object_name)
-    except ClientError as e:
+    except (ClientError, S3UploadFailedError) as e:
         logging.error(e)
         return False
     return True
@@ -104,8 +107,8 @@ parameter. The parameter references a class that the Python SDK invokes
 intermittently during the transfer operation.
 
 Invoking a Python class executes the class's ``__call__`` method. For each
-invocation, the class is passed the number of bytes transferred up
-to that point. This information can be used to implement a progress monitor.
+invocation, the class is passed the number of bytes transferred in
+that invocation (not a running total). This information can be used to implement a progress monitor.
 
 The following ``Callback`` setting instructs the Python SDK to create an
 instance of the ``ProgressPercentage`` class. During the upload, the
@@ -148,6 +151,8 @@ class ProgressPercentage(object):
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-uploading-files.rst, tag 1.44.15; retrieved 2026-12-02)
+- Corrected from the official docs: the source says the `Callback` receives "the number of bytes transferred up to that point"; each call actually receives only the bytes transferred since the previous call, which is why `ProgressPercentage` accumulates `_seen_so_far += bytes_amount`.
+- Adapted from the official docs: `upload_file` wraps client errors in `boto3.exceptions.S3UploadFailedError` rather than raising `ClientError`, so the official `except ClientError` would not return `False` for failures such as AccessDenied; the example also catches `S3UploadFailedError`.
 - The `public-read` ACL and the AllUsers `GrantRead` examples make an object publicly readable on purpose; restrict the ACL in real use.
 - Caution: the source text says "ProcessPercentage"; the class defined in the code on the same page is `ProgressPercentage`.
 - S3 here is Amazon S3; Cloudflare R2 is covered by cloudflare-storage, Google Cloud Storage by gcp-storage, Supabase Storage by supabase.

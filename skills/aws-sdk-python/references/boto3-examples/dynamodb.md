@@ -498,6 +498,7 @@ table.delete()
 ## Notes
 
 - Source: https://docs.aws.amazon.com/boto3/latest/guide/dynamodb.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/dynamodb.rst, tag 1.44.15; retrieved 2026-12-02)
+- The `overwrite_by_pkeys` example uses `partition_key` / `sort_key`, which is a standalone example for a table with that key schema; the table created earlier on this page uses `username` / `last_name`, so running it against that table fails with a `ValidationException`. Substitute `['username', 'last_name']` and matching item keys for that table.
 - `table.delete()` and `table.delete_item(...)` in the examples delete the table or item; run them only against resources you intend to remove.
 - Caution: the `query` and `scan` examples read a single response only. The Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html, retrieved 2026-12-03) says a `Scan` returns at most 1 MB of data and, if `LastEvaluatedKey` is present in the response, pagination is required to complete the full scan.
 - DynamoDB here is Amazon DynamoDB; Upstash is covered by upstash, Google Cloud Firestore and Bigtable by gcp-databases-nosql.
