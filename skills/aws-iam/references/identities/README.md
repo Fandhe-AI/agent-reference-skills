@@ -154,3 +154,5 @@
 | Tag server certificates | Use IAM tag key-value pairs to add custom attributes to a server certificate. | [id-tags-server-certificates.md](./id-tags-server-certificates.md) |
 | Tag virtual MFA devices | Use IAM tag key-value pairs to add custom attributes to a virtual MFA device. | [id-tags-virtual-mfa.md](./id-tags-virtual-mfa.md) |
 | Tag agent and workload identity resources | Learn how to tag workload identity providers and workload identity templates. | [id-tags-workload-identity.md](./id-tags-workload-identity.md) |
+| Tag account access manager instances | Learn how to manage tags on account access manager instances. | [id-tags-aam.md](./id-tags-aam.md) |
+| Pass session tags in AWS STS | Learn how to use session tags to add or import attributes when you assume an IAM role or federate an IAM user. | [id-session-tags.md](./id-session-tags.md) |
