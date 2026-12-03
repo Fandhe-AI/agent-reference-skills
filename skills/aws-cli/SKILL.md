@@ -9,9 +9,9 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜6 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と、SDK・ツール共通の設定 sdkref）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜7 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と SDK 共通設定 sdkref）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
 
-- 収録済み（ガイド）: 下の 18 カテゴリ（ページ数は各 README。"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
+- 収録済み（ガイド）: 下の 18 カテゴリ（"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（全 waiter。dms / ec2 / rds は分割ページ。一覧は `references/cli-waiters/README.md`）
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記、waiter は AWS CLI v2 command reference からの生成）。
@@ -31,7 +31,7 @@ skills/aws-cli/
     specify-parameter-values/  # ガイド: 型・引用符・file://・スケルトン・shorthand
     control-command-output/  return-codes/  wizards/  aliases/  troubleshoot-errors/  # ガイド: 出力形式・ページネーション・--query・リターンコード・wizard・alias・エラー対処
     aws-cli-examples/  security/  migration-guide/  # ガイド: DynamoDB・EC2・Glacier・IAM・S3・SNS の例・データ保護・IAM・v1 → v2 の変更点と移行ツール
-    sdkref/              # ガイド: SDK・ツール共通の設定・認証・CRT・保守ポリシー
+    sdkref/              # ガイド: SDK 共通の設定・認証情報プロバイダー・標準化機能・CRT
     cli-waiters/         # 機械生成: aws <service> wait（<service>.md。dms / ec2 / rds は -1 / -2 ... に分割）
 ```
 
@@ -75,7 +75,7 @@ skills/aws-cli/
 | サービス別のコマンド例（DynamoDB・EC2 キーペア / セキュリティグループ / インスタンス・インスタンスタイプ変更スクリプト・Glacier・IAM・`aws s3` / `aws s3api`・バケットライフサイクル・SNS） | aws-cli-examples | [README](references/aws-cli-examples/README.md) |
 | セキュリティ（データ保護・`cli_history`・TLS 1.2 / 1.3・IAM・コンプライアンス・回復性・インフラ） | security | [README](references/security/README.md) |
 | v1 → v2 の変更点・移行手順・upgrade debug mode・v1-to-v2 Migration Tool | migration-guide | [README](references/migration-guide/README.md) |
-| SDK・ツール共通の config / credentials（`AWS_CONFIG_FILE`・`AWS_PROFILE`）、SDK 共通の認証（Roles Anywhere・assume role / web identity・TIP）、CRT、保守ポリシー、Smithy RPC v2 CBOR | sdkref | [README](references/sdkref/README.md) |
+| SDK 共通の config / credentials（`AWS_PROFILE`）・settings reference、認証（Roles Anywhere・web identity・TIP）、認証情報プロバイダー（static・assume role・container・IAM Identity Center・IMDS・process）、リトライ・Region・FIPS / dual-stack・service-specific endpoints（`AWS_ENDPOINT_URL_<SERVICE>`）・request compression・checksum、CRT、保守ポリシー、Smithy RPC v2 CBOR | sdkref | [README](references/sdkref/README.md) |
 | 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
