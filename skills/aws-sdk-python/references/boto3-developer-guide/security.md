@@ -288,9 +288,9 @@ make install > /dev/null
 - Adapted from the official docs: the official scripts download source tarballs with `curl` and run `sudo make install` into `/opt` without verification; the examples here add SHA-256 checks (supply the distributor's published checksums via `OPENSSL_SHA256` / `PYTHON_SHA256`), quote variables, use `mktemp -d`, install into user-owned prefixes under `$HOME/opt` without `sudo`, and assume a disposable build environment. The test certificate also carries `subjectAltName=DNS:localhost` (needs OpenSSL 1.1.1 or later) so that hostname verification succeeds; the official `-no_tls_3` note is corrected to `-no_tls1_3`.
 - Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
 - Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).
+- Source inconsistency: the note on older OpenSSL versions names the flag ``-no_tls_3`` (kept as written in the source); the flag that the `openssl s_server` command above uses, and that the note means, is ``-no_tls1_3``.
+- Caution: the text (the install directory sentence and the re-check step) keeps the source's install directories ``/opt/openssl-with-min-tls1_2`` and ``/opt/python-with-min-tls1_2``; the adapted build script on this page installs under ``$HOME/opt/`` instead, so use ``$HOME/opt/python-with-min-tls1_2/bin/python3`` when you follow the adapted script.
 <!-- markdownlint-disable-file MD049 -->
-- Caution: the note on older OpenSSL versions names the flag ``-no_tls_3`` as written in the source; the `openssl s_server` command above uses ``-no_tls1_3``.
-- Caution: the text keeps the source's install directories ``/opt/openssl-with-min-tls1_2`` and ``/opt/python-with-min-tls1_2``; the adapted build script on this page installs under ``$HOME/opt/`` instead, so use ``$HOME/opt/python-with-min-tls1_2/bin/python3`` when you follow the adapted script.
 
 ## Related
 
