@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の IAM / STS 系スキル。IAM Identity Center は�
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `sts`・`accessanalyzer`・`account-access`・`account-access-runtime`・`credentialbroker`・`credentialbroker-control`・`iam-toolbox`・`iam`・`identitystore`・`rolesanywhere`・`signin`・`sso-admin`・`sso`・`sso-oidc`
   - IAM アクション（アクション・説明・アクセスレベル・リソース型・condition key・ポリシー例）: `references/iam-actions/README.md` の全 prefix
-  - ガイド（IAM User Guide）: `overview`（概要・Identities・Access management・account access manager・Access Analyzer・Query API・トラブルシューティング）、`getting-started`（入門・identities・ABAC・account alias・最小権限・ベストプラクティス・チュートリアル）、`identities`（root user・MFA・IAM ユーザー・サインイン・パスワードポリシー・アクセスキー・認証情報・IAM グループ・ロール概要・共通シナリオ・作成（service-linked・OIDC / SAML）・role manager / template・PassRole・切り替え・EC2 のロールとインスタンスプロファイル・ID プロバイダーとフェデレーション（OIDC / SAML 2.0・thumbprint・共有 OIDC プロバイダーの制御・SAML assertion・コンソールアクセス）・Trusted identity propagation (TIP)（IAM federation の設定・context key・ポリシー・CloudTrail・対応サービス）・outbound federation（外部サービス向け JWT・cross-partition）・一時的認証情報（STS の要求・利用・アクセス制御・リージョンエンドポイント）・コンソールのカスタム URL・IAM リソースのタグ・セッション失効・更新・削除・confused deputy）
+  - ガイド（IAM User Guide）: `overview`（概要・Identities・Access management・account access manager・Access Analyzer・Query API・トラブルシューティング）、`getting-started`（入門・identities・ABAC・account alias・最小権限・ベストプラクティス・チュートリアル）、`identities`（root user・MFA・IAM ユーザー・サインイン・パスワードポリシー・アクセスキー・認証情報・IAM グループ・ロール概要・共通シナリオ・作成（service-linked・OIDC / SAML）・role manager / template・PassRole・切り替え・EC2 のロールとインスタンスプロファイル・ID プロバイダーとフェデレーション（OIDC / SAML 2.0・thumbprint・共有 OIDC プロバイダーの制御・SAML assertion・コンソールアクセス）・Trusted identity propagation (TIP)（IAM federation の設定・context key・ポリシー・CloudTrail・対応サービス）・outbound federation（外部サービス向け JWT・cross-partition）・一時的認証情報（STS の要求・利用・アクセス制御・リージョンエンドポイント）・コンソールのカスタム URL・IAM リソースのタグ・STS セッションタグ（transitive・role chaining）・account access manager のタグ・セッション失効・更新・削除・confused deputy）
 - 未収録（今後追加）: ポリシー文法、評価ロジック、SCP など
 - 名前対応: iam-actions の `access-analyzer` は API モデル `accessanalyzer`、`sso` は `sso-admin`、`sso-oauth` は `sso-oidc`。`sso-directory` は `identitystore` の一部 operation が使う。`identity-sync`・`identitystore-auth`・`user-subscriptions` に対応する API モデルは本スキルに無い
 - `credentialbroker`・`credentialbroker-control`・`account-access-runtime`・`sso` の IAM アクション対応はすべて `not listed`（対応節が無い）
@@ -33,7 +33,7 @@ skills/aws-iam/
       <model>/                    14 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
     getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
-    identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ（README + 152）
+    identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       <prefix>.md                 全 prefix は README
@@ -59,7 +59,7 @@ skills/aws-iam/
 |--------|---------|------------|
 | IAM の概要・Identities・Access management・account access manager・Access Analyzer の概要・Query API・トラブルシューティング | overview | [references/overview/README.md](references/overview/README.md) |
 | IAM の入門・identities・ABAC・account ID / alias・緊急用 / workload 用 IAM ユーザー・最小権限・ベストプラクティス・チュートリアル | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| root user の一元化・privileged task・root の MFA / パスワード / アクセスキー、IAM ユーザー・MFA・認証情報レポート・IAM グループ・ロール概要・ロール作成（trust policy）・PassRole・ロール切り替え・ロール削除・EC2 ロール / インスタンスプロファイル・ID プロバイダー（OIDC / SAML 2.0）・フェデレーション・thumbprint・SAML assertion・TIP（context key・CloudTrail・対応サービス）・outbound federation（cross-partition 含む）・一時的認証情報（AssumeRole / GetSessionToken / GetFederationToken・リージョンエンドポイント）・IAM タグ・confused deputy・サインイン・パスワードポリシー・アクセスキー管理 | identities | [references/identities/README.md](references/identities/README.md) |
+| root user の一元化・privileged task・root の MFA / パスワード / アクセスキー、IAM ユーザー・MFA・認証情報レポート・IAM グループ・ロール概要・ロール作成（trust policy）・PassRole・ロール切り替え・ロール削除・EC2 ロール / インスタンスプロファイル・ID プロバイダー（OIDC / SAML 2.0）・フェデレーション・thumbprint・SAML assertion・TIP（context key・CloudTrail・対応サービス）・outbound federation（cross-partition 含む）・一時的認証情報（AssumeRole / GetSessionToken / GetFederationToken・リージョンエンドポイント）・IAM タグ・セッションタグ・confused deputy・サインイン・パスワードポリシー・アクセスキー管理 | identities | [references/identities/README.md](references/identities/README.md) |
 | STS の API 一覧から operation（AssumeRole・GetCallerIdentity 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | STS の AssumeRole / GetSessionToken / AssumeRoleWithWebIdentity / AssumeRoleWithSAML の入力・出力・エラー・boto3 / CLI 名・データ型 | api (sts) | [references/api/sts/README.md](references/api/sts/README.md) |
 | Access Analyzer の operation（CreateAnalyzer・ValidatePolicy・CheckNoPublicAccess 等） | api (accessanalyzer) | [references/api/accessanalyzer/README.md](references/api/accessanalyzer/README.md) |
