@@ -360,7 +360,6 @@ The AWS CDK v1 supported two bootstrapping templates, legacy and modern. CDK v2 
 |  **AWS CloudFormation Permissions**  | Deploys using current user’s permissions (determined by AWS profile, environment variables, etc.) | Deploys using the permissions specified when the bootstrap stack was provisioned (for example, by using `--trust`) |
 |  **Versioning**  | Only one version of bootstrap stack is available | Bootstrap stack is versioned; new resources can be added in future versions, and AWS CDK apps can require a minimum version |
 |  **Resources\***  | Amazon S3 bucket |  +  Amazon S3 bucket <br />+   AWS KMS key <br />+  IAM roles <br />+  Amazon ECR repository <br />+  SSM parameter for versioning   |
-|  **AWS KMS key**  | IAM roles | Amazon ECR repository |
 |  **Resource naming**  | Automatically generated | Deterministic |
 |  **Bucket encryption**  | Default key |  AWS managed key by default. You can customize to use a customer managed key. |
 - *We will add additional resources to the bootstrap template as needed.*
@@ -374,7 +373,7 @@ An environment that was bootstrapped using the legacy template must be upgraded 
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "the * AWS Cloud Operations & Migrations Blog*"; the spaces just inside the emphasis markers were removed (MD037).
 - Corrected from the official docs: the source says "** AWS CloudFormation Permissions**"; the spaces just inside the emphasis markers were removed (MD037).
-- Corrected from the official docs: the source says "** AWS KMS key**"; the spaces just inside the emphasis markers were removed (MD037).
+- Corrected from the official docs: the source comparison table has a row "** AWS KMS key**" whose values ("IAM roles" / "Amazon ECR repository") are unrelated to a KMS key and contradict this page's note that the current default creates no KMS key; the row was removed (the Resources row already lists the KMS key).
 <!-- markdownlint-enable MD037 -->
 
 ## Related

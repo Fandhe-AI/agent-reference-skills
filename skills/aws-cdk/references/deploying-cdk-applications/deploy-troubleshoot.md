@@ -14,7 +14,7 @@ When deploying CDK applications that contain AWS Identity and Access Management 
 
 The following is a basic example of creating an IAM role that can be assumed by Amazon CloudWatch Logs using its service principal:
 
-Adapted (not in the official docs): changed the managed policy name `CloudWatchLogsFullAccess` (no such AWS managed policy) to `CloudWatchLogsFullAccess`.
+Adapted (not in the official docs): changed the managed policy name `service-role/AWSCloudWatchLogsFullAccess` (no such AWS managed policy) to `CloudWatchLogsFullAccess`.
 
 ```javascript
 import * as cdk from 'aws-cdk-lib';

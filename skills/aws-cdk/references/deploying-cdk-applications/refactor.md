@@ -284,12 +284,11 @@ cdk deploy <stack filter>
 
 If you want to include refactoring as part of the workflow, the following is a basic example:
 
-Adapted (not in the official docs): added `--unstable=refactor`, which the source says all commands that use this feature require.
+Adapted (not in the official docs): added `--unstable=refactor`, which the source says all commands that use this feature require; joined the two commands with `&&` so that `cdk deploy` does not run after a failed refactor.
 
 ```bash
 ...
-cdk refactor --unstable=refactor <stack filter>
-cdk deploy <stack filter>
+cdk refactor --unstable=refactor <stack filter> && cdk deploy <stack filter>
 ...
 ```
 

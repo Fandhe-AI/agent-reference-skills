@@ -403,7 +403,7 @@ class MyPipelineAppStage extends cdk.Stage {
 module.exports = { MyPipelineAppStage };
 ```
 
-Edit `lib/my-pipeline-stack.ts` to add the stage to our pipeline.
+Edit `lib/my-pipeline-stack.js` to add the stage to our pipeline.
 
 ```javascript
 const cdk = require('aws-cdk-lib');
@@ -580,7 +580,8 @@ In its simplest form, adding validation actions looks like this:
 // stage was returned by pipeline.addStage
 
 stage.addPost(new ShellStep("validate", {
-  commands: ['../tests/validate.sh'],
+  input: source,
+  commands: ['sh tests/validate.sh'],
 }));
 ```
 
@@ -588,17 +589,19 @@ stage.addPost(new ShellStep("validate", {
 // stage was returned by pipeline.addStage
 
 stage.addPost(new ShellStep("validate", {
-  commands: ['../tests/validate.sh'],
+  input: source,
+  commands: ['sh tests/validate.sh'],
 }));
 ```
 
-Adapted (not in the official docs): fixed the doubled quotes in `commands=[''../tests/validate.sh'']` (a Python syntax error) to `commands=['../tests/validate.sh']`.
+Adapted (not in the official docs): fixed the doubled quotes in `commands=[''../tests/validate.sh'']` (a Python syntax error), passed the source fileset as `input` and changed the path to `sh tests/validate.sh`, because without an input the script is not available to the CodeBuild step.
 
 ```python
 # stage was returned by pipeline.add_stage
 
 stage.add_post(ShellStep("validate",
-  commands=['../tests/validate.sh']
+  input=source,
+  commands=['sh tests/validate.sh']
 ))
 ```
 
@@ -728,7 +731,7 @@ Getting the additional files from the synth step is appropriate if your tests ne
 
 **Example**
 
-Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it); the contents of `tests` become the root of the new input, so the script runs as `validate.js`.
 
 ```javascript
 const synthStep = new ShellStep('Synth', {
@@ -748,11 +751,11 @@ const stage = pipeline.addStage(new MyPipelineAppStage(this, 'test', {
 // run a script that was transpiled from TypeScript during synthesis
 stage.addPost(new ShellStep('validate', {
   input: synthStep.addOutputDirectory('tests'),
-  commands: ['node tests/validate.js']
+  commands: ['node validate.js']
 }));
 ```
 
-Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `addOutputDirectory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it); the contents of `tests` become the root of the new input, so the script runs as `validate.js`.
 
 ```javascript
 const synthStep = new ShellStep('Synth', {
@@ -772,11 +775,11 @@ const stage = pipeline.addStage(new MyPipelineAppStage(this, "test", {
 // run a script that was transpiled from TypeScript during synthesis
 stage.addPost(new ShellStep('validate', {
   input: synthStep.addOutputDirectory('tests'),
-  commands: ['node tests/validate.js']
+  commands: ['node validate.js']
 }));
 ```
 
-Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `add_output_directory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it).
+Adapted (not in the official docs): the validation script is published as an additional output of the synth step with `add_output_directory('tests')` and that file set is the `input` of the validate step, because only the `cdk.out` primary output is passed on by default (`tests/validate.js` is not part of it); the contents of `tests` become the root of the new input, so the script runs as `validate.js`.
 
 ```python
 synth_step = ShellStep("Synth",
@@ -795,7 +798,7 @@ stage = pipeline.add_stage(MyApplicationStage(self, "test",
 # run a script that was compiled during synthesis
 stage.add_post(ShellStep("validate",
     input=synth_step.add_output_directory("tests"),
-    commands=["node tests/validate.js"],
+    commands=["node validate.js"],
 ))
 ```
 
@@ -852,7 +855,8 @@ The stack failed its previous deployment and is in a non-retryable state. Delete
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac; CDK for Terraform is out of scope.
 - The GitHub connection in the examples uses a personal access token stored in Secrets Manager under the name `github-token`; no token value is included on the page.
 - Adapted (not in the official docs): the `CfnOutput` examples pass a local variable (`loadBalancerAddress` / `load_balancer_address`) to `envFromCfnOutputs` / `env_from_cfn_outputs`, and the Python example has the missing comma after that argument.
-- Adapted (not in the official docs): the validation examples with `input: source` use `sh tests/validate.sh` instead of `sh ../tests/validate.sh` (the working directory is the root of the input), and the synth-step examples publish the `tests` directory with `addOutputDirectory('tests')` / `add_output_directory("tests")` (the method is documented in the `aws-cdk-lib` pipelines README, https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/pipelines/README.md, retrieved 2026-12-04) and run `node tests/validate.js` (the Python example's `test/validate.js` was changed to `tests/validate.js` to match). The Python `commands=[''../tests/validate.sh'']` quoting error was fixed to `['../tests/validate.sh']`.
+- Adapted (not in the official docs): the validation examples with `input: source` use `sh tests/validate.sh` instead of `sh ../tests/validate.sh` (the working directory is the root of the input), and the synth-step examples publish the `tests` directory with `addOutputDirectory('tests')` / `add_output_directory("tests")` (the method is documented in the `aws-cdk-lib` pipelines README, https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/pipelines/README.md, retrieved 2026-12-04) and run `node validate.js`, because the contents of the published `tests` directory become the root of the input (the Python example's `test/validate.js` was changed to `tests/validate.js` to match). The Python `commands=[''../tests/validate.sh'']` quoting error was fixed to `['../tests/validate.sh']`.
+- Corrected from the official docs: the JavaScript steps say to edit `lib/my-pipeline-stack.ts`, but the JavaScript project creates `lib/my-pipeline-stack.js` and `bin/my-pipeline.js` requires it, so the edit target is `lib/my-pipeline-stack.js`.
 - Corrected from the official docs: the source says "my-pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
 - Corrected from the official docs: the source says "my_pipeline/my-pipeline-stack.py"; the same page imports `from my_pipeline.my_pipeline_stack import MyPipelineStack`, so the Python file is `my_pipeline/my_pipeline_stack.py`.
 
