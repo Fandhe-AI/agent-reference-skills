@@ -519,6 +519,7 @@ Outputs:
 <!-- markdownlint-enable MD051 -->
 - Adapted from the official docs: `ManagedPolicyArns` was changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries resolving to `AWS::NoValue` for empty `RoleManagedPolicy1` to `RoleManagedPolicy5` (the official template yields `[""]` when all five are empty, which is not a valid managed policy ARN and makes role creation fail).
 - Adapted from the official docs: the role trust policy `Action` was changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML` (JSON and YAML); the official template allows `sts:AssumeRole` for a `Federated` SAML provider principal, which does not permit SAML sign-in (IAM documentation: a trust policy for SAML federation uses `sts:AssumeRoleWithSAML`).
+- The fence language of the SAML metadata single-line command is bash because the block is a shell invocation of python3 (the same as the upstream sample).
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
 

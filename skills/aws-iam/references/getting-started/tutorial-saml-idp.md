@@ -60,7 +60,7 @@ Next, use the template you've saved to provision a CloudFormation stack.
 
       Use the following Python command to reformat your XML file:
 
-      ```python
+      ```bash
       python3 -c "import sys, re; content=open(sys.argv[1]).read(); print(re.sub(r'>\s+<', '><', content.replace('\n', '').replace('\r', '').strip()))" {{saml-metadata.xml}}
       ```
 
@@ -319,6 +319,7 @@ Outputs:
 <!-- markdownlint-enable MD051 -->
 - Adapted from the official docs: the `ProviderName` output was changed to `Fn::Select` / `Fn::Split` on the provider ARN returned by `Ref` of `SAMLProvider` (JSON and YAML), so that it matches the real provider name also when `IdentityProviderName` is empty and CloudFormation generates the name (the official output returns `${AWS::StackName}-saml-provider`, which is not the resource name in that case; a SAML provider ARN has the form `arn:aws:iam::123456789012:saml-provider/<name>`, as in the page's own examples).
 - Adapted from the official docs: `NoEcho: true` was added to `IdentityProviderAddPrivateKey` (the official template has no `NoEcho`, so the key would be shown in describe-stack output; CloudFormation documentation https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02). Do not embed a real private key in the template body or its `Default`; pass it as a parameter value at stack creation and treat it as a secret.
+- The fence language of the SAML metadata single-line command is bash because the block is a shell invocation of python3.
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
 
