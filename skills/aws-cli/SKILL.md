@@ -50,7 +50,7 @@ skills/aws-cli/
 
 - waiter ページの Signature / Usage に説明（ポーリング間隔・最大試行回数・終了コード 255）・Synopsis・Examples、Options / Props に固有オプション。共通オプションは省略
 - 短いページは関連ページの `###` の節に統合（URL は Notes の `- Source:` 行）。コードの無いページには `Snippet taken from <URL>` 付きで転記
-- サービス固有コマンドのページは Synopsis・固有 Options・Examples を Signature / Usage に置き、Global Options と共通の注記は省略
+- サービス固有コマンドのページは Synopsis・Examples を Signature / Usage に、固有 Options を独立した Options / Props セクション（表）に置き、Global Options と共通の注記は省略
 - install script（`curl ... | bash` / `irm ... | iex`）はダウンロード・内容確認・実行の 3 段に分け、公式 fence の誤りは `Adapted` 行付きで直してある
 - API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、S3 は aws-s3、lambda / lambda-web / lambda-core は aws-lambda
 
@@ -109,6 +109,6 @@ skills/aws-cli/
 - AWS ドキュメントのコード（コマンド例）は MIT-0
 - botocore は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
-改変内容: 抜粋、トピック単位の再構成、短いページの統合、コードの無いページへの同スキル内からの転記、callout の GitHub alert 記法への変換、タブ表示の見出し化、Topics 一覧・画像・フィードバックの文の省略、共通オプションと Global Options の省略、Available Commands 一覧の省略、コマンド固有 Options の Signature / Usage への配置、CS 等の対象外言語の fence の省略、Markdown への変換、markdownlint に合わせた機械的変更（リンク文字列内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位の再構成、短いページの統合、コードの無いページへの同スキル内からの転記、callout の GitHub alert 記法への変換、タブ表示の見出し化、Topics 一覧・画像・フィードバックの文の省略、共通オプションと Global Options の省略、Available Commands 一覧の省略、コマンド固有 Options の Options / Props 表への配置、CS 等の対象外言語の fence の省略、Markdown への変換、markdownlint に合わせた機械的変更（リンク文字列内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
