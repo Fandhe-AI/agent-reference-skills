@@ -19,6 +19,8 @@ You can also use this setting within a `services` section of a shared AWS `confi
 **Default value:** `none`  
 **Valid values:** A URL including the scheme and host for the endpoint. The URL can optionally contain a path component that contains one or more path segments.
 
+Adapted (not in the official docs): the sentence "This endpoint is overridden by any configured service-specific endpoint" applies to service-specific environment variables (`AWS_ENDPOINT_URL_<SERVICE>`) and explicit settings in code. A service-specific `endpoint_url` in a `services` section of the `config` file ranks below `AWS_ENDPOINT_URL`, as shown in Precedence of settings.
+
 **`AWS_ENDPOINT_URL_<SERVICE>` - environment variable`aws.endpointUrl<ServiceName>` - JVM system property: Java/Kotlin only**  
 `AWS_ENDPOINT_URL_<SERVICE>`, where `<SERVICE>` is the AWS service identifier, sets a custom endpoint for a specific service. For a list of all service-specific environment variables, see [Identifiers for service-specific endpoints](https://docs.aws.amazon.com/sdkref/latest/guide/ss-endpoints-table.html).  
 This service-specific endpoint overrides any global endpoint set in `AWS_ENDPOINT_URL`.  
@@ -106,7 +108,7 @@ If your profile has role-based credentials configured through a `source_profile`
 
 ```
 [profile {{A}}]
-credential_source = {{Ec2InstanceMetadata}}
+credential_process = {{/opt/bin/awscreds-custom}}
 endpoint_url = {{https://profile-a-endpoint.aws/}}
 
 [profile {{B}}]
@@ -171,6 +173,8 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Adapted from the official docs: the profile `A` example uses `credential_process` instead of `credential_source = Ec2InstanceMetadata`, because `source_profile` must point to a profile that can supply credentials by itself (profile `A` has no `role_arn`, so `credential_source` alone is not a valid source); the endpoint non-inheritance shown by the example is unchanged.
+- Source inconsistency: the intro says a global endpoint "is overridden by any configured service-specific endpoint", while Precedence of settings ranks `AWS_ENDPOINT_URL` above a service-specific `endpoint_url` in the `config` file; the intro is kept verbatim and clarified by the Adapted line.
 
 ## Related
 

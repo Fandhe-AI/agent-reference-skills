@@ -60,12 +60,13 @@ The number of seconds to sleep in between retries or a customer provided backoff
 **Default value:** Varies by SDK.  
 **Valid values:** Varies by SDK. Can be either a numeric value or a call out to a custom function.
 
-Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/feature-ec2-instance-metadata.html
+Snippet taken from https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/imds/Ec2MetadataClient.html (AWS SDK for Java 2.x; the IMDS client is configured through a client builder, not through the shared `config` file):
 
-```
-[default]
-metadata_service_num_attempts={{10}}
-metadata_service_timeout={{10}}
+```java
+Ec2MetadataClient client = Ec2MetadataClient.builder()
+    .endpointMode(EndpointMode.IPV4)
+    .tokenTtl(Duration.ofSeconds(21600))
+    .build();
 ```
 
 ## Options / Props
@@ -101,7 +102,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
-- Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/feature-ec2-instance-metadata.html (retrieved 2026-12-02): the source page has no code; the attempts and timeout settings that the IMDS client uses are set in the shared `config` file.
+- Snippet taken from the AWS SDK for Java 2.x API reference (https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/imds/Ec2MetadataClient.html): the source page has no code, and the previous shared `config` example (`metadata_service_num_attempts`) configured credential retrieval, not the IMDS client, and is not supported by every SDK. The values shown are the defaults of `endpoint_mode` and `token_ttl` from the table above.
 
 ## Related
 

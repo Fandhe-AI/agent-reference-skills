@@ -67,6 +67,7 @@ aws_session_token = {{AQoEXAMPLEH4aoAH0gNCAPy...truncated...zrkuWJOgQs8IZZaIv2BX
 - Mechanical change: the source's bold callout labels (Important) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the Topics list of the source is omitted; its entries are the pages of this guide.
 - Snippet taken from https://docs.aws.amazon.com/sdkref/latest/guide/feature-static-credentials.html (retrieved 2026-12-02): the source page has no code; this is the first provider of the credential provider chain, set in the shared `credentials` file.
+- Adapted from the official docs: the automatic renewal statement is limited to providers that have a refresh mechanism, because static temporary credentials in environment variables or the shared `credentials` file have no refresh source.
 - Caution: the credential values in the examples are placeholders from the AWS documentation, not real credentials; do not commit real AWS credentials to a repository.
 - Corrected from the official docs: the source says "a JSON Web Token (JWT) from AWS Security Token Service (AWS STS)"; in the table row the JWT is issued by the external identity provider, and AWS STS exchanges it for temporary credentials through `AssumeRoleWithWebIdentity` (see the assume role page of this guide).
 

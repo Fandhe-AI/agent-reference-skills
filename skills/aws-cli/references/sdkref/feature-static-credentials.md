@@ -13,8 +13,8 @@ AWS access keys for an IAM user can be used as your AWS credentials. The AWS SDK
 
 > [!NOTE]
 > If AWS becomes unable to refresh these temporary credentials, AWS may extend the validity of the credentials so that your workloads are not impacted.
->
-> Adapted (not in the official docs): this applies to credentials that AWS refreshes. Static temporary credentials set in environment variables or the shared `credentials` file have no refresh source, so you must replace them yourself before they expire.
+
+Adapted (not in the official docs): this applies to credentials that AWS refreshes. Static temporary credentials set in environment variables or the shared `credentials` file have no refresh source, so you must replace them yourself before they expire.
 
 The shared AWS `credentials` file is the recommended location for storing credentials information because it is safely outside of application source directories and separate from the SDK-specific settings of the shared `config` file.
 
@@ -91,6 +91,7 @@ The following SDKs support the features and settings described in this topic. An
 - Mechanical change: heading levels are shifted under the template sections, list markers and link-text spacing are normalized to satisfy markdownlint, and trailing whitespace is removed; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the source section "Support by AWS SDKs and tools" is placed under `## Options / Props` as a sub-section.
+- Adapted from the official docs: the note on credential renewal is limited to credentials that AWS refreshes, because static temporary credentials in environment variables or the shared `credentials` file have no refresh source. The line is placed outside the official NOTE callout so that the callout stays verbatim.
 - Caution: the credential values in the examples are placeholders from the AWS documentation, not real credentials; do not commit real AWS credentials to a repository.
 
 ## Related
