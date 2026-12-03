@@ -44,20 +44,6 @@ This command works on the local file system only. It makes no network calls and 
 [--help]
 ```
 
-### Options
-
-`--name` (string) [required]
-The skill to uninstall: the name of its directory in the skills folder, as printed by `install-skill` . The name must be a valid skill name under the Agent Skills specification (at most 64 lowercase letters, digits and hyphens, with no hyphen at the start or end and no two hyphens in a row) or, for an older skill, at most 64 letters, digits, dots, underscores and hyphens, beginning with a letter or digit. The command refuses any other name before it looks at the file system.
-
-`--agent` (string)
-The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal. Cannot be combined with `--target-directory` .
-
-`--target-directory` (string)
-Directory the skill was installed into with `install-skill --target-directory` , instead of the skills folders of the detected agents. Cannot be combined with `--agent` .
-
-`--yes` (boolean)
-Uninstall without prompting for confirmation. Required when standard input is not a terminal.
-
 ### Examples
 
 **Example 1: To uninstall a skill from every detected AI coding agent**
@@ -117,11 +103,22 @@ Uninstalled pdf-extract from /home/user/my-project/skills (installed from regist
 
 For more information, see [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html) in the *Amazon Bedrock AgentCore Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--name` | string | yes | The skill to uninstall: the name of its directory in the skills folder, as printed by `install-skill` . The name must be a valid skill name under the Agent Skills specification (at most 64 lowercase letters, digits and hyphens, with no hyphen at the start or end and no two hyphens in a row) or, for an older skill, at most 64 letters, digits, dots, underscores and hyphens, beginning with a letter or digit. The command refuses any other name before it looks at the file system. |
+| `--agent` | string | no | The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal. Cannot be combined with `--target-directory` . |
+| `--target-directory` | string | no | Directory the skill was installed into with `install-skill --target-directory` , instead of the skills folders of the detected agents. Cannot be combined with `--agent` . |
+| `--yes` | boolean | no | Uninstall without prompting for confirmation. Required when standard input is not a terminal. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-registry/uninstall-skill.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-registry/uninstall-skill.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The `--agent` option names claude-code, codex and opencode, and the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`; the Google Cloud Agent Registry is a different product, covered by `gcp-agent-platform`.
 - This command deletes the installed skill folder (the source describes a confirmation prompt); check the target before running it.
 

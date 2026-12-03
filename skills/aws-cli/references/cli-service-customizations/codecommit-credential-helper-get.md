@@ -16,21 +16,28 @@ get a username SigV4 credential pair based on protocol, host and path provided f
 aws codecommit credential-helper get
 ```
 
-### Options
-
-`--ignore-host-check` (boolean)
-Optional. Generate credentials regardless of whether the domain is an Amazon domain.
-
 ### Examples
 
-echo -e “protocol=https\\npath=/v1/repos/myrepo\\nhost=git-codecommit.us-east-1.amazonaws.com” | aws codecommit credential-helper get
+Adapted (not in the official docs): typographic quotes and the doubled backslashes are replaced with `printf` and straight quotes so that each line is passed on its own line.
+
+```bash
+printf 'protocol=https\npath=/v1/repos/myrepo\nhost=git-codecommit.us-east-1.amazonaws.com\n' | aws codecommit credential-helper get
+```
+
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--ignore-host-check` | boolean | no | Optional. Generate credentials regardless of whether the domain is an Amazon domain. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/codecommit/credential-helper/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/codecommit/credential-helper/get.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
-- Caution: the source shows this example as plain text with typographic quotes; replace them with straight quotes before running it.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
+- Adapted from the official docs: the source shows this example as plain text with typographic quotes and `echo -e` with doubled backslashes; it is rewritten with `printf` and straight quotes.
 
 ## Related
 

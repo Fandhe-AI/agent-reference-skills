@@ -39,17 +39,6 @@ Subscribes user to AWS Config by creating an AWS Config delivery channel and con
 [--help]
 ```
 
-### Options
-
-`--s3-bucket` (string) [required]
-The S3 bucket that the AWS Config delivery channel will use. If the bucket does not exist, it will be automatically created. The value for this argument should follow the form bucket/prefix. Note that the prefix is optional.
-
-`--sns-topic` (string) [required]
-The SNS topic that the AWS Config delivery channel will use. If the SNS topic does not exist, it will be automatically created. Value for this should be a valid SNS topic name or the ARN of an existing SNS topic.
-
-`--iam-role` (string) [required]
-The IAM role that the AWS Config configuration recorder will use to record current resource configurations. Value for this should be the ARN of the desired IAM role.
-
 ### Examples
 
 **To subscribe to AWS Config**
@@ -93,11 +82,21 @@ Delivery Channels: [
 
 For more information, see [Setting Up AWS Config with the AWS CLI](https://docs.aws.amazon.com/config/latest/developerguide/gs-cli.html) in the *AWS Config Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--s3-bucket` | string | yes | The S3 bucket that the AWS Config delivery channel will use. If the bucket does not exist, it will be automatically created. The value for this argument should follow the form bucket/prefix. Note that the prefix is optional. |
+| `--sns-topic` | string | yes | The SNS topic that the AWS Config delivery channel will use. If the SNS topic does not exist, it will be automatically created. Value for this should be a valid SNS topic name or the ARN of an existing SNS topic. |
+| `--iam-role` | string | yes | The IAM role that the AWS Config configuration recorder will use to record current resource configurations. Value for this should be the ARN of the desired IAM role. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configservice/subscribe.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configservice/subscribe.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

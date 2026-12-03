@@ -62,22 +62,21 @@ source: https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/verify-query
 [--help]
 ```
 
+## Options / Props
+
 ### Options
 
-`--local-export-path` (string)
-Specifies the local directory of export and sign file, e.g. /local/path/to/export/file/
-
-`--s3-bucket` (string)
-Specifies the S3 bucket name that store the query result and sign file This parameter can not coexist with local-export-path.
-
-`--s3-prefix` (string)
-Specifies the S3 path of the S3 folder that containexport and sign file, e.g. bucket_name/s3/path/ . This parameter can not coexist with local-export-path. If the files located in s3 bucket root directory, then no need to provide this parameter.
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--local-export-path` | string | no | Specifies the local directory of export and sign file, e.g. /local/path/to/export/file/ |
+| `--s3-bucket` | string | no | Specifies the S3 bucket name that store the query result and sign file This parameter can not coexist with local-export-path. |
+| `--s3-prefix` | string | no | Specifies the S3 path of the S3 folder that containexport and sign file, e.g. bucket_name/s3/path/ . This parameter can not coexist with local-export-path. If the files located in s3 bucket root directory, then no need to provide this parameter. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/verify-query-results.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/verify-query-results.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

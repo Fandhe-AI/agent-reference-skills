@@ -39,43 +39,6 @@ Creates an IAM user for the on-premises instance, if not provided, and saves the
 [--help]
 ```
 
-### Options
-
-`--instance-name` (string) [required]
-Required. The name of the on-premises instance.
-
-`--tags` (list)
-Optional. The list of key/value pairs to tag the on-premises instance.(structure)
-
-> Key -> (string) [required]
-
-> > The tag key.
-
-> Value -> (string) [required]
-
-> > The tag value.
-
-Shorthand Syntax:
-
-```
-Key=string,Value=string ...
-```
-
-JSON Syntax:
-
-```json
-[
-  {
-    "Key": "string",
-    "Value": "string"
-  }
-  ...
-]
-```
-
-`--iam-user-arn` (string)
-Optional. The IAM user associated with the on-premises instance.
-
 ### Examples
 
 **To register an on-premises instance**
@@ -100,11 +63,41 @@ aws deploy install --config-file codedeploy.onpremises.yml
 
 For more information, see [Use the register command (IAM user ARN) to register an on-premises instance](https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-on-premises-register-instance.html) in the *AWS CodeDeploy User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--instance-name` | string | yes | Required. The name of the on-premises instance. |
+| `--tags` | list | no | Optional. The list of key/value pairs to tag the on-premises instance.(structure)<br>Key -> (string) [required]<br>The tag key.<br>Value -> (string) [required]<br>The tag value. |
+| `--iam-user-arn` | string | no | Optional. The IAM user associated with the on-premises instance. |
+
+### Syntax of `--tags`
+
+Shorthand Syntax:
+
+```
+Key=string,Value=string ...
+```
+
+JSON Syntax:
+
+```json
+[
+  {
+    "Key": "string",
+    "Value": "string"
+  }
+  ...
+]
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/deploy/register.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/deploy/register.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

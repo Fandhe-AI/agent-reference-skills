@@ -40,20 +40,6 @@ Lists the times the specified pipeline has run. You can optionally filter the co
 [--help]
 ```
 
-### Options
-
-`--pipeline-id` (string) [required]
-The identifier of the pipeline.
-
-`--status` (string)
-Filters the list to include only runs in the specified statuses. The valid statuses are as follows: waiting, pending, cancelled, running, finished, failed, waiting_for_runner, and waiting_on_dependencies.
-
-`--start-interval` (string)
-Filters the list to include only runs that started within the specified interval.
-
-`--schedule-interval` (string)
-Filters the list to include only runs that are scheduled to start within the specified interval.
-
 ### Examples
 
 **Example 1: To list your pipeline runs**
@@ -109,11 +95,22 @@ Output:
 
 For more information, see [Viewing Pipeline Instance Details](https://docs.aws.amazon.com/datapipeline/latest/DeveloperGuide/dp-manage-pipeline-details-console.html) in the *AWS Data Pipeline Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--pipeline-id` | string | yes | The identifier of the pipeline. |
+| `--status` | string | no | Filters the list to include only runs in the specified statuses. The valid statuses are as follows: waiting, pending, cancelled, running, finished, failed, waiting_for_runner, and waiting_on_dependencies. |
+| `--start-interval` | string | no | Filters the list to include only runs that started within the specified interval. |
+| `--schedule-interval` | string | no | Filters the list to include only runs that are scheduled to start within the specified interval. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/datapipeline/list-runs.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/datapipeline/list-runs.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

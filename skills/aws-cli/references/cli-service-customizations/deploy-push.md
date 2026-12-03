@@ -41,23 +41,6 @@ Bundles and uploads to Amazon Simple Storage Service (Amazon S3) an application 
 [--help]
 ```
 
-### Options
-
-`--application-name` (string) [required]
-Required. The name of the AWS CodeDeploy application to be associated with the application revision.
-
-`--s3-location` (string) [required]
-Required. Information about the location of the application revision to be uploaded to Amazon S3. You must specify both a bucket and a key that represent the Amazon S3 bucket name and the object key name. Content will be zipped before uploading. Use the format s3:///
-
-`--ignore-hidden-files` | `--no-ignore-hidden-files` (boolean)
-Optional. Set the –ignore-hidden-files flag to not bundle and upload hidden files to Amazon S3; otherwise, set the –no-ignore-hidden-files flag (the default) to bundle and upload hidden files to Amazon S3.
-
-`--source` (string)
-Optional. The location of the deployable content and the accompanying AppSpec file on the development machine to be zipped and uploaded to Amazon S3. If not specified, the current directory is used.
-
-`--description` (string)
-Optional. A comment that summarizes the application revision. If not specified, the default string “Uploaded by AWS CLI ‘time’ UTC” is used, where ‘time’ is the current system time in Coordinated Universal Time (UTC).
-
 ### Examples
 
 **To bundle and deploy an AWS CodeDeploy compatible application revision to Amazon S3**
@@ -84,11 +67,23 @@ aws deploy create-deployment --application-name WordPress_App --deployment-confi
 
 For more information, see [Push a revision for CodeDeploy to Amazon S3 (EC2/On-Premises deployments only)](https://docs.aws.amazon.com/codedeploy/latest/userguide/application-revisions-push.html) in the *AWS CodeDeploy User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--application-name` | string | yes | Required. The name of the AWS CodeDeploy application to be associated with the application revision. |
+| `--s3-location` | string | yes | Required. Information about the location of the application revision to be uploaded to Amazon S3. You must specify both a bucket and a key that represent the Amazon S3 bucket name and the object key name. Content will be zipped before uploading. Use the format s3:/// |
+| `--ignore-hidden-files` \| `--no-ignore-hidden-files` | boolean | no | Optional. Set the –ignore-hidden-files flag to not bundle and upload hidden files to Amazon S3; otherwise, set the –no-ignore-hidden-files flag (the default) to bundle and upload hidden files to Amazon S3. |
+| `--source` | string | no | Optional. The location of the deployable content and the accompanying AppSpec file on the development machine to be zipped and uploaded to Amazon S3. If not specified, the current directory is used. |
+| `--description` | string | no | Optional. A comment that summarizes the application revision. If not specified, the default string “Uploaded by AWS CLI ‘time’ UTC” is used, where ‘time’ is the current system time in Coordinated Universal Time (UTC). |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/deploy/push.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/deploy/push.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

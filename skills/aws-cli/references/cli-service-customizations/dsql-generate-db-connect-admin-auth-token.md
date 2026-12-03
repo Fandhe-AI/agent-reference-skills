@@ -38,19 +38,20 @@ Generates an Admin authorization token used to connect to a DSQL database with I
 [--help]
 ```
 
+## Options / Props
+
 ### Options
 
-`--hostname` (string) [required]
-Cluster endpoint e.g. [http://test.example.com](http://test.example.com)
-
-`--expires-in` (integer)
-Token expiry duration in seconds e.g. 3600. Default is 900 seconds.
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--hostname` | string | yes | Cluster endpoint e.g. [http://test.example.com](http://test.example.com) |
+| `--expires-in` | integer | no | Token expiry duration in seconds e.g. 3600. Default is 900 seconds. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/generate-db-connect-admin-auth-token.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/dsql/generate-db-connect-admin-auth-token.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

@@ -44,37 +44,26 @@ Opens a websocket tunnel to the specified EC2 Instance or IP address.
 [--help]
 ```
 
+## Options / Props
+
 ### Options
 
-`--instance-id` (string)
-Specify the id of the EC2 instance that a tunnel should be opened for.
-
-`--instance-connect-endpoint-id` (string)
-Specify the EC2 Instance Connect Endpoint Id that should be used to open the tunnel.
-
-`--instance-connect-endpoint-dns-name` (string)
-Specify the EC2 Instance Connect Endpoint DNS Name that should be used to open the tunnel. If this is specified, you must specify instance-connect-endpoint-id.
-
-`--private-ip-address` (string)
-Specify the private IPv4 (or IPv6) address to open a tunnel for. If this is specified, you must specify instance-connect-endpoint-id.
-
-`--remote-port` (integer)
-Specify the remote port to connect to on the instance. This defaults to port 22.
-
-`--local-port` (integer)
-Specify the local port to listen on. Each new connection will have a separate websocket tunnel read and write to it.
-
-`--max-tunnel-duration` (integer)
-Specify the maximum time, in seconds, to keep a websocket tunnel alive for. This defaults to 3600 seconds.
-
-`--max-websocket-connections` (integer)
-Specify the maximum amount of websocket connections allowed when local-port is specified. This value defaults to 10.
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--instance-id` | string | no | Specify the id of the EC2 instance that a tunnel should be opened for. |
+| `--instance-connect-endpoint-id` | string | no | Specify the EC2 Instance Connect Endpoint Id that should be used to open the tunnel. |
+| `--instance-connect-endpoint-dns-name` | string | no | Specify the EC2 Instance Connect Endpoint DNS Name that should be used to open the tunnel. If this is specified, you must specify instance-connect-endpoint-id. |
+| `--private-ip-address` | string | no | Specify the private IPv4 (or IPv6) address to open a tunnel for. If this is specified, you must specify instance-connect-endpoint-id. |
+| `--remote-port` | integer | no | Specify the remote port to connect to on the instance. This defaults to port 22. |
+| `--local-port` | integer | no | Specify the local port to listen on. Each new connection will have a separate websocket tunnel read and write to it. |
+| `--max-tunnel-duration` | integer | no | Specify the maximum time, in seconds, to keep a websocket tunnel alive for. This defaults to 3600 seconds. |
+| `--max-websocket-connections` | integer | no | Specify the maximum amount of websocket connections allowed when local-port is specified. This value defaults to 10. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ec2-instance-connect/open-tunnel.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/ec2-instance-connect/open-tunnel.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 

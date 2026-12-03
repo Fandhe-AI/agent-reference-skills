@@ -115,47 +115,6 @@ files by default. If MD5 is not available in the environment, a SHA256 checksum 
 [--help]
 ```
 
-### Options
-
-`--template-file` (string) [required]
-The path where your AWS CloudFormation template is located.
-
-`--s3-bucket` (string) [required]
-The name of the S3 bucket where this command uploads the artifacts that are referenced in your template.
-
-`--s3-prefix` (string)
-A prefix name that the command adds to the artifacts’ name when it uploads them to the S3 bucket. The prefix name is a path name (folder name) for the S3 bucket.
-
-`--kms-key-id` (string)
-The ID of an AWS KMS key that the command uses to encrypt artifacts that are at rest in the S3 bucket.
-
-`--output-template-file` (string)
-The path to the file where the command writes the output AWS CloudFormation template. If you don’t specify a path, the command writes the template to the standard output.
-
-`--use-json` (boolean)
-Indicates whether to use JSON as the format for the output AWS CloudFormation template. YAML is used by default.
-
-`--force-upload` (boolean)
-Indicates whether to override existing files in the S3 bucket. Specify this flag to upload artifacts even if they match existing artifacts in the S3 bucket.
-
-`--metadata` (map)
-A map of metadata to attach to *ALL* the artifacts that are referenced in your template.key -> (string)
-
-> value -> (string)
-
-Shorthand Syntax:
-
-```
-KeyName1=string,KeyName2=string
-```
-
-JSON Syntax:
-
-```json
-{"string": "string"
-  ...}
-```
-
 ### Examples
 
 **To package local artifacts and export a template**
@@ -182,11 +141,41 @@ aws cloudformation deploy --template-file /path_to_current_directory/packaged-te
 
 For more information, see [Upload local artifacts to an S3 bucket with the AWS CLI](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-cli-package.html) in the *AWS CloudFormation User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--template-file` | string | yes | The path where your AWS CloudFormation template is located. |
+| `--s3-bucket` | string | yes | The name of the S3 bucket where this command uploads the artifacts that are referenced in your template. |
+| `--s3-prefix` | string | no | A prefix name that the command adds to the artifacts’ name when it uploads them to the S3 bucket. The prefix name is a path name (folder name) for the S3 bucket. |
+| `--kms-key-id` | string | no | The ID of an AWS KMS key that the command uses to encrypt artifacts that are at rest in the S3 bucket. |
+| `--output-template-file` | string | no | The path to the file where the command writes the output AWS CloudFormation template. If you don’t specify a path, the command writes the template to the standard output. |
+| `--use-json` | boolean | no | Indicates whether to use JSON as the format for the output AWS CloudFormation template. YAML is used by default. |
+| `--force-upload` | boolean | no | Indicates whether to override existing files in the S3 bucket. Specify this flag to upload artifacts even if they match existing artifacts in the S3 bucket. |
+| `--metadata` | map | no | A map of metadata to attach to *ALL* the artifacts that are referenced in your template.key -> (string)<br>value -> (string) |
+
+### Syntax of `--metadata`
+
+Shorthand Syntax:
+
+```
+KeyName1=string,KeyName2=string
+```
+
+JSON Syntax:
+
+```json
+{"string": "string"
+  ...}
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The CloudFormation API operations are covered by `aws-cloudformation`; Google Cloud infrastructure as code is covered by `gcp-iac`.
 - The Security considerations warning is kept as a GitHub alert; do not run this command on templates from untrusted sources.
 

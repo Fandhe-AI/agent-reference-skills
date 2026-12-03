@@ -57,40 +57,6 @@ Use `--authorizer JWT` for a registry configured with a custom JWT authorizer; o
 [--help]
 ```
 
-### Options
-
-`--registry-id` (string) [required]
-The registry holding the skill.
-
-`--record-id` (string)
-The record to install, given as an id or an ARN. Specify either this or `--record-name` .
-
-`--record-name` (string)
-The record’s own name, as `list-skills` shows it in `name` , matched exactly, case included. The name in the record’s `SKILL.md` , `skillName` in `list-skills` , is not matched. A name more than one skill record has is refused, with their record ids. Looking the name up also needs the `agent-registry:ListDiscoverableRegistryRecords` permission. Specify either this or `--record-id` .
-
-`--agent` (string)
-The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal. Cannot be combined with `--target-directory` .
-
-`--target-directory` (string)
-Directory to install into instead of the skills folders of the detected agents. The command places the skill in a subdirectory named after the skill’s name in its `SKILL.md` . Cannot be combined with `--agent` .
-
-`--authorizer` (string)
-
-> Authorization mode. Omit this argument, or specify `SIGV4` , to sign requests with your AWS credentials. Specify `JWT` for a registry configured with a `CUSTOM_JWT` authorizer, to send a bearer token from the registry owner’s identity provider instead. The token comes from `AWS_BEARER_TOKEN_AGENT_REGISTRY` if that is set, and is then sent as is. Otherwise it comes from the cached sign-in for this registry and endpoint, refreshed silently when possible. If there is no usable cached sign-in, you sign in through the browser and the new sign-in is cached. The CLI requests any scopes the registry advertises in its Protected Resource Metadata. Remove a cached sign-in with `sign-out` .
-
-`--client-id` (string)
-
-> OAuth client id to sign in with when `--authorizer JWT` is used. Protected Resource Metadata does not publish the client id, so it must be supplied by the registry owner. If omitted, the CLI reuses the client id of the earlier sign-in to this registry at this endpoint, if that was with the same identity provider, or prompts for it when standard input is a terminal. A client id that differs from the cached sign-in starts a new sign-in.
-
-> The registry owner sets up an app client for the CLI in the identity provider: a public client with no client secret, the callback URL `http://127.0.0.1:8484/oauth/callback` (with the port from `AWS_AGENT_REGISTRY_CALLBACK_PORT` if that is set), the authorization-code flow, the `openid` scope, and any scopes the registry advertises in its Protected Resource Metadata. An Amazon Cognito user pool also needs a domain.
-
-`--no-browser` (boolean)
-
-> Print the sign-in link instead of opening a browser, when `--authorizer JWT` has to sign you in, and open it in a browser yourself. The sign-in still redirects to `127.0.0.1` on the machine that runs the CLI. To sign in with a browser on another machine, connect from that machine with `ssh -L 8484:127.0.0.1:8484` to the one that runs the CLI.
-
-`--force` (boolean)
-Reinstall even if the installed copy is already up to date, and replace a copy of the record’s package with its `SKILL.md` text when the record offers only the text. A skill installed from another registry, endpoint or record, or by anything other than this command, is never replaced.
-
 ### Examples
 
 **Example 1: To install a skill for every detected AI coding agent**
@@ -293,11 +259,27 @@ Kiro: Installed pdf-extract to /home/user/.kiro/skills/pdf-extract
 
 For more information, see [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html) in the *Amazon Bedrock AgentCore Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registry-id` | string | yes | The registry holding the skill. |
+| `--record-id` | string | no | The record to install, given as an id or an ARN. Specify either this or `--record-name` . |
+| `--record-name` | string | no | The record’s own name, as `list-skills` shows it in `name` , matched exactly, case included. The name in the record’s `SKILL.md` , `skillName` in `list-skills` , is not matched. A name more than one skill record has is refused, with their record ids. Looking the name up also needs the `agent-registry:ListDiscoverableRegistryRecords` permission. Specify either this or `--record-id` . |
+| `--agent` | string | no | The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal. Cannot be combined with `--target-directory` . |
+| `--target-directory` | string | no | Directory to install into instead of the skills folders of the detected agents. The command places the skill in a subdirectory named after the skill’s name in its `SKILL.md` . Cannot be combined with `--agent` . |
+| `--authorizer` | string | no | Authorization mode. Omit this argument, or specify `SIGV4` , to sign requests with your AWS credentials. Specify `JWT` for a registry configured with a `CUSTOM_JWT` authorizer, to send a bearer token from the registry owner’s identity provider instead. The token comes from `AWS_BEARER_TOKEN_AGENT_REGISTRY` if that is set, and is then sent as is. Otherwise it comes from the cached sign-in for this registry and endpoint, refreshed silently when possible. If there is no usable cached sign-in, you sign in through the browser and the new sign-in is cached. The CLI requests any scopes the registry advertises in its Protected Resource Metadata. Remove a cached sign-in with `sign-out` . |
+| `--client-id` | string | no | OAuth client id to sign in with when `--authorizer JWT` is used. Protected Resource Metadata does not publish the client id, so it must be supplied by the registry owner. If omitted, the CLI reuses the client id of the earlier sign-in to this registry at this endpoint, if that was with the same identity provider, or prompts for it when standard input is a terminal. A client id that differs from the cached sign-in starts a new sign-in.<br>The registry owner sets up an app client for the CLI in the identity provider: a public client with no client secret, the callback URL `http://127.0.0.1:8484/oauth/callback` (with the port from `AWS_AGENT_REGISTRY_CALLBACK_PORT` if that is set), the authorization-code flow, the `openid` scope, and any scopes the registry advertises in its Protected Resource Metadata. An Amazon Cognito user pool also needs a domain. |
+| `--no-browser` | boolean | no | Print the sign-in link instead of opening a browser, when `--authorizer JWT` has to sign you in, and open it in a browser yourself. The sign-in still redirects to `127.0.0.1` on the machine that runs the CLI. To sign in with a browser on another machine, connect from that machine with `ssh -L 8484:127.0.0.1:8484` to the one that runs the CLI. |
+| `--force` | boolean | no | Reinstall even if the installed copy is already up to date, and replace a copy of the record’s package with its `SKILL.md` text when the record offers only the text. A skill installed from another registry, endpoint or record, or by anything other than this command, is never replaced. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-registry/install-skill.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-registry/install-skill.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The `--agent` option names claude-code, codex and opencode, and the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`; the Google Cloud Agent Registry is a different product, covered by `gcp-agent-platform`.
 
 ## Related

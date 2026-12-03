@@ -42,14 +42,6 @@ This command sends no requests to AWS and needs no AWS credentials.
 [--help]
 ```
 
-### Options
-
-`--registry-id` (string)
-The id or ARN of the registry to sign out of. The command retries every revocation kept for the registry and removes every cached sign-in for it, whatever the endpoint. With `--endpoint-url` , it acts only on the endpoint that the URL resolves to. Specify either this or `--all` .
-
-`--all` (boolean)
-Retry every kept revocation, sign out of every registry, and delete any cache file that an unfinished write left behind. Specify either this or `--registry-id` .
-
 ### Examples
 
 **Example 1: To sign out of a registry**
@@ -117,11 +109,20 @@ Registry a1b2c3d4e5f6g7h8 at https://agent-registry.us-west-2.api.aws: revoked a
 
 For more information, see [AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html) in the *Amazon Bedrock AgentCore Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--registry-id` | string | no | The id or ARN of the registry to sign out of. The command retries every revocation kept for the registry and removes every cached sign-in for it, whatever the endpoint. With `--endpoint-url` , it acts only on the endpoint that the URL resolves to. Specify either this or `--all` . |
+| `--all` | boolean | no | Retry every kept revocation, sign out of every registry, and delete any cache file that an unfinished write left behind. Specify either this or `--registry-id` . |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-registry/sign-out.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-registry/sign-out.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The `--agent` option names claude-code, codex and opencode, and the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`; the Google Cloud Agent Registry is a different product, covered by `gcp-agent-platform`.
 - This command removes the cached sign-in, as described in the source.
 

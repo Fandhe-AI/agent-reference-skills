@@ -44,32 +44,6 @@ Sign a given url. Supports RSA and ECDSA private keys. The key type is auto-dete
 [--help]
 ```
 
-### Options
-
-`--url` (string) [required]
-The URL to be signed. It must be an absolute [http://](http://) or [https://](https://) URL without a fragment, with non-ASCII characters and spaces percent-encoded, and without the CloudFront signing parameters (Expires, Policy, Signature, Key-Pair-Id, Hash-Algorithm).
-
-`--policy-resource` (string)
-An optional resource for the signed policy, which may contain `*` and `?` wildcards (for example `https://d111111abcdef8.cloudfront.net/videos/*`). The signature is then valid for every URL matching the resource, and –url is the URL it is applied to. Defaults to –url.
-
-`--key-pair-id` (string) [required]
-The active CloudFront key pair Id for the key pair that you’re using to generate the signature.
-
-`--private-key` (blob) [required]
-[file://path/to/your/private-key.pem]( file://path/to/your/private-key.pem) or fileb://path/to/your/private-key.pem. Both RSA and ECDSA (P-256) keys are supported in PEM format (PKCS#1, PKCS#8, or SEC1); the key type is detected automatically.
-
-`--date-less-than` (string) [required]
-The expiration date and time. Supported formats include: YYYY-MM-DD (which means 0AM UTC of that day), YYYY-MM-DDThh:mm:ss (with default timezone as UTC), YYYY-MM-DDThh:mm:ss+hh:mm or YYYY-MM-DDThh:mm:ss-hh:mm (with offset), or EpochTime (which always means UTC). Do NOT use YYYYMMDD, because it will be treated as EpochTime.
-
-`--date-greater-than` (string)
-An optional start date and time. It must be before –date-less-than. Supported formats include: YYYY-MM-DD (which means 0AM UTC of that day), YYYY-MM-DDThh:mm:ss (with default timezone as UTC), YYYY-MM-DDThh:mm:ss+hh:mm or YYYY-MM-DDThh:mm:ss-hh:mm (with offset), or EpochTime (which always means UTC). Do NOT use YYYYMMDD, because it will be treated as EpochTime.
-
-`--ip-address` (string)
-An optional IPv4 address or IPv4 address range to allow client making the GET request from. Format: x.x.x.x/x or x.x.x.x
-
-`--hash-algorithm` (string)
-The hash algorithm used to sign, either `SHA1` or `SHA256`. `SHA256` is recommended for its stronger security posture. RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`.
-
 ### Examples
 
 **Example 1: To sign a CloudFront URL**
@@ -185,11 +159,26 @@ https://d111111abcdef8.cloudfront.net/videos/intro.mp4?Policy=eyJTdGF0ZW1lbnQiOl
 
 For more information, see [Use signed URLs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) in the *Amazon CloudFront Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--url` | string | yes | The URL to be signed. It must be an absolute [http://](http://) or [https://](https://) URL without a fragment, with non-ASCII characters and spaces percent-encoded, and without the CloudFront signing parameters (Expires, Policy, Signature, Key-Pair-Id, Hash-Algorithm). |
+| `--policy-resource` | string | no | An optional resource for the signed policy, which may contain `*` and `?` wildcards (for example `https://d111111abcdef8.cloudfront.net/videos/*`). The signature is then valid for every URL matching the resource, and –url is the URL it is applied to. Defaults to –url. |
+| `--key-pair-id` | string | yes | The active CloudFront key pair Id for the key pair that you’re using to generate the signature. |
+| `--private-key` | blob | yes | [file://path/to/your/private-key.pem]( file://path/to/your/private-key.pem) or fileb://path/to/your/private-key.pem. Both RSA and ECDSA (P-256) keys are supported in PEM format (PKCS#1, PKCS#8, or SEC1); the key type is detected automatically. |
+| `--date-less-than` | string | yes | The expiration date and time. Supported formats include: YYYY-MM-DD (which means 0AM UTC of that day), YYYY-MM-DDThh:mm:ss (with default timezone as UTC), YYYY-MM-DDThh:mm:ss+hh:mm or YYYY-MM-DDThh:mm:ss-hh:mm (with offset), or EpochTime (which always means UTC). Do NOT use YYYYMMDD, because it will be treated as EpochTime. |
+| `--date-greater-than` | string | no | An optional start date and time. It must be before –date-less-than. Supported formats include: YYYY-MM-DD (which means 0AM UTC of that day), YYYY-MM-DDThh:mm:ss (with default timezone as UTC), YYYY-MM-DDThh:mm:ss+hh:mm or YYYY-MM-DDThh:mm:ss-hh:mm (with offset), or EpochTime (which always means UTC). Do NOT use YYYYMMDD, because it will be treated as EpochTime. |
+| `--ip-address` | string | no | An optional IPv4 address or IPv4 address range to allow client making the GET request from. Format: x.x.x.x/x or x.x.x.x |
+| `--hash-algorithm` | string | no | The hash algorithm used to sign, either `SHA1` or `SHA256`. `SHA256` is recommended for its stronger security posture. RSA keys default to `SHA1`. ECDSA keys always use `SHA256` and cannot be used with `SHA1`. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/cloudfront/sign.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/cloudfront/sign.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 - The private key shown in the example is the documentation's truncated placeholder, not a usable key.
 - The `--private-key` description links `file://path/to/your/private-key.pem` to itself; that is a placeholder path, not a navigable URL.
 

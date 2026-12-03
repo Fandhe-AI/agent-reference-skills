@@ -44,32 +44,6 @@ Sets up the idiomatic tool for your package format to use your CodeArtifact repo
 [--help]
 ```
 
-### Options
-
-`--tool` (string) [required]
-The tool you want to connect with your repository
-
-`--domain` (string) [required]
-Your CodeArtifact domain name
-
-`--domain-owner` (string)
-The AWS account ID that owns your CodeArtifact domain
-
-`--namespace` (string)
-Associates a namespace with your repository tool
-
-`--duration-seconds` (integer)
-The time, in seconds, that the login information is valid
-
-`--repository` (string) [required]
-Your CodeArtifact repository name
-
-`--endpoint-type` (string)
-The type of endpoint you want the tool to interact with
-
-`--dry-run` (boolean)
-Only print the commands that would be executed to connect your tool with your repository without making any changes to your configuration. Note that this prints the unredacted auth token as part of the output
-
 ### Examples
 
 **To configure authentication to your repository with the login command**
@@ -92,11 +66,26 @@ Login expires in 12 hours at 2020-11-12 01:53:16-05:00
 
 For more information, see [Getting started with the AWS CLI](https://docs.aws.amazon.com/codeartifact/latest/ug/getting-started-cli.html) in the *AWS CodeArtifact User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--tool` | string | yes | The tool you want to connect with your repository |
+| `--domain` | string | yes | Your CodeArtifact domain name |
+| `--domain-owner` | string | no | The AWS account ID that owns your CodeArtifact domain |
+| `--namespace` | string | no | Associates a namespace with your repository tool |
+| `--duration-seconds` | integer | no | The time, in seconds, that the login information is valid |
+| `--repository` | string | yes | Your CodeArtifact repository name |
+| `--endpoint-type` | string | no | The type of endpoint you want the tool to interact with |
+| `--dry-run` | boolean | no | Only print the commands that would be executed to connect your tool with your repository without making any changes to your configuration. Note that this prints the unredacted auth token as part of the output |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/codeartifact/login.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/codeartifact/login.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in `## Options / Props` as a table; the source lists them as prose, so the text is kept verbatim in the Description column (extra lines joined with `<br>`) and the syntax blocks follow the table.
 
 ## Related
 
