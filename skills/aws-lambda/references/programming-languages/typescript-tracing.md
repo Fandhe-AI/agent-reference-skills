@@ -63,7 +63,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl <URL_FROM_PREVIOUS_STEP>
+   curl {{<URL_FROM_PREVIOUS_STEP>}}
    ```
 
    If successful, you'll see this response:
@@ -243,7 +243,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl <URL_FROM_PREVIOUS_STEP>
+   curl {{<URL_FROM_PREVIOUS_STEP>}}
    ```
 
    If successful, you'll see this response:
@@ -288,6 +288,7 @@ After you've configured active tracing, you can observe specific requests throug
 - Adapted from the official docs: the unconditional `cd ..` before `cdk deploy` is removed; `cdk deploy` runs from the directory that contains `cdk.json`.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
+- The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
 

@@ -268,7 +268,7 @@ To complete the steps in this section, you must have the following:
 1. Create a Lambda function using the .zip deployment package. Replace the highlighted text with the Amazon Resource Name (ARN) of your [execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html).
 
    ```bash
-   aws lambda create-function --function-name hello-world --runtime "nodejs24.x" --role arn:aws:iam::123456789012:role/lambda-ex --zip-file "fileb://dist/index.zip" --handler index.handler
+   aws lambda create-function --function-name hello-world --runtime "nodejs24.x" --role {{arn:aws:iam::123456789012:role/lambda-ex}} --zip-file "fileb://dist/index.zip" --handler index.handler
    ```
 
 1. [Run a test event](https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html) to confirm that the function returns the following response. If you want to invoke this function using API Gateway, [create and configure a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-create-api.html).
@@ -285,6 +285,8 @@ To complete the steps in this section, you must have the following:
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/typescript-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/typescript-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
+- Adapted from the official docs: the optional `npm install` / `npm run lint` / `npm run test` commands run in a subshell, so the following `cd sam-app` still runs from the directory that contains `sam-app`.
+- The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
 

@@ -257,7 +257,7 @@ aws lambda update-function-code --function-name myFunction \
 
 ```
 aws lambda update-function-code --function-name myFunction \
---s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObjectVersion
+--s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObject Version
 ```
 
 #### Creating and updating functions with .zip files using the Lambda API
@@ -290,13 +290,15 @@ In your CloudFormation template, the `AWS::Lambda::Function` resource specifies 
 - `Code` - Enter the Amazon S3 bucket name and the .zip file name in the `S3Bucket` and `S3Key` fields
 - `Runtime` - Set to your chosen runtime
 
- The 4MB limit applies only when you define the function code inline with `Code.ZipFile`, where the .zip file that CloudFormation generates cannot exceed 4MB. It does not apply to a .zip file that you upload to Amazon S3 and reference with `S3Bucket` and `S3Key`; the limits for S3 deployment packages are described in the Lambda quotas. To learn more about deploying functions using .zip file in CloudFormation, see [AWS::Lambda::Function](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html) in the *CloudFormation User Guide*. 
+ The .zip file that CloudFormation generates cannot exceed 4MB. To learn more about deploying functions using .zip file in CloudFormation, see [AWS::Lambda::Function](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html) in the *CloudFormation User Guide*. 
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Corrected from the official docs: a space before the closing emphasis marker was moved after it (`. **` to `.**`, `. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
+- Caution: in the `update-function-code` example with `--s3-object-version`, the value `myObject Version` contains a space as in the source, so the shell passes `Version` as a separate argument; pass the object version ID as one argument (the `create-function` example uses `myObjectVersion`).
+- Source inconsistency: the source says "The .zip file that CloudFormation generates cannot exceed 4MB." in the section on a .zip file stored in Amazon S3 (`S3Bucket` / `S3Key`); https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html (retrieved 2026-12-03) states for `ZipFile` that "If you include your function source inline with this parameter, CloudFormation places it in a file named `index` and zips it to create a deployment package" and that "This zip file cannot exceed 4MB.", so the 4MB limit is the limit of inline `ZipFile` code.
 
 ## Related
 

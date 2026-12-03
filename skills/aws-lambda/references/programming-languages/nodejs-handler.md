@@ -112,7 +112,7 @@ For this function to work properly, its [execution role](https://docs.aws.amazon
 
 Node.js supports two module systems: CommonJS and ECMAScript modules (ES modules). Lambda recommends using ES modules as it supports top-level await, which enables asynchronous tasks to be completed during [execution environment initialization](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html#nodejs-initialization).
 
-Node.js treats files with a `.cjs` file name extension as CommonJS modules while a `.mjs` extension denotes ES modules. By default, Node.js treats files with the `.js` file name extension as CommonJS modules. You can configure Node.js to treat `.js` files as ES modules by specifying the `type` as `module` in the function's `package.json` file. You can configure Node.js in Lambda to detect automatically whether a `.js` file should be treated as CommonJS or as an ES module by adding the `--experimental-detect-module` flag to the `NODE_OPTIONS` environment variable. For more information, see [Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html#nodejs-experimental-features).
+Node.js treats files with a `.cjs` file name extension as CommonJS modules while a `.mjs` extension denotes ES modules. By default, Node.js treats files with the `.js` file name extension as CommonJS modules. You can configure Node.js to treat `.js` files as ES modules by specifying the `type` as `module` in the function's `package.json` file. You can configure Node.js in Lambda to detect automatically whether a `.js` file should be treated as CommonJS or as an ES module by adding the `—experimental-detect-module` flag to the `NODE_OPTIONS` environment variable. For more information, see [Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html#nodejs-experimental-features).
 
 The following examples show function handlers written using both ES modules and CommonJS modules. The remaining examples on this page all use ES modules.
 
@@ -227,11 +227,11 @@ The `async` keyword marks a function as asynchronous, and the `await` keyword pa
 Here are the valid signatures for the async/await pattern:
 
 ```javascript
-export const handler = async (event) => { };
+export const handler = async {{(event)}} => { };
 ```
 
 ```javascript
-export const handler = async (event, context) => { };
+export const handler = async {{(event, context)}} => { };
 ```
 
 #### Synchronous function handlers
@@ -264,7 +264,7 @@ For more information, see [Response streaming for Lambda Event Functions](https:
 Callback-based function handlers must use the event, context, and callback arguments. Example:
 
 ```javascript
-export const handler = (event, context, callback) => { };
+export const handler = {{(event, context, callback)}} => { };
 ```
 
 The callback function expects an `Error` and a response, which must be JSON-serializable. The function continues to execute until the [event loop](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick) is empty or the function times out. The response isn't sent to the invoker until all event loop tasks are finished. If the function times out, an error is returned instead. You can configure the runtime to send the response immediately by setting [context.callbackWaitsForEmptyEventLoop](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-context.html) to false.
@@ -363,6 +363,8 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: a space before the closing emphasis marker was moved after it (`. **` to `.**`, `. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
+- Caution: the source writes the Node.js option as `—experimental-detect-module` with an em dash (kept verbatim above); the option that Node.js accepts in `NODE_OPTIONS` is `--experimental-detect-module` with two ASCII hyphens (https://nodejs.org/api/cli.html, retrieved 2026-12-03).
+- The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
 

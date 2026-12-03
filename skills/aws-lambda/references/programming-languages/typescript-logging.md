@@ -64,7 +64,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl <URL_FROM_PREVIOUS_STEP>
+   curl {{<URL_FROM_PREVIOUS_STEP>}}
    ```
 
    If successful, you'll see this response:
@@ -221,7 +221,7 @@ To complete the steps in this section, you must have the following:
    }
    ```
 
-1. Go back to the project directory (the root that contains `cdk.json`). Run the following command from the **lib** directory; if you are already in the project root, skip it.
+1. Go back to the project directory.
 
    Adapted (not in the official docs): the official text runs `cd hello-world` from a directory that is already inside `hello-world`; `cd ..` returns from **lib** to the project root.
 
@@ -244,7 +244,7 @@ To complete the steps in this section, you must have the following:
 1. Invoke the API endpoint:
 
    ```
-   curl <URL_FROM_PREVIOUS_STEP>
+   curl {{<URL_FROM_PREVIOUS_STEP>}}
    ```
 
    If successful, you'll see this response:
@@ -294,7 +294,7 @@ You can use the Amazon CloudWatch console to view logs for all Lambda Event Func
 
 1. Open the [Log groups page](https://console.aws.amazon.com/cloudwatch/home?#logs:) on the CloudWatch console.
 
-1. Choose the log group for your function (**/aws/lambda/your-function-name**).
+1. Choose the log group for your function (**/aws/lambda/{{your-function-name}}**).
 
 1. Choose a log stream.
 
@@ -306,6 +306,8 @@ Each log stream corresponds to an [instance of your function](https://docs.aws.a
 - Adapted from the official docs: the CDK sample sets `POWERTOOLS_SERVICE_NAME`; the official sample writes `Powertools_SERVICE_NAME`.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
+- Adapted from the official docs: the "Go back to the project directory" step runs `cd ..` instead of `cd hello-world`, because the shell is already inside `hello-world`; run it from **lib**, or skip it when the shell is already in the project root (the directory that contains `cdk.json`).
+- The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
 

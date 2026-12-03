@@ -300,7 +300,7 @@ You can use the Amazon CloudWatch console to view logs for all Lambda Event Func
 
 1. Open the [Log groups page](https://console.aws.amazon.com/cloudwatch/home?#logs:) on the CloudWatch console.
 
-1. Choose the log group for your function (**/aws/lambda/your-function-name**).
+1. Choose the log group for your function (**/aws/lambda/{{your-function-name}}**).
 
 1. Choose a log stream.
 
@@ -338,6 +338,8 @@ aws lambda invoke --function-name my-function out --log-type Tail \
 The **cli-binary-format** option is required if you're using AWS CLI version 2. To make this the default setting, run `aws configure set cli-binary-format raw-in-base64-out`. For more information, see [AWS CLI supported global command line options](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-list) in the *AWS Command Line Interface User Guide for Version 2*.  
 You should see the following output:  
 
+Adapted (not in the official docs): the `AWS_SESSION_TOKEN` value is removed from the sample output, matching the allowlist logging example above.
+
 ```
 START RequestId: 57f231fb-1730-4395-85cb-4f71bd2b87b8 Version: $LATEST
 "_X_AMZN_TRACE_ID": "Root=1-5d02e5ca-f5792818b6fe8368e5b51d50;Parent=191db58857df8395;Sampled=0"",ask/lib:/opt/lib",
@@ -351,15 +353,12 @@ In the same command prompt, use the following script to download the last five l
 Copy the contents of the following code sample and save in your Lambda project directory as `get-logs.sh`.  
 The **cli-binary-format** option is required if you're using AWS CLI version 2. To make this the default setting, run `aws configure set cli-binary-format raw-in-base64-out`. For more information, see [AWS CLI supported global command line options](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-list) in the *AWS Command Line Interface User Guide for Version 2*.  
 
-Adapted (not in the official docs): the script looks up the most recent log stream of the function with `describe-log-streams` and passes it quoted to `--log-stream-name`, instead of the fixed `stream1`.
-
 ```
 #!/bin/bash
 aws lambda invoke --function-name my-function --cli-binary-format raw-in-base64-out --payload '{"key": "value"}' out
 sed -i'' -e 's/"//g' out
 sleep 15
-stream="$(aws logs describe-log-streams --log-group-name /aws/lambda/my-function --order-by LastEventTime --descending --max-items 1 --query 'logStreams[0].logStreamName' --output text)"
-aws logs get-log-events --log-group-name /aws/lambda/my-function --log-stream-name "$stream" --limit 5
+aws logs get-log-events --log-group-name /aws/lambda/{{my-function}} --log-stream-name {{stream1}} --limit 5
 ```
 
 **Example macOS and Linux (only)**  
@@ -423,7 +422,7 @@ Log groups aren't deleted automatically when you delete a function. To avoid sto
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: the logging example emits an allowlist of environment variables instead of `process.env`, which holds `AWS_SESSION_TOKEN` and other credentials.
-- Adapted from the official docs: `get-logs.sh` resolves the latest log stream name with `describe-log-streams` and passes it quoted to `--log-stream-name`; the official script uses the fixed name `stream1`, which does not match a real stream name.
+- Caution: in `get-logs.sh`, `{{my-function}}` and `{{stream1}}` are placeholders of the official example (the twin's replaceable values), not literal names; replace them with the function name and an existing log stream name of the log group `/aws/lambda/<function name>` before running the script.
 
 ## Related
 
