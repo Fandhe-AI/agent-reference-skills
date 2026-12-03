@@ -49,8 +49,8 @@ You can also attach a role to an already running EC2 instance by using the follo
 You can call the following AWS API operations to work with instance profiles in an AWS account.
 - Create an instance profile: [`CreateInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateInstanceProfile.html) 
 - Tag an instance profile: [`TagInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagInstanceProfile.html) 
-- List tags on an instance profile: [`ListInstanceProfileTags`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagInstanceProfile.html) 
-- Untag an instance profile: [`UntagInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_TagInstanceProfile.html) 
+- List tags on an instance profile: [`ListInstanceProfileTags`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfileTags.html) 
+- Untag an instance profile: [`UntagInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagInstanceProfile.html) 
 - Add a role to an instance profile: [`AddRoleToInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AddRoleToInstanceProfile.html) 
 - List instance profiles: [`ListInstanceProfiles`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfiles.html), [`ListInstanceProfilesForRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfilesForRole.html) 
 - Get information about an instance profile: [`GetInstanceProfile`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html) 

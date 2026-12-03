@@ -18,6 +18,8 @@ For more details, see the [IAM Partners](https://aws.amazon.com/iam/partners/) p
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
 
+Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+
 ```json
 {
   "Version":"2012-10-17",
@@ -30,7 +32,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
         "saml:aud": "https://{{us-east-1}}.signin.aws.amazon.com/saml",
         "saml:iss": "https://openidp.feide.no"
       },
-      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]}
+      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]},
+      "Null": {"saml:edupersonaffiliation": "false"}
     }
   }]
 }

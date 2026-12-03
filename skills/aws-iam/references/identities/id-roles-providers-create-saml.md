@@ -35,11 +35,11 @@ Before you can create a SAML identity provider, you must have the following info
   > As defined by the [SAML V2.0 Metadata Interoperability Profile Version 1.0](https://docs.oasis-open.org/security/saml/Post2.0/sstc-metadata-iop-os.html), IAM does not evaluate or take action on the expiration of X.509 certificates in SAML metadata documents. If you are concerned about expired X.509 certificates, we recommend monitoring certificate expiration dates and rotating certificates according to your organization’s governance and security policies.
 
 - When you choose to enable SAML encryption, you must generate a private key file using your IdP, and upload this file to your IAM SAML configuration in .pem file format. AWS STS needs this private key to decrypt SAML responses that correspond to the public key uploaded to your IdP. The following algorithms are supported:
+  - Key transport algorithms
+    - RSA-OAEP
   - Encryption algorithms
     - AES-128
     - AES-256
-    - RSA-OAEP
-  - Key transport algorithms
     - AES-CBC
     - AES-GCM
 
@@ -192,6 +192,8 @@ After you create a SAML identity provider, set up the relying party trust with y
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
 
+Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+
 ```json
 {
   "Version":"2012-10-17",
@@ -204,7 +206,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
         "saml:aud": "https://{{us-east-1}}.signin.aws.amazon.com/saml",
         "saml:iss": "https://openidp.feide.no"
       },
-      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]}
+      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]},
+      "Null": {"saml:edupersonaffiliation": "false"}
     }
   }]
 }

@@ -12,7 +12,7 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-rol
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/iam#code-examples). 
 Create an IAM user and a role that grants permission to list Amazon S3 buckets. The user has rights only to assume the role. After assuming the role, use temporary credentials to list buckets for the account.  
 
-Adapted (not in the official docs): the policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions.
+Adapted (not in the official docs): the policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions. `setup` also records each resource in the `created` dict as it is created, and `usage_demo` tears down whatever was created even when `setup` fails part-way.
 
 ```python
 import json
@@ -31,7 +31,7 @@ def progress_bar(seconds):
         sys.stdout.flush()
     print()
 
-def setup(iam_resource):
+def setup(iam_resource, created):
     """
     Creates a new user with no permissions.
     Creates an access key pair for the user.
@@ -43,10 +43,13 @@ def setup(iam_resource):
     :param iam_resource: A Boto3 AWS Identity and Access Management (IAM) resource
                          that has permissions to create users, roles, and policies
                          in the account.
+    :param created: A dict that setup fills in (keys user, user_key, role, policy) as
+                    each resource is created, so the caller can clean up after a failure.
     :return: The newly created user, user key, and role.
     """
     try:
         user = iam_resource.create_user(UserName=f"demo-user-{uuid4()}")
+        created["user"] = user
         print(f"Created user {user.name}.")
     except ClientError as error:
         print(
@@ -57,6 +60,7 @@ def setup(iam_resource):
 
     try:
         user_key = user.create_access_key_pair()
+        created["user_key"] = user_key
         print(f"Created access key pair for user.")
     except ClientError as error:
         print(
@@ -84,6 +88,7 @@ def setup(iam_resource):
                 }
             ),
         )
+        created["role"] = role
         print(f"Created role {role.name}.")
     except ClientError as error:
         print(
@@ -108,6 +113,7 @@ def setup(iam_resource):
                 }
             ),
         )
+        created["policy"] = policy
         role.attach_policy(PolicyArn=policy.arn)
         print(f"Created policy {policy.policy_name} and attached it to the role.")
     except ClientError as error:
@@ -215,21 +221,25 @@ def list_buckets_from_assumed_role(user_key, assume_role_arn, session_name):
         )
         raise
 
-def teardown(user, role):
+def teardown(user, role, policy=None):
     """
     Removes all resources created during setup.
 
-    :param user: The demo user.
-    :param role: The demo role.
+    :param user: The demo user, or None if it was not created.
+    :param role: The demo role, or None if it was not created.
+    :param policy: The demo policy, or None if it was not created.
     """
     try:
-        for attached in role.attached_policies.all():
-            policy_name = attached.policy_name
-            role.detach_policy(PolicyArn=attached.arn)
-            attached.delete()
-            print(f"Detached and deleted {policy_name}.")
-        role.delete()
-        print(f"Deleted {role.name}.")
+        if role is not None:
+            for attached in role.attached_policies.all():
+                role.detach_policy(PolicyArn=attached.arn)
+                print(f"Detached {attached.policy_name}.")
+            role.delete()
+            print(f"Deleted {role.name}.")
+        if policy is not None:
+            policy_name = policy.policy_name
+            policy.delete()
+            print(f"Deleted {policy_name}.")
     except ClientError as error:
         print(
             "Couldn't detach policy, delete policy, or delete role. Here's why: "
@@ -237,6 +247,8 @@ def teardown(user, role):
         )
         raise
 
+    if user is None:
+        return
     try:
         for user_pol in user.policies.all():
             user_pol.delete()
@@ -258,18 +270,17 @@ def usage_demo():
     print(f"Welcome to the IAM create user and assume role demo.")
     print("-" * 88)
     iam_resource = boto3.resource("iam")
-    user = None
-    role = None
+    created = {}
     try:
-        user, user_key, role = setup(iam_resource)
+        user, user_key, role = setup(iam_resource, created)
         print(f"Created {user.name} and {role.name}.")
         show_access_denied_without_role(user_key)
         list_buckets_from_assumed_role(user_key, role.arn, "AssumeRoleDemoSession")
     except Exception:
         print("Something went wrong!")
     finally:
-        if user is not None and role is not None:
-            teardown(user, role)
+        if created:
+            teardown(created.get("user"), created.get("role"), created.get("policy"))
         print("Thanks for watching!")
 
 if __name__ == "__main__":
@@ -294,10 +305,11 @@ if __name__ == "__main__":
 **SDK for Rust**  
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/rustv1/examples/iam#code-examples). 
 
-Adapted (not in the official docs): the policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions.
+Adapted (not in the official docs): the policy for `s3:ListAllMyBuckets` uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions. Each resource is also recorded in `Created` as soon as it is created, and `clean_up` runs after `run_iam_operations` whether or not it failed, so a mid-run failure does not leave an access key, role, policy or user behind (the `panic!()` and the `unwrap()` chain on the assumed role were replaced by early returns for the same reason).
 
 ```rust
 use aws_config::meta::region::RegionProviderChain;
+use aws_sdk_iam::types::{AccessKey, Policy, Role, User};
 use aws_sdk_iam::Error as iamError;
 use aws_sdk_iam::{config::Credentials as iamCredentials, config::Region, Client as iamClient};
 use aws_sdk_s3::Client as s3Client;
@@ -305,21 +317,39 @@ use aws_sdk_sts::Client as stsClient;
 use tokio::time::{sleep, Duration};
 use uuid::Uuid;
 
+// Resources created by this run, recorded as they are created so that
+// clean_up can remove them even when a later step fails.
+#[derive(Default)]
+struct Created {
+    user: Option<User>,
+    key: Option<AccessKey>,
+    role: Option<Role>,
+    policy: Option<Policy>,
+    policy_attached: bool,
+    inline_policy_name: Option<String>,
+}
+
 #[tokio::main]
 async fn main() -> Result<(), iamError> {
     let (client, uuid, list_all_buckets_policy_document, inline_policy_document) =
         initialize_variables().await;
 
+    let mut created = Created::default();
     if let Err(e) = run_iam_operations(
-        client,
+        &client,
         uuid,
         list_all_buckets_policy_document,
         inline_policy_document,
+        &mut created,
     )
     .await
     {
         println!("{:?}", e);
     };
+
+    if let Err(e) = clean_up(&client, created).await {
+        println!("{:?}", e);
+    }
 
     Ok(())
 }
@@ -357,14 +387,18 @@ async fn initialize_variables() -> (iamClient, String, String, String) {
 }
 
 async fn run_iam_operations(
-    client: iamClient,
+    client: &iamClient,
     uuid: String,
     list_all_buckets_policy_document: String,
     inline_policy_document: String,
+    created: &mut Created,
 ) -> Result<(), iamError> {
-    let user = iam_service::create_user(&client, &format!("{}{}", "iam_demo_user_", uuid)).await?;
+    created.user =
+        Some(iam_service::create_user(client, &format!("{}{}", "iam_demo_user_", uuid)).await?);
+    let user = created.user.as_ref().unwrap();
     println!("Created the user with the name: {}", user.user_name());
-    let key = iam_service::create_access_key(&client, user.user_name()).await?;
+    created.key = Some(iam_service::create_access_key(client, user.user_name()).await?);
+    let key = created.key.as_ref().unwrap();
 
     let assume_role_policy_document = "{
         \"Version\": \"2012-10-17\",
@@ -377,28 +411,35 @@ async fn run_iam_operations(
     .to_string()
     .replace("{}", user.arn());
 
-    let assume_role_role = iam_service::create_role(
-        &client,
-        &format!("{}{}", "iam_demo_role_", uuid),
-        &assume_role_policy_document,
-    )
-    .await?;
+    created.role = Some(
+        iam_service::create_role(
+            client,
+            &format!("{}{}", "iam_demo_role_", uuid),
+            &assume_role_policy_document,
+        )
+        .await?,
+    );
+    let assume_role_role = created.role.as_ref().unwrap();
     println!("Created the role with the ARN: {}", assume_role_role.arn());
 
-    let list_all_buckets_policy = iam_service::create_policy(
-        &client,
-        &format!("{}{}", "iam_demo_policy_", uuid),
-        &list_all_buckets_policy_document,
-    )
-    .await?;
+    created.policy = Some(
+        iam_service::create_policy(
+            client,
+            &format!("{}{}", "iam_demo_policy_", uuid),
+            &list_all_buckets_policy_document,
+        )
+        .await?,
+    );
+    let list_all_buckets_policy = created.policy.as_ref().unwrap();
     println!(
         "Created policy: {}",
         list_all_buckets_policy.policy_name.as_ref().unwrap()
     );
 
     let attach_role_policy_result =
-        iam_service::attach_role_policy(&client, &assume_role_role, &list_all_buckets_policy)
+        iam_service::attach_role_policy(client, assume_role_role, list_all_buckets_policy)
             .await?;
+    created.policy_attached = true;
     println!(
         "Attached the policy to the role: {:?}",
         attach_role_policy_result
@@ -406,7 +447,8 @@ async fn run_iam_operations(
 
     let inline_policy_name = format!("{}{}", "iam_demo_inline_policy_", uuid);
     let inline_policy_document = inline_policy_document.replace("{}", assume_role_role.arn());
-    iam_service::create_user_policy(&client, &user, &inline_policy_name, &inline_policy_document)
+    created.inline_policy_name = Some(inline_policy_name.clone());
+    iam_service::create_user_policy(client, user, &inline_policy_name, &inline_policy_document)
         .await?;
     println!("Created inline policy.");
 
@@ -442,32 +484,19 @@ async fn run_iam_operations(
     println!("Assumed role: {:?}", assumed_role);
     sleep(Duration::from_secs(10)).await;
 
-    let assumed_credentials = iamCredentials::from_keys(
-        assumed_role
-            .as_ref()
-            .unwrap()
-            .credentials
-            .as_ref()
-            .unwrap()
-            .access_key_id(),
-        assumed_role
-            .as_ref()
-            .unwrap()
-            .credentials
-            .as_ref()
-            .unwrap()
-            .secret_access_key(),
-        Some(
-            assumed_role
-                .as_ref()
-                .unwrap()
-                .credentials
-                .as_ref()
-                .unwrap()
-                .session_token
-                .clone(),
+    let assumed_credentials = match assumed_role
+        .as_ref()
+        .ok()
+        .and_then(|r| r.credentials.as_ref())
+    {
+        Some(c) => iamCredentials::from_keys(
+            c.access_key_id(),
+            c.secret_access_key(),
+            Some(c.session_token.clone()),
         ),
-    );
+        // Return so that clean_up still runs.
+        None => return Ok(()),
+    };
 
     let succeed_config = aws_config::from_env()
         .credentials_provider(assumed_credentials)
@@ -482,26 +511,42 @@ async fn run_iam_operations(
         }
         Err(e) => {
             println!("This should not run. {:?}", e);
-            panic!()
+            // Return instead of panicking so that clean_up still runs.
+            return Ok(());
         }
     }
 
-    //Clean up.
-    iam_service::detach_role_policy(
-        &client,
-        assume_role_role.role_name(),
-        list_all_buckets_policy.arn().unwrap_or_default(),
-    )
-    .await?;
-    iam_service::delete_policy(&client, list_all_buckets_policy).await?;
-    iam_service::delete_role(&client, &assume_role_role).await?;
-    println!("Deleted role {}", assume_role_role.role_name());
-    iam_service::delete_access_key(&client, &user, &key).await?;
-    println!("Deleted key for {}", key.user_name());
-    iam_service::delete_user_policy(&client, &user, &inline_policy_name).await?;
-    println!("Deleted inline user policy: {}", inline_policy_name);
-    iam_service::delete_user(&client, &user).await?;
-    println!("Deleted user {}", user.user_name());
+    Ok(())
+}
+
+async fn clean_up(client: &iamClient, created: Created) -> Result<(), iamError> {
+    if let (Some(role), Some(policy), true) = (&created.role, &created.policy, created.policy_attached) {
+        iam_service::detach_role_policy(
+            client,
+            role.role_name(),
+            policy.arn().unwrap_or_default(),
+        )
+        .await?;
+    }
+    if let Some(policy) = created.policy {
+        iam_service::delete_policy(client, policy).await?;
+    }
+    if let Some(role) = &created.role {
+        iam_service::delete_role(client, role).await?;
+        println!("Deleted role {}", role.role_name());
+    }
+    if let (Some(user), Some(key)) = (&created.user, &created.key) {
+        iam_service::delete_access_key(client, user, key).await?;
+        println!("Deleted key for {}", key.user_name());
+    }
+    if let (Some(user), Some(name)) = (&created.user, &created.inline_policy_name) {
+        iam_service::delete_user_policy(client, user, name).await?;
+        println!("Deleted inline user policy: {}", name);
+    }
+    if let Some(user) = &created.user {
+        iam_service::delete_user(client, user).await?;
+        println!("Deleted user {}", user.user_name());
+    }
 
     Ok(())
 }
@@ -527,6 +572,7 @@ async fn run_iam_operations(
 - Parts 3 and 4 of this page (source lines 1964-3278: the C++ and Go tabs) are not written: every line in them is out of the language scope (decision 2026-12-02).
 - Caution: the scenario creates an IAM user, an access key, a role and policies, uses the access key to call AWS, and then deletes them. Run it only in a disposable test account, and see the Warning in part 1 about not using IAM users for authentication.
 - Adapted from the official docs: the example policies for `s3:ListAllMyBuckets` (Python `PolicyDocument`, Rust `list_all_buckets_policy_document`) use `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions and the original ARN would not grant it; the policy is still broad, so narrow it before using it outside a test account.
+- Adapted from the official docs: Python (`setup` / `teardown` / `usage_demo`) and Rust (`Created` / `clean_up`) now track the access key, role, policy and user from the moment each is created and remove them after a failure as well as after success; in the source, cleanup ran only when `setup` succeeded (Python) or at the end of the success path (Rust).
 - Caution: the Rust scenario prints the SDK configuration and the `AssumeRole` response with `{:?}` (`Fail config`, `Assumed role`, `succeed config`). Review that output before sharing logs, because the scenario handles access keys and temporary credentials; the source does not state what those debug outputs contain.
 - The source page also has a Ruby tab at this position; it is not reproduced.
 

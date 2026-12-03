@@ -92,6 +92,8 @@ The roles that you create in IAM define what SAML federated principals from your
 
 #### JSON
 
+Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+
 ```json
 {
   "Version":"2012-10-17",
@@ -104,13 +106,16 @@ The roles that you create in IAM define what SAML federated principals from your
         "saml:aud": "https://{{us-east-1}}.signin.aws.amazon.com/saml",
         "saml:iss": "https://openidp.feide.no"
       },
-      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]}
+      "ForAllValues:StringLike": {"saml:edupersonaffiliation": ["staff"]},
+      "Null": {"saml:edupersonaffiliation": "false"}
     }
   }]
 }
 ```
 
 #### JSON
+
+Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
 
 ```json
 {
@@ -131,6 +136,9 @@ The roles that you create in IAM define what SAML federated principals from your
                     "saml:edupersonaffiliation": [
                         "staff"
                     ]
+                },
+                "Null": {
+                    "saml:edupersonaffiliation": "false"
                 }
             }
         }

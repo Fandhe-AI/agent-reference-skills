@@ -56,6 +56,8 @@ The following sample policy allows users to use the AWS Management Console to la
 
 **Example policy that grants a user permission to use the Amazon EC2 console to launch an instance with any role**    
 
+Adapted (not in the official docs): the `RunEc2Instances` statement (`ec2:RunInstances`) is added so the policy actually grants permission to launch an instance; without it the policy only grants `iam:PassRole` and read-only EC2 and IAM listing actions.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -80,6 +82,12 @@ The following sample policy allows users to use the AWS Management Console to la
                 "ec2:Search*",
                 "ec2:Get*"
             ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "RunEc2Instances",
+            "Effect": "Allow",
+            "Action": "ec2:RunInstances",
             "Resource": "*"
         }
     ]
@@ -128,7 +136,7 @@ The `abcd` Amazon EC2 instance profile role must have the following permissions 
 
 ##### JSON
 
-Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions.
+Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions. `s3:GetBucketLocation` is a bucket-level action, so it is removed from that statement and covered by `s3:Get*` on the bucket ARN in the next statement.
 
 ```json
 {
@@ -138,7 +146,6 @@ Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement u
             "Sid": "AllowAccountLevelS3Actions",
             "Effect": "Allow",
             "Action": [
-                "s3:GetBucketLocation",
                 "s3:GetAccountPublicAccessBlock",
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
@@ -193,7 +200,7 @@ Assume that the `efgh` cross-account role allows read-only Amazon S3 tasks on th
 
 ##### JSON
 
-Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions.
+Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement uses `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because these account-level S3 actions (for example `s3:ListAllMyBuckets`) do not support resource-level permissions. `s3:GetBucketLocation` is a bucket-level action, so it is removed from that statement and covered by `s3:Get*` on the bucket ARN in the next statement.
 
 ```json
 {
@@ -203,7 +210,6 @@ Adapted (not in the official docs): the `AllowAccountLevelS3Actions` statement u
             "Sid": "AllowAccountLevelS3Actions",
             "Effect": "Allow",
             "Action": [
-                "s3:GetBucketLocation",
                 "s3:GetAccountPublicAccessBlock",
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
@@ -269,8 +275,8 @@ For more information about creating roles or roles for Amazon EC2 instances, see
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Figure not reproduced: the source page has an image (Application on an Amazon EC2 instance accessing an AWS resource); the text around it describes the same content.
 - Figure not reproduced: the source page has an image (The diagram shows how a developer launches an Amazon EC2 instance with the role to get access to photos in an Amazon S3 bucket); the text around it describes the same content.
-- Adapted from the official docs: in the two `AllowAccountLevelS3Actions` statements (the `abcd` and `efgh` role permissions policies) `"Resource": "*"` replaces `"arn:aws:s3:::*"`, because these account-level actions (`s3:GetBucketLocation`, `s3:GetAccountPublicAccessBlock`, `s3:ListAccessPoints`, `s3:ListAllMyBuckets`) do not support resource-level permissions and the original ARN would not grant them; the statement is still broad, so narrow the rest of the policy before using it outside a test account.
-- Caution: the example policies are intentionally broad. The first example uses `"Resource": "*"` for `iam:PassRole` (limited only by the `iam:PassedToService` condition) and for `ec2:Describe*`, `ec2:Search*`, `ec2:Get*` and `ec2:RunInstances`. In practice restrict `iam:PassRole` to the role ARNs that a user may pass, as the second example does.
+- Adapted from the official docs: in the two `AllowAccountLevelS3Actions` statements (the `abcd` and `efgh` role permissions policies) `"Resource": "*"` replaces `"arn:aws:s3:::*"`, because the account-level actions (`s3:GetAccountPublicAccessBlock`, `s3:ListAccessPoints`, `s3:ListAllMyBuckets`) do not support resource-level permissions and the original ARN would not grant them. `s3:GetBucketLocation` supports bucket ARNs, so it is removed from those statements and covered by `s3:Get*` on the bucket ARNs; the statement is still broad, so narrow the rest of the policy before using it outside a test account.
+- Caution: the example policies are intentionally broad. The first example uses `"Resource": "*"` for `iam:PassRole` (limited only by the `iam:PassedToService` condition) and for `ec2:Describe*`, `ec2:Search*`, `ec2:Get*`, and the added `RunEc2Instances` statement uses it for `ec2:RunInstances`. In practice restrict `iam:PassRole` to the role ARNs that a user may pass, as the second example does.
 
 ## Related
 

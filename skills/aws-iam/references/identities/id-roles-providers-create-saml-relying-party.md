@@ -34,7 +34,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_pro
 <Subject>
   <NameID Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent">{{_cbb88bf52c2510eabe00c1642d4643f41430fe25e3}}</NameID>
   <SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
-    <SubjectConfirmationData NotOnOrAfter="{{2013-11-05T02:06:42.876Z}}" Recipient="https://{{region-code}}.signin.aws.amazon.com/saml/{{SAMLSP4SHN3UIS2D558H46}}"/>
+    <SubjectConfirmationData NotOnOrAfter="{{2013-11-05T02:06:42.876Z}}" Recipient="https://{{region-code}}.signin.aws.amazon.com/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}"/>
   </SubjectConfirmation>
 </Subject>
 ```

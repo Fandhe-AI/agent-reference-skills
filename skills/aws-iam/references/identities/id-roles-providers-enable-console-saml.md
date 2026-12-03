@@ -78,7 +78,7 @@ If SAML encryption is required, the sign-in URL must include the unique identifi
 > [!NOTE]
 > SAML IDPs used in a role trust policy must be in the same account that the role is in.
 
-We recommend using regional endpoints for the `saml:aud` attribute at `https://{{region-code}}.signin.aws.amazon.com/static/saml-metadata.xml`. For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html).
+We recommend using regional endpoints for the `saml:aud` attribute. Set `saml:aud` to the assertion `Recipient` (`https://{{region-code}}.signin.aws.amazon.com/saml`, or `https://{{region-code}}.signin.aws.amazon.com/saml/acs/{{IdP-ID}}` when SAML encryption is enabled), not to the metadata URL (`/static/saml-metadata.xml`), which is only where the SP metadata is downloaded. For a list of possible {{region-code}} values, see the **Region** column in [AWS Sign-In endpoints](https://docs.aws.amazon.com/general/latest/gr/signin-service.html).
 
 For the [permission policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) in the role, you specify permissions as you would for any role, user, or group. For example, if users from your organization are allowed to administer Amazon EC2 instances, you explicitly allow Amazon EC2 actions in the permission policy. You can do this by assigning a [managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html), such as the **Amazon EC2 Full Access** managed policy. 
 
