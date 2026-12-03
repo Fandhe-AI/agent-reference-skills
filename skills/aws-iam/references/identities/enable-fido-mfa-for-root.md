@@ -30,19 +30,21 @@ You have now registered your passkey for use with AWS. The next time you use you
 
 For help troubleshooting issues with your FIDO security key, see [Troubleshoot Passkeys and FIDO Security Keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_mfa-fido.html).
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html
+Adapted (not in the official docs): the source page has no code and the MFA registration steps are console-only, so the example below borrows the `IAMAuditRootUserCredentials` task policy from the centralized root access page to audit a member account's root MFA devices; it does not register or enable MFA.
 
    ```bash
    aws sts assume-root \
      --target-principal {{111122223333}} \
-     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMDeleteRootUserCredentials}} \
+     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMAuditRootUserCredentials}} \
      --duration-seconds {{900}}
    ```
+
+After the session starts, run [list-mfa-devices](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/iam/list-mfa-devices.html) with the returned `SessionToken`, `AccessKeyId`, and `SecretAccessKey`.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for-root.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for-root.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command launches a centralized-root-access session scoped by task-policy-arn, and the donor page lists deactivating multi-factor authentication (MFA) among the root user credentials that its Delete root user credentials task removes from a member account.
+- Snippet adapted from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code and registering MFA for the root user is console-only; the borrowed example uses the `IAMAuditRootUserCredentials` task policy listed on the donor page (the page's `IAMDeleteRootUserCredentials` example, which deletes root credentials, was removed as unrelated) to audit MFA devices of a member account's root user via `list-mfa-devices`. It applies only to member accounts under centralized root access and does not enable MFA.
 - Figure not reproduced: the source page has an image (Security credentials in the navigation menu); the steps above describe the same screen.
 
 ## Related

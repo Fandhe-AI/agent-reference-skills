@@ -127,12 +127,14 @@ Before you can launch a privileged session, you must have the following settings
 
    In the following example, the delegated administrator assumes root to read, edit and delete a misconfigured resource-based policy for an Amazon S3 bucket for the member account ID {{111122223333}}.
 
+Adapted (not in the official docs): the request parameter is `TaskPolicyArn.arn`; the official example's `PolicyArns.arn` is not an `AssumeRoot` input.
+
    ```yaml
    https://sts.us-east-2.amazonaws.com/
      ?Version=2011-06-15
      &Action=AssumeRoot
      &TargetPrincipal={{111122223333}}
-     &PolicyArns.arn={{arn:aws:iam::aws:policy/root-task/S3UnlockBucketPolicy}} 
+     &TaskPolicyArn.arn={{arn:aws:iam::aws:policy/root-task/S3UnlockBucketPolicy}}
      &DurationSeconds={{900}}
    ```
 
@@ -167,6 +169,7 @@ Before you can launch a privileged session, you must have the following settings
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: a privileged session can delete root user credentials and S3 bucket or SQS queue policies of a member account; scope each session with `task-policy-arn` (and `sts:TaskPolicyArn` in policies) to the single task you need, and use placeholder account IDs only as shown.
+- Corrected from the official docs: the AssumeRoot request example uses `PolicyArns.arn`, but `AssumeRoot` takes `TaskPolicyArn` (`TaskPolicyArn.arn` in a query request, as the prose above says); the example now uses `TaskPolicyArn.arn`.
 
 ## Related
 

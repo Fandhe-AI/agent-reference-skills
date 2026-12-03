@@ -31,19 +31,19 @@ AWS accounts managed using AWS Organizations might have [centralized root access
 
 1. Check the email that is associated with your AWS account for a message from Amazon Web Services. The email will come from an address ending in `@verify.signin.aws`. Follow the directions in the email. If you don't see the email in your account, check your spam folder. If you no longer have access to the email, see [I don't have access to the email for my AWS account](https://docs.aws.amazon.com/signin/latest/userguide/console-sign-in-troubleshooting.html#credentials-not-working-console) in the *AWS Sign-In User Guide*.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html
+Adapted (not in the official docs): the example below uses the `IAMCreateRootUserPassword` task policy, which the centralized root access page lists for the Allow password recovery task, instead of the `IAMDeleteRootUserCredentials` policy used in that page's example (which deletes root credentials). It applies to member accounts under centralized root access.
 
    ```bash
    aws sts assume-root \
      --target-principal {{111122223333}} \
-     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMDeleteRootUserCredentials}} \
+     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMCreateRootUserPassword}} \
      --duration-seconds {{900}}
    ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reset-root-password.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reset-root-password.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command launches a centralized-root-access session scoped by task-policy-arn, and the donor page lists IAMCreateRootUserPassword among the task policies and describes the Allow password recovery task for member-account root user credentials.
+- Snippet adapted from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code; the borrowed command launches a centralized-root-access session scoped by `task-policy-arn`, and the donor page lists `IAMCreateRootUserPassword` for the Allow password recovery task for member-account root user credentials. The donor example's `IAMDeleteRootUserCredentials` policy was replaced because it deletes credentials and cannot recover a password.
 
 ## Related
 

@@ -55,19 +55,19 @@ You must sign in as the AWS account root user, which requires no additional AWS 
 
 This task isn't supported in the AWS CLI or by an API operation from one of the AWS SDKs. You can perform this task only by using the AWS Management Console.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html
+Adapted (not in the official docs): the example below uses the `IAMCreateRootUserPassword` task policy, which the centralized root access page lists for the Allow password recovery task, instead of the `IAMDeleteRootUserCredentials` policy used in that page's example (which deletes root credentials). It applies to member accounts under centralized root access.
 
    ```bash
    aws sts assume-root \
      --target-principal {{111122223333}} \
-     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMDeleteRootUserCredentials}} \
+     --task-policy-arn arn={{arn:aws:iam::aws:policy/root-task/IAMCreateRootUserPassword}} \
      --duration-seconds {{900}}
    ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-password.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-password.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command launches a centralized-root-access session scoped by task-policy-arn, and the donor page lists IAMCreateRootUserPassword among the task policies and describes the Allow password recovery task for member-account root user credentials.
+- Snippet adapted from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code; the borrowed command launches a centralized-root-access session scoped by `task-policy-arn`, and the donor page lists `IAMCreateRootUserPassword` for the Allow password recovery task for member-account root user credentials. The donor example's `IAMDeleteRootUserCredentials` policy was replaced because it deletes credentials and cannot recover a password.
 
 ## Related
 
