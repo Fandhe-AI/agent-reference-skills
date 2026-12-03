@@ -129,9 +129,9 @@ For example, assume that you manage `AccountA` and `AccountB`. In AccountA, you 
    }
    ```
 
-   AccountA gives AccountB full access to BucketA by naming AccountB as a principal in the resource-based policy. As a result, AccountB is authorized to perform any action on BucketA, and the AccountB administrator can delegate access to its users in AccountB.
+   AccountA gives AccountB full access to BucketA by naming AccountB as a principal in the resource-based policy. As a result, AccountB is authorized to perform any object-level action on the objects in BucketA (the policy's `Resource` is the object ARN `arn:aws:s3:::BucketA/*` only), and the AccountB administrator can delegate access to its users in AccountB.
 
-   The AccountB root user has all of the permissions that are granted to the account. Therefore, the root user has full access to BucketA.
+   The AccountB root user has all of the permissions that are granted to the account. Therefore, the root user has full access to the objects in BucketA.
 
 1. In AccountB, attach a policy to the IAM user named User2. That policy allows the user read-only access to the objects in BucketA. That means that User2 can view the objects, but not create, edit, or delete them. 
 
@@ -170,6 +170,7 @@ For information about permissions, policies, and the permission policy language 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says AccountB can perform "any action on BucketA", but the `Resource` is only `arn:aws:s3:::BucketA/*`. Bucket-level actions such as `s3:ListBucket` or bucket configuration operations require the bucket ARN (`arn:aws:s3:::BucketA`) and are not allowed by this policy.
 - Caution: the example policies allow `s3:*` and name whole accounts as principals; they are intentionally broad official examples, so narrow `Action`, `Resource` and `Principal` before using them outside a sandbox account.
 
 ## Related
