@@ -144,8 +144,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws public.ecr.aws/aws-cli/aws-cli {{comm
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws public.ecr.aws/aws-cli/aws-cli {{command}}
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" public.ecr.aws/aws-cli/aws-cli {{command}}
 ```
 
 **Windows PowerShell**
@@ -164,8 +166,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws amazon/aws-cli {{command}}
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws amazon/aws-cli {{command}}
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" amazon/aws-cli {{command}}
 ```
 
 **Windows PowerShell**
@@ -194,8 +198,10 @@ $ docker run --rm -it -v {{~/.aws:/root/.aws}} public.ecr.aws/aws-cli/aws-cli s3
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v {{%userprofile%\.aws:/root/.aws}} public.ecr.aws/aws-cli/aws-cli s3 ls
+$ docker run --rm -it -v "{{%userprofile%\.aws:/root/.aws}}" public.ecr.aws/aws-cli/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -216,8 +222,10 @@ $ docker run --rm -it -v {{~/.aws:/root/.aws}} amazon/aws-cli s3 ls
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v {{%userprofile%\.aws:/root/.aws}} amazon/aws-cli s3 ls
+$ docker run --rm -it -v "{{%userprofile%\.aws:/root/.aws}}" amazon/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -240,8 +248,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws {{-e ENVVAR_NAME}} public.ecr.aws/aws
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws {{-e ENVVAR_NAME}} public.ecr.aws/aws-cli/aws-cli s3 ls
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" {{-e ENVVAR_NAME}} public.ecr.aws/aws-cli/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -262,8 +272,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws {{-e ENVVAR_NAME}} amazon/aws-cli s3 
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws {{-e ENVVAR_NAME}} amazon/aws-cli s3 ls
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" {{-e ENVVAR_NAME}} amazon/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -292,8 +304,10 @@ download: s3://aws-cli-docker-demo/hello to ./hello
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 download: s3://aws-cli-docker-demo/hello to ./hello
 ```
 
@@ -318,8 +332,10 @@ download: s3://aws-cli-docker-demo/hello to ./hello
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 download: s3://aws-cli-docker-demo/hello to ./hello
 ```
 
@@ -362,8 +378,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws {{-e AWS_PROFILE}} public.ecr.aws/aws
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws {{-e AWS_PROFILE}} public.ecr.aws/aws-cli/aws-cli s3 ls
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" {{-e AWS_PROFILE}} public.ecr.aws/aws-cli/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -384,8 +402,10 @@ $ docker run --rm -it -v ~/.aws:/root/.aws {{-e AWS_PROFILE}} amazon/aws-cli s3 
 
 **Windows Command Prompt**
 
+Adapted (not in the official docs): the `%userprofile%` / `%cd%` mount paths are enclosed in double quotes so that paths containing spaces are not split into separate arguments.
+
 ```
-$ docker run --rm -it -v %userprofile%\.aws:/root/.aws {{-e AWS_PROFILE}} amazon/aws-cli s3 ls
+$ docker run --rm -it -v "%userprofile%\.aws:/root/.aws" {{-e AWS_PROFILE}} amazon/aws-cli s3 ls
 2020-03-25 00:30:48 aws-cli-docker-demo
 ```
 
@@ -456,8 +476,12 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows Command Prompt**
 
+  Adapted (not in the official docs): a `doskey` macro expands `%cd%` when the macro is defined, so the mounted directory would stay fixed. Save the following as `aws.cmd` in a folder on your `PATH` instead; the batch file expands `%cd%` each time it runs. The paths are quoted for names with spaces.
+
   ```
-  C:\> doskey aws=docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws public.ecr.aws/aws-cli/aws-cli $*
+  REM aws.cmd
+  @echo off
+  docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" public.ecr.aws/aws-cli/aws-cli %*
   ```
 
   **Windows PowerShell**
@@ -481,8 +505,12 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows Command Prompt**
 
+  Adapted (not in the official docs): a `doskey` macro expands `%cd%` when the macro is defined, so the mounted directory would stay fixed. Save the following as `aws.cmd` in a folder on your `PATH` instead; the batch file expands `%cd%` each time it runs. The paths are quoted for names with spaces.
+
   ```
-  C:\> doskey aws=docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws amazon/aws-cli $*
+  REM aws.cmd
+  @echo off
+  docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" amazon/aws-cli %*
   ```
 
   **Windows PowerShell**
@@ -508,8 +536,12 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows Command Prompt**
 
+  Adapted (not in the official docs): a `doskey` macro expands `%cd%` when the macro is defined, so the mounted directory would stay fixed. Save the following as `aws.cmd` in a folder on your `PATH` instead; the batch file expands `%cd%` each time it runs. The paths are quoted for names with spaces.
+
   ```
-  C:\> doskey aws=docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws public.ecr.aws/aws-cli/aws-cli:{{2.0.6}} $*
+  REM aws.cmd
+  @echo off
+  docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" public.ecr.aws/aws-cli/aws-cli:{{2.0.6}} %*
   ```
 
   **Windows PowerShell**
@@ -533,8 +565,12 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows Command Prompt**
 
+  Adapted (not in the official docs): a `doskey` macro expands `%cd%` when the macro is defined, so the mounted directory would stay fixed. Save the following as `aws.cmd` in a folder on your `PATH` instead; the batch file expands `%cd%` each time it runs. The paths are quoted for names with spaces.
+
   ```
-  C:\> doskey aws=docker run --rm -it -v %userprofile%\.aws:/root/.aws -v %cd%:/aws amazon/aws-cli:{{2.0.6}} $*
+  REM aws.cmd
+  @echo off
+  docker run --rm -it -v "%userprofile%\.aws:/root/.aws" -v "%cd%:/aws" amazon/aws-cli:{{2.0.6}} %*
   ```
 
   **Windows PowerShell**
@@ -560,6 +596,7 @@ aws-cli/2.27.41 Python/3.7.3 Linux/4.9.184-linuxkit botocore/2.4.5dev10
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Caution: the `-v ~/.aws:/root/.aws` examples mount the host `.aws` folder (credentials and configuration files) into the container; use them only with images you trust.
 - Adapted (not in the official docs): the Linux/macOS examples quote the mount as `-v "$(pwd):/aws"` so a current directory containing spaces is passed as one argument. The PowerShell examples mount the current directory itself (`-v "${pwd}:/aws"`) instead of the non-existent `$pwd\aws` subdirectory, matching the text that mounts the current working directory to `/aws`.
+- Adapted (not in the official docs): the Windows Command Prompt examples enclose `%userprofile%` / `%cd%` mount paths in double quotes, and the `doskey` macros that mount `%cd%` are replaced by an `aws.cmd` batch file because `doskey` expands `%cd%` once, when the macro is defined.
 
 ## Related
 

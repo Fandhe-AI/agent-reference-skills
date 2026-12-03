@@ -148,10 +148,10 @@ To uninstall the AWS CLI version 2, run the following commands, substituting the
 
    The default location of the `.aws` folder differs between platforms, by default the folder is located in {{%UserProfile%\\.aws}}.
 
-   Adapted (not in the official docs): the source uses `rmdir` without `/s` (which fails on a non-empty folder) and the `$` prompt; this is for Windows Command Prompt (`cmd.exe`), where `rmdir /s` asks for confirmation. Check that `%UserProfile%\.aws` is the folder you intend to delete first.
+   Adapted (not in the official docs): the source uses `rmdir` without `/s` (which fails on a non-empty folder) and the `$` prompt; this is for Windows Command Prompt (`cmd.exe`), where `rmdir /s` asks for confirmation. The path is quoted so that a profile path containing spaces is not split. Check that `%UserProfile%\.aws` is the folder you intend to delete first.
 
 ```
-   C:\> rmdir /s {{%UserProfile%\.aws}}
+   C:\> rmdir /s "{{%UserProfile%\.aws}}"
    ```
 
 ### Troubleshooting AWS CLI install and uninstall errors

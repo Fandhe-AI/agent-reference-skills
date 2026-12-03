@@ -554,11 +554,13 @@ This section provides some basic workflow examples for installing from source.
 
 The following example is a basic installation workflow where the AWS CLI is installed in the default location of `/usr/local/lib/aws-cli`. 
 
+Adapted (not in the official docs): `sudo` is added because the default prefix `/usr/local` is normally not writable by a regular user; omit `sudo` if you configured a writable `--prefix` (for example `$HOME/.local`).
+
 ```
 $ cd {{path/to/cli/respository/}}
 $ ./configure
 $ make
-$ make install
+$ sudo make install
 ```
 
 #### Automated Windows install
