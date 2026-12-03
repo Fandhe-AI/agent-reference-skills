@@ -77,6 +77,8 @@ skills/aws-iam/
 | IAM Identity Center 管理 API の CreatePermissionSet・CreateAccountAssignment・ProvisionPermissionSet・PutInlinePolicyToPermissionSet 等 | api (sso-admin) | [references/api/sso-admin/README.md](references/api/sso-admin/README.md) |
 | `sts:` / `iam:` / `access-analyzer:` / `identitystore:` / `sso:` / `rolesanywhere:` / `signin:` 等のアクションのアクセスレベル・リソース型・ARN・condition key | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
+`samples/` と `scripts/` は本スキルに無い。
+
 ## 他スキルとの使い分け
 
 - GitHub Actions の OIDC 連携は `github-docs`、他社の組織管理は `anthropic-admin-platform`・`openai-platform-ops`、Google Cloud の IAM は `gcp-foundation`
