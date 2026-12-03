@@ -8,7 +8,7 @@
 | `CreateBucket` | Creates a new S3 bucket. | [operations-1.md](operations-1.md#createbucket) |
 | `CreateBucketMetadataConfiguration` | Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. | [operations-1.md](operations-1.md#createbucketmetadataconfiguration) |
 | `CreateBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-1.md](operations-1.md#createbucketmetadatatableconfiguration) |
-| `CreateMultipartUpload` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-1.md](operations-1.md#createmultipartupload) |
+| `CreateMultipartUpload` | Initiates a multipart upload and returns an upload ID used to associate all parts of the upload. | [operations-1.md](operations-1.md#createmultipartupload) |
 | `CreateSession` | Creates a session that establishes temporary security credentials to support fast authentication and authorization for ... | [operations-1.md](operations-1.md#createsession) |
 | `DeleteBucket` | Deletes the S3 bucket. | [operations-1.md](operations-1.md#deletebucket) |
 | `DeleteBucketAnalyticsConfiguration` | Deletes an analytics configuration for the bucket (specified by the analytics configuration ID). | [operations-1.md](operations-1.md#deletebucketanalyticsconfiguration) |
@@ -73,5 +73,33 @@
 | `ListBucketMetricsConfigurations` | Lists the metrics configurations for the bucket. | [operations-2.md](operations-2.md#listbucketmetricsconfigurations) |
 | `ListBuckets` | Returns a list of all buckets owned by the authenticated sender of the request. | [operations-2.md](operations-2.md#listbuckets) |
 | `ListDirectoryBuckets` | Returns a list of all Amazon S3 directory buckets owned by the authenticated sender of the request. | [operations-2.md](operations-2.md#listdirectorybuckets) |
+| `ListMultipartUploads` | This operation lists in-progress multipart uploads in a bucket. | [operations-3.md](operations-3.md#listmultipartuploads) |
+| `ListObjectAnnotations` | Lists the annotations attached to an Amazon S3 object. | [operations-3.md](operations-3.md#listobjectannotations) |
+| `ListObjectVersions` | Returns metadata about all versions of the objects in a bucket. | [operations-3.md](operations-3.md#listobjectversions) |
+| `ListObjects` | Returns some or all (up to 1,000) of the objects in a bucket. | [operations-3.md](operations-3.md#listobjects) |
+| `ListObjectsV2` | Returns some or all (up to 1,000) of the objects in a bucket with each request. | [operations-3.md](operations-3.md#listobjectsv2) |
+| `ListParts` | Lists the parts that have been uploaded for a specific multipart upload. | [operations-3.md](operations-3.md#listparts) |
+| `PutBucketAbac` | Sets the attribute-based access control (ABAC) property of the general purpose bucket. | [operations-3.md](operations-3.md#putbucketabac) |
+| `PutBucketAccelerateConfiguration` | Sets the accelerate configuration of an existing bucket. | [operations-3.md](operations-3.md#putbucketaccelerateconfiguration) |
+| `PutBucketAcl` | Sets the permissions on an existing bucket using access control lists (ACL). | [operations-3.md](operations-3.md#putbucketacl) |
+| `PutBucketAnalyticsConfiguration` | Sets an analytics configuration for the bucket (specified by the analytics configuration ID). | [operations-3.md](operations-3.md#putbucketanalyticsconfiguration) |
+| `PutBucketCors` | Sets the `cors` configuration for your bucket. | [operations-3.md](operations-3.md#putbucketcors) |
+| `PutBucketDefaultStorageClass` | Sets the default storage class of the general purpose bucket. | [operations-3.md](operations-3.md#putbucketdefaultstorageclass) |
+| `PutBucketEncryption` | This operation configures default encryption and Amazon S3 Bucket Keys for an existing bucket. | [operations-3.md](operations-3.md#putbucketencryption) |
+| `PutBucketIntelligentTieringConfiguration` | Puts a S3 Intelligent-Tiering configuration to the specified bucket. | [operations-3.md](operations-3.md#putbucketintelligenttieringconfiguration) |
+| `PutBucketInventoryConfiguration` | This implementation of the `PUT` action adds an S3 Inventory configuration (identified by the inventory ID) to the ... | [operations-3.md](operations-3.md#putbucketinventoryconfiguration) |
+| `PutBucketLifecycleConfiguration` | Creates a new lifecycle configuration for the bucket or replaces an existing lifecycle configuration. | [operations-3.md](operations-3.md#putbucketlifecycleconfiguration) |
+| `PutBucketLogging` | Sets the logging parameters for a bucket and specifies who can view and modify them. | [operations-3.md](operations-3.md#putbucketlogging) |
+| `PutBucketMetricsConfiguration` | Sets a metrics configuration (specified by the metrics configuration ID) for the bucket. | [operations-3.md](operations-3.md#putbucketmetricsconfiguration) |
+| `PutBucketNotificationConfiguration` | Enables notifications of specified events for a bucket. | [operations-3.md](operations-3.md#putbucketnotificationconfiguration) |
+| `PutBucketOwnershipControls` | Creates or modifies `OwnershipControls` for an Amazon S3 bucket. | [operations-3.md](operations-3.md#putbucketownershipcontrols) |
+| `PutBucketPolicy` | Applies an Amazon S3 bucket policy to an Amazon S3 bucket. | [operations-3.md](operations-3.md#putbucketpolicy) |
+| `PutBucketReplication` | Creates a replication configuration or replaces an existing one. | [operations-3.md](operations-3.md#putbucketreplication) |
+| `PutBucketRequestPayment` | Sets the request payment configuration for a bucket. | [operations-3.md](operations-3.md#putbucketrequestpayment) |
+| `PutBucketTagging` | Sets the tags for a general purpose bucket if attribute based access control (ABAC) is not enabled for the bucket. | [operations-3.md](operations-3.md#putbuckettagging) |
+| `PutBucketVersioning` | Sets the versioning state of an existing bucket. | [operations-3.md](operations-3.md#putbucketversioning) |
+| `PutBucketWebsite` | Sets the configuration of the website that is specified in the `website` subresource. | [operations-3.md](operations-3.md#putbucketwebsite) |
+| `PutObject` | Adds an object to a bucket. | [operations-3.md](operations-3.md#putobject) |
+| `PutObjectAcl` | Uses the acl subresource to set the ACL permissions for a new or existing object in a bucket. | [operations-3.md](operations-3.md#putobjectacl) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `s3`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `s3`. | [shapes-2.md](shapes-2.md) |
