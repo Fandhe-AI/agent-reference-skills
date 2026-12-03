@@ -81,7 +81,9 @@ In this example, AWS sends an email message with the text "Hello World\!" to `sa
 
 ### Unsubscribe from a topic
 
-To unsubscribe from a topic and stop receiving messages published to that topic, use the [`sns unsubscribe`](https://docs.aws.amazon.com/cli/latest/reference/sns/unsubscribe.html) command and specify the ARN of the topic you want to unsubscribe from.
+To unsubscribe from a topic and stop receiving messages published to that topic, use the [`sns unsubscribe`](https://docs.aws.amazon.com/cli/latest/reference/sns/unsubscribe.html) command and specify the subscription ARN (the `SubscriptionArn` returned when the subscription was confirmed) that you want to remove.
+
+Adapted (not in the official docs): the source says to specify the ARN of the topic; `--subscription-arn` takes the subscription ARN, not the topic ARN.
 
 ```
 $ aws sns unsubscribe --subscription-arn {{arn:aws:sns:us-west-2:123456789012:my-topic:1328f057-de93-4c15-512e-8bb22EXAMPLE}}
@@ -109,6 +111,7 @@ $ aws sns list-topics
 
 ## Notes
 
+- Corrected from the official docs: the source says to pass the topic ARN to `sns unsubscribe`; `--subscription-arn` takes the `SubscriptionArn` of the subscription, which is the topic ARN followed by a subscription ID.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-sns.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-sns.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - `aws sns delete-topic` deletes the topic and `aws sns unsubscribe` removes a subscription; check the ARN before running them.

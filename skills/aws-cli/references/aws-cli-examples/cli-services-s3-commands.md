@@ -422,16 +422,15 @@ The `s3 cp`, `s3 mv`, and `s3 sync` commands include a `--grants` option that yo
 ```
 Each value contains the following elements:  
 - {{Permission}} – Specifies the granted permissions. Can be set to `read`, `readacl`, `writeacl`, or `full`.
-- {{Grantee\_Type}} – Specifies how to identify the grantee. Can be set to `uri`, `emailaddress`, or `id`.
+- {{Grantee\_Type}} – Specifies how to identify the grantee. Can be set to `uri` or `id`.
 - {{Grantee\_ID}} – Specifies the grantee based on {{Grantee\_Type}}.
   - `uri` – The group's URI. For more information, see [Who is a grantee?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ACLOverview.html#SpecifyingGrantee)
-  - `emailaddress` – The account's email address.
   - `id` – The account's canonical ID.
 For more information about Amazon S3 access control, see [Access control](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingAuthAccess.html).  
-The following example copies an object into a bucket. It grants `read` permissions on the object to everyone, and `full` permissions (`read`, `readacl`, and `writeacl`) to the account associated with `user@example.com`.   
+The following example copies an object into a bucket. It grants `read` permissions on the object to everyone, and `full` permissions (`read`, `readacl`, and `writeacl`) to the account with the canonical user ID `canonical-user-id`.   
 
 ```
-$ aws s3 cp file.txt s3://amzn-s3-demo-bucket/ --grants {{read=uri=http://acs.amazonaws.com/groups/global/AllUsers full=emailaddress=user@example.com}}
+$ aws s3 cp file.txt s3://amzn-s3-demo-bucket/ --grants {{read=uri=http://acs.amazonaws.com/groups/global/AllUsers full=id=canonical-user-id}}
 ```
 You can also specify a nondefault storage class (`REDUCED_REDUNDANCY` or `STANDARD_IA`) for objects that you upload to Amazon S3. To do this, use the `--storage-class` option.  
 
@@ -501,6 +500,7 @@ The AWS CLI provides two tiers of commands for accessing Amazon S3:
 
 ## Notes
 
+- Corrected from the official docs: the source lists `emailaddress` as a `--grants` grantee type and uses it in the example; Amazon S3 ended support for email address grantees on 2025-10-01 (see skills/aws-s3/references/api/s3/operations-3.md), so it is omitted and the example uses `id`.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Adapted from the official docs: `--recursive` is added to `cp`/`mv` examples that act on multiple objects; `--include`-only examples start with `--exclude "*"`; `sync --delete` `--exclude` patterns are relative to the sync root (the source used `path/MyFile?.txt` and `./MyFile2.rtf`); `s3 rm` applies to S3 objects only (the source also mentioned local directories); `s3 ls --region` is replaced by `--bucket-region` (the source's `--region` selects the request Region and does not filter), and the `s3 ls --max-items` example is replaced by `s3api list-objects-v2` (`s3 ls` does not accept `--max-items`); the `sync --delete` examples state their starting states explicitly (the source's shared "in sync" state contradicts its outputs).
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.

@@ -24,10 +24,10 @@ To run the `s3api` commands, you need to:
 
 With high-level commands, you can use the `--acl` option to apply predefined access control lists (ACLs) to Amazon S3 objects. But you can't use that command to set bucket-wide ACLs. However, you can do this by using the ```[put-bucket-acl](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-acl.html)` API-level command. 
 
-The following example shows how to grant full control to two AWS users (*user1@example.com* and *user2@example.com*) and read permission to everyone. The identifier for "everyone" comes from a special URI that you pass as a parameter.
+The following example shows how to grant full control to two AWS accounts (identified by canonical user ID) and read permission to everyone. The identifier for "everyone" comes from a special URI that you pass as a parameter.
 
 ```
-$ aws s3api put-bucket-acl --bucket {{amzn-s3-demo-bucket}} --grant-full-control 'emailaddress="{{user1@example.com}}",emailaddress="{{user2@example.com}}"' --grant-read 'uri="http://acs.amazonaws.com/groups/global/AllUsers"'
+$ aws s3api put-bucket-acl --bucket {{amzn-s3-demo-bucket}} --grant-full-control 'id="{{canonical-user-id-1}}",id="{{canonical-user-id-2}}"' --grant-read 'uri="http://acs.amazonaws.com/groups/global/AllUsers"'
 ```
 
 For details about how to construct the ACLs, see [PUT Bucket acl](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTacl.html) in the *Amazon Simple Storage Service API Reference*. The `s3api` ACL commands in the CLI, such as `put-bucket-acl`, use the same [shorthand argument notation](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-shorthand.html).
@@ -36,7 +36,7 @@ For details about how to construct the ACLs, see [PUT Bucket acl](https://docs.a
 
 The API command `put-bucket-logging` configures a bucket logging policy. 
 
-In the following example, the AWS user *user@example.com* is granted full control over the log files, and all users have read access to them. Notice that the `put-bucket-acl` command is also required to grant the Amazon S3 log delivery system (specified by a URI) the permissions needed to read and write the logs to the bucket.
+In the following example, the AWS account with canonical user ID *canonical-user-id* is granted full control over the log files, and all users have read access to them. Notice that the `put-bucket-acl` command is also required to grant the Amazon S3 log delivery system (specified by a URI) the permissions needed to read and write the logs to the bucket.
 
 ```
 $ aws s3api put-bucket-acl --bucket {{amzn-s3-demo-bucket}} --grant-read-acp 'URI="http://acs.amazonaws.com/groups/s3/LogDelivery"' --grant-write 'URI="http://acs.amazonaws.com/groups/s3/LogDelivery"'
@@ -53,8 +53,8 @@ The `logging.json` file in the previous command has the following content.
     "TargetGrants": [
       {
         "Grantee": {
-          "Type": "AmazonCustomerByEmail",
-          "EmailAddress": "{{user@example.com}}"
+          "Type": "CanonicalUser",
+          "ID": "{{canonical-user-id}}"
         },
         "Permission": "FULL_CONTROL"
       },
@@ -85,6 +85,7 @@ The `logging.json` file in the previous command has the following content.
 
 ## Notes
 
+- Corrected from the official docs: the source grants permissions by email address (`emailaddress=` and `AmazonCustomerByEmail`); Amazon S3 ended support for email address grantees on 2025-10-01 (see skills/aws-s3/references/api/s3/operations-3.md), so the examples use canonical user IDs (`id=` and `CanonicalUser`).
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-apicommands.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-apicommands.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.
 - The `put-bucket-acl` example with `--grant-read ... AllUsers` and the logging JSON that grants READ to AllUsers are intentional examples of public access; avoid them for data that is not meant to be public, and restrict grants to the principals you need.

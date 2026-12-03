@@ -162,7 +162,9 @@ The following example adds two volumes to your instance. The number of volumes a
 --block-device-mappings "[{\"DeviceName\":\"{{/dev/sdf}}\",\"VirtualName\":\"{{ephemeral0}}\"},{\"DeviceName\":\"{{/dev/sdg}}\",\"VirtualName\":\"{{ephemeral1}}\"}]"
 ```
 
-The following example creates the mapping (`/dev/sdj`), but doesn't provision a volume for the instance.
+Adapted (not in the official docs): the source says this creates the mapping but doesn't provision a volume; `NoDevice` suppresses the `/dev/sdj` block device mapping that the instance would otherwise inherit from the AMI.
+
+The following example suppresses the `/dev/sdj` block device mapping inherited from the AMI, so that device is not attached to the instance.
 
 ```
 --block-device-mappings "[{\"DeviceName\":\"{{/dev/sdj}}\",\"NoDevice\":\"\"}]"
@@ -264,6 +266,7 @@ $ aws ec2 terminate-instances --instance-ids {{i-5203422c}}
 
 ## Notes
 
+- Corrected from the official docs: the source describes the `NoDevice` example as creating the `/dev/sdj` mapping without provisioning a volume; `NoDevice` suppresses a block device mapping inherited from the AMI.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-instances.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-instances.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list-marker and link-text spacing is normalized to satisfy markdownlint, and the Topics list is omitted; the text is unchanged.

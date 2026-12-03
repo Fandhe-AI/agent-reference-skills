@@ -95,6 +95,8 @@ The following command adds another rule to enable SSH to instances in the securi
 $ aws ec2 authorize-security-group-ingress --group-id {{sg-903004f8}} --protocol tcp --port 22 --cidr {{x.x.x.x/x}}
 ```
 
+Adapted (not in the official docs): the output below also lists the TCP 3389 rule, because `authorize-security-group-ingress` adds rules without replacing existing ones.
+
 To view the changes to the security group, run the `[aws ec2 describe-security-groups](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-security-groups.html)` command.
 
 ```
@@ -115,6 +117,17 @@ $ aws ec2 describe-security-groups --group-ids {{sg-903004f8}}
             ],
             "Description": "My security group"
             "IpPermissions": [
+                {
+                    "ToPort": 3389,
+                    "IpProtocol": "tcp",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "{{x.x.x.x/x}}"
+                        }
+                    ]
+                    "UserIdGroupPairs": [],
+                    "FromPort": 3389
+                },
                 {
                     "ToPort": 22,
                     "IpProtocol": "tcp",
@@ -163,6 +176,7 @@ $ aws ec2 delete-security-group --group-id {{sg-903004f8}}
 
 ## Notes
 
+- Corrected from the official docs: the sample `describe-security-groups` output listed only the TCP 22 rule; because `authorize-security-group-ingress` does not replace existing rules, the TCP 3389 rule added earlier is also shown.
 - Corrected from the official docs: the source says an EC2-VPC security group is referenced by its `vpc-id`; a security group is identified by its security group ID (`--group-ids` / `--group-id`), while `vpc-id` identifies the VPC.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
