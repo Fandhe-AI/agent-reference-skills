@@ -94,7 +94,7 @@ Hotswapping is currently supported for the following changes:
 - Alarm, composite alarm, and dashboard changes for Amazon CloudWatch.
 Usage of certain CloudFormation intrinsic functions are supported as part of a hotswapped deployment. These include:  
 - `Ref` 
-- `Fn::GetAtt` – Only partially supported, uses a combination of Cloud Control APIs and custom implementations. Refer to the list of resources supported by [Cloud Control API](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html) and [this implementation](https://github.com/aws/aws-cdk-cli/blob/main/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts#L648-L668) for the full list of supported resources.
+- `Fn::GetAtt` – Only partially supported, uses a combination of Cloud Control APIs and custom implementations. Refer to the list of resources supported by [Cloud Control API](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html) and [this implementation](https://github.com/aws/aws-cdk-cli/blob/66286b861f1aea6ca7103654ae0e539209d64b50/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts#L831-L851) for the full list of supported resources.
 - `Fn::ImportValue` 
 - `Fn::Join` 
 - `Fn::Select` 
@@ -123,7 +123,7 @@ You can use this option to import existing resources into new or existing stacks
 You can import existing resources and deploy new resources in the same `cdk deploy` command.  
 To learn more about custom names, see [Name type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html) in the *AWS CloudFormation User Guide*.  
 To learn more about the `ImportExistingResources` CloudFormation parameter, see [AWS CloudFormation simplifies resource import with a new parameter for ChangeSets](https://aws.amazon.com/about-aws/whats-new/2023/11/aws-cloudformation-import-parameter-changesets/).  
-For more information on using this option, see [Import existing resources](https://github.com/aws/aws-cdk-cli/tree/main/packages/aws-cdk#import-existing-resources) in the *aws-cdk-cli GitHub repository*.
+For more information on using this option, see [Import existing resources](https://github.com/aws/aws-cdk-cli/tree/66286b861f1aea6ca7103654ae0e539209d64b50/packages/aws-cdk#import-existing-resources) in the *aws-cdk-cli GitHub repository*.
 
  `--logs <BOOLEAN>`   
 Show Amazon CloudWatch log in the standard output (`stdout`) for all events from all resources in the selected stacks.  
@@ -367,6 +367,8 @@ $ cdk deploy --method='prepare-change-set' --change-set-name='MyChangeSetName'
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "in the * AWS CloudFormation User Guide*"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Corrected from the official docs: the source says "blob/main/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts#L648-L668"; https://github.com/aws/aws-cdk-cli/blob/66286b861f1aea6ca7103654ae0e539209d64b50/packages/%40aws-cdk/toolkit-lib/lib/api/cloudformation/evaluate-cloudformation-template.ts (retrieved 2026-12-03) shows the `RESOURCE_TYPE_ATTRIBUTES_FORMATS` table at L831-L851 and the link is pinned to that commit (aws-cdk-cli `main` of 2026-12-02).
+- Corrected from the official docs: the source says "tree/main/packages/aws-cdk#import-existing-resources"; the link is pinned to the aws-cdk-cli commit 66286b861f1aea6ca7103654ae0e539209d64b50 (`main` of 2026-12-02), where the "Import existing resources" heading exists in packages/aws-cdk/README.md (retrieved 2026-12-03).
 - Caution: `--force` always deploys even when no changes are detected, `--no-rollback` leaves a failed deployment partly applied (use `cdk rollback` afterwards), `--require-approval never` skips the approval prompt for security-sensitive changes, and `--hotswap` / `--watch` update resources outside CloudFormation (development only). The account IDs in the examples are placeholders.
 - Distance: building Docker image assets uses Docker (the docker skill); Lambda hotswap targets AWS Lambda only.
 

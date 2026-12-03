@@ -231,6 +231,8 @@ When working with cloud assembly sources, consider these best practices:
 
 The following example demonstrates how to implement error handling and proper cleanup while reusing a cloud assembly for multiple operations:
 
+Adapted (not in the official docs): the `catch` block rethrows the error after logging it, so that a failure reaches the caller's `.catch()` (which calls `process.exit(1)`) after the `finally` cleanup has run.
+
 ```typescript
 import { Toolkit } from '@aws-cdk/toolkit-lib';
 
@@ -248,6 +250,7 @@ async function deployInfrastructure(): Promise<void> {
         await toolkit.diff(cloudAssembly);     // Uses existing assembly
     } catch (error) {
         console.error("Failed to deploy:", error);
+        throw error;
     } finally {
         // Always dispose when done
         if (cloudAssembly) {
@@ -273,16 +276,19 @@ Follow these steps to resolve potential issues with cloud assembly sources:
 
 When errors occur during Toolkit operations, keep error handling simple and focus on providing clear error messages to users. Always dispose of cloud assemblies when you’re done using them. Here’s an example showing basic error handling with proper cleanup:
 
+Adapted (not in the official docs): `cloudAssembly` is declared with `let` outside the `try` block and disposed with `cloudAssembly?.dispose()`, so that `finally` can reference it and a failed `synth` does not mask the original error with a `ReferenceError`.
+
 ```typescript
 import { Toolkit } from '@aws-cdk/toolkit-lib';
 
 // Example with simple error handling
+let cloudAssembly;
 try {
     // Create the cloud assembly source
     const cloudAssemblySource = await toolkit.fromCdkApp("ts-node app.ts");
 
     // Synthesize the cloud assembly
-    const cloudAssembly = await toolkit.synth(cloudAssemblySource);
+    cloudAssembly = await toolkit.synth(cloudAssemblySource);
 
     // Use the cloud assembly
     await toolkit.list(cloudAssembly);
@@ -291,7 +297,7 @@ try {
     console.error("Operation failed:", error.message);
 } finally {
     // Clean up resources
-    await cloudAssembly.dispose();
+    await cloudAssembly?.dispose();
 }
 ```
 
@@ -299,6 +305,8 @@ try {
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-ca.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-ca.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Caution: `RemovalPolicy.DESTROY` in the example deletes the resource when its stack is deleted; keep the default or `RETAIN` for stateful resources. The account IDs in the examples are placeholders.
+- Adapted (not in the official docs): in the "Resolving potential issues" error-handling example, `cloudAssembly` is declared outside `try` and disposed with `cloudAssembly?.dispose()`, because a `const` declared inside `try` is out of scope in `finally`.
+- Adapted (not in the official docs): in the `deployInfrastructure` example, the `catch` block rethrows the error after logging, so that the failure reaches the caller's `.catch()` that calls `process.exit(1)`.
 
 ## Related
 

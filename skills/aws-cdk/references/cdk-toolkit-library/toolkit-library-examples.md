@@ -81,6 +81,8 @@ await deployApplication('ts-node app.ts', 'staging', {
 
 Track deployment progress with detailed status updates:
 
+Adapted (not in the official docs): the `ioHost` object adds a `requestResponse` handler that returns `msg.defaultResponse`, because `IIoHost` requires both `notify` and `requestResponse`.
+
 ```typescript
 import { Toolkit, StackSelectionStrategy, IIoHost } from '@aws-cdk/toolkit-lib';
 
@@ -129,6 +131,10 @@ const toolkit = new Toolkit({
           tracker.onResourceEvent(msg.data.resourceId, msg.message);
         }
       }
+    },
+    requestResponse: async (msg) => {
+      // Use default responses; this tracker only observes messages
+      return msg.defaultResponse;
     }
   } as IIoHost
 });
@@ -281,6 +287,7 @@ cicdDeploy().then(() => {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-examples.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Adapted (not in the official docs): in "Tracking deployment progress", the custom `ioHost` adds `requestResponse` returning `msg.defaultResponse`, because the `IIoHost` interface requires it in addition to `notify`.
 
 ## Related
 
