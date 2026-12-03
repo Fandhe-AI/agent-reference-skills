@@ -199,10 +199,10 @@ The following table shows X.500 attributes.
 | --- | --- | --- | 
 | `2.5.4.3` | `commonName` | String | 
 | `2.5.4.4` | `surname` | String | 
-| `2.4.5.42` | `givenName` | String | 
+| `2.5.4.42` | `givenName` | String | 
 | `2.5.4.45` | `x500UniqueIdentifier` | String | 
-| `0.9.2342.19200300100.1.1` | `uid` | String | 
-| `0.9.2342.19200300100.1.3` | `mail` | String | 
+| `0.9.2342.19200300.100.1.1` | `uid` | String | 
+| `0.9.2342.19200300.100.1.3` | `mail` | String | 
 | `0.9.2342.19200300.100.1.45` | `organizationStatus` | String | 
 
 ## Notes
@@ -211,7 +211,9 @@ The following table shows X.500 attributes.
 - Corrected from the official docs: the source says "/saml/{{SAMLSP4SHN3UIS2D558H46}}"; in the `Recipient` of the `Subject` example, the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) states that a sign-in URL with a unique identifier "requires /acs/ be appended to the sign-in path", so the fence uses `/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}`.
 - Corrected from the official docs: the source says "https://signin.aws.amazon.com/static/saml"; the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) gives the global sign-in endpoint as `https://signin.aws.amazon.com/saml`.
 - Adapted (not in the official docs): the `SourceIdentity` XML example in the source ends after the `AttributeValue` line without a closing `</Attribute>` tag; the tag was added so that the element is well-formed, as in the other `Attribute` examples on this page.
-- Caution: in the X.500 attributes table, the source gives `2.4.5.42` for `givenName`, `0.9.2342.19200300100.1.1` for `uid` and `0.9.2342.19200300100.1.3` for `mail`; the object table of OpenSSL 4.0.3 (checked locally on 2026-12-03 with `openssl asn1parse -genstr OID:<name>`) encodes these attributes as `2.5.4.42` (`givenName`), `0.9.2342.19200300.100.1.1` (`userId`) and `0.9.2342.19200300.100.1.3` (`rfc822Mailbox`). No AWS page confirms the values, so the table is kept verbatim.
+- Corrected from the official docs: the source says "2.4.5.42"; RFC 4519 (https://www.rfc-editor.org/rfc/rfc4519.txt, retrieved 2026-12-03) defines `givenName` as `2.5.4.42`.
+- Corrected from the official docs: the source says "0.9.2342.19200300100.1.1"; RFC 4519 (https://www.rfc-editor.org/rfc/rfc4519.txt, retrieved 2026-12-03) defines `uid` as `0.9.2342.19200300.100.1.1`.
+- Corrected from the official docs: the source says "0.9.2342.19200300100.1.3"; RFC 4524 (https://www.rfc-editor.org/rfc/rfc4524.txt, retrieved 2026-12-03) defines `mail` as `0.9.2342.19200300.100.1.3`.
 - The `NameID` and `NotOnOrAfter` values and the `{{...}}` placeholders in the examples are sample values from the source.
 
 ## Related
