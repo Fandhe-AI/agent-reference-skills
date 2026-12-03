@@ -93,6 +93,8 @@ To complete the stack, in the `Properties` section of the Amazon EC2 instance de
 
 Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
 
+Adapted (not in the official docs): `error_exit` is defined in UserData (it reports failure with `cfn-signal` and exits) because the official snippet calls it without defining it.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
 
@@ -143,6 +145,10 @@ Resources:
       UserData:
         Fn::Base64: !Sub |
           #!/bin/bash -xe
+          error_exit() {
+            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region} "$1"
+            exit 1
+          }
           # Get the latest CloudFormation package
           yum update -y aws-cfn-bootstrap
           # Run cfn-init
@@ -239,13 +245,15 @@ After the status of your stack is `CREATE_COMPLETE`, the **Outputs** tab will di
 
 Now that we have deployed the stack, let's update the application. We'll make a simple change to the text that's printed out by the application. To do so, we'll add an echo command to the index.php file as shown in this template snippet:
 
+Adapted (not in the official docs): the official text marks the added line with double braces for emphasis; it is shown here as a plain PHP `echo` statement so the snippet is valid PHP.
+
 ```yaml
 files:
   /var/www/html/index.php:
     content: |
       <?php
       echo "<h1>Hello World!</h1>";
-      {{echo "<p>This is an updated version of our application.</p>";}}
+      echo "<p>This is an updated version of our application.</p>";
       ?>
     mode: '000644'
     owner: apache
@@ -428,6 +436,8 @@ Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSe
 
 Adapted (not in the official docs): `SSHLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes SSH to the internet.
 
+Adapted (not in the official docs): `error_exit` is defined in UserData (it reports failure with `cfn-signal` and exits) because the official snippet calls it without defining it.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
 
@@ -492,6 +502,10 @@ Resources:
       UserData:
         Fn::Base64: !Sub |
           #!/bin/bash -xe
+          error_exit() {
+            /opt/aws/bin/cfn-signal -e 1 --stack ${AWS::StackName} --resource WebServerInstance --region ${AWS::Region} "$1"
+            exit 1
+          }
           # Get the latest CloudFormation package
           dnf update -y aws-cfn-bootstrap
           # Run cfn-init
@@ -600,6 +614,7 @@ Different properties have different impacts on the resources in the stack. You c
 - Omitted: the Topics link list (page navigation) and the Related resources section (links to whitepapers).
 - Adapted from the official docs: `SecurityGroupIds` (Step 1 template, the Step 3 instance snippet and the Step 5 template) uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set).
 - Adapted from the official docs: the `SSHLocation` parameter defaulted to `0.0.0.0/0` (SSH open to all IPv4 addresses); the default was removed (Step 3 snippet and Step 5 template) so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
+- Adapted from the official docs: the double-brace emphasis markers around the added `echo` line in the Step 2 PHP snippet were removed, and `error_exit` (called by the UserData of Step 1 and Step 5 but undefined in the official text) is defined to signal failure with `cfn-signal` and exit.
 - Intentionally public: the security group opens HTTP port 80 (plaintext) of the tutorial web server to `0.0.0.0/0`. Restrict it outside the tutorial.
 - Deletes resources: Step 5 changes the AMI, which replaces the instance; CloudFormation deletes the old instance after the new one is running.
 - The links to Step 2 use the page URL plus the anchor, because the anchor is not a heading in this reference.

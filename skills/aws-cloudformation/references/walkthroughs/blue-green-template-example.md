@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/blue-gree
 
 ## Signature / Usage
 
-The following example template sets up a CodeDeploy blue/green deployment on ECS, with a traffic routing progress of 15 percent per step and a stabilization period of 5 minutes between each step. 
+The following example template sets up a CodeDeploy blue/green deployment on ECS, with time-based canary traffic routing: 15 percent of traffic is shifted first, and the remaining 85 percent is shifted after 5 minutes. 
 
 Creating a stack with the template will provision the initial configuration of the deployment. If you then made any changes to properties in the `BlueTaskSet` resource that require that resource be replaced, CloudFormation will then initiate a green deployment as part of the stack update.
 

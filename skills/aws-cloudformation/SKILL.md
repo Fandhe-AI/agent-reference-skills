@@ -42,7 +42,7 @@ skills/aws-cloudformation/
     iac-generator/                # ガイド: IaC generator（README + 7 ページ）
     get-values-stored-in-other-services/  # ガイド: dynamic references（README + 4 ページ）
     get-aws-values/               # ガイド: pseudo parameters・exports・パラメータ型（README + 3 ページ）
-    walkthroughs/                 # ガイド: cross-stack・EC2 ブートストラップ・更新・Auto Scaling・VPC peering・blue/green（README + 8 ページ）
+    walkthroughs/                 # ガイド: cross-stack・EC2 ブートストラップ・更新・Auto Scaling・VPC peering・blue/green（README + 9 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       cloudformation.md           # アクション・リソース型・condition key・対応表

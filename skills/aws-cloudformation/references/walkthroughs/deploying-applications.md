@@ -267,7 +267,7 @@ Bootstrap processes take longer than simple EC2 launches because additional soft
 
 1. Watch for the `WebServer CREATE_IN_PROGRESS` event. The bootstrap process begins after the instance launches.
 
-1. The bootstrap process typically takes a few minutes. You'll see `WebServer CREATE_COMPLETE` when it's finished.
+1. The bootstrap process typically takes a few minutes. `WebServer CREATE_COMPLETE` only indicates that the EC2 instance was created; the template has no `CreationPolicy` or `cfn-signal`, so it does not confirm that `cfn-init` succeeded. Check the instance logs to confirm the bootstrap result.
 
 If you want to see what's happening during the bootstrap process, you can check the instance logs.
 
@@ -281,7 +281,7 @@ If you want to see what's happening during the bootstrap process, you can check 
 
 ### Test the bootstrapped web server
 
-When your stack shows `CREATE_COMPLETE`, test your web server.
+When your stack shows `CREATE_COMPLETE` (instance created) and the bootstrap logs show success, test your web server.
 
 **To test the web server**
 
@@ -323,6 +323,7 @@ To avoid ongoing charges, you can clean up by deleting the stack and its resourc
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/deploying.applications.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/deploying.applications.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation) and the Next steps section (links to other pages).
 - Adapted from the official docs: `SecurityGroupIds` in the complete template uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup` (the official text uses `!Ref`, which returns the group name when `VpcId` is not set).
+- Adapted from the official docs: the complete template has no `CreationPolicy` or `cfn-signal`, so `CREATE_COMPLETE` of `WebServer` means the instance was created, not that `cfn-init` finished successfully; confirm it in the logs.
 - Intentionally public: the `MyIP` parameter defaults to `0.0.0.0/0`, which opens HTTP port 80 (plaintext) of the web server to all IPv4 addresses. Use this only for the tutorial and pass your own `/32` address as `MyIP` in practice.
 - Deletes resources: the Clean up section deletes the `BootstrapTutorialStack` stack and its resources.
 
