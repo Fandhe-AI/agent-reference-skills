@@ -336,7 +336,7 @@ LicenseSpecifications: # The license configurations.
    A client error (DryRunOperation) occurred when calling the RunInstances operation: Request would have succeeded, but DryRun flag is set.
    ```
 
-   The dry run error indicates that the JSON or YAML is formed correctly and that the parameter values are valid. If other issues are reported in the output, fix them and repeat the previous step until the "`Request would have succeeded`" message is displayed.
+   The dry run error indicates that the JSON or YAML is formed correctly and that you have the required permissions for the action. It does not guarantee that every parameter value or resource state (for example, the AMI) is valid, or that the actual request will succeed. If other issues are reported in the output, fix them and repeat the previous step until the "`Request would have succeeded`" message is displayed.
 
 1. Now you can set the `DryRun` parameter to `false` to disable dry run.
 
@@ -447,7 +447,7 @@ Monitoring:
   Enabled: true
 ```
 
-The following example uses the input file in combination with the `--dry-run` parameter to perform a dry-run of the command to confirm whether you have the required permissions and have filled out the file with valid values.
+The following example uses the input file in combination with the `--dry-run` parameter to perform a dry-run of the command to confirm whether you have the required permissions and whether the file is formed correctly; this does not guarantee that every parameter value or resource state is valid.
 
 #### JSON
 
@@ -506,6 +506,7 @@ Instances:
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Corrected from the official docs: the reduced `run-instances` input examples drop the required `MinCount` and `MaxCount`; they are restored with the value 1.
+- Corrected from the official docs: the source says that a successful dry run means the parameter values are valid. An Amazon EC2 `DryRunOperation` response only confirms that the request is well formed and that you have the required permissions; it does not validate every parameter value or resource state, or guarantee that the actual request succeeds. Source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Common_Errors.html
 - Corrected from the official docs: the two YAML `run-instances` output examples contain JSON syntax; the trailing comma after `ReservationId: 'r-d94a2b1'` is removed, the stray quotation mark in `Groups":` is removed, and the empty-string list item `- ''` is written as the empty list `Groups: []`.
 
 ## Related
