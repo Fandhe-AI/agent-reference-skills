@@ -39,12 +39,14 @@ Credentials and configuration settings are located in multiple places, such as t
 
 Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html
 
+Adapted (not in the official docs): `--profile user1` is added to every `aws configure set` command in this example; the source omits it, so the commands would overwrite the `default` profile instead of configuring `user1`.
+
 ```
-$ aws configure set role_arn {{arn:aws:iam::123456789012:role/defaultrole}}
-$ aws configure set source_profile {{default}}
-$ aws configure set role_session_name {{session_user1}}
-$ aws configure set region {{us-west-2}}
-$ aws configure set output {{json}}
+$ aws configure set role_arn {{arn:aws:iam::123456789012:role/defaultrole}} --profile user1
+$ aws configure set source_profile {{default}} --profile user1
+$ aws configure set role_session_name {{session_user1}} --profile user1
+$ aws configure set region {{us-west-2}} --profile user1
+$ aws configure set output {{json}} --profile user1
 ```
 
 ## Notes
@@ -52,6 +54,7 @@ $ aws configure set output {{json}}
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html (retrieved 2026-12-02): the source page has no code; this example from "Setting up the AWS CLI" shows `aws configure set` writing the profile settings (role, Region, output format) that this page describes.
+- Adapted (not in the official docs): the role-profile example adds `--profile user1` to each `aws configure set` command. Without it the commands write to the `default` profile, change the identity used by later commands without `--profile`, and can make `source_profile` refer to itself.
 
 ## Related
 

@@ -138,12 +138,14 @@ $ aws configure set aws_session_token {{fcZib3JpZ2luX2IQoJb3JpZ2luX2IQoJb3JpZ2lu
 
 This example is for assuming an IAM role. Profiles that use IAM roles pull credentials from another profile, and then apply IAM role permissions. In the following examples, `default` is the source profile for credentials and `user1` borrows the same credentials then assumes a new role. There is no wizard for this process, therefore each value is set using the `aws configure set` command. For more information, see [Using an IAM role in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html).
 
+Adapted (not in the official docs): `--profile user1` is added to every `aws configure set` command in this example; the source omits it, so the commands would overwrite the `default` profile instead of configuring `user1`.
+
 ```
-$ aws configure set role_arn {{arn:aws:iam::123456789012:role/defaultrole}}
-$ aws configure set source_profile {{default}}
-$ aws configure set role_session_name {{session_user1}}
-$ aws configure set region {{us-west-2}}
-$ aws configure set output {{json}}
+$ aws configure set role_arn {{arn:aws:iam::123456789012:role/defaultrole}} --profile user1
+$ aws configure set source_profile {{default}} --profile user1
+$ aws configure set role_session_name {{session_user1}} --profile user1
+$ aws configure set region {{us-west-2}} --profile user1
+$ aws configure set output {{json}} --profile user1
 ```
 
 ##### Amazon EC2 instance metadata credentials
@@ -373,6 +375,7 @@ For more detailed information on configuration and credentials files, see [Confi
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - The access key IDs and secret keys in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`); replace them with your own, and do not commit real credentials.
+- Adapted (not in the official docs): the role-profile example adds `--profile user1` to each `aws configure set` command. Without it the commands write to the `default` profile, change the identity used by later commands without `--profile`, and can make `source_profile` refer to itself.
 
 ## Related
 

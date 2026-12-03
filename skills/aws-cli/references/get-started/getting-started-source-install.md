@@ -83,8 +83,10 @@ To build and install the AWS CLI from source, follow the steps in this section. 
 
    *Linux and macOS*
 
+   Adapted (not in the official docs): `sudo` is added because the default prefix `/usr/local` is normally not writable by a regular user; omit `sudo` if you configured a writable `--prefix` (for example `$HOME/.local`).
+
    ```
-   $ make install
+   $ sudo make install
    ```
 
    *Windows PowerShell*
@@ -127,8 +129,8 @@ To build the AWS CLI from source you need the following completed beforehand:
      ```
 
      > [!NOTE]
-     > To download a specific version, use the following link format: [https://awscli.amazonaws.com/awscli-{{versionnumber}}.tar.gz](https://awscli.amazonaws.com/awscli.tar.gz)   
-     > For example, for version 2.10.0 the link is the following: [https://awscli.amazonaws.com/awscli-{{2.10.0}}.tar.gz](https://awscli.amazonaws.com/awscli.tar.gz)  
+     > To download a specific version, use the following link format: `https://awscli.amazonaws.com/awscli-{{versionnumber}}.tar.gz`   
+     > For example, for version 2.10.0 the link is the following: [https://awscli.amazonaws.com/awscli-2.10.0.tar.gz](https://awscli.amazonaws.com/awscli-2.10.0.tar.gz)  
      > Source versions are available starting with version **2.10.0** of the AWS CLI.
 
      **(Optional) Verifying the integrity of your downloaded zip file by completing the following steps:**
@@ -488,8 +490,10 @@ The `make install` command installs your built AWS CLI to the configured locatio
 
 The following command example installs the AWS CLI using your configuration and build settings:
 
+Adapted (not in the official docs): `sudo` is added because the default prefix `/usr/local` is normally not writable by a regular user; omit `sudo` if you configured a writable `--prefix` (for example `$HOME/.local`).
+
 ```
-$ make install
+$ sudo make install
 ```
 
 #### Windows PowerShell
@@ -517,10 +521,12 @@ $ make DESTDIR=/tmp/stage install
 
 The following code example uses a `--prefix=\awscli` flag for configuring an install location, and then alters that destination using `DESTDIR={{C:\Program Files}}` for the `make install` command. These commands result in the AWS CLI being installed at `{{C:\Program Files}}\awscli`.
 
+Adapted (not in the official docs): the source runs `./configure` and `make` directly in PowerShell with `$` prompts; the commands are run through MSYS2 `bash -lc` like the other Windows examples, and `DESTDIR` uses the MSYS2 path form `/c/Program Files`.
+
 ```
-$ ./configure --prefix=\awscli
-$ make
-$ make DESTDIR='C:\Program Files' install
+PS C:\> C:\msys64\usr\bin\bash -lc "./configure --prefix=/awscli"
+PS C:\> C:\msys64\usr\bin\bash -lc "make"
+PS C:\> C:\msys64\usr\bin\bash -lc "make DESTDIR='/c/Program Files' install"
 ```
 
 > [!NOTE]
@@ -666,6 +672,9 @@ For any issues not covered in the troubleshooting guides, search the issues with
 - Adapted (not in the official docs): the Alpine Dockerfile in the source has display line numbers (` 1. ` to `26. `) at the start of every line; they are removed so the file can be used as a Dockerfile. The instructions are unchanged.
 - Caution: the Alpine Dockerfile downloads the source with `curl ... | tar -xz` and does not verify the signature; the signature verification steps earlier on this page apply to the downloaded tarball.
 - Source inconsistency: the signature step says to pass "both the downloaded `.sig` and `.zip` file names" to `gpg`, but the file verified here is `awscli.tar.gz`; the text is kept as written.
+- Adapted (not in the official docs): the specific-version example links to the versioned URL `awscli-2.10.0.tar.gz` (the source links it to the latest `awscli.tar.gz`), and the `awscli-{{versionnumber}}.tar.gz` format string is shown as code, not a link.
+- Adapted (not in the official docs): `make install` is shown as `sudo make install` for the default `/usr/local` prefix, which a regular user normally cannot write to.
+- Adapted (not in the official docs): the Windows PowerShell `DESTDIR` example runs through MSYS2 `bash -lc` and uses the path `/c/Program Files`, as the `configure` and `make install` examples on this page do.
 
 ## Related
 

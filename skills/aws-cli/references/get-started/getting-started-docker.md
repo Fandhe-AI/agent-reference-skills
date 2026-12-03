@@ -283,8 +283,10 @@ In this example, we download the `S3` object `s3://aws-cli-docker-demo/hello` to
 
 **Linux and macOS**
 
+Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
 ```
-$ docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+$ docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 download: s3://aws-cli-docker-demo/hello to ./hello
 ```
 
@@ -297,16 +299,20 @@ download: s3://aws-cli-docker-demo/hello to ./hello
 
 **Windows PowerShell**
 
+Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
 ```
-C:\> docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+C:\> docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" public.ecr.aws/aws-cli/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 ```
 
 ##### Docker Hub
 
 **Linux and macOS**
 
+Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
 ```
-$ docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+$ docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 download: s3://aws-cli-docker-demo/hello to ./hello
 ```
 
@@ -319,8 +325,10 @@ download: s3://aws-cli-docker-demo/hello to ./hello
 
 **Windows PowerShell**
 
+Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
 ```
-C:\> docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
+C:\> docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" amazon/aws-cli s3 cp s3://aws-cli-docker-demo/hello .
 ```
 
 To confirm the downloaded file exists in the local file system, run the following.
@@ -440,8 +448,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Linux and macOS**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws public.ecr.aws/aws-cli/aws-cli'
+  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" public.ecr.aws/aws-cli/aws-cli'
   ```
 
   **Windows Command Prompt**
@@ -452,8 +462,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows PowerShell**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws public.ecr.aws/aws-cli/aws-cli $args}
+  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" public.ecr.aws/aws-cli/aws-cli $args}
   Set-Alias -Name aws -Value AWSCLI
   ```
 
@@ -461,8 +473,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Linux and macOS**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws amazon/aws-cli'
+  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" amazon/aws-cli'
   ```
 
   **Windows Command Prompt**
@@ -473,8 +487,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows PowerShell**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws amazon/aws-cli $args}
+  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" amazon/aws-cli $args}
   Set-Alias -Name aws -Value AWSCLI
   ```
 
@@ -484,8 +500,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Linux and macOS**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws public.ecr.aws/aws-cli/aws-cli:{{2.0.6}}'
+  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" public.ecr.aws/aws-cli/aws-cli:{{2.0.6}}'
   ```
 
   **Windows Command Prompt**
@@ -496,8 +514,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows PowerShell**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws public.ecr.aws/aws-cli/aws-cli:{{2.0.6}} $args}
+  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" public.ecr.aws/aws-cli/aws-cli:{{2.0.6}} $args}
   Set-Alias -Name aws -Value AWSCLI
   ```
 
@@ -505,8 +525,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Linux and macOS**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v $(pwd):/aws amazon/aws-cli:{{2.0.6}}'
+  $ alias aws='docker run --rm -it -v ~/.aws:/root/.aws -v "$(pwd):/aws" amazon/aws-cli:{{2.0.6}}'
   ```
 
   **Windows Command Prompt**
@@ -517,8 +539,10 @@ To shorten the `docker run` command, we suggest you use your operating system's 
 
   **Windows PowerShell**
 
+  Adapted (not in the official docs): the current-directory mount is quoted as a whole (`-v "$(pwd):/aws"` / `-v "${pwd}:/aws"`); the PowerShell form mounts the current directory itself instead of the `$pwd\aws` subdirectory.
+
   ```
-  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v $pwd\aws:/aws amazon/aws-cli:{{2.0.6}} $args}
+  C:\> Function AWSCLI {docker run --rm -it -v $env:userprofile\.aws:/root/.aws -v "${pwd}:/aws" amazon/aws-cli:{{2.0.6}} $args}
   Set-Alias -Name aws -Value AWSCLI
   ```
 
@@ -535,6 +559,7 @@ aws-cli/2.27.41 Python/3.7.3 Linux/4.9.184-linuxkit botocore/2.4.5dev10
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Caution: the `-v ~/.aws:/root/.aws` examples mount the host `.aws` folder (credentials and configuration files) into the container; use them only with images you trust.
+- Adapted (not in the official docs): the Linux/macOS examples quote the mount as `-v "$(pwd):/aws"` so a current directory containing spaces is passed as one argument. The PowerShell examples mount the current directory itself (`-v "${pwd}:/aws"`) instead of the non-existent `$pwd\aws` subdirectory, matching the text that mounts the current working directory to `/aws`.
 
 ## Related
 

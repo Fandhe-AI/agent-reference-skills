@@ -63,13 +63,13 @@ We provide an official AWS supported version of the AWS CLI on `snap`. If you us
 1. Run the following `snap remove` command for the AWS CLI.
 
    ```
-   $ snap remove aws-cli --classic
+   $ snap remove aws-cli
    ```
 
    If you used `sudo` to install the AWS CLI, you need to add it to the command.
 
    ```
-   $ sudo snap remove aws-cli --classic
+   $ sudo snap remove aws-cli
    ```
 
 1. You might need to restart your command prompt window or your computer to remove all files.
@@ -148,8 +148,10 @@ To uninstall the AWS CLI version 2, run the following commands, substituting the
 
    The default location of the `.aws` folder differs between platforms, by default the folder is located in {{%UserProfile%\\.aws}}.
 
-   ```
-   $ rmdir {{%UserProfile%\.aws}}
+   Adapted (not in the official docs): the source uses `rmdir` without `/s` (which fails on a non-empty folder) and the `$` prompt; this is for Windows Command Prompt (`cmd.exe`), where `rmdir /s` asks for confirmation. Check that `%UserProfile%\.aws` is the folder you intend to delete first.
+
+```
+   C:\> rmdir /s {{%UserProfile%\.aws}}
    ```
 
 ### Troubleshooting AWS CLI install and uninstall errors
@@ -162,6 +164,8 @@ If you come across issues after installing or uninstalling the AWS CLI, see [Tro
 - Mechanical change: the source's tabbed sections are written as headings (the separator lines `------` and the tab markers are removed); the text under each tab is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Caution: the uninstall steps delete files with `sudo rm` / `sudo rm -rf`. Check the paths printed by `which aws` and `ls -l` first and substitute your own install paths for the `{{...}}` placeholders. The optional last step removes the `.aws` folder, which holds the shared AWS SDK and AWS CLI configuration and credentials files; skip it if other tools on the computer still use them.
+- Adapted (not in the official docs): `snap remove aws-cli --classic` is changed to `snap remove aws-cli` (and the `sudo` form); `snap remove` does not accept `--classic`, which only applies to `snap install`.
+- Adapted (not in the official docs): the Windows `.aws` removal uses `rmdir /s` in Command Prompt because plain `rmdir` fails on a non-empty folder.
 
 ## Related
 
