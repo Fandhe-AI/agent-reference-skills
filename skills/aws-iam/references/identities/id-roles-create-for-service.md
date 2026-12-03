@@ -173,6 +173,8 @@ Creating a role from the AWS CLI involves multiple steps. When you use the conso
 
    For example, the following `attach-role-policy` command attaches the AWS managed policy named `ReadOnlyAccess` to the IAM role named `Test-Role`:
 
+   Adapted (not in the official docs): the role name is `Test-Role` instead of `ReadOnlyRole`.
+
    `aws iam attach-role-policy --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess --role-name Test-Role`
 
     or

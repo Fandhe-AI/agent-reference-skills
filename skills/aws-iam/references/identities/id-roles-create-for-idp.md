@@ -40,7 +40,7 @@ Creating a role from the AWS CLI involves multiple steps. When you use the conso
 
    A permissions boundary controls the maximum permissions that a role can have. Permissions boundaries are an advanced AWS feature.
 
-The following example shows the first two, and most common, steps for creating an identity provider role in a simple environment. This example allows any user in the `123456789012` account to assume the role and view the `example_bucket` Amazon S3 bucket. This example also assumes that you are running the AWS CLI on a computer running Windows, and have already configured the AWS CLI with your credentials. For more information, see [Configuring the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
+The following example shows the first two, and most common, steps for creating an identity provider role in a simple environment. This example allows a user with an identity pool token for the Amazon Cognito identity pool in the trust policy to assume the role and view the `example_bucket` Amazon S3 bucket. This example also assumes that you are running the AWS CLI on a computer running Windows, and have already configured the AWS CLI with your credentials. For more information, see [Configuring the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
 
 The following example trust policy is designed for a mobile app if the user signs in using Amazon Cognito. In this example, {{us-east:12345678-ffff-ffff-ffff-123456}} represents the identity pool ID assigned by Amazon Cognito.
 
@@ -110,7 +110,7 @@ The steps to create a role for the supported identity providers (OIDC or SAML) f
 
 ## Notes
 
-- Source inconsistency: the source says the example "allows any user in the `123456789012` account to assume the role", but the trust policy shown trusts `cognito-identity.amazonaws.com` with `sts:AssumeRoleWithWebIdentity`, so only users with tokens from the Amazon Cognito identity pool in the `cognito-identity.amazonaws.com:aud` condition can assume the role; the sentence is kept as written.
+- Corrected from the official docs: the source says "any user in the `123456789012` account"; https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-03) shows that a trust policy with the principal `cognito-identity.amazonaws.com` and the `cognito-identity.amazonaws.com:aud` condition "Restricts the role to operations from one or more identity pools" (the `aud` claim of the identity pool token is the identity pool ID), so the example trust policy does not trust users of an AWS account.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Distance: GitHub Actions workflow setup is covered by the github-docs skill, and Claude Console / OpenAI organization administration by anthropic-admin-platform / openai-platform-ops; this page covers only the AWS IAM side.
 
