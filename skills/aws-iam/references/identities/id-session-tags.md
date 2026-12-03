@@ -212,8 +212,6 @@ The nested claim format uses a structure within the `https://aws.amazon.com/tags
 - Transitive tag keys are represented in an array under the `transitive_tag_keys` key.
 - Both `principal_tags` and `transitive_tag_keys` are nested under the `https://aws.amazon.com/tags` namespace.
 
-Adapted (not in the official docs): the two points are separated here because the source bullet and its example differ. (1) Each principal tag can carry only one value (see the single-value rule for session tags above). (2) In the JWT, the nested claim writes that one value as a string array, for example `"Project": ["Automation"]`, as in the example below.
-
 The following example demonstrates a decoded JWT using the nested object format:
 
 **Example decoded JSON Web Token using the nested claim format**
@@ -395,7 +393,7 @@ The following table compares methods for passing session tags.
 - Images: the source page has diagrams or screenshots that are not reproduced here.
 - Corrected from the official docs: the source says that passing the `Sun` = `2` session tag when assuming `Role3` fails; `Sun` is a non-transitive role tag of `Role2` and is not inherited by `Role3`, and the STS `AssumeRole` `Tags` contract (`../api/sts/operations-1.md`) fails the request only when an explicitly passed session tag has the same key as an inherited transitive tag (here `Heart` or `Star`), so the failing keys are `Heart` / `Star`.
 - Corrected from the official docs: the source says "--tags key=Project,value=Automation key=Department,value=Engineering" for `get-federation-token`; the STS Smithy model (aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, retrieved 2026-12-01; see `../api/sts/shapes-1.md`, `Tag`) defines the Tag members as `Key` and `Value`, and the source's own `assume-role` example uses `Key=` / `Value=`.
-- Source inconsistency: the source says "Each principal tag is a single string value." for the nested claim format, but its nested example shows array values (`"Project": ["Automation"]`). The source text and the example are kept as in the source; the paragraph after the bullet list states the single-value limit and the array representation separately.
+- Source inconsistency: the source says "Each principal tag is a single string value." for the nested claim format, but its nested example shows array values (`"Project": ["Automation"]`). The source text and the example are kept as in the source. Each principal tag can carry only one value (see the single-value rule for session tags above), and in the JWT the nested claim writes that one value as a string array, for example `"Project": ["Automation"]`.
 - Source inconsistency: the source says "New session tags override existing assumed role or federated user session tags with the same tag key, regardless of character case."; the AWS STS `AssumeRole` API reference (`../api/sts/operations-1.md`, `Tags`; retrieved 2026-12-01) states that "If you pass a session tag with the same key as an inherited tag, the operation fails." for sessions that inherit transitive session tags.
 - Distance: GitHub Actions OIDC workflow setup is covered by the github-docs skill; this page covers only the AWS STS side.
 
