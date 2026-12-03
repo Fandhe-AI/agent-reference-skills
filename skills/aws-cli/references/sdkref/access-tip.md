@@ -169,7 +169,6 @@ const getDataAccessParams = {
   Target: "S3_URI_PATH",
   Permission: "READ",
   AccountId: ACCOUNT_ID,
-  InstanceArn: S3_ACCESS_GRANTS_ARN,
   TargetType: "Object",
 };
 
@@ -232,7 +231,6 @@ const getDataAccessParams = {
   Target: "S3_URI_PATH",
   Permission: "READ",
   AccountId: ACCOUNT_ID,
-  InstanceArn: S3_ACCESS_GRANTS_ARN,
   TargetType: "Object",
 };
 
@@ -278,6 +276,7 @@ For additional details and source, see [trusted-identity-propagation-js](https:/
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for AWS SDKs and tools; it is unrelated to GitHub OIDC (see `github-docs`).
 - The permission policy example grants `sso-oauth:CreateTokenWithIAM` on `"*"` as written in the source; narrow the resource, and the `sts:AssumeRole` and `sts:SetContext` access role, to what your application needs.
 - Corrected from the official docs: the source writes the required action as `oauth:CreateTokenWithIAM` in the parameter considerations; the IAM action is `sso-oauth:CreateTokenWithIAM`, as in the policy example on the same page.
+- Corrected from the official docs: the `GetDataAccess` examples pass `InstanceArn`; `GetDataAccessRequest` has no such parameter (its inputs are `AccountId`, `Target`, `Permission`, `DurationSeconds`, `Privilege`, `TargetType`, `AuditContext` and `InstanceScope`; see the `aws-s3` skill, S3 Control `GetDataAccess`), so the parameter is removed.
 
 ## Related
 

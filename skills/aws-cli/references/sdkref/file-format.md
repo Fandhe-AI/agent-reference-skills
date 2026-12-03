@@ -165,7 +165,7 @@ Regardless of whether you use a named profile or "`default`" in your `credential
 With AWS SDKs and other AWS developer tools, such as the AWS Command Line Interface (AWS CLI), you can interact with AWS service APIs. Before attempting that, however, you must configure the SDK or tool with the information that it needs to perform the requested operation.
 
 This information includes the following items:
-- **Credentials information** that identifies who is calling the API. The credentials are used to encrypt the request to the AWS servers. Using this information, AWS confirms your identity and can retrieve permissions policies associated with it. Then it can determine what actions you're allowed to perform.
+- **Credentials information** that identifies who is calling the API. The credentials are used to sign the request to the AWS servers (the request is encrypted in transit by HTTPS/TLS, not by the credentials). Using this information, AWS confirms your identity and can retrieve permissions policies associated with it. Then it can determine what actions you're allowed to perform.
 - **Other configuration details** that you use to tell the AWS CLI or SDK how to process the request, where to send the request (to which AWS service endpoint), and how to interpret or display the response.
 
 Each SDK or tool supports multiple sources that you can use to supply the required credential and configuration information. Some sources are unique to the SDK or tool, and you must refer to the documentation for that tool or SDK for the details on how to use that method.
@@ -181,6 +181,7 @@ However, the AWS SDKs and tools support common settings from primary sources bey
 - Mechanical change: the Topics list of the merged page is omitted; the merged page is appended as a sub-section after the text of this page.
 - The access key IDs, secret keys, session tokens and account IDs in the examples are the AWS documentation example values (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`, `123456789012` etc.); replace them with your own, and do not commit real credentials.
 - Corrected from the official docs: the source writes the profile key that links to an `sso-session` section as `sso-session`; the key is `sso_session` (underscore), as the example on the same page shows. The section type name `sso-session` is unchanged.
+- Corrected from the official docs: the source says the credentials "are used to encrypt the request"; credentials are used to sign (authenticate) the request, while encryption in transit is provided by HTTPS/TLS (see `security/data-protection.md`, which requires TLS 1.2 or later).
 
 ## Related
 
