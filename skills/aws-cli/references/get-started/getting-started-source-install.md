@@ -311,8 +311,10 @@ $ ./configure {{--libdir=/opt}}
 
 The following command example uses the `--prefix` option to do a local user install of the AWS CLI. This command installs the AWS CLI in `$HOME/.local/lib/aws-cli` and the executables in `$HOME/.local/bin`:
 
+Adapted (not in the official docs): the source command used `--prefix='C:\Program Files\AWSCLI'`, which is a system-wide location that needs Administrator rights and contradicts the user install described here; it is changed to the user-writable `$HOME/.local` (expanded by MSYS2 bash, so the PowerShell string uses single quotes).
+
 ```
-$ C:\msys64\usr\bin\bash -lc "./configure {{--prefix='C:\Program Files\AWSCLI'}}" 
+PS C:\> C:\msys64\usr\bin\bash -lc './configure {{--prefix=$HOME/.local}}'
 ```
 
 The following command example uses the `--libdir` option to install the AWS CLI as an add-on application in the `/opt` directory. This command installs the AWS CLI at `C:\Program Files\AWSCLI\opt\aws-cli`.
@@ -682,6 +684,7 @@ For any issues not covered in the troubleshooting guides, search the issues with
 - Adapted (not in the official docs): `make install` is shown as `sudo make install` for the default `/usr/local` prefix, which a regular user normally cannot write to.
 - Adapted (not in the official docs): installing under `C:\Program Files` on Windows requires an elevated (Administrator) PowerShell or a user-writable prefix / `DESTDIR`.
 - Adapted (not in the official docs): the Windows PowerShell `DESTDIR` example runs through MSYS2 `bash -lc` and uses the path `/c/Program Files`, as the `configure` and `make install` examples on this page do.
+- Adapted (not in the official docs): the Windows `--prefix` example for a local user install uses `$HOME/.local` (MSYS2 home) instead of the source `C:\Program Files\AWSCLI`, so it matches its description and needs no Administrator rights.
 
 ## Related
 
