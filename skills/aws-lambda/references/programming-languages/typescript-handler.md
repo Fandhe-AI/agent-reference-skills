@@ -201,12 +201,16 @@ The `async` keyword marks a function as asynchronous, and the `await` keyword pa
 
 Here are the valid signatures for the async/await pattern:
 
-```typescript
-export const handler = async {{(event: S3Event)}}: Promise<void> => { };
-```
+Adapted (not in the official docs): the `{{` `}}` replaceable-value markers of the Markdown twin around the parameter list are removed so the signature is valid code.
 
 ```typescript
-export const handler = async {{(event: S3Event, context: Context)}}: Promise<void> => { };
+export const handler = async (event: S3Event): Promise<void> => { };
+```
+
+Adapted (not in the official docs): the `{{` `}}` replaceable-value markers of the Markdown twin around the parameter list are removed so the signature is valid code.
+
+```typescript
+export const handler = async (event: S3Event, context: Context): Promise<void> => { };
 ```
 
 > [!NOTE]
@@ -243,8 +247,10 @@ Callback-based function handlers can use the event, context, and callback argume
 
 Here is the valid signature for the callback handler pattern:
 
+Adapted (not in the official docs): the `{{` `}}` replaceable-value markers of the Markdown twin around the parameter list are removed so the signature is valid code.
+
 ```typescript
-export const handler = {{(event: S3Event, context: Context, callback: Callback<void>)}}: void => { };
+export const handler = (event: S3Event, context: Context, callback: Callback<void>): void => { };
 ```
 
 The function continues to execute until the [event loop](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick) is empty or the function times out. The response isn't sent to the invoker until all event loop tasks are finished. If the function times out, an error is returned instead. You can configure the runtime to send the response immediately by setting [context.callbackWaitsForEmptyEventLoop](https://docs.aws.amazon.com/lambda/latest/dg/typescript-context.html) to false.
@@ -345,6 +351,7 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 - Corrected from the official docs: a space before the closing emphasis marker was moved after it (`. **` to `.**`, `. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
 - Caution: the source writes the Node.js option as `—experimental-detect-module` with an em dash (kept verbatim above); the option that Node.js accepts in `NODE_OPTIONS` is `--experimental-detect-module` with two ASCII hyphens (https://nodejs.org/api/cli.html, retrieved 2026-12-03).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Corrected from the official docs: in the handler signature examples, the parameter lists are wrapped in the twin's `{{` `}}` replaceable-value markers (for example `async {{(event)}} => { }`), which is not valid JavaScript / TypeScript; the markers are removed there.
 
 ## Related
 
