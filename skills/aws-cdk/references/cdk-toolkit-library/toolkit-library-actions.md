@@ -1,0 +1,212 @@
+---
+source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-actions.html
+---
+
+# Configuring CDK Toolkit programmatic actions
+
+## Signature / Usage
+
+The AWS CDK Toolkit Library provides programmatic interfaces for application lifecycle actions such as synthesis, deployment, and stack management. This guide explains how to use each action in your code.
+
+### Generating cloud assemblies with synth
+
+The `synth` action generates a cloud assembly from your cloud assembly source. For more information about synthesis, see [Configure and perform CDK stack synthesis](https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.html). A cloud assembly contains the following deployment artifacts from your CDK app:
+- AWS CloudFormation templates that define your infrastructure.
+- Assets such as Lambda function code or Docker images.
+- Deployment metadata and configuration.
+
+Here’s how to use the `synth` action to create a cloud assembly:
+
+```typescript
+// Create a toolkit instance
+const toolkit = new Toolkit();
+
+// Create a cloud assembly source from a TypeScript app
+const cloudAssemblySource = await toolkit.fromCdkApp("ts-node app.ts");
+
+// Generate a cloud assembly
+const cloudAssembly = await toolkit.synth(cloudAssemblySource);
+
+// Use the cloud assembly for operations
+await toolkit.list(cloudAssembly);
+await toolkit.deploy(cloudAssembly);
+await toolkit.diff(cloudAssembly);
+
+// Query information from the cloud assembly
+const template = cloudAssembly.getStack("my-stack").template;
+```
+
+> [!TIP]
+> Using a cloud assembly can optimize performance when you need to perform multiple operations, since synthesis only happens once. For more information about managing cloud assemblies, including caching and disposal, see [Create and manage cloud assemblies](https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-ca.html#toolkit-library-configure-ca-cache).
+
+### Viewing stack information with list
+
+The `list` action retrieves information about the stacks in your CDK application, including their dependencies and current status. Use this action to inspect your infrastructure before deployment or to generate reports.
+
+```typescript
+import { StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
+
+// Get information about specific stacks
+const stackDetails = await toolkit.list(cloudAssemblySource, {
+  stacks: {
+    strategy: StackSelectionStrategy.PATTERN_MUST_MATCH,
+    patterns: ["my-stack"], // Only include stacks matching this pattern
+  }
+});
+
+// Process the returned stack information
+for (const stack of stackDetails) {
+  console.log(`Stack: ${stack.id}, Dependencies: ${stack.dependencies}`);
+}
+```
+
+### Provisioning infrastructure with deploy
+
+The `deploy` action provisions or updates your infrastructure in AWS using the cloud assembly produced during synthesis. For an introduction to deploying, see [Deploy AWS CDK applications](https://docs.aws.amazon.com/cdk/v2/guide/deploy.html). You can control deployment options such as stack selection, parameter values, and rollback behavior.
+
+```typescript
+// Deploy stacks with parameter values
+await toolkit.deploy(cloudAssemblySource, {
+  parameters: StackParameters.exactly({
+    "MyStack": {
+      "BucketName": "amzn-s3-demo-bucket"
+    }
+  })
+});
+```
+
+The deploy action supports different deployment methods to accommodate various workflows. For most scenarios, especially in production environments, we recommend using the default deployment method which uses CloudFormation change sets. For development environments where iteration speed is important, you can use alternative methods like hotswap.
+
+```typescript
+import { StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
+
+// Deploy using default deployment method (recommended for production)
+await toolkit.deploy(cloudAssemblySource, {
+  parameters: StackParameters.exactly({
+    "MyStack": {
+      "BucketName": "amzn-s3-demo-bucket"
+    }
+  })
+});
+
+// For development environments only: Deploy with hotswap for faster iterations
+// Note: We recommend using default deployment methods for production environments
+await toolkit.deploy(cloudAssemblySource, {
+  deploymentMethod: { method: "hotswap", fallback: true }, // Faster but introduces drift
+  stacks: {
+    strategy: StackSelectionStrategy.PATTERN_MUST_MATCH,
+    patterns: ["dev-stack"]
+  }
+});
+```
+
+### Preserving deployed resources with refactor
+
+> [!IMPORTANT]
+> The refactor action is in preview release and is subject to change.
+
+The `refactor` action preserves deployed resources when you refactor CDK code such as renaming constructs or moving them between stacks. Without this feature, these changes would cause CloudFormation to replace resources, potentially leading to service interruptions or data loss.
+
+The refactor action automatically computes mappings by comparing your current code with the deployed state. It verifies that your CDK application contains exactly the same set of resources as the deployed state, differing only in their locations in the construct tree. If it detects any resource additions, deletions, or modifications, the refactoring operation will be rejected with an error message.
+
+Once it computes the mappings, the refactor action uses CloudFormation’s refactoring API to update the logical IDs of resources without replacing them. If it encounters ambiguous mappings (where multiple possible mappings exist), you can provide explicit overrides to resolve these ambiguities.
+
+```typescript
+// Perform refactoring operation to preserve resources
+await toolkit.refactor(cloudAssemblySource);
+
+// With optional overrides to resolve ambiguities
+await toolkit.refactor(cloudAssemblySource, {
+  overrides: {
+    "environments": [
+      {
+        "account": "123456789012",
+        "region": "us-east-2",
+        "resources": {
+          "StackA.OldName": "StackA.NewName"
+        }
+      }
+    ]
+  }
+});
+```
+
+> [!IMPORTANT]
+> Refactoring operations must be performed separately from other actions, such as adding new resources, deleting resources, or modifying resource properties. If you need to make such changes, you should first deploy those changes separately, and then use refactoring to reorganize your resources.
+
+> [!TIP]
+> For more information about CDK refactoring, including how it works and when to use it, see [Preserve deployed resources when refactoring CDK code](https://docs.aws.amazon.com/cdk/v2/guide/refactor.html).
+
+### Reverting failed deployments with rollback
+
+The `rollback` action returns a stack to its last stable state when a deployment fails and cannot be automatically reversed. Use this action to recover from failed deployments that require manual intervention.
+
+```typescript
+import { StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
+
+// Roll back stacks to their last stable state
+await toolkit.rollback(cloudAssemblySource, {
+  orphanFailedResources: false, // When true, removes failed resources from CloudFormation management
+  stacks: {
+    strategy: StackSelectionStrategy.PATTERN_MUST_MATCH,
+    patterns: ["failed-stack"]
+  }
+});
+```
+
+### Monitoring changes with watch
+
+The `watch` action continuously monitors your CDK app for local file changes and automatically performs deployments or hotswaps. This creates a file watcher that runs until your code exits or is terminated.
+
+> [!WARNING]
+> Hotswap deployments update resources directly without going through CloudFormation when possible, making updates faster during development. This is enabled by default for the `watch` command. While this speeds up the development cycle, it introduces drift between your CloudFormation templates and deployed resources. Therefore, we recommend that you don’t use hotswaps in production environments.
+
+```typescript
+import { StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
+
+// Start watching for changes
+const watcher = await toolkit.watch(cloudAssemblySource, {
+  include: ["lib/**/*.ts"], // Only watch TypeScript files in the lib directory
+  exclude: ["**/*.test.ts"], // Ignore test files
+  deploymentMethod: { method: "hotswap" }, // This is the default, shown here for clarity
+  stacks: {
+    strategy: StackSelectionStrategy.ALL_STACKS // Watch all stacks
+  }
+});
+
+// Later in your code, you can explicitly stop watching:
+// await watcher.dispose();
+```
+
+The watch function returns an `IWatcher` object that allows you to explicitly control when to stop watching. Call the `dispose()` method on this object when you want to end the watch process.
+
+### Removing infrastructure with destroy
+
+The `destroy` action removes CDK stacks and their associated resources from AWS. Use this action to clean up resources when they’re no longer needed.
+
+> [!IMPORTANT]
+> The destroy action permanently removes resources without prompting for confirmation, unlike the CLI version of this command. Make sure you have backups of any important data before destroying stacks.
+
+```typescript
+import { StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
+
+// Remove specific stacks and their resources
+await toolkit.destroy(cloudAssemblySource, {
+  stacks: {
+    strategy: StackSelectionStrategy.PATTERN_MUST_MATCH,
+    patterns: ["dev-stack"], // Only destroy stacks matching this pattern
+  }
+});
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-actions.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-actions.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
+- Corrected from the official docs: the `watch` example uses `StackSelectionStrategy.ALL`, which does not exist; it is replaced with `ALL_STACKS` (see toolkit-library-configure).
+- Caution: the `destroy` action removes resources without prompting for confirmation, unlike the CLI command, and hotswap updates resources outside CloudFormation (not for production).
+
+## Related
+
+- [cdk-toolkit-library](./README.md)
+- [CDK Toolkit Library overview](../overview/toolkit-library.md)
+- [Getting started with the CDK Toolkit Library](./toolkit-library-gs.md)
