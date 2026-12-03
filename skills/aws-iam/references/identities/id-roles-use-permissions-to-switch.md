@@ -84,3 +84,6 @@ We recommend that you direct your users to [Switch from a user to an IAM role (c
 - [identities](./README.md)
 - [id-roles-create-for-user](./id-roles-create-for-user.md)
 - [id-roles-common-scenarios-third-party](./id-roles-common-scenarios-third-party.md)
+- [id-roles-use-switch-role-console](./id-roles-use-switch-role-console.md)
+- [id-roles-use-switch-role-cli](./id-roles-use-switch-role-cli.md)
+- [id-roles-use-switch-role-api-1](./id-roles-use-switch-role-api-1.md)
