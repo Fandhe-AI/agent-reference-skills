@@ -40,7 +40,8 @@ This example shows how you might create an identity-based policy that allows usi
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_policy-sim-path-console.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_policy-sim-path-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: the first statement uses `"Resource": "*"` (needed for `iam:GetPolicy` / `iam:GetUserPolicy`); it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: the JSON in the official example contains no simulation action such as `iam:SimulatePrincipalPolicy` or `iam:SimulateCustomPolicy`, so it does not by itself let the simulator run a simulation. Also, `iam:ListUsers` is scoped to the path-limited user ARN, but listing users is evaluated against `arn:aws:iam::*:user/*`, so the listing may fail. Add `iam:ListUsers` to a separate statement with a broad `Resource` for listing, and grant the simulation actions only for the path-limited user ARN (`arn:aws:iam::*:user/Department/Development/*`).
 
 ## Related
 

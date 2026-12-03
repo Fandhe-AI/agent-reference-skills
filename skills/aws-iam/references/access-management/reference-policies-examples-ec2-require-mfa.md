@@ -48,7 +48,7 @@ What does this policy do?
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_ec2_require-mfa.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_ec2_require-mfa.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: an `Allow` statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow the `Resource` of `Allow` statements before using it outside a sandbox account. Keep the `Resource` of `Deny` statements as broad as shown: narrowing a `Deny` shrinks what it blocks and weakens the enforcement (MFA / IP restriction).
 - Caution: the policy uses wildcard actions (`ec2:*`); it is an intentionally broad official example, so review the granted actions before use.
 
 ## Related
