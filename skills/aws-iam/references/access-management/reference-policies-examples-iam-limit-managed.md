@@ -35,7 +35,8 @@ This example shows how you might create an identity-based policy that limits cus
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_limit-managed.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_limit-managed.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (see the `iam-actions` pages); keep `"Resource": "*"` for actions that do not (for example `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:ListUsers`), in a separate statement if the rest is narrowed.
+- Caution: the policy applies only to `AttachUserPolicy` / `DetachUserPolicy`, that is to IAM users; group and role actions (`AttachGroupPolicy`, `AttachRolePolicy`, etc.) are not covered despite the title. It is an `Allow` and is not a boundary: other policies that allow these actions without the `iam:PolicyARN` condition still grant them. Use a `Deny` or a permissions boundary to restrict.
 
 ## Related
 

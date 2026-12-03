@@ -33,7 +33,7 @@ To learn more about passing a service role to a service, see [Grant a user permi
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam-passrole-service.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam-passrole-service.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (see the `iam-actions` pages); keep `"Resource": "*"` for actions that do not (for example `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:ListUsers`), in a separate statement if the rest is narrowed.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "have **Yes **in the **Service-Linked Role** column"; the space just inside the closing emphasis marker was moved outside it (MD037).
 <!-- markdownlint-enable MD037 -->

@@ -83,7 +83,7 @@ This policy does not allow access to other services or actions. When the policy 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_multiple-services-console.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_multiple-services-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (see the `iam-actions` pages); keep `"Resource": "*"` for actions that do not (for example `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:ListUsers`), in a separate statement if the rest is narrowed.
 - Caution: the policy uses wildcard actions (`cloudwatch:*`, `ec2:*`, `iam:*AccessKey*`, `iam:*LoginProfile*`, `s3:*`); it is an intentionally broad official example, so review the granted actions before use.
 
 ## Related

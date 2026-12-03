@@ -42,7 +42,7 @@ To learn how a user can change their own password in the console, see [How an IA
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_credentials_console.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_credentials_console.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (see the `iam-actions` pages); keep `"Resource": "*"` for actions that do not (for example `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:ListUsers`), in a separate statement if the rest is narrowed.
 - Caution: the policy uses wildcard actions (`iam:*AccessKey*`, `iam:*ServiceSpecificCredential*`, `iam:*SigningCertificate*`); it is an intentionally broad official example, so review the granted actions before use.
 
 ## Related

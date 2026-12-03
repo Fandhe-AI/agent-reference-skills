@@ -32,7 +32,8 @@ If a role with this tag exists in the same account as the user, then the user ca
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam-assume-tagged-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam-assume-tagged-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Caution: a statement uses `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (see the `iam-actions` pages); keep `"Resource": "*"` for actions that do not (for example `iam:GenerateCredentialReport`, `iam:GetCredentialReport`, `iam:ListUsers`), in a separate statement if the rest is narrowed.
+- Caution: an identity-based `Allow` on `sts:AssumeRole` is not sufficient on its own. The target role's trust policy must also trust the calling principal. In the same account, the trust policy must name the user or the account (an account principal delegates to identity-based policies). In a cross-account case, the trust policy must trust the calling account or principal and the caller's identity-based policy must also allow the action.
 
 ## Related
 
