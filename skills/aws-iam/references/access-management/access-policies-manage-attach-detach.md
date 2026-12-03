@@ -228,7 +228,7 @@ Adapted (not in the official docs): removing a permissions boundary does not red
    - To retrieve detailed information about a managed policy: [aws iam get-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy.html)
 
 1. To remove a permissions boundary from a user or role, use one of the following commands:
-   - [aws iam delete-user-permissions-boundary](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-user-policy.html)
+   - [aws iam delete-user-permissions-boundary](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user-permissions-boundary.html)
    - [aws iam delete-role-permissions-boundary](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-role-permissions-boundary.html)
 
 **To delete an inline policy (AWS CLI)**
@@ -369,7 +369,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_contr
 - Corrected from the official docs: the source says "detach managed policies that control permissions, or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)."; [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) (retrieved 2026-12-04) shows that a boundary only sets the maximum permissions, so removing it does not remove permissions; the console and AWS CLI introductions to "Removing IAM policies" drop the boundary clause.
 - Corrected from the official docs: the source says "detach managed policies that control permissions or remove a policy that serves as a [permissions boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)."; [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) (retrieved 2026-12-04) shows the same for the AWS API introduction to "Removing IAM policies", which drops the boundary clause.
 - Caution: removing a permissions boundary (the "remove a permissions boundary" procedures) does not reduce permissions. A boundary is the maximum permissions an entity can have, so deleting it lifts that limit and can expand effective permissions (for example, a role whose boundary restricts an attached `AdministratorAccess` policy gains full administrator access). To reduce permissions, detach managed policies or delete inline policies instead; see the intersection contract in [Permissions boundaries for IAM entities](./access-policies-boundaries.md).
-- Source inconsistency: in "Removing IAM policies (AWS CLI)" the link text `aws iam delete-user-permissions-boundary` points to the `detach-user-policy` CLI reference page; the text is kept verbatim.
+- Corrected from the official docs: the source says "[aws iam delete-user-permissions-boundary](https://docs.aws.amazon.com/cli/latest/reference/iam/detach-user-policy.html)"; the link text names `delete-user-permissions-boundary`, and its AWS CLI reference (https://docs.aws.amazon.com/cli/latest/reference/iam/delete-user-permissions-boundary.html, retrieved 2026-12-04) "Deletes the permissions boundary for the specified IAM user", so the link points to that page instead of `detach-user-policy`.
 
 ## Related
 

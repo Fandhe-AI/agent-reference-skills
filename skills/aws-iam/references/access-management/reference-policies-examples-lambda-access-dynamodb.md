@@ -12,6 +12,8 @@ To use this policy, attach the policy to a Lambda [service role](https://docs.aw
 
 ### JSON
 
+Adapted (not in the official docs): the trailing space after `stream/*` in the `GetStreamRecords` statement's `Resource` is removed.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -34,7 +36,7 @@ To use this policy, attach the policy to a Lambda [service role](https://docs.aw
             "Sid": "GetStreamRecords",
             "Effect": "Allow",
             "Action": "dynamodb:GetRecords",
-            "Resource": "arn:aws:dynamodb:*:*:table/{{SampleTable}}/stream/* "
+            "Resource": "arn:aws:dynamodb:*:*:table/{{SampleTable}}/stream/*"
         },
         {
             "Sid": "WriteLogStreamsAndGroups",
@@ -59,7 +61,7 @@ To use this policy, attach the policy to a Lambda [service role](https://docs.aw
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_lambda-access-dynamodb.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_lambda-access-dynamodb.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the `WriteLogStreamsAndGroups` and `CreateLogGroup` statements use `"Resource": "*"`; it is an intentionally broad official example. Narrow `Resource` only for actions that support resource-level permissions (check each action in the Service Authorization Reference); keep `"Resource": "*"` for actions that do not, in a separate statement if the rest is narrowed.
-- Source inconsistency: the `Resource` value of the `GetStreamRecords` statement in the source ends with a space (`.../stream/* `), which does not match a DynamoDB stream ARN pattern as written; the JSON is kept verbatim, so remove the space before use.
+- Adapted (not in the official docs): the `Resource` value of the `GetStreamRecords` statement in the source (retrieved 2026-12-04) ends with a space (`.../stream/* `), which does not match a DynamoDB stream ARN; the space is removed so that the statement matches the table's stream ARNs.
 
 ## Related
 
