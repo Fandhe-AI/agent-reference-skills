@@ -20,3 +20,14 @@
 | Configure Amazon VPC resources with CloudFormation | Use these example template snippets to configure Amazon VPC resources with CloudFormation. | [quickref-ec2-vpc.md](./quickref-ec2-vpc.md) |
 | Amazon Elastic Container Service sample templates | Use Amazon Elastic Container Service sample template snippets to help you describe Amazon ECS resources in your CloudFormation templates. | [quickref-ecs.md](./quickref-ecs.md) |
 | Amazon Elastic File System Sample Template | Use an Amazon Elastic File System sample template to describe Amazon Elastic File System resources in your CloudFormation templates. | [quickref-efs.md](./quickref-efs.md) |
+| Elastic Beanstalk template snippets | Use Elastic Beanstalk sample template snippets to help you describe Elastic Beanstalk resources in your CloudFormation templates. | [quickref-elasticbeanstalk.md](./quickref-elasticbeanstalk.md) |
+| Elastic Load Balancing template snippets | Use these Elastic Load Balancing sample templates to help you define your load balancers using CloudFormation. | [quickref-elb.md](./quickref-elb.md) |
+| AWS Identity and Access Management template snippets | Use these sample template snippets with your AWS Identity and Access Management resources in CloudFormation. | [quickref-iam.md](./quickref-iam.md) |
+| AWS Lambda template | Use the example template to help you describe AWS Lambda resources in your CloudFormation templates. | [quickref-lambda.md](./quickref-lambda.md) |
+| Amazon Redshift template snippets | Use Amazon Redshift sample template snippets to help you describe Amazon Redshift resources in your CloudFormation templates. | [quickref-redshift.md](./quickref-redshift.md) |
+| Amazon RDS template snippets | Use these sample template snippets with your Amazon RDS Instance resources with CloudFormation. | [quickref-rds.md](./quickref-rds.md) |
+| Route 53 template snippets | Use these Route 53 sample templates to help you describe Route 53 resource record sets with CloudFormation. | [quickref-route53.md](./quickref-route53.md) |
+| Amazon S3 template snippets | Use these Amazon S3 sample templates to help describe your Amazon S3 buckets with CloudFormation. | [quickref-s3.md](./quickref-s3.md) |
+| Amazon SNS template snippets | Use these Amazon SNS sample templates to help you create Amazon SNS topics with CloudFormation. | [quickref-sns.md](./quickref-sns.md) |
+| Amazon SQS template snippets | Use these Amazon SQS sample templates to help you describe Amazon SQS queues with CloudFormation. | [scenario-sqs-queue.md](./scenario-sqs-queue.md) |
+| Amazon Timestream template snippets | Use these Amazon Timestream sample templates to help you create describe Amazon Timestream queues with CloudFormation. | [scenario-timestream-queue.md](./scenario-timestream-queue.md) |
