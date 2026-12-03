@@ -51,6 +51,8 @@ To build and install the AWS CLI from source, follow the steps in this section. 
    PS C:\> $env:CHERE_INVOKING = 'yes'
    ```
 
+   Adapted (not in the official docs): installing to `C:\Program Files` requires write permission, so run PowerShell as an Administrator for the `make install` step, or choose a user-writable `--prefix`.
+
    Then use the following `./configure` command example to set the build configuration for the AWS CLI using your local path to your Python executable, installing to C:\\Program Files\\AWSCLI, and downloading all dependencies.
 
    ```
@@ -519,6 +521,8 @@ $ make DESTDIR=/tmp/stage install
 
 #### Windows PowerShell
 
+Adapted (not in the official docs): writing under `C:\Program Files` requires running PowerShell as an Administrator, or choosing a user-writable `DESTDIR`.
+
 The following code example uses a `--prefix=\awscli` flag for configuring an install location, and then alters that destination using `DESTDIR={{C:\Program Files}}` for the `make install` command. These commands result in the AWS CLI being installed at `{{C:\Program Files}}\awscli`.
 
 Adapted (not in the official docs): the source runs `./configure` and `make` directly in PowerShell with `$` prompts; the commands are run through MSYS2 `bash -lc` like the other Windows examples, and `DESTDIR` uses the MSYS2 path form `/c/Program Files`.
@@ -676,6 +680,7 @@ For any issues not covered in the troubleshooting guides, search the issues with
 - Source inconsistency: the signature step says to pass "both the downloaded `.sig` and `.zip` file names" to `gpg`, but the file verified here is `awscli.tar.gz`; the text is kept as written.
 - Adapted (not in the official docs): the specific-version example links to the versioned URL `awscli-2.10.0.tar.gz` (the source links it to the latest `awscli.tar.gz`), and the `awscli-{{versionnumber}}.tar.gz` format string is shown as code, not a link.
 - Adapted (not in the official docs): `make install` is shown as `sudo make install` for the default `/usr/local` prefix, which a regular user normally cannot write to.
+- Adapted (not in the official docs): installing under `C:\Program Files` on Windows requires an elevated (Administrator) PowerShell or a user-writable prefix / `DESTDIR`.
 - Adapted (not in the official docs): the Windows PowerShell `DESTDIR` example runs through MSYS2 `bash -lc` and uses the path `/c/Program Files`, as the `configure` and `make install` examples on this page do.
 
 ## Related
