@@ -182,7 +182,7 @@ This Python script first uses the AWS SDK for Python (Boto3) to create a connect
 
 Copy and paste the following code into a file named `lambda_function.py`.
 
-Adapted (not in the official docs): the pagination scan uses `IndexName='Date-index'` (the official example has `DateIndex` there, which does not match the index defined in the template).
+Adapted (not in the official docs): the pagination scan uses `IndexName='Date-index'` (the official example has `DateIndex` there, which does not match the index defined in the template), and the deletion loop for the second and later pages logs each deleted order number with `logger.info`, as the first page does.
 
 ```python
 import boto3
@@ -248,12 +248,14 @@ def lambda_handler(event, context):
         # Delete old items
         with table.batch_writer() as batch:
             for item in response['Items']:
+                Order_number = item['Order_number']
                 batch.delete_item(
                     Key={
-                        'Order_number': item['Order_number'],
+                        'Order_number': Order_number,
                         'Date': item['Date']
                     }
                 )
+                logger.info(f'deleted order number {Order_number}')
     
     return {
         'statusCode': 200,
@@ -723,7 +725,7 @@ Adapted (not in the official docs): this restore procedure is added because the 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 2 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
-- Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`); the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
+- Adapted from the official docs: the pagination scan in the function code uses `Date-index` (the source has `DateIndex`) and logs each deleted order number like the first page; the execution role (SAM template and console policy) also allows `dynamodb:Scan` on `table/MyOrderTable/index/Date-index`, which a global secondary index scan requires; the test script uses `MyOrderTable` and `json.dumps(..., default=str)` because boto3 returns numbers as `Decimal`.
 - Adapted from the official docs: the testing steps reactivate the `venv` virtual environment before running `test_app.py`, because the earlier step deactivates it and boto3 is installed only there.
 - Adapted from the official docs: the "To restore the recurring schedule" steps are added; the one-time schedule used for testing is not reverted by redeploying with `sam deploy`.
 - On Windows, reactivate the virtual environment with `venv\Scripts\activate` instead of `source venv/bin/activate`.
