@@ -9,9 +9,9 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜8 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と SDK 共通設定 sdkref）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜9 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と SDK 共通設定 sdkref、サービス固有のカスタムコマンドの一部）と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
 
-- 収録済み（ガイド）: 下の 18 カテゴリ（"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
+- 収録済み（ガイド）: 下の 19 カテゴリ（"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（全 waiter。dms / ec2 / rds は分割ページ。一覧は `references/cli-waiters/README.md`）
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記、waiter は AWS CLI v2 command reference からの生成）。
@@ -32,6 +32,7 @@ skills/aws-cli/
     control-command-output/  return-codes/  wizards/  aliases/  troubleshoot-errors/  # ガイド: 出力形式・ページネーション・--query・リターンコード・wizard・alias・エラー対処
     aws-cli-examples/  security/  migration-guide/  # ガイド: DynamoDB・EC2・Glacier・IAM・S3・SNS の例・データ保護・IAM・v1 → v2 の変更点と移行ツール
     sdkref/              # ガイド: SDK 共通の設定・認証情報プロバイダー・標準化機能・CRT
+    cli-service-customizations/  # ガイド: サービス固有のカスタムコマンド（agent-registry・cloudformation deploy / package・cloudfront sign・codeartifact login・deploy・dsql・ecr get-login-password 等、CLI v2 command reference）
     cli-waiters/         # 機械生成: aws <service> wait（<service>.md。dms / ec2 / rds は -1 / -2 ... に分割）
 ```
 
@@ -49,6 +50,7 @@ skills/aws-cli/
 
 - waiter ページの Signature / Usage に説明（ポーリング間隔・最大試行回数・終了コード 255）・Synopsis・Examples、Options / Props に固有オプション。共通オプションは省略
 - 短いページは関連ページの `###` の節に統合（URL は Notes の `- Source:` 行）。コードの無いページには `Snippet taken from <URL>` 付きで転記
+- サービス固有コマンドのページは Synopsis・Examples を Signature / Usage に、固有 Options を独立した Options / Props セクション（表）に置き、Global Options と共通の注記は省略
 - install script（`curl ... | bash` / `irm ... | iex`）はダウンロード・内容確認・実行の 3 段に分け、公式 fence の誤りは `Adapted` 行付きで直してある
 - API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB は aws-dynamodb、IAM は aws-iam、S3 は aws-s3、lambda / lambda-web / lambda-core は aws-lambda
 
@@ -76,6 +78,7 @@ skills/aws-cli/
 | セキュリティ（データ保護・`cli_history`・TLS 1.2 / 1.3・IAM・コンプライアンス・回復性・インフラ） | security | [README](references/security/README.md) |
 | v1 → v2 の変更点・移行手順・upgrade debug mode・v1-to-v2 Migration Tool | migration-guide | [README](references/migration-guide/README.md) |
 | SDK 共通の config / credentials（`AWS_PROFILE`）・settings reference、認証（Roles Anywhere・web identity・TIP）、認証情報プロバイダー（static・assume role・container・IAM Identity Center・IMDS・process）、リトライ・Region・FIPS / dual-stack・service-specific endpoints（`AWS_ENDPOINT_URL_<SERVICE>`）・request compression・checksum、CRT、保守ポリシー、Smithy RPC v2 CBOR、paginator、PQ TLS | sdkref | [README](references/sdkref/README.md) |
+| サービス固有のカスタムコマンド（`aws cloudformation deploy` / `package`、`aws ecr get-login-password` / `ecr-public get-login-password` による docker login、`aws codeartifact login`、`aws codecommit credential-helper`、`aws cloudfront sign` / `sign-cookies`、`aws cloudtrail validate-logs`、`aws deploy push` / `register` / `install`、`aws dsql generate-db-connect-auth-token`、`aws ec2-instance-connect ssh` / `open-tunnel`、`aws dynamodb wizard`、`aws agent-registry install-skill` 等） | cli-service-customizations | [README](references/cli-service-customizations/README.md) |
 | 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
@@ -87,13 +90,15 @@ skills/aws-cli/
 
 - IAM Identity Center を AWS CLI から使う手順は本スキル。IAM ロール・アクセスキーの作成・管理は `aws-iam`、GitHub の OIDC は `github-docs`、SDK の認証は `aws-sdk-js` / `aws-sdk-python` / `aws-sdk-rust`
 - Dockerfile・Docker CLI・Buildx は `docker`（本スキルは公式イメージの使い方のみ）
-- `cdk` コマンドは `aws-cdk`、`aws cloudformation` の API は `aws-cloudformation`
+- `cdk` コマンドは `aws-cdk`、`aws cloudformation` の API は `aws-cloudformation`（`deploy` / `package` のテンプレート側も同様）
+- `aws ecr get-login-password` 後の Docker 操作は `docker`。Agent Registry で入れる Agent Skills は `anthropic-claude-code-extend` / `openai-codex` / `opencode-usage`
 
 ## 出典・ライセンス・改変
 
 出典（各ページの `source:` と Notes の `- Source:` 行に取得日を記載）:
 
 - 手書きガイド（sdkref）: AWS SDKs and Tools Reference Guide (https://docs.aws.amazon.com/sdkref/latest/guide/) の Markdown twin、取得 2026-12-02、Document history 最新 2026-08-14（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド（cli-service-customizations）: AWS CLI v2 command reference (https://docs.aws.amazon.com/cli/latest/reference/) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
 - waiter の説明・Synopsis・Options・Examples: AWS CLI v2 command reference の `aws <service> wait` ページ（`https://docs.aws.amazon.com/cli/latest/reference/`、Markdown twin、取得 2026-12-02、CC BY-SA 4.0 / コードは MIT-0）
 - waiter の照合: `boto/botocore` 1.44.15 の `waiters-2.json`（Apache-2.0）。照合のみでページに値は載せていない
@@ -104,6 +109,6 @@ skills/aws-cli/
 - AWS ドキュメントのコード（コマンド例）は MIT-0
 - botocore は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
-改変内容: 抜粋、トピック単位の再構成、短いページの統合、コードの無いページへの同スキル内からの転記、callout の GitHub alert 記法への変換、タブ表示の見出し化、Topics 一覧・画像・フィードバックの文の省略、共通オプションと Global Options の省略、CS 等の対象外言語の fence の省略、Markdown への変換、markdownlint に合わせた機械的変更（リンク文字列内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位の再構成、短いページの統合、コードの無いページへの同スキル内からの転記、callout の GitHub alert 記法への変換、タブ表示の見出し化、Topics 一覧・画像・フィードバックの文の省略、共通オプションと Global Options の省略、Available Commands 一覧の省略、コマンド固有 Options の Options / Props 表への配置、CS 等の対象外言語の fence の省略、Markdown への変換、markdownlint に合わせた機械的変更（リンク文字列内側の空白の除去、ページ内リンクの絶対 URL 化）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
