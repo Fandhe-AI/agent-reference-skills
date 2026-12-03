@@ -217,7 +217,7 @@ make > /dev/null
 make install > /dev/null
 ```
 
-This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``$HOME/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``$HOME/opt/python-with-min-tls1_2``.
+This will compile a version of Python that has a statically linked OpenSSL that will not automatically negotiate anything earlier than TLS 1.2. This will also install OpenSSL in the directory: ``/opt/openssl-with-min-tls1_2`` and install Python in the directory: ``/opt/python-with-min-tls1_2``.
 
 After you run this script, you should be able to use this newly installed version of Python:
 
@@ -233,7 +233,7 @@ This should print out:
 Python 3.10.20
 ```
 
-To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``$HOME/opt/python-with-min-tls1_2/bin/python3``).
+To confirm this new version of Python does not negotiate a version earlier than TLS 1.2, rerun the steps from `Determining Supported Protocols`_ using the newly installed Python version (that is, ``/opt/python-with-min-tls1_2/bin/python3``).
 
 ### Enforcing TLS 1.3
 
@@ -289,7 +289,7 @@ make install > /dev/null
 - Adapted from the official docs: the self-signed test certificate adds `-addext 'subjectAltName=DNS:localhost'`; the official command sets only `/CN=localhost`.
 - Adapted from the official docs: the version check runs `"$HOME/opt/python-with-min-tls1_2/bin/python3" --version`, the install prefix of the adapted build script (the official step uses `/opt/python-with-min-tls1_2/bin/python3`).
 - Corrected from the official docs: the source says "you might not have the ``-no_tls_3`` flag available."; the `openssl s_server` manual (https://docs.openssl.org/3.5/man1/openssl-s_server/, retrieved 2026-12-03) lists the option as ``-no_tls1_3`` (no ``-no_tls_3``), which is also the flag that the command above uses.
-- Adapted from the official docs: the install directory sentence and the re-check step name ``$HOME/opt/openssl-with-min-tls1_2`` / ``$HOME/opt/python-with-min-tls1_2`` (the source says ``/opt/...``) to match the adapted build script, which installs under ``$HOME/opt`` without `sudo`.
+- Caution: the text (the install directory sentence and the re-check step) keeps the source's install directories ``/opt/openssl-with-min-tls1_2`` and ``/opt/python-with-min-tls1_2``, which match the official build script (`sudo make install` into `/opt`); the adapted build script on this page installs under ``$HOME/opt/`` without `sudo`, so use ``$HOME/opt/python-with-min-tls1_2/bin/python3`` when you follow the adapted script.
 <!-- markdownlint-disable-file MD049 -->
 
 ## Related
