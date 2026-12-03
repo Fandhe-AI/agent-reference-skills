@@ -8,7 +8,7 @@
 | `CreateBucket` | Creates a new S3 bucket. | [operations-1.md](operations-1.md#createbucket) |
 | `CreateBucketMetadataConfiguration` | Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. | [operations-1.md](operations-1.md#createbucketmetadataconfiguration) |
 | `CreateBucketMetadataTableConfiguration` | If you created your S3 Metadata configuration before July 15, 2025, we recommend that you delete and re-create your ... | [operations-1.md](operations-1.md#createbucketmetadatatableconfiguration) |
-| `CreateMultipartUpload` | This action initiates a multipart upload and returns an upload ID. | [operations-1.md](operations-1.md#createmultipartupload) |
+| `CreateMultipartUpload` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-1.md](operations-1.md#createmultipartupload) |
 | `CreateSession` | Creates a session that establishes temporary security credentials to support fast authentication and authorization for ... | [operations-1.md](operations-1.md#createsession) |
 | `DeleteBucket` | Deletes the S3 bucket. | [operations-1.md](operations-1.md#deletebucket) |
 | `DeleteBucketAnalyticsConfiguration` | Deletes an analytics configuration for the bucket (specified by the analytics configuration ID). | [operations-1.md](operations-1.md#deletebucketanalyticsconfiguration) |
@@ -81,7 +81,7 @@
 | `ListParts` | Lists the parts that have been uploaded for a specific multipart upload. | [operations-3.md](operations-3.md#listparts) |
 | `PutBucketAbac` | Sets the attribute-based access control (ABAC) property of the general purpose bucket. | [operations-3.md](operations-3.md#putbucketabac) |
 | `PutBucketAccelerateConfiguration` | Sets the accelerate configuration of an existing bucket. | [operations-3.md](operations-3.md#putbucketaccelerateconfiguration) |
-| `PutBucketAcl` | Sets the permissions on an existing bucket using access control lists (ACL). | [operations-3.md](operations-3.md#putbucketacl) |
+| `PutBucketAcl` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-3.md](operations-3.md#putbucketacl) |
 | `PutBucketAnalyticsConfiguration` | Sets an analytics configuration for the bucket (specified by the analytics configuration ID). | [operations-3.md](operations-3.md#putbucketanalyticsconfiguration) |
 | `PutBucketCors` | Sets the `cors` configuration for your bucket. | [operations-3.md](operations-3.md#putbucketcors) |
 | `PutBucketDefaultStorageClass` | Sets the default storage class of the general purpose bucket. | [operations-3.md](operations-3.md#putbucketdefaultstorageclass) |
@@ -89,7 +89,7 @@
 | `PutBucketIntelligentTieringConfiguration` | Puts a S3 Intelligent-Tiering configuration to the specified bucket. | [operations-3.md](operations-3.md#putbucketintelligenttieringconfiguration) |
 | `PutBucketInventoryConfiguration` | This implementation of the `PUT` action adds an S3 Inventory configuration (identified by the inventory ID) to the ... | [operations-3.md](operations-3.md#putbucketinventoryconfiguration) |
 | `PutBucketLifecycleConfiguration` | Creates a new lifecycle configuration for the bucket or replaces an existing lifecycle configuration. | [operations-3.md](operations-3.md#putbucketlifecycleconfiguration) |
-| `PutBucketLogging` | Set the logging parameters for a bucket and to specify permissions for who can view and modify the logging parameters. | [operations-3.md](operations-3.md#putbucketlogging) |
+| `PutBucketLogging` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-3.md](operations-3.md#putbucketlogging) |
 | `PutBucketMetricsConfiguration` | Sets a metrics configuration (specified by the metrics configuration ID) for the bucket. | [operations-3.md](operations-3.md#putbucketmetricsconfiguration) |
 | `PutBucketNotificationConfiguration` | Enables notifications of specified events for a bucket. | [operations-3.md](operations-3.md#putbucketnotificationconfiguration) |
 | `PutBucketOwnershipControls` | Creates or modifies `OwnershipControls` for an Amazon S3 bucket. | [operations-3.md](operations-3.md#putbucketownershipcontrols) |
@@ -99,8 +99,8 @@
 | `PutBucketTagging` | Sets the tags for a general purpose bucket if attribute based access control (ABAC) is not enabled for the bucket. | [operations-3.md](operations-3.md#putbuckettagging) |
 | `PutBucketVersioning` | Sets the versioning state of an existing bucket. | [operations-3.md](operations-3.md#putbucketversioning) |
 | `PutBucketWebsite` | Sets the configuration of the website that is specified in the `website` subresource. | [operations-3.md](operations-3.md#putbucketwebsite) |
-| `PutObject` | Adds an object to a bucket. | [operations-3.md](operations-3.md#putobject) |
-| `PutObjectAcl` | Uses the acl subresource to set the access control list (ACL) permissions for a new or existing object in an S3 bucket. | [operations-3.md](operations-3.md#putobjectacl) |
+| `PutObject` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-3.md](operations-3.md#putobject) |
+| `PutObjectAcl` | This change affects the following Amazon Web Services Regions: US East (N. | [operations-3.md](operations-3.md#putobjectacl) |
 | `PutObjectAnnotation` | Attaches an annotation to an Amazon S3 object. | [operations-4.md](operations-4.md#putobjectannotation) |
 | `PutObjectLegalHold` | Applies a legal hold configuration to the specified object. | [operations-4.md](operations-4.md#putobjectlegalhold) |
 | `PutObjectLockConfiguration` | Places an Object Lock configuration on the specified bucket. | [operations-4.md](operations-4.md#putobjectlockconfiguration) |
@@ -108,7 +108,7 @@
 | `PutObjectTagging` | Sets the supplied tag-set to an object that already exists in a bucket. | [operations-4.md](operations-4.md#putobjecttagging) |
 | `PutPublicAccessBlock` | Creates or modifies the `PublicAccessBlock` configuration for an Amazon S3 bucket. | [operations-4.md](operations-4.md#putpublicaccessblock) |
 | `RenameObject` | Renames an existing object in a directory bucket that uses the S3 Express One Zone storage class. | [operations-4.md](operations-4.md#renameobject) |
-| `RestoreObject` | Restores an archived copy of an object back into Amazon S3 (not supported for Amazon S3 on Outposts). | [operations-4.md](operations-4.md#restoreobject) |
+| `RestoreObject` | This functionality is not supported for Amazon S3 on Outposts. | [operations-4.md](operations-4.md#restoreobject) |
 | `SelectObjectContent` | This action filters the contents of an Amazon S3 object based on a simple structured query language (SQL) statement. | [operations-4.md](operations-4.md#selectobjectcontent) |
 | `UpdateBucketMetadataAnnotationTableConfiguration` | Updates the annotation table configuration for an Amazon S3 bucket's metadata configuration. | [operations-4.md](operations-4.md#updatebucketmetadataannotationtableconfiguration) |
 | `UpdateBucketMetadataInventoryTableConfiguration` | Enables or disables a live inventory table for an S3 Metadata configuration on a general purpose bucket. | [operations-4.md](operations-4.md#updatebucketmetadatainventorytableconfiguration) |
