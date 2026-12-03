@@ -45,7 +45,7 @@ skills/aws-iam/
       sso-oidc/
       sts/
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
-    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 26）
+    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       sts.md                      # sts: プレフィックスのアクション・リソース型・condition key
