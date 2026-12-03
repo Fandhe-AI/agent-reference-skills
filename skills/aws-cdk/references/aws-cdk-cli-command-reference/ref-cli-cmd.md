@@ -113,7 +113,7 @@ The following options are compatible with all CDK CLI commands.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--app, -a` | STRING | — | Provide the command for running your app or cloud assembly directory.<br>*Required*: Yes |
+| `--app, -a` | STRING | — | Provide the command for running your app or cloud assembly directory.<br>*Required*: Conditional (see Notes) |
 | `--asset-metadata` | BOOLEAN | `true` | Include `aws:asset:*` AWS CloudFormation metadata for resources that use assets.<br>*Required*: No |
 | `--build` | STRING | — | Command for running a pre-synthesis build.<br>*Required*: No |
 | `--ca-bundle-path` | STRING | — | Path to a CA certificate to use when validating HTTPS requests.<br>If this option is not provided, the CDK CLI will read from the `AWS_CA_BUNDLE` environment variable.<br>*Required*: No |
@@ -126,10 +126,10 @@ The following options are compatible with all CDK CLI commands.
 | `--json, -j` | BOOLEAN | `false` | Use JSON instead of YAML for AWS CloudFormation templates that are printed to standard output (`stdout`).<br>*Required*: No |
 | `--lookups` | BOOLEAN | `true` | Perform context lookups.<br>Synthesis will fail if this value is `false` and context lookups need to be performed.<br>*Required*: No |
 | `--no-color` | BOOLEAN | `false` | Remove color and other styling from the console output.<br>*Required*: No |
-| `--notices` | BOOLEAN | `false` | Show relevant notices.<br>*Required*: No |
+| `--notices` | BOOLEAN | `true` | Show relevant notices. Use `--no-notices` to suppress them.<br>*Required*: No |
 | `--output, -o` | STRING | `cdk.out` | Specify the directory to output the synthesized cloud assembly to.<br>*Required*: No |
 | `--path-metadata` | BOOLEAN | `true` | Include `aws::cdk::path` AWS CloudFormation metadata for each resource.<br>*Required*: No |
-| `--plugin, -p` | ARRAY | — | Name or path of a node package that extends CDK features. This option can be provided multiple times in a single command.<br>You can configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:<br>`{ // ... "plugin": [ "module_1", "module_2" ], // ... }`<br>*Required*: No |
+| `--plugin, -p` | ARRAY | — | Name or path of a node package that extends CDK features. This option can be provided multiple times in a single command.<br>You can configure this option in the project’s `cdk.json` file or at `~/.cdk.json` on your local development machine:<br>An example of the `cdk.json` configuration is shown under "Configuration examples" below the table.<br>*Required*: No |
 | `--profile` | STRING | — | Specify the name of the AWS profile, containing your AWS environment information, to use with the CDK CLI.<br>*Required*: No |
 | `--proxy` | STRING | Read from `HTTPS_PROXY` environment variable. | Use the indicated proxy.<br>If this option is not provided, the CDK CLI will read from the `HTTPS_PROXY` environment variable.<br>*Required*: No |
 | `--role-arn, -r` | STRING | — | The ARN of the IAM role that the CDK CLI will assume when interacting with AWS CloudFormation.<br>*Required*: No |
@@ -140,10 +140,23 @@ The following options are compatible with all CDK CLI commands.
 | `--version` | BOOLEAN | `false` | Show the CDK CLI version number.<br>*Required*: No |
 | `--version-reporting` | BOOLEAN | `true` | Include the ` AWS::CDK::Metadata` resource in synthesized AWS CloudFormation templates.<br>*Required*: No |
 
+### Configuration examples
+
+`plugin` in `cdk.json`:
+
+```jsonc
+{
+  // ...
+  "plugin": [ "module_1", "module_2" ],
+  // ...
+}
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Corrected from the official docs: the source marks `--ca-bundle-path`, `--output`, `--profile` and `--proxy` as `Required: Yes`; they are optional (each has a default or an environment-variable fallback), so they are shown as `No`.
+- Corrected from the official docs: the source marks `--app` as `Required: Yes` and shows `--notices` with default `false`. `--app` is only needed by commands that synthesize and may instead come from the `app` key in `cdk.json` (`cdk init`, `cdk doctor` and similar do not need it), so it is shown as conditional. Notices are shown by default and suppressed with `--no-notices` (see `cdk notices`), so the default is `true`.
 - Distance: CloudFormation templates themselves are covered by aws-cloudformation; Google Cloud IaC is gcp-iac; CDK for Terraform is out of scope.
 
 ## Related

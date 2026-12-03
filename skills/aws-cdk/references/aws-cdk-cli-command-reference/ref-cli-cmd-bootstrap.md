@@ -97,9 +97,23 @@ For a list of global options that work with all CDK CLI commands, see [Global op
 | `--tags, -t` | ARRAY | `[]` | Tags to add to the bootstrap stack in the format of `KEY=VALUE`. |
 | `--template` | STRING | — | Use the template from the given file instead of the built-in one. |
 | `--termination-protection` | BOOLEAN | Undefined | Toggle AWS CloudFormation termination protection on the bootstrap stack.<br>When `true`, termination protection is enabled. This prevents the bootstrap stack from being accidentally deleted.<br>To learn more about termination protection, see [Protecting a stack from being deleted](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html) in the *AWS CloudFormation User Guide*. |
-| `--toolkit-stack-name` | STRING | `CDKToolkit` | The name of the bootstrap stack to create.<br>By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.<br>The CDK CLI uses this value to verify your bootstrap stack version.<br>*Required*: Yes |
-| `--trust` | ARRAY | `[]` | The AWS account IDs that should be trusted to perform deployments into this environment.<br>The account performing the bootstrapping will always be trusted.<br>This option requires that you also provide `--cloudformation-execution-policies`.<br>You can provide this option multiple times in a single command.<br>This option applies to modern bootstrapping only.<br>To add trusted accounts to an existing bootstrap stack, you must specify all of the accounts to trust, including those that you may have previously provided. If you only provide new accounts to trust, the previously trusted accounts will be removed.<br>The following is an example that trusts two accounts:<br>`$ cdk bootstrap aws://123456789012/us-west-2 --trust 234567890123 --trust 987654321098 --cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess ⏳  Bootstrapping environment aws://123456789012/us-west-2... Trusted accounts for deployment: 234567890123, 987654321098 Trusted accounts for lookup: (none) Execution policies: arn:aws:iam::aws:policy/AdministratorAccess CDKToolkit: creating CloudFormation changeset... ✅  Environment aws://123456789012/us-west-2 bootstrapped.`<br>The modern bootstrap template effectively grants the permissions implied by the `--cloudformation-execution-policies` to any AWS account in the `--trust` list. By default, this extends permissions to read and write to any resource in the bootstrapped account. Make sure to [configure the bootstrapping stack](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-customizing.html) with policies and trusted accounts that you are comfortable with. |
+| `--toolkit-stack-name` | STRING | `CDKToolkit` | The name of the bootstrap stack to create.<br>By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.<br>The CDK CLI uses this value to verify your bootstrap stack version.<br>*Required*: No |
+| `--trust` | ARRAY | `[]` | The AWS account IDs that should be trusted to perform deployments into this environment.<br>The account performing the bootstrapping will always be trusted.<br>This option requires that you also provide `--cloudformation-execution-policies`.<br>You can provide this option multiple times in a single command.<br>This option applies to modern bootstrapping only.<br>To add trusted accounts to an existing bootstrap stack, you must specify all of the accounts to trust, including those that you may have previously provided. If you only provide new accounts to trust, the previously trusted accounts will be removed.<br>The following is an example that trusts two accounts:<br>See "Trust example" below the table.<br>The modern bootstrap template effectively grants the permissions implied by the `--cloudformation-execution-policies` to any AWS account in the `--trust` list. By default, this extends permissions to read and write to any resource in the bootstrapped account. Make sure to [configure the bootstrapping stack](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-customizing.html) with policies and trusted accounts that you are comfortable with. |
 | `--trust-for-lookup` | ARRAY | `[]` | The AWS account IDs that should be trusted to look up values in this environment.<br>Use this option to give accounts permission to synthesize stacks that will be deployed into the environment, without actually giving them permission to deploy those stacks directly.<br>You can provide this option multiple times in a single command.<br>This option applies to modern bootstrapping only. |
+
+### Trust example
+
+The following trusts two accounts:
+
+```
+$ cdk bootstrap aws://123456789012/us-west-2 --trust 234567890123 --trust 987654321098 --cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess
+⏳  Bootstrapping environment aws://123456789012/us-west-2...
+Trusted accounts for deployment: 234567890123, 987654321098
+Trusted accounts for lookup: (none)
+Execution policies: arn:aws:iam::aws:policy/AdministratorAccess
+CDKToolkit: creating CloudFormation changeset...
+✅  Environment aws://123456789012/us-west-2 bootstrapped.
+```
 
 ## Notes
 
@@ -107,6 +121,7 @@ For a list of global options that work with all CDK CLI commands, see [Global op
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "in the * AWS CloudFormation User Guide*"; "** AWS environment**"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Corrected from the official docs: the source marks `--toolkit-stack-name` as `Required: Yes` although it has the default `CDKToolkit`; it is shown as `No`. The command and output of the `--trust` example, joined in one line in the source, are split into separate lines in a code block.
 - Caution: the default execution policy is `AdministratorAccess`, and the `--trust` / `--cloudformation-execution-policies` examples use it on purpose. In real environments, narrow the execution policies and trust only the accounts that must deploy. The account IDs in the examples are placeholders.
 
 ## Related
