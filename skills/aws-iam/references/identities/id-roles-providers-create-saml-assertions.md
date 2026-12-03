@@ -36,6 +36,8 @@ For a list of possible {{region-code}} values, see the **Region** column in [AWS
 
 The following excerpt shows an example. Substitute your own values for the marked ones.
 
+Adapted (not in the official docs): `/acs/` was added to the `Recipient` URL that includes the unique identifier.
+
 ```xml
 <Subject>
   <NameID Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent">{{_cbb88bf52c2510eabe00c1642d4643f41430fe25e3}}</NameID>
@@ -203,6 +205,8 @@ The following table shows X.500 attributes.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says "/saml/{{SAMLSP4SHN3UIS2D558H46}}"; in the `Recipient` of the `Subject` example, the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) states that a sign-in URL with a unique identifier "requires /acs/ be appended to the sign-in path", so the fence uses `/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}`.
+- Corrected from the official docs: the source says "https://signin.aws.amazon.com/static/saml"; the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) gives the global sign-in endpoint as `https://signin.aws.amazon.com/saml`.
 - Caution: the `SourceIdentity` XML example in the source ends after the `AttributeValue` line without a closing `</Attribute>` tag; the fence is kept verbatim.
 - The `NameID` and `NotOnOrAfter` values and the `{{...}}` placeholders in the examples are sample values from the source.
 

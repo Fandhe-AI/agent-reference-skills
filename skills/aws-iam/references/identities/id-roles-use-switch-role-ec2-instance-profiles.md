@@ -81,6 +81,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says "API_TagInstanceProfile.html"; in the links for `ListInstanceProfileTags` and `UntagInstanceProfile`, the IAM API Reference (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfileTags.html and https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagInstanceProfile.html, retrieved 2026-12-03) has a page for each operation, so the links point to those pages.
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers instance profiles that pass an IAM role to an EC2 instance, and the borrowed fence is the trust policy of the instance profile role (EC2 as the service principal) from the related EC2 role page.
 
 ## Related

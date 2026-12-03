@@ -31,18 +31,18 @@ You also need to create appropriate claim rules in your IdP that specify AWS as 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html
 
 ```xml
-<Subject>
-  <NameID Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent">{{_cbb88bf52c2510eabe00c1642d4643f41430fe25e3}}</NameID>
-  <SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
-    <SubjectConfirmationData NotOnOrAfter="{{2013-11-05T02:06:42.876Z}}" Recipient="https://{{region-code}}.signin.aws.amazon.com/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}"/>
-  </SubjectConfirmation>
-</Subject>
+<Attribute Name="https://aws.amazon.com/SAML/Attributes/Role">
+  <AttributeValue>arn:aws:iam::{{account-number}}:role/{{role-name1}},arn:aws:iam::{{account-number}}:saml-provider/{{provider-name}}</AttributeValue>
+  <AttributeValue>arn:aws:iam::{{account-number}}:role/{{role-name2}},arn:aws:iam::{{account-number}}:saml-provider/{{provider-name}}</AttributeValue>
+  <AttributeValue>arn:aws:iam::{{account-number}}:role/{{role-name3}},arn:aws:iam::{{account-number}}:saml-provider/{{provider-name}}</AttributeValue>
+</Attribute>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_relying-party.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_relying-party.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers the relying party trust between the IdP and AWS, and the borrowed fence is an excerpt of the SAML assertion `Subject` element that the IdP sends.
+- Corrected from the official docs: the source says "https://signin.aws.amazon.com/saml"; https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html and https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (retrieved 2026-12-02) give the non-Regional SAML metadata document as `https://signin.aws.amazon.com/static/saml-metadata.xml`.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers the relying party trust between the IdP and AWS, and the borrowed fence is the SAML `Role` attribute that the claim rules of the IdP add to the assertion.
 
 ## Related
 
