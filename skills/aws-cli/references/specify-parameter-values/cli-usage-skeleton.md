@@ -244,6 +244,8 @@ LicenseSpecifications: # The license configurations.
 
 #### JSON
 
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
+
    ```JSON
    {
        "DryRun": true,
@@ -262,6 +264,8 @@ LicenseSpecifications: # The license configurations.
    ```
 
 #### YAML
+
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
 
    ```YAML
    DryRun: true
@@ -282,6 +286,8 @@ LicenseSpecifications: # The license configurations.
 
 #### JSON
 
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
+
    ```JSON
    {
        "DryRun": true,
@@ -300,6 +306,8 @@ LicenseSpecifications: # The license configurations.
    ```
 
 #### YAML
+
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
 
    ```YAML
    DryRun: true
@@ -336,11 +344,13 @@ LicenseSpecifications: # The license configurations.
    A client error (DryRunOperation) occurred when calling the RunInstances operation: Request would have succeeded, but DryRun flag is set.
    ```
 
-   The dry run error indicates that the JSON or YAML is formed correctly and that you have the required permissions for the action. It does not guarantee that every parameter value or resource state (for example, the AMI) is valid, or that the actual request will succeed. If other issues are reported in the output, fix them and repeat the previous step until the "`Request would have succeeded`" message is displayed.
+   The dry run error indicates that the JSON or YAML is formed correctly and that you have the required permissions for the action. If other issues are reported in the output, fix them and repeat the previous step until the "`Request would have succeeded`" message is displayed.
 
 1. Now you can set the `DryRun` parameter to `false` to disable dry run.
 
 #### JSON
+
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
 
    ```JSON
    {
@@ -360,6 +370,8 @@ LicenseSpecifications: # The license configurations.
    ```
 
 #### YAML
+
+   Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
 
    ```YAML
    DryRun: false
@@ -399,8 +411,9 @@ LicenseSpecifications: # The license configurations.
 
    ```YAML
    OwnerId: '123456789012'
-   ReservationId: 'r-d94a2b1'
-   Groups: []
+   ReservationId: 'r-d94a2b1',
+   Groups":
+   - ''
    Instances:
    ...
    ```
@@ -414,6 +427,8 @@ The following `aws ec2 run-instances` examples combine the use of an input file 
 #### JSON
 
 Contents of the JSON file:
+
+Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
 
 ```JSON
 {
@@ -435,6 +450,8 @@ Contents of the JSON file:
 
 Contents of the YAML file:
 
+Adapted (not in the official docs): the required `MinCount` and `MaxCount` are added with the value 1.
+
 ```YAML
 ImageId: '{{ami-dfc39aef}}'
 MinCount: 1
@@ -447,7 +464,7 @@ Monitoring:
   Enabled: true
 ```
 
-The following example uses the input file in combination with the `--dry-run` parameter to perform a dry-run of the command to confirm whether you have the required permissions and whether the file is formed correctly; this does not guarantee that every parameter value or resource state is valid.
+The following example uses the input file in combination with the `--dry-run` parameter to perform a dry-run of the command to confirm whether you have the required permissions.
 
 #### JSON
 
@@ -494,8 +511,9 @@ $ aws ec2 run-instances --cli-input-yaml file://ec2runinst.yaml {{--no-dry-run}}
 
 ```YAML
 OwnerId: '123456789012'
-ReservationId: 'r-d94a2b1'
-Groups: []
+ReservationId: 'r-d94a2b1',
+Groups":
+- ''
 Instances:
 ...
 ```
@@ -505,9 +523,10 @@ Instances:
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
-- Corrected from the official docs: the reduced `run-instances` input examples drop the required `MinCount` and `MaxCount`; they are restored with the value 1.
-- Corrected from the official docs: the source says that a successful dry run means the parameter values are valid. An Amazon EC2 `DryRunOperation` response only confirms that the request is well formed and that you have the required permissions; it does not validate every parameter value or resource state, or guarantee that the actual request succeeds. Source: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html
-- Corrected from the official docs: the two YAML `run-instances` output examples contain JSON syntax; the trailing comma after `ReservationId: 'r-d94a2b1'` is removed, the stray quotation mark in `Groups":` is removed, and the empty-string list item `- ''` is written as the empty list `Groups: []`.
+- Corrected from the official docs: the source says "ImageId"; the reduced `run-instances` input examples have no `MinCount` or `MaxCount`, but https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) shows both as "Required: Yes"; they are added with the value 1.
+- Corrected from the official docs: the source says "the parameter values are valid"; https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) shows that `DryRun` "Checks whether you have the required permissions for the operation, without actually making the request" and that the error response is `DryRunOperation` if you have the required permissions; the text says that you have the required permissions for the action.
+- Corrected from the official docs: the source says "permissions and have filled out the file with valid values"; the `DryRun` description in https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html (retrieved 2026-12-03) covers only the required permissions; the text says "permissions".
+- Caution: the two YAML `run-instances` output examples are kept as in the source and contain JSON syntax (the trailing comma after `ReservationId: 'r-d94a2b1'` and the quotation mark in `Groups":`).
 
 ## Related
 

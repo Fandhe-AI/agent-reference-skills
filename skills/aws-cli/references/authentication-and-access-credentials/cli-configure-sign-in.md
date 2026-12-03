@@ -81,6 +81,8 @@ Run the `aws login` command to authenticate using your existing AWS Management C
 1. In the browser, select your credentials to use from the displayed list and then return to your terminal.
    - If the profile you are configuring has a previously configured login session that does not match your new session, the AWS CLI prompts you to confirm that you are switching the session that corresponds to the existing profile.
 
+     Adapted (not in the official docs): the account ID in the ARN is the 12-digit example ID `123456789012`; the source's `0123456789012` has 13 digits.
+
      ```
      Profile signin is already configured to use session arn:aws:iam::{{123456789012}}:{{user/ReadOnly}}.
      Do you want to overwrite it to use arn:aws:iam::{{123456789012}}:{{user/Admin}} instead? (y/n):.
@@ -93,6 +95,8 @@ Run the `aws login` command to authenticate using your existing AWS Management C
 #### Generated configuration file
 
 These steps result in creating the `default` profile in the `config` file that looks like the following:
+
+Adapted (not in the official docs): the account ID in the ARN is the 12-digit example ID `123456789012`; the source's `0123456789012` has 13 digits.
 
 ```
 [default]
@@ -154,6 +158,8 @@ $ aws login --profile signin
 
 Then, manually configure a profile with the credential\_process option, which points back at the signin profile. Now you can configure SDKs or tools to use the process profile, which will invoke the CLI to share the credentials from the signin profile.
 
+Adapted (not in the official docs): the account ID in the ARN is the 12-digit example ID `123456789012`; the source's `0123456789012` has 13 digits.
+
 ```
 [profile signin]
 login_session = arn:aws:iam::{{123456789012}}:{{user/username}}
@@ -177,7 +183,7 @@ Additional resources are as follows.
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
 - Scope: this page covers `aws login`, which signs in with AWS Management Console credentials (root user, IAM user, or IAM federation) through a browser-based flow. IAM Identity Center sign-in uses `aws sso login` and is covered by `cli-configure-sso.md` and `cli-configure-sso-tutorial.md`. Neither is related to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
-- Adapted (not in the official docs): the source's account ID `0123456789012` in the session ARN examples has 13 digits and is not a valid account ID; it is written as the 12-digit example ID `123456789012`.
+- Corrected from the official docs: the source says "0123456789012"; https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html (retrieved 2026-12-03) shows that an AWS account ID is "A 12-digit number"; the session ARN examples use the 12-digit example ID `123456789012`.
 
 ## Related
 

@@ -186,7 +186,7 @@ These steps result in creating the `sso-session` section and named profile in th
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{ReadOnly}}
+sso_role_name = {{readOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -202,7 +202,7 @@ For dual-stack support:
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{ReadOnly}}
+sso_role_name = {{readOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -218,7 +218,7 @@ For a vanity URL, the AWS CLI writes `sso_region` automatically after the first 
 [profile {{my-dev-profile}}]
 sso_session = {{my-sso}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{ReadOnly}}
+sso_role_name = {{readOnly}}
 region = {{us-west-2}}
 output = {{json}}
 
@@ -235,7 +235,7 @@ sso_registration_scopes = {{sso:account:access}}
 sso_start_url = {{https://my-sso-portal.awsapps.com/start}}
 sso_region = {{us-east-1}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{ReadOnly}}
+sso_role_name = {{readOnly}}
 region = {{us-west-2}}
 output = {{json}}
 ```
@@ -247,7 +247,7 @@ For dual-stack support:
 sso_start_url = {{https://ssoins-1234567890abcdef.portal.us-east-1.app.aws}}
 sso_region = {{us-east-1}}
 sso_account_id = {{123456789011}}
-sso_role_name = {{ReadOnly}}
+sso_role_name = {{readOnly}}
 region = {{us-west-2}}
 output = {{json}}
 ```
@@ -404,7 +404,7 @@ For dual-stack support:
 ```
 [profile {{my-sso-profile}}]
 sso_start_url = {{https://ssoins-1234567890abcdef.portal.us-east-1.app.aws}}
-sso_region = {{us-east-1}}
+sso_region = {{us-west-2}}
 sso_account_id = {{111122223333}}
 sso_role_name = {{SSOReadOnlyRole}}
 region = {{us-west-2}}
@@ -524,7 +524,8 @@ Additional resources are as follows.
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Mechanical change: the source's bold callout labels (Note, Important, Warning) are written as GitHub alerts (`> [!NOTE]` etc.); the text is unchanged.
-- Corrected from the official docs: the generated-configuration examples use `sso_role_name = ReadOnly` to match the role selected in the wizard example (the source writes `readOnly`), and the legacy dual-stack example uses `sso_region = us-east-1` to match the `us-east-1` portal URL (the source writes `us-west-2`).
+- Source inconsistency: the source's wizard example selects the role `ReadOnly`, but the generated-configuration examples in the same source write `sso_role_name = {{readOnly}}`; both are kept as in the source.
+- Source inconsistency: the source's dual-stack `my-sso-profile` example uses the `us-east-1` portal URL with `sso_region = {{us-west-2}}`, while the other dual-stack examples in the same source pair that URL with `sso_region = {{us-east-1}}`; both are kept as in the source.
 - Scope: this page covers AWS IAM Identity Center (successor to AWS Single Sign-On) for the AWS CLI; it is unrelated to GitHub OIDC (see `github-docs`) and to the SSO / identity features of `anthropic-admin-platform` and `openai-platform-ops`.
 
 ## Related

@@ -56,6 +56,8 @@ $ aws dynamodb put-item \
     --item '{"id":{"S":"it'\''s"}}'
 ```
 
+Adapted (not in the official docs): the `{{'}}` placeholder markers around the JSON are written as plain single quotation marks so that the command runs as written.
+
 ```
 $ aws ec2 run-instances \
     --image-id ami-12345678 \
@@ -67,6 +69,8 @@ For more information on using quotes, see the user documentation for your prefer
 #### Windows command prompt
 
 The Windows command prompt requires double quotation marks `" "` to enclose the JSON data structure. Also, to prevent the command processor from misinterpreting the double quotation marks embedded in the JSON, you must also escape (precede with a backslash `\` character) each double quotation mark `"` within the JSON data structure itself, as in the following example.
+
+Adapted (not in the official docs): the `{{ }}` placeholder markers inside the quoted JSON are removed so that the command runs as written.
 
 ```
 C:\> aws ec2 run-instances ^
@@ -82,8 +86,8 @@ Only the outermost double quotation marks are not escaped.
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
 - Caution: `aws ec2 delete-key-pair --key-name=-mykey` deletes the named key pair in your account; use a throwaway key name when trying the example.
-- Corrected from the official docs: the source says to escape a single quotation mark inside single quotation marks with a backslash (`\'`); that does not work in Linux and macOS shells. Close and reopen the single quotes (`'\''`) or use `file://` input instead.
-- Corrected from the official docs: the Windows command prompt and Linux / macOS `--block-device-mappings` examples are written as plain quoted JSON without placeholder markers inside the quotes and escapes.
+- Corrected from the official docs: the source says "will need to be escaped, this is usually accomplished using a backslash before the single quote `\'`."; the POSIX Shell Command Language (https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html, section 2.2.2, retrieved 2026-12-03) shows that "A single-quote cannot occur within single-quotes."; the text says to close and reopen the single-quoted string (`'\''`).
+- Adapted (not in the official docs): the source says "{{'}}"; this marker surrounds the JSON in the Linux / macOS `--block-device-mappings` example, and the source places `{{ }}` placeholder markers around the quotes and escapes in the Windows command prompt example; the markers are removed so that the commands run as written.
 
 ## Related
 

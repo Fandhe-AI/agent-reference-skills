@@ -12,9 +12,11 @@ Many parameters used in the AWS Command Line Interface (AWS CLI) are simple stri
 $ aws ec2 create-key-pair --key-name {{my-key-pair}}
 ```
 
-Formatting for command can vary between terminals. For example, most terminals are case sensitive but Windows file paths and PowerShell are case insensitive. This means the two following command examples would yield different results on case sensitive systems, which view `MyFile*.txt` and `myfile*.txt` as **different** patterns.
+Formatting for command can vary between terminals. For example, most terminals are case sensitive but Powershell is case insensitive. This means the two following command examples would yield different results for case sensitive terminals as they view `MyFile*.txt` and `myfile*.txt` as **different** parameters.
 
-However, on a case insensitive file system such as Windows, the same patterns can match the same files. The `--include` pattern is matched by the AWS CLI itself, not by PowerShell, so the result depends on the platform's path matching rather than on the shell. The following command example demonstrates these patterns using the `aws s3 cp` command:
+However, PowerShell would process these requests as the same as it sees `MyFile*.txt` and `myfile*.txt` as the **same** parameters. The following command example demonstrates these paramaters using the `aws s3 cp` command:
+
+Adapted (not in the official docs): the source's commands copy the directory `.` without `--recursive`, and `--include` alone does not exclude any file, so the examples add `--recursive --exclude "*"`.
 
 ```
 $ aws s3 cp . s3://amzn-s3-demo-bucket/path --recursive --exclude "*" --include {{"MyFile*.txt"}}
@@ -31,7 +33,8 @@ These topics cover the most common terminal formatting rules. If you are having 
 
 - Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
 - Mechanical change: the page-internal links are written as absolute URLs of this page, list markers and heading levels are normalized to satisfy markdownlint, the tabbed sections are written as sub-headings, and the Topics list is omitted; the text is unchanged.
-- Corrected from the official docs: the `aws s3 cp . ...` examples copy a directory (`.`) without `--recursive`; they are written `--recursive --exclude "*" --include ...` so that only the matching files are copied.
+- Corrected from the official docs: the source says "$ aws s3 cp . s3://amzn-s3-demo-bucket/path --include"; https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html (retrieved 2026-12-03) shows that `--recursive` performs the command "on all files or objects under the specified directory or prefix", and https://docs.aws.amazon.com/cli/latest/reference/s3/index.html (retrieved 2026-12-03) shows that "by default, all files are included. This means that providing only an --include filter will not change what files are transferred."; the examples add `--recursive --exclude "*"`.
+- Caution: the AWS CLI matches `--include` / `--exclude` patterns itself with `fnmatch.fnmatch` (https://github.com/aws/aws-cli/blob/2.43.2/awscli/customizations/s3/filters.py, tag 2.43.2, retrieved 2026-12-03); Python documents that both parameters "are case-normalized using os.path.normcase()", which on Windows converts the pathname to lowercase and on other operating systems returns it unchanged (https://docs.python.org/3/library/fnmatch.html, https://docs.python.org/3/library/os.path.html, retrieved 2026-12-03).
 
 ## Related
 
