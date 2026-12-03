@@ -88,3 +88,13 @@
 | Versioning IAM policies | Learn how IAM policy versioning works and how changes to managed policies become new versions of the policy. | [access-policies-managed-versioning.md](./access-policies-managed-versioning.md) |
 | Edit IAM policies (console) | Edit IAM policies using the AWS Management Console. | [access-policies-manage-edit-console.md](./access-policies-manage-edit-console.md) |
 | Edit IAM policies (AWS CLI) | Edit IAM policies using the AWS Command Line Interface. | [access-policies-manage-edit-cli.md](./access-policies-manage-edit-cli.md) |
+| Edit IAM policies (AWS API) | Edit IAM policies using the AWS API. | [access-policies-manage-edit-api.md](./access-policies-manage-edit-api.md) |
+| Delete IAM policies (console) | Learn how to delete IAM policies using the console. | [access-policies-manage-delete-console.md](./access-policies-manage-delete-console.md) |
+| Delete IAM policies (AWS CLI) | Learn how to delete IAM policies using the CLI. | [access-policies-manage-delete-cli.md](./access-policies-manage-delete-cli.md) |
+| Delete IAM policies (AWS API) | Learn how to delete IAM policies using the API. | [access-policies-manage-delete-api.md](./access-policies-manage-delete-api.md) |
+| Refine permissions in AWS using last accessed information | As an administrator, you might grant permissions to IAM resources (roles, users, user groups, or policies) beyond what they require. | [access-policies-last-accessed.md](./access-policies-last-accessed.md) |
+| View last accessed information for IAM | Learn how to view last accessed information for IAM. | [access-policies-last-accessed-view-data.md](./access-policies-last-accessed-view-data.md) |
+| View last accessed information for AWS Organizations | How to view last accessed information for AWS Organizations | [access-policies-last-accessed-view-data-orgs.md](./access-policies-last-accessed-view-data-orgs.md) |
+| Example scenarios for using last accessed information | Scenarios for using information to reduce permissions | [access-policies-last-accessed-example-scenarios.md](./access-policies-last-accessed-example-scenarios.md) |
+| IAM action last accessed information services and actions (part 1 of 5) | A list of services and actions for which IAM action last accessed information is displayed. | [access-policies-last-accessed-action-last-accessed-part-1.md](./access-policies-last-accessed-action-last-accessed-part-1.md) |
+| IAM action last accessed information services and actions (part 2 of 5) | A list of services and actions for which IAM action last accessed information is displayed. | [access-policies-last-accessed-action-last-accessed-part-2.md](./access-policies-last-accessed-action-last-accessed-part-2.md) |
