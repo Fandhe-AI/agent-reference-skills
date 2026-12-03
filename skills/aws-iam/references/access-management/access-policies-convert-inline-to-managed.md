@@ -64,7 +64,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_contr
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-convert-inline-to-managed.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-convert-inline-to-managed.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; permission to attach only the matching managed policies to groups and roles, which corresponds to attaching the new managed policy in the conversion steps.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; permission to run `iam:AttachGroupPolicy` / `iam:AttachRolePolicy`, restricted to groups and roles under the `TEAM-A` path. The `Resource` restricts the attachment targets only; it has no `iam:PolicyARN` condition, so it does not limit which managed policy can be attached.
 
 ## Related
 

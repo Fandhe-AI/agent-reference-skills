@@ -25,7 +25,7 @@ Data perimeter coarse-grained controls help you achieve six distinct security ob
 - **Identity**
   - **Control objective:** Only trusted identities can access my resources / **Using:** RCP / **Applied on:** Resources
   - **Control objective:** Only trusted identities are allowed from my network / **Using:** VPC endpoint policy / **Applied on:** Network
-  - **Global condition context keys:** aws:PrincipalOrgID<br />aws:PrincipalOrgPaths<br />aws:PrincipalAccount<br />aws:PrincipalIsAwsService<br />aws:SourceOrgID<br />aws:SourceOrgPath<br />aws:SourceAccount
+  - **Global condition context keys:** aws:PrincipalOrgID<br />aws:PrincipalOrgPaths<br />aws:PrincipalAccount<br />aws:PrincipalIsAwsService<br />aws:SourceOrgID<br />aws:SourceOrgPaths<br />aws:SourceAccount
 
 - **Resources**
   - **Control objective:** Your identities can access only trusted resources / **Using:** SCP / **Applied on:** Identities
@@ -168,6 +168,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_data-perimeters.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_data-perimeters.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_resource_account_data_exch.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; a resource perimeter example (`aws:ResourceAccount` and `aws:CalledVia`); the `Sid` spelling `Reource` is as in the source.
 - Caution: the borrowed policy is a `Deny` statement with `NotAction` and `"Resource": "*"` whose scope is set only by its `Condition`; it is an intentionally broad official example, so check the condition keys and the identities it is attached to before real use.
+
+- Corrected from the official docs: the source lists `aws:SourceOrgPath` in the identity perimeter condition keys; the condition key is `aws:SourceOrgPaths` (plural), as used elsewhere on the same page.
 
 ## Related
 

@@ -72,7 +72,6 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_contr
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-choosing-managed-or-inline.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-choosing-managed-or-inline.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; permission to delete policy versions and set the default version of customer managed policies, which is how customer managed policy versions are managed and rolled back.
-- Caution: the `Allow` statement in the page's own example policy uses `"Resource": "*"` for the IAM policy-management actions; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
 
 ## Related
 

@@ -102,7 +102,7 @@ This policy does not allow users to view or manage their own MFA devices. They a
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-no-mfa.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-no-mfa.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**What does this policy do? **"; the space just inside the closing emphasis markers was removed (MD037).
-- Caution: the `Allow` statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Note: `"Resource": "*"` is kept for the account-level actions in the `AllowViewAccountInfo` statement, which do not support resource-level permissions in the IAM Service Authorization Reference (the source page says the same above); do not replace it with an ARN, because the actions would stop working. Actions that do support resource-level permissions are already scoped to the user's own ARN.
 
 ## Related
 

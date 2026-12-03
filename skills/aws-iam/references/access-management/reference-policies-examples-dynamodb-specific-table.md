@@ -6,10 +6,10 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_exam
 
 ## Signature / Usage
 
-This example shows how you might create an identity-based policy that allows full access to the `MyTable` DynamoDB table. This policy grants the permissions necessary to complete this action programmatically from the AWS API or AWS CLI. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) or [edit a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html).
+This example shows how you might create an identity-based policy that allows the actions listed below on the `MyTable` DynamoDB table. This policy grants the permissions necessary to complete this action programmatically from the AWS API or AWS CLI. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) or [edit a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html).
 
 > [!IMPORTANT]
-> This policy allows all actions that can be performed on a DynamoDB table. To review these actions, see [DynamoDB API Permissions: Actions, Resources, and Conditions Reference](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/api-permissions-reference.html) in the *Amazon DynamoDB Developer Guide*. You could provide the same permissions by listing each individual action. However, if you use the wildcard (`*`) in the `Action` element, such as `"dynamodb:List*"`, then you don't have to update your policy if DynamoDB adds a new List action. 
+> This policy allows the DynamoDB actions listed in the policy on the specified table. To review these actions, see [DynamoDB API Permissions: Actions, Resources, and Conditions Reference](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/api-permissions-reference.html) in the *Amazon DynamoDB Developer Guide*. You could provide the same permissions by listing each individual action. However, if you use the wildcard (`*`) in the `Action` element, such as `"dynamodb:List*"`, then you don't have to update your policy if DynamoDB adds a new List action. 
 
 This policy allows actions only on DynamoDB tables that exist with the specified name. To allow your users `Read` access to everything in DynamoDB, you can also attach the [AmazonDynamoDBReadOnlyAccess](https://console.aws.amazon.com/iam/home#policies/arn:aws:iam::aws:policy/AmazonDynamoDBReadOnlyAccess) AWS managed policy.
 
@@ -57,7 +57,8 @@ This policy allows actions only on DynamoDB tables that exist with the specified
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_dynamodb_specific-table.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_dynamodb_specific-table.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "in the* Amazon DynamoDB Developer Guide*"; the space just inside the emphasis markers was moved outside (MD037).
-- Caution: the `ListAndDescribe` statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Note: `"Resource": "*"` in `ListAndDescribe` is kept because those actions (`List*`, `DescribeReservedCapacity*`, `DescribeLimits`, `DescribeTimeToLive`) do not support resource-level permissions.
+- Corrected from the official docs: the policy does not allow every table action. The listed actions do not include `dynamodb:TagResource` / `dynamodb:UntagResource` and similar; and `dynamodb:DescribeStream` / `dynamodb:Get*` (`GetRecords`, `GetShardIterator`) act on stream ARNs (`arn:aws:dynamodb:*:*:table/{{MyTable}}/stream/*`), so the table ARN alone does not grant them. Check the DynamoDB actions table in the Service Authorization Reference (see the `aws-dynamodb` skill).
 
 ## Related
 

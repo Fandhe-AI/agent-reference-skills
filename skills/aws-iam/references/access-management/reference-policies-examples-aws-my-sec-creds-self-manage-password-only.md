@@ -46,7 +46,7 @@ This policy does not allow users to view the **Users** page in the IAM console o
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-password-only.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-password-only.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**What does this policy do? **"; the space just inside the closing emphasis markers was removed (MD037).
-- Caution: the `Allow` statement uses `"Resource": "*"`; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
+- Note: `"Resource": "*"` is kept only for `iam:GetAccountPasswordPolicy`, which does not support resource-level permissions in the IAM Service Authorization Reference; the password actions (`iam:GetUser`, `iam:ChangePassword`) are already scoped to the user's own ARN.
 
 ## Related
 
