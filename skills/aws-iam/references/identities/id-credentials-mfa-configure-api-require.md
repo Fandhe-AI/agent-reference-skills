@@ -265,7 +265,7 @@ In this scenario, user Anaya is an administrator in account A. User Nikhil is an
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- The example policies are intentionally broad and must be narrowed for real use: `dynamodb:*` on one table, `"Resource": "*"` for `dynamodb:ListTables`, and a bucket policy that allows `s3:PutObject` and `s3:DeleteObject` to three accounts.
+- The example policies are intentionally broad: narrow `dynamodb:*` to one table and the bucket policy that allows `s3:PutObject` and `s3:DeleteObject` to three accounts for real use. `"Resource": "*"` for `dynamodb:ListTables` is required because that action does not support resource-level permissions; do not replace it with a table ARN.
 
 ## Related
 

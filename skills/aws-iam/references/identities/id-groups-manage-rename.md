@@ -98,7 +98,7 @@ Call the following operation:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_rename.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_rename.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_users-manage-group.html (retrieved 2026-12-02): an identity-based policy that includes `iam:UpdateGroup`, the action used to rename a group; it is in the access-management category of this skill.
-- The example policy contains `"Resource": "*"` (for `iam:ListGroups`) and `iam:*Group*` on a group ARN; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- `"Resource": "*"` for `iam:ListGroups` (and `iam:ListUsers` where present) is required because list actions do not support resource-level permissions (see `references/iam-actions/iam.md`); do not replace it with an ARN. Only the group actions on a group ARN can be narrowed to specific groups.
 
 ## Related
 

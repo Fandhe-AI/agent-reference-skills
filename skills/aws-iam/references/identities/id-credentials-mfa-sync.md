@@ -161,7 +161,7 @@ IAM has an API call that performs synchronization. In this case, we recommend th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- The example policy contains `"Resource": "*"` in the `AllowListActions` and `BlockAllExceptListedIfNoMFA` statements; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- The `"Resource": "*"` for `iam:ListVirtualMFADevices` (and other list actions) is required because they do not support resource-level permissions (see `references/iam-actions/iam.md`). The `BlockAllExceptListedIfNoMFA` Deny statement is a protective guardrail that must keep `"Resource": "*"`; narrowing it would leave other resources unprotected when MFA is absent. Narrow only the Allow statements that support resource ARNs.
 - Images in the source page are not reproduced.
 
 ## Related

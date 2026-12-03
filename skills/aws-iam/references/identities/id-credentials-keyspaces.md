@@ -17,10 +17,12 @@ For more information about the permissions required to access Amazon Keyspaces, 
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html
 
+Adapted (not in the official docs): `--service-name` is changed from `bedrock.amazonaws.com` (the official Amazon Bedrock example) to `cassandra.amazonaws.com`, the service name of Amazon Keyspaces, and the placeholder user name is generalized.
+
 ```bash
 aws iam list-service-specific-credentials \
-    --service-name bedrock.amazonaws.com \
-    --user-name {{APIKeyUser_1}}
+    --service-name cassandra.amazonaws.com \
+    --user-name {{KeyspacesUser}}
 ```
 
 ### Generating Amazon Keyspaces credentials (console)
@@ -56,7 +58,7 @@ You can use the AWS API to generate Amazon Keyspaces (for Apache Cassandra) cred
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html (retrieved 2026-12-02): the AWS CLI command that lists service-specific credentials, which are the credentials created for Amazon Keyspaces.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html (retrieved 2026-12-02): the AWS CLI command that lists service-specific credentials. Adapted: the official example lists Amazon Bedrock credentials (`--service-name bedrock.amazonaws.com`); here it is pointed at Amazon Keyspaces (`cassandra.amazonaws.com`).
 
 ## Related
 

@@ -147,7 +147,7 @@ This operation does not indicate the state of the access key. The key might be a
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/securing_access-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_inline-policy.html (retrieved 2026-12-02): an inline policy that restricts where an IAM user's access keys can be used, which is one way to secure access keys.
-- The borrowed policy is an intentionally broad Deny (`"Action": "*"`, `"Resource": "*"` unless the request comes from the listed IP ranges, which are documentation example addresses); narrow it and replace the addresses with your own before real use.
+- The borrowed policy is a protective Deny (`"Action": "*"`, `"Resource": "*"` unless the request comes from the listed IP ranges); keep `"Resource": "*"` so that access from outside the expected networks is blocked for every resource, and replace only the documentation example addresses with your own.
 
 ## Related
 

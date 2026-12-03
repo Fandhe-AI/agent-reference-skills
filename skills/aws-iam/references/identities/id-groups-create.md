@@ -110,7 +110,7 @@ After you create a user group, you can [View IAM groups](https://docs.aws.amazon
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_create.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_create.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01): merged as "User groups" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam_users-manage-group.html (retrieved 2026-12-02): an identity-based policy for managing an IAM group (create, update, delete); it is in the access-management category of this skill.
-- The example policy contains `"Resource": "*"` (for `iam:ListGroups`) and `iam:*Group*` on a group ARN; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- `"Resource": "*"` for `iam:ListGroups` (and `iam:ListUsers` where present) is required because list actions do not support resource-level permissions (see `references/iam-actions/iam.md`); do not replace it with an ARN. Only the group actions on a group ARN can be narrowed to specific groups.
 - The images in the "User groups" section are not reproduced (the diagram that the text refers to).
 
 ## Related

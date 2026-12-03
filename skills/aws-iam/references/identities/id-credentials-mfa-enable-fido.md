@@ -133,7 +133,7 @@ If you don't have access to a new passkey or security key, you can enable a new 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- The example policy contains `"Resource": "*"` in the `DenyAllExceptListedIfNoMFA` statement; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- The `"Resource": "*"` in the `DenyAllExceptListedIfNoMFA` statement is a protective guardrail and must be kept; narrowing it to your own user ARN would leave other resources unprotected when MFA is absent. Narrow only Allow statements, and only for actions that support resource ARNs.
 - Images in the source page are not reproduced.
 
 ## Related

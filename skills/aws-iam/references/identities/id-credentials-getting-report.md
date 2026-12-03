@@ -185,7 +185,7 @@ You can use the AWS Management Console to download a credential report as a comm
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_iam-credential-report.html (retrieved 2026-12-02): the identity-based policy that allows generating and retrieving the credential report; it is in the access-management category of this skill.
-- The example policy contains `"Resource": "*"`; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- The `"Resource": "*"` in the example policy is required: `iam:GenerateCredentialReport` and `iam:GetCredentialReport` do not support resource-level permissions (see `references/iam-actions/iam.md`, where the resource type is not listed), so do not replace it with an ARN. Narrow only the actions that support resource ARNs.
 
 ## Related
 

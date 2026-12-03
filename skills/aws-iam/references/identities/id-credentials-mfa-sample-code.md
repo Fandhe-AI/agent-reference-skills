@@ -85,7 +85,7 @@ def list_buckets_with_session_token_with_mfa(mfa_serial_number, mfa_totp, sts_cl
 
 ### Calling AssumeRole with MFA authentication
 
-The following examples show how to call `AssumeRole` and pass MFA authentication information. The temporary security credentials returned by `AssumeRole` are then used to list all Amazon S3 buckets in the account.
+The following examples show how to call `AssumeRole`. Only the Python example passes MFA authentication information; the Bash, CLI, JavaScript and Rust examples are plain `AssumeRole` calls that do not include `SerialNumber` / `TokenCode`. The temporary security credentials returned by `AssumeRole` are then used to list all Amazon S3 buckets in the account.
 
 For more information about this scenario, see [Scenario: MFA protection for cross-account delegation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html#MFAProtectedAPI-cross-account-delegation).
 
@@ -230,6 +230,8 @@ export const client = new STSClient({ region: REGION });
 ```
 Assume the IAM role.
 
+Adapted (not in the official docs): the official example runs `console.log(response)`, which prints `SecretAccessKey` and `SessionToken`; it is changed to print only the assumed-role identity and the expiration.
+
 ```javascript
 import { AssumeRoleCommand } from "@aws-sdk/client-sts";
 
@@ -251,7 +253,7 @@ export const main = async () => {
       DurationSeconds: 900,
     });
     const response = await client.send(command);
-    console.log(response);
+    console.log(response.AssumedRoleUser, response.Credentials?.Expiration);
   } catch (err) {
     console.error(err);
   }
@@ -391,7 +393,8 @@ async fn assume_role(config: &SdkConfig, role_name: String, session_name: Option
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sample-code.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sample-code.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Dropped languages: .NET, C++, Java, PowerShell, Ruby, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- The JavaScript (v3) example logs the whole `AssumeRole` response with `console.log(response)`, which includes temporary credentials; do not write such output to shared logs.
+- Adapted from the official docs: the JavaScript (v3) example originally ran `console.log(response)`, which prints temporary credentials (`SecretAccessKey`, `SessionToken`); it now prints only `AssumedRoleUser` and `Credentials.Expiration`.
+- The Bash, CLI, JavaScript (v3), JavaScript (v2) and Rust `AssumeRole` examples do not pass `SerialNumber` / `TokenCode`; they are plain `AssumeRole` examples. Only the Python `AssumeRole` example (and the `GetSessionToken` examples) pass MFA information. To require MFA, add `--serial-number` and `--token-code` (CLI) or `SerialNumber` and `TokenCode` (SDKs) to the call.
 
 ## Related
 

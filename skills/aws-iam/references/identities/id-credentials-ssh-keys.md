@@ -117,7 +117,7 @@ The AWS CLI credential helper is not compatible with other credential helper sys
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage-pass-accesskeys-ssh.html (retrieved 2026-12-02): a policy that includes the SSH public key actions (`iam:UploadSSHPublicKey`, `iam:ListSSHPublicKeys`, ...); it is in the access-management category of this skill.
-- The example policy contains `"Resource": "*"`; it is intentionally broad and must be narrowed (for example to your own user or resource ARNs) for real use.
+- The `"Resource": "*"` in the example policy is required: `iam:GetAccountPasswordPolicy` and `iam:GetAccountSummary` do not support resource-level permissions (see `references/iam-actions/iam.md`, where the resource type is not listed), so do not replace it with an ARN. Narrow only the actions that support resource ARNs.
 
 ## Related
 

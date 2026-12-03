@@ -24,10 +24,28 @@ AWS requires a virtual MFA app that produces a six-digit OTP. For a list of virt
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_physical.html
 
+Adapted (not in the official docs): the policy for a physical device is extended for a virtual MFA device with an `AllowManageOwnVirtualMFADevice` statement (`iam:CreateVirtualMFADevice` on `arn:aws:iam::*:mfa/${aws:username}`), `iam:ListVirtualMFADevices` and `iam:CreateVirtualMFADevice` in the Allow and `NotAction` lists, and the protective Deny `Resource` is `"*"`.
+
 ```json
 {
-    "Version":"2012-10-17",
+    "Version": "2012-10-17",
     "Statement": [
+        {
+            "Sid": "AllowManageOwnVirtualMFADevice",
+            "Effect": "Allow",
+            "Action": [
+                "iam:CreateVirtualMFADevice"
+            ],
+            "Resource": "arn:aws:iam::*:mfa/${aws:username}"
+        },
+        {
+            "Sid": "AllowListVirtualMFADevices",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListVirtualMFADevices"
+            ],
+            "Resource": "*"
+        },
         {
             "Sid": "AllowManageOwnUserMFA",
             "Effect": "Allow",
@@ -44,12 +62,14 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentia
             "Sid": "DenyAllExceptListedIfNoMFA",
             "Effect": "Deny",
             "NotAction": [
+                "iam:CreateVirtualMFADevice",
                 "iam:EnableMFADevice",
                 "iam:GetUser",
                 "iam:ListMFADevices",
+                "iam:ListVirtualMFADevices",
                 "iam:ResyncMFADevice"
             ],
-            "Resource": "arn:aws:iam::*:user/${aws:username}",
+            "Resource": "*",
             "Condition": {
                 "BoolIfExists": {
                     "aws:MultiFactorAuthPresent": "false"
@@ -118,7 +138,7 @@ Your AWS account root user and IAM users can register up to **eight** MFA device
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_physical.html (retrieved 2026-12-02): the permissions policy for an IAM user to enable and manage their own MFA device, which also applies to a virtual MFA device.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_physical.html (retrieved 2026-12-02): the permissions policy for an IAM user to enable and manage their own MFA device, which also applies to a virtual MFA device. Adapted: the policy lacks `iam:CreateVirtualMFADevice` (on an `mfa` resource) and `iam:ListVirtualMFADevices`, which creating a virtual device needs, so those were added; the protective Deny keeps `"Resource": "*"` and should not be narrowed.
 
 ## Related
 
