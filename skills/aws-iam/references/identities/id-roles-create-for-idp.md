@@ -110,6 +110,7 @@ The steps to create a role for the supported identity providers (OIDC or SAML) f
 
 ## Notes
 
+- Source inconsistency: the source says the example "allows any user in the `123456789012` account to assume the role", but the trust policy shown trusts `cognito-identity.amazonaws.com` with `sts:AssumeRoleWithWebIdentity`, so only users with tokens from the Amazon Cognito identity pool in the `cognito-identity.amazonaws.com:aud` condition can assume the role; the sentence is kept as written.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Distance: GitHub Actions workflow setup is covered by the github-docs skill, and Claude Console / OpenAI organization administration by anthropic-admin-platform / openai-platform-ops; this page covers only the AWS IAM side.
 

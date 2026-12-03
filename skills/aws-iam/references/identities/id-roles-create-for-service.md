@@ -171,9 +171,9 @@ Creating a role from the AWS CLI involves multiple steps. When you use the conso
 
 1. Attach a managed permissions policy to the role: [aws iam attach-role-policy](https://docs.aws.amazon.com/cli/latest/reference/iam/attach-role-policy.html).
 
-   For example, the following `attach-role-policy` command attaches the AWS managed policy named `ReadOnlyAccess` to the IAM role named `ReadOnlyRole`:
+   For example, the following `attach-role-policy` command attaches the AWS managed policy named `ReadOnlyAccess` to the IAM role named `Test-Role`:
 
-   `aws iam attach-role-policy --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess --role-name ReadOnlyRole`
+   `aws iam attach-role-policy --policy-arn arn:aws:iam::aws:policy/ReadOnlyAccess --role-name Test-Role`
 
     or
 
@@ -284,7 +284,7 @@ If you are going to use the role with Amazon EC2 or another AWS service that use
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `attach-role-policy` example targets a role named `ReadOnlyRole`, not the `Test-Role` created in step 1; use your own role name in `--role-name`.
+- Adapted (not in the official docs): the source says "ReadOnlyRole"; changed to `Test-Role` so that the `attach-role-policy` example targets the role created in step 1.
 - Corrected from the official docs: the source says "you can specify a file location"; https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html (retrieved 2026-12-03) shows that `AssumeRolePolicyDocument` is a string ("you must provide a JSON policy that has been converted to a string"); reading the policy from a file with `file://` is an AWS CLI feature (https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-file.html, retrieved 2026-12-03).
 - `"Resource": "*"` in the examples and the `AdministratorAccess` managed policy mentioned in the source are intentionally broad; narrow the permissions to the actions and resources the service needs before real use.
 
