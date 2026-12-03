@@ -26,7 +26,7 @@ The following example policy grants permission to call `AssumeRole` for the `Upd
   "Statement": [{
     "Effect": "Allow",
     "Action": "sts:AssumeRole",
-    "Resource": "arn:aws:iam::123123123123:role/UpdateAPP"
+    "Resource": "arn:aws:iam::123123123123:role/UpdateApp"
   }]
 }
 ```

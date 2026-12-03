@@ -27,7 +27,9 @@ This procedure denies permissions to **all** IAM role sessions associated with a
 - External user identities with permissions to access AWS resources in your account
 - Users who have been authenticated in a mobile or web application with an OIDC provider
 
-To change or remove the permissions assigned to the temporary security credentials obtained by calling `AssumeRole`, `AssumeRoleWithSAML`, or `AssumeRoleWithWebIdentity`, `GetFederationToken`, or `GetSessionToken`, you can edit or delete the identity-based policy that defines the permissions for the role.
+To change or remove the permissions assigned to the temporary security credentials obtained by calling `AssumeRole`, `AssumeRoleWithSAML`, or `AssumeRoleWithWebIdentity`, you can edit or delete the identity-based policy that defines the permissions for the role.
+
+Adapted (not in the official docs): credentials from `GetFederationToken` or `GetSessionToken` are issued from an IAM user, not a role, so editing or deleting a role does not revoke them. To stop them, add an explicit deny to the policy of the issuing IAM user (see the `aws:userid` and `aws:PrincipalArn` procedures below, and [Change permissions for an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html)).
 
 > [!IMPORTANT]
 > If there's a resource-based policy that allows the principal access, you must also add an explicit deny for that resource. See [Deny access to a specific principal with resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html#deny-access-with-resource-based) for details.

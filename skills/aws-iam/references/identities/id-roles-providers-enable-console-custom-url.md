@@ -170,6 +170,8 @@ Both examples use the [AWS SDK for Python (Boto3)](https://aws.amazon.com/tools/
 
 Do not include `SessionDuration` if your `AssumeRoleSession` credentials are from role chaining. If you include `SessionDuration`, the operation will fail.
 
+Adapted (not in the official docs): the examples below assume the calling credentials are long-term (for example an IAM user); if they are temporary credentials (EC2 instance metadata, role chaining), delete the `SessionDuration` line. The GET example does not print the final URL because it embeds the `SigninToken`; return it only to the authenticated user over HTTPS (for example as a 302 redirect).
+
 #### Use GET Requests
 
 ```python
@@ -229,8 +231,6 @@ request_parameters += "&Destination=" + quote_plus_function("https://console.aws
 request_parameters += "&SigninToken=" + signin_token["SigninToken"]
 request_url = "https://signin.aws.amazon.com/federation" + request_parameters
 
-# Send final URL to stdout
-print (request_url)
 ```
 
 #### Use POST Requests
@@ -326,6 +326,7 @@ input("Press Enter to close the browser window...")
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Dropped languages: Java, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted from the official docs: the GET example's final `print (request_url)` was removed so the `SigninToken` URL is not written to stdout or logs; the Python examples are valid for long-term calling credentials only, since `SessionDuration` fails under role chaining.
 - Caution: the sign-in token URL and the temporary credentials embedded in the examples are sensitive; the page's own `Important` callout tells you to treat the URL as a secret. The values in the examples are AWS documentation placeholders.
 
 ## Related
