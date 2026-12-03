@@ -196,11 +196,12 @@ This topic explains how to create a template from resources that were scanned us
 
    If successful, this command returns the following.
 
+   Adapted (not in the official docs): the response is corrected from `"Arn"` and `"Name"` to `"GeneratedTemplateId"`, the only member of `CreateGeneratedTemplateOutput`.
+
    ```json
    {
-     "Arn":
-       "arn:aws:cloudformation:{{region}}:{{account-id}}:generatedtemplate/{{7fc8512c-d8cb-4e02-b266-d39c48344e48}}",
-     "Name": "{{MyTemplate}}"
+     "GeneratedTemplateId":
+       "arn:aws:cloudformation:{{region}}:{{account-id}}:generatedtemplate/{{7fc8512c-d8cb-4e02-b266-d39c48344e48}}"
    }
    ```
 
@@ -210,6 +211,7 @@ This topic explains how to create a template from resources that were scanned us
 - Source inconsistency: the source's example output shows `"RoleId": "arn:aws::iam::{{account-id}}:role/MyAppIAMRole"` (a doubled colon after `aws`, and an ARN under `RoleId`); the primary identifier of `AWS::IAM::Role` in the CloudFormation resource type reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html) is `RoleName`, so `ResourceIdentifier` takes `{"RoleName": "<role name>"}`. The two fences containing it are adapted to `"RoleName": "MyAppIAMRole"`.
 - Source inconsistency: the source's `AWS::EKS::Nodegroup` `ResourceIdentifier` examples give only `NodegroupName`; the primary identifier of `AWS::EKS::Nodegroup` is `ClusterName` plus `NodegroupName` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-nodegroup.html), so both fences add `"ClusterName": "MyAppClusterName"`.
 - Source inconsistency: the source's `AWS::EKS::Cluster` `ResourceIdentifier` examples use `ClusterName`; the primary identifier of `AWS::EKS::Cluster` is `Name` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-eks-cluster.html), so the three fences use `"Name": "MyAppClusterName"`. The `ClusterName` in `AWS::EKS::Nodegroup` identifiers is unchanged.
+- Source inconsistency: the source's `create-generated-template` response example shows `"Arn"` and `"Name"`; the response of `CreateGeneratedTemplate` has only `GeneratedTemplateId`. The AWS CloudFormation API Reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateGeneratedTemplate.html, retrieved 2026-12-03) states "The following element is returned by the service." followed by `GeneratedTemplateId` ("The ID of the generated template."), and the example in the Smithy model (`smithy.api#examples` of `CreateGeneratedTemplate`, api-models-aws `5f67801665323ce243c208079783ed895324e99a`) returns `GeneratedTemplateId` with the generated template ARN. The response fence is adapted to `"GeneratedTemplateId"` with the source's ARN value.
 
 ## Related
 
