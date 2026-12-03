@@ -229,40 +229,49 @@ def teardown(user, role, policy=None):
     :param role: The demo role, or None if it was not created.
     :param policy: The demo policy, or None if it was not created.
     """
-    try:
-        if role is not None:
-            for attached in role.attached_policies.all():
-                role.detach_policy(PolicyArn=attached.arn)
-                print(f"Detached {attached.policy_name}.")
-            role.delete()
-            print(f"Deleted {role.name}.")
-        if policy is not None:
-            policy_name = policy.policy_name
-            policy.delete()
-            print(f"Deleted {policy_name}.")
-    except ClientError as error:
-        print(
-            "Couldn't detach policy, delete policy, or delete role. Here's why: "
-            f"{error.response['Error']['Message']}"
-        )
-        raise
+    errors = []
 
-    if user is None:
-        return
-    try:
-        for user_pol in user.policies.all():
-            user_pol.delete()
-            print("Deleted inline user policy.")
-        for key in user.access_keys.all():
-            key.delete()
-            print("Deleted user's access key.")
-        user.delete()
-        print(f"Deleted {user.name}.")
-    except ClientError as error:
-        print(
-            "Couldn't delete user policy or delete user. Here's why: "
-            f"{error.response['Error']['Message']}"
-        )
+    def attempt(description, step):
+        # Each deletion is attempted independently; errors are reported at the end.
+        try:
+            step()
+            print(description)
+        except ClientError as error:
+            errors.append(f"{description} failed: {error.response['Error']['Message']}")
+
+    if role is not None:
+        try:
+            attached_policies = list(role.attached_policies.all())
+        except ClientError as error:
+            attached_policies = []
+            errors.append(f"Listing attached policies failed: {error.response['Error']['Message']}")
+        for attached in attached_policies:
+            attempt(
+                f"Detached {attached.policy_name}.",
+                lambda attached=attached: role.detach_policy(PolicyArn=attached.arn),
+            )
+        attempt(f"Deleted {role.name}.", role.delete)
+    if policy is not None:
+        policy_name = policy.policy_name
+        attempt(f"Deleted {policy_name}.", policy.delete)
+
+    if user is not None:
+        try:
+            user_policies = list(user.policies.all())
+            access_keys = list(user.access_keys.all())
+        except ClientError as error:
+            user_policies, access_keys = [], []
+            errors.append(f"Listing user policies or keys failed: {error.response['Error']['Message']}")
+        for user_pol in user_policies:
+            attempt("Deleted inline user policy.", user_pol.delete)
+        for key in access_keys:
+            attempt("Deleted user's access key.", key.delete)
+        attempt(f"Deleted {user.name}.", user.delete)
+
+    if errors:
+        print("Some clean-up steps failed:")
+        for message in errors:
+            print(f"  {message}")
 
 def usage_demo():
     """Drives the demonstration."""
@@ -447,9 +456,9 @@ async fn run_iam_operations(
 
     let inline_policy_name = format!("{}{}", "iam_demo_inline_policy_", uuid);
     let inline_policy_document = inline_policy_document.replace("{}", assume_role_role.arn());
-    created.inline_policy_name = Some(inline_policy_name.clone());
     iam_service::create_user_policy(client, user, &inline_policy_name, &inline_policy_document)
         .await?;
+    created.inline_policy_name = Some(inline_policy_name.clone());
     println!("Created inline policy.");
 
     //First, fail to list the buckets with the user.
@@ -520,35 +529,68 @@ async fn run_iam_operations(
 }
 
 async fn clean_up(client: &iamClient, created: Created) -> Result<(), iamError> {
+    // Each deletion is attempted independently; the last error is returned at the end.
+    let mut last_error: Option<iamError> = None;
+
     if let (Some(role), Some(policy), true) = (&created.role, &created.policy, created.policy_attached) {
-        iam_service::detach_role_policy(
+        if let Err(e) = iam_service::detach_role_policy(
             client,
             role.role_name(),
             policy.arn().unwrap_or_default(),
         )
-        .await?;
+        .await
+        {
+            println!("{:?}", e);
+            last_error = Some(e);
+        }
     }
     if let Some(policy) = created.policy {
-        iam_service::delete_policy(client, policy).await?;
+        if let Err(e) = iam_service::delete_policy(client, policy).await {
+            println!("{:?}", e);
+            last_error = Some(e);
+        }
     }
     if let Some(role) = &created.role {
-        iam_service::delete_role(client, role).await?;
-        println!("Deleted role {}", role.role_name());
+        match iam_service::delete_role(client, role).await {
+            Ok(_) => println!("Deleted role {}", role.role_name()),
+            Err(e) => {
+                println!("{:?}", e);
+                last_error = Some(e);
+            }
+        }
     }
     if let (Some(user), Some(key)) = (&created.user, &created.key) {
-        iam_service::delete_access_key(client, user, key).await?;
-        println!("Deleted key for {}", key.user_name());
+        match iam_service::delete_access_key(client, user, key).await {
+            Ok(_) => println!("Deleted key for {}", key.user_name()),
+            Err(e) => {
+                println!("{:?}", e);
+                last_error = Some(e);
+            }
+        }
     }
     if let (Some(user), Some(name)) = (&created.user, &created.inline_policy_name) {
-        iam_service::delete_user_policy(client, user, name).await?;
-        println!("Deleted inline user policy: {}", name);
+        match iam_service::delete_user_policy(client, user, name).await {
+            Ok(_) => println!("Deleted inline user policy: {}", name),
+            Err(e) => {
+                println!("{:?}", e);
+                last_error = Some(e);
+            }
+        }
     }
     if let Some(user) = &created.user {
-        iam_service::delete_user(client, user).await?;
-        println!("Deleted user {}", user.user_name());
+        match iam_service::delete_user(client, user).await {
+            Ok(_) => println!("Deleted user {}", user.user_name()),
+            Err(e) => {
+                println!("{:?}", e);
+                last_error = Some(e);
+            }
+        }
     }
 
-    Ok(())
+    match last_error {
+        Some(e) => Err(e),
+        None => Ok(()),
+    }
 }
 ```
 - For API details, see the following topics in *AWS SDK for Rust API reference*.
@@ -573,6 +615,7 @@ async fn clean_up(client: &iamClient, created: Created) -> Result<(), iamError> 
 - Caution: the scenario creates an IAM user, an access key, a role and policies, uses the access key to call AWS, and then deletes them. Run it only in a disposable test account, and see the Warning in part 1 about not using IAM users for authentication.
 - Adapted from the official docs: the example policies for `s3:ListAllMyBuckets` (Python `PolicyDocument`, Rust `list_all_buckets_policy_document`) use `"Resource": "*"` instead of `"arn:aws:s3:::*"`, because this account-level action does not support resource-level permissions and the original ARN would not grant it; the policy is still broad, so narrow it before using it outside a test account.
 - Adapted from the official docs: Python (`setup` / `teardown` / `usage_demo`) and Rust (`Created` / `clean_up`) now track the access key, role, policy and user from the moment each is created and remove them after a failure as well as after success; in the source, cleanup ran only when `setup` succeeded (Python) or at the end of the success path (Rust).
+- Adapted from the official docs: Python `teardown` and Rust `clean_up` attempt each deletion independently and report failures at the end, so one failed deletion does not skip the access key or user deletion; the Rust `inline_policy_name` is recorded only after `create_user_policy` succeeds.
 - Caution: the Rust scenario prints the SDK configuration and the `AssumeRole` response with `{:?}` (`Fail config`, `Assumed role`, `succeed config`). Review that output before sharing logs, because the scenario handles access keys and temporary credentials; the source does not state what those debug outputs contain.
 - The source page also has a Ruby tab at this position; it is not reproduced.
 

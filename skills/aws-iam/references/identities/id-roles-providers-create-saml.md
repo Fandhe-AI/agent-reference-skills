@@ -192,7 +192,7 @@ After you create a SAML identity provider, set up the relying party trust with y
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
 
-Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+Adapted (not in the official docs): `ForAllValues:StringLike` evaluates to true when the attribute key is absent, so a `Null` condition was added to require that `saml:edupersonaffiliation` is present.
 
 ```json
 {
@@ -216,6 +216,7 @@ Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the SAML example policy adds a `Null` condition requiring `saml:edupersonaffiliation` to be present, because `ForAllValues:StringLike` evaluates to true when the attribute key is absent.
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers creating a SAML identity provider, and the borrowed fence is a role trust policy that names the `saml-provider` ARN as the federated principal.
 - Caution: the procedures for deleting an IAM SAML identity provider (console, `aws iam delete-saml-provider`, `DeleteSAMLProvider`) and for removing an expired SAML encryption key remove existing federation configuration. Run them only against the provider or key you intend to remove.
 

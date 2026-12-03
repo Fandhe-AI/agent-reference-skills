@@ -18,7 +18,7 @@ For more details, see the [IAM Partners](https://aws.amazon.com/iam/partners/) p
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
 
-Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+Adapted (not in the official docs): `ForAllValues:StringLike` evaluates to true when the attribute key is absent, so a `Null` condition was added to require that `saml:edupersonaffiliation` is present.
 
 ```json
 {
@@ -69,6 +69,7 @@ Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml_3rd-party.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml_3rd-party.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the SAML example policy adds a `Null` condition requiring `saml:edupersonaffiliation` to be present, because `ForAllValues:StringLike` evaluates to true when the attribute key is absent.
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists third-party SAML solutions, and the borrowed fence is a role trust policy used for federation from a SAML IdP.
 
 ## Related

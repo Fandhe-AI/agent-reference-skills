@@ -12,7 +12,7 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-rol
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javascriptv3/example_code/iam#code-examples). 
 Create an IAM user and a role that grants permission to list Amazon S3 buckets. The user has rights only to assume the role. After assuming the role, use temporary credentials to list buckets for the account.  
 
-Adapted (not in the official docs): `createUser` returns the recreated user and stops when an existing user is not recreated (so the clean-up never deletes a user this run did not create); `main` tracks the resources it creates and removes them in a `finally` block so a mid-run failure does not leave an access key, role or policy behind.
+Adapted (not in the official docs): `createUser` returns the recreated user and stops when an existing user is not recreated (so the clean-up never deletes a user this run did not create); `main` tracks the resources it creates and removes them in a `finally` block (each deletion attempted independently, failures reported at the end) so a mid-run failure does not leave an access key, role or policy behind.
 
 ```javascript
 import {
@@ -242,33 +242,57 @@ export const main = async (confirmAll = false) => {
     );
   } finally {
     // Clean up only what this run created, even if a step above failed.
+    // Each deletion is attempted independently; errors are reported at the end.
+    const cleanupErrors = [];
+    const attempt = async (step) => {
+      try {
+        await step();
+      } catch (err) {
+        cleanupErrors.push(err);
+      }
+    };
+
     if (rolePolicyAttached) {
-      await iamClient.send(
-        new DetachRolePolicyCommand({
-          PolicyArn: policy.Arn,
-          RoleName: role.RoleName,
-        }),
+      await attempt(() =>
+        iamClient.send(
+          new DetachRolePolicyCommand({
+            PolicyArn: policy.Arn,
+            RoleName: role.RoleName,
+          }),
+        ),
       );
     }
 
     if (policy?.Arn) {
-      await iamClient.send(new DeletePolicyCommand({ PolicyArn: policy.Arn }));
-    }
-
-    if (role?.RoleName) {
-      await iamClient.send(new DeleteRoleCommand({ RoleName: role.RoleName }));
-    }
-
-    if (accessKeyId) {
-      await iamClient.send(
-        new DeleteAccessKeyCommand({
-          UserName: userName,
-          AccessKeyId: accessKeyId,
-        }),
+      await attempt(() =>
+        iamClient.send(new DeletePolicyCommand({ PolicyArn: policy.Arn })),
       );
     }
 
-    await iamClient.send(new DeleteUserCommand({ UserName: userName }));
+    if (role?.RoleName) {
+      await attempt(() =>
+        iamClient.send(new DeleteRoleCommand({ RoleName: role.RoleName })),
+      );
+    }
+
+    if (accessKeyId) {
+      await attempt(() =>
+        iamClient.send(
+          new DeleteAccessKeyCommand({
+            UserName: userName,
+            AccessKeyId: accessKeyId,
+          }),
+        ),
+      );
+    }
+
+    await attempt(() =>
+      iamClient.send(new DeleteUserCommand({ UserName: userName })),
+    );
+
+    if (cleanupErrors.length > 0) {
+      console.error("Some clean-up steps failed:", cleanupErrors);
+    }
   }
 };
 

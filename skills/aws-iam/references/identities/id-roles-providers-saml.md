@@ -92,7 +92,7 @@ The roles that you create in IAM define what SAML federated principals from your
 
 #### JSON
 
-Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+Adapted (not in the official docs): `ForAllValues:StringLike` evaluates to true when the attribute key is absent, so a `Null` condition was added to require that `saml:edupersonaffiliation` is present.
 
 ```json
 {
@@ -115,7 +115,7 @@ Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが
 
 #### JSON
 
-Adapted (not in the official docs): `ForAllValues:StringLike` は属性キーが無い場合も true になるため、`Null` 条件で `saml:edupersonaffiliation` の存在を要求した。
+Adapted (not in the official docs): `ForAllValues:StringLike` evaluates to true when the attribute key is absent, so a `Null` condition was added to require that `saml:edupersonaffiliation` is present.
 
 ```json
 {
@@ -235,6 +235,7 @@ For more information about mapping assertions from the IdP to policy keys, see [
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the SAML example policy adds a `Null` condition requiring `saml:edupersonaffiliation` to be present, because `ForAllValues:StringLike` evaluates to true when the attribute key is absent.
 - Figure not reproduced: the source page has an image (Getting temporary security credentials based on a SAML assertion); the text around it describes the same content.
 - Each example policy appears twice in the source as two consecutive `JSON` tabs; the second tab of each pair uses `arn:aws-cn` and `signin.amazonaws.cn` values. Both tabs are kept in order under their `JSON` label.
 
