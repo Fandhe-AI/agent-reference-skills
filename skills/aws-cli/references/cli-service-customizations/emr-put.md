@@ -76,6 +76,8 @@ aws emr put \
 
 Output:
 
+Adapted (not in the official docs): `StrictHostKeyChecking=no` in the source output example is replaced with `accept-new` so the host key is still verified after the first connection.
+
 ```
 scp -r -o StrictHostKeyChecking=accept-new -i /home/local/user/.ssh/mykey.pem /home/local/user/scripts/healthcheck.sh hadoop@ec2-52-52-41-150.us-west-2.compute.amazonaws.com:/home/hadoop/bin/healthcheck.sh
 ```
@@ -87,7 +89,7 @@ For more information, see [Connect to an Amazon EMR cluster](https://docs.aws.am
 - Source: https://docs.aws.amazon.com/cli/latest/reference/emr/put.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/emr/put.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
-- Caution: the source text and example use `StrictHostKeyChecking=no`, which connects without verifying the host key; it is shown as the source's example only and should not be used in production. The Output examples on the other EMR SSH-based pages use `accept-new`.
+- Adapted from the official docs: the source Output example uses `StrictHostKeyChecking=no`, which connects without verifying the host key; it is changed to `accept-new` for safety, and the Output example above shows `accept-new`. The `--ssh-options` description keeps the source's `StrictHostKeyChecking=no` text, which should not be used in production.
 
 ## Related
 
