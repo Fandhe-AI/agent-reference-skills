@@ -132,9 +132,12 @@ The value in the `AttributeValue` element must be between 2 and 256 characters l
 
 To pass a source identity attribute, include the `AttributeValue` element that specifies the value of the source identity. For example, to pass the source identity `Diego` use the following attribute.
 
+Adapted (not in the official docs): the closing `</Attribute>` tag was added.
+
 ```xml
 <Attribute Name="https://aws.amazon.com/SAML/Attributes/SourceIdentity">
   <AttributeValue>Diego</AttributeValue>
+</Attribute>
 ```
 
 ### Mapping SAML attributes to AWS trust policy context keys
@@ -207,7 +210,8 @@ The following table shows X.500 attributes.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Corrected from the official docs: the source says "/saml/{{SAMLSP4SHN3UIS2D558H46}}"; in the `Recipient` of the `Subject` example, the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) states that a sign-in URL with a unique identifier "requires /acs/ be appended to the sign-in path", so the fence uses `/saml/acs/{{SAMLSP4SHN3UIS2D558H46}}`.
 - Corrected from the official docs: the source says "https://signin.aws.amazon.com/static/saml"; the same page (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_assertions.html, retrieved 2026-12-02) gives the global sign-in endpoint as `https://signin.aws.amazon.com/saml`.
-- Caution: the `SourceIdentity` XML example in the source ends after the `AttributeValue` line without a closing `</Attribute>` tag; the fence is kept verbatim.
+- Adapted (not in the official docs): the `SourceIdentity` XML example in the source ends after the `AttributeValue` line without a closing `</Attribute>` tag; the tag was added so that the element is well-formed, as in the other `Attribute` examples on this page.
+- Caution: in the X.500 attributes table, the source gives `2.4.5.42` for `givenName`, `0.9.2342.19200300100.1.1` for `uid` and `0.9.2342.19200300100.1.3` for `mail`; the object table of OpenSSL 4.0.3 (checked locally on 2026-12-03 with `openssl asn1parse -genstr OID:<name>`) encodes these attributes as `2.5.4.42` (`givenName`), `0.9.2342.19200300.100.1.1` (`userId`) and `0.9.2342.19200300.100.1.3` (`rfc822Mailbox`). No AWS page confirms the values, so the table is kept verbatim.
 - The `NameID` and `NotOnOrAfter` values and the `{{...}}` placeholders in the examples are sample values from the source.
 
 ## Related
