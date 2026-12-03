@@ -1,0 +1,58 @@
+---
+source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html
+---
+
+# AWS: Denies access to AWS based on the requested Region
+
+## Signature / Usage
+
+This example shows how you might create an identity-based policy that denies access to any actions outside the Regions specified using the [`aws:RequestedRegion` condition key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requestedregion), except for actions in the services specified using `NotAction`. This policy defines permissions for programmatic and console access. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) or [edit a policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html).
+
+This policy uses the `NotAction` element with the `Deny` effect, which explicitly denies access to all of the actions *not* listed in the statement. Actions in the CloudFront, IAM, Route 53, and Support services should not be denied because these are popular AWS global services with a single endpoint that is physically located in the `us-east-1` Region. Because all requests to these services are made to the `us-east-1` Region, the requests would be denied without the `NotAction` element. Edit this element to include actions for other AWS global services that you use, such as `budgets`, `globalaccelerator`, `importexport`, `organizations`, or `waf`. Some other global services, such as Amazon Q Developer in chat applications and AWS Device Farm, are global services with endpoints that are physically located in the `us-west-2` region. To learn about all of the services that have a single global endpoint, see [AWS Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *AWS General Reference*. For more information about using the `NotAction` element with the `Deny` effect, see [IAM JSON policy elements: NotAction](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html). 
+
+> [!IMPORTANT]
+> This policy does not allow any actions. Use this policy in combination with other policies that allow specific actions. 
+
+### JSON
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DenyAllOutsideRequestedRegions",
+            "Effect": "Deny",
+            "NotAction": [
+                "{{cloudfront:*",
+                "iam:*",
+                "organizations:*",
+                "route53:*",
+                "support:*}}"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringNotEquals": {
+                    "aws:RequestedRegion": [
+                        "{{eu-central-1",
+                        "eu-west-1",
+                        "eu-west-2",
+                        "eu-west-3}}"
+                    ]
+                }
+            }
+        }
+    ]
+}
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-requested-region.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Caution: the `Deny` statement uses `NotAction` with service wildcards (for example `iam:*`) and `"Resource": "*"`, limited only by its `Condition`; it is an intentionally broad official example, so check the condition and the identities it is attached to before real use.
+
+## Related
+
+- [access-management](./README.md)
+- [Example IAM identity-based policies](./access-policies-examples.md)
+- [AWS: Allows IAM users to manage their own password, access keys, and SSH public keys on the Security credentials page](./reference-policies-examples-aws-my-sec-creds-self-manage-pass-accesskeys-ssh.md)
+- [AWS: Denies access to AWS based on the source IP](./reference-policies-examples-aws-deny-ip.md)
