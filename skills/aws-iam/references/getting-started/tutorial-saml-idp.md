@@ -26,7 +26,7 @@ To create the SAML IdP, create a CloudFormation template and use it to create a 
 
 First, create the CloudFormation template.
 
-1. In the [Template](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp.html#tutorial_saml-idp-template) section, choose the copy icon on the **JSON** or **YAML** tab to copy the template contents.
+1. In the [CloudFormation template](#cloudformation-template) section of this page, copy the **JSON** or **YAML** template contents. Do not use the template on the official AWS page, because it lacks `NoEcho` on the private key parameter.
 
 1. Paste the template contents into a new file.
 

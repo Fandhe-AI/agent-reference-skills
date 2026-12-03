@@ -29,7 +29,7 @@ To create the SAML IdP and federated role, you'll create a CloudFormation templa
 
 First, create the CloudFormation template.
 
-1. In the [Template](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp-and-federated-role.html#tutorial_saml-idp-and-federated-role-template) section, click the copy icon on the **JSON** or **YAML** tab to copy the template contents.
+1. In the [CloudFormation template](#cloudformation-template) section of this page, copy the **JSON** or **YAML** template contents. Do not use the template on the official AWS page, because it lacks `NoEcho` on the private key parameter and uses `sts:AssumeRole` in the role trust policy.
 
 1. Paste the template contents into a new file.
 
