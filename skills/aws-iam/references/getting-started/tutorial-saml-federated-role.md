@@ -168,6 +168,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### JSON
 
+Adapted (not in the official docs): `ManagedPolicyArns` is changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries that resolve to `AWS::NoValue` when a `RoleManagedPolicy` parameter is empty, because splitting an empty joined string yields `[""]`, an invalid policy ARN, and role creation fails when all five parameters are left empty.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
@@ -266,23 +268,13 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
             }
           ]
         },
-        "ManagedPolicyArns": {
-          "Fn::Split": [
-            ",",
-            {
-              "Fn::Join": [
-                ",",
-                [
-                  {"Fn::If": ["HasPolicy1", {"Ref": "RoleManagedPolicy1"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy2", {"Ref": "RoleManagedPolicy2"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy3", {"Ref": "RoleManagedPolicy3"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy4", {"Ref": "RoleManagedPolicy4"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy5", {"Ref": "RoleManagedPolicy5"}, {"Ref": "AWS::NoValue"}]}
-                ]
-              ]
-            }
-          ]
-        }
+        "ManagedPolicyArns": [
+          {"Fn::If": ["HasPolicy1", {"Ref": "RoleManagedPolicy1"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy2", {"Ref": "RoleManagedPolicy2"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy3", {"Ref": "RoleManagedPolicy3"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy4", {"Ref": "RoleManagedPolicy4"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy5", {"Ref": "RoleManagedPolicy5"}, {"Ref": "AWS::NoValue"}]}
+        ]
       }
     }
   },
@@ -299,6 +291,8 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 ```
 
 #### YAML
+
+Adapted (not in the official docs): `ManagedPolicyArns` is changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries that resolve to `AWS::NoValue` when a `RoleManagedPolicy` parameter is empty, because splitting an empty joined string yields `[""]`, an invalid policy ARN, and role creation fails when all five parameters are left empty.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -393,15 +387,11 @@ Resources:
               StringEquals:
                 'SAML:aud': 'https://signin.aws.amazon.com/saml'
       ManagedPolicyArns:
-        !Split
-          - ','
-          - !Join
-            - ','
-            - - !If [HasPolicy1, !Ref RoleManagedPolicy1, !Ref 'AWS::NoValue']
-              - !If [HasPolicy2, !Ref RoleManagedPolicy2, !Ref 'AWS::NoValue']
-              - !If [HasPolicy3, !Ref RoleManagedPolicy3, !Ref 'AWS::NoValue']
-              - !If [HasPolicy4, !Ref RoleManagedPolicy4, !Ref 'AWS::NoValue']
-              - !If [HasPolicy5, !Ref RoleManagedPolicy5, !Ref 'AWS::NoValue']
+        - !If [HasPolicy1, !Ref RoleManagedPolicy1, !Ref 'AWS::NoValue']
+        - !If [HasPolicy2, !Ref RoleManagedPolicy2, !Ref 'AWS::NoValue']
+        - !If [HasPolicy3, !Ref RoleManagedPolicy3, !Ref 'AWS::NoValue']
+        - !If [HasPolicy4, !Ref RoleManagedPolicy4, !Ref 'AWS::NoValue']
+        - !If [HasPolicy5, !Ref RoleManagedPolicy5, !Ref 'AWS::NoValue']
 
 Outputs:
   RoleARN:
@@ -415,6 +405,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-federated-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the steps name the parameters `ManagedPolicy1-5` (and "Example for ManagedPolicy1"), while the template declares `RoleManagedPolicy1` to `RoleManagedPolicy5`. The text is kept verbatim.
+- Adapted from the official docs: `ManagedPolicyArns` was changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries resolving to `AWS::NoValue` for empty `RoleManagedPolicy1` to `RoleManagedPolicy5` (the official template yields `[""]` when all five are empty, which is not a valid managed policy ARN and makes role creation fail).
 - Caution: the Prerequisites list Python 3.6 or later for formatting SAML metadata, but this tutorial has no step that runs a Python command.
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.

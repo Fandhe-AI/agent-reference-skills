@@ -190,7 +190,7 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### JSON
 
-Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`.
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`. `ManagedPolicyArns` is changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries that resolve to `AWS::NoValue` when a `RoleManagedPolicy` parameter is empty, because splitting an empty joined string yields `[""]`, an invalid policy ARN.
 
 ```json
 {
@@ -322,23 +322,13 @@ Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProv
             }
           ]
         },
-        "ManagedPolicyArns": {
-          "Fn::Split": [
-            ",",
-            {
-              "Fn::Join": [
-                ",",
-                [
-                  {"Fn::If": ["HasPolicy1", {"Ref": "RoleManagedPolicy1"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy2", {"Ref": "RoleManagedPolicy2"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy3", {"Ref": "RoleManagedPolicy3"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy4", {"Ref": "RoleManagedPolicy4"}, {"Ref": "AWS::NoValue"}]},
-                  {"Fn::If": ["HasPolicy5", {"Ref": "RoleManagedPolicy5"}, {"Ref": "AWS::NoValue"}]}
-                ]
-              ]
-            }
-          ]
-        }
+        "ManagedPolicyArns": [
+          {"Fn::If": ["HasPolicy1", {"Ref": "RoleManagedPolicy1"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy2", {"Ref": "RoleManagedPolicy2"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy3", {"Ref": "RoleManagedPolicy3"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy4", {"Ref": "RoleManagedPolicy4"}, {"Ref": "AWS::NoValue"}]},
+          {"Fn::If": ["HasPolicy5", {"Ref": "RoleManagedPolicy5"}, {"Ref": "AWS::NoValue"}]}
+        ]
       }
     }
   },
@@ -363,7 +353,7 @@ Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProv
 
 #### YAML
 
-Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`.
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The trust policy `Action` is changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML`, because a SAML provider principal must use `sts:AssumeRoleWithSAML`. `ManagedPolicyArns` is changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries that resolve to `AWS::NoValue` when a `RoleManagedPolicy` parameter is empty, because splitting an empty joined string yields `[""]`, an invalid policy ARN.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -499,15 +489,12 @@ Resources:
             Condition:
               StringEquals:
                 'SAML:aud': 'https://signin.aws.amazon.com/saml'
-      ManagedPolicyArns: !Split
-        - ','
-        - !Join
-          - ','
-          - - !If [HasPolicy1, !Ref RoleManagedPolicy1, !Ref "AWS::NoValue"]
-            - !If [HasPolicy2, !Ref RoleManagedPolicy2, !Ref "AWS::NoValue"]
-            - !If [HasPolicy3, !Ref RoleManagedPolicy3, !Ref "AWS::NoValue"]
-            - !If [HasPolicy4, !Ref RoleManagedPolicy4, !Ref "AWS::NoValue"]
-            - !If [HasPolicy5, !Ref RoleManagedPolicy5, !Ref "AWS::NoValue"]
+      ManagedPolicyArns:
+        - !If [HasPolicy1, !Ref RoleManagedPolicy1, !Ref "AWS::NoValue"]
+        - !If [HasPolicy2, !Ref RoleManagedPolicy2, !Ref "AWS::NoValue"]
+        - !If [HasPolicy3, !Ref RoleManagedPolicy3, !Ref "AWS::NoValue"]
+        - !If [HasPolicy4, !Ref RoleManagedPolicy4, !Ref "AWS::NoValue"]
+        - !If [HasPolicy5, !Ref RoleManagedPolicy5, !Ref "AWS::NoValue"]
 
 Outputs:
   RoleARN:
@@ -527,6 +514,10 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp-and-federated-role.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp-and-federated-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Adapted from the official docs: `NoEcho: true` was added to `IdentityProviderAddPrivateKey` (the official template has no `NoEcho`, so the key would be shown in describe-stack output; CloudFormation documentation https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02). Do not embed a real private key in the template body or its `Default`; pass it as a parameter value at stack creation and treat it as a secret.
+<!-- markdownlint-disable MD051 -->
+- Adapted (not in the official docs): the source says "In the [Template](#tutorial_saml-idp-and-federated-role-template) section, click the copy icon on the **JSON** or **YAML** tab to copy the template contents."; changed to a pointer to the template on this page, with a warning not to use the official page's template, which lacks `NoEcho` on the private key parameter and uses `sts:AssumeRole` in the role trust policy to match the Adapted templates on this page.
+<!-- markdownlint-enable MD051 -->
+- Adapted from the official docs: `ManagedPolicyArns` was changed from `Fn::Split` / `Fn::Join` to a list of `Fn::If` entries resolving to `AWS::NoValue` for empty `RoleManagedPolicy1` to `RoleManagedPolicy5` (the official template yields `[""]` when all five are empty, which is not a valid managed policy ARN and makes role creation fail).
 - Adapted from the official docs: the role trust policy `Action` was changed from `sts:AssumeRole` to `sts:AssumeRoleWithSAML` (JSON and YAML); the official template allows `sts:AssumeRole` for a `Federated` SAML provider principal, which does not permit SAML sign-in (IAM documentation: a trust policy for SAML federation uses `sts:AssumeRoleWithSAML`).
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.

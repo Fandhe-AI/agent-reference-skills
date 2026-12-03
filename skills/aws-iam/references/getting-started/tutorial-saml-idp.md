@@ -160,7 +160,7 @@ Save the following JSON or YAML code as a separate file to use as the CloudForma
 
 #### JSON
 
-Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it.
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The `ProviderName` output is changed to the name taken from the provider ARN returned by `Ref` (`Fn::Select` / `Fn::Split`), because the official output returns `${AWS::StackName}-saml-provider` even when the resource `Name` is `AWS::NoValue` and CloudFormation generates the name.
 
 ```json
 {
@@ -223,7 +223,7 @@ Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProv
     },
     "ProviderName": {
       "Description": "Name of the SAML Identity Provider",
-      "Value": {"Fn::If": ["HasCustomName", {"Ref": "IdentityProviderName"}, {"Fn::Sub": "${AWS::StackName}-saml-provider"}]},
+      "Value": {"Fn::Select": [1, {"Fn::Split": ["saml-provider/", {"Ref": "SAMLProvider"}]}]},
       "Export": {
         "Name": {"Fn::Sub": "${AWS::StackName}-ProviderName"}
       }
@@ -234,7 +234,7 @@ Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProv
 
 #### YAML
 
-Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it.
+Adapted (not in the official docs): `NoEcho: true` is added to the `IdentityProviderAddPrivateKey` parameter so that CloudFormation masks the private key in describe-stack output; the official template omits it. The `ProviderName` output is changed to the name taken from the provider ARN returned by `Ref` (`Fn::Select` / `Fn::Split`), because the official output returns `${AWS::StackName}-saml-provider` even when the resource `Name` is `AWS::NoValue` and CloudFormation generates the name.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -305,10 +305,7 @@ Outputs:
   
   ProviderName:
     Description: 'Name of the SAML Identity Provider'
-    Value: !If
-      - HasCustomName
-      - !Ref IdentityProviderName
-      - !Sub '${AWS::StackName}-saml-provider'
+    Value: !Select [1, !Split ['saml-provider/', !Ref SAMLProvider]]
     Export:
       Name: !Sub '${AWS::StackName}-ProviderName'
 ```
@@ -316,7 +313,11 @@ Outputs:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_saml-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Source inconsistency: the source says the `ProviderName` output is `my-saml-stack-saml-provider` "if you used the default naming", while the `IdentityProviderName` parameter description in the template says an empty name gives an auto-generated name like '{StackName}-{UniqueId}' (the `Name` property is `AWS::NoValue` when empty; the `ProviderName` output and the `Name` tag use `${AWS::StackName}-saml-provider`). The text is kept verbatim.
+- Source inconsistency: the source says the `ProviderName` output is `my-saml-stack-saml-provider` "if you used the default naming", while the `IdentityProviderName` parameter description in the template says an empty name gives an auto-generated name like '{StackName}-{UniqueId}' (the `Name` property is `AWS::NoValue` when empty and the `Name` tag uses `${AWS::StackName}-saml-provider`; the `ProviderName` output in the template of this page is adapted to return the real provider name). The text is kept verbatim.
+<!-- markdownlint-disable MD051 -->
+- Adapted (not in the official docs): the source says "In the [Template](#tutorial_saml-idp-template) section, choose the copy icon on the **JSON** or **YAML** tab to copy the template contents."; changed to a pointer to the template on this page, with a warning not to use the official page's template, which lacks `NoEcho` on the private key parameter to match the Adapted templates on this page.
+<!-- markdownlint-enable MD051 -->
+- Adapted from the official docs: the `ProviderName` output was changed to `Fn::Select` / `Fn::Split` on the provider ARN returned by `Ref` of `SAMLProvider` (JSON and YAML), so that it matches the real provider name also when `IdentityProviderName` is empty and CloudFormation generates the name (the official output returns `${AWS::StackName}-saml-provider`, which is not the resource name in that case; a SAML provider ARN has the form `arn:aws:iam::123456789012:saml-provider/<name>`, as in the page's own examples).
 - Adapted from the official docs: `NoEcho: true` was added to `IdentityProviderAddPrivateKey` (the official template has no `NoEcho`, so the key would be shown in describe-stack output; CloudFormation documentation https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html, retrieved 2026-12-02). Do not embed a real private key in the template body or its `Default`; pass it as a parameter value at stack creation and treat it as a secret.
 - Caution: the clean-up step deletes the CloudFormation stack and every resource it contains.
 - These tutorials use CloudFormation templates (AWS infrastructure as code); for CloudFormation itself see the aws-cloudformation skill, and for Google Cloud infrastructure as code see the gcp-iac skill.
