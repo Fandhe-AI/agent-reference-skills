@@ -159,7 +159,7 @@ Follow these recommendations to securely federate your AWS identities to externa
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the example policies use `"Resource": "*"` in `Allow` statements for `sts:GetWebIdentityToken` (and related actions); they are intentionally broad for illustration, so narrow them and keep each `Condition` block for real use.
+- Caution: `sts:GetWebIdentityToken` and its related actions have no resource types in `references/iam-actions/sts.md`, so `"Resource": "*"` is required in these `Allow` statements; replacing it with an ARN stops the Allow from applying. Restrict through `Action`, each `Condition` block, and the principals the policy is attached to.
 
 ## Related
 

@@ -319,7 +319,7 @@ Whenever possible, you should validate additional AWS-specific claims to impleme
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Figures of the console screens are not reproduced.
-- Caution: the example policy uses `"Resource": "*"` in an `Allow` statement for `sts:GetWebIdentityToken`; it is intentionally broad for illustration, so narrow it and keep its `Condition` block for real use.
+- Caution: `sts:GetWebIdentityToken` and its related actions have no resource types in `references/iam-actions/sts.md`, so `"Resource": "*"` is required in the `Allow` statement; replacing it with an ARN stops the Allow from applying. Restrict through `Action`, the `Condition` block, and the principals the policy is attached to.
 - The `curl {issuer_url}/.well-known/jwks.json` example only downloads the public JSON Web Key Set; the page does not pipe it into a shell.
 - Distance: GitHub Actions workflow setup is covered by the github-docs skill, and Claude Console / OpenAI organization administration by anthropic-admin-platform / openai-platform-ops; this page covers only the AWS IAM side.
 

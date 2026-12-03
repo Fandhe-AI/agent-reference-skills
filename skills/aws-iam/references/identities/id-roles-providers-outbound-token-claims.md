@@ -205,6 +205,7 @@ Resulting claims in token:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_token_claims.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_token_claims.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source inconsistency: the sample JWT shows `ou_path` as a string (`"o-a1b2c3d4e5/r-ab12/ou-ab12-11111111/ou-ab12-22222222/"`), while the AWS identity claims table on the same page defines it as an array (example `["o-a1b2c3d4e5/r-ab12/ou-ab12-11111111/ou-ab12-22222222/"]`). The sample is kept verbatim. Treat `ou_path` as an array per the claims table (matching `aws:PrincipalOrgPaths`), and have validators accept a single string as well until AWS corrects the sample.
 
 ## Related
 
