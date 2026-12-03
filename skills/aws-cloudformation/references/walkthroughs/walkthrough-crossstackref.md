@@ -122,10 +122,12 @@ If you receive the error `Template error: Unable to get mapping for AWSRegionArc
 
    For other Linux distributions, use the appropriate parameter path. For more information, see [Discovering public parameters in Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-finding-public-parameters.html) in the *AWS Systems Manager User Guide*.
 
-1. Upload the modified template to an S3 bucket in your account:
+1. Upload the modified template to an S3 bucket in your account. Replace `amzn-s3-demo-bucket` with the name of your own bucket.
+
+   Adapted (not in the official docs): the official page marks the placeholder as `{{s3://amzn-s3-demo-bucket/}}`; the double braces are removed so that the AWS CLI recognizes the value as an S3 URI.
 
    ```
-   aws s3 cp SampleWebAppCrossStack.template {{s3://amzn-s3-demo-bucket/}}
+   aws s3 cp SampleWebAppCrossStack.template s3://amzn-s3-demo-bucket/
    ```
 
 1. When creating the stack, specify your S3 template URL instead of the example URL.
@@ -162,6 +164,7 @@ This documentation provides a collection of walkthroughs designed to give you ha
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthroughs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthroughs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "CloudFormation walkthroughs" (decision 2026-12-02).
+- Adapted from the official docs: the upload destination `{{s3://amzn-s3-demo-bucket/}}` is written as `s3://amzn-s3-demo-bucket/` (the double braces are emphasis markup in the source; with them the AWS CLI does not parse the value as an S3 URI). Replace `amzn-s3-demo-bucket` with your own bucket name.
 - Omitted: the Topics link list (page navigation).
 - The sample templates `SampleNetworkCrossStack.template` and `SampleWebAppCrossStack.template` are hosted on `s3.amazonaws.com` (links in the page); they are not reproduced here.
 - Deletes resources: the Clean up section deletes the `SampleWebAppCrossStack` and `SampleNetworkCrossStack` stacks and the resources they created. Delete the web application stack first and wait for it to finish.
