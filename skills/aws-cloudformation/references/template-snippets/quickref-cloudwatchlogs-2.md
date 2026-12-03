@@ -1,0 +1,424 @@
+---
+source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatchlogs.html
+---
+
+# Amazon CloudWatch Logs template snippets (part 2 of 2)
+
+## Signature / Usage
+
+### Send logs to CloudWatch Logs from a Windows instance
+
+The following template configures CloudWatch Logs for a Windows 2012R2 instance.
+
+The CloudWatch Logs agent on Windows (SSM agent on Windows 2012R2 and Windows 2016 AMIs) only sends logs after it's started, so any logs that are generated before startup aren't sent. To work around this, the template helps to ensure that the agent starts before any logs are written by:
+- Configuring the agent setup as the first `config` item in cfn-init `configSets`.
+- Using `waitAfterCompletion` to insert a pause after the command that starts the agent.
+
+#### YAML
+
+Adapted (not in the official docs): `RDPLocation` has no `Default` so the administrator CIDR must be supplied; the official example defaulted to `0.0.0.0/0`, which exposes RDP to the internet.
+
+Adapted (not in the official docs): `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup`, because `Ref` on a security group without `VpcId` returns the group name, not the ID.
+
+Adapted (not in the official docs): the 404 alarm uses `Period` 120 and `EvaluationPeriods` 1 (the sum over 2 minutes); the role policy allows `cloudwatch:PutMetricData` for the `Windows/Default` namespace that the `MemoryPerformanceCounter` flow writes to.
+
+```yaml
+AWSTemplateFormatVersion: 2010-09-09
+Description: >-
+  Sample template that sets up and configures CloudWatch Logs on Windows 2012R2 instance.
+Parameters:
+  KeyPair:
+    Description: Name of an existing EC2 KeyPair to enable RDP access to the instances
+    Type: AWS::EC2::KeyPair::KeyName
+    ConstraintDescription: must be the name of an existing EC2 KeyPair.
+  RDPLocation:
+    Description: The IP address range that can be used to RDP to the EC2 instances
+    Type: String
+    MinLength: '9'
+    MaxLength: '18'
+    AllowedPattern: '(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})/(\d{1,2})'
+    ConstraintDescription: must be a valid IP CIDR range of the form x.x.x.x/x.
+  OperatorEmail:
+    Description: Email address to notify when CloudWatch alarms are triggered (404 errors)
+    Type: String
+Resources:
+  WebServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable HTTP access via port 80 and RDP access via port 3389
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: '80'
+          ToPort: '80'
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: '3389'
+          ToPort: '3389'
+          CidrIp: !Ref RDPLocation
+  LogRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - ec2.amazonaws.com
+            Action:
+              - 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore'
+      Path: /
+      Policies:
+        - PolicyName: LogRolePolicy
+          PolicyDocument:
+            Version: 2012-10-17
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'logs:Create*'
+                  - 'logs:PutLogEvents'
+                  - 's3:GetObject'
+                Resource:
+                  - 'arn:aws:logs:*:*:*'
+                  - 'arn:aws:s3:::*'
+              - Effect: Allow
+                Action: 'cloudwatch:PutMetricData'
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    'cloudwatch:namespace': Windows/Default
+  LogRoleInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Path: /
+      Roles:
+        - !Ref LogRole
+  WebServerHost:
+    Type: AWS::EC2::Instance
+    CreationPolicy:
+      ResourceSignal:
+        Timeout: PT15M
+    Metadata:
+      'AWS::CloudFormation::Init':
+        configSets:
+          config:
+            - 00-ConfigureCWLogs
+            - 01-InstallWebServer
+            - 02-ConfigureApplication
+            - 03-Finalize
+        00-ConfigureCWLogs:
+          files:
+            'C:\Program Files\Amazon\SSM\Plugins\awsCloudWatch\AWS.EC2.Windows.CloudWatch.json':
+              content: !Sub |
+                {
+                  "EngineConfiguration": {
+                      "Components": [
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.EventLog.EventLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "ApplicationEventLog",
+                              "Parameters": {
+                                  "Levels": "7",
+                                  "LogName": "Application"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.EventLog.EventLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "SystemEventLog",
+                              "Parameters": {
+                                  "Levels": "7",
+                                  "LogName": "System"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.EventLog.EventLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "SecurityEventLog",
+                              "Parameters": {
+                                  "Levels": "7",
+                                  "LogName": "Security"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CustomLog.CustomLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "EC2ConfigLog",
+                              "Parameters": {
+                                  "CultureName": "en-US",
+                                  "Encoding": "ASCII",
+                                  "Filter": "EC2ConfigLog.txt",
+                                  "LogDirectoryPath": "C:\\Program Files\\Amazon\\Ec2ConfigService\\Logs",
+                                  "TimeZoneKind": "UTC",
+                                  "TimestampFormat": "yyyy-MM-ddTHH:mm:ss.fffZ:"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CustomLog.CustomLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CfnInitLog",
+                              "Parameters": {
+                                  "CultureName": "en-US",
+                                  "Encoding": "ASCII",
+                                  "Filter": "cfn-init.log",
+                                  "LogDirectoryPath": "C:\\cfn\\log",
+                                  "TimeZoneKind": "Local",
+                                  "TimestampFormat": "yyyy-MM-dd HH:mm:ss,fff"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CustomLog.CustomLogInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "IISLogs",
+                              "Parameters": {
+                                  "CultureName": "en-US",
+                                  "Encoding": "UTF-8",
+                                  "Filter": "",
+                                  "LineCount": "3",
+                                  "LogDirectoryPath": "C:\\inetpub\\logs\\LogFiles\\W3SVC1",
+                                  "TimeZoneKind": "UTC",
+                                  "TimestampFormat": "yyyy-MM-dd HH:mm:ss"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.PerformanceCounterComponent.PerformanceCounterInputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "MemoryPerformanceCounter",
+                              "Parameters": {
+                                  "CategoryName": "Memory",
+                                  "CounterName": "Available MBytes",
+                                  "DimensionName": "",
+                                  "DimensionValue": "",
+                                  "InstanceName": "",
+                                  "MetricName": "Memory",
+                                  "Unit": "Megabytes"
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchApplicationEventLog",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/ApplicationEventLog",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchSystemEventLog",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/SystemEventLog",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchSecurityEventLog",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/SecurityEventLog",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchEC2ConfigLog",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/EC2ConfigLog",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchCfnInitLog",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/CfnInitLog",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatchLogsOutput,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatchIISLogs",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "LogGroup": "${LogGroup}",
+                                  "LogStream": "{instance_id}/IISLogs",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          },
+                          {
+                              "FullName": "AWS.EC2.Windows.CloudWatch.CloudWatch.CloudWatchOutputComponent,AWS.EC2.Windows.CloudWatch",
+                              "Id": "CloudWatch",
+                              "Parameters": {
+                                  "AccessKey": "",
+                                  "NameSpace": "Windows/Default",
+                                  "Region": "${AWS::Region}",
+                                  "SecretKey": ""
+                              }
+                          }
+                      ],
+                      "Flows": {
+                          "Flows": [
+                              "ApplicationEventLog,CloudWatchApplicationEventLog",
+                              "SystemEventLog,CloudWatchSystemEventLog",
+                              "SecurityEventLog,CloudWatchSecurityEventLog",
+                              "EC2ConfigLog,CloudWatchEC2ConfigLog",
+                              "CfnInitLog,CloudWatchCfnInitLog",
+                              "IISLogs,CloudWatchIISLogs",
+                              "MemoryPerformanceCounter,CloudWatch"
+                          ]
+                      },
+                      "PollInterval": "00:00:05"
+                  },
+                  "IsEnabled": true
+                }
+          commands:
+            0-enableSSM:
+              command: >-
+                powershell.exe -Command "Set-Service -Name AmazonSSMAgent
+                -StartupType Automatic" 
+              waitAfterCompletion: '0'
+            1-restartSSM:
+              command: powershell.exe -Command "Restart-Service AmazonSSMAgent "
+              waitAfterCompletion: '30'
+        01-InstallWebServer:
+          commands:
+            01_install_webserver:
+              command: >-
+                powershell.exe -Command "Install-WindowsFeature Web-Server 
+                -IncludeAllSubFeature"
+              waitAfterCompletion: '0'
+        02-ConfigureApplication:
+          files:
+            'c:\Inetpub\wwwroot\index.htm':
+              content: >-
+                <html> <head> <title>Test Application Page</title> </head>
+                <body> <h1>Congratulations !! Your IIS server is
+                configured.</h1> </body> </html>
+        03-Finalize:
+          commands:
+            00_signal_success:
+              command: !Sub >-
+                cfn-signal.exe -e 0 --resource WebServerHost --stack
+                ${AWS::StackName} --region ${AWS::Region}
+              waitAfterCompletion: '0'
+    Properties:
+      KeyName: !Ref KeyPair
+      ImageId: "{{resolve:ssm:/aws/service/ami-windows-latest/Windows_Server-2012-R2_RTM-English-64Bit-Base}}"
+      InstanceType: t2.xlarge
+      SecurityGroupIds:
+        - !GetAtt WebServerSecurityGroup.GroupId
+      IamInstanceProfile: !Ref LogRoleInstanceProfile
+      UserData: !Base64 
+        'Fn::Sub': >
+          <script>
+
+          wmic product where "description='Amazon SSM Agent' " uninstall
+
+          wmic product where "description='aws-cfn-bootstrap' " uninstall 
+
+          start /wait c:\\Windows\\system32\\msiexec /passive /qn /i
+          https://s3.amazonaws.com/cloudformation-examples/aws-cfn-bootstrap-win64-latest.msi
+
+          powershell.exe -Command "iwr
+          https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/windows_amd64/AmazonSSMAgentSetup.exe 
+          -UseBasicParsing -OutFile C:\\AmazonSSMAgentSetup.exe"
+
+          start /wait C:\\AmazonSSMAgentSetup.exe /install /quiet
+
+          cfn-init.exe -v -c config -s ${AWS::StackName} --resource
+          WebServerHost --region ${AWS::Region} 
+
+          </script>
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 7
+  404MetricFilter:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref LogGroup
+      FilterPattern: >-
+        [timestamps, serverip, method, uri, query, port, dash, clientip,
+        useragent, status_code = 404, ...]
+      MetricTransformations:
+        - MetricValue: '1'
+          MetricNamespace: test/404s
+          MetricName: test404Count
+  404Alarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The number of 404s is greater than 2 over 2 minutes
+      MetricName: test404Count
+      Namespace: test/404s
+      Statistic: Sum
+      Period: '120'
+      EvaluationPeriods: '1'
+      Threshold: '2'
+      AlarmActions:
+        - !Ref AlarmNotificationTopic
+      ComparisonOperator: GreaterThanThreshold
+  AlarmNotificationTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Endpoint: !Ref OperatorEmail
+          Protocol: email
+Outputs:
+  InstanceId:
+    Description: The instance ID of the web server
+    Value: !Ref WebServerHost
+  WebsiteURL:
+    Value: !Sub 'http://${WebServerHost.PublicDnsName}'
+    Description: URL for the web server
+  PublicIP:
+    Description: Public IP address of the web server
+    Value: !GetAtt 
+      - WebServerHost
+      - PublicIp
+  CloudWatchLogGroupName:
+    Description: The name of the CloudWatch log group
+    Value: !Ref LogGroup
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatchlogs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatchlogs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Part 2 of 2 of https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/quickref-cloudwatchlogs.html: this part holds the Windows YAML template.
+- Adapted from the official docs: the `RDPLocation` parameter defaulted to `0.0.0.0/0` (RDP open to all IPv4 addresses); the default was removed so a CIDR must be provided. The HTTP (80) rule that uses `0.0.0.0/0` is unchanged.
+- Adapted from the official docs: `SecurityGroupIds` uses `!GetAtt WebServerSecurityGroup.GroupId` instead of `!Ref WebServerSecurityGroup` (the official text uses `Ref`, which returns the group name when `VpcId` is not set).
+- Intentionally broad: the `LogRole` policy uses `arn:aws:logs:*:*:*` and `arn:aws:s3:::*` as in the source; scope these to your log group ARNs and buckets in real use.
+- Adapted (not in the official docs): the `404Alarm` used `Period` 60 with `EvaluationPeriods` 2 and `Threshold` 2, which needs more than two 404s in each of two consecutive minutes; it uses `Period` 120 and `EvaluationPeriods` 1 to match its description "The number of 404s is greater than 2 over 2 minutes".
+- Adapted (not in the official docs): `MemoryPerformanceCounter` sends a metric to the `Windows/Default` namespace (`"MemoryPerformanceCounter,CloudWatch"` in `Flows`), but the instance role had only `AmazonSSMManagedInstanceCore` and the `logs` / `s3` statement, neither of which includes `cloudwatch:PutMetricData` (https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSSMManagedInstanceCore.html, retrieved 2026-12-03); a statement allowing `cloudwatch:PutMetricData` is added, limited with the `cloudwatch:namespace` condition key (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatch.html, retrieved 2026-12-03; its resource type `dataset` is not required, so `"Resource": "*"` is used).
+- The Windows `cfn-signal.exe -e 0` is unchanged in both parts, as in the source.
+- Distance: `gcp-iac` covers Google Cloud's Infrastructure Manager and Terraform, not CloudFormation templates.
+
+## Related
+
+- [template-snippets](./README.md)
+- [CloudFormation template snippets](./template-snippets.md)
+- [General template snippets](./quickref-general.md)
+- [Configure Amazon EC2 Auto Scaling resources with CloudFormation](./quickref-ec2-auto-scaling.md)
+- [Configure Application Auto Scaling resources with CloudFormation](./quickref-application-auto-scaling.md)
+- [AWS Billing Console template snippets](./quickref-billingconductor.md)
+- [CloudFormation template snippets](./quickref-cloudformation.md)
+- [Amazon CloudFront template snippets](./quickref-cloudfront.md)
+- [Amazon CloudWatch template snippets](./quickref-cloudwatch.md)
+- [Amazon CloudWatch Logs template snippets (part 1 of 2)](./quickref-cloudwatchlogs-1.md)
+- [Amazon DynamoDB template snippets](./quickref-dynamodb.md)
+- [Configure Amazon EC2 instances with CloudFormation](./quickref-ec2-instance-config.md)
+- [Create launch templates with CloudFormation](./quickref-ec2-launch-templates.md)
+- [Manage security groups with CloudFormation](./quickref-ec2-sg.md)
+- [Allocate and associate Elastic IP addresses with CloudFormation](./quickref-ec2-elastic-ip.md)
+- [Configure Amazon VPC resources with CloudFormation](./quickref-ec2-vpc.md)
+- [Amazon Elastic Container Service sample templates](./quickref-ecs.md)
+- [Amazon Elastic File System Sample Template](./quickref-efs.md)

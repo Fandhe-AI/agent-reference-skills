@@ -1034,3 +1034,4 @@ Adapted (not in the official docs): the 404 alarm uses `Period` 120 and `Evaluat
 - [CloudFormation template snippets](./quickref-cloudformation.md)
 - [Amazon CloudFront template snippets](./quickref-cloudfront.md)
 - [Amazon CloudWatch template snippets](./quickref-cloudwatch.md)
+- [Amazon CloudWatch Logs template snippets (part 2 of 2)](./quickref-cloudwatchlogs-2.md)
