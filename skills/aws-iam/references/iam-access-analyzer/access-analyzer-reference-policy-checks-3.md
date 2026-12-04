@@ -1256,11 +1256,12 @@ For example, assume that you want to deny access to untag delete specific resour
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- This page is part 3 of 4 of one official page; the sections are kept in the source order and the check headings are demoted by one level.
+- This page is part 3 of 4 of one official page; the sections are kept in the source order and the check headings are demoted by one level. Part 4 is not included yet; read the remaining checks on the official page (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html).
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Issue code: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 - Corrected from the official docs: the source says "**Finding type: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 <!-- markdownlint-enable MD037 -->
+- Source error: the source says that if the `Version` element is omitted "the value defaults to `2012-10-17`", but "policy variables will not work". The default is `2008-10-17`, which is why policy variables such as `${aws:username}` are treated as literal strings (the `2012-10-17` version supports them). The text is kept verbatim. See https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html
 - Caution: in the "DenyDeleteSupported" example the `"Resource": "*"` sits in a Deny statement with a tag condition, so it grants nothing; do not copy it into an Allow statement. The `{{...}}` values and `{{123456789012}}` are the page's own placeholders. The managed policies listed under "Pass role with star in resource" are broad administrator policies; as the page says, attach them only to administrators.
 - Distance: the "Specific github repo and branch recommended" check covers IAM role trust policies for the GitHub OIDC identity provider; for configuring GitHub Actions OIDC itself see `github-docs`.
 
