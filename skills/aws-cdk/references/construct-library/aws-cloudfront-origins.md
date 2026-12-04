@@ -883,6 +883,8 @@ new cloudfront.Distribution(this, 'Distribution', {
 
 You can specify which IP protocol CloudFront uses when connecting to your Lambda Function URL origin. By default, CloudFront uses IPv4 only.
 
+Adapted (not in the official docs): the second distribution has the construct ID `DualStackDistribution`, because two constructs cannot share the ID `Distribution` in the same scope.
+
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { OriginIpAddressType } from 'aws-cdk-lib/aws-cloudfront';
@@ -898,7 +900,7 @@ new cloudfront.Distribution(this, 'Distribution', {
 });
 
 // Explicitly specify IP address type
-new cloudfront.Distribution(this, 'Distribution', {
+new cloudfront.Distribution(this, 'DualStackDistribution', {
   defaultBehavior: {
     origin: new origins.FunctionUrlOrigin(fnUrl, {
       ipAddressType: OriginIpAddressType.DUALSTACK, // Use both IPv4 and IPv6
@@ -1012,6 +1014,7 @@ Lambda requires `lambda:InvokeWebFunctionEndpoint` for CloudFront to call a Web 
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudfront_origins-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
+- Adapted from the official docs: the Lambda Function URL IP address type example uses the construct ID `DualStackDistribution` for the second distribution; the OAI to OAC migration example keeps the construct IDs `myBucket` and `myDist` (see the Adapted line before it).
 - Caution: the S3 bucket examples include key policy and bucket policy JSON with `"Resource": "*"` and `myBucket.arnForObjects('*')`; these are broad by design in the source, so scope them to your own bucket, key and distribution for real use.
 - Caution: the VPC origin example uses `cr.AwsCustomResourcePolicy.fromSdkCalls({ resources: ['*'] })`, which allows the custom resource to call the SDK on any resource; narrow `resources` for real use.
 - Caution: the Application Load Balancer example sets `internetFacing: true` and the Lambda Function URL examples use `lambda.FunctionUrlAuthType.NONE`, which expose a public endpoint without authentication; prefer `AWS_IAM` with origin access control (as in the later examples) for real use.

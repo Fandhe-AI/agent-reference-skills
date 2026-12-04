@@ -170,10 +170,19 @@ const errors = fn.metricErrors({
 
 When metrics have predefined IDs, they can be referenced directly in math expressions by their ID without requiring the `usingMetrics` property.
 
+Adapted (not in the official docs): the metrics are passed to `usingMetrics` so that the expression resolves its `lambda_errors` and `lambda_invocations` references; the expression alone defines no metrics. Referencing IDs without `usingMetrics` works only when a widget also contains both metrics.
+
 ```ts
+declare const invocations: cloudwatch.Metric;
+declare const errors: cloudwatch.Metric;
+
 const errorRate = new cloudwatch.MathExpression({
   expression: 'lambda_errors / lambda_invocations * 100',
   label: 'Error Rate (%)',
+  usingMetrics: {
+    lambda_errors: errors,
+    lambda_invocations: invocations,
+  },
 });
 ```
 
@@ -187,7 +196,7 @@ Following is an example of a search expression that returns all CPUUtilization m
 
 ```ts
 const cpuUtilization = new cloudwatch.SearchExpression({
-  expression: "SEARCH('{AWS/EC2,InstanceId} MetricName=\"CPUUtilization\"', 'Average', 900)",
+  expression: "SEARCH('{AWS/EC2,InstanceId} MetricName=\"CPUUtilization\"', 'Average', 300)",
   label: 'EC2 CPU Utilization',
   color: '#ff7f0e',
 });
@@ -1098,7 +1107,7 @@ Widgets have a `width` and `height` property, and they will be automatically
 laid out either horizontally or vertically stacked to fill out the available
 space.
 
-Widgets are added to a Dashboard by calling `add(widget1, widget2, ...)`.
+Widgets are added to a Dashboard by calling `addWidgets(widget1, widget2, ...)`.
 Widgets given in the same call will be laid out horizontally. Widgets given
 in different calls will be laid out vertically. To make more complex layouts,
 you can use the following widgets to pack widgets together in different ways:
@@ -1271,6 +1280,8 @@ dashboard.addWidgets(new cloudwatch.LogQueryWidget({
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessGrant ↔ AWS::CloudWatch::AccessGrant, CfnAccessProfile ↔ AWS::CloudWatch::AccessProfile, CfnAlarm ↔ AWS::CloudWatch::Alarm, CfnAlarmMuteRule ↔ AWS::CloudWatch::AlarmMuteRule, CfnAlert ↔ AWS::CloudWatch::Alert, CfnAnomalyDetector ↔ AWS::CloudWatch::AnomalyDetector, CfnCompositeAlarm ↔ AWS::CloudWatch::CompositeAlarm, CfnDashboard ↔ AWS::CloudWatch::Dashboard, CfnDomain ↔ AWS::CloudWatch::Domain, CfnDomainAccessGrantForOrganization ↔ AWS::CloudWatch::DomainAccessGrantForOrganization, CfnDomainForOrganization ↔ AWS::CloudWatch::DomainForOrganization, CfnInsightRule ↔ AWS::CloudWatch::InsightRule, CfnIntegration ↔ AWS::CloudWatch::Integration, CfnLogAlarm ↔ AWS::CloudWatch::LogAlarm, CfnMetricDataQueryDefinition ↔ AWS::CloudWatch::MetricDataQueryDefinition, CfnMetricStream ↔ AWS::CloudWatch::MetricStream, CfnOTelEnrichment ↔ AWS::CloudWatch::OTelEnrichment, CfnOmniDashboard ↔ AWS::CloudWatch::OmniDashboard, CfnResourceMetricsConfiguration ↔ AWS::CloudWatch::ResourceMetricsConfiguration, CfnSpace ↔ AWS::CloudWatch::Space, CfnView ↔ AWS::CloudWatch::View
+- Corrected from the official docs: the source says that widgets are added to a Dashboard by calling `add(widget1, widget2, ...)`; the method is `addWidgets(widget1, widget2, ...)`, as in the code examples.
+- Adapted from the official docs: the metric-ID math expression example passes both metrics to `usingMetrics`, and the SEARCH expression period is 300 seconds (5 minutes) to match the text.
 <!-- markdownlint-disable-next-line MD049 -->
 - Corrected from the official docs: the source says "_contributor_"; the emphasis is written with asterisks (`*contributor*`) to satisfy MD049, with the same meaning.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

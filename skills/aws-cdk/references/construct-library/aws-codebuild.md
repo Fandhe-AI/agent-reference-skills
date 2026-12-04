@@ -876,6 +876,8 @@ const project = new codebuild.Project(this, 'Project', {
 
 For a code coverage report, you can specify a report group with the code coverage report group type.
 
+Adapted (not in the official docs): `base-directory` is the directory `build` and `files` lists `coverage-report.xml`, because `base-directory` must be a directory, not a file.
+
 ```ts
 declare const source: codebuild.Source;
 
@@ -890,8 +892,8 @@ const project = new codebuild.Project(this, 'Project', {
     // ...
     reports: {
       [reportGroup.reportGroupArn]: {
-        files: '**/*',
-        'base-directory': 'build/coverage-report.xml',
+        files: ['coverage-report.xml'],
+        'base-directory': 'build',
         'file-format': 'JACOCOXML'
       },
     },
@@ -1221,6 +1223,7 @@ new codebuild.Project(this, 'MyProject', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codebuild-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnFleet ↔ AWS::CodeBuild::Fleet, CfnProject ↔ AWS::CodeBuild::Project, CfnReportGroup ↔ AWS::CodeBuild::ReportGroup, CfnSourceCredential ↔ AWS::CodeBuild::SourceCredential
+- Corrected from the official docs: the code coverage report example set `base-directory` to the file `build/coverage-report.xml`; it is the directory `build` with `files: ['coverage-report.xml']`.
 - Corrected from the official docs: the VPC Fleet example used the construct ID `MyProject` for both the `Fleet` and the `Project` in the same scope, which fails with a duplicate construct ID error; the Fleet ID is `MyFleet`.
 - Caution: the source describes `privileged: true`, which gives the build container privileged access (needed for Docker builds); enable it only when required.
 - Caution: the report group example sets `removalPolicy: cdk.RemovalPolicy.DESTROY`, together with `deleteReports: true`, which deletes the report group and all its reports when it is removed from the stack.
