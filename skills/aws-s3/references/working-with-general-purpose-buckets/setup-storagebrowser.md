@@ -20,7 +20,10 @@ You provide IAM credentials to your end users and third party partners using AWS
 
 To initialize the component with the Amplify authentication and storage methods, add the following code snippet to your web application:
 
+Adapted (not in the official docs): `import { Amplify } from 'aws-amplify';` was added because the example calls `Amplify.configure(config)` without importing `Amplify`.
+
 ```javascript
+import { Amplify } from 'aws-amplify';
 import {
   createAmplifyAuthAdapter,
   createStorageBrowser,
@@ -405,7 +408,7 @@ To exchange the identity provider’s JSON web token with AWS IAM credentials, p
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/setup-storagebrowser.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/setup-storagebrowser.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the two IAM policy statements for `bootstrap-role` and `identity-bearer-role` had a trailing comma after the last array element; the commas were removed so the JSON parses.
-- Caution: the Method 1 JavaScript example calls `Amplify.configure(config)` without importing `Amplify`; the code is kept verbatim.
+- Adapted (not in the official docs): the Method 1 JavaScript example calls `Amplify.configure(config)` without importing `Amplify`; `import { Amplify } from 'aws-amplify';` was added.
 - The credentials in the Method 2 and Method 3 examples (`my-access-key-id`, `my-secret-access-key`, `my-session-token`) are the page's placeholders, not real values.
 - Distance: Method 3 uses IAM Identity Center and a trusted token issuer for an external identity provider; for GitHub OIDC see github-docs, for Anthropic organization administration see anthropic-admin-platform, and for OpenAI organization administration see openai-platform-ops.
 

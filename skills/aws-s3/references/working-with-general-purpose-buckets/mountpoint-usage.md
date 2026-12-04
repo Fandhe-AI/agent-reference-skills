@@ -130,8 +130,10 @@ If you have unused space on your instance but you also want to use a shared cach
 
 To opt in to both a local cache and shared cache when you mount an Amazon S3 bucket, you specify both cache locations by using the `--cache` and `--cache-xz` flags. To use the following example to opt into both a local and shared cache, replace the {{user input placeholders}}.
 
+Adapted (not in the official docs): the source command read `mount -s3 ... --cache -xz`; it was corrected to `mount-s3 ... --cache-xz` (the Mountpoint command and flag names are not split).
+
 ```
-mount -s3 {{amzn-s3-demo-bucket}} {{~/mnt}} --cache {{/path/to/mountpoint/cache}} --cache -xz {{{{amzn-s3-demo-bucket--usw2-az1--x-s3}}}}
+mount-s3 {{amzn-s3-demo-bucket}} {{~/mnt}} --cache {{/path/to/mountpoint/cache}} --cache-xz {{{{amzn-s3-demo-bucket--usw2-az1--x-s3}}}}
 ```
 
 For more information, [Mountpoint for Amazon S3 caching configuration](https://github.com/awslabs/mountpoint-s3/blob/main/doc/CONFIGURATION.md#caching-configuration) on GitHub.
@@ -143,6 +145,7 @@ For more information, [Mountpoint for Amazon S3 caching configuration](https://g
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-usage.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-usage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the EC2 user data example downloads the Mountpoint package with `curl` and installs it with `yum install -y` without verifying the package signature; the signature verification steps are on the installing page of this category (`mountpoint-installation.md`). The `allow-other` mount option in the example lets users other than the one who mounted the bucket access it.
+- Adapted (not in the official docs): the combined local and shared cache example read `mount -s3 ... --cache -xz`; it was corrected to `mount-s3 ... --cache-xz`.
 
 ## Related
 

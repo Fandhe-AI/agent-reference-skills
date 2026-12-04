@@ -50,6 +50,7 @@ For example, to enable CORS on your S3 bucket, you can update your CORS policy l
 If you’re experiencing issues with Storage Browser for S3, make sure to review the following troubleshooting tips:
 
 - Avoid trying to use the same token (`idToken` or `accessToken`) for multiple requests. Tokens can't be reused. This will result in a request failure.
+- Adapted (not in the official docs): the one-time restriction above applies to the IdP JWT that is exchanged for IAM Identity Center tokens through `CreateTokenWithIAM`; do not reuse that JWT for a second exchange.
 - Make sure that the IAM credentials that you provide to the Storage Browser component includes permissions to invoke the `s3:GetDataAccess` operation. Otherwise, your end users won’t be able to access your data.
 
 Alternatively, you can check the following resources:
@@ -63,6 +64,7 @@ Alternatively, you can check the following resources:
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3config-storagebrowser.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3config-storagebrowser.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-storagebrowser.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-storagebrowser.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Troubleshooting Storage Browser for S3" (decision 2026-12-02).
 - The CORS example allows every origin and header (`"AllowedOrigins": ["*"]`, `"AllowedHeaders": ["*"]`) and the `DELETE` method; it is intentionally broad, so narrow the origins to your application's origin for real use.
+- Adapted (not in the official docs): the troubleshooting bullet on token reuse is followed by a bullet scoping it to the IdP JWT exchanged through `CreateTokenWithIAM`.
 
 ## Related
 

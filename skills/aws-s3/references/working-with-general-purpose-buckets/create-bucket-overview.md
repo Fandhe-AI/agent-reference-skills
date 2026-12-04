@@ -188,6 +188,7 @@ For more information and additional examples, see [create-bucket](https://awscli
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The sentence and list that only describe the dropped SDK code examples ("These AWS SDK code examples perform the following tasks:") were removed with those examples.
+- Adapted (not in the official docs): the default encryption description listed SSE-C as a bucket default encryption option; it was reworded because SSE-C is a per-request method and cannot be configured as the bucket default.
 
 ## Related
 

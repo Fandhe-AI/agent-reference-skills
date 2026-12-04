@@ -11,7 +11,7 @@ Virtual hosting is the practice of serving multiple websites from a single web s
 Virtual hosting also has other benefits. By naming your bucket after your registered domain name and by making that name a DNS alias for Amazon S3, you can completely customize the URL of your Amazon S3 resources, for example, `http://my.{{bucket-name}}.com/`. You can also publish to the "root directory" of your bucket's virtual server. This ability can be important because many existing applications search for files in this standard location. For example, `favicon.ico`, `robots.txt`, and `crossdomain.xml` are all expected to be found at the root.
 
 > [!IMPORTANT]
-> When you're using virtual-hosted–style general purpose buckets with SSL, the SSL wildcard certificate matches only buckets that do not contain dots (`.`). To work around this limitation, use HTTP or write your own certificate-verification logic. For more information, see [Amazon S3 Path Deprecation Plan](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/) on the *AWS News Blog.*
+> When you're using virtual-hosted–style general purpose buckets with SSL, the SSL wildcard certificate matches only buckets that do not contain dots (`.`). To keep using HTTPS, use bucket names that do not contain dots, or serve the content through a CloudFront distribution with your own certificate. For more information, see [Amazon S3 Path Deprecation Plan](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/) on the *AWS News Blog.*
 
 ### Path-style requests
 
@@ -67,7 +67,7 @@ This section provides example URLs and requests.
 
 This example uses the following:
 
-- Bucket Name ‐ `example.com`
+- Bucket Name ‐ `www.example.com`
 - Region ‐ US East (N. Virginia)
 - Key Name ‐ `homepage.html`
 The URL is as follows:
@@ -113,7 +113,7 @@ The request is as follows:
 To use this method, you must configure your DNS name as a CNAME alias for `{{bucket-name}}.s3.us-east-1.amazonaws.com`. For more information, see [Customizing Amazon S3 URLs with CNAME records](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#VirtualHostingCustomURLs).
 This example uses the following:
 
-- Bucket Name ‐ `example.com`
+- Bucket Name ‐ `www.example.com`
 - **Key name** ‐ `homepage.html`
 The URL is as follows:
 
@@ -253,6 +253,7 @@ For all other Regions, the path-style syntax requires that you use the Region-sp
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the SSL wildcard certificate note recommended HTTP as a workaround for bucket names containing dots; it now recommends dot-free bucket names or CloudFront so that HTTPS is kept. The CNAME alias example named the bucket `example.com` while the Host and URL were `www.example.com`; the bucket name was changed to `www.example.com` to match.
 
 ## Related
 

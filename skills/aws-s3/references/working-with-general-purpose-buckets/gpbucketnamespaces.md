@@ -171,10 +171,12 @@ The following examples show you how to create a general purpose bucket in your a
 
 The following AWS CLI example creates a general purpose bucket in the account regional namespace for AWS Account 012345678910 in the US West (N. California) Region (us-west-1). To use this example command, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): a missing line continuation `\` was added after `--bucket-namespace account-regional` so the command is not cut off.
+
 ```bash
 aws s3api create-bucket \
     --bucket {{amzn-s3-demo-bucket-012345678910-us-west-1-an}} \
-    --bucket-namespace account-regional
+    --bucket-namespace account-regional \
     --region {{us-west-1}} \
     --create-bucket-configuration LocationConstraint={{us-west-1}}
 ```
