@@ -369,8 +369,10 @@ GraphQL request mapping template `request.vtl`:
 
 GraphQL response mapping template `response.vtl`:
 
+Adapted (not in the official docs): the stray trailing single quote after `$util.toJson($ctx.result)` is removed.
+
 ```
-$util.toJson($ctx.result)'
+$util.toJson($ctx.result)
 ```
 
 This response mapping template simply converts the EventBridge PutEvents result to JSON.
@@ -580,10 +582,12 @@ new appsync.GraphqlApi(this, 'api', {
 
 You can define a schema using from a local file using `Definition.fromFile`
 
+Adapted (not in the official docs): the file name `schema.graphl` is corrected to `schema.graphql`.
+
 ```ts
 const api = new appsync.GraphqlApi(this, 'api', {
   name: 'myApi',
-  definition: appsync.Definition.fromFile(path.join(__dirname, 'schema.graphl')),
+  definition: appsync.Definition.fromFile(path.join(__dirname, 'schema.graphql')),
 });
 ```
 
@@ -641,8 +645,8 @@ access use cases. They are:
 - API Keys (`AuthorizationType.API_KEY`)
 - Amazon Cognito User Pools (`AuthorizationType.USER_POOL`)
 - OpenID Connect (`AuthorizationType.OPENID_CONNECT`)
-- AWS Identity and Access Management (`AuthorizationType.AWS_IAM`)
-- AWS Lambda (`AuthorizationType.AWS_LAMBDA`)
+- AWS Identity and Access Management (`AuthorizationType.IAM`)
+- AWS Lambda (`AuthorizationType.LAMBDA`)
 
 These types can be used simultaneously in a single API, allowing different types of clients to
 access data. When you specify an authorization type, you can also specify the corresponding
@@ -726,7 +730,7 @@ In order to use the `grant` functions, you need to use the class `IamResource`.
 
 - `IamResource.custom(...arns)` permits custom ARNs and requires an argument.
 
-- `IamResouce.ofType(type, ...fields)` permits ARNs for types and their fields.
+- `IamResource.ofType(type, ...fields)` permits ARNs for types and their fields.
 
 - `IamResource.all()` permits ALL resources.
 
@@ -1244,6 +1248,11 @@ const dataSource = api.addHttpDataSource('httpsource', `https://${randomApi.rest
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_appsync-readme.html
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 1 holds the source lines 2-1237 (from the start to the end of the "HTTP Endpoints" section of the "Events" part); part 2 holds the rest.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApi ↔ AWS::AppSync::Api, CfnApiCache ↔ AWS::AppSync::ApiCache, CfnApiKey ↔ AWS::AppSync::ApiKey, CfnChannelNamespace ↔ AWS::AppSync::ChannelNamespace, CfnDataSource ↔ AWS::AppSync::DataSource, CfnDomainName ↔ AWS::AppSync::DomainName, CfnDomainNameApiAssociation ↔ AWS::AppSync::DomainNameApiAssociation, CfnFunctionConfiguration ↔ AWS::AppSync::FunctionConfiguration, CfnGraphQLApi ↔ AWS::AppSync::GraphQLApi, CfnGraphQLSchema ↔ AWS::AppSync::GraphQLSchema, CfnResolver ↔ AWS::AppSync::Resolver, CfnSourceApiAssociation ↔ AWS::AppSync::SourceApiAssociation, CfnType ↔ AWS::AppSync::Type
+- Corrected from the official docs: the source lists `AuthorizationType.AWS_IAM` / `AuthorizationType.AWS_LAMBDA` (the enum members are `IAM` / `LAMBDA`), writes `IamResouce.ofType` (the class is `IamResource`), shows a stray trailing `'` in the EventBridge `response.vtl`, and uses `schema.graphl` in `Definition.fromFile`; all four are fixed in the text above.
+- Caution: the Aurora Serverless examples create a `DatabaseSecret` but the cluster's `credentials: { username: 'clusteradmin' }` is not bound to it, so that secret would not authenticate against the cluster; in real use pass `rds.Credentials.fromSecret(secret)` to the cluster or give AppSync the cluster's own generated secret.
+- Caution: the Aurora mutation SQL `SELECT * WHERE id = :id` (shown as in the source) lacks a `FROM` clause; it needs `SELECT * FROM demos WHERE id = :id`.
+- Caution: the Step Functions HTTP data source example does not grant its service role `states:StartExecution`; in real use allow that action on the target state machine ARN only.
+- Caution: in the Step Functions example the schema takes `input: DemoInput`, but the request template reads `$context.arguments.id`, and the response template reads `$context.result.id` and does not return the `job.version` that the schema requires; the templates and schema do not line up as printed in the source.
 - Caution: the OpenSearch example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the domain when the stack is deleted; keep the data unless the deletion is intended.
 - Caution: `IamResource.all()` permits all resources; narrow the grant with `IamResource.ofType` or `IamResource.custom` in real use.
 - Caution: per the source, `visibility` defaults to `GLOBAL` (a public API) when it is not set, and `introspectionConfig` defaults to `ENABLED`.
