@@ -1271,5 +1271,6 @@ Some combinations of JSON policy elements can't be used together. For example, y
 - [README](./README.md)
 - [IAM policy validation check reference (part 2 of 4)](./access-analyzer-reference-policy-checks-2.md)
 - [IAM policy validation check reference (part 3 of 4)](./access-analyzer-reference-policy-checks-3.md)
+- [IAM policy validation check reference (part 4 of 4)](./access-analyzer-reference-policy-checks-4.md)
 - [Validate policies with IAM Access Analyzer](./access-analyzer-policy-validation.md)
 - [Checks for validating policies](./access-analyzer-checks-validating-policies.md)
