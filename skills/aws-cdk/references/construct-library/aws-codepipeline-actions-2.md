@@ -847,6 +847,8 @@ for more details about using Commands action in CodePipeline.
 - Source inconsistency: the Service Catalog example sets `productVersionName: "Version - " + Date.now.toString`, which concatenates the function itself instead of calling it. Use `Date.now().toString()`.
 - Caution: the `Admin` role import via `iam.Role.fromRoleArn(...)` belongs to the Manual approval example, where `manualApprovalAction.grantManualApproval(role)` grants that role permission to approve or reject the action; it is not part of the Lambda invoke example. Grant approval permission only to the principals that should approve.
 - Corrected from the official docs: the `LambdaInvokeAction` example set both `userParameters` and `userParametersString`; they are alternative forms. Use `userParametersString: 'my-parameter-string'` instead of `userParameters` to pass a plain string.
+- Caution: the function called by `LambdaInvokeAction` must report its result itself. Its execution role needs `codepipeline:PutJobSuccessResult` and `codepipeline:PutJobFailureResult` (for example `fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['codepipeline:PutJobSuccessResult', 'codepipeline:PutJobFailureResult'], resources: ['*'] }))`); the invoke permission that `LambdaInvokeAction` grants to the pipeline role does not cover this, and without it the action waits until it times out.
+- Source inconsistency: in the `parameterOverridesArtifact` example, `AlexaSkillDeployAction` (`runOrder: 1`) consumes `executeOutput`, which `CloudFormationExecuteChangeSetAction` (`runOrder: 2`) produces in the same stage, so the deploy would run before its input exists. Give the Alexa deploy action a `runOrder` greater than the producing action (for example `3`) or place it in a later stage.
 
 ## Related
 
