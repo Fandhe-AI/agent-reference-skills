@@ -14,9 +14,11 @@ You use an Amazon S3 bucket policy that specifies a wildcard (\*) in the `princi
 
 ### I'm signed in as an AWS account root user. Why can't I access an Amazon S3 bucket under my account?
 
-In some cases, you might have an IAM user with full access to IAM and Amazon S3. If the IAM user assigns a bucket policy to an Amazon S3 bucket and doesn't specify the root user as a principal, the root user is denied access to that bucket. However, as the root user, you can still access the bucket. To do that, modify the bucket policy to allow root user access from the Amazon S3 console or the AWS CLI. Use the following principal, replacing {{123456789012}} with the ID of the AWS account.
+Adapted (not in the official docs): the official text says the root user is denied when a bucket policy omits it as a principal and recommends adding it. Do not treat adding an Allow as the fix. The account's root user is not denied by the lack of an Allow in a bucket policy, and an explicit `Deny` is never overridden by an Allow. Diagnose the cause instead:
 
-Adapted (not in the official docs): check the cause of the denial first. A missing Allow alone does not deny an account's own principals, so look for an explicit `Deny` in the bucket policy and fix or remove that Deny; adding an Allow for the principal below does not override an explicit Deny. The principal below is the account principal, not root only.
+1. For the root user: look for an explicit `Deny` in the bucket policy (including `NotPrincipal` and condition keys such as `aws:SourceVpce` or `aws:PrincipalArn`), bucket-level Block Public Access / access point settings, and organization SCPs. Fix or narrow the Deny statement itself.
+2. For other IAM principals (IAM users, roles) in the same account: they are not allowed merely because the bucket policy omits them. They need an Allow from an identity-based policy, or from a bucket policy that names the principal. Also check permissions boundaries, session policies, and SCPs.
+3. Add an Allow for the account principal only when you intend to delegate access control for that bucket to the account's IAM policies. The principal below is the whole account, not only the root user.
 
 ```json
 "Principal": { "AWS": "arn:aws:iam::{{123456789012}}:root" }
@@ -24,7 +26,7 @@ Adapted (not in the official docs): check the cause of the denial first. A missi
 
 ## Notes
 
-- Corrected: an Allow cannot resolve a denial caused by an explicit `Deny`; the fix is to review and amend that Deny statement (and the SCPs / boundaries that may also apply). The principal `arn:aws:iam::<account>:root` denotes the whole account, not only the root user; using it in a bucket policy delegates access control to that account's IAM policies. A missing Allow for root is only an implicit deny (the account's own IAM permissions can still grant access), whereas an explicit `Deny` in the bucket policy is not overridden by any Allow (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, retrieved 2026-12-04).
+- Corrected: the official text says a root user is denied when the bucket policy does not name it and suggests adding it. A missing Allow alone is an implicit deny that the account's own IAM permissions can still satisfy, and an Allow never overrides an explicit `Deny`; diagnose the Deny, SCP, boundary, and Block Public Access settings first. The principal `arn:aws:iam::<account>:root` denotes the whole account; using it delegates access control to that account's IAM policies (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-s3.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: an anonymous-access bucket policy (wildcard principal) lets anyone, including people without an AWS account, access the bucket; avoid it or narrow it with conditions in real use.
 - Distance: this page covers the IAM side of access to Amazon S3; Amazon S3 storage itself is covered by the `aws-s3` skill, and storage on other platforms by `cloudflare-storage` (R2), `gcp-storage` and `supabase` (Storage).
