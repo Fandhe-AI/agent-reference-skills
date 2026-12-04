@@ -779,6 +779,8 @@ new CustomBucket(stack, 'MyCustomBucket').with(new BucketBlockPublicAccess());
 
 There is an alternative form available that allows additional, advanced configuration of Mixin application: `Mixins.of()`.
 
+Adapted (not in the official docs): `requireAll()` is called before `apply()`, because the helpers only check future `apply()` calls.
+
 ```ts fixture=README-mixins
 import { ConstructSelector } from "aws-cdk-lib/core";
 
@@ -800,8 +802,8 @@ Mixins.of(
 
 // Advanced: Require a mixin to be applied to every node in the construct tree
 Mixins.of(stack)
-  .apply(new CustomProdSecurityConfig())
-  .requireAll();
+  .requireAll()
+  .apply(new CustomProdSecurityConfig());
 ```
 
 #### How Mixins are applied
@@ -1235,6 +1237,8 @@ For more information, please see the [RFC](https://github.com/aws/aws-cdk-rfcs/b
 - Validation plugins can do anything the CDK application can do (read the file system, access the network); the Warning in the source is kept as a `[!WARNING]` alert, and the consumer of a plugin has to verify that it is secure.
 - Distance: Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill; CDK for Terraform is out of scope; CloudFormation template syntax itself is the aws-cloudformation skill.
 - Caution: in the Mixin example, `validate: () => isKmsEncrypted(target) ? ['This bucket must use aws:kms encryption.'] : []` returns the error when the bucket is already KMS-encrypted, which is inverted; the validation should return the error when the bucket is not KMS-encrypted (`!isKmsEncrypted(target)`).
+- Adapted from the official docs: in the "Advanced: Require a mixin" example the source calls `.requireAll()` after `.apply(...)`; the "Mixins that must be used" section states that `requireAll()` / `requireAny()` only check future `apply()` calls, so the example is reordered to `.requireAll().apply(...)`.
+- Caution: the source text says the `AWS::LanguageExtentions` transform is added for the `findInMap` default value; this is a typo in the source, and the correct transform identifier is `AWS::LanguageExtensions` (use that spelling in a template `Transform`).
 - The property injector example returns `enabled: false` unconditionally and never reads `originalProps.enabled`, so it forces the value and a caller cannot override it. To only set a default, use `enabled: originalProps.enabled ?? false`.
 
 ## Related
