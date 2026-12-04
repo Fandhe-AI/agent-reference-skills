@@ -58,14 +58,16 @@ For single-account flow charts, see [Policy evaluation for requests within a sin
 - **IAM permissions boundaries** – The enforcement code checks whether the IAM entity that is used by the principal has a permissions boundary. If the policy that is used to set the permissions boundary does not allow the requested action, then the request is implicitly denied. The enforcement code returns a final decision of **Deny**. If there is no permissions boundary, or if the permissions boundary allows the requested action, the code evaluation continues.
 - **Session policies** – The enforcement code checks whether the principal is a session principal. Session principals include an IAM role session or an AWS STS federated user session. If the principal is not a session principal, the enforcement code returns a final decision of **Allow**.
 
-  For session principals, the enforcement code checks whether a session policy was passed in the request. You can pass a session policy while using the AWS CLI or AWS API to get temporary credentials for a role or an AWS STS federated user principal. If you didn't pass a session policy, a default session policy is created and the enforcement code returns a final decision of **Allow**.
+  For session principals, the enforcement code checks whether a session policy was passed in the request. You can pass a session policy while using the AWS CLI or AWS API to get temporary credentials for a role or an AWS STS federated user principal.
   - If a session policy is present and does not allow the requested action, then the request is implicitly denied. The enforcement code returns a final decision of **Deny**.
-  - The enforcement code checks whether the principal is a role session. If the principal is a role session, then the request is **Allowed**. Otherwise, the request is implicitly denied and the enforcement code returns a final decision of **Deny**.
   - If a session policy is present and allows the requested action, then the enforcement code returns a final decision of **Allow**.
+  - If no session policy was passed and the principal is a role session, a default session policy is created and the enforcement code returns a final decision of **Allow**.
+  - If no session policy was passed and the principal is a federated user (`GetFederationToken`), the request is implicitly denied and the enforcement code returns a final decision of **Deny**, because a federated user session without a session policy has no permissions of its own beyond what the session policy would grant.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source lists a role-session-only Allow bullet that, read literally, denies every federated user session (including one with a session policy that allows the action) and contradicts the bullet that follows it. The bullets are reordered by whether a session policy is present; the no-session-policy branch distinguishes role sessions (default session policy, Allow) from federated users. Verify against the Session policies section of the access-policies page of this skill.
 
 ## Related
 

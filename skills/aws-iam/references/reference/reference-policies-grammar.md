@@ -112,8 +112,8 @@ policy  = {
 
 <condition_block> = "Condition" : <condition_map>
 <condition_map> = { 
-  <condition_type_string> : { <condition_key_string> : <condition_value_list> },
-  <condition_type_string> : { <condition_key_string> : <condition_value_list> }, ...
+  <condition_type_string> : { <condition_key_string> : <condition_value_list>, <condition_key_string> : <condition_value_list>, ... },
+  <condition_type_string> : { <condition_key_string> : <condition_value_list>, <condition_key_string> : <condition_value_list>, ... }, ...
 }  
 <condition_value_list> = [<condition_value>, <condition_value>, ...]
 <condition_value> = (<condition_value_string> | <condition_value_string> | <condition_value_string>)
@@ -257,6 +257,7 @@ Identifies the value of the condition\_key\_string that determines whether the c
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Adapted (not in the official docs): in the formal grammar, `<resource_block>` had two consecutive colons and `<condition_block>` wrapped `<condition_map>` in a second pair of braces although `<condition_map>` is already defined with braces; both were corrected so the grammar yields valid JSON.
+- Corrected from the official docs: each `<condition_type_string>` object in `<condition_map>` takes one or more `<condition_key_string> : <condition_value_list>` pairs (a single operator can test several condition keys, each of which must be satisfied), not exactly one; the source grammar shows one pair per operator. The same operator still cannot appear twice in one `Condition` block.
 
 ## Related
 
