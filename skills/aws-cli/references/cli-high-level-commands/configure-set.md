@@ -142,12 +142,14 @@ For more information, see [Configuration and credential file settings in the AWS
 | --- | --- | --- | --- |
 | `varname` | string | no | The name of the config value to set. |
 | `value` | string | no | See below. |
+| `--sso-session` \| `--services` | string | no | The name of the sub-section to configure. |
 
 ### `value`
 
 The value to set.
 
-`--sso-session` | `--services` (string)
+### `--sso-session` / `--services`
+
 The name of the sub-section to configure.
 
 ## Notes

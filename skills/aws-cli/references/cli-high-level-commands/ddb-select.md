@@ -115,6 +115,8 @@ For more information, see [Querying tables in DynamoDB](https://docs.aws.amazon.
 | `--filter` | string | no | See below. |
 | `--key-condition` | string | no | See below. |
 | `--attributes` | string | no | See below. |
+| `--consistent-read` \| `--no-consistent-read` | boolean | no | See below. |
+| `--return-consumed-capacity` \| `--no-return-consumed-capacity` | boolean | no | See below. |
 | `--starting-token` | string | no | See below. |
 | `--max-items` | integer | no | See below. |
 | `--page-size` | integer | no | See below. |
@@ -178,11 +180,11 @@ For more information, see [Querying tables in DynamoDB](https://docs.aws.amazon.
 > - `ALL_PROJECTED` - Allowed only when querying an index. Retrieves all attributes that have been projected into the index. If the index is configured to project all attributes, this return value is equivalent to specifying `ALL`.
 > - `COUNT` - Returns the number of matching items, rather than the matching items themselves.
 
-`--consistent-read` | `--no-consistent-read` (boolean)
+### `--consistent-read` / `--no-consistent-read`
 
 > Determines the read consistency model: If set to `--consistent-read` , then the operation uses strongly consistent reads; otherwise, the operation uses eventually consistent reads. Strongly consistent reads are not supported on global secondary indexes. If you query a global secondary index with `--consistent-read` , you will receive a `ValidationException` .
 
-`--return-consumed-capacity` | `--no-return-consumed-capacity` (boolean)
+### `--return-consumed-capacity` / `--no-return-consumed-capacity`
 
 > Will include the aggregate `ConsumedCapacity` for the operation. If `--index-name` is also specified, then the `ConsumedCapacity` for each table and secondary index that was accessed will be returned.
 

@@ -123,7 +123,9 @@ ArtifactList -> (list)
 | `--job-id` | string | yes | A unique identifier which refers to a particular job. |
 | `--manifest` | string | yes | The UTF-8 encoded text of the manifest file. |
 | `--job-type` | string | yes | See below. |
+| `--validate-only` \| `--no-validate-only` | boolean | yes | See below. |
 | `--api-version` | string | no | See below. |
+| `--cli-input-json` \| `--cli-input-yaml` | string | no | See below. |
 | `--generate-cli-skeleton` | string | no | Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value `input`, prints a sample input JSON that can be used as an argument for `--cli-input-json`. Similarly, if provided `yaml-input` it will print a sample input YAML that can be used with `--cli-input-yaml`. If provided with the value `output`, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated. |
 
 ### `--job-type`
@@ -135,14 +137,16 @@ Specifies whether the job to initiate is an import or export job.
 > - `Import`
 > - `Export`
 
-`--validate-only` | `--no-validate-only` (boolean) [required]
+### `--validate-only` / `--no-validate-only`
+
 Validate the manifest and parameter values in the request but do not actually create a job.
 
 ### `--api-version`
 
 Specifies the version of the client tool.
 
-`--cli-input-json` | `--cli-input-yaml` (string)
+### `--cli-input-json` / `--cli-input-yaml`
+
 Reads arguments from the JSON string provided. The JSON string follows the format provided by `--generate-cli-skeleton`. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with `--cli-input-yaml`.
 
 ## Notes
