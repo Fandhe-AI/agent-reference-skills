@@ -102,6 +102,8 @@ against the Data API with GraphQL queries, mutations, and subscriptions.
 
 ###### Aurora Serverless V1 Cluster
 
+Adapted (not in the official docs): the cluster uses `rds.Credentials.fromSecret(secret)` so that the secret passed to AppSync matches the cluster credentials, and the mutation SQL has the missing `FROM demos`.
+
 ```ts
 // Create username and password secret for DB Cluster
 const secret = new rds.DatabaseSecret(this, 'AuroraSecret', {
@@ -115,7 +117,7 @@ const vpc = new ec2.Vpc(this, 'AuroraVpc');
 const cluster = new rds.ServerlessCluster(this, 'AuroraCluster', {
   engine: rds.DatabaseClusterEngine.AURORA_MYSQL,
   vpc,
-  credentials: { username: 'clusteradmin' },
+  credentials: rds.Credentials.fromSecret(secret),
   clusterIdentifier: 'db-endpoint-test',
   defaultDatabaseName: 'demos',
 });
@@ -150,7 +152,7 @@ rdsDS.createResolver('MutationAddDemoRdsResolver', {
     "version": "2018-05-29",
     "statements": [
       "INSERT INTO demos VALUES (:id, :version)",
-      "SELECT * WHERE id = :id"
+      "SELECT * FROM demos WHERE id = :id"
     ],
     "variableMap": {
       ":id": $util.toJson($util.autoId()),
@@ -166,6 +168,8 @@ rdsDS.createResolver('MutationAddDemoRdsResolver', {
 
 ###### Aurora Serverless V2 Cluster
 
+Adapted (not in the official docs): the cluster uses `rds.Credentials.fromSecret(secret)`, and the mutation SQL has the missing `FROM demos`.
+
 ```ts
 // Create username and password secret for DB Cluster
 const secret = new rds.DatabaseSecret(this, 'AuroraSecret', {
@@ -178,7 +182,7 @@ const vpc = new ec2.Vpc(this, 'AuroraVpc');
 // Create the serverless cluster, provide all values needed to customise the database.
 const cluster = new rds.DatabaseCluster(this, 'AuroraClusterV2', {
     engine: rds.DatabaseClusterEngine.auroraPostgres({ version: rds.AuroraPostgresEngineVersion.VER_15_5 }),
-    credentials: { username: 'clusteradmin' },
+    credentials: rds.Credentials.fromSecret(secret),
     clusterIdentifier: 'db-endpoint-test',
     writer: rds.ClusterInstance.serverlessV2('writer'),
     serverlessV2MinCapacity: 2,
@@ -218,7 +222,7 @@ rdsDS.createResolver('MutationAddDemoRdsResolver', {
     "version": "2018-05-29",
     "statements": [
       "INSERT INTO demos VALUES (:id, :version)",
-      "SELECT * WHERE id = :id"
+      "SELECT * FROM demos WHERE id = :id"
     ],
     "variableMap": {
       ":id": $util.toJson($util.autoId()),
@@ -269,19 +273,25 @@ GraphQL request mapping template `request.vtl`:
     },
     "body": {
       "stateMachineArn": "<your step functions arn>",
-      "input": "{ \"id\": \"$context.arguments.id\" }"
+      "input": "{ \"version\": \"$context.arguments.input.version\" }"
     }
   }
 }
 ```
 
+Adapted (not in the official docs): the request reads `input.version` from the `DemoInput` argument, and the response parses the HTTP result body to return the `id` and the required `version` of `job`.
+
 GraphQL response mapping template `response.vtl`:
 
 ```json
+#set($body = $util.parseJson($context.result.body))
 {
-  "id": "${context.result.id}"
+  "id": "$body.executionArn",
+  "version": "$context.arguments.input.version"
 }
 ```
+
+Adapted (not in the official docs): the stack grants the data source role `states:StartExecution` on the target state machine ARN only.
 
 CDK stack file `app-stack.ts`:
 
@@ -303,6 +313,11 @@ const httpDs = api.addHttpDataSource(
     },
   },
 );
+
+httpDs.grantPrincipal.addToPrincipalPolicy(new iam.PolicyStatement({
+  actions: ['states:StartExecution'],
+  resources: ['<your step functions arn>'],
+}));
 
 httpDs.createResolver('MutationCallStepFunctionResolver', {
   typeName: 'Mutation',
@@ -792,13 +807,20 @@ const appsyncFunction = new appsync.AppsyncFunction(this, 'function', {
 AppSync Functions are used in tandem with pipeline resolvers to compose multiple
 operations.
 
+Adapted (not in the official docs): each `AppsyncFunction` carries its own data source, and the pipeline resolver takes `pipelineConfig` without `dataSource` (CDK rejects both together).
+
 ```ts
 declare const api: appsync.GraphqlApi;
-declare const appsyncFunction: appsync.AppsyncFunction;
+const appsyncFunction = new appsync.AppsyncFunction(this, 'function', {
+  name: 'appsync_function',
+  api,
+  dataSource: api.addNoneDataSource('none'),
+  requestMappingTemplate: appsync.MappingTemplate.fromFile('request.vtl'),
+  responseMappingTemplate: appsync.MappingTemplate.fromFile('response.vtl'),
+});
 
 const pipelineResolver = new appsync.Resolver(this, 'pipeline', {
   api,
-  dataSource: api.addNoneDataSource('none'),
   typeName: 'typeName',
   fieldName: 'fieldName',
   requestMappingTemplate: appsync.MappingTemplate.fromFile('beforeRequest.vtl'),
@@ -1140,16 +1162,15 @@ import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 
 declare const vpc: ec2.Vpc;
 const databaseName = 'mydb';
+const secret = secretsmanager.Secret.fromSecretNameV2(this, 'Secret', 'db-secretName');
 const cluster = new rds.DatabaseCluster(this, 'Cluster', {
   engine: rds.DatabaseClusterEngine.auroraPostgres({ version: rds.AuroraPostgresEngineVersion.VER_16_6 }),
   writer: rds.ClusterInstance.serverlessV2('writer'),
   vpc: vpc,
-  credentials: { username: 'clusteradmin' },
+  credentials: rds.Credentials.fromSecret(secret),
   defaultDatabaseName: databaseName,
   enableDataApi: true,
 });
-
-const secret = secretsmanager.Secret.fromSecretNameV2(this, 'Secret', 'db-secretName');
 
 const api = new appsync.EventApi(this, 'EventApiRds', {
   apiName: 'RdsEventApi',
@@ -1252,10 +1273,7 @@ const dataSource = api.addHttpDataSource('httpsource', `https://${randomApi.rest
 - Corrected from the official docs: the source says "`AuthorizationType.AWS_LAMBDA`"; the README code examples of aws-cdk-lib 2.278.0 (`appsync.AuthorizationType.LAMBDA`, aws-cdk tag v2.278.0, retrieved 2026-12-02) show `AuthorizationType.LAMBDA`.
 - Corrected from the official docs: the source says "`IamResouce.ofType(type, ...fields)`"; the class is `IamResource` (aws-cdk tag v2.278.0, retrieved 2026-12-02).
 - Corrected from the official docs: a stray trailing `'` in the EventBridge `response.vtl` and `schema.graphl` in `Definition.fromFile` were fixed in the code blocks above.
-- Caution: the Aurora Serverless examples create a `DatabaseSecret` but the cluster's `credentials: { username: 'clusteradmin' }` is not bound to it, so that secret would not authenticate against the cluster; in real use pass `rds.Credentials.fromSecret(secret)` to the cluster or give AppSync the cluster's own generated secret.
-- Caution: the Aurora mutation SQL `SELECT * WHERE id = :id` (shown as in the source) lacks a `FROM` clause; it needs `SELECT * FROM demos WHERE id = :id`.
-- Caution: the Step Functions HTTP data source example does not grant its service role `states:StartExecution`; in real use allow that action on the target state machine ARN only.
-- Caution: in the Step Functions example the schema takes `input: DemoInput`, but the request template reads `$context.arguments.id`, and the response template reads `$context.result.id` and does not return the `job.version` that the schema requires; the templates and schema do not line up as printed in the source.
+- Adapted from the official docs: the Aurora examples bind the cluster to the secret with `rds.Credentials.fromSecret(secret)`; the mutation SQL reads `SELECT * FROM demos WHERE id = :id` (the source omits `FROM demos`); the Step Functions example grants `states:StartExecution` on the target state machine ARN, reads `input.version`, and returns `id` and `version` from the parsed HTTP body (the source templates did not match the schema); the pipeline resolver omits `dataSource` and each `AppsyncFunction` has its own data source (the source set both `dataSource` and `pipelineConfig`).
 - Caution: the OpenSearch example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the domain when the stack is deleted; keep the data unless the deletion is intended.
 - Caution: `IamResource.all()` permits all resources; narrow the grant with `IamResource.ofType` or `IamResource.custom` in real use.
 - Caution: per the source, `visibility` defaults to `GLOBAL` (a public API) when it is not set, and `introspectionConfig` defaults to `ENABLED`.
