@@ -87,7 +87,7 @@ const s3Origin = origins.S3BucketOrigin.withOriginAccessControl(myBucket, { orig
 });
 ```
 
-The read versioned permission does contain the read permission, so it's required to set both `AccessLevel.READ` and
+The read versioned permission does not contain the read permission, so it's required to set both `AccessLevel.READ` and
 `AccessLevel.READ_VERSIONED`.
 
 For details of list permission, see [Setting up OAC with LIST permission](#setting-up-oac-with-list-permission).

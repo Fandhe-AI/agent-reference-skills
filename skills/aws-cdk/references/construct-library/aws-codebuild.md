@@ -1035,6 +1035,8 @@ with their identifier.
 
 So, a buildspec for the above Project could look something like this:
 
+Adapted (not in the official docs): the `cd` command quotes the variable expansion.
+
 ```ts
 const project = new codebuild.Project(this, 'MyProject', {
   // secondary sources and artifacts as above...
@@ -1043,7 +1045,7 @@ const project = new codebuild.Project(this, 'MyProject', {
     phases: {
       build: {
         commands: [
-          'cd $CODEBUILD_SRC_DIR_source2',
+          'cd "${CODEBUILD_SRC_DIR_source2}"',
           'touch output2.txt',
         ],
       },
