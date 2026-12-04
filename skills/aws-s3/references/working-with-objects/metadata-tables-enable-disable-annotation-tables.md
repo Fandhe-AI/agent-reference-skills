@@ -196,6 +196,7 @@ You can use the AWS SDKs to enable or disable annotation tables in Amazon S3. Fo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-enable-disable-annotation-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-enable-disable-annotation-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source inconsistency: the source says "Find all objects that have annotations applied by a specific principal.", but the annotation table schema (`metadata-tables-annotation-schema.md`) has no column that records the principal that applied an annotation. The annotation table alone cannot answer this query; correlating with audit data that records the acting principal (for example AWS CloudTrail) would be required, which the source does not describe.
 
 ## Related
 
