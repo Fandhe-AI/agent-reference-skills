@@ -105,6 +105,8 @@ Follow the steps in this section to use the AWS CLI to:
 
 1. Use the [create-stack-set](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack-set.html) command to create a new StackSet named `{{my-stackset}}`. The following example uses a template stored in an S3 bucket, enables automatic deployments, and preserves stacks when accounts are removed. For more information, see [Enable or disable automatic deployments for StackSets in AWS Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html).
 
+   Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
+
    ```
    aws cloudformation create-stack-set \
      --stack-set-name {{my-stackset}} \
@@ -149,11 +151,14 @@ Follow the steps in this section to use the AWS CLI to:
 
 1. Use the [create-stack-set](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack-set.html) command to create a new StackSet named `{{my-stackset}}`. The following example uses a template stored in an S3 bucket and includes a parameter that sets a `{{KeyPairName}}` with the value `{{TestKey}}`
 
+   Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
+
    ```
    aws cloudformation create-stack-set \
      --stack-set-name {{my-stackset}} \
      --template-url {{https://s3.region-code.amazonaws.com/amzn-s3-demo-bucket/MyApp.template}} \
      --permission-model {{SERVICE_MANAGED}} \
+     --auto-deployment Enabled={{false}} \
      --parameters {{ParameterKey=KeyPairName,ParameterValue=TestKey}}
    ```
 
@@ -216,6 +221,7 @@ aws cloudformation create-stack-instances --stack-set-name {{my-stackset}} \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the `KeyPairName` `create-stack-set` example adds `--auto-deployment Enabled={{false}}`, which the CreateStackSet API requires for service-managed StackSets.
 
 ## Related
 

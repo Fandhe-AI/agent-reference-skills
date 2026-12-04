@@ -72,11 +72,14 @@ Specify both of the following capabilities when your StackSet template uses any 
 - `CAPABILITY_NAMED_IAM` – always required when you specify a custom execution role template, because that template creates a named IAM role.
 - `CAPABILITY_AUTO_EXPAND` – required when your StackSet template contains nested stacks (AWS::CloudFormation::Stack), transforms, or macros.
 
+Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
+
 ```sh
 $ aws cloudformation create-stack-set \
   --stack-set-name {{my-stack-set}} \
   --template-body file://{{my-stackset-template.yaml}} \
   --permission-model SERVICE_MANAGED \
+  --auto-deployment Enabled=false \
   --execution-role-template-body file://{{execution-role-template.yaml}} \
   --execution-role-name {{stacksets-exec-custom-my-role}} \
   --capabilities CAPABILITY_NAMED_IAM CAPABILITY_AUTO_EXPAND
@@ -152,11 +155,14 @@ You can also optionally specify `StackSetOutputBucket`, the name of an Amazon S3
 
 To provide the execution role template inline, use the `--execution-role-template-body` parameter. If the operation returns a validation error, see [Troubleshooting](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-custom-execution-role.html#stacksets-custom-execution-role-troubleshooting).
 
+Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
+
 ```sh
 $ aws cloudformation create-stack-set \
   --stack-set-name {{my-stack-set}} \
   --template-body file://{{my-stackset-template.yaml}} \
   --permission-model SERVICE_MANAGED \
+  --auto-deployment Enabled=false \
   --execution-role-template-body file://{{execution-role-template.yaml}} \
   --execution-role-name {{stacksets-exec-custom-my-role}} \
   --stack-set-output-bucket {{amzn-s3-demo-bucket}} \
@@ -165,11 +171,14 @@ $ aws cloudformation create-stack-set \
 
 To provide the execution role template from Amazon S3, use the `--execution-role-template-url` parameter instead.
 
+Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
+
 ```sh
 $ aws cloudformation create-stack-set \
   --stack-set-name {{my-stack-set}} \
   --template-body file://{{my-stackset-template.yaml}} \
   --permission-model SERVICE_MANAGED \
+  --auto-deployment Enabled=false \
   --execution-role-template-url https://s3.amazonaws.com/{{amzn-s3-demo-bucket}}/{{execution-role-template.yaml}} \
   --execution-role-name {{stacksets-exec-custom-my-role}} \
   --stack-set-output-bucket {{amzn-s3-demo-bucket}} \
@@ -433,6 +442,7 @@ The following table lists common errors that you might encounter when you config
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-custom-execution-role.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-custom-execution-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The default execution role carries `AdministratorAccess`; the YAML example that uses `Resource: "*"` is an intentionally broad example in the source; scope the permissions to the resource types that your StackSets deploy before production use.
 - Source inconsistency: the source says that with a custom execution role "you can provision nested stacks, transforms, and macros"; `../overview/cloudformation-limits.md` (StackSets and macros) says that StackSets doesn't currently support creating or updating stack sets with service-managed permissions from templates that contain macros, and `./stacksets-orgs-associate-stackset-with-org.md` says that StackSets that use service-managed permissions don't support nested stacks or templates that contain macros or transforms. The source is kept as written; check the current behavior in the CloudFormation API reference before relying on it.
+- Adapted from the official docs: the `create-stack-set` examples with `--permission-model SERVICE_MANAGED` add `--auto-deployment Enabled=false`, which the CreateStackSet API requires for service-managed StackSets.
 
 ## Related
 
