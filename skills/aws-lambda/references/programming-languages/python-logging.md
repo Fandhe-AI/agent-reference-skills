@@ -100,7 +100,7 @@ XRAY TraceId: 1-5e34a66a-474xmpl7c2534a87870b4370   SegmentId: 073cxmpl3e442861 
 ```
 
 > [!NOTE]
-> When your function's log format is set to plain text, the default log-level setting for Python runtimes is WARN. This means that Lambda only sends log outputs of level WARN and lower to CloudWatch Logs. To change the default log level, use the Python `logging` `setLevel()` method as shown in this example code. If you set your function's log format to JSON, we recommend that you configure your function's log level using Lambda Advanced Logging Controls and not by setting the log level in code. To learn more, see [Using log-level filtering with Python](https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html#python-logging-levels)
+> When your function's log format is set to plain text, the default log-level setting for Python runtimes is WARN. This means that Lambda only sends log outputs of level WARN and higher severity (WARNING, ERROR, CRITICAL) to CloudWatch Logs. To change the default log level, use the Python `logging` `setLevel()` method as shown in this example code. If you set your function's log format to JSON, we recommend that you configure your function's log level using Lambda Advanced Logging Controls and not by setting the log level in code. To learn more, see [Using log-level filtering with Python](https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html#python-logging-levels)
 
 ### Using Lambda advanced logging controls with Python
 
@@ -824,6 +824,7 @@ To complete the steps in this section, you must have the following:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says Lambda sends log outputs of level "WARN and lower"; Python `logging` suppresses records below the configured level, so WARNING, ERROR and CRITICAL are sent and INFO and DEBUG are not.
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Destructive: `cdk destroy` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.

@@ -161,9 +161,9 @@ Under the `myfunction/test` directory, examine the following files:
   using Amazon.Lambda.Core;
   using Amazon.Lambda.TestUtilities;
   
-  using MyFunction;
+  using myDotnetFunction;
   
-  namespace MyFunction.Tests
+  namespace myDotnetFunction.Tests
   {
       public class FunctionTest
       {
@@ -250,6 +250,7 @@ To use external dependencies with your .NET handlers, include them directly in y
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cli.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/csharp-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/csharp-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Build and deploy C\# Lambda Event Functions with .zip file archives" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/dotnet-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/dotnet-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Working with layers for .NET Lambda Event Functions" (decision 2026-12-02).
+- Corrected from the official docs: the source `FunctionTest.cs` uses `using MyFunction;` and `namespace MyFunction.Tests`, but the project created above is named `myDotnetFunction` (namespace `myDotnetFunction`); both are changed to `myDotnetFunction` so the test compiles against the generated `Function` class.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Caution: the page uses .NET 8 (`dotnet8`), which the Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists with a deprecation date of Nov 10, 2026 and function-create blocking from Jul 29, 2027; check the current supported .NET runtimes before building a new function.
 - Corrected from the official docs: the source says "https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cli.html#csharp-layers"; the link keeps the absolute URL of this page's source because the page has no `csharp-layers` heading anchor (markdownlint MD051).

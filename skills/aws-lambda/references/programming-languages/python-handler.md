@@ -251,7 +251,8 @@ Adhere to the guidelines in the following list to use best coding practices when
       result = my_lambda_function(foo, bar)
   
   def my_lambda_function(foo, bar):
-      // MyLambdaFunction logic here
+      # MyLambdaFunction logic here
+      pass
   ```
 - **Control the dependencies in your function's deployment package.** The AWS Lambda execution environment contains a number of libraries. For the Node.js and Python runtimes, these include the AWS SDKs.
 
@@ -277,6 +278,7 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-handler.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "necessities. **"; a space before the closing emphasis marker was moved after it (`. **` to `.**`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
+- Corrected from the official docs: the source Python example uses `//` as a comment marker in `my_lambda_function`, which is a SyntaxError in Python; it is written as `# ...` followed by `pass` so the function body is valid.
 - Distinct from: the AWS SDK for Python (Boto3) itself is covered by the `aws-sdk-python` skill; this page covers only how a Lambda handler uses it.
 
 ## Related
