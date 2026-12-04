@@ -89,12 +89,13 @@ To update a stack using express mode, add the `--deployment-config` parameter. E
 ```
 aws cloudformation update-stack --stack-name {{myteststack}} \
     --template-body {{file://sampletemplate.json}} \
-    --deployment-config '{"mode": "EXPRESS"}'
+    --deployment-config '{"Mode": "EXPRESS"}'
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-direct.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
 ## Related
 

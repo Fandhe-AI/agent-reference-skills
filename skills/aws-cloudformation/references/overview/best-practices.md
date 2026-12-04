@@ -61,7 +61,7 @@ Tooling choices that help you achieve fail-fast practices include the [CloudForm
 
 For a step-by-step, hands-on walkthrough on how to use both tools to shorten the feedback loop, follow the [Linting and Testing lab](https://catalog.workshops.aws/cfn101/en-US/basics/templates/linting-and-testing) of the [CloudFormation Workshop](https://catalog.workshops.aws/cfn101/en-US).
 
-CloudFormation pre-deployment validation automatically catches common errors before any resources are provisioned. These errors include invalid property syntax and resource name conflicts. Pre-deployment validation runs by default on all Create Stack, Update Stack, and Create Change Set operations. No configuration is required. For CDK projects, `cdk validate` runs CloudFormation pre-deployment validation against your synthesized templates.
+CloudFormation pre-deployment validation automatically catches common errors before any resources are provisioned. These errors include invalid property syntax and resource name conflicts. Pre-deployment validation runs by default on all Create Stack, Update Stack, and Create Change Set operations. No configuration is required. For CDK projects, `cdk deploy` submits the synthesized templates to CloudFormation, which runs this validation.
 
 ### Organize your stacks by lifecycle and ownership
 
@@ -345,6 +345,7 @@ For setup and usage examples, see [Validate templates with Guard](https://docs.a
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs (source inconsistencies): the source recommends YAML anchors and aliases, but `getting-started/template-formats.md` states that CloudFormation does not support aliases and hash merges, so those sentences were removed. The source says a stack update reverts out-of-band changes and that Windows instances should run `yum update` (yum applies to Linux only); both were narrowed. The source gives a default of 2000 stacks per Region, while `overview/cloudformation-limits.md` lists 300,000 stacks, so the fixed number was removed.
 - Corrected from the official docs (caution, text kept verbatim): `AWS::CloudFormation::Init` is not a resource type that can be used as a `Type`; it is a metadata key written under the `Metadata` of an EC2 resource (for example `AWS::EC2::Instance`), and the `cfn-init` helper script reads the configuration from that key. Read "resource" in the two paragraphs above as "Metadata key".
+- Corrected from the official docs: the source says `cdk validate` runs CloudFormation pre-deployment validation, but the AWS CDK CLI has no `validate` command (see skill `aws-cdk`); the sentence now states that validation runs when `cdk deploy` submits the template to CloudFormation.
 
 ## Related
 

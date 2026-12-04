@@ -66,7 +66,7 @@ To delete a stack using express mode, add the `--deployment-config` parameter to
 
 ```
 aws cloudformation delete-stack --stack-name {{myteststack}} \
-    --deployment-config '{"mode": "EXPRESS"}'
+    --deployment-config '{"Mode": "EXPRESS"}'
 ```
 
 > [!NOTE]
@@ -91,6 +91,7 @@ CloudFormation lists all your stacks with a status of `DELETE_COMPLETE`.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-deleted-stacks.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-deleted-stacks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "View deleted stacks from the CloudFormation console" (decision 2026-12-02).
 - `delete-stack` deletes the stack and the resources that it created (subject to each resource deletion policy); confirm the stack name first and enable termination protection where appropriate.
+- Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
 ## Related
 

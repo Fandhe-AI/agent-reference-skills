@@ -109,12 +109,13 @@ You can find a child stack's logical ID in the template definition of its parent
 In the CloudFormation console, you can also find the logical ID in the **Logical ID** column for the stack resource on the **Resources** tab or the **Events** tab. For more information, see [View stack information from the CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).
 
 > [!NOTE]
-> The `RollbackStack` operation also supports express mode. You can use `--deployment-config '{"mode": "EXPRESS"}'` with the **rollback-stack** command to roll back a failed stack faster. For more information, see [Express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html).
+> The `RollbackStack` operation also supports express mode. You can use `--deployment-config '{"Mode": "EXPRESS"}'` with the **rollback-stack** command to roll back a failed stack faster. For more information, see [Express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html).
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - `--resources-to-skip` skips the listed resources and can leave them out of sync with the template; read the Warning callouts before you use it.
+- Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
 ## Related
 

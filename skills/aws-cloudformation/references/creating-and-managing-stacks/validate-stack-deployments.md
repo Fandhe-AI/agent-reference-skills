@@ -53,7 +53,7 @@ To use pre-deployment validation, you must have:
 Pre-deployment validation runs by default. To skip validation for a specific operation, use the `DisableValidation` parameter.
 
 Disable validation in the following situations:
-- When you have already validated your template through other means (such as `cfn-lint`, `cdk validate`, or CI checks)
+- When you have already validated your template through other means (such as `cfn-lint`, `cdk synth` (which runs template validation after synthesis), or CI checks)
 - When you need to minimize operation latency for time-sensitive deployments
 - When a known false positive is blocking your deployment and you need to proceed
 
@@ -672,6 +672,7 @@ The following resource types are not supported for pre-deployment validation:
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Recorder conflict check**"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
+- Corrected from the official docs: the source names `cdk validate` as a validation step, but the AWS CDK CLI command reference (skill `aws-cdk`) has no `validate` command. `cdk synth` validates the generated templates after synthesis (`--validation`, default `true`); that is a CDK-side check and is not equivalent to CloudFormation pre-deployment validation.
 
 ## Related
 

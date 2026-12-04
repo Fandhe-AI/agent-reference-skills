@@ -337,12 +337,12 @@ The command returns the following output.
 
 When you use express mode, CloudFormation disables rollback by default. If a resource operation fails, CloudFormation does not automatically roll back previously completed changes. Instead, the stack enters a failed state and you can troubleshoot the issue before retrying.
 
-To re-enable rollback with express mode, set `disableRollback` to `false` in the `--deployment-config` parameter when issuing the stack operation:
+To re-enable rollback with express mode, set `DisableRollback` to `false` in the `--deployment-config` parameter when issuing the stack operation:
 
 ```
 aws cloudformation create-stack --stack-name {{myteststack}} \
     --template-body {{file://sampletemplate.json}} \
-    --deployment-config '{"mode": "EXPRESS", "disableRollback": false}'
+    --deployment-config '{"Mode": "EXPRESS", "DisableRollback": false}'
 ```
 
 > [!NOTE]
@@ -355,6 +355,7 @@ For more information about express mode, see [Express mode](https://docs.aws.ama
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source passes `--template-body` to `execute-change-set` and writes `-–disable-rollback` with an en dash; `execute-change-set` has no `--template-body` option (the template goes to `create-change-set`), and the option is `--disable-rollback`.
 - `rollback-stack` and `--disable-rollback` change what happens to provisioned resources after a failure; read the Note callouts before you use them.
+- Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
 ## Related
 

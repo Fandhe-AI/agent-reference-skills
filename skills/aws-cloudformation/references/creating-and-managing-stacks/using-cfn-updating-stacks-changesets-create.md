@@ -138,7 +138,7 @@ To create a change set that uses express mode, add the `--deployment-config` par
 aws cloudformation create-change-set --stack-name {{MyStack}} \
     --change-set-name {{MyExpressChangeSet}} \
     --use-previous-template \
-    --deployment-config '{"mode": "EXPRESS"}'
+    --deployment-config '{"Mode": "EXPRESS"}'
 ```
 
 When you execute this change set, CloudFormation uses express mode, completing resource operations as soon as configuration is applied. For more information, see [Express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html).
@@ -146,6 +146,7 @@ When you execute this change set, CloudFormation uses express mode, completing r
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-create.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
 ## Related
 
