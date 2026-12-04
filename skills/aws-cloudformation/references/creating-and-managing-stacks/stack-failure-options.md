@@ -239,6 +239,17 @@ Specify the `--disable-rollback` option during an [execute-change-set](https://d
    }
    ```
 
+1. Wait for the change set to be created, and review its changes.
+
+   Adapted (not in the official docs): `execute-change-set` is rejected until the change set reaches `CREATE_COMPLETE`, so wait for creation and review the changes first.
+
+   ```
+   aws cloudformation wait change-set-create-complete --stack-name {{myteststack}} \
+       --change-set-name {{my-change-set}}
+   aws cloudformation describe-change-set --stack-name {{myteststack}} \
+       --change-set-name {{my-change-set}}
+   ```
+
 1. Initiate the change set with `--disable-rollback` option.
 
    ```
@@ -354,6 +365,7 @@ For more information about express mode, see [Express mode](https://docs.aws.ama
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source passes `--template-body` to `execute-change-set` and writes `-–disable-rollback` with an en dash; `execute-change-set` has no `--template-body` option (the template goes to `create-change-set`), and the option is `--disable-rollback`.
+- Adapted from the official docs: a `wait change-set-create-complete` and `describe-change-set` step was added between `create-change-set` and `execute-change-set`.
 - `rollback-stack` and `--disable-rollback` change what happens to provisioned resources after a failure; read the Note callouts before you use them.
 - Corrected from the official docs: the source writes the `--deployment-config` JSON members as lowercase `mode` / `disableRollback`; the `DeploymentConfig` structure in the CloudFormation API reference (`references/api/cloudformation/shapes-1.md`) defines `Mode` and `DisableRollback`, so this page uses those member names.
 
