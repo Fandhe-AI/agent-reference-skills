@@ -1016,7 +1016,7 @@ This key specifies the audience context that matches the `aud` field used by oth
 **sub**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `www.amazon.com:sub`  
-This key verifies that the user ID matches the one that you specify in the policy. You can use the `sub `key with the `aud` key for the same identity provider.
+This key verifies that the user ID matches the one that you specify in the policy. To restrict access by application as well, combine the `sub` key with `www.amazon.com:app_id` for the same identity provider (the Login with Amazon audience key is `app_id`, not `aud`).
 
 **user\_id**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
@@ -1040,7 +1040,7 @@ This key verifies that the audience context matches the `aud` field used by othe
 **id**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `graph.facebook.com:id`  
-This key verified that the application (or site) ID matches the one that you specify in the policy.
+This key verifies that the Facebook user ID matches the one that you specify in the policy. It identifies the user, not the application. To restrict access by application, use `graph.facebook.com:app_id`.
 
 #### GitHub
 
@@ -1249,6 +1249,7 @@ The following example trust policy uses the `rpst_id` claim to limit access to a
 
 ## Notes
 
+- Corrected from the official docs: `www.amazon.com:sub` is combined with `www.amazon.com:app_id` (not `aud`) for application restriction, and `graph.facebook.com:id` is the Facebook user ID (the application ID is `graph.facebook.com:app_id`), matching the `sts` condition-key table and `identities/id-roles-create-for-idp-oidc.md`.
 - Corrected from the official docs: `cognito-identity.amazonaws.com:sub` is the identity pool identity ID, not a user pool user `sub`, and `cognito-identity.amazonaws.com:oaud` is not a user pool app client ID of the identity pool. For `www.amazon.com:user_id`, the source describes it as an audience context and mentions an `id` key; neither matches the mapping table above (`user_id` = User ID, `app_id` = Application ID, and no `id` key is listed), so the text was corrected to the table.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
