@@ -262,6 +262,7 @@ type Query {
 GraphQL request mapping template `request.vtl`:
 
 ```json
+#set($sfnInput = { "version": $context.arguments.input.version })
 {
   "version": "2018-05-29",
   "method": "POST",
@@ -273,21 +274,21 @@ GraphQL request mapping template `request.vtl`:
     },
     "body": {
       "stateMachineArn": "<your step functions arn>",
-      "input": "{ \"version\": \"$context.arguments.input.version\" }"
+      "input": $util.toJson($util.toJson($sfnInput))
     }
   }
 }
 ```
 
-Adapted (not in the official docs): the request reads `input.version` from the `DemoInput` argument, and the response parses the HTTP result body to return the `id` and the required `version` of `job`.
+Adapted (not in the official docs): the request reads `input.version` from the `DemoInput` argument and serializes it with `$util.toJson` (twice, because `input` is a JSON string), and the response parses the HTTP result body and serializes each returned value with `$util.toJson`, to return the `id` and the required `version` of `job`.
 
 GraphQL response mapping template `response.vtl`:
 
 ```json
 #set($body = $util.parseJson($context.result.body))
 {
-  "id": "$body.executionArn",
-  "version": "$context.arguments.input.version"
+  "id": $util.toJson($body.executionArn),
+  "version": $util.toJson($context.arguments.input.version)
 }
 ```
 
@@ -1273,7 +1274,7 @@ const dataSource = api.addHttpDataSource('httpsource', `https://${randomApi.rest
 - Corrected from the official docs: the source says "`AuthorizationType.AWS_LAMBDA`"; the README code examples of aws-cdk-lib 2.278.0 (`appsync.AuthorizationType.LAMBDA`, aws-cdk tag v2.278.0, retrieved 2026-12-02) show `AuthorizationType.LAMBDA`.
 - Corrected from the official docs: the source says "`IamResouce.ofType(type, ...fields)`"; the class is `IamResource` (aws-cdk tag v2.278.0, retrieved 2026-12-02).
 - Corrected from the official docs: a stray trailing `'` in the EventBridge `response.vtl` and `schema.graphl` in `Definition.fromFile` were fixed in the code blocks above.
-- Adapted from the official docs: the Aurora examples bind the cluster to the secret with `rds.Credentials.fromSecret(secret)`; the mutation SQL reads `SELECT * FROM demos WHERE id = :id` (the source omits `FROM demos`); the Step Functions example grants `states:StartExecution` on the target state machine ARN, reads `input.version`, and returns `id` and `version` from the parsed HTTP body (the source templates did not match the schema); the pipeline resolver omits `dataSource` and each `AppsyncFunction` has its own data source (the source set both `dataSource` and `pipelineConfig`).
+- Adapted from the official docs: the Aurora examples bind the cluster to the secret with `rds.Credentials.fromSecret(secret)`; the mutation SQL reads `SELECT * FROM demos WHERE id = :id` (the source omits `FROM demos`); the Step Functions example grants `states:StartExecution` on the target state machine ARN, reads `input.version` (serialized with `$util.toJson`), and returns `id` and `version` from the parsed HTTP body (the source templates did not match the schema); the pipeline resolver omits `dataSource` and each `AppsyncFunction` has its own data source (the source set both `dataSource` and `pipelineConfig`).
 - Caution: the OpenSearch example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the domain when the stack is deleted; keep the data unless the deletion is intended.
 - Caution: `IamResource.all()` permits all resources; narrow the grant with `IamResource.ofType` or `IamResource.custom` in real use.
 - Caution: per the source, `visibility` defaults to `GLOBAL` (a public API) when it is not set, and `introspectionConfig` defaults to `ENABLED`.
