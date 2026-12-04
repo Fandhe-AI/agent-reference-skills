@@ -147,7 +147,7 @@ new cloudfront.CloudFrontWebDistribution(this, 'MyCfWebDistribution', {
 });
 ```
 
-Adapted (not in the official docs): `domainNames` is removed from the constructor and the aliases and the IAM certificate are set together through the L1 escape hatch.
+Adapted (not in the official docs): `domainNames` is removed from the constructor and the aliases and the IAM certificate are set together through the L1 escape hatch, and the whole `ViewerCertificate` property is replaced because the Distribution without a `certificate` renders `CloudFrontDefaultCertificate: true`, which conflicts with `IamCertificateId`.
 
 Becomes:
 
@@ -162,8 +162,10 @@ const distribution = new cloudfront.Distribution(this, 'MyCfWebDistribution', {
 const cfnDistribution = distribution.node.defaultChild as cloudfront.CfnDistribution;
 
 cfnDistribution.addPropertyOverride('DistributionConfig.Aliases', ['MYALIAS']);
-cfnDistribution.addPropertyOverride('DistributionConfig.ViewerCertificate.IamCertificateId', 'MYIAMROLEIDENTIFIER');
-cfnDistribution.addPropertyOverride('DistributionConfig.ViewerCertificate.SslSupportMethod', 'sni-only');
+cfnDistribution.addPropertyOverride('DistributionConfig.ViewerCertificate', {
+  IamCertificateId: 'MYIAMROLEIDENTIFIER',
+  SslSupportMethod: 'sni-only',
+});
 ```
 
 #### Other changes
@@ -495,7 +497,7 @@ See:
 - Adapted from the official docs: the connection behaviors example ("Configuring connection behaviors between Cloudfront and your origin") adds an `s3OriginSource` entry to `originConfigs`, as in the neighboring examples, because an element without an origin source cannot be synthesized.
 - Caution: the `CloudFrontWebDistribution` example sets `securityPolicy: cloudfront.SecurityPolicyProtocol.TLS_V1` (commented as the default), an old security policy; choose a newer one for real use.
 - Distance: Amazon CloudFront is the AWS CDN; S3 origins correspond to object storage on Cloudflare, Google Cloud and Supabase (cloudflare-storage, gcp-storage and supabase skills), and Lambda@Edge / CloudFront Functions correspond to edge compute on Cloudflare Workers, Vercel and Cloud Run (cloudflare-workers, vercel and gcp-run skills). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
-- Source inconsistency: the source's default certificate example passes `'www.example.com'` to `fromCloudFrontDefaultCertificate`, but the CloudFront documentation (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html, retrieved 2026-12-05) states that the default certificate covers only the `*.cloudfront.net` domain name; a custom domain requires an ACM or IAM certificate. The example here omits the alias, and the IAM migration example sets `Aliases` and the IAM certificate together via `DistributionConfig.*` overrides.
+- Source inconsistency: the source's default certificate example passes `'www.example.com'` to `fromCloudFrontDefaultCertificate`, but the CloudFront documentation (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-alternate-domain-names.html, retrieved 2026-12-05) states that the default certificate covers only the `*.cloudfront.net` domain name; a custom domain requires an ACM or IAM certificate. The example here omits the alias, and the IAM migration example sets `Aliases` and the IAM certificate together via `DistributionConfig.*` overrides, replacing the whole `ViewerCertificate` object so that the rendered `CloudFrontDefaultCertificate: true` is not left alongside `IamCertificateId`.
 
 ## Related
 
