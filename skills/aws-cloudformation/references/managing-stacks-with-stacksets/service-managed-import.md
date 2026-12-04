@@ -172,7 +172,7 @@ The `import-stacks-to-stack-set` operation creates stack instances for the stack
 > [!NOTE]
 > The `import-stacks-to-stack-sets` operation, requires you to specify at least one organizational unit ID (OU ID) so that it can associate the stack being imported to that particular OU. This operation doesn't create stack instances for other member accounts in the associated OUs. To update member accounts for the associated OUs, use `create-stack-instances` or `update-stack-instances`.
 
-`create-stack-set` creates stack instances for all the accounts under the OUs with a user provided template, either from direct upload or Amazon S3. The following AWS CLI examples use the `create-stack-set` operation to import a stack into a new StackSet.
+`create-stack-set` creates the StackSet container with a user provided template, either from direct upload or Amazon S3. It doesn't create stack instances and doesn't import a stack. The following AWS CLI example uses the `create-stack-set` operation to create the new StackSet that you then import stacks into.
 - To use the `create-stack-set` operation, specify your StackSet name (`--stack-set-name` is required). `create-stack-set` only creates the StackSet container; it does not import an existing stack. To import existing stacks, run `import-stacks-to-stack-set` (above) against the created StackSet, specifying `--stack-ids` or `--stack-ids-url` and `--organizational-unit-ids`.
 
   ```

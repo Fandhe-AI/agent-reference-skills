@@ -19,7 +19,7 @@ Before you create a StackSet with service-managed permissions, consider the foll
 - Your authorization to deploy StackSets depends on the permissions assigned to the IAM principal (user, role, or group) you use to sign in to the management account. For an example IAM policy that grants permissions to deploy to an organization, see [Restrict stack set operations based on Region and resource types](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html#resource-level-permissions-service-managed-stack-set).
 - Delegated administrators have full permissions to deploy to any account in your organization. The management account can't limit delegated administrator permissions to deploy to specific OUs or StackSet operations.
 - Automatic deployment settings apply at the StackSet level. You can't adjust automatic deployments selectively for OUs, accounts, or Regions.
-- StackSets that use service-managed permissions don't support nested stacks or templates that contain macros or transforms.
+- StackSets that use service-managed permissions and the default execution role don't support nested stacks or templates that contain macros or transforms. With a custom execution role template and the required capabilities (such as `CAPABILITY_AUTO_EXPAND`), these are supported. See `./stacksets-custom-execution-role.md`.
 
 ### Create a StackSet with service-managed permissions (console)
 

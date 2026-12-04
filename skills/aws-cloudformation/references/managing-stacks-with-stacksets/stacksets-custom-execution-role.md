@@ -185,9 +185,12 @@ To update the execution role template for an existing StackSet, call [UpdateStac
 - `ExecutionRoleName` isn't required if the execution role name is already configured and isn't changing.
 - Because updating the execution role template updates all existing stack instances, you can't specify deployment targets in the same operation.
 
+Adapted (not in the official docs): `--use-previous-template` is added because `UpdateStackSet` requires one of `TemplateBody`, `TemplateURL`, or `UsePreviousTemplate`.
+
 ```sh
 $ aws cloudformation update-stack-set \
   --stack-set-name {{my-stack-set}} \
+  --use-previous-template \
   --execution-role-template-body file://{{updated-execution-role-template.yaml}} \
   --capabilities CAPABILITY_NAMED_IAM
 ```
@@ -200,9 +203,12 @@ To update the execution role template in the console, choose **Replace current e
 
 To change a StackSet back to the default execution role with `AdministratorAccess`, set the `UseAdminExecutionRole` parameter to `true`.
 
+Adapted (not in the official docs): `--use-previous-template` is added because `UpdateStackSet` requires one of `TemplateBody`, `TemplateURL`, or `UsePreviousTemplate`.
+
 ```sh
 $ aws cloudformation update-stack-set \
   --stack-set-name {{my-stack-set}} \
+  --use-previous-template \
   --use-admin-execution-role
 ```
 

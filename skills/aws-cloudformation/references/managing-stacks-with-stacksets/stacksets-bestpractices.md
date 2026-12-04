@@ -28,7 +28,7 @@ If you are new to CloudFormation, review the [CloudFormation best practices](htt
 
   For StackSets with a large number of stack instances, we recommend that to test the updated version of a template, you selectively update the stack instances in a few test accounts before updating all stack instances.
 - To get more granular control over updating individual stacks within your StackSet, plan to create multiple StackSets.
-- Updating a StackSet that contains a large number of stacks can take significant time. In this release, only one operation is permitted at a time on a StackSet. Plan your updates so you are not blocked from performing other operations on the StackSet.
+- Updating a StackSet that contains a large number of stacks can take significant time. With the Inactive execution configuration, only one operation is permitted at a time on a StackSet. With the Active execution configuration, non-conflicting operations run concurrently and conflicting operations are queued. Plan your updates so you are not blocked from performing other operations on the StackSet.
 
 Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html
 
@@ -44,7 +44,7 @@ aws cloudformation create-stack-instances \
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-bestpractices.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-bestpractices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html (retrieved 2026-12-02): the `create-stack-instances` command uses `MaxConcurrentCount=1,FailureToleranceCount=0`, the conservative deployment settings recommended on this page; the page itself has no code.
-- Source inconsistency: the source says "In this release, only one operation is permitted at a time on a StackSet"; `./stacksets-getting-started.md` and `./stacksets-getting-started-create-self-managed.md` describe an **Active** execution configuration in which non-conflicting operations run concurrently and conflicting operations are queued, and `../overview/cloudformation-limits.md` lists StackSets queued operations (10,000 operations). The source is kept as written.
+- Source inconsistency: the source says "In this release, only one operation is permitted at a time on a StackSet"; `./stacksets-getting-started.md` and `./stacksets-getting-started-create-self-managed.md` describe an **Active** execution configuration in which non-conflicting operations run concurrently and conflicting operations are queued, and `../overview/cloudformation-limits.md` lists StackSets queued operations (10,000 operations). The body above is adapted to describe both execution configurations.
 
 ## Related
 
