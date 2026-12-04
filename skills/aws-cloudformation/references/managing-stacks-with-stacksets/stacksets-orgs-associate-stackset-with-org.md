@@ -60,11 +60,10 @@ Before you create a StackSet with service-managed permissions, consider the foll
    - To deploy to all accounts in your organization, choose **Deploy to organization**.
    - To deploy to all accounts in specific OUs, choose **Deploy to organizational units (OUs)**. Choose **Add an OU**, and then paste the target OU ID in the text box. Repeat for each new target OU.
 
-   If you chose **Deploy to organizational units (OUs)**, for **Account filter type**, you can set your deployment targets to be specific individual accounts by choosing one of the following options and providing account numbers.
+   If you chose **Deploy to organizational units (OUs)**, for **Account filter type**, you can set your deployment targets to be specific individual accounts by choosing one of the following options and providing account numbers. The **Union** filter type isn't supported when you create stack instances (`CreateStackInstances`); to deploy to additional individual accounts beyond the specified OUs, use a separate operation that supports `UNION`, such as `UpdateStackInstances`.
    - **None** (default) – Deploy stacks to all accounts in the specified OUs.
    - **Intersection** – Deploy stacks to specific individual accounts within the selected OUs.
    - **Difference** – Deploy stacks to all accounts in the selected OUs except for specific accounts.
-   - **Union** – Deploy stacks to the specified OUs plus additional individual accounts.
 
 1. Under **Automatic deployment**, choose whether to automatically deploy to accounts that are added to the target organization or OUs in the future. For more information, see [Enable or disable automatic deployments for StackSets in AWS Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html).
 
