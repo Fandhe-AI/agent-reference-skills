@@ -56,36 +56,14 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam
   "Version":"2012-10-17",
   "Statement": [
     {
+      "Sid": "IAMAccessAnalyzerReadOnlyAccess",
       "Effect": "Allow",
       "Action": [
-        "access-analyzer:*"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Effect": "Allow",
-      "Action": "iam:CreateServiceLinkedRole",
-      "Resource": "*",
-      "Condition": {
-        "StringEquals": {
-          "iam:AWSServiceName": "access-analyzer.amazonaws.com"
-        }
-      }
-    },
-    {
-      "Effect": "Allow",
-      "Action": [
-        "organizations:DescribeAccount",
-        "organizations:DescribeOrganization",
-        "organizations:DescribeOrganizationalUnit",
-        "organizations:ListAccounts",
-        "organizations:ListAccountsForParent",
-        "organizations:ListAWSServiceAccessForOrganization",
-        "organizations:ListChildren",
-        "organizations:ListDelegatedAdministrators",
-        "organizations:ListOrganizationalUnitsForParent",
-        "organizations:ListParents",
-        "organizations:ListRoots"
+        "access-analyzer:CheckAccessNotGranted",
+        "access-analyzer:CheckNoNewAccess",
+        "access-analyzer:Get*",
+        "access-analyzer:List*",
+        "access-analyzer:ValidatePolicy"
       ],
       "Resource": "*"
     }
