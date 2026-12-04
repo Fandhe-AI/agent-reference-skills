@@ -85,6 +85,8 @@ ec2 =
     endpoint_url = http://localhost:4567/
 ```
 
+Adapted (not in the official docs): the `--sso-session` name is `my-sso` to match the `[sso-session my-sso]` section, and the `ec2.endpoint_url` output keeps the trailing `/` of the configured value.
+
 The following commands would have the corresponding output:
 
 ```
@@ -108,11 +110,11 @@ $ echo $?
 $ aws configure get --profile my-dev-profile sso_account_id
 123456789012
 
-$ aws configure get --sso-session my-sso-session sso_region
+$ aws configure get --sso-session my-sso sso_region
 us-west-2
 
 $ aws configure get --services my-services ec2.endpoint_url
-http://localhost:4567
+http://localhost:4567/
 ```
 
 For more information, see [Configuration and credential file settings in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) in the *AWS CLI User Guide*.
@@ -129,6 +131,7 @@ For more information, see [Configuration and credential file settings in the AWS
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/get.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
+- Adapted from the official docs: the `--sso-session` example uses `my-sso` (the defined section name) and the `ec2.endpoint_url` output includes the trailing `/`.
 - The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
