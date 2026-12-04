@@ -43,8 +43,8 @@ aws cloudformation create-stack-instances \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-bestpractices.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-bestpractices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "In this release, only one operation is permitted at a time on a StackSet."; the AWS CloudFormation API Reference for ManagedExecution (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ManagedExecution.html, retrieved 2026-12-04) says that when `Active` is true "CloudFormation performs non-conflicting operations concurrently and queues conflicting operations", and when false (default) "StackSets performs one operation at a time in request order". `./stacksets-getting-started.md` and `./stacksets-getting-started-create-self-managed.md` describe the same **Active** execution configuration, and `../overview/cloudformation-limits.md` lists StackSets queued operations (10,000 operations).
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-getting-started-create-self-managed.html (retrieved 2026-12-02): the `create-stack-instances` command uses `MaxConcurrentCount=1,FailureToleranceCount=0`, the conservative deployment settings recommended on this page; the page itself has no code.
-- Source inconsistency: the source says "In this release, only one operation is permitted at a time on a StackSet"; `./stacksets-getting-started.md` and `./stacksets-getting-started-create-self-managed.md` describe an **Active** execution configuration in which non-conflicting operations run concurrently and conflicting operations are queued, and `../overview/cloudformation-limits.md` lists StackSets queued operations (10,000 operations). The body above is adapted to describe both execution configurations.
 
 ## Related
 

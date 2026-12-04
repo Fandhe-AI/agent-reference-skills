@@ -42,7 +42,7 @@ You can delete stacks from StackSets using either the CloudFormation console or 
 
 1. For **Deployment options**, do the following:
    - For **Maximum concurrent accounts**, specify how many accounts are processed concurrently.
-   - For **Failure tolerance**, specify the maximum number of account failures allowed per Region. The operation will stop and won't proceed to other Regions once this limit is reached.
+   - For **Failure tolerance**, specify the maximum number of account failures allowed per Region. The operation will stop and won't proceed to other Regions once this limit is exceeded.
    - For **Retain stacks**, enable this option to save the stacks and their associated resources when removing them from your StackSet. The resources stay in their current state but are no longer part of the StackSet.
    - For **Region concurrency**, choose how to process Regions: **Sequential** (one Region at a time) or **Parallel** (multiple Regions concurrently).
    - For **Concurrency mode**, choose how concurrency behaves during operation execution.
@@ -106,9 +106,10 @@ aws cloudformation describe-stack-set-operation --stack-set-name {{my-stackset}}
 
 ## Notes
 
-- Adapted from the official docs: the self-managed (Accounts) steps no longer offer **Deploy stacks in organizational units**, because `DeleteStackInstances` takes only `Accounts` for self-managed permissions and `DeploymentTargets` (OUs) is service-managed only.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "If you choose **Deploy stacks in accounts**, paste"; the AWS CloudFormation API Reference for DeleteStackInstances (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStackInstances.html, retrieved 2026-12-04) documents `Accounts` as "[Self-managed permissions]" and `DeploymentTargets` as "[Service-managed permissions] The AWS Organizations accounts from which to delete stack instances", so the self-managed step offers account numbers only and the source's **Deploy stacks in organizational units** option for self-managed permissions is omitted.
 - `delete-stack-instances --no-retain-stacks` deletes the stacks and their resources in the target accounts and Regions. Confirm `--stack-set-name`, `--accounts` and `--regions` first; use `--retain-stacks` instead to keep the stacks.
+- Corrected from the official docs: the source says "once this limit is reached."; the AWS CloudFormation API Reference for StackSetOperationPreferences (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackSetOperationPreferences.html, retrieved 2026-12-04) defines `FailureToleranceCount` as "The number of accounts per Region this operation can fail in before CloudFormation stops the operation in that Region", so the operation stops when the failures exceed the limit, not when they reach it.
 
 ## Related
 

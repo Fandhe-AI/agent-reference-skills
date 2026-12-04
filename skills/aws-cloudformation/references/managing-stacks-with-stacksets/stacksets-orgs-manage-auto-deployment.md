@@ -71,6 +71,8 @@ The following are considerations when using automatic deployments:
 
 1. Using the operation ID that was returned as part of the **update-stack-set** output, run [describe-stack-set-operation](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stack-set-operation.html) to verify that your StackSet was updated successfully.
 
+   Adapted (not in the official docs): `--stack-set-name` is added because `DescribeStackSetOperation` requires `StackSetName`.
+
    ```
    aws cloudformation describe-stack-set-operation --stack-set-name {{my-stackset}} --operation-id {{operation_ID}}
    ```
@@ -78,6 +80,7 @@ The following are considerations when using automatic deployments:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the `describe-stack-set-operation` example adds `--stack-set-name`, because `DescribeStackSetOperation` requires `StackSetName` ("Required: Yes" in the AWS CloudFormation API Reference, https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DescribeStackSetOperation.html, retrieved 2026-12-04).
 
 ## Related
 

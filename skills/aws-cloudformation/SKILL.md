@@ -91,7 +91,7 @@ skills/aws-cloudformation/
 - ポリシー例: CloudFormation User Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html`、取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloudcontrol`・`cloudformation` ページに載るコマンドのみ
-- データ型ページの訂正（`Corrected from the official docs`）と食い違いの記録（`Source inconsistency`）: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02、CC BY-SA 4.0）を引用
+- データ型ページ・ガイドページの訂正（`Corrected from the official docs`）と食い違いの記録（`Source inconsistency`）: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02・2026-12-04、CC BY-SA 4.0）を引用
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

@@ -65,11 +65,11 @@ In following table, the initial actual concurrency of the first batch is 101 sta
 | Failed instance count | 20 | 20 | 20 | 20 | 20 | - |
 | Successful stack instance count  | 81 | 61 | 41 | 21 | 1 | - |
 
-The operation using **Strict failure tolerance** completed 305 stack instance deployments in 5 batches by the time the StackSet operation reached the **Failure tolerance** of 100 stack instances. The StackSet operation successfully deploys 205 stack instances before it fails.
+The operation using **Strict failure tolerance** completed 305 stack instance deployments in 5 batches by the time the StackSet operation reached the **Failure tolerance** of 100 stack instances. The StackSet operation successfully deploys 205 stack instances by that point; it doesn't fail until the number of failed stack instances equals the **Failure tolerance** \+1 (101), and it continues with an actual concurrency of 1 until then.
 
 #### Soft failure tolerance
 
-This example using **Soft failure tolerance** mode maintains the same actual concurrency count defined by the **Maximum concurrent accounts** value of 250 stack instances, regardless of the number of failed instances. The StackSet operations keeps the same actual concurrency until it reaches the **Failure tolerance** value of 100 instances.
+This example using **Soft failure tolerance** mode maintains the same actual concurrency count defined by the **Maximum concurrent accounts** value of 250 stack instances, regardless of the number of failed instances. The StackSet operations keeps the same actual concurrency until the number of failed instances exceeds the **Failure tolerance** value of 100 instances.
 
 In following table, the initial actual concurrency of the first batch is 250 stack instances. The actual concurrency is 250 because the **Maximum concurrent accounts** value is set to 250 and **Soft failure tolerance** mode allows StackSets to use this value as the actual concurrency, regardless of the number of failures. Even though there are 50 failures in each of the batches for this example, the actual concurrency remains unaffected.
 
@@ -79,7 +79,7 @@ In following table, the initial actual concurrency of the first batch is 250 sta
 | Failed instance count | 50 | 50 | - | - | - | - |
 | Successful stack instance count  | 200 | 200 | - | - | - | - |
 
-Using the same **Maximum concurrent accounts** value and **Failure tolerance** value, the operation using **Soft failure tolerance** mode completed 500 stack instance deployments in 2 batches. The StackSet operation successfully deploys 400 stack instances before it fails.
+Using the same **Maximum concurrent accounts** value and **Failure tolerance** value, the operation using **Soft failure tolerance** mode completed 500 stack instance deployments in 2 batches. The StackSet operation successfully deploys 400 stack instances by that point; it doesn't fail until the number of failed stack instances exceeds the **Failure tolerance**, and the stack instances already in the concurrency queue still finish, so the final counts are higher.
 
 ### Choosing your Concurrency Mode (console)
 
@@ -117,8 +117,11 @@ aws cloudformation create-stack-instances \
 
 ## Notes
 
-- Source inconsistency: the batch tables in the speed comparison describe the operation as failing when the failed instance count reaches the **Failure tolerance** value (100). Elsewhere on this page and in the StackSets concepts page, StackSets stops only when failures exceed the **Failure tolerance** value, and instances already in the concurrency queue still finish, so the failed count can end above the tolerance. Read the table figures as illustrative batch totals under that rule: with a tolerance of 100, 100 failures alone do not stop the operation, and under Strict mode the concurrency remaining after 100 failures is 1.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/concurrency-mode.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/concurrency-mode.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "The StackSet operation successfully deploys 205 stack instances before it fails."; the AWS CloudFormation API Reference for StackSetOperationPreferences (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackSetOperationPreferences.html, retrieved 2026-12-04) defines `FailureToleranceCount` as "The number of accounts per Region this operation can fail in before CloudFormation stops the operation in that Region", and this page says that StackSets fails a **Strict Failure Tolerance** operation when the number of failed stack instances equals **Failure tolerance** \+1. With a tolerance of 100, 100 failures do not stop the operation; the remaining actual concurrency of 1 is derived from the page's rule (initial 101, reduced by one per failure).
+- Corrected from the official docs: the source says "until it reaches the **Failure tolerance** value of 100 instances."; the AWS CloudFormation API Reference for StackSetOperationPreferences (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackSetOperationPreferences.html, retrieved 2026-12-04) and the Soft Failure Tolerance example on this page say the operation fails when failed stack instances exceed the **Failure tolerance** value.
+- Corrected from the official docs: the source says "The StackSet operation successfully deploys 400 stack instances before it fails."; the AWS CloudFormation API Reference for StackSetOperationPreferences (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackSetOperationPreferences.html, retrieved 2026-12-04) and the Soft Failure Tolerance example on this page say the operation fails when failed stack instances exceed the **Failure tolerance** value, and the operations already in the concurrency queue still finish.
+- The two batch tables are kept verbatim. They show the counts at the point where the failed instance count reaches the **Failure tolerance** of 100, not the final result of the operation: the operation continues until the failures exceed 100 (Strict: one more failure at an actual concurrency of 1; Soft: the queued operations also finish).
 
 ## Related
 

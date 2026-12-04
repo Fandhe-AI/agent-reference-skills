@@ -77,9 +77,10 @@ For more information about deleting roles, see [Delete roles or instance profile
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-delete.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "Use the following **delete-stack-set** command. When you are prompted to confirm, type **y**, and then press **Enter**."; the AWS CLI command reference for delete-stack-set (https://docs.aws.amazon.com/cli/latest/reference/cloudformation/delete-stack-set.html, retrieved 2026-12-04) documents no confirmation prompt or confirmation option for the command.
+- Corrected from the official docs: the source says "Use the following **delete-role** command. When you are prompted to confirm, type **y**, and then press **Enter**."; the AWS CLI command reference for iam delete-role (https://docs.aws.amazon.com/cli/latest/reference/iam/delete-role.html, retrieved 2026-12-04) documents no confirmation prompt, and the IAM API Reference for DeleteRole (https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRole.html, retrieved 2026-12-04) says "you must delete the items attached to the role manually, or the deletion fails" and that service-linked roles are protected ("Only the service that depends on the service-linked role can modify or delete the role on your behalf").
 - `delete-stack-set` removes the StackSet; the source requires that you first delete all stacks in the StackSet (see Related). Confirm `--stack-set-name` before running the command.
 - `aws iam delete-role` in the service role cleanup deletes the named role without a confirmation prompt; confirm `--role-name` first. For self-managed roles, detach or delete attached policies first. Service-linked roles (OrgAdmin / OrgMember) require `delete-service-linked-role`.
-- Adapted from the official docs: removed the source's statement that the CLI prompts for confirmation ("type y"), and distinguished service-linked roles from ordinary roles.
 
 ## Related
 

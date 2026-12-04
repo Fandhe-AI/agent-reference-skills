@@ -76,7 +76,7 @@ Before you create a StackSet with service-managed permissions, consider the foll
 
 1. For **Deployment options**, do the following:
    - For **Maximum concurrent accounts**, specify how many accounts are processed concurrently.
-   - For **Failure tolerance**, specify the maximum number of account failures allowed per Region. The operation will stop and won't proceed to other Regions once this limit is reached.
+   - For **Failure tolerance**, specify the maximum number of account failures allowed per Region. The operation will stop and won't proceed to other Regions once this limit is exceeded.
    - For **Region concurrency**, choose how to process Regions: **Sequential** (one Region at a time) or **Parallel** (multiple Regions concurrently).
    - For **Concurrency mode**, choose how concurrency behaves during operation execution.
      - **Strict failure tolerance** – Reduces account concurrency level when failures occur, staying within **Failure tolerance** \+1.
@@ -103,8 +103,6 @@ Follow the steps in this section to use the AWS CLI to:
 **To create a StackSet**
 
 1. Use the [create-stack-set](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/create-stack-set.html) command to create a new StackSet named `{{my-stackset}}`. The following example uses a template stored in an S3 bucket, enables automatic deployments, and preserves stacks when accounts are removed. For more information, see [Enable or disable automatic deployments for StackSets in AWS Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html).
-
-   Adapted (not in the official docs): `--auto-deployment Enabled=false` is added because `CreateStackSet` requires `AutoDeployment` when the permission model is `SERVICE_MANAGED`; set `Enabled=true` to deploy automatically to new accounts.
 
    ```
    aws cloudformation create-stack-set \
@@ -220,7 +218,10 @@ aws cloudformation create-stack-instances --stack-set-name {{my-stackset}} \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the `KeyPairName` `create-stack-set` example adds `--auto-deployment Enabled={{false}}`, which the CreateStackSet API requires for service-managed StackSets.
+- Adapted (not in the official docs): the `KeyPairName` `create-stack-set` example adds `--auto-deployment Enabled={{false}}`, because `AutoDeployment` is "Required if the permissions model is SERVICE_MANAGED" (AWS CloudFormation API Reference for CreateStackSet, https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStackSet.html, retrieved 2026-12-04).
+- Corrected from the official docs: the source says "StackSets that use service-managed permissions don't support nested stacks or templates that contain macros or transforms."; the AWS CloudFormation API Reference for CreateStackSet (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStackSet.html, retrieved 2026-12-04) says "With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template."
+- Corrected from the official docs: the source says "by choosing one of the following options and providing account numbers."; the AWS CloudFormation API Reference for DeploymentTargets (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeploymentTargets.html, retrieved 2026-12-04) says "Note that UNION is not supported for CreateStackInstances operations", so the source's **Union** option is omitted from this create procedure, and the API Reference for UpdateStackInstances (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStackInstances.html, retrieved 2026-12-04) says "You can only update stack instances in AWS Regions and accounts where they already exist; to create additional stack instances, use CreateStackInstances."
+- Corrected from the official docs: the source says "once this limit is reached."; the AWS CloudFormation API Reference for StackSetOperationPreferences (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackSetOperationPreferences.html, retrieved 2026-12-04) defines `FailureToleranceCount` as "The number of accounts per Region this operation can fail in before CloudFormation stops the operation in that Region", so the operation stops when the failures exceed the limit, not when they reach it.
 
 ## Related
 
