@@ -1262,6 +1262,8 @@ Some combinations of JSON policy elements can't be used together. For example, y
 - Corrected from the official docs: the source says "**Issue code: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 - Corrected from the official docs: the source says "**Finding type: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 <!-- markdownlint-enable MD037 -->
+- Caution: in the "Resolving the error" text the source calls `Version` a "global condition key"; `Version` is the top-level policy element that specifies the policy language version (for example `2012-10-17`), not a global condition key, so do not use it in a `Condition` block. This page states the same in its text on the `Version` policy element. The text is kept verbatim.
+- Caution: in the data type mismatch text the source says that providing a string for the value of the `CurrentTime` global condition key with a `Date` condition operator does not match the data type. JSON has no date type; a date is written as a JSON string, and an ISO 8601 date-time string such as `"2020-04-01T00:00:00Z"` is a valid value for `aws:CurrentTime` with `DateGreaterThan` / `DateLessThan` (see the example in the skill's `access-management/reference-policies-examples-aws-dates.md`). What fails the check is a value that cannot be read as a date (or an integer where a date is expected). The text is kept verbatim.
 
 ## Related
 
