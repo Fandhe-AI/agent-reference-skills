@@ -64,12 +64,13 @@ AND record_type = 'CREATE';
 
 The following query returns the ARNs of the AWS Key Management Service (AWS KMS) keys encrypting your objects:
 
-Adapted (not in the official docs): the time range starts from `current_timestamp` instead of `current_date` (midnight today) so that it covers exactly the last 7 days.
+Adapted (not in the official docs): the time range starts from `current_timestamp` instead of `current_date` (midnight today) so that it covers exactly the last 7 days, and `record_type = 'CREATE'` is added so that only object writes are counted (`UPDATE_METADATA` records for tag or storage class changes are excluded).
 
 ```sql
 SELECT DISTINCT kms_key_arn 
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
 WHERE record_timestamp > (current_timestamp - interval '7' day)
+AND record_type = 'CREATE'
 AND kms_key_arn is NOT NULL;
 ```
 
