@@ -98,9 +98,11 @@ To use the following example commands, replace the `{{user input placeholders}}`
 
    If you want to disable an existing inventory table, use the following configuration:
 
+   Adapted (not in the official docs): the extra closing brace on the last line was removed so the JSON is valid.
+
    ```json
    {
-     "ConfigurationState": "DISABLED"  }  
+     "ConfigurationState": "DISABLED"
    }
    ```
 
@@ -124,6 +126,7 @@ You can use the AWS SDKs to enable or disable inventory tables in Amazon S3. For
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-enable-disable-inventory-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-enable-disable-inventory-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the disable configuration JSON had an extra closing brace, which was removed.
 
 ## Related
 

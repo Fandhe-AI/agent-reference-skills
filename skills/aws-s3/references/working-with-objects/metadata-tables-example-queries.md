@@ -51,12 +51,12 @@ FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal";
 
 The following query returns objects that aren't encrypted with AWS KMS keys:
 
-Adapted (not in the official docs): the query selects `bucket`, `key`, and `version_id` instead of `DISTINCT kms_key_arn`, which is NULL for objects without KMS encryption.
+Adapted (not in the official docs): the query selects `bucket`, `key`, and `version_id` instead of `DISTINCT kms_key_arn`, which is NULL for objects without KMS encryption, and adds `OR encryption_status IS NULL` because `NULL NOT IN (...)` is never true and would drop unencrypted objects.
 
 ```sql
 SELECT DISTINCT bucket, key, version_id
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
-WHERE encryption_status NOT IN ('SSE-KMS', 'DSSE-KMS')
+WHERE (encryption_status NOT IN ('SSE-KMS', 'DSSE-KMS') OR encryption_status IS NULL)
 AND record_type = 'CREATE';
 ```
 
@@ -404,7 +404,7 @@ Use the `object_join_key` column when joining annotation and inventory tables to
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`.
+- Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`, and that query also matches objects whose `encryption_status` is NULL.
 
 ## Related
 
