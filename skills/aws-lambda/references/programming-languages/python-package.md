@@ -160,14 +160,8 @@ print(search_path)
 
 You can also add dependencies in a separate folder inside your .zip package. For example, you might add a version of the Boto3 SDK to a folder in your .zip package called `common`. When your .zip package is decompressed and mounted, this folder is placed inside the `/var/task` directory. To use a dependency from a folder in your .zip deployment package in your code, use an `import from` statement. For example, to use a version of Boto3 from a folder named `common` in your .zip package, use the following statement. 
 
-Adapted (not in the official docs): `from common import boto3` does not work, because `common` is a folder, not a module containing `boto3`; add the folder to `sys.path` and then use a normal import.
-
 ```python
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "common"))
-import boto3
+from common import boto3
 ```
 
 ### Using \_\_pycache\_\_ folders
@@ -422,7 +416,7 @@ The .zip file that CloudFormation generates cannot exceed 4MB. To learn more abo
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: the source says "User Guide. *"; a space before the closing emphasis marker was moved after it (`. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
 - Adapted from the official docs: the `--s3-object-version` placeholder is written `myObjectVersion` (the source had a space, which the shell splits into two arguments).
-- Adapted from the official docs: the source shows `from common import boto3`, which fails because dependencies inside the `common` folder are not on the top-level import search path; the example adds that folder to `sys.path` before `import boto3`.
+- The `from common import boto3` statement is kept as in the source. It works when the .zip root is on `sys.path` (as under `/var/task`) and `common/boto3` is a package; if the dependency is instead installed under `common` as a top-level distribution (e.g. `common/boto3/`), confirm the layout before relying on it.
 
 ## Related
 

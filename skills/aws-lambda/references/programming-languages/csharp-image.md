@@ -192,6 +192,8 @@ To complete the steps in this section, you must have the following:
    Note that the example Dockerfile does not include a [USER instruction](https://docs.docker.com/reference/dockerfile/#user). When you deploy a container image to Lambda, Lambda automatically defines a default Linux user with least-privileged permissions. This is different from standard Docker behavior which defaults to the `root` user when no `USER` instruction is provided.  
 **Example Dockerfile**  
 
+   Adapted (not in the official docs): the `COPY` source is `bin/Release/lambda-publish`, the `docker-host-build-output-dir` used by the build command in this page, instead of `bin/Release/{{net9.0}}/linux-x64`.
+
    ```dockerfile
    # You can also pull these images from DockerHub amazon/aws-lambda-dotnet:8
    FROM {{mcr.microsoft.com/dotnet/runtime:9.0}}
@@ -200,7 +202,7 @@ To complete the steps in this section, you must have the following:
    WORKDIR /var/task
      
    # Copy function code to Lambda-defined environment variable
-   COPY "bin/Release/{{net9.0}}/linux-x64"  .
+   COPY "bin/Release/lambda-publish"  .
      
    # Set the entrypoint to the bootstrap
    ENTRYPOINT ["{{/usr/bin/dotnet", "exec", "/var/task/bootstrap.dll}}"]
@@ -260,6 +262,7 @@ To complete the steps in this section, you must have the following:
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 - Caution: the page uses .NET 8 (`dotnet8`), which the Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists with a deprecation date of Nov 10, 2026 and function-create blocking from Jul 29, 2027; check the current supported .NET runtimes before building a new function.
 - Adapted from the official docs: the source says `cd src/{{MyFunction}}`, but `dotnet new` creates the project in `{{MyFunction}}/src/{{MyFunction}}` without changing the current directory, so the command is `cd {{MyFunction}}/src/{{MyFunction}}`.
+- Adapted from the official docs: the source Dockerfile copies `bin/Release/{{net9.0}}/linux-x64`, but the build command sets `docker-host-build-output-dir` to `./bin/Release/lambda-publish`, so the published output is not at the source path; the `COPY` source is `bin/Release/lambda-publish`.
 
 ## Related
 
