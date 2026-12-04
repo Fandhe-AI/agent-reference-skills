@@ -43,7 +43,7 @@ export const { StorageBrowser } = createStorageBrowser({
 
 If you want to manage access for your IAM principals or your AWS account directly, you can create an IAM role that has permissions to invoke the [GetDataAccess](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetDataAccess.html) S3 API operation. To set this up, you must create an S3 Access Grants instance to map out permissions for S3 general purpose buckets and prefixes to the specified IAM identities. The Storage Browser component (which must be called on the client side after obtaining the IAM credentials) will then invoke the [ListCallerAccessGrants](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListCallerAccessGrants.html) S3 API operation to fetch the available grants to the identity requester and populate the locations in the component. After you obtain the `s3:GetDataAccess` permission, those credentials are then used by the Storage Browser component to request data access to S3.
 
-```javascript
+```typescript
 import {
   createManagedAuthAdapter,
   createStorageBrowser,
@@ -340,7 +340,7 @@ For examples of how to set up the identity provider with IAM Identity Center for
 
 After you’ve set up your IAM Identity Center instance and created grants in S3 Access Grants, open your React application. In the React application, use `createManagedAuthAdapter` to set up the authorization rules. You must provide a credentials provider to return the credentials you acquired from IAM Identity Center. You can then call `createStorageBrowser` to initialize the Storage Browser for S3 component:
 
-```javascript
+```typescript
 import {
     createManagedAuthAdapter,
     createStorageBrowser,
@@ -408,6 +408,7 @@ To exchange the identity provider’s JSON web token with AWS IAM credentials, p
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/setup-storagebrowser.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/setup-storagebrowser.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the two IAM policy statements for `bootstrap-role` and `identity-bearer-role` had a trailing comma after the last array element; the commas were removed so the JSON parses.
+- Adapted (not in the official docs): the two examples whose `credentialsProvider` has the TypeScript type annotation `options?: { forceRefresh?: boolean }` are fenced as `typescript` instead of `javascript`; the code is unchanged.
 - Adapted (not in the official docs): the Method 1 JavaScript example calls `Amplify.configure(config)` without importing `Amplify`; `import { Amplify } from 'aws-amplify';` was added.
 - The credentials in the Method 2 and Method 3 examples (`my-access-key-id`, `my-secret-access-key`, `my-session-token`) are the page's placeholders, not real values.
 - Distance: Method 3 uses IAM Identity Center and a trusted token issuer for an external identity provider; for GitHub OIDC see github-docs, for Anthropic organization administration see anthropic-admin-platform, and for OpenAI organization administration see openai-platform-ops.

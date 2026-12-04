@@ -184,6 +184,7 @@ aws s3api create-bucket \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the `aws s3api create-bucket` account-regional example had no line continuation `\` after `--bucket-namespace account-regional`; it was added so the command is not cut off.
 - The IAM policy, Resource Control Policy and Service Control Policy examples are Deny statements with `"Resource": "*"` (the Resource Control Policy also has `"Principal": "*"`); the scope is intentionally broad, so narrow it for real use.
 
 ## Related

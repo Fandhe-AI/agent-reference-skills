@@ -67,7 +67,7 @@ This section provides example URLs and requests.
 
 This example uses the following:
 
-- Bucket Name ‐ `www.example.com`
+- Bucket Name ‐ `example.com`
 - Region ‐ US East (N. Virginia)
 - Key Name ‐ `homepage.html`
 The URL is as follows:
@@ -253,7 +253,7 @@ For all other Regions, the path-style syntax requires that you use the Region-sp
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the SSL wildcard certificate note recommended HTTP as a workaround for bucket names containing dots; it now recommends dot-free bucket names or CloudFront so that HTTPS is kept. The CNAME alias example named the bucket `example.com` while the Host and URL were `www.example.com`; the bucket name was changed to `www.example.com` to match.
+- Adapted (not in the official docs): the SSL wildcard certificate note recommended HTTP as a workaround for bucket names containing dots; it now recommends dot-free bucket names or CloudFront so that HTTPS is kept. The CNAME alias example named the bucket `example.com` while the Host and URL were `www.example.com`; the bucket name was changed to `www.example.com` to match. In the path-style example the bucket name `www.example.com` did not match the `/example.com/` request path, so it was changed to `example.com`.
 
 ## Related
 
