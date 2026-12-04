@@ -24,8 +24,10 @@ If the request succeeds and the requester is charged, the response includes the 
 
 - Use a `GET` request to download an object from a Requester Pays bucket, as shown in the following request.
 
+  Adapted (not in the official docs): the request line is `GET /{{[destinationObject]}} HTTP/1.1`; the source put a space after the leading `/`.
+
   ```http
-  1. GET / {{[destinationObject]}} HTTP/1.1
+  1. GET /{{[destinationObject]}} HTTP/1.1
   2. Host: {{[BucketName]}}.s3.amazonaws.com
   3. x-amz-request-payer : requester
   4. Date: Wed, 01 Mar 2009 12:00:00 GMT
@@ -43,6 +45,7 @@ To download objects from a Requester Pays bucket using the AWS CLI, you specify 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the request target is written `/{{[destinationObject]}}` so that the request line is well-formed.
 
 ## Related
 

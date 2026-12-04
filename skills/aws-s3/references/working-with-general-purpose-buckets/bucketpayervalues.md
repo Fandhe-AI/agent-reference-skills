@@ -12,8 +12,10 @@ You can determine the `Payer` value that is set on a bucket by requesting the re
 
 - Use a GET request to obtain the `requestPayment` resource, as shown in the following request.
 
+  Adapted (not in the official docs): the request line is `GET /?requestPayment HTTP/1.1` with a leading `/` in the request target; the source omitted it.
+
   ```http
-  1. GET ?requestPayment HTTP/1.1
+  1. GET /?requestPayment HTTP/1.1
   2. Host: {{[BucketName]}}.s3.amazonaws.com
   3. Date: Wed, 01 Mar 2009 12:00:00 GMT
   4. Authorization: AWS {{[Signature]}}
@@ -42,6 +44,7 @@ This response shows that the `payer` value is set to `Requester`.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketPayerValues.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/BucketPayerValues.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the request target is written `/?requestPayment` so that the request line is well-formed.
 
 ## Related
 

@@ -194,10 +194,12 @@ Mountpoint is available directly in the Amazon Linux 2023 repository since AL202
    export PATH=$PATH:/opt/aws/mountpoint-s3/bin
    ```
 
+   Adapted (not in the official docs): `${HOME}` is quoted in the `source` command so that a home directory path with spaces is not word-split.
+
    Save the `.profile` file, and run the following command:
 
    ```
-   source $HOME/.profile
+   source "${HOME}/.profile"
    ```
 
 1. Verify that Mountpoint for Amazon S3 is successfully installed by running the following command:
@@ -279,6 +281,7 @@ Mountpoint for Amazon S3 is available only for Linux operating systems. You can 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-installation.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-installation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Mountpoint for Amazon S3" (decision 2026-12-02).
+- Adapted (not in the official docs): `source $HOME/.profile` is quoted as `source "${HOME}/.profile"`.
 
 ## Related
 

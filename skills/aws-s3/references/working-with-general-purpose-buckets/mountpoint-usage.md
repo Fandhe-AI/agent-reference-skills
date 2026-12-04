@@ -50,14 +50,16 @@ Use Mountpoint for Amazon S3 to do the following:
 </tbody>
 </table>
 
+Adapted (not in the official docs): `${MP_RPM}` is quoted in the `curl`, `yum install`, and `rm` commands so that the temporary file path is not word-split.
+
 For new Amazon EC2 instances, you can modify user data on an Amazon EC2 template and set up the `fstab` file as follows. To use the following example, replace the {{user input placeholders}} with your own information.
 
 ```bash
 #!/bin/bash -e
 MP_RPM=$(mktemp --suffix=.rpm)
-curl https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.rpm > $MP_RPM
-yum install -y $MP_RPM
-rm $MP_RPM
+curl https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.rpm > "${MP_RPM}"
+yum install -y "${MP_RPM}"
+rm "${MP_RPM}"
 
 MNT_PATH=/mnt/mountpoint
 echo "s3://{{{{amzn-s3-demo-bucket}}}}/ ${MNT_PATH} mount-s3 _netdev,nosuid,nodev,rw,allow-other,nofail" >> /etc/fstab
@@ -146,6 +148,7 @@ For more information, [Mountpoint for Amazon S3 caching configuration](https://g
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-usage.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mountpoint-usage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the EC2 user data example downloads the Mountpoint package with `curl` and installs it with `yum install -y` without verifying the package signature; the signature verification steps are on the installing page of this category (`mountpoint-installation.md`). The `allow-other` mount option in the example lets users other than the one who mounted the bucket access it.
 - Adapted (not in the official docs): the combined local and shared cache example read `mount -s3 ... --cache -xz`; it was corrected to `mount-s3 ... --cache-xz`.
+- Adapted (not in the official docs): `$MP_RPM` is quoted as `"${MP_RPM}"` in the EC2 user data example.
 
 ## Related
 

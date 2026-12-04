@@ -38,8 +38,10 @@ To revert a Requester Pays bucket to a regular bucket, you use the value `Bucket
 
 - Use a `PUT` request to set the `Payer` value to `Requester` on a specified bucket.
 
+  Adapted (not in the official docs): the request line is `PUT /?requestPayment HTTP/1.1` with a leading `/` in the request target; the source omitted it.
+
   ```http
-  1. PUT ?requestPayment HTTP/1.1
+  1. PUT /?requestPayment HTTP/1.1
   2. Host: {{[BucketName]}}.s3.amazonaws.com
   3. Content-Length: 173
   4. Date: Wed, 01 Mar 2009 12:00:00 GMT
@@ -73,6 +75,7 @@ You can configure a bucket to be `BucketOwner` or `Requester` at any time. Howev
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the request target is written `/?requestPayment` so that the request line is well-formed.
 
 ## Related
 
