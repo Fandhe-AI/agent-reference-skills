@@ -189,6 +189,8 @@ An ACL is a list of grants identifying the grantee and the permission granted. A
 
 The following is an example bucket ACL. The grant in the ACL shows a bucket owner that has full control permission.
 
+Adapted (not in the official docs): the source says `xsi:type="Canonical User"`; changed to `xsi:type="CanonicalUser"`, the valid grantee type.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 	<AccessControlPolicy xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -197,7 +199,7 @@ The following is an example bucket ACL. The grant in the ACL shows a bucket owne
 		</Owner>
 	<AccessControlList>
 		<Grant>
-			<Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Canonical User">
+			<Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="CanonicalUser">
 				<ID>{{Owner-Canonical-User-ID}}</ID>
 			</Grantee>
 			<Permission>FULL_CONTROL</Permission>
@@ -386,6 +388,7 @@ For more information, see [Logging and monitoring in Amazon S3](https://docs.aws
 - Adapted (not in the official docs): the source says "access-grants.md"; changed to https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants.html because the relative link points to a page that is not part of this skill.
 - Source inconsistency: the source says "Directory buckets do not support tagging" and "Bucket tagging is only used for cost allocation"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html (retrieved 2026-12-02) states that "You can attach tags to AWS Identity and Access Management (IAM) entities (users or roles) and to AWS resources, such as Amazon S3 Access Points and directory buckets" for attribute-based access control (ABAC), and the bucket tagging page https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html (retrieved 2026-12-02) shows ABAC policies for general purpose buckets. Apply the tagging pages (`tagging.md`, `buckets-tagging.md` in this skill): general purpose and directory buckets support tags, and bucket tags can be used for cost allocation and for ABAC.
 - Source inconsistency: the source says "Both bucket policies and identity-based policies have a 20 KB size limit"; the IAM quotas page https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html (retrieved 2026-12-04) lists 6,144 characters for managed policies, and separate aggregate limits per user, group and role for inline policies, while the 20 KB limit applies to S3 bucket policies (https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html). Treat 20 KB as the bucket policy limit only and check the IAM quotas page for identity-based policies; the source sentence is kept as is.
+- Adapted (not in the official docs): the ACL example in the source uses `xsi:type="Canonical User"`, which is not a valid grantee type; the valid values are `CanonicalUser`, `AmazonCustomerByEmail` and `Group` (see `api/s3/shapes-2.md`), so the example uses `CanonicalUser`.
 - The second statement of the identity-based policy example allows `s3:ListAllMyBuckets` with `"Resource": "*"`; the example is intentionally broad and must be narrowed for real use.
 
 ## Related
