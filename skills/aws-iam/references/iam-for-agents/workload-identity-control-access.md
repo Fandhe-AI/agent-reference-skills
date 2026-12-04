@@ -61,7 +61,9 @@ To let only workloads with an identity from your provider use the role, add cond
 
 Use `aws:OriginIdentity/Subject` and `aws:OriginIdentity/Issuer` to allow or deny a specific workload. The workload identity stays on the session when the workload assumes another role in the same account, or in another account in the same organization. When the workload assumes a role in a different organization, AWS STS drops the agent and workload identity keys, and the new session has no workload identity. If the workload's account isn't in an organization, the identity carries over only to roles in the same account.
 
-#### Allow only one workload to read a bucket, whichever role it uses
+#### Allow one workload to read a bucket, whichever role it uses
+
+This statement only adds an Allow for the workload. It does not restrict anyone else: another role in the same account that has `s3:GetObject` through an identity-based policy can still read the bucket. To make the bucket readable only by this workload, also add Deny statements for a different Subject and a different Issuer, as in the next example and in the getting started page.
 
 ```json
 {

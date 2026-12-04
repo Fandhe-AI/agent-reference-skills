@@ -27,7 +27,7 @@ You need the following:
   - `iam:PutRolePolicy` on your agent's role, for Step 3.
   - (Optional) `credentialbroker:TagResource`, to tag the provider, and `kms:CreateGrant` and `kms:DescribeKey`, to encrypt with a customer managed key.
 - An Okta org where you can create an app integration.
-- An Okta authorization server. In the Okta Admin Console, choose **Security**, then **API**, and create an authorization server, or use an existing one. Note the server's **Issuer** URL. You enter it in the domain field when you create the credential provider.
+- An Okta authorization server. In the Okta Admin Console, choose **Security**, then **API**, and create an authorization server, or use an existing one. This tutorial specifies your Okta organization domain (see the last item), not the server's **Issuer** URL. To use a specific authorization server's Issuer URL instead, choose the **Custom** configuration and enter the Issuer there.
 - An Okta API Services app that can request tokens on its own behalf. In the Okta Admin Console, choose **Applications**, then **Create App Integration**. Choose **API Services**, name the app, and save it. In the app's settings, turn off **Require Demonstrating Proof of Possession (DPoP) header in token requests**. Credential Broker doesn't currently support DPoP. Copy the client ID and client secret, and grant the app the scopes that your agent needs.
 - Your Okta domain, for example `example.okta.com`, without `https://`.
 - AWS CLI version 2, installed and configured with credentials for your account. The examples use `us-east-1`.
