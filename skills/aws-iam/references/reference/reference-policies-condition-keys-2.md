@@ -620,7 +620,7 @@ To use this policy, replace the *italicized placeholder text* with your account 
 
 ##### JSON
 
-Adapted (not in the official docs): the account ID segment of the `Resource` ARN is `*` so that the `Deny` applies to resources in every account and `aws:ResourceAccount` decides which are denied.
+Adapted (not in the official docs): the account ID segment of the `Resource` ARN is `*` so that the `Deny` applies to resources in every account and `aws:ResourceAccount` decides which are denied, and the Region segment is `*` so that the `Deny` applies in every Region (the source pins it to `us-east-1`).
 
 ```json
 {
@@ -631,7 +631,7 @@ Adapted (not in the official docs): the account ID segment of the `Resource` ARN
       "Action": "{{service}}:*",
       "Effect": "Deny",
       "Resource": [
-        "arn:aws:{{service}}:{{us-east-1}}:*:{{*}}"
+        "arn:aws:{{service}}:*:*:{{*}}"
       ],
       "Condition": {
         "StringNotEquals": {
@@ -821,6 +821,7 @@ Use the following condition keys to compare details about the request itself and
 
 ## Notes
 
+- Adapted (not in the official docs): in the same `DenyInteractionWithResourcesNotInSpecificAccount` example the Region segment of the `Resource` ARN is `*` instead of `us-east-1`; with the Region pinned, resources of other accounts in other Regions would not match and would not be denied.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 2 of 3 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (input lines 1194-2026 of the twin).
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.

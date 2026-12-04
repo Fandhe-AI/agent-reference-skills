@@ -257,6 +257,8 @@ You can use this context key to limit access to AWS services within a given set 
 
 ##### JSON
 
+Adapted (not in the official docs): the read-only statement lists the two read-only `ec2:Export*` actions explicitly, and the write-type `ec2:ExportImage` and `ec2:ExportTransitGatewayRoutes` actions are moved to the Region-restricted statement.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -266,7 +268,8 @@ You can use this context key to limit access to AWS services within a given set 
             "Effect": "Allow",
             "Action": [
                 "ec2:Describe*",
-                "ec2:Export*",
+                "ec2:ExportClientVpnClientCertificateRevocationList",
+                "ec2:ExportClientVpnClientConfiguration",
                 "ec2:Get*",
                 "ec2:Search*"
             ],
@@ -277,6 +280,8 @@ You can use this context key to limit access to AWS services within a given set 
             "Effect": "Allow",
             "Action": [
                 "ec2:Associate*",
+                "ec2:ExportImage",
+                "ec2:ExportTransitGatewayRoutes",
                 "ec2:Import*",
                 "ec2:Modify*",
                 "ec2:Monitor*",
@@ -519,6 +524,7 @@ AWS STS supports [SAML-based federation condition keys](https://docs.aws.amazon.
 
 ## Notes
 
+- Adapted (not in the official docs): in the `aws:RequestedRegion` example the source allows `ec2:Export*` on all Regions without a Region condition, which includes write-type actions such as `ec2:ExportImage`; the two read-only actions (`ExportClientVpnClientCertificateRevocationList`, `ExportClientVpnClientConfiguration`) are listed explicitly and `ExportImage` / `ExportTransitGatewayRoutes` are moved to the Region-restricted statement.
 - Corrected from the official docs: the source says `aws:referer` is not included for programmatic requests; the key depends only on whether the caller sends a `Referer` header, which a programmatic HTTP request can set (see the warning on this key about spoofing), so it cannot identify direct API calls.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 3 of 3 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (input lines 2027-2558 of the twin).
