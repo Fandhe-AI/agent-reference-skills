@@ -286,11 +286,13 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analy
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the permissions needed to generate a policy, which is what this services list is about.
 - Caution: the borrowed policy uses `"Resource": "*"` as in the source; scope it down where the actions allow it.
 - The `iam:UpdateAccountName` deprecation date stated by the source (April 22, 2026) precedes the retrieval date of this page; the notice is kept as in the source.
-- This page is part 1 of 5 of one official page; parts 3 to 5 are not included yet, read the rest of the tables on the official page (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation-action-last-accessed-support.html).
 
 ## Related
 
 - [README](./README.md)
 - [IAM Access Analyzer policy generation services (part 2 of 5)](./access-analyzer-policy-generation-action-last-accessed-support-part-2.md)
+- [IAM Access Analyzer policy generation services (part 3 of 5)](./access-analyzer-policy-generation-action-last-accessed-support-part-3.md)
+- [IAM Access Analyzer policy generation services (part 4 of 5)](./access-analyzer-policy-generation-action-last-accessed-support-part-4.md)
+- [IAM Access Analyzer policy generation services (part 5 of 5)](./access-analyzer-policy-generation-action-last-accessed-support-part-5.md)
 - [IAM Access Analyzer policy generation](./access-analyzer-policy-generation.md)
 - [Checks for validating policies](./access-analyzer-checks-validating-policies.md)
