@@ -58,9 +58,9 @@ $ aws s3api list-buckets \
     --max-items {{100}} \
     --page-size {{100}}
 ```
-If the number of items output (`--max-items`) is fewer than the total number of items returned by the underlying API calls, the output includes a continuation token, specified by the `starting-token` argument, that you can pass to a subsequent command to retrieve the next set of items. The following example shows how to use the `starting-token` value returned by the previous example. You can specify the `starting-code` to retrieve the next 100 buckets.
+If the number of items output (`--max-items`) is fewer than the total number of items returned by the underlying API calls, the output includes a continuation token, specified by the `starting-token` argument, that you can pass to a subsequent command to retrieve the next set of items. The following example shows how to use the `starting-token` value returned by the previous example. Pass the `NextToken` value from the previous output as `--starting-token` to retrieve the next 100 buckets.
 
-Adapted (not in the official docs): the line continuation `/` was changed to `\` so the multi-line command runs in a shell.
+Adapted (not in the official docs): `starting-code` in the official text was replaced with the `NextToken` output passed to `--starting-token`; also, the line continuation `/` was changed to `\` so the multi-line command runs in a shell.
 
 ```
 $ aws s3api list-buckets \
@@ -124,6 +124,7 @@ response = s3.list_buckets(MaxBuckets=1,ContinuationToken="{{eyJNYXJrZXIiOiBudWx
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: SDK for Go, SDK for Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): the official text says "specify the `starting-code`", but no such argument exists; it now says to pass the output `NextToken` as `--starting-token`.
 - Adapted (not in the official docs): in the five `aws s3api list-buckets` examples the line continuation `/` was changed to `\` so the multi-line commands run in a shell.
 
 ## Related
