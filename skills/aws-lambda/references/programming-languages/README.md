@@ -18,3 +18,17 @@
 | Log and monitor TypeScript Lambda Event Functions | This page describes how to output logs in a TypeScript Lambda Event Function and monitor function metrics using Amazon CloudWatch. | [typescript-logging.md](./typescript-logging.md) |
 | Tracing TypeScript code in AWS Lambda | Learn how to instrument TypeScript Lambda Event Functions using X-Ray tracing. | [typescript-tracing.md](./typescript-tracing.md) |
 | Building Lambda Event Functions with Python | You can run Python code in AWS Lambda Event Functions. | [lambda-python.md](./lambda-python.md) |
+| Define Lambda Event Function handler in Python | The Lambda function handler is the method in your Python code that processes events. | [python-handler.md](./python-handler.md) |
+| Working with .zip file archives for Python Lambda Event Functions | Learn how to deploy Python Lambda Event Function code using a .zip file deployment package. | [python-package.md](./python-package.md) |
+| Deploy Python Lambda Event Functions with container images | Deploy your Python Lambda Event Function code as a container image using an AWS provided base image or the runtime interface client. | [python-image.md](./python-image.md) |
+| Working with layers for Python Lambda Event Functions | Learn how to package and create a Python Lambda layer. | [python-layers.md](./python-layers.md) |
+| Using the Lambda context object to retrieve Python Event Function information | When Lambda runs your Event Function, it passes a context object to the handler. | [python-context.md](./python-context.md) |
+| Log and monitor Python Lambda Event Functions | This page describes how to output logs in a Python Lambda Event Function and monitor function metrics using Amazon CloudWatch. | [python-logging.md](./python-logging.md) |
+| AWS Lambda Event Function testing in Python | Learn how to test serverless functions written in Python. | [python-testing.md](./python-testing.md) |
+| Instrumenting Python code in AWS Lambda | Learn how to instrument Python Lambda Event Functions using X-Ray tracing. | [python-tracing.md](./python-tracing.md) |
+| Using the .NET Lambda Global CLI | Learn how to use the .NET CLI and .NET Lambda Global CLI extension to develop .NET Lambda projects. | [csharp-package-cli.md](./csharp-package-cli.md) |
+| Deploy C\# Lambda Event Functions using AWS SAM | Learn how to download, build, and deploy a sample Hello World .NET application using AWS SAM. | [csharp-package-sam.md](./csharp-package-sam.md) |
+| Deploy C\# Lambda Event Functions using AWS CDK | Learn how to download, build, and deploy a sample Hello World .NET application using AWS CDK. | [csharp-package-cdk.md](./csharp-package-cdk.md) |
+| Deploy .NET Lambda Event Functions with container images | Deploy your .NET Lambda Event Function code as a container image using an AWS provided base image or the runtime interface client. | [csharp-image.md](./csharp-image.md) |
+| Compile .NET Lambda Event Function code to a native runtime format | Learn how to create and deploy Lambda Event Functions that use .NET 7 and .NET 8 with native AOT compilation, which can reduce cold start times. | [dotnet-native-aot.md](./dotnet-native-aot.md) |
+| Using the Lambda context object to retrieve C\# Event Function information | When Lambda runs your function, it passes a context object to the handler. | [csharp-context.md](./csharp-context.md) |
