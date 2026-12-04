@@ -478,13 +478,13 @@ An `ipPreference` can be specified as part of a Virtual Node's service discovery
 
 There a four different IP preferences available to use which each specify what IP versions this Virtual Node will use and prefer.
 
-- `IPv4_ONLY` - Only use IPv4. For CloudMap service discovery, only IPv4 addresses returned from CloudMap will be used. For DNS service discovery, Envoy's DNS resolver will only resolve DNS queries for IPv4.
+- `IPV4_ONLY` - Only use IPv4. For CloudMap service discovery, only IPv4 addresses returned from CloudMap will be used. For DNS service discovery, Envoy's DNS resolver will only resolve DNS queries for IPv4.
 
-- `IPv4_PREFERRED` - Prefer IPv4 and fall back to IPv6. For CloudMap service discovery, an IPv4 address will be used if returned from CloudMap. Otherwise, an IPv6 address will be used if available. For DNS service discovery, Envoy's DNS resolver will first attempt to resolve DNS queries using IPv4 and fall back to IPv6.
+- `IPV4_PREFERRED` - Prefer IPv4 and fall back to IPv6. For CloudMap service discovery, an IPv4 address will be used if returned from CloudMap. Otherwise, an IPv6 address will be used if available. For DNS service discovery, Envoy's DNS resolver will first attempt to resolve DNS queries using IPv4 and fall back to IPv6.
 
-- `IPv6_ONLY` - Only use IPv6. For CloudMap service discovery, only IPv6 addresses returned from CloudMap will be used. For DNS service discovery, Envoy's DNS resolver will only resolve DNS queries for IPv6.
+- `IPV6_ONLY` - Only use IPv6. For CloudMap service discovery, only IPv6 addresses returned from CloudMap will be used. For DNS service discovery, Envoy's DNS resolver will only resolve DNS queries for IPv6.
 
-- `IPv6_PREFERRED` - Prefer IPv6 and fall back to IPv4. For CloudMap service discovery, an IPv6 address will be used if returned from CloudMap. Otherwise, an IPv4 address will be used if available. For DNS service discovery, Envoy's DNS resolver will first attempt to resolve DNS queries using IPv6 and fall back to IPv4.
+- `IPV6_PREFERRED` - Prefer IPv6 and fall back to IPv4. For CloudMap service discovery, an IPv6 address will be used if returned from CloudMap. Otherwise, an IPv4 address will be used if available. For DNS service discovery, Envoy's DNS resolver will first attempt to resolve DNS queries using IPv6 and fall back to IPv4.
 
 ```ts
 const mesh = new appmesh.Mesh(this, 'mesh', {
@@ -551,6 +551,8 @@ router.addRoute('route-http', {
 
 Add an HTTP2 route that matches based on exact path, method, scheme, headers, and query parameters:
 
+Adapted (not in the official docs): the second header match was changed from `valueIsNot('Content-Type', 'application/json')` to `valueIsNot('Accept', 'text/html')` because matching and not matching the same header value can never both hold.
+
 ```ts
 declare const router: appmesh.VirtualRouter;
 declare const node: appmesh.VirtualNode;
@@ -569,7 +571,7 @@ router.addRoute('route-http2', {
       headers: [
         // All specified headers must match for the route to match.
         appmesh.HeaderMatch.valueIs('Content-Type', 'application/json'),
-        appmesh.HeaderMatch.valueIsNot('Content-Type', 'application/json'),
+        appmesh.HeaderMatch.valueIsNot('Accept', 'text/html'),
       ],
       queryParameters: [
         // All specified query parameters must match for the route to match.
@@ -582,9 +584,12 @@ router.addRoute('route-http2', {
 
 Add a single route with two targets and split traffic 50/50:
 
+Adapted (not in the official docs): the second weighted target now points at a second virtual node (`otherNode`, declared) instead of repeating `node`.
+
 ```ts
 declare const router: appmesh.VirtualRouter;
 declare const node: appmesh.VirtualNode;
+declare const otherNode: appmesh.VirtualNode;
 
 router.addRoute('route-http', {
   routeSpec: appmesh.RouteSpec.http({
@@ -594,7 +599,7 @@ router.addRoute('route-http', {
         weight: 50,
       },
       {
-        virtualNode: node,
+        virtualNode: otherNode,
         weight: 50,
       },
     ],
@@ -955,8 +960,9 @@ new appmesh.VirtualNode(this, 'test-node', {
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnGatewayRoute ↔ AWS::AppMesh::GatewayRoute, CfnMesh ↔ AWS::AppMesh::Mesh, CfnRoute ↔ AWS::AppMesh::Route, CfnVirtualGateway ↔ AWS::AppMesh::VirtualGateway, CfnVirtualNode ↔ AWS::AppMesh::VirtualNode, CfnVirtualRouter ↔ AWS::AppMesh::VirtualRouter, CfnVirtualService ↔ AWS::AppMesh::VirtualService
 - Caution: the `egressFilter: appmesh.MeshFilterType.ALLOW_ALL` examples allow the mesh's workloads to send traffic to destinations outside the mesh; the default is `DROP_ALL`, which blocks it, so consider keeping the default in real use.
 - Adapted (not in the official docs): the source says "When you create a virtual node, accept inbound traffic by specifying a *listener*. Outbound traffic that your virtual node expects to send should be specified as a *back end*."; the emphasis markers `*` around listener and back end were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
-- Caution: the HTTP2 route example lists both `HeaderMatch.valueIs('Content-Type', 'application/json')` and `valueIsNot('Content-Type', 'application/json')`; all headers must match, so as printed no request can match (source example kept verbatim).
-- Caution: the 50/50 traffic-split example specifies the same `node` as both weighted targets; in real use point the two targets at different virtual nodes.
+- Adapted (not in the official docs): in the HTTP2 route example `HeaderMatch.valueIsNot('Content-Type', 'application/json')` was changed to `valueIsNot('Accept', 'text/html')`; all headers must match, so matching and not matching the same value could never match any request.
+- Adapted (not in the official docs): in the 50/50 traffic-split example the second weighted target was changed from `node` to a second virtual node `otherNode`; two targets of one route need two different virtual nodes.
+- Corrected from the official docs: the source says "`IPv4_ONLY`", "`IPv4_PREFERRED`", "`IPv6_ONLY`" and "`IPv6_PREFERRED`" in the IpPreference list; the code examples of the same README (`appmesh.IpPreference.IPV4_ONLY`, aws-cdk tag v2.278.0, retrieved 2026-12-02) show `IPV4_ONLY`, `IPV4_PREFERRED`, `IPV6_ONLY` and `IPV6_PREFERRED`.
 - Caution: the ARNs and the account ID `123456789012` in the examples are placeholders from the source.
 - Distance: AWS App Mesh is a service mesh for ECS, EKS and EC2 workloads built on the Envoy proxy. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

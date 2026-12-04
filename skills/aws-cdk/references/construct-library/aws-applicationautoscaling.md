@@ -207,6 +207,8 @@ capacity.scaleOnSchedule('AllowDownscalingAtNight', {
 
 #### Lambda Provisioned Concurrency Auto Scaling
 
+Adapted (not in the official docs): `reservedConcurrentExecutions` changed from 2 to 100 so that it is not below the scalable target's `maxCapacity`.
+
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
@@ -217,7 +219,7 @@ const handler = new lambda.Function(this, 'MyFunction', {
   handler: 'index.handler',
   code,
 
-  reservedConcurrentExecutions: 2,
+  reservedConcurrentExecutions: 100,
 });
 
 const fnVer = handler.currentVersion;
@@ -275,7 +277,7 @@ target.scaleToTrackMetric('SageMakerVariantProvisionedConcurrencyUtilization', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_applicationautoscaling-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the list markers `*` are changed to `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnScalableTarget ↔ AWS::ApplicationAutoScaling::ScalableTarget, CfnScalingPolicy ↔ AWS::ApplicationAutoScaling::ScalingPolicy
-- Caution: in the Lambda provisioned concurrency example the function sets `reservedConcurrentExecutions: 2` while the scalable target uses `minCapacity: 10` / `maxCapacity: 100`; provisioned concurrency cannot exceed reserved concurrency, so raise `reservedConcurrentExecutions` to at least the maximum (source example kept verbatim).
+- Adapted (not in the official docs): in the Lambda provisioned concurrency example `reservedConcurrentExecutions: 2` was changed to `100`; the scalable target uses `minCapacity: 10` / `maxCapacity: 100` and provisioned concurrency cannot exceed reserved concurrency.
 - Distance: the examples mention Lambda provisioned concurrency and DynamoDB capacity as scalable targets; the Lambda function itself is the aws-lambda skill and DynamoDB tables are the aws-dynamodb skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

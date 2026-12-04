@@ -220,12 +220,14 @@ AWS AppConfig supports the following types of configuration profiles.
 
 A hosted configuration with type:
 
+Adapted (not in the official docs): the inline content of the `FEATURE_FLAGS` example is a valid AWS AppConfig feature flag JSON document instead of plain text.
+
 ```ts
 declare const application: appconfig.Application;
 
 new appconfig.HostedConfiguration(this, 'MyHostedConfiguration', {
   application,
-  content: appconfig.ConfigurationContent.fromInlineText('This is my configuration content.'),
+  content: appconfig.ConfigurationContent.fromInlineText('{"version":"1","flags":{"myflag":{"name":"myflag"}},"values":{"myflag":{"enabled":true}}}'),
   type: appconfig.ConfigurationType.FEATURE_FLAGS,
 });
 ```
@@ -380,13 +382,15 @@ The declaration order will be respected regardless of the approach used.
 
 You can use customer managed key to encrypt a hosted configuration. For mora information, see [Data encryption at rest for AWS AppConfig](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-security.html#appconfig-security-data-encryption).
 
+Adapted (not in the official docs): the inline content of the `FEATURE_FLAGS` example is a valid AWS AppConfig feature flag JSON document instead of plain text.
+
 ```ts
 declare const application: appconfig.Application;
 declare const kmsKey: kms.Key;
 
 new appconfig.HostedConfiguration(this, 'MyHostedConfiguration', {
   application,
-  content: appconfig.ConfigurationContent.fromInlineText('This is my configuration content.'),
+  content: appconfig.ConfigurationContent.fromInlineText('{"version":"1","flags":{"myflag":{"name":"myflag"}},"values":{"myflag":{"enabled":true}}}'),
   type: appconfig.ConfigurationType.FEATURE_FLAGS,
   kmsKey, // set customer managed key
 });
@@ -710,6 +714,7 @@ application.onDeploymentComplete(lambdaDestination);
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_appconfig-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the list markers `*` are changed to `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::AppConfig::Application, CfnConfigurationProfile ↔ AWS::AppConfig::ConfigurationProfile, CfnDeployment ↔ AWS::AppConfig::Deployment, CfnDeploymentStrategy ↔ AWS::AppConfig::DeploymentStrategy, CfnEnvironment ↔ AWS::AppConfig::Environment, CfnExperimentDefinition ↔ AWS::AppConfig::ExperimentDefinition, CfnExperimentRun ↔ AWS::AppConfig::ExperimentRun, CfnExtension ↔ AWS::AppConfig::Extension, CfnExtensionAssociation ↔ AWS::AppConfig::ExtensionAssociation, CfnHostedConfigurationVersion ↔ AWS::AppConfig::HostedConfigurationVersion
+- Adapted (not in the official docs): in the two `ConfigurationType.FEATURE_FLAGS` examples with `fromInlineText`, the plain text `'This is my configuration content.'` was replaced by a feature flag JSON document (`version`, `flags`, `values`), because a feature flags configuration must be valid feature flag JSON.
 - Caution: `DeletionProtectionCheck.BYPASS` in the environment example makes AWS AppConfig skip the deletion protection check and delete the environment even if protection would have blocked it; use `ACCOUNT_DEFAULT` or `APPLY` unless the bypass is intended.
 - Caution: the `actions` in the Extension examples are samples of what an extension action can look like; review the action and its role before attaching an extension to a real application, environment or deployment.
 - Distance: AWS AppConfig feature flags and hosted configuration are an AWS service; the Lambda function that reads the configuration is the aws-lambda skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
