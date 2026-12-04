@@ -97,8 +97,10 @@ upload: test.txt to s3://amzn-s3-demo-bucket/test2.txt
 
 **Example 2: To copy a local file to S3 with an expiration date**
 
+Adapted (not in the official docs): `--expires` sets the cache `Expires` metadata of the object (the time after which it is no longer cacheable); it does not delete the object or revoke access. Deleting objects on a schedule needs an S3 Lifecycle configuration.
+
 The following `cp` example copies a single file to a specified
-bucket and key that expires at the specified ISO 8601 timestamp.
+bucket and key whose cache `Expires` metadata is set to the specified ISO 8601 timestamp.
 
 ```bash
 aws s3 cp test.txt s3://amzn-s3-demo-bucket/test2.txt \
@@ -490,6 +492,7 @@ JSON Syntax:
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The `--acl` and `--grants` options apply only to buckets with ACLs enabled. With Object Ownership set to Bucket owner enforced (the default for new buckets), ACLs are disabled and these calls fail with `AccessControlListNotSupported`; set permissions with a bucket policy instead (see the aws-s3 skill).
 - The `--acl public-read-write` and `--grants read=uri=http://acs.amazonaws.com/groups/global/AllUsers` examples make objects accessible to anyone; they are intentional examples of public access, so avoid them for data that is not meant to be public.
+- Adapted from the official docs: Example 2 says the object "expires" at the timestamp; `--expires` only sets the cache `Expires` metadata (see the option table: "no longer cacheable"), and automatic deletion requires an S3 Lifecycle configuration.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
 ## Related

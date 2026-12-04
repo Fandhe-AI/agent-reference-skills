@@ -299,7 +299,7 @@ For more information, see [Using high-level (s3) commands in the AWS CLI](https:
 | `--case-conflict` | string | Configures behavior when attempting to download multiple objects whose keys differ only by case, which can cause undefined behavior on case-insensitive filesystems. This parameter only applies for commands that perform multiple S3 to local downloads. See [Handling case conflicts](https://docs.aws.amazon.com/cli/latest/topic/s3-case-insensitivity.html) for details. Valid values are: (Details below.) |
 | `--no-overwrite` | boolean | This flag prevents overwriting of files at the destination. With this flag, only files not present at the destination will be transferred. |
 | `--size-only` | boolean | Makes the size of each key the only criteria used to decide whether to sync from source to destination. |
-| `--exact-timestamps` | boolean | When syncing from S3 to local, same-sized items will be ignored only when the timestamps match exactly. The default behavior is to ignore same-sized items unless the local version is newer than the S3 version. |
+| `--exact-timestamps` | boolean | When syncing from S3 to local, same-sized items will be ignored only when the timestamps match exactly. The default behavior is to ignore same-sized items unless the S3 version is newer than the local version. (Adapted (not in the official docs): the source text says "unless the local version is newer than the S3 version", which contradicts Example 3.) |
 | `--delete` | boolean | Files that exist in the destination but not in the source are deleted during sync. Note that files excluded by filters are excluded from deletion. |
 
 ### Option details
@@ -373,6 +373,7 @@ JSON Syntax:
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - Caution: with `--delete`, files in the destination that are not in the source are deleted; check the target before running it. Run it with `--dryrun` first to see what would happen.
 - The `--acl` and `--grants` options apply only to buckets with ACLs enabled. With Object Ownership set to Bucket owner enforced (the default for new buckets), ACLs are disabled and these calls fail with `AccessControlListNotSupported`; set permissions with a bucket policy instead (see the aws-s3 skill).
+- Adapted from the official docs: the `--exact-timestamps` description ends with "unless the local version is newer than the S3 version"; the comparison is reversed. By default, when syncing from S3 to local, a same-sized item is downloaded if the S3 version is newer and ignored if the local version has the same or a newer timestamp, consistent with Example 3.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
 ## Related
