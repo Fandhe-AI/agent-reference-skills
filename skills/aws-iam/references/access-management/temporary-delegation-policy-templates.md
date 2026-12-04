@@ -335,10 +335,17 @@ The following policy template is submitted for temporary access permissions:
 
 The permission boundary can specify a resource ARN prefix to limit access:
 
-Adapted (not in the official docs): the source uses `@{AccountId}` here, but a permission boundary is shared across all customers and cannot be templated (see Example 1), so the account is expressed with the `${aws:PrincipalAccount}` policy variable.
+Adapted (not in the official docs): the source uses `@{AccountId}` in the `Resource` ARN, but a permission boundary is shared across all customers and cannot be templated (see Example 1), and a policy variable such as `${aws:PrincipalAccount}` cannot be used in the account part of an ARN. The account is restricted by a same-account condition instead, as in Example 1.
 
 ```json
-"Resource": "arn:aws:sqs:*:${aws:PrincipalAccount}:PartnerPrefix*"
+{
+    "Resource": "arn:aws:sqs:*:*:PartnerPrefix*",
+    "Condition": {
+        "StringEquals": {
+            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+    }
+}
 ```
 
 This limits access to only the resources with that prefix, reducing the scope of accessible resources.
@@ -479,7 +486,7 @@ Customers must approve this delegation request to update the permission boundary
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: some policy templates of the source page use `"Resource": "*"`; they are official examples that are intentionally broad to illustrate template substitution and should be narrowed for real use.
-- Corrected from the official docs: Example 2 of the source page uses `@{AccountId}` in a permission boundary, which contradicts the note of Example 1 that a boundary is shared across all customers and cannot be templated; the example uses `${aws:PrincipalAccount}` instead.
+- Corrected from the official docs: Example 2 of the source page uses `@{AccountId}` in a permission boundary, which contradicts the note of Example 1 that a boundary is shared across all customers and cannot be templated; the example restricts the account with an `aws:ResourceAccount` condition (`${aws:PrincipalAccount}` is used only in the condition value, because policy variables cannot appear in the account part of an ARN).
 
 ## Related
 

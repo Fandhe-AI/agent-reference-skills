@@ -60,6 +60,7 @@ The `invokedByDelegate` field contains the AWS account ID of the product provide
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: `accessKeyId` is shown as `[REDACTED:AWS_ACCESS_KEY]` instead of the access key ID example of the source page, to avoid a credential-like string in the reference.
 
 ## Related
 
