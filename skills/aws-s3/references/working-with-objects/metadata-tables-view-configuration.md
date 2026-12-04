@@ -93,18 +93,19 @@ To use the following example command, replace the `{{user input placeholders}}` 
 
 #### Using the REST API
 
-You can send REST requests to view a metadata table configuration. For more information, see [GetBucketMetadataTableConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html).
+You can send REST requests to view a metadata table configuration. For more information, see [GetBucketMetadataConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html). The older `GetBucketMetadataTableConfiguration` operation is for V1 configurations only.
 
 > [!NOTE]
 > You can use the V2 `GetBucketMetadataConfiguration` API operation with V1 or V2 metadata table configurations. However, if you try to use the V1 `GetBucketMetadataTableConfiguration` API operation with V2 configurations, you will receive an HTTP `405 Method Not Allowed` error.
 
 #### Using the AWS SDKs
 
-You can use the AWS SDKs to view a metadata table configuration in Amazon S3. For information, see the [list of supported SDKs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html#API_GetBucketMetadataTableConfiguration_SeeAlso).
+You can use the AWS SDKs to view a metadata table configuration in Amazon S3. For information, see the [list of supported SDKs](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html#API_GetBucketMetadataConfiguration_SeeAlso).
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-view-configuration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-view-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the REST API and SDK links point to `GetBucketMetadataConfiguration` (V2) instead of the V1 `GetBucketMetadataTableConfiguration`, which returns HTTP 405 for V2 configurations.
 
 ## Related
 

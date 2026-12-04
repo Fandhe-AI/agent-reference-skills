@@ -51,8 +51,10 @@ FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal";
 
 The following query returns objects that aren't encrypted with AWS KMS keys:
 
+Adapted (not in the official docs): the query selects `bucket`, `key`, and `version_id` instead of `DISTINCT kms_key_arn`, which is NULL for objects without KMS encryption.
+
 ```sql
-SELECT DISTINCT kms_key_arn
+SELECT DISTINCT bucket, key, version_id
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
 WHERE encryption_status NOT IN ('SSE-KMS', 'DSSE-KMS')
 AND record_type = 'CREATE';
@@ -101,12 +103,16 @@ user_metadata
 
 #### Understanding the current state of your objects
 
+Adapted (not in the official docs): the first CTE here and the `working_set` CTE of the reconciliation query below filter on `record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` events are not treated as object state changes.
+
 The following query can help you determine the current state of your objects. The query identifies the most recent version of each object, filters out deleted objects, and marks the latest version of each object based on sequence numbers. Results are ordered by the `bucket`, `key`, and `sequence_number` columns.
 
 ```sql
 WITH records_of_interest as (
    -- Start with a query that can narrow down the records of interest.
     SELECT * from "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
+    -- Keep only events that describe the state of an object; annotation events are excluded.
+    WHERE record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')
 ),
 
 version_stacks as (
@@ -240,6 +246,7 @@ working_set AS (
     FROM journal j
     CROSS JOIN inventory_time_cte t
     WHERE j.record_timestamp > (t.inventory_time - interval '15' minute)
+      AND j.record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')
 
     UNION ALL
 
@@ -397,6 +404,7 @@ Use the `object_join_key` column when joining annotation and inventory tables to
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`.
 
 ## Related
 

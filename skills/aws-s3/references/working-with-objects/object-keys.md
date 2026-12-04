@@ -152,12 +152,12 @@ ASCII characters sort in the following order:
 - Uppercase letters (A–Z)
 - Lowercase letters (a–z)
 
-Adapted (not in the official docs): the CJK example characters were written as the Unicode code points U+4E2D U+6587 because the pages of this skill carry no CJK characters, so the paragraphs are shown as a text block.
+Adapted (not in the official docs): the two CJK example characters are written in code point notation (`U+4E2D U+6587`, with `<` `>` placeholders around the prefix) because the pages of this skill carry no CJK characters. The placeholder is not the literal key text; the byte values and sort positions describe the actual characters, whose UTF-8 bytes are `0xE4 0xB8 0xAD` `0xE6 0x96 0x87`.
 
 ```text
-Non-ASCII characters (for example, é, U+4E2D U+6587) are encoded as multi-byte UTF-8 sequences and typically sort after ASCII characters because of their higher byte values (for example, `0xC3` for é, `0xE4` for U+4E2D).
+Non-ASCII characters (for example, é, or the two characters written as U+4E2D U+6587) are encoded as multi-byte UTF-8 sequences and typically sort after ASCII characters because of their higher byte values (for example, `0xC3` for é, `0xE4` for the character U+4E2D).
 
-For example, prefixes such as `apple/`, `Apple/`, `éclair/`, `U+4E2D U+6587/` would sort as:
+For example, prefixes such as `apple/`, `Apple/`, `éclair/`, `<U+4E2D U+6587>/` would sort as:
 
 1. `Apple/` (starts with `0x41`)
 
@@ -165,7 +165,7 @@ For example, prefixes such as `apple/`, `Apple/`, `éclair/`, `U+4E2D U+6587/` w
 
 3. `éclair/` (starts with `0xC3 0xA9`)
 
-4. `U+4E2D U+6587/` (starts with `0xE4 0xB8 0xAD` `0xE6 0x96 0x87`)
+4. `<U+4E2D U+6587>/` (the two actual characters, not this placeholder; starts with `0xE4 0xB8 0xAD` `0xE6 0x96 0x87`)
 ```
 
 ## Notes

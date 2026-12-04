@@ -90,7 +90,7 @@ Before you create a metadata table configuration, make sure that you've reviewed
 1. Choose the general purpose bucket that you want to create a metadata table configuration for.
 
    > [!NOTE]
-   > Make sure that this general purpose bucket is an AWS Region where table buckets are available. Table buckets are available only in the US East (N. Virginia), US East (Ohio), and US West (Oregon) Regions.
+   > Make sure that this general purpose bucket is in an AWS Region where table buckets are available. For the supported Regions, see the Regions list in [metadata-tables-restrictions](./metadata-tables-restrictions.md).
 
 1. On the bucket's details page, choose the **Metadata** tab.
 
@@ -286,6 +286,7 @@ You can also control access to the rows and columns in your metadata tables thro
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Controlling access to metadata tables" (decision 2026-12-02).
+- Adapted from the official docs: the source states that table buckets are available only in US East (N. Virginia), US East (Ohio), and US West (Oregon); this contradicts the supported Regions list on the restrictions page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-restrictions.html), so the sentence was replaced with a pointer to that list.
 
 ## Related
 
