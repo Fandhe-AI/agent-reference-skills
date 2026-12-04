@@ -246,7 +246,7 @@ Resources:
 
 Before you start the import operation, create the template that describes the actual, drifted state of your resources (this is the template you provide on the **Specify template** page below).
 
-Wait until CloudFormation completes the stack update operation. After the stack update operation completes, update your template to match the actual, drifted state of your resources. For example, the `BillingMode` will be set to `PAY_PER_REQUEST` and `ReadCapacityUnits` and `WriteCapacityUnits` will be set to `0`.
+Wait until CloudFormation completes the stack update operation. After the stack update operation completes, update your template to match the actual, drifted state of your resources. For example, the `BillingMode` will be set to `PAY_PER_REQUEST`. Remove `ProvisionedThroughput` from `GamesTable`, because on-demand billing does not accept it (the drift detection result reports the capacity as `0`).
 
 ##### Example JSON
 
@@ -295,11 +295,7 @@ Wait until CloudFormation completes the stack update operation. After the stack 
                         "KeyType": "HASH"
                     }
                 ],
-                "BillingMode": "PAY_PER_REQUEST",
-                "ProvisionedThroughput": {
-                    "ReadCapacityUnits": 0,
-                    "WriteCapacityUnits": 0
-                }
+                "BillingMode": "PAY_PER_REQUEST"
             }
         }
     }
@@ -338,9 +334,6 @@ Resources:
         - AttributeName: key
           KeyType: HASH
       BillingMode: PAY_PER_REQUEST
-      ProvisionedThroughput:
-        ReadCapacityUnits: 0
-        WriteCapacityUnits: 0
 ```
 
 1. To import the updated template, choose **Stack actions** and then choose **Import resources into stack**.
