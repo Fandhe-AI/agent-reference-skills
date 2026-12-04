@@ -286,13 +286,16 @@ This is a `name` attribute.
 
 **saml:namequalifier**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
-A hash value based on the friendly name of the SAML provider. The value is the concatenation of the following values, in order and separated by a '/' character:  
+A hash value based on the friendly name of the SAML provider. The value is `Base64 ( SHA1 ( Issuer + AccountID + "/" + ProviderName ) )`, where `+` indicates concatenation. The inputs, in order, are:  
 
 1. The `Issuer` response value (`saml:iss`)
 
 1. The `AWS` account ID
 
 1. The friendly name (the last part of the ARN) of the SAML provider in IAM 
+
+Only the account ID and the provider name are separated by a '/' character (for example `"https://example.com/saml" + "123456789012" + "/MySAMLIdP"`); no separator is placed between the `Issuer` value and the account ID. 
+
 The concatenation of the account ID and friendly name of the SAML provider is available to IAM policies as the key `saml:doc`. For more information, see [Uniquely identifying users in SAML-based federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html#CreatingSAML-userid).
 
 **saml:organizationStatus[]**  
@@ -640,6 +643,7 @@ You can use this condition key in a policy to require setting specific session t
 
 ## Notes
 
+- Corrected from the official docs: the source says the `saml:namequalifier` inputs are all "separated by a '/' character"; `identities/id-roles-providers-saml.md` shows the calculation `Base64 ( SHA1 ( "https://example.com/saml" + "123456789012" + "/MySAMLIdP" ) )`, so only the account ID and provider name are separated by '/'.
 - Corrected from the official docs: `sts:TransitiveTagKeys` is a multivalued key that applies to role-assumption requests only; the source says it is present for any request using temporary credentials including `GetFederationToken`, which does not set transitive session tags. Aligned with `identities/id-session-tags.md`.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
