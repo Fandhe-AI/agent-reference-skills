@@ -46,6 +46,8 @@ To use the following example command, replace the `{{user input placeholders}}` 
 
 1. View the output of this command to see the status of your metadata table configuration. For example:
 
+Adapted (not in the official docs): the inventory `TableStatus` value `BACKFILL_COMPLETE` is replaced with `ACTIVE`, because the `InventoryTableConfigurationResult` definition lists only `CREATING`, `BACKFILLING`, `ACTIVE`, and `FAILED`.
+
    ```xml
    {
        "GetBucketMetadataConfigurationResult": {
@@ -69,7 +71,7 @@ To use the following example command, replace the `{{user input placeholders}}` 
                },
                "InventoryTableConfigurationResult": {
                    "ConfigurationState": "ENABLED",
-                   "TableStatus": "BACKFILL_COMPLETE",
+                   "TableStatus": "ACTIVE",
                    "TableName": "inventory",
                    "TableArn": "arn:aws:s3tables:us-east-2:111122223333:bucket/aws-managed-s3-111122223333-us-east-2/table/e123456-b876-4e5e-af29-bb055922ee4d",
                    "EncryptionConfiguration": {
@@ -105,6 +107,7 @@ You can use the AWS SDKs to view a metadata table configuration in Amazon S3. Fo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-view-configuration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-view-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the inventory `TableStatus` in the example output is `ACTIVE` instead of `BACKFILL_COMPLETE`, per the `InventoryTableConfigurationResult` definition in `references/api/s3/shapes-1.md` and the inventory table guide (`BACKFILLING` changes to `ACTIVE` when backfilling finishes).
 - Adapted from the official docs: the REST API and SDK links point to `GetBucketMetadataConfiguration` (V2) instead of the V1 `GetBucketMetadataTableConfiguration`, which returns HTTP 405 for V2 configurations.
 
 ## Related
