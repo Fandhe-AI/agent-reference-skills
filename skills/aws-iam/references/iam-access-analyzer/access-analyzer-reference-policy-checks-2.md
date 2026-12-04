@@ -1274,6 +1274,7 @@ Update the condition value to one of the four values DynamoDB provides: `ALL_ATT
 - Corrected from the official docs: the source says "**Finding type: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 <!-- markdownlint-enable MD037 -->
 - Source inconsistency: the "Resolve" text under "Error – Policy size exceeds SCP quota" and "Error – Policy size exceeds RCP quota" describes where to place wildcards in `Action` values, which does not reduce the policy size (replacing wildcards with enumerated actions can even increase the character count). The text is kept verbatim. Effective remediation follows the finding message just above it: "We recommend that you use multiple granular policies", i.e. split the policy into several smaller SCPs / RCPs, remove unneeded statements and whitespace, and check the current quota in AWS Organizations quotas (https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html).
+- Caution: in "Error – RCP syntax error allow" the source says RCPs only support "*" in the `Resource` element and no `Condition` element. These restrictions apply to statements whose `Effect` is `Allow` only (as the finding message says, "with an effect of Allow"). A `Deny` statement in an RCP can specify specific resource ARNs and a `Condition` element. Do not change the `Resource` of a `Deny` statement to "*" to resolve this finding; the "Resolving the error" text applies to `Allow` statements. The text is kept verbatim.
 
 ## Related
 
