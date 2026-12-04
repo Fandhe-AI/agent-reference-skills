@@ -51,15 +51,19 @@ For a worked example that configures a credential provider and retrieves a token
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker get-o-auth-token \
+aws credentialbroker get-o-auth-token \
   --region us-east-1 \
   --credential-provider-arn <providerArn> \
+  --grant-type CLIENT_CREDENTIALS \
   --scopes reports.read
 ```
 
 ## Notes
 
+- Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-m2m.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-m2m.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html (retrieved 2026-12-02): the getting-started page, a worked client credentials (M2M) example; the command requests a token from a provider.
 

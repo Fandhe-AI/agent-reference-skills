@@ -41,8 +41,10 @@ At runtime, your workload retrieves the API key in a single call.
 
 The following example retrieves an API key with the AWS CLI.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker get-api-key \
+aws credentialbroker get-api-key \
   --region us-east-1 \
   --credential-provider-arn <providerArn>
 ```
@@ -69,6 +71,7 @@ The caller needs the `credentialbroker:GetApiKey` action on the API key provider
 
 ## Notes
 
+- Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-api-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-api-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related

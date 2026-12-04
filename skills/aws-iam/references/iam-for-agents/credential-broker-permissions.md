@@ -132,10 +132,12 @@ This operation might also need additional permissions depending on what you conf
 | Reference a secret | UpdateCredentialProvider | The preceding three actions, plus secretsmanager:DeleteSecret, secretsmanager:PutSecretValue | 
 | Delete a provider that has a service-owned secret | DeleteCredentialProvider | secretsmanager:DeleteSecret | 
 
-The runtime retrieval operations require no additional permissions.
+The runtime retrieval operations (`GetOAuthToken`, `GetApiKey`) need no additional permissions on a cache hit. When Credential Broker has to read or refresh a credential, it calls Secrets Manager (and AWS KMS, when you use a customer managed key) with the caller's own credentials through a forward access session. The calling IAM role therefore needs `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` on the provider's client secret or API key secret, and the KMS permissions in [Security in Credential Broker](./credential-broker-security.md) on a customer managed key. Restrict these grants with the `aws:CalledVia` condition key set to `credentialbroker.amazonaws.com`, so that the role can read the secret only through Credential Broker.
+
+Adapted (not in the official docs): the preceding paragraph replaces the source sentence "The runtime retrieval operations require no additional permissions.", which conflicts with the forward access session description on the security page of the same guide.
 
 > [!NOTE]
-> For a secret or a customer managed key that you own, the resource policy on that secret or key must allow the service to use it. The secret or key must be in the same Region as the pool.
+> For a secret or a customer managed key that you own, the resource policy on that secret or key must allow the service to use it. The secret or key must be in the same Region as the pool. At retrieval time, Credential Broker is authorized as the calling IAM role (forward access session), so the secret's resource policy and the key policy must also allow that role.
 
 ### Tag-based access control
 
@@ -167,6 +169,7 @@ You can also require tags on create and tagging operations with the `aws:Request
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-permissions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Correction: the source states "The runtime retrieval operations require no additional permissions." The security page of the same guide (credential-broker-security.md, forward access session sections) states that Secrets Manager and AWS KMS authorize the IAM identity that called Credential Broker, so the page text above adds those caller permissions and the `aws:CalledVia` restriction.
 - The administrator policy lists Credential Broker management actions with `"Resource": "*"`; it is intentionally broad over all pools and providers and must be narrowed to specific pool and provider ARNs for real use. The tag-based example allows `credentialbroker:GetOAuthToken` on `"Resource": "*"` only when `aws:ResourceTag/Team` equals `reports`.
 
 ## Related

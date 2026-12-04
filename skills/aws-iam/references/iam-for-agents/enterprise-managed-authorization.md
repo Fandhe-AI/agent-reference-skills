@@ -36,33 +36,18 @@ For more information about the IAM resources that you create, see the following 
 - Create an OpenID Connect (OIDC) identity provider in IAM
 - Create a role for OpenID Connect federation
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html
+The audience of the IAM OIDC identity provider is the AWS Sign-In issuer for each Region that employees use, as stated above. The following value is the example issuer from this page.
 
-```json
-{
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "Federated": "arn:aws:iam::012345678910:oidc-provider/token.actions.githubusercontent.com"
-      },
-      "Action": "sts:AssumeRoleWithWebIdentity",
-      "Condition": {
-        "StringEquals": {
-          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:{{GitHubOrg}}/{{GitHubRepo}}:ref:refs/heads/{{GitHubBranch}}"
-        }
-      }
-    }
-  ]
-}
+```text
+https://us-west-2.oauth.signin.aws
 ```
+
+The source page has no policy example. The role's trust policy for ID-JAG federation is set up by the steps in the AWS Sign-In User Guide linked above; this page does not reproduce one.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/enterprise-managed-authorization.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/enterprise-managed-authorization.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html (retrieved 2026-12-02): the page this page points to as "Create a role for OpenID Connect federation"; the trust policy lets an OIDC identity provider assume a role.
+- No official policy example: the Create a role for OpenID Connect federation page shows a GitHub Actions (`token.actions.githubusercontent.com`) trust policy, which does not apply to ID-JAG federation through AWS Sign-In, so it is not reproduced here. The fenced value is the example issuer stated in this page's text.
 - Distance line: OIDC identity-provider federation into AWS is separate from the GitHub OIDC setup (github-docs skill) and from the organization administration of the Anthropic and OpenAI platforms (anthropic-admin-platform and openai-platform-ops skills).
 - Distance line: the page names Codex CLI, Claude, and Model Context Protocol (MCP) servers; see the openai-codex, anthropic-claude-code-extend, and mcp-spec skills for the client side.
 

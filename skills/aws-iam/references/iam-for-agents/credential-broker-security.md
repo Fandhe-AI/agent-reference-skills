@@ -91,10 +91,12 @@ You can configure a customer managed key on a credential provider pool, or on an
 
 To set a customer managed key on a credential provider pool, run the following command.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker update-credential-provider-pool \
-    --pool-id pool-1234567890abcdef \
-    --kms-key-arn arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab
+aws credentialbroker-control update-credential-provider-pool \
+    --credential-provider-pool-identifier pool-1234567890abcdef \
+    --encryption-configuration 'customerManaged={kmsKeyIdentifier=arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab}'
 ```
 
 #### Key policy
@@ -351,6 +353,7 @@ Credential Broker accepts only TLS connections. It uses TLS when it calls the ex
 
 ## Notes
 
+- Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-security.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The KMS key policy example uses `"Resource": "*"` (in a key policy, the key itself) and `"Principal": "*"` only in the Deny statements that carry conditions; the Allow statements name a role and are limited by `kms:ViaService` and encryption-context conditions. Replace the account ID, role, Region, and pool ARN with your own values.
 

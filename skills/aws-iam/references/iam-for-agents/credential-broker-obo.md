@@ -59,7 +59,7 @@ Create the per-user session for each user and call Credential Broker with it. Do
 
 **To obtain a token with the token exchange grant**
 
-1. Call `GetOAuthToken` on the token exchange provider with the grant type `TOKEN_EXCHANGE` and the scopes that the downstream service needs, signed with the user's per-user session. When the subject token comes from a consent, also pass the `sessionUri` from that consent.
+1. Call `GetOAuthToken` on the token exchange provider with the grant type `TOKEN_EXCHANGE` (for a Microsoft Entra ID provider, `JWT_AUTHORIZATION_GRANT`) and the scopes that the downstream service needs, signed with the user's per-user session. When the subject token comes from a consent, also pass the `sessionUri` from that consent.
 
 1. Credential Broker locates the subject token from the provider's subject token source. If no subject token exists for this user, the call fails with `AccessDeniedException` and the reason `SUBJECT_TOKEN_MISSING`. Run the authorization code consent flow once with the source provider, as described in [Obtain a token on behalf of a user with the authorization code grant](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-3lo.html), and then call `GetOAuthToken` again.
 
@@ -73,7 +73,7 @@ A headless caller that can't show a browser can't complete the consent flow. Suc
 
 1. Create a credential provider pool. For an IAM Identity Center source, associate the pool with an IAM Identity Center instance.
 
-1. Create a credential provider that allows the token exchange grant, with the subject token source and, optionally, the requester and actor configuration. For a consent source, also create or reuse a provider that allows the authorization code grant. You reference the provider by its ARN, in the form `arn:aws:credentialbroker:<region>:<account>:credentialproviderpool/<pool-id>/credentialprovider/<provider-id>`.
+1. Create a credential provider that allows the token exchange grant (for a Microsoft Entra ID provider, the `JWT_AUTHORIZATION_GRANT` grant), with the subject token source and, optionally, the requester and actor configuration. For a consent source, also create or reuse a provider that allows the authorization code grant. You reference the provider by its ARN, in the form `arn:aws:credentialbroker:<region>:<account>:credentialproviderpool/<pool-id>/credentialprovider/<provider-id>`.
 
 1. For an IAM Identity Center source, put an application access scope of `credentialbroker:getoauthtoken` on your application's IAM Identity Center application, with the pool's IAM Identity Center application as an authorized target, by using `PutApplicationAccessScope`.
 
@@ -120,6 +120,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-b
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-obo.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-obo.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Vendor grant type: the `GetOAuthToken` API model states that only Microsoft Entra ID accepts `JWT_AUTHORIZATION_GRANT` and implements on-behalf-of delegation with the RFC 7523 JWT bearer grant, while other authorization servers (Okta, Salesforce, custom) use RFC 8693 `TOKEN_EXCHANGE`. The `grantType` request member is required, so pass `JWT_AUTHORIZATION_GRANT` for Microsoft and `TOKEN_EXCHANGE` for the others (see ../api/credentialbroker/operations-1.md).
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-permissions.html (retrieved 2026-12-02): the permissions page for Credential Broker; the policy allows the token exchange grant described on this page.
 
 ## Related

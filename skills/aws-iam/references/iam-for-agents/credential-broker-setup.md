@@ -52,8 +52,10 @@ The first time you add a provider, the console sets up Credential Broker and cre
 
 Create the credential provider pool. You need one per account.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker create-credential-provider-pool \
+aws credentialbroker-control create-credential-provider-pool \
   --region us-east-1 \
   --name apps-pool
 ```
@@ -62,10 +64,12 @@ The response includes the pool ID, the pool ARN, and a status of `CREATING`. Not
 
 A create operation returns immediately with `CREATING`. Check the pool's status with the following command, and continue when the status is `READY`. If the status is `FAILED`, the pool did not finish.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker get-credential-provider-pool \
+aws credentialbroker-control get-credential-provider-pool \
   --region us-east-1 \
-  --pool-id <poolId>
+  --credential-provider-pool-identifier <poolId>
 ```
 
 ### Step 2: Create the credential provider
@@ -112,24 +116,41 @@ A credential provider obtains credentials from one external identity provider or
 
 Create the provider with one command. The grant type `CLIENT_CREDENTIALS` is M2M (machine-to-machine access). Replace the placeholder values with your own.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker create-credential-provider \
+aws credentialbroker-control create-credential-provider \
   --region us-east-1 \
-  --pool-id <poolId> \
+  --credential-provider-pool-identifier <poolId> \
   --name okta-reports-app \
-  --grant-type CLIENT_CREDENTIALS \
-  --provider-config-input 'oktaConfig={oktaDomain=example.okta.com,clientAuthenticationConfig={clientId=<client-id>,clientAuthenticationMethod=CLIENT_SECRET_BASIC,clientSecret={clientSecret=<client-secret>}}}'
+  --provider-configuration-input '{
+    "oauthConfiguration": {
+      "allowedGrantTypes": ["CLIENT_CREDENTIALS"],
+      "vendorConfigurationInput": {
+        "oktaConfiguration": {
+          "oktaDomain": "example.okta.com",
+          "clientAuthenticationConfiguration": {
+            "clientId": "<client-id>",
+            "clientAuthenticationMethod": "CLIENT_SECRET_BASIC",
+            "clientSecret": {"clientSecret": "<client-secret>"}
+          }
+        }
+      }
+    }
+  }'
 ```
 
 Credential Broker stores the client secret in Secrets Manager for you. The default client authentication method is `CLIENT_SECRET_BASIC`. Use `CLIENT_SECRET_POST` only if your Okta app requires it. To tag the provider, add `--tags Environment=dev,Owner=reports-team` to the command.
 
 A create operation returns immediately with a status of `CREATING`. Check the provider's status with the following command, and continue when the status is `READY`. If the status is `FAILED`, the provider did not finish.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker get-credential-provider \
+aws credentialbroker-control get-credential-provider \
   --region us-east-1 \
-  --pool-id <poolId> \
-  --provider-id <providerId>
+  --credential-provider-pool-identifier <poolId> \
+  --credential-provider-identifier <providerId>
 ```
 
 Note the `credentialProviderArn` and `clientSecretArn`. You use both in the next step. The provider ARN has the following form.
@@ -205,14 +226,17 @@ Ask the broker for a token with the `GetOAuthToken` operation, and then use the 
 
 In your Lambda function, request a token and use it in an `Authorization: Bearer` header.
 
+Adapted (not in the official docs): the boto3 client name is `credentialbroker`, the method is `get_o_auth_token`, and the required `grantType` is added, per ../api/credentialbroker/operations-1.md.
+
 ```python
 import boto3, requests
 
-broker = boto3.client("credential-broker")
+broker = boto3.client("credentialbroker")
 
 def handler(event, context):
-    token = broker.get_oauth_token(
+    token = broker.get_o_auth_token(
         credentialProviderArn="arn:aws:credentialbroker:us-east-1:123456789012:credentialproviderpool/pool-abc123/credentialprovider/provider-def456",
+        grantType="CLIENT_CREDENTIALS",
         scopes=["reports.read"],
     )["accessToken"]
     response = requests.get(
@@ -228,10 +252,13 @@ Invoke the function twice. The second call returns the cached token. When the to
 
 Request a token, using credentials for a role that has the policy from Step 3.
 
+Adapted (not in the official docs): the CLI service name, option names, and input structure are corrected to match the AWS CLI / API model (`credentialbroker` for runtime operations, `credentialbroker-control` for management operations; see ../api/credentialbroker/operations-1.md and ../api/credentialbroker-control/operations-1.md).
+
 ```bash
-aws credential-broker get-o-auth-token \
+aws credentialbroker get-o-auth-token \
   --region us-east-1 \
   --credential-provider-arn <providerArn> \
+  --grant-type CLIENT_CREDENTIALS \
   --scopes reports.read
 ```
 
@@ -274,6 +301,7 @@ If you do not have an Okta org yet, you can test the same steps with an Amazon C
 
 ## Notes
 
+- Corrected from the official docs: the source page's commands use the service name `credential-broker`, options `--pool-id` / `--provider-id` / `--grant-type` / `--provider-config-input` / `--kms-key-arn`, and omit the required `grantType` of `GetOAuthToken`; the AWS CLI / API model uses `credentialbroker` and `credentialbroker-control`, `--credential-provider-pool-identifier`, `--credential-provider-identifier`, `--provider-configuration-input` (`oauthConfiguration.allowedGrantTypes` and `vendorConfigurationInput`), `--encryption-configuration` (`customerManaged.kmsKeyIdentifier`), and a required `--grant-type` on `get-o-auth-token`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-setup.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Distance line: the tutorial runs the agent on AWS Lambda; for other serverless runtimes, see the cloudflare-workers, vercel, and gcp-run skills.
 
