@@ -234,22 +234,28 @@ SigningKey = HMAC-SHA256({{<DateRegionServiceKey>}}, "aws4_request")
 
 1. Call the hash function with the result of the previous call as the key and the Region string as the data.
 
+   Adapted (not in the official docs): `kDate` renamed to `DateKey`, the name defined in the previous step.
+
    ```
-   DateRegionKey = hash(kDate, Region)
+   DateRegionKey = hash(DateKey, Region)
    ```
 
 1. Call the hash function with the result of the previous call as the key and the service string as the data.
 
    The service code is defined by the service. Use the signing service name (for example, `ec2`) from the target service's signing metadata and authentication documentation. The Pricing API `ServiceCode` (for example, `AmazonEC2`) is a different identifier and is not the signing name.
 
+   Adapted (not in the official docs): `kRegion` renamed to `DateRegionKey`, the name defined in the previous step.
+
    ```
-   DateRegionServiceKey = hash(kRegion, Service)
+   DateRegionServiceKey = hash(DateRegionKey, Service)
    ```
 
 1. Call the hash function with the result of the previous call as the key and "aws4\_request" as the data.
 
+   Adapted (not in the official docs): `kService` renamed to `DateRegionServiceKey`, the name defined in the previous step.
+
    ```
-   SigningKey = hash(kService, "aws4_request")
+   SigningKey = hash(DateRegionServiceKey, "aws4_request")
    ```
 
 #### Deriving a signing key for SigV4a
@@ -328,6 +334,8 @@ For a SigV4a `Authorization` header that matches an Amazon S3 request, see the e
 **SigV4**  
 The following example shows a query for the `DescribeInstances` action using AWS SigV4 that includes the authentication information. For readability, this example is formatted with line breaks and is not URL encoded. In your code, the query string must be a continuous string that is URL encoded.
 
+Adapted (not in the official docs): `X-Amz-SignedHeaders` lists only `host`; `X-Amz-Date` is a query parameter here, not a signed header.
+
 ```
 https://ec2.amazonaws.com/?
 Action=DescribeInstances&
@@ -335,7 +343,7 @@ Version=2016-11-15&
 X-Amz-Algorithm=AWS4-HMAC-SHA256&
 X-Amz-Credential=AKIAIOSFODNN7EXAMPLE/20220830/us-east-1/ec2/aws4_request&
 X-Amz-Date=20220830T123600Z&
-X-Amz-SignedHeaders=host;x-amz-date&
+X-Amz-SignedHeaders=host&
 X-Amz-Signature={{calculated-signature}}
 ```
 
@@ -364,6 +372,8 @@ The following table describes the functions that are used in the process of crea
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Corrected from the official docs: `X-Amz-Security-Token` is sent as its own header or query parameter, not inside the `Authorization` value; the `max-keys` example uses `2` to match the URI; an S3 `UNSIGNED-PAYLOAD` `HashedPayload` is the literal string (not hashed); the canonical-request digest is always SHA-256 and `AWS4-HMAC-SHA256` / `AWS4-ECDSA-P256-SHA256` are signature algorithm identifiers; the SigV4a key-derivation loop initializes `counter`, returns on the first valid candidate and fails only when attempts are exhausted; the signing service name is not the Pricing `ServiceCode`.
+- Adapted (not in the official docs): in the signing-key derivation fences, `kDate`, `kRegion` and `kService` were renamed to `DateKey`, `DateRegionKey` and `DateRegionServiceKey`, the names defined in the preceding steps.
+- Adapted (not in the official docs): in the SigV4 query-string example, `X-Amz-SignedHeaders` was changed from `host;x-amz-date` to `host`, because `X-Amz-Date` is passed as a query parameter (part of `CanonicalQueryString`), not as a signed header.
 - Omitted from the official docs: the two SigV4a `CreateBucket` examples mixed an EC2 endpoint, EC2 API version and S3 signing scope, so they do not describe a real request; use the S3 SigV4a examples on the Authentication methods page.
 - The access key ID `AKIAIOSFODNN7EXAMPLE` and the signature values in the examples are the placeholders used in the official page; never put real access keys or secret access keys in code, logs, or examples.
 

@@ -54,6 +54,8 @@ X-Amz-SignedHeaders=host &X-Amz-Signature=<signature-value>
 
 **Example SigV4a**  
 
+Adapted (not in the official docs): `X-Amz-SignedHeaders` lists only `host`; `X-Amz-Region-Set` is passed as a query parameter (part of `CanonicalQueryString`), not as a signed header.
+
 ```yaml
 https://s3.amazonaws.com/amzn-s3-demo-bucket/test.txt ?
 X-Amz-Algorithm=AWS4-ECDSA-P256-SHA256 &
@@ -61,7 +63,7 @@ X-Amz-Credential=<your-access-key-id>/20240721/s3/aws4_request &
 X-amz-Region-Set=<regionset> &
 X-Amz-Date=20240721T201207Z &
 X-Amz-Expires=86400 &
-X-Amz-SignedHeaders=host;x-amz-region-set &
+X-Amz-SignedHeaders=host &
 X-Amz-Signature=<signature-value>
 ```
 
@@ -95,12 +97,14 @@ The following table describes the query parameters in the URL that provide authe
 | X-Amz-Expires | Provides the time period, in seconds, for which the generated presigned URL is valid. For example, 86400 (24 hours). This value is an integer. The minimum value you can set is 1, and the maximum is 604800 (seven days).A presigned URL can be valid for a maximum of seven days because the signing key you use in signature calculation is valid for up to seven days. | 
 | X-Amz-SignedHeaders | Lists the headers that you used to calculate the signature. The following headers are required in the signature calculations:+  The HTTP host header. <br />+  Any x-amz-\* headers that you plan to add to the request. <br />+  For SigV4a, X-Amz-Region-Set is required to specify the regions in which the request can be made. <br />For added security, you should sign all the request headers that you plan to include in your request. | 
 | X-Amz-Signature | Provides the signature to authenticate your request. This signature must match the signature the service calculates; otherwise, the service denies the request. For example, `733255ef022bec3f2a8701cd61d4b371f3f28c9f193a1f02279211d48d5193d7`<br />Signature calculations are described in the following section. | 
-| X-Amz-Security-Token | Optional credential parameter if using credentials sourced from the STS service. | 
+| X-Amz-Security-Token | Required credential parameter if using temporary credentials sourced from the STS service; not used with long-term credentials. | 
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Corrected from the official docs: the 64-character hexadecimal signature applies to SigV4 (HMAC-SHA256) only; the SigV4a example uses a placeholder because an ECDSA signature is not a fixed 64-digit value.
+- Adapted (not in the official docs): in the SigV4a presigned URL example, `X-Amz-SignedHeaders` was changed from `host;x-amz-region-set` to `host`, because `X-Amz-Region-Set` is a query parameter, not a signed header.
+- Corrected from the official docs: the source says "Optional credential parameter if using credentials sourced from the STS service."; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html (retrieved 2026-12-04) shows that temporary security credentials require sending `X-Amz-Security-Token`, and long-term credentials do not use it.
 - The access key ID `AKIAIOSFODNN7EXAMPLE` and the signature values in the examples are the placeholders used in the official page; never put real access keys or secret access keys in code, logs, or examples.
 
 ## Related

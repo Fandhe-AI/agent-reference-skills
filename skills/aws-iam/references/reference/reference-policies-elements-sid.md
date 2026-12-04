@@ -34,7 +34,7 @@ IAM does not expose the `Sid` in the IAM API. You can't retrieve a particular st
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `"Resource": "*"` in the example is an intentionally broad official example; in your own policies narrow `Resource` (and `Action`) to the resources and actions you need before use.
+- Caution: the `"Resource": "*"` in the example is an intentionally broad official example; `s3:ListAllMyBuckets` is an account-level action that requires `"Resource": "*"`, so keep it in its own statement and do not narrow it to a bucket ARN; narrow `Resource` only for statements whose actions support resource-level permissions.
 
 ## Related
 

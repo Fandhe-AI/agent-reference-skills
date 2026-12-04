@@ -124,6 +124,7 @@ For more information, see [Set operators for multivalued context keys](https://d
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Caution: the MFA example is internally inconsistent in the source and is kept verbatim: the request context shows a role session (`AROA123456789EXAMPLE`, an `assumed-role` ARN without a valid account ID or service namespace, and 13-digit account IDs), while the policy uses `${aws:username}`, which is only populated for IAM users. Do not copy the ARNs; use a 12-digit account ID such as `111122223333` and match the principal, ARN and context keys to a single IAM user.
 
 ## Related
 

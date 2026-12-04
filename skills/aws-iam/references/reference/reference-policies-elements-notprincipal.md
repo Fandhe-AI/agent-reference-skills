@@ -27,7 +27,7 @@ When managing access control in AWS, there may be scenarios where you need to ex
 
 You can use a resource-based policy with a Deny statement to prevent all IAM roles, except those specified in the Condition element, from accessing or manipulating your resources. This approach follows the AWS security principle that an explicit deny always takes precedence over any allow statements and helps maintain the principle of least privilege across your AWS infrastructure.
 
-Instead of using `NotPrincipal`, we recommend using a Deny statement with global condition context keys and the condition operator like [`ArnNotEquals`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN) to explicitly allow an IAM role access to your resources. The following example uses [aws:PrincipalArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalarn) to explicitly allow the role `read-only-role` to access Amazon S3 buckets in the `Bucket_Account_Audit` folder.
+Instead of using `NotPrincipal`, we recommend using a Deny statement with global condition context keys and the condition operator like [`ArnNotEquals`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN) to make an IAM role an exception to the Deny. The following example uses [aws:PrincipalArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalarn) to exempt the role `read-only-role` from the Deny on Amazon S3 buckets in the `Bucket_Account_Audit` folder.
 
 #### JSON
 
@@ -58,7 +58,7 @@ Instead of using `NotPrincipal`, we recommend using a Deny statement with global
 
 You can use a Deny statement to prevent all service principals, except those specified in the `Condition` element, from accessing or manipulating your resources. This approach is particularly useful when you need to implement fine-grained access controls or establish security boundaries between different services and applications in your AWS environment.
 
-Instead of using `NotPrincipal`, we recommend using a Deny statement with global condition context keys and the condition operator [`StringNotEquals`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String) to explicitly allow a service principal access to your resources. The following example uses `aws:PrincipalServiceName` to explicitly allow the AWS CodeBuild service principal to access Amazon S3 buckets in the `BUCKETNAME` folder.
+Instead of using `NotPrincipal`, we recommend using a Deny statement with global condition context keys and the condition operator [`StringNotEquals`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String) to make a service principal an exception to the Deny. The following example uses `aws:PrincipalServiceName` to exempt the AWS CodeBuild service principal from the Deny on Amazon S3 buckets in the `BUCKETNAME` folder.
 
 #### JSON
 
@@ -90,6 +90,8 @@ Instead of using `NotPrincipal`, we recommend using a Deny statement with global
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: `"Principal": "*"` in the Deny-with-condition examples is required, not a least-privilege defect: a Deny that excludes only the listed principals must match every other principal, and narrowing `Principal` would let the unmatched principals be allowed by another policy. Limit the scope of such a Deny through `Resource` and the `Condition` keys, and keep the exempted principals (the `ArnNotEquals` / `StringNotEquals` values) to the minimum needed.
 - The page recommends alternatives to `NotPrincipal` (see Key points and Alternatives in the body); the examples are kept as in the source.
+- Corrected from the official docs: the source says "explicitly allow an IAM role access to your resources. The following example uses [aws:PrincipalArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalarn) to explicitly allow the role `read-only-role` to access"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policy-eval-denyallow.html (retrieved 2026-12-04) shows that a Deny with a negated condition only exempts the listed principals from the Deny; it does not grant access, and any needed Allow must be granted separately.
+- Corrected from the official docs: the source says "explicitly allow a service principal access to your resources. The following example uses `aws:PrincipalServiceName` to explicitly allow the AWS CodeBuild service principal to access"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policy-eval-denyallow.html (retrieved 2026-12-04) shows that a Deny with a negated condition only exempts the listed principals from the Deny; it does not grant access, and any needed Allow must be granted separately.
 
 ## Related
 
