@@ -656,11 +656,14 @@ To complete the steps in this section, you must have the following:
 
 1. Open **hello\_world\_stack.py** and add the following code to the file. This contains the [Lambda Constructor](https://docs.aws.amazon.com/cdk/api/v1/python/aws_cdk.aws_lambda.html), which creates the function, configures environment variables for Powertools and sets log retention to one week, and the [ApiGatewayv1 Constructor](https://docs.aws.amazon.com/cdk/api/v1/python/aws_cdk.aws_apigateway.html), which creates the REST API.
 
+   Adapted (not in the official docs): added `aws_logs` and `log_retention=logs.RetentionDays.ONE_WEEK` so the code sets the one-week log retention that the text describes.
+
    ```python
    from aws_cdk import (
        Stack,
        aws_apigateway as apigwv1,
        aws_lambda as lambda_,
+       aws_logs as logs,
        CfnOutput,
        Duration
    )
@@ -690,6 +693,7 @@ To complete the steps in this section, you must have the following:
                handler="app.lambda_handler",
                memory_size=128,
                timeout=Duration.seconds(3),
+               log_retention=logs.RetentionDays.ONE_WEEK,
                architecture=lambda_.Architecture.X86_64,
                environment={
                    "POWERTOOLS_SERVICE_NAME": "PowertoolsHelloWorld",
@@ -836,6 +840,7 @@ To complete the steps in this section, you must have the following:
 - Caution: the `sam init` command passes `--no-tracing`, kept as in the source. The `hello-world-powertools-python` template (https://github.com/aws/aws-sam-cli-app-templates/blob/db18bc9832f83ea519065b7e7ae24840d04c5a99/python3.9/hello-pt/%7B%7B%20cookiecutter.project_name%20%7D%7D/template.yaml, retrieved 2026-12-04) adds `Tracing: Active` to the function when its "Powertools for AWS Lambda (Python) Tracing" option is `enabled` (the first choice in its `cookiecutter.json`); check that the generated `template.yaml` has `Tracing: Active` before you deploy, and add it if it is missing.
 - Distinct from: the AWS CDK itself (constructs, the `cdk` CLI) is covered by the `aws-cdk` skill; this page covers only the Lambda sample application built with it.
 - Adapted from the official docs: the CDK example adds `layer_version_arn` (the value used in the sibling python-tracing page; pick the ARN for your Region, Python version, and architecture from https://docs.aws.amazon.com/powertools/python/latest/#lambda-layer) and `tracing=lambda_.Tracing.ACTIVE`, because `from_layer_version_arn` requires the ARN.
+- Adapted from the official docs: the CDK stack in the source sets no log retention although the text says it does; the example adds `log_retention=logs.RetentionDays.ONE_WEEK`.
 
 ## Related
 

@@ -82,7 +82,7 @@ In the following steps, you use [Amazon.Lambda.Templates](https://github.com/aws
 1. Change the directory to `{{MyFunction}}/src/{{MyFunction}}`, if you're not there already.
 
    ```
-   cd src/{{MyFunction}}
+   cd {{MyFunction}}/src/{{MyFunction}}
    ```
 
 1. Use Amazon.Lambda.Tools to build the Docker image, push it to a new Amazon ECR repository, and deploy the Lambda function.
@@ -259,6 +259,7 @@ To complete the steps in this section, you must have the following:
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 - Caution: the page uses .NET 8 (`dotnet8`), which the Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists with a deprecation date of Nov 10, 2026 and function-create blocking from Jul 29, 2027; check the current supported .NET runtimes before building a new function.
+- Adapted from the official docs: the source says `cd src/{{MyFunction}}`, but `dotnet new` creates the project in `{{MyFunction}}/src/{{MyFunction}}` without changing the current directory, so the command is `cd {{MyFunction}}/src/{{MyFunction}}`.
 
 ## Related
 
