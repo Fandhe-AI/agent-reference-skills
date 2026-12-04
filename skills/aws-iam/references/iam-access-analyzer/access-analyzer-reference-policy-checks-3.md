@@ -584,11 +584,15 @@ Update the text to use the numeric condition operator data type.
 
 In the AWS Management Console, the finding for this check includes the following message:
 
+Adapted (not in the official docs): the message below is the finding text as the source prints it; String condition operators such as `StringEquals` and `StringLike` compare plain text, and only `BinaryEquals` takes a base64 value, so do not base64-encode the value for a String operator.
+
 ```
 Type mismatch string: Add a valid base64-encoded string value for the condition operator {{operator}}.
 ```
 
 In programmatic calls to the AWS CLI or AWS API, the finding for this check includes the following message:
+
+Adapted (not in the official docs): the message below is the finding text as the source prints it; String condition operators such as `StringEquals` and `StringLike` compare plain text, and only `BinaryEquals` takes a base64 value, so do not base64-encode the value for a String operator.
 
 ```json
 "findingDetails": "Add a valid base64-encoded string value for the condition operator {{operator}}."
@@ -1263,6 +1267,8 @@ For example, assume that you want to deny access to untag delete specific resour
 <!-- markdownlint-enable MD037 -->
 - Source error: the source says that if the `Version` element is omitted "the value defaults to `2012-10-17`", but "policy variables will not work". The default is `2008-10-17`, which is why policy variables such as `${aws:username}` are treated as literal strings (the `2012-10-17` version supports them). The text is kept verbatim. See https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html
 - Source inconsistency: in "Resolving the general warning" for the resource-based policy size quota, the source says "you can organize your policy into multiple statements and group the statements into multiple policies". A resource that takes a single resource-based policy (for example an Amazon S3 bucket policy, where a new put replaces the existing policy) cannot hold several policies, and splitting would lose the earlier statements. Check the quota of the specific resource and reduce the policy (remove duplicate or unnecessary statements, combine statements) so that one policy fits within the limit. The text is kept verbatim.
+- Source error: the TYPE_MISMATCH_STRING message asks for a "base64-encoded string value". String condition operators (`StringEquals`, `StringLike`, and so on) compare plain text; only `BinaryEquals` takes a base64-encoded value. Encoding the value of a String operator makes an Allow stop matching and a Deny stop taking effect. For a plain-text tag value see `access-management/reference-policies-examples-ec2-ebs-owner.md`. The message text is kept verbatim in both places.
+- Caution: in "Resolving the security warning" for Deny with an unsupported tag condition key, "the condition is ignored" and "always returns `false`" describe a positive operator such as `StringEquals` in the example. With a negated operator such as `StringNotEquals` a missing key makes the condition true, so the `Deny` applies and can deny every request for that action. `IfExists` variants and the `Null` operator also evaluate a missing key differently. Check the operator before relying on the statement.
 - Caution: in the "DenyDeleteSupported" example the `"Resource": "*"` sits in a Deny statement with a tag condition, so it grants nothing; do not copy it into an Allow statement. The `{{...}}` values and `{{123456789012}}` are the page's own placeholders. The managed policies listed under "Pass role with star in resource" are broad administrator policies; as the page says, attach them only to administrators.
 - Distance: the "Specific github repo and branch recommended" check covers IAM role trust policies for the GitHub OIDC identity provider; for configuring GitHub Actions OIDC itself see `github-docs`.
 
