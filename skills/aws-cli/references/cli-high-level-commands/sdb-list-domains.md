@@ -46,26 +46,6 @@ When using `--output text` and the `--query` argument on a paginated response, t
 [--help]
 ```
 
-### Options
-
-`--starting-token` (string)
-
-> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--page-size` (integer)
-
-> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
-`--max-items` (integer)
-
-> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
-
-> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
-
 ### Output
 
 DomainNames -> (list)
@@ -78,11 +58,40 @@ NextToken -> (string)
 
 > An opaque token indicating that there are more domains than the specified `MaxNumberOfDomains` still available.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--starting-token` | string | (Details below.) |
+| `--page-size` | integer | (Details below.) |
+| `--max-items` | integer | (Details below.) |
+
+### Option details
+
+#### `--starting-token`
+
+> A token to specify where to start paginating. This is the `NextToken` from a previously truncated response.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+#### `--page-size`
+
+> The size of each page to get in the AWS service call. This does not affect the number of items returned in the command’s output. Setting a smaller page size results in more calls to the AWS service, retrieving fewer items in each call. This can help prevent the AWS service calls from timing out.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
+#### `--max-items`
+
+> The total number of items to return in the command’s output. If the total number of items available is more than the value specified, a `NextToken` is provided in the command’s output. To resume pagination, provide the `NextToken` value in the `starting-token` argument of a subsequent command. **Do not** use the `NextToken` response element directly outside of the AWS CLI.
+
+> For usage examples, see [Pagination](https://docs.aws.amazon.com/cli/latest/userguide/pagination.html) in the *AWS Command Line Interface User Guide* .
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/list-domains.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/list-domains.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - Mechanical change: the in-page links `#MaxNumberOfDomains` and `#NextToken` in the Description point to anchors that do not exist on the source page; they are written as absolute URLs of this page, and the text is unchanged.
 
 ## Related

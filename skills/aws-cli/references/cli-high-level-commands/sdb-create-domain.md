@@ -45,20 +45,22 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
-### Options
-
-`--domain-name` (string) [required]
-The name of the domain to create. The name can range between 3 and 255 characters and can contain the following characters: a-z, A-Z, 0-9, ‘_’, ‘-’, and ‘.’.
-
 ### Output
 
 None
+
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain to create. The name can range between 3 and 255 characters and can contain the following characters: a-z, A-Z, 0-9, ‘_’, ‘-’, and ‘.’. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/create-domain.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/create-domain.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

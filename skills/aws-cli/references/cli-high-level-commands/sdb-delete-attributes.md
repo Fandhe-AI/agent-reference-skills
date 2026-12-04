@@ -48,16 +48,24 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
+### Output
+
+None
+
+## Options / Props
+
 ### Options
 
-`--domain-name` (string) [required]
-The name of the domain in which to perform the operation.
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain in which to perform the operation. |
+| `--item-name` | string, required | The name of the item. Similar to rows on a spreadsheet, items represent individual objects that contain one or more value-attribute pairs. |
+| `--attributes` | list | A list of Attributes. Similar to columns on a spreadsheet, attributes represent categories of data that can be assigned to items.(structure) (Details below.) |
+| `--expected` | structure | The update condition which, if specified, determines whether the specified attributes will be deleted or not. The update condition must be satisfied in order for this request to be processed and the attributes to be deleted.Name -> (string) (Details below.) |
 
-`--item-name` (string) [required]
-The name of the item. Similar to rows on a spreadsheet, items represent individual objects that contain one or more value-attribute pairs.
+### Option details
 
-`--attributes` (list)
-A list of Attributes. Similar to columns on a spreadsheet, attributes represent categories of data that can be assigned to items.(structure)
+#### `--attributes`
 
 > Name -> (string) [required]
 
@@ -91,8 +99,7 @@ JSON Syntax:
 ]
 ```
 
-`--expected` (structure)
-The update condition which, if specified, determines whether the specified attributes will be deleted or not. The update condition must be satisfied in order for this request to be processed and the attributes to be deleted.Name -> (string)
+#### `--expected`
 
 > > The name of the attribute involved in the condition.
 
@@ -120,15 +127,10 @@ JSON Syntax:
 }
 ```
 
-### Output
-
-None
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/delete-attributes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/delete-attributes.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - Caution: this command deletes attributes of the given item; check the target before running it.
 
 ## Related

@@ -41,11 +41,6 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
-### Options
-
-`--domain-name` (string) [required]
-The name of the domain for which to display the metadata of.
-
 ### Output
 
 ItemCount -> (integer)
@@ -76,11 +71,18 @@ Timestamp -> (integer)
 
 > The data and time when metadata was calculated, in Epoch (UNIX) seconds.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain for which to display the metadata of. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/domain-metadata.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/domain-metadata.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

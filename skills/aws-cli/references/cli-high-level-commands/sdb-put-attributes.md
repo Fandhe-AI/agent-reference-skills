@@ -58,16 +58,24 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
+### Output
+
+None
+
+## Options / Props
+
 ### Options
 
-`--domain-name` (string) [required]
-The name of the domain in which to perform the operation.
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain in which to perform the operation. |
+| `--item-name` | string, required | The name of the item. |
+| `--attributes` | list, required | The list of attributes.(structure) (Details below.) |
+| `--expected` | structure | The update condition which, if specified, determines whether the specified attributes will be updated or not. The update condition must be satisfied in order for this request to be processed and the attributes to be updated.Name -> (string) (Details below.) |
 
-`--item-name` (string) [required]
-The name of the item.
+### Option details
 
-`--attributes` (list) [required]
-The list of attributes.(structure)
+#### `--attributes`
 
 > Name -> (string) [required]
 
@@ -100,8 +108,7 @@ JSON Syntax:
 ]
 ```
 
-`--expected` (structure)
-The update condition which, if specified, determines whether the specified attributes will be updated or not. The update condition must be satisfied in order for this request to be processed and the attributes to be updated.Name -> (string)
+#### `--expected`
 
 > > The name of the attribute involved in the condition.
 
@@ -129,15 +136,10 @@ JSON Syntax:
 }
 ```
 
-### Output
-
-None
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/put-attributes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/put-attributes.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

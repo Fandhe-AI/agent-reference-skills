@@ -38,13 +38,6 @@ Creates an S3 bucket. For information about bucket naming restrictions, see [Buc
 [--help]
 ```
 
-### Options
-
-`path` (string)
-
-`--tags` (string)
-This flag specifies tags to be added to the bucket in the format of `--tags key value`. You can specify this flag multiple times, once for each tag.
-
 ### Examples
 
 **Example 1: To create a bucket**
@@ -97,11 +90,19 @@ make_bucket: s3://amzn-s3-demo-bucket
 
 For more information, see [Using high-level (s3) commands in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html#using-s3-commands-managing-buckets-creating) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `path` | string |  |
+| `--tags` | string | This flag specifies tags to be added to the bucket in the format of `--tags key value`. You can specify this flag multiple times, once for each tag. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3/mb.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/s3/mb.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
 ## Related

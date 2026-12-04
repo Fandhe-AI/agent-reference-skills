@@ -40,19 +40,6 @@ Generate a pre-signed URL for an Amazon S3 object. This allows anyone who receiv
 [--help]
 ```
 
-### Options
-
-`path` (string)
-
-`--expires-in` (integer)
-Number of seconds until the pre-signed URL expires. Default is 3600 seconds. Maximum is 604800 seconds.
-
-`--upload-id` (string)
-Upload ID of the multipart upload containing the part to retrieve. Must be specified with `--part-number`. When specified, the pre-signed URL is generated for the `GetPart` operation instead of `GetObject`.
-
-`--part-number` (integer)
-Part number of the part to retrieve. This is a positive integer between 1 and 10,000. Must be specified with `--upload-id`.
-
 ### Examples
 
 **Example 1: To create a pre-signed URL with the default one hour lifetime that links to an object in an S3 bucket**
@@ -86,11 +73,21 @@ https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/key?X-Amz-Algorithm=AWS4-
 
 For more information, see [Share an Object with Others](https://docs.aws.amazon.com/AmazonS3/latest/dev/ShareObjectPreSignedURL.html) in the *Amazon S3 Developer Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `path` | string |  |
+| `--expires-in` | integer | Number of seconds until the pre-signed URL expires. Default is 3600 seconds. Maximum is 604800 seconds. |
+| `--upload-id` | string | Upload ID of the multipart upload containing the part to retrieve. Must be specified with `--part-number`. When specified, the pre-signed URL is generated for the `GetPart` operation instead of `GetObject`. |
+| `--part-number` | integer | Part number of the part to retrieve. This is a positive integer between 1 and 10,000. Must be specified with `--upload-id`. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/s3/presign.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
 ## Related

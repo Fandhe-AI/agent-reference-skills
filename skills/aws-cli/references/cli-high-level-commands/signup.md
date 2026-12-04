@@ -40,14 +40,6 @@ You can override the directory where the CLI will store the temporary credential
 [--help]
 ```
 
-### Options
-
-`--remote` (boolean)
-Disables the local callback server and redirect-based auth flow. Instead displays the URL and prompts you to paste the authorization code that is displayed after logging in. This is intended when running the CLI on remote hosts via SSH where a local browser is not available.
-
-`--redirect-port` (integer)
-The localhost port to use for the Authorization Code callback server. When omitted, a random available port is selected. This option is ignored when the login flow does not use a callback server.
-
 ### Examples
 
 **Example 1: To create an AWS account and sign in to it**
@@ -73,11 +65,19 @@ Updated profile default to use arn:aws:sts::123456789012:assumed-role/my-role/my
 
 For more information, see [Login for AWS local development using console credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--remote` | boolean | Disables the local callback server and redirect-based auth flow. Instead displays the URL and prompts you to paste the authorization code that is displayed after logging in. This is intended when running the CLI on remote hosts via SSH where a local browser is not available. |
+| `--redirect-port` | integer | The localhost port to use for the Authorization Code callback server. When omitted, a random available port is selected. This option is ignored when the login flow does not use a callback server. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/signup/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/signup/index.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

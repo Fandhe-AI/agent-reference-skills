@@ -46,26 +46,6 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
-### Options
-
-`--domain-name` (string) [required]
-The name of the domain in which to perform the operation.
-
-`--item-name` (string) [required]
-The name of the item.
-
-`--attribute-names` (list)
-The names of the attributes.(string)
-
-Syntax:
-
-```
-"string" "string" ...
-```
-
-`--consistent-read` | `--no-consistent-read` (boolean)
-Determines whether or not strong consistency should be enforced when data is read from SimpleDB. If `true` , any data previously written to SimpleDB will be returned. Otherwise, results will be consistent eventually, and the client may not see data that was written immediately before your read.
-
 ### Output
 
 Attributes -> (list)
@@ -86,11 +66,31 @@ Attributes -> (list)
 
 > > AlternateValueEncoding -> (string)
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain in which to perform the operation. |
+| `--item-name` | string, required | The name of the item. |
+| `--attribute-names` | list | The names of the attributes.(string) (Details below.) |
+| `--consistent-read` \| `--no-consistent-read` | boolean | Determines whether or not strong consistency should be enforced when data is read from SimpleDB. If `true` , any data previously written to SimpleDB will be returned. Otherwise, results will be consistent eventually, and the client may not see data that was written immediately before your read. |
+
+### Option details
+
+#### `--attribute-names`
+
+Syntax:
+
+```
+"string" "string" ...
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/get-attributes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/get-attributes.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

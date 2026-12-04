@@ -61,13 +61,22 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
+### Output
+
+None
+
+## Options / Props
+
 ### Options
 
-`--domain-name` (string) [required]
-The name of the domain in which the attributes are being stored.
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain in which the attributes are being stored. |
+| `--items` | list, required | A list of items on which to perform the operation.(structure) (Details below.) |
 
-`--items` (list) [required]
-A list of items on which to perform the operation.(structure)
+### Option details
+
+#### `--items`
 
 > Name -> (string) [required]
 
@@ -116,15 +125,10 @@ JSON Syntax:
 ]
 ```
 
-### Output
-
-None
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/batch-put-attributes.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/batch-put-attributes.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

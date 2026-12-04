@@ -14,10 +14,6 @@ A traditional, clustered relational database requires a sizable upfront capital 
 
 Visit [http://aws.amazon.com/simpledb/](http://aws.amazon.com/simpledb/) for more information.
 
-### Options
-
-*None*
-
 ### Examples
 
 Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/sdb/list-domains.html
@@ -54,7 +50,6 @@ Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/sdb/list-dom
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/index.md; AWS CLI v2 command reference; retrieved 2026-12-02)
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - The Available Commands list is omitted; the subcommand pages are linked under Related.
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/sdb/list-domains.html (retrieved 2026-12-02): a read-only command of the same `aws sdb` group; the donor page has no example, so its Synopsis is borrowed.
 

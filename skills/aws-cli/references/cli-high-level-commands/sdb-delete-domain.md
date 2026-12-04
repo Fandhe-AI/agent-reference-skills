@@ -41,20 +41,22 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/sdb-20
 [--help]
 ```
 
-### Options
-
-`--domain-name` (string) [required]
-The name of the domain to delete.
-
 ### Output
 
 None
+
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `--domain-name` | string, required | The name of the domain to delete. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/sdb/delete-domain.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/sdb/delete-domain.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - Caution: this command deletes the domain and all the items in it; check the target before running it.
 
 ## Related

@@ -44,31 +44,6 @@ List S3 objects and common prefixes under a prefix or all S3 buckets. Note that 
 [--help]
 ```
 
-### Options
-
-`paths` (string)
-
-`--recursive` (boolean)
-Command is performed on all files or objects under the specified directory or prefix.
-
-`--page-size` (integer)
-The number of results to return in each response to a list operation. The default value is 1000 (the maximum allowed). Using a lower value may help if an operation times out.
-
-`--human-readable` (boolean)
-Displays file sizes in human readable format.
-
-`--summarize` (boolean)
-Displays summary information (number of objects, total size).
-
-`--request-payer` (string)
-Confirms that the requester knows that they will be charged for the request. Bucket owners need not specify this parameter in their requests. Documentation on downloading objects from requester pays buckets can be found at [http://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html](http://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html)
-
-`--bucket-name-prefix` (string)
-Limits the response to bucket names that begin with the specified bucket name prefix.
-
-`--bucket-region` (string)
-Limits the response to buckets that are located in the specified Amazon Web Services Region. The Amazon Web Services Region must be expressed according to the Amazon Web Services Region code, such as us-west-2 for the US West (Oregon) Region. For a list of the valid values for all of the Amazon Web Services Regions, see [https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region)
-
 ### Examples
 
 **Example 1: To list all user owned buckets**
@@ -185,11 +160,25 @@ Output:
 
 For more information, see [Using high-level (s3) commands in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-s3-commands.html#using-s3-commands-listing-buckets) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+### Options
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `paths` | string |  |
+| `--recursive` | boolean | Command is performed on all files or objects under the specified directory or prefix. |
+| `--page-size` | integer | The number of results to return in each response to a list operation. The default value is 1000 (the maximum allowed). Using a lower value may help if an operation times out. |
+| `--human-readable` | boolean | Displays file sizes in human readable format. |
+| `--summarize` | boolean | Displays summary information (number of objects, total size). |
+| `--request-payer` | string | Confirms that the requester knows that they will be charged for the request. Bucket owners need not specify this parameter in their requests. Documentation on downloading objects from requester pays buckets can be found at [http://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html](http://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html) |
+| `--bucket-name-prefix` | string | Limits the response to bucket names that begin with the specified bucket name prefix. |
+| `--bucket-region` | string | Limits the response to buckets that are located in the specified Amazon Web Services Region. The Amazon Web Services Region must be expressed according to the Amazon Web Services Region code, such as us-west-2 for the US West (Oregon) Region. For a list of the valid values for all of the Amazon Web Services Regions, see [https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region) |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/s3/ls.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
 ## Related
