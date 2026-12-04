@@ -226,16 +226,6 @@ During a nested stack import operation, CloudFormation performs the following va
    ]
    ```
 
-   **YAML**
-
-   ```yaml
-   - ResourceType: AWS::CloudFormation::Stack
-     LogicalResourceId: {{MyNestedStack}}
-     ResourceIdentifier:
-       StackId: >-
-         {{arn:aws:cloudformation:us-west-2:12345678910:stack/mystack/5b918d10-cd98-11ea-90d5-0a9cd3354c10}}
-   ```
-
 1. To create a change set, use the following **create-change-set** command and replace the placeholder text. For the `--change-set-type` option, specify a value of **IMPORT**. For the `--resources-to-import` option, replace the sample JSON string with the actual JSON string you just created.
 
    ```
@@ -282,6 +272,7 @@ During a nested stack import operation, CloudFormation performs the following va
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-nested-stacks.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-nested-stacks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the YAML variant of `ResourcesToImport.txt` is omitted because the AWS CLI parses `--resources-to-import file://...` as JSON; use the JSON file.
 
 ## Related
 

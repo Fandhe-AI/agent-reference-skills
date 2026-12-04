@@ -246,7 +246,7 @@ Resources:
 
 Before you start the import operation, create the template that describes the actual, drifted state of your resources (this is the template you provide on the **Specify template** page below).
 
-Wait until CloudFormation completes the stack update operation. After the stack update operation completes, update your template to match the actual, drifted state of your resources. For example, the `BillingMode` will be set to `PAY_PER_REQUEST` and `ReadCapacityUnits` and `WriteCapacityUnits` will be set to `0`.
+Wait until CloudFormation completes the stack update operation. After the stack update operation completes, update your template to match the actual, drifted state of your resources. For example, the `BillingMode` will be set to `PAY_PER_REQUEST`. Omit `ProvisionedThroughput` for `GamesTable`, because a table that uses on-demand billing can't specify it (the drift result reports capacity `0`, which is not copied into the template).
 
 ##### Example JSON
 
@@ -295,11 +295,7 @@ Wait until CloudFormation completes the stack update operation. After the stack 
                         "KeyType": "HASH"
                     }
                 ],
-                "BillingMode": "PAY_PER_REQUEST",
-                "ProvisionedThroughput": {
-                    "ReadCapacityUnits": 0,
-                    "WriteCapacityUnits": 0
-                }
+                "BillingMode": "PAY_PER_REQUEST"
             }
         }
     }
@@ -338,9 +334,6 @@ Resources:
         - AttributeName: key
           KeyType: HASH
       BillingMode: PAY_PER_REQUEST
-      ProvisionedThroughput:
-        ReadCapacityUnits: 0
-        WriteCapacityUnits: 0
 ```
 
 1. To import the updated template, choose **Stack actions** and then choose **Import resources into stack**.
@@ -371,7 +364,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-resolve-drift.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-resolve-drift.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Mechanical change: in-page links (`#fragment`) are written as absolute URLs of this page (markdownlint MD051); the text is unchanged.
-- The Step 3 sample keeps `ProvisionedThroughput` with capacity `0` for `GamesTable` verbatim, matching the drift detection result; whether a `PAY_PER_REQUEST` table accepts or rejects this property was not verified here (check the AWS::DynamoDB::Table documentation).
+- Adapted from the official docs: the Step 3 sample omits `ProvisionedThroughput` for `GamesTable` because `PAY_PER_REQUEST` (on-demand) tables can't specify it; the drift detection result reports capacity `0`, which is not copied into the template.
 - Step 2 removes the drifted resource from the stack template and updates the stack; the resource is not deleted only because the previous step sets `DeletionPolicy` to `Retain`, so complete that step first and confirm the resource and stack names before you run the update.
 
 ## Related
