@@ -892,6 +892,8 @@ mcpTarget.grantSync(syncFunction);
 
 - API Gateway Target
 
+Adapted (not in the official docs): RestApi にメソッドが無いと合成時検証で拒否されるため、toolFilters の `/pets/*` に対応するリソースとメソッド（MockIntegration 付き）を追加した。
+
 ```typescript fixture=default
 const gateway = new agentcore.Gateway(this, "MyGateway", {
   gatewayName: "my-gateway",
@@ -900,6 +902,13 @@ const gateway = new agentcore.Gateway(this, "MyGateway", {
 const api = new apigateway.RestApi(this, 'MyApi', {
   restApiName: 'my-api',
 });
+const pets = api.root.addResource('pets');
+const pet = pets.addResource('{petId}');
+pet.addMethod('GET', new apigateway.MockIntegration());
+pet.addMethod('POST', new apigateway.MockIntegration());
+const pets = api.root.addResource('pets');
+const pet = pets.addResource('{petId}');
+pet.addMethod('GET', new apigateway.MockIntegration());
 
 // Uses IAM authorization for outbound auth by default
 const apiGatewayTarget = gateway.addApiGatewayTarget("MyApiGatewayTarget", {
@@ -1035,6 +1044,8 @@ const mcpTarget = agentcore.GatewayTarget.forMcpServer(this, "MyMcpServer", {
 ```
 
 - API Gateway Target
+
+Adapted (not in the official docs): RestApi にメソッドが無いと合成時検証で拒否されるため、toolFilters の `/pets/*` に対応するリソースとメソッド（MockIntegration 付き）を追加した。
 
 ```typescript fixture=default
 const gateway = new agentcore.Gateway(this, "MyGateway", {
@@ -1270,6 +1281,8 @@ gateway.addInterceptor(
 This approach gives you full control over the configuration but is typically not necessary for most use cases.
 
 ## Notes
+
+- Corrected from the official docs: the two API Gateway Target examples created an empty `RestApi`, which fails synthesis validation (no methods) and has no operation matching `/pets/*`; resource `/pets/{petId}` with GET (and POST) methods was added.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_bedrockagentcore-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 2 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_bedrockagentcore-readme.html
