@@ -698,7 +698,7 @@ tags.hasValues(Match.objectEquals({
 
 When tags are not defined on the stack, it is represented as an empty object
 rather than `undefined`. To make this more obvious, there is a `hasNone()`
-method that can be used in place of `Match.exact({})`. If `Match.absent()` is
+method that can be used in place of `Match.exactly({})`. If `Match.absent()` is
 passed, an error will result.
 
 ```ts
@@ -711,7 +711,7 @@ expect(() => { Tags.fromStack(stack).hasValues(Match.absent()); }).toThrow(/will
 
 ## Notes
 
-- Corrected from the official docs: the source text says `Match.exactly({})`, which does not exist; `Match.exact({})` (or `Match.objectEquals({})`) is the correct API.
+- Caution: the source text names `Match.exactly({})` (in the `hasNone()` description), which does not exist; the correct API is `Match.exact({})` (or `Match.objectEquals({})`). The source text is kept unchanged.
 - Adapted from the official docs: in the Annotations example the source adds the resource and the Aspect to a separate `new cdk.Stack()` created inside `MyStack`, so inspecting `MyStack` finds no error; the scope was changed to `this`.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
