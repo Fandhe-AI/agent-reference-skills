@@ -172,7 +172,9 @@ This combines identity-level controls (restricting to a specific federated user)
 
 ### Example: Use an RCP to restrict federated access to a specific VPC
 
-The following resource control policy (RCP) denies `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests unless they originate from a specific VPC. Unlike trust policies that apply per-role, a resource control policy (RCP) applies across all roles in the target accounts. This provides a centralized network boundary.
+Adapted (not in the official docs): the introductory sentence is corrected to match the `Null` condition in the policy below.
+
+The following resource control policy (RCP) denies `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests that arrive through a VPC endpoint of any VPC other than the specified one. Requests that do not traverse a VPC endpoint (for example, over the public internet) are not denied by this policy. Unlike trust policies that apply per-role, a resource control policy (RCP) applies across all roles in the target accounts. This provides a centralized network boundary.
 
 ```json
 {
@@ -218,6 +220,7 @@ The `Null` condition ensures the deny only applies when `aws:SourceVpcArn` is pr
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sts_vpc_condition_keys_federated.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sts_vpc_condition_keys_federated.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The trust policy examples restrict who can assume a role through conditions on `aws:SourceVpcArn`, `aws:SourceVpce`, and `aws:VpcSourceIp`; the account ID `111122223333`, VPC IDs, endpoint ID, and IdP names are placeholders to replace with your own values.
+- Adapted from the official docs: the introductory sentence of the RCP example said the policy denies requests "unless they originate from a specific VPC", but because of the `Null` condition it only denies requests through a VPC endpoint of a different VPC; requests over the public internet are not denied by it. The policy JSON is unchanged.
 - The resource control policy example uses `"Principal": "*"` and `"Resource": "*"`; it is a Deny that applies across the target accounts and is intentionally broad, so test it as the page recommends before use in production.
 - Distance: external-service OIDC federation from GitHub Actions is covered by the github-docs skill, and Claude Console / OpenAI organization administration by anthropic-admin-platform / openai-platform-ops; this page covers only the AWS IAM / AWS STS side.
 
