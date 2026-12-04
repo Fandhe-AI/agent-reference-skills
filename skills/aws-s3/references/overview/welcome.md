@@ -207,9 +207,15 @@ This section provides examples of behavior to be expected from Amazon S3 when mu
 
 In this example, both W1 (write 1) and W2 (write 2) finish before the start of R1 (read 1) and R2 (read 2). Because S3 is strongly consistent, R1 and R2 both return `color = ruby`.
 
+![An example of two clients writing to the same items with different values but returning the same read results.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/images/consistency1.png)
+
 In the next example, W2 does not finish before the start of R1. Therefore, R1 might return `color = ruby` or `color = garnet`. However, because W1 and W2 finish before the start of R2, R2 returns `color = garnet`.
 
+![An example of two clients writing to the same items with different values but returning the same or different read results.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/images/consistency2.png)
+
 In the last example, W2 begins before W1 has received an acknowledgment. Therefore, these writes are considered concurrent. Amazon S3 internally uses last-writer-wins semantics to determine which write takes precedence. However, the order in which Amazon S3 receives the requests and the order in which applications receive acknowledgments cannot be predicted because of various factors, such as network latency. For example, W2 might be initiated by an Amazon EC2 instance in the same Region, while W1 might be initiated by a host that is farther away. The best way to determine the final value is to perform a read after both writes have been acknowledged.
+
+![An example of two clients writing to the same items with different values but returning concurrent results.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/images/consistency3.png)
 
 ### Related services
 
@@ -275,7 +281,7 @@ aws s3api create-bucket --bucket {{amzn-s3-demo-bucket}} --region {{us-east-1}}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces buckets, and the borrowed command creates a general purpose bucket in the AWS CLI getting-started page.
-- The images of the source page (the three consistency-model figures) are not reproduced; the sentences that refer to them are kept as in the source. The writes W1 and W2, the reads R1 and R2 and their values are shown only in the figures of https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (section "Concurrent applications"); read the figures there for the timeline of each example.
+- The three consistency-model figures of the source page are kept as image links to the official page (`images/consistency1.png` to `consistency3.png`); the sentences that refer to them are kept as in the source. The writes W1 and W2, the reads R1 and R2 and their values are shown only in the figures of https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (section "Concurrent applications"); read the figures there for the timeline of each example.
 - The written values of W1 and W2 are not stated in the text and are shown only in the figures of the official page; the text states only the outcomes: in the first example the final value is `ruby` (so the last write completed before R1 and R2 is `ruby`, and the text does not say which of W1 or W2 finished last), in the second example R2 returns `garnet`, and in the third example the writes are concurrent and the final value is known only by reading after both writes are acknowledged. Do not assume a single W1/W2 value assignment across the three examples.
 - Distance: this page describes Amazon S3 only; for other object storage services see `cloudflare-storage` (R2), `gcp-storage` (Cloud Storage) and `supabase` (Storage).
 
