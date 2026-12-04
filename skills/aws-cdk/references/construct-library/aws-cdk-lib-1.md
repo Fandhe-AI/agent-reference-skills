@@ -1282,6 +1282,7 @@ cfnBucket.cfnOptions.condition = isProd;
 - The custom resource examples use different Node.js runtimes (`NODEJS_24_X`, `NODEJS_22_X`) as printed in the source; pick a runtime your CDK version and the Lambda service support.
 - Distance: Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill; CDK for Terraform is out of scope; CloudFormation template syntax itself is the aws-cloudformation skill.
 - Caution: the source text names `stackA.addStackDependency(stackB)`, which does not exist; the public API is `stackA.addDependency(stackB)` (see core-concepts/stacks.md).
+- Caution: the `SecretValue.secretsManager` example sets both `versionId` and `versionStage`; these are mutually exclusive in Secrets Manager (a dynamic reference takes one version selector), so pass only one of them. The source text is kept unchanged.
 - Caution: the `CreationPolicy` example uses `timeout: 'PR15M'` as printed in the source; an ISO 8601 duration starts with `PT` for time parts, so the correct value is `'PT15M'`.
 - Caution: the `Fn.conditionEquals('Production', environmentParameter)` examples (two places in the intrinsic functions section) pass a `CfnParameter` object; pass its string value instead, `environmentParameter.valueAsString`.
 

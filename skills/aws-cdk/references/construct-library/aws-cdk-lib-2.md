@@ -110,12 +110,10 @@ CloudFormation supports [dynamically resolving][cfn-dynamic-references] values
 for SSM parameters (including secure strings) and Secrets Manager. Encoding such
 references is done using the `CfnDynamicReference` class:
 
-Adapted (not in the official docs): the second field is the fixed identifier `SecretString` (the source writes `secret-string`).
-
 ```ts
 new CfnDynamicReference(
   CfnDynamicReferenceService.SECRETS_MANAGER,
-  'secret-id:SecretString:json-key:version-stage:version-id',
+  'secret-id:secret-string:json-key:version-stage:version-id',
 );
 ```
 
@@ -1171,6 +1169,9 @@ class ApiKeyPropsInjector implements IPropertyInjector {
       enabled: false,
       apiKeyName: originalProps.apiKeyName,
       customerId: originalProps.customerId,
+      defaultCorsPreflightOptions: originalProps.defaultCorsPreflightOptions,
+      defaultIntegration: originalProps.defaultIntegration,
+      defaultMethodOptions: originalProps.defaultMethodOptions,
       description: originalProps.description,
       generateDistinctId: originalProps.generateDistinctId,
       resources: originalProps.resources,
@@ -1226,8 +1227,8 @@ For more information, please see the [RFC](https://github.com/aws/aws-cdk-rfcs/b
 
 ## Notes
 
-- Adapted from the official docs: in the `ApiKeyPropsInjector` example the source also copies `defaultCorsPreflightOptions`, `defaultIntegration` and `defaultMethodOptions`; these are `RestApi` properties that do not exist on `api.ApiKeyProps` and fail type checking, so the three lines were removed.
-- Adapted from the official docs: the Secrets Manager dynamic reference format is `secret-id:SecretString:json-key:version-stage:version-id`; the source writes `secret-string` as the second field, but CloudFormation requires the fixed identifier `SecretString`.
+- Caution: the `ApiKeyPropsInjector` example in the source also copies `defaultCorsPreflightOptions`, `defaultIntegration` and `defaultMethodOptions`; these are `RestApi` properties that do not exist on `api.ApiKeyProps` and fail type checking, so remove those three lines when using it.
+- Caution: the dynamic reference example prints `secret-id:secret-string:json-key:version-stage:version-id` as in the source; CloudFormation requires the fixed identifier `SecretString` as the second field, and `version-stage` and `version-id` are mutually exclusive (specify only one of them). The source text is kept unchanged.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib-readme.html
