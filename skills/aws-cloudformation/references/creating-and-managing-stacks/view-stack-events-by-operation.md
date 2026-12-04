@@ -120,7 +120,6 @@ The following table describes the fields returned by the `describe-events` comma
 | --- | --- |
 | EventId | Event identifier. |
 | OperationId | Unique identifier for the operation that generated this event. |
-| StackName | Name of the stack that the event corresponds to. |
 | StackId | Identifier of the stack that the event corresponds to. |
 | LogicalResourceId | Logical identifier of the resource. |
 | PhysicalResourceId | Physical identifier of the resource. |
@@ -134,6 +133,7 @@ The following table describes the fields returned by the `describe-events` comma
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events-by-operation.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events-by-operation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Deviation from source: the official table lists `StackName` as a `describe-events` field, but the `OperationEvent` shape in the API reference (`references/api/cloudformation/shapes-1.md`) has only `StackId`. The `StackName` row is omitted; to get the name, use the stack name embedded in `StackId` or call `describe-stacks`.
 
 ## Related
 
