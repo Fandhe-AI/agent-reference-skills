@@ -327,10 +327,15 @@ For general information about `eduPerson` and `eduOrg` attributes, see the [REFE
 
 Condition keys whose type is a list can include multiple values. To create conditions in the policy for list values, you can use [set operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html#reference_policies_condition-multi-valued-context-keys) (`ForAllValues`, `ForAnyValue`). For example, to allow any user whose affiliation is "faculty" or "staff" (but not "student"), you might use a condition like the following: 
 
+Adapted (not in the official docs): added a `Null` condition with the value `false` for `saml:edupersonaffiliation`, because `ForAllValues` is also true when the key is missing from the request context.
+
 ```json
 "Condition": {
    "ForAllValues:StringLike": {
      "saml:edupersonaffiliation":[ "faculty", "staff"] 
+   },
+   "Null": {
+     "saml:edupersonaffiliation": "false"
    }
 }
 ```
@@ -597,6 +602,8 @@ After the user assumes the role, activity appears in [AWS CloudTrail logs](https
 Unlike [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname), after the source identity is set, the value cannot be changed. It is present in the request context for all actions taken with the role by the source identity. The value persists into subsequent role sessions when you use the session credentials to assume another role. Assuming one role from another is called [role chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role-chaining).   
 You can use the [`aws:SourceIdentity`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceidentity) global condition key to further control access to AWS resources based on the value of source identity in subsequent requests.   
 The following role trust policy allows the IAM user `AdminUser` to assume a role in account `111122223333`. It also grants permission to the `AdminUser` to set a source identity, as long as the source identity set is `DiegoRamirez`.    
+Adapted (not in the official docs): removed the leading space inside the `Principal` ARN string.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -604,7 +611,7 @@ The following role trust policy allows the IAM user `AdminUser` to assume a role
         {
             "Sid": "AllowAdminUserAssumeRole",
             "Effect": "Allow",
-            "Principal": {"AWS": " arn:aws:iam::111122223333:user/AdminUser"},
+            "Principal": {"AWS": "arn:aws:iam::111122223333:user/AdminUser"},
             "Action": [
                 "sts:AssumeRole",
                 "sts:SetSourceIdentity"
@@ -639,6 +646,8 @@ You can use this condition key in a policy to require setting specific session t
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Distance: GitHub Actions workflow setup is covered by the `github-docs` skill, and Claude Console / OpenAI organization administration by `anthropic-admin-platform` / `openai-platform-ops`; this page covers only the AWS IAM side.
+- Adapted (not in the official docs): the `saml:edupersonaffiliation` example adds `"Null": {"saml:edupersonaffiliation": "false"}`; the source example uses only `ForAllValues:StringLike`, which also matches when the key is absent (see the `ForAllValues` caution in the single-valued vs multivalued context keys page of this skill), so a user without the attribute would match.
+- Corrected from the official docs: the source says " arn:aws:iam::111122223333:user/AdminUser"; the leading space makes the `Principal` ARN invalid, so the space was removed (ARN format: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns, retrieved 2026-12-04).
 
 ## Related
 

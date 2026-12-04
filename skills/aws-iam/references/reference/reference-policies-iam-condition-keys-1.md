@@ -974,7 +974,7 @@ As an example, the following condition in the trust policy for an Amazon Cognito
 **aud**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `cognito-identity.amazonaws.com:aud`  
-The user pool app client that authenticated your user. Amazon Cognito renders the same value in the access token `client_id` claim.
+The identity pool ID that authenticated your user.
 
 **oaud**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
@@ -1256,6 +1256,8 @@ The following example trust policy uses the `rpst_id` claim to limit access to a
 - Corrected from the official docs: the source says "(id_roles_providers_tip.html)"; this relative link does not resolve from this page, so it now points to "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html" (the guide base URL plus the same file name).
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Distance: GitHub Actions workflow setup is covered by the `github-docs` skill, and Claude Console / OpenAI organization administration by `anthropic-admin-platform` / `openai-platform-ops`; this page covers only the AWS IAM side.
+- Corrected from the official docs: the source says "The user pool app client that authenticated your user. Amazon Cognito renders the same value in the access token `client_id` claim."; for `cognito-identity.amazonaws.com:aud`, https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-03) shows that the `cognito-identity.amazonaws.com:aud` condition "Restricts the role to operations from one or more identity pools", so the `aud` value is the identity pool ID, not a user pool app client ID (the examples in this section already use an identity pool ID as the `aud` value).
+- Caution: the `oaud` and `sub` descriptions of `cognito-identity.amazonaws.com` are kept verbatim and refer to a user pool; they were not confirmed against a primary source in this unit. Do not use a user pool app client ID or user pool `sub` as the `aud` value; `aud` is the identity pool ID.
 
 ## Related
 

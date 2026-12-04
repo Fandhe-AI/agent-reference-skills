@@ -620,6 +620,8 @@ To use this policy, replace the *italicized placeholder text* with your account 
 
 ##### JSON
 
+Adapted (not in the official docs): the account ID segment of the `Resource` ARN is `*` so that the `Deny` applies to resources in every account and `aws:ResourceAccount` decides which are denied.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -629,7 +631,7 @@ To use this policy, replace the *italicized placeholder text* with your account 
       "Action": "{{service}}:*",
       "Effect": "Deny",
       "Resource": [
-        "arn:aws:{{service}}:{{us-east-1}}:{{111122223333}}:{{*}}"
+        "arn:aws:{{service}}:{{us-east-1}}:*:{{*}}"
       ],
       "Condition": {
         "StringNotEquals": {
@@ -823,6 +825,7 @@ Use the following condition keys to compare details about the request itself and
 - Part 2 of 3 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (input lines 1194-2026 of the twin).
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Adapted (not in the official docs): in the `DenyInteractionWithResourcesNotInSpecificAccount` example the source `Resource` is "arn:aws:{{service}}:{{us-east-1}}:{{111122223333}}:{{*}}", which limits the `Deny` to resources in the allowed account itself, so a request for a resource in another account is never denied; the account ID segment is now `*`.
 
 ## Related
 
