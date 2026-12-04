@@ -1123,4 +1123,6 @@ const codeInterpreter = new agentcore.CodeInterpreterCustom(this, "MyCodeInterpr
 ## Related
 
 - [construct-library](./README.md)
+- [Amazon Bedrock AgentCore Construct Library (part 2 of 3)](./aws-bedrockagentcore-2.md)
+- [Amazon Bedrock AgentCore Construct Library (part 3 of 3)](./aws-bedrockagentcore-3.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)
