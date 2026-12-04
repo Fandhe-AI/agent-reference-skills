@@ -55,7 +55,7 @@ Global condition context keys can be used as variables in requests across AWS se
 > Key names are case-insensitive. For example, `aws:CurrentTime` is equivalent to `AWS:currenttime`.
 > You can use any single-valued condition key as a variable. You can't use a multivalued condition key as a variable.
 
-The following example shows a policy for an IAM role or user that replaces a specific resource name with a policy variable. You can reuse this policy by taking advantage of the `aws:PrincipalTag` condition key. When this policy is evaluated, `${aws:PrincipalTag/team}` allows the actions only if the bucket name ends with a team name from the `team` principal tag.
+The following example shows a policy for an IAM role or user that replaces a specific resource name with a policy variable. You can reuse this policy by taking advantage of the `aws:PrincipalTag` condition key. When this policy is evaluated, `${aws:PrincipalTag/team}` allows the actions only for the prefix named by the `team` principal tag within the fixed bucket `amzn-s3-demo-bucket` (for the `s3:prefix` condition and the object key prefix); it does not vary the bucket name.
 
 #### JSON
 
@@ -134,7 +134,7 @@ By using a policy variable, you can create policies that can be reused. The foll
 }
 ```
 
-When you use a policy variable in place of a user like this, you don't have to have a separate policy for each individual user. In the following example, the policy is attached to an IAM role that is assumed by Product Managers using temporary security credentials. When a user makes a request to add an Amazon S3 object, IAM substitutes the `dept` tag value from the current request for the `${aws:PrincipalTag}` variable and evaluates the policy. 
+When you use a policy variable in place of a user like this, you don't have to have a separate policy for each individual user. In the following example, the policy is attached to an IAM role that is assumed by Product Managers using temporary security credentials. When a user makes a request to read an Amazon S3 object (the policy allows only `s3:GetObject`), IAM substitutes the `dept` tag value from the current request for the `${aws:PrincipalTag}` variable and evaluates the policy. 
 
 #### JSON
 
@@ -323,6 +323,7 @@ For more information about policies, see the following:
 
 ## Notes
 
+- Corrected from the official docs: the source describes the `team` example as matching the bucket name and the `dept` example as a request "to add" an object; the policies restrict an object-key prefix inside the fixed bucket and allow only `s3:GetObject`, so the text now says so.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.

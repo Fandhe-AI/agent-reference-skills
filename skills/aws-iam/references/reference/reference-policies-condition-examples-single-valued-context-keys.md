@@ -12,7 +12,7 @@ The following set of policy examples demonstrate how to create policy conditions
 
 When a condition block has multiple conditions, each with a single context key, all context keys must resolve to true for the desired `Allow` or `Deny` effect to be invoked. When you use negated matching condition operators, the evaluation logic of the condition value is reversed.
 
-The following example lets users create EC2 volumes and apply tags to the volumes during volume creation. The request context must include a value for context key `aws:RequestTag/project`, and the value for context key `aws:ResourceTag/environment` can be anything except production.
+The following example lets users create EC2 volumes and apply tags to the volumes during volume creation. The request context must include a value for context key `aws:RequestTag/project`, and the value for context key `aws:ResourceTag/environment` can be anything except production. Note that `ec2:CreateVolume` is allowed without a condition in this example; the tag conditions apply only to the `ec2:CreateTags` statement, so they do not prevent creating a volume without a `project` tag.
 
 #### JSON
 
@@ -44,7 +44,7 @@ Adapted (not in the official docs): the two `ec2:CreateTags` statements were mer
 }
 ```
 
-The request context must include a project tag-value and cannot be created for a production resource to invoke the `Allow` effect. The following EC2 volume is successfully created because the project name is `Feature3` with a `QA` resource tag.
+For the `ec2:CreateTags` statement, the request context must include a project tag-value and the resource's existing `environment` tag cannot be `production` to invoke the `Allow` effect. The `ec2:CreateVolume` statement has no condition. The following EC2 volume is successfully created because the project name is `Feature3` with a `QA` resource tag.
 
 ```bash
 aws ec2 create-volume \

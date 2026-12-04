@@ -8,11 +8,11 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_eval
 
 ### Policy evaluation for an IAM role
 
-The following flow chart provides details about how a policy evaluation decision is made for an IAM role within a single account.
+The following flow chart provides details about how a policy evaluation decision is made for an IAM role within a single account. The flow chart is an image on the official page and is not reproduced here; see https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html for the figure. In short: an explicit `Deny` in any applicable policy ends evaluation with a denial; otherwise at least one applicable `Allow` is needed, and permissions boundaries, session policies and SCPs must also allow the request.
 
 ### Policy evaluation for an IAM user
 
-The following flow chart provides details about how a policy evaluation decision is made for an IAM user within a single account.
+The following flow chart provides details about how a policy evaluation decision is made for an IAM user within a single account. The figure is on the same official page (see above); the decision logic is the same as for a role, except that no session policy applies.
 
 ### Example identity-based and resource-based policy evaluation
 

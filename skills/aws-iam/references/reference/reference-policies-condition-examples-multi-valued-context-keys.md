@@ -10,7 +10,7 @@ The following set of policy examples demonstrate how to create policy conditions
 
 ### Example: Deny policy with condition set operator ForAllValues
 
-The following examples show how to use an identity-based policy to deny the use of IAM tagging actions when specific tag key prefixes are included in the request. The values for [`aws:TagKeys`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys) include a wildcard (\*) for partial string matching. The policy includes the `ForAllValues` set operator with context key `aws:TagKeys` because the request context key can include multiple values. In order for context key `aws:TagKeys` to match, every value in the request context must match at least one value in the policy.
+The following examples show how to use an identity-based policy to deny the use of IAM tagging actions when specific tag key prefixes are included in the request. The values for [`aws:TagKeys`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys) include a wildcard (\*) for partial string matching. The policy includes the `ForAllValues` set operator with context key `aws:TagKeys` because the request context key can include multiple values. With `ForAllValues:StringNotLike`, the condition is true only when every value in the request context fails to match every pattern in the policy.
 
 The `ForAllValues` set operator also returns true if there are no context keys in the request.
 
@@ -20,7 +20,7 @@ You can prevent missing context keys or context keys with empty values from eval
 > This policy does not allow any actions. Use this policy in combination with other policies that allow specific actions.
 
 **Example Deny a single policy condition value for a multivalued context key**  
-In the following example, the policy denies requests where the values for `aws:TagKeys` in the request do not include the prefix **key1**. The request context can have multiple values, but because of the `ForAllValues` condition set operator, all the tag key values in the request context must start with the prefix **key1**.    
+In the following example, the policy denies requests in which no tag key in `aws:TagKeys` starts with the prefix **key1** (and requests with no `aws:TagKeys`). Because of the `ForAllValues` set operator with `StringNotLike`, a request that mixes a **key1** tag key with another tag key is not denied by this statement.    
 
 ```json
 {
@@ -55,7 +55,7 @@ The following table shows how AWS evaluates this policy based on the condition k
 | <pre>"ForAllValues:StringNotLike": {<br />  "aws:TagKeys": "key1*"<br />}</pre>  | No `aws:TagKeys` in the request context. | **Match** | 
 
 **Example Deny multiple policy condition values for a multivalued context key**  
-In the following example, the policy denies requests where the values for `aws:TagKeys` in the request do not include the prefix **key1** or **key2**. The request context can have multiple values, but because of the `ForAllValues` condition set operator, all the tag key values in the request context must start with the prefix **key1** or **key2**.    
+In the following example, the policy denies requests in which no tag key in `aws:TagKeys` starts with the prefix **key1** or **key2** (and requests with no `aws:TagKeys`). Because of the `ForAllValues` set operator with `StringNotLike`, a request that mixes a **key1** or **key2** tag key with another tag key is not denied by this statement.    
 
 ```json
 {

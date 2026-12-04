@@ -204,7 +204,7 @@ For example, the following Amazon S3 bucket policy allows members of any account
 ```
 
 > [!NOTE]
-> This global condition also applies to the management account of an AWS organization. This policy prevents all principals outside of the specified organization from accessing the Amazon S3 bucket. This includes any AWS services that interact with your internal resources, such as AWS CloudTrail sending log data to your Amazon S3 buckets. To learn how you can safely grant access for AWS services, see [aws:PrincipalIsAWSService](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalisawsservice).
+> This global condition also applies to the management account of an AWS organization. This policy grants `s3:PutObject` only to principals in the specified organization; it does not by itself deny principals outside the organization, which requires a separate `Deny` statement (for example with `StringNotEqualsIfExists` on `aws:PrincipalOrgID`). Such a deny boundary would also affect any AWS services that interact with your internal resources, such as AWS CloudTrail sending log data to your Amazon S3 buckets. To learn how you can safely grant access for AWS services, see [aws:PrincipalIsAWSService](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalisawsservice).
 
 For more information about AWS Organizations, see [What Is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) in the *AWS Organizations User Guide*.
 
@@ -584,7 +584,7 @@ Use this key to compare the source chat configuration ARN set by the principal t
 - **Availability** – This key is included in the request context by the Amazon Q Developer in chat applications service whenever a role session is assumed. The key value is the chat configuration ARN, such as when you [run an AWS CLI command from a chat channel](https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-cli-commands.html).
 - **Data type** – [ARN](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_ARN)
 - **Value type** – Single-valued
-- **Example value** – `arn:aws::chatbot::123456789021:chat-configuration/slack-channel/private_channel`
+- **Example value** – `arn:aws:chatbot::123456789021:chat-configuration/slack-channel/private_channel`
 
 The following policy denies Amazon S3 put requests on the specified bucket for all requests originating from a Slack channel.
 
@@ -851,7 +851,7 @@ This key identifies the CodeBuild build ARN that IAM role credentials were deliv
 - **Value type** – Single-valued
 - **Example value** – arn:aws:codebuild:us-east-1:123456789012:build/MyBuildProject:12345678-1234-1234-1234-123456789012
 
-The following example allows a specific CodeBuild build to have `s3:GetObject` access to the specified bucket.
+The following example allows any build of the `MyBuildProject` CodeBuild project (the ARN pattern ends in `:*`) to have `s3:GetObject` access to the specified bucket. To limit access to one build, use the complete build ARN instead of the `*` wildcard.
 
 ```json
 {
@@ -1127,6 +1127,7 @@ For example, you can attach the following identity-based policy to an IAM role t
 
 ## Notes
 
+- Corrected from the official docs: `arn:aws::chatbot::...` has an empty service field; the example value now reads `arn:aws:chatbot::...`. The `aws:PrincipalOrgID` note and the `codebuild:BuildArn` example description were reworded to match what the `Allow` policies actually grant.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 1 of 3 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (input lines 1-1193 of the twin; the remaining condition keys are in the later parts).
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
