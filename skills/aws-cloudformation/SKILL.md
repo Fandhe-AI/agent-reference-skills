@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜9 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜10 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -35,7 +35,7 @@ skills/aws-cloudformation/
     windows-based-stacks/         # ガイド: Windows スタックのブートストラップ（README + 2 ページ）
     use-cloudformation-supplied-resource/  # ガイド: custom resources・macros・nested stacks・wait conditions（README + 12 ページ）
     create-reusable-resource-configurations/  # ガイド: modules（README + 5 ページ）
-    creating-and-managing-stacks/  # ガイド: スタック作成・更新・削除・change set（README + 25 ページ）
+    creating-and-managing-stacks/  # ガイド: スタック作成・更新・削除・change set（README + 38 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference（README + cloudformation.md）
 ```
 
@@ -66,7 +66,7 @@ skills/aws-cloudformation/
 | pseudo parameters・stack exports・パラメータ型を使いたい | get-aws-values | [references/get-aws-values/README.md](references/get-aws-values/README.md) |
 | cross-stack 参照・cfn-init・スタック更新・Auto Scaling・VPC peering・ECS blue/green の手順例を見たい | walkthroughs | [references/walkthroughs/README.md](references/walkthroughs/README.md) |
 | テンプレートのスニペット例（EC2・VPC・ECS・RDS・S3・IAM・Lambda・ELB・Route 53・SNS・SQS 等）を見たい | template-snippets | [references/template-snippets/README.md](references/template-snippets/README.md) |
-| スタックの作成・更新・削除、change set、デプロイ前検証、スタックイベント、失敗時の動作 | creating-and-managing-stacks | [references/creating-and-managing-stacks/README.md](references/creating-and-managing-stacks/README.md) |
+| スタックの作成・更新・削除、change set、デプロイ前検証、スタックイベント、失敗時の動作、drift、import、refactoring、rollback trigger | creating-and-managing-stacks | [references/creating-and-managing-stacks/README.md](references/creating-and-managing-stacks/README.md) |
 | operation の boto3 メソッド名・AWS CLI コマンド名、収録済みのモデルから目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | Cloud Control API の operation（CreateResource・GetResource 等）とデータ型 | api (cloudcontrol) | [references/api/cloudcontrol/README.md](references/api/cloudcontrol/README.md) |
 | CloudFormation の operation（スタック・change set・StackSet・drift・registry 等）とデータ型 | api (cloudformation) | [references/api/cloudformation/README.md](references/api/cloudformation/README.md) |
