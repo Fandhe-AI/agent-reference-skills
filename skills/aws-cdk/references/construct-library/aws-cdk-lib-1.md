@@ -1249,6 +1249,8 @@ used (the value will not be known until deployment time). When conditional logic
 needs to be expressed with un-resolved values, it is necessary to use
 CloudFormation conditions by means of the `CfnCondition` class:
 
+Adapted (not in the official docs): the `conditionIf` values are ordered `'Prod', 'Beta'` (true branch first) so that production gets `Prod`.
+
 ```ts
 const environmentParameter = new CfnParameter(this, 'Environment');
 const isProd = new CfnCondition(this, 'IsProduction', {
@@ -1256,7 +1258,7 @@ const isProd = new CfnCondition(this, 'IsProduction', {
 });
 
 // Configuration value that is a different string based on IsProduction
-const stage = Fn.conditionIf(isProd.logicalId, 'Beta', 'Prod').toString();
+const stage = Fn.conditionIf(isProd.logicalId, 'Prod', 'Beta').toString();
 
 // Make Bucket creation condition to IsProduction by accessing
 // and overriding the CloudFormation resource
@@ -1268,6 +1270,8 @@ cfnBucket.cfnOptions.condition = isProd;
 [cfn-intrinsics]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference.html
 
 ## Notes
+
+- Adapted from the official docs: `Fn.conditionIf(isProd.logicalId, 'Beta', 'Prod')` in the source returns `Beta` when the condition is true (production); the values were swapped to `'Prod', 'Beta'`.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib-readme.html

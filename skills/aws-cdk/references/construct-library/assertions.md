@@ -592,6 +592,8 @@ API. You can learn more about Aspects [here](https://docs.aws.amazon.com/cdk/v2/
 
 Say you have a `MyAspect` and a `MyStack` that uses `MyAspect`:
 
+Adapted (not in the official docs): the resource and the Aspect are added to `this` instead of a separate `new cdk.Stack()`, so that `Annotations.fromStack()` on `MyStack` finds the error.
+
 ```ts nofixture
 import * as cdk from 'aws-cdk-lib';
 import { Construct, IConstruct } from 'constructs';
@@ -612,14 +614,13 @@ class MyStack extends cdk.Stack {
   constructor(scope: Construct, id: string) {
     super(scope, id);
 
-    const stack = new cdk.Stack();
-    new cdk.CfnResource(stack, 'Foo', {
+    new cdk.CfnResource(this, 'Foo', {
       type: 'Foo::Bar',
       properties: {
         Fred: 'Thud',
       },
     });
-    cdk.Aspects.of(stack).add(new MyAspect());
+    cdk.Aspects.of(this).add(new MyAspect());
   }
 }
 ```
@@ -697,7 +698,7 @@ tags.hasValues(Match.objectEquals({
 
 When tags are not defined on the stack, it is represented as an empty object
 rather than `undefined`. To make this more obvious, there is a `hasNone()`
-method that can be used in place of `Match.exactly({})`. If `Match.absent()` is
+method that can be used in place of `Match.exact({})`. If `Match.absent()` is
 passed, an error will result.
 
 ```ts
@@ -709,6 +710,9 @@ expect(() => { Tags.fromStack(stack).hasValues(Match.absent()); }).toThrow(/will
 ```
 
 ## Notes
+
+- Corrected from the official docs: the source text says `Match.exactly({})`, which does not exist; `Match.exact({})` (or `Match.objectEquals({})`) is the correct API.
+- Adapted from the official docs: in the Annotations example the source adds the resource and the Aspect to a separate `new cdk.Stack()` created inside `MyStack`, so inspecting `MyStack` finds no error; the scope was changed to `this`.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; the `<!--BEGIN CORE DOCUMENTATION-->` / `<!--END CORE DOCUMENTATION-->` comment lines are omitted; the wording is unchanged.
