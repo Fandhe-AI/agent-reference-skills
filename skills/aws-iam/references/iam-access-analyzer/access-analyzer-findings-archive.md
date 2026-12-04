@@ -95,7 +95,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analy
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-archive.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-archive.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows a finding whose `RecordState` is `ARCHIVED`, the state a finding has after it is archived. The skill has no example of the archive action itself (the API reference page lists `UpdateFindings` with status `ARCHIVE`, but it has no code).
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows a Security Hub ASFF finding whose `RecordState` is `ARCHIVED`. `RecordState` is only an example of an ASFF delivery; it is a different thing from the Analyzer finding status (`ACTIVE` / `ARCHIVED` / `RESOLVED`), and the two do not correspond one-to-one (external access is delivered to Security Hub as a per-resource aggregated state). The skill has no example of the archive action itself (the API reference page lists `UpdateFindings` with status `ARCHIVE`, but it has no code).
 
 ## Related
 
