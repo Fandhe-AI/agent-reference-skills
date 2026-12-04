@@ -22,7 +22,7 @@ Use the `IAMReadOnlyAccess` managed policy to allow read only access to IAM reso
 
 Use the `IAMUserChangePassword` managed policy to allow IAM users to change their password.
 
-You configure your IAM **Account settings** and the **Password policy** to allow IAM users to change their IAM account password. When you allow this action, IAM attaches the policy to each user.
+You configure your IAM **Account settings** and the **Password policy** to allow IAM users to change their IAM account password. When you allow this action, IAM applies the permissions at the account level for all users; it does not attach a permissions policy to each user individually. The `IAMUserChangePassword` managed policy is a separate AWS managed policy that you can attach yourself to limit which users can change their own passwords.
 
 To view the JSON policy, see [IAMUserChangePassword](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/IAMUserChangePassword.html) in the AWS Managed Policy Reference Guide.
 
@@ -408,6 +408,7 @@ View details about updates to IAM and AWS managed policies since the service beg
 
 ## Notes
 
+- Source wording (corrected here): the source says IAM attaches `IAMUserChangePassword` to each user when you allow password changes in the account Password policy. The IAM password policy page (`references/identities/id-credentials-passwords-account-policy.md`) states that this option does not attach a permissions policy to each user; IAM applies the permissions at the account level. Account-setting permission and attaching the managed policy are separate mechanisms.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the six JSON policies are transcriptions of published AWS managed policies and include broad statements (`"Resource": "*"`, `access-analyzer:*`, `arn:aws:iam::*:root`). Distinguish two cases: the Allow statements of `IAMAccessAnalyzer*`-type policies can be narrowed in a customer managed policy, but the root-task policies (`IAMAuditRootUserCredentials`, `IAMCreateRootUserPassword`, `IAMDeleteRootUserCredentials`, `S3UnlockBucketPolicy`, `SQSUnlockQueuePolicy`) are Deny-only session policies whose `Resource` / `NotAction` / `NotResource` scope must not be narrowed or replaced. The `TaskPolicyArn` of `sts:AssumeRoot` must be the specified AWS managed policy and cannot be swapped for a customer managed policy (see `references/api/sts/operations-1.md`).
 - Source wording (verbatim original, corrected here): the source's "Permissions groupings" lines for `DenyAllOtherActionsOnAnyResource` read "Denies access to ... for all resources", which inverts the meaning of `NotAction`. A `NotAction` Deny denies every action other than those listed; the listed actions are excluded from the Deny. The bullets above state this meaning.

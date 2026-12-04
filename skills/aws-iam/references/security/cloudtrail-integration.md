@@ -92,7 +92,7 @@ The following table shows how CloudTrail logs different user identity informatio
 | AWS account root user credentials | GetSessionToken | Root user identity | Role owner account is same as calling account | Root user identity |
 | IAM user or IAM role in the management account or delegated administrator account (not root user credentials) | AssumeRoot | IAM user or IAM role identity of the caller (for example, `AssumedRole`) | Account number and principal ID (if a user) | Root user session |
 | IAM user | GetSessionToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
-| IAM user | GetFederationToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
+| IAM user | GetFederationToken | IAM user identity | Role owner account is same as calling account | AWS STS federated user identity (`FederatedUser`) |
 | IAM user | AssumeRole | IAM user identity | Account number and principal ID (if a user), or AWS service principal | Role identity only (no user) |
 | Externally authenticated user | AssumeRoleWithSAML | n/a | SAML user identity | Role identity only (no user) |
 | Externally authenticated user | AssumeRoleWithWebIdentity | n/a | OIDC/Web user identity | Role identity only (no user) |
@@ -952,6 +952,7 @@ Only a very small number of IAM roles are on the allow list for the legacy behav
 
 ## Notes
 
+- Source wording (corrected here): the source table lists "IAM user identity" as the identity for subsequent API calls made with `GetFederationToken` credentials. Those calls are made by an AWS STS federated user session (CloudTrail `userIdentity.type` is `FederatedUser`, ARN `arn:aws:sts::<account>:federated-user/<name>`), which is distinct from the issuing IAM user; see the `GetCallerIdentity` GetFederationToken example in `references/api/sts/operations-1.md`. The issuing IAM user is the caller of `GetFederationToken` itself (second column).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-logging-and-monitoring.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-logging-and-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01): merged as "Logging and monitoring in AWS Identity and Access Management" (decision 2026-12-02).
 - Source inconsistency: the source prose for the `GetUserPolicy` example says the request was for policy `ReadOnlyAccess-JaneDoe-201407151307` of user `JaneDoe`, made by an IAM user on July 15, 2014 from the AWS Management Console; the source JSON shows `ExampleIAMUserName` / `ExamplePoliccyName`, an `AssumedRole` identity, 2024-09-09 and an `aws-cli` user agent. This page describes the JSON.
