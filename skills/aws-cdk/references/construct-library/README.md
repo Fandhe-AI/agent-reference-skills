@@ -32,3 +32,10 @@
 | Amazon CloudWatch Construct Library | Metric objects represent a metric that is emitted by AWS services or your own application, such as `CPUUsage`, `FailureCount` or `Bandwidth`. | [aws-cloudwatch.md](./aws-cloudwatch.md) |
 | CloudWatch Alarm Actions library | This library contains a set of classes which can be used as CloudWatch Alarm actions. | [aws-cloudwatch-actions.md](./aws-cloudwatch-actions.md) |
 | AWS CodeBuild Construct Library | AWS CodeBuild is a fully managed continuous integration service that compiles source code, runs tests, and produces software packages that are ready to deploy. | [aws-codebuild.md](./aws-codebuild.md) |
+| AWS CodeCommit Construct Library | AWS CodeCommit is a version control service that enables you to privately store and manage Git repositories in the AWS cloud. | [aws-codecommit.md](./aws-codecommit.md) |
+| AWS CodeDeploy Construct Library | AWS CodeDeploy is a deployment service that automates application deployments to Amazon EC2 instances, on-premises instances, serverless Lambda functions, or Amazon ECS services. | [aws-codedeploy.md](./aws-codedeploy.md) |
+| AWS::CodeGuruProfiler Construct Library | Amazon CodeGuru Profiler collects runtime performance data from your live applications, and provides recommendations that can help you fine-tune your application performance. | [aws-codeguruprofiler.md](./aws-codeguruprofiler.md) |
+| AWS CodePipeline Construct Library | To construct an empty Pipeline: | [aws-codepipeline.md](./aws-codepipeline.md) |
+| AWS CodePipeline Actions (part 1 of 2) | This package contains Actions that can be used in a CodePipeline. | [aws-codepipeline-actions-1.md](./aws-codepipeline-actions-1.md) |
+| AWS CodePipeline Actions (part 2 of 2) | This package contains Actions that can be used in a CodePipeline. | [aws-codepipeline-actions-2.md](./aws-codepipeline-actions-2.md) |
+| AWS CodeStarNotifications Construct Library | This module is part of the AWS Cloud Development Kit project. | [aws-codestarnotifications.md](./aws-codestarnotifications.md) |
