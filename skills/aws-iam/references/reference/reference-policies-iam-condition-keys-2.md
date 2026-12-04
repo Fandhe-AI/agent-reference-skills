@@ -633,12 +633,14 @@ Administrators can use this condition key in IAM policies to restrict specific r
 
 **sts:TransitiveTagKeys**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
-Use this key to compare the transitive session tag keys in the request with those specified in the policy.   
-**Availability** – This key is present in the request when you make a request using temporary security credentials. These include credentials created using any assume-role operation, or the `GetFederationToken` operation.  
+Use this key to compare the transitive session tag keys in the request with those specified in the policy. This is a multivalued key.   
+**Availability** – This key is present only in role-assumption requests (AssumeRole-family operations) that specify transitive session tags. It is not present in every request made with temporary security credentials, and `GetFederationToken` does not set transitive session tags.  
 When you make a request using temporary security credentials, the [request context](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html#AccessPolicyLanguage_RequestContext) includes the `aws:PrincipalTag` context key. This key includes a list of [session tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html), [transitive session tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html#id_session-tags_role-chaining), and role tags. Transitive session tags are tags that persist into all subsequent sessions when you use the session credentials to assume another role. Assuming one role from another is called [role chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-role-chaining).   
-You can use this condition key in a policy to require setting specific session tags as transitive when assuming a role or federating a user.
+You can use this condition key in a policy to require setting specific session tags as transitive when assuming a role.
 
 ## Notes
+
+- Corrected from the official docs: `sts:TransitiveTagKeys` is a multivalued key that applies to role-assumption requests only; the source says it is present for any request using temporary credentials including `GetFederationToken`, which does not set transitive session tags. Aligned with `identities/id-session-tags.md`.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 2 of 2 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (input lines 1276-1907 of the twin).

@@ -979,12 +979,12 @@ The identity pool ID that authenticated your user.
 **oaud**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `cognito-identity.amazonaws.com:oaud`  
-The user pool app client that authenticated your user. Amazon Cognito renders the same value in the access token `client_id` claim.
+The OIDC audience (the app or client ID) from the original identity provider token that authenticated your user, as distinct from `aud`, which is the identity pool ID. It is not a user pool app client ID of the identity pool itself.
 
 **sub**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `cognito-identity.amazonaws.com:sub`  
-A unique identifier (UUID), or subject, for the authenticated user. The username might not be unique in your user pool. The sub claim is the best way to identify a given user. You can use the `sub` key with the `aud` key for the same identity provider.  
+The Cognito identity pool identity ID (a region-prefixed ID such as `us-east-1:12345678-1234-1234-1234-123456790ab`) of the authenticated user. It is not the `sub` claim of a user pool user. You can use the `sub` key with the `aud` key for the same identity provider.  
 
 ```json
 "Condition": {
@@ -1021,7 +1021,7 @@ This key verifies that the user ID matches the one that you specify in the polic
 **user\_id**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
 **Example** – `www.amazon.com:user_id`  
-This key specifies the audience context that matches the `aud` field used by other identity providers.You can use the `user_id` key with the `id` key for the same identity provider.
+This key verifies that the Login with Amazon user ID matches the one that you specify in the policy. It identifies the user, not the audience. To restrict access by application, use `www.amazon.com:app_id`.
 
 #### Facebook
 
@@ -1248,6 +1248,8 @@ The following example trust policy uses the `rpst_id` claim to limit access to a
 ```
 
 ## Notes
+
+- Corrected from the official docs: `cognito-identity.amazonaws.com:sub` is the identity pool identity ID, not a user pool user `sub`, and `cognito-identity.amazonaws.com:oaud` is not a user pool app client ID of the identity pool. For `www.amazon.com:user_id`, the source describes it as an audience context and mentions an `id` key; neither matches the mapping table above (`user_id` = User ID, `app_id` = Application ID, and no `id` key is listed), so the text was corrected to the table.
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 1 of 2 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (input lines 1-1275 of the twin).
