@@ -62,3 +62,4 @@
 | sdb put-attributes | The PutAttributes operation creates or replaces attributes in an item. | [sdb-put-attributes.md](./sdb-put-attributes.md) |
 | sdb select | The `Select` operation returns a set of attributes for `ItemNames` that match the select expression. | [sdb-select.md](./sdb-select.md) |
 | signup | Create an AWS account and sign in to it. | [signup.md](./signup.md) |
+| update | Update the AWS CLI to the latest version. | [update.md](./update.md) |
