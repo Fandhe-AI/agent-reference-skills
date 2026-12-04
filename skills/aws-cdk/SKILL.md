@@ -9,7 +9,7 @@ user-invocable: false
 
 AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜12 部（14 カテゴリ 132 ページ）**。
 
-- Construct Library のモジュール README は aws-cdk-lib（コア・2 分割）・assertions・aws-acmpca・aws-apigateway（2 分割）・aws-apigatewayv2（+ authorizers / integrations）・aws-appconfig・aws-applicationautoscaling・aws-appmesh・aws-appsync（2 分割）・aws-autoscaling（+ hooktargets）・aws-backup・aws-batch・aws-bedrock・aws-bedrockagentcore（第 1 部）。未収録: 残りのガイドとモジュール
+- Construct Library のモジュール README は `aws-cdk-lib`（コア・2 分割）・`assertions`・`aws-acmpca`・`aws-apigateway`（2 分割）・`aws-apigatewayv2`（+ authorizers / integrations）・`aws-appconfig`・`aws-applicationautoscaling`・`aws-appmesh`・`aws-appsync`（2 分割）・`aws-autoscaling`（+ hooktargets）・`aws-backup`・`aws-batch`・`aws-bedrock`・`aws-bedrockagentcore`（第 1 部）。未収録: 残りのガイドとモジュール
 - 公式の短いページ 8 件は関連ページの `###` の節に統合してある。統合した URL は統合先の `## Notes` の `- Source:` 行にある
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
@@ -21,20 +21,20 @@ skills/aws-cdk/
   SKILL.md
   LICENSE.md                                  # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
-    overview/                       # 概要・CLI・deploy・移行・トラブルシューティング
-    getting-started/                # 前提条件・最初の CDK app・言語別ガイド・サンプル・動画
-    core-concepts/                  # 言語・app・stack・stage・construct・環境・bootstrap・token・context・aspects
-    developing-cdk-applications/    # 環境設定・escape hatch・IAM grant・validation・Blueprints・テスト・how-to・best practices
-    deploying-cdk-applications/     # synthesis・bootstrap のカスタマイズ・CDK Pipelines・asset・refactor・migrate・deploy のトラブルシュート
-    configure-security-credentials/ # CDK CLI の認証情報・IAM Identity Center の例
-    configure-plugins/              # CDK Toolkit plugin
-    aws-cdk-cli-command-reference/  # `cdk` 各コマンドの引数・オプション・例
-    cdk-toolkit-library/            # `@aws-cdk/toolkit-lib` の actions・cloud assembly source・IoHost・messages
-    tools-that-work-with-the-cdk/   # SAM CLI・AWS Emulator によるローカルテスト
-    security/                       # IAM・セキュリティ
-    versioning-and-stability/       # サポート対象の Node.js の版
-    telemetry/                      # usage data・CLI telemetry
-    construct-library/              # Construct Library のモジュール README
+    overview/                                 # 概要・CLI・deploy・移行・トラブルシューティング
+    getting-started/                          # 前提条件・最初の CDK app・言語別ガイド・サンプル・動画
+    core-concepts/                            # 言語・app・stack・stage・construct・環境・bootstrap・token・context・aspects
+    developing-cdk-applications/              # 環境設定・escape hatch・IAM grant・validation・Blueprints・テスト・how-to・best practices
+    deploying-cdk-applications/               # synthesis・bootstrap のカスタマイズ・CDK Pipelines・asset・refactor・migrate・deploy のトラブルシュート
+    configure-security-credentials/           # CDK CLI の認証情報・IAM Identity Center の例
+    configure-plugins/                        # CDK Toolkit plugin
+    aws-cdk-cli-command-reference/            # `cdk` 各コマンドの引数・オプション・例
+    cdk-toolkit-library/                      # `@aws-cdk/toolkit-lib` の actions・cloud assembly source・IoHost・messages
+    tools-that-work-with-the-cdk/             # SAM CLI・AWS Emulator によるローカルテスト
+    security/                                 # IAM・セキュリティ
+    versioning-and-stability/                 # サポート対象の Node.js の版
+    telemetry/                                # usage data・CLI telemetry
+    construct-library/                        # Construct Library のモジュール README
 ```
 
 カテゴリに `README.md`（索引表）がある。
