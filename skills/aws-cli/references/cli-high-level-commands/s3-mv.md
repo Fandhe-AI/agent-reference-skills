@@ -183,7 +183,7 @@ aws s3 mv myDir s3://amzn-s3-demo-bucket/ \
 Output:
 
 ```
-move: myDir/test1.txt to s3://amzn-s3-demo-bucket2/test1.txt
+move: myDir/test1.txt to s3://amzn-s3-demo-bucket/test1.txt
 ```
 
 **Example 7: To move all objects in a bucket to another bucket, except objects under a specified prefix**
@@ -394,6 +394,7 @@ JSON Syntax:
 - The `--acl` and `--grants` options apply only to buckets with ACLs enabled. With Object Ownership set to Bucket owner enforced (the default for new buckets), ACLs are disabled and these calls fail with `AccessControlListNotSupported`; set permissions with a bucket policy instead (see the aws-s3 skill).
 - The `--acl public-read-write` and `--grants read=uri=http://acs.amazonaws.com/groups/global/AllUsers` examples make objects accessible to anyone; they are intentional examples of public access, so avoid them for data that is not meant to be public.
 - Corrected from the official docs: the source's example grants `full=emailaddress=user@example.com` and describes the grantee as identified by their email address; Amazon S3 ended support for email address grantees on 2025-10-01 (see skills/aws-s3/references/api/s3/operations-3.md), so the example command uses `full=id=<canonical user ID>` (the sentence before it is kept verbatim and still says email address) (the placeholder ID is the one used in the `aws s3 cp` example). The `--grants` option description in the source does not mention `emailaddress`.
+- Corrected from the official docs: the Example 5 output line `move: myDir/test1.txt to s3://amzn-s3-demo-bucket2/test1.txt` named a bucket other than the command's destination `s3://amzn-s3-demo-bucket/`; it now matches the command.
 - Adapted from the official docs: Example 7 uses `--exclude "another/*"` instead of `--exclude "amzn-s3-demo-bucket/another/*"`; filters are matched against paths relative to the source, so the original pattern does not match `another/test1.txt` and that object would also be moved and deleted from the source (same pattern as the `aws s3 cp` and `aws s3 rm` examples).
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 

@@ -87,7 +87,7 @@ The following `sync` example syncs objects from a local directory to the specifi
 uploading the local files to S3.  A local file will require uploading if the size of the local file is different than
 the size of the S3 object, the last modified time of the local file is newer than the last modified time of the S3
 object, or the local file does not exist under the specified bucket and prefix.  In this example, the user syncs the
-bucket `amzn-s3-demo-bucket` to the local current directory.  The local current directory contains the files `test.txt` and
+local current directory to the bucket `amzn-s3-demo-bucket`.  The local current directory contains the files `test.txt` and
 `test2.txt`.  The bucket `amzn-s3-demo-bucket` contains no objects.
 
 ```bash
@@ -145,10 +145,10 @@ download: s3://amzn-s3-demo-bucket/test2.txt to test2.txt
 
 **Example 4: To sync all local objects to the specified bucket and delete all files that do not match**
 
-The following `sync` example syncs objects under a specified prefix and bucket to files in a local directory by
+The following `sync` example syncs files in a local directory to objects under a specified prefix and bucket by
 uploading the local files to S3.  Because of the `--delete` parameter, any files existing under the
 specified prefix and bucket but not existing in the local directory will be deleted.  In this example, the user syncs
-the bucket `amzn-s3-demo-bucket` to the local current directory.  The local current directory contains the files `test.txt` and
+the local current directory to the bucket `amzn-s3-demo-bucket`.  The local current directory contains the files `test.txt` and
 `test2.txt`.  The bucket `amzn-s3-demo-bucket` contains the object `test3.txt`.
 
 ```bash
@@ -166,10 +166,10 @@ delete: s3://amzn-s3-demo-bucket/test3.txt
 
 **Example 5: To sync all local objects to the specified bucket except \`\`.jpg\`\` files**
 
-The following `sync` example syncs objects under a specified prefix and bucket to files in a local directory by
+The following `sync` example syncs files in a local directory to objects under a specified prefix and bucket by
 uploading the local files to S3. Because of the `--exclude` parameter, all files matching the pattern
-existing both in S3 and locally will be excluded from the sync. In this example, the user syncs the bucket `amzn-s3-demo-bucket`
-to the local current directory.  The local current directory contains the files `test.jpg` and `test2.txt`.  The
+existing both in S3 and locally will be excluded from the sync. In this example, the user syncs the local current directory
+to the bucket `amzn-s3-demo-bucket`.  The local current directory contains the files `test.jpg` and `test2.txt`.  The
 bucket `amzn-s3-demo-bucket` contains the object `test.jpg` of a different size than the local `test.jpg`.
 
 ```bash
@@ -215,7 +215,7 @@ aws s3 sync s3://amzn-s3-demo-bucket1 s3://amzn-s3-demo-bucket2 \
 Output:
 
 ```
-download: s3://amzn-s3-demo-bucket1/test1.txt to s3://amzn-s3-demo-bucket2/test1.txt
+copy: s3://amzn-s3-demo-bucket1/test1.txt to s3://amzn-s3-demo-bucket2/test1.txt
 ```
 
 **Example 8: To sync to an S3 access point**
@@ -373,6 +373,7 @@ JSON Syntax:
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - Caution: with `--delete`, files in the destination that are not in the source are deleted; check the target before running it. Run it with `--dryrun` first to see what would happen.
 - The `--acl` and `--grants` options apply only to buckets with ACLs enabled. With Object Ownership set to Bucket owner enforced (the default for new buckets), ACLs are disabled and these calls fail with `AccessControlListNotSupported`; set permissions with a bucket policy instead (see the aws-s3 skill).
+- Corrected from the official docs: the descriptions of Examples 1, 4 and 5 said the bucket is synced to the local directory, but the commands (`aws s3 sync . s3://amzn-s3-demo-bucket`) sync the local directory to the bucket (upload); with `--delete` in Example 4, objects in the bucket are deleted. The Example 7 output line `download:` was changed to `copy:` because it is a bucket-to-bucket transfer.
 - Adapted from the official docs: the `--exact-timestamps` description ends with "unless the local version is newer than the S3 version"; the comparison is reversed. By default, when syncing from S3 to local, a same-sized item is downloaded if the S3 version is newer and ignored if the local version has the same or a newer timestamp, consistent with Example 3.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
 
