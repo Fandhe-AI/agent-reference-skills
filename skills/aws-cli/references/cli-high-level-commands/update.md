@@ -20,10 +20,9 @@ aws update
 
 ## Options / Props
 
-### Options
-
-`--skip-signature-verification` (boolean)
-Skip signature verification of the downloaded install script. NOT RECOMMENDED: this disables a security control that confirms the install script is authentic before it is run. Only use it if you understand and accept the risk (for example, when gpg is unavailable on Linux and cannot be installed). Setting the AWS_CLI_INSTALL_SKIP_SIGNATURE_VERIFICATION environment variable to “true” does the same.
+| Option | Type | Description |
+| --- | --- | --- |
+| `--skip-signature-verification` | boolean | Skip signature verification of the downloaded install script. NOT RECOMMENDED: this disables a security control that confirms the install script is authentic before it is run. Only use it if you understand and accept the risk (for example, when gpg is unavailable on Linux and cannot be installed). Setting the AWS_CLI_INSTALL_SKIP_SIGNATURE_VERIFICATION environment variable to “true” does the same. |
 
 ## Notes
 
