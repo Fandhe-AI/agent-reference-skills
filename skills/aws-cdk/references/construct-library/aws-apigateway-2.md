@@ -823,6 +823,7 @@ This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aw
 - Caution: the source describes the default of the `@aws-cdk/aws-apigateway:disableCloudWatchRole` feature flag in two ways ("disabled by default" and "set to `false` ... `cloudWatchRole=true`"); check the flag in your `cdk.json` instead of relying on one sentence.
 - Caution: the TLS examples keep `SecurityPolicy.TLS_1_2` or an enhanced policy; do not lower the policy for a custom domain, and note that mutual TLS cannot be enabled on a domain name that uses an enhanced security policy.
 - Distance: these are AWS CDK constructs for Amazon API Gateway; routing HTTP requests to functions on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills; the Lambda function itself is the aws-lambda skill; CloudFormation template syntax is the aws-cloudformation skill; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill.
+- Correction (units): `throttlingRateLimit` is the steady-state rate in requests per second (not per minute), and `throttlingBurstLimit` is the capacity of the token bucket, that is the number of requests that can be absorbed at once above the steady rate (https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html). The examples with `throttlingRateLimit: 100` therefore mean 100 requests per second.
 
 ## Related
 

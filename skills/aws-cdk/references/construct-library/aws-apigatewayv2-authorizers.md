@@ -333,6 +333,7 @@ const authorizer = HttpAuthorizer.fromHttpAuthorizerAttributes(this, 'HttpAuthor
 - Caution: `HttpNoneAuthorizer` removes authorization from a route, which makes that route publicly callable; use it only for routes meant to be public (the login route in the example).
 - Caution: the IAM authorizer example grants invoke permission to a principal declared as `iam.AnyPrincipal`; this is an intentionally broad example, so narrow the principal in real use.
 - Distance: these are AWS CDK constructs for Amazon API Gateway; routing HTTP requests to functions on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills; the Lambda function itself is the aws-lambda skill; CloudFormation template syntax is the aws-cloudformation skill; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill.
+- Correction (WebSocket ARN): `formatArn({ service: 'execute-api', resource: webSocketApi.apiId })` yields an ARN that ends at the API ID, which does not cover a stage and route for `execute-api:Invoke`. Use an ARN that includes the stage and route key, for example one built with `arnForExecuteApiV2('$connect', stageName)` or `formatArn({ service: 'execute-api', resource: webSocketApi.apiId, resourceName: stageName + '/$connect' })`, and use that value in the policy statement `resources`.
 
 ## Related
 
