@@ -538,10 +538,12 @@ Replace `S3Origin` with `S3BucketOrigin.withOriginAccessControl()`, which create
 
 Run `cdk diff` before deploying to verify the changes to your stack.
 
+Adapted (not in the official docs): the construct IDs `myBucket` and `myDist` from the existing setup are kept so that the CloudFormation logical IDs do not change.
+
 ```ts
-const bucket = new s3.Bucket(this, 'Bucket');
-const s3Origin = origins.S3BucketOrigin.withOriginAccessControl(bucket);
-const distribution = new cloudfront.Distribution(this, 'Distribution', {
+const myBucket = new s3.Bucket(this, 'myBucket');
+const s3Origin = origins.S3BucketOrigin.withOriginAccessControl(myBucket);
+const distribution = new cloudfront.Distribution(this, 'myDist', {
   defaultBehavior: { origin: s3Origin },
 });
 ```

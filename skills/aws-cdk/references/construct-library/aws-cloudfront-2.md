@@ -359,11 +359,17 @@ See [Origin Connection Timeout](https://docs.aws.amazon.com/AmazonCloudFront/lat
 
 Example usage:
 
+Adapted (not in the official docs): the `s3OriginSource` entry is added to the `originConfigs` element, as in the neighboring examples, because an element without an origin source cannot be synthesized.
+
 ```ts
 // Configuring connection behaviors between Cloudfront and your origin
+declare const sourceBucket: s3.Bucket;
 const distribution = new cloudfront.CloudFrontWebDistribution(this, 'MyDistribution', {
   originConfigs: [
     {
+      s3OriginSource: {
+        s3BucketSource: sourceBucket,
+      },
       connectionAttempts: 3,
       connectionTimeout: Duration.seconds(10),
       behaviors: [
