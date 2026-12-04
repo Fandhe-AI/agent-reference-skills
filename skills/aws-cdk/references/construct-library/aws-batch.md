@@ -504,12 +504,14 @@ For most use cases, only one of these will be associated with a particular actio
 To specify common `exitCode`s, `reason`s, or `statusReason`s, use the corresponding value from
 the `Reason` class. This example shows some common failure reasons:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
    container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
   }),
   retryAttempts: 5,
   retryStrategies: [
@@ -544,6 +546,8 @@ they must all match for the action to be taken; the conditions are ANDed togethe
 Batch can run jobs on ECS or EKS. ECS jobs can be defined as single container or multinode.
 This example creates a `JobDefinition` that runs a single container with ECS:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 declare const myFileSystem: efs.IFileSystem;
 declare const myJobRole: iam.Role;
@@ -553,7 +557,7 @@ const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
     volumes: [batch.EcsVolume.efs({
       name: 'myVolume',
       fileSystem: myFileSystem,
@@ -601,12 +605,14 @@ const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
 You can enable [ECS Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) for interactive debugging and troubleshooting by setting `enableExecuteCommand` to `true`.
 When enabled, you'll be able to execute commands interactively in running containers.
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsEc2ContainerDefinition(this, 'Ec2Container', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
     enableExecuteCommand: true, // Enable ECS Exec
   }),
 });
@@ -638,6 +644,8 @@ secret value of the Secret defined by `mySecret`:
 
 Adapted (not in the official docs): the source says the variable contains the ARN of the secret; `Secret.fromSecretsManager` uses the ARN to look up the secret, and AWS Batch injects the secret value into the container environment.
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 declare const mySecret: secretsmanager.ISecret;
 
@@ -645,7 +653,7 @@ const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
     secrets: {
       MY_SECRET_ENV_VAR: batch.Secret.fromSecretsManager(mySecret),
     }
@@ -707,13 +715,15 @@ For an in-depth example on using MPI to perform numerical computations on Batch,
 see this [blog post](https://aws.amazon.com/blogs/compute/building-a-tightly-coupled-molecular-dynamics-workflow-with-multi-node-parallel-jobs-in-aws-batch/)
 In particular, the environment variable that tells the containers which one is the main node can be configured on your `MultiNodeJobDefinition` as follows:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 const multiNodeJob = new batch.MultiNodeJobDefinition(this, 'JobDefinition', {
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.R4, ec2.InstanceSize.LARGE), // optional, omit to let Batch choose the type for you
   containers: [{
     container: new batch.EcsEc2ContainerDefinition(this, 'mainMPIContainer', {
       image: ecs.ContainerImage.fromRegistry('yourregsitry.com/yourMPIImage:latest'),
-      cpu: 256,
+      cpu: 1,
       memory: cdk.Size.mebibytes(2048),
     }),
     startNode: 0,
@@ -726,7 +736,7 @@ multiNodeJob.addContainer({
   endNode: 10,
   container: new batch.EcsEc2ContainerDefinition(this, 'multiContainer', {
     image: ecs.ContainerImage.fromRegistry('amazon/amazon-ecs-sample'),
-    cpu: 256,
+    cpu: 1,
     memory: cdk.Size.mebibytes(2048),
   }),
 });
@@ -745,13 +755,15 @@ const multiNodeJob = new batch.MultiNodeJobDefinition(this, 'JobDefinition', {
 
 Batch allows you define parameters in your `JobDefinition`, which can be referenced in the container command. For example:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 new batch.EcsJobDefinition(this, 'JobDefn', {
   parameters: { echoParam: 'foobar' },
   container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
     command: [
       'echo',
       'Ref::echoParam',
@@ -767,12 +779,14 @@ This means any jobs that were submitted using the old revision may fail if they 
 
 You can preserve previous revisions by setting `skipDeregisterOnUpdate` to `true`:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
   }),
   skipDeregisterOnUpdate: true,  // Keep previous revisions active
 });
@@ -811,6 +825,8 @@ The alternative would be to use the `BEST_FIT_PROGRESSIVE` strategy in order for
 
 You can grant any Principal the `batch:submitJob` permission on both a job definition and a job queue like this:
 
+Adapted (not in the official docs): `cpu` of `EcsEc2ContainerDefinition` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which no instance provides; `cpu: 1` is used instead (within the 2 vCPUs of `r4.large` in the multi-node examples).
+
 ```ts
 declare const vpc: ec2.IVpc;
 
@@ -818,7 +834,7 @@ const ecsJob = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsEc2ContainerDefinition(this, 'containerDefn', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 1,
   }),
 });
 
@@ -919,7 +935,7 @@ const importedResource = batch.ConsumableResource.fromConsumableResourceArn(
 - Adapted (not in the official docs): the source says "*Note*: The scheduler will only consider the current usage of the compute environment unless you specify `shareDecay`."; the emphasis markers `*` were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
 - Adapted (not in the official docs): the source says "maximum vCPU capacity that should be reserved for shares that are *not in the queue*."; the emphasis markers `*` were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnComputeEnvironment ↔ AWS::Batch::ComputeEnvironment, CfnConsumableResource ↔ AWS::Batch::ConsumableResource, CfnJobDefinition ↔ AWS::Batch::JobDefinition, CfnJobQueue ↔ AWS::Batch::JobQueue, CfnQuotaShare ↔ AWS::Batch::QuotaShare, CfnSchedulingPolicy ↔ AWS::Batch::SchedulingPolicy, CfnServiceEnvironment ↔ AWS::Batch::ServiceEnvironment
-- Corrected from the official docs: (1) the Fargate `cpu` is a vCPU count (`0.25` instead of `256`); (2) the two `JobQueue` examples now use distinct construct IDs; (3) the Fairshare relationship is `vCPUs * Weight` equal across shares (weight inversely correlated with vCPUs); (4) `Secret.fromSecretsManager` injects the secret value, not the ARN. Each is marked with an `Adapted` line before the affected example.
+- Corrected from the official docs: (1) the Fargate `cpu` is a vCPU count (`0.25` instead of `256`), and the EC2 `cpu` is likewise a vCPU count (`1` instead of `256`, which exceeds the 2 vCPUs of the `r4.large` multi-node examples); (2) the two `JobQueue` examples now use distinct construct IDs; (3) the Fairshare relationship is `vCPUs * Weight` equal across shares (weight inversely correlated with vCPUs); (4) `Secret.fromSecretsManager` injects the secret value, not the ARN. Each is marked with an `Adapted` line before the affected example.
 - Caution: `grantSubmitJob` and the `batch:submitJob` examples grant a principal permission to submit jobs to the given job definition and job queue; scope the principal to the roles that need it.
 - Caution: the examples run containers from `public.ecr.aws/amazonlinux/amazonlinux:latest` (an unpinned public image); pin a tag or digest and use your own registry for real workloads.
 - Distance: building the container images that Batch runs is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
