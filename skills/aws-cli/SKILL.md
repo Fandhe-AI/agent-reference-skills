@@ -9,9 +9,9 @@ user-invocable: false
 
 # aws-cli
 
-AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜12 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と SDK 共通設定 sdkref、サービス固有のカスタムコマンドの一部、high-level / no-model コマンド（`aws agent-toolkit`・`aws configure` のサブコマンド・`aws ddb`・`aws history`・`aws importexport`））と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
+AWS (Amazon Web Services) の AWS CLI v2 スキル。**手書きガイドの第 1〜13 部（CLI の概要・インストール・設定・認証・コマンド・出力・例・セキュリティ・v1→v2 移行と SDK 共通設定 sdkref、サービス固有のカスタムコマンドの一部、high-level / no-model コマンド（`aws agent-toolkit`・`aws configure` のサブコマンド・`aws ddb`・`aws history`・`aws importexport`・`aws s3` の cp / sync 等・`aws sdb`・`aws login` / `logout` / `signup`・`aws cli-dev`））と、69 サービスの `aws <service> wait` サブコマンド（waiter）を収録している**。
 
-- 収録済み（ガイド）: 下の 20 カテゴリ（"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の概要は `cli-services-s3-commands.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
+- 収録済み（ガイド）: 下の 20 カテゴリ（"Examples for the AWS CLI" は `cli-chap-using.md`、`aws s3` の使い方の概要は `cli-services-s3-commands.md`、command reference は `cli-high-level-commands/s3.md`、compliance / resilience / infrastructure / TLS は `data-protection.md` に統合）
 - 収録済み（waiter）: 69 サービスの `wait` コマンド（全 waiter。dms / ec2 / rds は分割ページ。一覧は `references/cli-waiters/README.md`）
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記、waiter は AWS CLI v2 command reference からの生成）。
@@ -33,7 +33,7 @@ skills/aws-cli/
     aws-cli-examples/  security/  migration-guide/  # ガイド: DynamoDB・EC2・Glacier・IAM・S3・SNS の例・データ保護・IAM・v1 → v2 の変更点と移行ツール
     sdkref/              # ガイド: SDK 共通の設定・認証情報プロバイダー・標準化機能・CRT
     cli-service-customizations/  # ガイド: サービス固有のカスタムコマンド（agent-registry・cloudformation deploy / package・cloudfront sign・codeartifact login・deploy・dsql・ecr get-login-password・ecs deploy・eks get-token / update-kubeconfig・emr create-cluster / add-steps / ssh / socks / get / put / terminate-clusters・HBase backup・emr-containers・events / iam / lambda wizard・lambda-web deploy・lightsail push-container-image・logs tail・rds generate-db-auth-token・servicecatalog generate・signin・sso login 等、CLI v2 command reference）
-    cli-high-level-commands/  # ガイド: high-level / no-model コマンド（agent-toolkit add-skill / search-skills / update-skill 等・configure get / set / list / import / export-credentials / mfa-login / sso / sso-session / add-model / agent-toolkit・ddb put / select・history list / show・importexport、CLI v2 command reference）
+    cli-high-level-commands/  # ガイド: high-level / no-model コマンド（agent-toolkit add-skill / search-skills / update-skill 等・configure get / set / list / import / export-credentials / mfa-login / sso / sso-session / add-model / agent-toolkit・ddb put / select・history list / show・importexport・s3 cp / ls / mb / mv / presign / rb / rm / sync / website・sdb（SimpleDB）・login / logout / signup・cli-dev、CLI v2 command reference）
     cli-waiters/         # 機械生成: aws <service> wait（<service>.md。dms / ec2 / rds は -1 / -2 ... に分割）
 ```
 
@@ -53,7 +53,7 @@ skills/aws-cli/
 - 短いページは関連ページの `###` の節に統合（URL は Notes の `- Source:` 行）。コードの無いページには `Snippet taken from <URL>` 付きで転記
 - サービス固有コマンドのページは Synopsis・Examples を Signature / Usage に、固有 Options を Options / Props セクション（表。複数段落・リスト・コードを持つオプションは表の後に `###` 見出しで原文のまま置く）に置き、Global Options と共通の注記は省略
 - install script（`curl ... | bash` / `irm ... | iex`）はダウンロード・内容確認・実行の 3 段に分け、公式 fence の誤りは `Adapted` 行付きで直してある
-- API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB（`aws ddb` ではない API operation）は aws-dynamodb、IAM は aws-iam、S3 は aws-s3、lambda / lambda-web / lambda-core は aws-lambda
+- API operation 本体は別スキルの担当: CloudFormation・Cloud Control API は aws-cloudformation、DynamoDB（`aws ddb` ではない API operation）は aws-dynamodb、IAM は aws-iam、S3 API は aws-s3（`aws s3` の高レベルコマンドは本スキル）、lambda / lambda-web / lambda-core は aws-lambda
 
 ## タスク → カテゴリ マッピング
 
@@ -80,7 +80,7 @@ skills/aws-cli/
 | v1 → v2 の変更点・移行手順・upgrade debug mode・v1-to-v2 Migration Tool | migration-guide | [README](references/migration-guide/README.md) |
 | SDK 共通の config / credentials（`AWS_PROFILE`）・settings reference、認証（Roles Anywhere・web identity・TIP）、認証情報プロバイダー（static・assume role・container・IAM Identity Center・IMDS・process）、リトライ・Region・FIPS / dual-stack・service-specific endpoints（`AWS_ENDPOINT_URL_<SERVICE>`）・request compression・checksum、CRT、保守ポリシー、Smithy RPC v2 CBOR、paginator、PQ TLS | sdkref | [README](references/sdkref/README.md) |
 | サービス固有のカスタムコマンド（`aws cloudformation deploy` / `package`、`aws ecr get-login-password` / `ecr-public get-login-password` による docker login、`aws codeartifact login`、`aws codecommit credential-helper`、`aws cloudfront sign` / `sign-cookies`、`aws cloudtrail validate-logs`、`aws deploy push` / `register` / `install`、`aws dsql generate-db-connect-auth-token`、`aws ec2-instance-connect ssh` / `open-tunnel`、`aws dynamodb wizard`、`aws agent-registry install-skill`、`aws ecs deploy`、`aws eks get-token` / `update-kubeconfig`（kubectl 設定）、`aws emr create-cluster` / `add-steps` / `create-default-roles`、`aws emr-containers create-role-associations` / `update-role-trust-policy`、`aws emr ssh` / `socks` / `put` / `get` / `terminate-clusters`、`aws lambda-web deploy`、`aws logs tail`、`aws rds generate-db-auth-token`、`aws sso login`、`aws events` / `iam` / `lambda wizard`、`aws servicecatalog generate`、`aws lightsail push-container-image`、`aws signin create-oauth2-token-with-token-exchange` 等） | cli-service-customizations | [README](references/cli-service-customizations/README.md) |
-| AWS Agent Toolkit の AWS skills 管理（`aws agent-toolkit add-skill` / `list-available-skills` / `search-skills` / `update-skill` / `remove-skill`、`aws configure agent-toolkit`）、`aws configure get` / `set` / `list` / `list-profiles` / `import` / `export-credentials` / `mfa-login` / `sso` / `sso-session` / `add-model`、`aws ddb put` / `select`、`aws history list` / `show`、`aws importexport` のジョブ操作 | cli-high-level-commands | [README](references/cli-high-level-commands/README.md) |
+| AWS Agent Toolkit の AWS skills 管理（`aws agent-toolkit add-skill` / `list-available-skills` / `search-skills` / `update-skill` / `remove-skill`、`aws configure agent-toolkit`）、`aws configure get` / `set` / `list` / `list-profiles` / `import` / `export-credentials` / `mfa-login` / `sso` / `sso-session` / `add-model`、`aws ddb put` / `select`、`aws history list` / `show`、`aws importexport` のジョブ操作、`aws s3 cp` / `ls` / `mb` / `mv` / `presign` / `rb` / `rm` / `sync` / `website`、`aws sdb`（SimpleDB）の各コマンド、`aws login` / `logout` / `signup`、`aws cli-dev` | cli-high-level-commands | [README](references/cli-high-level-commands/README.md) |
 | 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
