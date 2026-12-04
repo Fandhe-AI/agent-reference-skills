@@ -52,6 +52,8 @@ For more information about the permissions necessary to work with roles, see [Ho
 To access temporary security credentials on your EC2 instance, you must first use the IAM console to create a role. Then you launch an EC2 instance that uses that role and examine the running instance. For more information, see **How Do I Get Started?** in [Use an IAM role to grant permissions to applications running on Amazon EC2 instances](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html).
 
 If you still can't access your temporary security credentials on your EC2 instance, check the following:
+Adapted (not in the official docs): the commands below are IMDSv1-style requests without a token. On instances that require IMDSv2 they return 401 even when everything is healthy, so a 401 does not indicate a firewall or instance-profile problem. To test with IMDSv2, first get a token with `TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")` and send `-H "X-aws-ec2-metadata-token: $TOKEN"` with each GET (for example `curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/iam/info`).
+
 - Can you access another part of the Instance Metadata Service (IMDS)? If not, check that you have no firewall rules blocking access to requests to the IMDS.
 
   ```
@@ -107,6 +109,7 @@ To force the change, you must [disassociate the instance profile](https://docs.a
 ## Notes
 
 - Corrected from the official docs: the source refers to an `IamInstanceProfileId` field; the `DescribeInstances` response has no such field, and the ID is at `Reservations[].Instances[].IamInstanceProfile.Id` (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html, retrieved 2026-12-04).
+- Adapted from the official docs: the unauthenticated IMDS GET examples fail with 401 on IMDSv2-required instances; a token-based variant is given (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related

@@ -248,7 +248,7 @@ To fix this policy, you must use `*` in the `Resource` element.
 
 ##### A resource is defined without an applicable action
 
-The policy below defines an Amazon S3 bucket resource but does not include an S3 action that can be performed on that resource. This policy also grants full access to all Amazon CloudFront actions.
+The policy below defines an Amazon S3 bucket resource but does not include an S3 action that can be performed on that resource. This policy also grants CloudFront actions only on resources matching the listed CloudFront ARN.
 
 ###### JSON
 
@@ -268,7 +268,7 @@ The policy below defines an Amazon S3 bucket resource but does not include an S3
 }
 ```
 
-This policy provides permissions for all CloudFront actions. But because the policy defines the S3 `amzn-s3-demo-bucket` resource without defining any S3 actions, the policy summary includes the following warning:
+This policy allows all CloudFront actions only on resources matching `arn:aws:cloudfront:*`; actions that cannot be scoped to a resource (for example `cloudfront:ListDistributions`) need `"Resource": "*"` in a separate statement and are not allowed by this one. But because the policy defines the S3 `amzn-s3-demo-bucket` resource without defining any S3 actions, the policy summary includes the following warning:
 
 `This policy defines some actions, resources, or conditions that do not provide permissions. To grant access, policies must have an action that has an applicable resource or condition.`
 
@@ -298,7 +298,7 @@ To fix this policy to provide S3 bucket permissions, you must define S3 actions 
 }
 ```
 
-Alternately, to fix this policy to provide only CloudFront permissions, remove the S3 resource.
+Alternately, to fix this policy to provide only CloudFront permissions, remove the S3 resource. Put actions that require `"Resource": "*"` in their own statement.
 
 ##### A condition is defined without an applicable action
 
@@ -332,11 +332,11 @@ The policy below defines two Amazon S3 actions for all S3 resources, if the S3 p
 }
 ```
 
-This policy provides permissions for the `s3:ListBucketVersions` action and the `s3:ListBucket` action if the bucket name includes the `custom` prefix. But because the `s3:VersionId` condition is not supported by any of the defined actions, the policy summary includes the following error:
+This policy provides permissions for the `s3:ListBucketVersions` action and the `s3:ListBucket` action if the `s3:prefix` condition matches. Note that `s3:prefix` is checked against the object key prefix of the list request, not against the bucket name. But because the `s3:VersionId` condition is not supported by any of the defined actions, the policy summary includes the following error:
 
 `This policy does not grant any permissions. To grant access, policies must have an action that has an applicable resource or condition.`
 
-To fix this policy to use S3 object version tagging, you must define an S3 action that supports the `s3:VersionId` condition key. 
+This statement grants no permission at all in this form, including `s3:ListBucket` and `s3:ListBucketVersions`, because `StringEquals` requires every listed condition key to match. To fix this policy to use S3 object version tagging, you must define an S3 action that supports the `s3:VersionId` condition key. 
 
 ###### JSON
 
