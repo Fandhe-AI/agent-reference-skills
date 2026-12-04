@@ -364,30 +364,18 @@ If you plan to delete your bucket, you must first empty your bucket, which delet
 
 1. If your bucket has versioning enabled, use the following commands to delete versioned objects and delete markers.
 
-   Remove versioned objects:
-
-   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left). The loop also stops, and reports the keys, when `delete-objects` fails or returns `Errors` (for example COMPLIANCE-mode retention or missing permissions), so the same objects are not retried forever.
+   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left). The function returns non-zero, and reports the keys, when `list-object-versions` or `delete-objects` fails or returns `Errors` (for example COMPLIANCE-mode retention or missing permissions), so the same objects are not retried forever. Delete markers are removed only after the versioned objects have been deleted and a re-listing shows none left; otherwise deleted objects' older versions would become readable again by a plain GET.
 
    ```bash
-   while true; do
-     objects="$(aws s3api list-object-versions --bucket {{amzn-s3-demo-bucket}} --output json --query='{Objects: Versions[0:1000].{Key:Key,VersionId:VersionId}}')"
-     case "${objects}" in *'"Key"'*) ;; *) break ;; esac
-     errors="$(aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}" --query 'Errors[].[Key,Code]' --output text)" || { echo "delete-objects failed" >&2; break; }
-     [ "${errors}" = "None" ] || [ -z "${errors}" ] || { echo "Could not delete:" >&2; echo "${errors}" >&2; break; }
-   done
-   ```
-
-   Remove delete markers:
-
-   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left). The loop also stops, and reports the keys, when `delete-objects` fails or returns `Errors` (for example COMPLIANCE-mode retention or missing permissions), so the same objects are not retried forever.
-
-   ```bash
-   while true; do
-     objects="$(aws s3api list-object-versions --bucket {{amzn-s3-demo-bucket}} --output json --query='{Objects: DeleteMarkers[0:1000].{Key:Key,VersionId:VersionId}}')"
-     case "${objects}" in *'"Key"'*) ;; *) break ;; esac
-     errors="$(aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}" --query 'Errors[].[Key,Code]' --output text)" || { echo "delete-objects failed" >&2; break; }
-     [ "${errors}" = "None" ] || [ -z "${errors}" ] || { echo "Could not delete:" >&2; echo "${errors}" >&2; break; }
-   done
+   purge() {
+     while true; do
+       objects="$(aws s3api list-object-versions --bucket {{amzn-s3-demo-bucket}} --output json --query="{Objects: $1[0:1000].{Key:Key,VersionId:VersionId}}")" || { echo "list-object-versions failed" >&2; return 1; }
+       case "${objects}" in *'"Key"'*) ;; *) return 0 ;; esac
+       errors="$(aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}" --query 'Errors[].[Key,Code]' --output text)" || { echo "delete-objects failed" >&2; return 1; }
+       [ "${errors}" = "None" ] || [ -z "${errors}" ] || { echo "Could not delete:" >&2; echo "${errors}" >&2; return 1; }
+     done
+   }
+   purge Versions && purge DeleteMarkers
    ```
 
 1. Verify that the bucket is empty of all object versions and delete markers:
