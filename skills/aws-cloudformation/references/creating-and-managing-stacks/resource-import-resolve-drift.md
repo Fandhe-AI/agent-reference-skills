@@ -371,6 +371,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-resolve-drift.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-resolve-drift.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Mechanical change: in-page links (`#fragment`) are written as absolute URLs of this page (markdownlint MD051); the text is unchanged.
+- The Step 3 sample keeps `ProvisionedThroughput` with capacity `0` for `GamesTable` verbatim, matching the drift detection result; whether a `PAY_PER_REQUEST` table accepts or rejects this property was not verified here (check the AWS::DynamoDB::Table documentation).
 - Step 2 removes the drifted resource from the stack template and updates the stack; the resource is not deleted only because the previous step sets `DeletionPolicy` to `Retain`, so complete that step first and confirm the resource and stack names before you run the update.
 
 ## Related
