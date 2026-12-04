@@ -221,10 +221,12 @@ Specify the `--disable-rollback` option or `on-failure DO_NOTHING` enumeration d
 
 Specify the `--disable-rollback` option during an [execute-change-set](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/execute-change-set.html) operation.
 
-1. Provide a stack name and template to the **execute-change-set** command with the `--disable-rollback` option.
+1. Provide a stack name and template to the **create-change-set** command.
+
+   Adapted (not in the official docs): the source passes `--template-body` to **execute-change-set**, which does not accept it; the template is supplied when you create the change set.
 
    ```
-   aws cloudformation execute-change-set --stack-name {{myteststack}} \
+   aws cloudformation create-change-set --stack-name {{myteststack}} \
        --change-set-name {{my-change-set}} --template-body {{file://template.yaml}}
    ```
 
@@ -241,7 +243,7 @@ Specify the `--disable-rollback` option during an [execute-change-set](https://d
 
    ```
    aws cloudformation execute-change-set --stack-name {{myteststack}} \
-       --change-set-name {{my-change-set}} -–disable-rollback
+       --change-set-name {{my-change-set}} --disable-rollback
    ```
 
 1. Determine the status of the stack using either the **describe-stacks** or **describe-stack-events** command.
@@ -351,6 +353,7 @@ For more information about express mode, see [Express mode](https://docs.aws.ama
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source passes `--template-body` to `execute-change-set` and writes `-–disable-rollback` with an en dash; `execute-change-set` has no `--template-body` option (the template goes to `create-change-set`), and the option is `--disable-rollback`.
 - `rollback-stack` and `--disable-rollback` change what happens to provisioned resources after a failure; read the Note callouts before you use them.
 
 ## Related

@@ -44,7 +44,7 @@ To use pre-deployment validation, you must have:
 - The necessary IAM permissions to create stacks, update stacks, or create change sets, and read resources in your account. The validation checks that run during change set creation require the following additional permissions:
   - **Service quota check** – `cloudwatch:GetMetricData`, `lambda:GetAccountSettings`, `servicequotas:GetServiceQuota`, `ec2:DescribeSecurityGroups`, and `iam:GetAccountSummary`
   - **Recorder conflict check** – `config:ListConfigurationRecorders`
-  - **S3 bucket emptiness and ECR repository checks** – `s3:ListBucketV2` and `ecr:ListImages`
+  - **S3 bucket emptiness and ECR repository checks** – `s3:ListBucket` and `ecr:ListImages`
 - Access to the AWS Regions where your stacks are deployed.
 - CloudFormation templates that you want to validate before deployment.
 
@@ -667,6 +667,7 @@ The following resource types are not supported for pre-deployment validation:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/validate-stack-deployments.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/validate-stack-deployments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source lists `s3:ListBucketV2`, which is not an IAM action; the S3 action is `s3:ListBucket`.
 - `--disable-validation` turns off pre-deployment validation for that operation; use it only when you accept deploying without those checks.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Recorder conflict check**"; the spaces just inside the emphasis markers were removed (MD037).

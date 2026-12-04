@@ -141,7 +141,7 @@ npx skills add aws/agent-toolkit-for-aws/skills --skill aws-cloudformation --yes
 
 #### Install AWS IaC MCP Server
 
-Add the following to `.vscode/mcp.json` under `"mcpServers"`. Replace `AWS_PROFILE` with your local AWS profile name.
+Add the following to `.vscode/mcp.json` under `"servers"`. Replace `AWS_PROFILE` with your local AWS profile name.
 
 ```json
 "awslabs.aws-iac-mcp": {
@@ -165,7 +165,7 @@ npx skills add aws/agent-toolkit-for-aws/skills --skill aws-cloudformation --yes
 
 #### Install AWS IaC MCP Server
 
-Add the following to `/.codeium/windsurf/mcp_config.json` under `"mcpServers"`. Replace `AWS_PROFILE` with your local AWS profile name.
+Add the following to `~/.codeium/windsurf/mcp_config.json` under `"mcpServers"`. Replace `AWS_PROFILE` with your local AWS profile name.
 
 ```json
 "awslabs.aws-iac-mcp": {
@@ -189,13 +189,15 @@ npx skills add aws/agent-toolkit-for-aws/skills --skill aws-cloudformation --yes
 
 #### Install AWS IaC MCP Server
 
-Add the following to `/.config/opencode/opencode.jsonc` under `"mcpServers"`. Replace `AWS_PROFILE` with your local AWS profile name.
+Add the following to `~/.config/opencode/opencode.jsonc` under `"mcp"`.
+
+Adapted (not in the official docs): the source uses the `mcpServers` format; OpenCode expects `type: "local"`, an array `command`, and `environment`. Replace `AWS_PROFILE` with your local AWS profile name.
 
 ```json
 "awslabs.aws-iac-mcp": {
-  "command": "uvx",
-  "args": ["awslabs.aws-iac-mcp-server@latest"],
-  "env": {
+  "type": "local",
+  "command": ["uvx", "awslabs.aws-iac-mcp-server@latest"],
+  "environment": {
     "AWS_PROFILE": "default",
     "AWS_REGION": "us-east-1",
     "FASTMCP_LOG_LEVEL": "ERROR"
@@ -274,6 +276,7 @@ The MCP server requires the following AWS permissions for full functionality:
 - The IAM policy in "IAM permissions" uses `"Resource": "*"` as an illustrative broad grant; scope `Resource` to the stack ARNs and other resources you actually manage before using it.
 - Caution: `uvx awslabs.aws-iac-mcp-server@latest` does not pin a version, so each run can fetch a different release; pin a reviewed version when you use it.
 - Caution: `npx skills add ... --yes --global` skips the confirmation prompt and installs globally; review the skill source before you run it.
+- Corrected from the official docs: the source puts the VS Code entry under `"mcpServers"`; `.vscode/mcp.json` uses `"servers"`. For OpenCode the source uses the `mcpServers` format with `command`/`args`/`env`; OpenCode reads `mcp` entries with `type: "local"`, an array `command`, and `environment`. The Windsurf and OpenCode paths lacked `~` in the source (`/.codeium/...`, `/.config/...`).
 - The `aws-cloudformation` skill that the `aws-core` plugin bundles is a skill of the AWS Agent Toolkit; it shares its name with this repository skill but is a different thing.
 - Claude Code plugins and `claude mcp add` are covered by `anthropic-claude-code-extend`, Codex by `openai-codex`, and the MCP protocol itself by `mcp-spec`.
 
