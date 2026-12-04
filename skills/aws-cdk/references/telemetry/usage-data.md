@@ -127,30 +127,6 @@ If your CDK app was created with a CDK version older than 2.178.0, you can opt i
    }
    ```
 
-1. You can also use the `ENABLE_ADDITIONAL_METADATA_COLLECTION` value with the ` [FeatureFlags](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.FeatureFlags.html) ` class. The following is an example:
-
-   ```javascript
-   import * as cdk from 'aws-cdk-lib';
-   import { FeatureFlags } from 'aws-cdk-lib';
-   import * as cx_api from 'aws-cdk-lib/cx-api';
-   import { Construct } from 'constructs';
-   
-   export class MyStack extends cdk.Stack {
-     constructor(scope: Construct, id: string, props?: cdk.StackProps) {
-       super(scope, id, props);
-   
-       // Set the feature flag ENABLE_ADDITIONAL_METADATA_COLLECTION to true
-       FeatureFlags.of(this).add(cx_api.ENABLE_ADDITIONAL_METADATA_COLLECTION, true);
-   
-       // Your stack resources go here
-       new cdk.aws_s3.Bucket(this, 'MyBucket');
-     }
-   }
-   
-   const app = new cdk.App();
-   new MyStack(app, 'MyStack');
-   ```
-
 ### Examples
 
 #### General and additional usage data collected from a CDK application
@@ -245,7 +221,7 @@ The following is an example of usage data collected, including the additional us
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/usage-data.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/usage-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change: headings were lowered one level so the page title stays the only H1, the `+` list markers were written as `-`, the spaces just inside code spans and emphasis markers around links were removed, and the **Note** / **Warning** callouts were written as GitHub alerts; the wording is unchanged.
-- Caution: the `FeatureFlags.of(this).add(...)` example is kept as published, but `FeatureFlags` in aws-cdk-lib v2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/feature-flags.ts, retrieved 2026-12-04) exposes only `of()` and `isEnabled()`; there is no `add()` method, so this example does not compile as published. Set the flag in the `cdk.json` context as in the previous step.
+- Omitted: the source's third step, which sets `ENABLE_ADDITIONAL_METADATA_COLLECTION` with `FeatureFlags.of(this).add(...)` in a stack, because `FeatureFlags` in aws-cdk-lib v2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/feature-flags.ts, retrieved 2026-12-04) exposes only `of()` and `isEnabled()`; there is no `add()` method, so that example does not compile. Set the flag in the `cdk.json` context as in the previous step.
 - Caution: the example stack uses `removalPolicy: cdk.RemovalPolicy.DESTROY`, so removing the stack deletes the bucket; it is an illustration of the collected data, not a recommended production setting.
 - Caution: the second JSON example is described as including the additional usage data introduced in 2.178.0, yet it shows `"version": "2.170.0"`, and the two examples differ in spelling (`aws-s3` / `aws_s3`, `v2.170.0` / `2.170.0`); all are kept as published.
 - The `\#33198` in the discussion link title is kept as published.
