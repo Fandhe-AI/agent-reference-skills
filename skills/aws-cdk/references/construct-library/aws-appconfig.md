@@ -241,13 +241,15 @@ When you import a JSON Schema validator from a file, you can pass in a relative 
 
 A hosted configuration with validators:
 
+Adapted (not in the official docs): the inline content is a JSON document, because the `JsonSchemaValidator` requires content that parses as JSON and conforms to `schema.json`.
+
 ```ts
 declare const application: appconfig.Application;
 declare const fn: lambda.Function;
 
 new appconfig.HostedConfiguration(this, 'MyHostedConfiguration', {
   application,
-  content: appconfig.ConfigurationContent.fromInlineText('This is my configuration content.'),
+  content: appconfig.ConfigurationContent.fromInlineText('{"key": "value"}'),
   validators: [
     appconfig.JsonSchemaValidator.fromFile('schema.json'),
     appconfig.LambdaValidator.fromFunction(fn),
@@ -505,6 +507,8 @@ Similar to a hosted configuration, a sourced configuration can optionally take i
 
 A sourced configuration with type:
 
+Adapted (not in the official docs): the type is `FREEFORM` instead of `FEATURE_FLAGS`, because a feature flags configuration must be stored in the hosted configuration store and cannot use an S3 source.
+
 ```ts
 declare const application: appconfig.Application;
 declare const bucket: s3.Bucket;
@@ -512,7 +516,7 @@ declare const bucket: s3.Bucket;
 new appconfig.SourcedConfiguration(this, 'MySourcedConfiguration', {
   application,
   location: appconfig.ConfigurationSource.fromBucket(bucket, 'path/to/file.json'),
-  type: appconfig.ConfigurationType.FEATURE_FLAGS,
+  type: appconfig.ConfigurationType.FREEFORM,
   name: 'MyConfig',
   description: 'This is my sourced configuration from CDK.',
 });
@@ -715,6 +719,8 @@ application.onDeploymentComplete(lambdaDestination);
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the list markers `*` are changed to `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::AppConfig::Application, CfnConfigurationProfile ↔ AWS::AppConfig::ConfigurationProfile, CfnDeployment ↔ AWS::AppConfig::Deployment, CfnDeploymentStrategy ↔ AWS::AppConfig::DeploymentStrategy, CfnEnvironment ↔ AWS::AppConfig::Environment, CfnExperimentDefinition ↔ AWS::AppConfig::ExperimentDefinition, CfnExperimentRun ↔ AWS::AppConfig::ExperimentRun, CfnExtension ↔ AWS::AppConfig::Extension, CfnExtensionAssociation ↔ AWS::AppConfig::ExtensionAssociation, CfnHostedConfigurationVersion ↔ AWS::AppConfig::HostedConfigurationVersion
 - Adapted (not in the official docs): in the two `ConfigurationType.FEATURE_FLAGS` examples with `fromInlineText`, the plain text `'This is my configuration content.'` was replaced by a feature flag JSON document (`version`, `flags`, `values`), because a feature flags configuration must be valid feature flag JSON.
+- Adapted (not in the official docs): in the hosted configuration with `JsonSchemaValidator`, the plain text content was replaced by a JSON string; a JSON Schema validator requires JSON content that conforms to the schema (the `LambdaValidator` in the same example receives the same content).
+- Adapted (not in the official docs): in the sourced configuration with type, `ConfigurationType.FEATURE_FLAGS` was replaced by `ConfigurationType.FREEFORM`; a feature flags configuration must use `HostedConfiguration` (hosted configuration store), and an S3 location (`ConfigurationSource.fromBucket`) cannot be combined with `FEATURE_FLAGS`.
 - Caution: `DeletionProtectionCheck.BYPASS` in the environment example makes AWS AppConfig skip the deletion protection check and delete the environment even if protection would have blocked it; use `ACCOUNT_DEFAULT` or `APPLY` unless the bypass is intended.
 - Caution: the `actions` in the Extension examples are samples of what an extension action can look like; review the action and its role before attaching an extension to a real application, environment or deployment.
 - Distance: AWS AppConfig feature flags and hosted configuration are an AWS service; the Lambda function that reads the configuration is the aws-lambda skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
