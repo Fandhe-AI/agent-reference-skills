@@ -241,4 +241,6 @@ aws cloudformation create-change-set \
 - [Resource type support (part 4 of 8)](./resource-import-supported-resources-part-4.md)
 - [Resource type support (part 5 of 8)](./resource-import-supported-resources-part-5.md)
 - [Resource type support (part 6 of 8)](./resource-import-supported-resources-part-6.md)
+- [Resource type support (part 7 of 8)](./resource-import-supported-resources-part-7.md)
+- [Resource type support (part 8 of 8)](./resource-import-supported-resources-part-8.md)
 - [Import AWS resources into a CloudFormation stack automatically](./import-resources-automatically.md)
