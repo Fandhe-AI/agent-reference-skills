@@ -95,7 +95,7 @@ The following table shows how AWS evaluates this policy based on the condition k
 
 ### Example: Deny policy with condition set operator ForAnyValue
 
-The following identity-based policy example denies creating snapshots of EC2 instance volumes if any snapshots are tagged with one of the tag keys specified in the policy, `environment` or `webserver`. The policy includes the `ForAnyValue` set operator with context key `aws:TagKeys` because the request context key can include multiple values. If your tagging request includes any one of the tag key values specified in the policy, the `aws:TagKeys` context key returns true invoking the deny policy effect.
+The following identity-based policy example denies creating snapshots of EC2 instance volumes if any snapshots are tagged with the tag key specified in the policy, `webserver`. The policy includes the `ForAnyValue` set operator with context key `aws:TagKeys` because the request context key can include multiple values. If your tagging request includes any one of the tag key values specified in the policy, the `aws:TagKeys` context key returns true invoking the deny policy effect.
 
 > [!IMPORTANT]
 > This policy does not allow any actions. Use this policy in combination with other policies that allow specific actions.
@@ -136,6 +136,8 @@ The following table shows how AWS evaluates this policy based on the condition k
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-multi-valued-context-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-multi-valued-context-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
+- Caution: `ForAllValues:StringNotLike` is true only when every tag key in the request fails to match every pattern (or when `aws:TagKeys` is absent), so the Deny statements apply to requests in which no tag key starts with the listed prefixes. A request that mixes a key with the prefix (for example `key1:legal`) and a key without it makes `ForAllValues` false and is not denied by these statements; this is consistent with the evaluation tables on this page, and the Deny does not enforce that every tag key must start with the prefix.
+- Corrected from the official docs: the source says "one of the tag keys specified in the policy, `environment` or `webserver`"; the JSON policy and the evaluation table of the same page (retrieved 2026-12-04) show only `webserver` in `aws:TagKeys`, so the text now reads "the tag key specified in the policy, `webserver`".
 
 ## Related
 

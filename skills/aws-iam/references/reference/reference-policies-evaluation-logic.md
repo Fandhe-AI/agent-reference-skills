@@ -30,6 +30,8 @@ You can learn [whether your account is a member of an organization](https://docs
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html
 
+Adapted (not in the official docs): `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"` because `s3:ListAllMyBuckets`, `s3:GetAccountPublicAccessBlock` and `s3:ListAccessPoints` do not support resource-level permissions; the wildcard resource is intentionally broad.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -43,7 +45,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
             ],
-            "Resource": "arn:aws:s3:::*"
+            "Resource": "*"
         },
         {
             "Sid": "AllowS3Self",
@@ -70,6 +72,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_po
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html (retrieved 2026-12-02): an example identity-based policy with Allow and Deny statements that the policy evaluation logic described on this page evaluates.
 - The figures of the source page are not reproduced; the section headings that introduce them are kept.
 - The borrowed example grants `s3:*` and is intentionally broad; narrow it for real use.
+- Adapted (not in the official docs): `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"` in the `AllowS3ListRead` statement, because `s3:ListAllMyBuckets`, `s3:GetAccountPublicAccessBlock` and `s3:ListAccessPoints` do not support resource-level permissions and require `"Resource": "*"`; this resource is intentionally broad.
 
 ## Related
 

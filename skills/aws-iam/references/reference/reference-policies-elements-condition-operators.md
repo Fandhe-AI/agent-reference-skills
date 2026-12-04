@@ -69,6 +69,8 @@ The following table shows how AWS evaluates this policy based on the condition k
 **Example using a policy variable with a string condition operator**  
 The following example uses the `StringLike` condition operator to perform string matching with a [policy variable](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html) to create a policy that lets an IAM user use the Amazon S3 console to manage his or her own "home directory" in an Amazon S3 bucket. The policy allows the specified actions on an S3 bucket as long as the `s3:prefix` matches any one of the specified patterns.    
 
+Adapted (not in the official docs): `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"` because `s3:ListAllMyBuckets` does not support resource-level permissions; the wildcard resource is intentionally broad.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -79,7 +81,7 @@ The following example uses the `StringLike` condition operator to perform string
         "s3:ListAllMyBuckets",
         "s3:GetBucketLocation"
       ],
-      "Resource": "arn:aws:s3:::*"
+      "Resource": "*"
     },
     {
       "Effect": "Allow",
@@ -205,9 +207,9 @@ The following table shows how AWS evaluates this policy based on the condition k
 
 | Policy condition | Request context | Result | 
 | --- | --- | --- | 
-|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | <pre>aws:ResourceOrgPaths:<br />  – o-acorg/r-acroot/ou-acroot-sportsou/costcenter/</pre>  | Match | 
-|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | <pre>aws:ResourceOrgPaths:<br />  – o-acorg/r-acroot/ou-acroot-mediaou/costcenter/</pre>  | No match | 
-|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | No `aws:ResourceOrgPaths:` in the request. | No match | 
+|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | <pre>aws:ResourceOrgPaths:<br />  – o-acorg/r-acroot/ou-acroot-sportsou/costcenter/</pre>  | No match | 
+|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | <pre>aws:ResourceOrgPaths:<br />  – o-acorg/r-acroot/ou-acroot-mediaou/costcenter/</pre>  | Match | 
+|  <pre>"ForAllValues:StringNotLike": {<br />  "aws:ResourceOrgPaths": [<br />    "o-acorg/r-acroot/ou-acroot-mediaou/",<br />    "o-acorg/r-acroot/ou-acroot-sportsou/*"<br />  ] <br />}</pre>  | No `aws:ResourceOrgPaths:` in the request. | Match | 
 
 ### Numeric condition operators
 
@@ -605,6 +607,11 @@ For example, you can use this condition operator to determine whether a user is 
 - Callout labels in "Boolean condition operators" were restored from the rendered page (the Markdown twin dropped them).
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Adapted (not in the official docs): in the `StringLike` home-directory example, `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"`, because `s3:ListAllMyBuckets` is an account-level action that does not support resource-level permissions and requires `"Resource": "*"`; this resource is intentionally broad.
+- Corrected from the official docs: the source says "ou-acroot-sportsou/costcenter/</pre>  | Match |"; `ForAllValues:StringNotLike` is false when a request value matches a policy pattern (`ou-acroot-sportsou/*` matches), so the result is No match (reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html, retrieved 2026-12-04).
+- Corrected from the official docs: the source says "ou-acroot-mediaou/costcenter/</pre>  | No match |"; the request value does not equal the pattern `ou-acroot-mediaou/` and matches no other pattern, so `ForAllValues:StringNotLike` is true and the result is Match (reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html, retrieved 2026-12-04).
+- Corrected from the official docs: the source says "in the request. | No match |"; `ForAllValues` returns true when the key is absent from the request context, so the result is Match (reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html, retrieved 2026-12-04).
+- Source inconsistency: the source says "**Policy variables** – [Supported]" for Boolean condition operators on this page; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (retrieved 2026-12-02) states that "You can't use a policy variable with other operators, such as `Numeric`, `Date`, `Boolean`, `Binary`, `IP Address`, or `Null` operators." Both texts are kept verbatim; treat policy variables in Boolean conditions as unsupported unless confirmed by the service.
 
 ## Related
 

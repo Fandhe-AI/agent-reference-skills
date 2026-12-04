@@ -69,6 +69,8 @@ The following listing describes the policy language grammar. For conventions use
 > [!NOTE]
 > This grammar describes policies marked with a version of `2008-10-17 ` and `2012-10-17 `. A `Version` policy element is different from a policy version. The `Version` policy element is used within a policy and defines the version of the policy language. A policy version, on the other hand, is created when you make changes to a customer managed policy in IAM. The changed policy doesn't overwrite the existing policy. Instead, IAM creates a new version of the managed policy. To learn more about the `Version` policy element see [IAM JSON policy elements: Version](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html). To learn more about policy versions, see [Versioning IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html).
 
+Adapted (not in the official docs): in the formal grammar, the duplicated colon in `<resource_block>` was removed and the extra braces around `<condition_map>` in `<condition_block>` were removed, because `<condition_map>` already includes its own braces.
+
 ```
 policy  = {
      <version_block?>,
@@ -106,9 +108,9 @@ policy  = {
     ("*" | <action_string> | [<action_string>, <action_string>, ...])
 
 <resource_block> = ("Resource" | "NotResource") : 
-    : ("*" | <resource_string> | [<resource_string>, <resource_string>, ...])
+    ("*" | <resource_string> | [<resource_string>, <resource_string>, ...])
 
-<condition_block> = "Condition" : { <condition_map> }
+<condition_block> = "Condition" : <condition_map>
 <condition_map> = { 
   <condition_type_string> : { <condition_key_string> : <condition_value_list> },
   <condition_type_string> : { <condition_key_string> : <condition_value_list> }, ...
@@ -254,6 +256,7 @@ Identifies the value of the condition\_key\_string that determines whether the c
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Adapted (not in the official docs): in the formal grammar, `<resource_block>` had two consecutive colons and `<condition_block>` wrapped `<condition_map>` in a second pair of braces although `<condition_map>` is already defined with braces; both were corrected so the grammar yields valid JSON.
 
 ## Related
 

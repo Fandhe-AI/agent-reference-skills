@@ -172,7 +172,7 @@ You can use a policy variable in the `Resource` element, but only in the resourc
 
 To replace part of an ARN with a tag value, surround the prefix and key name with `${ }`. For example, the following Resource element refers to only a bucket that is named the same as the value in the requesting user's department tag.
 
-`"Resource": ["arn:aws::s3:::amzn-s3-demo-bucket/${aws:PrincipalTag/{{department}}}"]`
+`"Resource": ["arn:aws:s3:::amzn-s3-demo-bucket/${aws:PrincipalTag/{{department}}}"]`
 
 Many AWS resources use ARNs that contain a user-created name. The following IAM policy ensures that only intended users with matching access-project, access-application, and access-environment tag values can modify their resources. In addition, using [\* wildcard matches](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html), they are able to allow for custom resource name suffixes. 
 
@@ -326,6 +326,8 @@ For more information about policies, see the following:
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Corrected from the official docs: the source says "arn:aws::s3:::amzn-s3-demo-bucket"; the ARN format `arn:partition:service:region:account-id:resource` (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns, retrieved 2026-12-04) puts the service `s3` after `arn:aws:`, so the form is "arn:aws:s3:::amzn-s3-demo-bucket".
+- Source inconsistency: the source says "You can't use a policy variable with other operators, such as `Numeric`, `Date`, `Boolean`, `Binary`, `IP Address`, or `Null` operators."; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html (retrieved 2026-12-02) lists "**Policy variables** – Supported" for the Boolean condition operators. Both texts are kept verbatim.
 
 ## Related
 

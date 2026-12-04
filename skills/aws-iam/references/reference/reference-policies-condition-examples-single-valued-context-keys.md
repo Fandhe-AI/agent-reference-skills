@@ -16,6 +16,8 @@ The following example lets users create EC2 volumes and apply tags to the volume
 
 #### JSON
 
+Adapted (not in the official docs): the two `ec2:CreateTags` statements were merged into one statement with both conditions in one `Condition` block, because separate `Allow` statements are evaluated independently and do not combine as AND.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -32,14 +34,7 @@ The following example lets users create EC2 volumes and apply tags to the volume
       "Condition": {
         "StringLike": {
           "aws:RequestTag/project": "*"
-        }
-      }
-    },
-    {
-      "Effect": "Allow",
-      "Action": "ec2:CreateTags",
-      "Resource": "arn:aws:ec2:us-east-1:123456789012:*/*",
-      "Condition": {
+        },
         "StringNotEquals": {
           "aws:ResourceTag/environment": "production"
         }
@@ -114,6 +109,8 @@ The following table shows how AWS evaluates this policy based on the condition k
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition_examples-single-valued-context-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
+- Adapted (not in the official docs): the first JSON policy merges the two `ec2:CreateTags` `Allow` statements into one statement whose `Condition` block holds both the `aws:RequestTag/project` and the `aws:ResourceTag/environment` conditions; in the source they are separate statements, and separate `Allow` statements are evaluated independently (an `Allow` is granted when any statement matches), so they do not require both conditions together.
+- Caution: in the first example `ec2:CreateVolume` is allowed without any condition, so a volume can be created without a `project` tag; the conditions apply only to `ec2:CreateTags`. `aws:RequestTag/project` is checked against tags in the `CreateTags` request, and `aws:ResourceTag/environment` against tags already on the volume. The sentences around the policy ("The request context must include a project tag-value and cannot be created for a production resource") describe the intent, not a guarantee for the unconditioned `ec2:CreateVolume` statement.
 
 ## Related
 

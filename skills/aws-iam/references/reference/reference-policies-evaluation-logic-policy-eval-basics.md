@@ -27,6 +27,8 @@ Also assume that the following policy is attached to the `carlossalazar` IAM use
 
 #### JSON
 
+Adapted (not in the official docs): `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"` because `s3:ListAllMyBuckets`, `s3:GetAccountPublicAccessBlock` and `s3:ListAccessPoints` do not support resource-level permissions; the wildcard resource is intentionally broad.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -40,7 +42,7 @@ Also assume that the following policy is attached to the `carlossalazar` IAM use
                 "s3:ListAccessPoints",
                 "s3:ListAllMyBuckets"
             ],
-            "Resource": "arn:aws:s3:::*"
+            "Resource": "*"
         },
         {
             "Sid": "AllowS3Self",
@@ -86,7 +88,7 @@ Additionally, the following resource-based policy (called a bucket policy) is at
 }
 ```
 
-This policy specifies that only the `carlossalazar` user can access the `amzn-s3-demo-bucket-carlossalazar` bucket.
+This policy specifies that the `carlossalazar` user is allowed to access the `amzn-s3-demo-bucket-carlossalazar` bucket.
 
 When Carlos makes his request to save a file to the `amzn-s3-demo-bucket-carlossalazar-logs` bucket, AWS determines what policies apply to the request. In this case, only the identity-based policy and the resource-based policy apply. These are both permissions policies. Because no permissions boundaries apply, the evaluation logic is reduced to the following logic.
 
@@ -99,6 +101,9 @@ Assume that he then realizes his mistake and tries to save the file to the `amzn
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The figures of the source page are not reproduced; the sentences that refer to them are kept as written.
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
+- Adapted (not in the official docs): `"Resource": "arn:aws:s3:::*"` was changed to `"Resource": "*"` in the `AllowS3ListRead` statement, because `s3:ListAllMyBuckets`, `s3:GetAccountPublicAccessBlock` and `s3:ListAccessPoints` do not support resource-level permissions and require `"Resource": "*"`; this resource is intentionally broad.
+- Corrected from the official docs: the source says "only the `carlossalazar` user can access"; an `Allow` statement adds permissions for the named principal and does not deny other principals (access for others depends on their own policies; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, retrieved 2026-12-04), so the text now reads "the `carlossalazar` user is allowed to access".
+- The flow charts for "Policy evaluation for an IAM role" and "Policy evaluation for an IAM user" are not reproduced (images). The evaluation order is described in the policy evaluation logic page of this skill (reference-policies-evaluation-logic.md).
 
 ## Related
 

@@ -197,7 +197,7 @@ This job function requires the ability to pass roles to AWS services. The policy
 
 These policies are all maintained by AWS and are kept up to date to include support for new services and new capabilities as they are added by AWS services. These policies cannot be modified by customers. You can make a copy of the policy and then modify the copy, but that copy is not automatically updated as AWS introduces new services and API operations.
 
-For a job function policy, you can view the version history and the time and date of each update in the IAM console. To do this, use the links on this page to view the policy details. Then choose the **Policy versions** tab to view the versions. This page shows the last 25 versions of a policy. To view all of the versions for a policy, call the [get-policy-version](https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy-version.html) AWS CLI command or the [GetPolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html) API operation.
+For a job function policy, you can view the version history and the time and date of each update in the IAM console. To do this, use the links on this page to view the policy details. Then choose the **Policy versions** tab to view the versions. This page shows the last 25 versions of a policy. To view all of the versions for a policy, call the [list-policy-versions](https://docs.aws.amazon.com/cli/latest/reference/iam/list-policy-versions.html) AWS CLI command or the [ListPolicyVersions](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html) API operation; to retrieve one version, call the [get-policy-version](https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy-version.html) AWS CLI command or the [GetPolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html) API operation.
 
 > [!NOTE]
 > You can have up to five versions of a customer managed policy, but AWS retains the full version history of AWS managed policies.
@@ -229,6 +229,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions_create-policies.html (retrieved 2026-12-02): the customer managed policy that the Network administrator job function needs for a service role.
 - The AdministratorAccess job function policy and the borrowed example (`"Resource": "*"`) are intentionally broad and must be narrowed for real use.
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
+- Corrected from the official docs: the source says "call the [get-policy-version](https://docs.aws.amazon.com/cli/latest/reference/iam/get-policy-version.html) AWS CLI command or the [GetPolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html) API operation"; GetPolicyVersion returns the document of one specified version, and the versions of a policy are listed by ListPolicyVersions (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html, retrieved 2026-12-04), so the sentence now names ListPolicyVersions for listing and GetPolicyVersion for retrieving one version.
 
 ## Related
 
