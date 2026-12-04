@@ -88,7 +88,7 @@ Instead of using `NotPrincipal`, we recommend using a Deny statement with global
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: `"Principal": "*"` in the Deny-with-condition examples is an intentionally broad official example; in your own policies narrow `Principal` and the `Condition` keys before use.
+- Caution: `"Principal": "*"` in the Deny-with-condition examples is required, not a least-privilege defect: a Deny that excludes only the listed principals must match every other principal, and narrowing `Principal` would let the unmatched principals be allowed by another policy. Limit the scope of such a Deny through `Resource` and the `Condition` keys, and keep the exempted principals (the `ArnNotEquals` / `StringNotEquals` values) to the minimum needed.
 - The page recommends alternatives to `NotPrincipal` (see Key points and Alternatives in the body); the examples are kept as in the source.
 
 ## Related

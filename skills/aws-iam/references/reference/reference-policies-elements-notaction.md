@@ -58,7 +58,7 @@ For an example policy that denies access to actions outside of specific Regions,
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `"Resource": "*"` in the example is an intentionally broad official example; in your own policies narrow `Resource` (and `Action`) to the resources and actions you need before use.
+- Caution: the `"Resource": "*"` in the example is deliberate for a protective Deny (the MFA requirement should cover every resource); narrowing it would leave the unmatched resources unprotected. Apply least-privilege narrowing of `Resource` and `Action` to Allow statements, and decide the scope of a Deny by the range you want protected.
 
 ## Related
 

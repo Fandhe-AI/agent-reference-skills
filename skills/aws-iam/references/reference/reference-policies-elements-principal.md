@@ -152,7 +152,7 @@ When using a OIDC provider you add to your account, such as GitHub, you specify 
 For example, if GitHub was the trusted web identity provider, the OIDC role session ARN in the `Principal` element of a role trust policy uses the following format:
 
 ```json
-"Principal": { "Federated": "arn:aws:iam::{{AWS-account-ID}}:oidc-provider/tokens.actions.githubusercontent.com" }
+"Principal": { "Federated": "arn:aws:iam::{{AWS-account-ID}}:oidc-provider/token.actions.githubusercontent.com" }
 ```
 
 See [Configuring OpenID Connect in Amazon Web Services](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services) for more information.
@@ -327,6 +327,7 @@ The following example shows a resource-based policy that can be used instead of 
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: `"Principal": "*"` / `{ "AWS": "*" }` (all principals, including anonymous users) is an intentionally broad official example; in your own policies narrow `Principal` to specific principals, or use it only with `Condition` keys and a `Deny` effect as in the page's final example before use.
+- Corrected from the official docs: the GitHub OIDC provider host in the trust policy example is `token.actions.githubusercontent.com` (singular `token`); the source page spells it `tokens.`.
 - Distance: this page covers the `Principal` element of IAM policies, including OIDC federated principals; for configuring GitHub Actions OIDC itself see `github-docs`.
 
 <!-- markdownlint-disable-file MD037 -->

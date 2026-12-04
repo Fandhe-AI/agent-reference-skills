@@ -32,7 +32,7 @@ Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
 Authorization: AWS4-ECDSA-P256-SHA256
 Credential=AKIAIOSFODNN7EXAMPLE/20130524/s3/aws4_request, 
 SignedHeaders=host;range;x-amz-date;x-amz-region-set,
-Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
+Signature={{<ecdsa-signature-hex>}}
 ```
 
 ### Query string parameters
@@ -80,7 +80,7 @@ The following table describes the various components of the Authorization header
 | Authorization | The algorithm that was used to calculate the signature.+  SigV4 – Use `AWS4-HMAC-SHA256`. This string identifies AWS SigV4 (`AWS4`) and the `HMAC-SHA256` algorithm. <br />+  SigV4a – Use `AWS4-ECDSA-P256-SHA256`. This string identifies AWS SigV4 (`AWS4`) and the `ECDSA-P256-SHA-256` algorithm.  | 
 | Credential | Your access key ID and the scope information.+  SigV4 – Include the date, Region, and service that were used to calculate the signature. This string has the following form: <br />`<your-access-key-id>/<date>/<aws-region>/<aws-service>/aws4_request` <br />+  SigV4a – Include the date and service that were used to calculate the signature. This string has the following form:  <br />`<your-access-key-id>/<date>/<aws-service>/aws4_request` <br />The <date> value is specified using YYYYMMDD format. <aws-service> value is S3 when sending request to Amazon S3. | 
 | SignedHeaders |  A semicolon-separated list of request headers that you used to compute Signature. The list includes header names only, and the header names must be in lowercase. For example: `host;range;x-amz-date`<br />For SigV4a, you must include a region set header that specifies the set of regions the request will be valid in. The header X-Amz-Region-Set is specified as a list of comma separated values. | 
-| Signature | The 256-bit signature expressed as 64 lowercase hexadecimal characters. For example:`fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024`<br />Note that the signature calculations vary depending on the option you choose to transfer the payload. | 
+| Signature | SigV4: the 256-bit signature expressed as 64 lowercase hexadecimal characters. For example:`fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024`<br />SigV4a: an ECDSA signature; its hexadecimal encoding is not fixed at 64 characters.<br />Note that the signature calculations vary depending on the option you choose to transfer the payload. | 
 
 ### Query string parameters
 
@@ -100,6 +100,7 @@ The following table describes the query parameters in the URL that provide authe
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the 64-character hexadecimal signature applies to SigV4 (HMAC-SHA256) only; the SigV4a example uses a placeholder because an ECDSA signature is not a fixed 64-digit value.
 - The access key ID `AKIAIOSFODNN7EXAMPLE` and the signature values in the examples are the placeholders used in the official page; never put real access keys or secret access keys in code, logs, or examples.
 
 ## Related

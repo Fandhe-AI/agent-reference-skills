@@ -29,7 +29,7 @@ To see how you can use AWS SigV4 to sign API requests, see [Request signature ex
 
 Instead of using long-term credentials to sign a request, you can use temporary security credentials provided by AWS Security Token Service (AWS STS).
 
-When you use temporary security credentials, you must add `X-Amz-Security-Token` to the Authorization header or include it in the query string to hold the session token. Some services require that you add `X-Amz-Security-Token` to the canonical request. Other services require only that you add `X-Amz-Security-Token` at the end, after you calculate the signature. Check the documentation for each AWS service for specific requirements.
+When you use temporary security credentials, you must send `X-Amz-Security-Token` as a separate HTTP header or include it in the query string to hold the session token (it is not part of the `Authorization` header value). Some services require that you add `X-Amz-Security-Token` to the canonical request. Other services require only that you add `X-Amz-Security-Token` at the end, after you calculate the signature. Check the documentation for each AWS service for specific requirements.
 
 ### Summary of signing steps
 
@@ -79,7 +79,7 @@ To create a canonical request, concatenate the following strings, separated by n
 
   ```
   UriEncode("marker")+"="+UriEncode("someMarker")+"&"+
-  UriEncode("max-keys")+"="+UriEncode("20") + "&" +
+  UriEncode("max-keys")+"="+UriEncode("2") + "&" +
   UriEncode("prefix")+"="+UriEncode("somePrefix")
   ```
 
@@ -161,8 +161,8 @@ To create a canonical request, concatenate the following strings, separated by n
   Hex(SHA256Hash(""))
   ```
 > [!NOTE]
-> For Amazon S3, include the literal string `UNSIGNED-PAYLOAD` when constructing a canonical request, and set the same value as the `x-amz-content-sha256` header value when sending the request.  
-> `Hex(SHA256Hash("UNSIGNED-PAYLOAD"))`
+> For Amazon S3, include the literal string `UNSIGNED-PAYLOAD` when constructing a canonical request, and set the same value as the `x-amz-content-sha256` header value when sending the request. The `HashedPayload` is the literal string itself; it is not hashed.  
+> `UNSIGNED-PAYLOAD`
 
 ### Create a hash of the canonical request
 
@@ -178,9 +178,9 @@ To create a string to sign, concatenate the following strings, separated by newl
 {{CredentialScope}}  \n
 {{HashedCanonicalRequest}}
 ```
-- {{Algorithm}} – The algorithm used to create the hash of the canonical request.
-  - SigV4 – Use `AWS4-HMAC-SHA256` to specify the `HMAC-SHA256` hash algorithm. 
-  - SigV4a – Use `AWS4-ECDSA-P256-SHA256` to specify the `ECDSA-P256-SHA-256` hash algorithm. 
+- {{Algorithm}} – The signing algorithm identifier. The hash of the canonical request is always a SHA-256 digest; the identifier selects the signature method.
+  - SigV4 – Use `AWS4-HMAC-SHA256` to specify the `HMAC-SHA256` signature method. 
+  - SigV4a – Use `AWS4-ECDSA-P256-SHA256` to specify the `ECDSA-P256-SHA-256` signature method. 
 - {{RequestDateTime}} – The date and time used in the credential scope. This value is the current UTC time in ISO 8601 format (for example, `20130524T000000Z`).
 - {{CredentialScope}} – The credential scope, which restricts the resulting signature to the specified Region and service.
   - SigV4 – Credentials include your access key ID, the date in `YYYYMMDD` format, the Region code, the service code, and the `aws4_request` termination string, separated by slashes (/). The Region code, service code, and termination string must use lowercase characters. The string has the following format: `YYYYMMDD/region/service/aws4_request`.
@@ -193,7 +193,7 @@ The following is an example string to sign.
 "{{<Algorithm>}}" + "\n" +
 timeStampISO8601Format + "\n" +
 {{<Scope>}} + "\n" +
-Hex({{<Algorithm>}}({{<CanonicalRequest>}}))
+Hex(SHA256Hash({{<CanonicalRequest>}}))
 ```
 
 ### Derive a signing key
@@ -240,7 +240,7 @@ SigningKey = HMAC-SHA256({{<DateRegionServiceKey>}}, "aws4_request")
 
 1. Call the hash function with the result of the previous call as the key and the service string as the data.
 
-   The service code is defined by the service. You can use [get-products](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/pricing/get-products.html) in the *AWS Pricing CLI* to return the service code for a service.
+   The service code is defined by the service. Use the signing service name (for example, `ec2`) from the target service's signing metadata and authentication documentation. The Pricing API `ServiceCode` (for example, `AmazonEC2`) is a different identifier and is not the signing name.
 
    ```
    DateRegionServiceKey = hash(kRegion, Service)
@@ -265,8 +265,8 @@ akid = [AWS access key ID as a UTF8 string]
 sk = [AWS secret access Key as a UTF8 Base64 string]
 
 input_key = "AWS4A" || sk
-count = 1
-while (counter != 255) {
+counter = 1
+while (counter <= 254) {
   context = akid || counter {{// note: counter is one byte}}
   key = KDF(input_key, label, context, 256)
   c = Oct2Int(key)
@@ -275,14 +275,11 @@ while (counter != 255) {
   } else {
     k = c + 1   {{// private key}}
     Q = k * G   {{// public key}}
+    return [k, Q]
   }
 }
 
-if (c < 255) {
-  return [k, Q]
-} else {
-  return FAILURE
-}
+return FAILURE {{// attempt limit reached without a valid candidate}}
 ```
 
 ### Calculate the signature
@@ -325,14 +322,7 @@ Signature={{calculated-signature}}
 ```
 
 **SigV4a**  
-The following example shows an Authorization header for the `CreateBucket` action using AWS SigV4a. For readability, this example is formatted with line breaks. In your code, this must be a continuous string. There is no comma between the algorithm and Credential. However, the other elements must be separated by commas.
-
-```
-Authorization: AWS4-ECDSA-P256-SHA256
-Credential=AKIAIOSFODNN7EXAMPLE/20220830/s3/aws4_request,
-SignedHeaders=host;x-amz-date;x-amz-region-set,
-Signature={{calculated-signature}}
-```
+For a SigV4a `Authorization` header that matches an Amazon S3 request, see the examples on [Authentication methods](./reference-sigv-authentication-methods.md).
 
 **Example: Request with authentication parameters in the query string**  
 **SigV4**  
@@ -350,19 +340,7 @@ X-Amz-Signature={{calculated-signature}}
 ```
 
 **SigV4a**  
-The following example shows a query for the `CreateBucket` action using AWS SigV4a that includes the authentication information. For readability, this example is formatted with line breaks and is not URL encoded. In your code, the query string must be a continuous string that is URL encoded.
-
-```
-https://ec2.amazonaws.com/?
-Action=CreateBucket&
-Version=2016-11-15&
-X-Amz-Algorithm=AWS4-ECDSA-P256-SHA256&
-X-Amz-Credential=AKIAIOSFODNN7EXAMPLE/20220830/s3/aws4_request&
-X-Amz-Region-Set=us-west-1&
-X-Amz-Date=20220830T123600Z&
-X-Amz-SignedHeaders=host;x-amz-date;x-amz-region-set&
-X-Amz-Signature={{calculated-signature}}
-```
+For a SigV4a presigned URL that matches an Amazon S3 request, see the examples on [Authentication methods](./reference-sigv-authentication-methods.md).
 
 ## Options / Props
 
@@ -385,6 +363,8 @@ The following table describes the functions that are used in the process of crea
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: `X-Amz-Security-Token` is sent as its own header or query parameter, not inside the `Authorization` value; the `max-keys` example uses `2` to match the URI; an S3 `UNSIGNED-PAYLOAD` `HashedPayload` is the literal string (not hashed); the canonical-request digest is always SHA-256 and `AWS4-HMAC-SHA256` / `AWS4-ECDSA-P256-SHA256` are signature algorithm identifiers; the SigV4a key-derivation loop initializes `counter`, returns on the first valid candidate and fails only when attempts are exhausted; the signing service name is not the Pricing `ServiceCode`.
+- Omitted from the official docs: the two SigV4a `CreateBucket` examples mixed an EC2 endpoint, EC2 API version and S3 signing scope, so they do not describe a real request; use the S3 SigV4a examples on the Authentication methods page.
 - The access key ID `AKIAIOSFODNN7EXAMPLE` and the signature values in the examples are the placeholders used in the official page; never put real access keys or secret access keys in code, logs, or examples.
 
 ## Related
