@@ -991,6 +991,8 @@ Custom evaluators let you define evaluation logic tailored to your specific use 
 
 Create a custom evaluator that uses a foundation model to assess agent performance:
 
+Adapted (not in the official docs): the `instructions` strings include level-appropriate placeholders (`{context}`, `{available_tools}` for SESSION; `{context}`, `{assistant_turn}` for TRACE), which the instructions-placeholders note below requires.
+
 ```typescript fixture=default
 // LLM-as-a-Judge with categorical rating scale
 const categoricalEvaluator = new agentcore.Evaluator(this, 'CategoricalEvaluator', {
@@ -998,7 +1000,7 @@ const categoricalEvaluator = new agentcore.Evaluator(this, 'CategoricalEvaluator
   level: agentcore.EvaluationLevel.SESSION,
   description: 'Evaluates domain-specific accuracy of agent responses',
   evaluatorConfig: agentcore.EvaluatorConfig.llmAsAJudge({
-    instructions: 'Evaluate whether the agent response is accurate within the healthcare domain.',
+    instructions: 'Evaluate whether the agent response is accurate within the healthcare domain. Conversation: {context}. Available tools: {available_tools}',
     modelId: 'us.anthropic.claude-sonnet-4-6',
     ratingScale: agentcore.EvaluatorRatingScale.categorical([
       { label: 'Accurate', definition: 'The response contains factually correct healthcare information.' },
@@ -1012,7 +1014,7 @@ const numericalEvaluator = new agentcore.Evaluator(this, 'NumericalEvaluator', {
   evaluatorName: 'response_quality_evaluator',
   level: agentcore.EvaluationLevel.TRACE,
   evaluatorConfig: agentcore.EvaluatorConfig.llmAsAJudge({
-    instructions: 'Rate the overall quality of the agent response on a scale of 1 to 5.',
+    instructions: 'Rate the overall quality of the agent response on a scale of 1 to 5. Context: {context}. Response to evaluate: {assistant_turn}',
     modelId: 'us.anthropic.claude-sonnet-4-6',
     ratingScale: agentcore.EvaluatorRatingScale.numerical([
       { label: 'Poor', definition: 'Inadequate response.', value: 1 },
@@ -1274,6 +1276,7 @@ evaluation.grant(role,
 - Part 3 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_bedrockagentcore-readme.html
 - Mechanical change: heading levels are shifted under the template sections; the "Memory Properties", "PolicyEngine Properties" and "Online Evaluation Properties" headings and tables are moved to Options / Props; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 3 holds the source lines 2522-3780 (from the "Gateway Target IAM Permissions" subsection of the Gateway Target section to the end); the "Gateway Target" heading of the source is repeated at the top of this part so that its subsection keeps its parent.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApiKeyCredentialProvider ↔ AWS::BedrockAgentCore::ApiKeyCredentialProvider, CfnBrowserCustom ↔ AWS::BedrockAgentCore::BrowserCustom, CfnBrowserProfile ↔ AWS::BedrockAgentCore::BrowserProfile, CfnCapacityProvider ↔ AWS::BedrockAgentCore::CapacityProvider, CfnCodeInterpreterCustom ↔ AWS::BedrockAgentCore::CodeInterpreterCustom, CfnConfigurationBundle ↔ AWS::BedrockAgentCore::ConfigurationBundle, CfnConsentPortal ↔ AWS::BedrockAgentCore::ConsentPortal, CfnDataset ↔ AWS::BedrockAgentCore::Dataset, CfnEvaluator ↔ AWS::BedrockAgentCore::Evaluator, CfnGateway ↔ AWS::BedrockAgentCore::Gateway, CfnGatewayRateLimit ↔ AWS::BedrockAgentCore::GatewayRateLimit, CfnGatewayRule ↔ AWS::BedrockAgentCore::GatewayRule, CfnGatewayTarget ↔ AWS::BedrockAgentCore::GatewayTarget, CfnHarness ↔ AWS::BedrockAgentCore::Harness, CfnHarnessEndpoint ↔ AWS::BedrockAgentCore::HarnessEndpoint, CfnMemory ↔ AWS::BedrockAgentCore::Memory, CfnOAuth2CredentialProvider ↔ AWS::BedrockAgentCore::OAuth2CredentialProvider, CfnOnlineEvaluationConfig ↔ AWS::BedrockAgentCore::OnlineEvaluationConfig, CfnPaymentConnector ↔ AWS::BedrockAgentCore::PaymentConnector, CfnPaymentCredentialProvider ↔ AWS::BedrockAgentCore::PaymentCredentialProvider, CfnPaymentManager ↔ AWS::BedrockAgentCore::PaymentManager, CfnPolicy ↔ AWS::BedrockAgentCore::Policy, CfnPolicyEngine ↔ AWS::BedrockAgentCore::PolicyEngine, CfnResourcePolicy ↔ AWS::BedrockAgentCore::ResourcePolicy, CfnRuntime ↔ AWS::BedrockAgentCore::Runtime, CfnRuntimeEndpoint ↔ AWS::BedrockAgentCore::RuntimeEndpoint, CfnWorkloadIdentity ↔ AWS::BedrockAgentCore::WorkloadIdentity
+- Adapted: the LLM-as-a-Judge examples add evaluation-level placeholders to `instructions` (the official examples use fixed text without them, which does not satisfy the placeholder requirement).
 - Caution: the "Memory with self-managed Strategies" example sets `removalPolicy: cdk.RemovalPolicy.DESTROY`, which deletes the resource when the stack is deleted; keep the data unless the deletion is intended.
 - Caution: the "Online Evaluation IAM Permissions" example grants `logs:DescribeLogGroups`, `logs:GetQueryResults` and `logs:StartQuery` on `arn:aws:logs:*:*:log-group:/aws/bedrock-agentcore/*` (any account ID and Region); narrow the resource to the log groups you use.
 - Caution: `PolicyStatement.fromCedar()` passes the Cedar string through unchanged, and the source warns that it is trusted input (see "Raw Cedar is trusted input"); never build it from values that come from outside your application.
