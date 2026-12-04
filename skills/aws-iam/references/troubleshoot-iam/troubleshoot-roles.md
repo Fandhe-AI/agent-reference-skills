@@ -66,13 +66,13 @@ Some AWS services require that you use a unique type of service role that is lin
 
 You might already be using a service when it begins supporting service-linked roles. If so, you might receive an email telling you about a new role in your account. This role includes all the permissions that the service needs to perform actions on your behalf. You don't need to take any action to support this role. However, you should not delete the role from your account. Doing so could remove permissions that the service needs to access AWS resources. You can view the service-linked roles in your account by going to the IAM **Roles** page of the IAM console. Service-linked roles appear with **(Service-linked role)** in the **Trusted entities** column of the table.
 
-For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes**in the **Service-Linked Role** column. For information about using the service-linked role for a service, choose the **Yes** link.
+For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes** in the **Service-Linked Role** column. For information about using the service-linked role for a service, choose the **Yes** link.
 
 ### I can't edit or delete a role in my AWS account
 
 You cannot delete or edit the permissions for a [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html#iam-term-service-linked-role) in IAM. These roles include predefined trusts and permissions that are required by the service in order to perform actions on your behalf. You can use the IAM console, AWS CLI, or API to edit only the description of a service-linked role. You can view the service-linked roles in your account by going to the IAM **Roles** page in the console. Service-linked roles appear with **(Service-linked role)** in the **Trusted entities** column of the table. A banner on the role's **Summary** page also indicates that the role is a service-linked role. You can manage and delete these roles only through the linked service, if that service supports the action. Be careful when modifying or deleting a service-linked role because doing so could remove permissions that the service needs to access AWS resources. 
 
-For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes**in the **Service-Linked Role** column. 
+For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes** in the **Service-Linked Role** column. 
 
 ### I'm not authorized to perform: iam:PassRole
 
@@ -190,7 +190,6 @@ You can manually create a service role using [AWS CLI commands](https://docs.aws
 - Caution: the `sts:AssumeRole` examples use `"Resource": "*"` as in the source to explain how conditions work; in real policies, name the roles that may be assumed.
 - Adapted from the official docs: a missing comma after the `"Resource"` line was added to the third JSON fragment (the one with the `DateLessThan` condition) so that it has the same shape as the other fragments.
 - Adapted (not in the official docs): the source says "For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes **in the **Service-Linked Role** column. For information about using the service-linked role for a service, choose the **Yes** link."; the space inside the bold marker (`**Yes **`) was removed. <!-- markdownlint-disable-line MD037 -->
-- Adapted (not in the official docs): the source says "For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes **in the **Service-Linked Role** column."; the space inside the bold marker (`**Yes **`) was removed. <!-- markdownlint-disable-line MD037 -->
 
 ## Related
 
