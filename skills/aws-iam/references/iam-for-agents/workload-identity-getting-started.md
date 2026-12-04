@@ -377,6 +377,7 @@ To save the certificate and check its identifier:
 
 ```bash
 aws sts get-certificate --certificate-signing-request file://svid.csr \
+  --max-duration-seconds 3600 \
   --query Certificate --output text > svid.pem
 openssl x509 -in svid.pem -noout -ext subjectAltName
 ```

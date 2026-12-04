@@ -53,6 +53,8 @@ The user signs in to your application through an external OpenID Connect (OIDC) 
 Option B: IAM Identity Center  
 The user signs in to your application through IAM Identity Center. Your application calls `CreateTokenWithIAM` to obtain the user's IAM Identity Center token, then calls `AssumeRole` with the identity context from that token to create an identity-enhanced session. This option uses trusted identity propagation. For token exchange from an IAM Identity Center source, the credential provider pool must be associated with an IAM Identity Center instance.
 
+Both options need the identity provider to be configured for trusted identity propagation (TIP) first. For Option A, create or update the IAM OIDC or SAML identity provider with a `ContextProvider` setting that includes `SubjectSourceKey`, so that the session carries `aws:OriginIdentity/Subject`. A plain `AssumeRoleWithWebIdentity` or `AssumeRoleWithSAML` call against a provider without this mapping doesn't attach the user context. See `identities/id-roles-providers-tip-federation-configure-oidc.md` and `identities/id-roles-providers-tip-federation-configure-saml.md` in this skill.
+
 Create the per-user session for each user and call Credential Broker with it. Don't share one session across users, and don't cache tokens across users in your application.
 
 ### How it works

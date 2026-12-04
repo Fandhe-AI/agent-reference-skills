@@ -151,8 +151,7 @@ The following example key policy is for a key that you set on a credential provi
       "Resource": "*",
       "Condition": {
         "StringEquals": {
-          "kms:ViaService": "credentialbroker.us-east-1.amazonaws.com",
-          "kms:EncryptionContext:aws-crypto-ec:aws:credentialbroker:credentialproviderpool-arn": "arn:aws:credentialbroker:us-east-1:111122223333:credentialproviderpool/c6a26997945e4a0b"
+          "kms:ViaService": "credentialbroker.us-east-1.amazonaws.com"
         },
         "ForAllValues:StringEquals": {
           "kms:GrantOperations": [
@@ -219,14 +218,14 @@ The following example key policy is for a key that you set on a credential provi
       }
     },
     {
-      "Sid": "Block CreateGrant without pool arn EC constraint",
+      "Sid": "Block CreateGrant without a grant constraint",
       "Effect": "Deny",
       "Principal": "*",
       "Action": "kms:CreateGrant",
       "Resource": "*",
       "Condition": {
         "Null": {
-          "kms:EncryptionContext:aws-crypto-ec:aws:credentialbroker:credentialproviderpool-arn": "true"
+          "kms:GrantConstraintType": "true"
         }
       }
     },
@@ -263,7 +262,9 @@ The following example key policy is for a key that you set on a credential provi
 
 The policy must also allow at least one principal to administer the key, for example with `kms:PutKeyPolicy`. AWS KMS doesn't let you save a key policy that leaves no principal able to administer the key, and the statements in this example don't grant any administrative actions.
 
-For a key that you set as a provider-level override, use a separate key with the same policy, with one change: in the `AllowCredentialBrokerCreateGrant` statement and the `Block CreateGrant without pool arn EC constraint` statement, use `kms:EncryptionContext:aws-crypto-ec:aws:credentialbroker:credentialprovider-arn` and the credential provider ARN instead of the pool ARN.
+The `kms:EncryptionContext:` condition keys apply to cryptographic operations only. They are not evaluated for `kms:CreateGrant`, so the `AllowCredentialBrokerCreateGrant` statement is limited with `kms:ViaService` and `kms:GrantOperations`, and the `Block CreateGrant without a grant constraint` statement uses `kms:GrantConstraintType` to require that every grant carries an encryption context constraint.
+
+For a key that you set as a provider-level override, use a separate key with the same policy, with one change: in the `AllowCredentialBrokerCrypto` statement, use `kms:EncryptionContext:aws-crypto-ec:aws:credentialbroker:credentialprovider-arn` and the credential provider ARN instead of the pool ARN.
 
 ### How Credential Broker stores your secrets
 
