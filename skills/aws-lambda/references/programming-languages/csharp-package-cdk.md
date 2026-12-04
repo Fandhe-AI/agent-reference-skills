@@ -83,6 +83,8 @@ To learn how to install the latest version of the AWS CDK see [Getting started w
 
    This is the code to compile and bundle the application code, as well as the definition of the Lambda function itself. the `BundlingOptions` object allows a zip file to be created, along with a set of commands that are used to generate the contents of the zip file. In this instance, the `dotnet lambda package` command is used to compile and generate the zip file.
 
+   The stack code itself is not reproduced in this reference. Before you run `cdk deploy`, copy the full `HelloWorldStack.cs` code from the official page (https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cdk.html) into that file; without it the stack does not define the function and the deployment does not create the Lambda function.
+
 1. To deploy your application, run the following command.
 
    ```
@@ -107,6 +109,7 @@ To learn how to install the latest version of the AWS CDK see [Getting started w
 - Dropped languages: csharp (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Destructive: `cdk destroy` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Distinct from: the AWS CDK itself (constructs, the `cdk` CLI) is covered by the `aws-cdk` skill; this page covers only the Lambda sample application built with it.
+- Adapted from the official docs: the `HelloWorldStack.cs` code block is not reproduced here; copy it from https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cdk.html before `cdk deploy`.
 
 ## Related
 

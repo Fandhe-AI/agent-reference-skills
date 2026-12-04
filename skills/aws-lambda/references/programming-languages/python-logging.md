@@ -678,12 +678,14 @@ To complete the steps in this section, you must have the following:
                # Using AWS Lambda Powertools with Lambda Layer
                # This imports the Powertools layer which provides observability features for Lambda functions
                # For available versions, see: https://docs.aws.amazon.com/powertools/python/latest/#lambda-layer
+               layer_version_arn=f"arn:aws:lambda:{self.region}:017000801446:layer:AWSLambdaPowertoolsPythonV2:21"
            )
    
            function = lambda_.Function(self,
                'sample-app-lambda',
                runtime=lambda_.Runtime.PYTHON_3_9,
                layers=[powertools_layer],
+               tracing=lambda_.Tracing.ACTIVE,
                code = lambda_.Code.from_asset("./lambda_function/"),
                handler="app.lambda_handler",
                memory_size=128,
@@ -832,6 +834,7 @@ To complete the steps in this section, you must have the following:
 - Caution: the SAM example lists Python 3.9 as a prerequisite and passes `--runtime python3.9`, kept as in the source. The Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists `python3.9` with a deprecation date of Dec 15, 2025 and function-create blocking from Jul 29, 2027; use a supported Python runtime for new functions.
 - Caution: the `sam init` command passes `--no-tracing`, kept as in the source. The `hello-world-powertools-python` template (https://github.com/aws/aws-sam-cli-app-templates/blob/db18bc9832f83ea519065b7e7ae24840d04c5a99/python3.9/hello-pt/%7B%7B%20cookiecutter.project_name%20%7D%7D/template.yaml, retrieved 2026-12-04) adds `Tracing: Active` to the function when its "Powertools for AWS Lambda (Python) Tracing" option is `enabled` (the first choice in its `cookiecutter.json`); check that the generated `template.yaml` has `Tracing: Active` before you deploy, and add it if it is missing.
 - Distinct from: the AWS CDK itself (constructs, the `cdk` CLI) is covered by the `aws-cdk` skill; this page covers only the Lambda sample application built with it.
+- Adapted from the official docs: the CDK example adds `layer_version_arn` (the value used in the sibling python-tracing page; pick the ARN for your Region, Python version, and architecture from https://docs.aws.amazon.com/powertools/python/latest/#lambda-layer) and `tracing=lambda_.Tracing.ACTIVE`, because `from_layer_version_arn` requires the ARN.
 
 ## Related
 

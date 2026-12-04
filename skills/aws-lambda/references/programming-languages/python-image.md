@@ -354,6 +354,9 @@ To complete the steps in this section, you must have the following:
    RUN pip install \
        --target ${FUNCTION_DIR} \
            awslambdaric
+   RUN if [ -f ${FUNCTION_DIR}/requirements.txt ]; then \
+           pip install --target ${FUNCTION_DIR} -r ${FUNCTION_DIR}/requirements.txt; \
+       fi
    
    # Use a slim version of the base Python image to reduce the final image size
    FROM {{python:3.12-slim}}
@@ -566,6 +569,7 @@ For an example of how to create a Python image from an Alpine base image, see [C
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
+- Adapted from the official docs: the alternative-base-image Dockerfile also installs `requirements.txt` into `FUNCTION_DIR` so function dependencies are present in the image.
 
 ## Related
 

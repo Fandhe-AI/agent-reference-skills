@@ -361,7 +361,7 @@ To specify the location of .zip file in an Amazon S3 bucket, use the `--s3-bucke
 
 ```
 aws lambda update-function-code --function-name myFunction \
---s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObject Version
+--s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObjectVersion
 ```
 
 #### Creating and updating functions with .zip files using the Lambda API
@@ -415,6 +415,7 @@ The .zip file that CloudFormation generates cannot exceed 4MB. To learn more abo
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: the source says "User Guide. *"; a space before the closing emphasis marker was moved after it (`. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
+- Adapted from the official docs: the `--s3-object-version` placeholder is written `myObjectVersion` (the source had a space, which the shell splits into two arguments).
 
 ## Related
 

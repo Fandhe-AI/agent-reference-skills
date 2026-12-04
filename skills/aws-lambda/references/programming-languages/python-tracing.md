@@ -241,6 +241,7 @@ To complete the steps in this section, you must have the following:
                'sample-app-lambda',
                runtime=lambda_.Runtime.PYTHON_3_11,
                layers=[powertools_layer],
+               tracing=lambda_.Tracing.ACTIVE,
                code = lambda_.Code.from_asset("./lambda_function/"),
                handler="app.lambda_handler",
                memory_size=128,
@@ -429,7 +430,7 @@ To activate tracing on an `AWS::Lambda::Function` resource in an CloudFormation 
 ```
 Resources:
   function:
-    Type: [AWS::Lambda::Function](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html)
+    Type: AWS::Lambda::Function
     Properties:
       TracingConfig:
         Mode: Active
@@ -443,7 +444,7 @@ For an AWS Serverless Application Model (AWS SAM) `AWS::Serverless::Function` re
 ```
 Resources:
   function:
-    Type: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
+    Type: AWS::Serverless::Function
     Properties:
       Tracing: Active
       ...
@@ -491,7 +492,7 @@ The following example shows an `AWS::Serverless::LayerVersion` resource that sto
 ```
 Resources:
   function:
-    Type: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
+    Type: AWS::Serverless::Function
     Properties:
       CodeUri: function/.
       Tracing: Active
@@ -499,7 +500,7 @@ Resources:
         - !Ref libs
       ...
   libs:
-    Type: [AWS::Serverless::LayerVersion](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-layerversion.html)
+    Type: AWS::Serverless::LayerVersion
     Properties:
       LayerName: blank-python-lib
       Description: Dependencies for the blank-python sample app.
@@ -522,6 +523,7 @@ Creating a layer for dependencies requires build changes to generate the layer a
 - Adapted from the official docs: the example function logs an allowlist of non-secret environment variables instead of `dict(**os.environ)`, which holds `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN`.
 - Caution: the `sam init` command passes `--no-tracing`, kept as in the source. The `hello-world-powertools-python` template (https://github.com/aws/aws-sam-cli-app-templates/blob/db18bc9832f83ea519065b7e7ae24840d04c5a99/python3.11/hello-pt/%7B%7B%20cookiecutter.project_name%20%7D%7D/template.yaml, retrieved 2026-12-04) adds `Tracing: Active` to the function when its "Powertools Tracing" option is `enabled` (the first choice in its `cookiecutter.json`); check that the generated `template.yaml` has `Tracing: Active` before you deploy, and add it if it is missing.
 - Distinct from: the AWS CDK itself (constructs, the `cdk` CLI) is covered by the `aws-cdk` skill; this page covers only the Lambda sample application built with it.
+- Adapted from the official docs: the CDK example sets `tracing=lambda_.Tracing.ACTIVE` (CDK then adds the X-Ray permissions to the execution role), and the `Type:` values in the CloudFormation / SAM YAML examples are plain type names (the source rendered them as links: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html, https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html, https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-layerversion.html).
 
 ## Related
 
