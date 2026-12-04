@@ -41,6 +41,8 @@ A trail is a configuration that enables delivery of events as log files to an Am
 
 The following example shows a CloudTrail log entry that demonstrates the `CreateAnalyzer` operation made by an assumed-role session named `Alice-tempcreds` on "June 14, 2021". The role session was issued by the role named `admin-tempcreds`.
 
+Adapted (not in the official docs): removed the trailing comma after `webIdFederationData` and the double comma after `eventType` so the example is valid JSON.
+
 ```json
 {
   "eventVersion": "1.05",
@@ -62,7 +64,7 @@ The following example shows a CloudTrail log entry that demonstrates the `Create
         "accountId": "111122223333",
         "userName": "admin-tempcreds"
       },
-     "webIdFederationData": {},
+     "webIdFederationData": {}
     }
   },
   "eventTime": "2021-06-14T22:57:36Z",
@@ -85,7 +87,7 @@ The following example shows a CloudTrail log entry that demonstrates the `Create
   "requestID": "22222222-dcba-4444-dcba-333333333333",
   "eventID": "33333333-bcde-5555-bcde-444444444444",
   "readOnly": false,
-  "eventType": "AwsApiCall",,
+  "eventType": "AwsApiCall",
   "managementEvent": true,
   "recipientAccountId": "111122223333",
     "eventCategory": "Management"
@@ -95,6 +97,7 @@ The following example shows a CloudTrail log entry that demonstrates the `Create
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the log example of the source page is invalid JSON (a trailing comma after `webIdFederationData` and a double comma after `eventType`); both commas are fixed here.
 
 ## Related
 

@@ -190,6 +190,8 @@ For internal access analyzers, IAM Access Analyzer generates a finding when a pr
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-resources.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-resources.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Scope: the source says external and internal access analyzers analyze only resource-based policies. The concepts page (access-analyzer-concepts.md) states that internal access analysis also evaluates identity-based policies, SCPs, RCPs and permissions boundaries; read this page's statement as describing the resource-type sections below, not the full scope of internal analysis.
+- Error findings: the source says an Access Denied finding for a KMS key becomes Resolved once the key policy is fixed. access-analyzer-findings-remediate.md and access-analyzer-error-findings.md state that an error finding is removed completely rather than changed to Resolved. To confirm resolution, check that the error finding no longer appears in the findings list.
 - Caution: the KMS key policy statements of the source page use `"Action": "kms:*"` and `"Resource": "*"`; they are intentionally broad official examples that show what triggers an Access Denied error finding, and a real key policy should be narrowed to the actions and principals that are needed.
 
 ## Related

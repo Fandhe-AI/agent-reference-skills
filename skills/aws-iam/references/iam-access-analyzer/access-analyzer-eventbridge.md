@@ -440,14 +440,18 @@ The following procedure describes how to create an event rule using the console.
 
 1. Add the permissions required to invoke the rule target. The following example demonstrates how to grant permissions to a Lambda function, following the preceding examples.
 
+   Adapted (not in the official docs): added `--source-arn` so that only the EventBridge rule can invoke the function.
+
    ```json
-   aws lambda add-permission --function-name {{MyFunction}} --statement-id 1 --action 'lambda:InvokeFunction' --principal events.amazonaws.com
+   aws lambda add-permission --function-name {{MyFunction}} --statement-id 1 --action 'lambda:InvokeFunction' --principal events.amazonaws.com --source-arn arn:aws:events:{{us-east-1}}:{{111122223333}}:rule/{{TestRule}}
    ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the `aws lambda add-permission` example of the source page grants `lambda:InvokeFunction` to `events.amazonaws.com` without `--source-arn`; restrict it to the ARN of the rule (`--source-arn`) before real use.
+- Adapted from the official docs: the `aws lambda add-permission` example of the source page grants `lambda:InvokeFunction` to `events.amazonaws.com` without `--source-arn`; the example here adds `--source-arn` with the rule ARN.
+- Field mapping: the source text says the `resource` in `detail` is the ARN of the analyzer, but in the finding examples `detail.resource` is the ARN of the analyzed resource (for example the S3 bucket). The analyzer ARN is in the top-level `resources` array of the event.
+- Access preview events: the source text says `detail.id` is the access preview ID, but the access preview examples carry the ID in `detail.accessPreviewId`; `detail.id` is not the access preview ID. Check the example JSON of each event.
 
 ## Related
 
