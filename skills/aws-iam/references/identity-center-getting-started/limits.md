@@ -96,6 +96,7 @@ aws sso-admin add-region \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/limits.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/limits.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Corrected from the official docs: the source says "251"; https://docs.aws.amazon.com/singlesignon/latest/userguide/limits.html (rendered page, retrieved 2026-12-04) shows 25 followed by the superscript footnote marker 1 (the Markdown twin dropped the superscript).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists the quota "Total number of AWS Regions enabled for a single IAM Identity Center instance", and the borrowed command adds a Region to an instance (counts against that quota).
 
 ## Related

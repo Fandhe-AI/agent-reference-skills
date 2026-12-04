@@ -31,7 +31,7 @@ Use the following procedure to delete your IAM Identity Center instance.
 
 1. In the **Delete IAM Identity Center configuration** dialog, select each checkbox to acknowledge you understand that your data will be deleted. Type your IAM Identity Center instance in the text box, and then choose **Confirm**.
 
-Adapted (not in the official docs): the official page has no code; this command removes an additional Region (the precondition above) and is built from the `RemoveRegion` operation (`InstanceArn`, `RegionName`) in the sso-admin API reference page of this skill, mirroring the official `add-region` example. Run it from the primary Region; the primary Region cannot be removed.
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/remove-region.html
 
 ```bash
 aws sso-admin remove-region \
@@ -46,7 +46,7 @@ aws sso-admin remove-region \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes | ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
-- Adapted (not in the official docs): the source page has no code, so the `remove-region` command is derived from the `RemoveRegion` operation in `references/api/sso-admin/operations-2.md` (this skill; Smithy model, retrieved 2026-12-02) and mirrors the official `add-region` example at https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html. `RemoveRegion` is asynchronous (the Region status is REMOVING until the workflow completes); wait for it to finish before deleting the instance.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/remove-region.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI example from the IAM Identity Center User Guide page "Remove a Region from IAM Identity Center" is borrowed verbatim; this page states that replicated Regions must be removed before the instance is deleted, and the borrowed command removes an additional Region (the donor page checks the Region status with `aws sso-admin describe-region` and proceeds when the Region is removed).
 
 ## Related
 

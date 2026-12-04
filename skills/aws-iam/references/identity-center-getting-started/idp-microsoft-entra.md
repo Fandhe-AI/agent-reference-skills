@@ -239,7 +239,7 @@ Here you locate the AWS account in which Nikki will administer Regions, and then
 
 1. On the **Assign users and groups** page, choose the **Users** tab, find and check the box next to Nikki, and then choose **Next**.
 
-1. On the **Select permission sets** page, select the **RegionalAdmin** permission set, and then choose **Next**.
+1. On the **Select permission sets** page, choose the `RegionalAdmin` permission set created in Step 2.1, and then choose **Next**.
 
 1. On the **Review and submit** page, review your selections and then choose **Submit**.
 
@@ -251,7 +251,7 @@ In this step, you configure your SAML connection using the AWS IAM Identity Cent
 
 **Step 3.1: Collect required service provider metadata from IAM Identity Center**
 
-In this step, you will launch the **Change identity source** wizard from within the IAM Identity Center console and retrieve the ACS URL, the issuer URL, and the AWS specific sign-in URL you'll need to enter when configuring the connection with Microsoft Entra ID in the next step.
+In this step, you will launch the **Change identity source** wizard from within the IAM Identity Center console and retrieve the metadata file and the AWS specific sign-in URL you'll need to enter when configuring the connection with Microsoft Entra ID in the next step.
 
 1. In the [IAM Identity Center console](https://console.aws.amazon.com/singlesignon), choose **Settings**.
 
@@ -259,7 +259,7 @@ In this step, you will launch the **Change identity source** wizard from within 
 
 1. On the **Choose identity source** page, select **External identity provider**, and then choose **Next**. 
 
-1. On the **Configure external identity provider** page, under **Service provider metadata**, choose **Default IPv4** or **Dual-stack**. You can download the service provider metadata file only after you complete the identity source change, so in this step copy the following values to a text file instead: the **IAM Identity Center Assertion Consumer Service (ACS) URL** and the **IAM Identity Center issuer URL**.
+1. On the **Configure external identity provider** page, under **Service provider metadata**, choose **Default IPv4** or **Dual-stack**. You can download the service provider metadata file after you complete the identity source change.
 
 1. In the same section, locate the **AWS access portal sign-in URL** value and copy it. You will need to enter this value when prompted in the next step.
 
@@ -269,15 +269,15 @@ In this step, you will launch the **Change identity source** wizard from within 
 
 **Step 3.2: Configure the AWS IAM Identity Center enterprise application in Microsoft Entra ID**
 
-This procedure establishes one-half of the SAML connection on the Microsoft side using the values you obtained in the last step.
+This procedure establishes one-half of the SAML connection on the Microsoft side using the values from the metadata file and Sign-On URL you obtained in the last step.
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com/) console, navigate to **Identity > Applications > Enterprise applications** and then choose **AWS IAM Identity Center**.
 
 1. On the left, choose **2. Set up Single sign-on**.
 
-1. On the **Set up Single Sign-On with SAML** page, choose **SAML**. Then, on the **Basic SAML Configuration** section, choose **Edit**, enter the **IAM Identity Center issuer URL** you copied in the previous step as the **Identifier**, and enter the **IAM Identity Center Assertion Consumer Service (ACS) URL** you copied as the **Reply URL (Assertion Consumer Service URL)**, and then choose **Save**.
+1. On the **Set up Single Sign-On with SAML** page, choose **SAML**. Then choose **Upload metadata file**, choose the folder icon, select the service provider metadata file that you downloaded in the previous step, and then choose **Add**.
 
-1. On the **Basic SAML Configuration** page, verify that both the **Identifier** and **Reply URL (Assertion Consumer Service URL)** values point to endpoints in AWS. 
+1. On the **Basic SAML Configuration** page, verify that both the **Identifier** and **Reply URL (Assertion Consumer Service URL)** values now point to endpoints in AWS. 
    - **Identifier** - This is the **Issuer URL** from IAM Identity Center. The same value applies regardless of whether you use IPv4-only or dual-stack endpoints.
    - **Reply URL (Assertion Consumer Service URL)** - The values here include both IPv4-only and dual-stack endpoints from all enabled Regions of your IAM Identity Center. You can use the primary Region's ACS URL as the default one so that users are redirected to the primary Region when they launch the Amazon Web Services application from Microsoft Entra ID. For more information on ACS URLs, see [ACS endpoints in the primary and additional AWS Regions](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.html#acs-endpoints). 
    - (Optional) If you replicated IAM Identity Center to additional Regions, you can also create a bookmark app in Microsoft Entra ID for the AWS access portal in each additional Region. This enables your users to access the AWS access portal in additional Regions from Microsoft Entra ID. Make sure to grant your users permissions to access the bookmark apps in Microsoft Entra ID. See [Microsoft Entra ID documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-linked-sign-on) for more details. If you plan to replicate IAM Identity Center to additional Regions later, visit [Microsoft Entra ID configuration for access to additional Regions](https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html#gs-microsoft-entra-multi-region) for guidance how to enable access to the additional Regions after this initial setup.
@@ -650,8 +650,8 @@ The following resources can help you troubleshoot as you work with AWS:
 <!-- markdownlint-disable MD037 -->
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Adapted (not in the official docs): the source step 2.3 has an empty list item followed by "Example" (a stripped tab); it is replaced with a step selecting the RegionalAdmin permission set on the Select permission sets page (the permission set created in Step 2.1).
-- Corrected from the official docs: the source Step 3.1 says the service provider metadata file can be downloaded only after the identity source change is complete, yet Step 3.2 asks to upload that file; Steps 3.1 and 3.2 now copy the ACS URL and issuer URL and enter them manually as the Reply URL and Identifier.
+- Corrected from the official docs: the source says "**Example**"; https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html (rendered page, retrieved 2026-12-04) shows the Step 2.3 item "On the Select permission sets page, choose the RegionalAdmin permission set created in Step 2.1, and then choose Next." inside an Example block, which the Markdown twin reduced to an empty list item and the "Example" label; the step text is restored from the rendered page.
+- Caution: Step 3.1 says "You can download the service provider metadata file after you complete the identity source change.", but Step 3.2 says "select the service provider metadata file that you downloaded in the previous step". The text is kept as in the source; if the metadata file is not available yet, note that the Basic SAML Configuration step of this page describes the **Identifier** as the **Issuer URL** from IAM Identity Center and the **Reply URL (Assertion Consumer Service URL)** as the ACS endpoints of the enabled Regions.
 - Adapted (not in the official docs): the source says "the** Review and submit**"; the spaces inside the emphasis markers are removed (MD037).
 
 ## Related
