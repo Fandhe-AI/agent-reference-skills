@@ -44,7 +44,39 @@ You can use the filter keys below to define an archive rule ([`CreateArchiveRule
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
 
 ```json
-aws events put-rule --name {{TestRule}} --event-pattern "{\"source\":[\"aws.access-analyzer\"],\"detail-type\":[\"Access Analyzer Finding\"],\"detail\":{\"status\":[\"ACTIVE\"]}}"
+{
+    "account": "111122223333",
+    "detail": {
+        "accountId": "111122223333",
+        "action": [
+            "s3:GetObject"
+        ],
+        "analyzedAt": "2019-11-21T01:22:22Z",
+        "condition": {},
+        "createdAt": "2019-11-20T04:58:50Z",
+        "id": "22222222-dcba-4444-dcba-333333333333",
+        "isDeleted": false,
+        "isPublic": false,
+        "principal": {
+            "AWS": "999988887777"
+        },
+        "region": "us-west-2",
+        "resource": "arn:aws:s3:::amzn-s3-demo-bucket",
+        "resourceType": "AWS::S3::Bucket",
+        "status": "ACTIVE",
+        "updatedAt": "2019-11-21T01:14:07Z",
+        "version": "1.0"
+    },
+    "detail-type": "Access Analyzer Finding",
+    "id": "11111111-2222-4444-aaaa-333333333333",
+    "region": "us-west-2",
+    "resources": [
+        "arn:aws:access-analyzer:us-west-2:111122223333:analyzer/MyAnalyzer"
+    ],
+    "source": "aws.access-analyzer",
+    "time": "2019-11-21T01:22:33Z",
+    "version": "0"
+}
 ```
 
 ## Notes
@@ -83,7 +115,7 @@ aws events put-rule --name {{TestRule}} --event-pattern "{\"source\":[\"aws.acce
 - Adapted (not in the official docs): the source says "| changeType`CHANGED` \| `NEW` \| `UNCHANGED` |  | Provides context on how the access preview finding compares to existing access identified in IAM Access Analyzer. | String | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-yes.png) Yes | External |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Adapted (not in the official docs): the source says "| existingFindingId |  | The existing ID of the finding in IAM Access Analyzer, provided only for existing findings in the access preview. | String | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-yes.png) Yes | External |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Adapted (not in the official docs): the source says "| existingFindingStatus |  | The existing status of the finding, provided only for existing findings in the access preview. | String | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-no.png) No | ![](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/icon-yes.png) Yes | External |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows an EventBridge event pattern that matches findings by the `status` attribute, the same kind of attribute the page's filters and rules use.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows the external access finding event whose attributes (`status`, `resourceType`, `resource`, `principal`, `isPublic`) are the properties this page describes. It is not an Access Analyzer filter; the source does not show filter criteria in code, and no CLI example is invented.
 
 ## Related
 
