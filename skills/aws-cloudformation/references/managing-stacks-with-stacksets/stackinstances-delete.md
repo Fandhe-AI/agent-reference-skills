@@ -25,11 +25,7 @@ You can delete stacks from StackSets using either the CloudFormation console or 
 
 1. On the **Set deployment options** page, first choose the accounts and Regions where you want to delete the stacks.
 
-   1. [Self-managed permissions] For **Accounts**, choose **Deploy stacks in accounts** or **Deploy stacks in organizational units**.
-
-      If you choose **Deploy stacks in accounts**, paste your target account numbers in the **Account numbers** text box, separating multiple numbers with commas.
-
-      If you choose **Deploy stacks in organizational units**, paste a target OU ID in the **Organization numbers** text box to target all accounts that are part of the specified organization.
+   1. [Self-managed permissions] For **Accounts**, choose **Deploy stacks in accounts**, then paste your target account numbers in the **Account numbers** text box, separating multiple numbers with commas.
 
    1. [Service-managed permissions] For **Organizational units (OUs)**, specify the target OU IDs.
 
@@ -110,6 +106,7 @@ aws cloudformation describe-stack-set-operation --stack-set-name {{my-stackset}}
 
 ## Notes
 
+- Adapted from the official docs: the self-managed (Accounts) steps no longer offer **Deploy stacks in organizational units**, because `DeleteStackInstances` takes only `Accounts` for self-managed permissions and `DeploymentTargets` (OUs) is service-managed only.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - `delete-stack-instances --no-retain-stacks` deletes the stacks and their resources in the target accounts and Regions. Confirm `--stack-set-name`, `--accounts` and `--regions` first; use `--retain-stacks` instead to keep the stacks.
 

@@ -117,6 +117,7 @@ aws cloudformation create-stack-instances \
 
 ## Notes
 
+- Source inconsistency: the batch tables in the speed comparison describe the operation as failing when the failed instance count reaches the **Failure tolerance** value (100). Elsewhere on this page and in the StackSets concepts page, StackSets stops only when failures exceed the **Failure tolerance** value, and instances already in the concurrency queue still finish, so the failed count can end above the tolerance. Read the table figures as illustrative batch totals under that rule: with a tolerance of 100, 100 failures alone do not stop the operation, and under Strict mode the concurrency remaining after 100 failures is 1.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/concurrency-mode.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/concurrency-mode.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

@@ -63,7 +63,7 @@ Create StackSet
 Creating a new StackSet includes specifying a CloudFormation template that you want to use to create stacks, specifying the target accounts in which you want to create stacks, and identifying the AWS Regions in which you want to deploy stacks in your target accounts. A StackSet ensures consistent deployment of the same stack resources, with the same settings, to all specified target accounts within the Regions you choose.
 
 Update StackSet
-When you update a StackSet, you push changes out to stacks in your StackSet. You can update a StackSet in one of the following ways. An update changes the StackSet's shared template, but you can limit which stack instances the update is applied to by specifying target accounts (`Accounts` or `DeploymentTargets`) and Regions in `UpdateStackSet`. Stack instances that aren't targeted are marked `OUTDATED` until they are updated.
+When you update a StackSet, you push changes out to stacks in your StackSet. You can update a StackSet in one of the following ways. An update changes the StackSet's shared template, but you can limit which stack instances the update is applied to by specifying target accounts (`Accounts` or `DeploymentTargets`) and Regions in `UpdateStackSet`. When the update changes the template or `Parameters`, stack instances that aren't targeted are marked `OUTDATED` until they are updated; an update that changes neither leaves their status as is.
 - Change existing settings in the template or add new resources, such as updating parameter settings for a specific service, or adding new Amazon EC2 instances.
 - Replace the template with a different template.
 - Add stacks in existing or additional target accounts, across existing or additional Regions.
