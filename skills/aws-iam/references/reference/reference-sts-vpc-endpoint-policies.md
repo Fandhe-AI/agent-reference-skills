@@ -160,7 +160,7 @@ The first statement uses `"Principal": {"AWS": "*"}` with `aws:PrincipalAccount`
 
 ### Example: Restrict to specific AWS STS actions
 
-The following endpoint policy allows only `AssumeRole` for authenticated principals and `AssumeRoleWithSAML` for federated callers, both scoped to roles in your organization.
+The following endpoint policy allows only `AssumeRole` for authenticated principals and `AssumeRoleWithSAML` for federated callers. `AssumeRole` is restricted by the caller's organization (`aws:PrincipalOrgID`; the target role is not restricted), and `AssumeRoleWithSAML` is restricted by the target role's organization (`aws:ResourceOrgID`).
 
 ```json
 {
@@ -254,6 +254,7 @@ The deny statement uses `"Principal": {"AWS": "*"}`, which scopes it to authenti
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sts_vpc_endpoint_policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sts_vpc_endpoint_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The default endpoint policy (`"Principal": "*"`, `"Action": "*"`, `"Resource": "*"`) is the unrestricted policy AWS attaches when you attach none, as the page states; it is intentionally broad and should be replaced by a custom endpoint policy for production use.
 - The organization, account, and action examples use `"Principal": "*"` or `{"AWS": "*"}` only together with conditions (`aws:PrincipalOrgID`, `aws:PrincipalAccount`, `aws:ResourceOrgID`, `aws:ResourceAccount`); `o-exampleorgid`, `111122223333`, and `444455556666` are placeholders to replace with your own values.
+- Corrected from the official docs: the sentence introducing the "Restrict to specific AWS STS actions" example is reworded in the body (the source says it is "both scoped to roles in your organization"); the policy JSON itself is unchanged.
 - Source inconsistency: the source says the "Restrict to specific AWS STS actions" example is "both scoped to roles in your organization", and the "Allow all AWS STS actions for your organization" / "specific accounts" examples are described as limiting access to your organization or accounts. In the policy JSON, only the caller side is organization- or account-scoped for authenticated principals (`aws:PrincipalOrgID` / `aws:PrincipalAccount` with `"Resource": "*"`), so an in-organization caller can still assume a role outside the organization through this endpoint; only the federated statements restrict the target role (`aws:ResourceOrgID` / `aws:ResourceAccount`). To limit the target role for authenticated callers as well, add a resource-side condition to the first statement yourself; the role's trust policy and the caller's identity policies remain the primary controls.
 - The final example starts from a broad Allow (`"Action": "*"`) and relies on a targeted Deny, as the page explains; review it against your own requirements before use.
 
