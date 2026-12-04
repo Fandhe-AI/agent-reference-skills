@@ -31,26 +31,12 @@ Use the following procedure to delete your IAM Identity Center instance.
 
 1. In the **Delete IAM Identity Center configuration** dialog, select each checkbox to acknowledge you understand that your data will be deleted. Type your IAM Identity Center instance in the text box, and then choose **Confirm**.
 
-Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html
 
-```json
-{
-
-    "Version":"2012-10-17",
-    "Statement" : [
-        {
-            "Sid": "DenyMemberAccountInstances",
-            "Effect": "Deny",
-            "Action": "sso:CreateInstance",
-            "Resource": "*",
-            "Condition": {
-                 "StringNotEquals": {
-                    "aws:PrincipalAccount": [{{"<ALLOWED-ACCOUNT-ID>"}}]
-                }
-            }
-        }
-    ]
-}
+```bash
+aws sso-admin add-region \
+    --instance-arn arn:aws:sso:::instance/ssoins-1234567890abcdef \
+    --region-name eu-west-1
 ```
 
 ## Notes
@@ -60,9 +46,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/con
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes | ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
 - Adapted (not in the official docs): the source says "| ![](https://docs.aws.amazon.com/singlesignon/latest/userguide/images/icon-yes.png) Yes |"; the decorative icon images in the table cells are not reproduced (the Yes / No text is kept).
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page deletes an instance of IAM Identity Center, the counterpart of creating one, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
-- Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
-- Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; this page states that replicated Regions must be removed before the instance is deleted, and the borrowed command shows how an additional Region is added to an instance (the Regions you must remove first).
 
 ## Related
 

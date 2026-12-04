@@ -27,7 +27,7 @@ The following tables describe quotas within IAM Identity Center. Quota increase 
 | Number of permission sets allowed in IAM Identity Center | 3,500 | Yes | 
 | Number of provisioned permission sets allowed per AWS account  | 500 | Yes | 
 | Number of inline policies per permission set | 1 | No | 
-| Number of AWS managed and customer managed policies per permission set | 251 | No | 
+| Number of AWS managed and customer managed policies per permission set | 25<sup>1</sup> | No | 
 | Maximum size of inline policy per permission set | 32,768 bytes.<br />Maximum size of non-whitespace characters in the inline policy per permission set is 10,240 bytes. | No | 
 | Number of IAM roles (permission sets) in the AWS account that can be updated at a time | 1 | No | 
 
@@ -85,34 +85,18 @@ If your IAM Identity Center instance is enabled in multiple AWS Regions, the req
 
 \*\* The[`ProvisionPermissionSet`](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ProvisionPermissionSet.html) API operation can provision a permission set using the option `ALL_PROVISIONED_ACCOUNTS` to, at most, 3,500 AWS accounts. If you need to provision a permission set to more than 3,500 AWS accounts, you can use the `ProvisionPermissionSet` API operation with the `AWS_ACCOUNT` option, which provisions the permission set in a single AWS account. You can make up to three concurrent calls to `ProvisionPermissionSet`.
 
-Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html
 
-```json
-{
-
-    "Version":"2012-10-17",
-    "Statement" : [
-        {
-            "Sid": "DenyMemberAccountInstances",
-            "Effect": "Deny",
-            "Action": "sso:CreateInstance",
-            "Resource": "*",
-            "Condition": {
-                 "StringNotEquals": {
-                    "aws:PrincipalAccount": [{{"<ALLOWED-ACCOUNT-ID>"}}]
-                }
-            }
-        }
-    ]
-}
+```bash
+aws sso-admin add-region \
+    --instance-arn arn:aws:sso:::instance/ssoins-1234567890abcdef \
+    --region-name eu-west-1
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/limits.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/limits.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists quotas, including "Total number of instances of IAM Identity Center per account", and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
-- Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
-- Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page lists the quota "Total number of AWS Regions enabled for a single IAM Identity Center instance", and the borrowed command adds a Region to an instance (counts against that quota).
 
 ## Related
 

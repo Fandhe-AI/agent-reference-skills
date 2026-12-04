@@ -26,7 +26,7 @@ The steps in this tutorial help guide you through establishing the SAML connecti
 
 ### Considerations
 - Before you configure SCIM provisioning between Google Workspace and IAM Identity Center, we recommend that you first review [Considerations for using automatic provisioning](https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html#auto-provisioning-considerations).
-- SCIM automatic synchronization from Google Workspace is currently limited to user provisioning. Automatic group provisioning is not supported at this time. Groups can be manually created with AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or AWS Identity and Access Management (IAM) API [CreateGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html). Alternatively, you can use [ssosync](https://github.com/awslabs/ssosync) to synchronize Google Workspace users and groups into IAM Identity Center.
+- SCIM automatic synchronization from Google Workspace is currently limited to user provisioning. Automatic group provisioning is not supported at this time. Groups can be manually created with AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or Identity Store API [CreateGroup](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_CreateGroup.html). Alternatively, you can use [ssosync](https://github.com/awslabs/ssosync) to synchronize Google Workspace users and groups into IAM Identity Center.
 - Every Google Workspace user must have a **First name**, **Last name**, **Username** and **Display name** value specified.
 - Each Google Workspace user has only a single value per data attribute, such as email address or phone number. Any users that have multiple values will fail to synchronize. If there are users that have multiple values in their attributes, remove the duplicate attributes before attempting to provision the user in IAM Identity Center. For example, only one phone number attribute can be synchronized, since the default phone number attribute is "work phone", use the "work phone" attribute to store the user's phone number, even if the phone number for the user is a home phone or a mobile phone.
 - Attributes are still synchronized if the user is disabled in IAM Identity Center, but still active in Google Workspace.
@@ -220,7 +220,7 @@ The following steps are only required to grant access to AWS accounts only. Thes
 
       You are returned to the AWS accounts page. A notification message informs you that your AWS account has been reprovisioned and the updated permission set applied. When the user sign in they will have the option of choosing the {{AdministratorAccess}} role.
 > [!NOTE]
-> SCIM automatic synchronization from Google Workspace only supports provisioning users. Automatic group provisioning is not supported at this time. You cannot create groups for your Google Workspace users using the AWS Management Console. After provisioning users, you can create groups using AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or IAM API [CreateGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html).
+> SCIM automatic synchronization from Google Workspace only supports provisioning users. Automatic group provisioning is not supported at this time. You cannot create groups for your Google Workspace users using the AWS Management Console. After provisioning users, you can create groups using AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or the Identity Store API [CreateGroup](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_CreateGroup.html).
 
 #### Step 2: Google Workspace: Confirm Google Workspace users access to AWS resources
 
@@ -241,7 +241,7 @@ The following steps are only required to grant access to AWS accounts only. Thes
 ### Next steps
 
 Now that you've configured Google Workspace as an identity provider and provisioned users in IAM Identity Center, you can:
-- Use the AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or IAM API [CreateGroup](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_CreateGroup.html) to create groups for your users.
+- Use the AWS CLI Identity Store [create-group](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/identitystore/create-group.html) command or the Identity Store API [CreateGroup](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_CreateGroup.html) to create groups for your users.
 
   Groups are useful when assigning access to AWS accounts and applications. Rather than assign each user individually, you give permissions to a group. Later, as you add or remove users from a group, the user dynamically gets or loses access to accounts and applications that you assigned to the group.
 - Configure permissions based on job functions, see [Create a permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/howtocreatepermissionset.html).
@@ -266,6 +266,7 @@ The following resources can help you troubleshoot as you work with AWS:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-gwp.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Corrected from the official docs: the source links the IAM API CreateGroup (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html) for creating IAM Identity Center groups; IAM CreateGroup creates an IAM group and takes no identity store ID, so the Identity Store API CreateGroup (https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_CreateGroup.html) is named instead.
 
 ## Related
 
