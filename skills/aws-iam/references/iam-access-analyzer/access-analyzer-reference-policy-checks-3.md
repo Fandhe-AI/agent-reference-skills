@@ -1256,7 +1256,7 @@ For example, assume that you want to deny access to untag delete specific resour
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- This page is part 3 of 4 of one official page; the sections are kept in the source order and the check headings are demoted by one level. Part 4 is not included yet; read the remaining checks on the official page (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html).
+- This page is part 3 of 4 of one official page; the sections are kept in the source order and the check headings are demoted by one level.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Issue code: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
 - Corrected from the official docs: the source says "**Finding type: **"; the space before the closing ** is moved after it (** ) so that the bold label renders; the wording is unchanged.
@@ -1275,5 +1275,6 @@ For example, assume that you want to deny access to untag delete specific resour
 - [README](./README.md)
 - [IAM policy validation check reference (part 1 of 4)](./access-analyzer-reference-policy-checks-1.md)
 - [IAM policy validation check reference (part 2 of 4)](./access-analyzer-reference-policy-checks-2.md)
+- [IAM policy validation check reference (part 4 of 4)](./access-analyzer-reference-policy-checks-4.md)
 - [Validate policies with IAM Access Analyzer](./access-analyzer-policy-validation.md)
 - [Checks for validating policies](./access-analyzer-checks-validating-policies.md)

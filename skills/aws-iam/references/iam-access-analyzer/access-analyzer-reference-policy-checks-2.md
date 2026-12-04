@@ -1284,5 +1284,6 @@ Update the condition value to one of the four values DynamoDB provides: `ALL_ATT
 - [README](./README.md)
 - [IAM policy validation check reference (part 1 of 4)](./access-analyzer-reference-policy-checks-1.md)
 - [IAM policy validation check reference (part 3 of 4)](./access-analyzer-reference-policy-checks-3.md)
+- [IAM policy validation check reference (part 4 of 4)](./access-analyzer-reference-policy-checks-4.md)
 - [Validate policies with IAM Access Analyzer](./access-analyzer-policy-validation.md)
 - [Checks for validating policies](./access-analyzer-checks-validating-policies.md)
