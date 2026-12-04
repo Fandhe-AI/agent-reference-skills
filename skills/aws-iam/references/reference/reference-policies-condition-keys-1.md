@@ -1137,6 +1137,8 @@ For example, you can attach the following identity-based policy to an IAM role t
 
 ## Related
 
+- [AWS global condition context keys (part 2 of 3)](./reference-policies-condition-keys-2.md)
+- [AWS global condition context keys (part 3 of 3)](./reference-policies-condition-keys-3.md)
 - [IAM JSON policy elements: Condition operators](./reference-policies-elements-condition-operators.md)
 - [Conditions with multiple context keys or values](./reference-policies-condition-logic-multiple-context-keys-or-values.md)
 - [Single-valued vs. multivalued context keys](./reference-policies-condition-single-vs-multi-valued-context-keys.md)
