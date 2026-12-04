@@ -121,7 +121,7 @@ For more information, see [Configuration and credential file settings in the AWS
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `varname` | string | no | The name of the config value to retrieve. |
+| `varname` | string | yes | The name of the config value to retrieve. |
 | `--sso-session` | string | no | The name of the sub-section from which to retrieve a value. |
 | `--services` | string | no | The name of the sub-section from which to retrieve a value. |
 

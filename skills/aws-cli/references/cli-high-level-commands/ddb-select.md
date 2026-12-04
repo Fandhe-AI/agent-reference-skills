@@ -109,7 +109,7 @@ For more information, see [Querying tables in DynamoDB](https://docs.aws.amazon.
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `table_name` | string | no | See below. |
+| `table_name` | string | yes | See below. |
 | `--index-name` | string | no | See below. |
 | `--projection` | string | no | See below. |
 | `--filter` | string | no | See below. |

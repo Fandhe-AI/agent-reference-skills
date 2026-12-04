@@ -124,8 +124,8 @@ For more information, see [DynamoDB condition expression CLI example](https://do
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `table_name` | string | no | See below. |
-| `items` | string | no | See below. |
+| `table_name` | string | yes | See below. |
+| `items` | string | yes | See below. |
 | `--condition` | string | no | See below. |
 
 ### `table_name`

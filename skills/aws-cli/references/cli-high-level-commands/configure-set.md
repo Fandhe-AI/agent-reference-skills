@@ -97,8 +97,10 @@ region = us-west-2
 
 To update the profiles that match the pattern “testing\*”, use the following command.
 
+Adapted (not in the official docs): `grep 'testing*'` is not anchored and also matches `testin` and `production-testing`; `grep '^testing'` matches the stated prefix pattern.
+
 ```bash
-aws configure list-profiles | grep 'testing*' | xargs -I {} aws configure set cli_pager '' --profile {}
+aws configure list-profiles | grep '^testing' | xargs -I {} aws configure set cli_pager '' --profile {}
 ```
 
 will produce the following updated config file:
@@ -140,8 +142,8 @@ For more information, see [Configuration and credential file settings in the AWS
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `varname` | string | no | The name of the config value to set. |
-| `value` | string | no | See below. |
+| `varname` | string | yes | The name of the config value to set. |
+| `value` | string | yes | See below. |
 | `--sso-session` \| `--services` | string | no | The name of the sub-section to configure. |
 
 ### `value`
@@ -156,6 +158,7 @@ The name of the sub-section to configure.
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/set.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/set.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
+- Corrected from the official docs: the profile-pattern example uses `grep '^testing'` (anchored prefix match) instead of `grep 'testing*'`.
 - The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The example keys are the AWS placeholder values from the source (`EXAMPLE`).
 
