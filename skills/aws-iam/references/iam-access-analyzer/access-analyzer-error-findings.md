@@ -178,7 +178,7 @@ After making changes to address the underlying issues, IAM Access Analyzer will 
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-error-findings.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-error-findings.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the `PRINCIPAL_LIMIT_EXCEEDED` entry says the error finding is marked as resolved, while the "Resolving error findings" section of the same page says it is removed completely instead of changing to a resolved finding. Treat removal as the behavior to expect and confirm resolution by checking that the error finding no longer appears in the findings list.
-- Adapted: `//` comments in the source JSON examples are not valid JSON, so they are removed from the fences and the allowed values (`INTERNAL_ERROR`, `ACCESS_DENIED`) are stated in the `Adapted` line before each fence.
+- Adapted (not in the official docs): `//` comments in the source JSON examples are not valid JSON, so they are removed from the fences and the allowed values (`INTERNAL_ERROR`, `ACCESS_DENIED`) are stated in the `Adapted` line before each fence.
 
 ## Related
 
