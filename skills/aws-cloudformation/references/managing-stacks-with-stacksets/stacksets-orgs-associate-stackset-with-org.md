@@ -60,7 +60,7 @@ Before you create a StackSet with service-managed permissions, consider the foll
    - To deploy to all accounts in your organization, choose **Deploy to organization**.
    - To deploy to all accounts in specific OUs, choose **Deploy to organizational units (OUs)**. Choose **Add an OU**, and then paste the target OU ID in the text box. Repeat for each new target OU.
 
-   If you chose **Deploy to organizational units (OUs)**, for **Account filter type**, you can set your deployment targets to be specific individual accounts by choosing one of the following options and providing account numbers. The **Union** filter type isn't supported when you create stack instances (`CreateStackInstances`); to deploy to additional individual accounts beyond the specified OUs, use a separate operation that supports `UNION`, such as `UpdateStackInstances`.
+   If you chose **Deploy to organizational units (OUs)**, for **Account filter type**, you can set your deployment targets to be specific individual accounts by choosing one of the following options and providing account numbers. The **Union** filter type isn't supported when you create stack instances (`CreateStackInstances`); to create stack instances in additional individual accounts, call `CreateStackInstances` with the OUs that contain those accounts, set `AccountFilterType=INTERSECTION`, and list the target account IDs. `UpdateStackInstances` can't create new stack instances; it only updates stack instances that already exist.
    - **None** (default) – Deploy stacks to all accounts in the specified OUs.
    - **Intersection** – Deploy stacks to specific individual accounts within the selected OUs.
    - **Difference** – Deploy stacks to all accounts in the selected OUs except for specific accounts.

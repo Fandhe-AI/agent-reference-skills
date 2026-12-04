@@ -53,7 +53,7 @@ For more information about creating and managing StackSets with service-managed 
 
 A *stack instance* is a reference to a stack in a target account within a Region. A stack instance can exist without a stack. For example, if the stack couldn't be created for some reason, the stack instance shows the reason for stack creation failure. A stack instance associates with only one StackSet.
 
-The following figure shows the logical relationships between StackSets, stack operations, and stacks. When you update a StackSet, *all* associated stack instances update throughout all accounts and Regions.
+The following figure shows the logical relationships between StackSets, stack operations, and stacks. When you update a StackSet and don't specify `DeploymentTargets` or `Regions`, all associated stack instances update throughout all accounts and Regions. If you specify them to limit the update, only the stack instances in those accounts and Regions update; when the update changes the template or parameters, the stack instances left out of the update are marked `OUTDATED` until you update them.
 
 ### StackSet operations
 
