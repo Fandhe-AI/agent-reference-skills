@@ -892,7 +892,7 @@ mcpTarget.grantSync(syncFunction);
 
 - API Gateway Target
 
-Adapted (not in the official docs): RestApi にメソッドが無いと合成時検証で拒否されるため、toolFilters の `/pets/*` に対応するリソースとメソッド（MockIntegration 付き）を追加した。
+Adapted (not in the official docs): synthesis validation rejects a RestApi with no methods, so a resource and methods (with `MockIntegration`) matching the `/pets/*` tool filter were added.
 
 ```typescript fixture=default
 const gateway = new agentcore.Gateway(this, "MyGateway", {
@@ -906,9 +906,6 @@ const pets = api.root.addResource('pets');
 const pet = pets.addResource('{petId}');
 pet.addMethod('GET', new apigateway.MockIntegration());
 pet.addMethod('POST', new apigateway.MockIntegration());
-const pets = api.root.addResource('pets');
-const pet = pets.addResource('{petId}');
-pet.addMethod('GET', new apigateway.MockIntegration());
 
 // Uses IAM authorization for outbound auth by default
 const apiGatewayTarget = gateway.addApiGatewayTarget("MyApiGatewayTarget", {
@@ -1045,7 +1042,7 @@ const mcpTarget = agentcore.GatewayTarget.forMcpServer(this, "MyMcpServer", {
 
 - API Gateway Target
 
-Adapted (not in the official docs): RestApi にメソッドが無いと合成時検証で拒否されるため、toolFilters の `/pets/*` に対応するリソースとメソッド（MockIntegration 付き）を追加した。
+Adapted (not in the official docs): synthesis validation rejects a RestApi with no methods, so a resource and methods (with `MockIntegration`) matching the `/pets/*` tool filter were added.
 
 ```typescript fixture=default
 const gateway = new agentcore.Gateway(this, "MyGateway", {
@@ -1055,6 +1052,10 @@ const gateway = new agentcore.Gateway(this, "MyGateway", {
 const api = new apigateway.RestApi(this, 'MyApi', {
   restApiName: 'my-api',
 });
+const pets = api.root.addResource('pets');
+const pet = pets.addResource('{petId}');
+pet.addMethod('GET', new apigateway.MockIntegration());
+pet.addMethod('POST', new apigateway.MockIntegration());
 
 // Create a gateway target using the static factory method
 const apiGatewayTarget = agentcore.GatewayTarget.forApiGateway(this, "MyApiGatewayTarget", {
