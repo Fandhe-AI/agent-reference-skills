@@ -19,20 +19,20 @@ AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer G
 ```text
 skills/aws-cdk/
   SKILL.md
-  LICENSE.md                                  # ライセンス・帰属表示
+  LICENSE.md                                  # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     overview/                                 # 概要・CLI・deploy・移行・トラブルシューティング
-    getting-started/                          # 前提条件・最初の app・言語別ガイド・サンプル
-    core-concepts/                            # 言語・app・stack・stage・construct・環境・token・context
-    developing-cdk-applications/              # 環境設定・escape hatch・IAM grant・validation・テスト・best practices
-    deploying-cdk-applications/               # synthesis・bootstrap・CDK Pipelines・asset・refactor・migrate
+    getting-started/                          # 前提条件・最初の CDK app・言語別ガイド・サンプル・動画
+    core-concepts/                            # 言語・app・stack・stage・construct・環境・bootstrap・token・context・aspects
+    developing-cdk-applications/              # 環境設定・escape hatch・IAM grant・validation・Blueprints・テスト・how-to・best practices
+    deploying-cdk-applications/               # synthesis・bootstrap のカスタマイズ・CDK Pipelines・asset・refactor・migrate・deploy のトラブルシュート
     configure-security-credentials/           # CDK CLI の認証情報・IAM Identity Center の例
     configure-plugins/                        # CDK Toolkit plugin
     aws-cdk-cli-command-reference/            # `cdk` 各コマンドの引数・オプション・例
-    cdk-toolkit-library/                      # `@aws-cdk/toolkit-lib` の actions・IoHost・messages
-    tools-that-work-with-the-cdk/             # SAM CLI・AWS Emulator
+    cdk-toolkit-library/                      # `@aws-cdk/toolkit-lib` の actions・cloud assembly source・IoHost・messages
+    tools-that-work-with-the-cdk/             # SAM CLI・AWS Emulator によるローカルテスト
     security/                                 # IAM・セキュリティ
-    versioning-and-stability/                 # サポート対象の Node.js
+    versioning-and-stability/                 # サポート対象の Node.js の版
     telemetry/                                # usage data・CLI telemetry
     construct-library/                        # Construct Library のモジュール README
 ```
