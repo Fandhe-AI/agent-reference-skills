@@ -164,7 +164,7 @@ arn:{{partition}}:{{service}}:{{region}}:{{account-id}}:{{resource-type}}:{{reso
 - Part 1 of 4 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html (retrieved 2026-12-02): the source page has no code; the "Resource-level permissions" column refers to specifying individual resources by ARN, and this is the ARN format.
-- The service icon images and the in-page footnote links (`#swwiam_footnotes_...`) in the table cells are kept exactly as in the source so the row-split table rows stay verbatim; MD045 and MD051 are therefore disabled for this file.
+- The service icon images and the in-page footnote links (`#swwiam_footnotes_...`) in the table cells are kept exactly as in the source so the row-split table rows stay verbatim; MD045 and MD051 are therefore disabled for this file. The footnote anchors are not reproduced in this page; each `([Info](#swwiam_footnotes_<id>))` link refers to the footnote with that id on the official page, at `https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html#swwiam_footnotes_<id>` (replace `<id>` with the id in the link).
 
 <!-- markdownlint-disable-file MD045 MD051 -->
 
