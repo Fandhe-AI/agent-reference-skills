@@ -50,10 +50,12 @@ The following `presign` example generates a pre-signed URL for a specified bucke
 aws s3 presign s3://amzn-s3-demo-bucket/test2.txt
 ```
 
+Adapted (not in the official docs): the output URL path is corrected from `/key` to `/test2.txt` to match the object key in the command.
+
 Output:
 
 ```
-https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAEXAMPLE123456789%2F20210621%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210621T041609Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=EXAMPLE1234494d5fba3fed607f98018e1dfc62e2529ae96d844123456
+https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/test2.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAEXAMPLE123456789%2F20210621%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210621T041609Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=EXAMPLE1234494d5fba3fed607f98018e1dfc62e2529ae96d844123456
 ```
 
 **Example 2: To create a pre-signed URL with a custom lifetime that links to an object in an S3 bucket**
@@ -65,10 +67,12 @@ aws s3 presign s3://amzn-s3-demo-bucket/test2.txt \
     --expires-in 604800
 ```
 
+Adapted (not in the official docs): the output URL path is corrected from `/key` to `/test2.txt` to match the object key in the command.
+
 Output:
 
 ```
-https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAEXAMPLE123456789%2F20210621%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210621T041609Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=EXAMPLE1234494d5fba3fed607f98018e1dfc62e2529ae96d844123456
+https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/test2.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAEXAMPLE123456789%2F20210621%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210621T041609Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=EXAMPLE1234494d5fba3fed607f98018e1dfc62e2529ae96d844123456
 ```
 
 For more information, see [Share an Object with Others](https://docs.aws.amazon.com/AmazonS3/latest/dev/ShareObjectPreSignedURL.html) in the *Amazon S3 Developer Guide*.
@@ -89,6 +93,7 @@ For more information, see [Share an Object with Others](https://docs.aws.amazon.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/s3/presign.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - `aws s3` is the AWS CLI's high-level command set for Amazon S3; the S3 API itself is covered by the aws-s3 skill. Cloudflare R2 (cloudflare-storage), Cloud Storage (gcp-storage), and Supabase Storage (supabase) are different services.
+- Corrected from the official docs: the example outputs show the URL path `/key`, but the commands presign `test2.txt`; both output URLs use `/test2.txt` here.
 
 ## Related
 
