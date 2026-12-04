@@ -633,6 +633,8 @@ const resource = api.root.addResource('v1');
 
 You can define more parameters on the integration to tune the behavior of API Gateway
 
+Adapted (not in the official docs): `Access-Control-Allow-Origin` is a specific origin (`https://app.example.com`) instead of `'*'`, because browsers reject a wildcard origin on credentialed responses.
+
 ```ts
 declare const hello: lambda.Function;
 
@@ -670,7 +672,7 @@ const integration = new apigateway.LambdaIntegration(hello, {
         // - Destination parameters (the key) are the response parameters (used in mappings)
         // - Source parameters (the value) are the integration response parameters or expressions
         'method.response.header.Content-Type': "'application/json'",
-        'method.response.header.Access-Control-Allow-Origin': "'*'",
+        'method.response.header.Access-Control-Allow-Origin': "'https://app.example.com'",
         'method.response.header.Access-Control-Allow-Credentials': "'true'"
       }
     },
@@ -684,7 +686,7 @@ const integration = new apigateway.LambdaIntegration(hello, {
       },
       responseParameters: {
           'method.response.header.Content-Type': "'application/json'",
-          'method.response.header.Access-Control-Allow-Origin': "'*'",
+          'method.response.header.Access-Control-Allow-Origin': "'https://app.example.com'",
           'method.response.header.Access-Control-Allow-Credentials': "'true'"
       }
     }
@@ -1052,8 +1054,8 @@ as input and returns an IAM policy as output. A request-based Lambda authorizer 
 the identity sources in a series of values pulled from the request, from the headers, stage variables, query strings, and the context.
 
 API Gateway interacts with the authorizer Lambda function handler by passing input and expecting the output in a specific format.
-The event object that the handler is called with contains the body of the request and the `methodArn` from the request to the
-API Gateway endpoint. The handler is expected to return the `principalId` (i.e. the client identifier) and a `policyDocument` stating
+The event object that the handler is called with contains the headers, path, query string parameters, `requestContext` and the `methodArn` from the request to the
+API Gateway endpoint (it does not contain the request body). The handler is expected to return the `principalId` (i.e. the client identifier) and a `policyDocument` stating
 what the client is authorizer to perform.
 See [here](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html) for a detailed specification on
 inputs and outputs of the Lambda handler.
@@ -1188,6 +1190,13 @@ new apigateway.DomainName(this, 'domain-name', {
 Instructions for configuring your trust store can be found [here](https://aws.amazon.com/blogs/compute/introducing-mutual-tls-authentication-for-amazon-api-gateway/).
 
 ## Notes
+
+### Corrections for the integration response example
+
+- Source: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-template-reference.html (retrieved 2026-12-04)
+- CORS: the official example returns `Access-Control-Allow-Origin: '*'` together with `Access-Control-Allow-Credentials: 'true'`. Browsers reject that combination, so the example above names a specific origin. Alternatively, drop the `Access-Control-Allow-Credentials` header and keep `'*'`.
+- VTL escaping: `$util.escapeJavaScript()` turns a single quote into `\'`, which is not valid JSON. When the template output must be JSON, append `.replaceAll("\\'", "'")` to the VTL expression (for example `$util.escapeJavaScript($input.body).replaceAll("\\'", "'")`). Because the examples build the template with `JSON.stringify`, write the template as a plain string rather than `JSON.stringify` when applying this correction, so the VTL quotes are not escaped.
+- Request authorizer: for REST APIs the Lambda REQUEST authorizer event contains headers, path, query string parameters, stage variables and `requestContext`, not the request body. Validate the body in the backend integration.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html
