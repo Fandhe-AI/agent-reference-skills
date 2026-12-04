@@ -164,7 +164,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-audit-guide.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page includes "Review your AWS account credentials" (root user access keys), and the borrowed policy is the `IAMAuditRootUserCredentials` AWS managed policy used to audit root user credentials.
-- Caution: the borrowed policy is an AWS managed policy shown as published; its `"Resource": "*"` statements are intentionally broad and must be narrowed for real use.
+- Caution: the borrowed policy is an AWS managed policy shown as published; its `"Resource": "*"` / `NotAction` Deny statements are intentionally broad and must not be narrowed or replaced: root-task policies are the AWS managed policy that `sts:AssumeRoot` requires as `TaskPolicyArn` (a customer managed policy cannot substitute).
 
 ## Related
 

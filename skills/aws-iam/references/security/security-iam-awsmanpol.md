@@ -409,7 +409,8 @@ View details about updates to IAM and AWS managed policies since the service beg
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the six JSON policies are transcriptions of published AWS managed policies and include broad statements (`"Resource": "*"`, `access-analyzer:*`, `arn:aws:iam::*:root`); they are intentionally broad, and for real use should be narrowed as customer managed policies.
+- Caution: the six JSON policies are transcriptions of published AWS managed policies and include broad statements (`"Resource": "*"`, `access-analyzer:*`, `arn:aws:iam::*:root`). Distinguish two cases: the Allow statements of `IAMAccessAnalyzer*`-type policies can be narrowed in a customer managed policy, but the root-task policies (`IAMAuditRootUserCredentials`, `IAMCreateRootUserPassword`, `IAMDeleteRootUserCredentials`, `S3UnlockBucketPolicy`, `SQSUnlockQueuePolicy`) are Deny-only session policies whose `Resource` / `NotAction` / `NotResource` scope must not be narrowed or replaced. The `TaskPolicyArn` of `sts:AssumeRoot` must be the specified AWS managed policy and cannot be swapped for a customer managed policy (see `references/api/sts/operations-1.md`).
+- Reading the `NotAction` Deny statement `DenyAllOtherActionsOnAnyResource` in the root-task policies: the actions listed in `NotAction` are excluded from this Deny (they remain usable), and every other action on every resource is denied. The "Permissions groupings" lines for that statement ("Denies access ... for all resources") are verbatim from the source and mean "denies all actions other than the listed ones". The second Deny statement (`NotResource: arn:aws:iam::*:root`) then denies the listed actions on resources other than the root user.
 
 ## Related
 

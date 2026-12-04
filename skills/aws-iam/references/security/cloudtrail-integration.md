@@ -90,7 +90,7 @@ The following table shows how CloudTrail logs different user identity informatio
 | Principal type | STS API | User identity in CloudTrail log for caller's account | User identity in CloudTrail log for the assumed role's account | User identity in CloudTrail log for the role's subsequent API calls |
 | --- | --- | --- | --- | --- |
 | AWS account root user credentials | GetSessionToken | Root user identity | Role owner account is same as calling account | Root user identity |
-| AWS account root user credentials | AssumeRoot | Root user session | Account number and principal ID (if a user) | Root user session |
+| IAM user or IAM role in the management account or delegated administrator account (not root user credentials) | AssumeRoot | Root user session | Account number and principal ID (if a user) | Root user session |
 | IAM user | GetSessionToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
 | IAM user | GetFederationToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
 | IAM user | AssumeRole | IAM user identity | Account number and principal ID (if a user), or AWS service principal | Role identity only (no user) |
@@ -167,7 +167,7 @@ The following example shows a CloudTrail log entry for a request made for the IA
 }
 ```
 
-From this event information, you can determine that the request was made to get a user policy named `ReadOnlyAccess-JaneDoe-201407151307` for user `JaneDoe`, as specified in the `requestParameters` element. You can also see that the request was made by an IAM user named `JaneDoe` on July 15, 2014 at 9:40 PM (UTC). In this case, the request originated in the AWS Management Console, as you can tell from the `userAgent` element.
+From this event information, you can determine that the request was made to get a user policy named `ExamplePoliccyName` for user `ExampleIAMUserName`, as specified in the `requestParameters` element. You can also see that the request was made by an assumed role session (`userIdentity` type `AssumedRole`, role `Admin`, session `Role-Session-Name`) on September 9, 2024 at 17:51:44 UTC. In this case, the request originated from the AWS CLI, as you can tell from the `userAgent` element.
 
 ### Example AWS STS API events in CloudTrail log
 
@@ -644,7 +644,7 @@ The following example shows a CloudTrail log entry for an AWS STS request made t
 }
 ```
 
-For comparison, the following example shows a CloudTrail log entry for an AWS STS request made to the Regional endpoint (`https://sts.us-west-2.amazonaws.com`) that was served by the Regional endpoint in the Europe (Stockholm) Region - eu-north-1. The `endpointType` field value of `regional` indicates that the AWS STS request was served by the global endpoint in the Europe (Stockholm) Region.
+For comparison, the following example shows a CloudTrail log entry for an AWS STS request made to the Regional endpoint (`https://sts.eu-north-1.amazonaws.com`) in the Europe (Stockholm) Region - eu-north-1. The `endpointType` field value of `regional` indicates that the AWS STS request was served by the Regional endpoint in the Europe (Stockholm) Region.
 
 ```json
 {
@@ -954,6 +954,9 @@ Only a very small number of IAM roles are on the allow list for the legacy behav
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-logging-and-monitoring.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-logging-and-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01): merged as "Logging and monitoring in AWS Identity and Access Management" (decision 2026-12-02).
+- Source inconsistency: the source prose for the `GetUserPolicy` example says the request was for policy `ReadOnlyAccess-JaneDoe-201407151307` of user `JaneDoe`, made by an IAM user on July 15, 2014 from the AWS Management Console; the source JSON shows `ExampleIAMUserName` / `ExamplePoliccyName`, an `AssumedRole` identity, 2024-09-09 and an `aws-cli` user agent. This page describes the JSON.
+- Source inconsistency: the source prose for the Regional endpoint example gives `https://sts.us-west-2.amazonaws.com` and says `regional` means served by the global endpoint; the source JSON shows `clientProvidedHostHeader` `sts.eu-north-1.amazonaws.com`. This page follows the JSON and describes `endpointType` `regional` as a Regional endpoint.
+- Source inconsistency: the source table lists the `AssumeRoot` principal type as "AWS account root user credentials"; the STS API reference and the privileged-task guide state that `AssumeRoot` is called by an IAM user or role in the management account or delegated administrator account and returns root user session credentials. This page follows the latter.
 - Adapted from the official docs: in the AuthorizeOAuth2Access and CreateOAuth2Token examples, the real-looking account ID, principal ID, session names and public source IP addresses were replaced with this page's own placeholders (111122223333, AROA123456789EXAMPLE, developer, 192.0.2.0).
 
 ## Related
