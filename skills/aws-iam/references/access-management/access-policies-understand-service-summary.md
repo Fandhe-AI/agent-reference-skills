@@ -14,6 +14,8 @@ You can view a service summary for each service listed in the policy summary tha
 
 The example below is the service summary for Amazon S3 actions that are allowed from a policy summary. The actions for this service are grouped by access level. For example, 35 **Read** actions are defined out of the total 52 **Read** actions available for the service.
 
+![Service summary dialog image.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-action-dialog.png)
+
 The service summary page for a managed policy includes the following information:
 
 1. If the policy does not grant permissions to all the actions, resources, and conditions defined for the service in the policy, then a warning banner appears at the top of the page. The service summary then includes details about the problem. To learn how policy summaries help you to understand and troubleshoot the permissions that your policy grants, see [My policy does not grant the expected permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html#policy-summary-not-grant-permissions).
@@ -70,7 +72,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-service-summary.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-service-summary.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed. The page explains the service summary of Amazon S3 actions, and the borrowed policy is an example with Amazon S3 statements.
-- The screenshots and diagrams of the source page are not reproduced; the text that refers to them is kept as in the source.
+- The console screenshots of the source page are kept as image links to docs.aws.amazon.com; the overview diagram at the top is not reproduced. The text that refers to them is kept as in the source.
 - Caution: the borrowed policy allows `"s3:*"` on `"Resource": ["*"]` (with a `Deny` for the `customer` bucket); it is an intentionally broad official example for demonstrating policy summaries and should be narrowed for real use.
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**(No access) **–"; the space before the closing emphasis markers was removed so that the text is valid Markdown emphasis.

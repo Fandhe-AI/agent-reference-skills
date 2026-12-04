@@ -14,6 +14,8 @@ The policy summary table is grouped into one or more **Uncategorized services**,
 
 In the following example of a policy details page, the **SummaryAllElements** policy is a managed policy (customer managed policy) that is attached directly to the user. This policy is expanded to show the policy summary.
 
+![Policy summary dialog image.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-user-page-dialog.png)
+
 In the preceding image, the policy summary is visible from within the **Policies** page:
 
 1. The **Permissions** tab includes the permissions defined in the policy.
@@ -27,6 +29,8 @@ In the preceding image, the policy summary is visible from within the **Policies
 1. The expanded view shows additional details of the **SummaryAllElements** policy.
 
 The following policy summary table image shows the expanded **SummaryAllElements** policy on the policy details page.
+
+![Policy summary dialog image.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-table-dialog.png)
 
 In the preceding image, the policy summary is visible from within the **Policies** page:
 
@@ -58,6 +62,8 @@ In the preceding image, the policy summary is visible from within the **Policies
 1. **Show remaining services** – Toggle this button to expand the table to include the services that are not defined by the policy. These services are *implicitly denied* (or denied by default) within this policy. However, a statement in another policy might still allow or explicitly deny using the service. The policy summary summarizes the permissions of a single policy. To learn about how the AWS service decides whether a given request should be allowed or denied, see [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html).
 
 When a policy or an element within the policy does not grant permissions, IAM provides additional warnings and information in the policy summary. The following policy summary table shows the expanded **Show remaining services** services on the **SummaryAllElements** policy details page with the possible warnings.
+
+![Policy summary dialog image.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-table-showremaining-dialog.png)
 
 In the preceding image, you can see all services that include defined actions, resources, or conditions with no permissions:
 
@@ -183,7 +189,7 @@ For step-by-step instructions on viewing summaries, see [View policy summaries](
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01): merged as "Policy summaries" (decision 2026-12-02).
-- The screenshots and diagrams of the source page are not reproduced; the text that refers to them is kept as in the source.
+- The console screenshots of the source page are kept as image links to docs.aws.amazon.com; the overview diagram at the top is not reproduced. The text that refers to them is kept as in the source.
 - Caution: the `SummaryAllElements` policy kept in this page is an intentionally flawed demonstration; the source states that it "is not intended for you to use to define permissions in your account. Rather, it is included to demonstrate the errors and warnings that you might encounter while viewing a policy summary". It contains broad statements (`"Resource": ["*"]`, `s3:*`, an `s3:x-amz-acl` condition of `public-read`) and deliberately misspelled names (for example `codedploy`, `s3:DeletObject`, `autoscling`) that are kept as in the source.
 - Adapted from the official docs: the in-page link to the `SummaryAllElements` JSON policy document is written as an absolute URL of this page (`#policy-summary-example-json`, an explicit anchor of the source that this page's headings do not have).
 

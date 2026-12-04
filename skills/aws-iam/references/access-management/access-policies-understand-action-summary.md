@@ -14,6 +14,8 @@ To view an action summary for each action that grants permissions, choose the li
 
 The example below is the action summary for the `PutObject` (Write) action from the Amazon S3 service summary (see [Service summary (list of actions)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-service-summary.html)). For this action, the policy defines multiple conditions on a single resource.
 
+![Action summary dialog image.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-resource-dialog.png)
+
 The action summary page includes the following information:
 
 1. Choose **JSON** to see additional details about the policy, such as viewing the multiple conditions that are applied to the actions. (If you are viewing the action summary for an inline policy that is attached directly to a user, the steps differ. To access the JSON policy document in that case, you must close the action summary dialog box and return to the policy summary.)
@@ -61,7 +63,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-action-summary.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-action-summary.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed. The page explains the action summary of an Amazon S3 action, and the borrowed policy is an example with Amazon S3 statements.
-- The screenshots and diagrams of the source page are not reproduced; the text that refers to them is kept as in the source.
+- The console screenshots of the source page are kept as image links to docs.aws.amazon.com; the overview diagram at the top is not reproduced. The text that refers to them is kept as in the source.
 - Caution: the borrowed policy allows `"s3:*"` on `"Resource": ["*"]` (with a `Deny` for the `customer` bucket); it is an intentionally broad official example for demonstrating policy summaries and should be narrowed for real use.
 
 ## Related
