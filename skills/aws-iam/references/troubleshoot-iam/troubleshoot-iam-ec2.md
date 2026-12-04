@@ -108,9 +108,10 @@ To force the change, you must [disassociate the instance profile](https://docs.a
 
 ## Notes
 
-- Corrected from the official docs: the source refers to an `IamInstanceProfileId` field; the `DescribeInstances` response has no such field, and the ID is at `Reservations[].Instances[].IamInstanceProfile.Id` (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html, retrieved 2026-12-04).
-- Adapted from the official docs: the unauthenticated IMDS GET examples fail with 401 on IMDSv2-required instances; a token-based variant is given (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Corrected from the official docs: the source says "the `IamInstanceProfileId`"; the `DescribeInstances` response has no such field, and https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html (retrieved 2026-12-04) shows the ID at `Reservations[].Instances[].IamInstanceProfile.Id`.
+- Adapted from the official docs: the unauthenticated IMDS GET examples fail with 401 on IMDSv2-required instances; a token-based variant is given (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html, retrieved 2026-12-04).
+- Source inconsistency: the source says "`iam:AddRoleToInstanceProfile` with the resource matching the instance profile ARN (for example, `arn:aws:iam::999999999999:instance-profile/ExampleInstanceProfile`)." as the only permission to verify; https://docs.aws.amazon.com/IAM/latest/APIReference/API_AddRoleToInstanceProfile.html (retrieved 2026-12-04) states that "The caller of this operation must be granted the `PassRole` permission on the IAM role by a permissions policy." An `AccessDenied` error from `AddRoleToInstanceProfile` can therefore also come from a missing `iam:PassRole` on the role being added; also verify `iam:PassRole` with the resource matching the role ARN (for example, `arn:aws:iam::999999999999:role/ExampleRoleName`).
 
 ## Related
 
