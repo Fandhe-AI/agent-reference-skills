@@ -86,7 +86,7 @@ The variable is marked using a `$` prefix followed by a pair of curly braces (`{
 For details about this global condition key, see [aws:PrincipalTag/*tag-key*](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principaltag) in the list of global condition keys.
 
 > [!NOTE]
-> In order to use policy variables, you must include the `Version` element in a statement, and the version must be set to a version that supports policy variables. Variables were introduced in version `2012-10-17`. Earlier versions of the policy language don't support policy variables. If you don't include the `Version` element and set it to an appropriate version date, variables like `${aws:username}` are treated as literal strings in the policy.   
+> In order to use policy variables, you must include the `Version` element in the policy (at the top level, at the same level as `Statement`, not inside a statement), and the version must be set to a version that supports policy variables. Variables were introduced in version `2012-10-17`. Earlier versions of the policy language don't support policy variables. If you don't include the `Version` element and set it to an appropriate version date, variables like `${aws:username}` are treated as literal strings in the policy.   
 > A `Version` policy element is different from a policy version. The `Version` policy element is used within a policy and defines the version of the policy language. A policy version, on the other hand, is created when you change a customer managed policy in IAM. The changed policy doesn't overwrite the existing policy. Instead, IAM creates a new version of the managed policy. To learn more about the `Version` policy element see [IAM JSON policy elements: Version](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html). To learn more about policy versions, see [Versioning IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html).
 
 A policy that allows a principal to get objects from the /David path of an S3 bucket looks like this:
@@ -170,7 +170,7 @@ You can tag IAM resources to simplify discovering, organizing, and tracking your
 
 You can use a policy variable in the `Resource` element, but only in the resource portion of the ARN. This portion of the ARN appears after the fifth colon (:). You can't use a variable to replace parts of the ARN before the fifth colon, such as the service or account. For more information about the ARN format, see [IAM ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns).
 
-To replace part of an ARN with a tag value, surround the prefix and key name with `${ }`. For example, the following Resource element refers to only a bucket that is named the same as the value in the requesting user's department tag.
+To replace part of an ARN with a tag value, surround the prefix and key name with `${ }`. For example, the following Resource element refers to only the objects in the `amzn-s3-demo-bucket` bucket whose object key is the value of the requesting user's department tag.
 
 `"Resource": ["arn:aws:s3:::amzn-s3-demo-bucket/${aws:PrincipalTag/{{department}}}"]`
 
@@ -323,6 +323,7 @@ For more information about policies, see the following:
 
 ## Notes
 
+- Corrected from the official docs: the source says to include the `Version` element "in a statement" and describes the `department` Resource example as a bucket "named the same as" the tag value. `Version: 2012-10-17` is a top-level policy element (placing it inside a `Statement` makes the policy invalid), and the ARN `arn:aws:s3:::amzn-s3-demo-bucket/${aws:PrincipalTag/department}` refers to objects in the fixed bucket `amzn-s3-demo-bucket` keyed by the tag value (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_version.html, retrieved 2026-12-04).
 - Corrected from the official docs: the source describes the `team` example as matching the bucket name and the `dept` example as a request "to add" an object; the policies restrict an object-key prefix inside the fixed bucket and allow only `s3:GetObject`, so the text now says so.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.

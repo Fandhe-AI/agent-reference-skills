@@ -8,11 +8,11 @@ source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_eval
 
 ### Policy evaluation for an IAM role
 
-The following flow chart provides details about how a policy evaluation decision is made for an IAM role within a single account. The flow chart is an image on the official page and is not reproduced here; see https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html for the figure. In short: an explicit `Deny` in any applicable policy ends evaluation with a denial; otherwise at least one applicable `Allow` is needed, and permissions boundaries, session policies and SCPs must also allow the request.
+The following flow chart provides details about how a policy evaluation decision is made for an IAM role within a single account. The flow chart is an image on the official page and is not reproduced here; see https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html for the figure. In short: an explicit `Deny` in any applicable policy ends evaluation with a denial; otherwise at least one applicable `Allow` is needed, and SCPs must also allow the request. Permissions boundaries and session policies act as implicit denies for identity-based permissions, but they do not limit an `Allow` that a resource-based policy grants directly to an IAM user ARN or a role session ARN (an `Allow` granted to a role ARN is limited by them); see the policy evaluation logic page of this skill for the exact cases.
 
 ### Policy evaluation for an IAM user
 
-The following flow chart provides details about how a policy evaluation decision is made for an IAM user within a single account. The figure is on the same official page (see above); the decision logic is the same as for a role, except that no session policy applies.
+The following flow chart provides details about how a policy evaluation decision is made for an IAM user within a single account. The figure is on the same official page (see above); the decision logic is similar to that for a role, except that no session policy applies. The treatment of resource-based policies also differs by principal: an `Allow` granted to an IAM user ARN is not limited by an implicit deny in an identity-based policy or permissions boundary, an `Allow` granted to an IAM role ARN is limited by the permissions boundary and session policy, and an `Allow` granted to an IAM role session ARN is not limited by them (see the policy evaluation logic page of this skill).
 
 ### Example identity-based and resource-based policy evaluation
 
@@ -98,6 +98,7 @@ Assume that he then realizes his mistake and tries to save the file to the `amzn
 
 ## Notes
 
+- Corrected from the official docs: the summaries of the role and user flow charts are editor-written (the figures are not reproduced). They do not say that permissions boundaries and session policies must always `Allow`; a resource-based `Allow` granted directly to a session principal is not limited by their implicit deny (see the policy evaluation logic page of this skill and https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The figures of the source page are not reproduced; the sentences that refer to them are kept as written.
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.

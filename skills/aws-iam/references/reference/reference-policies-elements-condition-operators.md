@@ -259,7 +259,7 @@ Date condition operators let you construct `Condition` elements that restrict ac
 |  `DateGreaterThan`  | Matching after a specific a date and time | 
 |  `DateGreaterThanEquals`  | Matching at or after a specific date and time | 
 
-For example, the following statement contains a `Condition` element that uses the `DateGreaterThan` condition operator with the [`aws:TokenIssueTime`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tokenissuetime) key. This condition specifies that the temporary security credentials used to make the request were issued in 2020. This policy can be updated programmatically every day to ensure that account members use fresh credentials.
+For example, the following statement contains a `Condition` element that uses the `DateGreaterThan` condition operator with the [`aws:TokenIssueTime`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tokenissuetime) key. This condition specifies that the temporary security credentials used to make the request were issued after the specified date and time (2020-01-01T00:00:01Z). The condition has no upper bound, so credentials issued in 2021 or later also match; to limit issuance to a period, add a `DateLessThan` condition on the same key. This policy can be updated programmatically every day to ensure that account members use fresh credentials.
 
 #### JSON
 
@@ -603,6 +603,7 @@ For example, you can use this condition operator to determine whether a user is 
 
 ## Notes
 
+- Corrected from the official docs: the source says the `DateGreaterThan` example matches credentials "issued in 2020"; the condition only checks that `aws:TokenIssueTime` is later than `2020-01-01T00:00:01Z` and has no upper bound.
 - Corrected from the official docs: `arn:aws::cloudfront:...` in the `logs:LogGeneratingResourceArns` evaluation table has an empty service field; it now reads `arn:aws:cloudfront::...`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Callout labels in "Boolean condition operators" were restored from the rendered page (the Markdown twin dropped them).

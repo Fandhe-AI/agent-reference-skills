@@ -534,7 +534,7 @@ It is important to understand that the following `Condition` element is ***not**
 
 This combination of the `Deny` effect, `Bool` element, and `false` value denies requests that can be authenticated using MFA, but were not. This applies only to temporary credentials that support using MFA. This statement does not deny access to requests that are made using long-term credentials, or to requests that are authenticated using MFA. Use this example with caution because its logic is complicated and it does not test whether MFA-authentication was actually used. 
 
-Also do not use the combination of the `Deny` effect, `Null` element, and `true` because it behaves the same way and the logic is even more complicated.
+Also do not use the combination of the `Deny` effect, `Null` element, and `true` because its logic is even more complicated. It does not behave the same way: `Deny` with `Bool` and `false` denies requests where `aws:MultiFactorAuthPresent` is present and false (temporary credentials that could use MFA but did not), and does not match requests with long-term access keys because the key is absent; `Deny` with `Null` and `true` denies requests where the key is absent (including long-term access keys), and does not match temporary credentials without MFA because the key is present with the value false.
 
 **Recommended Combination**  
 We recommend that you use the [`BoolIfExists`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_IfExists) operator to check whether a request is authenticated using MFA.
@@ -1127,6 +1127,7 @@ For example, you can attach the following identity-based policy to an IAM role t
 
 ## Notes
 
+- Corrected from the official docs: the source says the `Deny` + `Null` + `true` combination "behaves the same way" as `Deny` + `Bool` + `false`; the two match opposite request populations (key present and false vs. key absent), as described in the text.
 - Corrected from the official docs: `arn:aws::chatbot::...` has an empty service field; the example value now reads `arn:aws:chatbot::...`. The `aws:PrincipalOrgID` note and the `codebuild:BuildArn` example description were reworded to match what the `Allow` policies actually grant.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Part 1 of 3 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html (input lines 1-1193 of the twin; the remaining condition keys are in the later parts).

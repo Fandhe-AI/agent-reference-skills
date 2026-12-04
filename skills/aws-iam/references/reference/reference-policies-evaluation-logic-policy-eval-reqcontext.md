@@ -25,6 +25,8 @@ The PARC model represents the request context based on the four JSON elements in
 
 The following shows an example of how the PARC model might represent a request context:
 
+Adapted (not in the official docs): the account field of `aws:PrincipalARN` was changed from `AIDA123456789EXAMPLE` to `123456789012`, to match `aws:PrincipalAccount`.
+
 ```json
 Principal: AIDA123456789EXAMPLE
 Action: s3:CreateBucket
@@ -33,7 +35,7 @@ Context:
 - aws:UserId=AIDA123456789EXAMPLE:BobsSession
 - aws:PrincipalAccount=123456789012
 - aws:PrincipalOrgId=o-example
-- aws:PrincipalARN=arn:aws:iam::AIDA123456789EXAMPLE:role/HR
+- aws:PrincipalARN=arn:aws:iam::123456789012:role/HR
 - aws:MultiFactorAuthPresent=true
 - aws:CurrentTime=...
 - aws:EpochTime=...
@@ -110,6 +112,7 @@ In this example, the policy would allow the `CreateBucket` action only when the 
 
 ## Notes
 
+- Adapted from the official docs: in the PARC request context example, the source uses the unique ID `AIDA123456789EXAMPLE` in the account field of `aws:PrincipalARN`, which is not a valid ARN; it now uses the account ID `123456789012` that the same example gives for `aws:PrincipalAccount`.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related
