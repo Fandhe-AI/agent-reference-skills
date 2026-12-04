@@ -187,7 +187,7 @@ You can't attach `IAMAuditRootUserCredentials` to your IAM entities. This policy
 #### Permissions groupings
 
 This policy is grouped into statements based on the set of permissions provided.
-- **DenyAllOtherActionsOnAnyResource** – Denies access to credentials for all resources.
+- **DenyAllOtherActionsOnAnyResource** – Denies all actions other than those listed in `NotAction`, on all resources (the listed actions are excluded from this Deny).
 - **DenyAuditingCredentialsOnNonRootUserResource** – Denies access to credentials for all non-root user resources.
 
 ### IAMCreateRootUserPassword
@@ -227,7 +227,7 @@ You can't attach `IAMCreateRootUserPassword` to your IAM entities. This policy i
 #### Permissions groupings
 
 This policy is grouped into statements based on the set of permissions provided.
-- **DenyAllOtherActionsOnAnyResource** – Denies access to get or create a password for all resources.
+- **DenyAllOtherActionsOnAnyResource** – Denies all actions other than those listed in `NotAction`, on all resources (the listed actions are excluded from this Deny).
 - **DenyCreatingPasswordOnNonRootUserResource** – Denies access to get or create a password for all non-root user resources.
 
 ### IAMDeleteRootUserCredentials
@@ -285,7 +285,7 @@ You can't attach `IAMDeleteRootUserCredentials` to your IAM entities. This polic
 #### Permissions groupings
 
 This policy is grouped into statements based on the set of permissions provided.
-- **DenyAllOtherActionsOnAnyResource** – Denies access to get or delete credentials for all resources.
+- **DenyAllOtherActionsOnAnyResource** – Denies all actions other than those listed in `NotAction`, on all resources (the listed actions are excluded from this Deny).
 - **DenyDeletingRootUserCredentialsOnNonRootUserResource** – Denies access to get or delete credentials for all non-root user resources.
 
 ### S3UnlockBucketPolicy
@@ -334,8 +334,8 @@ You can't attach `S3UnlockBucketPolicy` to your IAM entities. This policy is att
 #### Permissions groupings
 
 This policy is grouped into statements based on the set of permissions provided.
-- **DenyAllOtherActionsOnAnyResource** – Denies access to bucket policies for all resources.
-- **DenyManagingBucketPolicyForNonRootCallers** – Denies access to bucket policies for all non-root user resources.
+- **DenyAllOtherActionsOnAnyResource** – Denies all actions other than those listed in `NotAction`, on all resources (the listed actions are excluded from this Deny).
+- **DenyManagingBucketPolicyForNonRootCallers** – Denies the listed S3 actions when `aws:PrincipalArn` does not match the root ARN (`arn:aws:iam::*:root`), i.e. when the caller is not the root user (`Resource` is `*`).
 
 ### SQSUnlockQueuePolicy
 
@@ -346,9 +346,9 @@ You can't attach `SQSUnlockQueuePolicy` to your IAM entities. This policy is att
 #### Permissions groupings
 
 This policy is grouped into statements based on the set of permissions provided.
-- **DenyAllOtherActionsOnAnyResource** – Denies access to Amazon SQS actions for all resources.
+- **DenyAllOtherActionsOnAnyResource** – Denies all actions other than those listed in `NotAction`, on all resources (the listed actions are excluded from this Deny).
 - **DenyGettingQueueAttributesOnNonOwnQueue** – Denies access to Amazon SQS queue attributes for queues owned by another account.
-- **DenyActionsForNonRootUser** – Denies access to Amazon SQS actions for all non-root user resources.
+- **DenyActionsForNonRootUser** – Denies Amazon SQS actions for callers other than the root user (a caller restriction, separate from the queue-ownership restriction above).
 
 ### AccountAccessManagerServiceRolePolicy
 
@@ -410,8 +410,10 @@ View details about updates to IAM and AWS managed policies since the service beg
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the six JSON policies are transcriptions of published AWS managed policies and include broad statements (`"Resource": "*"`, `access-analyzer:*`, `arn:aws:iam::*:root`). Distinguish two cases: the Allow statements of `IAMAccessAnalyzer*`-type policies can be narrowed in a customer managed policy, but the root-task policies (`IAMAuditRootUserCredentials`, `IAMCreateRootUserPassword`, `IAMDeleteRootUserCredentials`, `S3UnlockBucketPolicy`, `SQSUnlockQueuePolicy`) are Deny-only session policies whose `Resource` / `NotAction` / `NotResource` scope must not be narrowed or replaced. The `TaskPolicyArn` of `sts:AssumeRoot` must be the specified AWS managed policy and cannot be swapped for a customer managed policy (see `references/api/sts/operations-1.md`).
-- Reading the `NotAction` Deny statement `DenyAllOtherActionsOnAnyResource` in the root-task policies: the actions listed in `NotAction` are excluded from this Deny (they remain usable), and every other action on every resource is denied. The "Permissions groupings" lines for that statement ("Denies access ... for all resources") are verbatim from the source and mean "denies all actions other than the listed ones". In the IAM and SQS root-task policies, the second Deny statement (`NotResource: arn:aws:iam::*:root`) then denies the listed actions on resources other than the root user.
-- `S3UnlockBucketPolicy` differs from the other root-task policies: its second Deny statement (`DenyManagingBucketPolicyForNonRootCallers`) has `"Resource": "*"` and uses an `ArnNotLike` condition on `aws:PrincipalArn` (`arn:aws:iam::*:root`), so it denies the listed S3 actions when the caller is not the root user. It is a caller restriction, not a resource-owner condition and not a `NotResource` statement. The "all non-root user resources" wording in the Permissions groupings line is verbatim from the source.
+- Source wording (verbatim original, corrected here): the source's "Permissions groupings" lines for `DenyAllOtherActionsOnAnyResource` read "Denies access to ... for all resources", which inverts the meaning of `NotAction`. A `NotAction` Deny denies every action other than those listed; the listed actions are excluded from the Deny. The bullets above state this meaning.
+- In the IAM root-task policies (`IAMAuditRootUserCredentials`, `IAMCreateRootUserPassword`, `IAMDeleteRootUserCredentials`), the second Deny statement uses `NotResource: arn:aws:iam::*:root`, so it denies the listed actions on resources other than the root user. The source's "non-root user resources" wording is kept only in the statement names.
+- `S3UnlockBucketPolicy` differs: its second Deny statement (`DenyManagingBucketPolicyForNonRootCallers`) has `"Resource": "*"` and an `ArnNotLike` condition on `aws:PrincipalArn` (`arn:aws:iam::*:root`), so it denies the listed S3 actions to any caller whose principal ARN does not match the root ARN. It is a caller restriction, not a resource restriction and not a `NotResource` statement.
+- `SQSUnlockQueuePolicy` is not generalized to the `NotResource: arn:aws:iam::*:root` pattern: `DenyGettingQueueAttributesOnNonOwnQueue` restricts queue attributes of queues owned by another account, and `DenyActionsForNonRootUser` is the separate non-root caller restriction. The page does not reproduce the SQS JSON; see the AWS Managed Policy Reference Guide for exact conditions.
 
 ## Related
 
