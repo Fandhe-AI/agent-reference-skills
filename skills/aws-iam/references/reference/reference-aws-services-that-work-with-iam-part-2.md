@@ -155,7 +155,7 @@ arn:{{partition}}:{{service}}:{{region}}:{{account-id}}:{{resource-type}}:{{reso
 - Part 2 of 4 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html (retrieved 2026-12-02): the source page has no code; the "Resource-level permissions" column refers to specifying individual resources by ARN, and this is the ARN format.
-- The service icon images in the table cells are kept as in the source so the row-split table rows stay verbatim; MD045 is therefore disabled for this file. The `([Info](...))` links in the table cells point to the footnotes on the official page by absolute URL (`https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html#swwiam_footnotes_<id>`); the footnote text itself is not reproduced here.
+- The service icon images in the table cells are kept as in the source so the row-split table rows stay verbatim; MD045 is therefore disabled for this file. The `([Info](...))` links in the table cells point to the footnotes on the official page by absolute URL (`https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html#swwiam_footnotes_<id>`); the footnote text is reproduced in part 4 under More information.
 
 <!-- markdownlint-disable-file MD045 MD051 -->
 
@@ -163,3 +163,5 @@ arn:{{partition}}:{{service}}:{{region}}:{{account-id}}:{{resource-type}}:{{reso
 
 - [reference](./README.md)
 - [AWS services that work with IAM (part 1 of 4)](./reference-aws-services-that-work-with-iam-part-1.md)
+- [AWS services that work with IAM (part 3 of 4)](./reference-aws-services-that-work-with-iam-part-3.md)
+- [AWS services that work with IAM (part 4 of 4)](./reference-aws-services-that-work-with-iam-part-4.md)
