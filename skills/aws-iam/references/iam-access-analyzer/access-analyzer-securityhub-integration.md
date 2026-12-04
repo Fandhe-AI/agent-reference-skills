@@ -213,6 +213,7 @@ See [Disabling and enabling the flow of findings from an integration (console)](
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source inconsistency: this page says account-level S3 block public access changes can take up to 12 hours to be reflected, while access-analyzer-resources.md (source: resources page) says account-level settings are evaluated once every 6 hours. Do not treat either value as a guaranteed upper bound.
 
 ## Related
 

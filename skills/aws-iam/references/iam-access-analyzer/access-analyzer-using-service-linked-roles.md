@@ -117,6 +117,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-using-service-linked-roles.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-using-service-linked-roles.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/security-iam-awsmanpol.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes the service-linked role that IAM Access Analyzer uses, and the borrowed policy is the `IAMAccessAnalyzerFullAccess` AWS managed policy whose `iam:CreateServiceLinkedRole` statement is limited to `access-analyzer.amazonaws.com`.
 - Caution: the borrowed policy is an AWS managed policy shown as published; its `"Resource": "*"` statements are intentionally broad and the policy is meant to be attached as is, not copied and widened.
+- Regional enablement: the source says to enable IAM Access Analyzer in each Region independently; this applies to external and internal access analyzers. Unused access analyzers do not need to be created per Region (see access-analyzer-getting-started.md and access-analyzer-create-unused.md).
 
 ## Related
 

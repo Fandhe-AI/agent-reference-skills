@@ -141,6 +141,8 @@ In the `detail` object, the values for the `accountId` and `principalOwnerAccoun
 
 IAM Access Analyzer also sends events to EventBridge for error findings. An error finding is a finding generated when IAM Access Analyzer can't analyze the resource. Events for error findings include an `error` attribute as shown in the following example.
 
+Adapted (not in the official docs): the `// can be ...` comment inside the JSON example is moved out of the fence; the allowed values are INTERNAL_ERROR and ACCESS_DENIED.
+
 ```json
 {
     "version": "0",
@@ -162,7 +164,7 @@ IAM Access Analyzer also sends events to EventBridge for error findings. An erro
         "resourceControlPolicyRestrictionType": "NOT_APPLICABLE",
         "resourceType": "AWS::S3::Bucket",
         "serviceControlPolicyRestrictionType": "NOT_APPLICABLE",
-        "error": "ACCESS_DENIED", // can be INTERNAL_ERROR and ACCESS_DENIED
+        "error": "ACCESS_DENIED",
         "status": "ACTIVE",
         "updatedAt": "2025-03-24T20:09:39.176075014Z",
         "version": "1.0"
@@ -452,6 +454,9 @@ The following procedure describes how to create an event rule using the console.
 - Adapted from the official docs: the `aws lambda add-permission` example of the source page grants `lambda:InvokeFunction` to `events.amazonaws.com` without `--source-arn`; the example here adds `--source-arn` with the rule ARN.
 - Field mapping: the source text says the `resource` in `detail` is the ARN of the analyzer, but in the finding examples `detail.resource` is the ARN of the analyzed resource (for example the S3 bucket). The analyzer ARN is in the top-level `resources` array of the event.
 - Access preview events: the source text says `detail.id` is the access preview ID, but the access preview examples carry the ID in `detail.accessPreviewId`; `detail.id` is not the access preview ID. Check the example JSON of each event.
+- Adapted: the `// can be INTERNAL_ERROR and ACCESS_DENIED` comment in the source JSON example is not valid JSON, so it is removed from the fence and stated in the `Adapted` line before it.
+- Unused access finding event: the source text says `detail.id` is the finding ID, but the unused access examples carry the finding ID in `detail.findingId`; use `detail.findingId`.
+- Internal access error example: the example uses `source` `aws.access-analyzer-test` and an analyzer ARN with `access-analyzer-beta`. These are test values of the source example; regular events match `aws.access-analyzer` and use `arn:aws:access-analyzer:` ARNs.
 
 ## Related
 

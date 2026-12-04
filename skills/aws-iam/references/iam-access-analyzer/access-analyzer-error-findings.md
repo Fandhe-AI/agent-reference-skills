@@ -86,11 +86,13 @@ Internal access analyzers, which identify access within your account or organiza
   ```
 - Resource-level errors (INTERNAL\_ERROR or ACCESS\_DENIED) – Similar to external access errors, these indicate that the analyzer couldn't analyze a specific resource due to internal issues or permission problems. When a resource-level error occurs, the analyzer generates a single error finding for the resource instead of normal findings.
 
+  Adapted (not in the official docs): the `// can be ...` comment inside the JSON example is moved out of the fence; the allowed values are INTERNAL_ERROR and ACCESS_DENIED.
+
   ```json
   {
   	"id": "efec28fe-b304-412f-af0f-704d0d70c79c",
   	"status": "ACTIVE",
-  	"error": "INTERNAL_ERROR", // can be INTERNAL_ERROR or ACCESS_DENIED
+  	"error": "INTERNAL_ERROR",
   	"resource": "arn:aws:s3:::critical-data",
   	"resourceType": "AWS::S3::Bucket",
   	"resourceOwnerAccount": "111122223333",
@@ -107,11 +109,13 @@ Internal access analyzers, which identify access within your account or organiza
   ```
 - Principal-level errors (INTERNAL\_ERROR or ACCESS\_DENIED) – Indicates that the analyzer couldn't analyze access for a specific principal to a specific resource. Unlike resource-level errors, a resource can have both normal findings for some principals and error findings for other principals.
 
+  Adapted (not in the official docs): the `// can be ...` comment inside the JSON example is moved out of the fence; the allowed values are INTERNAL_ERROR and ACCESS_DENIED.
+
   ```json
   {
   	"id": "efec28fe-b304-412f-af0f-704d0d70c79c",
   	"status": "ACTIVE",
-  	"error": "INTERNAL_ERROR", // can be INTERNAL_ERROR or ACCESS_DENIED
+  	"error": "INTERNAL_ERROR",
   	"resource": "arn:aws:s3:::critical-data",
   	"resourceType": "AWS::S3::Bucket",
   	"resourceOwnerAccount": "111122223333",
@@ -174,6 +178,7 @@ After making changes to address the underlying issues, IAM Access Analyzer will 
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-error-findings.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-error-findings.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the `PRINCIPAL_LIMIT_EXCEEDED` entry says the error finding is marked as resolved, while the "Resolving error findings" section of the same page says it is removed completely instead of changing to a resolved finding. Treat removal as the behavior to expect and confirm resolution by checking that the error finding no longer appears in the findings list.
+- Adapted: `//` comments in the source JSON examples are not valid JSON, so they are removed from the fences and the allowed values (`INTERNAL_ERROR`, `ACCESS_DENIED`) are stated in the `Adapted` line before each fence.
 
 ## Related
 
