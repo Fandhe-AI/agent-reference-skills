@@ -16,10 +16,10 @@ After support ends, the AWS CDK team will no longer provide security patches, bu
 
 For upcoming Node.js release and EOL dates, see the [Node.js release schedule](https://github.com/nodejs/Release#release-schedule).
 
-Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-troubleshoot.html
+Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html
 
-```
-npm install -g aws-cdk
+```bash
+$ npm install -g aws-cdk
 ```
 
 ## Options / Props
@@ -47,7 +47,7 @@ The following Node.js versions are no longer supported by the AWS CDK.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/node-versions.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/node-versions.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
-- Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-troubleshoot.html (retrieved 2026-12-02): the source page has no code, so the command that installs the CDK CLI (a Node.js application) with npm is taken from the bootstrapping troubleshooting page (see `../deploying-cdk-applications/bootstrapping-troubleshoot.md`), where it appears as inline code.
+- Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html (retrieved 2026-12-02): the source page has no code, so the command from the "Install the AWS CDK CLI" section of the getting-started page (see `../overview/getting-started.md`), which installs the AWS CDK CLI with the Node Package Manager, is shown here; this page states that the AWS CDK CLI runs on Node.js.
 - Source inconsistency: the table above lists 20.x as supported, but the `prerequisites` page (https://docs.aws.amazon.com/cdk/v2/guide/prerequisites.html, retrieved 2026-12-02) states that all AWS CDK developers require Node.js 22.x or later. Both texts are kept as published; see `../getting-started/prerequisites.md`.
 - Caution: the 20.x row gives a CDK support end date of 2026-10-30, which is earlier than the retrieval date 2026-12-02, yet the row is in the "currently supported" table as published. Prefer 22.x or later.
 - This topic is kept as its own page instead of being merged into the versioning page, because that page is in the `overview` category (outside this part of the guide).
@@ -57,3 +57,4 @@ The following Node.js versions are no longer supported by the AWS CDK.
 - [versioning-and-stability](./README.md)
 - [AWS CDK versioning and stability](../overview/versioning.md)
 - [AWS CDK prerequisites](../getting-started/prerequisites.md)
+- [Getting started with the AWS CDK](../overview/getting-started.md)

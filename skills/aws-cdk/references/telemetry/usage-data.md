@@ -127,6 +127,31 @@ If your CDK app was created with a CDK version older than 2.178.0, you can opt i
    }
    ```
 
+1. You can also set the `ENABLE_ADDITIONAL_METADATA_COLLECTION` value as context in your app code with the `postCliContext` property of the [App](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.App.html) class. The following is an example:
+
+   Adapted (not in the official docs): the published `FeatureFlags.of(this).add(...)` call and its `FeatureFlags` import were replaced with `postCliContext` on `new cdk.App(...)`, because `FeatureFlags` has no `add()` method.
+
+   ```javascript
+   import * as cdk from 'aws-cdk-lib';
+   import * as cx_api from 'aws-cdk-lib/cx-api';
+   import { Construct } from 'constructs';
+
+   export class MyStack extends cdk.Stack {
+     constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+       super(scope, id, props);
+
+       // Your stack resources go here
+       new cdk.aws_s3.Bucket(this, 'MyBucket');
+     }
+   }
+
+   // Set the feature flag ENABLE_ADDITIONAL_METADATA_COLLECTION to true
+   const app = new cdk.App({
+     postCliContext: { [cx_api.ENABLE_ADDITIONAL_METADATA_COLLECTION]: true },
+   });
+   new MyStack(app, 'MyStack');
+   ```
+
 ### Examples
 
 #### General and additional usage data collected from a CDK application
@@ -221,7 +246,9 @@ The following is an example of usage data collected, including the additional us
 
 - Source: https://docs.aws.amazon.com/cdk/v2/guide/usage-data.html (Markdown twin https://docs.aws.amazon.com/cdk/v2/guide/usage-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-10-10)
 - Mechanical change: headings were lowered one level so the page title stays the only H1, the `+` list markers were written as `-`, the spaces just inside code spans and emphasis markers around links were removed, and the **Note** / **Warning** callouts were written as GitHub alerts; the wording is unchanged.
-- Omitted: the source's third step, which sets `ENABLE_ADDITIONAL_METADATA_COLLECTION` with `FeatureFlags.of(this).add(...)` in a stack, because `FeatureFlags` in aws-cdk-lib v2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/feature-flags.ts, retrieved 2026-12-04) exposes only `of()` and `isEnabled()`; there is no `add()` method, so that example does not compile. Set the flag in the `cdk.json` context as in the previous step.
+- Corrected from the official docs: the source says "You can also use the `ENABLE_ADDITIONAL_METADATA_COLLECTION` value with the ` [FeatureFlags](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.FeatureFlags.html) ` class."; aws-cdk-lib v2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/feature-flags.ts, retrieved 2026-12-04) shows that `FeatureFlags` has only `of()` and `isEnabled()`, which reads the flag from the construct node context, so the published `FeatureFlags.of(this).add(cx_api.ENABLE_ADDITIONAL_METADATA_COLLECTION, true);` cannot set it; the sentence was rewritten to set that context with `App` `postCliContext`.
+- Adapted (not in the official docs): the third step's example replaces the `FeatureFlags.of(this).add(...)` call and the `import { FeatureFlags } from 'aws-cdk-lib';` line with `new cdk.App({ postCliContext: { [cx_api.ENABLE_ADDITIONAL_METADATA_COLLECTION]: true } })`, the form the aws-cdk test at tag v2.278.0 uses to enable the flag (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/test/metadata-resource.test.ts, retrieved 2026-12-04). Checked locally with aws-cdk-lib 2.278.0: the published code fails `tsc` with "Property 'add' does not exist on type 'FeatureFlags'", the adapted code compiles, and the bucket gets `aws:cdk:analytics:construct` metadata only when the flag is set. The fence keeps the published `javascript` tag although the code uses TypeScript type annotations.
+- Caution: per the `AppProps.postCliContext` documentation in aws-cdk-lib v2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/app.ts), context set there takes precedence over `--context` on the CLI and the `context` key in `cdk.json`, so a `cdk.json` value for this flag no longer applies once the app sets it in code.
 - Caution: the example stack uses `removalPolicy: cdk.RemovalPolicy.DESTROY`, so removing the stack deletes the bucket; it is an illustration of the collected data, not a recommended production setting.
 - Caution: the second JSON example is described as including the additional usage data introduced in 2.178.0, yet it shows `"version": "2.170.0"`, and the two examples differ in spelling (`aws-s3` / `aws_s3`, `v2.170.0` / `2.170.0`); all are kept as published.
 - The `\#33198` in the discussion link title is kept as published.
