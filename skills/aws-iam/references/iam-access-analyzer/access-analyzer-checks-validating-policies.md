@@ -51,7 +51,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analy
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows the finding details that a policy validation check returns, which is what the page's basic policy checks produce.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page that is not included in this skill (the policy check reference) is borrowed; it shows the finding details that a policy validation check returns, which is what the page's basic policy checks produce.
 
 ## Related
 
