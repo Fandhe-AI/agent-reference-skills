@@ -422,7 +422,7 @@ when you want to execute custom code in response to tool invocations.
 **OpenAPI Schema Target** : OpenAPI widely used standard for describing RESTful APIs. Gateway supports OpenAPI 3.0
 specifications for defining API targets. It connects to REST APIs using OpenAPI specifications
 
-- Supports OAUTH and API_KEY credential providers (Do not support IAM, you must provide `credentialProviderConfigurations`)
+- Supports OAUTH and API_KEY credential providers (Do not support IAM, you must provide `credentialProviderConfigurations`); but see the "IAM-based outbound authorization" section below, which allows `GatewayCredentialProvider.fromIamRole({ service, region })` for OpenAPI targets
 - Ideal for integrating with external REST services
 - Need API schema. The construct provide [3 ways to upload a API schema to OpenAPI target](#api-schema-for-openapi-and-smithy-target)
 
@@ -845,6 +845,8 @@ const smithyTarget = gateway.addSmithyTarget("MySmithyTarget", {
 
 - MCP Server Target
 
+Adapted (not in the official docs): the Lambda handler uses `boto3.client('bedrock-agentcore-control')` because `synchronize_gateway_targets` is a control plane operation and does not exist on the `bedrock-agentcore` data plane client.
+
 ```typescript fixture=default
 const gateway = new agentcore.Gateway(this, "MyGateway", {
   gatewayName: "my-gateway",
@@ -876,7 +878,7 @@ const syncFunction = new lambda.Function(this, "SyncFunction", {
 import boto3
 
 def handler(event, context):
-    client = boto3.client('bedrock-agentcore')
+    client = boto3.client('bedrock-agentcore-control')
     response = client.synchronize_gateway_targets(
         gatewayIdentifier=event['gatewayId'],
         targetIds=[event['targetId']]
@@ -1277,6 +1279,8 @@ This approach gives you full control over the configuration but is typically not
 - Caution: the source marks `GatewayAuthorizer.withNoAuth()` as appropriate only for testing and development (see the Important alert in the "Inbound authorization" subsection); that gateway is open to anyone, so use an authorizer such as JWT or IAM for real use.
 - Caution: the OAuth2 credential provider examples use `cdk.SecretValue.unsafePlainText("your-client-secret")`, which places the value in plain text in the synthesized template; the value shown is a placeholder, and real secrets should come from AWS Secrets Manager or another secret store.
 - Distance: Using Amazon Bedrock as the backend of Claude Code is covered by the anthropic-claude-code-deploy skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted: the `grantSync` Lambda example calls `synchronize_gateway_targets` on `boto3.client('bedrock-agentcore-control')`; the official example used the `bedrock-agentcore` client, which lacks this control plane operation.
+- Source inconsistency: the source says the OpenAPI target does not support IAM (target list), yet the outbound authorization section states that MCP Server and OpenAPI targets accept `GatewayCredentialProvider.fromIamRole({ service, region })` with explicit `service` / `region`. Both texts are kept verbatim; for OpenAPI targets use the explicit `service` / `region` form, and use the bare `fromIamRole()` only for Lambda, API Gateway and Smithy targets (synth-time validation enforces this).
 
 ## Related
 
