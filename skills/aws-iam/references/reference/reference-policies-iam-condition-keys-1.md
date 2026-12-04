@@ -1115,6 +1115,8 @@ On GitHub, repository, organization, and user names can change. A name that is f
 
 The following example trust policy uses custom claims in GitHub OIDC token to limit access to a role.
 
+Adapted (not in the official docs): added the `token.actions.githubusercontent.com:sub` condition, which IAM requires in a GitHub OIDC trust policy; replace `octo-org/octo-repo` and the branch with your own repository and branch.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -1128,6 +1130,7 @@ The following example trust policy uses custom claims in GitHub OIDC token to li
          "Condition": {
             "StringEquals": {
                 "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                "token.actions.githubusercontent.com:sub": "repo:octo-org/octo-repo:ref:refs/heads/main",
                 "token.actions.githubusercontent.com:repository_owner_id": "123456",
                 "token.actions.githubusercontent.com:repository_id": "1296269",
                 "token.actions.githubusercontent.com:actor_id": "1",
@@ -1260,6 +1263,7 @@ The following example trust policy uses the `rpst_id` claim to limit access to a
 - Mechanical change (MD051): in-page fragment links were made absolute URLs of this page; the wording is unchanged.
 - Distance: GitHub Actions workflow setup is covered by the `github-docs` skill, and Claude Console / OpenAI organization administration by `anthropic-admin-platform` / `openai-platform-ops`; this page covers only the AWS IAM side.
 - Corrected from the official docs: the source says "The user pool app client that authenticated your user. Amazon Cognito renders the same value in the access token `client_id` claim."; for `cognito-identity.amazonaws.com:aud`, https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (retrieved 2026-12-03) shows that the `cognito-identity.amazonaws.com:aud` condition "Restricts the role to operations from one or more identity pools", so the `aud` value is the identity pool ID, not a user pool app client ID (the examples in this section already use an identity pool ID as the `aud` value).
+- Corrected from the official docs: the GitHub custom-claims trust policy example omitted `token.actions.githubusercontent.com:sub`, which IAM requires when GitHub is the trusted principal (see `identities/id-roles-create-for-idp-oidc.md`), so a `sub` condition was added.
 - Corrected from the official docs: the `oaud` and `sub` descriptions of `cognito-identity.amazonaws.com` were rewritten per the correction above (identity pool terms). Do not use a user pool app client ID or user pool `sub` as the `aud` value; `aud` is the identity pool ID.
 
 ## Related
