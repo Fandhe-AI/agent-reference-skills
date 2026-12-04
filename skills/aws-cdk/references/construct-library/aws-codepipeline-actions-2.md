@@ -521,6 +521,8 @@ const lambdaAction = new codepipeline_actions.LambdaInvokeAction({
 The Lambda Action supports custom user parameters that pipeline
 will pass to the Lambda function:
 
+Adapted (not in the official docs): removed the `// OR` alternative `userParametersString` so only one of the mutually exclusive forms is specified.
+
 ```ts
 declare const fn: lambda.Function;
 
@@ -532,8 +534,6 @@ const lambdaAction = new codepipeline_actions.LambdaInvokeAction({
     foo: 'bar',
     baz: 'qux',
   },
-  // OR
-  userParametersString: 'my-parameter-string',
 });
 ```
 
@@ -846,6 +846,7 @@ for more details about using Commands action in CodePipeline.
 - Source inconsistency: the CodeBuild example runs `aws ecr get-login --region $AWS_DEFAULT_REGION --no-include-email`, which exists only in AWS CLI v1 and was removed in AWS CLI v2. With CLI v2 use `aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin <account-id>.dkr.ecr.<region>.amazonaws.com`.
 - Source inconsistency: the Service Catalog example sets `productVersionName: "Version - " + Date.now.toString`, which concatenates the function itself instead of calling it. Use `Date.now().toString()`.
 - Caution: the `Admin` role import via `iam.Role.fromRoleArn(...)` belongs to the Manual approval example, where `manualApprovalAction.grantManualApproval(role)` grants that role permission to approve or reject the action; it is not part of the Lambda invoke example. Grant approval permission only to the principals that should approve.
+- Corrected from the official docs: the `LambdaInvokeAction` example set both `userParameters` and `userParametersString`; they are alternative forms. Use `userParametersString: 'my-parameter-string'` instead of `userParameters` to pass a plain string.
 
 ## Related
 

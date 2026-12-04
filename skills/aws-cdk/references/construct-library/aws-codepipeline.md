@@ -86,6 +86,8 @@ const sourceStage = pipeline.addStage({
 
 You can insert the new Stage at an arbitrary point in the Pipeline:
 
+Adapted (not in the official docs): removed the conflicting `justAfter` property so only `rightBefore` is specified.
+
 ```ts
 // Insert a new Stage at an arbitrary point
 declare const pipeline: codepipeline.Pipeline;
@@ -97,7 +99,6 @@ const someStage = pipeline.addStage({
   placement: {
     // note: you can only specify one of the below properties
     rightBefore: anotherStage,
-    justAfter: yetAnotherStage,
   }
 });
 ```
@@ -936,6 +937,7 @@ for more details on the differences between each type.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCustomActionType ↔ AWS::CodePipeline::CustomActionType, CfnPipeline ↔ AWS::CodePipeline::Pipeline, CfnWebhook ↔ AWS::CodePipeline::Webhook
 - Distance: AWS CodePipeline is the AWS managed continuous delivery service; CI / CD workflows on GitHub correspond to the github-docs skill, container image builds to the docker skill, and Google Cloud's equivalent is Cloud Build / Cloud Deploy (gcp-devops skill). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the `placement` example set both `rightBefore` and `justAfter`, which are mutually exclusive; only `rightBefore` is kept (use `justAfter` alone for the other form).
 
 ## Related
 

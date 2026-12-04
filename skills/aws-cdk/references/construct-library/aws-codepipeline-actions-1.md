@@ -805,6 +805,8 @@ Note that your Lambda must be in a different Stack than your Pipeline.
 The Lambda itself will be deployed, alongside the entire Stack it belongs to,
 using a CloudFormation CodePipeline Action. Example:
 
+Adapted (not in the official docs): `cdk synth ... -o .` saves the template as JSON, so the artifact file name uses `LambdaStack.template.json` instead of `.yaml`.
+
 ```ts lit=aws-codepipeline-actions/test/integ.lambda-deployed-through-codepipeline.lit.ts
 const lambdaStack = new cdk.Stack(app, 'LambdaStack');
 const lambdaCode = lambda.Code.fromCfnParameters();
@@ -864,7 +866,7 @@ const cdkBuildProject = new codebuild.Project(pipelineStack, 'CdkBuildProject', 
       },
     },
     artifacts: {
-      files: 'LambdaStack.template.yaml',
+      files: 'LambdaStack.template.json',
     },
   }),
 });
@@ -920,7 +922,7 @@ pipeline.addStage({
   actions: [
     new codepipeline_actions.CloudFormationCreateUpdateStackAction({
       actionName: 'Lambda_CFN_Deploy',
-      templatePath: cdkBuildOutput.atPath('LambdaStack.template.yaml'),
+      templatePath: cdkBuildOutput.atPath('LambdaStack.template.json'),
       stackName: 'LambdaStackDeployedName',
       adminPermissions: true,
       parameterOverrides: lambdaCode.assign(lambdaBuildOutput.s3Location),
@@ -1110,6 +1112,7 @@ for the permissions needed.
 - Distance: CodePipeline actions connect AWS services (CodeCommit, CodeBuild, CloudFormation, CodeDeploy, ECS, S3, Lambda) into a pipeline; CI / CD workflows on GitHub correspond to the github-docs skill and container image builds to the docker skill. Lambda deployments correspond to Cloudflare Workers, Vercel and Cloud Run (cloudflare-workers, vercel and gcp-run skills), and S3 source / deploy to object storage on Cloudflare, Google Cloud and Supabase (cloudflare-storage, gcp-storage and supabase skills). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Source inconsistency: the ECS deploy example sets both `input` and `imageFile` on `EcsDeployAction`, although its own comments say to use one and leave out the other. Keep only `input: buildOutput` (file named imagedefinitions.json) or only `imageFile: buildOutput.atPath('imageDef.json')` (any other file name), not both.
 - Source inconsistency: the example "CodeBuild Project used in a Pipeline, alongside CodeCommit" declares `declare const project` and then `const project = new codebuild.PipelineProject(...)` in the same scope, which does not compile. Drop the `declare const project` line when you keep the `const project` definition.
+- Corrected from the official docs: `cdk synth LambdaStack -- -o .` writes the template to disk as JSON (YAML is only printed to stdout), so the examples reference `LambdaStack.template.json` rather than `LambdaStack.template.yaml`.
 
 ## Related
 
