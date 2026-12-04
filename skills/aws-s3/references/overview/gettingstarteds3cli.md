@@ -366,25 +366,27 @@ If you plan to delete your bucket, you must first empty your bucket, which delet
 
    Remove versioned objects:
 
-   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left).
+   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left). The loop also stops, and reports the keys, when `delete-objects` fails or returns `Errors` (for example COMPLIANCE-mode retention or missing permissions), so the same objects are not retried forever.
 
    ```bash
    while true; do
      objects="$(aws s3api list-object-versions --bucket {{amzn-s3-demo-bucket}} --output json --query='{Objects: Versions[0:1000].{Key:Key,VersionId:VersionId}}')"
      case "${objects}" in *'"Key"'*) ;; *) break ;; esac
-     aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}"
+     errors="$(aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}" --query 'Errors[].[Key,Code]' --output text)" || { echo "delete-objects failed" >&2; break; }
+     [ "${errors}" = "None" ] || [ -z "${errors}" ] || { echo "Could not delete:" >&2; echo "${errors}" >&2; break; }
    done
    ```
 
    Remove delete markers:
 
-   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left).
+   Adapted (not in the official docs): the single `delete-objects` call is repeated in batches of at most 1,000 keys and stops when the listing is empty (`Objects` is `null` when nothing is left). The loop also stops, and reports the keys, when `delete-objects` fails or returns `Errors` (for example COMPLIANCE-mode retention or missing permissions), so the same objects are not retried forever.
 
    ```bash
    while true; do
      objects="$(aws s3api list-object-versions --bucket {{amzn-s3-demo-bucket}} --output json --query='{Objects: DeleteMarkers[0:1000].{Key:Key,VersionId:VersionId}}')"
      case "${objects}" in *'"Key"'*) ;; *) break ;; esac
-     aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}"
+     errors="$(aws s3api delete-objects --bucket {{amzn-s3-demo-bucket}} --delete "${objects}" --query 'Errors[].[Key,Code]' --output text)" || { echo "delete-objects failed" >&2; break; }
+     [ "${errors}" = "None" ] || [ -z "${errors}" ] || { echo "Could not delete:" >&2; echo "${errors}" >&2; break; }
    done
    ```
 
@@ -422,6 +424,7 @@ After you empty your bucket or delete all the objects from your bucket, you can 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source inconsistency: the source says "This command displays a list of available Amazon S3 commands if the AWS CLI is properly installed and configured."; `aws sts get-caller-identity` does not list S3 commands, it returns the `UserId`, `Account` and `Arn` of the calling identity (https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html, retrieved 2026-12-02). A successful identity response means the AWS CLI is installed and has working credentials; the command and the sentence are kept as in the source.
 - Adapted (not in the official docs): the two `aws s3api delete-objects` commands that delete object versions and delete markers pass the whole `list-object-versions` result in one request; the `DeleteObjects` API accepts at most 1,000 keys per request (https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html, retrieved 2026-12-02) and the query returns `null` when no entries exist, so each command was changed into a loop that deletes up to 1,000 entries per request until none are left.
+- Adapted (not in the official docs): each loop also stops and prints the keys when `delete-objects` exits non-zero or returns `Errors` (the command exits 0 even when individual keys fail, for example under COMPLIANCE-mode retention or without `s3:DeleteObjectVersion`), so objects that cannot be deleted are reported instead of being retried forever.
 - Delete operations: `aws s3 rm` (single object and `--recursive`), `aws s3api delete-objects` (object versions and delete markers) and `aws s3api delete-bucket` delete resources; every command keeps its `--bucket` target, and the page runs them only on the example bucket.
 - The Object Lock example sets a default retention of `COMPLIANCE` mode for 30 days; the page itself mentions `GOVERNANCE` for a less restrictive mode, so try the example only on a disposable bucket.
 - The `ObjectWriter` / `BucketOwnerPreferred` Object Ownership examples enable ACLs for the bucket; the page's own Note recommends keeping ACLs disabled unless you need to control access for each object individually.
