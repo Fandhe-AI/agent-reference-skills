@@ -7,10 +7,10 @@ user-invocable: false
 
 # aws-cdk
 
-AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜13 部（14 カテゴリ 137 ページ）**。
+AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜14 部（14 カテゴリ 143 ページ）**。
 
-- Construct Library のモジュール README は `aws-cdk-lib`（コア・2 分割）・`assertions`、および `aws-acmpca` から `aws-cloudfront`（第 1 部）までのアルファベット順のモジュール（`aws-bedrockagentcore` は 3 分割。一覧は `references/construct-library/README.md`）。未収録: 残りのガイドとモジュール
-- 公式の短いページ 8 件は関連ページの `###` の節に統合してある。統合した URL は統合先の `## Notes` の `- Source:` 行にある
+- Construct Library のモジュール README は `aws-cdk-lib`（コア・2 分割）・`assertions`、および `aws-acmpca` から `aws-codebuild` までのアルファベット順のモジュール（`aws-bedrockagentcore` は 3 分割、`aws-cloudfront` は 2 分割。一覧は `references/construct-library/README.md`）。未収録: 残りのガイドとモジュール
+- 公式の短いページ 8 件は関連ページの `###` の節に統合済み（統合した URL は統合先の `## Notes` の `- Source:` 行）
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
 
@@ -37,50 +37,50 @@ skills/aws-cdk/
     construct-library/                        # Construct Library のモジュール README
 ```
 
-カテゴリに `README.md`（索引表）がある。
+各カテゴリに `README.md`（索引表）あり。
 
 ## 探索手順
 
-1. 下記マッピング表でタスクに対応するカテゴリを探す
-2. そのカテゴリの README.md を参照して目的のページを特定する
-3. 該当ページの `.md` を Read して詳細を確認する
+1. 下記マッピング表でカテゴリを探す
+2. そのカテゴリの README.md で目的のページを特定する
+3. 該当ページの `.md` を Read する
 
 補足:
 
-- 言語は JavaScript / TypeScript、Python、Rust、AWS CLI / シェルのみ収録。Java・C#・Go のコードは省いてあり（Go は `work-with-cdk-go.md` の散文のみ収録）、省いた言語は各ページの `## Notes` の `- Dropped languages:` 行にある
-- コードの無い公式ページには、同じスキルの関連ページから転記した例を `Snippet taken from <URL>` の行付きで置いてある（`## Notes` にも理由を記載）
-- `skill.md` は AWS が公開している同名のエージェントスキル（`aws-cdk`）のインストール方法を述べるページで、本スキルとは別物
-- 版: ガイドの Document history の最新エントリは 2026-10-10、取得日は 2026-12-02
+- 言語は JavaScript / TypeScript、Python、Rust、AWS CLI / シェルのみ収録。Java・C#・Go のコードは省いてあり（Go は `work-with-cdk-go.md` の散文のみ）、省いた言語は各ページ `## Notes` の `- Dropped languages:` 行
+- コードの無い公式ページには同スキルの関連ページから転記した例を `Snippet taken from <URL>` 行付きで置いた
+- `skill.md` は AWS 公開の同名エージェントスキル（`aws-cdk`）の導入ページで本スキルとは別物
+- 版: ガイドの Document history 最新は 2026-10-10、取得日は 2026-12-02
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| CDK とは何か、CLI のインストール、`cdk init` / `synth` / `deploy` / `diff` / `import` / `watch` / `--hotswap` / `cdk.json`、deploy の流れ、API リファレンスの場所、CDK Toolkit Library、v1 から v2 への移行、`NoSuchBucket` / `--app is required` / resource 数上限などのエラー、共有責任モデル、OpenPGP 鍵、AWS 公開のエージェントスキルの入れ方を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
+| CDK とは何か、CLI のインストール、`cdk init` / `synth` / `deploy` / `diff` / `import` / `watch` / `--hotswap` / `cdk.json`、deploy の流れ、API リファレンスの場所、CDK Toolkit Library、v1 から v2 への移行、`NoSuchBucket` / `--app is required` / resource 数上限などのエラー、共有責任モデル、OpenPGP 鍵、AWS 公開エージェントスキルの入れ方を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | CDK の前提条件、最初の CDK app、TypeScript / JavaScript / Python / Go 別の使い方、サーバーレス・複数 stack・ECS Fargate の例、公式動画一覧を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | 対応言語と jsii、ライブラリ構成、project・app・construct tree、stack・nested stack・stage、construct の階層（L1 / L2 / L3）・Mixins・Facades を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
-| 環境（account / Region）と bootstrap、resource の参照・grant・removal policy、識別子、token・CfnParameter・tags・assets・permissions・context・feature flags・aspects を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
-| 環境（`CDK_DEFAULT_ACCOUNT`・`--profile`）の設定、L1 の escape hatch / raw override、L2 の IAM grant・`Role.customizeRoles()`、synthesis 時の validation（cdk-nag）、Blueprints、CDK のテスト（`Template.fromStack`・`Match`・snapshot）、環境変数・CfnParameter・`CfnInclude`・SSM・Secrets Manager・context の値の取得、CloudFormation Public Registry、best practices を知りたい | developing-cdk-applications | [references/developing-cdk-applications/README.md](references/developing-cdk-applications/README.md) |
+| 環境（account / Region）と bootstrap、resource の参照・grant・removal policy、識別子、token・tags・assets・permissions・context・feature flags・aspects を知りたい | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| 環境（`CDK_DEFAULT_ACCOUNT`・`--profile`）、L1 の escape hatch / raw override、L2 の IAM grant・`Role.customizeRoles()`、synthesis 時の validation（cdk-nag）、Blueprints、CDK のテスト（`Template.fromStack`・`Match`・snapshot）、環境変数・CfnParameter・`CfnInclude`・SSM・Secrets Manager・context の値の取得、CloudFormation Public Registry、best practices を知りたい | developing-cdk-applications | [references/developing-cdk-applications/README.md](references/developing-cdk-applications/README.md) |
 | synthesis と synthesizer（`DefaultStackSynthesizer` ほか）、`cdk bootstrap` の設定・カスタマイズ（qualifier・`--trust`・permissions boundary）、CDK Pipelines、コンテナイメージ asset、`cdk refactor`、`cdk migrate`、deploy 時のエラーの調べ方を知りたい | deploying-cdk-applications | [references/deploying-cdk-applications/README.md](references/deploying-cdk-applications/README.md) |
 | CDK CLI の認証情報の設定、IAM Identity Center（`aws configure sso`）での自動トークン更新の例を知りたい | configure-security-credentials | [references/configure-security-credentials/README.md](references/configure-security-credentials/README.md) |
 | CDK Toolkit の plugin（credential provider など）の作り方・読み込み方を知りたい | configure-plugins | [references/configure-plugins/README.md](references/configure-plugins/README.md) |
-| `cdk deploy` / `diff` / `destroy` / `drift` / `gc` / `orphan` / `rollback` / `watch` / `flags` / `notices` / `bootstrap` ほか各コマンドの全オプション、グローバルオプションを知りたい | aws-cdk-cli-command-reference | [references/aws-cdk-cli-command-reference/README.md](references/aws-cdk-cli-command-reference/README.md) |
+| `cdk deploy` / `diff` / `destroy` / `drift` / `gc` / `orphan` / `rollback` / `watch` / `flags` / `notices` / `bootstrap` ほか各コマンドの全オプション・グローバルオプションを知りたい | aws-cdk-cli-command-reference | [references/aws-cdk-cli-command-reference/README.md](references/aws-cdk-cli-command-reference/README.md) |
 | Toolkit Library でプログラムから synth / deploy / destroy / watch、cloud assembly source、メッセージ（IoHost）と interaction、CI/CD 例を知りたい | cdk-toolkit-library | [references/cdk-toolkit-library/README.md](references/cdk-toolkit-library/README.md) |
 | `sam local` / `sam build`・AWS Emulator で CDK app をローカルテストしたい | tools-that-work-with-the-cdk | [references/tools-that-work-with-the-cdk/README.md](references/tools-that-work-with-the-cdk/README.md) |
-| CDK の IAM・bootstrap ロール権限・least privilege のベストプラクティスを知りたい | security | [references/security/README.md](references/security/README.md) |
-| `aws-cdk-lib` コア（Stack synthesizer・cross-stack 参照の strength・Duration / Size・SecretValue・ARN・custom resource provider・CfnOutput / CfnParameter / CfnMapping・RemovalPolicies・Annotations・Mixins・Aspects）、`assertions`（`Template`・`Match`・`Capture`）、ACM PCA・API Gateway（`RestApi`・`HttpApi`・authorizer）・AppConfig・Application Auto Scaling・App Mesh・AppSync・EC2 Auto Scaling・Backup・Batch・Bedrock・AgentCore・ACM（Certificate Manager）・AWS Chatbot・CloudFront（Distribution・Lambda@Edge・CloudFront Functions）の README を知りたい | construct-library | [references/construct-library/README.md](references/construct-library/README.md) |
+| CDK の IAM・bootstrap ロール権限・least privilege を知りたい | security | [references/security/README.md](references/security/README.md) |
+| `aws-cdk-lib` コア（Stack synthesizer・cross-stack 参照の strength・Duration / Size・SecretValue・ARN・custom resource provider・CfnOutput / CfnParameter / CfnMapping・RemovalPolicies・Annotations・Mixins・Aspects）、`assertions`（`Template`・`Match`・`Capture`）、ACM PCA・API Gateway（`RestApi`・`HttpApi`・authorizer）・AppConfig・Application Auto Scaling・App Mesh・AppSync・EC2 Auto Scaling・Backup・Batch・Bedrock・AgentCore・ACM（Certificate Manager）・AWS Chatbot・CloudFront（Distribution・Lambda@Edge・Origins の S3 / OAC・ALB・VPC origin・Function URL）・CloudTrail（`Trail`）・CloudWatch（Metric・Alarm・Dashboard・alarm actions）・CodeBuild（Project・source・build environment・report group）の README を知りたい | construct-library | [references/construct-library/README.md](references/construct-library/README.md) |
 | サポート対象の Node.js の版、usage data・CLI telemetry の収集と opt out を知りたい | versioning-and-stability / telemetry | [references/versioning-and-stability/README.md](references/versioning-and-stability/README.md) / [references/telemetry/README.md](references/telemetry/README.md) |
 
-`samples/` と `scripts/` は本スキルに無い。
+`samples/` `scripts/` は無い。
 
 ## 他スキルとの使い分け
 
 - CloudFormation テンプレート（JSON / YAML）そのものは `aws-cloudformation`。本スキルは CDK がテンプレートを合成して deploy する側
 - Google Cloud の Infrastructure as Code（Terraform / Infrastructure Manager）は `gcp-iac`
-- CDK for Terraform（CDKtf）・CDK for Kubernetes（CDK8s）・Projen は対象外（CDK と同じ Construct Programming Model を使う別ツール）
-- Lambda を使うサンプルの AWS Lambda は AWS のサービスで、Cloudflare Workers・Vercel・Cloud Run functions は `cloudflare-workers`・`vercel`・`gcp-run`
+- CDK for Terraform（CDKtf）・CDK for Kubernetes（CDK8s）・Projen は対象外（同じ Construct Programming Model の別ツール）
+- サンプルの AWS Lambda に相当する Cloudflare Workers・Vercel・Cloud Run functions は `cloudflare-workers`・`vercel`・`gcp-run`
 - コンテナイメージのビルドは `docker`、AWS CLI のコマンドは `aws-cli`、IAM は `aws-iam`
-- IAM Identity Center の設定は GitHub OIDC の `github-docs`、`anthropic-admin-platform` / `openai-platform-ops` の SSO とは別
+- IAM Identity Center は `github-docs`（GitHub OIDC）・`anthropic-admin-platform` / `openai-platform-ops`（SSO）とは別
 - AWS が公開している同名のエージェントスキル（`npx skills add https://github.com/aws/agent-toolkit-for-aws --skill aws-cdk` で入る）は本スキルとは別物
 
 ## 出典・ライセンス・改変
@@ -92,7 +92,7 @@ skills/aws-cdk/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- `docs.aws.amazon.com` のドキュメント本文由来の内容（`references/` の各ページ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- `docs.aws.amazon.com` のドキュメント本文由来の内容（`references/` の各ページ）は CC BY-SA 4.0。改変後の本文も CC BY-SA 4.0 で提供する
 - AWS ドキュメント中のコード（各ページの fenced code）は MIT-0
 - Apache-2.0 の素材（`references/construct-library/` のモジュール README）は Apache-2.0。全文は LICENSE.md の 6 章
 
