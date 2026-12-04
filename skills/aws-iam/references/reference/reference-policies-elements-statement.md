@@ -12,7 +12,9 @@ The `Statement` element is the main element for a policy. This element is requir
 "Statement": [{...},{...},{...}]
 ```
 
-The following example shows a policy that contains an array of three statements inside a single `Statement` element. (The policy allows you to access your own "home folder" in the Amazon S3 console.) The policy includes the `aws:username` variable, which is replaced during policy evaluation with the user name from the request. For more information, see [Introduction](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-intro). 
+The following example shows a policy that contains an array of four statements inside a single `Statement` element. (The policy allows you to access your own "home folder" in the Amazon S3 console.) The policy includes the `aws:username` variable, which is replaced during policy evaluation with the user name from the request. For more information, see [Introduction](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html#policy-vars-intro). 
+
+Adapted (not in the official docs): `s3:ListAllMyBuckets` is split into its own statement with `"Resource": "*"`, because it does not support resource-level permissions; `s3:GetBucketLocation` keeps the bucket ARN.
 
 ### JSON
 
@@ -22,10 +24,12 @@ The following example shows a policy that contains an array of three statements 
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": [
-        "s3:ListAllMyBuckets",
-        "s3:GetBucketLocation"
-      ],
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
       "Resource": "arn:aws:s3:::*"
     },
     {
@@ -52,6 +56,7 @@ The following example shows a policy that contains an array of three statements 
 
 ## Notes
 
+- Adapted from the official docs: `s3:ListAllMyBuckets` does not support resource-level permissions, so it is in a separate statement with `"Resource": "*"`; the official example combined it with `s3:GetBucketLocation` under `arn:aws:s3:::*`, so the statement count is four instead of three.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_statement.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_statement.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related
