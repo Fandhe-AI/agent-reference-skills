@@ -295,16 +295,18 @@ If multiple Queues are attempting to submit Jobs to the same `ComputeEnvironment
 Batch will pick the Job from the Queue with the highest priority.
 This example creates two `JobQueue`s that share a `ComputeEnvironment`:
 
+Adapted (not in the official docs): the two queues use distinct construct IDs (`LowPriorityQueue` / `HighPriorityQueue`); the source gives both the ID `'JobQueue'` in the same scope, which fails at synthesis with a duplicate construct ID.
+
 ```ts
 declare const vpc: ec2.IVpc;
 const sharedComputeEnv = new batch.FargateComputeEnvironment(this, 'spotEnv', {
   vpc,
   spot: true,
 });
-const lowPriorityQueue = new batch.JobQueue(this, 'JobQueue', {
+const lowPriorityQueue = new batch.JobQueue(this, 'LowPriorityQueue', {
    priority: 1,
 });
-const highPriorityQueue = new batch.JobQueue(this, 'JobQueue', {
+const highPriorityQueue = new batch.JobQueue(this, 'HighPriorityQueue', {
    priority: 10,
 });
 lowPriorityQueue.addComputeEnvironment(sharedComputeEnv, 1);
@@ -347,10 +349,12 @@ For example, if there are two shares defined as follows:
 | A                | 1             |
 | B                | 1             |
 
+Adapted (not in the official docs): the source writes the relationship as vCPUs / Weight on both sides, which contradicts the inverse correlation stated above; the products below are used instead (the result is the same for the equal weights of this example).
+
 The weight factors share the following relationship:
 
 ```math
-A_{vCpus} / A_{Weight} = B_{vCpus} / B_{Weight}
+A_{vCpus} * A_{Weight} = B_{vCpus} * B_{Weight}
 ```
 
 where `BvCpus` is the number of vCPUs allocated to jobs with share identifier `'B'`, and `B_weight` is the weight factor of `B`.
@@ -369,15 +373,15 @@ B_{vCpus} = B_{Jobs} * B_{Requirement}
 We have:
 
 ```math
-A_{vCpus} / A_{Weight} = B_{vCpus} / B_{Weight}
+A_{vCpus} * A_{Weight} = B_{vCpus} * B_{Weight}
 ```
 
 ```math
-A_{Jobs} * A_{Requirement} / A_{Weight} = B_{Jobs} * B_{Requirement} / B_{Weight}
+A_{Jobs} * A_{Requirement} * A_{Weight} = B_{Jobs} * B_{Requirement} * B_{Weight}
 ```
 
 ```math
-A_{Jobs} * 32 / 1 = B_{Jobs} * 64 / 1
+A_{Jobs} * 32 * 1 = B_{Jobs} * 64 * 1
 ```
 
 ```math
@@ -577,12 +581,14 @@ jobDefn.container.addVolume(batch.EcsVolume.efs({
 
 #### Running an ECS workflow with Fargate container
 
+Adapted (not in the official docs): the Fargate examples use `cpu: 0.25`; `cpu` is a number of vCPUs, so the source value `256` (an ECS task-size unit) would request 256 vCPUs, which Fargate does not accept.
+
 ```ts
 const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsFargateContainerDefinition(this, 'myFargateContainer', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 0.25,
     ephemeralStorageSize: cdk.Size.gibibytes(100),
     fargateCpuArchitecture: ecs.CpuArchitecture.ARM64,
     fargateOperatingSystemFamily: ecs.OperatingSystemFamily.LINUX,
@@ -613,7 +619,7 @@ const jobDefn = new batch.EcsJobDefinition(this, 'JobDefn', {
   container: new batch.EcsFargateContainerDefinition(this, 'FargateContainer', {
     image: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:latest'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 0.25,
     enableExecuteCommand: true, // Enable ECS Exec for Fargate
   }),
 });
@@ -628,7 +634,9 @@ When `enableExecuteCommand` is set to `true`:
 
 You can expose SecretsManager Secret ARNs or SSM Parameters to your container as environment variables.
 The following example defines the `MY_SECRET_ENV_VAR` environment variable that contains the
-ARN of the Secret defined by `mySecret`:
+secret value of the Secret defined by `mySecret`:
+
+Adapted (not in the official docs): the source says the variable contains the ARN of the secret; `Secret.fromSecretsManager` uses the ARN to look up the secret, and AWS Batch injects the secret value into the container environment.
 
 ```ts
 declare const mySecret: secretsmanager.ISecret;
@@ -911,6 +919,7 @@ const importedResource = batch.ConsumableResource.fromConsumableResourceArn(
 - Adapted (not in the official docs): the source says "*Note*: The scheduler will only consider the current usage of the compute environment unless you specify `shareDecay`."; the emphasis markers `*` were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
 - Adapted (not in the official docs): the source says "maximum vCPU capacity that should be reserved for shares that are *not in the queue*."; the emphasis markers `*` were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnComputeEnvironment ↔ AWS::Batch::ComputeEnvironment, CfnConsumableResource ↔ AWS::Batch::ConsumableResource, CfnJobDefinition ↔ AWS::Batch::JobDefinition, CfnJobQueue ↔ AWS::Batch::JobQueue, CfnQuotaShare ↔ AWS::Batch::QuotaShare, CfnSchedulingPolicy ↔ AWS::Batch::SchedulingPolicy, CfnServiceEnvironment ↔ AWS::Batch::ServiceEnvironment
+- Corrected from the official docs: (1) the Fargate `cpu` is a vCPU count (`0.25` instead of `256`); (2) the two `JobQueue` examples now use distinct construct IDs; (3) the Fairshare relationship is `vCPUs * Weight` equal across shares (weight inversely correlated with vCPUs); (4) `Secret.fromSecretsManager` injects the secret value, not the ARN. Each is marked with an `Adapted` line before the affected example.
 - Caution: `grantSubmitJob` and the `batch:submitJob` examples grant a principal permission to submit jobs to the given job definition and job queue; scope the principal to the roles that need it.
 - Caution: the examples run containers from `public.ecr.aws/amazonlinux/amazonlinux:latest` (an unpinned public image); pin a tag or digest and use your own registry for real workloads.
 - Distance: building the container images that Batch runs is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
