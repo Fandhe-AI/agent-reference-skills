@@ -35,7 +35,7 @@ The following policy allows a user to perform all the tasks associated with mana
 - Listing and removing policies for the user (the [`ListUserPolicies`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUserPolicies.html), [`ListAttachedUserPolicies`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAttachedUserPolicies.html), [`DetachUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html), [`DeleteUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html) actions)
 - Renaming or changing the path for the user (the [`UpdateUser`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateUser.html) action). The `Resource` element must include an ARN that covers both the source path and the target path. For more information on paths, see [Friendly names and paths](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names).
 
-Adapted (not in the official docs): `iam:DeleteSigningCertificate` and `iam:DeleteLoginProfile` are added to the first statement, because the text above requires them to delete a user and the source policy omits them.
+Adapted (not in the official docs): `iam:DeleteSigningCertificate`, `iam:DeleteLoginProfile`, `iam:DeleteAccessKey`, `iam:DeactivateMFADevice`, `iam:DeleteVirtualMFADevice`, `iam:DeleteSSHPublicKey` and `iam:DeleteServiceSpecificCredential` are added to the first statement, because deleting a user requires removing these items first and the source policy omits them.
 
 #### JSON
 
@@ -56,6 +56,11 @@ Adapted (not in the official docs): `iam:DeleteSigningCertificate` and `iam:Dele
                 "iam:DeleteUser",
                 "iam:DeleteSigningCertificate",
                 "iam:DeleteLoginProfile",
+                "iam:DeleteAccessKey",
+                "iam:DeactivateMFADevice",
+                "iam:DeleteVirtualMFADevice",
+                "iam:DeleteSSHPublicKey",
+                "iam:DeleteServiceSpecificCredential",
                 "iam:ListUserPolicies",
                 "iam:CreateUser",
                 "iam:RemoveUserFromGroup",
@@ -123,7 +128,7 @@ You might give some users administrative permissions to perform all actions in I
 - Caution: the examples are intentionally broad: `"iam:*"` on `"Resource": "*"` grants full IAM access (see the warning in the page), and the user-management actions use `"Resource": "*"`; grant them only to trusted administrators, enforce MFA for them, and narrow the actions and resources where possible.
 - Adapted from the official docs: the in-page links of the topic list are written as absolute URLs of this page (explicit anchors such as `#creds-policies-users` of the source that this page's headings do not have).
 
-- Corrected from the official docs: the source policy omits `iam:DeleteSigningCertificate` and `iam:DeleteLoginProfile`, which the text lists as required for deleting a user; without them a user that has a login profile or signing certificate cannot be deleted. They are added in the example above.
+- Corrected from the official docs: the source policy omits `iam:DeleteSigningCertificate` and `iam:DeleteLoginProfile`, which the text lists as required for deleting a user. Per the DeleteUser API page (`aws-iam` `references/api/iam/operations-1.md`), the user's password, access keys, signing certificate, SSH public key, Git (service-specific) credentials, MFA device, inline policies, attached managed policies and group memberships must be removed first or the deletion fails, so `iam:DeleteAccessKey`, `iam:DeactivateMFADevice`, `iam:DeleteVirtualMFADevice`, `iam:DeleteSSHPublicKey` and `iam:DeleteServiceSpecificCredential` are also added in the example above (`iam:DeleteUserPolicy`, `iam:DetachUserPolicy` and `iam:RemoveUserFromGroup` were already present).
 
 ## Related
 

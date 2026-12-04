@@ -87,7 +87,7 @@ This policy provides row-level access to Amazon DynamoDB based on the user's Ama
 
 ![Service summary for DynamoDbRowCognitoID DynamoDB showing allowed actions.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-action-example2-dialog.png)
 
-***GetItem (List)** Action Summary:*
+***GetItem (Read)** Action Summary:*
 
 ![Action summary for GetItem showing allowed resources with conditions in the DynamoDbRowCognitoID policy.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/policies-summary-resource-example2-dialog.png)
 
@@ -228,6 +228,8 @@ This policy provides access to specific CodeBuild, CodeCommit, and CodeDeploy re
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - The policy / service / action summary screenshots are referenced by their official image URLs (not reproduced locally); the alt text is the source page's alt text. The image file numbering (example1-4, 6) follows the source and skips 5.
 - Caution: these are intentionally broad or public example policies for demonstrating policy summaries (for example `"s3:*"` on `"Resource": ["*"]`, a `public-read` ACL condition on `Apple_bucket`, `ec2:GetConsoleScreenshot` on `"Resource": ["*"]`, and service-wide `codebuild:*`, `codecommit:*`, `codedeploy:*`); narrow them before using them for real permissions. The account ID `123456789012` and the bucket names are placeholders of the source.
+
+- Corrected from the official docs: the source labels the `dynamodb:GetItem` action summary as `GetItem (List)`; the `aws-dynamodb` skill's `references/iam-actions/dynamodb.md` lists `dynamodb:GetItem` with access level Read, so the heading reads `GetItem (Read)`.
 
 ## Related
 
