@@ -25,22 +25,19 @@ Note: The configuration is saved in the shared configuration file. By default, `
 aws configure sso [--profile profile-name]
 ```
 
-### Options
+## Options / Props
 
-`--no-browser` (boolean)
-Disables automatically opening the verification URL in the default browser.
-
-`--use-device-code` (boolean)
-Uses the Device Code authorization grant and login flow instead of the Authorization Code flow.
-
-`--redirect-port` (integer)
-The localhost port to use for the Authorization Code callback server. When omitted, a random available port is selected. This option is ignored when the login flow does not use a callback server.
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--no-browser` | boolean | no | Disables automatically opening the verification URL in the default browser. |
+| `--use-device-code` | boolean | no | Uses the Device Code authorization grant and login flow instead of the Authorization Code flow. |
+| `--redirect-port` | integer | no | The localhost port to use for the Authorization Code callback server. When omitted, a random available port is selected. This option is ignored when the login flow does not use a callback server. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/sso.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/sso.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
 

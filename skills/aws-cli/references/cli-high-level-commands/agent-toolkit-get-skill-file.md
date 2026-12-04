@@ -40,17 +40,6 @@ Retrieve the contents of a single file from a skill. Use `aws agent-toolkit get-
 [--help]
 ```
 
-### Options
-
-`--skill-name` (string) [required]
-The name of the skill.
-
-`--file-path` (string) [required]
-The file to fetch (such as SKILL.md, references/architecture.md).
-
-`--skill-version` (string)
-Skill version to retrieve (such as `v1`). Defaults to latest.
-
 ### Examples
 
 **Example 1: To fetch a file from a skill**
@@ -99,11 +88,19 @@ Output:
 
 For more information, see [Getting started](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) in the *AWS Agent Toolkit User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--skill-name` | string | yes | The name of the skill. |
+| `--file-path` | string | yes | The file to fetch (such as SKILL.md, references/architecture.md). |
+| `--skill-version` | string | no | Skill version to retrieve (such as `v1`). Defaults to latest. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/get-skill-file.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/get-skill-file.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - AWS skills installed for AI coding agents are covered here as AWS CLI commands; the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`.
 
 ## Related

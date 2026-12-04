@@ -19,17 +19,6 @@ Note: This command currently supports only hardware or software based one-time p
 aws configure mfa-login [--profile profile-name] [--update-profile profile-to-update] [--duration-seconds seconds] [--serial-number mfa-serial-number]
 ```
 
-### Options
-
-`--update-profile` (string)
-The profile to update with temporary credentials. If not provided, a default name will be generated.
-
-`--duration-seconds` (integer)
-The duration, in seconds, that the credentials should remain valid. Minimum is 900 seconds (15 minutes), maximum is 129600 seconds (36 hours).
-
-`--serial-number` (string)
-The ARN or serial number of the MFA device associated with the IAM user. If not provided, will use the mfa_serial from the profile configuration.
-
 ### Examples
 
 **Example 1: To create a new profile with temporary MFA credentials**
@@ -166,11 +155,19 @@ To use these credentials, specify --profile session-12345 when running AWS CLI c
 
 For more information, see [AWS Multi-factor authentication in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html) in the *IAM User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--update-profile` | string | no | The profile to update with temporary credentials. If not provided, a default name will be generated. |
+| `--duration-seconds` | integer | no | The duration, in seconds, that the credentials should remain valid. Minimum is 900 seconds (15 minutes), maximum is 129600 seconds (36 hours). |
+| `--serial-number` | string | no | The ARN or serial number of the MFA device associated with the IAM user. If not provided, will use the mfa_serial from the profile configuration. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/mfa-login.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/mfa-login.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The example keys and account IDs are the AWS placeholder values from the source. The source page repeats the Examples section with different placeholders; both are kept in source order.
 
 ## Related

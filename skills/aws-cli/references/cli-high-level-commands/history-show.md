@@ -41,18 +41,17 @@ command_id <value>
 [--help]
 ```
 
-### Options
+## Options / Props
 
-`command_id` (string)
-The ID of the CLI command to show. If this positional argument is omitted, it will show the last the CLI command ran.
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `command_id` | string | no | The ID of the CLI command to show. If this positional argument is omitted, it will show the last the CLI command ran. |
+| `--include` | string | no | Specifies which events to **only** include when showing the CLI command. This argument is mutually exclusive with `--exclude`. |
+| `--exclude` | string | no | Specifies which events to exclude when showing the CLI command. This argument is mutually exclusive with `--include`. |
+| `--format` | string | no | See below. |
 
-`--include` (string)
-Specifies which events to **only** include when showing the CLI command. This argument is mutually exclusive with `--exclude`.
+### `--format`
 
-`--exclude` (string)
-Specifies which events to exclude when showing the CLI command. This argument is mutually exclusive with `--include`.
-
-`--format` (string)
 Specifies which format to use in showing the events for the specified CLI command. The following formats are supported:
 
 > - detailed - This the default format. It prints out a detailed overview of the CLI command ran. It displays all of the key events in the command lifecycle where each important event has a title and its important values underneath. The events are ordered by timestamp and events of the same API call are associated together with the [`api_id`] notation where events that share the same `api_id` belong to the lifecycle of the same API call.
@@ -61,7 +60,7 @@ Specifies which format to use in showing the events for the specified CLI comman
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/history/show.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/history/show.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
 

@@ -37,10 +37,6 @@ List the profiles available to the AWS CLI.
 [--help]
 ```
 
-### Options
-
-*None*
-
 ### Examples
 
 aws configure list-profiles
@@ -49,7 +45,6 @@ aws configure list-profiles
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/list-profiles.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/list-profiles.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
 
 ## Related
 

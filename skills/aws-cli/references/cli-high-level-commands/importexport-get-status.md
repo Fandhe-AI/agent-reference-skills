@@ -43,20 +43,6 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/import
 [--help]
 ```
 
-### Options
-
-`--job-id` (string) [required]
-A unique identifier which refers to a particular job.
-
-`--api-version` (string)
-Specifies the version of the client tool.
-
-`--cli-input-json` | `--cli-input-yaml` (string)
-Reads arguments from the JSON string provided. The JSON string follows the format provided by `--generate-cli-skeleton`. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with `--cli-input-yaml`.
-
-`--generate-cli-skeleton` (string)
-Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value `input`, prints a sample input JSON that can be used as an argument for `--cli-input-json`. Similarly, if provided `yaml-input` it will print a sample input YAML that can be used with `--cli-input-yaml`. If provided with the value `output`, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated.
-
 ### Examples
 
 **To get the status of a job**
@@ -171,11 +157,26 @@ ArtifactList -> (list)
 
 > > > The URL for a given Artifact.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--job-id` | string | yes | A unique identifier which refers to a particular job. |
+| `--api-version` | string | no | See below. |
+| `--generate-cli-skeleton` | string | no | Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value `input`, prints a sample input JSON that can be used as an argument for `--cli-input-json`. Similarly, if provided `yaml-input` it will print a sample input YAML that can be used with `--cli-input-yaml`. If provided with the value `output`, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated. |
+
+### `--api-version`
+
+Specifies the version of the client tool.
+
+`--cli-input-json` | `--cli-input-yaml` (string)
+Reads arguments from the JSON string provided. The JSON string follows the format provided by `--generate-cli-skeleton`. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with `--cli-input-yaml`.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/importexport/get-status.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/importexport/get-status.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
 

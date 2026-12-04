@@ -43,28 +43,6 @@ See also: [AWS API Documentation](https://docs.aws.amazon.com/goto/WebAPI/agentt
 [--help]
 ```
 
-### Options
-
-`--skill-version` (string)
-
-> Constraints:
-
-> - pattern: `v[0-9]+`
-
-`--skill-name` (string) [required]
-
-> Constraints:
-
-> - min: `1`
-> - max: `64`
-> - pattern: `[a-zA-Z0-9\-]+`
-
-`--cli-input-json` | `--cli-input-yaml` (string)
-Reads arguments from the JSON string provided. The JSON string follows the format provided by `--generate-cli-skeleton`. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with `--cli-input-yaml`.
-
-`--generate-cli-skeleton` (string)
-Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value `input`, prints a sample input JSON that can be used as an argument for `--cli-input-json`. Similarly, if provided `yaml-input` it will print a sample input YAML that can be used with `--cli-input-yaml`. If provided with the value `output`, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated.
-
 ### Examples
 
 **Example 1: To get metadata for a skill**
@@ -153,11 +131,36 @@ files -> (list)
 
 > > path -> (string)
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--skill-version` | string | no | See below. |
+| `--skill-name` | string | yes | See below. |
+| `--generate-cli-skeleton` | string | no | Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value `input`, prints a sample input JSON that can be used as an argument for `--cli-input-json`. Similarly, if provided `yaml-input` it will print a sample input YAML that can be used with `--cli-input-yaml`. If provided with the value `output`, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated. |
+
+### `--skill-version`
+
+> Constraints:
+
+> - pattern: `v[0-9]+`
+
+### `--skill-name`
+
+> Constraints:
+
+> - min: `1`
+> - max: `64`
+> - pattern: `[a-zA-Z0-9\-]+`
+
+`--cli-input-json` | `--cli-input-yaml` (string)
+Reads arguments from the JSON string provided. The JSON string follows the format provided by `--generate-cli-skeleton`. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with `--cli-input-yaml`.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/get-skill-metadata.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/get-skill-metadata.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - AWS skills installed for AI coding agents are covered here as AWS CLI commands; the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`.
 
 ## Related

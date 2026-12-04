@@ -51,17 +51,6 @@ specified using the `default.config-name` syntax.
 aws configure get varname [--profile profile-name]
 ```
 
-### Options
-
-`varname` (string)
-The name of the config value to retrieve.
-
-`--sso-session` (string)
-The name of the sub-section from which to retrieve a value.
-
-`--services` (string)
-The name of the sub-section from which to retrieve a value.
-
 ### Examples
 
 **To get configuration values**
@@ -128,11 +117,19 @@ http://localhost:4567
 
 For more information, see [Configuration and credential file settings in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `varname` | string | no | The name of the config value to retrieve. |
+| `--sso-session` | string | no | The name of the sub-section from which to retrieve a value. |
+| `--services` | string | no | The name of the sub-section from which to retrieve a value. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/get.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/get.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
 

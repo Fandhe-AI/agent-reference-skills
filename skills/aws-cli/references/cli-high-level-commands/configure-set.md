@@ -34,17 +34,6 @@ be written to the config file (default location is `~/.aws/config`).
 aws configure set varname value [--profile profile-name]
 ```
 
-### Options
-
-`varname` (string)
-The name of the config value to set.
-
-`value` (string)
-The value to set.
-
-`--sso-session` | `--services` (string)
-The name of the sub-section to configure.
-
 ### Examples
 
 **To set configuration values**
@@ -147,11 +136,25 @@ aws configure set ec2.endpoint_url http://localhost:4567 \
 
 For more information, see [Configuration and credential file settings in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `varname` | string | no | The name of the config value to set. |
+| `value` | string | no | See below. |
+
+### `value`
+
+The value to set.
+
+`--sso-session` | `--services` (string)
+The name of the sub-section to configure.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/set.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/set.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The example keys are the AWS placeholder values from the source (`EXAMPLE`).
 
 ## Related

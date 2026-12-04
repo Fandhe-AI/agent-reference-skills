@@ -41,20 +41,6 @@ Update installed AWS skills to the latest version. Compares the locally installe
 [--help]
 ```
 
-### Options
-
-`--skill-name` (string)
-The name of the skill.
-
-`--all` (boolean)
-Update every installed AWS skill that is out of date. Cannot be combined with `--skill-name`.
-
-`--agent` (string)
-The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal.
-
-`--hook` (boolean)
-Run as an agent’s session start hook: update all skills and install new core skills, at most once a day, only when automatic skill updates are turned on. The output is formatted for the agent given with `--agent`.
-
 ### Examples
 
 **Example 1: To update an installed skill**
@@ -162,11 +148,20 @@ All installed AWS skills are already up to date.
 
 For more information, see [Getting started](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) in the *AWS Agent Toolkit User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--skill-name` | string | no | The name of the skill. |
+| `--all` | boolean | no | Update every installed AWS skill that is out of date. Cannot be combined with `--skill-name`. |
+| `--agent` | string | no | The agentic tool to target. If not set, the operation applies to all detected tools. Valid values: claude-code, cline, codex, cursor, devin, gemini-cli, kiro, openclaw, opencode, pi, windsurf, universal. |
+| `--hook` | boolean | no | Run as an agent’s session start hook: update all skills and install new core skills, at most once a day, only when automatic skill updates are turned on. The output is formatted for the agent given with `--agent`. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/update-skill.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/update-skill.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The `--agent` option names claude-code, codex and opencode among other tools; the Agent Skills (`SKILL.md`) they load are covered by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`.
 
 ## Related

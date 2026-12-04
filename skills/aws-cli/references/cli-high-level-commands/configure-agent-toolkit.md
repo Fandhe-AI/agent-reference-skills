@@ -19,14 +19,6 @@ Supported agents are determined by the presence of configuration directories, su
 aws configure agent-toolkit
 ```
 
-### Options
-
-`--yes` (boolean)
-Skip all interactive prompts and accept defaults: select all detected agents, install default skills, configure the AWS MCP server, and enable automatic skill updates.
-
-`--no-auto-update` (boolean)
-Turn off automatic skill updates without prompting.
-
 ### Examples
 
 **To set up AI coding agents with AWS skills and the AWS MCP Server**
@@ -71,11 +63,18 @@ You can discover additional skills with 'aws agent-toolkit search-skills --searc
 
 For more information, see [Getting started with the AWS Agent Toolkit](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) in the *AWS Agent Toolkit User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--yes` | boolean | no | Skip all interactive prompts and accept defaults: select all detected agents, install default skills, configure the AWS MCP server, and enable automatic skill updates. |
+| `--no-auto-update` | boolean | no | Turn off automatic skill updates without prompting. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/agent-toolkit.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/agent-toolkit.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - This command configures the AWS MCP Server for AI coding agents; the protocol is covered by `mcp-spec`, and the Agent Skills (`SKILL.md`) the agents load by `anthropic-claude-code-extend`, `openai-codex` and `opencode-usage`.
 
 ## Related

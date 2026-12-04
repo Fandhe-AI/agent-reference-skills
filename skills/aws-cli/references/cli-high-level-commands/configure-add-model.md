@@ -39,14 +39,6 @@ Adds a service JSON model to the appropriate location in ~/.aws/models. Once the
 [--help]
 ```
 
-### Options
-
-`--service-model` (string) [required]
-The contents of the service JSON model.
-
-`--service-name` (string)
-Overrides the default name used by the service JSON model to generate CLI service commands and Boto3 clients.
-
 ### Examples
 
 **To add a model**
@@ -135,11 +127,18 @@ aws configure add-model \
 
 For more information, see [Configuring settings for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) in the *AWS CLI User Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--service-model` | string | yes | The contents of the service JSON model. |
+| `--service-name` | string | no | Overrides the default name used by the service JSON model to generate CLI service commands and Boto3 clients. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/add-model.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/add-model.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 
 ## Related
 

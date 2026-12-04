@@ -40,24 +40,6 @@ source: https://docs.aws.amazon.com/cli/latest/reference/ddb/put.html
 [--help]
 ```
 
-### Options
-
-`table_name` (string)
-
-> The name of your DynamoDB table.
-
-`items` (string)
-
-> One or more items to put into the table, in YAML format.
-
-`--condition` (string)
-
-> A condition that must be satisfied in order for a conditional `put` operation to succeed.
-
-> For more information, see [Comparison Operator and Function Reference](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) in the *Amazon DynamoDB Developer Guide*
-
-> For CLI specific syntax see [aws help ddb-expressions](https://docs.aws.amazon.com/cli/latest/topic/ddb-expressions.html)
-
 ### Examples
 
 **Example 1: To add an item to a table**
@@ -138,11 +120,35 @@ A client error (ConditionalCheckFailedException) occurred when calling the PutIt
 
 For more information, see [DynamoDB condition expression CLI example](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) in the *Amazon DynamoDB Developer Guide*.
 
+## Options / Props
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `table_name` | string | no | See below. |
+| `items` | string | no | See below. |
+| `--condition` | string | no | See below. |
+
+### `table_name`
+
+> The name of your DynamoDB table.
+
+### `items`
+
+> One or more items to put into the table, in YAML format.
+
+### `--condition`
+
+> A condition that must be satisfied in order for a conditional `put` operation to succeed.
+
+> For more information, see [Comparison Operator and Function Reference](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html) in the *Amazon DynamoDB Developer Guide*
+
+> For CLI specific syntax see [aws help ddb-expressions](https://docs.aws.amazon.com/cli/latest/topic/ddb-expressions.html)
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/ddb/put.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/ddb/put.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The DynamoDB API operations are covered by `aws-dynamodb`; Redis-style key-value stores are in `upstash`, and Google Cloud's NoSQL databases in `gcp-databases-nosql`.
 
 ## Related

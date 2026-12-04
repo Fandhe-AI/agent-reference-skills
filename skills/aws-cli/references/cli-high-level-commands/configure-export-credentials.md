@@ -17,9 +17,14 @@ Export credentials in various formats.  This command will retrieve AWS credentia
 aws configure export-credentials --profile profile-name
 ```
 
-### Options
+## Options / Props
 
-`--format` (string)
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `--format` | string | no | See below. |
+
+### `--format`
+
 The output format to display credentials. Defaults to process.
 
 > - `process` - Display credentials as JSON output, in the schema expected by the `credential_process` config value.This enables any library or tool that supports `credential_process` to use the AWS CLI’s credential resolution process: `credential_process = aws configure export-credentials --profile myprofile`
@@ -33,7 +38,7 @@ The output format to display credentials. Defaults to process.
 
 - Source: https://docs.aws.amazon.com/cli/latest/reference/configure/export-credentials.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/configure/export-credentials.md; AWS CLI v2 command reference; retrieved 2026-12-02)
 - The Global Options section is omitted because it is the same on every command page.
-- The command's own options are kept verbatim under `### Options` in Signature / Usage because the source lists them as prose, not as a table.
+- The command's own options are listed in the Options / Props table; the source lists them as prose, not as a table.
 - The `env`, `env-no-export`, `powershell`, `windows-cmd` and `fish` formats print the credentials to standard output; do not leave that output in logs or shared places.
 
 ## Related
