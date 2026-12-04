@@ -210,7 +210,9 @@ To view examples of policy summaries that include warnings, see [Policy summary 
 
 ##### An action is defined without an applicable resource
 
-The policy below defines all `ec2:Describe*` actions and defines a specific resource. None of the `ec2:Describe` actions are granted because none of these actions support resource-level permissions. Resource-level permissions mean that the action supports resources using [ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns) in the policy's [`Resource`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html) element. If an action does not support resource-level permissions, then that statement in the policy must use a wildcard (`*`) in the `Resource` element. To learn which services support resource-level permissions, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html).
+The policy below defines the `ec2:DescribeInstances` action and defines a specific resource. The action is not granted because `ec2:DescribeInstances` does not support resource-level permissions. Resource-level permissions mean that the action supports resources using [ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns) in the policy's [`Resource`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html) element. If an action does not support resource-level permissions, then that statement in the policy must use a wildcard (`*`) in the `Resource` element. To learn which services support resource-level permissions, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html).
+
+Adapted (not in the official docs): the official example uses `ec2:Describe*`, but some `ec2:Describe*` actions (for example `ec2:DescribeInstanceAttribute`) support instance ARNs, so the action is limited to `ec2:DescribeInstances`.
 
 ###### JSON
 
@@ -220,7 +222,7 @@ The policy below defines all `ec2:Describe*` actions and defines a specific reso
     "Statement": [
         {
             "Effect": "Allow",
-            "Action": "ec2:Describe*",
+            "Action": "ec2:DescribeInstances",
             "Resource": "{{arn:aws:ec2:us-east-2:{{111122223333}}:instance/*}}"
         }
     ]
@@ -231,7 +233,7 @@ This policy does not provide any permissions, and the policy summary includes th
 
 `This policy does not grant any permissions. To grant access, policies must have an action that has an applicable resource or condition.`
 
-To fix this policy, you must use `*` in the `Resource` element.
+To fix this policy, you must use `*` in the `Resource` element. Only actions that do not support resource-level permissions, such as `ec2:DescribeInstances`, require `*`; check each action in the Service Authorization Reference before widening `Resource`.
 
 ###### JSON
 
@@ -240,7 +242,7 @@ To fix this policy, you must use `*` in the `Resource` element.
     "Version":"2012-10-17",
     "Statement": [{
         "Effect": "Allow",
-        "Action": "ec2:Describe*",
+        "Action": "ec2:DescribeInstances",
         "Resource": "*"
     }]
 }
@@ -649,6 +651,7 @@ Adding a `Version` element at the top of the policy with the value `2012-10-17`,
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the "An action is defined without an applicable resource" example is limited to `ec2:DescribeInstances`; the source says none of the `ec2:Describe*` actions support resource-level permissions, which does not hold for every action (for example `ec2:DescribeInstanceAttribute` supports instance ARNs).
 - Caution: the example policies on this page are intentionally broad or illustrate policy structure (for example `"Resource": "*"` and wildcard actions such as `s3:*`); scope the actions and resources down in real policies.
 - Adapted (not in the official docs): the source says "In the IAM console, if a [policy summary](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand.html) includes a warning symbol (![Warning hazard sign icon with yellow triangle background.](https://docs.aws.amazon.com/IAM/latest/UserGuide/images/console-alert-icon.console.png)), then the policy might include an unrecognized service, action, or resource type. To learn about warnings within a policy summary, see [Policy summary (list of services)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.html)."; the inline warning-icon image was removed because images are not carried over.
 
