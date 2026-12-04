@@ -36,9 +36,15 @@ This policy demonstrates an allow and a deny for the same service.
 
 ***DenyCustomerBucket** Policy Summary:*
 
+![Policy summary for DenyCustomerBucket showing S3 service with explicit deny access level.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-example1-dialog.png)
+
 ***DenyCustomerBucket S3 (Explicit deny)** Service Summary:*
 
+![Service summary for DenyCustomerBucket S3 showing explicitly denied actions.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-action-example1-dialog.png)
+
 ***GetObject (Read)** Action Summary:*
+
+![Action summary for GetObject showing denied resources in the DenyCustomerBucket policy.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-resource-example1-dialog.png)
 
 ### Policy 2: DynamoDbRowCognitoID
 
@@ -75,9 +81,15 @@ This policy provides row-level access to Amazon DynamoDB based on the user's Ama
 
 ***DynamoDbRowCognitoID** Policy Summary:*
 
+![Policy summary for DynamoDbRowCognitoID showing DynamoDB service with allowed access level.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-example2-dialog.png)
+
 ***DynamoDbRowCognitoID DynamoDB (Allow)** Service Summary:*
 
+![Service summary for DynamoDbRowCognitoID DynamoDB showing allowed actions.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-action-example2-dialog.png)
+
 ***GetItem (List)** Action Summary:*
+
+![Action summary for GetItem showing allowed resources with conditions in the DynamoDbRowCognitoID policy.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-resource-example2-dialog.png)
 
 ### Policy 3: MultipleResourceCondition
 
@@ -116,9 +128,15 @@ This policy includes multiple resources and conditions.
 
 ***MultipleResourceCondition** Policy Summary:*
 
+![Policy summary for MultipleResourceCondition showing S3 service with allowed access level.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-example3-dialog.png)
+
 ***MultipleResourceCondition S3 (Allow)** Service Summary:*
 
+![Service summary for MultipleResourceCondition S3 showing allowed actions.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-action-example3-dialog.png)
+
 ***PutObject (Write)** Action Summary:*
+
+![Action summary for PutObject showing allowed resources with conditions in the MultipleResourceCondition policy.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-resource-example3-dialog.png)
 
 ### Policy 4: EC2\_troubleshoot
 
@@ -154,9 +172,15 @@ The following policy allows users to get a screenshot of a running Amazon EC2 in
 
 ***EC2\_Troubleshoot** Policy Summary:*
 
+![Policy summary for EC2_Troubleshoot showing EC2 and S3 services with allowed access levels.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-example4-dialog.png)
+
 ***EC2\_Troubleshoot S3 (Allow)** Service Summary:*
 
+![Service summary for EC2_Troubleshoot S3 showing allowed actions.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-action-example4-dialog.png)
+
 ***ListBucket (List)** Action Summary:*
+
+![Action summary for ListBucket showing allowed resources in the EC2_Troubleshoot policy.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-resource-example4-dialog.png)
 
 ### Policy 5: CodeBuild\_CodeCommit\_CodeDeploy
 
@@ -189,14 +213,20 @@ This policy provides access to specific CodeBuild, CodeCommit, and CodeDeploy re
 
 ***CodeBuild\_CodeCommit\_CodeDeploy** Policy Summary:*
 
+![Policy summary for CodeBuild_CodeCommit_CodeDeploy showing multiple services with allowed access levels.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-example6-dialog.png)
+
 ***CodeBuild\_CodeCommit\_CodeDeploy CodeBuild (Allow)** Service Summary:*
 
+![Service summary for CodeBuild_CodeCommit_CodeDeploy CodeBuild showing allowed actions.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-action-example6-dialog.png)
+
 ***CodeBuild\_CodeCommit\_CodeDeploy StartBuild (Write)** Action Summary:*
+
+![Action summary for StartBuild showing allowed resources in the CodeBuild_CodeCommit_CodeDeploy policy.](https://docs.aws.amazon.com/images/IAM/latest/UserGuide/images/policies-summary-resource-example6-dialog.png)
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- The screenshots and diagrams of the source page are not reproduced; the text that refers to them is kept as in the source.
+- The policy / service / action summary screenshots are referenced by their official image URLs (not reproduced locally); the alt text is the source page's alt text. The image file numbering (example1-4, 6) follows the source and skips 5.
 - Caution: these are intentionally broad or public example policies for demonstrating policy summaries (for example `"s3:*"` on `"Resource": ["*"]`, a `public-read` ACL condition on `Apple_bucket`, `ec2:GetConsoleScreenshot` on `"Resource": ["*"]`, and service-wide `codebuild:*`, `codecommit:*`, `codedeploy:*`); narrow them before using them for real permissions. The account ID `123456789012` and the bucket names are placeholders of the source.
 
 ## Related
