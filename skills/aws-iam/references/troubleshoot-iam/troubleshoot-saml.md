@@ -129,6 +129,7 @@ This error can occur if there is a mismatch between the audience URL and the ide
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html
 
 ```json
+{
     "Version":"2012-10-17",
     "Statement": {
         "Effect": "Allow",
@@ -148,7 +149,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_cre
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page troubleshoots errors such as `Not authorized to perform sts:AssumeRoleWithSAML`, and the borrowed trust policy is the one that allows that action for a SAML provider.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page troubleshoots errors such as `Not authorized to perform sts:AssumeRoleWithSAML`, and the borrowed trust policy is the one that allows that action for a SAML provider. The borrowed block is the complete JSON object (including the opening `{`), with the list indentation of the donor page removed.
 - Distance: this page describes IAM identities and SAML 2.0 federation only; for GitHub Actions OIDC federation see `github-docs`, and for organization administration of other vendors see `anthropic-admin-platform` and `openai-platform-ops`.
 
 ## Related

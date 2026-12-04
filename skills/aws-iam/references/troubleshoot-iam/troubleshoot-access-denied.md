@@ -305,6 +305,7 @@ with an explicit deny in an identity-based policy
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source inconsistency: the source says "Resource-based policies are not limited by permissions boundaries."; the IAM documentation on permissions boundaries (https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html, retrieved 2026-12-04) states that this holds for resource-based policies that grant access directly to an IAM user or to an assumed-role session ARN, but a resource-based policy that grants access to an IAM role ARN is limited by the role's permissions boundary (implicit deny), and an explicit `Deny` in a permissions boundary overrides any allow, including one that names the session directly. See `access-management/access-policies-boundaries.md` in this skill.
 
 ## Related
 
