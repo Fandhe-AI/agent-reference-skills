@@ -30,6 +30,8 @@ The permissions that are required to administer IAM groups, users, roles, and cr
 
 In a policy, the value of the `Resource` element depends on the action and what resources the action can affect. In the preceding example, the policy allows a user to create any user (`*` is a wildcard that matches all strings). In contrast, a policy that allows users to change only their own access keys (API actions [`CreateAccessKey`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html) and [`UpdateAccessKey`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccessKey.html)) typically has a `Resource` element. In this case the ARN includes a variable (`${aws:username}`) that resolves to the current user's name, as in the following example:
 
+Adapted (not in the official docs): `Resource` of the `ListUsersForConsole` statement is changed from `"arn:aws:iam::*:*"` to `"*"`, because `iam:ListUsers` does not support resource-level permissions.
+
 #### JSON
 
 ```json
@@ -40,7 +42,7 @@ In a policy, the value of the `Resource` element depends on the action and what 
             "Sid": "ListUsersForConsole",
             "Effect": "Allow",
             "Action": "iam:ListUsers",
-            "Resource": "arn:aws:iam::*:*"
+            "Resource": "*"
         },
         {
             "Sid": "ViewAndUpdateAccessKeys",
@@ -128,7 +130,9 @@ For more information about the permissions required to create a directory in AWS
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Caution: the examples include `iam:CreateUser` on `"Resource": "*"` and `iam:ListUsers` on `"Resource": "arn:aws:iam::*:*"`; they are broad illustrations, so scope `Resource` (and add conditions) for real use. `{{111122223333}}` in the last example is a placeholder of the source for your AWS account ID.
+- Caution: the examples include `iam:CreateUser` on `"Resource": "*"` and `iam:ListUsers` on `"Resource": "*"`; they are broad illustrations, so scope `Resource` (and add conditions) for real use. `{{111122223333}}` in the last example is a placeholder of the source for your AWS account ID.
+
+- Corrected from the official docs: the source example uses `"Resource": "arn:aws:iam::*:*"` for `iam:ListUsers`, but `iam:ListUsers` does not support resource-level permissions (resource type not listed in the IAM actions table), so a non-`*` ARN does not grant it and the console user list fails; `"*"` is required.
 
 ## Related
 

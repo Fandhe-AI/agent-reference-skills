@@ -35,6 +35,8 @@ The following policy allows a user to perform all the tasks associated with mana
 - Listing and removing policies for the user (the [`ListUserPolicies`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUserPolicies.html), [`ListAttachedUserPolicies`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListAttachedUserPolicies.html), [`DetachUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html), [`DeleteUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html) actions)
 - Renaming or changing the path for the user (the [`UpdateUser`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateUser.html) action). The `Resource` element must include an ARN that covers both the source path and the target path. For more information on paths, see [Friendly names and paths](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names).
 
+Adapted (not in the official docs): `iam:DeleteSigningCertificate` and `iam:DeleteLoginProfile` are added to the first statement, because the text above requires them to delete a user and the source policy omits them.
+
 #### JSON
 
 ```json
@@ -52,6 +54,8 @@ The following policy allows a user to perform all the tasks associated with mana
                 "iam:ListEntitiesForPolicy",
                 "iam:DeleteUserPolicy",
                 "iam:DeleteUser",
+                "iam:DeleteSigningCertificate",
+                "iam:DeleteLoginProfile",
                 "iam:ListUserPolicies",
                 "iam:CreateUser",
                 "iam:RemoveUserFromGroup",
@@ -118,6 +122,8 @@ You might give some users administrative permissions to perform all actions in I
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_delegate-permissions_examples.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_delegate-permissions_examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: the examples are intentionally broad: `"iam:*"` on `"Resource": "*"` grants full IAM access (see the warning in the page), and the user-management actions use `"Resource": "*"`; grant them only to trusted administrators, enforce MFA for them, and narrow the actions and resources where possible.
 - Adapted from the official docs: the in-page links of the topic list are written as absolute URLs of this page (explicit anchors such as `#creds-policies-users` of the source that this page's headings do not have).
+
+- Corrected from the official docs: the source policy omits `iam:DeleteSigningCertificate` and `iam:DeleteLoginProfile`, which the text lists as required for deleting a user; without them a user that has a login profile or signing certificate cannot be deleted. They are added in the example above.
 
 ## Related
 
