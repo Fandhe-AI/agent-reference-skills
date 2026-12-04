@@ -404,7 +404,7 @@ In programmatic calls to the AWS CLI or AWS API, the finding for this check incl
 
 **Resolving the general warning**
 
-You can attach up to 20 managed policies to an IAM identity (user, group of users, or role). However, the size of each managed policy cannot exceed the default quota of 6,144 characters. IAM does not count white space when calculating the size of a policy against this quota. Quotas, also referred to as limits in AWS, are the maximum values for the resources, actions, and items in your AWS account.
+By default, you can attach up to 20 managed policies to an IAM role and up to 10 managed policies to an IAM user or an IAM group of users. However, the size of each managed policy cannot exceed the default quota of 6,144 characters. IAM does not count white space when calculating the size of a policy against this quota. Quotas, also referred to as limits in AWS, are the maximum values for the resources, actions, and items in your AWS account.
 
 Additionally, you can add as many inline policies as you want to an IAM identity. However, the sum size of all inline policies per identity cannot exceed the specified quota.
 
@@ -584,15 +584,11 @@ Update the text to use the numeric condition operator data type.
 
 In the AWS Management Console, the finding for this check includes the following message:
 
-Adapted (not in the official docs): the message below is the finding text as the source prints it; String condition operators such as `StringEquals` and `StringLike` compare plain text, and only `BinaryEquals` takes a base64 value, so do not base64-encode the value for a String operator.
-
 ```
 Type mismatch string: Add a valid base64-encoded string value for the condition operator {{operator}}.
 ```
 
 In programmatic calls to the AWS CLI or AWS API, the finding for this check includes the following message:
-
-Adapted (not in the official docs): the message below is the finding text as the source prints it; String condition operators such as `StringEquals` and `StringLike` compare plain text, and only `BinaryEquals` takes a base64 value, so do not base64-encode the value for a String operator.
 
 ```json
 "findingDetails": "Add a valid base64-encoded string value for the condition operator {{operator}}."
@@ -1271,6 +1267,7 @@ For example, assume that you want to deny access to untag delete specific resour
 - Caution: in "Resolving the security warning" for Deny with an unsupported tag condition key, "the condition is ignored" and "always returns `false`" describe a positive operator such as `StringEquals` in the example. With a negated operator such as `StringNotEquals` a missing key makes the condition true, so the `Deny` applies and can deny every request for that action. `IfExists` variants and the `Null` operator also evaluate a missing key differently. Check the operator before relying on the statement.
 - Caution: in the "DenyDeleteSupported" example the `"Resource": "*"` sits in a Deny statement with a tag condition, so it grants nothing; do not copy it into an Allow statement. The `{{...}}` values and `{{123456789012}}` are the page's own placeholders. The managed policies listed under "Pass role with star in resource" are broad administrator policies; as the page says, attach them only to administrators.
 - Distance: the "Specific github repo and branch recommended" check covers IAM role trust policies for the GitHub OIDC identity provider; for configuring GitHub Actions OIDC itself see `github-docs`.
+- Corrected from the official docs: the source says "You can attach up to 20 managed policies to an IAM identity (user, group of users, or role)."; IAM and AWS STS quotas (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html, retrieved 2026-12-04) lists "Managed policies per role" with a default quota of 20 and a maximum quota of 25, "Managed policies per user" with 10 and 20, and "Managed policies per group" with 10 and 10. The role and user quotas can be raised up to the maximum through a quota increase request; the group quota cannot be raised above 10, so plan split policies for groups within 10.
 
 ## Related
 
