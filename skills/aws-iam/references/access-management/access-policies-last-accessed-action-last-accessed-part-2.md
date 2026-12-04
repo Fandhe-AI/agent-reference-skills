@@ -74,5 +74,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 
 - [access-management](./README.md)
 - [IAM action last accessed information services and actions (part 1 of 5)](./access-policies-last-accessed-action-last-accessed-part-1.md)
+- [IAM action last accessed information services and actions (part 3 of 5)](./access-policies-last-accessed-action-last-accessed-part-3.md)
+- [IAM action last accessed information services and actions (part 4 of 5)](./access-policies-last-accessed-action-last-accessed-part-4.md)
+- [IAM action last accessed information services and actions (part 5 of 5)](./access-policies-last-accessed-action-last-accessed-part-5.md)
 - [Refine permissions in AWS using last accessed information](./access-policies-last-accessed.md)
 - [View last accessed information for IAM](./access-policies-last-accessed-view-data.md)
