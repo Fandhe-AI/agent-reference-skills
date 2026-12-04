@@ -202,7 +202,7 @@ In this walkthrough, we assume you're using the following example template, call
       If successful, this command returns the following sample output.
 
       ```json
-      { "Stack-Drift-Detection-Id" : "624af370-311a-11e8-b6b7-500cexample" }
+      { "StackDriftDetectionId" : "624af370-311a-11e8-b6b7-500cexample" }
       ```
 
    1. View the progress of a drift detection operation for the specified stack drift detection ID.

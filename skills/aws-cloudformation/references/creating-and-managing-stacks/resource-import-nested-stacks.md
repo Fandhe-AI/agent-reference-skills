@@ -229,7 +229,7 @@ During a nested stack import operation, CloudFormation performs the following va
    **YAML**
 
    ```yaml
-   ResourceType: AWS::CloudFormation::Stack
+   - ResourceType: AWS::CloudFormation::Stack
      LogicalResourceId: {{MyNestedStack}}
      ResourceIdentifier:
        StackId: >-
@@ -267,13 +267,13 @@ During a nested stack import operation, CloudFormation performs the following va
 1. Review the change set to make sure the correct stack is being imported.
 
    ```
-   aws cloudformation describe-change-set --change-set-name {{ImportChangeSet}}
+   aws cloudformation describe-change-set --change-set-name {{ImportChangeSet}} --stack-name {{MyParentStack}}
    ```
 
 1. To initiate the change set and import the stack into the source parent stack, use the following **execute-change-set** command and replace the placeholder text. Any [stack-level tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html#configure-stack-options) are applied to imported resources at this time. On successful completion of the import operation `(IMPORT_COMPLETE)`, the stack is successfully nested.
 
    ```
-   aws cloudformation execute-change-set --change-set-name {{ImportChangeSet}}
+   aws cloudformation execute-change-set --change-set-name {{ImportChangeSet}} --stack-name {{MyParentStack}}
    ```
 
 > [!NOTE]

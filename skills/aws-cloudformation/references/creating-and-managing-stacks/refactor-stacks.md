@@ -199,7 +199,7 @@ If you're new to importing, we recommend that you first review the introductory 
 
       1. Under **Identifier property**, choose the type of resource identifier. For example, an `AWS::DynamoDB::Table` resource can be identified using the `TableName` property.
 
-      1. Under **Identifier value**, type the actual property value. For example, `{{GamesTables}}`.
+      1. Under **Identifier value**, type the actual property value. For example, `{{Games}}`.
 
       1. Choose **Next**.
 
@@ -279,7 +279,8 @@ If you're new to importing, we recommend that you first review the introductory 
 1. Update the source stack to apply the deletion policy to the resource.
 
    ```
-   aws cloudformation update-stack --stack-name {{SourceStackName}}
+   aws cloudformation update-stack --stack-name {{SourceStackName}} \
+       --template-body {{file://SourceTemplateWithRetain.json}}
    ```
 
 1. Remove the resource, related parameters, and outputs from the source template, and then add them to the target template.
@@ -378,7 +379,8 @@ If you're new to importing, we recommend that you first review the introductory 
 1. Update the source stack to delete the `GamesTable` resource and its related parameters and outputs from the stack.
 
    ```
-   aws cloudformation update-stack --stack-name {{SourceStackName}}
+   aws cloudformation update-stack --stack-name {{SourceStackName}} \
+       --template-body {{file://SourceTemplateWithoutGamesTable.json}}
    ```
 
 1. Compose a list of actual resources to import and their unique identifiers in the following JSON string format. For more information, see [Resource identifiers](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources-manually.html#resource-import-identifiers-unique-ids).
@@ -410,7 +412,7 @@ If you're new to importing, we recommend that you first review the introductory 
        --stack-name {{TargetStackName}} --change-set-name {{ImportChangeSet}} \
        --change-set-type IMPORT \
        --template-body {{file://TemplateToImport.json}} \
-       --resources-to-import "{{'[{"ResourceType":"AWS::DynamoDB::Table","LogicalResourceId":"GamesTable","ResourceIdentifier":{"TableName":"Games"}}]'}}"
+       --resources-to-import {{'[{"ResourceType":"AWS::DynamoDB::Table","LogicalResourceId":"GamesTable","ResourceIdentifier":{"TableName":"Games"}}]'}}
    ```
 
 > [!NOTE]
@@ -426,7 +428,7 @@ If you're new to importing, we recommend that you first review the introductory 
 
    ```
    aws cloudformation describe-change-set \
-       --change-set-name {{ImportChangeSet}}
+       --change-set-name {{ImportChangeSet}} --stack-name {{TargetStackName}}
    ```
 
 1. To initiate the change set and import the resource, use the following **execute-change-set** command and replace the placeholder text. Any stack-level tags are applied to imported resources at this time. On successful completion of the operation `(IMPORT_COMPLETE)`, the resource is successfully imported.

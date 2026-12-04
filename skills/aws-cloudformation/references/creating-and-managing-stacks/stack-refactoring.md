@@ -147,7 +147,7 @@ Use the following procedure to refactor a stack using the AWS CLI.
      --stack-definitions \
        StackName={{Stack1}},TemplateBody@={{file://template1-updated.yaml}} \
        StackName={{Stack2}},TemplateBody@={{file://template2-updated.yaml}} \
-     --enable-stack-creation \ 
+     --enable-stack-creation \
      --resource-mappings {{file://resource-mapping.json}}
    ```
 
@@ -403,7 +403,7 @@ Use the following procedure to refactor a stack using the AWS CLI.
   - `AWS::Route53::RecordSet`
   - `AWS::Route53::RecordSetGroup`
   - `AWS::SDB::Domain`
-  - `AWS::SageMaker::InferenceComponen`
+  - `AWS::SageMaker::InferenceComponent`
   - `AWS::ServiceCatalog::PortfolioPrincipalAssociation`
   - `AWS::ServiceCatalog::PortfolioProductAssociation`
   - `AWS::ServiceCatalog::PortfolioShare`
@@ -430,6 +430,8 @@ Use the following procedure to refactor a stack using the AWS CLI.
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-refactoring.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-refactoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - `execute-stack-refactor` changes which stack owns the resources; review the refactor actions with `list-stack-refactor-actions` and confirm the stack refactor ID before you run it.
+- Corrected from the official docs: the unsupported-resource list spells `AWS::SageMaker::InferenceComponen` (missing the trailing `t`); the actual CloudFormation resource type is `AWS::SageMaker::InferenceComponent`.
+- Adapted from the official docs: removed a trailing space after the line-continuation backslash in the `create-stack-refactor --resource-mappings` example.
 
 ## Related
 

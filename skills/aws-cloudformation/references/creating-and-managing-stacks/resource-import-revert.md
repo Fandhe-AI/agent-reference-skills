@@ -181,7 +181,8 @@ To revert an import operation, specify a `Retain` deletion policy for the resour
 1. Update the stack to apply the deletion policy to the resource.
 
    ```
-   aws cloudformation update-stack --stack-name {{MyStack}}
+   aws cloudformation update-stack --stack-name {{MyStack}} \
+       --template-body {{file://TemplateWithRetain.json}}
    ```
 
 1. Remove the resource, related parameters, and outputs from the stack template. In this example, the template now looks like the following.
@@ -221,7 +222,8 @@ To revert an import operation, specify a `Retain` deletion policy for the resour
 1. Update the stack to delete the resource (`GamesTable`) and its related parameters and outputs from the stack.
 
    ```
-   aws cloudformation update-stack --stack-name {{MyStack}}
+   aws cloudformation update-stack --stack-name {{MyStack}} \
+       --template-body {{file://TemplateWithoutGamesTable.json}}
    ```
 
 ## Notes

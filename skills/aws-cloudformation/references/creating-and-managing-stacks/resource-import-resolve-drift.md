@@ -244,29 +244,7 @@ Resources:
 
 **To update template to match the live state of resources**
 
-1. To import the updated template, choose **Stack actions** and then choose **Import resources into stack**.
-
-1. Review the **Import overview** page for a list of things you're required to provide during this operation, and then choose **Next**.
-
-1. On the **Specify template** page, provide your updated template using one of the following methods:
-   - Choose **Amazon S3 URL**, and then specify the URL for your template in the text box.
-   - Choose **Upload a template file**, and then browse for your template.
-
-   Then, choose **Next**.
-
-1. On the **Identify resources** page, identify each target resource. For more information, see [Resource identifiers](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources-manually.html#resource-import-identifiers-unique-ids).
-
-   1. Under **Identifier property**, choose the type of resource identifier. For example, the `TableName` property identifies the `AWS::DynamoDB::Table` resource.
-
-   1. Under **Identifier value**, enter the actual property value. In the example template, the `TableName` for the `GamesTable` resource is `Games`.
-
-   1. Choose **Next**.
-
-1. Review the **Specify stack details** page, and choose **Next**.
-
-1. On the **Import overview** page, review the resources being imported, and then choose **Import resources**. This will import the `AWS::DynamoDB::Table` resource type back into your stack.
-
-*Results*: In this example, we resolved the resource drift through an import operation, without interrupting services. You can check the progress of an import action in the CloudFormation console in the Events tab. Imported resources will have a `IMPORT_COMPLETE` status followed by a `CREATE_COMPLETE` status with **Resource import complete** as the status reason.
+Before you start the import operation, create the template that describes the actual, drifted state of your resources (this is the template you provide on the **Specify template** page below).
 
 Wait until CloudFormation completes the stack update operation. After the stack update operation completes, update your template to match the actual, drifted state of your resources. For example, the `BillingMode` will be set to `PAY_PER_REQUEST` and `ReadCapacityUnits` and `WriteCapacityUnits` will be set to `0`.
 
@@ -364,6 +342,30 @@ Resources:
         ReadCapacityUnits: 0
         WriteCapacityUnits: 0
 ```
+
+1. To import the updated template, choose **Stack actions** and then choose **Import resources into stack**.
+
+1. Review the **Import overview** page for a list of things you're required to provide during this operation, and then choose **Next**.
+
+1. On the **Specify template** page, provide your updated template using one of the following methods:
+   - Choose **Amazon S3 URL**, and then specify the URL for your template in the text box.
+   - Choose **Upload a template file**, and then browse for your template.
+
+   Then, choose **Next**.
+
+1. On the **Identify resources** page, identify each target resource. For more information, see [Resource identifiers](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources-manually.html#resource-import-identifiers-unique-ids).
+
+   1. Under **Identifier property**, choose the type of resource identifier. For example, the `TableName` property identifies the `AWS::DynamoDB::Table` resource.
+
+   1. Under **Identifier value**, enter the actual property value. In the example template, the `TableName` for the `GamesTable` resource is `Games`.
+
+   1. Choose **Next**.
+
+1. Review the **Specify stack details** page, and choose **Next**.
+
+1. On the **Import overview** page, review the resources being imported, and then choose **Import resources**. This will import the `AWS::DynamoDB::Table` resource type back into your stack.
+
+*Results*: In this example, we resolved the resource drift through an import operation, without interrupting services. You can check the progress of an import action in the CloudFormation console in the Events tab. Imported resources will have a `IMPORT_COMPLETE` status followed by a `CREATE_COMPLETE` status with **Resource import complete** as the status reason.
 
 ## Notes
 
