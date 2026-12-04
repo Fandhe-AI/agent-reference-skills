@@ -26,80 +26,53 @@ When you get a finding for access to a resource that is intentional, you can arc
 
 To unarchive findings, repeat the preceding steps, but choose **Unarchive** instead of **Archive**. When you unarchive a finding, the status is set to Active.
 
-Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.html
+Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html
 
-```JSON
+```json
 {
-    "Findings": [
-    {
-      "SchemaVersion": "2018-10-08",
-      "Id": "arn:aws:access-analyzer:us-west-2:111122223333:analyzer/integTestAnalyzer-DO-NOT-DELETE/arn:aws:iam::111122223333:role/TestRole/UnusedPermissions",
-      "ProductArn": "arn:aws:securityhub:us-west-2::product/aws/access-analyzer",
-      "ProductName": "IAM Access Analyzer",
-      "CompanyName": "AWS",
-      "Region": "us-west-2",
-      "GeneratorId": "aws/access-analyzer",
-      "AwsAccountId": "111122223333",
-      "Types": [
-        "Software and Configuration Checks/AWS Security Best Practices/Unused Permission"
-      ],
-      "CreatedAt": "2023-09-18T16:29:09.657Z",
-      "UpdatedAt": "2023-09-21T20:39:16.651Z",
-      "Severity": {
-        "Product": 1,
-        "Label": "LOW",
-        "Normalized": 1
-      },
-      "Title": "AwsIamRole/arn:aws:iam::111122223333:role/IsengardRole-DO-NOT-DELETE/ contains unused permissions",
-      "Description": "AWS::IAM::Role/arn:aws:iam::111122223333:role/IsengardRole-DO-NOT-DELETE/ contains unused service and action-level permissions",
-      "Remediation": {
-        "Recommendation": {
-          "Text":"If the unused permissions aren’t required, delete the permissions to refine access to your account. Use the IAM console to modify or remove the policy that grants the unused permissions. If all the unused permissions are removed, the status of the finding changes to Resolved."
-        }
-      },
-      "SourceUrl": "https://us-west-2.console.aws.amazon.com/access-analyzer/home?region=us-west-2#/unused-access-findings?resource=arn%3Aaws%3Aiam%3A%3A903798373645%3Arole%2FTestRole",
-      "ProductFields": {
-      "numberOfUnusedActions": "256",
-      "numberOfUnusedServices": "15",
-      "resourceOwnerAccount": "111122223333",
-      "findingId": "DEMO24d8d-0d3f-4d3d-99f4-299fc8a62ee7",
-      "findingType": "UnusedPermission",
-      "aws/securityhub/FindingId": "arn:aws:securityhub:us-west-2::product/aws/access-analyzer/arn:aws:access-analyzer:us-west-2:111122223333:analyzer/integTestAnalyzer-DO-NOT-DELETE/arn:aws:iam::111122223333:role/TestRole/UnusedPermissions",
-      "aws/securityhub/ProductName": "AM Access Analyzer",
-      "aws/securityhub/CompanyName": "AWS"
+    "account": "111122223333",
+    "detail": {
+        "accountId": "111122223333",
+        "action": [
+            "s3:GetObject"
+        ],
+        "analyzedAt": "2019-11-21T01:22:22Z",
+        "condition": {},
+        "createdAt": "2019-11-20T04:58:50Z",
+        "id": "22222222-dcba-4444-dcba-333333333333",
+        "isDeleted": false,
+        "isPublic": false,
+        "principal": {
+            "AWS": "999988887777"
+        },
+        "region": "us-west-2",
+        "resource": "arn:aws:s3:::amzn-s3-demo-bucket",
+        "resourceType": "AWS::S3::Bucket",
+        "status": "ACTIVE",
+        "updatedAt": "2019-11-21T01:14:07Z",
+        "version": "1.0"
     },
-    "Resources": [
-    {
-      "Type": "AwsIamRole",
-      "Id": "arn:aws:iam::111122223333:role/TestRole"
-    }
-  ],
-  "WorkflowState": "NEW",
-  "Workflow": {
-    "Status": "NEW"
-    },
-  "RecordState": "ARCHIVED",
-  "FindingProviderFields": {
-    "Severity": {
-      "Label": "LOW"
-    },
-    "Types": [
-    "Software and Configuration Checks/AWS Security Best Practices/Unused Permission"
-    ]
-  }
-  }
-]
+    "detail-type": "Access Analyzer Finding",
+    "id": "11111111-2222-4444-aaaa-333333333333",
+    "region": "us-west-2",
+    "resources": [
+        "arn:aws:access-analyzer:us-west-2:111122223333:analyzer/MyAnalyzer"
+    ],
+    "source": "aws.access-analyzer",
+    "time": "2019-11-21T01:22:33Z",
+    "version": "0"
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-archive.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings-archive.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-securityhub-integration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it shows a Security Hub ASFF finding whose `RecordState` is `ARCHIVED`. `RecordState` is only an example of an ASFF delivery; it is a different thing from the Analyzer finding status (`ACTIVE` / `ARCHIVED` / `RESOLVED`), and the two do not correspond one-to-one (external access is delivered to Security Hub as a per-resource aggregated state). The skill has no example of the archive action itself (the API reference page lists `UpdateFindings` with status `ARCHIVE`, but it has no code).
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-eventbridge.html (retrieved 2026-12-02): the source page has no code, and no page of this skill has an official example of archiving or unarchiving a finding, so a snippet from a related page of this skill is borrowed. It is an external access finding event, not the archive action itself; the EventBridge page says that "IAM Access Analyzer sends an event to EventBridge for each generated finding, for a change to the status of an existing finding, and when a finding is deleted." Its `status` attribute is the finding status (`ACTIVE`, `ARCHIVED` or `RESOLVED` in [IAM Access Analyzer filter keys](./access-analyzer-reference-filter-keys.md)) that the steps on this page change; when you unarchive a finding, the status is set to Active.
 
 ## Related
 
 - [iam-access-analyzer](./README.md)
+- [IAM Access Analyzer filter keys](./access-analyzer-reference-filter-keys.md)
 - [Filter IAM Access Analyzer findings](./access-analyzer-findings-filter.md)
 - [Resolve IAM Access Analyzer findings](./access-analyzer-findings-remediate.md)
 - [Using AWS Identity and Access Management Access Analyzer](../overview/what-is-access-analyzer.md)
