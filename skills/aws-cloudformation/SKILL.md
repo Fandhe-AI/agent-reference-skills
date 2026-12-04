@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜10 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜11 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -35,7 +35,7 @@ skills/aws-cloudformation/
     windows-based-stacks/         # ガイド: Windows スタックのブートストラップ（README + 2 ページ）
     use-cloudformation-supplied-resource/  # ガイド: custom resources・macros・nested stacks・wait conditions（README + 12 ページ）
     create-reusable-resource-configurations/  # ガイド: modules（README + 5 ページ）
-    creating-and-managing-stacks/  # ガイド: スタック作成・更新・削除・change set（README + 38 ページ）
+    creating-and-managing-stacks/  # ガイド: スタック作成・更新・削除・change set（README + 41 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference（README + cloudformation.md）
 ```
 
