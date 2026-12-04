@@ -41,7 +41,7 @@ Amazon S3 supports the following API operations for working with annotations:
 - **DeleteObjectAnnotation** – Removes a specific annotation by name.
 
 Amazon S3 also supports annotations in the following API operations:
-- **CopyObject** – Copies annotations from the source object by default. You can specify the `x-amz-annotation-directive` header to control whether annotations are copied (`COPY`) or excluded (`EXCLUDE`).
+- **CopyObject** – Copies annotations from the source object by default. You can specify the `x-amz-object-annotation-directive` header to control whether annotations are copied (`COPY`) or excluded (`EXCLUDE`).
 - **UpdateBucketMetadataAnnotationTableConfiguration** – Enables or disables the annotation table in your S3 Metadata configuration.
 - **CreateBucketMetadataConfiguration** – Accepts a new `AnnotationTableConfiguration` parameter to enable annotation tables when you create an S3 Metadata configuration.
 - **GetBucketMetadataConfiguration** – Returns `AnnotationTableConfigurationResult` in the response, which indicates the current status of the annotation table.
@@ -102,7 +102,7 @@ In a versioned bucket, the following behavior applies:
 
 When you copy an object using the `CopyObject` API (for objects smaller than 5 GiB), Amazon S3 copies annotations along with the object in a single operation.
 
-When you copy objects using multipart upload (for example, when the AWS CLI or AWS SDKs use Transfer Manager for objects larger than approximately 8 MB), annotations are not copied by default. To include annotations, specify `--copy-props all` in the AWS CLI or the equivalent SDK configuration. With this opt-in, the SDK reads source annotations, completes the multipart upload, and then writes each annotation to the destination. Between the upload completion and the last annotation write, the destination object exists without all its annotations.
+When you copy objects using multipart upload (for example, when the AWS CLI or AWS SDKs use Transfer Manager for objects larger than approximately 8 MB), annotations are not copied by default. To include annotations, specify `--copy-props default` in the AWS CLI or the equivalent SDK configuration. With this opt-in, the SDK reads source annotations, completes the multipart upload, and then writes each annotation to the destination. Between the upload completion and the last annotation write, the destination object exists without all its annotations.
 
 ### Considerations
 - You cannot add annotations as part of a `PutObject` or multipart upload request. To add annotations to an object, call `PutObjectAnnotation` after the object is uploaded. To copy an existing object with its annotations to a new location, use `CopyObject` with the default annotation directive.
@@ -145,6 +145,7 @@ aws s3api put-object-annotation \
 
 ## Notes
 
+- Adapted from the official docs: `--copy-props all` is not a valid value (valid: `default`, `metadata-directive`, `none`), so `--copy-props default` is used; the CopyObject directive header is `x-amz-object-annotation-directive`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-managing.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces annotations and the borrowed command adds one to an object.
 

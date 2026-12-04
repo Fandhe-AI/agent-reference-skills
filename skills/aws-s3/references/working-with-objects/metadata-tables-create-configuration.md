@@ -255,10 +255,11 @@ After you create your new metadata configuration, you will have two journal tabl
 
 After migration, you can do the following:
 
-1. To view your configuration, you can now use the `GetBucketMetadataConfiguration` API operation. To determine whether your configuration is old or new, you can look at the following attribute of your `GetBucketMetadataConfiguration` API response. An AWS managed bucket type (`"aws"`) indicates a new configuration, and a customer-managed bucket type (`"customer"`) indicates an old configuration.
+1. To view your configuration, you can now use the `GetBucketMetadataConfiguration` API operation. To determine whether your configuration is old or new, you can look at the following attribute (`MetadataConfigurationResult.DestinationResult.TableBucketType`) of your `GetBucketMetadataConfiguration` API response. An AWS managed bucket type (`"aws"`) indicates a new configuration, and a customer-managed bucket type (`"customer"`) indicates an old configuration.
 
    ```
-   "MetadataTableConfigurationResult": {
+   "MetadataConfigurationResult": {
+       "DestinationResult": {
                "TableBucketType": ["aws" | "customer"]
    ```
 
@@ -286,6 +287,7 @@ You can also control access to the rows and columns in your metadata tables thro
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Controlling access to metadata tables" (decision 2026-12-02).
+- Adapted from the official docs: the response attribute path is `MetadataConfigurationResult.DestinationResult.TableBucketType` (the source shows `MetadataTableConfigurationResult.TableBucketType`), matching the view-configuration page.
 - Adapted from the official docs: the source states that table buckets are available only in US East (N. Virginia), US East (Ohio), and US West (Oregon); this contradicts the supported Regions list on the restrictions page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-restrictions.html), so the sentence was replaced with a pointer to that list.
 
 ## Related

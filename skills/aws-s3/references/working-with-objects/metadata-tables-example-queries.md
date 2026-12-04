@@ -64,10 +64,12 @@ AND record_type = 'CREATE';
 
 The following query returns the ARNs of the AWS Key Management Service (AWS KMS) keys encrypting your objects:
 
+Adapted (not in the official docs): the time range starts from `current_timestamp` instead of `current_date` (midnight today) so that it covers exactly the last 7 days.
+
 ```sql
 SELECT DISTINCT kms_key_arn 
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
-WHERE record_timestamp > (current_date - interval '7' day)
+WHERE record_timestamp > (current_timestamp - interval '7' day)
 AND kms_key_arn is NOT NULL;
 ```
 
@@ -75,12 +77,14 @@ AND kms_key_arn is NOT NULL;
 
 The following query returns lists the objects expired in the last day by S3 Lifecycle:
 
+Adapted (not in the official docs): the time range starts from `current_timestamp` instead of `current_date` (midnight today) so that it covers exactly the last 24 hours.
+
 ```sql
 SELECT bucket, key, version_id, last_modified_date, record_timestamp, requester
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
 WHERE requester = 's3.amazonaws.com'
 AND record_type = 'DELETE' 
-AND record_timestamp > (current_date - interval '1' day)
+AND record_timestamp > (current_timestamp - interval '1' day)
 ```
 
 #### Viewing metadata provided by Amazon Bedrock
@@ -174,10 +178,12 @@ AND object_tags['key2'] = 'value2';
 
 The following query returns objects that aren't encrypted with SSE-KMS:
 
+Adapted (not in the official docs): the query adds `OR encryption_status IS NULL` so that unencrypted objects (NULL status) are not dropped.
+
 ```sql
 SELECT key, encryption_status 
 FROM "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."inventory"
-WHERE encryption_status != 'SSE-KMS';
+WHERE encryption_status != 'SSE-KMS' OR encryption_status IS NULL;
 ```
 
 #### Listing objects that aren't encrypted
@@ -404,7 +410,7 @@ Use the `object_join_key` column when joining annotation and inventory tables to
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`, and that query also matches objects whose `encryption_status` is NULL.
+- Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the time ranges use `current_timestamp` instead of `current_date`, the inventory query for non-SSE-KMS objects also matches NULL `encryption_status`, and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`, and that query also matches objects whose `encryption_status` is NULL.
 
 ## Related
 
