@@ -52,7 +52,7 @@ CodeCommit repositories are automatically encrypted with an AWS managed key. To 
 a customer managed key, specify the `kmsKey` property.
 
 For more information, see
-[AWS Key Management Service and encryption for AWS CodeCommit repositories](https://docs.aws.amazon.com/cdk/latest/guide/reference.html#versioning).
+[AWS Key Management Service and encryption for AWS CodeCommit repositories](https://docs.aws.amazon.com/codecommit/latest/userguide/encryption.html).
 
 ```ts
 import * as kms from 'aws-cdk-lib/aws-kms';
@@ -111,6 +111,7 @@ const rule = repository.notifyOnPullRequestCreated('NotifyOnPullRequestCreated',
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codecommit-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Corrected from the official docs: the README links "AWS Key Management Service and encryption for AWS CodeCommit repositories" to `https://docs.aws.amazon.com/cdk/latest/guide/reference.html#versioning` (a CDK versioning page); the link here points to the CodeCommit User Guide page https://docs.aws.amazon.com/codecommit/latest/userguide/encryption.html (HTTP 200, checked 2026-12-05).
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnRepository ↔ AWS::CodeCommit::Repository
 - Caution: the notification example passes the SNS topic ARN `arn:aws:sns:*:123456789012:my_topic` with a wildcard Region and a placeholder account ID; use the ARN of your own topic in a fixed Region, because the trigger publishes repository events to that topic.
