@@ -29,7 +29,7 @@ To delete a StackSet, you must first delete all stacks in the StackSet. For info
 
 **To delete a StackSet**
 
-1. Use the following **delete-stack-set** command. When you are prompted to confirm, type **y**, and then press **Enter**.
+1. Confirm the StackSet name, then use the following **delete-stack-set** command. The command does not prompt for confirmation.
 
    ```
    aws cloudformation delete-stack-set --stack-set-name {{my-stackset}}
@@ -60,11 +60,17 @@ If you no longer need the IAM service roles that CloudFormation requires to perf
 1. In the confirmation dialog box, choose **Yes, Delete**. If you are sure, you can proceed with the deletion even if the service last accessed data is still loading.
 
 **To delete a service role (AWS CLI)**
-- Use the following **delete-role** command. When you are prompted to confirm, type **y**, and then press **Enter**.
+- Confirm the role name, then use the following **delete-role** command. The command does not prompt for confirmation. Use this only for self-managed roles whose attached policies have already been removed; service-linked roles cannot be deleted this way (see below).
 
   ```
   aws iam delete-role --role-name {{role name}}
   ```
+
+Adapted (not in the official docs): the roles `AWSServiceRoleForCloudFormationStackSetsOrgAdmin` and `AWSServiceRoleForCloudFormationStackSetsOrgMember` created for service-managed StackSets are service-linked roles. `aws iam delete-role` cannot delete them; use `delete-service-linked-role` instead, after trusted access for StackSets is deactivated and no service-managed StackSets remain.
+
+```
+aws iam delete-service-linked-role --role-name {{service-linked-role-name}}
+```
 
 For more information about deleting roles, see [Delete roles or instance profiles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html) in the *IAM User Guide*.
 
@@ -72,7 +78,8 @@ For more information about deleting roles, see [Delete roles or instance profile
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-delete.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - `delete-stack-set` removes the StackSet; the source requires that you first delete all stacks in the StackSet (see Related). Confirm `--stack-set-name` before running the command.
-- `aws iam delete-role` in the service role cleanup deletes the named role; confirm `--role-name` first.
+- `aws iam delete-role` in the service role cleanup deletes the named role without a confirmation prompt; confirm `--role-name` first. For self-managed roles, detach or delete attached policies first. Service-linked roles (OrgAdmin / OrgMember) require `delete-service-linked-role`.
+- Adapted from the official docs: removed the source's statement that the CLI prompts for confirmation ("type y"), and distinguished service-linked roles from ordinary roles.
 
 ## Related
 

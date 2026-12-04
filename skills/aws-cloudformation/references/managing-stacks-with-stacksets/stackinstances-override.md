@@ -94,7 +94,7 @@ To learn how to override StackSet parameter values when you create stacks, see [
 1. Verify that your parameter values were successfully overridden on stacks by running the **describe-stack-set-operation** command to show the status and results of your update operation. For `--operation-id`, use the operation ID that was returned by your **update-stack-instances** command.
 
    ```
-   aws cloudformation describe-stack-set-operation --operation-id {{operation_ID}}
+   aws cloudformation describe-stack-set-operation --stack-set-name {{my-stackset}} --operation-id {{operation_ID}}
    ```
 
 ## Notes

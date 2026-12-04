@@ -66,11 +66,11 @@ To import a new stack into a StackSet, identify a stack that contains the resour
 
 1. Review your settings on the **Review** page and choose **Submit**.
 
-### Create and import a service-managed stack into an existing StackSet (console)
+### Create a service-managed StackSet and deploy new stacks (console)
 
-To import an existing stack into a new StackSet, identify a stack that contains the resource you want to import.
+This procedure creates a new StackSet and deploys new stacks from the template (**Deploy new stacks**). It does not import an existing stack; to import an existing stack, use "Import a service-managed stack into a new StackSet (console)" or "Import a service-managed stack into an existing StackSet (console)" in this page.
 
-**To create a StackSet and import a stack**
+**To create a StackSet and deploy new stacks**
 
 1. Sign in to the AWS Management Console and open the CloudFormation console at [https://console.aws.amazon.com/cloudformation](https://console.aws.amazon.com/cloudformation/).
 
@@ -173,10 +173,11 @@ The `import-stacks-to-stack-set` operation creates stack instances for the stack
 > The `import-stacks-to-stack-sets` operation, requires you to specify at least one organizational unit ID (OU ID) so that it can associate the stack being imported to that particular OU. This operation doesn't create stack instances for other member accounts in the associated OUs. To update member accounts for the associated OUs, use `create-stack-instances` or `update-stack-instances`.
 
 `create-stack-set` creates stack instances for all the accounts under the OUs with a user provided template, either from direct upload or Amazon S3. The following AWS CLI examples use the `create-stack-set` operation to import a stack into a new StackSet.
-- To use the `create-stack-set` operation, specify your StackSet name and import a stack to a newly created StackSet.
+- To use the `create-stack-set` operation, specify your StackSet name (`--stack-set-name` is required). `create-stack-set` only creates the StackSet container; it does not import an existing stack. To import existing stacks, run `import-stacks-to-stack-set` (above) against the created StackSet, specifying `--stack-ids` or `--stack-ids-url` and `--organizational-unit-ids`.
 
   ```
   aws cloudformation create-stack-set \
+    --stack-set-name {{ServiceMangedStackSet}} \
     --template-url {{https://amzn-s3-demo-bucket.s3.us-west-2.amazonaws.com/file-name.json}} \
     --permission-model SERVICE_MANAGED \
     --auto-deployment Enabled=true
@@ -192,7 +193,17 @@ To revert a stack import operation, complete the following procedure.
 
 1. Specify a `DeletionPolicy` attribute of `Retain` for each resource that you want to keep after the stack instance is deleted. For more information, see [Reverting an import operation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-revert.html).
 
-1. Delete stack instances from your StackSet. For more information, see [Delete stacks from CloudFormation StackSets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.html).
+1. Delete stack instances from your StackSet. For more information, see [Delete stacks from CloudFormation StackSets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stackinstances-delete.html). You must retain the stacks: choose **Retain stacks** in the console, or specify `--retain-stacks` in the AWS CLI. `DeletionPolicy: Retain` alone does not keep the stack itself, and `--no-retain-stacks` deletes the stacks.
+
+   Adapted (not in the official docs): the following example keeps the stacks while removing them from the StackSet.
+
+   ```
+   aws cloudformation delete-stack-instances \
+     --stack-set-name {{ServiceMangedStackSet}} \
+     --deployment-targets OrganizationalUnitIds={{ou-examplerootid111-exampleouid111}} \
+     --regions {{us-east-1}} \
+     --retain-stacks
+   ```
 
 1. Delete your StackSet. For more information, see [Delete CloudFormation StackSets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-delete.html).
 
@@ -200,6 +211,8 @@ To revert a stack import operation, complete the following procedure.
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/service-managed-import.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/service-managed-import.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/revert-stackset-import.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/revert-stackset-import.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Revert stack imports into CloudFormation StackSets" (decision 2026-12-02).
+
+- Adapted from the official docs: the source's CLI `create-stack-set` example lacked the required `--stack-set-name` and did not import any stack; the revert procedure now states that stacks must be retained (`--retain-stacks` / **Retain stacks**), and the "Deploy new stacks" console procedure is retitled because it does not import existing stacks.
 
 ## Related
 

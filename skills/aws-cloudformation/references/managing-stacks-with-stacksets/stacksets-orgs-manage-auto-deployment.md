@@ -72,7 +72,7 @@ The following are considerations when using automatic deployments:
 1. Using the operation ID that was returned as part of the **update-stack-set** output, run [describe-stack-set-operation](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-stack-set-operation.html) to verify that your StackSet was updated successfully.
 
    ```
-   aws cloudformation describe-stack-set-operation --operation-id {{operation_ID}}
+   aws cloudformation describe-stack-set-operation --stack-set-name {{my-stackset}} --operation-id {{operation_ID}}
    ```
 
 ## Notes

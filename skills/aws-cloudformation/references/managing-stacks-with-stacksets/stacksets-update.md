@@ -119,6 +119,7 @@ To add and remove accounts and Regions from a StackSet, see [Add stacks to Stack
 
    ```
    aws cloudformation describe-stack-set-operation \
+     --stack-set-name {{my-stackset}} \
      --operation-id {{operation_ID}}
    ```
 
