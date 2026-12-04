@@ -52,20 +52,7 @@ After your administrator approves the request, what happens next depends on the 
 
 Administrators can grant IAM principals permissions to manage delegation requests from product providers. This is useful when you want to delegate approval authority to specific users or teams in your organization, or when you need to control who can perform specific actions on delegation requests.
 
-The following IAM permissions are available for managing delegation requests:
-
-| Permission | Description | 
-| --- | --- | 
-| iam:AssociateDelegationRequest | Associate an unassigned delegation request with your AWS account | 
-| iam:GetDelegationRequest | View details of a delegation request | 
-| iam:UpdateDelegationRequest | Forward a delegation request to an administrator for approval | 
-| iam:AcceptDelegationRequest | Approve a delegation request | 
-| iam:SendDelegationToken | Release the exchange token to the product provider after approval | 
-| iam:RejectDelegationRequest | Reject a delegation request | 
-| iam:ListDelegationRequests | List delegation requests for your account | 
-
-> [!NOTE]
-> By default, IAM principals who initiate a delegation request are automatically granted permissions to manage that specific request. They can associate it with their account, view request details, reject a request, forward it to an administrator for approval, release the exchange token to the product provider after admin approval, and list delegation requests that they own.
+The IAM permissions available for managing delegation requests are listed in the Options / Props section.
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html
 
@@ -84,6 +71,23 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-de
     ]
 }
 ```
+
+## Options / Props
+
+The following IAM permissions are available for managing delegation requests:
+
+| Permission | Description | 
+| --- | --- | 
+| iam:AssociateDelegationRequest | Associate an unassigned delegation request with your AWS account | 
+| iam:GetDelegationRequest | View details of a delegation request | 
+| iam:UpdateDelegationRequest | Forward a delegation request to an administrator for approval | 
+| iam:AcceptDelegationRequest | Approve a delegation request | 
+| iam:SendDelegationToken | Release the exchange token to the product provider after approval | 
+| iam:RejectDelegationRequest | Reject a delegation request | 
+| iam:ListDelegationRequests | List delegation requests for your account | 
+
+> [!NOTE]
+> By default, IAM principals who initiate a delegation request are automatically granted permissions to manage that specific request. They can associate it with their account, view request details, reject a request, forward it to an administrator for approval, release the exchange token to the product provider after admin approval, and list delegation requests that they own.
 
 ## Notes
 

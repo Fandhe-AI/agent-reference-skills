@@ -30,6 +30,8 @@ After revoking access, the product provider will no longer be able to access you
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-cloudtrail.html
 
+Adapted (not in the official docs): `accessKeyId` is shown as `[REDACTED:AWS_ACCESS_KEY]` instead of the access key ID example of the source page.
+
 ```json
 {
     "eventVersion": "1.09",		 	 	 

@@ -40,6 +40,8 @@ For detailed instructions on configuring AWS User Notifications, including setti
 
 Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-building-integration.html
 
+The following message is not a notification that you receive through AWS User Notifications. It is the StateChange message that AWS publishes to the Amazon SNS topic a partner specifies in `CreateDelegationRequest`, shown here only to illustrate a delegation request state change event.
+
 ```json
 {
   "Type": "Notification",
@@ -57,7 +59,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-de
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-notifications.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-notifications.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-building-integration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes notifications about delegation requests, and the borrowed example is a StateChange notification message.
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-building-integration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes notifications about delegation requests, and the borrowed example is the partner-side StateChange message published to the SNS topic specified in `CreateDelegationRequest`, a separate path from the AWS User Notifications subscriptions described on this page.
 
 ## Related
 

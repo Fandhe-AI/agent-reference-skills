@@ -14,6 +14,8 @@ To help you distinguish between actions taken by your own IAM principals and tho
 
 The following example shows a CloudTrail event for an action performed by a product provider using temporary delegated access:
 
+Adapted (not in the official docs): `accessKeyId` is shown as `[REDACTED:AWS_ACCESS_KEY]` instead of the access key ID example of the source page.
+
 ```json
 {
     "eventVersion": "1.09",		 	 	 

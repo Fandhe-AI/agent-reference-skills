@@ -335,8 +335,10 @@ The following policy template is submitted for temporary access permissions:
 
 The permission boundary can specify a resource ARN prefix to limit access:
 
+Adapted (not in the official docs): the source uses `@{AccountId}` here, but a permission boundary is shared across all customers and cannot be templated (see Example 1), so the account is expressed with the `${aws:PrincipalAccount}` policy variable.
+
 ```json
-"Resource": "arn:aws:sqs:*:@{AccountId}:PartnerPrefix*"
+"Resource": "arn:aws:sqs:*:${aws:PrincipalAccount}:PartnerPrefix*"
 ```
 
 This limits access to only the resources with that prefix, reducing the scope of accessible resources.
@@ -477,6 +479,7 @@ Customers must approve this delegation request to update the permission boundary
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: some policy templates of the source page use `"Resource": "*"`; they are official examples that are intentionally broad to illustrate template substitution and should be narrowed for real use.
+- Corrected from the official docs: Example 2 of the source page uses `@{AccountId}` in a permission boundary, which contradicts the note of Example 1 that a boundary is shared across all customers and cannot be templated; the example uses `${aws:PrincipalAccount}` instead.
 
 ## Related
 

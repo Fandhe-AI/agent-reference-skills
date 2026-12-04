@@ -62,28 +62,38 @@ aws account-access list-entitlements \
 
 **Retrieve all assignments (entitlements) for a specific user**
 
+Adapted (not in the official docs): the filter is nested as `principalRole` > `principal` > `identityCenter` > `userId`, which is the structure of `EntitlementFilter` in the API reference; the source page shows a top-level `principal` with `type` and `id`.
+
 ```bash
 aws account-access list-entitlements \
     --region <Region> \
     --application-arn "<Account_access_manager_ARN>" \
     --filter '{
-      "principal": {
-        "type": "USER",
-        "id": "<USER_ID>"
+      "principalRole": {
+        "principal": {
+          "identityCenter": {
+            "userId": "<USER_ID>"
+          }
+        }
       }
     }'
 ```
 
 **Retrieve all assignments (entitlements) for a specific group**
 
+Adapted (not in the official docs): the filter is nested as `principalRole` > `principal` > `identityCenter` > `groupId`, which is the structure of `EntitlementFilter` in the API reference; the source page shows a top-level `principal` with `type` and `id`.
+
 ```bash
 aws account-access list-entitlements \
     --region <Region> \
     --application-arn "<Account_access_manager_ARN>" \
     --filter '{
-      "principal": {
-        "type": "GROUP",
-        "id": "<GROUP_ID>"
+      "principalRole": {
+        "principal": {
+          "identityCenter": {
+            "groupId": "<GROUP_ID>"
+          }
+        }
       }
     }'
 ```
@@ -91,6 +101,7 @@ aws account-access list-entitlements \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/aam-view-assignments.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/aam-view-assignments.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Adapted from the official docs: the user and group filter examples of the source page (top-level `principal` with `type` / `id`) do not match the `EntitlementFilter` structure (`principalRole` > `principal` > `identityCenter` > `userId` / `groupId`) of the API reference, so the examples use the API structure.
 
 ## Related
 
