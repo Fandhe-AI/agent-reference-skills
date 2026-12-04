@@ -140,9 +140,11 @@ For more information on editing managed policies, see [Editing customer managed 
 
    1. [Create a new role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html#roles-creatingrole-user-console) that trusts those entities.
 
-   1. The policy that you created in the previous step. If you skipped that step, create the new managed policy now.
+   1. Attach the policy that you created in the previous step to the new role. If you skipped that step, create the new managed policy now and attach it to the new role.
 
    1. Notify anyone who was assuming the role that they can no longer do so. Provide them with information about how to assume the new role and have the same permissions.
+
+1. Before deleting the old policy and role, confirm that the new role has the required permissions (for example, check the new role's **Permissions** tab or use the IAM policy simulator).
 
 1. [Delete the policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-delete-console.html#delete-customer-managed-policy-console).
 
@@ -188,6 +190,7 @@ You can manually create a service role using [AWS CLI commands](https://docs.aws
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_roles.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_roles.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Source inconsistency: the source says "You cannot delete or edit the permissions for a service-linked role in IAM" and "You can manage and delete these roles only through the linked service"; the IAM API provides `DeleteServiceLinkedRole` and `GetServiceLinkedRoleDeletionStatus` (https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceLinkedRole.html, retrieved 2026-12-04). Editing the permissions and trust policy is not allowed, but a service-linked role can be deleted from IAM (with the `iam:DeleteServiceLinkedRole` permission) once the service-specific conditions are met, such as removing the resources that use the role. See `identities/id-roles-create-service-linked-role.md` in this skill.
+- Adapted (not in the official docs): the step that attaches the previously created policy to the new role is written as an explicit instruction, and a check of the new role's permissions was added before the old policy and role are deleted.
 - Caution: the `sts:AssumeRole` examples use `"Resource": "*"` as in the source to explain how conditions work; in real policies, name the roles that may be assumed.
 - Adapted from the official docs: a missing comma after the `"Resource"` line was added to the third JSON fragment (the one with the `DateLessThan` condition) so that it has the same shape as the other fragments.
 - Adapted (not in the official docs): the source says "For information about which services support service-linked roles, see [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have **Yes **in the **Service-Linked Role** column. For information about using the service-linked role for a service, choose the **Yes** link."; the space inside the bold marker (`**Yes **`) was removed. <!-- markdownlint-disable-line MD037 -->

@@ -78,9 +78,9 @@ If an instance profile with that name exists, check that the instance profile wa
 
 1. Call the IAM `GetInstanceProfile` operation to get the `InstanceProfileId`.
 
-1. Call the Amazon EC2 `DescribeInstances` operation to get the `IamInstanceProfileId` for the instance.
+1. Call the Amazon EC2 `DescribeInstances` operation to get the instance profile ID (`Reservations[].Instances[].IamInstanceProfile.Id`) for the instance.
 
-1. Verify that the `InstanceProfileId` from the IAM operation matches the `IamInstanceProfileId` from the Amazon EC2 operation.
+1. Verify that the `InstanceProfileId` from the IAM operation matches the `IamInstanceProfile.Id` from the Amazon EC2 operation.
 
 If the IDs are different, then the instance profile attached to your instances is no longer valid. You must attach a valid instance profile to the instance. 
 
@@ -106,6 +106,7 @@ To force the change, you must [disassociate the instance profile](https://docs.a
 
 ## Notes
 
+- Corrected from the official docs: the source refers to an `IamInstanceProfileId` field; the `DescribeInstances` response has no such field, and the ID is at `Reservations[].Instances[].IamInstanceProfile.Id` (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 
 ## Related

@@ -22,6 +22,7 @@ In some cases, you might have an IAM user with full access to IAM and Amazon S3.
 
 ## Notes
 
+- Caution: the principal `arn:aws:iam::<account>:root` denotes the whole account, not only the root user; using it in a bucket policy delegates access control to that account's IAM policies. A missing Allow for root is only an implicit deny (the account's own IAM permissions can still grant access), whereas an explicit `Deny` in the bucket policy is not overridden by any Allow (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, retrieved 2026-12-04).
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-s3.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Caution: an anonymous-access bucket policy (wildcard principal) lets anyone, including people without an AWS account, access the bucket; avoid it or narrow it with conditions in real use.
 - Distance: this page covers the IAM side of access to Amazon S3; Amazon S3 storage itself is covered by the `aws-s3` skill, and storage on other platforms by `cloudflare-storage` (R2), `gcp-storage` and `supabase` (Storage).
