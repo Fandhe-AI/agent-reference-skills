@@ -1270,4 +1270,5 @@ cfnDistribution.overrideLogicalId('MyDistributionCFDistribution3H55TI9Q');
 
 - [construct-library](./README.md)
 - [AWS Certificate Manager Construct Library](./aws-certificatemanager.md)
+- [Amazon CloudFront Construct Library (part 2 of 2)](./aws-cloudfront-2.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)
