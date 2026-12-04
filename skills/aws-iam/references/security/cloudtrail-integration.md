@@ -90,7 +90,7 @@ The following table shows how CloudTrail logs different user identity informatio
 | Principal type | STS API | User identity in CloudTrail log for caller's account | User identity in CloudTrail log for the assumed role's account | User identity in CloudTrail log for the role's subsequent API calls |
 | --- | --- | --- | --- | --- |
 | AWS account root user credentials | GetSessionToken | Root user identity | Role owner account is same as calling account | Root user identity |
-| IAM user or IAM role in the management account or delegated administrator account (not root user credentials) | AssumeRoot | Root user session | Account number and principal ID (if a user) | Root user session |
+| IAM user or IAM role in the management account or delegated administrator account (not root user credentials) | AssumeRoot | IAM user or IAM role identity of the caller (for example, `AssumedRole`) | Account number and principal ID (if a user) | Root user session |
 | IAM user | GetSessionToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
 | IAM user | GetFederationToken | IAM user identity | Role owner account is same as calling account | IAM user identity |
 | IAM user | AssumeRole | IAM user identity | Account number and principal ID (if a user), or AWS service principal | Role identity only (no user) |
