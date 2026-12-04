@@ -75,6 +75,8 @@ In this IAM policy, users or roles with this policy can only create S3 buckets i
 
 In this bucket policy, IAM principals (users and roles) are denied `s3:ListBucket`, `s3:GetObject`, and `s3:PutObject` actions on the bucket only if value of the `project `tag on the bucket matches the value of the `project` tag on the principal.
 
+Adapted (not in the official docs): the `Resource` lists the bucket ARN as well as the object ARN, because `s3:ListBucket` applies to the bucket and not to objects.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -86,7 +88,10 @@ In this bucket policy, IAM principals (users and roles) are denied `s3:ListBucke
             "Action": ["s3:ListBucket",
                        "s3:GetObject",
                        "s3:PutObject"],
-            "Resource": "arn:aws:s3:::aws-s3-demo/*",
+            "Resource": [
+                "arn:aws:s3:::aws-s3-demo",
+                "arn:aws:s3:::aws-s3-demo/*"
+            ],
             "Condition": {
                 "StringEquals": {
                     "aws:ResourceTag/project": "${aws:PrincipalTag/project}"
@@ -101,19 +106,41 @@ In this bucket policy, IAM principals (users and roles) are denied `s3:ListBucke
 
 In this IAM policy, IAM principals (users or roles) can modify tags on a bucket only if the value of the bucket's `project` tag matches the value of the principal's `project` tag. Only the four tags `project`, `environment`, `owner`, and `cost-center` specified in the `aws:TagKeys` condition keys are permitted for these buckets. This helps enforce tag governance, prevents unauthorized tag modifications, and keeps the tagging schema consistent across your buckets.
 
+Adapted (not in the official docs): the statement is split in two. `s3:CreateBucket` keeps the `aws:TagKeys` condition. `s3:TagResource` on an existing bucket gets the `aws:ResourceTag/project` = `${aws:PrincipalTag/project}` condition that the text above describes.
+
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "EnforceTaggingRulesOnModification",
+      "Sid": "EnforceTaggingRulesOnCreation",
       "Effect": "Allow",
       "Action": [
-        "s3:TagResource",
         "s3:CreateBucket"
       ],
       "Resource": "*",
       "Condition": {
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "project",
+            "environment",
+            "owner",
+            "cost-center"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "EnforceTaggingRulesOnModification",
+      "Effect": "Allow",
+      "Action": [
+        "s3:TagResource"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/project": "${aws:PrincipalTag/project}"
+        },
         "ForAllValues:StringEquals": {
           "aws:TagKeys": [
             "project",
@@ -160,7 +187,8 @@ You can add or manage tags for S3 buckets using the Amazon S3 Console, the AWS C
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The policy examples in sections 1.1 and 1.3 use `"Resource": "*"` and the example in section 1.4 uses `"Action": "*"`; they are intentionally broad examples and must be narrowed for real use.
 - The `"Principal": "*"` in the example of section 1.2 is in a `Deny` statement, so it does not grant public access.
-- Caution: the text of section 1.3 says that principals can modify tags on a bucket only if the bucket's `project` tag matches the principal's `project` tag, but the policy shown has only the `aws:TagKeys` condition (`ForAllValues:StringEquals`) and no condition that compares the bucket tag with the principal tag. The text and the example are kept as in the source.
+- Adapted (not in the official docs): the policy of section 1.2 lists the bucket ARN `arn:aws:s3:::aws-s3-demo` in `Resource` in addition to `arn:aws:s3:::aws-s3-demo/*`, because the source ARN covers only objects and cannot deny `s3:ListBucket`.
+- Adapted (not in the official docs): the policy of section 1.3 is split into a `s3:CreateBucket` statement (condition `aws:TagKeys` only) and a `s3:TagResource` statement that adds the condition `aws:ResourceTag/project` equals `${aws:PrincipalTag/project}`; the source example had only the `aws:TagKeys` condition, so it did not enforce the project match that the text describes.
 
 ## Related
 

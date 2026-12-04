@@ -275,7 +275,7 @@ aws s3api create-bucket --bucket {{amzn-s3-demo-bucket}} --region {{us-east-1}}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces buckets, and the borrowed command creates a general purpose bucket in the AWS CLI getting-started page.
-- The images of the source page (the three consistency-model figures) are not reproduced; the sentences that refer to them are kept as in the source.
+- The images of the source page (the three consistency-model figures) are not reproduced; the sentences that refer to them are kept as in the source. The writes W1 and W2, the reads R1 and R2 and their values are shown only in the figures of https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html (section "Concurrent applications"); read the figures there for the timeline of each example.
 - Distance: this page describes Amazon S3 only; for other object storage services see `cloudflare-storage` (R2), `gcp-storage` (Cloud Storage) and `supabase` (Storage).
 
 ## Related
