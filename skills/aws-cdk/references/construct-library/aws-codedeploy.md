@@ -777,6 +777,7 @@ new EcsDeployment({
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the table of contents at the top (a list of in-page anchor links) is omitted; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::CodeDeploy::Application, CfnDeploymentConfig ↔ AWS::CodeDeploy::DeploymentConfig, CfnDeploymentGroup ↔ AWS::CodeDeploy::DeploymentGroup
 - Distance: AWS CodeDeploy is the AWS managed deployment service for EC2 / on-premises instances, Lambda functions and ECS services; Lambda and container deployment on other platforms correspond to Cloudflare Workers, Vercel and Cloud Run (cloudflare-workers, vercel and gcp-run skills), and Google Cloud's equivalent pipeline is Cloud Deploy (gcp-devops skill). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: in the "ECS Deployment Configurations" section the source says the predefined ECS configurations are "LambdaDeploymentConfig constants" (it appears twice); the example beside it uses `codedeploy.EcsDeploymentConfig`, which is the correct class for ECS. Use `EcsDeploymentConfig` for ECS and `LambdaDeploymentConfig` only for Lambda.
 
 ## Related
 

@@ -82,6 +82,7 @@ For the complete list of supported event types for CodeBuild and CodePipeline, s
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnNotificationRule ↔ AWS::CodeStarNotifications::NotificationRule
 - Distance: AWS CodeStarNotifications sends events of AWS developer tools (CodeCommit, CodeBuild, CodePipeline) to SNS topics and AWS Chatbot; chat notifications from GitHub correspond to the github-docs skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Source inconsistency: the "Notification Source" text says AWS CodeCommit and AWS CodeDeploy will be supported "in future". In the same module version, AWS CodeCommit already supports notification rules (`Repository.notifyOnPullRequestCreated` and the other `notifyOnXxx()` methods, see the aws-codecommit page); the module README for CodeCommit shows them. Treat the sentence as outdated for CodeCommit.
 
 ## Related
 
