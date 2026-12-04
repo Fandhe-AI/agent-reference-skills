@@ -53,6 +53,7 @@ $ npm install -g typescript
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/work-with-cdk-typescript.html (retrieved 2026-12-02): the source page has no code, so the TypeScript install command from the "Work with the AWS CDK in TypeScript" page (see `work-with-cdk-typescript.md`) is shown here to illustrate the TypeScript prerequisite.
 - Mechanical change (MD037): spaces just inside the emphasis markers (`* text*`) around the book titles were removed; the wording is unchanged.
 - Omitted: the "Next steps" link to the getting-started page.
+- Source inconsistency: the page requires Node.js 22.x or later, but the "Supported Node.js versions" page (https://docs.aws.amazon.com/cdk/v2/guide/node-versions.html, retrieved 2026-12-02) lists 20.x as supported until 2026-10-30; see `../versioning-and-stability/node-versions.md`.
 
 ## Related
 
