@@ -445,6 +445,7 @@ If you're new to importing, we recommend that you first review the introductory 
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/refactor-stacks.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/refactor-stacks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The procedure removes a resource from the source stack with `update-stack` and then imports it into the target stack; the resource is kept only when `DeletionPolicy` is `Retain` as the page describes, so confirm both stack names and templates before you run the commands.
+- Drift detection after the move is recommended: the two "not necessary to run drift detection" notes above are quoted verbatim from the official page, but an import does not verify that the destination template matches the actual state of the resource (see [Import AWS resources into a CloudFormation stack manually](./import-resources-manually.md)), and `AWS::CloudFormation::Stack` being managed does not guarantee that the moved resource's properties match. Run drift detection on the destination stack after the import (for example the DynamoDB table move) and resolve any reported drift.
 
 ## Related
 
