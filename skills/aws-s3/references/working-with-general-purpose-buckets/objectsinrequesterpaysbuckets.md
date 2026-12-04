@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequester
 
 Because requesters are charged for downloading data from Requester Pays buckets, the requests must contain a special parameter, `x-amz-request-payer`, which confirms that the requester knows that they will be charged for the download. To access objects in Requester Pays buckets, requests must include one of the following.
 
-- For DELETE, GET, HEAD, POST, and PUT requests, include `x-amz-request-payer : requester` in the header
+- For DELETE, GET, HEAD, POST, and PUT requests, include `x-amz-request-payer: requester` in the header
 - For signed URLs, include `x-amz-request-payer=requester` in the request
 
 If the request succeeds and the requester is charged, the response includes the header `x-amz-request-charged:requester`. If `x-amz-request-payer` is not in the request, Amazon S3 returns a 403 error and charges the bucket owner for the request.
@@ -24,12 +24,12 @@ If the request succeeds and the requester is charged, the response includes the 
 
 - Use a `GET` request to download an object from a Requester Pays bucket, as shown in the following request.
 
-  Adapted (not in the official docs): the request line is `GET /{{[destinationObject]}} HTTP/1.1`; the source put a space after the leading `/`.
+  Adapted (not in the official docs): the request line is `GET /{{[destinationObject]}} HTTP/1.1`; the source put a space after the leading `/` and a space before the colon in the `x-amz-request-payer` header.
 
   ```http
   1. GET /{{[destinationObject]}} HTTP/1.1
   2. Host: {{[BucketName]}}.s3.amazonaws.com
-  3. x-amz-request-payer : requester
+  3. x-amz-request-payer: requester
   4. Date: Wed, 01 Mar 2009 12:00:00 GMT
   5. Authorization: AWS {{[Signature]}}
   ```
@@ -45,7 +45,7 @@ To download objects from a Requester Pays bucket using the AWS CLI, you specify 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the request target is written `/{{[destinationObject]}}` so that the request line is well-formed.
+- Adapted (not in the official docs): the request target is written `/{{[destinationObject]}}` and the header is written `x-amz-request-payer: requester` (no space before the colon), so that the request is well-formed HTTP/1.1.
 
 ## Related
 
