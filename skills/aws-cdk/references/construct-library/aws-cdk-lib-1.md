@@ -1279,6 +1279,9 @@ cfnBucket.cfnOptions.condition = isProd;
 - Caution: the "Intrinsic Functions and Condition Expressions" example declares `bucket` but reads `myBucket.node.defaultChild`; use the variable you declared.
 - The custom resource examples use different Node.js runtimes (`NODEJS_24_X`, `NODEJS_22_X`) as printed in the source; pick a runtime your CDK version and the Lambda service support.
 - Distance: Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill; CDK for Terraform is out of scope; CloudFormation template syntax itself is the aws-cloudformation skill.
+- Caution: the source text names `stackA.addStackDependency(stackB)`, which does not exist; the public API is `stackA.addDependency(stackB)` (see core-concepts/stacks.md).
+- Caution: the `CreationPolicy` example uses `timeout: 'PR15M'` as printed in the source; an ISO 8601 duration starts with `PT` for time parts, so the correct value is `'PT15M'`.
+- Caution: the `Fn.conditionEquals('Production', environmentParameter)` examples (two places in the intrinsic functions section) pass a `CfnParameter` object; pass its string value instead, `environmentParameter.valueAsString`.
 
 ## Related
 

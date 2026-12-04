@@ -714,6 +714,8 @@ expect(() => { Tags.fromStack(stack).hasValues(Match.absent()); }).toThrow(/will
 - Mechanical change: heading levels are shifted under the template sections; the `<!--BEGIN CORE DOCUMENTATION-->` / `<!--END CORE DOCUMENTATION-->` comment lines are omitted; the wording is unchanged.
 - The `Principal: { AWS: '*' }` in the `Template.hasResourceProperties()` example is part of an `Effect: 'Deny'` statement with an `aws:SecureTransport` condition (a deny rule), not a broad allow.
 - Account ID values such as `123456789012` are placeholders from the source.
+- Caution: the source text names `hasCondtions()`, which does not exist (a typo in the source); the corresponding API is `findConditions()`.
+- Caution: the source describes `Match.objectLike()` and `Match.arrayWith()` as if the target were the subset. The matching is the reverse: the pattern is the subset and the target must be a superset (the target may contain extra object keys or extra array elements beyond the pattern).
 
 ## Related
 

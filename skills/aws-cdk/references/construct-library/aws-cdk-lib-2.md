@@ -1234,6 +1234,8 @@ For more information, please see the [RFC](https://github.com/aws/aws-cdk-rfcs/b
 - Caution: the "Mappings" prose says the `CfnMappings` class, while the example and the L1 map use `CfnMapping`; use `CfnMapping`.
 - Validation plugins can do anything the CDK application can do (read the file system, access the network); the Warning in the source is kept as a `[!WARNING]` alert, and the consumer of a plugin has to verify that it is secure.
 - Distance: Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill; CDK for Terraform is out of scope; CloudFormation template syntax itself is the aws-cloudformation skill.
+- Caution: in the Mixin example, `validate: () => isKmsEncrypted(target) ? ['This bucket must use aws:kms encryption.'] : []` returns the error when the bucket is already KMS-encrypted, which is inverted; the validation should return the error when the bucket is not KMS-encrypted (`!isKmsEncrypted(target)`).
+- The property injector example returns `enabled: false` unconditionally and never reads `originalProps.enabled`, so it forces the value and a caller cannot override it. To only set a default, use `enabled: originalProps.enabled ?? false`.
 
 ## Related
 
