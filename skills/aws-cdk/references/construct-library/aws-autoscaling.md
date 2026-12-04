@@ -615,6 +615,8 @@ See [EC2 docs](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-instance
 
 To enable group metrics monitoring using the `groupMetrics` property:
 
+Adapted (not in the official docs): the ID of the second group is changed from `'ASG'` to `'SubsetMetricsASG'` because two constructs in the same scope cannot share an ID.
+
 ```ts
 declare const vpc: ec2.Vpc;
 declare const instanceType: ec2.InstanceType;
@@ -632,7 +634,7 @@ new autoscaling.AutoScalingGroup(this, 'ASG', {
 });
 
 // Enable monitoring for a subset of group metrics
-new autoscaling.AutoScalingGroup(this, 'ASG', {
+new autoscaling.AutoScalingGroup(this, 'SubsetMetricsASG', {
   vpc,
   instanceType,
   machineImage,
@@ -989,6 +991,7 @@ For more information about lifecycle hooks, see
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_autoscaling_hooktargets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02): merged as "Lifecycle Hook for the CDK AWS AutoScaling Library"; the module README has no code of its own and only refers to this README.
 - Mechanical change: heading levels are shifted under the template sections; the list markers `*` are changed to `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the `Note` and `Important` paragraphs are written as `[!NOTE]` / `[!IMPORTANT]` alerts; the README of the aws_autoscaling_hooktargets module is merged as the last subsection (see the second Source line); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAutoScalingGroup ↔ AWS::AutoScaling::AutoScalingGroup, CfnLaunchConfiguration ↔ AWS::AutoScaling::LaunchConfiguration, CfnLifecycleHook ↔ AWS::AutoScaling::LifecycleHook, CfnScalingPolicy ↔ AWS::AutoScaling::ScalingPolicy, CfnScheduledAction ↔ AWS::AutoScaling::ScheduledAction, CfnWarmPool ↔ AWS::AutoScaling::WarmPool
+- Adapted from the official docs: in the Monitoring Group Metrics example the second `AutoScalingGroup` uses the ID `'SubsetMetricsASG'` instead of the original `'ASG'`, which duplicated the first construct ID in the same scope.
 - Caution: per the source, `allowAllOutbound` is `true` by default and lets the instances start arbitrary outbound connections; set it to `false` or attach an existing security group when this is not wanted, and review `associatePublicIpAddress` (public IPv4 addresses on the instances) before using it.
 - Caution: the IMDS section shows how to allow both IMDSv1 and IMDSv2; prefer `requireImdsv2: true` (or the `AutoScalingGroupRequireImdsv2Aspect`) so that IMDSv1 is not left enabled.
 - Caution: per the source, `DeletionProtection.NONE` is the default, so a group can be deleted without protection unless `PREVENT_FORCE_DELETION` or `PREVENT_ALL_DELETION` is set.
