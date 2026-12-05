@@ -29,14 +29,12 @@ const devDomain = new es.Domain(this, 'Domain', {
 
 Create a production grade cluster by also specifying things like capacity and az distribution
 
-Adapted (not in the official docs): `dataNodes` is 21 instead of 20 so that the data nodes divide evenly across `availabilityZoneCount: 3`.
-
 ```ts
 const prodDomain = new es.Domain(this, 'Domain', {
   version: es.ElasticsearchVersion.V7_1,
   capacity: {
     masterNodes: 5,
-    dataNodes: 21,
+    dataNodes: 20,
   },
   ebs: {
     volumeSize: 20,
@@ -451,7 +449,7 @@ Follow these steps to migrate your application without data loss:
 
 ## Notes
 
-- Adapted (not in the official docs): the production example sets `dataNodes: 21` instead of 20; it sets `availabilityZoneCount: 3`, and https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html (retrieved 2026-12-06) says "We recommend choosing a data node count that's a multiple of three (the number of Availability Zones)."
+- Caution: the production example sets `dataNodes: 20` with `availabilityZoneCount: 3`; https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html (retrieved 2026-12-06) says "We recommend choosing a data node count that's a multiple of three (the number of Availability Zones)."
 - Adapted (not in the official docs): the UltraWarm example sets `masterNodes: 3` instead of 2; https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ClusterConfig.html (retrieved 2026-12-06) says of `DedicatedMasterCount` "This number must be greater than 2 and not 4, otherwise you receive a validation exception.", and https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html (retrieved 2026-12-06) says "Never choose an even number of dedicated master nodes." `Domain` in aws-cdk-lib 2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-elasticsearch/lib/domain.ts, checked 2026-12-06) does not validate the count, so synthesis accepts 2 and the error appears only at deployment.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticsearch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
