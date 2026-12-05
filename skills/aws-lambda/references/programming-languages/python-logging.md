@@ -251,7 +251,7 @@ def lambda_handler(event, context):
 
 #### Using log-level filtering with Python
 
-By configuring log-level filtering, you can choose to send only logs of a certain logging level or lower to CloudWatch Logs. To learn how to configure log-level filtering for your function, see [Log-level filtering](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html).
+By configuring log-level filtering, you can choose to send only logs of a certain logging level or higher severity to CloudWatch Logs. To learn how to configure log-level filtering for your function, see [Log-level filtering](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html).
 
 For AWS Lambda to filter your application logs according to their log level, your function must use JSON formatted logs. You can achieve this in two ways:
 - Create log outputs using the standard Python `logging` library and configure your function to use JSON log formatting. AWS Lambda then filters your log outputs using the "level" key value pair in the JSON object described in [Using structured JSON logs with Python](https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html#python-logging-JSON). To learn how to configure your function's log format, see [Configuring advanced logging controls for Lambda Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-logs.html#monitoring-cloudwatchlogs-advanced).
@@ -829,6 +829,7 @@ To complete the steps in this section, you must have the following:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "WARN and lower"; https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html (retrieved 2026-12-02) states that "if you set an Event Function's application log level to WARN, Lambda doesn't send log outputs at the INFO and DEBUG levels".
+- Corrected from the official docs: the source says "or lower"; the Lambda guide page https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html (retrieved 2026-12-02) shows that a WARN level excludes the INFO and DEBUG outputs, so the text reads "or higher severity".
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Destructive: `cdk destroy` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
