@@ -69,7 +69,7 @@ When creating your customer managed key, you must define its key policy to allow
         "StringEquals": {
           "kms:ViaService": "cloudformation.{{us-east-1}}.amazonaws.com",
           "kms:EncryptionContext:aws:cloudformation:hooks:service": "hooks.cloudformation.amazonaws.com",
-          "kms:EncryptionContext:aws:cloudformation:123456789012": "{{123456789012}}"
+          "kms:EncryptionContext:aws:cloudformation:account-id": "{{123456789012}}"
         },
         "ArnLike": {
           "kms:EncryptionContext:aws:cloudformation:arn": "arn:aws:cloudformation:*:{{123456789012}}:hook/*"
@@ -122,7 +122,7 @@ When creating your customer managed key, you must define its key policy to allow
         "StringEquals": {
           "aws:SourceAccount": "{{123456789012}}",
           "kms:EncryptionContext:aws:cloudformation:hooks:service": "hooks.cloudformation.amazonaws.com",
-          "kms:EncryptionContext:aws:cloudformation:123456789012": "{{123456789012}}"
+          "kms:EncryptionContext:aws:cloudformation:account-id": "{{123456789012}}"
         },
         "ArnLike": {
           "aws:SourceArn": "arn:aws:cloudformation:*:{{123456789012}}:hook/*",
@@ -172,7 +172,7 @@ During the [SetTypeConfiguration](https://docs.aws.amazon.com/AWSCloudFormation/
       "Condition": {
         "StringEquals": {
           "kms:EncryptionContext:aws:cloudformation:hooks:service": "hooks.cloudformation.amazonaws.com",
-          "kms:EncryptionContext:aws:cloudformation:123456789012": "{{123456789012}}"
+          "kms:EncryptionContext:aws:cloudformation:account-id": "{{123456789012}}"
         },
         "ArnLike": {
           "kms:EncryptionContext:aws:cloudformation:arn": "arn:aws:cloudformation:*:{{123456789012}}:hook/*"
@@ -213,6 +213,7 @@ To call [GetHookResult](https://docs.aws.amazon.com/AWSCloudFormation/latest/API
 - Omitted: the Topics link list (page navigation).
 - The key policies in the code blocks use `"Resource": "*"` as in the source; they are intentionally broad examples, so review principals and conditions (for example the encryption-context conditions the page describes) before applying them to a key.
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the three key policy examples used the key name `kms:EncryptionContext:aws:cloudformation:123456789012` (account ID embedded in the condition key). The condition key defined in the page text is `kms:EncryptionContext:aws:cloudformation:account-id`, so the examples were aligned to it; the value `{{123456789012}}` is unchanged.
 
 ## Related
 
@@ -246,19 +247,6 @@ To call [GetHookResult](https://docs.aws.amazon.com/AWSCloudFormation/latest/API
 - [Developing custom Hooks using the CloudFormation CLI](./hooks-develop.md)
 - [Prerequisites for developing custom CloudFormation Hooks](./hooks-prerequisites.md)
 - [Initiating a custom CloudFormation Hooks project](./hooks-init.md)
-- [Modeling custom CloudFormation Hooks](./hooks-model.md)
-- [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
-- [Registering a custom Hook with CloudFormation](./registering-hooks.md)
-- [Testing a custom Hook in your AWS account](./testing-hooks.md)
-- [Updating a custom Hook](./updating-registered-hook.md)
-- [Deregistering a custom Hook from the CloudFormation registry](./deregistering-hooks.md)
-- [Specifying input data for use in contract tests](./hooks-input-data-contract-test.md)
-- [Schema syntax reference for CloudFormation Hooks](./hooks-schema.md)
-- [Hook configuration schema syntax reference](./hook-configuration-schema.md)
-- [CloudFormation Hooks stack level filters](./hooks-stack-level-filtering.md)
-- [CloudFormation Hooks target filters](./hooks-target-filtering.md)
-- [Using wildcards with Hook target names](./wildcard-hook-targets.md)
-- [Grant IAM permissions for CloudFormation Hooks](./grant-iam-permissions-for-hooks.md)
 - [Modeling custom CloudFormation Hooks](./hooks-model.md)
 - [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
 - [Registering a custom Hook with CloudFormation](./registering-hooks.md)

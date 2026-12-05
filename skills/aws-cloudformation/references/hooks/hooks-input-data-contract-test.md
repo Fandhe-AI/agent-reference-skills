@@ -102,7 +102,7 @@ Specify which kind of input data a file contains by using the following naming c
 - `inputs_{{n}}_pre_delete.json`: Use files with `preDelete` handlers for specifying inputs for deleting the resource.
 - `inputs_{{n}}_invalid.json`: For specifying invalid inputs to test.
 
-To specify multiple sets of input data for contract tests, increment the integer in the file names to order your input data sets. For example, your first set of input files should be named `inputs_1_pre_create.json`, `inputs_1_pre_update.json`, and `inputs_1_pre_invalid.json`. Your next set would be named `inputs_2_pre_create.json`, `inputs_2_pre_update.json`, and `inputs_2_pre_invalid.json`, and so on.
+To specify multiple sets of input data for contract tests, increment the integer in the file names to order your input data sets. For example, your first set of input files should be named `inputs_1_pre_create.json`, `inputs_1_pre_update.json`, and `inputs_1_invalid.json`. Your next set would be named `inputs_2_pre_create.json`, `inputs_2_pre_update.json`, and `inputs_2_invalid.json`, and so on.
 
 Each input file is a JSON file containing only the resource properties to be used in testing.
 
@@ -158,6 +158,7 @@ Each handler and target is tested twice. Once for `SUCCESS` and once for `FAILED
 <!-- markdownlint-enable MD037 -->
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-testing-registered-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-testing-registered-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Testing a custom Hook for public use" (decision 2026-12-02).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the example invalid-input file names `inputs_1_pre_invalid.json` / `inputs_2_pre_invalid.json` did not follow the naming rule `inputs_{{n}}_invalid.json` stated on the same page, so they were aligned to the rule.
 
 ## Related
 
@@ -191,19 +192,6 @@ Each handler and target is tested twice. Once for `SUCCESS` and once for `FAILED
 - [Developing custom Hooks using the CloudFormation CLI](./hooks-develop.md)
 - [Prerequisites for developing custom CloudFormation Hooks](./hooks-prerequisites.md)
 - [Initiating a custom CloudFormation Hooks project](./hooks-init.md)
-- [Modeling custom CloudFormation Hooks](./hooks-model.md)
-- [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
-- [Registering a custom Hook with CloudFormation](./registering-hooks.md)
-- [Testing a custom Hook in your AWS account](./testing-hooks.md)
-- [Updating a custom Hook](./updating-registered-hook.md)
-- [Deregistering a custom Hook from the CloudFormation registry](./deregistering-hooks.md)
-- [Schema syntax reference for CloudFormation Hooks](./hooks-schema.md)
-- [Hook configuration schema syntax reference](./hook-configuration-schema.md)
-- [CloudFormation Hooks stack level filters](./hooks-stack-level-filtering.md)
-- [CloudFormation Hooks target filters](./hooks-target-filtering.md)
-- [Using wildcards with Hook target names](./wildcard-hook-targets.md)
-- [Grant IAM permissions for CloudFormation Hooks](./grant-iam-permissions-for-hooks.md)
-- [AWS KMS key policy and permissions for encrypting CloudFormation Hooks results at rest](./hooks-kms-key-policy.md)
 - [Modeling custom CloudFormation Hooks](./hooks-model.md)
 - [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
 - [Registering a custom Hook with CloudFormation](./registering-hooks.md)

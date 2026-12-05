@@ -30,13 +30,13 @@ Target names support concrete target names and full wildcard matching. For more 
 `Targets`
 An object array that specifies the list of targets to use for target filtering.
 Each target in the targets array has the following properties.
-`Actions`
+`Action`
 The action for the specified target.
 *Valid values*: `CREATE` \| `UPDATE` \| `DELETE`
-`InvocationPoints`
+`InvocationPoint`
 The invocation point for the specified target.
 *Valid values*: `PRE_PROVISION`
-`TargetNames`
+`TargetName`
 The resource type name to target.
 
 > [!NOTE]
@@ -48,7 +48,7 @@ This section provides examples you can follow to create target filters for Cloud
 
 #### Example 1: Basic target filter
 
-To create a basic target filter that focuses on specific resource types, use the `TargetFilters` object with the `Actions` array. The following target filter configuration will invoke the Hook on all `Create`, `Update`, and `Delete` actions for the specified target operations (in this case, both `RESOURCE` and `STACK` operations).
+To create a basic target filter that focuses on specific resource types, use the `TargetFilters` object with the `Actions` array. The following target filter configuration will invoke the Hook on all `CREATE`, `UPDATE`, and `DELETE` actions for the specified target operations (in this case, both `RESOURCE` and `STACK` operations).
 
 ```json
 {
@@ -63,9 +63,9 @@ To create a basic target filter that focuses on specific resource types, use the
       "Properties": {{{}}},
       "TargetFilters": {
         "Actions": [
-           {{"Create",
-           "Update",
-           "Delete"}}
+           {{"CREATE",
+           "UPDATE",
+           "DELETE"}}
         ]
       }
     }
@@ -121,6 +121,8 @@ For more advanced filters, you can use the `Targets` object array to list specif
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-target-filtering.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-target-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: within each element of the `Targets` object array the properties are singular (`Action`, `InvocationPoint`, `TargetName`), as in Example 2; the source listed them in the plural (`Actions`, `InvocationPoints`, `TargetNames`), which are the names of the outer `TargetFilters` arrays.
+- Corrected from the official docs: Example 1 used `"Create"`, `"Update"`, `"Delete"` as `Actions` values; the valid values are `CREATE` \| `UPDATE` \| `DELETE`, so the example and its description were aligned.
 
 ## Related
 
@@ -154,19 +156,6 @@ For more advanced filters, you can use the `Targets` object array to list specif
 - [Developing custom Hooks using the CloudFormation CLI](./hooks-develop.md)
 - [Prerequisites for developing custom CloudFormation Hooks](./hooks-prerequisites.md)
 - [Initiating a custom CloudFormation Hooks project](./hooks-init.md)
-- [Modeling custom CloudFormation Hooks](./hooks-model.md)
-- [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
-- [Registering a custom Hook with CloudFormation](./registering-hooks.md)
-- [Testing a custom Hook in your AWS account](./testing-hooks.md)
-- [Updating a custom Hook](./updating-registered-hook.md)
-- [Deregistering a custom Hook from the CloudFormation registry](./deregistering-hooks.md)
-- [Specifying input data for use in contract tests](./hooks-input-data-contract-test.md)
-- [Schema syntax reference for CloudFormation Hooks](./hooks-schema.md)
-- [Hook configuration schema syntax reference](./hook-configuration-schema.md)
-- [CloudFormation Hooks stack level filters](./hooks-stack-level-filtering.md)
-- [Using wildcards with Hook target names](./wildcard-hook-targets.md)
-- [Grant IAM permissions for CloudFormation Hooks](./grant-iam-permissions-for-hooks.md)
-- [AWS KMS key policy and permissions for encrypting CloudFormation Hooks results at rest](./hooks-kms-key-policy.md)
 - [Modeling custom CloudFormation Hooks](./hooks-model.md)
 - [Modeling custom CloudFormation Hooks using Python](./hooks-model-python.md)
 - [Registering a custom Hook with CloudFormation](./registering-hooks.md)

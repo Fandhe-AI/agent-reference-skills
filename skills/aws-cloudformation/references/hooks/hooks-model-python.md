@@ -367,6 +367,7 @@ Continue to the next topic [Registering a custom Hook with CloudFormation](https
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-model-python.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-model-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- The source text describes `preCreate`, `preUpdate`, and `preDelete` handlers, but the `handlers.py` example it provides implements only `pre_create_handler` and `pre_update_handler`; it contains no `preDelete` handler and no minimum-resource-count check. The source does not supply that code, so it is not added here. If the Hook schema declares a `preDelete` handler, either implement it yourself or remove `preDelete` from the schema handlers before registering.
 
 ## Related
 
@@ -400,19 +401,6 @@ Continue to the next topic [Registering a custom Hook with CloudFormation](https
 - [Developing custom Hooks using the CloudFormation CLI](./hooks-develop.md)
 - [Prerequisites for developing custom CloudFormation Hooks](./hooks-prerequisites.md)
 - [Initiating a custom CloudFormation Hooks project](./hooks-init.md)
-- [Modeling custom CloudFormation Hooks](./hooks-model.md)
-- [Registering a custom Hook with CloudFormation](./registering-hooks.md)
-- [Testing a custom Hook in your AWS account](./testing-hooks.md)
-- [Updating a custom Hook](./updating-registered-hook.md)
-- [Deregistering a custom Hook from the CloudFormation registry](./deregistering-hooks.md)
-- [Specifying input data for use in contract tests](./hooks-input-data-contract-test.md)
-- [Schema syntax reference for CloudFormation Hooks](./hooks-schema.md)
-- [Hook configuration schema syntax reference](./hook-configuration-schema.md)
-- [CloudFormation Hooks stack level filters](./hooks-stack-level-filtering.md)
-- [CloudFormation Hooks target filters](./hooks-target-filtering.md)
-- [Using wildcards with Hook target names](./wildcard-hook-targets.md)
-- [Grant IAM permissions for CloudFormation Hooks](./grant-iam-permissions-for-hooks.md)
-- [AWS KMS key policy and permissions for encrypting CloudFormation Hooks results at rest](./hooks-kms-key-policy.md)
 - [Modeling custom CloudFormation Hooks](./hooks-model.md)
 - [Registering a custom Hook with CloudFormation](./registering-hooks.md)
 - [Testing a custom Hook in your AWS account](./testing-hooks.md)
