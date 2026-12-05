@@ -48,6 +48,15 @@ for (const title of ["Issue 1", "Issue 2", "Issue 3"]) {
 }
 ```
 
+書き込み（`POST` / `PATCH` / `PUT` / `DELETE`）を大量に送るときは、直列にしたうえで各リクエストの間を **1 秒以上**空ける。直列にするだけでは、コンテンツ生成の二次制限（80 リクエスト/分・500 リクエスト/時。Web・REST・GraphQL の合算）に当たり得る。
+
+```javascript
+for (const title of titles) {
+  await createIssue(title);
+  await new Promise((resolve) => setTimeout(resolve, 1000)); // 書き込みの間は 1 秒以上空ける
+}
+```
+
 ### 4. 条件付きリクエストを使用する（ETag / If-None-Match）
 
 `ETag` ヘッダーを活用して、データが変更されていない場合のリクエストを節約する。`304 Not Modified` が返された場合、レート制限にカウントされない。
@@ -142,7 +151,7 @@ async function apiRequest(url, options = {}) {
 
 ### 並列ミューテーションを行わない
 
-- 書き込み操作は逐次実行する
+- 書き込み操作は逐次実行し、各リクエストの間を 1 秒以上空ける
 - 同一リソースへの同時書き込みは競合状態を引き起こす
 
 ### レート制限ヘッダーを無視しない
@@ -161,3 +170,8 @@ async function apiRequest(url, options = {}) {
 
 - ページネーションでは `link` ヘッダーのURLを使用する
 - APIレスポンス内のURLをそのまま使用する
+
+## Notes
+
+- Source: https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api （二次制限を避けるため直列に送る。`POST` / `PATCH` / `PUT` / `DELETE` を大量に送るときは各リクエストの間を 1 秒以上空ける。取得日 2026-12-06）
+- Source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api （コンテンツ生成の二次制限。取得日 2026-12-06）
