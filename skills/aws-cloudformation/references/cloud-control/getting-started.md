@@ -47,8 +47,10 @@ For this tutorial, create a resource of type [`AWS::Logs::LogGroup`](https://doc
 1. To track the status of your resource operation request, run the `get-resource-request-status` command with the following parameter:
    - Specify the `request-token` parameter as the `RequestToken` property value returned in the `ProgressEvent` object.
 
+   Adapted (not in the official docs): the `{{...}}` placeholder is removed from `--request-token`; replace the value with the `RequestToken` returned in your own `ProgressEvent` (pattern `^[-A-Za-z0-9+/=]+$`).
+
    ```bash
-   $ aws cloudcontrol get-resource-request-status --request-token {{758f4a4e-fef4-491a-9b07-123456789012}}
+   $ aws cloudcontrol get-resource-request-status --request-token 758f4a4e-fef4-491a-9b07-123456789012
    ```
 
    Cloud Control API returns a `ProgressEvent` object that contains information about the status of your resource operation request. When Cloud Control API has successfully created the resource, it sets the `OperationStatus` value to `SUCCESS`.
@@ -83,7 +85,7 @@ Next, read the current state of the resource you just created.
       "TypeName": "AWS::Logs::LogGroup", 
       "ResourceDescription": {
           "Identifier": "CloudControlExample", 
-          "ResourceModel": '{"RetentionInDays": 90, "LogGroupName": "CloudControlExample", "Arn": "arn:aws:logs:us-west-2:123456789012:log-group:CloudControlExample:*"}'
+          "Properties": '{"RetentionInDays": 90, "LogGroupName": "CloudControlExample", "Arn": "arn:aws:logs:us-west-2:123456789012:log-group:CloudControlExample:*"}'
       }
   }
   ```
@@ -128,8 +130,10 @@ Next, update your log group to double the retention policy to 180 days.
 1. To track the status of your resource operation request, run the `get-resource-request-status` command with the following parameter:
    - Specify the `request-token` parameter as the `RequestToken` property value returned in the `ProgressEvent` object.
 
+   Adapted (not in the official docs): the `{{...}}` placeholder is removed from `--request-token`; replace the value with the `RequestToken` returned in your own `ProgressEvent` (pattern `^[-A-Za-z0-9+/=]+$`).
+
    ```bash
-   $ aws cloudcontrol get-resource-request-status --request-token {{2026055d-f21c-4b50-bd40-123456789012}}
+   $ aws cloudcontrol get-resource-request-status --request-token 2026055d-f21c-4b50-bd40-123456789012
    ```
 
    Cloud Control API returns a `ProgressEvent` object that contains information about the status of your resource operation request. When Cloud Control API has successfully updated the resource, it sets the `OperationStatus` value to `SUCCESS`.
@@ -205,8 +209,10 @@ Finally, delete your log group to clean up from this tutorial.
 1. To track the status of your resource operation request, run the `get-resource-request-status` command with the following parameter:
    - Specify the `request-token` parameter as the `RequestToken` property value returned in the `ProgressEvent` object.
 
+   Adapted (not in the official docs): the `{{...}}` placeholder is removed from `--request-token`; replace the value with the `RequestToken` returned in your own `ProgressEvent` (pattern `^[-A-Za-z0-9+/=]+$`).
+
    ```bash
-   $ aws cloudcontrol get-resource-request-status --request-token {{bb0ed9cd-84f9-44c2-b638-123456789012}}
+   $ aws cloudcontrol get-resource-request-status --request-token bb0ed9cd-84f9-44c2-b638-123456789012
    ```
 
    Cloud Control API returns a `ProgressEvent` object that contains information about the status of your resource operation request. When Cloud Control API has successfully deleted the resource, it sets the `OperationStatus` value to `SUCCESS`.
@@ -231,6 +237,7 @@ Finally, delete your log group to clean up from this tutorial.
 - Corrected from the official docs: the GetResource example in the source uses `ResourceModel` inside `ResourceDescription`, but that shape defines `Identifier` and `Properties` (see references/api/cloudcontrol/shapes-1.md); `ResourceModel` is a ProgressEvent field. The patch document `path` values are changed to `/RetentionInDays` (JSON Pointer, RFC 6902).
 - Omitted: the Topics link list and the Next steps section (links to pages in this category).
 - The Step 5 command deletes the CloudControlExample log group (`aws cloudcontrol delete-resource`).
+- Corrected from the official docs: the `--request-token` examples use a `{{...}}` placeholder, which is outside the `RequestToken` pattern `^[-A-Za-z0-9+/=]+$` (references/api/cloudcontrol/operations-1.md); the braces are removed and the value must be the `RequestToken` from your own `ProgressEvent`. The GetResource example now uses `Properties` in place of `ResourceModel` (the `ResourceModel` fields in the `ProgressEvent` examples are unchanged).
 - Caution: the output examples are shown as in the source and are not valid JSON as written (single-quoted string values, trailing comma).
 
 ## Related
