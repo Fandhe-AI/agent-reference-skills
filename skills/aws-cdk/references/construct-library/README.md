@@ -51,3 +51,9 @@
 | Amazon EC2 Construct Library (part 3 of 3) | The `aws-cdk-lib/aws-ec2` package contains primitives for setting up networking and instances. | [aws-ec2-3.md](./aws-ec2-3.md) |
 | Amazon ECR Construct Library | This package contains constructs for working with Amazon Elastic Container Registry. | [aws-ecr.md](./aws-ecr.md) |
 | AWS CDK Docker Image Assets | This module allows bundling Docker images as assets. | [aws-ecr-assets.md](./aws-ecr-assets.md) |
+| Amazon ECS Construct Library (part 1 of 3) | This package contains constructs for working with **Amazon Elastic Container Service** (Amazon ECS). | [aws-ecs-1.md](./aws-ecs-1.md) |
+| Amazon ECS Construct Library (part 2 of 3) | This package contains constructs for working with **Amazon Elastic Container Service** (Amazon ECS). | [aws-ecs-2.md](./aws-ecs-2.md) |
+| Amazon ECS Construct Library (part 3 of 3) | This package contains constructs for working with **Amazon Elastic Container Service** (Amazon ECS). | [aws-ecs-3.md](./aws-ecs-3.md) |
+| CDK Construct library for higher-level ECS Constructs (part 1 of 2) | This library provides higher-level Amazon ECS constructs which follow common architectural patterns. | [aws-ecs-patterns-1.md](./aws-ecs-patterns-1.md) |
+| CDK Construct library for higher-level ECS Constructs (part 2 of 2) | This library provides higher-level Amazon ECS constructs which follow common architectural patterns. | [aws-ecs-patterns-2.md](./aws-ecs-patterns-2.md) |
+| Amazon Elastic File System Construct Library | [Amazon Elastic File System](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html) (Amazon EFS) provides a simple, scalable, fully managed elastic NFS file system for use with AWS Cloud services and on-premises resources. | [aws-efs.md](./aws-efs.md) |
