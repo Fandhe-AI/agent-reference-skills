@@ -49,14 +49,6 @@ You can create layers that contain either third-party Python libraries installed
 
    Using a `requirements.txt` file helps you manage package versions and ensure consistent installations.
 
-**Example requirements.txt**  
-
-   ```
-   requests==2.31.0
-   boto3==1.37.34
-   numpy==1.26.4
-   ```
-
    If your `requirements.txt` file includes only pure Python packages (like requests or boto3):
 
    ```
@@ -263,7 +255,7 @@ For more examples of how to use Lambda layers, see the [layer-python](https://gi
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/python-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Caution: the `requirements.txt` example pins `numpy==1.26.4`, kept as in the source; PyPI (https://pypi.org/project/numpy/1.26.4/#files, retrieved 2026-12-05) lists CPython wheels for 3.9 to 3.12 only, so the `--only-binary=:all:` command cannot install it for the Python 3.14 runtime that this page uses as its example; pin a NumPy version that has wheels for your runtime.
+- Omitted: the source's example `requirements.txt` (`requests==2.31.0`, `boto3==1.37.34`, `numpy==1.26.4`), because PyPI (https://pypi.org/project/numpy/1.26.4/#files, retrieved 2026-12-05) lists CPython wheels of `numpy==1.26.4` for 3.9 to 3.12 only, so the `--only-binary=:all:` command cannot install it for the Python 3.14 runtime that this page uses as its example.
 - Source inconsistency: the source uses `--platform manylinux2014_x86_64`; https://docs.aws.amazon.com/lambda/latest/dg/python-package.html (retrieved 2026-12-02) states that Python 3.12 and later runtimes should "use the `manylinux_2_28` platform tags (`manylinux_2_28_x86_64` for x86\_64 and `manylinux_2_28_aarch64` for arm64)".
 
 ## Related
