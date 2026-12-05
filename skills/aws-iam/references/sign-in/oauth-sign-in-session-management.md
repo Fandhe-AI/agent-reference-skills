@@ -110,6 +110,14 @@ aws signin get-session \
   --session-arn arn:aws:signin:us-east-1:{{123456789012}}:session/{{my-session-id}}
 ```
 
+Adapted (not in the official docs): the following variant adds `--principal-arn` so an administrator can get a session owned by another identity.
+
+```bash
+aws signin get-session \
+  --session-arn arn:aws:signin:us-east-1:{{123456789012}}:session/{{my-session-id}} \
+  --principal-arn arn:aws:iam::{{123456789012}}:role/{{DeveloperRole}}
+```
+
 Session details help administrators identify the associated principal, review session activity and expiration, and determine whether a session requires revocation.
 
 #### Revoke sessions
@@ -123,6 +131,14 @@ The following AWS CLI command revokes a session:
 ```bash
 aws signin batch-revoke-sessions \
   --session-arns arn:aws:signin:us-east-1:{{123456789012}}:session/{{my-session-id}}
+```
+
+Adapted (not in the official docs): the following variant adds `--principal-arn` so an administrator can revoke a session owned by another identity (use `arn:aws:iam::{{123456789012}}:*` to target any session in the account).
+
+```bash
+aws signin batch-revoke-sessions \
+  --session-arns arn:aws:signin:us-east-1:{{123456789012}}:session/{{my-session-id}} \
+  --principal-arn arn:aws:iam::{{123456789012}}:role/{{DeveloperRole}}
 ```
 
 When a session is revoked, AWS Sign-In prevents further renewal of access tokens associated with that session after revocation takes effect. Already-issued access tokens can remain valid until they expire.
@@ -275,6 +291,7 @@ The following example shows a `CreateOAuth2Token` event. The `additionalEventDat
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-session-management.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/oauth-sign-in-session-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - The `userAgent` value `curl/8.3.0` in the CloudTrail examples is a field of the logged event, not a command to run.
+- Adapted from the official docs: `GetSession` and `BatchRevokeSessions` act on the caller's own sessions when `--principal-arn` is omitted; sessions of another identity need that identity's role/user ARN or the account wildcard `arn:aws:iam::<account-id>:*` (see `references/api/signin/operations-1.md`). The official examples omit it, so the variants above are added for administrator use.
 
 ## Related
 

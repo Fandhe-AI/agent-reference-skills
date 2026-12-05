@@ -109,7 +109,7 @@ For the full IAM Identity Center VPC endpoint policy reference, including OIDC, 
 
 ### Network controls for AWS access portal
 
-Network controls in IAM Identity Center let you require that all AWS access portal sign-in requests originate from your VPC endpoint. You configure network controls directly on your IAM Identity Center instance. This is separate from AWS Sign-In resource-based policies and resource control policies (RCPs), which do not currently support the AWS access portal. To enforce network controls organization-wide, use a service control policy (SCP) that denies `sso-admin:UpdateInstance` unless `sso:VpceAccessRequired` is `true`. For an SCP example, see [AWS PrivateLink for IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/vpc-interface-endpoints.html) in the *IAM Identity Center User Guide*.
+Network controls in IAM Identity Center let you require that all AWS access portal sign-in requests originate from your VPC endpoint. You configure network controls directly on your IAM Identity Center instance. This is separate from AWS Sign-In resource-based policies and resource control policies (RCPs), which do not currently support the AWS access portal. To enforce network controls organization-wide, use a service control policy (SCP) that denies `sso:UpdateInstance` unless `sso:VpceAccessRequired` is `true`. For an SCP example, see [AWS PrivateLink for IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/vpc-interface-endpoints.html) in the *IAM Identity Center User Guide*.
 
 Use the `sso-admin update-instance` API with a `network-configuration` object to require VPC endpoint access for your instance.
 
@@ -143,6 +143,7 @@ For complete details on network controls, including the full field reference, SC
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-privatelink.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-privatelink.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Safety: the example VPC endpoint policies use `"Principal": "*"` and, in some statements, `"Resource": "*"`; they are intentionally broad examples and must be narrowed (replace the placeholder instance, organization and account values) before real use.
+- Corrected from the official docs: the source says the SCP denies `sso-admin:UpdateInstance`, but `sso-admin` is the CLI service name, not an IAM action prefix; the IAM action is `sso:UpdateInstance` (see `references/iam-actions/sso.md` and the IAM Identity Center User Guide page on AWS PrivateLink, https://docs.aws.amazon.com/singlesignon/latest/userguide/vpc-interface-endpoints.html). The CLI command `aws sso-admin update-instance` is unchanged.
 
 ## Related
 
