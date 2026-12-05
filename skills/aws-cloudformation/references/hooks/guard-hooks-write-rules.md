@@ -25,7 +25,7 @@ The following is an example shape of a resource input:
 
 ```
 HookContext:
-  AWSAccountID: String
+  AwsAccountId: String
   StackId: String
   HookTypeName: String
   HookTypeVersion: String
@@ -47,9 +47,8 @@ Previous:
 ```
 
 `HookContext`
-`AWSAccountID`
+`AwsAccountId`
 The ID of the AWS account containing the resource being evaluated.
-(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the resource operation. This is empty if the caller is Cloud Control API.
 `HookTypeName`
@@ -60,9 +59,9 @@ The version of the Hook that is running.
 The exact point in the provisioning logic where the Hook runs.
 *Valid values*: (`CREATE_PRE_PROVISION` \| `UPDATE_PRE_PROVISION` \| `DELETE_PRE_PROVISION`)
 `TargetName`
-The target type being evaluated, for example, `AWS::S3::Bucket`.
+The resource type name being evaluated, for example, `AWS::S3::Bucket`.
 `TargetType`
-The target type being evaluated, for example `AWS::S3::Bucket`. For resources provisioned with Cloud Control API, this value will be `RESOURCE`.
+The kind of target being evaluated. This value is `RESOURCE` for resource-level Hooks (the resource type name such as `AWS::S3::Bucket` is in `TargetName`).
 `TargetLogicalId`
 The `TargetLogicalId` of the resource being evaluated. If the origin of the Hook is CloudFormation, this will be the logical ID (also known as logical name) of the resource. If the origin of the Hook is Cloud Control API, this will be a constructed value.
 `ChangeSetId`
@@ -172,7 +171,7 @@ The following is an example shape of a stack input:
 
 ```
 HookContext:
-  AWSAccountID: String
+  AwsAccountId: String
   StackId: String
   HookTypeName: String
   HookTypeVersion: String
@@ -186,9 +185,8 @@ Previous:
 ```
 
 `HookContext`
-`AWSAccountID`
+`AwsAccountId`
 The ID of the AWS account containing the resource.
-(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the stack operation.
 `HookTypeName`
@@ -319,7 +317,7 @@ The following is an example shape of a change set input:
 
 ```
 HookContext:
-  AWSAccountID: String
+  AwsAccountId: String
   StackId: String
   HookTypeName: String
   HookTypeVersion: String
@@ -346,9 +344,8 @@ afterContext: JSON String
 ```
 
 `HookContext`
-`AWSAccountID`
+`AwsAccountId`
 The ID of the AWS account containing the resource.
-(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the stack operation.
 `HookTypeName`
@@ -474,7 +471,7 @@ rule S3_VERSIONING_STAY_ENABLED when %s3_buckets_changing !empty {
 - Corrected from the official docs: the source's resource input syntax and field list name the keys `ResourceType` / `ResourceProperties`, but its example input and rules use `Type` / `Properties` (`Resources.*[ Type == 'AWS::S3::Bucket']`, `.Properties.ObjectLockEnabled`); the syntax and field list are written here with `Type` / `Properties` to match the examples and rules. Source inconsistency: the source states both forms.
 - Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here (the stack example's surplus closing brace is removed and the change set example's missing `Resources` closing brace is added).
 - Corrected from the official docs: for change set-level Hooks (`TargetType: CHANGE_SET`) only the `CREATE` target action applies (see hooks-concepts), so the change set input syntax and field list list only `CREATE_PRE_PROVISION` and the example uses `CREATE_PRE_PROVISION`; the source lists all three invocation points and shows `UPDATE_PRE_PROVISION`.
-- Source inconsistency: the source's input syntax and field list name the account ID key `AWSAccountID`, while its examples use `AwsAccountId`. Both spellings are kept verbatim as in the source; the exact key name actually passed to a Guard rule is not confirmed by the source, so verify it against a real Hook invocation input before relying on it in a rule.
+- Corrected from the official docs: the source's input syntax and field list name the account ID key `AWSAccountID`, while all of its examples use `AwsAccountId`; the syntax and field lists here use `AwsAccountId` to match the examples. The source's `TargetType` description for resource-level Hooks says it is the resource type such as `AWS::S3::Bucket`, but its syntax and examples show `RESOURCE` with the resource type in `TargetName`; the description is aligned with the examples. Verify the key names against a real Hook invocation input before relying on them in a rule.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 
