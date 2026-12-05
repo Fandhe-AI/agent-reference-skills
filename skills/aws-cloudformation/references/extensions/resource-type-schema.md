@@ -381,6 +381,7 @@ For more information, see [Defining the account-level configuration of an extens
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Layout: the source page gives these as a definition list, not a table, so they are kept verbatim in the source form under `### Properties` in `## Signature / Usage`; `## Options / Props` is used only for tables that the source page itself contains (rule of issue #1636: "Options / Props: reference tables ... Markdown tables only").
 - Corrected from the official docs: the source says "Contains a single schema. A list of schemas is not allowed."; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-howtos.html (retrieved 2026-12-02) shows `oneOf` with an array of schemas, and JSON Schema draft-07 defines `allOf`, `anyOf`, and `oneOf` as arrays of schemas, so this page says "Contains an array of schemas." for these three keywords under `properties` (`items` keeps the source wording).
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the syntax examples use `|` between alternative values and `...` for omitted parts).
 

@@ -39,7 +39,7 @@ Before we can actually design and implement our resource type, we'll need to gen
    Enter resource type identifier (Organization::Service::Resource): Example::Testing::WordPress
    ```
 
-   The wizard then enables you to select the appropriate language plugin. Currently, the only language plugin available is for Java:
+   The wizard then enables you to select the appropriate language plugin. In this example, only the Java language plugin is installed, so the wizard defaults to it:
 
    ```
    One language plugin found, defaulting to java
@@ -644,6 +644,7 @@ $ aws cloudformation delete-stack \
 - Adapted (not in the official docs): the sample output of `cfn submit` shows a registration token; it is replaced with a placeholder value that ends in `EXAMPLE`.
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the `credentials` examples contain `#` comment lines, and `stack.json` must have such comment lines removed before it is passed to `create-stack`).
 - The `delete-stack` example deletes the stack and the resources that it created (subject to each resource deletion policy); confirm the stack name first and enable termination protection where appropriate.
+- Corrected from the official docs: the source says "Currently, the only language plugin available is for Java"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html (retrieved 2026-12-02) shows "Currently, plugins are available for the following languages:" Go, Java, Python, and TypeScript. The wizard output "One language plugin found, defaulting to java" means that only the Java plugin is installed in this environment.
 - Corrected from the official docs: the source `SubnetId` pattern `^(subnet-[a-f0-9]{13})|(subnet-[a-f0-9]{8})\\Z` specifies 13 hex digits and the alternation is not anchored as a whole. EC2 subnet IDs use 8 or 17 hex digits, so the pattern is `^(subnet-[a-f0-9]{8}|subnet-[a-f0-9]{17})\\Z`, which anchors both alternatives.
 
 ## Related
