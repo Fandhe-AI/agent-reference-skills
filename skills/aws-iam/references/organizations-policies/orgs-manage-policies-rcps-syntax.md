@@ -172,6 +172,7 @@ The example policies in this section demonstrate the implementation and use of R
 
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_syntax.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_syntax.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_examples.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25): merged as "Resource control policy examples" (decision 2026-12-02).
+- Corrected from the official docs: the source says "reference_policies_actions-resources-contextkeys.html.html"; that link redirects to the Service Authorization Reference landing page, while https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html (retrieved 2026-12-06) is the "Actions, resources, and condition keys for AWS services" page the sentence names.
 - Safety: the example RCPs use `"Principal": "*"` and `"Resource": "*"`; they are intentionally broad illustrations that must be adapted and tested before they are attached to an organization, an OU or an account.
 
 ## Related

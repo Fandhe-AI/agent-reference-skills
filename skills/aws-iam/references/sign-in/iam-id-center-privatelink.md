@@ -143,7 +143,7 @@ For complete details on network controls, including the full field reference, SC
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-privatelink.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-privatelink.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Safety: the example VPC endpoint policies use `"Principal": "*"` and, in some statements, `"Resource": "*"`; they are intentionally broad examples and must be narrowed (replace the placeholder instance, organization and account values) before real use.
-- Corrected from the official docs: the source says the SCP denies `sso-admin:UpdateInstance`, but `sso-admin` is the CLI service name, not an IAM action prefix; the IAM action is `sso:UpdateInstance` (see `references/iam-actions/sso.md` and the IAM Identity Center User Guide page on AWS PrivateLink, https://docs.aws.amazon.com/singlesignon/latest/userguide/vpc-interface-endpoints.html). The CLI command `aws sso-admin update-instance` is unchanged.
+- Corrected from the official docs: the source says "sso-admin:UpdateInstance"; the IAM Identity Center User Guide page https://docs.aws.amazon.com/singlesignon/latest/userguide/vpc-interface-endpoints.html (retrieved 2026-12-06) says the `sso:VpceAccessRequired` condition key "is available on `sso:UpdateInstance`" and its SCP example uses `"Action": "sso:UpdateInstance"` (service prefix `sso`, see `references/iam-actions/sso.md`); `sso-admin` is the AWS CLI command name (`aws sso-admin update-instance`), not an IAM action prefix.
 
 ## Related
 

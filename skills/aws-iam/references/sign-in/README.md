@@ -28,7 +28,6 @@
 | Troubleshooting AWS Builder ID issues | This section can help you troubleshoot some common issues you might encounter while using your AWS Builder ID. | [troubleshooting-builder-id-issues.md](./troubleshooting-builder-id-issues.md) |
 | Sign in to the AWS Management Console as the root user | Provides information and procedure for how to sign in to the AWS Management Console as a root user. | [introduction-to-root-user-sign-in-tutorial.md](./introduction-to-root-user-sign-in-tutorial.md) |
 | Sign in to the AWS Management Console as an IAM user | Provides information and procedure about how to sign in as an IAM user | [introduction-to-iam-user-sign-in-tutorial.md](./introduction-to-iam-user-sign-in-tutorial.md) |
-| Sign in to a project | Provides information and procedure about how to sign in to a project. | [sign-in-project.md](./sign-in-project.md) |
 | Sign in to your AWS access portal | A user in IAM Identity Center is a member of AWS Organizations. | [iam-id-center-sign-in-tutorial.md](./iam-id-center-sign-in-tutorial.md) |
 | AWS PrivateLink for Access Portal | Learn how to configure VPC endpoints for IAM Identity Center workforce sign-in, and how to use network controls to require that sign-in requests originate from your VPC. | [iam-id-center-privatelink.md](./iam-id-center-privatelink.md) |
 | Sign-In with OAuth 2.0 | With AWS Sign-In industry-standard OAuth 2.0 support, agents and applications can access supported AWS services using OAuth authorization. | [oauth-sign-in-overview.md](./oauth-sign-in-overview.md) |
