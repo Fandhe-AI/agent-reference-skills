@@ -2,8 +2,8 @@
 
 GitHub REST API を効率的・安全に利用するためのベストプラクティスとアンチパターン。
 
-公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
-公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api (retrieved 2026-12-06)
+公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api (retrieved 2026-12-06)
 
 ## 推奨事項
 

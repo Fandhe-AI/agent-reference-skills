@@ -2,9 +2,9 @@
 
 GitHub REST API のレート制限の仕組みと対処法。
 
-公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
-公式ドキュメント: https://docs.github.com/en/rest/search/search
-公式ドキュメント: https://docs.github.com/en/rest/rate-limit/rate-limit
+公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api (retrieved 2026-12-06)
+公式ドキュメント: https://docs.github.com/en/rest/search/search (retrieved 2026-12-06)
+公式ドキュメント: https://docs.github.com/en/rest/rate-limit/rate-limit (retrieved 2026-12-06)
 
 ## プライマリレート制限
 
