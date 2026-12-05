@@ -22,7 +22,7 @@ The following table summarizes the CloudTrail events of IAM Identity Center, the
 | [OIDC](https://docs.aws.amazon.com/singlesignon/latest/userguide/sso-info-in-cloudtrail.html#cloudtrail-events-oidc-operations) | [OIDC](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/Welcome.html) | The OIDC APIs support trusted identity propagation, and sign-in to AWS CLI and IDE toolkits as an already authenticated IAM Identity Center user. |  sso.amazonaws.com, sso-oauth.amazonaws.com  |
 | [AWS access portal](https://docs.aws.amazon.com/singlesignon/latest/userguide/sso-info-in-cloudtrail.html#cloudtrail-events-access-portal-operations) | [AWS access portal](https://docs.aws.amazon.com/singlesignon/latest/PortalAPIReference/Welcome.html) | The AWS access portal APIs support the operations of the AWS access portal and users getting account credentials through the AWS CLI. | sso.amazonaws.com |
 | [SCIM](https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.html) | [SCIM](https://docs.aws.amazon.com/singlesignon/latest/developerguide/what-is-scim.html) | The SCIM APIs support the provisioning of users, groups, and group memberships through the SCIM protocol. See [Logging IAM Identity Center SCIM API calls with AWS CloudTrail](https://docs.aws.amazon.com/singlesignon/latest/userguide/scim-logging-using-cloudtrail.html) for more information. | identitystore-scim.amazonaws.com |
-| [AWS Sign-In](https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sign-in-events.html) | No public API | AWS emits Sign-in CloudTrail events for user authentication and federation flows into IAM Identity Center. | signin.amazon.com |
+| [AWS Sign-In](https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sign-in-events.html) | No public API | AWS emits Sign-in CloudTrail events for user authentication and federation flows into IAM Identity Center. | signin.amazonaws.com |
 
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sso-entries.html
 
@@ -73,6 +73,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/und
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sso-entries.html (retrieved 2026-12-02): the page covers the CloudTrail logging of IAM Identity Center API calls, and the borrowed block is an example CloudTrail log entry for IAM Identity Center.
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/eventbridge-integration.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/eventbridge-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Connect application components with Amazon EventBridge" (decision 2026-12-02).
+- Corrected from the official docs: the source table lists the AWS Sign-In `eventSource` as `signin.amazon.com`; the sign-in event examples in this guide (`sign-in-events-examples.md`) show `signin.amazonaws.com`, which is used here.
 
 ## Related
 

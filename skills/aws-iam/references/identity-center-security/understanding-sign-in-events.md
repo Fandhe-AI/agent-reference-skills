@@ -31,7 +31,7 @@ The following diagram describes the sign-in flow and the CloudTrail events that 
 
 The diagram shows a **password sign-in** flow and a **federated sign-in** flow.
 
- The **password sign-in** flow, which consists of steps 1–8, demonstrates the steps during the username and password sign-in process. IAM Identity Center sets `userIdentity.additionalEventData.CredentialType` to "`PASSWORD`", and IAM Identity Center goes through the credentials challenge-response cycle, retrying as needed.
+ The **password sign-in** flow, which consists of steps 1–8, demonstrates the steps during the username and password sign-in process. IAM Identity Center sets `additionalEventData.CredentialType` to "`PASSWORD`", and IAM Identity Center goes through the credentials challenge-response cycle, retrying as needed.
 
  The number of steps depends on the type of [login and the presence of the multi-factor authentication (MFA)](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-mfa.html). The initial process results in three or five CloudTrail events with `UserAuthentication` ending the sequence for a successful authentication. Unsuccessful password authentication attempts result in additional CloudTrail events as the IAM Identity Center re-issues `CredentialChallenge` for regular or, if enabled, MFA authentication.
 
@@ -87,6 +87,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sign-in-events.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/understanding-sign-in-events.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the page explains the CloudTrail sign-in events of IAM Identity Center, and the borrowed block is an example sign-in event (`CredentialType` `PASSWORD`).
 - The diagram of the sign-in flow that the source shows after "CloudTrail events in the IAM Identity Center sign-in flows" is not reproduced; the text that describes it is kept.
+- Corrected from the official docs: the source writes `userIdentity.additionalEventData.CredentialType`; in the page's own example event (and `sign-in-events-examples.md`) `additionalEventData` is a top-level element of the event, so the path is `additionalEventData.CredentialType`.
 
 ## Related
 

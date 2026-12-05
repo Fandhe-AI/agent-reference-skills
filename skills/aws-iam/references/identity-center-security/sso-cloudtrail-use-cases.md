@@ -94,19 +94,35 @@ The following section explains how you can look up an IAM Identity Center user g
 
 You can retrieve user attributes from the IAM Identity Center directory for a known username by first requesting a corresponding `userId` using the [`GetUserId`](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_GetUserId.html) API request, then issue a [`DescribeUser`](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_DescribeUser.html) API request, as shown in the previous example. The following example demonstrates how you can retrieve a `userId` from the Identity Store for a specific username. You can omit the `region` parameter if your IAM Identity Center instance is in the default Region with the CLI.
 
+Adapted (not in the official docs): `AttributePath` is `userName` (the valid paths are `userName` and `emails.value`).
+
 ```
 aws identitystore get-user-id \
     --identity-store d-9876543210 \
     --alternate-identifier '{
       "UniqueAttribute": {
-      "AttributePath": "username",
+      "AttributePath": "userName",
       "AttributeValue": "{{anyuser@example.com}}"
         }
           }' \
     --{{region your-region-id}}
 ```
 
-Similarly, you can use the same mechanism when you know the `externalId`. Update the attribute path in the previous example with the `externalId` value, and the attribute value with the specific `externalId` for which you are searching.
+Similarly, when you know the `externalId`, pass an `ExternalId` alternate identifier (`Issuer` and `Id`) instead of `UniqueAttribute`, as shown below.
+
+Adapted (not in the official docs): example for an `ExternalId` alternate identifier, built from the `GetUserId` request shape; replace the placeholders with your values.
+
+```
+aws identitystore get-user-id \
+    --identity-store d-9876543210 \
+    --alternate-identifier '{
+      "ExternalId": {
+        "Issuer": "{{issuer-value}}",
+        "Id": "{{external-id-value}}"
+        }
+          }' \
+    --{{region your-region-id}}
+```
 
 ### Viewing a user’s Secure Identifier (SID) in Microsoft Active Directory (AD) and externalId
 
@@ -138,6 +154,8 @@ To find what a user did, search your CloudTrail events for events where `userIde
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/sso-cloudtrail-use-cases.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/sso-cloudtrail-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Corrected from the official docs: the source example uses `"AttributePath": "username"`; the Identity Store API `GetUserId` accepts only `userName` and `emails.value` as unique attribute paths (`references/api/identitystore/operations-1.md`).
+- Corrected from the official docs: the source says to put `externalId` into the `UniqueAttribute` attribute path; the `AlternateIdentifier` union takes `ExternalId` (`Issuer` and `Id`) for an external identifier (`references/api/identitystore/shapes-1.md`). The `ExternalId` example is adapted accordingly.
 
 ## Related
 
