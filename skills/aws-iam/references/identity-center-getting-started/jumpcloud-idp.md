@@ -109,7 +109,7 @@ Before you begin this procedure, you must first enable the [Attributes for acces
 
 1. At the bottom of this tab you have **User Attribute Mapping**, choose **Add new attribute**, and then do the following: You must perform these steps for each attribute you will add for use in IAM Identity Center for access control. 
 
-   1. In the **Service Provide Attribute Name** field, enter `https://aws.amazon.com/SAML/Attributes/AccessControl: AttributeName.` Replace ` AttributeName ` with the name of the attribute you are expecting in IAM Identity Center. For example, ` https://aws.amazon.com/SAML/Attributes/AccessControl: Email ` . 
+   1. In the **Service Provide Attribute Name** field, enter `https://aws.amazon.com/SAML/Attributes/AccessControl:AttributeName`. Replace ` AttributeName ` with the name of the attribute you are expecting in IAM Identity Center. For example, `https://aws.amazon.com/SAML/Attributes/AccessControl:Email`. 
 
    1. In the **JumpCloud Attribute Name** field, choose user attributes from your JumpCloud directory. For example, **Email (Work)**.
 
@@ -138,7 +138,7 @@ If you need to add multiple attributes, include a separate `Attribute` element f
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/jumpcloud-idp.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/jumpcloud-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Corrected from the official docs: the source says "Security Assertion Markup Language (SAML) 2.0"; the IAM Identity Center SCIM Implementation Developer Guide https://docs.aws.amazon.com/singlesignon/latest/developerguide/what-is-scim.html (retrieved 2026-12-04) shows that users and groups are provisioned (synchronized) into IAM Identity Center "using the System for Cross-domain Identity Management (SCIM) v2.0 protocol", and this page configures the provisioning with the SCIM endpoint and access token.
-- Caution: the source writes the attribute name as "https://aws.amazon.com/SAML/Attributes/AccessControl: AttributeName." and the example as "https://aws.amazon.com/SAML/Attributes/AccessControl: Email" (with a space after the colon, and a trailing period in the first); the "(Optional) Passing attributes for access control" section of this page and its SAML assertion example use the form `https://aws.amazon.com/SAML/Attributes/AccessControl:{TagKey}` (for example `AccessControl:CostCenter`) without a space or period. Enter the attribute name in that form.
+- Corrected from the official docs: the source says "AccessControl: AttributeName.` Replace ` AttributeName ` with the name of the attribute you are expecting in IAM Identity Center. For example, ` https://aws.amazon.com/SAML/Attributes/AccessControl: Email ` ."; https://docs.aws.amazon.com/singlesignon/latest/userguide/jumpcloud-idp.html (retrieved 2026-12-02; the "(Optional) Passing attributes for access control" section of the same page and its SAML assertion example) shows the attribute name form `https://aws.amazon.com/SAML/Attributes/AccessControl:{TagKey}` (for example `AccessControl:CostCenter`), without a space after the colon or a trailing period, so the value is `https://aws.amazon.com/SAML/Attributes/AccessControl:AttributeName` and the example is `https://aws.amazon.com/SAML/Attributes/AccessControl:Email`.
 - Adapted (not in the official docs): the source says "** IAM Identity Center**"; the spaces inside the emphasis markers are removed (MD037).
 
 ## Related

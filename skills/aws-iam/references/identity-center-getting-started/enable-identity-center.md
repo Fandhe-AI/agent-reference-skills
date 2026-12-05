@@ -44,8 +44,6 @@ Choose the tab for the type of IAM Identity Center instance you want to enable, 
 
    For more information about each option, see [Instance configuration options](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html#instance-configuration-options).
 
-   Choose **Enable** to create your instance.
-
 1. (Optional) If you want to use a customer managed KMS key for encryption at rest rather than the default AWS managed key, configure the customer managed key in the **Key for encrypting IAM Identity Center data at rest** section. For more information, refer to [Implementing customer managed KMS keys in AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/identity-center-customer-managed-keys.html).
 > [!IMPORTANT]
 > Perform this step only if you've configured the necessary permissions for use of the KMS customer managed key. Without proper permissions, this step may fail or disrupt IAM Identity Center administration and AWS managed applications.
@@ -199,7 +197,7 @@ In addition to the allowlist requirements for the AWS access portal, the other s
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page enables an instance of IAM Identity Center, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
 - Caution: {{...}} marks placeholders of the source; replace "<ALLOWED-ACCOUNT-ID>" with your account IDs (the bracketed form is not valid JSON as written).
-- Source inconsistency: the source says "Choose **Enable** to create your instance." and then, in a later optional step, "turn off the **Enable multi-account permissions** toggle"; https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html (retrieved 2026-12-02) states for permission sets that "This cannot be disabled once enabled." and offers the choice to enable permission sets under "Custom instance". Decide on multi-account permissions before you create the instance.
+- Corrected from the official docs: the source says "Choose **Enable** to create your instance." at the end of the instance-configuration step, before the optional steps that set the customer managed key and turn off the **Enable multi-account permissions** toggle; https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html (retrieved 2026-12-02) shows for permission sets that "This cannot be disabled once enabled.", and the same page (enable-identity-center.html) creates the instance in the later step "Under **Enable IAM Identity Center**, choose **Enable**." The early sentence is omitted so that multi-account permissions are decided before the instance is created.
 
 ## Related
 
