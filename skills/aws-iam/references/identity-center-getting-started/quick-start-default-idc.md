@@ -155,6 +155,7 @@ Now that {{Nikki Wolf}} is a user in your organization, they can sign in and acc
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/quick-start-default-idc.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/quick-start-default-idc.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html (retrieved 2026-12-02): this page has no code block. Step 1 adds a user to the Identity Center directory, and the borrowed block is the AWS CLI `aws identitystore create-user` command for the same operation, documented on the Add users page of the same guide.
 - Caution: the tutorial assigns the AWS managed policy `AdministratorAccess` through a predefined permission set. This is an intentionally broad example from the official tutorial; in practice, scope permission sets down to least privilege.
+- Source inconsistency: the objective says "AdminAccess"; the steps use the default name "AdministratorAccess" (the default permission set name created in the console). The name is editable in the **Permission set name** field. Follow the steps: select the permission set named "AdministratorAccess" (or whatever name you entered) when assigning. Both texts are kept verbatim from the source.
 
 ## Related
 
