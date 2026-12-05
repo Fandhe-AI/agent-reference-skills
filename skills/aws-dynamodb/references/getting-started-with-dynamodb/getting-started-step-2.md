@@ -411,7 +411,7 @@ Output:
     }
 }
 ```
-If the key already exists, you should see the following output:  
+If the condition expression is not satisfied (the existing `AlbumTitle` is not `Greatest Hits`), you should see the following output:  
 
 ```
 A client error (ConditionalCheckFailedException) occurred when calling the PutItem operation: The conditional request failed.
@@ -635,6 +635,7 @@ After writing data to your table, proceed to [Step 3: Read data from a DynamoDB 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted: the Rust example builds its result from the sent values instead of `resp.attributes().unwrap()` (PutItem returns no attributes without `ReturnValues`), and the `Awards` value in the PartiQL INSERT statements is a number literal (`'Awards':1`) instead of the source's string (`'Awards':'1'`) so it matches the `N` type stored by the console and `put-item` paths.
+- Adapted: the failure-condition sentence for the conditional `put-item` says the call fails when the condition expression is not satisfied (the source says "If the key already exists"), matching the `ConditionalCheckFailedException` behavior.
 - Adapted: the double curly braces (`{{...}}`) around CLI placeholder values in the source are removed because the AWS CLI does not substitute them.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 

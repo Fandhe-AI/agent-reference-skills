@@ -87,6 +87,8 @@ aws dynamodb execute-statement --statement "SELECT * FROM Music WHERE Artist='Ac
 
 Using the PartiQL `Select` statement returns the following sample result.
 
+Adapted (not in the official docs): `Awards` is shown as `"N": "10"` instead of the source's `"S": "10"`, matching the number stored by the earlier steps.
+
 ```json
 {
     "Items": [
@@ -95,7 +97,7 @@ Using the PartiQL `Select` statement returns the following sample result.
                 "S": "Songs About Life"
             },
             "Awards": {
-                "S": "10"
+                "N": "10"
             },
             "Artist": {
                 "S": "Acme Band"
@@ -547,7 +549,7 @@ To update the data in your table, proceed to [Step 4: Update data in a DynamoDB 
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted: the GetItem output shows `Awards` as `"N": "10"` (the source shows `"S"`), matching the number stored by the earlier steps.
+- Adapted: the GetItem and PartiQL SELECT outputs show `Awards` as `"N": "10"` (the source shows `"S"`), matching the number stored by the earlier steps.
 - Adapted: the double curly braces (`{{...}}`) around CLI placeholder values in the source are removed because the AWS CLI does not substitute them.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
