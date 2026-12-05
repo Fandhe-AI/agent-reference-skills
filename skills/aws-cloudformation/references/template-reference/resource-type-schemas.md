@@ -10,49 +10,111 @@ For each Region, CloudFormation offers a zip file containing the individual sche
 
 ## Signature / Usage
 
-Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-resource-specification.html
+Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (the "Syntax" section: the structure of a resource provider schema)
 
 ```json
-    "AWS::KMS::Key": {
-      "Attributes": {
-        "Arn": {
-          "PrimitiveType": "String"
+{
+    "typeName": "string",
+    "description": "string",
+    "sourceUrl": "string",
+    "documentationUrl": "string",
+    "replacementStrategy": "create_then_delete" | "delete_then_create",
+    "taggable": true | false,
+    "tagging": {
+      "taggable": true | false,
+      "tagOnCreate": true | false,
+      "tagUpdatable": true | false,
+      "cloudFormationSystemTags": true | false,
+      "tagProperty": "json-pointer",
+    },
+    "definitions": {
+        "definitionName": {
+          . . .
         }
-      },
-      "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html",
-      "Properties": {
-        "Description": {
-          "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html#cfn-kms-key-description",
-          "PrimitiveType": "String",
-          "Required": false,
-          "UpdateType": "Mutable"
+    },
+    "properties": {
+         "propertyName": {
+            "description": "string",
+            "type": "string",
+             . . . 
+            },
         },
-        "EnableKeyRotation": {
-          "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html#cfn-kms-key-enablekeyrotation",
-          "PrimitiveType": "Boolean",
-          "Required": false,
-          "UpdateType": "Mutable"
+    },
+    "required": [
+        "propertyName"
+    ],
+    "propertyTransform": {
+      { 
+        "/properties/propertyName": "transform"
+      }  
+    },
+    "handlers": {
+        "create": {
+            "permissions": [
+                "permission"
+            ],
+            "timeoutInMinutes": integer
         },
-        "Enabled": {
-          "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html#cfn-kms-key-enabled",
-          "PrimitiveType": "Boolean",
-          "Required": false,
-          "UpdateType": "Mutable"
+        "read": {
+            "permissions": [
+                "permission"
+            ],
+            "timeoutInMinutes": integer
         },
-        "KeyPolicy": {
-          "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html#cfn-kms-key-keypolicy",
-          "PrimitiveType": "Json",
-          "Required": true,
-          "UpdateType": "Mutable"
+        "update": {
+            "permissions": [
+                "permission"
+            ],
+            "timeoutInMinutes": integer
         },
-        "KeyUsage": {
-          "Documentation": "http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-kms-key.html#cfn-kms-key-keyusage",
-          "PrimitiveType": "String",
-          "Required": false,
-          "UpdateType": "Immutable"
+        "delete": {
+            "permissions": [
+                "permission"
+            ],
+            "timeoutInMinutes": integer
+        },
+        "list": {
+            "permissions": [
+                "permission"
+            ],
+            "timeoutInMinutes": integer
         }
-      }
-    }
+    },
+    "readOnlyProperties": [
+        "/properties/propertyName"
+    ],
+    "writeOnlyProperties": [
+        "/properties/propertyName"
+    ],
+    "conditionalCreateOnlyProperties": [
+        "/properties/propertyName"
+    ],
+    "nonPublicProperties": [
+        "/properties/propertyName"
+    ],
+    "nonPublicDefinitions": [
+        "/properties/propertyName"
+    ],
+    "createOnlyProperties": [
+        "/properties/propertyName"
+    ],
+    "deprecatedProperties": [
+        "/properties/propertyName"
+    ],
+    "primaryIdentifier": [
+        "/properties/propertyName"
+    ],
+    "additionalIdentifiers": [
+        [ "/properties/propertyName" ]
+    ],
+    "typeConfiguration": {
+      . . . 
+    },
+    "resourceLink": {
+      "templateUri": "string",
+      "mappings": "json-pointer"
+    },
+}
 ```
 
 ## Options / Props
@@ -106,7 +168,7 @@ The following table lists the available resource provider schemas for the AWS re
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/resource-type-schemas.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/resource-type-schemas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
-- Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-resource-specification.html (retrieved 2026-12-02): the `AWS::KMS::Key` resource specification entry, borrowed because this page has no code and starts from "In addition to the resource specification", so the entry illustrates the kind of resource definition that the provider schemas accompany.
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (retrieved 2026-12-06): the "Syntax" block, the structure of a resource provider schema. It is borrowed because this page itself has no code; it is the provider schema format that the downloadable per-Region zip files contain.
 
 ## Related
 

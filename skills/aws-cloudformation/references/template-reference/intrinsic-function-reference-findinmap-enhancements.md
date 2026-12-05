@@ -103,10 +103,12 @@ The following is an example of using a `Fn::FindInMap` function with the `Fn::Se
 
 ##### YAML
 
+Adapted (not in the official docs): the outer function uses the full `Fn::FindInMap` key and the `|` delimiter is quoted, because the official example is not valid YAML.
+
 ```yaml
 Transform: 'AWS::LanguageExtensions'
 #...
-    !FindInMap: [MyMap, !Select [0, !Split [|, !Ref InputKeys]], SecondKey]
+    Fn::FindInMap: [MyMap, !Select [0, !Split ["|", !Ref InputKeys]], SecondKey]
 #...
 ```
 
@@ -125,6 +127,7 @@ You can use the following functions in the parameters of `Fn::FindInMap` with th
 
 ## Notes
 
+- Adapted from the official docs: the YAML example in "Using intrinsic functions to define the top level key" uses `Fn::FindInMap:` as the key and quotes `"|"`; the official text puts the short form `!FindInMap:` as a mapping key and leaves `|` unquoted, which is invalid YAML.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap-enhancements.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap-enhancements.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the closing list of related topics under "Related resources" (link list).
 

@@ -60,18 +60,20 @@ The helper scripts are updated periodically. If you use the helper scripts, ensu
 - Include the following command in the `UserData` property of your template before you call the scripts. This command ensures that you get the latest version:
 
   `yum install -y aws-cfn-bootstrap`
+Adapted (not in the official docs): the commands below are shown without `sudo`; run them as a user with root privileges (for example from an elevated shell or the instance's UserData).
+
 - If you don't include the `yum install` command and you use the `cfn-init`, `cfn-signal`, or `cfn-get-metadata` scripts, then you'll need to manually update the scripts in each Amazon EC2 Linux instance using this command:
 
-  `sudo yum install -y aws-cfn-bootstrap`
+  `yum install -y aws-cfn-bootstrap`
   > [!NOTE]
-  > Running `sudo yum install -y aws-cfn-bootstrap` installs the helper scripts from the `yum` repository.
+  > Running `yum install -y aws-cfn-bootstrap` installs the helper scripts from the `yum` repository.
 - If you don't include the `yum install` command and you use the `cfn-hup` script, then you'll need to manually update the script in each Amazon EC2 Linux instance using these commands:
 
-  `sudo yum install -y aws-cfn-bootstrap`
+  `yum install -y aws-cfn-bootstrap`
 
-  `sudo /sbin/service cfn-hup restart`
+  `/sbin/service cfn-hup restart`
   > [!NOTE]
-  > Running `sudo yum install -y aws-cfn-bootstrap` installs the helper scripts from the `yum` repository.
+  > Running `yum install -y aws-cfn-bootstrap` installs the helper scripts from the `yum` repository.
 - If you use the source code for the scripts to work with another version of Linux or a different platform, and you have created your own certificate trust store, you'll also need to keep the trust store updated.
 
 For the version history of the `aws-cfn-bootstrap` package, see [Release history for CloudFormation helper scripts](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/releasehistory-aws-cfn-bootstrap.html).
@@ -89,6 +91,7 @@ UserData:
 
 ## Notes
 
+- Adapted from the official docs: `sudo` was removed from the manual update commands; they require root privileges, which the reader must provide.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-helper-scripts-reference.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-helper-scripts-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-init.html (retrieved 2026-12-02): the `UserData` example that runs `yum update -y aws-cfn-bootstrap` before calling `cfn-init`, borrowed because this page has no code and its "Using the latest version" section is about the same `UserData` pattern.
 - Omitted: the Topics link list (page navigation).

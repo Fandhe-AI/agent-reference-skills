@@ -386,6 +386,29 @@ For your reference, the following example provides the entire `AWS::Elasticsearc
 }
 ```
 
+## Options / Props
+
+### Property specification fields
+
+| Field | Description |
+| --- | --- |
+| `Documentation` | A link to the *AWS CloudFormation User Guide* that provides information about the property. |
+| `DuplicatesAllowed` | If the value of the `Type` field is `List`, indicates whether CloudFormation allows duplicate values. If `true`, CloudFormation ignores duplicate values. If `false`, CloudFormation returns an error if you submit duplicate values. |
+| `ItemType` | If `Type` is `List` or `Map`, the type of list or map if they contain non-primitive types (a subproperty name is a valid item type). Otherwise omitted. |
+| `PrimitiveItemType` | If `Type` is `List` or `Map`, the type of list or map if they contain primitive types: `String`, `Long`, `Integer`, `Double`, `Boolean`, or `Timestamp`. Otherwise omitted. |
+| `PrimitiveType` | For primitive values, the valid primitive type: `String`, `Long`, `Integer`, `Double`, `Boolean`, `Timestamp` or `Json`. If valid values are a non-primitive type, omitted and `Type` is used. |
+| `Required` | Indicates whether the property is required. |
+| `Type` | For non-primitive types, a subproperty name, `List` or `Map`. If valid values are a primitive type, omitted and `PrimitiveType` is used. |
+| `UpdateType` | The update behavior during a stack update: `Mutable`, `Immutable`, or `Conditional`. CloudFormation replaces the resource when you change immutable properties. |
+
+### Resource specification fields
+
+| Field | Description |
+| --- | --- |
+| `Attributes` | Resource attributes usable in `Fn::GetAtt`. Each attribute has `ItemType`, `PrimitiveItemType`, `PrimitiveType`, or `Type` describing the returned value. |
+| `Documentation` | A link to the *AWS CloudFormation User Guide* for information about the resource. |
+| `Properties` | A list of property specifications for the resource. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-resource-specification-format.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-resource-specification-format.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)

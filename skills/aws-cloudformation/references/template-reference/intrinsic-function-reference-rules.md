@@ -313,6 +313,21 @@ The `AWS::EC2::Subnet::Id` parameter type or subnet IDs,
 The `AWS::EC2::SecurityGroup::Id` parameter type or security group IDs.  
 - Tags.{{tag\_key}}
 
+## Options / Props
+
+| Function | Arguments |
+| --- | --- |
+| `Fn::And` | `condition`: a rule-specific intrinsic function that evaluates to `true` or `false` (2 to 10 conditions). |
+| `Fn::Contains` | `list_of_strings`: a list of strings; `string`: a string to compare against the list. |
+| `Fn::EachMemberEquals` | `list_of_strings`: a list of strings; `string`: a string to compare against the list. |
+| `Fn::EachMemberIn` | `strings_to_check`: a list of strings, each of which is checked against `strings_to_match`; `strings_to_match`: a list of strings. |
+| `Fn::Equals` | `value`: a value of any type to compare with another value (two values). |
+| `Fn::Not` | `condition`: a rule-specific intrinsic function that evaluates to `true` or `false`. |
+| `Fn::Or` | `condition`: a rule-specific intrinsic function that evaluates to `true` or `false` (2 to 10 conditions). |
+| `Fn::RefAll` | `parameter_type`: an AWS-specific parameter type, such as `AWS::EC2::SecurityGroup::Id`. |
+| `Fn::ValueOf` | `parameter_logical_id`: a parameter declared in `Parameters`; `attribute`: the attribute name to retrieve. |
+| `Fn::ValueOfAll` | `parameter_type`: an AWS-specific parameter type; `attribute`: the attribute name to retrieve. |
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-rules.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
