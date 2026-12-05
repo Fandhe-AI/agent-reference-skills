@@ -31,22 +31,24 @@ When using a Lambda Hook, your validation output report log file can be found in
 
 For more information on viewing logs for Lambda functions, see [Viewing CloudWatch Logs for Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html).
 
-Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-activate-hooks.html
+Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-create-lambda-function.html
 
 ```
-aws cloudformation activate-type --type HOOK \
-  --type-name AWS::Hooks::LambdaHook \
-  --publisher-id aws-hooks \
-  --execution-role-arn {{arn:aws:iam::123456789012:role/my-execution-role}} \
-  --type-name-alias {{Private::Lambda::MyTestHook}} \
-  --region {{us-west-2}}
+            if change.get('beforeContext'):
+                before_context = json.loads(change['beforeContext'])
+
+            if change.get('afterContext'):
+                after_context = json.loads(change['afterContext'])
+
+            print(before_context)
+            print(after_context)
+            # Evaluate Change here
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-view-logs.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-view-logs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-activate-hooks.html (retrieved 2026-12-02): the activate-type call for a Lambda Hook whose logs are viewed on this page.
-- The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-create-lambda-function.html (retrieved 2026-12-02): an excerpt of the Python change set handler whose `print` output is what the Lambda log groups on this page display. The source page has no code of its own for viewing logs.
 
 ## Related
 

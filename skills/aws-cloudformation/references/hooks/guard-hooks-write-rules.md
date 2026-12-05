@@ -36,13 +36,13 @@ HookContext:
   ChangeSetId: String
 Resources:
   {ResourceLogicalID}:
-    ResourceType: {ResourceType}
-    ResourceProperties:
+    Type: {ResourceType}
+    Properties:
         {ResourceProperties}
 Previous:
   ResourceLogicalID:
-    ResourceType: {ResourceType}
-    ResourceProperties:
+    Type: {ResourceType}
+    Properties:
         {PreviousResourceProperties}
 ```
 
@@ -71,18 +71,18 @@ The change set ID that was executed to cause the Hook invocation. This value is 
 `ResourceLogicalID`
 When the operation is initiated by CloudFormation, the `ResourceLogicalID` is the logical ID of the resource in the CloudFormation template.
 When the operation's initiated by Cloud Control API, the `ResourceLogicalID` is a combination of the resource type, name, operation ID, and request ID.
-`ResourceType`
+`Type`
 The type name of the resource (example: `AWS::S3::Bucket`).
-`ResourceProperties`
+`Properties`
 The proposed properties of the resource being modified. When the Guard Hook is running against the CloudFormation resource changes, any functions, parameters, and transforms will be fully resolved. If the resource is being deleted, this value will be empty.
 
 `Previous`
 `ResourceLogicalID`
 When the operation is initiated by CloudFormation, the `ResourceLogicalID` is the logical ID of the resource in the CloudFormation template.
 When the operation's initiated by Cloud Control API, the `ResourceLogicalID` is a combination of the resource type, name, operation ID, and request ID.
-`ResourceType`
+`Type`
 The type name of the resource (example: `AWS::S3::Bucket`).
-`ResourceProperties`
+`Properties`
 The current properties associated with the resource being modified. If the resource is being deleted, this value will be empty.
 
 #### Example Guard resource operation input
@@ -218,7 +218,9 @@ In `delete-stack` operations, this value will be empty.
 
 The following example input shows a Guard Hook that will receive a full template and the previously deployed template. The template in this example is using the JSON format.
 
-```json
+Adapted (not in the official docs): `TargetType` is `STACK` (the source shows `CHANGE_SET`), the change set identifier lines are removed because this is a stack operation, the unclosed braces of `Resources` are closed, and the fence is not tagged `json` because the block mixes YAML and JSON.
+
+```
 HookContext:
   AwsAccountId: 123456789012
   StackId: "arn:aws:cloudformation:us-west-2:123456789012:stack/MyStack/1a2345b6-0000-00a0-a123-00abc0abc000"
@@ -226,9 +228,8 @@ HookContext:
   HookTypeVersion: "00001"
   InvocationPoint: UPDATE_PRE_PROVISION
   TargetName: MyStack
-  TargetType: CHANGE_SET
-  TargetLogicalId: arn:aws:cloudformation:us-west-2:123456789012:changeSet/SampleChangeSet/1a2345b6-0000-00a0-a123-00abc0abc000
-  ChangeSetId: arn:aws:cloudformation:us-west-2:123456789012:changeSet/SampleChangeSet/1a2345b6-0000-00a0-a123-00abc0abc000
+  TargetType: STACK
+  ChangeSetId: ""
 Resources: {
    "S3Bucket": {
         "Type": "AWS::S3::Bucket",
@@ -242,6 +243,8 @@ Resources: {
                 ]
            }
         }
+      }
+   }
 }
 Previous: {
     "AWSTemplateFormatVersion": "2010-09-09",
@@ -398,7 +401,9 @@ A JSON string of properties of the resource after the change:
 
 The following example input shows a Guard Hook that will receive a full template, the previously deployed template, and a list of resource changes. The template in this example is using the JSON format.
 
-```json
+Adapted (not in the official docs): `TargetType` is `CHANGE_SET` (the source shows `STACK`), `ChangeSetId` carries the change set identifier, the unclosed braces of `Resources` are closed, and the fence is not tagged `json` because the block mixes YAML and JSON.
+
+```
 HookContext:
   AwsAccountId: "00000000"
   StackId: MyStack
@@ -406,9 +411,9 @@ HookContext:
   HookTypeVersion: "00001"
   InvocationPoint: UPDATE_PRE_PROVISION
   TargetName: my-example-stack
-  TargetType:STACK
+  TargetType: CHANGE_SET
   TargetLogicalId: arn...:changeSet/change-set
-  ChangeSetId: ""
+  ChangeSetId: arn...:changeSet/change-set
 Resources: {
     "S3Bucket": {
        "Type": "AWS::S3::Bucket",
@@ -463,6 +468,8 @@ rule S3_VERSIONING_STAY_ENABLED when %s3_buckets_changing !empty {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source's resource input syntax and field list name the keys `ResourceType` / `ResourceProperties`, but its example input and rules use `Type` / `Properties` (`Resources.*[ Type == 'AWS::S3::Bucket']`, `.Properties.ObjectLockEnabled`); the syntax and field list are written here with `Type` / `Properties` to match the examples and rules. Source inconsistency: the source states both forms.
+- Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 

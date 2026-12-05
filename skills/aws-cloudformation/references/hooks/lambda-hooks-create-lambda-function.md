@@ -344,9 +344,9 @@ The following is an example shape of the JSON input:
 
 ```json
 {
-    "clientRequesttoken": String,
+    "clientRequestToken": String,
     "awsAccountId": String,
-    "stackID": String,
+    "stackId": String,
     "changeSetId": String,
     "hookTypeName": String,
     "hookTypeVersion": String,
@@ -367,13 +367,13 @@ The following is an example shape of the JSON input:
 }
 ```
 
-`clientRequesttoken`
+`clientRequestToken`
 The request token that was provided as an input to the Hook request. This is a required field.
 
 `awsAccountId`
 The ID of the AWS account containing the stack being evaluated.
 
-`stackID`
+`stackId`
 The stack ID of the CloudFormation stack.
 
 `changeSetId`
@@ -559,9 +559,9 @@ The following is an example shape of the JSON input:
 
 ```json
 {
-    "clientRequesttoken": String,
+    "clientRequestToken": String,
     "awsAccountId": String,
-    "stackID": String,
+    "stackId": String,
     "changeSetId": String,
     "hookTypeName": String,
     "hookTypeVersion": String,
@@ -581,13 +581,13 @@ The following is an example shape of the JSON input:
 }
 ```
 
-`clientRequesttoken`
+`clientRequestToken`
 The request token that was provided as an input to the Hook request. This is a required field.
 
 `awsAccountId`
 The ID of the AWS account containing the stack being evaluated.
 
-`stackID`
+`stackId`
 The stack ID of the CloudFormation stack.
 
 `changeSetId`
@@ -831,6 +831,7 @@ def lambda_handler(event, context):
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-create-lambda-function.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-create-lambda-function.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source input-shape blocks and field lists for the stack and change set operations spell `clientRequesttoken` and `stackID`; they are written here as `clientRequestToken` and `stackId`, matching the source's own examples and handlers. Source inconsistency: the source's example payloads and handler code use `clientRequestToken` / `stackId`.
 - Omitted: the Topics link list (page navigation).
 - Scope: the Lambda function itself (code, runtimes, deployment) is not covered here; for serverless runtimes on other platforms see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
 

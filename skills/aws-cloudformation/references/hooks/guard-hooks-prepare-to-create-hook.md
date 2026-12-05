@@ -27,6 +27,8 @@ Then, complete the following steps to set up your permissions:
 
 1. Attach the following minimum privilege policy to the IAM role you want to use to create the Guard Hook.
 
+   Adapted (not in the official docs): the object ARN in the first statement points to the rules bucket (`my-guard-rules-bucket`) instead of the output bucket so that the rules can be read.
+
    *JSON*
 
    ```json
@@ -41,7 +43,7 @@ Then, complete the following steps to set up your permissions:
            "s3:GetObjectVersion"
          ],
          "Resource": [
-           "{{arn:aws:s3:::my-guard-output-bucket}}/*",
+           "{{arn:aws:s3:::my-guard-rules-bucket}}/*",
            "{{arn:aws:s3:::my-guard-rules-bucket}}"
          ]
        },
@@ -82,7 +84,7 @@ Then, complete the following steps to set up your permissions:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-prepare-to-create-hook.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-prepare-to-create-hook.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: in the least-privilege policy examples, the `{{...}}/*` object ARN carries `s3:GetObject` and the bare bucket ARN carries `s3:ListBucket`, exactly as written in the source; no correction is made here.
+- Corrected from the official docs: the source policy grants `s3:GetObject` / `s3:GetObjectVersion` on `my-guard-output-bucket/*` and `s3:ListBucket` on `my-guard-rules-bucket`, so reading the Guard rules from the rules bucket would be denied. Here the object ARN is changed to `my-guard-rules-bucket/*` (`s3:ListBucket` stays on the bucket ARN); `s3:PutObject` on the output bucket is unchanged. Source inconsistency: the source's own prose describes reading rules and writing output.
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 
 ## Related

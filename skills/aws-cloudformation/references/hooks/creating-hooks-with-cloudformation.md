@@ -28,22 +28,28 @@ CloudFormation also offers the following resource types that you can use in your
 | Publish a Hook publicly | Use the `AWS::CloudFormation::PublicTypeVersion` resource type to test and publish a registered custom Hook as a public, third-party Hook. | [Technical reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudformation-publictypeversion.html) |
 | Activate public, third-party Hooks | The `AWS::CloudFormation::TypeActivation` resource type works together with the `AWS::CloudFormation::HookTypeConfig` resource type to activate a public, third-party custom Hook in your account. | [Technical reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudformation-typeactivation.html) |
 
-Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-activate-hooks.html
+Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-organization.html
 
-```
-aws cloudformation activate-type --type HOOK \
-  --type-name AWS::Hooks::GuardHook \
-  --publisher-id aws-hooks \
-  --type-name-alias {{Private::Guard::MyTestHook}} \
-  --execution-role-arn {{arn:aws:iam::123456789012:role/my-execution-role}} \
-  --region {{us-west-2}}
+```yaml
+AWSTemplateFormatVersion: 2010-09-09
+Parameters:
+  FailureMode:
+    Type: String
+    AllowedValues:
+      - FAIL
+      - WARN
+Resources:
+  IAMRoleInUseRemovedConfig:
+    Type: AWS::CloudFormation::HookTypeConfig
+    Properties:
+      TypeName: AWS::Controls::IAMRoleInUseRemoved
+      Configuration: !Sub '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus":"ENABLED","FailureMode":"${FailureMode}"}}}'
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-hooks-with-cloudformation.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-hooks-with-cloudformation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-activate-hooks.html (retrieved 2026-12-02): the activate-type call that creates a Guard Hook in an account.
-- The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-organization.html (retrieved 2026-12-02): a stack template that uses the `AWS::CloudFormation::HookTypeConfig` resource type listed on this page. The source page has no code of its own.
 
 ## Related
 
