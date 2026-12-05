@@ -10,8 +10,7 @@ source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_fsx-readme.h
 native compatibility and feature sets for workloads such as Microsoft Windows–based storage, high-performance computing,
 machine learning, and electronic design automation.
 
-Amazon FSx supports two file system types: [Lustre](https://docs.aws.amazon.com/fsx/latest/LustreGuide/index.html) and
-[Windows](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/index.html) File Server.
+Adapted (not in the official docs): the source says Amazon FSx supports two file system types; the service also offers NetApp ONTAP and OpenZFS, which this module does not cover with L2 constructs. This page introduces only [Lustre](https://docs.aws.amazon.com/fsx/latest/LustreGuide/index.html) and [Windows](https://docs.aws.amazon.com/fsx/latest/WindowsGuide/index.html) File Server.
 
 ### FSx for Lustre
 
@@ -186,7 +185,7 @@ fs.connections.allowDefaultPortFrom(inst);
 
 The LustreFilesystem Construct supports one [Data Repository Association](https://docs.aws.amazon.com/fsx/latest/LustreGuide/fsx-data-repositories.html) (DRA) to an S3 bucket.  This allows Lustre hierarchical storage management to S3 buckets, which in turn makes it possible to use S3 as a permanent backing store, and use FSx for Lustre as a temporary high performance cache.
 
-Note: CloudFormation does not currently support for `PERSISTENT_2` filesystems, and so neither does CDK.
+Adapted (not in the official docs): the source states that CloudFormation does not support `PERSISTENT_2` file systems, and so neither does CDK. `PERSISTENT_2` itself is supported (it is the deployment type whose default `fileSystemTypeVersion` is `V_2_12`, see above); the limitation applies to the legacy S3 data repository integration (`importPath` / `exportPath`), while DRAs are declared with `CfnDataRepositoryAssociation`.
 
 The following example illustrates setting up a DRA to an S3 bucket, including automated metadata import whenever a file is changed, created or deleted in the S3 bucket:
 
@@ -250,12 +249,17 @@ For more information, see [Working with backups
 
 By default, FSx for Lustre uses SSD storage. To use HDD storage, specify `storageType`:
 
+Adapted (not in the official docs): `perUnitStorageThroughput: 12` was added and `storageCapacityGiB` raised from 1200 to 6000, the minimum for HDD at 12 MB/s/TiB.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
 const fileSystem = new fsx.LustreFileSystem(this, 'FsxLustreFileSystem', {
-  lustreConfiguration: { deploymentType: fsx.LustreDeploymentType.PERSISTENT_1 },
-  storageCapacityGiB: 1200,
+  lustreConfiguration: {
+    deploymentType: fsx.LustreDeploymentType.PERSISTENT_1,
+    perUnitStorageThroughput: 12,
+  },
+  storageCapacityGiB: 6000,
   vpc,
   vpcSubnet: vpc.privateSubnets[0],
   storageType: fsx.StorageType.HDD,
@@ -266,15 +270,18 @@ const fileSystem = new fsx.LustreFileSystem(this, 'FsxLustreFileSystem', {
 
 To improve the performance of frequently accessed files by caching up to 20% of the total storage capacity of the file system, set `driveCacheType` to `READ`:
 
+Adapted (not in the official docs): `perUnitStorageThroughput: 12` was added and `storageCapacityGiB` raised from 1200 to 6000, the minimum for HDD at 12 MB/s/TiB.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
 const fileSystem = new fsx.LustreFileSystem(this, 'FsxLustreFileSystem', {
   lustreConfiguration: {
     deploymentType: fsx.LustreDeploymentType.PERSISTENT_1,
+    perUnitStorageThroughput: 12,
     driveCacheType: fsx.DriveCacheType.READ,
-    },
-  storageCapacityGiB: 1200,
+  },
+  storageCapacityGiB: 6000,
   vpc,
   vpcSubnet: vpc.privateSubnets[0],
   storageType: fsx.StorageType.HDD,
@@ -291,6 +298,7 @@ file system, the L1 constructs can be used as defined by CloudFormation.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_fsx-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the "Working with backups" link text keeps the line break of the source and MD039 is disabled for the file by a comment; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnBackup ↔ AWS::FSx::Backup, CfnDataRepositoryAssociation ↔ AWS::FSx::DataRepositoryAssociation, CfnFileCache ↔ AWS::FSx::FileCache, CfnFileSystem ↔ AWS::FSx::FileSystem, CfnS3AccessPointAttachment ↔ AWS::FSx::S3AccessPointAttachment, CfnSnapshot ↔ AWS::FSx::Snapshot, CfnStorageVirtualMachine ↔ AWS::FSx::StorageVirtualMachine, CfnVolume ↔ AWS::FSx::Volume
+- Corrected from the official docs: the HDD Lustre examples omitted `perUnitStorageThroughput` and used 1200 GiB, below the 6000 GiB HDD minimum; they now use `perUnitStorageThroughput: 12` and 6000 GiB. The introduction of file system types and the `PERSISTENT_2` note were also adapted (see the Adapted lines).
 - Caution: file systems hold data; review the backup settings (`automaticBackupRetention`) and who may connect (`connections.allowDefaultPortFrom(...)`) before deploying, and treat the IDs in the examples (for example `{SECURITY-GROUP-ID}`) as placeholders.
 - Distance: Google Cloud file storage is the gcp-storage skill (Filestore / NetApp Volumes / Managed Lustre). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

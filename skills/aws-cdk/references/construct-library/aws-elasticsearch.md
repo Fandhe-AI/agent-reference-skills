@@ -353,7 +353,9 @@ To migrate from this module (`aws-cdk-lib/aws-elasticsearch`) to the new `aws-cd
 
 Make the following modifications to your CDK application to migrate to the `aws-cdk-lib/aws-opensearchservice` module.
 
-- Rewrite module imports to use `'aws-cdk-lib/aws-opensearchservice` to `'aws-cdk-lib/aws-elasticsearch`.
+Adapted (not in the official docs): the direction of the import rewrite is reversed from the source, which reads "use `'aws-cdk-lib/aws-opensearchservice` to `'aws-cdk-lib/aws-elasticsearch`".
+
+- Rewrite module imports from `'aws-cdk-lib/aws-elasticsearch'` to `'aws-cdk-lib/aws-opensearchservice'`.
   For example:
 
   ```ts nofixture
@@ -450,6 +452,7 @@ Follow these steps to migrate your application without data loss:
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticsearch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnDomain ↔ AWS::Elasticsearch::Domain
+- Corrected from the official docs: the migration step that rewrites imports named the two modules in the wrong order; it now reads from `aws-elasticsearch` to `aws-opensearchservice`.
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` in the examples deletes the domain when the stack is deleted or the resource is replaced; keep the default retain policy for data you need.
 - Caution: the access policy examples use `resources: ['*']` for an account principal, which is deliberately broad; scope the resources to the domain ARN and the principals to what you need for real use. The `aws iam create-service-linked-role --aws-service-name es.amazonaws.com` command runs against your AWS account; run it only in the intended account and profile.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.

@@ -434,11 +434,13 @@ const rule = new events.Rule(this, 'Rule', {
 You can also import an existing connection and destination
 to create additional rules:
 
+Adapted (not in the official docs): `Connection.fromEventBusArn` does not exist; the import is `Connection.fromConnectionArn`, and the first ARN is now a connection ARN instead of an event bus ARN.
+
 ```ts
-const connection = events.Connection.fromEventBusArn(
+const connection = events.Connection.fromConnectionArn(
   this,
   'Connection',
-  'arn:aws:events:us-east-1:123456789012:event-bus/EventBusName',
+  'arn:aws:events:us-east-1:123456789012:connection/ConnectionName/11111111-1111-1111-1111-111111111111',
   'arn:aws:secretsmanager:us-east-1:123456789012:secret:SecretName-f3gDy9',
 );
 
@@ -811,6 +813,7 @@ rule.addTarget(new targets.SnsTopic(topic, { authorizeUsingRole: true }));
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events_targets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Corrected from the official docs: the Lambda inline code example (`exports.handler = handler.toString()` referenced an undefined `handler`) and the Batch example (an EC2 container definition submitted to a Fargate job queue, with `cpu: 256` where `cpu` is a number of vCPUs) were fixed; see the Adapted lines before each code block.
+- Corrected from the official docs: the imported connection example called the non-existent `Connection.fromEventBusArn`; it now uses `Connection.fromConnectionArn` with a connection ARN.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders. `SecretValue.secretsManager('ApiSecretName')` references a secret by name and carries no secret value.
 - Distance: Lambda functions as targets are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. Google Cloud event routing is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
