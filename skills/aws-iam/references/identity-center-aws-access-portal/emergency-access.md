@@ -160,3 +160,5 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/eme
 - [identity-center-aws-access-portal](./README.md)
 - [Resiliency design and Regional behavior](./resiliency-regional-behavior.md)
 - [Failover to an additional Region for AWS account access](./multi-region-failover.md)
+- [One-time setup of a direct IAM federation application in Okta](./emergency-access-one-time-setup-direct-iam-federation-application-in-idp.md)
+- [One-time setup of a direct IAM federation application with ADFS](./emergency-access-one-time-setup-direct-iam-federation-application-in-adfs.md)
