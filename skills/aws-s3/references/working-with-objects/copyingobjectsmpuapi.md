@@ -36,17 +36,22 @@ To copy an object using the low-level API, do the following:
 - Save the responses of the `AmazonS3Client.copyPart()` method calls. Each response includes the `ETag` value and part number for the uploaded part. You need this information to complete the multipart upload. 
 - Call the `AmazonS3Client.completeMultipartUpload()` method to complete the copy operation. 
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-mpu-additional-checksums.html
+Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html (AWS CLI reference for `upload-part-copy`, the Upload Part (Copy) API above)
 
 ```bash
-aws s3api upload-part --bucket {{amzn-s3-demo-bucket1}} --key '{{census_data_file}}' --part-number {{1}} --body {{census-part00}} --upload-id "{{cNV6KCSNANFZapz1LUGPC5XwUVi1n6yUoIeSP138sNOKPeMhpKQRrbT9k0ePmgoOTCj9K83T4e2Gb5hQvNoNpCKqyb8m3.oyYgQNZD6FNJLBZluOIUyRE.qM5yhDTdhz}}" --checksum-algorithm {{SHA256}}
+aws s3api upload-part-copy \
+    --bucket amzn-s3-demo-bucket \
+    --key "Map_Data_June.mp4" \
+    --copy-source "amzn-s3-demo-bucket/copy_of_Map_Data_June.mp4" \
+    --part-number 1 \
+    --upload-id "bq0tdE1CDpWQYRPLHuNG50xAT6pA5D.m_RiBy0ggOH6b13pVRY7QjvLlf75iFdJqp_2wztk5hvpUM2SesXgrzbehG5hViyktrfANpAD0NO.Nk3XREBqvGeZF6U3ipiSm"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/CopyingObjectsMPUapi.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/CopyingObjectsMPUapi.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-mpu-additional-checksums.html (retrieved 2026-12-02): the donor page shows the `upload-part` command of the multipart upload API that this page's REST API section lists.
+- Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html (retrieved 2026-12-06): the AWS CLI reference example of `upload-part-copy`, the copy-by-multipart API this page describes. A copy request uses `--copy-source` (and optionally `--copy-source-range`); the earlier `upload-part --body` example uploaded local data and did not copy an object.
 
 ## Related
 

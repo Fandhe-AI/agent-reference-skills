@@ -109,10 +109,14 @@ export const main = async ({ bucketName, key }) => {
 **Example**  
 Download a large file.  
 
+Adapted (not in the official docs): the destination is separate from the S3 key and checked to stay inside a download directory, existing files are not overwritten (`flags: "wx"`), the stream is awaited with `pipeline` (backpressure, `finish` / `error`), and errors other than `NoSuchKey` are re-thrown.
+
 ```javascript
-import { fileURLToPath } from "node:url";
 import { GetObjectCommand, NoSuchKey, S3Client } from "@aws-sdk/client-s3";
-import { createWriteStream, rmSync } from "node:fs";
+import { open, rm } from "node:fs/promises";
+import { basename, resolve, sep } from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 
 const s3Client = new S3Client({});
 const oneMB = 1024 * 1024;
@@ -142,11 +146,8 @@ export const getRangeAndLength = (contentRange) => {
 
 export const isComplete = ({ end, length }) => end === length - 1;
 
-const downloadInChunks = async ({ bucket, key }) => {
-  const writeStream = createWriteStream(
-    fileURLToPath(new URL(`./${key}`, import.meta.url)),
-  ).on("error", (err) => console.error(err));
-
+// Yields the object body one 1 MB range at a time.
+async function* chunks({ bucket, key }) {
   let rangeAndLength = { start: -1, end: -1, length: -1 };
 
   while (!isComplete(rangeAndLength)) {
@@ -160,31 +161,46 @@ const downloadInChunks = async ({ bucket, key }) => {
     });
     console.log(`Downloaded bytes ${nextRange.start} to ${nextRange.end}`);
 
-    writeStream.write(await Body.transformToByteArray());
+    yield await Body.transformToByteArray();
     rangeAndLength = getRangeAndLength(ContentRange);
   }
-};
+}
 
 /**
- * Download a large object from and Amazon S3 bucket.
+ * Download a large object from an Amazon S3 bucket.
  *
  * When downloading a large file, you might want to break it down into
  * smaller pieces. Amazon S3 accepts a Range header to specify the start
  * and end of the byte range to be downloaded.
  *
- * @param {{ bucketName: string, key: string }}
+ * The local file name is derived from the key (basename only) and must
+ * resolve inside downloadDir; an existing file is never overwritten.
+ *
+ * @param {{ bucketName: string, key: string, downloadDir: string }}
  */
-export const main = async ({ bucketName, key }) => {
+export const main = async ({ bucketName, key, downloadDir }) => {
+  const dir = resolve(downloadDir);
+  const destination = resolve(dir, basename(key));
+  if (!destination.startsWith(dir + sep)) {
+    throw new Error(`Refusing to write outside ${dir}`);
+  }
+
+  // "wx" fails with EEXIST instead of truncating an existing file.
+  const file = await open(destination, "wx");
+
   try {
-    await downloadInChunks({
-      bucket: bucketName,
-      key: key,
-    });
+    await pipeline(
+      Readable.from(chunks({ bucket: bucketName, key })),
+      file.createWriteStream(),
+    );
   } catch (caught) {
+    // This run created the file ("wx" succeeded), so remove the partial file.
+    await rm(destination, { force: true });
     if (caught instanceof NoSuchKey) {
       console.error(`Failed to download object. No such key "${key}".`);
-      rmSync(key);
+      return;
     }
+    throw caught;
   }
 };
 ```
@@ -417,6 +433,7 @@ Alternatively, you can use the following multipart upload client operations dire
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-upload-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-upload-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the original JavaScript download example used the S3 key directly as the local path (a key containing `../` could write outside the intended directory and truncate existing files), ignored `write()` backpressure and never awaited the stream, and swallowed every error other than `NoSuchKey` (leaving a partial file and a successful exit). The `wx` open fails if the file already exists (nothing is removed in that case); on a later failure only the file this run created is removed.
 - Dropped languages: .NET, Go, Java, PHP (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

@@ -21,8 +21,8 @@ For more information about using the AWS CLI to stop a multipart upload, see [ab
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html
 
 ```bash
-aws s3api put-bucket-lifecycle-configuration  \
-        --bucket {{amzn-s3-demo-bucket}}  \
+aws s3api put-bucket-lifecycle-configuration  \
+        --bucket {{amzn-s3-demo-bucket}}  \
         --lifecycle-configuration {{filename-containing-lifecycle-configuration}}
 ```
 

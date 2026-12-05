@@ -272,6 +272,7 @@ To rename an object, use the following procedure.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says a destination bucket's default encryption configuration can use SSE-C. Default bucket encryption supports only SSE-S3 and SSE-KMS (including DSSE-KMS); `ServerSideEncryptionByDefault` has no SSE-C option. SSE-C is requested per call by sending the customer-provided key headers (`x-amz-server-side-encryption-customer-*`), so a copy into SSE-C needs those headers on the `CopyObject` request (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ServerSideEncryptionByDefault.html).
 - Dropped languages: .NET, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: the `Authorization` header in the REST example uses the documentation placeholder access key ID `AKIAIOSFODNN7EXAMPLE`; do not put real credentials in requests that you copy from examples.
 

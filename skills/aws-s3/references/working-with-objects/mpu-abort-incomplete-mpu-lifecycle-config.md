@@ -25,7 +25,7 @@ Amazon S3 supports a bucket lifecycle rule that you can use to direct Amazon S3 
 </LifecycleConfiguration>
 ```
 
-In the example, the rule doesn't specify a value for the `Prefix` element (the [object key name prefix](https://docs.aws.amazon.com/general/latest/gr/glos-chap.html#keyprefix)). Therefore, the rule applies to all objects in the bucket for which you initiated multipart uploads. Any multipart uploads that were initiated and weren't completed within seven days become eligible for an abort operation. The abort action has no effect on completed multipart uploads.
+In the example, the rule doesn't specify a value for the `Prefix` element (the [object key name prefix](https://docs.aws.amazon.com/general/latest/gr/glos-chap.html#keyprefix)). Therefore, the rule applies to all objects in the bucket for which you initiated multipart uploads. Any multipart uploads that were initiated and weren't completed within seven days become eligible for an abort operation. The abort action has no effect on completed multipart uploads.
 
 For more information about the bucket lifecycle configuration, see [Managing the lifecycle of objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).
 
@@ -62,11 +62,11 @@ To automatically manage incomplete multipart uploads, you can use the S3 console
 
 ### Using the AWS CLI
 
-The following `put-bucket-lifecycle-configuration` AWS Command Line Interface (AWS CLI) command adds the lifecycle configuration for the specified bucket. To use this command, replace the `{{user input placeholders}}` with your information.
+The following `put-bucket-lifecycle-configuration` AWS Command Line Interface (AWS CLI) command adds the lifecycle configuration for the specified bucket. To use this command, replace the `{{user input placeholders}}` with your information.
 
 ```bash
-aws s3api put-bucket-lifecycle-configuration  \
-        --bucket {{amzn-s3-demo-bucket}}  \
+aws s3api put-bucket-lifecycle-configuration  \
+        --bucket {{amzn-s3-demo-bucket}}  \
         --lifecycle-configuration {{filename-containing-lifecycle-configuration}}
 ```
 
@@ -100,15 +100,15 @@ To use the CLI commands in this example, replace the `{{user input placeholders}
 1.  Run the following CLI command to set this lifecycle configuration on your bucket. 
 
    ```bash
-   aws s3api put-bucket-lifecycle-configuration   \
-   --bucket {{amzn-s3-demo-bucket}}  \
+   aws s3api put-bucket-lifecycle-configuration   \
+   --bucket {{amzn-s3-demo-bucket}}  \
    --lifecycle-configuration file://{{lifecycle.json}}
    ```
 
 1.  To verify that the lifecycle configuration has been set on your bucket, retrieve the lifecycle configuration by using the following `get-bucket-lifecycle` command. 
 
    ```bash
-   aws s3api get-bucket-lifecycle  \
+   aws s3api get-bucket-lifecycle  \
    --bucket {{amzn-s3-demo-bucket}}
    ```
 

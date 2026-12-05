@@ -72,6 +72,8 @@ For more information, see [Viewing metadata table configurations](https://docs.a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes the V2 operation as `GetBucketMetadataConfiguraion`; the actual API operation is `GetBucketMetadataConfiguration` (CLI `get-bucket-metadata-configuration`; https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html).
+- Corrected from the official docs: the response snippet in the V1 / V2 check is not the actual structure. `GetBucketMetadataConfiguration` returns `GetBucketMetadataConfigurationResult` > `MetadataConfigurationResult` > `DestinationResult` > `TableBucketType`, where `TableBucketType` is a single string, `aws` (V2) or `customer` (V1) - not an array and not directly under `MetadataTableConfigurationResult` (`MetadataTableConfigurationResult` is the V1 `GetBucketMetadataTableConfiguration` response). The `["aws" | "customer"]` notation in the snippet means one of the two values.
 
 ## Related
 

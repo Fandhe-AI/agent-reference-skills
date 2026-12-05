@@ -75,6 +75,7 @@ You can use this bucket policy to only allow conditional deletes using `DeleteOb
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-delete-enforce.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-delete-enforce.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The bucket policy examples apply to the specific IAM user `arn:aws:iam::{{111122223333}}:user/Alice` (a placeholder principal), not `*`; replace the placeholders with your own.
+- Source inconsistency: the source says non-conditional deletes "would be denied" with these `Allow` statements. An `Allow` with a `Null` condition does not deny anything by itself: an unconditional `s3:DeleteObject` still succeeds if any other policy (for example an identity-based policy on the same account) allows it. The enforcement holds only when no other policy grants unconditional `s3:DeleteObject` to the principal, or when an explicit `Deny` with `"Null": {"s3:if-match": "true"}` on `s3:DeleteObject` is added (explicit `Deny` always wins; see https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html).
 
 ## Related
 

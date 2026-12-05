@@ -32,10 +32,11 @@ Alternatively, if you want to verify datasets in S3 without the need to restore 
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-at-rest.html
 
+Adapted (not in the official docs): the `--manifest` option is removed; `--manifest` and `--manifest-generator` are mutually exclusive in `CreateJob`, and this example uses the generated manifest.
+
 ```bash
 aws s3control create-job \
     --account-id {{111122223333}} \
-    --manifest '{"Spec":{"Format":"{{S3BatchOperations_CSV_20180820}}","Fields":["Bucket","Key"]},"Location":{"ObjectArn":"arn:aws:s3:::{{my-manifest-bucket/manifest}}.csv","ETag":"{{e0e8bfc50e0f0c5d5a1a5f0e0e8bfc50}}"}}' \
     --manifest-generator '{
         "S3JobManifestGenerator": {
           "ExpectedBucketOwner": "{{111122223333}}",
@@ -79,6 +80,7 @@ aws s3control create-job \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the source `create-job` example passes both `--manifest` (a CSV manifest) and `--manifest-generator`; `CreateJob` accepts only one of `Manifest` or `ManifestGenerator`, so the `--manifest` line is removed (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-at-rest.html (retrieved 2026-12-02): the donor page shows the Compute checksum job with S3 Batch Operations that this page introduces.
 
 ## Related

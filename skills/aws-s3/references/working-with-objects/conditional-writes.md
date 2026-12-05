@@ -157,6 +157,7 @@ The following example shows two clients, one using multipart upload and one send
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The two figures in "Concurrent deletes during multipart uploads" and the section before it (conditional writes with multipart uploads) are not reproduced; the sentences that introduce them are kept.
+- Source inconsistency: this page lists `CopyObject` as supporting conditional writes, while [Enforce conditional writes](./conditional-writes-enforce.md) says `CopyObject` with `If-None-Match` / `If-Match` fails with `501 Not Implemented` when a bucket policy enforces conditional writes. The source does not reconcile them; check the CopyObject API reference before relying on either.
 
 ## Related
 
