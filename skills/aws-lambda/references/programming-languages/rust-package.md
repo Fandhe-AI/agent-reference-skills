@@ -79,7 +79,7 @@ You can also deploy your binary with the AWS CLI.
         --zip-file fileb://target/lambda/my-function/bootstrap.zip
    ```
 
-   Adapted (not in the official docs): the build above targets x86_64 (the default), which matches the `create-function` default. If you built with `--arm64`, add `--architectures arm64` to `create-function`; otherwise the ARM64 binary cannot start on x86_64.
+   Adapted (not in the official docs): the binary must match the function architecture, and a function created without `--architectures` is x86_64. If the binary is ARM64 (built with `--arm64`, or by a build without an architecture flag on an ARM64 Linux host; see Notes), add `--architectures arm64` to `create-function`; otherwise the ARM64 binary cannot start on x86_64.
 
    ```
    aws lambda create-function \
@@ -117,7 +117,7 @@ You can also deploy your binary with the AWS SAM CLI.
        Value: !GetAtt RustFunction.Arn
    ```
 
-   Adapted (not in the official docs): the template above deploys x86_64 (the SAM default). If you compile with `cargo lambda build --release --arm64`, add `Architectures: [arm64]` under `Properties`; the build and the template architecture must match.
+   Adapted (not in the official docs): the template above sets no architecture, so the function is x86_64. If the binary is ARM64 (built with `cargo lambda build --release --arm64`, or by a build without an architecture flag on an ARM64 Linux host; see Notes), add `Architectures: [arm64]` under `Properties`; the build and the template architecture must match.
 
    ```
    Properties:
@@ -169,7 +169,9 @@ To use external dependencies with your Rust handlers, include them directly in y
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Working with layers for Rust Lambda Event Functions" (decision 2026-12-02).
-- Adapted from the official docs: the build architecture and the deployed architecture must match; the default `cargo lambda build --release` is x86_64, `--arm64` requires `--architectures arm64` (CLI) or `Architectures: [arm64]` (SAM).
+- Adapted from the official docs: the binary architecture and the function architecture must match (https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html, retrieved 2026-12-02: "Your Lambda function code must be compatible with the instruction set architecture of the function"); a function created without an architecture setting is x86_64 (https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html, retrieved 2026-12-02: "By default, the architecture value is `x86_64`"). An ARM64 binary requires `--architectures arm64` (CLI) or `Architectures: [arm64]` (SAM).
+- Caution: in cargo-lambda v1.9.2 (tag `v1.9.2`, commit 67129fc48dbfa3d75fb7de19fef9efb536082992, retrieved 2026-12-06), `cargo lambda build` without `--arm64`, `--x86-64`, or `--target` builds for the Rust host target when it is `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu`, and for x86_64 on every other host (including macOS, Windows, and musl hosts): `TargetArch::from_host` in https://github.com/cargo-lambda/cargo-lambda/blob/67129fc48dbfa3d75fb7de19fef9efb536082992/crates/cargo-lambda-build/src/target_arch.rs and its call in https://github.com/cargo-lambda/cargo-lambda/blob/67129fc48dbfa3d75fb7de19fef9efb536082992/crates/cargo-lambda-build/src/lib.rs. On an ARM64 Linux host, the unflagged builds on this page therefore produce an ARM64 binary; deploy it as arm64, or build for x86_64 with the `--x86-64` flag (defined in https://github.com/cargo-lambda/cargo-lambda/blob/67129fc48dbfa3d75fb7de19fef9efb536082992/crates/cargo-lambda-metadata/src/cargo/build.rs). The official build commands are kept as written.
+- Source inconsistency: the cargo-lambda build documentation at the same commit (https://github.com/cargo-lambda/cargo-lambda/blob/67129fc48dbfa3d75fb7de19fef9efb536082992/docs/commands/build.md, retrieved 2026-12-06) says "By default, cargo-lambda compiles the code for Linux X86-64 architectures", which holds only on hosts other than ARM64 Linux according to the source above. `cargo lambda deploy` "automatically detects the architecture that the binary was compiled for" (https://github.com/cargo-lambda/cargo-lambda/blob/67129fc48dbfa3d75fb7de19fef9efb536082992/docs/commands/deploy.md, retrieved 2026-12-06), so the Cargo Lambda deploy path is not affected.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related

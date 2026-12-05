@@ -39,7 +39,7 @@ async fn main() -> Result<(), Error> {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-context.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-context.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says "client_content"; https://docs.rs/lambda_runtime/latest/lambda_runtime/struct.Context.html (retrieved 2026-12-06) shows client_context.
+- Corrected from the official docs: the source says "client_content"; https://docs.rs/lambda_runtime/1.5.0/lambda_runtime/struct.Context.html (lambda_runtime 1.5.0, retrieved 2026-12-06) shows client_context.
 
 ## Related
 
