@@ -79,7 +79,7 @@ The table below lists these resources, and the properties you to specify in the 
 | [`AWS::EC2::TransitGatewayMulticastGroupMember`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewaymulticastgroupmember.html) | `TransitGatewayMulticastDomainId` | 
 | [`AWS::EC2::TransitGatewayMulticastGroupSource`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-transitgatewaymulticastgroupsource.html) | `TransitGatewayMulticastDomainId` | 
 | [`AWS::ECS::TaskSet`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ecs-taskset.html) | `Cluster`, `Service`, and `ID` | 
-| [`AWS::EKS::AddOn`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eks-addon.html) | `ClusterName` | 
+| [`AWS::EKS::Addon`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eks-addon.html) | `ClusterName` | 
 | [`AWS::EKS::FargateProfile`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-eks-fargateprofile.html) | `ClusterName` | 
 | [`AWS::ElasticLoadBalancingV2::Listener`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listener.html) | `LoadBalancerArn` | 
 | [`AWS::ElasticLoadBalancingV2::ListenerRule`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticloadbalancingv2-listenerrule.html) | `ListenerArn` | 
@@ -116,6 +116,7 @@ The table below lists these resources, and the properties you to specify in the 
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-list.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-list.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16)
 - Caution: the JSON output examples are shown as in the source and are not valid JSON as written (the `Properties` values are single-quoted strings).
 - Source inconsistency: the table lists `AWS::ApiGateway::Step` (linked to the `aws-resource-apigateway-stage.html` page), `AWS::Glue::Attach::SchemaVersion` and `AWS::Glue::Attach::SchemaVersionMetadata`; the supported-resources page of the same guide (https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html, retrieved 2026-12-02) lists `AWS::ApiGateway::Stage`, `AWS::Glue::SchemaVersion` and `AWS::Glue::SchemaVersionMetadata`. The table is kept as in the source; the linked CloudFormation pages suggest those are the intended type names.
+- Corrected from the official docs: the source table writes the EKS add-on type as `AWS::EKS::AddOn`; the valid TypeName is `AWS::EKS::Addon` (as in the supported-resources page of the same guide and `supported-resources-part-2.md`), so the table uses `AWS::EKS::Addon`.
 - The account ID `123456789012` in the example output is a placeholder used by the source page.
 
 ## Related
