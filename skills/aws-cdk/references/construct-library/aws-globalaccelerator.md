@@ -23,7 +23,7 @@ Accelerator Developer Guide](https://docs.aws.amazon.com/AWSCloudFormation/lates
 
 ### Example
 
-Here's an example that sets up a Global Accelerator for two Application Load
+Here's an example that sets up a Global Accelerator for two Network Load
 Balancers in two different AWS Regions:
 
 ```ts
@@ -40,10 +40,10 @@ const listener = accelerator.addListener('Listener', {
 
 // Import the Load Balancers
 const nlb1 = elbv2.NetworkLoadBalancer.fromNetworkLoadBalancerAttributes(this, 'NLB1', {
-  loadBalancerArn: 'arn:aws:elasticloadbalancing:us-west-2:111111111111:loadbalancer/app/my-load-balancer1/e16bef66805b',
+  loadBalancerArn: 'arn:aws:elasticloadbalancing:us-west-2:111111111111:loadbalancer/net/my-load-balancer1/e16bef66805b',
 });
 const nlb2 = elbv2.NetworkLoadBalancer.fromNetworkLoadBalancerAttributes(this, 'NLB2', {
-  loadBalancerArn: 'arn:aws:elasticloadbalancing:ap-south-1:111111111111:loadbalancer/app/my-load-balancer2/5513dc2ea8a1',
+  loadBalancerArn: 'arn:aws:elasticloadbalancing:ap-south-1:111111111111:loadbalancer/net/my-load-balancer2/5513dc2ea8a1',
 });
 
 // Add one EndpointGroup for each Region we are targeting
@@ -215,6 +215,7 @@ this module.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_globalaccelerator_endpoints-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)): merged as "Endpoints for AWS Global Accelerator"; the module README has no code of its own and only refers to this README (decision 2026-12-02).
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the README of the aws_globalaccelerator_endpoints module is merged as the last subsection (see the second Source line); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccelerator ↔ AWS::GlobalAccelerator::Accelerator, CfnCrossAccountAttachment ↔ AWS::GlobalAccelerator::CrossAccountAttachment, CfnEndpointGroup ↔ AWS::GlobalAccelerator::EndpointGroup, CfnListener ↔ AWS::GlobalAccelerator::Listener
+- Corrected from the official docs: the example imports `NetworkLoadBalancer` objects but gave ALB ARNs (`loadbalancer/app/`) and described them as Application Load Balancers; the ARNs are now NLB form (`loadbalancer/net/`) and the text says Network Load Balancers.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Google Cloud load balancing is the gcp-load-balancing skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

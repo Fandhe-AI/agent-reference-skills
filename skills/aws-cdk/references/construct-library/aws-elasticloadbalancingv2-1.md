@@ -498,8 +498,10 @@ const nlb = new elbv2.NetworkLoadBalancer(this, 'LB', {
 });
 ```
 
-One thing to keep in mind is that network load balancers do not have security
-groups, and no automatic security group configuration is done for you. You will
+One thing to keep in mind is that, when the Network Load Balancer has no
+security group (the `@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault`
+feature flag is not enabled and none is provided, or `disableSecurityGroups` is `true`),
+no automatic security group configuration is done for you. You will
 have to configure the security groups of the target yourself to allow traffic by
 clients and/or load balancer instances, depending on your target types.  See
 [Target Groups for your Network Load
@@ -656,7 +658,7 @@ const listener = lb.addListener('Listener', {
 
 #### Network Load Balancer and EC2 IConnectable interface
 
-Network Load Balancer implements EC2 `IConnectable` and exposes `connections` property. EC2 Connections allows manage the allowed network connections for constructs with Security Groups. This class makes it easy to allow network connections to and from security groups, and between security groups individually. One thing to keep in mind is that network load balancers do not have security groups, and no automatic security group configuration is done for you. You will have to configure the security groups of the target yourself to allow traffic by clients and/or load balancer instances, depending on your target types.
+Network Load Balancer implements EC2 `IConnectable` and exposes `connections` property. EC2 Connections allows manage the allowed network connections for constructs with Security Groups. This class makes it easy to allow network connections to and from security groups, and between security groups individually. One thing to keep in mind is that a network load balancer created without a security group (the `@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault` feature flag is not enabled and none is provided, or `disableSecurityGroups` is `true`) has no automatic security group configuration done for you; a security group is created by default in new projects. You will have to configure the security groups of the target yourself to allow traffic by clients and/or load balancer instances, depending on your target types.
 
 ```ts
 declare const vpc: ec2.Vpc;
@@ -808,7 +810,7 @@ const tg = new elbv2.ApplicationTargetGroup(this, 'TargetGroup', {
 
 #### Target Group level cross-zone load balancing setting for Application Load Balancers and Network Load Balancers
 
-You can set cross-zone load balancing setting at the target group level by setting `crossZone` property.
+You can set cross-zone load balancing setting at the target group level by setting `crossZoneEnabled` property.
 
 If not specified, it will use the load balancer's configuration.
 
@@ -1239,6 +1241,7 @@ Because the `priority` must be unique, CloudFormation will always fail when crea
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticloadbalancingv2-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 1 holds the source lines 1-1229; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnListener ↔ AWS::ElasticLoadBalancingV2::Listener, CfnListenerCertificate ↔ AWS::ElasticLoadBalancingV2::ListenerCertificate, CfnListenerRule ↔ AWS::ElasticLoadBalancingV2::ListenerRule, CfnLoadBalancer ↔ AWS::ElasticLoadBalancingV2::LoadBalancer, CfnTargetGroup ↔ AWS::ElasticLoadBalancingV2::TargetGroup, CfnTrustStore ↔ AWS::ElasticLoadBalancingV2::TrustStore, CfnTrustStoreRevocation ↔ AWS::ElasticLoadBalancingV2::TrustStoreRevocation
+- Corrected from the official docs: the source says that network load balancers do not have security groups; the same README (the "Security Groups for Network Load Balancer" section) states that an NLB gets a security group by default when the feature flag is enabled (the default for new projects), so the two sentences were limited to the case without a security group. The source says to set the target group `crossZone` property; the property used in the code is `crossZoneEnabled`, so the text was changed.
 - Caution: the load balancer examples set `internetFacing: true` and `open: true`, which makes the load balancer reachable from the internet (0.0.0.0/0) and, per the source, `open: true` is the default for listeners; restrict the source with `open: false` and `connections.allowFrom(...)`, and use HTTPS listeners with a certificate for real use instead of the plain HTTP:80 examples. The OIDC example `clientSecret: SecretValue.secretsManager('...')` is a placeholder; do not put a literal secret in code.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Google Cloud load balancing is the gcp-load-balancing skill. Lambda functions as targets are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

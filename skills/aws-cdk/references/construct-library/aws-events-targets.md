@@ -50,13 +50,15 @@ The code snippet below creates an event rule with a Lambda function as a target
 triggered for every events from `aws.ec2` source. You can optionally attach a
 [dead letter queue](https://docs.aws.amazon.com/eventbridge/latest/userguide/rule-dlq.html).
 
+Adapted (not in the official docs): the inline code of the source example is `exports.handler = handler.toString()`, which refers to an undefined `handler` and does not define a callable handler; it is replaced with a function assigned to `exports.handler`.
+
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
 const fn = new lambda.Function(this, 'MyFunc', {
   runtime: lambda.Runtime.NODEJS_LATEST,
   handler: 'index.handler',
-  code: lambda.Code.fromInline(`exports.handler = handler.toString()`),
+  code: lambda.Code.fromInline(`exports.handler = async (event) => { console.log(JSON.stringify(event)); };`),
 });
 
 const rule = new events.Rule(this, 'rule', {
@@ -237,6 +239,8 @@ You can optionally attach a
 [dead letter queue](https://docs.aws.amazon.com/eventbridge/latest/userguide/rule-dlq.html)
 to the target.
 
+Adapted (not in the official docs): the job queue uses a `FargateComputeEnvironment`, so the job definition uses `EcsFargateContainerDefinition` (the source example used `EcsEc2ContainerDefinition`, which a Fargate queue cannot run); `cpu` is a number of vCPUs (the source value `256` is an ECS task-size unit), so `cpu: 0.25` with `memory` 2048 MiB (a valid Fargate combination) is used, as in the aws-batch page.
+
 ```ts
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as ecs from 'aws-cdk-lib/aws-ecs';
@@ -260,10 +264,10 @@ const jobQueue = new batch.JobQueue(this, 'JobQueue', {
 });
 
 const jobDefinition = new batch.EcsJobDefinition(this, 'MyJob', {
-  container: new batch.EcsEc2ContainerDefinition(this, 'Container', {
+  container: new batch.EcsFargateContainerDefinition(this, 'Container', {
     image: ecs.ContainerImage.fromRegistry('test-repo'),
     memory: cdk.Size.mebibytes(2048),
-    cpu: 256,
+    cpu: 0.25,
   }),
 });
 
@@ -806,6 +810,7 @@ rule.addTarget(new targets.SnsTopic(topic, { authorizeUsingRole: true }));
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events_targets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
+- Corrected from the official docs: the Lambda inline code example (`exports.handler = handler.toString()` referenced an undefined `handler`) and the Batch example (an EC2 container definition submitted to a Fargate job queue, with `cpu: 256` where `cpu` is a number of vCPUs) were fixed; see the Adapted lines before each code block.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders. `SecretValue.secretsManager('ApiSecretName')` references a secret by name and carries no secret value.
 - Distance: Lambda functions as targets are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. Google Cloud event routing is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
