@@ -94,5 +94,4 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 
 - [identity-center-workforce-access](./README.md)
 - [Prompt users for MFA](./mfa-getting-started.md)
-- [Register an MFA device for users](./how-to-register-device.md)
 - [Available MFA types for IAM Identity Center](./mfa-types.md)

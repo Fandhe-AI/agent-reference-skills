@@ -128,4 +128,3 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 - [identity-center-workforce-access](./README.md)
 - [Available MFA types for IAM Identity Center](./mfa-types.md)
 - [Configure MFA device enforcement](./how-to-configure-mfa-device-enforcement.md)
-- [Register an MFA device for users](./how-to-register-device.md)
