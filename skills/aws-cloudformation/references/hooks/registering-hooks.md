@@ -59,10 +59,16 @@ Verify that your Hook is available in your AWS account and in the Regions to whi
 1. To verify your Hook, use the [list-types](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/list-types.html) command to list your newly registered Hook and return a summary description of it.
 
    ```sh
-   $ aws cloudformation list-types
+   $ aws cloudformation list-types --visibility PRIVATE
    ```
 
-   The command returns the following output and will also show you publicly available Hooks you can activate in your AWS account and Regions.
+   To see the publicly available Hooks you can activate, specify the public visibility explicitly.
+
+   ```sh
+   $ aws cloudformation list-types --visibility PUBLIC --type HOOK
+   ```
+
+   The command returns the following output and returns the Hooks registered in your account (the default visibility is `PRIVATE`).
 
    Adapted (not in the official docs): the missing `:` after the account ID in `TypeArn` is added (`...:{{ACCOUNT_ID}}:type/hook/...`).
 
@@ -115,7 +121,7 @@ After you've developed and registered your Hook, you can configure your Hook in 
 
 ### Accessing AWS APIs in handlers
 
-If your Hooks uses an AWS API in any of its handlers, the CFN-CLI automatically creates an IAM execution role template, `hook-role.yaml`. The `hook-role.yaml` template is based on the permissions specified for each handler in the handler's section of the Hook schema. If the `--role-arn` flag is not used during the [generate](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-generate.html) operation, the role in this stack will be provisioned and used as the execution role of the Hook.
+If your Hooks uses an AWS API in any of its handlers, the CFN-CLI automatically creates an IAM execution role template, `hook-role.yaml`. The `hook-role.yaml` template is based on the permissions specified for each handler in the handler's section of the Hook schema. If the `--role-arn` flag is not used during the [submit](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-submit.html) operation, the role in this stack will be provisioned and used as the execution role of the Hook.
 
 For more information, see [Accessing AWS APIs from a resource type.](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-develop.html#resource-type-develop-executionrole)
 
@@ -177,6 +183,8 @@ Outputs:
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: in the `TypeArn` examples the source writes `...:{{ACCOUNT_ID}}/type/hook/...`, which omits the `:` after the account ID. The `CloudFormation` API model (`TypeArn` pattern `...:[0-9]{12}:type/.+`) and the `grant-iam-permissions-for-hooks` page (`...:123456789012:type/hook/...`) use `:type/hook/`, so the separator is restored in both examples.
 - Adapted from the official docs: the `set-type-configuration` example is a multi-line command without `\` line continuations in the source (the `updating-registered-hook` and `deregistering-hooks` examples use them); they are added.
+- Corrected from the official docs: the source says `--role-arn` is used during the `generate` operation; `--role-arn` is an option of `cfn submit` (not `cfn generate`), so the operation name and link are changed to `submit`.
+- Corrected from the official docs: the source runs `aws cloudformation list-types` without `--visibility` and says it also shows public Hooks; the `ListTypes` API defaults `Visibility` to `PRIVATE`, so `--visibility PRIVATE` is shown and a separate `--visibility PUBLIC --type HOOK` command is added for public Hooks.
 - Caution: the source prose says "the `list-type` output"; the command shown is `list-types`.
 - The `hook-role.yaml` example uses `Resource: '*'` as in the source; it is an intentionally broad illustration, so scope the permissions down to the resources your handlers use before real use (the page itself recommends least privilege).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.

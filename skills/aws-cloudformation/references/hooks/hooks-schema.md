@@ -93,7 +93,7 @@ The URL of a page providing detailed documentation for the Hook.
 *Required*: Yes
 *Pattern*: `^https\:\/\/[0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])(\:[0-9]*)*([\?/#].*)?$`
 *Maximum*: `4096`
-Although the Hook schema should include complete and accurate property descriptions, you can use the `documentationURL` property to provide users with more details, including examples, use cases, and other detailed information.
+Although the Hook schema should include complete and accurate property descriptions, you can use the `documentationUrl` property to provide users with more details, including examples, use cases, and other detailed information.
 
 `definitions`
 Use the `definitions` block to provide shared Hook property schemas.
@@ -289,6 +289,7 @@ The following example is a schema that uses the `STACK` and `CHANGE_SET` for `ta
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-schema.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the `encryptionAlgorithm` property is written with `"pattern": "[a-zA-Z]*[1-9]"`, which requires a digit and therefore rejects the KMS value `aws:kms` that the surrounding Hook examples use. The pattern is replaced with `^(AES256|aws:kms|aws:kms:dsse)$` (the S3 server-side encryption algorithm values) in both schema examples.
+- Corrected from the official docs: the source prose names the property `documentationURL`; the schema definition and examples use `documentationUrl`, so the prose is changed to match.
 
 ## Related
 
