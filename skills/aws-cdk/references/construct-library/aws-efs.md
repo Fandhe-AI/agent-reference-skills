@@ -32,7 +32,7 @@ const fileSystem = new efs.FileSystem(this, 'MyEfsFileSystem', {
   lifecyclePolicy: efs.LifecyclePolicy.AFTER_14_DAYS, // files are not transitioned to infrequent access (IA) storage by default
   performanceMode: efs.PerformanceMode.GENERAL_PURPOSE, // default
   outOfInfrequentAccessPolicy: efs.OutOfInfrequentAccessPolicy.AFTER_1_ACCESS, // files are not transitioned back from (infrequent access) IA to primary storage by default
-  transitionToArchivePolicy: efs.LifecyclePolicy.AFTER_14_DAYS, // files are not transitioned to Archive by default
+  transitionToArchivePolicy: efs.LifecyclePolicy.AFTER_90_DAYS, // files are not transitioned to Archive by default
   replicationOverwriteProtection: efs.ReplicationOverwriteProtection.ENABLED, // Set to `DISABLED` if you want to create a read-only file system for use as a replication destination
 });
 ```
@@ -178,7 +178,7 @@ As an example, the following code gives `elasticfilesystem:Backup` permissions t
 
 ```ts fixture=with-filesystem-instance
 const role = new iam.Role(this, 'Role', {
-  assumedBy: new iam.AnyPrincipal(),
+  assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com'),
 });
 
 fileSystem.grant(role, 'elasticfilesystem:Backup');
@@ -189,7 +189,7 @@ Also, by default, the file system policy is updated to only allow access to clie
 
 ```ts fixture=with-filesystem-instance
 const role = new iam.Role(this, 'ClientRole', {
-  assumedBy: new iam.AnyPrincipal(),
+  assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com'),
 });
 
 fileSystem.grantRead(role);
@@ -201,7 +201,7 @@ You can control this behavior with `allowAnonymousAccess`. The following example
 import * as iam from 'aws-cdk-lib/aws-iam';
 
 const role = new iam.Role(this, 'ClientRole', {
-  assumedBy: new iam.AnyPrincipal(),
+  assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com'),
 });
 const fileSystem = new efs.FileSystem(this, 'MyEfsFileSystem', {
   vpc: new ec2.Vpc(this, 'VPC'),
@@ -310,7 +310,8 @@ const fileSystem =  new efs.FileSystem(this, 'EfsFileSystem', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_efs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessPoint ↔ AWS::EFS::AccessPoint, CfnFileSystem ↔ AWS::EFS::FileSystem, CfnMountTarget ↔ AWS::EFS::MountTarget.
-- Caution: the file system policy example uses `resources: ['*']` with an `AccountRootPrincipal`, and three role examples use `assumedBy: new iam.AnyPrincipal()`; these are illustrative and broader than a production policy should be (the roles are assumable by any principal); restrict principals and resources. `allowAnonymousAccess: true` also allows clients that do not authenticate with IAM.
+- Caution: the file system policy example uses `resources: ['*']` with an `AccountRootPrincipal`, and three role examples use `assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com')`; these are illustrative and broader than a production policy should be (the roles are assumable by any principal); restrict principals and resources. `allowAnonymousAccess: true` also allows clients that do not authenticate with IAM.
+- Corrected from the official docs: the source uses `new iam.AnyPrincipal()` as the trusted principal of the three role examples, which lets any principal assume the role and receive EFS access; it is replaced with `iam.ServicePrincipal('ec2.amazonaws.com')`. The source sets `transitionToArchivePolicy` to `AFTER_14_DAYS`, the same value as `lifecyclePolicy` (IA); Archive must come after IA, so it is `AFTER_90_DAYS`.
 - Caution: the Deleting example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the file system and its data when the stack is deleted; the default keeps it.
 - Caution: the User Data example runs as root through cloud-init, and appends to `/etc/fstab` and mounts the file system; `yum` commands apply to Amazon Linux (the Ubuntu variants are in the comments).
 - Distance: mounting an EFS file system from AWS Lambda uses the aws-lambda skill, and the counterparts on other platforms are the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
