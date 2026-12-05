@@ -16,7 +16,7 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 
 ### Step 1: Create a resource
 
-For this tutorial, create a resource of type `[`AWS::Logs::LogGroup`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-loggroup.html)`. Name this log group **CloudControlExample**, and set the retention policy on it to 90 days.
+For this tutorial, create a resource of type [`AWS::Logs::LogGroup`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-loggroup.html). Name this log group **CloudControlExample**, and set the retention policy on it to 90 days.
 
 1. In the AWS Command Line Interface (AWS CLI), run the `create-resource` command with the following parameters:
    - Specify the `type-name` as `AWS::Logs::LogGroup`.
