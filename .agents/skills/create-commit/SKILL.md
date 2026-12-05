@@ -79,47 +79,130 @@ RE_ASSIGN_OK='\$\{|\$\(|%[A-Za-z_]+%|process\.env|os\.environ|ENV\[|getenv|<[A-Z
 } || { echo "エラー: シークレット検査の正規表現が機能していない（grep 実装差の可能性）。コミットを中止する" >&2; exit 1; }
 
 # ---- 検査 ----
+# 出力は件数・ファイル名・行番号（新しい側）だけにする。一致した行の内容（秘密値）は
+# 画面にも会話にも出さない。grep の終了コードは 0（一致）/ 1（なし）のみ正常とし、
+# 2 以上は検出なしにせず検査失敗として中止する（fail-closed）。
+# 検査用の関数は $(...) の中で呼ばない（サブシェルの exit は中止にならず fail-open する）。
+
+stop() { echo "検査失敗: ${1}。検出なしと扱わず原因を調査する。コミットを中止する" >&2; exit 1; }
+
+# パスの基準をリポジトリのトップに固定する。サブディレクトリで実行され diff.relative=true が
+# 設定されていると、git diff は cwd 相対のパスだけを返し外側のファイルを出さず、:(top) 指定と
+# 食い違って「検出なし」になる（fail-open）。移動したうえで全 diff に --no-relative を付ける
+TOP=$(git rev-parse --show-toplevel) || stop "リポジトリのトップを取れない"
+cd "${TOP}" || stop "リポジトリのトップへ移動できない"
+
+# パスは git の表示（引用・エスケープ）を読まず、-z の生のパスで扱う。TAB・改行を含むパスは
+# 記録の区切りを壊すため、黙って進めず検査失敗にする
+TAB=$(printf '\t')
+NL='
+'
+LIST=$(mktemp) || stop "一時ファイルを作れない"
+trap 'rm -f "${LIST}"' EXIT
+check_path() {
+  case "$1" in *"${TAB}"*|*"${NL}"*) stop "TAB・改行を含むパスは検査できない" ;; esac
+}
+
+# 追加行を「ファイル<TAB>行番号<TAB>内容」の記録にする。ファイル名は環境変数 F で渡す
+# （awk -v はバックスラッシュを解釈する）。+++ ヘッダは読まず、@@ と追加行だけを読む
+PFX="^[^${TAB}]*${TAB}[0-9]+${TAB}.*"
+AWK_ADDED='
+  /^@@ / { s = $3; sub(/^\+/, "", s); split(s, a, ","); n = a[1]; rem = (a[2] == "" ? 1 : a[2]); next }
+  rem > 0 && /^\+/ { print ENVIRON["F"] T n T substr($0, 2); n++; rem-- }
+  rem > 0 && /^ / { n++; rem-- }
+'
+[ "$(printf '@@ -0,0 +3,2 @@\n+a\n++++ k\n' | F='a\b' awk -v T="${TAB}" "${AWK_ADDED}" | tail -n 1)" = "a\\b${TAB}4${TAB}+++ k" ] \
+  || stop "行番号の抽出が機能していない"
+# 文脈行（先頭が空白 1 文字）は出力せず、行番号と残行数だけ進める。削除行は進めない
+[ "$(printf '@@ -1,3 +3,3 @@\n+a\n b\n-x\n+c\n' | F=f awk -v T="${TAB}" "${AWK_ADDED}" | tail -n 1)" = "f${TAB}5${TAB}c" ] \
+  || stop "文脈行を挟んだ行番号の抽出が機能していない"
+
+NAMES=""; ADDED=""
+git diff --staged --no-relative --name-only -z --diff-filter=ACMR > "${LIST}" || stop "git diff が異常終了"
+while IFS= read -r -d '' f; do
+  check_path "${f}"
+  NAMES="${NAMES}${f}${NL}"
+  d=$(git diff --staged --no-relative -U0 --inter-hunk-context=0 --no-color --no-ext-diff --diff-filter=ACMR -- ":(top,literal)${f}") \
+    || stop "git diff が異常終了"
+  r=$(printf '%s\n' "${d}" | F="${f}" awk -v T="${TAB}" "${AWK_ADDED}") || stop "追加行の抽出が異常終了"
+  [ -z "${r}" ] || ADDED="${ADDED}${r}${NL}"
+done < "${LIST}"
+
+OLDNAMES=""
+git diff --staged --no-relative --name-status -z --diff-filter=R > "${LIST}" || stop "git diff が異常終了"
+while IFS= read -r -d '' st && IFS= read -r -d '' old && IFS= read -r -d '' new; do
+  check_path "${old}"
+  OLDNAMES="${OLDNAMES}${old}${NL}"
+done < "${LIST}"
+
+# 名前の一覧から include($2) に一致し exclude($3) に一致しないものを OUT へ入れる
+scan_names() {
+  OUT=""; rc=0
+  m=$(printf '%s\n' "$1" | grep -E "$2") || rc=$?
+  [ "${rc}" -le 1 ] || { echo "検査失敗: 名前照合の grep が exit ${rc}" >&2; return 1; }
+  [ "${rc}" -eq 0 ] || return 0
+  rc=0
+  m=$(printf '%s\n' "${m}" | grep -vE "$3") || rc=$?
+  [ "${rc}" -le 1 ] || { echo "検査失敗: 名前除外の grep が exit ${rc}" >&2; return 1; }
+  [ "${rc}" -eq 1 ] || OUT="${m}"
+}
+
+# 追加行の内容に include($1) が一致し exclude($3。空なら除外しない）が一致しない行の
+# 「ファイル<TAB>行番号」だけを OUT へ入れる。$2 は grep のフラグ。内容は変数に留め、出力しない
+scan_added() {
+  OUT=""; rc=0
+  m=$(printf '%s\n' "${ADDED}" | grep "$2" "${PFX}($1)") || rc=$?
+  [ "${rc}" -le 1 ] || { echo "検査失敗: 追加行照合の grep が exit ${rc}" >&2; return 1; }
+  [ "${rc}" -eq 0 ] || return 0
+  if [ -n "$3" ]; then
+    rc=0
+    m=$(printf '%s\n' "${m}" | grep -vE "${PFX}($3)") || rc=$?
+    [ "${rc}" -le 1 ] || { echo "検査失敗: 追加行除外の grep が exit ${rc}" >&2; return 1; }
+    [ "${rc}" -eq 0 ] || return 0
+  fi
+  OUT=$(printf '%s\n' "${m}" | cut -f1,2 | sort -u)
+}
+
+# 結果を「ラベル: 件数」と「  ファイル:行」で出す
+report() {
+  if [ -z "${OUT}" ]; then echo "$1: 検出なし"; return 0; fi
+  echo "$1: $(printf '%s\n' "${OUT}" | wc -l | tr -d ' ') 件"
+  printf '%s\n' "${OUT}" | tr '\t' ':' | sed 's/^/  /'
+}
 
 # 1. 認証情報ファイルの検出（.env・秘密鍵等）。追加・変更（--diff-filter=ACMR）のみを対象とし、
 # 削除コミット（漏洩した .env の除去等の是正コミット）はブロックしない。
-git diff --staged --name-only --diff-filter=ACMR \
-  | grep -E "${RE_CREDFILE}" \
-  | grep -vE "${RE_CREDFILE_OK}" || echo "認証情報ファイル: 検出なし"
+scan_names "${NAMES}" "${RE_CREDFILE}" "${RE_CREDFILE_OK}" || exit 1
+report "認証情報ファイル"
 
-# 2. 高信頼パターンの検出。追加行（^+。ファイルヘッダ +++ は除外）のみを対象とし、
-# 漏洩済みシークレットの削除（- 行）を妨げない。
+# 2. 高信頼パターンの検出。追加行のみを対象とし、漏洩済みシークレットの削除（- 行）を妨げない。
 # 一致したら誤検知の可能性が低いため、原則そのまま中止する。
-git diff --staged --diff-filter=ACMR \
-  | grep -E '^\+' | grep -vE '^\+\+\+' \
-  | grep -E "${RE_HIGH}" || echo "高信頼パターン: 検出なし"
+scan_added "${RE_HIGH}" -E "" || exit 1
+report "高信頼パターン"
 
 # 3. 代入形パターンの検出。値の形式は問わないため誤検知が出やすく、
-# 環境変数参照・プレースホルダは除外したうえで、残ったものを**ユーザーへ提示して確認**する。
+# 環境変数参照・プレースホルダは除外したうえで、残ったものの「ファイル:行」を示して確認する。
 # （除外側を広く取っているため、ここでの「検出なし」は不在の証明にはならない。(b) を必ず行う）
-git diff --staged --diff-filter=ACMR \
-  | grep -E '^\+' | grep -vE '^\+\+\+' \
-  | grep -iE "${RE_ASSIGN}" \
-  | grep -vE "${RE_ASSIGN_OK}" || echo "代入形パターン: 検出なし"
+scan_added "${RE_ASSIGN}" -iE "${RE_ASSIGN_OK}" || exit 1
+report "代入形パターン"
 
 # 4. 認証情報ファイルのリネームの検出。上記の名前照合はリネーム後の新パスにしか働かないため、
 # 旧パスが認証情報パターンに一致するリネーム（例: .env → config.txt）を別途検出する。
 # .env の中身（KEY=VALUE 形式）は高信頼パターンに一致しないことが多く、
 # 名前照合が主防御線であるため、名前を変えて内容が残るケースを見逃さない。
-git diff --staged --name-status --diff-filter=R \
-  | cut -f2 \
-  | grep -E "${RE_CREDFILE}" \
-  | grep -vE "${RE_CREDFILE_OK}" || echo "認証情報ファイルのリネーム: 検出なし"
+scan_names "${OLDNAMES}" "${RE_CREDFILE}" "${RE_CREDFILE_OK}" || exit 1
+report "認証情報ファイルのリネーム（旧パス）"
 ```
 
 1・2・4 のいずれかが検出された場合は**コミットを中止**し、ユーザーに警告して該当ファイルの
-unstage・該当行の除去を案内する。例示値・プレースホルダ等の誤検知と判断できる場合のみ、
+unstage・該当行の除去を案内する（示すのはファイル名と「ファイル:行」だけで、値は出さない）。例示値・プレースホルダ等の誤検知と判断できる場合のみ、
 ユーザーの明示確認を得てから続行する。
 
 **検出 1〜4 と (b) の中止・確認はすべて安全上の確認である。検出があった場合、この会話の中でユーザーの明示の返答を得るまで `git commit` を実行しない。起動時の「確認なしで」「コミットまで進めて」等は、この確認の返答にならない。**
 返答を得られない環境（非対話実行）では `git commit` を実行せず、検出内容（件数・ファイル名のみ。値は出さない）を報告して止める。
 
-3 が検出された場合は中止せず、**該当行をユーザーへ提示して実値かどうかを確認**したうえで
-判断する（実値ならコミットを中止する）。3 は誤検知率が構造的に高いため自動中止にはしない。
+3 が検出された場合は中止せず、**「ファイル:行」だけを示し、値は転載せずに**、ユーザーにローカルで
+該当箇所を見て実値かどうかを確認してもらったうえで判断する（実値ならコミットを中止する）。3 は誤検知率が構造的に高いため自動中止にはしない。
 
 リネーム（4）が検出された場合は、シークレットの内容が新しいファイル名の下に残っていないかを
 確認し、残っている場合は中止する。削除のみのコミット（`.env` の削除・漏洩キーの除去）は
@@ -131,7 +214,7 @@ unstage・該当行の除去を案内する。例示値・プレースホルダ�
 
 ```bash
 # 追加行のみを対象に、秘密情報の観点で staged 差分を読む
-git diff --staged --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+'
+git diff --staged --no-relative --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+'
 ```
 
 追加行を読み、次の観点で秘密情報が含まれていないかを判断する。
@@ -144,7 +227,11 @@ git diff --staged --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+'
 | 接続情報の断片 | ホスト名・ポート・ユーザー名と値がセットで並んでいる箇所 |
 | バイナリ・エンコード済み | base64 でエンコードされた認証情報（k8s Secret の `data:` 等） |
 
-秘密情報と判断した、または判断が付かない場合は**コミットを中止**し、ユーザーへ該当箇所を提示して確認する。
+秘密情報と判断した、または判断が付かない場合は**コミットを中止**し、「ファイル:行」を示してユーザーに
+ローカルで確認してもらう。
+
+(b) で読んだ値は、ユーザーへの報告・コミットメッセージ・PR 本文・Issue へ転載しない。報告に書くのは
+件数・ファイル名・行番号だけにする。
 
 #### 機械照合の限界（この手順の契約）
 
