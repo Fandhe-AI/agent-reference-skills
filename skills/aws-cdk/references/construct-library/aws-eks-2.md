@@ -1064,7 +1064,7 @@ to specify:
   CloudFormation stack has an output that includes an IAM role that can be used.
   Otherwise, you can create an IAM role and map it to `system:masters` manually.
   The trust policy of this role should include the the
-  `arn:aws::iam::${accountId}:root` principal in order to allow the execution
+  `arn:aws:iam::${accountId}:root` principal in order to allow the execution
   role of the kubectl resource to assume it.
 
 If the cluster is configured with private-only or private and restricted public
@@ -1137,6 +1137,7 @@ cluster.addNodegroupCapacity('NodeGroup', {
 - Corrected from the official docs: the source says "test/example.ssh-into-nodes.lit.ts"; the relative link does not resolve outside the repository, so it points to https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-eks/test/example.ssh-into-nodes.lit.ts, which exists at tag v2.278.0 (checked 2026-12-06).
 - Corrected from the official docs: the source says "Read [A deep dive into simplified Amazon EKS access management controls"; the link text continues on the next line of the source (`](https://aws.amazon.com/blogs/containers/a-deep-dive-into-simplified-amazon-eks-access-management-controls/)`), so the two lines are joined on one line (MD039); the wording is unchanged.
 - Corrected from the official docs: the source calls `cluster.addHelmChart('MyChart', ...)` twice on the same cluster, which creates two constructs with the same ID in one scope and fails at synthesis; the second chart uses the ID `MyChart2` (checked 2026-12-06).
+- Corrected from the official docs: the source writes the trust-policy principal as `arn:aws::iam::${accountId}:root`, which is not a valid ARN; it is `arn:aws:iam::${accountId}:root` (checked 2026-12-06).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 
