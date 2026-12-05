@@ -297,6 +297,8 @@ Use the `ApiGateway` target to trigger a REST API.
 
 The code snippet below creates a Api Gateway REST API that is invoked every hour.
 
+Adapted (not in the official docs): the inline Lambda handler is an async function that returns `statusCode: 200` and a string `body`, as `LambdaRestApi` (Lambda proxy integration) requires a response.
+
 ```ts
 import * as api from 'aws-cdk-lib/aws-apigateway';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -308,7 +310,7 @@ const rule = new events.Rule(this, 'Rule', {
 const fn = new lambda.Function( this, 'MyFunc', {
   handler: 'index.handler',
   runtime: lambda.Runtime.NODEJS_LATEST,
-  code: lambda.Code.fromInline( 'exports.handler = e => {}' ),
+  code: lambda.Code.fromInline( "exports.handler = async (e) => ({ statusCode: 200, body: 'ok' });" ),
 } );
 
 const restApi = new api.LambdaRestApi( this, 'MyRestAPI', { handler: fn } );
@@ -815,6 +817,7 @@ rule.addTarget(new targets.SnsTopic(topic, { authorizeUsingRole: true }));
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Corrected from the official docs: the Lambda inline code example (`exports.handler = handler.toString()` referenced an undefined `handler`) and the Batch example (an EC2 container definition submitted to a Fargate job queue, with `cpu: 256` where `cpu` is a number of vCPUs) were fixed; see the Adapted lines before each code block.
 - Corrected from the official docs: the FIFO queue example now sets `contentBasedDeduplication: true`; an EventBridge rule target cannot supply a `MessageDeduplicationId`, so a FIFO queue without content-based deduplication rejects the delivered events.
+- Corrected from the official docs: the API Gateway example's inline Lambda handler (`exports.handler = e => {}`) returned no response; it is now an async function returning `statusCode: 200` and a string `body`, as `LambdaRestApi` requires.
 - Corrected from the official docs: the imported connection example called the non-existent `Connection.fromEventBusArn`; it now uses `Connection.fromConnectionArn` with a connection ARN.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders. `SecretValue.secretsManager('ApiSecretName')` references a secret by name and carries no secret value.
 - Distance: Lambda functions as targets are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. Google Cloud event routing is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
