@@ -548,11 +548,13 @@ const taskDefinition = new ecs.TaskDefinition(this, 'TaskDef', {
 
 To grant a principal permission to run your `TaskDefinition`, you can use the `TaskDefinition.grantRun()` method:
 
+Adapted (not in the official docs): `memoryMiB` is `'1024'` because 512 MiB is not a valid Fargate memory value for 512 CPU units.
+
 ```ts
 declare const role: iam.IGrantable;
 const taskDef = new ecs.TaskDefinition(this, 'TaskDef', {
   cpu: '512',
-  memoryMiB: '512',
+  memoryMiB: '1024',
   compatibility: ecs.Compatibility.EC2_AND_FARGATE,
 });
 
@@ -691,8 +693,11 @@ For more infomation, see [Use fault injection with your Amazon ECS and Fargate w
 
 To enable Fault Injection for the task definiton, set `enableFaultInjection` to true.
 
+Adapted (not in the official docs): `networkMode` is set to `AWS_VPC` because fault injection requires the `awsvpc` or `host` network mode.
+
 ```ts
 new ecs.Ec2TaskDefinition(this, 'Ec2TaskDefinition', {
+  networkMode: ecs.NetworkMode.AWS_VPC,
   enableFaultInjection: true,
 });
 ```
@@ -1135,8 +1140,8 @@ lb.addTarget(service.loadBalancerTarget({
 
 There are two higher-level constructs available which include a load balancer for you that can be found in the aws-ecs-patterns module:
 
-- `LoadBalancedFargateService`
-- `LoadBalancedEc2Service`
+- `ApplicationLoadBalancedFargateService` / `NetworkLoadBalancedFargateService`
+- `ApplicationLoadBalancedEc2Service` / `NetworkLoadBalancedEc2Service`
 
 #### Import existing services
 
@@ -1266,6 +1271,8 @@ To scale on SQS queue depth, see [Autoscaling consumers on queue depth](https://
 - Adapted (not in the official docs): the source says "aws-cdk-examples/tree/master/"; the default branch of https://github.com/aws-samples/aws-cdk-examples is `main` (checked 2026-12-06), so the link to the cross-stack-load-balancer example is pinned to commit 185d0d39d9f94c4c02ba5345c1d88c6900cf246c instead of a moving branch name.
 - Caution: the Graviton example pulls `public.ecr.aws/nginx/nginx:latest-arm64v8`, a mutable tag; pin an image version or digest for real deployments. The Secrets Manager examples (`ecs.Secret.fromSecretsManager`) reference secrets by name or field and contain no secret values.
 - Source inconsistency: the source says "`LoadBalancedFargateService`" and "`LoadBalancedEc2Service`" as the higher-level constructs of the aws-ecs-patterns module; the classes in https://github.com/aws/aws-cdk/tree/v2.278.0/packages/aws-cdk-lib/aws-ecs-patterns/lib (tag v2.278.0, checked 2026-12-06) are named `ApplicationLoadBalancedFargateService`, `ApplicationLoadBalancedEc2Service`, `NetworkLoadBalancedFargateService` and `NetworkLoadBalancedEc2Service`; the names without the `Application` / `Network` prefix are not in that module.
+- Adapted (not in the official docs): the source sets `memoryMiB: '512'` with `cpu: '512'` in the `grantRun` example; Fargate requires at least 1024 MiB for 512 CPU units, so it is `'1024'`. The fault injection example adds `networkMode: ecs.NetworkMode.AWS_VPC`, because fault injection is supported only with the `awsvpc` or `host` network mode and the `Ec2TaskDefinition` default is `BRIDGE`.
+- Corrected from the official docs: the higher-level construct list in the body names the `Application` / `Network` prefixed classes instead of `LoadBalancedFargateService` / `LoadBalancedEc2Service` (see the source inconsistency note above).
 - Distance: Amazon ECS here means the CDK construct library; building and running container images (`ContainerImage.fromAsset` builds from a Dockerfile) is the docker skill. the Lambda functions used as ECS lifecycle hooks and drain hooks run on AWS Lambda, whose counterparts on other platforms are the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

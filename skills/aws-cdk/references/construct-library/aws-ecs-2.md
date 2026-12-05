@@ -1073,6 +1073,7 @@ of the [Docker Remote API](https://docs.docker.com/engine/api/v1.38/) and the --
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
 taskDefinition.addContainer('TheContainer', {
   image: ecs.ContainerImage.fromRegistry('example-image'),
+  memoryLimitMiB: 512,
   pseudoTerminal: true
 });
 ```
@@ -1087,6 +1088,7 @@ feature of ECS service deployments on a per-container basis.
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
 taskDefinition.addContainer('TheContainer', {
   image: ecs.ContainerImage.fromRegistry('example-image'),
+  memoryLimitMiB: 512,
   versionConsistency: ecs.VersionConsistency.DISABLED,
 });
 ```
@@ -1100,6 +1102,7 @@ to the task definition.
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
 taskDefinition.addContainer('TheContainer', {
   image: ecs.ContainerImage.fromRegistry('example-image'),
+  memoryLimitMiB: 512,
   ulimits: [{
     hardLimit: 128,
     name: ecs.UlimitName.RSS,

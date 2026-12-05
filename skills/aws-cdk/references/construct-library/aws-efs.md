@@ -274,6 +274,8 @@ EC2 instances, containers, and Lambda functions in your virtual private cloud (V
 
 The following example automatically mounts a file system during instance launch.
 
+Adapted (not in the official docs): the trailing `defaults` argument of `mount -a -t efs,nfs4` is removed.
+
 ```ts fixture=with-filesystem-instance
 fileSystem.connections.allowDefaultPortFrom(instance);
 
@@ -286,7 +288,7 @@ instance.userData.addCommands("yum check-update -y",    // Ubuntu: apt-get -y up
   "mkdir -p \"${efs_mount_point_1}\"",
   "test -f \"/sbin/mount.efs\" && echo \"${file_system_id_1}:/ ${efs_mount_point_1} efs defaults,_netdev\" >> /etc/fstab || " +
   "echo \"${file_system_id_1}.efs." + Stack.of(this).region + ".amazonaws.com:/ ${efs_mount_point_1} nfs4 nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport,_netdev 0 0\" >> /etc/fstab",
-  "mount -a -t efs,nfs4 defaults");
+  "mount -a -t efs,nfs4");
 ```
 
 Learn more about [mounting EFS file systems](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html)
@@ -310,8 +312,8 @@ const fileSystem =  new efs.FileSystem(this, 'EfsFileSystem', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_efs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessPoint ↔ AWS::EFS::AccessPoint, CfnFileSystem ↔ AWS::EFS::FileSystem, CfnMountTarget ↔ AWS::EFS::MountTarget.
-- Caution: the file system policy example uses `resources: ['*']` with an `AccountRootPrincipal`, and three role examples use `assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com')`; these are illustrative and broader than a production policy should be (the roles are assumable by any principal); restrict principals and resources. `allowAnonymousAccess: true` also allows clients that do not authenticate with IAM.
-- Corrected from the official docs: the source uses `new iam.AnyPrincipal()` as the trusted principal of the three role examples, which lets any principal assume the role and receive EFS access; it is replaced with `iam.ServicePrincipal('ec2.amazonaws.com')`. The source sets `transitionToArchivePolicy` to `AFTER_14_DAYS`, the same value as `lifecyclePolicy` (IA); Archive must come after IA, so it is `AFTER_90_DAYS`.
+- Caution: the file system policy example uses `resources: ['*']` with an `AccountRootPrincipal`, and three role examples use `assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com')`; these are illustrative and broader than a production policy should be; the trusted principal of the roles is limited to `ec2.amazonaws.com`, but the attached permissions are still broad; restrict principals and resources. `allowAnonymousAccess: true` also allows clients that do not authenticate with IAM.
+- Corrected from the official docs: the source ends the user data with `mount -a -t efs,nfs4 defaults`, where `defaults` is an extra positional argument that `mount -a` does not accept, so it is removed. The source uses `new iam.AnyPrincipal()` as the trusted principal of the three role examples, which lets any principal assume the role and receive EFS access; it is replaced with `iam.ServicePrincipal('ec2.amazonaws.com')`. The source sets `transitionToArchivePolicy` to `AFTER_14_DAYS`, the same value as `lifecyclePolicy` (IA); Archive must come after IA, so it is `AFTER_90_DAYS`.
 - Caution: the Deleting example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the file system and its data when the stack is deleted; the default keeps it.
 - Caution: the User Data example runs as root through cloud-init, and appends to `/etc/fstab` and mounts the file system; `yum` commands apply to Amazon Linux (the Ubuntu variants are in the comments).
 - Distance: mounting an EFS file system from AWS Lambda uses the aws-lambda skill, and the counterparts on other platforms are the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
