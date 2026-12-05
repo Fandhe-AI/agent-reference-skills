@@ -20,7 +20,7 @@ We strongly recommend that you never put confidential or sensitive information, 
 
 ### Encryption in transit
 
-IAM Roles Anywhere provides secure and private endpoints for encrypting data in transit. The secure and private endpoints allow AWS to protect the integrity of API requests to IAM Roles Anywhere. AWS requires API calls to be signed by the caller using a secret access key. This requirement is stated in the [Signature Version 4 Signing Process](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) (Sigv4). 
+IAM Roles Anywhere provides secure and private endpoints for encrypting data in transit. The secure and private endpoints allow AWS to protect the integrity of API requests to IAM Roles Anywhere. Corrected from the official docs: AWS requires management API calls to be signed by the caller using a secret access key, as stated in the [Signature Version 4 Signing Process](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) (SigV4). The CreateSession API is the exception: it is signed with the private key bound to the X.509 certificate (see [authentication](./authentication.md)). 
 
 ### Key management
 
@@ -49,6 +49,8 @@ Snippet taken from https://docs.aws.amazon.com/rolesanywhere/latest/userguide/cr
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/data-protection.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/data-protection.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/disaster-recovery-resiliency.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/disaster-recovery-resiliency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04): merged as "Disaster recovery and resilience in IAM Roles Anywhere" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/rolesanywhere/latest/userguide/credential-helper.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page says that private keys must be managed by the customer, and the borrowed snippet shows the credential helper reading a private key from a PKCS#11 token.
+
+- Corrected from the official docs: the original "Encryption in transit" text requires a secret access key signature for all API calls; CreateSession is signed with the X.509 certificate private key instead (see authentication.md).
 
 ## Related
 

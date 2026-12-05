@@ -91,8 +91,10 @@ For securing keys through macOS Keychain, consider creating a dedicated Keychain
 
 To use Windows CNG for key storage, import your certificate and private key into your user's "MY" certificate store:
 
-```bash
-certutil -user -p %UNWRAPPING_PASSWORD% -importPFX "MY" \path\to\identity.pfx
+Adapted (not in the official docs): run in cmd.exe and quote the password value so that special characters are not interpreted by the shell.
+
+```bat
+certutil -user -p "%UNWRAPPING_PASSWORD%" -importPFX "MY" \path\to\identity.pfx
 ```
 
 You can also use PowerShell cmdlets or Windows CNG/Cryptography APIs to import certificates.

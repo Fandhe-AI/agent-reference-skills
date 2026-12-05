@@ -79,7 +79,7 @@ You can invalidate a IAM Roles Anywhere session if you need to revoke access for
 **To invalidate a IAM Roles Anywhere session**
 
 1. To get an updated certificate revocation list (CRL), do one of the following:
-   - If you use AWS Private CA, see [Revoking IAM role session permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html#revoke-session).
+   - If you use AWS Private CA, revoke the certificate in AWS Private CA and obtain the CRL that it publishes (see the AWS Private CA documentation). The link to "Revoking IAM role session permissions" in the original page is a separate procedure for existing role sessions; see the note below.
    - If you use a different certificate authority:
 
      1. Follow their documentation for revoking certificate access and invalidating sessions.
@@ -95,6 +95,7 @@ You can invalidate a IAM Roles Anywhere session if you need to revoke access for
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_troubleshoot.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - The access key IDs in the examples are the placeholders of the AWS documentation (`AKIAIOSFODNN7EXAMPLE`); they are not real credentials.
 
+- Corrected from the official docs: the original step 1 points to "Revoking IAM role session permissions" as the place to get a CRL. That IAM page covers revoking permissions of already-issued role sessions, not certificate revocation or CRL retrieval. Certificate revocation and CRL retrieval (AWS Private CA or another CA) and existing-session revocation are two separate procedures.
 - Importing a CRL does not revoke credentials already issued. To revoke permissions of existing role sessions, use the separate role-session revocation operation described in [Revoking IAM role session permissions](../identities/id-roles-use-revoke-sessions.md).
 
 ## Related
