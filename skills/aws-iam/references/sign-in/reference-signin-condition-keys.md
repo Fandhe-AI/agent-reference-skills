@@ -154,6 +154,8 @@ Applicable actions
 - `signin:CreateOAuth2Token`
 - `signin:CreateOAuth2PublicClient`
 
+Adapted (not in the official docs): the example is split into two statements because `signin:OAuthGrantType` applies only to `signin:CreateOAuth2Token`, not to `signin:AuthorizeOAuth2Access`.
+
 **Example – Allow browser-based authorization only for localhost redirect URIs and only for interactive OAuth flows:**
 
 ```
@@ -162,10 +164,17 @@ Applicable actions
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": [
-        "signin:AuthorizeOAuth2Access",
-        "signin:CreateOAuth2Token"
-      ],
+      "Action": "signin:AuthorizeOAuth2Access",
+      "Resource": "arn:aws:signin:*:*:service-principal/aws-mcp.amazonaws.com",
+      "Condition": {
+        "StringLike": {
+          "signin:OAuthRedirectUri": "http://localhost:*"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "signin:CreateOAuth2Token",
       "Resource": "arn:aws:signin:*:*:service-principal/aws-mcp.amazonaws.com",
       "Condition": {
         "StringLike": {
@@ -395,6 +404,7 @@ The following table shows which condition keys are available for each action.
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/reference-signin-condition-keys.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/reference-signin-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - The example policies use `"Principal": { "AWS": "*" }` and `"Resource": "*"` in Deny statements; they are intentionally broad examples that apply to every principal and must be narrowed and tested before real use, because an incorrect Deny can lock principals out of the console.
+- Corrected from the official docs: the `signin:OAuthRedirectUri` example originally required `signin:OAuthGrantType` for `signin:AuthorizeOAuth2Access` too. The key is not defined for that action (see the applicable actions and the support table on this page, and `iam-actions/signin.md`), so the condition would never match and authorization codes would not be issued. The example now applies it only to `signin:CreateOAuth2Token`.
 
 ## Related
 
