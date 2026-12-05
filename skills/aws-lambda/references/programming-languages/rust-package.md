@@ -79,6 +79,18 @@ You can also deploy your binary with the AWS CLI.
         --zip-file fileb://target/lambda/my-function/bootstrap.zip
    ```
 
+   Adapted (not in the official docs): the build above targets x86_64 (the default), which matches the `create-function` default. If you built with `--arm64`, add `--architectures arm64` to `create-function`; otherwise the ARM64 binary cannot start on x86_64.
+
+   ```
+   aws lambda create-function \
+        --function-name {{my-function}} \
+        --runtime {{provided.al2023}} \
+        --role {{arn:aws:iam::111122223333:role/lambda-role}} \
+        --handler rust.handler \
+        --architectures arm64 \
+        --zip-file fileb://target/lambda/my-function/bootstrap.zip
+   ```
+
 #### Deploying your Rust function binary with the AWS SAM CLI
 
 You can also deploy your binary with the AWS SAM CLI.
@@ -103,6 +115,16 @@ You can also deploy your binary with the AWS SAM CLI.
      RustFunction:
        Description: "Lambda Function ARN"
        Value: !GetAtt RustFunction.Arn
+   ```
+
+   Adapted (not in the official docs): the template above deploys x86_64 (the SAM default). If you compile with `cargo lambda build --release --arm64`, add `Architectures: [arm64]` under `Properties`; the build and the template architecture must match.
+
+   ```
+   Properties:
+     CodeUri: target/lambda/my-function/
+     Handler: rust.handler
+     Runtime: provided.al2023
+     Architectures: [arm64]
    ```
 
 1. Use the [build](https://www.cargo-lambda.info/commands/build.html) subcommand to compile the function.
@@ -147,6 +169,7 @@ To use external dependencies with your Rust handlers, include them directly in y
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Working with layers for Rust Lambda Event Functions" (decision 2026-12-02).
+- Adapted from the official docs: the build architecture and the deployed architecture must match; the default `cargo lambda build --release` is x86_64, `--arm64` requires `--architectures arm64` (CLI) or `Architectures: [arm64]` (SAM).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
