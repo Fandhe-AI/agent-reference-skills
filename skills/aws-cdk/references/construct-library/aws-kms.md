@@ -278,8 +278,13 @@ See https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html for 
 Creating signatures and verifying them with KMS requires specific permissions.
 The respective policies can be attached to a principal via the `key.grants.sign` and `key.grants.verify` methods.
 
+Adapted (not in the official docs): the key is created with an asymmetric `keySpec` and `keyUsage: SIGN_VERIFY`, because the default symmetric key cannot sign or verify.
+
 ```ts
-const key = new kms.Key(this, 'MyKey');
+const key = new kms.Key(this, 'MyKey', {
+  keySpec: kms.KeySpec.ECC_NIST_P256,
+  keyUsage: kms.KeyUsage.SIGN_VERIFY,
+});
 const user = new iam.User(this, 'MyUser');
 key.grants.sign(user); // Adds 'kms:Sign' to the principal's policy
 key.grants.verify(user); // Adds 'kms:Verify' to the principal's policy
@@ -287,8 +292,13 @@ key.grants.verify(user); // Adds 'kms:Verify' to the principal's policy
 
 If both sign and verify permissions are required, they can be applied with one method in `KeyGrants` called `signVerify`.
 
+Adapted (not in the official docs): the key is created with an asymmetric `keySpec` and `keyUsage: SIGN_VERIFY`.
+
 ```ts
-const key = new kms.Key(this, 'MyKey');
+const key = new kms.Key(this, 'MyKey', {
+  keySpec: kms.KeySpec.ECC_NIST_P256,
+  keyUsage: kms.KeyUsage.SIGN_VERIFY,
+});
 const user = new iam.User(this, 'MyUser');
 key.grants.signVerify(user); // Adds 'kms:Sign' and 'kms:Verify' to the principal's policy
 ```
@@ -298,8 +308,13 @@ key.grants.signVerify(user); // Adds 'kms:Sign' and 'kms:Verify' to the principa
 HMAC keys have a different key policy than other KMS keys. They have a policy for generating and for verifying a MAC.
 The respective policies can be attached to a principal via the `generateMac` and `verifyMac` methods in `KeyGrants`.
 
+Adapted (not in the official docs): the key is created with an HMAC `keySpec` and `keyUsage: GENERATE_VERIFY_MAC`.
+
 ```ts
-const key = new kms.Key(this, 'MyKey');
+const key = new kms.Key(this, 'MyKey', {
+  keySpec: kms.KeySpec.HMAC_256,
+  keyUsage: kms.KeyUsage.GENERATE_VERIFY_MAC,
+});
 const user = new iam.User(this, 'MyUser');
 key.grants.generateMac(user); // Adds 'kms:GenerateMac' to the principal's policy
 key.grants.verifyMac(user); // Adds 'kms:VerifyMac' to the principal's policy
@@ -368,6 +383,7 @@ as L2s do.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAlias ↔ AWS::KMS::Alias, CfnKey ↔ AWS::KMS::Key, CfnReplicaKey ↔ AWS::KMS::ReplicaKey
 - Caution: the examples that set `removalPolicy: cdk.RemovalPolicy.DESTROY` delete the key with the stack, and data encrypted under it can no longer be decrypted once the key is deleted; use it only for disposable keys. The default key policy example grants `kms:*` on `"Resource": "*"` to the account root user; as the source says, this lets IAM policies grant access to other principals, so review the IAM policies in the account. The account IDs (for example `111122223333`) in the examples are placeholders.
+- Corrected from the official docs: the source's signing, verification and HMAC examples create a default symmetric key and only grant `kms:Sign` / `kms:Verify` / `kms:GenerateMac` / `kms:VerifyMac`; granting permissions does not change the key's usage, so those KMS operations would fail. The examples now set an asymmetric `keySpec` with `SIGN_VERIFY`, or an HMAC `keySpec` with `GENERATE_VERIFY_MAC`.
 - Distance: Google Cloud key management is the gcp-security skill (Cloud KMS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

@@ -797,11 +797,7 @@ from the host as described
 
 By default, the custom resource enforces strict security practices by rejecting
 any unauthorized connections when downloading CA thumbprints from the issuer URL.
-If you need to connect to an unauthorized OIDC identity provider and understand the
-implications, you can disable this behavior by setting the feature flag
-`IAM_OIDC_REJECT_UNAUTHORIZED_CONNECTIONS` to `false` in your `cdk.context.json`
-or `cdk.json`. Visit [CDK Feature Flag](https://docs.aws.amazon.com/cdk/v2/guide/featureflags.html)
-for more information on how to configure feature flags.
+Do not turn this check off. If the download fails because the issuer's certificate is not trusted, fix the issuer's certificate chain, or compute the thumbprint yourself as described in the page linked above and pass it in `thumbprints`.
 
 Once you define an OpenID connect provider, you can use it with AWS services
 that expect an IAM OIDC provider. For example, when you define an [Amazon
@@ -1034,6 +1030,7 @@ const instanceProfile = iam.InstanceProfile.fromInstanceProfileAttributes(this, 
 - Caution: the examples are written to show the API and several are deliberately broad; narrow them before real use. `SecretValue.plainText('1234')` puts a plain-text password into the synthesized template, so treat it as a placeholder and take real secrets from AWS Secrets Manager. `ManagedPolicy.fromAwsManagedPolicyName('AdministratorAccess')`, `resources: ['*']`, `"Resource": ["*"]` and `AnyPrincipal` (`{ "AWS": "*" }`) grant wide access; restrict the actions, resources and principals to what the workload needs. An `AccessKey` has a secret value, so do not write it to logs or stack outputs. Account IDs such as `123456789012`, `123456789000` and `1818188181818187272` and the ARNs in the examples are placeholders.
 - Corrected from the official docs: the source says "(./test/integ.condition-with-ref.ts)"; the relative link target of the "this test" link does not resolve in this skill, so it points to https://github.com/aws/aws-cdk/blob/v2.278.0/packages/@aws-cdk-testing/framework-integ/test/aws-iam/test/integ.condition-with-ref.ts (tag v2.278.0, checked 2026-12-06), where the file exists.
 - Distance: IAM itself (users, roles, policies, the policy language) is the aws-iam skill, and this page covers only the CDK constructs that define them; Google Cloud IAM is the gcp-foundation skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the source describes disabling the `IAM_OIDC_REJECT_UNAUTHORIZED_CONNECTIONS` feature flag to connect to an issuer whose certificate is not trusted; that instruction is removed because it turns off TLS certificate verification, and the text points to repairing the certificate chain or passing `thumbprints` instead.
 
 <!-- markdownlint-disable-file MD049 MD010 -->
 
