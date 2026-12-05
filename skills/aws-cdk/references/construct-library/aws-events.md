@@ -70,7 +70,7 @@ const onCommitRule = repo.onCommit('OnCommit', {
 
 You can add additional targets, with optional [input
 transformer](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_InputTransformer.html)
-using `eventRule.addTarget(target[, input])`. For example, we can add a SNS
+using `eventRule.addTarget(target)`; the input is set in the target's props (for example `message` on `SnsTopic`, `event` on `LambdaFunction`). For example, we can add a SNS
 topic target which formats a human-readable message for the commit.
 
 For example, this adds an SNS topic as a target:
@@ -412,6 +412,7 @@ See more [Specifying event bus log level](https://docs.aws.amazon.com/eventbridg
 
 ## Notes
 
+- Corrected from the official docs: `Rule.addTarget` takes a single `IRuleTarget`; there is no second `input` argument, so input transformation is passed through the target's props.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApiDestination ↔ AWS::Events::ApiDestination, CfnArchive ↔ AWS::Events::Archive, CfnConnection ↔ AWS::Events::Connection, CfnEndpoint ↔ AWS::Events::Endpoint, CfnEventBus ↔ AWS::Events::EventBus, CfnEventBusPolicy ↔ AWS::Events::EventBusPolicy, CfnRule ↔ AWS::Events::Rule

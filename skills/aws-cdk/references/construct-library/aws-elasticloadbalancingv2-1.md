@@ -273,14 +273,24 @@ const listener = lb.addListener('Listener', {
 
 If you just want to redirect all incoming traffic on one port to another port, you can use the following code:
 
+Adapted (not in the official docs): the redirect goes from HTTP to HTTPS, because an Application Load Balancer cannot redirect from HTTPS to HTTP; an HTTPS listener with a certificate must exist on the target port.
+
 ```ts
 declare const lb: elbv2.ApplicationLoadBalancer;
+declare const certificate: elbv2.IListenerCertificate;
+
+lb.addListener('Https', {
+  port: 8443,
+  protocol: elbv2.ApplicationProtocol.HTTPS,
+  certificates: [certificate],
+  defaultAction: elbv2.ListenerAction.fixedResponse(200),
+});
 
 lb.addRedirect({
-  sourceProtocol: elbv2.ApplicationProtocol.HTTPS,
-  sourcePort: 8443,
-  targetProtocol: elbv2.ApplicationProtocol.HTTP,
-  targetPort: 8080,
+  sourceProtocol: elbv2.ApplicationProtocol.HTTP,
+  sourcePort: 8080,
+  targetProtocol: elbv2.ApplicationProtocol.HTTPS,
+  targetPort: 8443,
 });
 ```
 
@@ -798,11 +808,14 @@ Also you can't use this algorithm with slow start mode.
 
 For more information, see [Routing algorithms](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#modify-routing-algorithm) and [Automatic Target Weights (ATW)](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#automatic-target-weights).
 
+Adapted (not in the official docs): `port` is added because it is required for a non-Lambda target group.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
 const tg = new elbv2.ApplicationTargetGroup(this, 'TargetGroup', {
   vpc,
+  port: 80,
   loadBalancingAlgorithmType: elbv2.TargetGroupLoadBalancingAlgorithmType.WEIGHTED_RANDOM,
   enableAnomalyMitigation: true,
 });
@@ -1237,6 +1250,7 @@ Because the `priority` must be unique, CloudFormation will always fail when crea
 
 ## Notes
 
+- Corrected from the official docs: the `addRedirect` example redirects HTTP 8080 to HTTPS 8443 (an Application Load Balancer cannot redirect from HTTPS to HTTP) and adds an HTTPS listener with a certificate on the target port; the weighted random `ApplicationTargetGroup` example adds the required `port: 80`.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticloadbalancingv2-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticloadbalancingv2-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 1 holds the source lines 1-1229; the wording is unchanged.
