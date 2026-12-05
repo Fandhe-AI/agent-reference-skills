@@ -320,7 +320,7 @@ bus.archive('MyArchive', {
 
 ### Dead-Letter Queue for EventBus
 
-It is possible to configure a [Dead Letter Queue for an EventBus](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-event-delivery.html#eb-rule-dlq). This is useful when you want to capture events that could not be delivered to any of the targets.
+It is possible to configure a [Dead Letter Queue for an EventBus](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-event-delivery.html#eb-rule-dlq). The EventBus dead letter queue captures failures related to encrypting and decrypting events on the bus; it does not capture failed deliveries to targets. To retain events that could not be delivered to a target, configure a dead letter queue on the target itself (for example the `deadLetterQueue` property of the target props in the Event Targets module).
 
 To configure a Dead Letter Queue for an EventBus, you can use the `deadLetterQueue` property of the `EventBus` construct.
 
@@ -415,6 +415,7 @@ See more [Specifying event bus log level](https://docs.aws.amazon.com/eventbridg
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApiDestination ↔ AWS::Events::ApiDestination, CfnArchive ↔ AWS::Events::Archive, CfnConnection ↔ AWS::Events::Connection, CfnEndpoint ↔ AWS::Events::Endpoint, CfnEventBus ↔ AWS::Events::EventBus, CfnEventBusPolicy ↔ AWS::Events::EventBusPolicy, CfnRule ↔ AWS::Events::Rule
+- Corrected from the official docs: the source says the EventBus `deadLetterQueue` captures events that could not be delivered to any of the targets; the EventBridge documentation linked in that section describes the EventBus dead letter queue as covering encryption / decryption failures of the bus, and target delivery failures are handled by the target-side dead letter queue, so the sentence was changed.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Caution: cross-account event bus examples let another account publish events to your bus; restrict the principals to the accounts you trust.
 - Distance: Google Cloud event routing is the gcp-messaging-workflows skill (Eventarc / Pub/Sub). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
