@@ -33,7 +33,7 @@ skills/aws-iam/
       README.md
       <model>/                    14 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
-    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
+    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 25）
     identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
     access-management/            # 手書きガイド: ポリシーと権限・managed / inline・data perimeters・permissions boundaries・タグによるアクセス制御・cross-account・FAS・identity-based ポリシー例・ポリシー管理・ポリシー概要・IAM 管理用ポリシー例・IAM temporary delegation（README + 121）
     account-access-manager/       # 手書きガイド: account access manager の有効化・delegated administration・IAM ロール準備・割り当て・sessions・account access portal・security・AWS managed policies・quotas（README + 10）
@@ -45,7 +45,7 @@ skills/aws-iam/
     identity-center-getting-started/  # 手書きガイド（IAM Identity Center User Guide）: 概要・quotas・前提条件・Region・instance・SCP・有効化・identity source・外部 IdP チュートリアル（README + 23）
     identity-center-set-up-your-workforce/  # 手書きガイド（IAM Identity Center User Guide）: ユーザー・グループ・identity source の変更・外部 IdP（SAML / SCIM）・automatic provisioning・SAML 証明書・Microsoft AD・属性マッピング・configurable AD sync（sync scope・一時停止）・Identity Center directory のユーザー / グループ管理（README + 28）
     identity-center-workforce-access/  # 手書きガイド（IAM Identity Center User Guide）: 認証セッション・セッション時間・再認証・ユーザーアクセスの無効化と SCP による拒否・Identity Center directory のパスワード・MFA（README + 9）
-    identity-center-application-access/  # 手書きガイド（IAM Identity Center User Guide）: AWS managed applications・identity-enhanced console sessions・customer managed applications（SAML 2.0 / OAuth 2.0）・trusted identity propagation（simplified / legacy experience・IAM ポリシー・Redshift / EMR / Athena / SageMaker Studio・Lake Formation / S3 Access Grants・customer managed OAuth 2.0 アプリ・trusted token issuer・identity-enhanced IAM role session）・SAML アプリの証明書ローテーション・プロパティ・ユーザー割り当て・属性マッピング（README + 34）
+    identity-center-application-access/  # 手書きガイド（IAM Identity Center User Guide）: AWS managed applications・identity-enhanced console sessions・customer managed applications（SAML 2.0 / OAuth 2.0）・trusted identity propagation（simplified / legacy experience・IAM ポリシー・Redshift / EMR / Athena / SageMaker Studio・Lake Formation / S3 Access Grants・customer managed OAuth 2.0 アプリ・trusted token issuer・identity-enhanced IAM role session）・SAML アプリの証明書ローテーション・プロパティ・ユーザー割り当て・属性マッピング（README + 25）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       <prefix>.md                 全 prefix は README

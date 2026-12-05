@@ -2,7 +2,6 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Configure access to applications | With AWS IAM Identity Center, you can control who can have single sign-on access to your applications. | [manage-your-applications.md](./manage-your-applications.md) |
 | AWS managed applications | AWS IAM Identity Center streamlines and simplifies the task of connecting your workforce users to AWS managed applications such as Kiro and AWS Quick. | [awsapps.md](./awsapps.md) |
 | AWS managed applications that you can use with IAM Identity Center | Use IAM Identity Center to grant single sign-on access to AWS managed applications. | [awsapps-that-work-with-identity-center.md](./awsapps-that-work-with-identity-center.md) |
 | Quick start: Setting up IAM Identity Center to test AWS managed applications | If your administrator hasn’t already provided you with access to IAM Identity Center, you can use the steps in this topic to set up IAM Identity Center to test AWS managed applications. | [awsapps-identity-center-quick-start.md](./awsapps-identity-center-quick-start.md) |
@@ -27,8 +26,4 @@
 | Setting up AWS Lake Formation with IAM Identity Center | AWS Lake Formation is a managed service that simplifies the creation and management of data lakes on AWS. | [tip-tutorial-lf.md](./tip-tutorial-lf.md) |
 | Setting up Amazon S3 Access Grants with IAM Identity Center | Amazon S3 Access Grants provides the flexibility to grant identity-based fine-grain access control to S3 locations. | [tip-tutorial-s3.md](./tip-tutorial-s3.md) |
 | Set up customer managed OAuth 2.0 applications for trusted identity propagation | To set up a customer managed OAuth 2.0 application for trusted identity propagation, you must first add it to IAM Identity Center. | [customermanagedapps-trusted-identity-propagation-set-up-your-own-app-oauth2.md](./customermanagedapps-trusted-identity-propagation-set-up-your-own-app-oauth2.md) |
-| Specify trusted applications | After you set up your customer managed application, you must specify one or more trusted AWS services, or trusted applications, for identity propagation. | [trustedidentitypropagation-using-customermanagedapps-specify-trusted-apps.md](./trustedidentitypropagation-using-customermanagedapps-specify-trusted-apps.md) |
-| Using applications with a trusted token issuer |  | [using-apps-with-trusted-token-issuer.md](./using-apps-with-trusted-token-issuer.md) |
-| Trusted token issuer configuration settings | The following sections describe the settings required to set up and use a trusted token issuer. | [trusted-token-issuer-configuration-settings.md](./trusted-token-issuer-configuration-settings.md) |
-| Setting up a trusted token issuer | To enable trusted identity propagation for an application that authenticates externally to IAM Identity Center, one or more administrators must set up a trusted token issuer. | [setuptrustedtokenissuer.md](./setuptrustedtokenissuer.md) |
 | Identity-enhanced IAM role sessions | The AWS Security Token Service (STS) enables an application to obtain an identity-enhanced IAM role session. | [trustedidentitypropagation-identity-enhanced-iam-role-sessions.md](./trustedidentitypropagation-identity-enhanced-iam-role-sessions.md) |

@@ -398,6 +398,18 @@ aws sso-admin put-application-access-scope \
   --scope "sso:account:access"
 ```
 
+### Configure access to applications
+
+With AWS IAM Identity Center, you can control who can have single sign-on access to your applications. Users get seamless access to these applications after they use their directory credentials to sign in.
+
+IAM Identity Center securely communicates with these applications through a trusted relationship between IAM Identity Center and the application's service provider. This trust can be created in different ways, depending on the application type.
+
+IAM Identity Center supports two application types: [AWS managed applications](https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps.html) and [customer managed applications](https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps.html). AWS managed applications are configured directly from within the relevant application consoles or through the application APIs. Customer managed applications must be added to the IAM Identity Center console and configured with the appropriate metadata for both IAM Identity Center and the service provider.
+
+After you configure applications to work with IAM Identity Center, you can manage which users or groups access the applications. By default, no users are assigned to applications.
+
+You can also grant your employees access to the AWS Management Console for a specific AWS account in your organization. For more information, see [Configure access to AWS accounts](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html).
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
@@ -418,6 +430,7 @@ aws sso-admin put-application-access-scope \
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-access-customer-managed-apps.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command applies to the OAuth 2.0 (trusted identity propagation) customer managed applications described on this page, not to the SAML 2.0 procedures.
 - Caution: the command enables the `sso:account:access` scope, which lets the application reach all accounts and roles available to an authenticated user; replace the `{{...}}` placeholders and run it only as the source page describes.
 - Distance: this page covers how IAM Identity Center works with SAML 2.0 / OAuth 2.0 applications; GitHub Actions OIDC federation is covered by the `github-docs` skill, and other vendors' organization administration by the `anthropic-admin-platform` / `openai-platform-ops` skills.
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-applications.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-applications.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Configure access to applications" (decision 2026-12-05).
 
 ## Related
 

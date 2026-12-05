@@ -91,6 +91,6 @@ The following SCP example blocks access to the IAM Identity Center user and grou
 ## Related
 
 - [identity-center-application-access](./README.md)
-- [Configure access to applications](./manage-your-applications.md)
+- [Configure access to applications](./customermanagedapps-saml2-oauth2.md)
 - [AWS managed applications that you can use with IAM Identity Center](./awsapps-that-work-with-identity-center.md)
 - [Quick start: Setting up IAM Identity Center to test AWS managed applications](./awsapps-identity-center-quick-start.md)

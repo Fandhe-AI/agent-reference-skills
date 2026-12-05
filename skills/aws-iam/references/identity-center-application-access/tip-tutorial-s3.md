@@ -43,8 +43,6 @@ Before you can get started with this tutorial, you'll need to set up the followi
 
       *JSON*
 
-      Adapted (not in the official docs): the `s3:AccessGrantsInstanceArn` condition value is the S3 Access Grants instance ARN `arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default` (the format given earlier on this page) instead of `arn:aws:s3:::access-grants/{{instance-id}}`.
-
       ```json
       {
           "Version":"2012-10-17",
@@ -68,7 +66,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
+                          "arn:aws:s3:::access-grants/{{instance-id}}"
                           ]
                       }
                   }
@@ -93,7 +91,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
+                          "arn:aws:s3:::access-grants/{{instance-id}}"
                           ]
                       }
                   }
@@ -113,7 +111,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
+                          "arn:aws:s3:::access-grants/{{instance-id}}"
                           ]
                       }
                   }
@@ -209,7 +207,7 @@ If you have an Amazon S3 Access Grants instance with a registered location and y
 - Omitted: the JSON tab label and divider lines of the source; the label is kept as an italic `*JSON*` line before each policy.
 - Corrected from the official docs: the source says "\"Resource\": \"*\""; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html (retrieved 2026-12-02) states that the `Principal` element is used in a role trust policy to specify who can assume the role, and https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html (retrieved 2026-12-02) shows the S3 Access Grants trust policy with `"Principal": {"Service": "access-grants.s3.amazonaws.com"}` and no `Resource`.
 - Adapted (not in the official docs): in the trust policy example, `"Resource": "*",` is replaced by the S3 Access Grants service principal in both statements; the other lines are as in the source.
-- Adapted (not in the official docs): the source says `"arn:aws:s3:::access-grants/{{instance-id}}"` in the three `s3:AccessGrantsInstanceArn` conditions; the same page gives the default instance ARN as `arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default`, and the Amazon S3 resource types table of the `aws-s3` skill (`references/iam-actions/`, generated from https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) lists the `accessgrantsinstance` ARN as `arn:${Partition}:s3:${Region}:${Account}:access-grants/default`, so the conditions use that form.
+- Source inconsistency: the `s3:AccessGrantsInstanceArn` conditions keep the source value `"arn:aws:s3:::access-grants/{{instance-id}}"` verbatim; the same page gives the default instance ARN as `arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default`, and the Amazon S3 resource types table of the `aws-s3` skill (`references/iam-actions/`, generated from https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) lists the `accessgrantsinstance` ARN as `arn:${Partition}:s3:${Region}:${Account}:access-grants/default`; check the ARN format of your own instance before using the policy.
 - Caution: the example permission policy is intentionally broad (`arn:aws:s3:::*` for the object and bucket statements and `"Resource": ["*"]` for the KMS statement, as in the source); narrow `Resource`, and remove the optional KMS statement if you do not use SSE-KMS. Replace the `{{...}}` placeholders with your own values.
 
 ## Related

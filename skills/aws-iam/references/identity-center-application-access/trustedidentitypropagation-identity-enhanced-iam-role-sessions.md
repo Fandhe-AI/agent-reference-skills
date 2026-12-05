@@ -71,4 +71,4 @@ The following is an example of how a request made to an AWS service using an ide
 - [identity-center-application-access](./README.md)
 - [Enabling identity-enhanced console sessions](./identity-enhanced-sessions.md)
 - [Trusted identity propagation overview](./trustedidentitypropagation-overview.md)
-- [Using applications with a trusted token issuer](./using-apps-with-trusted-token-issuer.md)
+- [Using applications with a trusted token issuer](./enable-account-access-customer-managed-apps.md)
