@@ -62,6 +62,8 @@ The sync status previous to the current status.
 **Example: Resource Sync Status Change event**
 The following is an example resource sync status change event. The event details that AWS CodeConnections has successfully synchronized the resource.  
 
+Adapted (not in the official docs): corrected the `detail-type` wording, `previousStatus` to `previousSync`, and the duplicated `arn:aws:aws:` ARN prefix to `arn:aws:`.
+
 ```json
 {
   "version": "0",

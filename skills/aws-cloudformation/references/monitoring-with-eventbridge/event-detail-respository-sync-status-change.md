@@ -74,6 +74,8 @@ The sync status previous to the current status.
 **Example: Repository Sync Status Change event**
 The following is an example Repository Sync Status Change event. The event details that AWS CodeConnections has successfully synchronized the repository.  
 
+Adapted (not in the official docs): corrected the `detail-type` to `Git Sync Repository Sync Status Change`, `previousStatus` to `previousSync`, the `arn:aws:aws:` ARN prefix to `arn:aws:`, and fixed the JSON commas.
+
 ```json
 {
   "version": "0",
