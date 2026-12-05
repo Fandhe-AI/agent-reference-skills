@@ -95,6 +95,8 @@ You can invalidate a IAM Roles Anywhere session if you need to revoke access for
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_troubleshoot.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - The access key IDs in the examples are the placeholders of the AWS documentation (`AKIAIOSFODNN7EXAMPLE`); they are not real credentials.
 
+- Importing a CRL does not revoke credentials already issued. To revoke permissions of existing role sessions, use the separate role-session revocation operation described in [Revoking IAM role session permissions](../identities/id-roles-use-revoke-sessions.md).
+
 ## Related
 
 - [roles-anywhere](./README.md)

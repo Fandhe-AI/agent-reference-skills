@@ -105,6 +105,8 @@ The following examples shows how to construct the canonical form of a request to
 
    **Example Canonical request**
 
+   Adapted (not in the official docs): the official example shows `e3b0c442...b855` as the payload hash, which is the SHA-256 of an empty string and does not match a request that carries a JSON body; the hash must be computed over the body actually sent, so it is shown as a placeholder.
+
    ```text
        POST
        /sessions
@@ -115,7 +117,7 @@ The following examples shows how to construct the canonical form of a request to
        x-amz-x509:{base64-encoded DER data}
    
        content-type;host;x-amz-date;x-amz-x509
-       e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+       {lowercase-hex-SHA256-of-the-request-body}
    ```
 
 1. Create a digest (hash) of the canonical request with the same algorithm that you used to hash the payload. The bytes of the request are encoded as UTF-8, hashed with SHA-256, the resulting bytes hex encoded, and finally lowercased.
@@ -173,13 +175,16 @@ The signature derived from the previous step is added to the HTTP request in the
        Credential=11111222223333344444/20201105/us-east-1/rolesanywhere/aws4_request
    ```
 
-1. The `SignedHeaders` is a comma-delimited list of the headers signed as part of the request.
+1. The `SignedHeaders` is a semicolon-delimited list of the headers signed as part of the request, in the same form as in the canonical request (for example `content-type;host;x-amz-date;x-amz-x509`).
 
 1. The `Signature` is the hex encoded output of the previous step.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/authentication-sign-process.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/authentication-sign-process.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
+
+- Corrected from the official docs: the `SignedHeaders` delimiter in the Authorization header section is a semicolon, matching the canonical request section of the same page.
+- Adapted from the official docs: the payload hash in the example canonical request is a placeholder, because the value in the source is the SHA-256 of an empty string and does not match the JSON body.
 
 <!-- markdownlint-disable-file MD007 -->
 

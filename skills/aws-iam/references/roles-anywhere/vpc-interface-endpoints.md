@@ -174,12 +174,14 @@ Because the Principal required for `CreateSession` is `*`, consider adding two s
 }
 ```
 
-This policy demonstrates a common pattern for separating session creation from administrative operations. The first statement allows any workload with a certificate from `ExampleCorp` to create sessions through the VPC endpoint, while the second statement restricts trust anchor and profile management to a specific IAM role. This approach provides broad access for authentication while maintaining tight control over configuration changes. Replace the organization name, region, account ID, and IAM role ARN with your values.
+This policy demonstrates a common pattern for separating session creation from administrative operations. The first statement allows `CreateSession` through the VPC endpoint only when the certificate subject has `OU` equal to `Development` (the policy does not check the organization name `ExampleCorp`), while the second statement restricts trust anchor and profile management to a specific IAM role. This approach provides broad access for authentication while maintaining tight control over configuration changes. Replace the OU value, region, account ID, and IAM role ARN with your values.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/vpc-interface-endpoints.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/vpc-interface-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - Caution: the endpoint policy example uses `"Principal":"*"`. The source explains that the policy must allow the principal that calls `CreateSession`, which is not an AWS authenticated principal, so the example is intentionally broad; do not copy it to other services.
+
+- Corrected from the official docs: the source text says the policy matches certificates from `ExampleCorp`, but the condition only checks `rolesanywhere:x509Subject/OU` = `Development`; the description was aligned with the actual condition.
 
 ## Related
 

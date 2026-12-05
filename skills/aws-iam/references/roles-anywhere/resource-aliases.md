@@ -131,14 +131,11 @@ You can use an alias ARN with the credential helper and `CreateSession`, and wit
 
 The credential helper passes the trust anchor and profile ARNs to `CreateSession` as you specify them, so you can configure it with alias ARNs. As with canonical ARNs, the trust anchor and the profile must be in the same Region. The following example shows a credential process configuration that uses alias ARNs:
 
+Adapted (not in the official docs): the `credential_process` value is written on one line because AWS CLI config files do not support backslash line continuation.
+
 ```text
 [profile workload]
-credential_process = ./aws_signing_helper credential-process \
-    --certificate {{/path/to/certificate}} \
-    --private-key {{/path/to/private-key}} \
-    --trust-anchor-arn arn:aws:rolesanywhere:{{region}}:{{account}}:alias/trust-anchor/production-ca \
-    --profile-arn arn:aws:rolesanywhere:{{region}}:{{account}}:alias/profile/web-servers \
-    --role-arn arn:aws:iam::{{account}}:role/{{role-name-with-path}}
+credential_process = ./aws_signing_helper credential-process --certificate {{/path/to/certificate}} --private-key {{/path/to/private-key}} --trust-anchor-arn arn:aws:rolesanywhere:{{region}}:{{account}}:alias/trust-anchor/production-ca --profile-arn arn:aws:rolesanywhere:{{region}}:{{account}}:alias/profile/web-servers --role-arn arn:aws:iam::{{account}}:role/{{role-name-with-path}}
 ```
 
 When `CreateSession` receives an alias ARN, IAM Roles Anywhere uses the trust anchor or profile that holds the alias at the time of the request. If no trust anchor or profile holds the alias, the request fails and no credentials are issued. The `aws:SourceArn` value that IAM Roles Anywhere sets when it assumes the role is always the canonical ARN of that trust anchor, even when the request used a trust anchor alias ARN.
@@ -293,6 +290,7 @@ To learn more about CloudFormation, see the following resources:
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/creating-resources-with-cloudformation.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/creating-resources-with-cloudformation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04): merged as "Create IAM Roles Anywhere resources with AWS CloudFormation" (decision 2026-12-02).
 - The "Learn more" link list of the merged "Creating IAM Roles Anywhere resources with AWS CloudFormation" page is not reproduced.
 - The merged CloudFormation page is about AWS CloudFormation; for infrastructure as code on Google Cloud see the gcp-iac skill, which is a different product.
+- Adapted from the official docs: the `credential_process` value is a single line (no backslash continuation), as in the credential helper page.
 
 ## Related
 

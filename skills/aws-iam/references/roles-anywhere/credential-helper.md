@@ -57,25 +57,31 @@ For securing keys through macOS Keychain, consider creating a dedicated Keychain
 1. Create a new Keychain:
 
    ```bash
-   security create-keychain -p ${CREDENTIAL_HELPER_KEYCHAIN_PASSWORD} credential-helper.keychain
+   security create-keychain -p "${CREDENTIAL_HELPER_KEYCHAIN_PASSWORD}" credential-helper.keychain
    ```
 
 1. Unlock the Keychain:
 
    ```bash
-   security unlock-keychain -p ${CREDENTIAL_HELPER_KEYCHAIN_PASSWORD} credential-helper.keychain
+   security unlock-keychain -p "${CREDENTIAL_HELPER_KEYCHAIN_PASSWORD}" credential-helper.keychain
    ```
 
 1. Add the Keychain to the search list:
 
+   Adapted (not in the official docs): the official one-line form assigns `EXISTING_KEYCHAINS` as a command prefix, so it is empty when `security list-keychains -s` runs and the search list is replaced by `credential-helper.keychain` alone; the list is read first and each path is passed as a separate argument (paths with spaces are preserved).
+
    ```bash
-   EXISTING_KEYCHAINS=$(security list-keychains | cut -d '"' -f2) security list-keychains -s credential-helper.keychain $(echo ${EXISTING_KEYCHAINS} | awk -v ORS=" " '{print $1}')
+   EXISTING_KEYCHAINS=()
+   while IFS= read -r keychain; do
+     EXISTING_KEYCHAINS+=("${keychain}")
+   done < <(security list-keychains | cut -d '"' -f2)
+   security list-keychains -s credential-helper.keychain "${EXISTING_KEYCHAINS[@]}"
    ```
 
 1. Import your certificate and private key:
 
    ```bash
-   security import /path/to/identity.pfx -T /path/to/aws_signing_helper -P ${UNWRAPPING_PASSWORD} -k credential-helper.keychain
+   security import /path/to/identity.pfx -T /path/to/aws_signing_helper -P "${UNWRAPPING_PASSWORD}" -k credential-helper.keychain
    ```
 
 > [!NOTE]
@@ -130,19 +136,19 @@ To create and use a TPM key with the credential helper:
 1. Create a primary key in the TPM owner hierarchy:
 
    ```bash
-   tpm2_createprimary -G rsa -g sha256 -p ${TPM_PRIMARY_KEY_PASSWORD} -c parent.ctx -P ${OWNER_HIERARCHY_PASSWORD}
+   tpm2_createprimary -G rsa -g sha256 -p "${TPM_PRIMARY_KEY_PASSWORD}" -c parent.ctx -P "${OWNER_HIERARCHY_PASSWORD}"
    ```
 
 1. Create a child key with the primary key as its parent:
 
    ```bash
-   tpm2_create -C parent.ctx -u child.pub -r child.priv -P ${TPM_PRIMARY_KEY_PASSWORD} -p ${TPM_CHILD_KEY_PASSWORD}
+   tpm2_create -C parent.ctx -u child.pub -r child.priv -P "${TPM_PRIMARY_KEY_PASSWORD}" -p "${TPM_CHILD_KEY_PASSWORD}"
    ```
 
 1. Load the child key into the TPM and make it persistent:
 
    ```bash
-   tpm2_load -C parent.ctx -u child.pub -r child.priv -c child.ctx -P ${TPM_PRIMARY_KEY_PASSWORD}
+   tpm2_load -C parent.ctx -u child.pub -r child.priv -c child.ctx -P "${TPM_PRIMARY_KEY_PASSWORD}"
    CHILD_HANDLE=$(tpm2_evictcontrol -c child.ctx | cut -d ' ' -f 2 | head -n 1)
    ```
 
@@ -150,7 +156,7 @@ To create and use a TPM key with the credential helper:
 
    ```bash
    openssl req -provider tpm2 -provider default -propquery '?provider=tpm2' \
-               -new -key handle:${CHILD_HANDLE} \
+               -new -key handle:"${CHILD_HANDLE}" \
                -out client-csr.pem
    ```
 
@@ -159,10 +165,10 @@ To create and use a TPM key with the credential helper:
    ```bash
    ./aws_signing_helper credential-process \
        --certificate /path/to/certificate/file \
-       --private-key handle:${CHILD_HANDLE} \
-       --role-arn ${ROLE_ARN} \
-       --trust-anchor-arn ${TA_ARN} \
-       --profile-arn ${PROFILE_ARN}
+       --private-key handle:"${CHILD_HANDLE}" \
+       --role-arn "${ROLE_ARN}" \
+       --trust-anchor-arn "${TA_ARN}" \
+       --profile-arn "${PROFILE_ARN}"
    ```
 
 > [!IMPORTANT]
@@ -677,6 +683,7 @@ On July 14, 2022, AWS IAM Roles Anywhere released Credential Helper version 1.0.
 - Caution: the credential helper binaries in the download table come with SHA256 values; compare the checksum of a downloaded binary with the value in the table before you run it.
 - Caution: `--no-verify-ssl` appears only in the Synopsis and Options of the source. It disables server certificate verification, so do not use it in a default or production configuration.
 - The `$ ` at the start of a command line in the examples is the shell prompt of the source, not part of the command.
+- Adapted from the official docs: secret and ARN shell variables are double-quoted (`"${VAR}"`), and the macOS search-list step reads the existing keychains first and passes each as a separate argument.
 
 ## Related
 

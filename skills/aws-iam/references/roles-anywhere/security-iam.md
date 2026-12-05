@@ -130,7 +130,7 @@ Snippet taken from https://docs.aws.amazon.com/rolesanywhere/latest/userguide/se
 
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security-iam.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - Snippet taken from https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page introduces identity-based policies for IAM Roles Anywhere, and the borrowed snippet is an identity-based policy.
-- Caution: the borrowed policy is an intentionally broad official example (`"Resource": "*"`); scope `Resource` to the trust anchors, profiles, and roles that you use.
+- Caution: the borrowed policy contains IAM actions, not Roles Anywhere actions. The first statement is scoped to the IAM user ARN `arn:aws:iam::*:user/${aws:username}`; the second uses `"Resource": "*"` because list actions such as `iam:ListUsers` and `iam:ListPolicies` do not support resource-level permissions. Do not replace these with Roles Anywhere ARNs.
 
 ## Related
 

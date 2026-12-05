@@ -34,7 +34,7 @@ To access the AWS Identity and Access Management Roles Anywhere console, you mus
 
 You don't need to allow minimum console permissions for users that are making calls only to the AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation that they're trying to perform.
 
-To ensure that users and roles can still use the IAM Roles Anywhere console, also attach the IAM Roles Anywhere `ConsoleAccess` or `ReadOnly` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+To ensure that users and roles can still use the IAM Roles Anywhere console, also attach the `AWSRolesAnywhereFullAccess` or `AWSRolesAnywhereReadOnly` AWS managed policy (see [AWS managed policies for IAM Roles Anywhere](./security-iam-awsmanpol.md)) to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 ### Allow users to view their own permissions
 
@@ -78,7 +78,8 @@ This example shows how you might create a policy that allows IAM users to view t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
-- Caution: the example policy uses `"Resource": "*"`. It is an intentionally broad official example; scope `Resource` to the trust anchors, profiles, and roles that you manage.
+- Caution: the example policy contains IAM actions (`iam:GetUser`, `iam:ListUsers`, etc.), not Roles Anywhere actions. The first statement is already scoped to the IAM user ARN `arn:aws:iam::*:user/${aws:username}`; the second uses `"Resource": "*"` because list actions such as `iam:ListUsers` and `iam:ListPolicies` do not support resource-level permissions. Do not replace these with Roles Anywhere ARNs.
+- Corrected from the official docs: the managed policy names `ConsoleAccess` / `ReadOnly` in the source do not exist; the names listed in the AWS managed policies page are `AWSRolesAnywhereFullAccess` and `AWSRolesAnywhereReadOnly`.
 
 ## Related
 
