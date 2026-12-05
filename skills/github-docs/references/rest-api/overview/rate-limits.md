@@ -2,6 +2,10 @@
 
 GitHub REST API のレート制限の仕組みと対処法。
 
+公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+公式ドキュメント: https://docs.github.com/en/rest/search/search
+公式ドキュメント: https://docs.github.com/en/rest/rate-limit/rate-limit
+
 ## プライマリレート制限
 
 リクエスト数に基づく制限。認証状態によって上限が異なる。
@@ -28,10 +32,10 @@ GitHub REST API のレート制限の仕組みと対処法。
 |---------|--------|------|
 | 同時接続数 | **100** 並列リクエスト | 同時に実行できるリクエスト数 |
 | リクエストポイント | **900** ポイント/分 | エンドポイントごとにポイントが異なる |
-| コンテンツ生成（分） | **80** リクエスト/分 | 新規コンテンツを作成するエンドポイント（一般則。エンドポイントによってはさらに低い） |
-| コンテンツ生成（時） | **500** リクエスト/時 | 同上。分の上限とは別に時間あたりでも制限される |
+| Content creation (per minute) | **80** requests/minute | Endpoints that create content. General limit; some endpoints have lower limits |
+| Content creation (per hour) | **500** requests/hour | Same endpoints. Applied in addition to the per-minute limit |
 
-コンテンツ生成の上限（80/分・500/時）は、GitHub の Web 画面での操作・REST API・GraphQL API の**合算**で数える。REST だけを数えても残りは分からない。
+Content creation limits (80/minute and 500/hour) count actions taken on the GitHub web interface, the REST API, and the GraphQL API **combined**. Counting only REST API requests does not show the remaining budget.
 
 ### ポイント計算
 
@@ -56,9 +60,9 @@ GitHub REST API のレート制限の仕組みと対処法。
 | リソース | 説明 |
 |---------|------|
 | `core` | REST API の主要エンドポイント |
-| `search` | 検索API（コード検索を除く。別枠: 認証済み30回/分、未認証10回/分） |
+| `search` | Search API, excluding code search (separate limit: 30 requests/minute authenticated, 10 requests/minute unauthenticated) |
 | `graphql` | GraphQL API |
-| `code_search` | コード検索API（認証必須。10回/分） |
+| `code_search` | Code search API (authentication required; 10 requests/minute) |
 | `actions_runner_registration` | Actions ランナー登録 |
 | `source_import` | ソースインポート |
 
@@ -144,10 +148,3 @@ retry-after: 60
 - レート制限を繰り返し超過し続けると、**永久的にアクセスがブロック**される可能性がある
 - 特にセカンダリ制限の超過を無視し続けた場合にリスクが高い
 - 常にレート制限ヘッダーを確認し、制限に達する前にリクエストを抑制すること
-
-## Notes
-
-- 検索 API の上限は認証済み 30 回/分・未認証 10 回/分（コード検索は認証必須で 10 回/分）
-- Source: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api （コンテンツ生成 80/分・500/時、Web・REST・GraphQL の合算。取得日 2026-12-06）
-- Source: https://docs.github.com/en/rest/search/search （検索の上限。取得日 2026-12-06）
-- Source: https://docs.github.com/en/rest/rate-limit/rate-limit （`search` と `code_search` のリソース区分。取得日 2026-12-06）
