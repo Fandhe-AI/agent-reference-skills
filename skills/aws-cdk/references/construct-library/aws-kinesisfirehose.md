@@ -539,6 +539,8 @@ fails due to a network timeout or because of hitting an invocation limit, the in
 is retried 3 times by default, but can be configured using `retries` in the processor
 configuration.
 
+Adapted (not in the official docs): `bufferSize` is 3 MiB, the upper limit for Lambda data transformation.
+
 ```ts
 // Provide a Lambda function that will transform records before delivery, with custom
 // buffering and retry configuration
@@ -549,7 +551,7 @@ const lambdaFunction = new lambda.Function(this, 'Processor', {
 });
 const lambdaProcessor = new firehose.LambdaFunctionProcessor(lambdaFunction, {
   bufferInterval: Duration.minutes(5),
-  bufferSize: Size.mebibytes(5),
+  bufferSize: Size.mebibytes(3),
   retries: 5,
 });
 declare const bucket: s3.Bucket;
@@ -914,6 +916,7 @@ fn.grantInvoke(deliveryStream);
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesisfirehose-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Source inconsistency: the section "Data Processing/Transformation" says the construct library "currently only supports data" transformation with AWS Lambda and some built-in processors and links issue #15501 for record format conversion; the "Data Format Conversion" section of the same README documents `dataFormatConversion` (JSON to Parquet or ORC) for S3 destinations. Both are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
+- Corrected from the official docs: the official Lambda processor example sets `bufferSize: Size.mebibytes(5)`, but the Amazon Data Firehose `BufferSizeInMBs` processor parameter for Lambda accepts 0.2 to 3 MiB (https://docs.aws.amazon.com/firehose/latest/APIReference/API_ProcessorParameter.html, retrieved 2026-12-06); the example uses 3 MiB.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnDeliveryStream ↔ AWS::KinesisFirehose::DeliveryStream
 - Caution: the destination examples set `removalPolicy: cdk.RemovalPolicy.DESTROY` on buckets, log groups and keys, which deletes them with the stack; use it only for disposable resources. The Lambda policy example uses `Resource: ['*']`; narrow it in real use. `apiKey` in the HTTP endpoint example is a `secretsmanager.Secret` declaration, not a literal secret value, so keep real keys in Secrets Manager.
 - Distance: Google Cloud streaming ingestion and delivery is the gcp-messaging-workflows skill (Pub/Sub) and the gcp-data-pipelines skill (Dataflow). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

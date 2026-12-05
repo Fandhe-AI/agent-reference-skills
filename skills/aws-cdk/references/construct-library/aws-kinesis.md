@@ -302,6 +302,8 @@ You can create a resource manually by using `ResourcePolicy`.
 Also, you can set a custom policy document to `ResourcePolicy`.
 If not, a blank policy document will be set.
 
+Adapted (not in the official docs): the stream consumer policy targets `streamConsumer.streamConsumerArn` with a consumer action, and the two `ResourcePolicy` constructs use distinct construct IDs.
+
 ```ts
 const stream = new kinesis.Stream(this, 'MyStream');
 const streamConsumer = new kinesis.StreamConsumer(this, 'MyStreamConsumer', {
@@ -322,15 +324,25 @@ const policyDocument = new iam.PolicyDocument({
 });
 
 // create a stream resource policy manually
-new kinesis.ResourcePolicy(this, 'ResourcePolicy', {
+new kinesis.ResourcePolicy(this, 'StreamResourcePolicy', {
   stream,
   policyDocument,
 });
 
 // create a stream consumer resource policy manually
-new kinesis.ResourcePolicy(this, 'ResourcePolicy', {
+const consumerPolicyDocument = new iam.PolicyDocument({
+  assignSids: true,
+  statements: [
+    new iam.PolicyStatement({
+      actions: ['kinesis:DescribeStreamConsumer'],
+      resources: [streamConsumer.streamConsumerArn],
+      principals: [new iam.AnyPrincipal()],
+    }),
+  ],
+});
+new kinesis.ResourcePolicy(this, 'StreamConsumerResourcePolicy', {
   streamConsumer,
-  policyDocument,
+  policyDocument: consumerPolicyDocument,
 });
 ```
 
@@ -338,6 +350,7 @@ new kinesis.ResourcePolicy(this, 'ResourcePolicy', {
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesis-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the "Table Of Contents" section, which holds only in-page links, is omitted; the wording is unchanged.
+- Corrected from the official docs: the official example creates two `ResourcePolicy` constructs with the same construct ID `'ResourcePolicy'` in one scope, which fails at synthesis with a duplicate ID error, and reuses the stream's `kinesis:GetRecords` policy (resource `stream.streamArn`) for the stream consumer. The example uses distinct IDs and a consumer policy with `kinesis:DescribeStreamConsumer` on `streamConsumer.streamConsumerArn`.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnChannel ↔ AWS::Kinesis::Channel, CfnResourcePolicy ↔ AWS::Kinesis::ResourcePolicy, CfnStream ↔ AWS::Kinesis::Stream, CfnStreamConsumer ↔ AWS::Kinesis::StreamConsumer
 - Caution: the resource policy examples use `new iam.AnyPrincipal()` to show the API; restrict the principals to the accounts and roles that need access in real use. The account IDs and ARNs in the examples (for example `123456789012`) are placeholders.
 - Distance: Google Cloud streaming ingestion is the gcp-messaging-workflows skill (Pub/Sub). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
