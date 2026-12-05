@@ -590,5 +590,5 @@ new ec2.Instance(this, 'Instance', {
 
 - [construct-library](./README.md)
 - [Amazon EC2 Construct Library (part 1 of 3)](./aws-ec2-1.md)
-- [Amazon EC2 Construct Library (part 3 of 3)](./aws-ec2-3.md)
+- [Amazon EC2 Construct Library (part 2 of 3)](./aws-ec2-2.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)

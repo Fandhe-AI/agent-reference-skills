@@ -225,6 +225,8 @@ new ec2.Vpc(this, 'Vpc', {
 
 You can specify an existing EIP from a `CfnEIP` resource or an allocation ID:
 
+Adapted (not in the official docs): the source shows both ways in one block with the same EIP for `Vpc1` and `Vpc2`; they are split into two alternative blocks so that one EIP is not given to two NAT gateways.
+
 ```ts
 const eip = new ec2.CfnEIP(this, 'NatEip');
 
@@ -233,6 +235,12 @@ new ec2.Vpc(this, 'Vpc1', {
     eip,
   }),
 });
+```
+
+Adapted (not in the official docs): the second alternative of the block above, with its own `CfnEIP` line from the source.
+
+```ts
+const eip = new ec2.CfnEIP(this, 'NatEip');
 
 new ec2.Vpc(this, 'Vpc2', {
   natGatewayProvider: ec2.NatProvider.regionalGateway({
@@ -884,7 +892,7 @@ The above example will create an `IVpc` instance with three public subnets:
 | --------- | ----------------- | ----------- | -------------- | ----------- |
 | s-12345   | us-east-1a        | Subnet A    | rt-12345       | 10.0.0.0/24 |
 | s-34567   | us-east-1b        | Subnet B    | rt-34567       | 10.0.1.0/24 |
-| s-56789   | us-east-1c        | Subnet B    | rt-56789       | 10.0.2.0/24 |
+| s-56789   | us-east-1c        | Subnet C    | rt-56789       | 10.0.2.0/24 |
 
 #### Restricting access to the VPC default security group
 
@@ -1242,10 +1250,12 @@ const genericWindows = ec2.MachineImage.genericWindows({
 - Corrected from the official docs: the source says "https://github.com/aws/aws-cdk/blob/main/packages/@aws-cdk/core/lib/stack.ts"; that CDK v1 path returns 404 on the main branch, and https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/stack.ts (tag v2.278.0, checked 2026-12-05) defines `public get availabilityZones(): string[]`, so the `get availabilityZones()` link points there.
 - Corrected from the official docs: the source says "to the `ipAddress` property"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) declares the VpcProps property as `readonly ipAddresses?: IIpAddresses`, so the text says `ipAddresses`.
 - Corrected from the official docs: the source lists the reserved Database subnet group in the result table as "DatabaseSubnet1   |`ISOLATED`|`10.0.6.0/28` |#1|Only routes within the VPC" (and DatabaseSubnet2 `10.0.6.16/28`, DatabaseSubnet3 `10.0.6.32/28`); https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) documents `reserved` as "When true, the IP space for the subnet is reserved but no actual resources are provisioned", as the example's own comment says, so the three rows are removed from the table of created subnets; the /28 ranges `10.0.6.0/28`, `10.0.6.16/28` and `10.0.6.32/28` stay reserved for the Database group.
+- Adapted (not in the official docs): the source says "new ec2.Vpc(this, 'Vpc2', {"; it is in the same block as `Vpc1`, so the regional NAT gateways of both VPCs get the same `CfnEIP`; an Elastic IP address is associated with one resource at a time (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html, retrieved 2026-12-05: "You can disassociate an Elastic IP address from a resource, and then associate it with a different resource"), so the `eip` and `allocationId` ways are shown as two alternative blocks, each with the source line `const eip = new ec2.CfnEIP(this, 'NatEip');`.
+- Corrected from the official docs: the source says "s-56789   | us-east-1c        | Subnet B"; in the result table of the `fromVpcAttributes` example the third row is named `Subnet B`, but the example passes `publicSubnetNames: ['Subnet A', 'Subnet B', 'Subnet C']` with `publicSubnetIds: ['s-12345', 's-34567', 's-56789']`, and the text says the lists are "zipped together", so the third subnet is named `Subnet C`.
 
 ## Related
 
-- [Amazon EC2 Construct Library (part 1 of 3)](./aws-ec2-1.md)
+- [construct-library](./README.md)
 - [Amazon EC2 Construct Library (part 2 of 3)](./aws-ec2-2.md)
 - [Amazon EC2 Construct Library (part 3 of 3)](./aws-ec2-3.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)
