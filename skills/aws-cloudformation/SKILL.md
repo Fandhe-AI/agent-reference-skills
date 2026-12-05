@@ -20,29 +20,29 @@ AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で�
 ```text
 skills/aws-cloudformation/
   SKILL.md
-  LICENSE.md  # ライセンス・帰属表示
+  LICENSE.md                      # ライセンス・帰属表示
   references/
-    api/  # 機械生成: Smithy モデル
-    overview/  # 概要・クォータ等（12 ページ）
-    getting-started/  # 仕組み・書式・最初のスタック（4 ページ）
-    template-sections/  # テンプレートの各セクション（12 ページ）
-    cloudformation-validate/  # 検証ツール（5 ページ）
-    iac-generator/  # IaC generator（7 ページ）
-    get-values-stored-in-other-services/  # dynamic references（4 ページ）
-    get-aws-values/  # pseudo parameters 等（3 ページ）
-    walkthroughs/  # 手順例（9 ページ）
-    template-snippets/  # スニペット（29 ページ）
-    windows-based-stacks/  # Windows スタック（2 ページ）
-    use-cloudformation-supplied-resource/  # custom resources・macros 等（12 ページ）
-    create-reusable-resource-configurations/  # modules（5 ページ）
-    creating-and-managing-stacks/  # スタック作成・更新・削除（49 ページ）
-    managing-stacks-with-stacksets/  # StackSets（21 ページ）
-    syncing-stacks-with-git-source-code/  # Git sync（5 ページ）
-    managing-extensions-with-the/  # registry の拡張（11 ページ）
-    continuous-delivery/  # CodePipeline（4 ページ）
-    security/  # 保護・IAM・CloudTrail（11 ページ）
-    monitoring-with-eventbridge/  # EventBridge（10 ページ）
-    iam-actions/  # 機械生成: Service Authorization Reference
+    api/                          # 機械生成: Smithy モデル
+    overview/                     # 概要・クォータ等（README + 12 ページ）
+    getting-started/              # 仕組み・書式・最初のスタック（README + 4 ページ）
+    template-sections/            # テンプレートの各セクション（README + 12 ページ）
+    cloudformation-validate/      # 検証ツール（README + 5 ページ）
+    iac-generator/                # IaC generator（README + 7 ページ）
+    get-values-stored-in-other-services/  # dynamic references（README + 4 ページ）
+    get-aws-values/               # pseudo parameters 等（README + 3 ページ）
+    walkthroughs/                 # 手順例（README + 9 ページ）
+    template-snippets/            # スニペット（README + 29 ページ）
+    windows-based-stacks/         # Windows スタック（README + 2 ページ）
+    use-cloudformation-supplied-resource/  # custom resources・macros 等（README + 12 ページ）
+    create-reusable-resource-configurations/  # modules（README + 5 ページ）
+    creating-and-managing-stacks/  # スタック作成・更新・削除（README + 49 ページ）
+    managing-stacks-with-stacksets/  # StackSets（README + 21 ページ）
+    syncing-stacks-with-git-source-code/  # Git sync（README + 5 ページ）
+    managing-extensions-with-the/  # registry の拡張（README + 11 ページ）
+    continuous-delivery/          # CodePipeline（README + 4 ページ）
+    security/                     # 保護・IAM・CloudTrail（README + 11 ページ）
+    monitoring-with-eventbridge/  # EventBridge（README + 10 ページ）
+    iam-actions/                  # 機械生成: Service Authorization Reference
 ```
 
 ## 探索手順
@@ -55,34 +55,35 @@ skills/aws-cloudformation/
 
 - operation の入力・出力・エラー → `references/api/<cloudcontrol|cloudformation>/README.md` から `operations-*.md`、型は `shapes-*.md`
 - `cloudcontrol` の `Generated example` はモデルから組んだ要求行
+- `IAM actions` 行は Service Authorization Reference 由来
 - ガイド: 短いページは統合済み（統合先 Notes に 2 本目の `- Source:`）。コード無しページは関連ページの fence を借用（`Snippet taken from`）。`aws-core` plugin の `aws-cloudformation` skill とは別物
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| CloudFormation とは・ベストプラクティス・クォータ・トラブルシューティング・各機能の概要 | overview | [references/overview/README.md](references/overview/README.md) |
-| 仕組み・テンプレートの書式（YAML / JSON）・正規表現・最初のスタック作成 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| テンプレートのセクション（Resources・Parameters・Outputs・Mappings・Metadata・Rules・Conditions・Transform 等） | template-sections | [references/template-sections/README.md](references/template-sections/README.md) |
-| テンプレートの検証（cfn-lint・Guard・Language Server・template studio） | cloudformation-validate | [references/cloudformation-validate/README.md](references/cloudformation-validate/README.md) |
+| CloudFormation とは・ベストプラクティス・クォータ・トラブルシューティング・各機能の概要を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
+| 仕組み・テンプレートの書式（YAML / JSON）・正規表現・最初のスタック作成を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| テンプレートのセクション（Resources・Parameters・Outputs・Mappings・Metadata・Rules・Conditions・Transform 等）を書きたい | template-sections | [references/template-sections/README.md](references/template-sections/README.md) |
+| テンプレートを検証したい（cfn-lint・Guard・Language Server・template studio） | cloudformation-validate | [references/cloudformation-validate/README.md](references/cloudformation-validate/README.md) |
 | IaC generator でスキャンしてテンプレート化したい | iac-generator | [references/iac-generator/README.md](references/iac-generator/README.md) |
-| SSM Parameter Store・Secrets Manager の値を dynamic references で参照 | get-values-stored-in-other-services | [references/get-values-stored-in-other-services/README.md](references/get-values-stored-in-other-services/README.md) |
-| pseudo parameters・stack exports・パラメータ型 | get-aws-values | [references/get-aws-values/README.md](references/get-aws-values/README.md) |
-| cross-stack 参照・cfn-init・スタック更新・Auto Scaling・ECS blue/green の手順例 | walkthroughs | [references/walkthroughs/README.md](references/walkthroughs/README.md) |
-| テンプレートのスニペット例（EC2・VPC・ECS・RDS・S3・IAM・Lambda・ELB・Route 53・SNS・SQS 等） | template-snippets | [references/template-snippets/README.md](references/template-snippets/README.md) |
+| SSM Parameter Store・Secrets Manager の値を dynamic references で参照したい | get-values-stored-in-other-services | [references/get-values-stored-in-other-services/README.md](references/get-values-stored-in-other-services/README.md) |
+| pseudo parameters・stack exports・パラメータ型を使いたい | get-aws-values | [references/get-aws-values/README.md](references/get-aws-values/README.md) |
+| cross-stack 参照・cfn-init・スタック更新・Auto Scaling・ECS blue/green の手順例を見たい | walkthroughs | [references/walkthroughs/README.md](references/walkthroughs/README.md) |
+| テンプレートのスニペット例（EC2・VPC・ECS・RDS・S3・IAM・Lambda・ELB・Route 53・SNS・SQS 等）を見たい | template-snippets | [references/template-snippets/README.md](references/template-snippets/README.md) |
 | スタックの作成・更新・削除、change set、デプロイ前検証、スタックイベント、drift、import、refactoring、rollback trigger | creating-and-managing-stacks | [references/creating-and-managing-stacks/README.md](references/creating-and-managing-stacks/README.md) |
 | StackSets（権限・trusted access・delegated administrator・custom execution role・stack instances・drift・import） | managing-stacks-with-stacksets | [references/managing-stacks-with-stacksets/README.md](references/managing-stacks-with-stacksets/README.md) |
-| operation の boto3 メソッド名・AWS CLI コマンド名 | api | [references/api/README.md](references/api/README.md) |
+| operation の boto3 メソッド名・AWS CLI コマンド名を探したい | api | [references/api/README.md](references/api/README.md) |
 | Cloud Control API の operation（CreateResource・GetResource 等）とデータ型 | api (cloudcontrol) | [references/api/cloudcontrol/README.md](references/api/cloudcontrol/README.md) |
 | CloudFormation の operation（スタック・change set・StackSet・drift・registry 等）とデータ型 | api (cloudformation) | [references/api/cloudformation/README.md](references/api/cloudformation/README.md) |
-| Windows ベースのスタック（cfn-init / UserData のブートストラップ・Windows 用リソース型） | windows-based-stacks | [references/windows-based-stacks/README.md](references/windows-based-stacks/README.md) |
-| custom resources（SNS / Lambda・cfn-response・request / response）・macros・nested stacks・wait conditions  | use-cloudformation-supplied-resource | [references/use-cloudformation-supplied-resource/README.md](references/use-cloudformation-supplied-resource/README.md) |
-| modules（private registry・module parameters・バージョン）で再利用可能なリソース設定 | create-reusable-resource-configurations | [references/create-reusable-resource-configurations/README.md](references/create-reusable-resource-configurations/README.md) |
-| Git sync（前提・作成・PR コメント・ステータス）でスタックを同期 | syncing-stacks-with-git-source-code | [references/syncing-stacks-with-git-source-code/README.md](references/syncing-stacks-with-git-source-code/README.md) |
-| registry の public / private 拡張（有効化・登録・設定・deregister） | managing-extensions-with-the | [references/managing-extensions-with-the/README.md](references/managing-extensions-with-the/README.md) |
-| CodePipeline で継続的デリバリー（walkthrough・設定プロパティ・artifacts・parameter override） | continuous-delivery | [references/continuous-delivery/README.md](references/continuous-delivery/README.md) |
-| termination protection・stack policy・IAM（identity-based policy・managed policy・service role・confused deputy・FAS）・CloudTrail・PrivateLink | security | [references/security/README.md](references/security/README.md) |
-| event pattern・event detail（stack / resource / drift / StackSet / Git sync） | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
+| Windows ベースのスタック（cfn-init / UserData のブートストラップ・Windows 用リソース型）を作りたい | windows-based-stacks | [references/windows-based-stacks/README.md](references/windows-based-stacks/README.md) |
+| custom resources（SNS / Lambda・cfn-response・request / response）・macros・nested stacks・wait conditions を使いたい | use-cloudformation-supplied-resource | [references/use-cloudformation-supplied-resource/README.md](references/use-cloudformation-supplied-resource/README.md) |
+| modules（private registry・module parameters・バージョン）で再利用可能なリソース設定を使いたい | create-reusable-resource-configurations | [references/create-reusable-resource-configurations/README.md](references/create-reusable-resource-configurations/README.md) |
+| Git sync（前提・作成・PR コメント・ステータス）でスタックを同期したい | syncing-stacks-with-git-source-code | [references/syncing-stacks-with-git-source-code/README.md](references/syncing-stacks-with-git-source-code/README.md) |
+| registry の public / private 拡張（有効化・登録・設定・deregister）を扱いたい | managing-extensions-with-the | [references/managing-extensions-with-the/README.md](references/managing-extensions-with-the/README.md) |
+| CodePipeline で継続的デリバリーしたい（walkthrough・設定プロパティ・artifacts・parameter override） | continuous-delivery | [references/continuous-delivery/README.md](references/continuous-delivery/README.md) |
+| termination protection・stack policy・IAM（identity-based policy・managed policy・service role・confused deputy・FAS）・CloudTrail・PrivateLink を扱いたい | security | [references/security/README.md](references/security/README.md) |
+| event pattern・event detail（stack / resource / drift / StackSet / Git sync）を扱いたい | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
 | cloudformation: アクションのアクセスレベル・リソース型・condition key、operation に要る IAM アクション | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
