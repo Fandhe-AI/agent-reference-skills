@@ -67,7 +67,7 @@ The following are valid values for the traceback. For more information, see [Mod
 
 `--enforce-timeout <value>`
 
-Sets the read and list timeout to 60 seconds and the create, update, and delete handler timeouts to 120 seconds.
+Sets the timeout threshold, in seconds, for the read and list handlers to the specified value. The create, update, and delete handler thresholds are double that value (for example, `--enforce-timeout 60` gives 60 seconds for read and list and 120 seconds for create, update, and delete).
 
 ### Examples
 
@@ -105,6 +105,7 @@ $ cfn test -v --enforce-timeout 90
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-test.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-test.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Corrected from the official docs: the source describes `--enforce-timeout <value>` as fixed 60 and 120 second timeouts, which contradicts the examples on this page (`60` and `90`) and the troubleshooting page (the value is the read and list threshold, and create, update, and delete use double the value); the description follows the argument-dependent behavior.
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 
 ## Related

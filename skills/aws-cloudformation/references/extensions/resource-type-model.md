@@ -41,11 +41,14 @@ For reference information on resource schema elements, see [Resource type schema
 
 The example below displays a minimal resource type definition. In this case, the resource consists of a single optional property, `Name`, which is also specified as its primary (and only) identifier.
 
-Note that this resource schema would require a `handlers` section with the create, read, and update handlers specified in order for the resource to actually be provisioned within a CloudFormation account.
+Note that this resource schema would require a `handlers` section with the create, read, and delete handlers specified in order for the resource to actually be provisioned within a CloudFormation account.
+
+Adapted (not in the official docs): the source example uses the undefined `identifiers` element and has no `description`; `primaryIdentifier` and a top-level `description` are used instead.
 
 ```json
 {
     "typeName": "myORG::myService::myResource",
+    "description": "An example resource with a single optional property.",
     "properties": {
         "Name": {
             "description": "The name of the resource.",
@@ -57,10 +60,8 @@ Note that this resource schema would require a `handlers` section with the creat
     "createOnlyProperties": [
         "/properties/Name"
     ],
-    "identifiers": [
-        [
-            "/properties/Name"
-        ]
+    "primaryIdentifier": [
+        "/properties/Name"
     ],
     "additionalProperties": false
 }
@@ -148,7 +149,8 @@ To see how users set configuration data for their extensions, see [Configuring e
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-model.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-model.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
-- The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the source minimal example uses `identifiers` (not defined in the resource type schema; see `resource-type-schema.md`, which requires `primaryIdentifier` and a top-level `description`), and its prose names the create, read, and update handlers, whereas `resource-type-schema.md` and the develop page name create, read, and delete as the handlers needed for provisioning. The example and prose are adjusted to match (update is not required).
+- `{{resolve:...}}` in the `pattern` values of the credentials example is a CloudFormation dynamic reference syntax and is kept as written; it is not a placeholder to replace. Other `{{...}}` markers in the guide pages (for example `{{SubnetExport}}` in `resource-type-test.md` and `runtime-update.md`) are either placeholders from the source to replace with your own value, or, when written as `{{resolve:service-name:reference-key}}`, dynamic references that CloudFormation resolves at run time and that must be kept.
 
 ## Related
 

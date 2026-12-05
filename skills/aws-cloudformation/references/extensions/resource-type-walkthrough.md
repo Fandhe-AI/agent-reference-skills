@@ -179,6 +179,9 @@ Now that we have our resource type schema specified, we can start implementing t
 - Adding any necessary dependencies
 - Writing code to implement the various resource operation handlers.
 
+> [!IMPORTANT]
+> The Java handler implementation steps are omitted from this page (see Notes), so this page alone cannot complete creating and deleting the WordPress resource. Follow the official implementation steps in the source walkthrough ([Walkthrough: Develop a resource type](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.html)) for the `CallbackContext`, `CreateHandler`, and `DeleteHandler` code before running the test, submit, and provisioning steps below, which depend on those handlers.
+
 #### Implement the Create handler
 
 With the necessary dependency specified, we can now start writing the handlers that actually implement the resource's functionality. For our example resource, we'll implement just the `create` and `delete` operation handlers.
@@ -631,6 +634,7 @@ $ aws cloudformation delete-stack \
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Required step omitted here: the Java implementation of `CallbackContext`, `CreateHandler`, and `DeleteHandler` (and their unit tests) is not reproduced. The test, submit, and provisioning steps after it need those handlers, so follow the official implementation steps at the source URL first; this page alone does not complete creating and deleting the WordPress resource.
 - Omitted: the Java code blocks and the Maven `pom.xml` dependency step (the `Add dependencies` subsection, which only introduces the Java SDK dependency).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Adapted (not in the official docs): the source says "$ aws cloudformation create-stack "; the line-continuation backslash after `create-stack` is missing in the source, so the following options would run as separate commands, and it is added here.

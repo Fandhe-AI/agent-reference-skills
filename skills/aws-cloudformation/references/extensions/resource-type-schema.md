@@ -205,15 +205,15 @@ Use to specify a specification for key-value pairs.
 Specifies a pattern that properties must match to be valid.
 `allOf`
 The property must contain all of the data structures define here.
-Contains a single schema. A list of schemas is not allowed.
+Contains an array of schemas.
 *Minimum*: 1
 `anyOf`
 The property can contain any number of the data structures define here.
-Contains a single schema. A list of schemas is not allowed.
+Contains an array of schemas.
 *Minimum*: 1
 `oneOf`
 The property must contain only one of the data structures define here.
-Contains a single schema. A list of schemas is not allowed.
+Contains an array of schemas.
 *Minimum*: 1
 `items`
 For properties of type array, defines the data structure of each array item.
@@ -381,6 +381,7 @@ For more information, see [Defining the account-level configuration of an extens
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Corrected from the official docs: the source says that `allOf`, `anyOf`, and `oneOf` contain "a single schema" and that "a list of schemas is not allowed". This contradicts the `oneOf` example with an array of schemas in `resource-type-howtos.md` and JSON Schema draft-07, where these keywords take an array of schemas; the sentence is replaced with "Contains an array of schemas." (`items` keeps the source wording).
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the syntax examples use `|` between alternative values and `...` for omitted parts).
 
 ## Related

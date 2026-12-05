@@ -122,6 +122,7 @@ This topic contains common issues regarding resource type development, and sugge
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Consistency: `resource-type-cli-test.md` describes `--enforce-timeout <value>` the same way (value = read and list threshold, double for create, update, and delete); the fixed 60 / 120 second wording in its source was corrected there.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the Java code blocks (and the sentences that only introduce them).
 
