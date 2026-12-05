@@ -945,29 +945,6 @@ The Amazon EC2 documentation for
 [Windows Instances](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ebs-volumes.html) contains information on how
 to attach and detach your Volumes to/from instances, and how to format them for use.
 
-The following is a sample skeleton of EC2 UserData that can be used to attach a Volume to the Linux instance that it is running on:
-
-Adapted (not in the official docs): the last comment says that the volume is now attached and not mounted, instead of "The volume will now be mounted".
-
-```ts
-declare const instance: ec2.Instance;
-declare const volume: ec2.Volume;
-
-volume.grantAttachVolumeByResourceTag(instance.grantPrincipal, [instance]);
-const targetDevice = '/dev/xvdz';
-instance.userData.addCommands(
-  // Retrieve token for accessing EC2 instance metadata (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html)
-  `TOKEN=$(curl -SsfX PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")`,
-  // Retrieve the instance Id of the current EC2 instance
-  `INSTANCE_ID=$(curl -SsfH "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)`,
-  // Attach the volume to /dev/xvdz
-  `aws --region ${Stack.of(this).region} ec2 attach-volume --volume-id ${volume.volumeId} --instance-id $INSTANCE_ID --device ${targetDevice}`,
-  // Wait until the volume has attached
-  `while ! test -e ${targetDevice}; do sleep 1; done`
-  // The volume will now be attached (not mounted). You may have to add additional code to format the volume if it has not been prepared.
-);
-```
-
 ##### Tagging Volumes
 
 You can configure [tag propagation on volume creation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html#cfn-ec2-instance-propagatetagstovolumeoncreation).
@@ -1306,8 +1283,7 @@ const instance = new ec2.Instance(this, 'Instance', {
 - Corrected from the official docs: the source says "`AmazonLinux2023SsmParameter`"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/machine-image/amazon-linux-2023.ts (tag v2.278.0, checked 2026-12-05) defines the class as `AmazonLinux2023ImageSsmParameter`, as used in the code examples that follow.
 - Corrected from the official docs: the source says "`ipv6AddresseCount`"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/instance.ts (tag v2.278.0, checked 2026-12-05) declares the InstanceProps property as `readonly ipv6AddressCount?: number`, as used in the example.
 - Adapted (not in the official docs): the source says "https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-cloudwatch/README.md"; the link in the VPN metrics sentence is pinned to the tag v2.278.0 (the version this page describes) instead of the moving main branch.
-- Adapted (not in the official docs): the source says "The volume will now be mounted"; attaching a volume does not mount it: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html (retrieved 2026-12-05) says "After you attach an Amazon EBS volume to your instance it is exposed as a block device. You can format the volume with any file system and then mount it.", so the comment in the Attaching Volumes example says that the volume is attached (not mounted).
-- Caution: the Attaching Volumes example waits for `/dev/xvdz` to appear. On instances built on the Nitro System, EBS volumes are exposed as NVMe block devices (`/dev/nvme1n1` and so on) and the `/dev/xvdz` name exists only when the AMI creates a symbolic link from the requested device name; https://docs.aws.amazon.com/ebs/latest/userguide/identify-nvme-ebs-device.html (retrieved 2026-12-05) says that Amazon Linux AMIs later than 2017.09.01 provide a `udev` rule that creates this link. On other AMIs the `while ! test -e` loop does not end; see that page for mapping the NVMe device to the volume ID. The example is a skeleton and the source gives no other wait condition.
+- Omitted: the Attaching Volumes section of the source has a "sample skeleton of EC2 UserData" that attaches the volume with `aws ec2 attach-volume --device /dev/xvdz` and then waits with `while ! test -e ${targetDevice}; do sleep 1; done`; on instances built on the Nitro System EBS volumes are exposed as NVMe block devices (`/dev/nvme1n1` and so on), and https://docs.aws.amazon.com/ebs/latest/userguide/identify-nvme-ebs-device.html (retrieved 2026-12-05) says the link from the requested device name is created by a `udev` rule of Amazon Linux AMIs later than 2017.09.01, so on other AMIs the loop never ends and the rest of the user data does not run. The example also says "The volume will now be mounted", although attaching does not mount a volume (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html). Fixing it would need an NVMe device lookup and a timeout that the source does not have, so the example and its introductory sentence are omitted; see the two EBS pages above for attaching, formatting and mounting a volume.
 - Adapted (not in the official docs): the Graviton examples (`C7G`, `T4G`) use the default x86_64 Amazon Linux image, which cannot launch on arm64 instances; `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is added to each so that the AMI architecture matches the instance type.
 - Adapted (not in the official docs): the `InitPackage.rpm` example fetched an RPM over plain HTTP without integrity verification; it is replaced by `ec2.InitPackage.yum('git')`, which installs from the configured GPG-signed yum repositories. Pinned links point to the tag v2.278.0.
 
