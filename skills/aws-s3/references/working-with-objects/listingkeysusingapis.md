@@ -35,7 +35,7 @@ When you list all of the objects in your bucket, note that you must have the `s3
 The following example uses the `list-objects` command to display the names of all the objects in the specified bucket:  
 
 ```
-aws s3api list-objects --bucket {{text-content}} --query '{{Contents[].{Key: Key, Size: Size}}}'
+aws s3api list-objects --bucket amzn-s3-demo-bucket --query 'Contents[].{Key: Key, Size: Size}'
 ```
 The example uses the `--query` argument to filter the output of `list-objects` down to the key value and size for each object  
 For more information about objects, see [Working with objects in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/uploading-downloading-objects.html).  

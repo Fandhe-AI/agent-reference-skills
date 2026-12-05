@@ -109,7 +109,7 @@ export const main = async ({ bucketName, key }) => {
 **Example**  
 Download a large file.  
 
-Adapted (not in the official docs): the destination is separate from the S3 key and checked to stay inside a download directory, existing files are not overwritten (`flags: "wx"`), the stream is awaited with `pipeline` (backpressure, `finish` / `error`), and errors other than `NoSuchKey` are re-thrown.
+Adapted (not in the official docs): the destination is separate from the S3 key and checked to stay inside a download directory, existing files are not overwritten (`flags: "wx"`), the stream is awaited with `pipeline` (backpressure, `finish` / `error`), and errors other than `NoSuchKey` are re-thrown, and every range request after the first sends the first response's `ETag` as `IfMatch` so an overwrite during the download fails instead of mixing old and new content.
 
 ```javascript
 import { GetObjectCommand, NoSuchKey, S3Client } from "@aws-sdk/client-s3";
@@ -121,11 +121,13 @@ import { pipeline } from "node:stream/promises";
 const s3Client = new S3Client({});
 const oneMB = 1024 * 1024;
 
-export const getObjectRange = ({ bucket, key, start, end }) => {
+export const getObjectRange = ({ bucket, key, start, end, etag }) => {
   const command = new GetObjectCommand({
     Bucket: bucket,
     Key: key,
     Range: `bytes=${start}-${end}`,
+    // Fail with PreconditionFailed if the object changed after the first request.
+    ...(etag ? { IfMatch: etag } : {}),
   });
 
   return s3Client.send(command);
@@ -149,16 +151,19 @@ export const isComplete = ({ end, length }) => end === length - 1;
 // Yields the object body one 1 MB range at a time.
 async function* chunks({ bucket, key }) {
   let rangeAndLength = { start: -1, end: -1, length: -1 };
+  let etag;
 
   while (!isComplete(rangeAndLength)) {
     const { end } = rangeAndLength;
     const nextRange = { start: end + 1, end: end + oneMB };
 
-    const { ContentRange, Body } = await getObjectRange({
+    const { ContentRange, Body, ETag } = await getObjectRange({
       bucket,
       key,
       ...nextRange,
+      etag,
     });
+    etag ??= ETag;
     console.log(`Downloaded bytes ${nextRange.start} to ${nextRange.end}`);
 
     yield await Body.transformToByteArray();
@@ -433,7 +438,7 @@ Alternatively, you can use the following multipart upload client operations dire
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-upload-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-upload-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the original JavaScript download example used the S3 key directly as the local path (a key containing `../` could write outside the intended directory and truncate existing files), ignored `write()` backpressure and never awaited the stream, and swallowed every error other than `NoSuchKey` (leaving a partial file and a successful exit). The `wx` open fails if the file already exists (nothing is removed in that case); on a later failure only the file this run created is removed.
+- Adapted from the official docs: the original JavaScript download example used the S3 key directly as the local path (a key containing `../` could write outside the intended directory and truncate existing files), ignored `write()` backpressure and never awaited the stream, and swallowed every error other than `NoSuchKey` (leaving a partial file and a successful exit). The `wx` open fails if the file already exists (nothing is removed in that case); on a later failure only the file this run created is removed. Range requests after the first send `IfMatch` with the first response's `ETag`; if the key is overwritten mid-download S3 returns `PreconditionFailed` rather than stitching old and new bytes together.
 - Dropped languages: .NET, Go, Java, PHP (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related
