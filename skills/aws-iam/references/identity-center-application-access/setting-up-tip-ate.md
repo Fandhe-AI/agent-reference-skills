@@ -1,0 +1,209 @@
+---
+source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-ate.html
+---
+
+# Setting up trusted identity propagation with Amazon Athena workgroups (legacy experience)
+
+## Signature / Usage
+
+The following procedure walks you through setting up Amazon Athena workgroups for trusted identity propagation.
+
+### Prerequisites
+
+Before you can get started with this tutorial, you'll need to set up the following:
+
+1. [Enable IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html). [Organization instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html) is recommended. For more information, see [Prerequisites and considerations](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overall-prerequisites.html).
+
+1. [Provision the users and groups from your source of identities into IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/tutorials.html).
+
+1. This configuration requires [Amazon EMR Studio](https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-emr.html), [AWS Lake Formation](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-lf.html), and [Amazon S3 Access Grants](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-s3.html).
+
+### Setting up trusted identity propagation with Athena
+
+To set up trusted identity propagation with Athena, the Athena administrator must:
+
+1. Review [Considerations and limitations in using IAM Identity Center enabled Athena workgroups](https://docs.aws.amazon.com/athena/latest/ug/workgroups-identity-center.html#workgroups-identity-center-considerations-and-limitations).
+
+1. [Create an IAM Identity Center enabled Athena workgroup](https://docs.aws.amazon.com/athena/latest/ug/workgroups-identity-center.html#workgroups-identity-center-creating-an-identity-center-enabled-athena-workgroup).
+
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-emr.html
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowDefaultEC2SecurityGroupsCreationInVPCWithEMRTags",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateSecurityGroup"
+            ],
+            "Resource": [
+                "arn:aws:ec2:*:*:vpc/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+            }
+        },
+        {
+            "Sid": "AllowAddingEMRTagsDuringDefaultSecurityGroupCreation",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:CreateTags"
+            ],
+            "Resource": "arn:aws:ec2:*:*:security-group/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true",
+                    "ec2:CreateAction": "CreateSecurityGroup"
+                }
+            }
+        },
+        {
+            "Sid": "AllowSecretManagerListSecrets",
+            "Action": [
+                "secretsmanager:ListSecrets"
+            ],
+            "Resource": "*",
+            "Effect": "Allow"
+        },
+        {
+            "Sid": "AllowSecretCreationWithEMRTagsAndEMRStudioPrefix",
+            "Effect": "Allow",
+            "Action": "secretsmanager:CreateSecret",
+            "Resource": "arn:aws:secretsmanager:*:*:secret:emr-studio-*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestTag/for-use-with-amazon-emr-managed-policies": "true"
+                }
+            }
+        },
+        {
+            "Sid": "AllowAddingTagsOnSecretsWithEMRStudioPrefix",
+            "Effect": "Allow",
+            "Action": "secretsmanager:TagResource",
+            "Resource": "arn:aws:secretsmanager:*:*:secret:emr-studio-*"
+        },
+        {
+            "Sid": "AllowPassingServiceRoleForWorkspaceCreation",
+            "Action": "iam:PassRole",
+            "Resource": [
+                "arn:aws:iam::{{111122223333}}:role/service-role/{{AmazonEMRStudio_ServiceRole_Name}}"
+            ],
+            "Effect": "Allow"
+        },
+        {
+            "Sid": "AllowS3ListAndLocationPermissions",
+            "Action": [
+                "s3:ListAllMyBuckets",
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+            ],
+            "Resource": "arn:aws:s3:::*",
+            "Effect": "Allow"
+        },
+        {
+            "Sid": "AllowS3ReadOnlyAccessToLogs",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::aws-logs-{{Your-AWS-Account-ID}}-{{Region}}/elasticmapreduce/*"
+            ],
+            "Effect": "Allow"
+        },
+        {
+            "Sid": "AllowAthenaQueryExecutions",
+            "Effect": "Allow",
+            "Action": [
+                "athena:StartQueryExecution",
+                "athena:GetQueryExecution",
+                "athena:GetQueryResults",
+                "athena:StopQueryExecution",
+                "athena:ListQueryExecutions",
+                "athena:GetQueryResultsStream",
+                "athena:ListWorkGroups",
+                "athena:GetWorkGroup",
+                "athena:CreatePreparedStatement",
+                "athena:GetPreparedStatement",
+                "athena:DeletePreparedStatement"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowGlueSchemaManipulations",
+            "Effect": "Allow",
+            "Action": [
+                "glue:GetDatabase",
+                "glue:GetDatabases",
+                "glue:GetTable",
+                "glue:GetTables",
+                "glue:GetPartition",
+                "glue:GetPartitions"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AllowQueryEditorToAccessWorkGroup",
+            "Effect": "Allow",
+            "Action": "athena:GetWorkGroup",
+            "Resource": "arn:aws:athena:*:{{111122223333}}:workgroup*"
+        },
+        {
+            "Sid": "AllowConfigurationForWorkspaceCollaboration",
+            "Action": [
+                "elasticmapreduce:UpdateEditor",
+                "elasticmapreduce:PutWorkspaceAccess",
+                "elasticmapreduce:DeleteWorkspaceAccess",
+                "elasticmapreduce:ListWorkspaceAccessIdentities"
+            ],
+            "Resource": "*",
+            "Effect": "Allow",
+            "Condition": {
+                "StringEquals": {
+                    "elasticmapreduce:ResourceTag/creatorUserId": "${aws:userId}"
+                }
+            }
+        },
+        {
+            "Sid": "DescribeNetwork",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeVpcs",
+                "ec2:DescribeSubnets",
+                "ec2:DescribeSecurityGroups"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "ListIAMRoles",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListRoles"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AssumeRole",
+            "Effect": "Allow",
+            "Action": [
+                "sts:AssumeRole"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-ate.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-ate.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-emr.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy includes the Amazon Athena permissions of the legacy-experience setup.
+- Caution: the example is intentionally broad (`"Resource": "*"` and wildcard ARNs in several `Allow` statements, for example for Secrets Manager, Athena, AWS Glue, and Amazon EC2 describe actions); narrow the resources and the `{{...}}` placeholders to your own environment before real use.
+
+## Related
+
+- [identity-center-application-access](./README.md)
+- [Trusted identity propagation with Amazon Athena (legacy experience)](./tip-usecase-ate.md)
