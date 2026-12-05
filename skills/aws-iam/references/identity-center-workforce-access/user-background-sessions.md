@@ -71,4 +71,3 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sso
 - [identity-center-workforce-access](./README.md)
 - [Understanding authentication sessions in IAM Identity Center](./authconcept.md)
 - [View and end active sessions for your workforce users](./end-active-sessions.md)
-- [User interactive sessions](./user-interactive-sessions.md)

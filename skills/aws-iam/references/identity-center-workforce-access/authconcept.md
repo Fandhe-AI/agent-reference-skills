@@ -147,7 +147,6 @@ This table summarizes how changes to user permissions and group memberships affe
 ## Related
 
 - [identity-center-workforce-access](./README.md)
-- [User interactive sessions](./user-interactive-sessions.md)
 - [User background sessions](./user-background-sessions.md)
 - [View and end active sessions for your workforce users](./end-active-sessions.md)
 - [Disable user access to AWS accounts and applications in IAM Identity Center](./disableuser.md)

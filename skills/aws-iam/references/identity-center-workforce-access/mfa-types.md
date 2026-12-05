@@ -211,10 +211,10 @@ Any TOTP-compliant application will work with IAM Identity Center MFA. The follo
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-mfa.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-mfa.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "MFA for Identity Center directory users" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-register-device.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-register-device.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Register an MFA device for users" (the source page has no code of its own).
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-manage-device.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-manage-device.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Renaming and deleting MFA devices" (the source page has no code of its own).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-allow-user-registration.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-allow-user-registration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Allow users to register their own MFA devices" (the source page has no code of its own).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed sign-in event records a successful verification with a virtual authenticator app (TOTP).
 
 ## Related
 
 - [identity-center-workforce-access](./README.md)
 - [Prompt users for MFA](./mfa-getting-started.md)
-- [Configure MFA device enforcement](./how-to-configure-mfa-device-enforcement.md)

@@ -83,6 +83,35 @@ When you create users with the [CreateUser](https://docs.aws.amazon.com/singles
 > [!NOTE]
 > If you use trusted identity propagation with an IAM identity provider and you turn on this setting, users can sign in to the AWS access portal with an IAM Identity Center credential. If you want your users to sign in only through your IAM identity provider, don't turn on this setting. For more information, see [Trusted identity propagation with an IAM identity provider](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-enabling.html#tip-iam-federation).
 
+### Managing access for users in the Identity Center directory
+
+Learn how to manage passwords and multi-factor authentication (MFA) for users in the IAM Identity Center directory. These security features help protect user accounts.
+
+> [!NOTE]
+> These features do not apply to Active Directory users or external identity provider users.
+
+Administrators can manage both passwords and MFA through the IAM Identity Center console. These security features work only with the built-in Identity Center directory.
+
+#### Password management
+
+Password management includes these capabilities:
+- Reset passwords with email instructions
+- Generate one-time passwords
+- Configure automatic email verification for API-created users
+
+AWS enforces fixed security requirements, including complexity rules and password reuse restrictions.
+
+#### MFA
+
+MFA is enabled by default and supports up to eight devices per user.
+
+Supported device types include:
+- Authenticator apps
+- Security keys
+- Built-in biometric authenticators
+
+Administrators can register and manage MFA devices for users.
+
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/addusers.html
 
 ```
@@ -108,5 +137,4 @@ aws identitystore create-user \
 ## Related
 
 - [identity-center-workforce-access](./README.md)
-- [Managing access for users in the Identity Center directory](./managing-workforce-access-identity-center-directory.md)
 - [Available MFA types for IAM Identity Center](./mfa-types.md)

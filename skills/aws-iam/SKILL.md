@@ -44,7 +44,7 @@ skills/aws-iam/
     reference/                    # 手書きガイド: ARN・IAM identifiers・quotas・dual-stack endpoint・interface VPC endpoints・STS の VPC endpoint policy・federated access の VPC condition key・IAM と連携するサービス一覧・SigV4 署名・IAM JSON ポリシー要素・condition operators・context key・ポリシー変数・評価ロジック・文法・job function 用 managed policies・global condition keys・IAM / STS condition keys（OIDC プロバイダー別・SAML・STS）（README + 52）
     identity-center-getting-started/  # 手書きガイド（IAM Identity Center User Guide）: 概要・quotas・前提条件・Region・instance・SCP・有効化・identity source・外部 IdP チュートリアル（README + 23）
     identity-center-set-up-your-workforce/  # 手書きガイド（IAM Identity Center User Guide）: ユーザー・グループ・identity source の変更・外部 IdP（SAML / SCIM）・automatic provisioning・SAML 証明書・Microsoft AD・属性マッピング・configurable AD sync（sync scope・一時停止）・Identity Center directory のユーザー / グループ管理（README + 28）
-    identity-center-workforce-access/  # 手書きガイド（IAM Identity Center User Guide）: 認証セッション・セッション時間・再認証・ユーザーアクセスの無効化と SCP による拒否・Identity Center directory のパスワード・MFA（README + 16）
+    identity-center-workforce-access/  # 手書きガイド（IAM Identity Center User Guide）: 認証セッション・セッション時間・再認証・ユーザーアクセスの無効化と SCP による拒否・Identity Center directory のパスワード・MFA（README + 9）
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       <prefix>.md                 全 prefix は README
