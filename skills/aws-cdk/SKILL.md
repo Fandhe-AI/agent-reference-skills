@@ -7,9 +7,9 @@ user-invocable: false
 
 # aws-cdk
 
-AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜15 部（14 カテゴリ 150 ページ）**。
+AWS (Amazon Web Services) の AWS CDK (Cloud Development Kit) v2 の Developer Guide を収録するスキル。**現時点で収録しているのは手書きガイドの第 1〜16 部（14 カテゴリ 157 ページ）**。
 
-- Construct Library のモジュール README は `aws-cdk-lib`（コア・2 分割）・`assertions`、および `aws-acmpca` から `aws-codestarnotifications` までのアルファベット順のモジュール（`aws-bedrockagentcore` は 3 分割、`aws-cloudfront` は 2 分割、`aws-codepipeline-actions` は 2 分割。一覧は `references/construct-library/README.md`）。未収録: 残りのガイドとモジュール
+- Construct Library のモジュール README は `aws-cdk-lib`（コア・2 分割）・`assertions`、および `aws-acmpca` から `aws-dynamodb` までのアルファベット順のモジュール（`aws-bedrockagentcore` は 3 分割、`aws-cloudfront` は 2 分割、`aws-codepipeline-actions` は 2 分割、`aws-cognito` は 2 分割、`aws-dynamodb` は 2 分割。一覧は `references/construct-library/README.md`）。未収録: 残りのガイドとモジュール
 - 公式の短いページ 8 件は関連ページの `###` の節に統合してある。統合した URL は統合先の `## Notes` の `- Source:` 行にある
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
@@ -68,7 +68,7 @@ skills/aws-cdk/
 | Toolkit Library でプログラムから synth / deploy / destroy / watch、cloud assembly source、メッセージ（IoHost）と interaction、CI/CD 例を知りたい | cdk-toolkit-library | [references/cdk-toolkit-library/README.md](references/cdk-toolkit-library/README.md) |
 | `sam local` / `sam build`・AWS Emulator で CDK app をローカルテストしたい | tools-that-work-with-the-cdk | [references/tools-that-work-with-the-cdk/README.md](references/tools-that-work-with-the-cdk/README.md) |
 | CDK の IAM・bootstrap ロール権限・least privilege のベストプラクティスを知りたい | security | [references/security/README.md](references/security/README.md) |
-| `aws-cdk-lib` コア（Stack synthesizer・cross-stack 参照の strength・Duration / Size・SecretValue・ARN・custom resource provider・CfnOutput / CfnParameter / CfnMapping・RemovalPolicies・Annotations・Mixins・Aspects）、`assertions`（`Template`・`Match`・`Capture`）、ACM PCA・API Gateway（`RestApi`・`HttpApi`・authorizer）・AppConfig・Application Auto Scaling・App Mesh・AppSync・EC2 Auto Scaling・Backup・Batch・Bedrock・AgentCore・ACM（Certificate Manager）・AWS Chatbot・CloudFront（Distribution・Lambda@Edge・CloudFront Functions・Origins の S3 / OAC・ALB・VPC origin・Function URL）・CloudTrail（`Trail`）・CloudWatch（Metric・Alarm・Dashboard・alarm actions）・CodeBuild（Project・source・build environment・report group）・CodeCommit・CodeDeploy（EC2 / Lambda / ECS deployment group・config）・CodeGuru Profiler・CodePipeline（Pipeline・stage・trigger・variable）・CodePipeline Actions（source / build / deploy / approval / invoke / Commands）・CodeStar Notifications の README を知りたい | construct-library | [references/construct-library/README.md](references/construct-library/README.md) |
+| `aws-cdk-lib` コア（Stack synthesizer・cross-stack 参照の strength・Duration / Size・SecretValue・ARN・custom resource provider・CfnOutput / CfnParameter / CfnMapping・RemovalPolicies・Annotations・Mixins・Aspects）、`assertions`（`Template`・`Match`・`Capture`）、ACM PCA・API Gateway（`RestApi`・`HttpApi`・authorizer）・AppConfig・Application Auto Scaling・App Mesh・AppSync・EC2 Auto Scaling・Backup・Batch・Bedrock・AgentCore・ACM（Certificate Manager）・AWS Chatbot・CloudFront（Distribution・Lambda@Edge・CloudFront Functions・Origins の S3 / OAC・ALB・VPC origin・Function URL）・CloudTrail（`Trail`）・CloudWatch（Metric・Alarm・Dashboard・alarm actions）・CodeBuild（Project・source・build environment・report group）・CodeCommit・CodeDeploy（EC2 / Lambda / ECS deployment group・config）・CodeGuru Profiler・CodePipeline（Pipeline・stage・trigger・variable）・CodePipeline Actions（source / build / deploy / approval / invoke / Commands）・CodeStar Notifications・Cognito（User Pool・App Client・Identity Pool）・AWS Config（managed / custom rule）・DocumentDB（`DatabaseCluster`）・DynamoDB（`TableV2`・global tables・GSI・Streams・resource policy）の README を知りたい | construct-library | [references/construct-library/README.md](references/construct-library/README.md) |
 | サポート対象の Node.js の版、usage data・CLI telemetry の収集と opt out を知りたい | versioning-and-stability / telemetry | [references/versioning-and-stability/README.md](references/versioning-and-stability/README.md) / [references/telemetry/README.md](references/telemetry/README.md) |
 
 `samples/` と `scripts/` は本スキルに無い。
@@ -79,6 +79,7 @@ skills/aws-cdk/
 - Google Cloud の Infrastructure as Code（Terraform / Infrastructure Manager）は `gcp-iac`
 - CDK for Terraform（CDKtf）・CDK for Kubernetes（CDK8s）・Projen は対象外（CDK と同じ Construct Programming Model を使う別ツール）
 - Lambda を使うサンプルの AWS Lambda は AWS のサービスで、Cloudflare Workers・Vercel・Cloud Run functions は `cloudflare-workers`・`vercel`・`gcp-run`
+- DynamoDB のテーブル API は `aws-dynamodb`、`upstash`（Redis）・`gcp-databases-nosql` とは別
 - コンテナイメージのビルドは `docker`、AWS CLI のコマンドは `aws-cli`、IAM は `aws-iam`
 - IAM Identity Center の設定は GitHub OIDC の `github-docs`、`anthropic-admin-platform` / `openai-platform-ops` の SSO とは別
 - AWS が公開している同名のエージェントスキル（`npx skills add https://github.com/aws/agent-toolkit-for-aws --skill aws-cdk` で入る）は本スキルとは別物
