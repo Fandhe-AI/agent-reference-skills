@@ -46,11 +46,11 @@ The `AWS::*::Bucket*` might resolve to any of the following concrete resource ty
 - `AWS::Lightsail::Bucket`
 - `AWS::S3::Bucket`
 - `AWS::S3::BucketPolicy`
-- `AWS::S3Outpost::Bucket`
-- `AWS::S3Outpost::BucketPolicy`
+- `AWS::S3Outposts::Bucket`
+- `AWS::S3Outposts::BucketPolicy`
 
 **Example : Examples of target name wildcards in Hook configuration schemas**
-The following example configuration invokes the Hook for `CREATE` operations on all Amazon S3 resource types, and for `UPDATE` operations on all named table resource types, such as `AWS::DynamobDB::Table` or `AWS::Glue::Table`.
+The following example configuration invokes the Hook for `CREATE` operations on all Amazon S3 resource types, and for `UPDATE` operations on all named table resource types, such as `AWS::DynamoDB::Table` or `AWS::Glue::Table`.
 
 ```json
 {
@@ -77,7 +77,7 @@ The following example configuration invokes the Hook for `CREATE` operations on 
    }
 }
 ```
-The following example configuration invokes the Hook for `CREATE` and `UPDATE` operations on all Amazon S3 resource types, and also for `CREATE` and `UPDATE` operations on all named table resource types, such as `AWS::DynamobDB::Table` or `AWS::Glue::Table`.
+The following example configuration invokes the Hook for `CREATE` and `UPDATE` operations on all Amazon S3 resource types, and also for `CREATE` and `UPDATE` operations on all named table resource types, such as `AWS::DynamoDB::Table` or `AWS::Glue::Table`.
 
 ```json
 {
@@ -344,6 +344,7 @@ The following Hook includes one stack name wildcard and one stack role wildcard.
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/wildcard-hook-targets.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/wildcard-hook-targets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: in the `Include` specific roles example and the `Exclude` specific roles example the second pattern is written `"arn:*:iam::123456789012:role/*` without a closing quote, which is not valid JSON. The closing quote is added, matching the same pattern in the combined example later on this page.
+- Corrected from the official docs: the source writes `AWS::S3Outpost::Bucket` / `AWS::S3Outpost::BucketPolicy` and `AWS::DynamobDB::Table`; the actual resource type names are `AWS::S3Outposts::Bucket` / `AWS::S3Outposts::BucketPolicy` and `AWS::DynamoDB::Table`, so they are corrected (including the `AWS::S3Outposts::*` wildcard).
 
 ## Related
 

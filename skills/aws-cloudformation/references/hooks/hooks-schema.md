@@ -179,7 +179,7 @@ The Java and the Python walkthroughs use the following code example. The followi
                 "description":"Encryption algorithm for SSE",
                 "default":"AES256",
                 "type":"string",
-                "pattern": "[a-zA-Z]*[1-9]"
+                "pattern": "^(AES256|aws:kms|aws:kms:dsse)$"
             }
         },
         "required":[
@@ -249,7 +249,7 @@ The following example is a schema that uses the `STACK` and `CHANGE_SET` for `ta
                 "description":"Encryption algorithm for SSE",
                 "default":"AES256",
                 "type":"string",
-                "pattern": "[a-zA-Z]*[1-9]"
+                "pattern": "^(AES256|aws:kms|aws:kms:dsse)$"
             }
         },
         "required":[
@@ -288,6 +288,7 @@ The following example is a schema that uses the `STACK` and `CHANGE_SET` for `ta
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-schema.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `encryptionAlgorithm` property is written with `"pattern": "[a-zA-Z]*[1-9]"`, which requires a digit and therefore rejects the KMS value `aws:kms` that the surrounding Hook examples use. The pattern is replaced with `^(AES256|aws:kms|aws:kms:dsse)$` (the S3 server-side encryption algorithm values) in both schema examples.
 
 ## Related
 

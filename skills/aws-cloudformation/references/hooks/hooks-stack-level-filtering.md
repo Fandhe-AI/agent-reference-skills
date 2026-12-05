@@ -205,7 +205,7 @@ If the stack names are instead added to the `Exclude` list, the Hook is invoked 
 
 #### Example 3: Combining include and exclude
 
-If `Include` and `Exclude` lists aren't specified, the Hook is only invoked on the stacks in the `Include` that aren't in the `Exclude` list. In the following example, the Hook is only invoked on `stack-test-3`.
+If `Include` and `Exclude` lists are specified, the Hook is only invoked on the stacks in the `Include` that aren't in the `Exclude` list. In the following example, the Hook is only invoked on `stack-test-3`.
 
 ```json
 {
@@ -307,6 +307,7 @@ The following Hook includes three stack names, and one stack role. Because the `
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-stack-level-filtering.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-stack-level-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the source says "If `Include` and `Exclude` lists aren't specified", which contradicts the rest of the sentence (it describes the behavior when both lists are specified); it is corrected to "are specified".
 
 ## Related
 
