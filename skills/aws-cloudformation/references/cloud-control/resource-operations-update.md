@@ -29,10 +29,12 @@ When using the `update-resource` command, you can specify the patch document inl
 
 The following example updates the retention policy of an [`AWS::Logs::LogGroup`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-loggroup.html) resource named `CloudControlApiLogGroup` to 90 days.
 
+Adapted (not in the official docs): the patch document `path` is changed from `RetentionInDays` to `/RetentionInDays` (JSON Pointer, RFC 6902).
+
 ```bash
 $ aws cloudcontrol update-resource --type-name AWS::Logs::LogGroup \
     --identifier CloudControlApiLogGroup \
-    --patch-document '[{"op":"replace","path":"RetentionInDays","value":90}]'
+    --patch-document '[{"op":"replace","path":"/RetentionInDays","value":90}]'
 ```
 
 ### How Cloud Control API updates resources
@@ -73,7 +75,7 @@ The `update-resource` command returns a `ProgressEvent` object that you can use 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16)
-- Source inconsistency: the CLI example uses `"path":"RetentionInDays"` (no leading slash), while the test and replace example uses `"path": "/RetentionInDays"`. Both are reproduced as in the source and the source does not say which form is required.
+- Adapted from the official docs: the CLI example in the source uses `"path":"RetentionInDays"` (no leading slash), while the test and replace example uses `"path": "/RetentionInDays"`. The patch document is a JSON Patch (RFC 6902), whose `path` is a JSON Pointer that starts with `/`, so the CLI example is changed to `/RetentionInDays`.
 
 ## Related
 

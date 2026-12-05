@@ -97,14 +97,16 @@ Next, update your log group to double the retention policy to 180 days.
    - Specify `identifier` as the `identifier` property value returned in the `ProgressEvent` object when you created the resource. In this case, it's `CloudControlExample`, the name you specified for the log group.
    - Specify the `patch-document` parameter as a string containing JSON that represents a replacement operation that updates the retention policy to 180 days.
 
-     `[{"op": "replace", "path": "RetentionInDays", "value": 180}]`
+     `[{"op": "replace", "path": "/RetentionInDays", "value": 180}]`
 
      For detailed information about composing patch documents, see [Composing the patch document](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.html#resource-operations-update-patch).
+
+   Adapted (not in the official docs): the patch document `path` is changed from `RetentionInDays` to `/RetentionInDays` (JSON Pointer, RFC 6902).
 
    ```bash
    $ aws cloudcontrol update-resource --type-name AWS::Logs::LogGroup \
        --identifier CloudControlExample \
-       --patch-document '[{"op": "replace", "path": "RetentionInDays", "value":180}]'
+       --patch-document '[{"op": "replace", "path": "/RetentionInDays", "value":180}]'
    ```
 
    Cloud Control API returns a `ProgressEvent` object that contains information about the status of your resource operation request.
@@ -226,6 +228,7 @@ Finally, delete your log group to clean up from this tutorial.
 
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/getting-started.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16)
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/setting-up.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16): merged as "Setting up AWS Cloud Control API" (decision 2026-12-02).
+- Corrected from the official docs: the GetResource example in the source uses `ResourceModel` inside `ResourceDescription`, but that shape defines `Identifier` and `Properties` (see references/api/cloudcontrol/shapes-1.md); `ResourceModel` is a ProgressEvent field. The patch document `path` values are changed to `/RetentionInDays` (JSON Pointer, RFC 6902).
 - Omitted: the Topics link list and the Next steps section (links to pages in this category).
 - The Step 5 command deletes the CloudControlExample log group (`aws cloudcontrol delete-resource`).
 - Caution: the output examples are shown as in the source and are not valid JSON as written (single-quoted string values, trailing comma).
