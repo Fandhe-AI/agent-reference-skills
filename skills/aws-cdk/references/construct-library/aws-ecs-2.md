@@ -1069,6 +1069,8 @@ to the task definition.
 This maps to Tty option in the ["Create a container section"](https://docs.docker.com/engine/api/v1.38/#operation/ContainerCreate)
 of the [Docker Remote API](https://docs.docker.com/engine/api/v1.38/) and the --tty option to [`docker run`](https://docs.docker.com/engine/reference/commandline/run/).
 
+Adapted (not in the official docs): `memoryLimitMiB: 512` is added because an EC2 container definition requires a memory limit or reservation.
+
 ```ts
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
 taskDefinition.addContainer('TheContainer', {
@@ -1084,6 +1086,8 @@ You can disable the
 [container image "version consistency"](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html#deployment-container-image-stability)
 feature of ECS service deployments on a per-container basis.
 
+Adapted (not in the official docs): `memoryLimitMiB: 512` is added because an EC2 container definition requires a memory limit or reservation.
+
 ```ts
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
 taskDefinition.addContainer('TheContainer', {
@@ -1097,6 +1101,8 @@ taskDefinition.addContainer('TheContainer', {
 
 You can specify a container `ulimits` by specifying them in the `ulimits` option while adding the container
 to the task definition.
+
+Adapted (not in the official docs): `memoryLimitMiB: 512` is added because an EC2 container definition requires a memory limit or reservation.
 
 ```ts
 const taskDefinition = new ecs.Ec2TaskDefinition(this, 'TaskDef');
@@ -1232,6 +1238,7 @@ Valid values:
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Adapted (not in the official docs): `allowedInstanceTypes` is `['g4dn.*']` instead of `['m5.*', 'c5.*']` because the source also requires `acceleratorCountMin: 1` with an NVIDIA GPU, which no m5 or c5 instance type satisfies; g4dn instances have NVIDIA T4 GPUs.
+- Adapted (not in the official docs): `memoryLimitMiB: 512` is added to the `pseudoTerminal`, `versionConsistency` and `ulimits` examples because an EC2 container definition requires a memory limit or reservation.
 - Part 2 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs-readme.html
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged. Part 2 holds the source lines 1252-2491.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCapacityProvider ↔ AWS::ECS::CapacityProvider, CfnCluster ↔ AWS::ECS::Cluster, CfnClusterCapacityProviderAssociations ↔ AWS::ECS::ClusterCapacityProviderAssociations, CfnDaemon ↔ AWS::ECS::Daemon, CfnDaemonTaskDefinition ↔ AWS::ECS::DaemonTaskDefinition, CfnExpressGatewayService ↔ AWS::ECS::ExpressGatewayService, CfnGateway ↔ AWS::ECS::Gateway, CfnGatewayClusterAssociations ↔ AWS::ECS::GatewayClusterAssociations, CfnPrimaryTaskSet ↔ AWS::ECS::PrimaryTaskSet, CfnService ↔ AWS::ECS::Service, CfnTaskDefinition ↔ AWS::ECS::TaskDefinition, CfnTaskSet ↔ AWS::ECS::TaskSet.

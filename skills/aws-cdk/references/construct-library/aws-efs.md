@@ -23,11 +23,14 @@ all of the Availability Zones in the AWS Region where it is created. Learn more 
 
 A Virtual Private Cloud (VPC) is required to create an Amazon EFS file system.
 The following example creates a file system that is encrypted at rest, running in `General Purpose`
-performance mode, and `Bursting` throughput mode and does not transition files to the Infrequent
+performance mode, and `Bursting` throughput mode (the example below uses `Elastic`, see the Adapted line) and does not transition files to the Infrequent
 Access (IA) storage class.
+
+Adapted (not in the official docs): `throughputMode: efs.ThroughputMode.ELASTIC` is added because transitioning files to Archive requires Elastic throughput; the default Bursting mode is not valid with `transitionToArchivePolicy`.
 
 ```ts
 const fileSystem = new efs.FileSystem(this, 'MyEfsFileSystem', {
+  throughputMode: efs.ThroughputMode.ELASTIC,
   vpc: new ec2.Vpc(this, 'VPC'),
   lifecyclePolicy: efs.LifecyclePolicy.AFTER_14_DAYS, // files are not transitioned to infrequent access (IA) storage by default
   performanceMode: efs.PerformanceMode.GENERAL_PURPOSE, // default
@@ -313,7 +316,7 @@ const fileSystem =  new efs.FileSystem(this, 'EfsFileSystem', {
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessPoint ↔ AWS::EFS::AccessPoint, CfnFileSystem ↔ AWS::EFS::FileSystem, CfnMountTarget ↔ AWS::EFS::MountTarget.
 - Caution: the file system policy example uses `resources: ['*']` with an `AccountRootPrincipal`, and three role examples use `assumedBy: new iam.ServicePrincipal('ec2.amazonaws.com')`; these are illustrative and broader than a production policy should be; the trusted principal of the roles is limited to `ec2.amazonaws.com`, but the attached permissions are still broad; restrict principals and resources. `allowAnonymousAccess: true` also allows clients that do not authenticate with IAM.
-- Corrected from the official docs: the source ends the user data with `mount -a -t efs,nfs4 defaults`, where `defaults` is an extra positional argument that `mount -a` does not accept, so it is removed. The source uses `new iam.AnyPrincipal()` as the trusted principal of the three role examples, which lets any principal assume the role and receive EFS access; it is replaced with `iam.ServicePrincipal('ec2.amazonaws.com')`. The source sets `transitionToArchivePolicy` to `AFTER_14_DAYS`, the same value as `lifecyclePolicy` (IA); Archive must come after IA, so it is `AFTER_90_DAYS`.
+- Corrected from the official docs: the source ends the user data with `mount -a -t efs,nfs4 defaults`, where `defaults` is an extra positional argument that `mount -a` does not accept, so it is removed. The source uses `new iam.AnyPrincipal()` as the trusted principal of the three role examples, which lets any principal assume the role and receive EFS access; it is replaced with `iam.ServicePrincipal('ec2.amazonaws.com')`. The source sets `transitionToArchivePolicy` to `AFTER_14_DAYS`, the same value as `lifecyclePolicy` (IA); Archive must come after IA, so it is `AFTER_90_DAYS`. The Archive transition also requires Elastic throughput, so `throughputMode: efs.ThroughputMode.ELASTIC` is added to that example.
 - Caution: the Deleting example sets `removalPolicy: RemovalPolicy.DESTROY`, which deletes the file system and its data when the stack is deleted; the default keeps it.
 - Caution: the User Data example runs as root through cloud-init, and appends to `/etc/fstab` and mounts the file system; `yum` commands apply to Amazon Linux (the Ubuntu variants are in the comments).
 - Distance: mounting an EFS file system from AWS Lambda uses the aws-lambda skill, and the counterparts on other platforms are the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

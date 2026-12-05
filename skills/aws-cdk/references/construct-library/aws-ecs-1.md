@@ -162,7 +162,7 @@ if the AMI has been updated since the last deployment.
 If task draining is enabled, ECS will transparently reschedule tasks on to the new
 instances before terminating your old instances. If you have disabled task draining,
 the tasks will be terminated along with the instance. To prevent that, you
-can pick a non-updating AMI by passing `cacheInContext: true`, but be sure
+can pick a non-updating AMI by passing `cachedInContext: true`, but be sure
 to periodically update to the latest AMI manually by using the [CDK CLI
 context management commands](https://docs.aws.amazon.com/cdk/latest/guide/context.html):
 
