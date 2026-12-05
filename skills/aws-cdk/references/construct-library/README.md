@@ -46,3 +46,8 @@
 | Amazon DocumentDB Construct Library | To set up a clustered DocumentDB database, define a `DatabaseCluster`. | [aws-docdb.md](./aws-docdb.md) |
 | Amazon DynamoDB Construct Library (part 1 of 2) | The DynamoDB construct library has two table constructs - `Table` and `TableV2`. | [aws-dynamodb-1.md](./aws-dynamodb-1.md) |
 | Amazon DynamoDB Construct Library (part 2 of 2) | The DynamoDB construct library has two table constructs - `Table` and `TableV2`. | [aws-dynamodb-2.md](./aws-dynamodb-2.md) |
+| Amazon EC2 Construct Library (part 1 of 3) | The `aws-cdk-lib/aws-ec2` package contains primitives for setting up networking and instances. | [aws-ec2-1.md](./aws-ec2-1.md) |
+| Amazon EC2 Construct Library (part 2 of 3) | The `aws-cdk-lib/aws-ec2` package contains primitives for setting up networking and instances. | [aws-ec2-2.md](./aws-ec2-2.md) |
+| Amazon EC2 Construct Library (part 3 of 3) | The `aws-cdk-lib/aws-ec2` package contains primitives for setting up networking and instances. | [aws-ec2-3.md](./aws-ec2-3.md) |
+| Amazon ECR Construct Library | This package contains constructs for working with Amazon Elastic Container Registry. | [aws-ecr.md](./aws-ecr.md) |
+| AWS CDK Docker Image Assets | This module allows bundling Docker images as assets. | [aws-ecr-assets.md](./aws-ecr-assets.md) |
