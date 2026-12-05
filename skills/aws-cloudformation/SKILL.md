@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜16 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜17 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -26,6 +26,7 @@ skills/aws-cloudformation/
     overview/                     # 概要・クォータ等（README + 12 ページ）
     getting-started/              # 仕組み・書式・最初のスタック（README + 4 ページ）
     template-sections/            # テンプレートの各セクション（README + 12 ページ）
+    template-reference/           # 組み込み関数（README + 14 ページ）
     cloudformation-validate/      # 検証ツール（README + 5 ページ）
     iac-generator/                # IaC generator（README + 7 ページ）
     get-values-stored-in-other-services/  # dynamic references（README + 4 ページ）
@@ -65,6 +66,7 @@ skills/aws-cloudformation/
 | CloudFormation とは・ベストプラクティス・クォータ・トラブルシューティング・各機能の概要を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | 仕組み・テンプレートの書式（YAML / JSON）・正規表現・最初のスタック作成を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | テンプレートのセクション（Resources・Parameters・Outputs・Mappings・Metadata・Rules・Conditions・Transform 等）を書きたい | template-sections | [references/template-sections/README.md](references/template-sections/README.md) |
+| 組み込み関数（Fn::GetAtt・Fn::Join・Fn::FindInMap・Fn::ForEach・Fn::If 等の condition functions・Fn::GetStackOutput・Fn::ImportValue 等）を使いたい | template-reference | [references/template-reference/README.md](references/template-reference/README.md) |
 | テンプレートを検証したい（cfn-lint・Guard・Language Server・template studio） | cloudformation-validate | [references/cloudformation-validate/README.md](references/cloudformation-validate/README.md) |
 | IaC generator でスキャンしてテンプレート化したい | iac-generator | [references/iac-generator/README.md](references/iac-generator/README.md) |
 | SSM Parameter Store・Secrets Manager の値を dynamic references で参照したい | get-values-stored-in-other-services | [references/get-values-stored-in-other-services/README.md](references/get-values-stored-in-other-services/README.md) |
@@ -98,6 +100,7 @@ skills/aws-cloudformation/
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。Cloud Control は `models/cloudcontrol/service/2021-09-30/cloudcontrol-2021-09-30.json`、CloudFormation は `models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json`
 - operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`cloudcontrol` の operation ページは `not listed`。`references/iam-actions/` の表は `list_cloudcontrol.html` と `list_cloudformation.html` の 2 節を併合したもの
 - 手書きガイド: AWS CloudFormation User Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS CloudFormation Template Reference Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - ポリシー例: CloudFormation User Guide の `control-access-with-iam.html`（取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloudcontrol`・`cloudformation` ページ
