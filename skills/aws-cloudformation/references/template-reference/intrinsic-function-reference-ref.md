@@ -44,20 +44,12 @@ Syntax for the short form:
    {{IntrinsicFunction}}
 ```
 
-### Parameters
-
-logicalName  
-The logical name of the resource or parameter you want to reference.
-
-IntrinsicFunction  
-The intrinsic function that resolves to a valid string. It should contain references to parameters or identifiers, and should not contain resource logical identifiers.
-
 ### Return value
 
 The return value of `Ref` depends on the type of entity being referenced:
 - When you specify a parameter's logical name, it returns the value of the parameter. For more information, see [CloudFormation template Parameters syntax](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html).
 - When you specify a resource's logical name, it returns a value that you use to identify that resource. Usually, that's the name of the resource. However, for some resources, an identifier is returned that has another significant meaning in the context of the resource. For example, the `AWS::EC2::EIP` resource returns the IP address, and the `AWS::EC2::Instance` returns the instance ID. For more information about `Ref` return values for a resource, see the documentation for that resource in the [Resource and property reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-template-resource-type-ref.html).
-- When you specify an intrinsic function, it returns the output of that function.
+- When you specify an intrinsic function, CloudFormation resolves the string that the function produces and uses it as the logical name to reference; `Ref` then returns the value for that parameter or resource (see the `AlarmActions` example below, where `Fn::Join` builds the topic name and `Ref` returns the corresponding SNS topic's value).
 
 ### Examples
 
@@ -307,8 +299,16 @@ When you use the [AWS::LanguageExtensions transform](https://docs.aws.amazon.com
 - [`Fn::ToJsonString`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ToJsonString.html)
 - `Ref`
 
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `logicalName` | The logical name of the resource or parameter you want to reference. |
+| `IntrinsicFunction` | The intrinsic function that resolves to a valid string. It should contain references to parameters or identifiers, and should not contain resource logical identifiers. |
+
 ## Notes
 
+- Corrected from the official docs: the page says `Ref` with an intrinsic function "returns the output of that function", which contradicts its own `AlarmActions` example (`Fn::Join` builds the topic's logical name and `Ref` returns that topic's value); the Return value bullet follows the example.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Corrected from the official docs: the YAML logical ID `ProdQueu` is `ProdQueue`, and the alarm dimension uses `Name: QueueName` with the queue name selected through `Fn::If` on the `isProd` condition.
 

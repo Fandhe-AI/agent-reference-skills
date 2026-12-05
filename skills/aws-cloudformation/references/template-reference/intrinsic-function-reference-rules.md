@@ -211,7 +211,7 @@ The following example evaluates to `true` if the referenced security group name 
 
 ### `Fn::RefAll`
 
-Returns all values for a specified parameter type.
+Returns the values of all template parameters declared with the specified parameter type.
 
 #### Declaration
 
@@ -226,7 +226,7 @@ An AWS-specific parameter type, such as `AWS::EC2::SecurityGroup::Id` or `AWS::E
 
 #### Example
 
-The following function returns a list of all VPC IDs for the Region and AWS account in which the stack is being created or updated:
+The following function returns the values of the template parameters declared with the `AWS::EC2::VPC::Id` parameter type (it doesn't enumerate every VPC in the Region and account):
 
 ```json
 "Fn::RefAll" : "AWS::EC2::VPC::Id"
@@ -330,6 +330,7 @@ The `AWS::EC2::SecurityGroup::Id` parameter type or security group IDs.
 
 ## Notes
 
+- Corrected from the official docs: the `Fn::RefAll` example text says it returns all VPC IDs in the Region and account; per the function definition it returns the values of template parameters declared with the given parameter type.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-rules.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the Topics link list (page navigation).
 

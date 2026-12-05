@@ -33,14 +33,6 @@ Syntax for the short form:
 !Select [ {{index}}, {{listOfObjects}} ]
 ```
 
-### Parameters
-
-index  
-The index of the object to retrieve. This must be a value from zero to N-1, where N represents the number of elements in the array.
-
-listOfObjects  
-The list of objects to select from. This list must not be null, nor can it have null entries.
-
 ### Return value
 
 The selected object.
@@ -145,6 +137,13 @@ For the `Fn::Select` list of objects, you can use the following functions:
 - `Fn::If`
 - `Fn::Split`
 - `Ref`
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `index` | The index of the object to retrieve. This must be a value from zero to N-1, where N represents the number of elements in the array. |
+| `listOfObjects` | The list of objects to select from. This list must not be null, nor can it have null entries. |
 
 ## Notes
 

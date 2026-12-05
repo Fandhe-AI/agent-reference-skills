@@ -58,20 +58,6 @@ Syntax for the short form:
 !Sub {{String}}
 ```
 
-### Parameters
-
-`String`  
-A string with variables that CloudFormation substitutes with their associated values at runtime. Write variables as `${{{MyVarName}}}`. Variables can be template parameter names, resource logical IDs, resource attributes, or a variable in a key-value map. If you specify only template parameter names, resource logical IDs, and resource attributes, don't specify a key-value map.  
-If you specify template parameter names or resource logical IDs, such as `${InstanceTypeParameter}`, CloudFormation returns the same values as if you used the `Ref` intrinsic function. If you specify resource attributes, such as `${MyInstance.PublicIp}`, CloudFormation returns the same values as if you used the `Fn::GetAtt` intrinsic function.  
-To write a dollar sign and curly braces (`${}`) literally, add an exclamation point (`!`) after the open curly brace, such as `${!{{Literal}}}`. CloudFormation resolves this text as `${{{Literal}}}`.  
-If you're using a launch template, add a backslash `\` before the dollar sign, such as `\${!Literal}`, otherwise the literal will resolve as an empty string.
-
-`VarName`  
-The name of a variable that you included in the `String` parameter.
-
-`VarValue`  
-The value that CloudFormation substitutes for the associated variable name at runtime.
-
 ### Return value
 
 CloudFormation returns the original string, substituting the values for all the variables.
@@ -263,6 +249,14 @@ For the `VarName` and `VarValue` parameters, you can use the following functions
 - [`Fn::Select`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-select.html)
 - [`Fn::Sub`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-sub.html)
 - [`Ref`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html)
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `String` | A string with variables that CloudFormation substitutes with their associated values at runtime. Write variables as `${{{MyVarName}}}`. Variables can be template parameter names, resource logical IDs, resource attributes, or a variable in a key-value map. If you specify only template parameter names, resource logical IDs, and resource attributes, don't specify a key-value map. If you specify template parameter names or resource logical IDs, such as `${InstanceTypeParameter}`, CloudFormation returns the same values as if you used the `Ref` intrinsic function. If you specify resource attributes, such as `${MyInstance.PublicIp}`, CloudFormation returns the same values as if you used the `Fn::GetAtt` intrinsic function. To write a dollar sign and curly braces (`${}`) literally, add an exclamation point (`!`) after the open curly brace, such as `${!{{Literal}}}`. CloudFormation resolves this text as `${{{Literal}}}`. If you're using a launch template, add a backslash `\` before the dollar sign, such as `\${!Literal}`, otherwise the literal will resolve as an empty string. |
+| `VarName` | The name of a variable that you included in the `String` parameter. |
+| `VarValue` | The value that CloudFormation substitutes for the associated variable name at runtime. |
 
 ## Notes
 

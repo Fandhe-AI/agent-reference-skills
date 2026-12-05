@@ -60,14 +60,6 @@ Syntax for the short form:
     {{Key}}: {{value}}
 ```
 
-### Parameters
-
-`Name`  
-The name of the macro you want to perform the processing.
-
-`Parameters`  
-The list parameters, specified as key-value pairs, to pass to the macro.
-
 ### Return value
 
 The processed template snippet to be included in the processed stack template.
@@ -105,6 +97,13 @@ Fn::Transform:
 None.
 
 CloudFormation passes any intrinsic function calls included in `Fn::Transform` to the specified macro as literal strings.
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `Name` | The name of the macro you want to perform the processing. |
+| `Parameters` | The list parameters, specified as key-value pairs, to pass to the macro. |
 
 ## Notes
 

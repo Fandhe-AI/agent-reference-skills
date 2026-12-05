@@ -73,12 +73,6 @@ Fn::Transform:
 
 For more information, see [`Fn::Transform`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-transform.html).
 
-#### Parameters
-
-`Location`
-
-The location is an Amazon S3 URI, with a specific file name in an S3 bucket. For example, `s3://{{amzn-s3-demo-bucket}}/{{MyFile.yaml}}`.
-
 ### Considerations
 
 When using `AWS::Include`, keep the following considerations in mind. For more considerations about using macros, see [Macros considerations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros-overview.html#template-macros-considerations) in the *AWS CloudFormation User Guide*.
@@ -96,13 +90,16 @@ When using `AWS::Include`, keep the following considerations in mind. For more c
 
 The following examples show how to use the `AWS::Include` transform to execute a wait condition handle. Replace {{amzn-s3-demo-bucket}} with your actual bucket name.
 
+Adapted (not in the official docs): the official snippet uses the `!Ref` short form, which `AWS::Include` does not support in snippets (see Considerations); it is written in the long form `Ref:` here.
+
 First, save a YAML file named `single_wait_condition.yaml` in your S3 bucket with the following contents:
 
 ```yaml
 {{MyWaitCondition}}:
   Type: AWS::CloudFormation::WaitCondition
   Properties:
-    Handle: {{!Ref MyWaitHandle}}
+    Handle:
+      Ref: MyWaitHandle
     Timeout: {{'4500'}}
 ```
 
@@ -140,8 +137,15 @@ Resources:
 
 For more information, see [Create wait conditions in a CloudFormation template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-waitcondition.html) in the *AWS CloudFormation User Guide*.
 
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `Location` | The location is an Amazon S3 URI, with a specific file name in an S3 bucket. For example, `s3://{{amzn-s3-demo-bucket}}/{{MyFile.yaml}}`. |
+
 ## Notes
 
+- Adapted from the official docs: the snippet's `!Ref` short form is written as `Ref:` because `AWS::Include` doesn't support short-form YAML in snippets.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/transform-aws-include.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/transform-aws-include.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 
 ## Related

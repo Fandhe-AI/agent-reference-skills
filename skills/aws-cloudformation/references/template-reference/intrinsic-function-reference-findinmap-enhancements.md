@@ -63,10 +63,6 @@ Syntax for the short form:
   - DefaultValue: {{DefaultValue}}
 ```
 
-### Parameters
-
-With the `AWS::LanguageExtensions` transform, the parameters `MapName`, `TopLevelKey`, `SecondLevelKey`, and `DefaultValue` can each be an intrinsic function, as long as it resolves to a valid value during the transform.
-
 ### Examples
 
 The following examples demonstrate how to use intrinsic functions in the parameters of `Fn::FindInMap` when you add the `AWS::LanguageExtensions` transform.
@@ -124,6 +120,12 @@ You can use the following functions in the parameters of `Fn::FindInMap` with th
 - ``Fn::ToJsonString``
 - ``Fn::Split`` – Unless it's used for the default value, `Fn::Split` must be used in conjunction with intrinsic functions that produce a string, such as ``Fn::Join`` or ``Fn::Select``.
 - ``Ref``
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `MapName`, `TopLevelKey`, `SecondLevelKey`, `DefaultValue` | With the `AWS::LanguageExtensions` transform, each can be an intrinsic function, as long as it resolves to a valid value during the transform. |
 
 ## Notes
 

@@ -32,16 +32,6 @@ Syntax for the short form:
 !Split [ {{delimiter}}, {{source string}} ]
 ```
 
-### Parameters
-
-You must specify both parameters.
-
-delimiter  
-A string value that determines where the source string is divided.
-
-source string  
-The string value that you want to split.
-
 ### Return value
 
 A list of string values.
@@ -113,6 +103,13 @@ For the `Fn::Split` list of values, you can use the following functions:
 - `Fn::Select`
 - `Fn::Sub`
 - `Ref`
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `delimiter` | A string value that determines where the source string is divided. You must specify both parameters. |
+| `source string` | The string value that you want to split. You must specify both parameters. |
 
 ## Notes
 

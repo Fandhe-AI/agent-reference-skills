@@ -33,14 +33,6 @@ Fn::ToJsonString: {{Object}}
 Fn::ToJsonString: {{Array}}
 ```
 
-### Parameters
-
-`Object`  
-The object you want to convert to a JSON string.
-
-`Array`  
-The array you want to convert to a JSON string.
-
 ### Return value
 
 The object or array converted to a JSON string.
@@ -139,6 +131,13 @@ You can use the following functions in the `Fn::ToJsonString` intrinsic function
 - `Fn::Sub`
 - `Fn::ToJsonString`
 - `Ref`
+
+## Options / Props
+
+| Parameter | Description |
+| --- | --- |
+| `Object` | The object you want to convert to a JSON string. |
+| `Array` | The array you want to convert to a JSON string. |
 
 ## Notes
 
