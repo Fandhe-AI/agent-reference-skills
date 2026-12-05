@@ -180,7 +180,7 @@ The `Null` condition limits the Deny to requests that carry a username, so reque
 
 The `PayrollRecords` DynamoDB table should be readable only by two payroll administrators, `example-user-1` and `example-user-2`, even though everyone who uses the `FinanceAnalyst` permission set can read other tables. Attach the following resource-based policy to the table:
 
-Adapted (not in the official docs): `dynamodb:PartiQLSelect` is added to the Action list so that reads through PartiQL (`ExecuteStatement` with SELECT) are restricted as well.
+Adapted (not in the official docs): `dynamodb:PartiQLSelect` is added to the Action list so that reads through PartiQL (`ExecuteStatement` with SELECT) are restricted as well, and the index ARN `table/PayrollRecords/index/*` is added to Resource so that `Query` / `Scan` on secondary indexes are denied too.
 
 ```json
 {
@@ -191,7 +191,10 @@ Adapted (not in the official docs): `dynamodb:PartiQLSelect` is added to the Act
             "Effect": "Deny",
             "Principal": "*",
             "Action": ["dynamodb:GetItem", "dynamodb:BatchGetItem", "dynamodb:Query", "dynamodb:Scan", "dynamodb:PartiQLSelect"],
-            "Resource": "arn:aws:dynamodb:us-east-1:111122223333:table/PayrollRecords",
+            "Resource": [
+                "arn:aws:dynamodb:us-east-1:111122223333:table/PayrollRecords",
+                "arn:aws:dynamodb:us-east-1:111122223333:table/PayrollRecords/index/*"
+            ],
             "Condition": {
                 "StringNotEquals": {
                     "aws:OriginIdentity/Subject": ["example-user-1", "example-user-2"]
@@ -241,7 +244,7 @@ IAM can evaluate the propagated username and other IAM Identity Center context k
 - Omitted: the two-item list of in-page links at the start of "Control access with the identity context" (its `#tip-access-group` / `#tip-access-iam` anchors do not match the headings of this page).
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Control access with the identity context" (decision 2026-12-02).
 - Caution: in the examples that combine `"Null": { "aws:OriginIdentity/Issuer": "false" }` (or the `Subject` key) with `StringNotEquals`, the `Deny` applies only to requests that carry that key. Requests without the key (for example from IAM roles that don't come through IAM Identity Center) are not denied by the statement, so it limits identities from other IAM Identity Center instances but does not by itself block other access paths; an existing `Allow` elsewhere still grants those requests access.
-- Adapted from the official docs: the `PayrollRecords` example also denies `dynamodb:PartiQLSelect`, because PartiQL SELECT statements are authorized by that action rather than by `GetItem` / `Query` / `Scan`, and would otherwise bypass the read restriction.
+- Adapted from the official docs: the `PayrollRecords` example also denies `dynamodb:PartiQLSelect`, because PartiQL SELECT statements are authorized by that action rather than by `GetItem` / `Query` / `Scan`, and would otherwise bypass the read restriction. It also adds the `table/PayrollRecords/index/*` ARN to Resource, because reads on a secondary index are authorized against the index ARN, not the table ARN.
 - Caution: the example is a `Deny` statement with `"Principal": "*"` (and a wildcard `Resource`/`Action` in some examples) whose scope is set only by its `Condition`; it restricts access instead of granting it, so check the identities it applies to (including requests without the username context key) before real use.
 
 ## Related
