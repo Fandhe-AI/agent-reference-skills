@@ -108,12 +108,12 @@ After you've developed and registered your Hook, you can configure your Hook in 
 
   Specify the configuration data for your registered Hook extension in the same account and AWS Region.
 
-  Adapted (not in the official docs): `\` line continuations are added so that the multi-line command runs as a single command in a shell.
+  Adapted (not in the official docs): `\` line continuations are added so that the multi-line command runs as a single command in a shell, and `${{HOOK_TYPE_ARN}}` is corrected to the quoted shell expansion `"${HOOK_TYPE_ARN}"`.
 
   ```sh
   $ aws cloudformation set-type-configuration --region us-west-2 \
     --configuration '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus":"ENABLED","FailureMode":"FAIL","Properties":{"minBuckets": "1","minQueues": "1", "encryptionAlgorithm": "aws:kms"}}}}' \
-    --type-arn ${{HOOK_TYPE_ARN}}
+    --type-arn "${HOOK_TYPE_ARN}"
   ```
 
 > [!IMPORTANT]
@@ -183,6 +183,7 @@ Outputs:
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/registering-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: in the `TypeArn` examples the source writes `...:{{ACCOUNT_ID}}/type/hook/...`, which omits the `:` after the account ID. The `CloudFormation` API model (`TypeArn` pattern `...:[0-9]{12}:type/.+`) and the `grant-iam-permissions-for-hooks` page (`...:123456789012:type/hook/...`) use `:type/hook/`, so the separator is restored in both examples.
 - Adapted from the official docs: the `set-type-configuration` example is a multi-line command without `\` line continuations in the source (the `updating-registered-hook` and `deregistering-hooks` examples use them); they are added.
+- Corrected from the official docs: the source writes `--type-arn ${{HOOK_TYPE_ARN}}` in the `set-type-configuration` example; the doubled braces are not valid shell, so it is written as `--type-arn "${HOOK_TYPE_ARN}"` (quoted to prevent word splitting and pathname expansion).
 - Corrected from the official docs: the source says `--role-arn` is used during the `generate` operation; `--role-arn` is an option of `cfn submit` (not `cfn generate`), so the operation name and link are changed to `submit`.
 - Corrected from the official docs: the source runs `aws cloudformation list-types` without `--visibility` and says it also shows public Hooks; the `ListTypes` API defaults `Visibility` to `PRIVATE`, so `--visibility PRIVATE` is shown and a separate `--visibility PUBLIC --type HOOK` command is added for public Hooks.
 - Caution: the source prose says "the `list-type` output"; the command shown is `list-types`.
