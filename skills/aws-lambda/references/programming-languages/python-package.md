@@ -158,12 +158,6 @@ print(search_path)
 > [!NOTE]
 > Because dependencies in your deployment package or layers take precedence over runtime-included libraries, this can cause version misalignment problems if you include an SDK dependency such as urllib3 in your package without including the SDK as well. If you deploy your own version of a Boto3 dependency, you must also deploy Boto3 as a dependency in your deployment package. We recommend that you package all of your function's dependencies, even if versions of them are included in the runtime.
 
-You can also add dependencies in a separate folder inside your .zip package. For example, you might add a version of the Boto3 SDK to a folder in your .zip package called `common`. When your .zip package is decompressed and mounted, this folder is placed inside the `/var/task` directory. To use a dependency from a folder in your .zip deployment package in your code, use an `import from` statement. For example, to use a version of Boto3 from a folder named `common` in your .zip package, use the following statement. 
-
-```python
-from common import boto3
-```
-
 ### Using \_\_pycache\_\_ folders
 
 We recommend that you don't include `__pycache__` folders in your function's deployment package. Python bytecode that's compiled on a build machine with a different architecture or operating system might not be compatible with the Lambda execution environment. 
@@ -418,7 +412,7 @@ The .zip file that CloudFormation generates cannot exceed 4MB. To learn more abo
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: the source says "User Guide. *"; a space before the closing emphasis marker was moved after it (`. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
 - Adapted from the official docs: the `--s3-object-version` placeholder is written `myObjectVersion` (the source had a space, which the shell splits into two arguments).
-- Caution: the `from common import boto3` statement is kept as in the source, but the source does not say how the absolute imports inside Boto3 (for example `botocore`) are resolved; Python resolves them through `sys.path` (https://docs.python.org/3/reference/import.html), which does not include the `common` folder, so they can load the runtime-included versions or fail. The procedure earlier on this page installs the dependencies at the root of the .zip file instead.
+- Omitted: the source paragraph and `from common import boto3` example on adding a dependency such as Boto3 in a separate `common` folder of the .zip file, because the absolute imports inside Boto3 (for example `botocore`) are resolved through `sys.path` (https://docs.python.org/3/reference/import.html), which does not include that folder; this page keeps the source procedure that installs the dependencies at the root of the .zip file.
 
 ## Related
 

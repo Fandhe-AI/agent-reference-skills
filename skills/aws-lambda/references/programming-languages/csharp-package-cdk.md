@@ -108,6 +108,7 @@ To learn how to install the latest version of the AWS CDK see [Getting started w
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cdk.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cdk.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: csharp (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Caution: the prerequisites do not list the Lambda .NET tooling that the steps use (`dotnet new lambda.EmptyFunction`, `dotnet lambda package`, `dotnet lambda invoke-function`). https://docs.aws.amazon.com/lambda/latest/dg/csharp-package-cli.html (retrieved 2026-12-02) lists them as prerequisites: `dotnet new install Amazon.Lambda.Templates` and `dotnet tool install -g Amazon.Lambda.Tools`.
 - Destructive: `cdk destroy` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Distinct from: the AWS CDK itself (constructs, the `cdk` CLI) is covered by the `aws-cdk` skill; this page covers only the Lambda sample application built with it.
 - Adapted (not in the official docs): `cd ..` is added before `cdk deploy`, because the source runs `cd src` earlier and never returns to the project directory; https://docs.aws.amazon.com/cdk/v2/guide/cli.html (retrieved 2026-12-02) states that "The CDK CLI looks for `cdk.json` in the current working directory when attempting to run your app."
