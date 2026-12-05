@@ -251,7 +251,7 @@ In this step, you configure your SAML connection using the AWS IAM Identity Cent
 
 **Step 3.1: Collect required service provider metadata from IAM Identity Center**
 
-In this step, you will launch the **Change identity source** wizard from within the IAM Identity Center console and retrieve the metadata file and the AWS specific sign-in URL you'll need to enter when configuring the connection with Microsoft Entra ID in the next step.
+In this step, you will launch the **Change identity source** wizard from within the IAM Identity Center console and retrieve the ACS URL and the AWS specific sign-in URL you'll need to enter when configuring the connection with Microsoft Entra ID in the next step.
 
 1. In the [IAM Identity Center console](https://console.aws.amazon.com/singlesignon), choose **Settings**.
 
@@ -269,13 +269,13 @@ In this step, you will launch the **Change identity source** wizard from within 
 
 **Step 3.2: Configure the AWS IAM Identity Center enterprise application in Microsoft Entra ID**
 
-This procedure establishes one-half of the SAML connection on the Microsoft side using the values from the metadata file and Sign-On URL you obtained in the last step.
+This procedure establishes one-half of the SAML connection on the Microsoft side using the values from the **Service provider metadata** section and Sign-On URL you obtained in the last step.
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com/) console, navigate to **Identity > Applications > Enterprise applications** and then choose **AWS IAM Identity Center**.
 
 1. On the left, choose **2. Set up Single sign-on**.
 
-1. On the **Set up Single Sign-On with SAML** page, choose **SAML**. Then choose **Upload metadata file**, choose the folder icon, select the service provider metadata file that you downloaded in the previous step, and then choose **Add**.
+1. On the **Set up Single Sign-On with SAML** page, choose **SAML**. Then enter the **Issuer URL** from IAM Identity Center as the **Identifier**, and the ACS URL from the **Service provider metadata** section (**`Step 3.1`**) as the **Reply URL (Assertion Consumer Service URL)**.
 
 1. On the **Basic SAML Configuration** page, verify that both the **Identifier** and **Reply URL (Assertion Consumer Service URL)** values now point to endpoints in AWS. 
    - **Identifier** - This is the **Issuer URL** from IAM Identity Center. The same value applies regardless of whether you use IPv4-only or dual-stack endpoints.
@@ -651,7 +651,9 @@ The following resources can help you troubleshoot as you work with AWS:
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Corrected from the official docs: the source says "**Example**"; https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html (rendered page, retrieved 2026-12-04) shows the Step 2.3 item "On the Select permission sets page, choose the RegionalAdmin permission set created in Step 2.1, and then choose Next." inside an Example block, which the Markdown twin reduced to an empty list item and the "Example" label; the step text is restored from the rendered page.
-- Caution: Step 3.1 says "You can download the service provider metadata file after you complete the identity source change.", but Step 3.2 says "select the service provider metadata file that you downloaded in the previous step". The text is kept as in the source; if the metadata file is not available yet, note that the Basic SAML Configuration step of this page describes the **Identifier** as the **Issuer URL** from IAM Identity Center and the **Reply URL (Assertion Consumer Service URL)** as the ACS endpoints of the enabled Regions.
+- Corrected from the official docs: the source says "Then choose **Upload metadata file**, choose the folder icon, select the service provider metadata file that you downloaded in the previous step, and then choose **Add**."; the same page (https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html, retrieved 2026-12-05) states in Step 3.1 that "You can download the service provider metadata file after you complete the identity source change." and describes the **Identifier** as "the **Issuer URL** from IAM Identity Center" and the **Reply URL (Assertion Consumer Service URL)** values as the IPv4-only and dual-stack endpoints (ACS URLs) of the enabled Regions; https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.html (retrieved 2026-12-05) states that "The **Service provider metadata** section displays the AWS access portal and ACS URL for each enabled Region." So this step enters those values instead of uploading a file that is not yet available.
+- Corrected from the official docs: the source says "retrieve the metadata file and the AWS specific"; the same page (https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html, retrieved 2026-12-05) states in Step 3.1 that "You can download the service provider metadata file after you complete the identity source change." and describes the **Identifier** as "the **Issuer URL** from IAM Identity Center" and the **Reply URL (Assertion Consumer Service URL)** values as the IPv4-only and dual-stack endpoints (ACS URLs) of the enabled Regions; https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.html (retrieved 2026-12-05) states that "The **Service provider metadata** section displays the AWS access portal and ACS URL for each enabled Region." So the Step 3.1 introduction names the ACS URL instead of the metadata file.
+- Corrected from the official docs: the source says "using the values from the metadata file and Sign-On URL"; the same page (https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html, retrieved 2026-12-05) states in Step 3.1 that "You can download the service provider metadata file after you complete the identity source change." and describes the **Identifier** as "the **Issuer URL** from IAM Identity Center" and the **Reply URL (Assertion Consumer Service URL)** values as the IPv4-only and dual-stack endpoints (ACS URLs) of the enabled Regions; https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.html (retrieved 2026-12-05) states that "The **Service provider metadata** section displays the AWS access portal and ACS URL for each enabled Region." So the Step 3.2 introduction refers to the **Service provider metadata** section instead of the metadata file.
 - Adapted (not in the official docs): the source says "the** Review and submit**"; the spaces inside the emphasis markers are removed (MD037).
 
 ## Related
