@@ -20,9 +20,9 @@ This topic covers the steps to register a third-party private extension that's s
    For example, the following command registers the `My::Resource::Example` resource type in the specified AWS account.
 
    ```
-   aws cloudformation register-type --type {{RESOURCE}} \
-     --type-name {{My::Resource::Example}} \
-     --schema-handler-package {{[s3 object path]}} --region {{us-west-2}}
+   aws cloudformation register-type --type RESOURCE \
+     --type-name My::Resource::Example \
+     --schema-handler-package {{[s3 object path]}} --region us-west-2
    ```
 
    `RegisterType` is an asynchronous operation, and returns a registration token you can use to track the progress of your registration request.
@@ -48,7 +48,7 @@ This topic covers the steps to register a third-party private extension that's s
    ```
    aws cloudformation describe-type-registration \
      --registration-token {{f5525280-104e-4d35-bef5-8f1fexample}} \
-     --region {{us-west-2}}
+     --region us-west-2
    ```
 
    The command returns the following output.
@@ -70,15 +70,17 @@ This topic covers the steps to register a third-party private extension that's s
 1. Get the ARN for your Hook and save it. You can get the ARN of a Hook using the AWS Management Console or AWS CLI. For more information see [View the available and activated extensions in the CloudFormation registry](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-view.html).
 
    ```
-   export HOOK_TYPE_ARN="{{arn:aws:cloudformation:us-west-2:123456789012:type/hook/Organization-Service-Hook/}}"
+   export HOOK_TYPE_ARN="arn:aws:cloudformation:us-west-2:123456789012:type/hook/Organization-Service-Hook/"
    ```
 
 1. Use the [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) command to specify the configuration data. The JSON you pass for `--configuration` must validate against the Hook's configuration schema. To activate the Hook, you must set the `HookInvocationStatus` property to `ENABLED` in the `HookConfiguration` section.
 
+   Adapted (not in the official docs): the double-brace emphasis markers are removed, the `--configuration` JSON is passed as one single-quoted argument, and `${HOOK_TYPE_ARN}` is quoted.
+
    ```
    aws cloudformation set-type-configuration \
-     --configuration {{"{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "ENABLED", "FailureMode": "FAIL", "Properties":{}}}}"}} \
-     --type-arn ${{HOOK_TYPE_ARN}} --region {{us-west-2}}
+     --configuration '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "ENABLED", "FailureMode": "FAIL", "Properties":{}}}}' \
+     --type-arn "${HOOK_TYPE_ARN}" --region us-west-2
    ```
 
    For more information, see [Hook configuration schema syntax reference](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hook-configuration-schema.html) in the *CloudFormation Hooks User Guide*.
@@ -86,7 +88,7 @@ This topic covers the steps to register a third-party private extension that's s
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-register-private-extension.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-register-private-extension.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the `--configuration` value in the `set-type-configuration` example is written with double-brace markers and nested double quotes as in the source; it is not valid shell as written. Pass the JSON string as one single-quoted argument.
+- Adapted: the `--configuration` value in the `set-type-configuration` example is passed as one single-quoted JSON argument and the double-brace emphasis markers are removed; the source writes it with double-brace markers and nested double quotes, which is not valid shell.
 
 ## Related
 

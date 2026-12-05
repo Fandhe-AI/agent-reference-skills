@@ -77,11 +77,12 @@ This property is required.
 For stacks that contain certain resources, explicit acknowledgment that CloudFormation might create or update those resources. For example, you must specify `CAPABILITY_IAM` if your stack template contains AWS Identity and Access Management (IAM) resources. For more information, see [CreateStack](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_CreateStack.html) API operation request parameters.
 This property is conditional. If you have IAM resources in your stack template, you must specify this property.
 You can specify multiple capabilities. The following example adds the `CAPABILITY_IAM` and `CAPABILITY_AUTO_EXPAND` properties to the template:
+Adapted (not in the official docs): the double-brace emphasis markers around the `Capabilities` lines are removed so the YAML and JSON are valid.
 
 ```yaml
 configuration:
   ActionMode: CHANGE_SET_REPLACE
-  {{Capabilities: CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND}}
+  Capabilities: CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND
   ChangeSetName: pipeline-changeset
   RoleArn: CloudFormation_Role_ARN
   StackName: my-pipeline-stack
@@ -92,7 +93,7 @@ configuration:
 ```json
  "configuration": {
         "ActionMode": "CHANGE_SET_REPLACE",
-        {{"Capabilities": "CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND",}}
+        "Capabilities": "CAPABILITY_IAM,CAPABILITY_AUTO_EXPAND",
         "ChangeSetName": "pipeline-changeset",
         "RoleArn": "CloudFormation_Role_ARN",
         "StackName": "my-pipeline-stack",
@@ -112,13 +113,14 @@ This property is optional. If you don't specify a name, CodePipeline doesn't gen
 `ParameterOverrides`
 Parameters are defined in your template and allow you to input custom values when you create or update a stack. You can specify a JSON object that overrides template parameter values in the template configuration file. All parameter names must be present in the stack template. For more information, see [CloudFormation template Parameters syntax](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html).
 The following example adds the `InstanceType` and `KeyName` parameter overrides to the template:
+Adapted (not in the official docs): the double-brace emphasis markers around the `ParameterOverrides` lines are removed so the YAML and JSON are valid.
 
 ```yaml
 configuration:
   ActionMode: CHANGE_SET_REPLACE
   Capabilities: CAPABILITY_NAMED_IAM
   ChangeSetName: pipeline-changeset
-  {{ParameterOverrides: '{"InstanceType": "t2.small","KeyName": "my-keypair"}'}}
+  ParameterOverrides: '{"InstanceType": "t2.small","KeyName": "my-keypair"}'
   RoleArn: CloudFormation_Role_ARN
   StackName: my-pipeline-stack
   TemplateConfiguration: 'my-pipeline-stack::template-configuration.json'
@@ -130,7 +132,7 @@ configuration:
         "ActionMode": "CHANGE_SET_REPLACE",
         "Capabilities": "CAPABILITY_NAMED_IAM",
         "ChangeSetName": "pipeline-changeset",
-        {{"ParameterOverrides": "{\"InstanceType\": \"t2.small\",\"KeyName\": \"my-keypair\"}",}}
+        "ParameterOverrides": "{\"InstanceType\": \"t2.small\",\"KeyName\": \"my-keypair\"}",
         "RoleArn": "CloudFormation_Role_ARN",
         "StackName": "my-pipeline-stack",
         "TemplateConfiguration": "my-pipeline-stack::template-configuration.json",
@@ -182,6 +184,7 @@ This property is required for the following action modes: `CREATE_UPDATE`, `REPL
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-action-reference.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-action-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Omitted: the See also link list.
+- Adapted: the double-brace emphasis markers around the `Capabilities` and `ParameterOverrides` configuration lines are removed from the YAML and JSON examples.
 
 ## Related
 

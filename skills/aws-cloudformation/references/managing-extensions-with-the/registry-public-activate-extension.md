@@ -90,15 +90,17 @@ By activating Hooks in your account, you are authorizing a Hook to use defined p
 1. Get the ARN for your Hook and save it. You can get the ARN of a Hook using the AWS Management Console or AWS CLI. For more information see [View the available and activated extensions in the CloudFormation registry](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-view.html).
 
    ```
-   export HOOK_TYPE_ARN="{{arn:aws:cloudformation:us-west-2:123456789012:type/hook/Organization-Service-Hook/}}"
+   export HOOK_TYPE_ARN="arn:aws:cloudformation:us-west-2:123456789012:type/hook/Organization-Service-Hook/"
    ```
 
 1. Use the [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) command to specify the configuration data. The JSON you pass for `--configuration` must validate against the Hook's configuration schema. To activate the Hook for all stack operations, you must set the `HookInvocationStatus` property to `ENABLED` in the `HookConfiguration` section.
 
+   Adapted (not in the official docs): the double-brace emphasis markers are removed, the `--configuration` JSON is passed as one single-quoted argument, and `${HOOK_TYPE_ARN}` is quoted.
+
    ```
    aws cloudformation set-type-configuration \
-     --configuration {{"{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "ENABLED", "FailureMode": "FAIL", "Properties":{}}}}"}} \
-     --type-arn ${{HOOK_TYPE_ARN}} --region {{us-west-2}}
+     --configuration '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "ENABLED", "FailureMode": "FAIL", "Properties":{}}}}' \
+     --type-arn "${HOOK_TYPE_ARN}" --region us-west-2
    ```
 
    For more information on the `HookConfiguration` configuration options, see [Hook configuration schema syntax reference](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hook-configuration-schema.html#) in the *CloudFormation Hooks User Guide*.
@@ -116,7 +118,7 @@ By activating Hooks in your account, you are authorizing a Hook to use defined p
   aws cloudformation activate-type \
     --public-type-arn {{public_extension_ARN}} \
     --execution-role-arn {{arn:aws:iam::123456789012:role/my-execution-role}} \
-    --auto-update --region {{us-west-2}}
+    --auto-update --region us-west-2
   ```
 
   This command returns an ARN of the activated extension.
@@ -134,10 +136,10 @@ Use [activate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformat
 Use the `--version-bump` option to specify whether to update the extension to the newest `MAJOR` version or newest `MINOR` version.
 
 ```
-aws cloudformation activate-type --type {{RESOURCE}} \
-  --type-name {{Example::Test::1234567890abcdef0}} \
+aws cloudformation activate-type --type RESOURCE \
+  --type-name Example::Test::1234567890abcdef0 \
   --type-name-alias {{Example::Test::Alias}} \
-  --version-bump {{MAJOR}} --region {{us-west-2}}
+  --version-bump {{MAJOR}} --region us-west-2
 ```
 
 ## Notes
@@ -145,7 +147,7 @@ aws cloudformation activate-type --type {{RESOURCE}} \
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-activate-extension.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-activate-extension.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Corrected from the official docs: `--auto-update` is a boolean flag in the AWS CLI and takes no value; the official example's `--auto-update true` was changed to `--auto-update`, and `--no-auto-update` disables it.
-- Caution: the `--configuration` value in the `set-type-configuration` example is written with double-brace markers and nested double quotes (`{{"{"CloudFormationConfiguration":...}"}}`) as in the source; it is not valid shell as written. Pass the JSON string as one single-quoted argument.
+- Adapted: the `--configuration` value in the `set-type-configuration` example is passed as one single-quoted JSON argument and the double-brace emphasis markers are removed; the source writes it with double-brace markers and nested double quotes, which is not valid shell.
 
 ## Related
 

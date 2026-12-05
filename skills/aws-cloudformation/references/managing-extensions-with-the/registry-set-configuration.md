@@ -70,21 +70,23 @@ Follow the steps in this section to use the AWS CLI to:
 **To update configuration data for an extension**
 - Use the [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) command to specify the configuration data. The JSON you pass for `--configuration` must validate against the extension's configuration schema.
 
-  In the following example, the **set-type-configuration** command specifies the configuration data {{`"{"CredentialKey": "testUserCredential"}"`}} for the `--configuration` option.
+  In the following example, the **set-type-configuration** command specifies the configuration data `'{"CredentialKey": "testUserCredential"}'` for the `--configuration` option.
+
+  Adapted (not in the official docs): the double-brace emphasis markers in this command are removed, the `--configuration` JSON is passed as one single-quoted argument.
 
   ```
-  aws cloudformation set-type-configuration --type {{RESOURCE}} \
-    --type-name {{My::Resource::Example}} \
-    --configuration-alias {{default}} \
-    --configuration {{"{"CredentialKey": "testUserCredential"}"}} \
-    --region {{us-west-2}}
+  aws cloudformation set-type-configuration --type RESOURCE \
+    --type-name My::Resource::Example \
+    --configuration-alias default \
+    --configuration '{"CredentialKey": "testUserCredential"}' \
+    --region us-west-2
   ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-set-configuration.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-set-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
-- Caution: the `--configuration` value in the `set-type-configuration` example is written with double-brace markers and nested double quotes as in the source; it is not valid shell as written. Pass the JSON string as one single-quoted argument.
+- Adapted: the `--configuration` value in the `set-type-configuration` example is passed as one single-quoted JSON argument and the double-brace emphasis markers are removed; the source writes it with double-brace markers and nested double quotes, which is not valid shell.
 
 ## Related
 

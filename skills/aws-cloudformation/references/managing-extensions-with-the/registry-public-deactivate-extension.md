@@ -29,9 +29,9 @@ When you no longer need an activated third-party public extension, use the follo
 Use the following [deactivate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deactivate-type.html) command.
 
 ```
-aws cloudformation deactivate-type --type {{MODULE}} \
-  --type-name {{Example::Test::Type::MODULE}} \
-  --region {{us-west-2}}
+aws cloudformation deactivate-type --type MODULE \
+  --type-name Example::Test::Type::MODULE \
+  --region us-west-2
 ```
 
 ### Disable a Hook in your account (AWS CLI)
@@ -42,10 +42,12 @@ Use the [set-type-configuration](https://docs.aws.amazon.com/cli/latest/referenc
 
 The following example specifies the AWS Region and the Amazon Resource Name (ARN) of the Hook that's being disabled.
 
+Adapted (not in the official docs): the double-brace emphasis markers in this command are removed, the `--configuration` JSON is passed as one single-quoted argument.
+
 ```
 aws cloudformation set-type-configuration \
-  --configuration {{"{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "DISABLED", "FailureMode": "FAIL", "Properties":{}}}}"}} \
-  --type-arn {{"arn:aws:cloudformation:us-west-2:123456789012:type/hook/MyTestHook"}} --region {{us-west-2}}
+  --configuration '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus": "DISABLED", "FailureMode": "FAIL", "Properties":{}}}}' \
+  --type-arn "arn:aws:cloudformation:us-west-2:123456789012:type/hook/MyTestHook" --region us-west-2
 ```
 
 For more information, see [Disable and enable CloudFormation Hooks](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-disable-enable.html) in the *CloudFormation Hooks User Guide*.
@@ -55,7 +57,7 @@ For more information, see [Disable and enable CloudFormation Hooks](https://docs
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-deactivate-extension.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-deactivate-extension.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Caution: `deactivate-type` removes the activated extension from your account in the Region; confirm `--type-name` before you run it.
-- Caution: the `--configuration` value in the `set-type-configuration` example is written with double-brace markers and nested double quotes as in the source; it is not valid shell as written. Pass the JSON string as one single-quoted argument.
+- Adapted: the `--configuration` value in the `set-type-configuration` example is passed as one single-quoted JSON argument and the double-brace emphasis markers are removed; the source writes it with double-brace markers and nested double quotes, which is not valid shell.
 
 ## Related
 

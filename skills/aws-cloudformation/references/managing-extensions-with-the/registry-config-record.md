@@ -23,7 +23,7 @@ For more information about configuration items, see [Configuration items](https:
 
 ### Preventing sensitive properties being recorded in a configuration item
 
-Your resource type may contain properties that you consider sensitive information, such as passwords, secrets, or other sensitive data, that you don't want recorded as part of the configuration item. To prevent a property from being recorded in the configuration item, you can include that property in the `writeOnlyproperties` list in your resource type schema. Resource properties listed as `writeOnlyproperties` can be specified by the user, but won't be returned by a `read` or `list` request.
+Your resource type may contain properties that you consider sensitive information, such as passwords, secrets, or other sensitive data, that you don't want recorded as part of the configuration item. To prevent a property from being recorded in the configuration item, you can include that property in the `writeOnlyProperties` list in your resource type schema. Resource properties listed as `writeOnlyProperties` can be specified by the user, but won't be returned by a `read` or `list` request.
 
 For more information, see [writeOnlyProperties](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html#schema-properties-writeonlyproperties) in the *CloudFormation CLI User Guide*.
 
@@ -39,6 +39,8 @@ aws cloudformation register-type --type {{RESOURCE}} \
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-config-record.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-config-record.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-register-private-extension.html (retrieved 2026-12-02): the source page has no code, so the register-type command from the related private extension page is borrowed because AWS Config records the private resource types registered this way.
+
+- Corrected from the official docs: the source writes the schema key as `writeOnlyproperties`; the CloudFormation CLI schema key is `writeOnlyProperties` (see the linked CloudFormation CLI User Guide).
 
 ## Related
 
