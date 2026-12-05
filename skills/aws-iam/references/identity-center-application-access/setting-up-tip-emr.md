@@ -253,6 +253,9 @@ In this step, the Amazon EMR Studio administrator creates and IAM service role a
    ```
 
    The following trust policy allows EMR Studio to assume the role:
+
+   Omitted (not in the official docs): the trust policy JSON is missing from the official page; see Notes.
+
 > [!NOTE]
 > Additional permissions are needed to leverage EMR Studio Workspaces and EMR Notebooks. See [Create permissions policies for EMR Studio users](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-user-permissions.html#emr-studio-permissions-policies) for more information.
 
@@ -305,6 +308,7 @@ The following diagram shows a trusted identity propagation configuration for Ama
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-usecase-emr.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-usecase-emr.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Trusted identity propagation with Amazon EMR (legacy experience)" (decision 2026-12-02).
 - Corrected from the official docs: the source says "groups **under"; the closing emphasis marker is moved before the space so that the bold text renders (markdownlint MD037).
 - Adapted (not in the official docs): the source indents the two links under "You can find more information with the following links:" by three spaces; the list is written at the margin to satisfy markdownlint MD007.
+- Source inconsistency: the source says "The following trust policy allows EMR Studio to assume the role:" but the page and its Markdown twin (retrieved 2026-12-02) contain no trust policy JSON after it (the preceding JSON is a permissions policy). Complete the trust relationship of the EMR Studio user role by following the official procedure in [Create an EMR Studio user role for IAM Identity Center authentication](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-user-permissions.html#emr-studio-create-user-role); no trust policy is reproduced here.
 - Caution: the example is intentionally broad (`"Resource": "*"` and wildcard ARNs in several `Allow` statements, for example for Secrets Manager, Athena, AWS Glue, and Amazon EC2 describe actions); narrow the resources and the `{{...}}` placeholders to your own environment before real use.
 
 ## Related
