@@ -12,8 +12,8 @@ source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cognito-read
 
 ##### When specifying a Pinpoint application from a different account
 
-If you specify the `applicationId`, `externalId`, or `roleArn` properties, do not specify the `application` property.
-(In this case, the `applicationId`, `externalId`, and `roleArn` must all be specified.)
+If you specify the `applicationId`, `externalId`, or `role` properties, do not specify the `application` property.
+(In this case, the `applicationId`, `externalId`, and `role` must all be specified.)
 
 Those three attributes are for the cases when Cognito user pool need to be connected to Pinpoint app in other account.
 
@@ -48,6 +48,7 @@ new cognito.UserPoolClient(this, 'Client', {
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cognito-readme.html
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 2 holds the source lines 1252-1283 (the "When specifying a Pinpoint application from a different account" section); the "User Pools" and "Analytics Configuration" headings of the source are repeated at the top of this part so that the subsection keeps its parents.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnIdentityPool ↔ AWS::Cognito::IdentityPool, CfnIdentityPoolPrincipalTag ↔ AWS::Cognito::IdentityPoolPrincipalTag, CfnIdentityPoolRoleAttachment ↔ AWS::Cognito::IdentityPoolRoleAttachment, CfnLogDeliveryConfiguration ↔ AWS::Cognito::LogDeliveryConfiguration, CfnManagedLoginBranding ↔ AWS::Cognito::ManagedLoginBranding, CfnTerms ↔ AWS::Cognito::Terms, CfnUserPool ↔ AWS::Cognito::UserPool, CfnUserPoolClient ↔ AWS::Cognito::UserPoolClient, CfnUserPoolClientSessionConfigurationAttachment ↔ AWS::Cognito::UserPoolClientSessionConfigurationAttachment, CfnUserPoolDomain ↔ AWS::Cognito::UserPoolDomain, CfnUserPoolGroup ↔ AWS::Cognito::UserPoolGroup, CfnUserPoolIdentityProvider ↔ AWS::Cognito::UserPoolIdentityProvider, CfnUserPoolRegionalConfigurationAttachment ↔ AWS::Cognito::UserPoolRegionalConfigurationAttachment, CfnUserPoolReplica ↔ AWS::Cognito::UserPoolReplica, CfnUserPoolResourceServer ↔ AWS::Cognito::UserPoolResourceServer, CfnUserPoolRiskConfigurationAttachment ↔ AWS::Cognito::UserPoolRiskConfigurationAttachment, CfnUserPoolSessionConfigurationAttachment ↔ AWS::Cognito::UserPoolSessionConfigurationAttachment, CfnUserPoolUICustomizationAttachment ↔ AWS::Cognito::UserPoolUICustomizationAttachment, CfnUserPoolUser ↔ AWS::Cognito::UserPoolUser, CfnUserPoolUserToGroupAttachment ↔ AWS::Cognito::UserPoolUserToGroupAttachment
+- Corrected from the official docs: the source text says `roleArn`, but the property used in the code example is `role` (an IAM `Role`); the text says `role` (checked 2026-12-05).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

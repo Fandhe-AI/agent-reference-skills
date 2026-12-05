@@ -157,48 +157,6 @@ const cluster = new docdb.DatabaseCluster(this, 'Database', {
 });
 ```
 
-#### Accessing the Managed Secret
-
-The ARN of the secret created by `manageMasterUserPassword` is not provided by CloudFormation currently
-(unlike `AWS::RDS::DBCluster`, the `AWS::DocDB::DBCluster` resource has no `MasterUserSecret.SecretArn`
-attribute), so the `secret` property of the cluster remains `undefined` and cannot be used to grant
-access to the managed secret.
-
-You can retrieve the secret ARN dynamically using a custom resource:
-
-```ts
-import * as cr from 'aws-cdk-lib/custom-resources';
-import * as iam from 'aws-cdk-lib/aws-iam';
-import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
-
-declare const cluster: docdb.DatabaseCluster;
-declare const role: iam.Role;
-
-// Call rds:DescribeDBClusters to retrieve the managed secret ARN at deploy time
-const getSecretArn = new cr.AwsCustomResource(this, 'GetManagedSecretArn', {
-  onUpdate: {
-    service: 'DocDB',
-    action: 'describeDBClusters',
-    parameters: {
-      DBClusterIdentifier: cluster.clusterIdentifier,
-    },
-    physicalResourceId: cr.PhysicalResourceId.of('GetManagedSecretArn'),
-  },
-  policy: cr.AwsCustomResourcePolicy.fromSdkCalls({
-    resources: cr.AwsCustomResourcePolicy.ANY_RESOURCE,
-  }),
-});
-
-const managedSecret = secretsmanager.Secret.fromSecretAttributes(this, 'ManagedSecret', {
-  secretCompleteArn: getSecretArn.getResponseField('DBClusters.0.MasterUserSecret.SecretArn'),
-});
-managedSecret.grantRead(role);
-```
-
-If the secret is encrypted with a customer managed KMS key (`masterUserSecretKmsKey`), also pass
-`encryptionKey` to `Secret.fromSecretAttributes()` so that `grantRead()` grants `kms:Decrypt` on the
-key as well.
-
 ### Rotating credentials
 
 When the master password is generated and stored in AWS Secrets Manager, it can be rotated automatically:

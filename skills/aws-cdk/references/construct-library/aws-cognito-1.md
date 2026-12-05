@@ -600,10 +600,10 @@ Triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user
 
 ##### Trigger Permissions
 
-The `function.attachToRolePolicy()` API can be used to add additional IAM permissions to the lambda trigger
+The `function.addToRolePolicy()` API can be used to add additional IAM permissions to the lambda trigger
 as necessary.
 
-⚠️ Using the `attachToRolePolicy` API to provide permissions to your user pool will result in a circular dependency. See [aws/aws-cdk#7016](https://github.com/aws/aws-cdk/issues/7016).
+⚠️ Using the `addToRolePolicy` API to provide permissions to your user pool will result in a circular dependency. See [aws/aws-cdk#7016](https://github.com/aws/aws-cdk/issues/7016).
 Error message when running `cdk synth` or `cdk deploy`:
 > Circular dependency between resources: [pool056F3F7E, fnPostAuthFnCognitoA630A2B1, ...]
 
@@ -781,11 +781,11 @@ pool.addClient('app-client', {
 });
 ```
 
-Custom authentication protocols can be configured by setting the `custom` property under `authFlow` and defining lambda
+Custom authentication protocols can be configured by setting the `custom` property under `authFlows` and defining lambda
 functions for the corresponding user pool [triggers](#lambda-triggers). Learn more at [Custom Authentication
 Flow](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow.html#amazon-cognito-user-pools-custom-authentication-flow).
 
-Choice-based authentication can be configured by setting the `user` property under `authFlow`. This enables the
+Choice-based authentication can be configured by setting the `user` property under `authFlows`. This enables the
 `USER_AUTH` authentication flow. Learn more at [Choice-based authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice).
 
 In addition to these authentication mechanisms, Cognito user pools also support using OAuth 2.0 framework for
@@ -1197,7 +1197,7 @@ The following example shows how to configure analytics for a user pool client:
 
 ##### When specifying a Pinpoint application from the same account
 
-If you specify the `application` property, do not specify the `applicationId`, `externalId`, or `roleArn` properties.
+If you specify the `application` property, do not specify the `applicationId`, `externalId`, or `role` properties.
 
 ```ts
 import * as pinpoint from 'aws-cdk-lib/aws-pinpoint';
@@ -1227,6 +1227,7 @@ new cognito.UserPoolClient(this, 'Client', {
 - Caution: the `clientSecret: 'amzn-client-secret'` examples write the identity provider secret as a plain string in the code; the source itself shows `clientSecretValue` with a `SecretValue` from Secrets Manager, which keeps the value out of the template and the repository, so prefer it for real secrets.
 - Caution: `oAuth.flows.implicitCodeGrant: true` in the app client example returns tokens in the redirect URL; enable only the OAuth flows the application needs.
 - Caution: the `ResourceServerScope` example with `scopeName: '*'` defines a full-access scope; grant it only to clients that need it.
+- Corrected from the official docs: the source names the Lambda method `attachToRolePolicy`, which does not exist on `lambda.Function`; the text says `addToRolePolicy` (see https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html, checked 2026-12-05). The source says `authFlow` for the `UserPoolClient` property, which is `authFlows` (as in the code examples of this page). The Pinpoint analytics text says `roleArn`, but the property used in the code example is `role` (an IAM `Role`).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

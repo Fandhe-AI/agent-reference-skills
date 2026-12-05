@@ -218,7 +218,7 @@ const app = new cdk.App();
 
 // Source table in Account A
 const sourceStack = new cdk.Stack(app, 'SourceStack', {
-  env: { region: 'us-east-1', account: '111111111111' },
+  env: { region: 'us-west-2', account: '111111111111' },
 });
 
 // Region us-west-2
@@ -409,7 +409,7 @@ const globalTable = new dynamodb.TableV2(this, 'Table', {
   partitionKey: { name: 'pk', type: dynamodb.AttributeType.STRING },
   billing: dynamodb.Billing.provisioned({
     readCapacity: dynamodb.Capacity.fixed(10),
-    writeCapacity: dynamodb.Capacity.autoscaled({ maxCapacity: 10, seedCapacity: 20 }),
+    writeCapacity: dynamodb.Capacity.autoscaled({ maxCapacity: 10, seedCapacity: 5 }),
   }),
 });
 ```
@@ -773,7 +773,7 @@ const table = new dynamodb.TableV2(this, 'Table', {
 
 ### Contributor Insights
 
-Enabling `contributorInsightSpecification` for `TableV2` will provide information about the most accessed and throttled or throttled only items in a table or `globalSecondaryIndex`. DynamoDB delivers this information to you via CloudWatch Contributor Insights rules, reports, and graphs of report data.
+Enabling `contributorInsightsSpecification` for `TableV2` will provide information about the most accessed and throttled or throttled only items in a table or `globalSecondaryIndex`. DynamoDB delivers this information to you via CloudWatch Contributor Insights rules, reports, and graphs of report data.
 
 By default, Contributor Insights for DynamoDB monitors all requests, including both the most accessed and most throttled items.
 To limit the scope to only the most accessed or only the most throttled items, use the optional `mode` parameter.
@@ -872,7 +872,7 @@ const globalTable = new dynamodb.TableV2(stack, 'GlobalTable', {
 
 ### Point-in-Time Recovery
 
-`pointInTimeRecoverySpecifcation` provides automatic backups of your DynamoDB table data which helps protect your tables from accidental write or delete operations.
+`pointInTimeRecoverySpecification` provides automatic backups of your DynamoDB table data which helps protect your tables from accidental write or delete operations.
 
 You can also choose to set `recoveryPeriodInDays` to a value between `1` and `35` which dictates how many days of recoverable data is stored. If no value is provided, the recovery period defaults to `35` days.
 
@@ -1256,6 +1256,7 @@ https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Ho
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 1 holds the source lines 1-1247 (up to the "import from S3 Bucket" introduction).
 - Corrected from the official docs: the source says "./TABLE_V1_API.md"; the relative link does not resolve outside the repository, so it points to https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-dynamodb/TABLE_V1_API.md, which exists at tag v2.278.0 (checked 2026-12-05).
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnGlobalTable ↔ AWS::DynamoDB::GlobalTable, CfnTable ↔ AWS::DynamoDB::Table
+- Corrected from the official docs: the source names the properties `pointInTimeRecoverySpecifcation` and `contributorInsightSpecification`; the API names are `pointInTimeRecoverySpecification` and `contributorInsightsSpecification`. In the billing-switch example `seedCapacity: 20` exceeded `maxCapacity: 10`, so it is `seedCapacity: 5`. In the multi-account replica example the source stack was in us-east-1, the region of the replica ARN, while the comment says us-west-2, so the source stack region is `us-west-2` (checked 2026-12-05).
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` (and the replica example with `deletionProtection: false`) deletes the tables when the stack is deleted; the source states that the default is `RETAIN`.
 - Caution: the resource policy examples use `resources: ['*']`; the source explains this wildcard avoids circular dependencies, and the policy is attached to the table itself.
 - Caution: the `iam.ServicePrincipal('lambda.amazonaws.com')` resource policy example has no condition that limits the caller; for real use restrict who can invoke the access.
