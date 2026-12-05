@@ -39,6 +39,8 @@ Before you can get started with this tutorial, you'll need to set up the followi
 
          *JSON*
 
+         Adapted (not in the official docs): `Resource` of the `s3:ListAllMyBuckets` statement is `"*"` instead of `"arn:aws:s3:::*"`, because this action does not support resource-level permissions.
+
          ```json
          {
              "Version":"2012-10-17",
@@ -72,7 +74,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                          "s3:ListAllMyBuckets"
                      ],
                      "Resource": [
-                         "arn:aws:s3:::*"
+                         "*"
                      ]
                  }
              ]
@@ -124,7 +126,8 @@ In all [analytics and data lakehouse use cases](https://docs.aws.amazon.com/sing
 - Omitted: the images (screenshots and diagrams) of the source page; sentences that point to an image (for example "the following diagram" or "the following image") refer to a figure that is not reproduced here.
 - Omitted: the JSON tab label and divider lines of the source; the label is kept as an italic `*JSON*` line before each policy.
 - Corrected from the official docs: the source says "sts:SectContext"; https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (retrieved 2026-12-01) lists the action as `sts:SetContext`, and the trust policy shown on the same page also uses `sts:SetContext`.
-- Caution: the example permission policy is intentionally broad (`arn:aws:s3:::*` for `s3:ListAllMyBuckets`, as in the source); narrow `Resource` to the buckets you register before real use. Replace the `{{...}}` placeholders with your own values.
+- Adapted (not in the official docs): the source says `"arn:aws:s3:::*"` for the `s3:ListAllMyBuckets` statement; the Amazon S3 actions table of the `aws-s3` skill (`references/iam-actions/`, generated from https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) lists no resource type for `ListAllMyBuckets`, so the statement uses `"Resource": ["*"]`. This action cannot be limited to specific buckets.
+- Caution: the other statements of the example permission policy use `{{Your-S3-Bucket}}` placeholders; replace the `{{...}}` placeholders with your own values and narrow `Resource` before real use.
 
 ## Related
 

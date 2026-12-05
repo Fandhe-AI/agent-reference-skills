@@ -149,7 +149,7 @@ aws sso-admin put-application-access-scope \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/setuptrustedtokenissuer.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/setuptrustedtokenissuer.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-access-customer-managed-apps.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command enables an application access scope with the AWS CLI, which is an application management operation like the one this page describes.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-access-customer-managed-apps.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed command enables the account access scope on a customer managed OAuth 2.0 application that uses a trusted token issuer, which is the kind of application this page configures (the donor page's own description is "customer managed applications with trusted token issuers").
 - Caution: the borrowed command enables the `sso:account:access` scope, which lets the application reach all accounts and roles available to an authenticated user; replace the `{{...}}` placeholders and run it only as the source page of that snippet describes.
 - Omitted: the Topics link list (page navigation).
 - Omitted: the images (screenshots and diagrams) of the source page; sentences that point to an image (for example "the following diagram" or "the following image") refer to a figure that is not reproduced here.
