@@ -1,0 +1,33 @@
+# hooks
+
+| Name | Description | Path |
+| --- | --- | --- |
+| What are CloudFormation Hooks? | CloudFormation Hooks is a feature that helps ensure that your CloudFormation resources, stacks, and change sets comply with your organization's security, operational, and cost optimization best practices. | [what-is-cloudformation-hooks.md](./what-is-cloudformation-hooks.md) |
+| Disable and enable CloudFormation Hooks | This topic describes how to disable and then re-enable a Hook to temporarily prevent it from being active in your account. | [hooks-disable-enable.md](./hooks-disable-enable.md) |
+| View invocation results for CloudFormation Hooks | This topic describes how to view invocation results for CloudFormation Hooks. | [hooks-view-invocations.md](./hooks-view-invocations.md) |
+| Create Hooks using CloudFormation templates | This page provides links to sample CloudFormation templates and technical reference topics for Hooks. | [creating-hooks-with-cloudformation.md](./creating-hooks-with-cloudformation.md) |
+| Creating and managing CloudFormation Hooks | CloudFormation Hooks provide a mechanism to evaluate your CloudFormation resources before allowing stack creation, modification, or deletion. | [creating-and-managing-hooks.md](./creating-and-managing-hooks.md) |
+| CloudFormation Hooks concepts | Describes the fundamentals, concepts, and terminology you need to know for working with CloudFormation Hooks. | [hooks-concepts.md](./hooks-concepts.md) |
+| AWS-managed proactive controls | AWS-managed proactive controls check CloudFormation stack operations before any resource changes. | [proactive-controls-hooks.md](./proactive-controls-hooks.md) |
+| Data protection and business continuity controls | Data protection and business continuity controls help developers and AI agents prevent common deployment mistakes. | [aws-managed-proactive-controls.md](./aws-managed-proactive-controls.md) |
+| View findings from controls | Learn how to view findings from data protection and business continuity controls on the console, in AWS CLI output, and in AWS CDK output. | [aws-managed-proactive-controls-findings.md](./aws-managed-proactive-controls-findings.md) |
+| Override controls for an operation | Learn how to override data protection and business continuity controls for an operation with the DisableValidation parameter, and how to control which principals can use the parameter. | [aws-managed-proactive-controls-proceed.md](./aws-managed-proactive-controls-proceed.md) |
+| Use controls with AI agents | Learn how data protection and business continuity controls apply to AI agents that deploy through CloudFormation or AWS CDK. | [aws-managed-proactive-controls-ai-agents.md](./aws-managed-proactive-controls-ai-agents.md) |
+| Enable controls across an organization | Learn how to enable data protection and business continuity controls and set their modes across the accounts in an organization by using service-managed CloudFormation StackSets. | [aws-managed-proactive-controls-organization.md](./aws-managed-proactive-controls-organization.md) |
+| Security and compliance controls from the Control Catalog | The AWS Control Tower Control Catalog provides pre-built compliance rules (proactive controls) that you can implement as Hooks. | [proactive-controls-control-catalog.md](./proactive-controls-control-catalog.md) |
+| Activate a proactive control-based Hook in your account | Learn how to activate a proactive control-based Hook so it's available for use in your account. | [proactive-controls-hooks-activate-hooks.md](./proactive-controls-hooks-activate-hooks.md) |
+| Delete proactive control-based Hooks in your account | Discover how to delete a proactive control-based Hook you previously activated in your account. | [proactive-controls-hooks-delete-hooks.md](./proactive-controls-hooks-delete-hooks.md) |
+| Guard Hooks | To use an AWS CloudFormation Guard Hook in your account, you must *activate* the Hook for the account and Region where you want to use it. | [guard-hooks.md](./guard-hooks.md) |
+| Write Guard rules to evaluate resources for Guard Hooks | Provides guidance for creating Guard rules for Guard Hooks. | [guard-hooks-write-rules.md](./guard-hooks-write-rules.md) |
+| Prepare to create a Guard Hook | Describes the prerequisites for creating a Guard Hook, such as required Hook execution role and trust policy. | [guard-hooks-prepare-to-create-hook.md](./guard-hooks-prepare-to-create-hook.md) |
+| Activate a Guard Hook in your account | Learn how to activate a Guard Hook so it's available for use in your account. | [guard-hooks-activate-hooks.md](./guard-hooks-activate-hooks.md) |
+| Delete Guard Hooks in your account | Discover how to delete a Guard Hook you previously activated in your account. | [guard-hooks-delete-hooks.md](./guard-hooks-delete-hooks.md) |
+| Lambda Hooks | To use an AWS Lambda Hook in your account, you must first *activate* the Hook for the account and Region where you want to use it. | [lambda-hooks.md](./lambda-hooks.md) |
+| Create Lambda functions to evaluate resources for Lambda Hooks | Provides guidance on creating Lambda functions for Lambda Hooks. | [lambda-hooks-create-lambda-function.md](./lambda-hooks-create-lambda-function.md) |
+| Prepare to create a Lambda Hook | Describes the prerequisites for creating a Lambda Hook, such as required Hook execution role and trust policy. | [lambda-hooks-prepare-to-create-hook.md](./lambda-hooks-prepare-to-create-hook.md) |
+| Activate a Lambda Hook in your account | Learn how to activate a Lambda Hook so it's available for use in your account. | [lambda-hooks-activate-hooks.md](./lambda-hooks-activate-hooks.md) |
+| View logs for the Lambda Hooks in your account | Discover how to view logs for a Lambda Hook you activated in your account. | [lambda-hooks-view-logs.md](./lambda-hooks-view-logs.md) |
+| Delete Lambda Hooks in your account | Discover how to delete a Lambda Hook you previously activated in your account. | [lambda-hooks-delete-hooks.md](./lambda-hooks-delete-hooks.md) |
+| Developing custom Hooks using the CloudFormation CLI | This section is for customers who want to develop custom Hooks and register them in the CloudFormation registry. | [hooks-develop.md](./hooks-develop.md) |
+| Prerequisites for developing custom CloudFormation Hooks | A list of prerequisites for developing CloudFormation Hooks with Java or Python. | [hooks-prerequisites.md](./hooks-prerequisites.md) |
+| Initiating a custom CloudFormation Hooks project | Learn how to initiate a CloudFormation Hooks project for Python or Java so that you can develop your own custom Hooks. | [hooks-init.md](./hooks-init.md) |

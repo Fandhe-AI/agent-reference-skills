@@ -1,0 +1,70 @@
+---
+source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks.html
+---
+
+# Guard Hooks
+
+## Signature / Usage
+
+To use an AWS CloudFormation Guard Hook in your account, you must *activate* the Hook for the account and Region where you want to use it. Activating a Hook makes it usable in stack operations in the account and Region where it's activated.
+
+When you activate a Guard Hook, CloudFormation creates an entry in your account's registry for the activated Hook as a private Hook. This allows you to set any configuration properties the Hook includes. Configuration properties define how the Hook is configured for a given AWS account and Region.
+
+### AWS CLI commands for working with Guard Hooks
+
+The AWS CLI commands for working with Guard Hooks include:
+- [activate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/activate-type.html) to start the activation process for a Guard Hook.
+- [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) to specify the configuration data for a Hook in your account.
+- [list-types](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/list-types.html) to list the Hooks in your account.
+- [describe-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-type.html) to return detailed information about a specific Hook or specific Hook version, including current configuration data.
+- [deactivate-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deactivate-type.html) to remove a previously activated Hook from your account.
+
+Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-activate-hooks.html
+
+```
+aws cloudformation activate-type --type HOOK \
+  --type-name AWS::Hooks::GuardHook \
+  --publisher-id aws-hooks \
+  --type-name-alias {{Private::Guard::MyTestHook}} \
+  --execution-role-arn {{arn:aws:iam::123456789012:role/my-execution-role}} \
+  --region {{us-west-2}}
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-activate-hooks.html (retrieved 2026-12-02): the activate-type call that creates a Guard Hook.
+- Omitted: the Topics link list (page navigation).
+- The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+
+## Related
+
+- [hooks](./README.md)
+- [What are CloudFormation Hooks?](./what-is-cloudformation-hooks.md)
+- [Disable and enable CloudFormation Hooks](./hooks-disable-enable.md)
+- [View invocation results for CloudFormation Hooks](./hooks-view-invocations.md)
+- [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
+- [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
+- [CloudFormation Hooks concepts](./hooks-concepts.md)
+- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
+- [View findings from controls](./aws-managed-proactive-controls-findings.md)
+- [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
+- [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
+- [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
+- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
+- [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
+- [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
+- [Write Guard rules to evaluate resources for Guard Hooks](./guard-hooks-write-rules.md)
+- [Prepare to create a Guard Hook](./guard-hooks-prepare-to-create-hook.md)
+- [Activate a Guard Hook in your account](./guard-hooks-activate-hooks.md)
+- [Delete Guard Hooks in your account](./guard-hooks-delete-hooks.md)
+- [Lambda Hooks](./lambda-hooks.md)
+- [Create Lambda functions to evaluate resources for Lambda Hooks](./lambda-hooks-create-lambda-function.md)
+- [Prepare to create a Lambda Hook](./lambda-hooks-prepare-to-create-hook.md)
+- [Activate a Lambda Hook in your account](./lambda-hooks-activate-hooks.md)
+- [View logs for the Lambda Hooks in your account](./lambda-hooks-view-logs.md)
+- [Delete Lambda Hooks in your account](./lambda-hooks-delete-hooks.md)
+- [Developing custom Hooks using the CloudFormation CLI](./hooks-develop.md)
+- [Prerequisites for developing custom CloudFormation Hooks](./hooks-prerequisites.md)
+- [Initiating a custom CloudFormation Hooks project](./hooks-init.md)
