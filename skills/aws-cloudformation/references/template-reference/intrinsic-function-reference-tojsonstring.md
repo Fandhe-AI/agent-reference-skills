@@ -120,7 +120,7 @@ Transform: 'AWS::LanguageExtensions'
 In both of these examples, if the `Ref` to `ParameterName` resolves to `resolvedValue`, the function resolves to the following JSON String:
 
 ```json
-"[{\"key1\":\"value1\"},{\"key2\":\"resolvedValue\"}]"
+"[{\"key1\":\"value1\",\"key2\":\"resolvedValue\"}]"
 ```
 
 ### Supported functions
@@ -143,6 +143,7 @@ You can use the following functions in the `Fn::ToJsonString` intrinsic function
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ToJsonString.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ToJsonString.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
+- Corrected from the official docs: the array example resolves to a single-object array, `[{"key1":"value1","key2":"resolvedValue"}]`.
 
 ## Related
 

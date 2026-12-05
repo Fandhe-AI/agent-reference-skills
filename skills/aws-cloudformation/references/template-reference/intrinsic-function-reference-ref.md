@@ -214,8 +214,8 @@ The following examples show how to set identifiers of resources using the `Fn::S
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Dimensions":[
                     {
-                        "Name": {"Fn::Sub": "${Stage}Queue"},
-                        "Value": {"Fn::GetAtt": [{"Fn::Sub": "${Stage}Queue"}, "QueueName"]}
+                        "Name": "QueueName",
+                        "Value": {"Fn::If": ["isProd", {"Fn::GetAtt": ["ProdQueue", "QueueName"]}, {"Fn::GetAtt": ["DevQueue", "QueueName"]}]}
                     }
                 ],
                 "Statistic": "Sum",
@@ -259,7 +259,7 @@ Resources:
     Condition: isDev
     Properties:
       QueueName: !Sub My${Stage}Queue
-  ProdQueu:
+  ProdQueue:
     Type: AWS::SQS::Queue
     Condition: isProd
     Properties:
@@ -277,10 +277,11 @@ Resources:
       Namespace: AWS/SQS
       MetricName: ApproximateNumberOfMessagesVisible
       Dimensions:
-        - Name: !Sub '${Stage}Queue'
-          Value: !GetAtt 
-            - !Sub '${Stage}Queue'
-            - QueueName
+        - Name: QueueName
+          Value: !If
+            - isProd
+            - !GetAtt ProdQueue.QueueName
+            - !GetAtt DevQueue.QueueName
       Statistic: Sum
       Period: 300
       EvaluationPeriods: 1
@@ -309,6 +310,7 @@ When you use the [AWS::LanguageExtensions transform](https://docs.aws.amazon.com
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
+- Corrected from the official docs: the YAML logical ID `ProdQueu` is `ProdQueue`, and the alarm dimension uses `Name: QueueName` with the queue name selected through `Fn::If` on the `isProd` condition.
 
 ## Related
 

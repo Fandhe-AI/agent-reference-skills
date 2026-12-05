@@ -62,7 +62,7 @@ To include the latest version, add `yum install -y aws-cfn-bootstrap` to the `Us
                 [
                     "#!/bin/bash -xe\n",
                     "",
-                    "yum install -y aws-cfn-bootstrap",
+                    "yum install -y aws-cfn-bootstrap\n",
                     "/opt/aws/bin/cfn-init -v ",
                     "         --stack ",
                     {
@@ -120,6 +120,7 @@ UserData:
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-init.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-init.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the Topics link list (page navigation).
 - Omitted: the closing list of related topics under "Related resources" (link list).
+- Corrected from the official docs: the `yum install` element in the `Fn::Join` example now ends with `\n` so it is not concatenated with the next element (the join delimiter is an empty string).
 
 ## Related
 

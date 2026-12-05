@@ -77,8 +77,9 @@ Examples 1–4 are valid templates. In Examples 1 and 2, the transform and value
 
 Example 5 isn't a valid template. The value must be wrapped in a string `'` or `"` or `>-`. If not, the user receives an error.
 
+Example 1:
+
 ```yaml
-// Example 1 
 AWSTemplateFormatVersion: 2010-09-09
 Transform: 'AWS::ServiceCatalog'
 Resources:
@@ -87,8 +88,11 @@ Resources:
     Properties:
       Type: String
       Value: '[[servicecatalog:provisionedproduct:SampleProvisionedProduct:SampleOutputKey]]'
-     
-// Example 2
+```
+
+Example 2:
+
+```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Transform: AWS::ServiceCatalog
 Resources:
@@ -97,9 +101,11 @@ Resources:
     Properties:
       Type: String
       Value: '[[servicecatalog:provisionedproduct:SampleProvisionedProduct:SampleOutputKey]]'
-     
-     
-// Example 3 
+```
+
+Example 3:
+
+```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Transform: AWS::ServiceCatalog
 Resources:
@@ -108,9 +114,11 @@ Resources:
     Properties:
       Type: String
       Value: "[[servicecatalog:provisionedproduct:SampleProvisionedProduct:SampleOutputKey]]"
-     
-     
-// Example 4 
+```
+
+Example 4:
+
+```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Transform: AWS::ServiceCatalog
 Resources:
@@ -120,9 +128,11 @@ Resources:
       Type: String
       Value: >-
         [[servicecatalog:provisionedproduct:SampleProvisionedProduct:SampleOutputKey]]
-     
-     
-// Example 5 
+```
+
+Example 5 (not a valid template):
+
+```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Transform: AWS::ServiceCatalog
 Resources:
@@ -136,6 +146,7 @@ Resources:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/transform-aws-servicecatalog.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/transform-aws-servicecatalog.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
+- Adapted from the official docs: the `// Example N` labels (not valid YAML comments) are moved outside the fences and each template has its own fence.
 
 ## Related
 
