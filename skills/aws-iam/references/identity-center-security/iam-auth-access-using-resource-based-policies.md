@@ -37,7 +37,7 @@ Each policy `Statement` consists of the following elements.
 (Required) The IAM Identity Center OIDC service API operations to allow or deny. Valid actions include:  
 - `sso-oauth:CreateTokenWithIAM`: This action, which corresponds to the [`CreateTokenWithIAM`](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/API_CreateTokenWithIAM.html) API operation, grants permission to create and return access and refresh tokens for authorized client applications that are authenticated using any IAM entity, such as an AWS service role or user. These tokens might contain defined scopes that specify permissions such as `read:profile` or `write:data`.
 - `sso-oauth:IntrospectTokenWithIAM` [permission only]: Grants permission to validate and retrieve information about active OAuth 2.0 access tokens and refresh tokens, including their associated scopes and permissions. This permission is used only by AWS managed applications and is not documented in the *IAM Identity Center OIDC API Reference*.
-- `RevokeTokenWithIAM `[permission only]: Grants permission to revoke OAuth 2.0 access tokens and refresh tokens, invalidating them before their normal expiration. This permission is used only by AWS managed applications and is not documented in the *IAM Identity Center OIDC API Reference*.
+- `sso-oauth:RevokeTokenWithIAM` [permission only]: Grants permission to revoke OAuth 2.0 access tokens and refresh tokens, invalidating them before their normal expiration. This permission is used only by AWS managed applications and is not documented in the *IAM Identity Center OIDC API Reference*.
 **Resource**  
 (Required) In this policy, the value of the `Resource` element is `"*"`, which means "this application."
 
@@ -47,28 +47,30 @@ For more information about AWS policy syntax, see [AWS IAM Policy Reference](htt
 
 The following permissions policy grants permissions to `ExampleAppClientRole`, an IAM role assumed by a workload, to create and return access and refresh tokens.
 
-```
- 1. {
- 2.     "Version": "2012-10-17",
- 3.     "Statement": [
- 4.         {
- 5.             "Sid": "AllowRoleToCreateTokens",
- 6.             "Effect": "Allow",
- 7.             "Principal": {
- 8.                 "AWS": "arn:aws:iam::111122223333:role/ExampleAppClientRole"
- 9.             },
-10.             "Action": "sso-oauth:CreateTokenWithIAM",
-11.             "Resource": "*"
-12.         }
-13.     ]
-14. }
+Adapted (not in the official docs): the display line numbers (` 1. ` etc.) in the source snippet were removed so the policy is valid JSON.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowRoleToCreateTokens",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/ExampleAppClientRole"
+            },
+            "Action": "sso-oauth:CreateTokenWithIAM",
+            "Resource": "*"
+        }
+    ]
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-resource-based-policies.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-resource-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Caution: the example policy block carries display line numbers (` 1. {` ...); they are not part of the policy, so remove them before using it.
-- Source inconsistency: the source lists the permission as `RevokeTokenWithIAM ` (no `sso-oauth:` prefix); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html, retrieved 2026-12-01) names it `sso-oauth:RevokeTokenWithIAM`.
+- Adapted: the source snippet carries display line numbers (` 1. {` ...); they were removed here so the policy parses as JSON.
+- Corrected from the official docs: the source lists the permission as `RevokeTokenWithIAM ` (no `sso-oauth:` prefix); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_sso-oidc.html, retrieved 2026-12-01) names it `sso-oauth:RevokeTokenWithIAM`, so the prefix was added.
 - Caution: the example policy sets `"Principal"` to one IAM role and `"Resource"` to `"*"` (this application); use your own role ARN before real use.
 
 ## Related
