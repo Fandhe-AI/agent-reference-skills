@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜19 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜20 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -43,7 +43,7 @@ skills/aws-cloudformation/
     continuous-delivery/          # CodePipeline（README + 4 ページ）
     security/                     # 保護・IAM・CloudTrail（README + 11 ページ）
     monitoring-with-eventbridge/  # EventBridge（README + 10 ページ）
-    cloud-control/                # Cloud Control API ユーザーガイド（README + 10 ページ）
+    cloud-control/                # Cloud Control API ユーザーガイド（README + 16 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
 ```
 
@@ -87,7 +87,7 @@ skills/aws-cloudformation/
 | CodePipeline で継続的デリバリーしたい（walkthrough・設定プロパティ・artifacts・parameter override） | continuous-delivery | [references/continuous-delivery/README.md](references/continuous-delivery/README.md) |
 | termination protection・stack policy・IAM（identity-based policy・managed policy・service role・confused deputy・FAS）・CloudTrail・PrivateLink を扱いたい | security | [references/security/README.md](references/security/README.md) |
 | event pattern・event detail（stack / resource / drift / StackSet / Git sync）を扱いたい | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
-| Cloud Control API のガイド（概要・始め方・resource type・対応リソース型・create / update / delete-resource・ProgressEvent・patch document）を知りたい | cloud-control | [references/cloud-control/README.md](references/cloud-control/README.md) |
+| Cloud Control API のガイド（概要・始め方・resource type・対応リソース型・create / update / delete-resource・ProgressEvent・patch document・list-resources・get-resource・list-resource-requests / get-resource-request-status / cancel-resource-request・primary identifier・IAM / アカウント範囲・PrivateLink・CloudFormation Hooks）を知りたい | cloud-control | [references/cloud-control/README.md](references/cloud-control/README.md) |
 | cloudformation: アクションのアクセスレベル・リソース型・condition key、operation に要る IAM アクション | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け

@@ -12,3 +12,9 @@
 | Creating a resource with AWS Cloud Control API | Describes how to use the create-resource command to create a resource. | [resource-operations-create.md](./resource-operations-create.md) |
 | Updating a resource with AWS Cloud Control API | Describes how to use the update-resource command to make updates to an existing resource. | [resource-operations-update.md](./resource-operations-update.md) |
 | Deleting a resource with AWS Cloud Control API | Describes how to use the delete-resource command to delete an existing resource. | [resource-operations-delete.md](./resource-operations-delete.md) |
+| Discovering resources with AWS Cloud Control API | Describes how to Use the list-resources command to discover the resources currently provisioned in your AWS account and AWS Region. | [resource-operations-list.md](./resource-operations-list.md) |
+| Reading a resource with AWS Cloud Control API | Describes how to use the the get-resource command to retrieve detailed information about the resource. | [resource-operations-read.md](./resource-operations-read.md) |
+| Managing resource operation requests with AWS Cloud Control API | Describes how to manage resource operations using information returned from a ProgressEvent object, listing active resources, and tracking operation progress. | [resource-operations-manage-requests.md](./resource-operations-manage-requests.md) |
+| Identifying resources with AWS Cloud Control API | Describes how to identify your resources using a primary identifier or a secondary identifier. | [resource-identifier.md](./resource-identifier.md) |
+| Security in AWS Cloud Control API | Cloud security at AWS is the highest priority. | [security.md](./security.md) |
+| Cloud Control API and interface VPC endpoints (AWS PrivateLink) | Describes how to use an interface VPC endpoint to create a private connection between your VPC and AWS Cloud Control API. | [vpc-interface-endpoints.md](./vpc-interface-endpoints.md) |
