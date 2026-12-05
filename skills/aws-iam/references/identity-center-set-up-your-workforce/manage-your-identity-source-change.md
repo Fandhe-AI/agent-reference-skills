@@ -53,6 +53,7 @@ aws identitystore list-groups \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-change.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-change.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Omitted: the second option of the last step (choosing Manage sync under Actions in the Identity source section to configure the sync scope), because the source writes its emphasis markers with a space inside, which fails the repository markdown lint.
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/reconcile-auto-provisioning.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; changing the identity source can remove group assignments, and the borrowed snippet shows the list-groups command used to check the groups before and after the change.
+- Source inconsistency: the IMPORTANT note here says that changing from Active Directory to the Identity Center directory or an external IdP retains users, groups, memberships, and assignments, while how-to-connect-idp (https://docs.aws.amazon.com/singlesignon/latest/userguide/how-to-connect-idp.html, retrieved 2026-12-02) still says that changing the source "to or from Active Directory removes all existing user and group assignments". The removal applies to a change to Active Directory; the how-to-connect-idp wording is kept verbatim in its own page.
 
 ## Related
 
