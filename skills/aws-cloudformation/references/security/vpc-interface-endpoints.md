@@ -83,12 +83,13 @@ You use AWS published API calls to access CloudFormation through the network. Cl
 - Transport Layer Security (TLS). We require TLS 1.2 and recommend TLS 1.3.
 - Cipher suites with perfect forward secrecy (PFS) such as DHE (Ephemeral Diffie-Hellman) or ECDHE (Elliptic Curve Ephemeral Diffie-Hellman). Most modern systems such as Java 7 and later support these modes.
 
-You can call these API operations from any network location, but CloudFormation does support resource-based access policies, which can include restrictions based on the source IP address. You can also use CloudFormation policies to control access from specific Amazon Virtual Private Cloud (Amazon VPC) endpoints or specific VPCs. Effectively, this isolates network access to a given CloudFormation resource from only the specific VPC within the AWS network.
+You can call these API operations from any network location. CloudFormation does not support resource-based policies. To restrict where requests come from, use IAM policy condition keys (for example `aws:SourceIp`, `aws:SourceVpce`, or `aws:SourceVpc`) in identity-based policies, and use the VPC endpoint policy described above to control access from a specific VPC through the interface endpoint.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/vpc-interface-endpoints.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/vpc-interface-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/infrastructure-security.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/infrastructure-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Infrastructure security in CloudFormation" (decision 2026-12-02).
+- Corrected from the official docs: the source's "Infrastructure security" text says CloudFormation supports resource-based access policies with source-IP restrictions and "CloudFormation policies" for VPC access. The IAM documentation (skills `aws-iam`, "AWS services that work with IAM") lists CloudFormation's resource-based policies as No, so the paragraph was rewritten to IAM condition keys and VPC endpoint policies. Stack policies do not control caller network access.
 - Safety: the policy examples on this page that `Allow` actions on `"Resource": "*"` are intentionally broad; narrow the actions and resources before real use.
 
 ## Related

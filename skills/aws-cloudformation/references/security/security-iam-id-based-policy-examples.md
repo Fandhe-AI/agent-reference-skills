@@ -226,7 +226,7 @@ The following policy grants service-managed stack set permissions. A user with t
 
 Stack set operations fail if the stack set template contains resource types other than those specified in the policy, or if the deployment targets are OU or account IDs other than those specified in the policy for the corresponding management accounts and stack sets.
 
-The `Condition` applies to the whole `Allow` statement: the permissions are granted only when stack set operations target the `us-east-1`, `us-west-2`, or `eu-west-1` AWS Regions. Operations that target other Regions are not allowed by this statement.
+The `Condition` is attached to the whole `Allow` statement, but `ForAllValues` evaluates to true when the `cloudformation:TargetRegion` key is absent from the request. The Region restriction therefore applies only to operations that carry a target Region (for example, creating stack instances in specific Regions). Operations without `TargetRegion` (for example, `DeleteStackSet`, which matches `stackset/*` and `cloudformation:*`) are allowed regardless of Region. To require the key, add a separate statement that denies the operation when `Null` is `true` for `cloudformation:TargetRegion`.
 
 #### JSON
 
@@ -309,7 +309,8 @@ You must also grant read permissions for the target AWS services to anyone who w
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
-- Corrected from the official docs: the stack set example's prose cited account IDs `123456789012` / `987654321012` and Region `eu-west-2`, which differ from the policy (`111122223333` / `444455556666`, `eu-west-1`); the prose was aligned to the policy, and the `Condition` description now states it scopes the whole `Allow` statement.
+- Corrected from the official docs: the stack set example's prose cited account IDs `123456789012` / `987654321012` and Region `eu-west-2`, which differ from the policy (`111122223333` / `444455556666`, `eu-west-1`); the prose was aligned to the policy, and the `Condition` description now states how `ForAllValues` behaves.
+- Corrected from the official docs: the `ForAllValues` Region condition does not restrict operations that lack `cloudformation:TargetRegion` (the condition is true when the key is missing), so the Allow is not limited to the three Regions for those operations; pair it with a `Null` condition Deny if the key must be present.
 - Safety: the policy examples on this page that `Allow` actions on `"Resource": "*"` are intentionally broad; narrow the actions and resources before real use.
 
 ## Related
