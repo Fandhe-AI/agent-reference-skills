@@ -13,7 +13,7 @@ When Lambda runs your Event Function, it adds a context object to the LambdaEven
 - `deadline`: The execution deadline for the current invocation in milliseconds.
 - `invoked_function_arn`: The Amazon Resource Name (ARN) of the Lambda function being invoked.
 - `xray_trace_id`: The AWS X-Ray trace ID for the current invocation. 
-- `client_content`: The client context object sent by the AWS mobile SDK. This field is empty unless the function is invoked using an AWS mobile SDK. 
+- `client_context`: The client context object sent by the AWS mobile SDK. This field is empty unless the function is invoked using an AWS mobile SDK. 
 - `identity`: The Amazon Cognito identity that invoked the function. This field is empty unless the invocation request to the Lambda APIs was made using AWS credentials issued by Amazon Cognito identity pools.
 - `env_config`: The Lambda function configuration from the local environment variables. This property includes information such as the function name, memory allocation, version, and log streams.
 
@@ -39,6 +39,7 @@ async fn main() -> Result<(), Error> {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-context.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-context.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source names the field `client_content`; the `Context` field is `client_context`, so the name is corrected.
 
 ## Related
 

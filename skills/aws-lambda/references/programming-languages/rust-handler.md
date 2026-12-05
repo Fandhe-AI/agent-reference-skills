@@ -160,13 +160,22 @@ async fn function_handler(event: LambdaEvent<Value>) -> Result<String, Error>
 Other valid handler signatures can feature the following:
 - Omitting the `LambdaEvent` wrapper – If you omit `LambdaEvent`, you lose access to the Lambda context object within your function. The following is an example of this type of signature:
 
+  Adapted (not in the official docs): `service_fn` requires a function that takes `LambdaEvent<T>`, so the example is a plain function wrapped by a `LambdaEvent<Value>` adapter that extracts the payload.
+
   ```
   async fn handler(event: serde_json::Value) -> Result<String, Error>
+
+  // Registered with the runtime through an adapter, because service_fn takes LambdaEvent<T>:
+  // run(service_fn(|e: LambdaEvent<Value>| handler(e.payload))).await
   ```
 - Using the unit type as an input – For Rust, you can use the unit type to represent an empty input. This is commonly used for functions with periodic, scheduled invocations. The following is an example of this type of signature:
 
+  Adapted (not in the official docs): the unit-type example is registered through a `LambdaEvent<()>` adapter, because `service_fn` takes `LambdaEvent<T>`.
+
   ```
   async fn handler(_: ()) -> Result<Value, Error>
+
+  // run(service_fn(|e: LambdaEvent<()>| handler(e.payload))).await
   ```
 
 ### Handler naming conventions
@@ -295,6 +304,8 @@ let bucket_name = env::var("RECEIPT_BUCKET")
 
 You can declare shared variables that are independent of your Lambda function's handler code. These variables can help you load state information during the [Init phase](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html#runtimes-lifecycle-ib), before your function receives any events. For example, you can modify the code on this page to use shared state when initializing the Amazon S3 client by updating the `main` function and handler signature:
 
+Adapted (not in the official docs): the registration in `main` uses `LambdaEvent<Value>` and `function_handler` to match the handler defined above (the source references an undefined `Request` type and `handler` function).
+
 ```
 async fn function_handler(client: &Client, event: LambdaEvent<Value>) -> Result<String, Error> {
     ...
@@ -309,8 +320,8 @@ async fn main() -> Result<(), Error> {
     let shared_config = aws_config::from_env().load().await;
     let client = Client::new(&shared_config);
     let shared_client = &client;
-    lambda_runtime::run(service_fn(move |event: LambdaEvent<Request>| async move {
-        handler(&shared_client, event).await
+    lambda_runtime::run(service_fn(move |event: LambdaEvent<Value>| async move {
+        function_handler(&shared_client, event).await
     }))
     .await
 ```
@@ -340,6 +351,7 @@ To avoid potential data leaks across invocations, don’t use the execution envi
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/rust-handler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/rust-handler.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "**Minimize your deployment package size to its runtime necessities. **"; the stray space before the closing emphasis marker is removed so that the bold text renders. <!-- markdownlint-disable-line MD037 -->
+- Corrected from the official docs: the source registers the shared-state example with an undefined `LambdaEvent<Request>` and `handler`; these are aligned to `LambdaEvent<Value>` and `function_handler`. The signature examples that omit `LambdaEvent` are shown with an adapter because `service_fn` requires `LambdaEvent<T>`.
 
 ## Related
 
