@@ -87,10 +87,10 @@ Enhancements in CFN-CLI 2.0 include:
 
 **To upgrade CFN-CLI 2.0 and the CloudFormation Provider Development Toolkit Python Plugin**
 
-1. Upgrade the Python Plugin using the following command:
+1. Upgrade the Python Plugin using the following command (Adapted (not in the official docs): `--upgrade` added):
 
    ```sh
-   $ pip3 install cloudformation-cli-python-plugin
+   $ pip3 install --upgrade cloudformation-cli-python-plugin
    ```
 
 1. To update a resource type to use the CFN-CLI 2.0, build and register a new version of the resource using the following command:
@@ -108,6 +108,7 @@ For information on developing and using Hooks to proactively inspect CloudFormat
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/hooks-ug-link.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/hooks-ug-link.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08): merged as "CloudFormation Hooks User Guide" (decision 2026-12-02).
 - Omitted: the Go plugin and Java plugin upgrade procedures (`go get`, `go.mod`, maven `pom.xml`, `mvn package`); aws-* guides cover JavaScript / TypeScript, Python, Rust and AWS CLI / shell only (decision 2026-12-02).
+- Corrected from the official docs: `pip3 install --upgrade cloudformation-cli-python-plugin`; without `--upgrade`, an installed older version is not updated.
 
 ## Related
 
