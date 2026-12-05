@@ -337,6 +337,8 @@ To complete the steps in this section, you must have the following:
    Note that the example Dockerfile does not include a [USER instruction](https://docs.docker.com/reference/dockerfile/#user). When you deploy a container image to Lambda, Lambda automatically defines a default Linux user with least-privileged permissions. This is different from standard Docker behavior which defaults to the `root` user when no `USER` instruction is provided.  
 **Example Dockerfile**  
 
+   Adapted (not in the official docs): a `RUN` step installs `requirements.txt` into `FUNCTION_DIR`; the source Dockerfile never installs the file created in the previous step.
+
    ```dockerfile
    # Define custom function directory
    ARG FUNCTION_DIR="/function"

@@ -84,31 +84,11 @@ Both the .NET Global CLI and the AWS Serverless Application Model (AWS SAM) prov
 
 To deploy functions to Lambda using native AOT, your function code must use [source generated serialization](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/source-generation-modes?pivots=dotnet-8-0). Instead of using run-time reflection to gather the metadata needed to access object properties for serialization, source generators generate C\# source files that are compiled when you build your application. To configure your source generated serializer correctly, ensure that you include any input and output objects your function uses, as well as any custom types. For example, a Lambda function that receives events from an API Gateway REST API and returns a custom `Product` type would include a serializer defined as follows.
 
-```csharp
-[JsonSerializable(typeof(APIGatewayProxyRequest))]
-[JsonSerializable(typeof(APIGatewayProxyResponse))]
-[JsonSerializable(typeof(Product))]
-public partial class CustomSerializer : JsonSerializerContext
-{
-}
-```
-
 ### Trimming
 
 Native AOT trims your application code as part of the compilation to ensure that the binary is as small as possible. .NET 8 for Lambda provides improved trimming support compared to previous versions of .NET. Support has been added to the [Lambda runtime libraries](https://github.com/aws/aws-lambda-dotnet/pull/1596), [AWS .NET SDK](https://github.com/aws/aws-sdk-net/pulls?q=is%3Apr+trimming), [.NET Lambda Annotations](https://github.com/aws/aws-lambda-dotnet/pull/1610), and .NET 8 itself.
 
-These improvements offer the potential to eliminate build-time trimming warnings, but .NET is never completely trim safe. This means that parts of libraries that your function relies on might be trimmed out as part of the compilation step. You can manage this by defining `TrimmerRootAssemblies` as part of your `.csproj` file as shown in the following example.
-
-```xml
-<ItemGroup>
-    <TrimmerRootAssembly Include="AWSSDK.Core" />
-    <TrimmerRootAssembly Include="AWSXRayRecorder.Core" />
-    <TrimmerRootAssembly Include="AWSXRayRecorder.Handlers.AwsSdk" />
-    <TrimmerRootAssembly Include="Amazon.Lambda.APIGatewayEvents" />
-    <TrimmerRootAssembly Include="bootstrap" />
-    <TrimmerRootAssembly Include="Shared" />
-</ItemGroup>
-```
+These improvements offer the potential to eliminate build-time trimming warnings, but .NET is never completely trim safe. This means that parts of libraries that your function relies on might be trimmed out as part of the compilation step. You can manage this by defining `TrimmerRootAssemblies` as part of your `.csproj` file as shown in the following example. 
 
 Note that when you receive a trim warning, adding the class that generates the warning to `TrimmerRootAssembly` might not resolve the issue. A trim warning indicates that the class is trying to access some other class that can't be determined until runtime. To avoid runtime errors, add this second class to `TrimmerRootAssembly`.
 
@@ -128,7 +108,7 @@ For more information about common errors, see the [AWS NativeAOT for .NET](https
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/dotnet-native-aot.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/dotnet-native-aot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: csharp (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/dotnet-native-aot.html (Serialization and Trimming sections): the two examples are the source examples; the second fence is labelled `xml` (the source labels it `csharp`) because it is MSBuild project XML.
+- The C# examples of the Serialization (the serializer for the input, output and custom types) and Trimming (`TrimmerRootAssembly` items in the `.csproj` file) sections are not reproduced; copy them from https://docs.aws.amazon.com/lambda/latest/dg/dotnet-native-aot.html.
 - Destructive: `dotnet lambda delete-function` deletes the Lambda function; run it only for the example function you deployed.
 - Caution: the page uses .NET 8 (`dotnet8`), which the Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists with a deprecation date of Nov 10, 2026 and function-create blocking from Jul 29, 2027; check the current supported .NET runtimes before building a new function.
 

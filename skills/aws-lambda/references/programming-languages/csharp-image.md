@@ -81,6 +81,8 @@ In the following steps, you use [Amazon.Lambda.Templates](https://github.com/aws
 
 1. Change the directory to `{{MyFunction}}/src/{{MyFunction}}`, if you're not there already.
 
+   Adapted (not in the official docs): the path is `{{MyFunction}}/src/{{MyFunction}}` as the step says (the source command is `cd src/{{MyFunction}}`).
+
    ```
    cd {{MyFunction}}/src/{{MyFunction}}
    ```

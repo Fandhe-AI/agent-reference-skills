@@ -244,6 +244,8 @@ Don't forget to include an `import os` statement in the import block at the begi
 Adhere to the guidelines in the following list to use best coding practices when building your functions:
 - **Separate the Lambda handler from your core logic.** This makes it easier to create a more unit-testable function. For example, in Python, this might look like: 
 
+  Adapted (not in the official docs): the `//` comment in `my_lambda_function` is written as `# ...` followed by `pass` (`//` is a syntax error in Python).
+
   ```
   def lambda_handler(event, context):
       foo = event['foo']

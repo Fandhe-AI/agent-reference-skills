@@ -156,6 +156,8 @@ Under the `myfunction/test` directory, examine the following files:
   ```
 - **FunctionTest.cs**: The same C\# code template file that it is included in the `src` directory. Edit this file to mirror your function's production code and test it before uploading your Lambda function to a production environment.
 
+  Adapted (not in the official docs): `using` and `namespace` use `myDotnetFunction`, the project created above (the source uses `MyFunction`).
+
   ```
   using Xunit;
   using Amazon.Lambda.Core;

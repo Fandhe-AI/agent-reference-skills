@@ -828,7 +828,7 @@ To complete the steps in this section, you must have the following:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says Lambda sends log outputs of level "WARN and lower"; Python `logging` suppresses records below the configured level, so WARNING, ERROR and CRITICAL are sent and INFO and DEBUG are not.
+- Corrected from the official docs: the source says "WARN and lower"; https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html (retrieved 2026-12-02) states that "if you set an Event Function's application log level to WARN, Lambda doesn't send log outputs at the INFO and DEBUG levels".
 - Destructive: `sam delete` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - Destructive: `cdk destroy` deletes the CloudFormation stack and its resources, including the public API endpoint; run it only for the example stack you deployed.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.

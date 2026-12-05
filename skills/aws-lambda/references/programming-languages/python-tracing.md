@@ -431,6 +431,8 @@ To activate tracing on an `AWS::Lambda::Function` resource in an CloudFormation 
 
 **Example [function-inline.yml](https://github.com/awsdocs/aws-lambda-developer-guide/blob/master/templates/function-inline.yml) – Tracing configuration**  
 
+Adapted (not in the official docs): the `Type:` values are plain resource type names (the source fence contains Markdown links).
+
 ```
 Resources:
   function:
@@ -444,6 +446,8 @@ Resources:
 For an AWS Serverless Application Model (AWS SAM) `AWS::Serverless::Function` resource, use the `Tracing` property.
 
 **Example [template.yml](https://github.com/awsdocs/aws-lambda-developer-guide/tree/main/sample-apps/blank-nodejs/template.yml) – Tracing configuration**  
+
+Adapted (not in the official docs): the `Type:` values are plain resource type names (the source fence contains Markdown links).
 
 ```
 Resources:
@@ -492,6 +496,8 @@ If you use the X-Ray SDK to instrument AWS SDK clients your function code, your 
 The following example shows an `AWS::Serverless::LayerVersion` resource that stores the AWS X-Ray SDK for Python.
 
 **Example [template.yml](https://github.com/awsdocs/aws-lambda-developer-guide/tree/main/sample-apps/blank-python/template.yml) – Dependencies layer**  
+
+Adapted (not in the official docs): the `Type:` values are plain resource type names (the source fence contains Markdown links).
 
 ```
 Resources:

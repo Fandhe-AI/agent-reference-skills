@@ -359,6 +359,8 @@ aws lambda update-function-code --function-name myFunction \
 
 To specify the location of .zip file in an Amazon S3 bucket, use the `--s3-bucket` and `--s3-key` options as shown in the following example command. You only need to use the `--s3-object-version` parameter for versioned objects. 
 
+Adapted (not in the official docs): the `--s3-object-version` value is written `myObjectVersion` (the source's `myObject Version` is split into two arguments by the shell).
+
 ```
 aws lambda update-function-code --function-name myFunction \
 --s3-bucket amzn-s3-demo-bucket --s3-key myFileName.zip --s3-object-version myObjectVersion
@@ -416,7 +418,7 @@ The .zip file that CloudFormation generates cannot exceed 4MB. To learn more abo
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: the source says "User Guide. *"; a space before the closing emphasis marker was moved after it (`. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
 - Adapted from the official docs: the `--s3-object-version` placeholder is written `myObjectVersion` (the source had a space, which the shell splits into two arguments).
-- The `from common import boto3` statement is kept as in the source. It works when the .zip root is on `sys.path` (as under `/var/task`) and `common/boto3` is a package; if the dependency is instead installed under `common` as a top-level distribution (e.g. `common/boto3/`), confirm the layout before relying on it.
+- Caution: the `from common import boto3` statement is kept as in the source, but the source does not say how the absolute imports inside Boto3 (for example `botocore`) are resolved; Python resolves them through `sys.path` (https://docs.python.org/3/reference/import.html), which does not include the `common` folder, so they can load the runtime-included versions or fail. The procedure earlier on this page installs the dependencies at the root of the .zip file instead.
 
 ## Related
 
