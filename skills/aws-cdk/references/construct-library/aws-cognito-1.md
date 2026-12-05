@@ -160,7 +160,7 @@ used additionally; or it can be configured so that email and/or phone numbers ar
 sign in. Read more about this
 [here](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases-settings).
 
-⚠️ The Cognito service prevents changing the `signInAlias` property for an existing user pool.
+⚠️ The Cognito service prevents changing the `signInAliases` property for an existing user pool.
 
 To match with 'Option 1' in the above link, with a verified email, `signInAliases` should be set to
 `{ username: true, email: true }`. To match with 'Option 2' in the above link with both a verified
@@ -274,7 +274,7 @@ attributes. Besides these, additional attributes can be further defined, and are
 Learn more on [attributes in Cognito's
 documentation](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html).
 
-The following code configures a user pool with two standard attributes (name and address) as required and mutable, and adds
+The following code configures a user pool with two standard attributes (name as required and immutable, address as optional and mutable), and adds
 four custom attributes.
 
 ```ts
@@ -1227,7 +1227,7 @@ new cognito.UserPoolClient(this, 'Client', {
 - Caution: the `clientSecret: 'amzn-client-secret'` examples write the identity provider secret as a plain string in the code; the source itself shows `clientSecretValue` with a `SecretValue` from Secrets Manager, which keeps the value out of the template and the repository, so prefer it for real secrets.
 - Caution: `oAuth.flows.implicitCodeGrant: true` in the app client example returns tokens in the redirect URL; enable only the OAuth flows the application needs.
 - Caution: the `ResourceServerScope` example with `scopeName: '*'` defines a full-access scope; grant it only to clients that need it.
-- Corrected from the official docs: the source names the Lambda method `attachToRolePolicy`, which does not exist on `lambda.Function`; the text says `addToRolePolicy` (see https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html, checked 2026-12-05). The source says `authFlow` for the `UserPoolClient` property, which is `authFlows` (as in the code examples of this page). The Pinpoint analytics text says `roleArn`, but the property used in the code example is `role` (an IAM `Role`).
+- Corrected from the official docs: the source names the Lambda method `attachToRolePolicy`, which does not exist on `lambda.Function`; the text says `addToRolePolicy` (see https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html, checked 2026-12-05). The source says `authFlow` for the `UserPoolClient` property, which is `authFlows` (as in the code examples of this page). The Pinpoint analytics text says `roleArn`, but the property used in the code example is `role` (an IAM `Role`). The text says `signInAlias` for the immutable property, which is `signInAliases`. The text says the standard attributes name and address are both required and mutable, but the code example sets `fullname` to `required: true` / `mutable: false` and `address` to `required: false` / `mutable: true`; the description follows the code.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related
