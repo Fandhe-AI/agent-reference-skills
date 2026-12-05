@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜15 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜16 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -40,6 +40,8 @@ skills/aws-cloudformation/
     syncing-stacks-with-git-source-code/  # Git sync（README + 5 ページ）
     managing-extensions-with-the/  # registry の拡張（README + 11 ページ）
     continuous-delivery/          # CodePipeline（README + 4 ページ）
+    security/                     # 保護・IAM・CloudTrail（README + 11 ページ）
+    monitoring-with-eventbridge/  # EventBridge（README + 10 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
 ```
 
@@ -80,6 +82,8 @@ skills/aws-cloudformation/
 | Git sync（前提・作成・PR コメント・ステータス）でスタックを同期したい | syncing-stacks-with-git-source-code | [references/syncing-stacks-with-git-source-code/README.md](references/syncing-stacks-with-git-source-code/README.md) |
 | registry の public / private 拡張（有効化・登録・設定・deregister）を扱いたい | managing-extensions-with-the | [references/managing-extensions-with-the/README.md](references/managing-extensions-with-the/README.md) |
 | CodePipeline で継続的デリバリーしたい（walkthrough・設定プロパティ・artifacts・parameter override） | continuous-delivery | [references/continuous-delivery/README.md](references/continuous-delivery/README.md) |
+| termination protection・stack policy・IAM（identity-based policy・managed policy・service role・confused deputy・FAS）・CloudTrail・PrivateLink を扱いたい | security | [references/security/README.md](references/security/README.md) |
+| event pattern・event detail（stack / resource / drift / StackSet / Git sync）を扱いたい | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
 | cloudformation: アクションのアクセスレベル・リソース型・condition key、operation に要る IAM アクション | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
