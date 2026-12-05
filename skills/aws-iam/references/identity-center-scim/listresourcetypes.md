@@ -32,6 +32,8 @@ Authorization: Bearer <bearer_token>
 
 **Example Response**
 
+Adapted (not in the official docs): the `meta` objects are made valid JSON (comma after `resourceType`, `location` as a plain key-value pair).
+
 ```
 HTTP/2 200 OK
 Date: Fri, 12 May 2023 16:59:31 GMT
@@ -61,8 +63,8 @@ X-Amzn-Requestid: 5b6de8b5-36a3-4179-8afa-71e918d85516
       }
     ],
     "meta": {
-      "resourceType": "ResourceType"
-      "\"location\":\"https://scim.us-east-1.amazonaws.com/{tenant_id}/scim/v2/ResourceTypes/User\""
+      "resourceType": "ResourceType",
+      "location": "https://scim.us-east-1.amazonaws.com/{tenant_id}/scim/v2/ResourceTypes/User"
     }
   },
   {
@@ -73,8 +75,8 @@ X-Amzn-Requestid: 5b6de8b5-36a3-4179-8afa-71e918d85516
     "description": "Group",
     "schema": "urn:ietf:params:scim:schemas:core:2.0:Group",
     "meta": {
-      "resourceType": "ResourceType"
-       "\"location\":\"https://scim.us-east-1.amazonaws.com/{tenant_id}/scim/v2/ResourceTypes/Group\""
+      "resourceType": "ResourceType",
+      "location": "https://scim.us-east-1.amazonaws.com/{tenant_id}/scim/v2/ResourceTypes/Group"
     }
   }
  ]
@@ -98,6 +100,7 @@ The following IAM Identity Center SCIM implementation errors are common for this
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/developerguide/listresourcetypes.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/developerguide/listresourcetypes.md; retrieved 2026-12-02; guide Document history latest entry 2024-02-07)
+- Adapted from the official docs: the source example response has no comma after `resourceType` in the `meta` objects and writes `location` as an escaped string (`"\"location\":\"...\""`); the example here is corrected to valid JSON.
 
 ## Related
 

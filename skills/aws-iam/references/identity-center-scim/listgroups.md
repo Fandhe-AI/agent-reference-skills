@@ -437,13 +437,12 @@ x-amzn-RequestId: 65d18c02-fc7c-4f2b-9410-ed417acf4fb2
 ### Query Parameters
 
 ListGroups currently supports the following optional query parameters:
-- `cursor` used to specify which page to retrieve in paginated API calls.
-  - Pattern: [-a-zA-Z0-9\+=/:\_]\*
-  - Response format: Including the cursor parameter changes the default response format from non-paginated (with totalResults, startIndex, and itemsPerPage fields) to cursor-based paginated results (with itemsPerPage and nextCursor fields)
-- `count` used to specify the maximum number of results per page
-  - Valid Range: Minimum value of 1. Maximum value of 100.
-  - Default: 100
-- `filter` used to filter out specific groups
+
+| Parameter | Description | Pattern / Range | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `cursor` | used to specify which page to retrieve in paginated API calls | `[-a-zA-Z0-9\+=/:\_]\*` | — | Including the cursor parameter changes the default response format from non-paginated (with totalResults, startIndex, and itemsPerPage fields) to cursor-based paginated results (with itemsPerPage and nextCursor fields) |
+| `count` | used to specify the maximum number of results per page | Minimum value of 1, maximum value of 100 | 100 | — |
+| `filter` | used to filter out specific groups | — | — | — |
 
 ### Errors
 
