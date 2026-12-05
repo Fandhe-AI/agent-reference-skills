@@ -77,8 +77,8 @@ class HookHandlerRequest(BaseHookHandlerRequest):
 
 @dataclass
 class TypeConfigurationModel(BaseModel):
-    limitSize: Optional[str]
-    cidr: Optional[str]
+    minBuckets: Optional[str]
+    minQueues: Optional[str]
     encryptionAlgorithm: Optional[str]
 
     @classmethod
@@ -89,8 +89,8 @@ class TypeConfigurationModel(BaseModel):
         if not json_data:
             return None
         return cls(
-            limitSize=json_data.get("limitSize"),
-            cidr=json_data.get("cidr"),
+            minBuckets=json_data.get("minBuckets"),
+            minQueues=json_data.get("minQueues"),
             encryptionAlgorithm=json_data.get("encryptionAlgorithm"),
         )
 
@@ -379,6 +379,7 @@ Continue to the next topic [Registering a custom Hook with CloudFormation](https
 - Omitted: the Topics link list (page navigation).
 - The source text describes `preCreate`, `preUpdate`, and `preDelete` handlers, but the `handlers.py` example it provides implements only `pre_create_handler` and `pre_update_handler`; it contains no `preDelete` handler and no minimum-resource-count check. The source does not supply that code, so it is not added here. If the Hook schema declares a `preDelete` handler, either implement it yourself or remove `preDelete` from the schema handlers before registering.
 - Adapted from the official docs: in `_validate_s3_bucket_encryption`, the `BucketKeyEnabled` check accepts only boolean true or the string "true" (case-insensitive), and a missing `ServerSideEncryptionByDefault` returns FAILED with `NonCompliant`. The official example uses a bare truthiness check, which treats the string "false" as enabled and raises `AttributeError` when the dictionary is absent.
+- Corrected from the official docs: the `TypeConfigurationModel` in the official example declares `limitSize` and `cidr`, which the Hook schema in the preceding page ([hooks-schema](./hooks-schema.md)) does not define. The fields and `_deserialize` are replaced with `minBuckets` and `minQueues` so that the model matches the schema `typeConfiguration` properties (`minBuckets`, `minQueues`, `encryptionAlgorithm`).
 
 ## Related
 
