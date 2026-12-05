@@ -43,6 +43,8 @@ The reset your password functionality for your AWS access portal is only availab
 
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html
 
+Adapted (not in the official docs): removed the trailing comma after `"accessKeyId":""` so the example is valid JSON.
+
 ```
 {
    "eventVersion":"1.08",
@@ -50,7 +52,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
       "type":"Unknown",
       "arn":"",
       "accountId":"111122223333",
-      "accessKeyId":"",
+      "accessKeyId":""
    },
    "eventTime":"2020-12-08T18:56:15Z",
    "eventSource":"signin.amazonaws.com",
@@ -82,6 +84,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/resetpassword-accessportal.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/resetpassword-accessportal.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is a CloudTrail `CredentialChallenge` event for a password credential sign-in to the AWS access portal that succeeded (`"CredentialChallenge":"Success"`). Corrected from the previous description: it is not a failed-sign-in event, and it only illustrates the event format that CloudTrail records for password sign-ins.
+- Adapted from the official docs: the trailing comma after `"accessKeyId":""` was removed to make the JSON valid.
 
 ## Related
 
