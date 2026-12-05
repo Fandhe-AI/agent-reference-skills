@@ -321,7 +321,7 @@ HookContext:
   StackId: String
   HookTypeName: String
   HookTypeVersion: String
-  InvocationPoint: [CREATE_PRE_PROVISION, UPDATE_PRE_PROVISION, DELETE_PRE_PROVISION]
+  InvocationPoint: [CREATE_PRE_PROVISION]
   TargetName: CHANGE_SET
   TargetType:CHANGE_SET
   TargetLogicalId:ChangeSet ID
@@ -354,7 +354,7 @@ The name of the Hook that's running.
 The version of the Hook that is running.
 `InvocationPoint`
 The exact point in the provisioning logic where the Hook runs.
-*Valid values*: (`CREATE_PRE_PROVISION` \| `UPDATE_PRE_PROVISION` \| `DELETE_PRE_PROVISION`)
+*Valid values*: (`CREATE_PRE_PROVISION`)
 `TargetName`
 The name of the stack being evaluated.
 `TargetType`
@@ -400,7 +400,7 @@ A JSON string of properties of the resource after the change:
 
 The following example input shows a Guard Hook that will receive a full template, the previously deployed template, and a list of resource changes. The template in this example is using the JSON format.
 
-Adapted (not in the official docs): `TargetType` is `CHANGE_SET` (the source shows `STACK`), `ChangeSetId` carries the change set identifier, the unclosed braces of `Resources` are closed, and the fence is not tagged `json` because the block mixes YAML and JSON.
+Adapted (not in the official docs): `TargetType` is `CHANGE_SET` (the source shows `STACK`), `InvocationPoint` is `CREATE_PRE_PROVISION` (the source shows `UPDATE_PRE_PROVISION`; only the `CREATE` target action applies to `CHANGE_SET`), `ChangeSetId` carries the change set identifier, the unclosed braces of `Resources` are closed, and the fence is not tagged `json` because the block mixes YAML and JSON.
 
 ```
 HookContext:
@@ -408,7 +408,7 @@ HookContext:
   StackId: MyStack
   HookTypeName: org::templatechecker::hook
   HookTypeVersion: "00001"
-  InvocationPoint: UPDATE_PRE_PROVISION
+  InvocationPoint: CREATE_PRE_PROVISION
   TargetName: my-example-stack
   TargetType: CHANGE_SET
   TargetLogicalId: arn...:changeSet/change-set
@@ -470,6 +470,8 @@ rule S3_VERSIONING_STAY_ENABLED when %s3_buckets_changing !empty {
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source's resource input syntax and field list name the keys `ResourceType` / `ResourceProperties`, but its example input and rules use `Type` / `Properties` (`Resources.*[ Type == 'AWS::S3::Bucket']`, `.Properties.ObjectLockEnabled`); the syntax and field list are written here with `Type` / `Properties` to match the examples and rules. Source inconsistency: the source states both forms.
 - Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here (the stack example's surplus closing brace is removed and the change set example's missing `Resources` closing brace is added).
+- Corrected from the official docs: for change set-level Hooks (`TargetType: CHANGE_SET`) only the `CREATE` target action applies (see hooks-concepts), so the change set input syntax and field list list only `CREATE_PRE_PROVISION` and the example uses `CREATE_PRE_PROVISION`; the source lists all three invocation points and shows `UPDATE_PRE_PROVISION`.
+- Source inconsistency: the source's input syntax and field list name the account ID key `AWSAccountID`, while its examples use `AwsAccountId`. Both spellings are kept verbatim as in the source; the exact key name actually passed to a Guard rule is not confirmed by the source, so verify it against a real Hook invocation input before relying on it in a rule.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 
