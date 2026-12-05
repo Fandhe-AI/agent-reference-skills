@@ -1218,21 +1218,6 @@ const instance = new ec2.Instance(this, 'Instance', {
 });
 ```
 
-It is also possible to set the credit configuration mode for NAT instances.
-
-Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
-
-```ts
-const natInstanceProvider = ec2.NatProvider.instance({
-  instanceType: ec2.InstanceType.of(ec2.InstanceClass.T4G, ec2.InstanceSize.LARGE),
-  machineImage: new ec2.AmazonLinuxImage({ cpuType: ec2.AmazonLinuxCpuType.ARM_64 }),
-  creditSpecification: ec2.CpuCredits.UNLIMITED,
-});
-new ec2.Vpc(this, 'VPC', {
-  natGatewayProvider: natInstanceProvider,
-});
-```
-
 **Note**: `CpuCredits.UNLIMITED` mode is not supported for T3 instances that are launched on a Dedicated Host.
 
 #### Shutdown behavior
@@ -1284,7 +1269,8 @@ const instance = new ec2.Instance(this, 'Instance', {
 - Corrected from the official docs: the source says "`ipv6AddresseCount`"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/instance.ts (tag v2.278.0, checked 2026-12-05) declares the InstanceProps property as `readonly ipv6AddressCount?: number`, as used in the example.
 - Adapted (not in the official docs): the source says "https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-cloudwatch/README.md"; the link in the VPN metrics sentence is pinned to the tag v2.278.0 (the version this page describes) instead of the moving main branch.
 - Omitted: the Attaching Volumes section of the source has a "sample skeleton of EC2 UserData" that attaches the volume with `aws ec2 attach-volume --device /dev/xvdz` and then waits with `while ! test -e ${targetDevice}; do sleep 1; done`; on instances built on the Nitro System EBS volumes are exposed as NVMe block devices (`/dev/nvme1n1` and so on), and https://docs.aws.amazon.com/ebs/latest/userguide/identify-nvme-ebs-device.html (retrieved 2026-12-05) says the link from the requested device name is created by a `udev` rule of Amazon Linux AMIs later than 2017.09.01, so on other AMIs the loop never ends and the rest of the user data does not run. The example also says "The volume will now be mounted", although attaching does not mount a volume (https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html). Fixing it would need an NVMe device lookup and a timeout that the source does not have, so the example and its introductory sentence are omitted; see the two EBS pages above for attaching, formatting and mounting a volume.
-- Adapted (not in the official docs): the Graviton examples (`C7G`, `T4G`) use the default x86_64 Amazon Linux image, which cannot launch on arm64 instances; `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is added to each so that the AMI architecture matches the instance type.
+- Adapted (not in the official docs): the Graviton examples (`C7G`) use the default x86_64 Amazon Linux image, which cannot launch on arm64 instances; `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is added to each so that the AMI architecture matches the instance type.
+- Omitted: the source follows the burstable credit example with "It is also possible to set the credit configuration mode for NAT instances." and an example that passes `instanceType: ec2.InstanceType.of(ec2.InstanceClass.T4G, ec2.InstanceSize.LARGE)` and `machineImage: new ec2.AmazonLinuxImage()` to `ec2.NatProvider.instance`. In https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/machine-image/machine-image.ts (tag v2.278.0, checked 2026-12-05) `AmazonLinuxImage` defaults to `AmazonLinuxGeneration.AMAZON_LINUX` (Amazon Linux 1) and `AmazonLinuxCpuType.X86_64`, so the image does not match the arm64 T4G instance type; and in https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/nat.ts `NatProvider.instance` is deprecated ("use instanceV2") and adds no NAT configuration user data, so a standard Amazon Linux image does not act as a NAT instance. Fixing it would need a different provider and image generation that the example does not have, so the sentence and the example are omitted; NAT instances with `NatProvider.instanceV2` are described in part 1 of this page.
 - Adapted (not in the official docs): the `InitPackage.rpm` example fetched an RPM over plain HTTP without integrity verification; it is replaced by `ec2.InitPackage.yum('git')`, which installs from the configured GPG-signed yum repositories. Pinned links point to the tag v2.278.0.
 
 ## Related
