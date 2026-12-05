@@ -179,30 +179,6 @@ Now that we have our resource type schema specified, we can start implementing t
 - Adding any necessary dependencies
 - Writing code to implement the various resource operation handlers.
 
-#### Add dependencies
-
-To actually make WordPress handlers that call the associated Amazon EC2 API operations, we need to declare the Amazon EC2 SDK as a dependency in Maven's pom.xml file. To enable this, we need to add a dependency on the [AWS SDK for Java](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/ec2/package-summary.html) to the project.
-
-1. In your IDE, open the project's `pom.xml` file.
-
-1. Add the following dependency in the `dependencies` section.
-
-   ```xml
-   <dependency>
-     <groupId>com.amazonaws</groupId>
-     <artifactId>aws-java-sdk-ec2</artifactId>
-     <version>1.11.606</version>
-   </dependency>
-   ```
-
-   This artifact will be added by Maven from the [Maven Repository](https://mvnrepository.com/artifact/com.amazonaws/aws-java-sdk-logs).
-
-For more information on how to add dependencies, see the [Maven documentation](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html).
-
-> [!NOTE]
-> Depending on your IDE, you may have to take additional steps for your IDE to include the new dependency.  
-> In IntelliJ IDEA, a dialog should appear to enable you to import these changes. We recommend allowing automatic importing.
-
 #### Implement the Create handler
 
 With the necessary dependency specified, we can now start writing the handlers that actually implement the resource's functionality. For our example resource, we'll implement just the `create` and `delete` operation handlers.
@@ -655,7 +631,7 @@ $ aws cloudformation delete-stack \
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Omitted: the Java code blocks (and the sentences that only introduce them).
+- Omitted: the Java code blocks and the Maven `pom.xml` dependency step (the `Add dependencies` subsection, which only introduces the Java SDK dependency).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Adapted (not in the official docs): the source says "$ aws cloudformation create-stack "; the line-continuation backslash after `create-stack` is missing in the source, so the following options would run as separate commands, and it is added here.
 - Adapted (not in the official docs): the sample output shows an account ID in `ownerId`; it is replaced with the documentation placeholder account ID `111122223333`.
