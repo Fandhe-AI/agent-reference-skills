@@ -114,7 +114,7 @@ $ aws sso login --profile {{my-profile}}
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtogetcredentials.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/howtogetcredentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is a page of the AWS Sign-In User Guide, also owned by this skill, that runs `aws sso login` for an IAM Identity Center profile configured with `aws configure sso`.
 - The source's "Topics" link list is not reproduced.
-- The "Automatic credential refresh" method uses the OIDC Device Code Authorization flow of IAM Identity Center for the AWS CLI; GitHub Actions OIDC federation with AWS is not covered here (see the `github-docs` skill for GitHub's side).
+- The source says automatic credential refresh uses the OIDC Device Code Authorization standard. Per the AWS CLI guide (skill `aws-cli`, `cli-configure-sso-tutorial.md`), `aws configure sso` uses Proof Key for Code Exchange (PKCE) authorization by default starting with AWS CLI version 2.22.0 (it must be used on devices with a browser); Device Code authorization applies only when you append `--use-device-code`. The source text above is kept verbatim. GitHub Actions OIDC federation with AWS is not covered here (see the `github-docs` skill for GitHub's side).
 
 ## Related
 
