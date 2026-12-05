@@ -128,10 +128,64 @@ Use the following procedure to find which member account in your AWS Organizatio
 
 1. In the **Details** section, locate the registered account name under **Delegated administrator**. You can also locate this information by selecting the **Management** tab, and viewing it under the **Delegated administrator** section.
 
+### Register a member account
+
+To configure delegated administration, you must first register a member account in your organization as a delegated administrator. Users in that member account who have sufficient permissions will have administrative access to IAM Identity Center. After a member account is successfully registered for delegated administration, it is referred to as the *delegated administrator account*. To learn more about tasks that the delegated administrator account can perform, see [AWS account types](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#account-types).
+
+IAM Identity Center supports registering only one member account as a delegated administrator at a time. You can only register a member account while signed in with credentials from the management account.
+
+Use the following procedure to grant administrative access to IAM Identity Center by registering a specific member account in your AWS organization as a delegated administrator.
+
+> [!IMPORTANT]
+> This operation delegates IAM Identity Center administrative access to admin users in this member account. All users who have sufficient permissions to this delegated administrator account can perform all IAM Identity Center administrative tasks from the account, except for:  
+> Enabling IAM Identity Center  
+> Deleting IAM Identity Center configurations  
+> Managing permission sets provisioned in the management account  
+> Registering or deregistering other member accounts as delegated administrators  
+> Enabling or disabling user access in the management account  
+> The delegated administrator can edit group membership.
+
+**To register a member account**
+
+1. Sign in to the AWS Management Console using the credentials of your management account in AWS Organizations. Management account credentials are required to run the [RegisterDelegatedAdministrator](https://docs.aws.amazon.com/organizations/latest/APIReference/API_RegisterDelegatedAdministrator.html) API.
+
+1. Select the Region where IAM Identity Center is enabled, and then open the [IAM Identity Center console](https://console.aws.amazon.com/singlesignon).
+
+1. Choose **Settings**, and then select the **Management** tab.
+
+1. In the **Delegated administrator** section, choose **Register account**.
+
+1. On the **Register delegated administrator** page, select the AWS account you want to register, and then choose **Register account**.
+
+### Deregister a member account
+
+You can only deregister a member account while signed in with credentials from the management account.
+
+Use the following procedure to remove administrative access from IAM Identity Center by deregistering a member account in your AWS organization that had previously been designated as a delegated administrator.
+
+> [!IMPORTANT]
+> When you deregister an account, you effectively remove the ability for all admin users to manage IAM Identity Center from that account. As a result, they can no longer administer IAM Identity Center identities, access management, authentication, or application access from this account. This operation will not affect any permissions or assignments configured in IAM Identity Center and therefore will have no impact on your end users as they will continue to have access to their apps and AWS accounts from within the AWS access portal.
+
+**To deregister a member account**
+
+1. Sign in to the AWS Management Console using the credentials of your management account in AWS Organizations. Management account credentials are required to run the [DeregisterDelegatedAdministrator](https://docs.aws.amazon.com/organizations/latest/APIReference/API_DeregisterDelegatedAdministrator.html) API.
+
+1. Select the Region where IAM Identity Center is enabled, and then open the [IAM Identity Center console](https://console.aws.amazon.com/singlesignon).
+
+1. Choose **Settings**, and then select the **Management** tab.
+
+1. In the **Delegated administrator** section, choose **Deregister account**.
+
+1. In the **Deregister account** dialog box, review the security implications, and then enter the name of the member account to confirm that you understand.
+
+1. Choose **Deregister account**.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-view-member-account.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-view-member-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "View which member account has been registered as the delegated administrator" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-register.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-register.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Register a member account" because the source page has no code and no related page of this skill has a matching official example.
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-deregister.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-deregister.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Deregister a member account" because the source page has no code and no related page of this skill has a matching official example.
 - Corrected from the official docs: the source says "#awsodemtotustpre-resoruces-for-iam-policies"; https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentitystore.html, retrieved 2026-12-05, shows "#list_identitystore-resources-for-iam-policies" as the anchor id of the resource types section.
 - Caution: the policies in the page are `Deny` statements; the bare code blocks that contain a single `{ "Effect": "Deny", ... }` statement are fragments to place inside the `Statement` array of a policy, not complete policy documents, and they use `"Resource": [ "*" ]` for `sso-directory:CreateBearerToken`; review the scope before real use. The page also says to confirm that your provisioning process does not use the Identity Store APIs before activating the SCP.
 
@@ -139,5 +193,3 @@ Use the following procedure to find which member account in your AWS Organizatio
 
 - [identity-center-aws-account-access](./README.md)
 - [Configure access to AWS accounts](./manage-your-accounts.md)
-- [Register a member account](./delegated-admin-how-to-register.md)
-- [Deregister a member account](./delegated-admin-how-to-deregister.md)

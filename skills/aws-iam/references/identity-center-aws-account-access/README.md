@@ -4,8 +4,6 @@
 | --- | --- | --- |
 | Configure access to AWS accounts | Organization instances of IAM Identity Center are integrated with AWS Organizations. | [manage-your-accounts.md](./manage-your-accounts.md) |
 | Delegated administration | Delegated administration provides a convenient way for assigned users in a registered member account to perform most IAM Identity Center administrative tasks. | [delegated-admin.md](./delegated-admin.md) |
-| Register a member account | To configure delegated administration, you must first register a member account in your organization as a delegated administrator. | [delegated-admin-how-to-register.md](./delegated-admin-how-to-register.md) |
-| Deregister a member account | You can only deregister a member account while signed in with credentials from the management account. | [delegated-admin-how-to-deregister.md](./delegated-admin-how-to-deregister.md) |
 | Assign user or group access to AWS accounts | Use the following procedure to assign single sign-on access to users and groups in your connected directory and use permission sets to determine their level of access. | [assignusers.md](./assignusers.md) |
 | Revoke user access | General procedure for revoking an active IAM Identity Center permission set session. | [revoke-user-permissions.md](./revoke-user-permissions.md) |
 | Delegate who can assign single sign-on access to users and groups in the management account | Assigning single sign-on access to the management account using the IAM Identity Center console is a privileged action. | [howtodelegatessoaccess.md](./howtodelegatessoaccess.md) |

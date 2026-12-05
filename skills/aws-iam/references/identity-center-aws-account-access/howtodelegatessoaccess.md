@@ -45,40 +45,71 @@ Use the following steps to delegate permissions to manage single sign-on access 
 
 1. Communicate the following to the assigned users: When they sign in to the AWS access portal and choose the **Accounts** tab, they must choose the appropriate role name to be authenticated with the permissions that you just delegated.
 
-Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.html
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html
 
 ```json
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Deny",
-      "Action": [
-        "identitystore:CreateGroupMembership"
-      ],
-      "Resource": [
-        "arn:{{partition}}:identitystore:::group/{{group-id-1}}",
-        "arn:{{partition}}:identitystore:::group/{{group-id-2}}"
-      ]
-    },
-    {
-      "Effect": "Deny",
-      "Action": [
-        "sso-directory:CreateBearerToken"
-      ],
-      "Resource": [
-        "*"
-      ]
-    }
-  ]
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "sso:AttachManagedPolicyToPermissionSet",
+                "sso:CreateAccountAssignment",
+                "sso:CreatePermissionSet",
+                "sso:DeleteAccountAssignment",
+                "sso:DeleteInlinePolicyFromPermissionSet",
+                "sso:DeletePermissionSet",
+                "sso:DetachManagedPolicyFromPermissionSet",
+                "sso:ProvisionPermissionSet",
+                "sso:PutInlinePolicyToPermissionSet",
+                "sso:UpdatePermissionSet"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "IAMListPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListRoles",
+                "iam:ListPolicies"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AccessToSSOProvisionedRoles",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AttachRolePolicy",
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:DeleteRolePolicy",
+                "iam:DetachRolePolicy",
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:PutRolePolicy",
+                "iam:UpdateRole",
+                "iam:UpdateRoleDescription"
+            ],
+            "Resource": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetSAMLProvider"
+            ],
+            "Resource": "arn:aws:iam::*:saml-provider/AWSSSO_*_DO_NOT_DELETE"
+        }
+    ]
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtodelegatessoaccess.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/howtodelegatessoaccess.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed Deny policy limits identity store actions in a delegated administration account, which relates to registering, deregistering and delegating administration.
-- Caution: the borrowed policy is a `Deny` with `"Resource"` entries set to specific group ARN placeholders plus `sso-directory:CreateBearerToken` on `"*"`; replace the `{{...}}` placeholders and review it before real use.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy ("Allow a user to manage permissions to AWS accounts in IAM Identity Center") allows the permission set and account assignment actions (for example `sso:CreatePermissionSet`, `sso:UpdatePermissionSet`, `sso:CreateAccountAssignment`), which relates to this page.
+- Caution: the borrowed policy allows the listed `sso:` and `iam:List*` actions on `"Resource": "*"`; it is an intentionally broad official example, so narrow the actions and resources to what the administrator needs before real use.
 
 ## Related
 
