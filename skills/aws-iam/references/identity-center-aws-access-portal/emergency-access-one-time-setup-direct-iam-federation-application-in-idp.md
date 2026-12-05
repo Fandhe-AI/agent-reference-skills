@@ -16,6 +16,8 @@ source: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-acce
 
 1. On the **Sign-On Options** tab, select SAML 2.0 and enter **Group Filter** and **Role Value Pattern** settings. The name of the group for the user directory depends on the filter that you configure.
 
+   The figure of the Group Filter and Role Value Pattern options is shown at step 5 of the official page: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access-one-time-setup-direct-IAM-federation-application-in-idp.html (the figure is not reproduced here, and its values are not given in the page text).
+
    In the figure above, the `role` variable is for the emergency operations role in your emergency access account. For example, if you create the `EmergencyAccess_Role1_RO` role (as described in the mapping table) in AWS account `123456789012`, and if your group filter setting is configured as shown in the figure above, your group name should be `aws#EmergencyAccess_Role1_RO#123456789012`.
 
 1. In your directory (for example, your directory in Active Directory), create the emergency access group and specify a name for the directory (for example, `aws#EmergencyAccess_Role1_RO#123456789012`). Assign your users to this group by using your existing provisioning mechanism.
@@ -119,7 +121,7 @@ Your emergency access role infrastructure remains in place as a backup access pl
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access-one-time-setup-direct-IAM-federation-application-in-idp.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access-one-time-setup-direct-IAM-federation-application-in-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access-return-to-normal-operations.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/emergency-access-return-to-normal-operations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Return to normal operations" (decision 2026-12-02).
-- The figure of step 5 (group filter and role value pattern options) is an image in the source and is not reproduced; the sentence that refers to it ("In the figure above, ...") is kept verbatim.
+- The figure of step 5 (group filter and role value pattern options) is an image in the source and is not reproduced (see the official page URL above for the figure; no values are added here beyond the page text); the sentence that refers to it ("In the figure above, ...") is kept verbatim.
 - The policy examples use the placeholder account IDs `123456789012`, `111122223333` and `444455556666` and the placeholder `[SAML PROVIDER NAME]`; the second statement of the first trust policy names an Okta provider (`saml-provider/Okta`), so replace the provider names and account IDs with the values of your own environment before real use.
 - The trust policy of the workload accounts names the root of the emergency access account (`arn:aws:iam::123456789012:root`) as principal. This is an intentionally broad official example, so narrow it before real use.
 - Distance: this page covers SAML 2.0 direct IAM federation from an external IdP into AWS accounts; GitHub Actions OIDC federation is covered by the `github-docs` skill, and other vendors' organization administration by the `anthropic-admin-platform` / `openai-platform-ops` skills.
