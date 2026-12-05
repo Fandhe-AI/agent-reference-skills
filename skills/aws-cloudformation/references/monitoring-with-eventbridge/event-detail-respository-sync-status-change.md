@@ -78,30 +78,31 @@ The following is an example Repository Sync Status Change event. The event detai
 {
   "version": "0",
   "id": "1b5d8feb-agbv-4cf7-a9f1-bf3703467718",
-  "detail-type": "GitSync Repository Sync Status Change",
+  "detail-type": "Git Sync Repository Sync Status Change",
   "source": "aws.codeconnections",
   "account": "111122223333",
   "time": "2023-12-22T18:43:48Z",
   "region": "us-east-1",
-  "resources": ["arn:aws:aws:codestar-connections:us-east-1:111122223333:repository-link/550e8400-e29b-41d4-a716-446655440000",],
+  "resources": ["arn:aws:codestar-connections:us-east-1:111122223333:repository-link/550e8400-e29b-41d4-a716-446655440000"],
   "detail": {
     "connectionArn": "arn:aws:codestar-connections:us-east-1:111122223333:connection/sample-connection-id",
     "providerType": "GitHub",
     "repositoryName": "sample-repository-name",
-    "repositoryArn": "arn:aws:aws:codestar-connections:us-east-1:111122223333:repository-link/550e8400-e29b-41d4-a716-446655440000"
-    "repositoryLinkId": "550e8400-e29b-41d4-a716-446655440000"
+    "repositoryArn": "arn:aws:codestar-connections:us-east-1:111122223333:repository-link/550e8400-e29b-41d4-a716-446655440000",
+    "repositoryLinkId": "550e8400-e29b-41d4-a716-446655440000",
     "ownerId": "sample-owner-id",
     "commit": "sample-commit-id",
     "branch": "main",
     "syncType": "CFN_STACK_SYNC",
     "status": "SUCCEEDED",
-    "previousStatus": "IN_PROGRESS",
+    "previousSync": "IN_PROGRESS"
   }
 }
 ```
 
 ## Notes
 
+- Corrected from the official docs: the example `detail-type` read `GitSync Repository Sync Status Change` (aligned to `Git Sync Repository Sync Status Change`); `previousStatus` in the example was aligned to the defined `previousSync`; `arn:aws:aws:` in the example ARNs was corrected to `arn:aws:`; the example JSON's trailing commas were removed and missing commas added.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/event-detail-respository-sync-status-change.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/event-detail-respository-sync-status-change.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

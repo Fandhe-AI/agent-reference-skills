@@ -74,7 +74,7 @@ The following policy grants permissions to complete all CloudFormation operation
 
 ### Allow import operations for specific resource types
 
-The following policy grants permissions to all stack operations, in addition to import operations only on specified resources (in this example, `AWS::S3::Bucket`.
+The following policy grants permissions to all stack operations, in addition to import operations only on specified resources (in this example, `AWS::S3::Bucket`).
 
 #### JSON
 
@@ -222,11 +222,11 @@ By default, any principal that is allowed to call `cloudformation:CreateStack`, 
 
 ### Restrict stack set operations based on Region and resource types
 
-The following policy grants service-managed stack set permissions. A user with this policy can only perform operations on stack sets with templates containing Amazon S3 resource types (`AWS::S3::*`) or the `AWS::SES::ConfigurationSet` resource type. If signed in to the organization management account with ID `123456789012`, the user can also only perform operations on stack sets that target the OU with ID `{{ou-1fsfsrsdsfrewr}}`, and can only perform operations on the stack set with ID `stack-set-id` that targets the AWS account with ID `{{987654321012}}`.
+The following policy grants service-managed stack set permissions. A user with this policy can only perform operations on stack sets with templates containing Amazon S3 resource types (`AWS::S3::*`) or the `AWS::SES::ConfigurationSet` resource type. If signed in to the organization management account with ID `111122223333`, the user can also only perform operations on stack sets that target the OU with ID `ou-1fsfsrsdsfrewr`, and can only perform operations on the stack set with ID `stack-set-id` that targets the AWS account with ID `444455556666`.
 
 Stack set operations fail if the stack set template contains resource types other than those specified in the policy, or if the deployment targets are OU or account IDs other than those specified in the policy for the corresponding management accounts and stack sets.
 
-These policy restrictions only apply when stack set operations target the `us-east-1`, `us-west-2`, or `eu-west-2` AWS Regions.
+The `Condition` applies to the whole `Allow` statement: the permissions are granted only when stack set operations target the `us-east-1`, `us-west-2`, or `eu-west-1` AWS Regions. Operations that target other Regions are not allowed by this statement.
 
 #### JSON
 
@@ -309,6 +309,7 @@ You must also grant read permissions for the target AWS services to anyone who w
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: the stack set example's prose cited account IDs `123456789012` / `987654321012` and Region `eu-west-2`, which differ from the policy (`111122223333` / `444455556666`, `eu-west-1`); the prose was aligned to the policy, and the `Condition` description now states it scopes the whole `Allow` statement.
 - Safety: the policy examples on this page that `Allow` actions on `"Resource": "*"` are intentionally broad; narrow the actions and resources before real use.
 
 ## Related

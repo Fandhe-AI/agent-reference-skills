@@ -31,7 +31,7 @@ The `source` and `detail-type` fields are included because they contain specific
 
 `detail-type`
 Identifies the type of event.  
-For Repository Sync status events, this value is `Git Sync Repository Sync Status Change`.
+For Resource Sync status events, this value is `Git Sync Resource Sync Status Change`.
 
 `source`
 Identifies the service that generated the event. For Git sync events, this value is `aws.codeconnections`.
@@ -71,22 +71,23 @@ The following is an example resource sync status change event. The event details
   "account": "111122223333",
   "time": "2023-12-22T18:43:48Z",
   "region": "us-east-1",
-  "resources": ["arn:aws:aws:cloudformation:us-east-1:111122223333:stack/targetStack1"],
+  "resources": ["arn:aws:cloudformation:us-east-1:111122223333:stack/targetStack1"],
   "detail": {
     "providerType": "GitHub",
     "commit": "sample-commit-id",
     "repositoryName": "sample-repository-name",
     "branch": "main",
     "syncType": "CFN_STACK_SYNC",
-    "syncTarget": "arn:aws:aws:cloudformation:us-east-1:111122223333:stack/targetStack1",
+    "syncTarget": "arn:aws:cloudformation:us-east-1:111122223333:stack/targetStack1",
     "status": "SUCCEEDED",
-    "previousStatus": "IN_PROGRESS"
+    "previousSync": "IN_PROGRESS"
   }
 }
 ```
 
 ## Notes
 
+- Corrected from the official docs: the source's `detail-type` description names Repository Sync (corrected to `Git Sync Resource Sync Status Change`); the example used `previousStatus` where the field list defines `previousSync` (aligned to `previousSync`); `arn:aws:aws:` in the example ARNs was corrected to `arn:aws:`.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/event-detail-resource-sync-status-change.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/event-detail-resource-sync-status-change.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
