@@ -234,17 +234,19 @@ cluster.addNodegroupCapacity('custom-node-group', {
 
 To define the type of the AMI for the node group, you may explicitly define `amiType` according to your requirements, supported amiType could be found [HERE](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_eks.NodegroupAmiType.html).
 
+Adapted (not in the official docs): the two node groups use distinct construct IDs (`custom-node-group-x86` / `custom-node-group-arm`), because the same ID twice on one cluster fails at synth.
+
 ```ts
 declare const cluster: eks.Cluster;
 
 // X86_64 based AMI managed node group
-cluster.addNodegroupCapacity('custom-node-group', {
+cluster.addNodegroupCapacity('custom-node-group-x86', {
   instanceTypes: [new ec2.InstanceType('m5.large')], // NOTE: if amiType is x86_64-based image, the instance types here must be x86_64-based.
   amiType: eks.NodegroupAmiType.AL2023_X86_64_STANDARD,
 });
 
 // ARM_64 based AMI managed node group
-cluster.addNodegroupCapacity('custom-node-group', {
+cluster.addNodegroupCapacity('custom-node-group-arm', {
   instanceTypes: [new ec2.InstanceType('m6g.medium')], // NOTE: if amiType is ARM-based image, the instance types here must be ARM-based.
   amiType: eks.NodegroupAmiType.AL2023_ARM_64_STANDARD,
 });
@@ -1218,6 +1220,7 @@ const clusterEncryptionConfigKeyArn = cluster.clusterEncryptionConfigKeyArn;
 - Caution: the `https_proxy: 'http://proxy.myproxy.com'` value in the Cluster Handler example is a placeholder for your own proxy endpoint, not a real host.
 - Caution: the `aws eks update-kubeconfig` examples use the placeholders `cluster-xxxxx` and `112233445566` (an example account ID); replace them with your own values.
 - Corrected from the official docs: the source uses `ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.SMALL)` in the `defaultCapacityInstance` example, but no m5.small instance type exists (M5 sizes start at m5.large), so the example uses `ec2.InstanceSize.LARGE` (checked 2026-12-06).
+- Adapted from the official docs: the X86_64 and ARM_64 node group examples use distinct construct IDs (`custom-node-group-x86` / `custom-node-group-arm`) to avoid a duplicate construct ID.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 
