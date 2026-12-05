@@ -23,3 +23,5 @@
 | Attribute-based access control | Attribute-based access control (ABAC) is an authorization strategy that defines permissions based on attributes. | [abac.md](./abac.md) |
 | Checklist: Configuring ABAC in AWS using IAM Identity Center | This checklist includes the configuration tasks that are necessary to prepare your AWS resources and to set up IAM Identity Center for ABAC access. | [abac-checklist.md](./abac-checklist.md) |
 | Attributes for access control | For example, suppose you want to assign access to S3 buckets based on department names. | [attributesforaccesscontrol.md](./attributesforaccesscontrol.md) |
+| Select your attributes for access control | Use the following procedure to set up attributes for your ABAC configuration. | [configure-abac-attributes.md](./configure-abac-attributes.md) |
+| Create permission policies for ABAC in IAM Identity Center | You can create permissions policies that determine who can access your AWS resources based on the configured attribute value. | [configure-abac-policies.md](./configure-abac-policies.md) |
