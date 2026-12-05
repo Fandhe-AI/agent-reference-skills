@@ -28,33 +28,71 @@ Use the following procedure to delete one or more permission sets so that they c
 
 1. In the **Delete permission set** dialog box, type the name of the permission set to confirm deletion, and then choose **Delete**. The name is case-sensitive.
 
-Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/referencingpermissionsets.html
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html
 
 ```json
 {
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::111122223333:root"
-      },
-      "Action": "sts:AssumeRole",
-      "Condition": {
-        "ArnLike": {
-          "aws:PrincipalArn": "arn:aws:iam::111122223333:role/aws-reserved/sso.amazonaws.com/eu-west-2/AWSReservedSSO_AdministratorAccess_*"
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "sso:AttachManagedPolicyToPermissionSet",
+                "sso:CreateAccountAssignment",
+                "sso:CreatePermissionSet",
+                "sso:DeleteAccountAssignment",
+                "sso:DeleteInlinePolicyFromPermissionSet",
+                "sso:DeletePermissionSet",
+                "sso:DetachManagedPolicyFromPermissionSet",
+                "sso:ProvisionPermissionSet",
+                "sso:PutInlinePolicyToPermissionSet",
+                "sso:UpdatePermissionSet"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "IAMListPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListRoles",
+                "iam:ListPolicies"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AccessToSSOProvisionedRoles",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AttachRolePolicy",
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:DeleteRolePolicy",
+                "iam:DetachRolePolicy",
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:PutRolePolicy",
+                "iam:UpdateRole",
+                "iam:UpdateRoleDescription"
+            ],
+            "Resource": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetSAMLProvider"
+            ],
+            "Resource": "arn:aws:iam::*:saml-provider/AWSSSO_*_DO_NOT_DELETE"
         }
-      }
-    }
-  ]
+    ]
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtodeletepermissionset.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/howtodeletepermissionset.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/referencingpermissionsets.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed trust policy lets an `AdministratorAccess` permission set role assume an IAM role, which relates to the roles that IAM Identity Center creates from permission sets.
-- Caution: the borrowed trust policy names the account root (`arn:aws:iam::111122223333:root`) as principal and an `AdministratorAccess` permission set role pattern with a trailing wildcard; it is an intentionally broad official example, so narrow the principal and the role pattern before real use.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy ("Allow a user to manage permissions to AWS accounts in IAM Identity Center") allows the permission set and account assignment actions (for example `sso:CreatePermissionSet`, `sso:UpdatePermissionSet`, `sso:CreateAccountAssignment`), which relates to this page.
+- Caution: the borrowed policy allows the listed `sso:` and `iam:List*` actions on `"Resource": "*"`; it is an intentionally broad official example, so narrow the actions and resources to what the administrator needs before real use.
 
 ## Related
 

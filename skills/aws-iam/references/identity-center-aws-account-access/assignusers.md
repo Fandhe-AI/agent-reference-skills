@@ -97,15 +97,64 @@ Use this procedure to remove single sign-on access to an AWS account for one or 
 
 1. In the **Remove access** dialog box, confirm that the names of the users or groups are correct, and choose **Remove access**.
 
-Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html
+Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html
 
 ```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
         {
-            "Sid": "ExplicitlyBlockIdentityStoreAccess",
-            "Effect": "Deny",
-            "Action": ["identitystore:*", "sso-directory:*"],
+            "Effect": "Allow",
+            "Action": [
+                "sso:AttachManagedPolicyToPermissionSet",
+                "sso:CreateAccountAssignment",
+                "sso:CreatePermissionSet",
+                "sso:DeleteAccountAssignment",
+                "sso:DeleteInlinePolicyFromPermissionSet",
+                "sso:DeletePermissionSet",
+                "sso:DetachManagedPolicyFromPermissionSet",
+                "sso:ProvisionPermissionSet",
+                "sso:PutInlinePolicyToPermissionSet",
+                "sso:UpdatePermissionSet"
+            ],
             "Resource": "*"
+        },
+        {
+            "Sid": "IAMListPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "iam:ListRoles",
+                "iam:ListPolicies"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "AccessToSSOProvisionedRoles",
+            "Effect": "Allow",
+            "Action": [
+                "iam:AttachRolePolicy",
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:DeleteRolePolicy",
+                "iam:DetachRolePolicy",
+                "iam:GetRole",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies",
+                "iam:PutRolePolicy",
+                "iam:UpdateRole",
+                "iam:UpdateRoleDescription"
+            ],
+            "Resource": "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetSAMLProvider"
+            ],
+            "Resource": "arn:aws:iam::*:saml-provider/AWSSSO_*_DO_NOT_DELETE"
         }
+    ]
+}
 ```
 
 ## Notes
@@ -114,8 +163,8 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/man
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/howtoremoveaccess.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/howtoremoveaccess.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Remove user and group access to an AWS account" (decision 2026-12-02).
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed SCP limits identity store access from member accounts, which relates to assigning access to AWS accounts.
-- Caution: the borrowed SCP is a `Deny` of `identitystore:*` and `sso-directory:*` on `"Resource": "*"`; it is an intentionally broad official example, so attach it only as the source page describes and review the accounts it applies to before real use.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy ("Allow a user to manage permissions to AWS accounts in IAM Identity Center") allows the permission set and account assignment actions (for example `sso:CreatePermissionSet`, `sso:UpdatePermissionSet`, `sso:CreateAccountAssignment`), which relates to this page.
+- Caution: the borrowed policy allows the listed `sso:` and `iam:List*` actions on `"Resource": "*"`; it is an intentionally broad official example, so narrow the actions and resources to what the administrator needs before real use.
 
 ## Related
 
