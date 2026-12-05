@@ -16,7 +16,7 @@ Before you sign in to an AWS account as a user in IAM Identity Center, gather th
 - Specific sign-in URL
 
 > [!NOTE]
-> After you sign in, your AWS access portal session is valid for 8 hours. You are required to sign in again after 8 hours.
+> After you sign in, your AWS access portal session is valid for 8 hours by default (the administrator can change this from 15 minutes to 90 days). You are required to sign in again when the portal session ends.
 
 ### To sign in to your AWS access portal
 
@@ -42,7 +42,7 @@ Before you sign in to an AWS account as a user in IAM Identity Center, gather th
 
    1. Choose the **Applications** tab to display available applications and choose the icon of the application that you want to access.
 
-Signing in as an user in IAM Identity Center provides you credentials to access resources for a set duration of time, called a session. By default, a user can be signed into an AWS account for 8 hours. The IAM Identity Center Administrator can specify a different duration, from a minimum of 15 minutes to a maximum of 90 days. After your session ends, you can sign in again.
+Signing in as an user in IAM Identity Center provides you credentials to access resources for a set duration of time, called a session. By default, a user can be signed into the AWS access portal for 8 hours (the user interactive session). The IAM Identity Center Administrator can specify a different duration, from a minimum of 15 minutes to a maximum of 90 days. The role session for an AWS account that the user opens through a permission set is separate: by default 1 hour, configurable from 1 to 12 hours (see `identity-center-aws-account-access/howtosessionduration.md`). After your session ends, you can sign in again.
 
 #### Additional information
 
@@ -63,6 +63,7 @@ https://{{your_subdomain}}.awsapps.com/start
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-sign-in-tutorial.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/iam-id-center-sign-in-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): borrowed because the page is related to signing in to the AWS access portal, and this snippet shows the access portal URL format; the source page has no code.
+- Adapted (not in the official docs): the source conflates the access portal session (default 8 hours, 15 minutes to 90 days) with the AWS account role session (default 1 hour, 1 to 12 hours, set by the permission set); the two are distinguished here.
 
 ## Related
 

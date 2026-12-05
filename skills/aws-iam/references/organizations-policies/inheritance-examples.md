@@ -202,6 +202,8 @@ For this example, attach policy D to account 999999999999.
 
 **Policy D – Account 999999999999 tag policy for removing values**
 
+Adapted (not in the official docs): `enforced_for` is moved out of `tag_value` to be a sibling of `tag_key` and `tag_value`, as in policies B and C.
+
 ```
 {
     "tags": {
@@ -213,13 +215,13 @@ For this example, attach policy D to account 999999999999.
                 "@@remove": [
                     "Development",
                     "Marketing"
-                ],
-                "enforced_for": {
-                    "@@remove": [
-                        "redshift:*",
-                        "dynamodb:table"
-                    ]
-                }
+                ]
+            },
+            "enforced_for": {
+                "@@remove": [
+                    "redshift:*",
+                    "dynamodb:table"
+                ]
             }
         }
     }
@@ -279,7 +281,9 @@ This example starts with a new organization root tag policy and assumes that tag
 }
 ```
 
-When you attach policy E to the organization root, the policy prevents child policies from changing the `Project` tag key. However, child policies can overwrite or append tag values.
+When you attach policy E to the organization root, the policy prevents child policies from changing the `Project` tag key. However, child policies can only append tag values (overwriting with `@@assign` is not allowed).
+
+Adapted (not in the official docs): the source says "child policies can overwrite or append tag values"; policy E sets `"@@operators_allowed_for_child_policies": ["@@append"]`, so only `@@append` is allowed.
 
 Assume you then attach the following policy F to an OU.
 
@@ -430,6 +434,7 @@ The effective policy for the account is as follows.
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/inheritance-examples.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/inheritance-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
 - The organization diagram that the examples assume is not reproduced; the sentences that refer to the diagram are kept as in the source.
 - Adapted (not in the official docs): the source says "for restricting changes in child policies **"; the space before the closing `**` was removed (MD037).
+- Adapted (not in the official docs): policy D `enforced_for` moved to be a sibling of `tag_key` / `tag_value`; the Policy E sentence now says child policies can only append, because policy E allows only `@@append` (see policy-operators.md).
 
 ## Related
 

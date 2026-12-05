@@ -149,6 +149,8 @@ The following example shows how to use a condition element with a deny statement
 
 #### JSON
 
+Adapted (not in the official docs): the decorative `{{` / `}}` markers around the `NotAction` and region values were removed so the policy is valid JSON.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -157,17 +159,17 @@ The following example shows how to use a condition element with a deny statement
             "Sid": "DenyAllOutsideEU",
             "Effect": "Deny",
             "NotAction": [
-                "{{cloudfront:*",
+                "cloudfront:*",
                 "iam:*",
                 "route53:*",
-                "support:*}}"
+                "support:*"
             ],
             "Resource": "*",
             "Condition": {
                 "StringNotEquals": {
                     "aws:RequestedRegion": [
-                        "{{eu-central-1",
-                        "eu-west-1}}"
+                        "eu-central-1",
+                        "eu-west-1"
                     ]
                 }
             }
@@ -373,6 +375,7 @@ The SCP examples in this repository use a [deny list strategy](https://docs.aws.
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25): merged as "Service control policy examples" (decision 2026-12-02).
 - Safety: several examples (for instance the statements with `"Effect": "Allow"`, `"Action": "*"` and `"Resource": "*"`) are intentionally broad illustrations of the syntax; an SCP never grants permissions on its own, and the policies must be adapted and tested before they are attached to an organization, an OU or an account.
+- Adapted (not in the official docs): removed stray `{{` / `}}` markers from the `DenyAllOutsideEU` example (`NotAction` and `aws:RequestedRegion` values) so the JSON is valid.
 
 ## Related
 

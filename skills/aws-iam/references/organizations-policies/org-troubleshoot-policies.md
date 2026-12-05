@@ -83,21 +83,23 @@ Because a value object can be an array of multiple value objects, you can solve 
 
 #### JSON
 
+Adapted (not in the official docs): the decorative `{{` / `}}` markers around `[`, `,` and `]` were removed so the example is valid JSON.
+
 ```json
 {
   "Version":"2012-10-17",
-  "Statement": {{[}}
+  "Statement": [
     {
       "Effect": "Allow",
       "Action": "ec2:Describe*",
       "Resource":"*"
-    }{{,}}
+    },
     {
       "Effect": "Deny",
       "Action": "s3:*",
       "Resource": "*"
     }
- {{]}}
+ ]
 }
 ```
 
@@ -114,6 +116,7 @@ The maximum size of an SCP document is 10,240 characters. This maximum size incl
 
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/org_troubleshoot_policies.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/org_troubleshoot_policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
 - Safety: the JSON examples illustrate policy errors and use `"Resource": "*"`; they are intentionally broad and are not meant to be attached as written.
+- Adapted (not in the official docs): removed the decorative `{{` / `}}` markers around `[`, `,` and `]` in the corrected `Statement` example so the JSON is valid.
 
 ## Related
 
