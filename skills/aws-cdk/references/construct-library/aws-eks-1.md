@@ -183,13 +183,15 @@ By default, this library will allocate a managed node group with 2 *m5.large* in
 
 At cluster instantiation time, you can customize the number of instances and their type:
 
+Adapted (not in the official docs): the instance size is `LARGE` (m5.large), because the instance type m5.small does not exist (M5 starts at `LARGE`).
+
 ```ts
 import { KubectlV37Layer } from '@aws-cdk/lambda-layer-kubectl-v37';
 
 new eks.Cluster(this, 'HelloEKS', {
   version: eks.KubernetesVersion.V1_37,
   defaultCapacity: 5,
-  defaultCapacityInstance: ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.SMALL),
+  defaultCapacityInstance: ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.LARGE),
   kubectlLayer: new KubectlV37Layer(this, 'kubectl'),
 });
 ```
@@ -1215,6 +1217,7 @@ const clusterEncryptionConfigKeyArn = cluster.clusterEncryptionConfigKeyArn;
 - Caution: the default endpoint access is `eks.EndpointAccess.PUBLIC_AND_PRIVATE`, so the cluster endpoint is reachable from outside of your VPC; restrict it (for example `EndpointAccess.PRIVATE`, or `onlyFrom` CIDR blocks) for real use.
 - Caution: the `https_proxy: 'http://proxy.myproxy.com'` value in the Cluster Handler example is a placeholder for your own proxy endpoint, not a real host.
 - Caution: the `aws eks update-kubeconfig` examples use the placeholders `cluster-xxxxx` and `112233445566` (an example account ID); replace them with your own values.
+- Corrected from the official docs: the source uses `ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.SMALL)` in the `defaultCapacityInstance` example, but no m5.small instance type exists (M5 sizes start at m5.large), so the example uses `ec2.InstanceSize.LARGE` (checked 2026-12-06).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 

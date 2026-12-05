@@ -178,12 +178,14 @@ resource or if Helm charts depend on each other. You can use
 `chart.node.addDependency()` in order to declare a dependency order between
 charts:
 
+Adapted (not in the official docs): the second chart uses the construct ID `MyChart2`, because two constructs with the same ID in the same scope make the synthesis fail with a duplicate ID error.
+
 ```ts
 declare const cluster: eks.Cluster;
 const chart1 = cluster.addHelmChart('MyChart', {
   chart: 'foo',
 });
-const chart2 = cluster.addHelmChart('MyChart', {
+const chart2 = cluster.addHelmChart('MyChart2', {
   chart: 'bar',
 });
 
@@ -391,6 +393,7 @@ cluster.addNodegroupCapacity('NodeGroup', {
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessEntry ↔ AWS::EKS::AccessEntry, CfnAddon ↔ AWS::EKS::Addon, CfnCapability ↔ AWS::EKS::Capability, CfnCertificateAuthority ↔ AWS::EKS::CertificateAuthority, CfnCluster ↔ AWS::EKS::Cluster, CfnFargateProfile ↔ AWS::EKS::FargateProfile, CfnIdentityProviderConfig ↔ AWS::EKS::IdentityProviderConfig, CfnNodegroup ↔ AWS::EKS::Nodegroup, CfnPodIdentityAssociation ↔ AWS::EKS::PodIdentityAssociation
 - Caution: the example with `skipValidation: true` turns off manifest validation, and the Helm and OCI chart examples apply third-party charts (for example `https://helm.nginx.com/stable`, `https://charts.external-secrets.io`) that are not pinned to a version or digest; pin a chart `version` and review charts before applying them.
 - Caution: deleting a manifest or Helm chart from your code, or the stack, makes the next `cdk deploy` issue `kubectl delete` / `helm uninstall`, which removes the resources. The `${ACCOUNT_ID}` and similar values are placeholders.
+- Corrected from the official docs: the source calls `cluster.addHelmChart('MyChart', ...)` twice on the same cluster, which creates two constructs with the same ID in one scope and fails at synthesis; the second chart uses the ID `MyChart2` (checked 2026-12-06).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 

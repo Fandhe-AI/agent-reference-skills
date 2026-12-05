@@ -814,12 +814,14 @@ resource or if Helm charts depend on each other. You can use
 `chart.node.addDependency()` in order to declare a dependency order between
 charts:
 
+Adapted (not in the official docs): the second chart uses the construct ID `MyChart2`, because two constructs with the same ID in the same scope make the synthesis fail with a duplicate ID error.
+
 ```ts
 declare const cluster: eks.Cluster;
 const chart1 = cluster.addHelmChart('MyChart', {
   chart: 'foo',
 });
-const chart2 = cluster.addHelmChart('MyChart', {
+const chart2 = cluster.addHelmChart('MyChart2', {
   chart: 'bar',
 });
 
@@ -1132,6 +1134,7 @@ cluster.addNodegroupCapacity('NodeGroup', {
 - Caution: the account IDs and ARNs in the examples (for example `112233445566`) are placeholders.
 - Corrected from the official docs: the source says "test/example.ssh-into-nodes.lit.ts"; the relative link does not resolve outside the repository, so it points to https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-eks/test/example.ssh-into-nodes.lit.ts, which exists at tag v2.278.0 (checked 2026-12-06).
 - Corrected from the official docs: the source says "Read [A deep dive into simplified Amazon EKS access management controls"; the link text continues on the next line of the source (`](https://aws.amazon.com/blogs/containers/a-deep-dive-into-simplified-amazon-eks-access-management-controls/)`), so the two lines are joined on one line (MD039); the wording is unchanged.
+- Corrected from the official docs: the source calls `cluster.addHelmChart('MyChart', ...)` twice on the same cluster, which creates two constructs with the same ID in one scope and fails at synthesis; the second chart uses the ID `MyChart2` (checked 2026-12-06).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 

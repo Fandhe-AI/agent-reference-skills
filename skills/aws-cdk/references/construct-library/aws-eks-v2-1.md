@@ -324,12 +324,14 @@ new eks.Cluster(this, 'HelloEKS', {
 
 At cluster instantiation time, you can customize the number of instances and their type:
 
+Adapted (not in the official docs): the instance size is `LARGE` (m5.large), because the instance type m5.small does not exist (M5 starts at `LARGE`).
+
 ```ts
 new eks.Cluster(this, 'HelloEKS', {
   version: eks.KubernetesVersion.V1_37,
   defaultCapacityType: eks.DefaultCapacityType.NODEGROUP,
   defaultCapacity: 5,
-  defaultCapacityInstance: ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.SMALL),
+  defaultCapacityInstance: ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.LARGE),
 });
 ```
 
@@ -1286,6 +1288,7 @@ Kubernetes resources in that manifest will be deleted.
 - Caution: the "Masters Role" section maps a role to the `system:masters` RBAC group, which is super-user access to the whole cluster, and the Access Entry examples grant `AmazonEKSClusterAdminPolicy` cluster-wide; this is deliberately broad for the example, so narrow it for real use. `arn_for_trusted_principal` is a placeholder.
 - Caution: the default endpoint access is `eks.EndpointAccess.PUBLIC_AND_PRIVATE`, so the cluster endpoint is reachable from outside of your VPC; restrict it for real use.
 - Caution: in "Migrating from the deprecated eks.OpenIdConnectProvider to eks.OidcProviderNative", `cdk deploy` applies the destroy/orphan changes shown in the example diff, which removes resources; run `cdk diff` and check each change first. The account IDs and ARNs in the examples are placeholders.
+- Corrected from the official docs: the source uses `ec2.InstanceType.of(ec2.InstanceClass.M5, ec2.InstanceSize.SMALL)` in the `defaultCapacityInstance` example, but no m5.small instance type exists (M5 sizes start at m5.large), so the example uses `ec2.InstanceSize.LARGE` (checked 2026-12-06).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 
