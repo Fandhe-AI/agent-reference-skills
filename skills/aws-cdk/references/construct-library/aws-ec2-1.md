@@ -550,7 +550,7 @@ create by specifying the `subnetConfiguration` property. It allows you
 to configure the number and size of all subnets. Specifying an advanced
 subnet configuration could look like this:
 
-Adapted (not in the official docs): the `cidrMask` comment counts the 5 addresses that AWS reserves in each subnet (`- 5 reserved addresses = 251`) instead of 2.
+Adapted (not in the official docs): the `cidrMask` comment counts the 5 addresses that AWS reserves in each subnet (`- 5 reserved addresses = 251`) instead of 2, and the `subnetConfiguration` comment counts the 6 subnets that are created (`2 groups × 3 AZs = 6`) because the 'Database' group is reserved.
 
 ```ts
 const vpc = new ec2.Vpc(this, 'TheVPC', {
@@ -565,7 +565,8 @@ const vpc = new ec2.Vpc(this, 'TheVPC', {
 
   // 'subnetConfiguration' specifies the "subnet groups" to create.
   // Every subnet group will have a subnet for each AZ, so this
-  // configuration will create `3 groups × 3 AZs = 9` subnets.
+  // configuration will create `2 groups × 3 AZs = 6` subnets (the reserved
+  // 'Database' group only reserves three /28 ranges).
   subnetConfiguration: [
     {
       // 'subnetType' controls Internet access, as described above.
@@ -1251,6 +1252,7 @@ const genericWindows = ec2.MachineImage.genericWindows({
 - Corrected from the official docs: the source says "to the `ipAddress` property"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) declares the VpcProps property as `readonly ipAddresses?: IIpAddresses`, so the text says `ipAddresses`.
 - Corrected from the official docs: the source lists the reserved Database subnet group in the result table as "DatabaseSubnet1   |`ISOLATED`|`10.0.6.0/28` |#1|Only routes within the VPC" (and DatabaseSubnet2 `10.0.6.16/28`, DatabaseSubnet3 `10.0.6.32/28`); https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) documents `reserved` as "When true, the IP space for the subnet is reserved but no actual resources are provisioned", as the example's own comment says, so the three rows are removed from the table of created subnets; the /28 ranges `10.0.6.0/28`, `10.0.6.16/28` and `10.0.6.32/28` stay reserved for the Database group.
 - Adapted (not in the official docs): the source says "new ec2.Vpc(this, 'Vpc2', {"; it is in the same block as `Vpc1`, so the regional NAT gateways of both VPCs get the same `CfnEIP`; an Elastic IP address is associated with one resource at a time (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html, retrieved 2026-12-05: "You can disassociate an Elastic IP address from a resource, and then associate it with a different resource"), so the `eip` and `allocationId` ways are shown as two alternative blocks, each with the source line `const eip = new ec2.CfnEIP(this, 'NatEip');`.
+- Adapted (not in the official docs): the source says "configuration will create `3 groups × 3 AZs = 9` subnets."; the third group ('Database') sets `reserved: true`, and https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) documents `reserved` as "When true, the IP space for the subnet is reserved but no actual resources are provisioned", so the comment in the Advanced Subnet Configuration example says that the configuration creates `2 groups × 3 AZs = 6` subnets and that the reserved 'Database' group only reserves three /28 ranges (consistent with the result table, from which the reserved Database rows are removed).
 - Corrected from the official docs: the source says "s-56789   | us-east-1c        | Subnet B"; in the result table of the `fromVpcAttributes` example the third row is named `Subnet B`, but the example passes `publicSubnetNames: ['Subnet A', 'Subnet B', 'Subnet C']` with `publicSubnetIds: ['s-12345', 's-34567', 's-56789']`, and the text says the lists are "zipped together", so the third subnet is named `Subnet C`.
 - Caution: the `IpAddresses.cidr('10.0.1.0/20')` example gives an address that is not the start of a /20 block. https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/network-util.ts (tag v2.278.0, checked 2026-12-05) says for `CidrBlock`: "If the given `cidr` or `ipAddress` is not the beginning of the block, then the next available block will be returned", and `IpAddresses.cidr` passes that block to the VPC, so the synthesized VPC CIDR is `10.0.16.0/20`, not `10.0.0.0/20`; give a CIDR that starts on the block boundary to get the range you write.
 
