@@ -2,6 +2,10 @@
 
 GitHub REST API のレート制限の仕組みと対処法。
 
+公式ドキュメント: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api (retrieved 2026-12-06)
+公式ドキュメント: https://docs.github.com/en/rest/search/search (retrieved 2026-12-06)
+公式ドキュメント: https://docs.github.com/en/rest/rate-limit/rate-limit (retrieved 2026-12-06)
+
 ## プライマリレート制限
 
 リクエスト数に基づく制限。認証状態によって上限が異なる。
@@ -28,7 +32,10 @@ GitHub REST API のレート制限の仕組みと対処法。
 |---------|--------|------|
 | 同時接続数 | **100** 並列リクエスト | 同時に実行できるリクエスト数 |
 | リクエストポイント | **900** ポイント/分 | エンドポイントごとにポイントが異なる |
-| コンテンツ生成 | **80** リクエスト/分 | 新規コンテンツを作成するエンドポイント |
+| Content creation (per minute) | **80** requests/minute | Endpoints that create content. General limit; some endpoints have lower limits |
+| Content creation (per hour) | **500** requests/hour | Same endpoints. Applied in addition to the per-minute limit |
+
+Content creation limits (80/minute and 500/hour) count actions taken on the GitHub web interface, the REST API, and the GraphQL API **combined**. Counting only REST API requests does not show the remaining budget.
 
 ### ポイント計算
 
@@ -53,9 +60,9 @@ GitHub REST API のレート制限の仕組みと対処法。
 | リソース | 説明 |
 |---------|------|
 | `core` | REST API の主要エンドポイント |
-| `search` | 検索API（別枠: 認証10回/分、未認証30回/分） |
+| `search` | Search API, excluding code search (separate limit: 30 requests/minute authenticated, 10 requests/minute unauthenticated) |
 | `graphql` | GraphQL API |
-| `code_search` | コード検索API |
+| `code_search` | Code search API (authentication required; 10 requests/minute) |
 | `actions_runner_registration` | Actions ランナー登録 |
 | `source_import` | ソースインポート |
 
