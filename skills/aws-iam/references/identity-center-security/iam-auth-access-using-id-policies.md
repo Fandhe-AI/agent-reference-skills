@@ -140,6 +140,8 @@ The following permissions policy grants permissions to allow a user to view and 
 > [!NOTE]
 > The `sso:AssociateProfile` operation used in the following policy example is required for management of user and group assignments to applications. It also allows a user to assign users and groups to AWS accounts by using existing permission sets. If a user must manage AWS account access within IAM Identity Center, and requires permissions necessary to manage permission sets, see [Example 2: Allow a user to manage permissions to AWS accounts in IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html#policyexamplemanageconnecteddirectory).
 
+The actions in this example are the legacy (pre-November 15, 2023) actions; see Notes for the mapping to the newer actions that instances created after that date use.
+
 As of October 2020, many of these operations are available only through the AWS console. This example policy includes “read” actions such as list, get, and search, which are relevant to the error-free operation of the console for this case.
 
 ##### JSON
@@ -298,6 +300,23 @@ For a user to work with the IAM Identity Center console without errors, addition
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/iam-auth-access-using-id-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+### Example 3 and instance creation date
+
+Example 3 uses the legacy application actions. Instances of IAM Identity Center created before November 15, 2023 honor both the legacy and the newer actions (as long as there is no explicit deny). Instances created after November 15, 2023 use the newer actions for authorization in the console, so Example 3 alone does not grant the described application management there. Add the newer actions from the following mapping (from [IAM Identity Center console and API authorization](./security-authorization.md)):
+
+| Legacy action in Example 3 | Newer action |
+| --- | --- |
+| `sso:AssociateProfile` | `sso:CreateApplicationAssignment` |
+| `sso:CreateManagedApplicationInstance` / `sso:CreateApplicationInstance` | `sso:CreateApplication` (and `sso:PutApplicationAuthenticationMethod` for `CreateManagedApplicationInstance`) |
+| `sso:DeleteApplicationInstance` / `sso:DeleteManagedApplicationInstance` | `sso:DeleteApplication` |
+| `sso:DisassociateProfile` | `sso:DeleteApplicationAssignment` |
+| `sso:GetApplicationTemplate` | `sso:DescribeApplicationProvider` |
+| `sso:GetManagedApplicationInstance` | `sso:DescribeApplication` |
+| `sso:ListApplicationInstances` | `sso:ListApplications` |
+| `sso:ListApplicationTemplates` | `sso:ListApplicationProviders` |
+| `sso:ListProfileAssociations` | `sso:ListApplicationAssignments` |
+| `sso:UpdateApplicationInstanceDisplayData` / `sso:UpdateApplicationInstanceStatus` / `sso:UpdateManagedApplicationInstanceStatus` | `sso:UpdateApplication` |
+
 - Caution: the example policy uses `"Resource": "*"` (all resources); it is an intentionally broad official example, so narrow the actions and resources to what you need before real use.
 
 ## Related
