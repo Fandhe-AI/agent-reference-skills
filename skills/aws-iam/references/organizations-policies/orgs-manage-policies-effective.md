@@ -24,7 +24,7 @@ The tag policy attached to the organization root might define a `CostCenter` tag
 
 **Chat applications policy example**
 
-Amazon Q Developer in chat applications will reevaluate any previously created Amazon Q Developer in chat applications configurations against the effective chat applications policies and deny any previously allowed actions if they are consistent with the permitted settings and guardrails in the effective policy. The effective policy for a member account defines the permitted settings and guardrails. For example, if a chat applications policy with deny access for public Slack channels is applied to a member account, then the existing Amazon Q Developer in chat applications configurations for public Slack channels in the member account will be disabled. Amazon Q Developer in chat applications will not deliver notifications and channel members will not be able to run any tasks in the blocked channel. The Amazon Q Developer in chat applications console will mark the affected channels as disabled with an appropriate error messaging next to it.
+Amazon Q Developer in chat applications will reevaluate any previously created Amazon Q Developer in chat applications configurations against the effective chat applications policies and deny any previously allowed actions if they are not consistent with the permitted settings and guardrails in the effective policy. The effective policy for a member account defines the permitted settings and guardrails. For example, if a chat applications policy with deny access for public Slack channels is applied to a member account, then the existing Amazon Q Developer in chat applications configurations for public Slack channels in the member account will be disabled. Amazon Q Developer in chat applications will not deliver notifications and channel members will not be able to run any tasks in the blocked channel. The Amazon Q Developer in chat applications console will mark the affected channels as disabled with an appropriate error messaging next to it.
 
 **AI services opt-out example**
 
@@ -83,6 +83,7 @@ For information about situations in which an effective policy could become inval
 ## Notes
 
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_effective.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_effective.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
+- Corrected from the official docs: the source says "deny any previously allowed actions if they are consistent with the permitted settings and guardrails"; the meaning is inverted, because the actions that get denied are those that do not conform to the effective policy (as the public Slack channel example that follows shows), so "not consistent with" is used.
 
 ## Related
 

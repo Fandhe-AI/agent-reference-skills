@@ -63,7 +63,7 @@ Assume that you want users in OU1 to use a different tag value for a key, and yo
 
 Specifying the `@@assign` operator for the tag does the following when policy A and policy B merge to form the *effective tag policy* for an account:
 - Policy B overwrites the two tag values that were specified in the parent policy, policy A. The result is that `Sandbox` is the only compliant value for the `CostCenter` tag key.
-- The addition of `enforced_for` specifies that the `CostCenter` tag *must* be the specified tag value on all Amazon Redshift resources and Amazon DynamoDB tables.
+- The addition of `enforced_for` specifies that, when the `CostCenter` tag is applied to Amazon Redshift resources and Amazon DynamoDB tables, its value must comply with the specified tag value. It validates the tag only when it is present and does not require resources to be tagged; requiring the tag needs a separate control (for example an SCP or IAM policy using `aws:RequestTag` / `aws:TagKeys` condition keys).
 
 As shown in the diagram, OU1 includes two accounts: 111111111111 and 222222222222.
 
@@ -144,7 +144,7 @@ For this example, attach policy C to OU2. The difference in this example is that
 
 Attaching policy C to OU2 has the following effects when policy A and policy C merge to form the effective tag policy for an account:
 - Because policy C includes the `@@append` operator, it allows for *adding to*, not overwriting, the list of acceptable tag values that are specified in Policy A.
-- As in policy B, the addition of `enforced_for` specifies that the `CostCenter` tag must be used as the specified tag value on all Amazon Redshift resources and Amazon DynamoDB tables. Overwriting (`@@assign`) and adding (`@@append`) have the same effect if the parent policy doesn't include a child control operator that restricts what a child policy can specify.
+- As in policy B, the addition of `enforced_for` specifies that, when the `CostCenter` tag is applied to Amazon Redshift resources and Amazon DynamoDB tables, its value must comply with the specified tag value; it does not require the tag to be present (see the note on policy B). Overwriting (`@@assign`) and adding (`@@append`) have the same effect if the parent policy doesn't include a child control operator that restricts what a child policy can specify.
 
 As shown in the diagram, OU2 includes one account: 999999999999. Policy A and policy C merge to create the effective tag policy for account 999999999999.
 
@@ -435,6 +435,7 @@ The effective policy for the account is as follows.
 - The organization diagram that the examples assume is not reproduced; the sentences that refer to the diagram are kept as in the source.
 - Adapted (not in the official docs): the source says "for restricting changes in child policies **"; the space before the closing `**` was removed (MD037).
 - Adapted (not in the official docs): policy D `enforced_for` moved to be a sibling of `tag_key` / `tag_value`; the Policy E sentence now says child policies can only append, because policy E allows only `@@append` (see policy-operators.md).
+- Corrected from the official docs: the source says `enforced_for` makes the `CostCenter` tag mandatory on all the listed resources; `enforced_for` only blocks noncompliant tagging operations on the specified resource types (tag keys and values that do not match the definition) and does not prevent creating untagged resources, so the sentences for policies B and C were reworded and a separate control is named for requiring the tag.
 
 ## Related
 
