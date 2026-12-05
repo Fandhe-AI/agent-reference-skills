@@ -29,6 +29,8 @@ const devDomain = new es.Domain(this, 'Domain', {
 
 Create a production grade cluster by also specifying things like capacity and az distribution
 
+Adapted (not in the official docs): `dataNodes` is 21 instead of 20 so that the data nodes divide evenly across `availabilityZoneCount: 3`.
+
 ```ts
 const prodDomain = new es.Domain(this, 'Domain', {
   version: es.ElasticsearchVersion.V7_1,
@@ -302,11 +304,13 @@ const domain = new es.Domain(this, 'Domain', {
 
 UltraWarm nodes can be enabled to provide a cost-effective way to store large amounts of read-only data.
 
+Adapted (not in the official docs): `masterNodes` is 3 instead of 2, because the OpenSearch Service configuration API rejects two dedicated master nodes.
+
 ```ts
 const domain = new es.Domain(this, 'Domain', {
   version: es.ElasticsearchVersion.V7_10,
   capacity: {
-    masterNodes: 2,
+    masterNodes: 3,
     warmNodes: 2,
     warmInstanceType: 'ultrawarm1.medium.elasticsearch',
   },
@@ -352,8 +356,6 @@ To migrate from this module (`aws-cdk-lib/aws-elasticsearch`) to the new `aws-cd
 #### Necessary CDK Modifications
 
 Make the following modifications to your CDK application to migrate to the `aws-cdk-lib/aws-opensearchservice` module.
-
-Adapted (not in the official docs): the direction of the import rewrite is reversed from the source, which reads "use `'aws-cdk-lib/aws-opensearchservice` to `'aws-cdk-lib/aws-elasticsearch`".
 
 - Rewrite module imports from `'aws-cdk-lib/aws-elasticsearch'` to `'aws-cdk-lib/aws-opensearchservice'`.
   For example:
@@ -449,11 +451,12 @@ Follow these steps to migrate your application without data loss:
 
 ## Notes
 
-- Corrected from the official docs: `dataNodes` is 21 instead of 20 in the production example, because the data node count must be a multiple of `availabilityZoneCount: 3`.
+- Adapted (not in the official docs): the production example sets `dataNodes: 21` instead of 20; it sets `availabilityZoneCount: 3`, and https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html (retrieved 2026-12-06) says "We recommend choosing a data node count that's a multiple of three (the number of Availability Zones)."
+- Adapted (not in the official docs): the UltraWarm example sets `masterNodes: 3` instead of 2; https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ClusterConfig.html (retrieved 2026-12-06) says of `DedicatedMasterCount` "This number must be greater than 2 and not 4, otherwise you receive a validation exception.", and https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html (retrieved 2026-12-06) says "Never choose an even number of dedicated master nodes." `Domain` in aws-cdk-lib 2.278.0 (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-elasticsearch/lib/domain.ts, checked 2026-12-06) does not validate the count, so synthesis accepts 2 and the error appears only at deployment.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_elasticsearch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnDomain ↔ AWS::Elasticsearch::Domain
-- Corrected from the official docs: the migration step that rewrites imports named the two modules in the wrong order; it now reads from `aws-elasticsearch` to `aws-opensearchservice`.
+- Corrected from the official docs: the source says "to use `'aws-cdk-lib/aws-opensearchservice` to `'aws-cdk-lib/aws-elasticsearch`."; the before / after example of the same step in the README (aws-cdk-lib 2.278.0) changes `import * as es from 'aws-cdk-lib/aws-elasticsearch';` into `import * as opensearch from 'aws-cdk-lib/aws-opensearchservice';`, so the step reads from `'aws-cdk-lib/aws-elasticsearch'` to `'aws-cdk-lib/aws-opensearchservice'`.
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` in the examples deletes the domain when the stack is deleted or the resource is replaced; keep the default retain policy for data you need.
 - Caution: the access policy examples use `resources: ['*']` for an account principal, which is deliberately broad; scope the resources to the domain ARN and the principals to what you need for real use. The `aws iam create-service-linked-role --aws-service-name es.amazonaws.com` command runs against your AWS account; run it only in the intended account and profile.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
