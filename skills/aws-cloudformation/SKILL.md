@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜17 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜18 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -26,7 +26,7 @@ skills/aws-cloudformation/
     overview/                     # 概要・クォータ等（README + 12 ページ）
     getting-started/              # 仕組み・書式・最初のスタック（README + 4 ページ）
     template-sections/            # テンプレートの各セクション（README + 12 ページ）
-    template-reference/           # 組み込み関数（README + 15 ページ）
+    template-reference/           # 組み込み関数・transforms・helper scripts・resource specification（README + 37 ページ）
     cloudformation-validate/      # 検証ツール（README + 5 ページ）
     iac-generator/                # IaC generator（README + 7 ページ）
     get-values-stored-in-other-services/  # dynamic references（README + 4 ページ）
@@ -66,7 +66,7 @@ skills/aws-cloudformation/
 | CloudFormation とは・ベストプラクティス・クォータ・トラブルシューティング・各機能の概要を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
 | 仕組み・テンプレートの書式（YAML / JSON）・正規表現・最初のスタック作成を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | テンプレートのセクション（Resources・Parameters・Outputs・Mappings・Metadata・Rules・Conditions・Transform 等）を書きたい | template-sections | [references/template-sections/README.md](references/template-sections/README.md) |
-| 組み込み関数（Fn::GetAtt・Fn::Join・Fn::FindInMap・Fn::ForEach・Fn::If 等の condition functions・Fn::GetStackOutput・Fn::ImportValue 等）を使いたい | template-reference | [references/template-reference/README.md](references/template-reference/README.md) |
+| 組み込み関数（Fn::GetAtt・Fn::Join・Fn::FindInMap・Fn::ForEach・Fn::If 等の condition functions・Fn::GetStackOutput・Fn::ImportValue・Fn::Sub・Ref・Fn::Select・Fn::Split・Fn::Transform・rule functions 等）、transforms（AWS::Serverless・AWS::Include・AWS::LanguageExtensions・AWS::SecretsManager・AWS::CodeDeployBlueGreen・AWS::ServiceCatalog）、helper scripts（cfn-init・cfn-signal・cfn-get-metadata・cfn-hup）、resource specification / resource provider schemas を使いたい | template-reference | [references/template-reference/README.md](references/template-reference/README.md) |
 | テンプレートを検証したい（cfn-lint・Guard・Language Server・template studio） | cloudformation-validate | [references/cloudformation-validate/README.md](references/cloudformation-validate/README.md) |
 | IaC generator でスキャンしてテンプレート化したい | iac-generator | [references/iac-generator/README.md](references/iac-generator/README.md) |
 | SSM Parameter Store・Secrets Manager の値を dynamic references で参照したい | get-values-stored-in-other-services | [references/get-values-stored-in-other-services/README.md](references/get-values-stored-in-other-services/README.md) |
