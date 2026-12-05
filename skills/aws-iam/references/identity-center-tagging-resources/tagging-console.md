@@ -40,11 +40,13 @@ To remove a tag, choose the **Remove** button next to the tag that you want to r
 
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/tagging-cli-examples.html
 
+Adapted (not in the official docs): `--tags` takes a list of structures with `Key` and `Value`, so `Stage=Test` is written as `Key=Stage,Value=Test`.
+
 ```
 $ aws sso-admin tag-resource \
 > --instance-arn {{sso-instance-arn}} \
 > --resource-arn {{sso-resource-arn}} \
-> --tags {{Stage=Test}}
+> --tags {{Key=Stage,Value=Test}}
 ```
 
 ## Notes
@@ -52,6 +54,7 @@ $ aws sso-admin tag-resource \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/tagging-console.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/tagging-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/tagging-cli-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed block is an `aws sso-admin tag-resource` command that assigns a tag to a permission set, which is the AWS CLI counterpart of the console steps in this page.
 - Source inconsistency: the source says "add, edit, and remove tags that are associated with your instance or permission sets"; the page https://docs.aws.amazon.com/singlesignon/latest/userguide/tagging.html (retrieved 2026-12-02) states that "You can apply tags to permission sets only."
+- Adapted from the official docs: the `--tags` argument is changed from `Stage=Test` to `Key=Stage,Value=Test` because the AWS CLI `--tags` parameter takes `Key` and `Value` structures (the `Tag` type requires both).
 
 ## Related
 

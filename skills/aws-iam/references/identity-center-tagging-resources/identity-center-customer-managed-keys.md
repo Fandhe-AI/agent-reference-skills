@@ -11,15 +11,15 @@ Customer managed keys are AWS Key Management Service keys that you create, own, 
 > [!IMPORTANT]
 > Some AWS managed applications cannot be used with AWS IAM Identity Center configured with a customer managed KMS key. See [AWS managed applications that you can use with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps-that-work-with-identity-center.html).
 
-1.  [Step 1: Identify use cases for your organization](#identify-use-cases) - To define correct permissions for use of the KMS key you need to identify the relevant use cases across your organization. The KMS key permissions consist of KMS key policy statements and identity-based policies that work together to allow appropriate IAM principals to use the KMS key for their specific use cases.
+1.  [Step 1: Identify use cases for your organization](#step-1-identify-use-cases-for-your-organization) - To define correct permissions for use of the KMS key you need to identify the relevant use cases across your organization. The KMS key permissions consist of KMS key policy statements and identity-based policies that work together to allow appropriate IAM principals to use the KMS key for their specific use cases.
 
-1.  [Step 2: Prepare KMS key policy statements](#choose-kms-key-policy-statements) - Choose pertinent KMS key policy statement templates based on the use cases identified in Step 1, and fill in required identifiers and IAM principal names. Start with the baseline KMS key policy statements, and if your security policies require it, refine them as described in Advanced KMS key policy statements.
+1.  [Step 2: Prepare KMS key policy statements](#step-2-prepare-kms-key-policy-statements) - Choose pertinent KMS key policy statement templates based on the use cases identified in Step 1, and fill in required identifiers and IAM principal names. Start with the baseline KMS key policy statements, and if your security policies require it, refine them as described in Advanced KMS key policy statements.
 
-1.  [Step 3: Create a customer managed KMS key](#create-customer-managed-kms-key) - Create a KMS key in AWS KMS that meets the IAM Identity Center requirements, and add the KMS key policy statements prepared in Step 2 to the KMS key policy.
+1.  [Step 3: Create a customer managed KMS key](#step-3-create-a-customer-managed-kms-key) - Create a KMS key in AWS KMS that meets the IAM Identity Center requirements, and add the KMS key policy statements prepared in Step 2 to the KMS key policy.
 
-1.  [Step 4: Configure IAM policies for cross-account use of the KMS key](#configure-iam-policies-kms-key) - Choose pertinent IAM policy statement templates based on the use cases identified in Step 1, and prepare them for use by filling in the key ARN. Then, allow the IAM principals for each specific use case to use the KMS key across accounts by adding the prepared IAM policy statements to the principals' IAM policies.
+1.  [Step 4: Configure IAM policies for cross-account use of the KMS key](#step-4-configure-iam-policies-for-cross-account-use-of-the-kms-key) - Choose pertinent IAM policy statement templates based on the use cases identified in Step 1, and prepare them for use by filling in the key ARN. Then, allow the IAM principals for each specific use case to use the KMS key across accounts by adding the prepared IAM policy statements to the principals' IAM policies.
 
-1.  [Step 5: Configure the KMS key in IAM Identity Center](#configure-kms-key-in-iam-identity-center) - Enable the customer managed KMS key in your IAM Identity Center instance to use it for encryption at rest.
+1.  [Step 5: Configure the KMS key in IAM Identity Center](#step-5-configure-the-kms-key-in-iam-identity-center) - Enable the customer managed KMS key in your IAM Identity Center instance to use it for encryption at rest.
 
 ### Step 1: Identify use cases for your organization
 
@@ -29,9 +29,9 @@ IAM principals that call the IAM Identity Center service APIs require permission
 
 The KMS key permissions consist of:
 
-1. KMS key policy statements that you specify on the KMS key during its creation in [Step 3: Create a customer managed KMS key](#create-customer-managed-kms-key).
+1. KMS key policy statements that you specify on the KMS key during its creation in [Step 3: Create a customer managed KMS key](#step-3-create-a-customer-managed-kms-key).
 
-1. IAM policy statements for IAM principals that you specify in [Step 4: Configure IAM policies for cross-account use of the KMS key](#configure-iam-policies-kms-key) after you create the KMS key.
+1. IAM policy statements for IAM principals that you specify in [Step 4: Configure IAM policies for cross-account use of the KMS key](#step-4-configure-iam-policies-for-cross-account-use-of-the-kms-key) after you create the KMS key.
 
 The following table specifies the relevant use cases and IAM principals that need permissions to use your KMS key.
 
@@ -50,7 +50,7 @@ The following table specifies the relevant use cases and IAM principals that nee
 
 Start with the [Baseline KMS key policy](https://docs.aws.amazon.com/singlesignon/latest/userguide/baseline-KMS-key-policy.html) and customize it for your organization. If you need more specific policies based on your security requirements, you can modify the policy statements using the examples in [Advanced KMS key policy statements](https://docs.aws.amazon.com/singlesignon/latest/userguide/advanced-kms-policy.html). For guidance on this decision, see [Considerations for choosing baseline vs. advanced KMS key policy statements](https://docs.aws.amazon.com/singlesignon/latest/userguide/considerations-for-customer-managed-kms-keys-advanced.html#kms-policy-considerations-advanced-vs-baseline).
 
-1.  Copy the baseline policy to an editor and insert the required identifiers and IAM principal names in the KMS key policy statements. For help finding the values of the referenced identifiers, see [Where to find the required identifiers](#find-the-required-identifiers).
+1.  Copy the baseline policy to an editor and insert the required identifiers and IAM principal names in the KMS key policy statements. For help finding the values of the referenced identifiers, see [Where to find the required identifiers](#where-to-find-the-required-identifiers).
 
 1.  If your security requirements call for it, refine the policy statements using the examples in [Advanced KMS key policy statements](https://docs.aws.amazon.com/singlesignon/latest/userguide/advanced-kms-policy.html).
 
@@ -81,7 +81,7 @@ For each use case identified in step 1:
 
 1. Locate the pertinent IAM policy statement templates in Baseline KMS key and IAM policy statements.
 
-1. Copy the templates to an editor and fill in the key ARN, which is now available following the creation of the KMS key in step 3. For help finding the key ARN value, see [Where to find the required identifiers](#find-the-required-identifiers).
+1. Copy the templates to an editor and fill in the key ARN, which is now available following the creation of the KMS key in step 3. For help finding the key ARN value, see [Where to find the required identifiers](#where-to-find-the-required-identifiers).
 
 1.  In the AWS Management Console, locate the IAM policy of the IAM principal that is associated with the use case. The location of this policy varies depending on the use case and how access is granted.
    - For access granted directly in IAM, you can locate IAM principals, such as IAM roles in the IAM console.
@@ -110,7 +110,7 @@ Some AWS managed applications require you to configure a service role to allow t
 >
 > Verify that your AWS managed applications are compatible with customer managed KMS keys. For a list of compatible applications, see [AWS managed applications that you can use with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps-that-work-with-identity-center.html). If you have incompatible applications, do not proceed.
 >
-> Configure the necessary permissions for use of the KMS key. Without proper permissions, this step may fail or disrupt IAM Identity Center administration, the use of AWS managed applications, and other use cases that require KMS key permissions. For more information, see [Step 1: Identify use cases for your organization](#identify-use-cases).
+> Configure the necessary permissions for use of the KMS key. Without proper permissions, this step may fail or disrupt IAM Identity Center administration, the use of AWS managed applications, and other use cases that require KMS key permissions. For more information, see [Step 1: Identify use cases for your organization](#step-1-identify-use-cases-for-your-organization).
 >
 > Ensure that permissions for AWS managed applications and customer managed applications that call IAM Identity Center service APIs with IAM roles also allow the use of the KMS key via IAM Identity Center service APIs. Some AWS managed applications require you to configure permissions, such as a service role, for the use of these APIs. Refer to the User Guide of each deployed AWS managed application to confirm whether you need to add specific KMS key permissions.
 

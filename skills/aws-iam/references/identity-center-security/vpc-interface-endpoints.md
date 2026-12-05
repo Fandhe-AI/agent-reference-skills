@@ -25,7 +25,7 @@ Each interface VPC endpoint is represented by one or more [elastic network inter
 For more information, see [Access an AWS service using an interface VPC endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html) in the *Amazon Virtual Private Cloud User Guide*.
 
 > [!NOTE]
-> IAM Identity Center network controls cover workforce sign-in, application authorization, the AWS access portal, and administrative APIs. Network controls for SCIM provisioning from your identity provider are managed separately through IP address restrictions configured on your identity store resource, not on your IAM Identity Center instance. SCIM provisioning does not use a VPC endpoint. For more information, see [Network controls for SCIM provisioning](#vpc-network-controls-scim).
+> IAM Identity Center network controls cover workforce sign-in, application authorization, the AWS access portal, and administrative APIs. Network controls for SCIM provisioning from your identity provider are managed separately through IP address restrictions configured on your identity store resource, not on your IAM Identity Center instance. SCIM provisioning does not use a VPC endpoint. For more information, see [Network controls for SCIM provisioning](#network-controls-for-scim-provisioning).
 
 ### VPC endpoints for IAM Identity Center
 
@@ -68,7 +68,7 @@ For OIDC operations, reference the application and OAuth client resources:
 For IAM SigV4 requests, the standard IAM condition keys (`aws:PrincipalOrgId`, `aws:PrincipalAccount`) are also available for restricting access by principal.
 
 > [!NOTE]
-> The AWS access portal and AWS managed applications that integrate with IAM Identity Center use a separate set of context keys with the `aws:IdentityCenter` prefix (for example, `aws:IdentityCenterInstanceArn`) in their own VPC endpoint policies. These keys are distinct from the resource context keys described in this section, which apply only to IAM Identity Center endpoints. For more information, see [VPC endpoint policies on the AWS access portal and AWS managed applications](#vpc-endpoint-policy-1p-apps).
+> The AWS access portal and AWS managed applications that integrate with IAM Identity Center use a separate set of context keys with the `aws:IdentityCenter` prefix (for example, `aws:IdentityCenterInstanceArn`) in their own VPC endpoint policies. These keys are distinct from the resource context keys described in this section, which apply only to IAM Identity Center endpoints. For more information, see [VPC endpoint policies on the AWS access portal and AWS managed applications](#vpc-endpoint-policies-on-the-aws-access-portal-and-aws-managed-applications).
 
 ##### SSO Admin endpoint (`sso`)
 
@@ -169,7 +169,7 @@ To restrict access to any identity store in your organization instead of a singl
 }
 ```
 
-The Identity Store also has its own network configuration, separate from the VPC endpoint policy for the Identity Store endpoint described earlier in this section and separate from your IAM Identity Center instance's network controls. Use the `identitystore update-identity-store` API to require VPC endpoint access for the identity store's own API operations, restrict access to specific VPCs, or allow IP address exceptions for SCIM provisioning traffic. For details, see [Network controls for SCIM provisioning](#vpc-network-controls-scim).
+The Identity Store also has its own network configuration, separate from the VPC endpoint policy for the Identity Store endpoint described earlier in this section and separate from your IAM Identity Center instance's network controls. Use the `identitystore update-identity-store` API to require VPC endpoint access for the identity store's own API operations, restrict access to specific VPCs, or allow IP address exceptions for SCIM provisioning traffic. For details, see [Network controls for SCIM provisioning](#network-controls-for-scim-provisioning).
 
 ##### Sign-in endpoint (`signin`)
 
@@ -366,7 +366,7 @@ The following example scopes access to a single IAM Identity Center instance by 
 
 The AWS access portal requires two VPC endpoints:
 - **Portal website** (`com.amazonaws.{{region}}.sso.portal.app`) – Serves static assets for the AWS access portal website. This endpoint does not support a VPC endpoint policy because it serves static content only.
-- **Portal backend** (`com.amazonaws.{{region}}.sso.portal`) – Handles API requests for the AWS access portal. This endpoint supports bearer token operations only. The AWS access portal uses the same `aws:IdentityCenter`-prefixed context keys as AWS managed applications to restrict access. For the full list of keys, see [VPC endpoint policies on the AWS access portal and AWS managed applications](#vpc-endpoint-policy-1p-apps).
+- **Portal backend** (`com.amazonaws.{{region}}.sso.portal`) – Handles API requests for the AWS access portal. This endpoint supports bearer token operations only. The AWS access portal uses the same `aws:IdentityCenter`-prefixed context keys as AWS managed applications to restrict access. For the full list of keys, see [VPC endpoint policies on the AWS access portal and AWS managed applications](#vpc-endpoint-policies-on-the-aws-access-portal-and-aws-managed-applications).
 
 The following example restricts portal backend access to identities from a specific IAM Identity Center instance.
 
@@ -396,7 +396,7 @@ The following example restricts portal backend access to identities from a speci
 
 The AWS access portal and AWS managed applications that integrate with IAM Identity Center (such as Amazon Q, AWS IoT SiteWise, and Amazon Redshift Query Editor V2) share a common set of authorization context keys for VPC endpoint policies. When these applications and the AWS access portal validate IAM Identity Center tokens, they receive context keys that you can use in VPC endpoint policies on their respective endpoints.
 
-These context keys use the `aws:IdentityCenter` prefix. IAM Identity Center's own endpoints (`sso`, `identitystore`, `sso-oauth`) do not use these keys — those endpoints use standard AWS resource context keys instead. For more information, see [Condition keys for VPC endpoint policies](#vpc-endpoint-policy-context-keys).
+These context keys use the `aws:IdentityCenter` prefix. IAM Identity Center's own endpoints (`sso`, `identitystore`, `sso-oauth`) do not use these keys — those endpoints use standard AWS resource context keys instead. For more information, see [Condition keys for VPC endpoint policies](#condition-keys-for-vpc-endpoint-policies).
 
 | Context key | Type | Description |
 | --- | --- | --- |
@@ -456,7 +456,7 @@ When `VpceAccessRequired` is set to `true`:
 The `network-configuration` object also accepts the following fields:
 - `RestrictSourceVpcs` – A list of VPC Amazon Resource Names (ARNs). When set, requests must originate from one of the listed VPCs. If `VpceAccessRequired` is also `true`, requests must additionally come through a VPC endpoint. If you don't specify this field, requests from any VPC endpoint in your AWS account or AWS Organizations are allowed.
 - `AllowSourceIps` – A list of IPv4 or IPv6 CIDR ranges that bypass the VPC endpoint and VPC restrictions. A request from an IP address in this list is permitted even if it doesn't come through a VPC endpoint or one of the VPCs in `RestrictSourceVpcs`.
-- `ExcludeApplicationArns` – A list of application ARNs whose OAuth token operations skip network control evaluation. User sign-in is still evaluated. For details and examples, see [Excluding OAuth applications from network controls](#vpc-network-controls-exclusions).
+- `ExcludeApplicationArns` – A list of application ARNs whose OAuth token operations skip network control evaluation. User sign-in is still evaluated. For details and examples, see [Excluding OAuth applications from network controls](#excluding-oauth-applications-from-network-controls).
 
 ```bash
 aws sso-admin update-instance \
@@ -675,7 +675,7 @@ To prevent member accounts from disabling VPC endpoint access for the identity s
 ### Considerations for IAM Identity Center interface endpoints
 
 Before you set up interface VPC endpoints for IAM Identity Center, review the following considerations:
-- With IAM Identity Center VPC endpoints, you can cover administrative operations, workforce sign-in, application authorization, and the AWS access portal, as described in [VPC endpoints for IAM Identity Center](#vpc-interface-endpoints-setup). Other IAM Identity Center traffic, such as SCIM provisioning from your identity provider, requires public endpoint access or IP-based restrictions.
+- With IAM Identity Center VPC endpoints, you can cover administrative operations, workforce sign-in, application authorization, and the AWS access portal, as described in [VPC endpoints for IAM Identity Center](#vpc-endpoints-for-iam-identity-center). Other IAM Identity Center traffic, such as SCIM provisioning from your identity provider, requires public endpoint access or IP-based restrictions.
 - VPC endpoints for IAM Identity Center do not support [cross-account access](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html#interface-endpoint-cross-account).
 - Most IAM Identity Center VPC endpoints support both IPv4 and dual-stack (IPv4 and IPv6) traffic. In the classic partition, the `signin` endpoint supports IPv4 only, so interactive sign-in also requires the dual-stack `signin-v2` endpoint.
 - IAM Identity Center does not support AWS Managed Microsoft AD or a self-managed directory in Active Directory (AD) as an identity source when you use VPC endpoints for IAM Identity Center. If your identity source is Active Directory, use an external identity provider or the IAM Identity Center identity store instead.
