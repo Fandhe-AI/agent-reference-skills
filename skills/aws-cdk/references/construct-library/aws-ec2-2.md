@@ -59,7 +59,7 @@ By default, routes will be propagated on the route tables associated with the pr
 private subnets exist, isolated subnets are used. If no isolated subnets exist, public subnets are
 used. Use the `Vpc` property `vpnRoutePropagation` to customize this behavior.
 
-VPN connections expose [metrics (cloudwatch.Metric)](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-cloudwatch/README.md) across all tunnels in the account/region and per connection:
+VPN connections expose [metrics (cloudwatch.Metric)](https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-cloudwatch/README.md) across all tunnels in the account/region and per connection:
 
 ```ts fixture=with-vpc
 // Across all tunnels in the account/region
@@ -433,8 +433,10 @@ Rather than specifying a specific AMI ID to use, it is possible to specify a SSM
 Parameter that contains the AMI ID. AWS publishes a set of [public parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-public-parameters-ami.html)
 that contain the latest Amazon Linux AMIs. To make it easier to query a
 particular image parameter, the CDK provides a couple of constructs `AmazonLinux2ImageSsmParameter`,
-`AmazonLinux2022ImageSsmParameter`, & `AmazonLinux2023SsmParameter`. For example
+`AmazonLinux2022ImageSsmParameter`, & `AmazonLinux2023ImageSsmParameter`. For example
 to use the latest `al2023` image:
+
+Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
 
 ```ts
 declare const vpc: ec2.Vpc;
@@ -442,7 +444,7 @@ declare const vpc: ec2.Vpc;
 new ec2.Instance(this, 'LatestAl2023', {
   vpc,
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
-  machineImage: ec2.MachineImage.latestAmazonLinux2023(),
+  machineImage: ec2.MachineImage.latestAmazonLinux2023({ cpuType: ec2.AmazonLinuxCpuType.ARM_64 }),
 });
 ```
 
@@ -456,6 +458,8 @@ It is also possible to perform the lookup once at synthesis time and then cache
 the value in CDK context. This way the value will not change on future
 deployments unless you manually refresh the context.
 
+Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
@@ -463,6 +467,7 @@ new ec2.Instance(this, 'LatestAl2023', {
   vpc,
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   machineImage: ec2.MachineImage.latestAmazonLinux2023({
+    cpuType: ec2.AmazonLinuxCpuType.ARM_64,
     cachedInContext: true, // default is false
   }),
 });
@@ -472,7 +477,7 @@ new ec2.Instance(this, 'LatestAl2023', {
   vpc,
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   // context cache is turned on by default
-  machineImage: new ec2.AmazonLinux2023ImageSsmParameter(),
+  machineImage: new ec2.AmazonLinux2023ImageSsmParameter({ cpuType: ec2.AmazonLinuxCpuType.ARM_64 }),
 });
 
 // or
@@ -480,6 +485,7 @@ new ec2.Instance(this, 'LatestAl2023', {
   vpc,
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   machineImage: ec2.MachineImage.latestAmazonLinux2023({
+    cpuType: ec2.AmazonLinuxCpuType.ARM_64,
     cachedInContext: true,
     // creates a distinct context variable for this image, instead of resolving to the same
     // value anywhere this lookup is done in your app
@@ -493,6 +499,7 @@ new ec2.Instance(this, 'LatestAl2023', {
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   // context cache is turned on by default
   machineImage: new ec2.AmazonLinux2023ImageSsmParameter({
+    cpuType: ec2.AmazonLinuxCpuType.ARM_64,
     // creates a distinct context variable for this image, instead of resolving to the same
     // value anywhere this lookup is done in your app
     additionalCacheKey: this.node.path,
@@ -524,6 +531,8 @@ If you would like to make sure you always have the latest kernel version, then
 either specify the specific latest kernel version or opt-in to using the CDK
 latest kernel version.
 
+Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
@@ -532,12 +541,15 @@ new ec2.Instance(this, 'LatestAl2023', {
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   // context cache is turned on by default
   machineImage: new ec2.AmazonLinux2023ImageSsmParameter({
+    cpuType: ec2.AmazonLinuxCpuType.ARM_64,
     kernel: ec2.AmazonLinux2023Kernel.KERNEL_6_1,
   }),
 });
 ```
 _CDK managed latest_
 
+Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
+
 ```ts
 declare const vpc: ec2.Vpc;
 
@@ -546,6 +558,7 @@ new ec2.Instance(this, 'LatestAl2023', {
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
   // context cache is turned on by default
   machineImage: new ec2.AmazonLinux2023ImageSsmParameter({
+    cpuType: ec2.AmazonLinuxCpuType.ARM_64,
     kernel: ec2.AmazonLinux2023Kernel.CDK_LATEST,
   }),
 });
@@ -555,7 +568,7 @@ new ec2.Instance(this, 'LatestAl2023', {
 new ec2.Instance(this, 'LatestAl2023', {
   vpc,
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.C7G, ec2.InstanceSize.LARGE),
-  machineImage: ec2.MachineImage.latestAmazonLinux2023(), // always uses latest kernel version
+  machineImage: ec2.MachineImage.latestAmazonLinux2023({ cpuType: ec2.AmazonLinuxCpuType.ARM_64 }), // always uses latest kernel version
 });
 ```
 
@@ -573,6 +586,8 @@ The following documentation also applies to `AutoScalingGroup`s.
 For the full set of capabilities of this system, see the documentation for
 [`AWS::CloudFormation::Init`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-init.html).
 Here is an example of applying some configuration to an instance:
+
+Adapted (not in the official docs): the plain-HTTP `InitPackage.rpm` is replaced by `InitPackage.yum` (signed repository).
 
 ```ts
 declare const vpc: ec2.Vpc;
@@ -608,8 +623,8 @@ new ec2.Instance(this, 'Instance', {
         ec2.InitGroup.fromName('my-group'),
         ec2.InitUser.fromName('my-user'),
 
-        // Install an RPM from the internet
-        ec2.InitPackage.rpm('http://mirrors.ukfast.co.uk/sites/dl.fedoraproject.org/pub/epel/8/Everything/x86_64/Packages/r/rubygem-git-1.5.0-2.el8.noarch.rpm'),
+        // Install a package from the configured (GPG-signed) yum repositories
+        ec2.InitPackage.yum('git'),
       ]),
     },
   }),
@@ -1193,7 +1208,7 @@ Additionally, IPv6 support varies by instance type. Most instance types have IPv
 
 ##### Specifying the IPv6 Address
 
-If you want to specify [the number of IPv6 addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/MultipleIP.html#assign-multiple-ipv6) to assign to the instance, you can use the `ipv6AddresseCount` property:
+If you want to specify [the number of IPv6 addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/MultipleIP.html#assign-multiple-ipv6) to assign to the instance, you can use the `ipv6AddressCount` property:
 
 ```ts
 // dual stack VPC
@@ -1226,10 +1241,12 @@ const instance = new ec2.Instance(this, 'Instance', {
 
 It is also possible to set the credit configuration mode for NAT instances.
 
+Adapted (not in the official docs): `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is set so that the AMI architecture matches the Graviton instance type.
+
 ```ts
 const natInstanceProvider = ec2.NatProvider.instance({
   instanceType: ec2.InstanceType.of(ec2.InstanceClass.T4G, ec2.InstanceSize.LARGE),
-  machineImage: new ec2.AmazonLinuxImage(),
+  machineImage: new ec2.AmazonLinuxImage({ cpuType: ec2.AmazonLinuxCpuType.ARM_64 }),
   creditSpecification: ec2.CpuCredits.UNLIMITED,
 });
 new ec2.Vpc(this, 'VPC', {
@@ -1284,6 +1301,9 @@ const instance = new ec2.Instance(this, 'Instance', {
 - Caution: the VPN example passes `SecretValue.unsafePlainText('secretkey1234')` and `('secretkey5678')` as `preSharedKeySecret`, which places the value in plain text in the synthesized template; the values shown are placeholders, and real pre-shared keys should come from AWS Secrets Manager or another secret store.
 - Caution: the DynamoDB gateway endpoint policy example uses `iam.AnyPrincipal()` with `resources: ['*']` (the actions in the example are limited to describe / list calls); the VPC endpoint example uses `myEndpoint.connections.allowDefaultPortFromAnyIpv4()`, which opens the default port to the whole Internet; and an Instance example sets `associatePublicIpAddress: true`; narrow these for real use.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the source names the class `AmazonLinux2023SsmParameter`; the class is `AmazonLinux2023ImageSsmParameter` (as used in the code examples that follow), and the property `ipv6AddresseCount` is `ipv6AddressCount` (as used in the example).
+- Adapted (not in the official docs): the Graviton examples (`C7G`, `T4G`) use the default x86_64 Amazon Linux image, which cannot launch on arm64 instances; `cpuType: ec2.AmazonLinuxCpuType.ARM_64` is added to each so that the AMI architecture matches the instance type.
+- Adapted (not in the official docs): the `InitPackage.rpm` example fetched an RPM over plain HTTP without integrity verification; it is replaced by `ec2.InitPackage.yum('git')`, which installs from the configured GPG-signed yum repositories. Pinned links point to the tag v2.278.0.
 
 ## Related
 

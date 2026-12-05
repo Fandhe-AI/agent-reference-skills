@@ -91,7 +91,7 @@ itself to 2 Availability Zones.
 Therefore, to get the VPC to spread over 3 or more availability zones, you
 must specify the environment where the stack will be deployed.
 
-You can gain full control over the availability zones selection strategy by overriding the Stack's [`get availabilityZones()`](https://github.com/aws/aws-cdk/blob/main/packages/@aws-cdk/core/lib/stack.ts) method:
+You can gain full control over the availability zones selection strategy by overriding the Stack's [`get availabilityZones()`](https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/stack.ts) method:
 
 ```text
 // This example is only available in TypeScript
@@ -320,6 +320,8 @@ provider.connections.allowFrom(ec2.Peer.ipv4('1.2.3.4/8'), ec2.Port.HTTP);
 You can also customize the characteristics of your NAT instances, including their security group,
 as well as their initialization scripts:
 
+Adapted (not in the official docs): the custom `userData` is passed to the NAT instance provider so that it is applied to the NAT instances.
+
 ```ts
 declare const bucket: s3.Bucket;
 
@@ -333,6 +335,7 @@ userData.addCommands(
 const provider = ec2.NatProvider.instanceV2({
   instanceType: new ec2.InstanceType('t3.small'),
   creditSpecification: ec2.CpuCredits.UNLIMITED,
+  userData,
   defaultAllowedTraffic: ec2.NatTrafficDirection.NONE,
 });
 
@@ -565,7 +568,7 @@ const vpc = new ec2.Vpc(this, 'TheVPC', {
 
       // 'cidrMask' specifies the IP addresses in the range of individual
       // subnets in the group. Each of the subnets in this group will contain
-      // `2^(32 address bits - 24 subnet bits) - 2 reserved addresses = 254`
+      // `2^(32 address bits - 24 subnet bits) - 5 reserved addresses = 251`
       // usable IP addresses.
       //
       // If 'cidrMask' is left out the available address space is evenly
@@ -1235,6 +1238,8 @@ const genericWindows = ec2.MachineImage.genericWindows({
 - Corrected from the official docs: the source says "_or_"; the emphasis is written with asterisks (`*or*`) because the repository lint (MD049) requires one emphasis style; the wording is unchanged.
 - Caution: the Security Group examples open SSH and other ports to the whole Internet (`ec2.Peer.anyIpv4()` with `ec2.Port.tcp(22)` / `ec2.Port.SSH`, "allow ssh access from the world"), use `allowFromAnyIpv4()` / `allowDefaultPortFromAnyIpv4()` for the load balancer and listener examples, use `allowAllOutbound: true` and `addEgressRule(ec2.Peer.anyIpv4(), ...)`, and give a NAT instance a public IP with `associatePublicIpAddress: true`; these are illustrative, so narrow the source CIDR and the ports for real use.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the comment in the subnet `cidrMask` example says `- 2 reserved addresses = 254`; AWS reserves 5 addresses in each subnet (the first four and the last one), so a /24 subnet has 251 usable addresses and the comment is written as `- 5 reserved addresses = 251` (https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html).
+- Adapted (not in the official docs): the custom User Data NAT instance example created `userData` but never passed it to the provider; `userData,` is added to the `NatProvider.instanceV2` properties so that the commands are applied to the NAT instances. Pinned links point to the tag v2.278.0 (the `get availabilityZones()` link uses the v2 path `packages/aws-cdk-lib/core/lib/stack.ts`).
 
 ## Related
 
