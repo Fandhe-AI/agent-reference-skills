@@ -85,52 +85,6 @@ Enhancements in CFN-CLI 2.0 include:
 - Increased resource stabilization time, from 12 hours to 36 hours, or 48 hours if you are using a stack role to consume the resource.
 - Improved resource stability, with improved retry strategy and fail-fast.
 
-**To upgrade CFN-CLI 2.0 and the CloudFormation Provider Development Toolkit Go Plugin**
-
-1. Upgrade the Go Plugin using the following command:
-
-   ```sh
-   $ pip3 install --upgrade cloudformation-cli-go-plugin
-   ```
-
-1. Update the Go plugin in the `go.mod` file.
-
-   ```sh
-   $ go get -u github.com/aws-cloudformation/cloudformation-cli-go-plugin
-   ```
-
-1. To update a resource type to use the CFN-CLI 2.0, build and register a new version of the resource using the following command:
-
-   ```sh
-   $ make
-   $ cfn submit --set-default
-   ```
-
-**To upgrade CFN-CLI 2.0 and the CloudFormation Provider Development Toolkit Java Plugin**
-
-1. Upgrade the Java Plugin using the following command:
-
-   ```sh
-   $ pip3 install --upgrade cloudformation-cli-java-plugin
-   ```
-
-1. Update Java plugin in maven pom.xml to 2.0.0.
-
-   ```xml
-   <dependency>
-     <groupId>software.amazon.cloudformation</groupId>
-     <artifactId>aws-cloudformation-rpdk-java-plugin</artifactId>
-     <version>2.0.0</version>
-   </dependency>
-   ```
-
-1. To update a resource type to use the CFN-CLI 2.0, build and register a new version of the resource using the following command:
-
-   ```sh
-   $ mvn package
-   $ cfn submit --set-default
-   ```
-
 **To upgrade CFN-CLI 2.0 and the CloudFormation Provider Development Toolkit Python Plugin**
 
 1. Upgrade the Python Plugin using the following command:
@@ -153,6 +107,7 @@ For information on developing and using Hooks to proactively inspect CloudFormat
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/hooks-ug-link.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/hooks-ug-link.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08): merged as "CloudFormation Hooks User Guide" (decision 2026-12-02).
+- Omitted: the Go plugin and Java plugin upgrade procedures (`go get`, `go.mod`, maven `pom.xml`, `mvn package`); aws-* guides cover JavaScript / TypeScript, Python, Rust and AWS CLI / shell only (decision 2026-12-02).
 
 ## Related
 
