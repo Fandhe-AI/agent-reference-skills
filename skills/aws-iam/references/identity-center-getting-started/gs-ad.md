@@ -23,6 +23,26 @@ To use Active Directory as your identity source, your configuration must meet th
 
 This tutorial guides you through the basic set up for using Active Directory as an IAM Identity Center identity source.
 
+### Step 1: Connect Active Directory and specify a user
+
+If you are already using Active Directory, the following topics will help you prepare to connect your directory to IAM Identity Center.
+
+**AWS Managed Microsoft AD**
+
+1. Review the guidance in [Microsoft AD directory](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-ad.html).
+
+1. Follow the steps in [Connect a directory in AWS Managed Microsoft AD to IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/connectawsad.html).
+
+1. Configure Active Directory to synchronize the user to whom you want to grant administrative permissions into IAM Identity Center. For more information, see [Synchronize an administrative user into IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.html#sync-admin-user-from-ad).
+
+**Self-managed directory in Active Directory**
+
+1. Review the guidance in [Microsoft AD directory](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-ad.html).
+
+1. Follow the steps in [Connect a self-managed directory in Active Directory to IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/connectonpremad.html).
+
+1. Configure Active Directory to synchronize the user to whom you want to grant administrative permissions into IAM Identity Center. For more information, see [Synchronize an administrative user into IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.html#sync-admin-user-from-ad).
+
 ### Step 2: Synchronize an administrative user into IAM Identity Center
 
 After you connect your directory to IAM Identity Center, you can specify a user to whom you want to grant administrative permissions, and then synchronize that user from your directory into IAM Identity Center.
@@ -73,6 +93,9 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/log
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-ad.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-ad.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.md; retrieved 2026-12-05): the text under "Step 1: Connect Active Directory and specify a user" is taken verbatim from this page of the same guide.
+- Corrected from the official docs: the source says "(#sync-admin-user-from-ad)"; https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-ad.html (rendered page, retrieved 2026-12-05) shows "Step 1: Connect Active Directory and specify a user" as a collapsed section before Step 2, which the Markdown twin of this page dropped; Step 1 is restored from the Markdown twin of https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.html (retrieved 2026-12-05), and its relative link is written as the absolute URL https://docs.aws.amazon.com/singlesignon/latest/userguide/get-started-connect-id-source-ad-idp-specify-user.html#sync-admin-user-from-ad, the target the rendered gs-ad page uses.
+- The rendered Step 1 of this page also has the Note "If you plan to connect an AWS Managed Microsoft AD directory or a self-managed directory in Active Directory and you are not using RADIUS MFA with AWS Directory Service, enable MFA in IAM Identity Center."; it is not in the Markdown twin named above and is kept here in Notes only. The twin's sentence on SAMBA4-based Simple AD and its other lines that are not on the rendered gs-ad page are not reproduced.
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-ad-sync-errors.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; Step 2 of the page synchronizes users from Active Directory into IAM Identity Center, and the borrowed snippet shows an Active Directory sync error event log from the logging page of the same guide (a page in another category of this skill).
 
 ## Related
