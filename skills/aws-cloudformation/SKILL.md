@@ -26,7 +26,7 @@ skills/aws-cloudformation/
     overview/                     # 概要・クォータ等（README + 12 ページ）
     getting-started/              # 仕組み・書式・最初のスタック（README + 4 ページ）
     template-sections/            # テンプレートの各セクション（README + 12 ページ）
-    template-reference/           # 組み込み関数（README + 14 ページ）
+    template-reference/           # 組み込み関数（README + 15 ページ）
     cloudformation-validate/      # 検証ツール（README + 5 ページ）
     iac-generator/                # IaC generator（README + 7 ページ）
     get-values-stored-in-other-services/  # dynamic references（README + 4 ページ）
