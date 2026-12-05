@@ -203,7 +203,7 @@ new ecr.Repository(this, 'Repo', {
 You can set life cycle rules to automatically clean up old images from your
 repository. The first life cycle rule that matches an image will be applied
 against that image. For example, the following deletes images older than
-30 days, while keeping all images tagged with prod (note that the order
+30 days, while keeping up to 9999 images tagged with prod (note that the order
 is important here):
 
 ```ts
@@ -315,6 +315,7 @@ new ecr.CfnRepository(this, 'Repo')
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` with `emptyOnDelete: true` deletes the repository and its images when the stack is deleted; and the resource policy example uses `principals: [new iam.AnyPrincipal()]` for the actions it lists, which allows any principal to use them; narrow the principal for real use.
 - Distance: Amazon ECR here means the CDK construct library; building and running container images is the docker skill.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the source says "keeping all images tagged with prod"; the example uses `maxImageCount: 9999`, which https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ecr/lib/lifecycle.ts (tag v2.278.0, checked 2026-12-05) documents as "The maximum number of images to retain" and https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle_policy_parameters.html (retrieved 2026-12-05) describes for `imageCountMoreThan` as "the maximum number of images that you want to retain in your repository", so the text says up to 9999 images tagged with prod are kept.
 
 ## Related
 
