@@ -71,6 +71,7 @@ Token used to request additional pages of resources from a `list` operation resp
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-progressevent.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-progressevent.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the syntax example has a trailing comma after the last member).
+- Source inconsistency: the `ResourceModel` description says the model is also used for final response validation by `delete`, but the handler contract (`resource-type-test-contract.md`) states that when the `delete` handler returns SUCCESS, the ProgressEvent MUST NOT contain a model. For a successful `delete`, omit the model; the troubleshooting page (`resource-type-troubleshooting.md`) says the same.
 
 ## Related
 
