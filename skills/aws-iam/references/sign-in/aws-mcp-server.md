@@ -144,17 +144,10 @@ Required IAM permission:
 
 The following example shows how to exchange an OIDC token to obtain access:
 
-Adapted (not in the official docs): the source shows `aws signin create-oauth2-token-with-token-exchange`, which is not listed in the AWS CLI v2 command reference (2.42.7); replaced with the HTTP request form of the same API operation (request line from `references/api/signin/operations-1.md`).
+Adapted (not in the official docs): the source shows `aws signin create-oauth2-token-with-token-exchange`, which is not listed in the AWS CLI v2 command reference (2.42.7); replaced with the request line of the same API operation (from `references/api/signin/operations-1.md`). Generated example (not in the official docs): request line only; the body, media type, host and signing are not specified there and are omitted. Request fields are listed in that reference.
 
 ```http
 POST /v1/token?x-amz-oauth-token-method=token-exchange
-
-{
-  "grantType": "urn:ietf:params:oauth:grant-type:token-exchange",
-  "subjectToken": "<OIDC_TOKEN>",
-  "subjectTokenType": "urn:ietf:params:oauth:token-type:jwt",
-  "resource": "aws-mcp.amazonaws.com"
-}
 ```
 
 #### Enterprise-managed authorization
@@ -368,7 +361,7 @@ For immediate containment, apply an IAM policy using the `aws:SignInSessionArn` 
 
 ## Notes
 
-- Adapted from the official docs: the token exchange example uses the `CreateOAuth2TokenWithTokenExchange` HTTP request instead of an `aws signin` CLI command, because the CLI command is not listed in AWS CLI v2 2.42.7 (see `references/api/signin/operations-1.md`). Request host and signing are not specified in that reference and are omitted.
+- Adapted from the official docs: the token exchange example uses the `CreateOAuth2TokenWithTokenExchange` HTTP request as a request line only (no body) instead of an `aws signin` CLI command, because the CLI command is not listed in AWS CLI v2 2.42.7 (see `references/api/signin/operations-1.md`). Request body, media type, host and signing are not specified in that reference and are omitted.
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/aws-mcp-server.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/aws-mcp-server.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - The `userAgent` value `curl/8.7.1` in the CloudTrail example is a field of the logged event, not a command to run.
 
