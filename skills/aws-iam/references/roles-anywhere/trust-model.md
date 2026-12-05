@@ -42,7 +42,7 @@ openssl x509 -text -noout -in certificate.pem
           # remainder omitted...
 ```
 
-In this case, the value `awsUser` becomes the source identity. The values from the `Issuer` field become principal tags in the resulting session. 
+In this case, the value `CN=awsUser` becomes the source identity (the `CN=` prefix is added because the common name is 61 characters or fewer; see Source identity rules). The values from the `Issuer` field become principal tags in the resulting session. 
 
 For more information, see:
 - [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
@@ -442,6 +442,7 @@ If you use AWS Private Certificate Authority (AWS Private CA) to issue your cert
 - Source: https://docs.aws.amazon.com/rolesanywhere/latest/userguide/trust-model.html (Markdown twin https://docs.aws.amazon.com/rolesanywhere/latest/userguide/trust-model.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-04)
 - Caution: the trust policy examples are official examples. Keep the `Condition` statements on the trust anchor ARN and on the certificate attributes; without them any valid certificate from the trusted CA can assume the role.
 - The source shows each trust policy in a JSON tab; the tab label is kept as the italic label `*JSON*`.
+- Corrected from the official docs: the source says the value `awsUser` becomes the source identity; per its own Source identity rules the prefix `CN=` is added, so the value is `CN=awsUser`.
 - Adapted (not in the official docs): removed the shell prompt "$" glued to the command (as written, "$aws" expands an unset shell variable and the command fails).
 
 ## Related

@@ -147,11 +147,11 @@ To create and use a TPM key with the credential helper:
    tpm2_create -C parent.ctx -u child.pub -r child.priv -P "${TPM_PRIMARY_KEY_PASSWORD}" -p "${TPM_CHILD_KEY_PASSWORD}"
    ```
 
-1. Load the child key into the TPM and make it persistent:
+1. Load the child key into the TPM and make it persistent (Adapted (not in the official docs): `tpm2_evictcontrol` receives the owner hierarchy authorization with `-C o -P`, and the later `credential-process` example passes `--tpm-key-password`):
 
    ```bash
    tpm2_load -C parent.ctx -u child.pub -r child.priv -c child.ctx -P "${TPM_PRIMARY_KEY_PASSWORD}"
-   CHILD_HANDLE=$(tpm2_evictcontrol -c child.ctx | cut -d ' ' -f 2 | head -n 1)
+   CHILD_HANDLE=$(tpm2_evictcontrol -C o -P "${OWNER_HIERARCHY_PASSWORD}" -c child.ctx | cut -d ' ' -f 2 | head -n 1)
    ```
 
 1. Create a CSR using the TPM key:
@@ -168,6 +168,7 @@ To create and use a TPM key with the credential helper:
    ./aws_signing_helper credential-process \
        --certificate /path/to/certificate/file \
        --private-key handle:"${CHILD_HANDLE}" \
+       --tpm-key-password "${TPM_CHILD_KEY_PASSWORD}" \
        --role-arn "${ROLE_ARN}" \
        --trust-anchor-arn "${TA_ARN}" \
        --profile-arn "${PROFILE_ARN}"
@@ -685,7 +686,7 @@ On July 14, 2022, AWS IAM Roles Anywhere released Credential Helper version 1.0.
 - Caution: the credential helper binaries in the download table come with SHA256 values; compare the checksum of a downloaded binary with the value in the table before you run it.
 - Caution: `--no-verify-ssl` appears only in the Synopsis and Options of the source. It disables server certificate verification, so do not use it in a default or production configuration.
 - The `$ ` at the start of a command line in the examples is the shell prompt of the source, not part of the command.
-- Adapted from the official docs: secret and ARN shell variables are double-quoted (`"${VAR}"`), and the macOS search-list step reads the existing keychains first and passes each as a separate argument.
+- Adapted from the official docs: the TPM steps pass the owner hierarchy password to `tpm2_evictcontrol` (`-C o -P`) and the child key password to `credential-process` (`--tpm-key-password`); secret and ARN shell variables are double-quoted (`"${VAR}"`), and the macOS search-list step reads the existing keychains first and passes each as a separate argument.
 
 ## Related
 
