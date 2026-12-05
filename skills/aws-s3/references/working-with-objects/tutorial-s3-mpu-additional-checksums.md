@@ -392,6 +392,7 @@ rm {{census-data.bin}} census-part* outfile parts.json
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-mpu-additional-checksums.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-mpu-additional-checksums.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the last command of the tutorial, `rm {{census-data.bin}} census-part* outfile parts.json`, deletes local files in the working directory; run it only in the directory where you created the tutorial files.
+- Note: the composite `ChecksumSHA256` value returned by `head-object` ends with a `-N` suffix (N = number of parts, for example `-3`). Strip the suffix before comparing it with the base64 output of the verification step, or append `-N` to the computed value.
 
 ## Related
 

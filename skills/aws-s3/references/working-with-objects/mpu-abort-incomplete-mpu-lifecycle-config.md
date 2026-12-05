@@ -67,7 +67,7 @@ The following `put-bucket-lifecycle-configuration` AWS Command Line Interface (A
 ```bash
 aws s3api put-bucket-lifecycle-configuration  \
         --bucket {{amzn-s3-demo-bucket}}  \
-        --lifecycle-configuration {{filename-containing-lifecycle-configuration}}
+        --lifecycle-configuration file://{{filename-containing-lifecycle-configuration}}
 ```
 
 The following example shows how to add a lifecycle rule to abort incomplete multipart uploads by using the AWS CLI. It includes an example JSON lifecycle configuration to abort incomplete multipart uploads that are more than 7 days old.
@@ -125,6 +125,7 @@ To use the CLI commands in this example, replace the `{{user input placeholders}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the `delete-bucket-lifecycle` command in this page deletes the lifecycle configuration of the bucket; run it only against a bucket whose lifecycle configuration you intend to remove.
+- Adapted (not in the official docs): `--lifecycle-configuration` is given with a `file://` prefix so that the AWS CLI reads the JSON from the file instead of treating the file name as the value.
 
 ## Related
 

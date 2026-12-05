@@ -23,7 +23,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abo
 ```bash
 aws s3api put-bucket-lifecycle-configuration  \
         --bucket {{amzn-s3-demo-bucket}}  \
-        --lifecycle-configuration {{filename-containing-lifecycle-configuration}}
+        --lifecycle-configuration file://{{filename-containing-lifecycle-configuration}}
 ```
 
 ### Using the REST API
@@ -39,6 +39,7 @@ To stop a multipart upload, you provide the upload ID, and the bucket and key na
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/abort-mpu.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/abort-mpu.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, PHP (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html (retrieved 2026-12-02): the donor page configures a lifecycle rule that aborts incomplete multipart uploads, the alternative to aborting that this page mentions.
+- Adapted (not in the official docs): `--lifecycle-configuration` is given with a `file://` prefix so that the AWS CLI reads the JSON from the file instead of treating the file name as the value.
 
 ## Related
 

@@ -74,6 +74,7 @@ export const run = async () => {
     return data; // For unit tests.
   } catch (err) {
     console.log("Error", err);
+    throw err; // Propagate the failure to the caller.
   }
 };
 run();
@@ -84,6 +85,7 @@ run();
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-objects.html (retrieved 2026-12-02): the donor page shows deleting a single object with the AWS SDK for JavaScript.
 - Caution: this page's examples delete objects; run them only against buckets and keys that you intend to modify, and keep the target options such as `--bucket` and `--key` of the examples.
+- Adapted (not in the official docs): the example rethrows the error after logging so that a failed deletion is reported to the caller.
 
 ## Related
 

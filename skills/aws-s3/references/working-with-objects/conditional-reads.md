@@ -75,6 +75,7 @@ aws s3api copy-object --copy-source {{amzn-s3-demo-bucket}}/key --key dir-1/my_i
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-reads.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-reads.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-requests.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Add preconditions to S3 operations with conditional requests" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html (retrieved 2026-12-02): the donor page shows `copy-object` with the `--if-none-match "*"` header that this page lists for `CopyObject`.
+- Note: for `CopyObject`, `If-Match` and `If-None-Match` are evaluated against the destination object (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html, retrieved 2026-12-06); to put a condition on the source object use the `x-amz-copy-source-if-*` headers.
 
 ## Related
 
