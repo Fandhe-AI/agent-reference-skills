@@ -590,6 +590,8 @@ To that end, it offers the following properties:
 
 The following example will deploy the resource manifest hosting on remote server:
 
+Adapted (not in the official docs): the manifest documents are spread into `addManifest` because it takes each resource as a separate argument.
+
 ```text
 // This example is only available in TypeScript
 
@@ -599,7 +601,7 @@ import * as request from 'sync-request';
 declare const cluster: eks.Cluster;
 const manifestUrl = 'https://url/of/manifest.yaml';
 const manifest = yaml.safeLoadAll(request('GET', manifestUrl).getBody());
-cluster.addManifest('my-resource', manifest);
+cluster.addManifest('my-resource', ...manifest);
 ```
 
 ##### Dependencies
@@ -1139,6 +1141,7 @@ cluster.addNodegroupCapacity('NodeGroup', {
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 
 <!-- markdownlint-disable-file MD049 -->
+- Adapted from the official docs: `cluster.addManifest('my-resource', manifest)` passed the array returned by `yaml.safeLoadAll` as a single manifest; `addManifest` takes resources as varargs, so the array is spread (`...manifest`).
 
 ## Related
 

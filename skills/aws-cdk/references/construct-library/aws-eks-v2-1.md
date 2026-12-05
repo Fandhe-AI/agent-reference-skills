@@ -892,6 +892,8 @@ eks.AccessPolicy.fromAccessPolicyName('AmazonEKSAdminPolicy', {
   namespaces: ['foo', 'bar'] } );
 ```
 
+Adapted (not in the official docs): the duplicate `grantAccess('clusterAdminAccess', ...)` call is removed because `mastersRole` already creates the cluster admin Access Entry for the same principal.
+
 Use `grantAccess()` to grant the AccessPolicy to an IAM principal:
 
 ```ts
@@ -916,12 +918,7 @@ const cluster = new eks.Cluster(this, 'Cluster', {
   },
 });
 
-// Cluster Admin role for this cluster
-cluster.grantAccess('clusterAdminAccess', clusterAdminRole.roleArn, [
-  eks.AccessPolicy.fromAccessPolicyName('AmazonEKSClusterAdminPolicy', {
-    accessScopeType: eks.AccessScopeType.CLUSTER,
-  }),
-]);
+// Cluster Admin role for this cluster is granted by `mastersRole` above
 
 // EKS Admin role for specified namespaces of this cluster
 cluster.grantAccess('eksAdminRoleAccess', eksAdminRole.roleArn, [
@@ -1225,6 +1222,8 @@ To that end, it offers the following properties:
 
 The following example will deploy the resource manifest hosting on remote server:
 
+Adapted (not in the official docs): the manifest documents are spread into `addManifest` because it takes each resource as a separate argument.
+
 ```text
 // This example is only available in TypeScript
 
@@ -1234,7 +1233,7 @@ import * as request from 'sync-request';
 declare const cluster: eks.Cluster;
 const manifestUrl = 'https://url/of/manifest.yaml';
 const manifest = yaml.safeLoadAll(request('GET', manifestUrl).getBody());
-cluster.addManifest('my-resource', manifest);
+cluster.addManifest('my-resource', ...manifest);
 ```
 
 ##### Dependencies
@@ -1293,6 +1292,8 @@ Kubernetes resources in that manifest will be deleted.
 - Distance: Amazon EKS here means the CDK construct library for managed Kubernetes on AWS; managed Kubernetes on Google Cloud (GKE) is the gcp-gke skill, and building or running container images is the docker skill.
 
 <!-- markdownlint-disable-file MD049 -->
+- Adapted from the official docs: `cluster.addManifest('my-resource', manifest)` passed the array returned by `yaml.safeLoadAll` as a single manifest; `addManifest` takes resources as varargs, so the array is spread (`...manifest`).
+- Adapted from the official docs: the `grantAccess('clusterAdminAccess', clusterAdminRole.roleArn, ...)` call is removed from the `grantAccess()` example because `mastersRole: clusterAdminRole` already creates an Access Entry for that principal, and a principal can have only one Access Entry per cluster.
 
 ## Related
 
