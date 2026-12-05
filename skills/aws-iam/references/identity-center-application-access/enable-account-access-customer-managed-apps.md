@@ -100,4 +100,3 @@ For more information, see [PutApplicationAccessScope](https://docs.aws.amazon.co
 ## Related
 
 - [identity-center-application-access](./README.md)
-- [Set up your own SAML 2.0 application](./customermanagedapps-set-up-your-own-app-saml2.md)

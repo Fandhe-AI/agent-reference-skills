@@ -118,8 +118,8 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sim
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Omitted: the Topics link list (page navigation).
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed bucket policy uses the propagated username to control access in the simplified experience.
-- Caution: the example bucket policy is a `Deny` statement with `"Principal": "*"` and `"Action": "s3:*"` whose scope is set only by its `Condition` on the username; replace the bucket name and username with your own and check the identities it applies to before real use.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed example is a service control policy (SCP) that uses the propagated `aws:OriginIdentity/Issuer` key (the IAM Identity Center instance ARN), not a bucket policy and not a username condition.
+- Caution: the example SCP is a `Deny` statement with `"Action": "*"` and `"Resource": "*"` whose scope is set only by its `Condition`: it denies requests that carry an `Issuer` key different from the instance ARN. Replace `arn:aws:sso:::instance/ssoins-1234567890abcdef` with the ARN of your own IAM Identity Center instance; because of the `Null` condition, requests without the `Issuer` key are not denied by this statement. Test it from a member account, because SCPs don't apply to the management account.
 
 ## Related
 
