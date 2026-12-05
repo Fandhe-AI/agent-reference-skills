@@ -32,3 +32,12 @@
 | Deploy .NET Lambda Event Functions with container images | Deploy your .NET Lambda Event Function code as a container image using an AWS provided base image or the runtime interface client. | [csharp-image.md](./csharp-image.md) |
 | Compile .NET Lambda Event Function code to a native runtime format | Learn how to create and deploy Lambda Event Functions that use .NET 7 and .NET 8 with native AOT compilation, which can reduce cold start times. | [dotnet-native-aot.md](./dotnet-native-aot.md) |
 | Using the Lambda context object to retrieve C\# Event Function information | When Lambda runs your function, it passes a context object to the handler. | [csharp-context.md](./csharp-context.md) |
+| Log and monitor C\# Lambda Event Functions | This page describes how to output logs in a C\# Lambda Event Function and monitor function metrics using Amazon CloudWatch. | [csharp-logging.md](./csharp-logging.md) |
+| Instrumenting C\# code in AWS Lambda | Lambda integrates with AWS X-Ray to help you trace, debug, and optimize Lambda applications. | [csharp-tracing.md](./csharp-tracing.md) |
+| AWS Lambda Event Function testing in C\# | Learn how to test serverless functions written in C\#. | [dotnet-csharp-testing.md](./dotnet-csharp-testing.md) |
+| Building Lambda Event Functions with Rust | Because Rust compiles to native code, you don't need a dedicated runtime to run Rust code as a Lambda Event Function. | [lambda-rust.md](./lambda-rust.md) |
+| Define Lambda Event Function handlers in Rust | The Lambda Event Function handler is the function in your code that processes events. | [rust-handler.md](./rust-handler.md) |
+| Using the Lambda context object to retrieve Rust Event Function information | The context object provides information about the invocation, function, and execution environment. | [rust-context.md](./rust-context.md) |
+| Processing HTTP events with Rust | This page describes how to handle HTTP events with Rust Lambda Event Functions. | [rust-http-events.md](./rust-http-events.md) |
+| Deploy Rust Lambda Event Functions with .zip file archives | This page describes how to build and deploy a Rust Lambda Event Function to AWS Lambda. | [rust-package.md](./rust-package.md) |
+| Log and monitor Rust Lambda Event Functions | This page describes how to output logs in a Rust Lambda Event Function and monitor function metrics using Amazon CloudWatch. | [rust-logging.md](./rust-logging.md) |
