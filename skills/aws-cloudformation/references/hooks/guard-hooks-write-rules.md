@@ -322,7 +322,7 @@ HookContext:
   HookTypeName: String
   HookTypeVersion: String
   InvocationPoint: [CREATE_PRE_PROVISION]
-  TargetName: CHANGE_SET
+  TargetName: String
   TargetType:CHANGE_SET
   TargetLogicalId:ChangeSet ID
   ChangeSetId: String
@@ -387,13 +387,13 @@ beforeContext
 A JSON string of properties of the resource before the change:
 
 ```
-{"properties": {"property1": "value"}}
+{"Properties": {"property1": "value"}}
 ```
 afterContext
 A JSON string of properties of the resource after the change:
 
 ```
-{"properties": {"property1": "new value"}}
+{"Properties": {"property1": "new value"}}
 ```
 
 #### Example Guard change set operation input
@@ -472,6 +472,7 @@ rule S3_VERSIONING_STAY_ENABLED when %s3_buckets_changing !empty {
 - Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here (the stack example's surplus closing brace is removed and the change set example's missing `Resources` closing brace is added).
 - Corrected from the official docs: for change set-level Hooks (`TargetType: CHANGE_SET`) only the `CREATE` target action applies (see hooks-concepts), so the change set input syntax and field list list only `CREATE_PRE_PROVISION` and the example uses `CREATE_PRE_PROVISION`; the source lists all three invocation points and shows `UPDATE_PRE_PROVISION`.
 - Corrected from the official docs: the source's input syntax and field list name the account ID key `AWSAccountID`, while all of its examples use `AwsAccountId`; the syntax and field lists here use `AwsAccountId` to match the examples. The source's `TargetType` description for resource-level Hooks says it is the resource type such as `AWS::S3::Bucket`, but its syntax and examples show `RESOURCE` with the resource type in `TargetName`; the description is aligned with the examples. Verify the key names against a real Hook invocation input before relying on them in a rule.
+- Corrected from the official docs: the source's change set input syntax shows `TargetName: CHANGE_SET`, but its field description (the name of the stack being evaluated) and its example (`TargetName: my-example-stack`) use the stack name; `CHANGE_SET` is the value of `TargetType`, so the syntax here shows `TargetName: String`. Source inconsistency: the source's `beforeContext` / `afterContext` field descriptions show a lowercase `properties` key, but its example and rule use `Properties`; the descriptions here use `Properties` to match the example and rule.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 
