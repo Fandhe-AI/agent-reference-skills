@@ -23,3 +23,5 @@
 | Configure SAML and SCIM with Okta and IAM Identity Center | You can automatically provision or synchronize user and group information from Okta into IAM Identity Center using the System for Cross-domain Identity Management (SCIM) 2.0 protocol. | [gs-okta.md](./gs-okta.md) |
 | Setting up SCIM provisioning between OneLogin and IAM Identity Center | Learn how to set up SCIM provisioning between OneLogin and IAM Identity Center. | [onelogin-idp.md](./onelogin-idp.md) |
 | PingFederate | Learn how to set up SCIM provisioning between PingFederate and IAM Identity Center. | [pingfederate-idp.md](./pingfederate-idp.md) |
+| PingOne | Learn how to set up SCIM provisioning between PingOne and IAM Identity Center. | [pingone-idp.md](./pingone-idp.md) |
+| Configure user access with the default IAM Identity Center directory | When you enable IAM Identity Center for the first time, it is automatically configured with an Identity Center directory as your default identity source, so you do not need to choose an identity source. | [quick-start-default-idc.md](./quick-start-default-idc.md) |

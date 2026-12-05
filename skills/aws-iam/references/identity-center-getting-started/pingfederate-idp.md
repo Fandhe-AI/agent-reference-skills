@@ -196,3 +196,4 @@ The following resources can help you troubleshoot as you work with AWS:
 
 - [identity-center-getting-started](./README.md)
 - [Setting up SCIM provisioning between OneLogin and IAM Identity Center](./onelogin-idp.md)
+- [PingOne](./pingone-idp.md)
