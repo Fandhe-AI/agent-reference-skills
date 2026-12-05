@@ -46,7 +46,7 @@ aws sso-admin describe-region \
 | SSO to Amazon EC2 instances | All enabled Regions |
 | Trusted identity propagation | |
 | Create a trusted token issuer | Primary Region only |
-| Trusted identity propagation with AWS managed applications | All enabled Regions - Applications that propagate identity context to each other must be in the same Region |
+| Trusted identity propagation with AWS managed applications | All enabled Regions - see Notes on cross-Region propagation |
 | Other administrative features | |
 | All other administrative features such as Region management, KMS key management, instance management, and session management (except session revocation) | Primary Region only - read access available in all enabled Regions for some data (permission set assignments excluded) |
 
@@ -54,7 +54,7 @@ aws sso-admin describe-region \
 
 | API | Functionality in additional Regions |
 | --- | --- |
-| [Identity Center API](https://docs.aws.amazon.com/singlesignon/latest/APIReference/Welcome.html) | +  Application management read/write operations <br />+  Instance read operations  +  Any write operations other than application related <br />+  Permission set and account assignment read operations |
+| [Identity Center API](https://docs.aws.amazon.com/singlesignon/latest/APIReference/Welcome.html) | +  Application management read/write operations <br />+  Instance read operations <br />+  Permission set and account assignment read operations |
 | [Identity Store API](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/welcome.html) | Read operations |
 | [OIDC API](https://docs.aws.amazon.com/singlesignon/latest/OIDCAPIReference/Welcome.html) | All operations are supported |
 | [Access Portal API](https://docs.aws.amazon.com/singlesignon/latest/PortalAPIReference/Welcome.html) | All operations are supported |
@@ -66,6 +66,9 @@ aws sso-admin describe-region \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/api-support-in-additional-regions.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/api-support-in-additional-regions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "IAM Identity Center service APIs supported in additional AWS Regions" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/cloudtrail-events.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/cloudtrail-events.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "AWS CloudTrail events of IAM Identity Center in the primary and additional Region" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the AWS CLI command that checks the status of an additional Region.
+
+- Corrected from the official docs: the Identity Center API row listed "Any write operations other than application related" as a supported operation. This contradicts the "Primary Region only" rows above (permission set management, instance management, and other administrative features), so it is not carried over: in additional Regions the Identity Center API supports application management read/write operations, instance read operations, and permission set and account assignment read operations; other write operations are available only in the primary Region.
+- Corrected from the official docs: the trusted identity propagation row states that applications that propagate identity context to each other must be in the same Region. Other pages of the same guide (`multi-region-application-use.md`, `multi-region-iam-identity-center.md`) state that, with a multi-Region instance and a multi-Region customer managed KMS key, identity context can be propagated across the replicated Regions. Treat the same-Region requirement as applying to configurations without cross-Region trusted identity propagation.
 
 ## Related
 

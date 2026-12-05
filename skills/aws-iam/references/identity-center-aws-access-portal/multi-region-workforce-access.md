@@ -95,7 +95,7 @@ aws sso-admin describe-region \
 | ACS endpoint | Primary Region | Additional Region | URL pattern and example |
 | --- | --- | --- | --- |
 | IPv4 only | Yes | Yes | **Pattern:** `https://{{[Region]}}.signin.aws/platform/saml/acs/{{[Tenant ID]}}` <br /> **Example:** ` https://us-west-2.signin.aws/platform/saml/acs/1111111111111111-aaee-ffff-dddd-11111111111` |
-| Alternative IPv4 only\* | Yes | No | **Pattern:** `https://{{[Region]}} .signin.aws.amazon.com/platform/saml/acs/{{[Tenant ID]}}` <br /> **Example:** ` https://us-west-2.signin.aws.amazon.com/platform/saml/acs/1111111111111111-aaee-ffff-dddd-11111111111` |
+| Alternative IPv4 only\* | Yes | No | **Pattern:** `https://{{[Region]}}.signin.aws.amazon.com/platform/saml/acs/{{[Tenant ID]}}` <br /> **Example:** ` https://us-west-2.signin.aws.amazon.com/platform/saml/acs/1111111111111111-aaee-ffff-dddd-11111111111` |
 | Dual-stack | Yes | Yes | **Pattern:** `https://{{[Region]}}.sso.signin.aws/platform/saml/acs/{{[Tenant ID]}}` <br /> **Example:** ` https://us-west-2.sso.signin.aws/platform/saml/acs/1111111111111111-aaee-ffff-dddd-11111111111` |
 
 \* For instances that were enabled before February 2026, retain this endpoint because service provider-initiated SAML single sign-on to the primary Region requires it. IAM Identity Center does not use this endpoint for instances that were enabled in February 2026 or later.
@@ -105,6 +105,8 @@ aws sso-admin describe-region \
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-workforce-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/replicate-to-additional-region.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the AWS CLI command that checks the status of an additional Region.
 - The two endpoint tables are placed under Options / Props; the sentences that introduce them stay under the same headings in Signature / Usage.
+
+- Corrected from the official docs: the "Alternative IPv4 only" URL pattern contains a stray space between `{{[Region]}}` and `.signin.aws.amazon.com`; it is removed to match the example on the same row (`https://us-west-2.signin.aws.amazon.com/...`).
 
 ## Related
 

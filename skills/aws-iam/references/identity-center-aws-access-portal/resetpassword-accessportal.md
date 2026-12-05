@@ -81,7 +81,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/resetpassword-accessportal.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/resetpassword-accessportal.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is the CloudTrail `CredentialChallenge` event of a failed password sign-in to the AWS access portal, the situation in which a user resets the password.
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; it is a CloudTrail `CredentialChallenge` event for a password credential sign-in to the AWS access portal that succeeded (`"CredentialChallenge":"Success"`). Corrected from the previous description: it is not a failed-sign-in event, and it only illustrates the event format that CloudTrail records for password sign-ins.
 
 ## Related
 
