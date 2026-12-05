@@ -49,6 +49,7 @@ Previous:
 `HookContext`
 `AWSAccountID`
 The ID of the AWS account containing the resource being evaluated.
+(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the resource operation. This is empty if the caller is Cloud Control API.
 `HookTypeName`
@@ -187,6 +188,7 @@ Previous:
 `HookContext`
 `AWSAccountID`
 The ID of the AWS account containing the resource.
+(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the stack operation.
 `HookTypeName`
@@ -346,6 +348,7 @@ afterContext: JSON String
 `HookContext`
 `AWSAccountID`
 The ID of the AWS account containing the resource.
+(Key spelling unconfirmed: this syntax says `AWSAccountID`, but the official examples use `AwsAccountId`; see Notes.)
 `StackId`
 The stack ID of the CloudFormation stack that is part of the stack operation.
 `HookTypeName`
