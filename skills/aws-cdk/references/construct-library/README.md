@@ -39,3 +39,10 @@
 | AWS CodePipeline Actions (part 1 of 2) | This package contains Actions that can be used in a CodePipeline. | [aws-codepipeline-actions-1.md](./aws-codepipeline-actions-1.md) |
 | AWS CodePipeline Actions (part 2 of 2) | This package contains Actions that can be used in a CodePipeline. | [aws-codepipeline-actions-2.md](./aws-codepipeline-actions-2.md) |
 | AWS CodeStarNotifications Construct Library | This module is part of the AWS Cloud Development Kit project. | [aws-codestarnotifications.md](./aws-codestarnotifications.md) |
+| Amazon Cognito Construct Library (part 1 of 2) | [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) provides authentication, authorization, and user management for your web and mobile apps. | [aws-cognito-1.md](./aws-cognito-1.md) |
+| Amazon Cognito Construct Library (part 2 of 2) | [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) provides authentication, authorization, and user management for your web and mobile apps. | [aws-cognito-2.md](./aws-cognito-2.md) |
+| Amazon Cognito Identity Pool Construct Library | [Amazon Cognito Identity Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html) enable you to grant your users access to other AWS services. | [aws-cognito-identitypool.md](./aws-cognito-identitypool.md) |
+| AWS Config Construct Library | [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html) provides a detailed view of the configuration of AWS resources in your AWS account. | [aws-config.md](./aws-config.md) |
+| Amazon DocumentDB Construct Library | To set up a clustered DocumentDB database, define a `DatabaseCluster`. | [aws-docdb.md](./aws-docdb.md) |
+| Amazon DynamoDB Construct Library (part 1 of 2) | The DynamoDB construct library has two table constructs - `Table` and `TableV2`. | [aws-dynamodb-1.md](./aws-dynamodb-1.md) |
+| Amazon DynamoDB Construct Library (part 2 of 2) | The DynamoDB construct library has two table constructs - `Table` and `TableV2`. | [aws-dynamodb-2.md](./aws-dynamodb-2.md) |
