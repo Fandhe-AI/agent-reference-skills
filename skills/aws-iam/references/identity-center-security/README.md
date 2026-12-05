@@ -23,3 +23,4 @@
 | Logging IAM Identity Center SCIM API calls with AWS CloudTrail | Learn about integrating IAM Identity Center SCIM API calls with AWS CloudTrail. | [scim-logging-using-cloudtrail.md](./scim-logging-using-cloudtrail.md) |
 | Logging configurable AD sync errors | You can enable logging on your configurable Active Directory (AD) sync configurations to receive logs with information about errors that can occur during the sync process. | [logging-ad-sync-errors.md](./logging-ad-sync-errors.md) |
 | Compliance validation for IAM Identity Center | Learn what AWS services are in scope of a specific compliance program. | [compliance-validation.md](./compliance-validation.md) |
+| AWS PrivateLink for IAM Identity Center | Use interface VPC endpoints and network controls to restrict access to IAM Identity Center | [vpc-interface-endpoints.md](./vpc-interface-endpoints.md) |
