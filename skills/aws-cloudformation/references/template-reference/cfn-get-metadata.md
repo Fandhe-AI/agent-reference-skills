@@ -31,7 +31,7 @@ cfn-get-metadata --access-key {{access.key}} \
 
 | Name | Description | Required |
 | --- | --- | --- |
-|  `-k, --key`  | For a key-value pair, returns the name of the key for the value that you specified.<br />*Type*: String<br />*Example*: For `{ "Key1": "SampleKey1", "Key2": "SampleKey2" }`, `cfn-get-metadata -k Key2` returns `SampleKey2`. | No |
+|  `-k, --key`  | For a key-value pair, returns the metadata value for the top-level key that you specified.<br />*Type*: String<br />*Example*: For `{ "Key1": "SampleKey1", "Key2": "SampleKey2" }`, `cfn-get-metadata -k Key2` returns `SampleKey2`. | No |
 |  `-s, --stack`  | Name of the Stack.<br />*Type*: String<br />*Default*: None<br />*Example*: `-s { "Ref" : "AWS::StackName" },` | Yes |
 |  `-r, --resource`  | The logical resource ID of the resource that contains the metadata.<br />*Type*: String<br />*Example*: `-r WebServerHost` | Yes |
 | `--role` (resource signaling only) | The name of an IAM role that's associated with the instance.<br />*Type*: String<br />Condition: The credential file parameter supersedes this parameter. | No |
