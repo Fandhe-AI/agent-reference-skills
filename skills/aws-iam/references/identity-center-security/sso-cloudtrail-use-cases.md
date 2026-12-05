@@ -105,7 +105,7 @@ aws identitystore get-user-id \
       "AttributeValue": "{{anyuser@example.com}}"
         }
           }' \
-    --{{region your-region-id}}
+    --region {{your-region-id}}
 ```
 
 Similarly, when you know the `externalId`, pass an `ExternalId` alternate identifier (`Issuer` and `Id`) instead of `UniqueAttribute`, as shown below.
@@ -121,7 +121,7 @@ aws identitystore get-user-id \
         "Id": "{{external-id-value}}"
         }
           }' \
-    --{{region your-region-id}}
+    --region {{your-region-id}}
 ```
 
 ### Viewing a user’s Secure Identifier (SID) in Microsoft Active Directory (AD) and externalId

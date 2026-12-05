@@ -27,7 +27,7 @@ The `UserName` field contains the string `HIDDEN_DUE_TO_SECURITY_REASONS` when t
 - A user accidentally types the account name of a personal email account, a bank sign-in identifier, or some other private ID.
 
 > [!TIP]
-> We recommend you use `userId` and `identityStoreArn` for identifying the user behind IAM Identity Center CloudTrail events. If you need to use the `userName` field, you can use the `userName` under the `additionalEventData` element that's emitted once per successful sign-in.
+> We recommend you use `userId` and `identityStoreArn` for identifying the user behind IAM Identity Center CloudTrail events. If you need to use the `UserName` field, you can use the `UserName` under the `additionalEventData` element that's emitted once per successful sign-in.
 
 For additional information on how you can use the `UserName` field, refer to [Correlating user events within the same user session](https://docs.aws.amazon.com/singlesignon/latest/userguide/sso-cloudtrail-use-cases.html#correlating-users).
 
@@ -78,6 +78,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/username-sign-in-cloudtrail-events.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/username-sign-in-cloudtrail-events.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-02): the page describes the `UserName` field under `additionalEventData` and the `CredentialType` values, and the borrowed block is a sign-in event with `CredentialType` `EXTERNAL_IDP` and `UserName`.
+- Corrected from the official docs: the TIP wrote `userName` under `additionalEventData`, while the description and the event examples use `UserName`; unified to `UserName`.
 
 ## Related
 

@@ -612,6 +612,7 @@ The following sequence of events demonstrates an authentication attempt where th
 
 **CredentialChallenge (Password)**
 
+Adapted (not in the official docs): removed the trailing comma after the last `accessKeyId` element of `userIdentity` so the JSON is valid.
 ```
 {
    "eventVersion":"1.08",
@@ -619,7 +620,7 @@ The following sequence of events demonstrates an authentication attempt where th
       "type":"Unknown",
       "arn":"",
       "accountId":"111122223333",
-      "accessKeyId":"",
+      "accessKeyId":""
    },
    "eventTime":"2020-12-08T18:56:15Z",
    "eventSource":"signin.amazonaws.com",
@@ -649,6 +650,7 @@ The following sequence of events demonstrates an authentication attempt where th
 
 **Failed CredentialVerification (Password)**
 
+Adapted (not in the official docs): removed the trailing comma after the last `accessKeyId` element of `userIdentity` so the JSON is valid.
 ```
 {
    "eventVersion":"1.08",
@@ -656,7 +658,7 @@ The following sequence of events demonstrates an authentication attempt where th
       "type":"Unknown",
       "arn":"",
       "accountId":"111122223333",
-      "accessKeyId":"",
+      "accessKeyId":""
    },
    "eventTime":"2020-12-08T18:56:21Z",
    "eventSource":"signin.amazonaws.com",
@@ -725,6 +727,7 @@ The following event shows a failed SAML verification. The IdP configuration iden
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Adapted from the official docs: two examples (CredentialChallenge and CredentialVerification failure, password) had a trailing comma after the last `userIdentity.accessKeyId` element; removed to make the JSON valid.
 
 ## Related
 
