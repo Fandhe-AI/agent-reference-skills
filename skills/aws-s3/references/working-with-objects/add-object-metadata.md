@@ -125,6 +125,7 @@ x-amz-meta-ascii: AMAZONS3
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-object-metadata.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-object-metadata.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page edits user-defined object metadata and the borrowed request sets `x-amz-meta-*` headers.
+- Caution: the Base64 text in the example `HEAD` response (`w4PChE3Dg8KEWsODwpXDg8KRIFMz`) decodes as UTF-8 to `U+00C3 U+0084 M U+00C3 U+0084 Z U+00C3 U+0095 U+00C3 U+0091 S3`, which is the UTF-8 bytes of `ÄMÄZÕÑ S3` read as ISO-8859-1 and encoded to UTF-8 again; the UTF-8 Base64 of `ÄMÄZÕÑ S3` itself is `w4RNw4Raw5XDkSBTMw==`. The source (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html, retrieved 2026-12-02) does not state how S3 interprets raw non-US-ASCII bytes in a REST request header, so the example is kept verbatim; that page recommends US-ASCII metadata values when using REST.
 
 ## Related
 

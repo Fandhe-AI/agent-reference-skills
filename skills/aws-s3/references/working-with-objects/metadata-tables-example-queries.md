@@ -221,7 +221,7 @@ This example query applies the following simplifications to the list results (co
 
 To run this query in Amazon Athena, make sure to select the `s3tablescatalog/aws-s3` catalog and the `b_{{general-purpose-bucket-name}}` database for the general purpose bucket metadata configuration that contains your journal and inventory tables.
 
-Adapted (not in the official docs): the `working_set` CTE adds `AND j.record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` journal records are not treated as object state changes.
+Adapted (not in the official docs): the `working_set` CTE adds `AND j.record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` journal records are not treated as object state changes, and `updated_inventory` keeps one row per `key` and `version_id` with `ROW_NUMBER() ... ORDER BY sequence_number DESC` instead of every row equal to `MAX(sequence_number)`, so that a version present in both the inventory snapshot and the overlapping journal window is not listed twice.
 
 ```sql
 WITH inventory_time_cte AS (
@@ -276,10 +276,10 @@ working_set AS (
 updated_inventory AS (
     SELECT * FROM (
         SELECT *,
-            MAX(sequence_number) OVER (PARTITION BY key, version_id) AS _supremum_sn
+            ROW_NUMBER() OVER (PARTITION BY key, version_id ORDER BY sequence_number DESC) AS _rn
         FROM working_set
     )
-    WHERE sequence_number = _supremum_sn
+    WHERE _rn = 1
 )
 
 SELECT
@@ -413,6 +413,7 @@ Use the `object_join_key` column when joining annotation and inventory tables to
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-example-queries.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs: the journal state reconstruction and the `working_set` CTE ignore annotation events (`CREATE_ANNOTATION`, `DELETE_ANNOTATION`, `UPDATE_ANNOTATION_METADATA`), and the time ranges use `current_timestamp` instead of `current_date`, the inventory query for non-SSE-KMS objects also matches NULL `encryption_status`, and the query for objects without KMS keys selects `bucket`, `key`, `version_id` instead of the NULL `kms_key_arn`, and that query also matches objects whose `encryption_status` is NULL.
+- Adapted (not in the official docs): in the reconciliation query, the source's `updated_inventory` CTE keeps rows `WHERE sequence_number = _supremum_sn` with `MAX(sequence_number) OVER (PARTITION BY key, version_id) AS _supremum_sn`; because `working_set` reads journal records from 15 minutes before the inventory time (`UNION ALL` with the inventory snapshot), a version present in both tables with the same `sequence_number` would be returned twice, so the CTE keeps only the first row of `ROW_NUMBER() OVER (PARTITION BY key, version_id ORDER BY sequence_number DESC)`.
 
 ## Related
 
