@@ -168,7 +168,6 @@ The following examples show how to use `Fn::GetAtt` with [`Fn::Sub`](https://doc
                 "S3Bucket${Identifier}": {
                     "Type": "AWS::S3::Bucket",
                     "Properties": {
-                        "AccessControl": "PublicRead",
                         "MetricsConfigurations": [
                             {
                                 "Id": {"Fn::Sub": "EntireBucket${Identifier}"}
@@ -241,7 +240,6 @@ Resources:
     - 'S3Bucket${Identifier}':
         Type: AWS::S3::Bucket
         Properties:
-          AccessControl: PublicRead
           MetricsConfigurations:
             - Id: 
                 Fn::Sub: 'EntireBucket${Identifier}'
@@ -293,7 +291,7 @@ When the `AWS::LanguageExtensions` transform is not used:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-getatt.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
-- The examples set `AccessControl: PublicRead` on `AWS::S3::Bucket` resources, which makes the buckets public; they are intentionally public for illustration and must be narrowed for real use.
+- Adapted from the official docs: the source examples set `AccessControl: PublicRead` on `AWS::S3::Bucket`; that fails on new buckets (no `OwnershipControls`, Block Public Access enabled by default) and is unrelated to the intrinsic functions shown, so the property was removed.
 
 ## Related
 

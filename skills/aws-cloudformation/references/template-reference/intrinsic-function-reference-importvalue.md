@@ -100,13 +100,14 @@ Resources:
       ImageId: ami-a1b23456
       NetworkInterfaces:
         - GroupSet:
-            - Fn::ImportValue: 
-              'Fn::Sub': '${NetworkStackNameParameter}-SecurityGroupID'
+            - Fn::ImportValue:
+                'Fn::Sub': '${NetworkStackNameParameter}-SecurityGroupID'
           AssociatePublicIpAddress: 'true'
           DeviceIndex: '0'
           DeleteOnTermination: 'true'
-          SubnetId: Fn::ImportValue: 
-            'Fn::Sub': '${NetworkStackNameParameter}-SubnetID'
+          SubnetId:
+            Fn::ImportValue:
+              'Fn::Sub': '${NetworkStackNameParameter}-SubnetID'
 ```
 
 ### Declaration
@@ -184,6 +185,7 @@ You can use the following functions in the `Fn::ImportValue` function. The value
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-importvalue.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-importvalue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
+- Corrected from the official docs: the source YAML example for Stack B wrote `SubnetId: Fn::ImportValue:` on one line and placed `'Fn::Sub'` at the same level as `Fn::ImportValue` (so the argument would be null); `Fn::Sub` is nested under `Fn::ImportValue` for both `GroupSet` and `SubnetId`.
 
 ## Related
 

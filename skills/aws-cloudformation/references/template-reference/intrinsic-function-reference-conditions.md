@@ -180,7 +180,7 @@ The following example uses an `Fn::If` function in an Amazon EC2 resource defini
           [{"Ref": "NewSecurityGroup"}],
           [{"Ref": "ExistingSecurityGroupId"}]
         ]
-      }]
+      }
     }
   }
 }
@@ -590,6 +590,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: in the `Fn::If` JSON example for conditionally choosing a resource, the source closed `SecurityGroupIds` with `}]`; the stray `]` was removed so the JSON is valid.
 - Source inconsistency: the source lists `Fn::If` among the functions used to create conditions; https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html (retrieved 2026-12-02) states that "`Fn::If` is only supported in the metadata attribute, update policy attribute, and property values in the `Resources` and `Outputs` sections of a template", so it is not used to define a condition in the `Conditions` section.
 
 ## Related

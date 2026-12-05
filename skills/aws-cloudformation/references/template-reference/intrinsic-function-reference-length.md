@@ -110,17 +110,17 @@ This example snippet returns the number of elements in the array passed to the i
 ##### JSON
 
 ```json
- 1. {
- 2. //...
- 3.     "Transform": "AWS::LanguageExtensions"
- 4.     //...
- 5.         "Fn::Length": [
- 6.             1,
- 7.             {"Ref": "ParameterName"}, 
- 8.             3
- 9.         ]
-10. //...
-11. }
+{
+//...
+    "Transform": "AWS::LanguageExtensions"
+    //...
+        "Fn::Length": [
+            1,
+            {"Ref": "ParameterName"}, 
+            3
+        ]
+//...
+}
 ```
 
 ##### YAML

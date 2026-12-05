@@ -430,10 +430,22 @@ This example uses nested `Fn::ForEach` loops to map three resources ( [AWS::EC2:
 
 #### JSON
 
+Adapted (not in the official docs): a `Mappings` section and a per-subnet `CidrBlock` are added because `AWS::EC2::Subnet` needs a CIDR block (or IPAM / IPv6 settings) to be created.
+
 ```json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
   "Transform": "AWS::LanguageExtensions",
+  "Mappings": {
+    "SubnetCidrs": {
+      "TransitSubnetA": {"Cidr": "10.0.1.0/24"},
+      "TransitSubnetB": {"Cidr": "10.0.2.0/24"},
+      "TransitSubnetC": {"Cidr": "10.0.3.0/24"},
+      "PublicSubnetA": {"Cidr": "10.0.4.0/24"},
+      "PublicSubnetB": {"Cidr": "10.0.5.0/24"},
+      "PublicSubnetC": {"Cidr": "10.0.6.0/24"}
+    }
+  },
   "Resources": {
     "VPC": {
       "Type": "AWS::EC2::VPC",
@@ -471,6 +483,9 @@ This example uses nested `Fn::ForEach` loops to map three resources ( [AWS::EC2:
               "Properties": {
                 "VpcId": {
                   "Ref": "VPC"
+                },
+                "CidrBlock": {
+                  "Fn::FindInMap": ["SubnetCidrs", {"Fn::Sub": "${Prefix}Subnet${Suffix}"}, "Cidr"]
                 }
               }
             },
@@ -499,9 +514,19 @@ This example uses nested `Fn::ForEach` loops to map three resources ( [AWS::EC2:
 
 #### YAML
 
+Adapted (not in the official docs): a `Mappings` section and a per-subnet `CidrBlock` are added because `AWS::EC2::Subnet` needs a CIDR block (or IPAM / IPv6 settings) to be created.
+
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
 Transform: AWS::LanguageExtensions
+Mappings:
+  SubnetCidrs:
+    TransitSubnetA: {Cidr: 10.0.1.0/24}
+    TransitSubnetB: {Cidr: 10.0.2.0/24}
+    TransitSubnetC: {Cidr: 10.0.3.0/24}
+    PublicSubnetA: {Cidr: 10.0.4.0/24}
+    PublicSubnetB: {Cidr: 10.0.5.0/24}
+    PublicSubnetC: {Cidr: 10.0.6.0/24}
 Resources:
   VPC:
     Type: AWS::EC2::VPC
@@ -523,6 +548,7 @@ Resources:
         Type: AWS::EC2::Subnet
         Properties:
           VpcId: !Ref 'VPC'
+          CidrBlock: !FindInMap [SubnetCidrs, !Sub '${Prefix}Subnet${Suffix}', Cidr]
       'Nacl${Prefix}Subnet${Suffix}Association':
         Type: AWS::EC2::SubnetNetworkAclAssociation
         Properties:
@@ -533,6 +559,8 @@ Resources:
 ```
 
 The transformed template will be equivalent to the following template:
+
+Adapted (not in the official docs): a non-overlapping `CidrBlock` is added to each subnet, matching the adapted example above.
 
 ```yaml
 AWSTemplateFormatVersion: 2010-09-09
@@ -552,6 +580,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.1.0/24
   NaclTransitSubnetAAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -561,6 +590,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.2.0/24
   NaclTransitSubnetBAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -570,6 +600,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.3.0/24
   NaclTransitSubnetCAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -583,6 +614,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.4.0/24
   NaclPublicSubnetAAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -592,6 +624,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.5.0/24
   NaclPublicSubnetBAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -601,6 +634,7 @@ Resources:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref VPC
+      CidrBlock: 10.0.6.0/24
   NaclPublicSubnetCAssociation:
     Type: AWS::EC2::SubnetNetworkAclAssociation
     Properties:
@@ -1011,6 +1045,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-foreach-example-resource.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-foreach-example-resource.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: in the nested `Fn::ForEach` example, the source `AWS::EC2::Subnet` resources specify only `VpcId`, so they cannot be created; a `SubnetCidrs` mapping and `CidrBlock` per subnet (10.0.1.0/24 to 10.0.6.0/24 within the VPC 10.0.0.0/16) were added, in the loop and in the expanded template.
 
 ## Related
 

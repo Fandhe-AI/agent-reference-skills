@@ -16,4 +16,4 @@
 | `Fn::GetStackOutput` | Return the value of an output from another AWS CloudFormation stack using the Fn::GetStackOutput intrinsic function. | [intrinsic-function-reference-getstackoutput.md](./intrinsic-function-reference-getstackoutput.md) |
 | `Fn::ImportValue` | Return a value shared across multiple AWS CloudFormation stacks using the Fn::ImportValue intrinsic function. | [intrinsic-function-reference-importvalue.md](./intrinsic-function-reference-importvalue.md) |
 | `Fn::Join` | Append a set of values into a single value, separated by the specified delimiter by using the Fn::Join intrinsic function. | [intrinsic-function-reference-join.md](./intrinsic-function-reference-join.md) |
-| `Fn::Length` | Return an array or an intrinsic function that returns an array by using the Fn::Length intrinsic function. | [intrinsic-function-reference-length.md](./intrinsic-function-reference-length.md) |
+| `Fn::Length` | Return the number of elements in an array or in an intrinsic function that returns an array. | [intrinsic-function-reference-length.md](./intrinsic-function-reference-length.md) |

@@ -59,18 +59,18 @@ For these examples, CloudFormation evaluates `Fn::GetAZs` to the following array
 ##### JSON
 
 ```json
-1. { "Fn::GetAZs" : "" }
-2. { "Fn::GetAZs" : { "Ref" : "AWS::Region" } }
-3. { "Fn::GetAZs" : "us-east-1" }
+{ "Fn::GetAZs" : "" }
+{ "Fn::GetAZs" : { "Ref" : "AWS::Region" } }
+{ "Fn::GetAZs" : "us-east-1" }
 ```
 
 ##### YAML
 
 ```yaml
-1. Fn::GetAZs: ""
-2. Fn::GetAZs:
-3.   Ref: "AWS::Region"
-4. Fn::GetAZs: us-east-1
+Fn::GetAZs: ""
+Fn::GetAZs:
+  Ref: "AWS::Region"
+Fn::GetAZs: us-east-1
 ```
 
 #### Specify a subnet's Availability Zone
@@ -121,18 +121,18 @@ The following examples show valid patterns for using nested intrinsic functions 
 ##### YAML
 
 ```yaml
-1. AvailabilityZone: !Select
-2.   - 0
-3.   - !GetAZs
-4.     Ref: 'AWS::Region'
+AvailabilityZone: !Select
+  - 0
+  - !GetAZs
+    Ref: 'AWS::Region'
 ```
 
 ##### YAML
 
 ```yaml
-1. AvailabilityZone: !Select
-2.   - 0
-3.   - Fn::GetAZs: !Ref 'AWS::Region'
+AvailabilityZone: !Select
+  - 0
+  - Fn::GetAZs: !Ref 'AWS::Region'
 ```
 
 ### Supported functions

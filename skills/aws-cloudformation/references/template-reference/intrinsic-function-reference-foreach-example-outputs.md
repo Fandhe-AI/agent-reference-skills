@@ -26,7 +26,6 @@ This example uses nested `Fn::ForEach` loops in the `Outputs` section to reduce 
         "S3Bucket${Identifier}": {
           "Type": "AWS::S3::Bucket",
           "Properties": {
-            "AccessControl": "PublicRead",
             "MetricsConfigurations": [
               {
                 "Id": {"Fn::Sub": "EntireBucket${Identifier}"}
@@ -87,7 +86,6 @@ Resources:
     - 'S3Bucket${Identifier}':
         Type: AWS::S3::Bucket
         Properties:
-          AccessControl: PublicRead
           MetricsConfigurations:
             - Id: !Sub 'EntireBucket${Identifier}'
           WebsiteConfiguration:
@@ -122,7 +120,6 @@ Resources:
   S3BucketA:
     Type: AWS::S3::Bucket
     Properties:
-      AccessControl: PublicRead
       MetricsConfigurations:
         - Id: EntireBucketA
       WebsiteConfiguration:
@@ -140,7 +137,6 @@ Resources:
   S3BucketB:
     Type: AWS::S3::Bucket
     Properties:
-      AccessControl: PublicRead
       MetricsConfigurations:
         - Id: EntireBucketB
       WebsiteConfiguration:
@@ -158,7 +154,6 @@ Resources:
   S3BucketC:
     Type: AWS::S3::Bucket
     Properties:
-      AccessControl: PublicRead
       MetricsConfigurations:
         - Id: EntireBucketC
       WebsiteConfiguration:
@@ -310,7 +305,7 @@ Outputs:
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-foreach-example-outputs.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-foreach-example-outputs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-25)
 - Omitted: the Topics link list (page navigation).
-- The examples set `AccessControl: PublicRead` on `AWS::S3::Bucket` resources, which makes the buckets public; they are intentionally public for illustration and must be narrowed for real use.
+- Adapted from the official docs: the source examples set `AccessControl: PublicRead` on `AWS::S3::Bucket`; that fails on new buckets (no `OwnershipControls`, Block Public Access enabled by default) and is unrelated to the intrinsic functions shown, so the property was removed.
 
 ## Related
 
