@@ -134,6 +134,8 @@ Implement a `preDelete` handler, which initiates before the delete operations fo
 1. In your IDE, open the `handlers.py` file, located in the `src` folder.
 
 1. Replace the entire contents of the `handlers.py` file with the following code.
+Adapted (not in the official docs): `BucketKeyEnabled` is normalized so that the string "false" is not treated as enabled, and a missing `ServerSideEncryptionByDefault` returns a NonCompliant result instead of raising `AttributeError`.
+
 **Example handlers.py**
 
    ```python
@@ -182,10 +184,18 @@ Implement a `preDelete` handler, which initiates before the delete operations fo
                if server_side_encryption_rules:
                    for rule in server_side_encryption_rules:
                        bucket_key_enabled = rule.get("BucketKeyEnabled")
-                       if bucket_key_enabled:
+                       if isinstance(bucket_key_enabled, str):
+                           bucket_key_enabled = bucket_key_enabled.lower() == "true"
+                       if bucket_key_enabled is True:
                            server_side_encryption_by_default = rule.get(
                                "ServerSideEncryptionByDefault"
                            )
+                           if not server_side_encryption_by_default:
+                               return ProgressEvent(
+                                   status=OperationStatus.FAILED,
+                                   message=f"ServerSideEncryptionByDefault not set for bucket with name: {bucket_name}",
+                                   errorCode=HandlerErrorCode.NonCompliant,
+                               )
    
                            encryption_algorithm = server_side_encryption_by_default.get(
                                "SSEAlgorithm"
@@ -368,6 +378,7 @@ Continue to the next topic [Registering a custom Hook with CloudFormation](https
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-model-python.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-model-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - The source text describes `preCreate`, `preUpdate`, and `preDelete` handlers, but the `handlers.py` example it provides implements only `pre_create_handler` and `pre_update_handler`; it contains no `preDelete` handler and no minimum-resource-count check. The source does not supply that code, so it is not added here. If the Hook schema declares a `preDelete` handler, either implement it yourself or remove `preDelete` from the schema handlers before registering.
+- Adapted from the official docs: in `_validate_s3_bucket_encryption`, the `BucketKeyEnabled` check accepts only boolean true or the string "true" (case-insensitive), and a missing `ServerSideEncryptionByDefault` returns FAILED with `NonCompliant`. The official example uses a bare truthiness check, which treats the string "false" as enabled and raises `AttributeError` when the dictionary is absent.
 
 ## Related
 

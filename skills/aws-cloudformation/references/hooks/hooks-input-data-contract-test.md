@@ -87,8 +87,6 @@ CloudFormation offers two ways for you to specify the input data for it to use w
   - You want or need to specify different input data for create, update, and delete operations, or invalid data with which to test.
   - You want to specify multiple different input data sets.
 
-### Specifying input data using an override file
-
 ### Specifying input data using input files
 
 Use `input` files to specify different kinds of input data for the CloudFormation to use: `preCreate` input, `preUpdate` input, and invalid input. Each kind of data is specified in a separate file. You can also specify multiple sets of input data for contract tests.
