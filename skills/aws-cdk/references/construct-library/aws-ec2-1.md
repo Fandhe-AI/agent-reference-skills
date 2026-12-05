@@ -542,6 +542,8 @@ create by specifying the `subnetConfiguration` property. It allows you
 to configure the number and size of all subnets. Specifying an advanced
 subnet configuration could look like this:
 
+Adapted (not in the official docs): the `cidrMask` comment counts the 5 addresses that AWS reserves in each subnet (`- 5 reserved addresses = 251`) instead of 2.
+
 ```ts
 const vpc = new ec2.Vpc(this, 'TheVPC', {
   // 'IpAddresses' configures the IP range and size of the entire VPC.
@@ -608,9 +610,6 @@ IngressSubnet3    |`PUBLIC`  |`10.0.2.0/24` |#3|NAT Gateway
 ApplicationSubnet1|`PRIVATE` |`10.0.3.0/24` |#1|Route to NAT in IngressSubnet1
 ApplicationSubnet2|`PRIVATE` |`10.0.4.0/24` |#2|Route to NAT in IngressSubnet2
 ApplicationSubnet3|`PRIVATE` |`10.0.5.0/24` |#3|Route to NAT in IngressSubnet3
-DatabaseSubnet1   |`ISOLATED`|`10.0.6.0/28` |#1|Only routes within the VPC
-DatabaseSubnet2   |`ISOLATED`|`10.0.6.16/28`|#2|Only routes within the VPC
-DatabaseSubnet3   |`ISOLATED`|`10.0.6.32/28`|#3|Only routes within the VPC
 
 ##### Dual Stack Configurations
 
@@ -1238,9 +1237,11 @@ const genericWindows = ec2.MachineImage.genericWindows({
 - Corrected from the official docs: the source says "_or_"; the emphasis is written with asterisks (`*or*`) because the repository lint (MD049) requires one emphasis style; the wording is unchanged.
 - Caution: the Security Group examples open SSH and other ports to the whole Internet (`ec2.Peer.anyIpv4()` with `ec2.Port.tcp(22)` / `ec2.Port.SSH`, "allow ssh access from the world"), use `allowFromAnyIpv4()` / `allowDefaultPortFromAnyIpv4()` for the load balancer and listener examples, use `allowAllOutbound: true` and `addEgressRule(ec2.Peer.anyIpv4(), ...)`, and give a NAT instance a public IP with `associatePublicIpAddress: true`; these are illustrative, so narrow the source CIDR and the ports for real use.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
-- Corrected from the official docs: the comment in the subnet `cidrMask` example says `- 2 reserved addresses = 254`; AWS reserves 5 addresses in each subnet (the first four and the last one), so a /24 subnet has 251 usable addresses and the comment is written as `- 5 reserved addresses = 251` (https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html).
-- Adapted (not in the official docs): the custom User Data NAT instance example created `userData` but never passed it to the provider; `userData,` is added to the `NatProvider.instanceV2` properties so that the commands are applied to the NAT instances. Pinned links point to the tag v2.278.0 (the `get availabilityZones()` link uses the v2 path `packages/aws-cdk-lib/core/lib/stack.ts`).
-- Corrected from the official docs: the source text names the Vpc property `ipAddress`; the property is `ipAddresses` (as used in the code examples that follow), so the text now says `ipAddresses`.
+- Adapted (not in the official docs): the source says "- 2 reserved addresses = 254"; AWS reserves 5 addresses in each subnet (the first four and the last one), so a /24 subnet has 251 usable addresses and the comment in the subnet `cidrMask` example is written as `- 5 reserved addresses = 251` (https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html, retrieved 2026-12-05).
+- Adapted (not in the official docs): the custom User Data NAT instance example created `userData` but never passed it to the provider; `userData,` is added to the `NatProvider.instanceV2` properties so that the commands are applied to the NAT instances.
+- Corrected from the official docs: the source says "https://github.com/aws/aws-cdk/blob/main/packages/@aws-cdk/core/lib/stack.ts"; that CDK v1 path returns 404 on the main branch, and https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/core/lib/stack.ts (tag v2.278.0, checked 2026-12-05) defines `public get availabilityZones(): string[]`, so the `get availabilityZones()` link points there.
+- Corrected from the official docs: the source says "to the `ipAddress` property"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) declares the VpcProps property as `readonly ipAddresses?: IIpAddresses`, so the text says `ipAddresses`.
+- Corrected from the official docs: the source lists the reserved Database subnet group in the result table as "DatabaseSubnet1   |`ISOLATED`|`10.0.6.0/28` |#1|Only routes within the VPC" (and DatabaseSubnet2 `10.0.6.16/28`, DatabaseSubnet3 `10.0.6.32/28`); https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-ec2/lib/vpc.ts (tag v2.278.0, checked 2026-12-05) documents `reserved` as "When true, the IP space for the subnet is reserved but no actual resources are provisioned", as the example's own comment says, so the three rows are removed from the table of created subnets; the /28 ranges `10.0.6.0/28`, `10.0.6.16/28` and `10.0.6.32/28` stay reserved for the Database group.
 
 ## Related
 
