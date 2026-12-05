@@ -85,6 +85,7 @@ run();
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-objects.html (retrieved 2026-12-02): the donor page shows deleting a single object with the AWS SDK for JavaScript.
 - Caution: this page's examples delete objects; run them only against buckets and keys that you intend to modify, and keep the target options such as `--bucket` and `--key` of the examples.
+- Caution: `DeleteObjectVersion` is an IAM action (`s3:DeleteObjectVersion`), not a separate API operation. It is the permission checked when `DeleteObject` or `DeleteObjects` is called with a version ID. A non-versioned delete request (key only) is authorized by `s3:DeleteObject`, so denying only `s3:DeleteObjectVersion` does not stop non-versioned deletes; deny `s3:DeleteObject` as well. In the sentence "any `DeleteObject`, `DeleteObjects`, or `DeleteObjectVersion` requests", read `DeleteObjectVersion` as a `DeleteObject` or `DeleteObjects` request that specifies a version ID.
 - Adapted (not in the official docs): the example rethrows the error after logging so that a failed deletion is reported to the caller.
 
 ## Related
