@@ -29,7 +29,7 @@ When using the `update-resource` command, you can specify the patch document inl
 
 The following example updates the retention policy of an [`AWS::Logs::LogGroup`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-loggroup.html) resource named `CloudControlApiLogGroup` to 90 days.
 
-Adapted (not in the official docs): the patch document `path` is changed from `RetentionInDays` to `/RetentionInDays` (JSON Pointer, RFC 6902).
+Adapted (not in the official docs): the patch document `path` is changed from `RetentionInDays` to `/RetentionInDays` (an RFC 6901 JSON Pointer, as RFC 6902 JSON Patch requires).
 
 ```bash
 $ aws cloudcontrol update-resource --type-name AWS::Logs::LogGroup \
@@ -75,7 +75,7 @@ The `update-resource` command returns a `ProgressEvent` object that you can use 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.html (Markdown twin https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-update.md; retrieved 2026-12-02; guide Document history latest entry 2025-12-16)
-- Adapted from the official docs: the CLI example in the source uses `"path":"RetentionInDays"` (no leading slash), while the test and replace example uses `"path": "/RetentionInDays"`. The patch document is a JSON Patch (RFC 6902), whose `path` is a JSON Pointer that starts with `/`, so the CLI example is changed to `/RetentionInDays`.
+- Corrected from the official docs: the source says ""path":"RetentionInDays""; this page states that the patch document "must adhere to the standard defined in RFC 6902", its own test and replace example uses `"path": "/RetentionInDays"`, and RFC 6902 section 4 (https://www.rfc-editor.org/rfc/rfc6902#section-4, retrieved 2026-12-06) requires `path` to be a JSON Pointer (RFC 6901, https://www.rfc-editor.org/rfc/rfc6901#section-3), whose reference tokens are each prefixed by `/`. The CLI example uses `/RetentionInDays`.
 
 ## Related
 
