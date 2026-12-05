@@ -108,15 +108,14 @@ user_metadata
 
 #### Understanding the current state of your objects
 
-Adapted (not in the official docs): the first CTE here and the `working_set` CTE of the reconciliation query below filter on `record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` events are not treated as object state changes.
-
 The following query can help you determine the current state of your objects. The query identifies the most recent version of each object, filters out deleted objects, and marks the latest version of each object based on sequence numbers. Results are ordered by the `bucket`, `key`, and `sequence_number` columns.
+
+Adapted (not in the official docs): the first CTE filters on `record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` events are not treated as object state changes.
 
 ```sql
 WITH records_of_interest as (
    -- Start with a query that can narrow down the records of interest.
     SELECT * from "s3tablescatalog/aws-s3"."b_{{general-purpose-bucket-name}}"."journal"
-    -- Keep only events that describe the state of an object; annotation events are excluded.
     WHERE record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')
 ),
 
@@ -221,6 +220,8 @@ This example query applies the following simplifications to the list results (co
 - **Accelerated reconciliation** – The query could, in rare cases, temporarily report objects that are no longer in the bucket. Those discrepancies are eliminated as soon as the next snapshot of the inventory table becomes available. This behavior is a tradeoff between performance and accuracy.
 
 To run this query in Amazon Athena, make sure to select the `s3tablescatalog/aws-s3` catalog and the `b_{{general-purpose-bucket-name}}` database for the general purpose bucket metadata configuration that contains your journal and inventory tables.
+
+Adapted (not in the official docs): the `working_set` CTE adds `AND j.record_type IN ('CREATE', 'UPDATE_METADATA', 'DELETE')` so that `CREATE_ANNOTATION`, `DELETE_ANNOTATION`, and `UPDATE_ANNOTATION_METADATA` journal records are not treated as object state changes.
 
 ```sql
 WITH inventory_time_cte AS (

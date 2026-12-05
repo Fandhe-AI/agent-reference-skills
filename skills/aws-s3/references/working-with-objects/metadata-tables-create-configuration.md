@@ -90,7 +90,7 @@ Before you create a metadata table configuration, make sure that you've reviewed
 1. Choose the general purpose bucket that you want to create a metadata table configuration for.
 
    > [!NOTE]
-   > Make sure that this general purpose bucket is in an AWS Region where table buckets are available. For the supported Regions, see the Regions list in [metadata-tables-restrictions](./metadata-tables-restrictions.md).
+   > Make sure that this general purpose bucket is an AWS Region where table buckets are available.
 
 1. On the bucket's details page, choose the **Metadata** tab.
 
@@ -255,7 +255,9 @@ After you create your new metadata configuration, you will have two journal tabl
 
 After migration, you can do the following:
 
-1. To view your configuration, you can now use the `GetBucketMetadataConfiguration` API operation. To determine whether your configuration is old or new, you can look at the following attribute (`MetadataConfigurationResult.DestinationResult.TableBucketType`) of your `GetBucketMetadataConfiguration` API response. An AWS managed bucket type (`"aws"`) indicates a new configuration, and a customer-managed bucket type (`"customer"`) indicates an old configuration.
+1. To view your configuration, you can now use the `GetBucketMetadataConfiguration` API operation. To determine whether your configuration is old or new, you can look at the following attribute of your `GetBucketMetadataConfiguration` API response. An AWS managed bucket type (`"aws"`) indicates a new configuration, and a customer-managed bucket type (`"customer"`) indicates an old configuration.
+
+   Adapted (not in the official docs): the attribute path is `MetadataConfigurationResult.DestinationResult.TableBucketType` instead of `MetadataTableConfigurationResult.TableBucketType`, as in the `GetBucketMetadataConfiguration` example output on the view-configuration page.
 
    ```
    "MetadataConfigurationResult": {
@@ -287,8 +289,8 @@ You can also control access to the rows and columns in your metadata tables thro
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-create-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Controlling access to metadata tables" (decision 2026-12-02).
-- Adapted from the official docs: the response attribute path is `MetadataConfigurationResult.DestinationResult.TableBucketType` (the source shows `MetadataTableConfigurationResult.TableBucketType`), matching the view-configuration page.
-- Adapted from the official docs: the source states that table buckets are available only in US East (N. Virginia), US East (Ohio), and US West (Oregon); this contradicts the supported Regions list on the restrictions page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-restrictions.html), so the sentence was replaced with a pointer to that list.
+- Adapted (not in the official docs): the response attribute path in the migration step is `MetadataConfigurationResult.DestinationResult.TableBucketType` (the source shows `"MetadataTableConfigurationResult": {` with `"TableBucketType": ["aws" | "customer"]`), matching the `GetBucketMetadataConfiguration` example output on https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-view-configuration.html (retrieved 2026-12-02).
+- Source inconsistency: the source note in the console procedure continues "Table buckets are available only in the US East (N. Virginia), US East (Ohio), and US West (Oregon) Regions."; this sentence is omitted because the S3 Metadata Regions list on https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-restrictions.html (retrieved 2026-12-02; see [metadata-tables-restrictions](./metadata-tables-restrictions.md)) names many more Regions. That list covers S3 Metadata, not table buckets in general, so check the current Regions there.
 
 ## Related
 

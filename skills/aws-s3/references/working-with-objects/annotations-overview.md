@@ -145,8 +145,9 @@ aws s3api put-object-annotation \
 
 ## Notes
 
-- `--copy-props all` is a valid value that copies annotations in addition to tags and the properties covered by `default` (`default` copies only tags and regular properties); the CopyObject directive header is `x-amz-object-annotation-directive`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- `--copy-props all` is a valid value that copies annotations in addition to tags and the properties covered by `default` (`default` copies only tags and regular properties); the CopyObject directive header is `x-amz-object-annotation-directive`.
+- Corrected from the official docs: the source says "`x-amz-annotation-directive`"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md`) binds the `CopyObject` `AnnotationDirective` member to the header `x-amz-object-annotation-directive`.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-managing.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces annotations and the borrowed command adds one to an object.
 
 ## Related
