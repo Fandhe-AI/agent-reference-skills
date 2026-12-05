@@ -245,7 +245,6 @@ Resources: {
         }
       }
    }
-}
 Previous: {
     "AWSTemplateFormatVersion": "2010-09-09",
     "Resources": {
@@ -424,6 +423,7 @@ Resources: {
             }
          }
     }
+}
 Previous: {
     "AWSTemplateFormatVersion": "2010-09-09",
     "Resources": {
@@ -469,7 +469,7 @@ rule S3_VERSIONING_STAY_ENABLED when %s3_buckets_changing !empty {
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/guard-hooks-write-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source's resource input syntax and field list name the keys `ResourceType` / `ResourceProperties`, but its example input and rules use `Type` / `Properties` (`Resources.*[ Type == 'AWS::S3::Bucket']`, `.Properties.ObjectLockEnabled`); the syntax and field list are written here with `Type` / `Properties` to match the examples and rules. Source inconsistency: the source states both forms.
-- Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here.
+- Corrected from the official docs: the source's stack operation example shows `TargetType: CHANGE_SET` and its change set example shows `TargetType:STACK`, the reverse of the field descriptions (`STACK` for stack-level, `CHANGE_SET` for change set-level Hooks); both are swapped. The source examples also leave `Resources: {` unclosed; the braces are closed here (the stack example's surplus closing brace is removed and the change set example's missing `Resources` closing brace is added).
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 

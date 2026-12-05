@@ -171,24 +171,20 @@ Example output:
 
 ```json
 {
+  "TargetType": "CLOUD_CONTROL",
+  "TargetId": "d417b05b-9eff-46ef-b164-08c76aec1801",
   "HookResults": [
     {
-      "TargetType": "CLOUD_CONTROL",
-      "TargetId": "d417b05b-9eff-46ef-b164-08c76aec1801",
-      "HookResults": [
-        {
-          "TypeArn": "arn:aws:cloudformation:us-west-2:123456789012:type/hook/MyOrg-Security-ComplianceHook",
-          "HookResultId": "4e7f4766-d8fe-44e5-8587-5b327a148abe",
-          "TypeName": "MyOrg::Security::ComplianceHook",
-          "TypeVersionId": "00000001",
-          "FailureMode": "WARN",
-          "HookStatusReason": "...",
-          "InvocationPoint": "PRE_PROVISION",
-          "Status": "HOOK_COMPLETE_FAILED"
-        },
-        ...
-      ]
-    }
+      "TypeArn": "arn:aws:cloudformation:us-west-2:123456789012:type/hook/MyOrg-Security-ComplianceHook",
+      "HookResultId": "4e7f4766-d8fe-44e5-8587-5b327a148abe",
+      "TypeName": "MyOrg::Security::ComplianceHook",
+      "TypeVersionId": "00000001",
+      "FailureMode": "WARN",
+      "HookStatusReason": "...",
+      "InvocationPoint": "PRE_PROVISION",
+      "Status": "HOOK_COMPLETE_FAILED"
+    },
+    ...
   ]
 }
 ```
@@ -250,6 +246,7 @@ Findings from these controls appear on the **Validation results** tab on the Clo
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- Corrected from the official docs: the source's target type / target ID example nests `HookResults` inside a `HookResults` element; the ListHookResults response returns `TargetType`, `TargetId` and `HookResults` (elements are HookResultSummary) at the top level, so the example is written that way.
 
 ## Related
 

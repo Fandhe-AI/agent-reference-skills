@@ -41,7 +41,7 @@ This topic describes how to disable and then re-enable a Hook to temporarily pre
 ### Disable and enable a Hook in your account (AWS CLI)
 
 > [!IMPORTANT]
-> The AWS CLI commands for disabling and enabling Hooks replace the entire Hook configuration with the values specified in the `--configuration` option. To avoid unintended changes, you must include all existing settings you wish to keep when running these commands. To view the current configuration data, use the [describe-type](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/describe-type.html) command.
+> The AWS CLI commands for disabling and enabling Hooks replace the entire Hook configuration with the values specified in the `--configuration` option. To avoid unintended changes, you must include all existing settings you wish to keep when running these commands. To view the current configuration data, use the [batch-describe-type-configurations](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/batch-describe-type-configurations.html) command.
 
 **To disable a Hook**
 Use the following [set-type-configuration](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/set-type-configuration.html) command and specify `HookInvocationStatus` as `DISABLED` to disable the Hook. Replace the placeholders with your specific values.
@@ -73,6 +73,7 @@ For more information, see [Hook configuration schema syntax reference](https://d
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-disable-enable.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-disable-enable.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs: the `--configuration` value in the `set-type-configuration` examples is passed as one single-quoted JSON argument and the double-brace emphasis markers are removed; the source writes it with double-brace markers and nested double quotes, which is not valid shell.
+- Corrected from the official docs: the source points to `describe-type` for viewing the current configuration data, but the DescribeType response does not contain the configuration; `batch-describe-type-configurations` (BatchDescribeTypeConfigurations) returns it.
 
 ## Related
 

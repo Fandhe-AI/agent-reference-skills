@@ -124,6 +124,7 @@ The following is an example shape of the JSON input:
 
 ```json
 {
+    "clientRequestToken": String,
     "awsAccountId": String,
     "stackId": String,
     "changeSetId": String,
@@ -148,6 +149,9 @@ The following is an example shape of the JSON input:
     }
 }
 ```
+
+`clientRequestToken`
+The request token that was provided as an input to the Hook request. This is a required field.
 
 `awsAccountId`
 The ID of the AWS account containing the resource being evaluated.
@@ -197,6 +201,7 @@ The following example input shows a Lambda Hook that will receive the definition
 
 ```json
 {
+    "clientRequestToken": "f8da6d11-b23f-48f4-814c-0fb6a667f50e",
     "awsAccountId": "123456789012",
     "stackId": "arn:aws:cloudformation:us-west-2:123456789012:stack/MyStack/1a2345b6-0000-00a0-a123-00abc0abc000",
     "hookTypeName": "my::lambda::resourcehookfunction",
@@ -834,6 +839,7 @@ def lambda_handler(event, context):
 - Corrected from the official docs: the source input-shape blocks and field lists for the stack and change set operations spell `clientRequesttoken` and `stackID`; they are written here as `clientRequestToken` and `stackId`, matching the source's own examples and handlers. Source inconsistency: the source's example payloads and handler code use `clientRequestToken` / `stackId`.
 - Omitted: the Topics link list (page navigation).
 - Scope: the Lambda function itself (code, runtimes, deployment) is not covered here; for serverless runtimes on other platforms see the `cloudflare-workers`, `vercel` and `gcp-run` skills.
+- Corrected from the official docs: the source's resource input syntax, example and field list omit `clientRequestToken`, although the response requires it and the source's resource handlers read `event.clientRequestToken`; it is added to the resource input shape, example and field list (the value in the example is illustrative, copied from the source's stack example).
 
 ## Related
 
