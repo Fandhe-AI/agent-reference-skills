@@ -86,16 +86,13 @@ A recovery email is an alternate email address. Use it to regain access to your 
 
 After you verify your identity, your recovery email appears under **Authentication** on the **Security** page.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/edit-details-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/edit-details-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

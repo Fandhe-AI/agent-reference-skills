@@ -57,17 +57,14 @@ Under **Signed in devices**, you can view all the devices that you're currently 
 > [!NOTE]
 > When using a third-party login account like Google or Apple, deleting active AWS Builder ID sessions will not log you out of your third-party login account.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/change-password-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/change-password-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/delete-sessions-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/delete-sessions-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10): merged as "Delete all active sessions for your AWS Builder ID" (decision 2026-12-02).
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

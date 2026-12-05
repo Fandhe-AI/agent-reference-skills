@@ -101,7 +101,7 @@ For your security, you must follow these requirements whenever you set or change
   - Lowercase letters (a-z)
   - Uppercase letters (A-Z)
   - Numbers (0-9)
-  - Non-alphanumeric characters (\~\!@\#$%^management portal\*\_-\+=`\|\\(){}[]:;"'<>,.?/)
+  - Non-alphanumeric characters (\~\!@\#$%^&\*\_-\+=`\|\\(){}[]:;"'<>,.?/)
 - The last three passwords can't be reused.
 - Passwords that are publicly known through a data set leaked from a third party can't be used.
 
@@ -155,10 +155,8 @@ The system is designed to sign out immediately, but full sign out may take up to
 
 You can fill out the [Support Feedback form](https://support.aws.amazon.com/#/contacts/aws-account-support/). In the **Request information** section, under **How can we help you**, include that you’re using AWS Builder ID. Provide as much detail as possible so that we can most efficiently address your issue.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://support.aws.amazon.com/#/contacts/aws-account-support/
 ```
 
 ## Notes
@@ -166,7 +164,6 @@ https://{{d-xxxxxxxxxx}}.awsapps.com/start
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-builder-id-issues.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-builder-id-issues.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** How can we help you**"; https://docs.aws.amazon.com/signin/latest/userguide/troubleshooting-sign-in-new.html (retrieved 2026-12-02) shows "**How can we help you**" for the same Support Feedback form field, so the stray space inside the emphasis markers was removed.
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

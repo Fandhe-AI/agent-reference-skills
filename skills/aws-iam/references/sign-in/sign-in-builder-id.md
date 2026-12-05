@@ -103,16 +103,13 @@ AWS Builder ID is available in the following AWS Regions. Applications that use 
 
 When you sign up for our new AWS experience, AWS also creates an AWS Builder ID account. You use this AWS Builder ID to access AWS Settings and any projects. Unlike other AWS Builder IDs, this account does not just have access to select AWS tools and services, but rather, it has access to manage many AWS accounts in a preconfigured AWS environment. For more information, see [Sign up for AWS (new)](https://docs.aws.amazon.com/accounts/latest/reference/sign-in-new.html).
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com/
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/sign-in-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/sign-in-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

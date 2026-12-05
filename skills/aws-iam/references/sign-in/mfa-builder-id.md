@@ -148,16 +148,13 @@ We recommend that you keep two or more active MFA devices. Before you remove a d
 
 The deleted device no longer appears under **Multi-factor authentication (MFA) devices**.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/mfa-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/mfa-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

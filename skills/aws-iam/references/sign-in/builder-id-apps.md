@@ -38,16 +38,13 @@ You can use your AWS Builder ID as a persistent customer identity and registrati
 Our new AWS experience lets you build using AWS accounts created with preconfigured defaults. If you have regulated workloads, want complete control over where your content is stored, or require advanced features right away, such as networking and security services, [sign up for AWS (advanced)](https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html). [Compare sign-up options](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html#compare-sign-up-options).
 Access AWS Settings and any projects with your AWS Builder ID. AWS Settings lets you manage your projects. A project contains an AWS account and settings for sharing with other collaborators. These projects are only available when you use our new AWS experience. For more information, see [Compare features for sign-up options](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html#compare-sign-up-options).
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://builder.aws.com
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/builder_id-apps.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/builder_id-apps.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

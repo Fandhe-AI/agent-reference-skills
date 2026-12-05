@@ -50,7 +50,7 @@ For your security, you must follow these requirements whenever you set or change
   - Lowercase letters (a-z)
   - Uppercase letters (A-Z)
   - Numbers (0-9)
-  - Non-alphanumeric characters (\~\!@\#$%^management portal\*\_-\+=`\|\\(){}[]:;"'<>,.?/)
+  - Non-alphanumeric characters (\~\!@\#$%^&\*\_-\+=`\|\\(){}[]:;"'<>,.?/)
 - The last three passwords can't be reused.
 - Passwords that are publicly known through a data set leaked from a third party can't be used.
 

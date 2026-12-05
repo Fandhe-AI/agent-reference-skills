@@ -56,16 +56,13 @@ You create your AWS Builder ID when you sign up for one of the AWS tools and ser
 
 After you select the **This is a trusted device** option from the sign-in page, we consider all future sign-ins from that web browser on that device authorized. This means that you don’t have to provide an MFA code on that trusted device. However, if your browser, cookies, or IP address change, you might have to use your MFA code for additional verification.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
-
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com/
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
 
 ## Related
 

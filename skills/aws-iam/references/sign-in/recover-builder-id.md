@@ -106,16 +106,16 @@ If you can't recover your AWS Builder ID through the self-service options, you c
 
 To help verify your identity, provide as much detail as possible about your AWS Builder ID. If Support can't verify that you own the AWS Builder ID, Support can't recover your account.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
+Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.html
 
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com/
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/recover-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/recover-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
+- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.html (retrieved 2026-12-02): borrowed from the Builder ID page of this category because this page has no code; the fence shows the AWS Builder ID profile URL.
 
 ## Related
 

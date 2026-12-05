@@ -38,16 +38,16 @@ If you use your AWS Builder ID to sign into AWS using our new AWS experience and
 
 Your AWS Builder ID will be the resource container with contact and payment information for all your projects. You can use your AWS Builder ID to sign into the AWS Management Console.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html
+Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.html
 
 ```
-https://{{d-xxxxxxxxxx}}.awsapps.com/start
+https://profile.aws.amazon.com/
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/differences-builder-id.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/differences-builder-id.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/sign-in-urls-defined.html (retrieved 2026-12-02): the allowlist domains page of this category lists awsapps.com addresses for AWS Builder ID sign-in, and the borrowed fence shows the awsapps.com URL format of the AWS access portal; the source page has no code and no Builder ID page of this skill contains code.
+- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/create-builder-id.html (retrieved 2026-12-02): borrowed from the Builder ID page of this category because this page has no code; the fence shows the AWS Builder ID profile URL.
 
 ## Related
 
