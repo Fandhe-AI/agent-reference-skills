@@ -30,3 +30,30 @@
 | Querying metadata tables with AWS analytics services | Learn how you can query your S3 Metadata tables by using AWS analytics services such as Amazon Athena, Amazon Redshift, and Amazon EMR. | [metadata-tables-bucket-integration.md](./metadata-tables-bucket-integration.md) |
 | Optimizing metadata table query performance | Learn how to optimize your S3 Metadata table queries for performance and cost. | [metadata-tables-optimizing-query-performance.md](./metadata-tables-optimizing-query-performance.md) |
 | Example metadata table queries | The following examples show how you can get different types information from your S3 Metadata tables by using standard SQL queries. | [metadata-tables-example-queries.md](./metadata-tables-example-queries.md) |
+| Joining custom metadata with S3 metadata tables | Learn how to join S3 Metadata tables with your self-managed metadata tables. | [metadata-tables-join-custom-metadata.md](./metadata-tables-join-custom-metadata.md) |
+| Troubleshooting S3 Metadata | Learn how to troubleshoot common issues with Amazon S3 Metadata. | [metadata-tables-troubleshooting.md](./metadata-tables-troubleshooting.md) |
+| Uploading objects | When you upload a file to Amazon S3, it is stored as an S3 *object*. | [upload-objects.md](./upload-objects.md) |
+| Uploading and copying objects using multipart upload in Amazon S3 | Multipart upload allows you to upload a single object to Amazon S3 as a set of parts. | [mpuoverview.md](./mpuoverview.md) |
+| Configuring a bucket lifecycle configuration to delete incomplete multipart uploads | Configure a lifecycle rule to abort incomplete multipart uploads by using the AWS Command Line Interface or AWS Management Console. | [mpu-abort-incomplete-mpu-lifecycle-config.md](./mpu-abort-incomplete-mpu-lifecycle-config.md) |
+| Uploading an object using multipart upload | Use multipart upload to upload a single object to Amazon S3. | [mpu-upload-object.md](./mpu-upload-object.md) |
+| Uploading a directory using the high-level .NET TransferUtility class | Upload a directory to Amazon S3 using the high-level .NET TransferUtility class. | [hluploaddirdotnet.md](./hluploaddirdotnet.md) |
+| Listing multipart uploads | List in progress multipart uploads. | [list-mpu.md](./list-mpu.md) |
+| Tracking a multipart upload with the AWS SDKs | Monitor in progress multipart uploads. | [track-mpu.md](./track-mpu.md) |
+| Aborting a multipart upload | Stop in progress multipart uploads. | [abort-mpu.md](./abort-mpu.md) |
+| Copying an object using multipart upload | Copy objects greater than 5 GB by breaking it into parts to upload using the Amazon S3 multipart upload API. | [copyingobjectsmpuapi.md](./copyingobjectsmpuapi.md) |
+| Tutorial: Upload an object through multipart upload and verify its data integrity | Walk through an example of how to do multipart upload in Amazon S3 and verify the data integrity of the uploaded files. | [tutorial-s3-mpu-additional-checksums.md](./tutorial-s3-mpu-additional-checksums.md) |
+| How to retrieve or copy objects based on metadata with conditional reads | conditional requests are included in header fields and test a precondition before doing some S3 operation. | [conditional-reads.md](./conditional-reads.md) |
+| How to prevent object overwrites with conditional writes | By using conditional writes, you can add an additional header to your `WRITE` requests to specify preconditions for your Amazon S3 operation. | [conditional-writes.md](./conditional-writes.md) |
+| Enforce conditional writes on Amazon S3 buckets | conditional requests are included in header fields and test a precondition before doing some S3 operations. | [conditional-writes-enforce.md](./conditional-writes-enforce.md) |
+| How to perform conditional deletes | You can use conditional deletes to evaluate if your object exists or is unchanged before deleting it. | [conditional-deletes.md](./conditional-deletes.md) |
+| Enforce conditional deletes on Amazon S3 buckets | conditional deletes are included in header fields and test a precondition before doing some S3 operations. | [conditional-delete-enforce.md](./conditional-delete-enforce.md) |
+| Copying, moving, and renaming objects | Learn how to copy, move, or rename an object that's already stored in Amazon S3. | [copy-object.md](./copy-object.md) |
+| Downloading objects | Learn how to download objects from an Amazon S3 bucket. | [download-objects.md](./download-objects.md) |
+| Checking object integrity in Amazon S3 | Amazon S3 provides a range of data protection capabilities throughout an object's storage lifecycle. | [checking-object-integrity.md](./checking-object-integrity.md) |
+| Checking object integrity for data uploads in Amazon S3 | Verify the integrity of objects uploaded and downloaded to Amazon S3. | [checking-object-integrity-upload.md](./checking-object-integrity-upload.md) |
+| Checking object integrity for data at rest in Amazon S3 | Verify the integrity of objects uploaded and downloaded to Amazon S3, at rest. | [checking-object-integrity-at-rest.md](./checking-object-integrity-at-rest.md) |
+| Deleting Amazon S3 objects | You can delete one or more objects directly from Amazon S3 using the Amazon S3 console, AWS SDKs, AWS Command Line Interface (AWS CLI), or REST API. | [deletingobjects.md](./deletingobjects.md) |
+| Deleting a single object | Delete a single object directly from Amazon S3. | [delete-objects.md](./delete-objects.md) |
+| Deleting multiple objects | Delete a multiple objects directly from Amazon S3. | [delete-multiple-objects.md](./delete-multiple-objects.md) |
+| Organizing objects using prefixes | Use prefixes in Amazon S3 to organize object keys hierarchically. | [using-prefixes.md](./using-prefixes.md) |
+| Listing object keys programmatically | Use the Amazon S3 list operation to select and browse object keys hierarchically. | [listingkeysusingapis.md](./listingkeysusingapis.md) |
