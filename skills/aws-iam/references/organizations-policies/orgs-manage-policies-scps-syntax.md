@@ -232,13 +232,11 @@ This statement in an SCP sets a guardrail to prevent affected accounts (where th
 
 Each statement in an SCP must include a `Resource` or `NotResource` element.
 
-In statements where the `Effect` element has a value of `Allow`, you can specify only "\*" in the `Resource` element of an SCP. You can't specify individual resource Amazon Resource Names (ARNs).
-
 You can use wildcard characters such as asterisk (\*) or question mark (?) in the resource element:
 - Use an asterisk (\*) as a wildcard to match multiple actions that share part of a name.
 - Use the question mark (?) wildcard to match a single character.
 
-In statements where the `Effect` element has a value of `Deny`, you *can* specify individual ARNs, as shown in the following example.
+You can specify individual resource Amazon Resource Names (ARNs) in the `Resource` element in statements with either an `Allow` or a `Deny` effect. The following example shows a `Deny` statement that specifies individual ARNs.
 
 #### JSON
 
@@ -375,6 +373,7 @@ The SCP examples in this repository use a [deny list strategy](https://docs.aws.
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25): merged as "Service control policy examples" (decision 2026-12-02).
 - Safety: several examples (for instance the statements with `"Effect": "Allow"`, `"Action": "*"` and `"Resource": "*"`) are intentionally broad illustrations of the syntax; an SCP never grants permissions on its own, and the policies must be adapted and tested before they are attached to an organization, an OU or an account.
+- Corrected from the official docs: the source text says that in `Allow` statements only "*" can be specified in `Resource` and individual ARNs cannot. This contradicts the same page's element table, which lists `Resource` and `NotResource` as usable with both `Allow` and `Deny`, so the sentence was removed and the `Deny` sentence reworded to say individual ARNs can be specified in either.
 - Adapted (not in the official docs): removed stray `{{` / `}}` markers from the `DenyAllOutsideEU` example (`NotAction` and `aws:RequestedRegion` values) so the JSON is valid.
 
 ## Related

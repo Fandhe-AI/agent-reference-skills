@@ -27,16 +27,10 @@ You can sign in to a project while you are already signed in to another identity
 
 After authentication the AWS Management Console opens to the Console Home page. You can choose **Manage projects** to access AWS Settings.
 
-Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html
-
-   ```
-   $ aws login
-   ```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/signin/latest/userguide/sign-in-project.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/sign-in-project.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
-- Snippet taken from https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html (retrieved 2026-12-02): borrowed because the page is related to signing in to AWS (the `aws login` command starts a browser-based sign-in with console credentials), and the source page has no code.
+- This page has no code in the source. The `aws login` command is not borrowed from command-line-sign-in.md because that page covers root, IAM user, and IAM federation credentials; for projects in the new AWS experience, see "Connect an AI coding tool" (https://docs.aws.amazon.com/accounts/latest/reference/connect-ai-coding-tool.html), described on that page.
 
 ## Related
 
