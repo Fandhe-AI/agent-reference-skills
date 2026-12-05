@@ -669,6 +669,8 @@ new glue.Connection(this, 'MyConnection', {
 
 For RDS `Connection` by JDBC, it is recommended to manage credentials using AWS Secrets Manager. Pass the secret via the `secret` property: Glue reads the credentials at runtime through the connection's `SECRET_ID`, so the secret value never enters the template. Note that in this case, the subnet must have a route to the AWS Secrets Manager VPC endpoint or to the AWS Secrets Manager endpoint through a NAT gateway.
 
+Adapted (not in the official docs): `JDBC_ENFORCE_SSL` is set to `"true"` so that the JDBC connection requires SSL.
+
 ```ts
 declare const securityGroup: ec2.SecurityGroup;
 declare const subnet: ec2.Subnet;
@@ -680,7 +682,7 @@ new glue.Connection(this, "RdsConnection", {
   secret: db.secret,
   properties: {
     JDBC_CONNECTION_URL: `jdbc:mysql://${db.clusterEndpoint.socketAddress}/databasename`,
-    JDBC_ENFORCE_SSL: "false",
+    JDBC_ENFORCE_SSL: "true",
   },
 });
 ```
@@ -1278,6 +1280,7 @@ new glue.ExternalTable(this, 'MyTable', {
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_glue-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 1 holds the source lines 1-1268; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnBlueprint ↔ AWS::Glue::Blueprint, CfnCatalog ↔ AWS::Glue::Catalog, CfnClassifier ↔ AWS::Glue::Classifier, CfnConnection ↔ AWS::Glue::Connection, CfnConnectionType ↔ AWS::Glue::ConnectionType, CfnCrawler ↔ AWS::Glue::Crawler, CfnCustomEntityType ↔ AWS::Glue::CustomEntityType, CfnDataCatalogEncryptionSettings ↔ AWS::Glue::DataCatalogEncryptionSettings, CfnDataQualityRuleset ↔ AWS::Glue::DataQualityRuleset, CfnDatabase ↔ AWS::Glue::Database, CfnDevEndpoint ↔ AWS::Glue::DevEndpoint, CfnIdentityCenterConfiguration ↔ AWS::Glue::IdentityCenterConfiguration, CfnIntegration ↔ AWS::Glue::Integration, CfnIntegrationResourceProperty ↔ AWS::Glue::IntegrationResourceProperty, CfnJob ↔ AWS::Glue::Job, CfnMLTransform ↔ AWS::Glue::MLTransform, CfnPartition ↔ AWS::Glue::Partition, CfnRegistry ↔ AWS::Glue::Registry, CfnSchema ↔ AWS::Glue::Schema, CfnSchemaVersion ↔ AWS::Glue::SchemaVersion, CfnSchemaVersionMetadata ↔ AWS::Glue::SchemaVersionMetadata, CfnSecurityConfiguration ↔ AWS::Glue::SecurityConfiguration, CfnSession ↔ AWS::Glue::Session, CfnTable ↔ AWS::Glue::Table, CfnTableOptimizer ↔ AWS::Glue::TableOptimizer, CfnTrigger ↔ AWS::Glue::Trigger, CfnUsageProfile ↔ AWS::Glue::UsageProfile, CfnUserDefinedFunction ↔ AWS::Glue::UserDefinedFunction, CfnWorkflow ↔ AWS::Glue::Workflow
+- Adapted (not in the official docs): in the RDS JDBC `Connection` example the source sets `JDBC_ENFORCE_SSL: "false"`; changed to `"true"` so the connection enforces SSL (the target database must support SSL).
 - Caution: the examples use identifiers such as `123456789012` and `arn:aws:glue:us-east-1:123456789012:catalog/my-catalog-id` as placeholders; set `removalPolicy: RemovalPolicy.DESTROY` (the Catalog example) only for disposable resources, because deleting the stack then deletes the resource.
 - Caution: the link to the prior version of the module in the first section points to the `aws/aws-cdk` repository on GitHub (tag v2.51.1) and is kept as written; it is not a page of this skill.
 - Distance: Amazon Glue Data Catalog and ETL jobs correspond to the Google Cloud skills gcp-knowledge-catalog and gcp-data-pipelines; Amazon S3 and Lambda are the aws-s3 and aws-lambda skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

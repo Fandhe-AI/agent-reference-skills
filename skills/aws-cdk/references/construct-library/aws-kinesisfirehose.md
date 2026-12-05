@@ -912,6 +912,7 @@ fn.grantInvoke(deliveryStream);
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesisfirehose-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source inconsistency: the section "Data Processing/Transformation" says the construct library "currently only supports data" transformation with AWS Lambda and some built-in processors and links issue #15501 for record format conversion; the "Data Format Conversion" section of the same README documents `dataFormatConversion` (JSON to Parquet or ORC) for S3 destinations. Both are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnDeliveryStream ↔ AWS::KinesisFirehose::DeliveryStream
 - Caution: the destination examples set `removalPolicy: cdk.RemovalPolicy.DESTROY` on buckets, log groups and keys, which deletes them with the stack; use it only for disposable resources. The Lambda policy example uses `Resource: ['*']`; narrow it in real use. `apiKey` in the HTTP endpoint example is a `secretsmanager.Secret` declaration, not a literal secret value, so keep real keys in Secrets Manager.
