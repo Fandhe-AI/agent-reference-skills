@@ -44,6 +44,7 @@ aws identitystore update-user \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/edituser.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/edituser.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source inconsistency: the official sample passes `--operations` a single JSON object, while the Identity Store model (`UpdateUser` `Operations` is `list<AttributeOperation>`, 1..100 items; see [identitystore operations](../api/identitystore/operations-1.md)) and the AWS CLI reference (https://docs.aws.amazon.com/cli/latest/reference/identitystore/update-user.html) type it as a list, so a list form such as `'[{"AttributePath":"nickName","AttributeValue":"Johnny"}]'` is expected to pass CLI parameter validation. The sample above is kept verbatim.
 
 ## Related
 
