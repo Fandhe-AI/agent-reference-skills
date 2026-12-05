@@ -118,10 +118,12 @@ For flow logs targeting TransitGateway and TransitGatewayAttachment, specifying 
 
 You can also custom format flow logs.
 
+Adapted (not in the official docs): each `addFlowLog` call uses a unique construct ID, because calling it three times with the same ID on one VPC fails synthesis with a duplicate construct ID error; the three variants are alternatives to each other.
+
 ```ts
 const vpc = new ec2.Vpc(this, 'Vpc');
 
-vpc.addFlowLog('FlowLog', {
+vpc.addFlowLog('FlowLogCustom', {
   logFormat: [
     ec2.LogFormat.DST_PORT,
     ec2.LogFormat.SRC_PORT,
@@ -129,7 +131,7 @@ vpc.addFlowLog('FlowLog', {
 });
 
 // If you just want to add a field to the default field
-vpc.addFlowLog('FlowLog', {
+vpc.addFlowLog('FlowLogDefaultPlus', {
   logFormat: [
     ec2.LogFormat.VERSION,
     ec2.LogFormat.ALL_DEFAULT_FIELDS,
@@ -137,7 +139,7 @@ vpc.addFlowLog('FlowLog', {
 });
 
 // If AWS CDK does not support the new fields
-vpc.addFlowLog('FlowLog', {
+vpc.addFlowLog('FlowLogNewField', {
   logFormat: [
     ec2.LogFormat.SRC_PORT,
     ec2.LogFormat.custom('${new-field}'),
@@ -270,7 +272,7 @@ For common scripts, `text/x-shellscript; charset="utf-8"` can be used as content
 
 In order to create archive the `MultipartUserData` has to be instantiated. Than, user can add parts to multipart archive using `addPart`. The `MultipartBody` contains methods supporting creation of body parts.
 
-If the very custom part is required, it can be created using `MultipartUserData.fromRawBody`, in this case full control over content type,
+If the very custom part is required, it can be created using `MultipartBody.fromRawBody`, in this case full control over content type,
 transfer encoding, and body properties is given to the user.
 
 Below is an example for creating multipart user data with single body part responsible for installing `awscli` and configuring maximum size
@@ -580,6 +582,8 @@ new ec2.Instance(this, 'Instance', {
 - Adapted (not in the official docs): the User Data example (`setupCommands.addCommands`) contained two stray Japanese characters after `Packages installed` in the command string; they are removed, and `sudo` is dropped because user data runs as root, so that the command reads `yum install awscli && echo Packages installed > /var/tmp/setup`.
 - Corrected from the official docs: the hibernation prerequisites link in the source points to the Nitro Enclaves requirements page; it is replaced by the EC2 hibernation prerequisites page (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html).
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: `fromRawBody` is a static method of `MultipartBody`, not `MultipartUserData`; the text now names `MultipartBody.fromRawBody`.
+- Adapted from the official docs: the Custom Formatting example gives each `addFlowLog` call a unique construct ID (`FlowLogCustom`, `FlowLogDefaultPlus`, `FlowLogNewField`); the source reuses `FlowLog`, which collides on a single VPC.
 
 ## Related
 

@@ -407,7 +407,7 @@ The VPC spans a supernet IP range, which contains the non-overlapping IPs of its
 - You specify an IP range directly by specifying a CIDR
 - You allocate an IP range of a given size automatically from AWS IPAM
 
-By default the Vpc will allocate the `10.0.0.0/16` address range which will be exhaustively spread across all subnets in the subnet configuration. This behavior can be changed by passing an object that implements `IIpAddresses` to the `ipAddress` property of a Vpc. See the subsequent sections for the options.
+By default the Vpc will allocate the `10.0.0.0/16` address range which will be exhaustively spread across all subnets in the subnet configuration. This behavior can be changed by passing an object that implements `IIpAddresses` to the `ipAddresses` property of a Vpc. See the subsequent sections for the options.
 
 Be aware that if you don't explicitly reserve subnet groups in `subnetConfiguration`, the address space will be fully allocated! If you predict you may need to add more subnet groups later, add them early on and set `reserved: true` (see the "Advanced Subnet Configuration" section for more information).
 
@@ -1240,6 +1240,7 @@ const genericWindows = ec2.MachineImage.genericWindows({
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the comment in the subnet `cidrMask` example says `- 2 reserved addresses = 254`; AWS reserves 5 addresses in each subnet (the first four and the last one), so a /24 subnet has 251 usable addresses and the comment is written as `- 5 reserved addresses = 251` (https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html).
 - Adapted (not in the official docs): the custom User Data NAT instance example created `userData` but never passed it to the provider; `userData,` is added to the `NatProvider.instanceV2` properties so that the commands are applied to the NAT instances. Pinned links point to the tag v2.278.0 (the `get availabilityZones()` link uses the v2 path `packages/aws-cdk-lib/core/lib/stack.ts`).
+- Corrected from the official docs: the source text names the Vpc property `ipAddress`; the property is `ipAddresses` (as used in the code examples that follow), so the text now says `ipAddresses`.
 
 ## Related
 
