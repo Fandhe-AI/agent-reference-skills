@@ -483,6 +483,8 @@ docClient.get(params, function (err, data) {
 **SDK for Python (Boto3)**  
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/dynamodb#code-examples). 
 
+Adapted (not in the official docs): `GetItem` omits `Item` when no item matches, so `response.get("Item")` replaces `response["Item"]`, and `ConsistentRead=True` is set so a read right after a write sees it.
+
 ```python
 class Movies:
     """Encapsulates an Amazon DynamoDB table of movie data.
@@ -526,7 +528,9 @@ class Movies:
         :return: The data about the requested movie.
         """
         try:
-            response = self.table.get_item(Key={"year": year, "title": title})
+            response = self.table.get_item(
+                Key={"year": year, "title": title}, ConsistentRead=True
+            )
         except ClientError as err:
             logger.error(
                 "Couldn't get movie %s from table %s. Here's why: %s: %s",
@@ -537,7 +541,7 @@ class Movies:
             )
             raise
         else:
-            return response["Item"]
+            return response.get("Item")
 ```
 - For API details, see [GetItem](https://docs.aws.amazon.com/goto/boto3/dynamodb-2012-08-10/GetItem) in *AWS SDK for Python (Boto3) API Reference*. 
 
@@ -547,6 +551,7 @@ To update the data in your table, proceed to [Step 4: Update data in a DynamoDB 
 
 ## Notes
 
+- Adapted from the official docs: the Python `get_movie` example uses `response.get("Item")` (returns `None` when no item matches) and `ConsistentRead=True` instead of `response["Item"]` with the default eventually consistent read.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted: the GetItem and PartiQL SELECT outputs show `Awards` as `"N": "10"` (the source shows `"S"`), matching the number stored by the earlier steps.

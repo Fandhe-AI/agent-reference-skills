@@ -81,6 +81,8 @@ aws dynamodb create-table ^
 
 Using `create-table` returns the following sample result.
 
+Adapted (not in the official docs): the source sample shows provisioned capacity of 5 and has an extra closing brace; it is changed to match the `PAY_PER_REQUEST` request (capacity units 0, `BillingModeSummary` added) and the extra brace is removed.
+
 ```JSON
 {
     "TableDescription": {
@@ -109,18 +111,20 @@ Using `create-table` returns the following sample result.
         "CreationDateTime": "2023-03-29T12:11:43.379000-04:00",
         "ProvisionedThroughput": {
             "NumberOfDecreasesToday": 0,
-            "ReadCapacityUnits": 5,
-            "WriteCapacityUnits": 5
+            "ReadCapacityUnits": 0,
+            "WriteCapacityUnits": 0
         },
         "TableSizeBytes": 0,
         "ItemCount": 0,
         "TableArn": "arn:aws:dynamodb:us-east-1:111122223333:table/Music",
         "TableId": "60abf404-1839-4917-a89b-a8b0ab2a1b87",
+        "BillingModeSummary": {
+            "BillingMode": "PAY_PER_REQUEST"
+        },
         "TableClassSummary": {
             "TableClass": "STANDARD"
         }
     }
-}
 }
 ```
 
@@ -347,6 +351,7 @@ function aws_cli_error_log() {
 
 ## Notes
 
+- Adapted from the official docs: the `create-table` sample output is aligned with the `PAY_PER_REQUEST` request (0 capacity units, `BillingModeSummary`) and the stray closing brace is removed.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Part 1 of 3 of https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.html
 - Dropped languages: .NET, C++ (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
