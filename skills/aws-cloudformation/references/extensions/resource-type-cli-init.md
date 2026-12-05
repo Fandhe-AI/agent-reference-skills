@@ -24,6 +24,12 @@ By default, `init` generates the extension project in the current directory.
 $ cfn init [--force]
 ```
 
+### Options
+
+`--force`
+
+Force project files to be overwritten.
+
 ### Output
 
 The `init` command launches a wizard that walks you through setting up the project, including specifying the extension name.
@@ -33,20 +39,17 @@ Initializing new project
 Do you want to develop a new resource(r) or a module(m) or a hook(h)?
 ```
 
-## Options / Props
-
-| Name | Description | Default |
-| --- | --- | --- |
-| `--force` | Force project files to be overwritten. | — |
-
 ### Global parameters
 
 The following parameters can be used with any CloudFormation CLI command.
 
-| Name | Description | Default |
-| --- | --- | --- |
-| `-h`, `--help` | Shows the help message and exits. | — |
-| `-v`, `--verbose` | Increase the output verbosity and can specify multiple times. | — |
+`-h`, `--help`
+
+Shows the help message and exits.
+
+`-v`, `--verbose`
+
+Increase the output verbosity and can specify multiple times.
 
 ## Notes
 

@@ -152,7 +152,7 @@ You can update your runtime by modifying parameters in the `.rpdk-config` and `t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/runtime-update.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/runtime-update.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
-- Dropped languages: Java, Go (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only). Omitted: the `Upgrading the Java runtime` and `Upgrading the Go runtime` sections.
+- Omitted: the `Upgrading the Java runtime` and `Upgrading the Go runtime` sections; aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only (decision 2026-12-02).
 - `{{resolve:ssm-secure:...}}` in the code blocks is a CloudFormation dynamic reference that is resolved at run time and must be kept as written. Replace only the parameter names and values with your own.
 
 ## Related

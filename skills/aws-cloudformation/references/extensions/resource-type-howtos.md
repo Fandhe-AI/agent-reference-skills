@@ -74,6 +74,8 @@ Use the `allOf`, `oneOf`, or `anyOf` elements to encapsulate complex logic in yo
 
 In the example below, if `whitelist` is specified for the Forward property in your resource, then the `WhitelistedNames` property must also be specified.
 
+Adapted (not in the official docs): both conditions are placed in the same `oneOf` array.
+
 ```json
 "properties": {
 "Cookies": {

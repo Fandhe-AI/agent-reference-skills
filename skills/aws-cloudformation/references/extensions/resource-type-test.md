@@ -132,9 +132,9 @@ Using an override file enables you to overwrite input values for specific resour
 
 Because the input data specified in the `overrides.json` file is used by the CloudFormation CLI during testing of create and update operations, you can't include input values for create-only properties in the file, as this would lead to contract test failures during update operations. For more information, see [createOnlyProperties](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html#schema-properties-createonlyproperties).
 
-Adapted (not in the official docs): the keys below are written as JSON Pointers (`/SubnetId`).
-
 To override the input data used for specific properties during contract testing, add an `overrides.json` file to the root directory of your resource type project. The `overrides.json` file should contain only the resource properties to be used in testing. Use the following syntax:
+
+Adapted (not in the official docs): the `overrides.json` key is written as a JSON Pointer, as in the walkthrough page.
 
 ```json
 {
@@ -145,6 +145,8 @@ To override the input data used for specific properties during contract testing,
 ```
 
 For example:
+
+Adapted (not in the official docs): the `overrides.json` key is written as a JSON Pointer, as in the walkthrough page.
 
 ```json
 {
@@ -176,10 +178,12 @@ Outputs:
 
 You could then specify that export value as input data using the export value name using the following syntax:
 
+Adapted (not in the official docs): the `overrides.json` key is written as a JSON Pointer, as in the walkthrough page.
+
 ```json
 {
   "CREATE": {
-    "SubnetId": "{{SubnetExport}}"
+    "/SubnetId": "{{SubnetExport}}"
   }
 }
 ```
@@ -394,7 +398,7 @@ For more information about testing using the AWS SAM CLI, see [Testing and Debug
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the `credentials` examples contain `#` comment lines, and one output example uses `<...>` type placeholders).
 - Safety: the policy examples on this page that `Allow` actions on `"Resource": "*"` are intentionally broad; narrow the actions and resources before real use.
 - Distance: the `docker` skill covers Docker itself; this page uses a Docker container only to run the `--v2` contract tests.
-- Corrected from the official docs: `overrides.json` keys are JSON Pointers (`/SubnetId`, not `SubnetId`), as in the walkthrough page.
+- Corrected from the official docs: the source says "SubnetId"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-walkthrough.html (retrieved 2026-12-02) shows `"/SubnetId"` as the `overrides.json` key (the syntax example `property_name` and both `overrides.json` examples on this page use the JSON Pointer form here), and the CloudFormation CLI v0.2.41 source (commit 232d2983fcba15ff8f7da026c116efa51f5ae486, `src/rpdk/core/test.py`, `get_overrides`) decodes each key as a JSON Pointer. The keys in `inputs` files stay plain property names (`SubnetId`).
 
 ## Related
 

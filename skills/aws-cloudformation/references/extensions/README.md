@@ -27,5 +27,5 @@
 | init | The `init` command launches a wizard that walks you through setting up your project. | [resource-type-cli-init.md](./resource-type-cli-init.md) |
 | generate | The `generate` command generates code based on the project and appropriate extension type schema. | [resource-type-cli-generate.md](./resource-type-cli-generate.md) |
 | validate | Validates a project's specification against the appropriate extension schema. | [resource-type-cli-validate.md](./resource-type-cli-validate.md) |
-| invoke | Performs contract tests on the specified handler of an extension type. | [resource-type-cli-invoke.md](./resource-type-cli-invoke.md) |
+| invoke | Use the `invoke` command to test a single handler. | [resource-type-cli-invoke.md](./resource-type-cli-invoke.md) |
 | test | Performs contract tests on the handlers of an extension type. | [resource-type-cli-test.md](./resource-type-cli-test.md) |

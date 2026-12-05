@@ -92,6 +92,8 @@ When you initiate the resource type project, an example resource type schema fil
 
    As we'll see later in the walkthrough, creating a WordPress site actually requires more information than represented in our resource model. However, we'll be handling that information on behalf of the user in the code for the resource `create` handler.
 
+   Adapted (not in the official docs): the `SubnetId` pattern is anchored and uses 8 or 17 hex digits.
+
    ```json
    {
      "typeName": "Example::Testing::WordPress",
