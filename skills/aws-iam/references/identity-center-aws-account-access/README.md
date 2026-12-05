@@ -1,0 +1,27 @@
+# identity-center-aws-account-access
+
+| Name | Description | Path |
+| --- | --- | --- |
+| Configure access to AWS accounts | Organization instances of IAM Identity Center are integrated with AWS Organizations. | [manage-your-accounts.md](./manage-your-accounts.md) |
+| Delegated administration | Delegated administration provides a convenient way for assigned users in a registered member account to perform most IAM Identity Center administrative tasks. | [delegated-admin.md](./delegated-admin.md) |
+| Register a member account | To configure delegated administration, you must first register a member account in your organization as a delegated administrator. | [delegated-admin-how-to-register.md](./delegated-admin-how-to-register.md) |
+| Deregister a member account | You can only deregister a member account while signed in with credentials from the management account. | [delegated-admin-how-to-deregister.md](./delegated-admin-how-to-deregister.md) |
+| Assign user or group access to AWS accounts | Use the following procedure to assign single sign-on access to users and groups in your connected directory and use permission sets to determine their level of access. | [assignusers.md](./assignusers.md) |
+| Revoke user access | General procedure for revoking an active IAM Identity Center permission set session. | [revoke-user-permissions.md](./revoke-user-permissions.md) |
+| Delegate who can assign single sign-on access to users and groups in the management account | Assigning single sign-on access to the management account using the IAM Identity Center console is a privileged action. | [howtodelegatessoaccess.md](./howtodelegatessoaccess.md) |
+| Manage AWS accounts with permission sets | A permission set is a template that you create and maintain that defines a collection of one or more [IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html). | [permissionsetsconcept.md](./permissionsetsconcept.md) |
+| Predefined permissions for AWS managed policies | You can create a predefined permission set with AWS managed policies. | [permissionsetpredefined.md](./permissionsetpredefined.md) |
+| Custom permissions for AWS managed and customer managed policies | You can create a permission set with Custom permissions, combining any of the AWS managed and customer managed policies that you have in AWS Identity and Access Management (IAM) along with inline policies. | [permissionsetcustom.md](./permissionsetcustom.md) |
+| Create, manage, and delete permission sets | Permission sets define the level of access that users and groups have to an AWS account. | [permissionsets.md](./permissionsets.md) |
+| Create a permission set | Use IAM Identity Center to create a permission set that defines the level of access for users and groups. | [howtocreatepermissionset.md](./howtocreatepermissionset.md) |
+| View and change a permission set | Use AWS IAM Identity Center console to view and change a permission set for IAM Identity Center users and groups. | [howtoviewandchangepermissionset.md](./howtoviewandchangepermissionset.md) |
+| Use IAM policies in permission sets | In Create a permission set, you learned how to add policies, including customer managed policies and permissions boundaries, to a permission set. | [howtocmp.md](./howtocmp.md) |
+| Remove permission sets in IAM Identity Center | You can remove a permission set from IAM Identity Center users and groups in the IAM Identity Center console. | [howtoremovepermissionset.md](./howtoremovepermissionset.md) |
+| Delete permission sets in IAM Identity Center | Before you can delete a permission set from IAM Identity Center, you should remove it from all AWS accounts that use the permission set. | [howtodeletepermissionset.md](./howtodeletepermissionset.md) |
+| Set session duration for AWS accounts | For each permission set, you can specify a session duration to control the length of time that a user can be signed in to an AWS account. | [howtosessionduration.md](./howtosessionduration.md) |
+| Set relay state for quick access to the AWS Management Console | Learn how to set and manage the relay state in IAM Identity Center to direct users to specific Amazon Web Services after login. | [howtopermrelaystate.md](./howtopermrelaystate.md) |
+| Use a Deny policy to revoke active user permissions | You might need to revoke an IAM Identity Center user’s access to AWS accounts while the user is actively using a permission set. | [prereqs-revoking-user-permissions.md](./prereqs-revoking-user-permissions.md) |
+| Referencing permission sets in resource policies, Amazon EKS Cluster config maps, and AWS KMS key policies | When you assign a permission set to an AWS account, IAM Identity Center creates a role with a name that begins with AWSReservedSSO_. | [referencingpermissionsets.md](./referencingpermissionsets.md) |
+| Attribute-based access control | Attribute-based access control (ABAC) is an authorization strategy that defines permissions based on attributes. | [abac.md](./abac.md) |
+| Checklist: Configuring ABAC in AWS using IAM Identity Center | This checklist includes the configuration tasks that are necessary to prepare your AWS resources and to set up IAM Identity Center for ABAC access. | [abac-checklist.md](./abac-checklist.md) |
+| Attributes for access control | For example, suppose you want to assign access to S3 buckets based on department names. | [attributesforaccesscontrol.md](./attributesforaccesscontrol.md) |
