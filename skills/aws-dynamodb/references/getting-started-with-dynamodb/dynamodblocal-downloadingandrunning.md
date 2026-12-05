@@ -81,6 +81,8 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
 
 1. Copy the following code to a file and save it as `docker-compose.yml`. 
 
+   Adapted (not in the official docs): the DynamoDB local port mapping is bound to `127.0.0.1` instead of the source's `8000:8000` so the unauthenticated endpoint is not published on every network interface.
+
    ```yaml
    services:
     dynamodb-local:
@@ -88,7 +90,7 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
       image: "amazon/dynamodb-local:latest"
       container_name: dynamodb-local
       ports:
-        - "8000:8000"
+        - "127.0.0.1:8000:8000"
       volumes:
         - "./docker/dynamodb:/home/dynamodblocal/data"
       working_dir: /home/dynamodblocal
@@ -96,6 +98,8 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
 
     If you want your application and DynamoDB local to be in separate containers, use the following yaml file. 
 
+   Adapted (not in the official docs): the DynamoDB local port mapping is bound to `127.0.0.1` instead of the source's `8000:8000` so the unauthenticated endpoint is not published on every network interface.
+
    ```yaml
    services:
     dynamodb-local:
@@ -103,7 +107,7 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
       image: "amazon/dynamodb-local:latest"
       container_name: dynamodb-local
       ports:
-        - "8000:8000"
+        - "127.0.0.1:8000:8000"
       volumes:
         - "./docker/dynamodb:/home/dynamodblocal/data"
       working_dir: /home/dynamodblocal
@@ -125,6 +129,8 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
 
     To use with your own application image, replace the `image` value in the example below with that of your application. 
 
+   Adapted (not in the official docs): the DynamoDB local port mapping is bound to `127.0.0.1` instead of the source's `8000:8000` so the unauthenticated endpoint is not published on every network interface.
+
    ```yaml
    services:
     dynamodb-local:
@@ -132,7 +138,7 @@ java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -version
       image: "amazon/dynamodb-local:latest"
       container_name: dynamodb-local
       ports:
-        - "8000:8000"
+        - "127.0.0.1:8000:8000"
       volumes:
         - "./docker/dynamodb:/home/dynamodblocal/data"
       working_dir: /home/dynamodblocal
@@ -304,7 +310,7 @@ If you prefer to use the Amazon DynamoDB web service instead, see [Setting up Dy
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Setting up DynamoDB local (downloadable version)" (decision 2026-12-02).
 - Source inconsistency: the source says "DynamoDB v3.x is recommended for your local testing and development use."; the download links on the same page (retrieved 2026-12-02) point to the `v2.x/dynamodb_local_latest.tar.gz` and `v2.x/dynamodb_local_latest.zip` paths while its Maven examples use version `3.3.2`. This skill does not verify which version those archives contain.
-- Caution: the Docker Compose examples publish `8000:8000` and `8080:8080` without a host address (the Starting extenddb-dev page of this skill explains that a bare `-p` publishes the port on every network interface of the host), and DynamoDB local accepts any credentials (the Signing requests page of this skill says the downloadable version of DynamoDB does not verify SigV4), so run these examples only on a trusted local machine; the examples are kept as in the source.
+- Adapted: the DynamoDB local port mapping is bound to `127.0.0.1:8000:8000` (the source has `8000:8000`). Caution: the Docker Compose examples publish `8080:8080` without a host address (the Starting extenddb-dev page of this skill explains that a bare `-p` publishes the port on every network interface of the host), and DynamoDB local accepts any credentials (the Signing requests page of this skill says the downloadable version of DynamoDB does not verify SigV4), so run these examples only on a trusted local machine; the examples are kept as in the source.
 - Caution: `amazon/dynamodb-local:latest` is a mutable image tag, and `fakeMyKeyId`, `fakeSecretAccessKey`, `fakeRegion`, `DUMMYIDEXAMPLE` and `DUMMYEXAMPLEKEY` are dummy values for DynamoDB local; do not put real AWS credentials in these files.
 - Omitted: the sentence "DynamoDB local is available as a download (requires JRE), as an Apache Maven dependency, or as a Docker image." of the merged section, because its three links point to sections of this page.
 - Docker and Docker Compose themselves are covered by the docker skill; this skill covers DynamoDB local and ExtendDB only.

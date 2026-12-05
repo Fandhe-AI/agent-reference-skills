@@ -150,10 +150,12 @@ Once the table is in `ACTIVE` status, it's considered best practice to enable [P
 
 **Linux**
 
+Adapted (not in the official docs): the source has a space after each line-continuation backslash, which breaks the continuation in a shell; the trailing spaces are removed.
+
 ```
-aws dynamodb update-continuous-backups \ 
-    --table-name Music \ 
-    --point-in-time-recovery-specification \ 
+aws dynamodb update-continuous-backups \
+    --table-name Music \
+    --point-in-time-recovery-specification \
         PointInTimeRecoveryEnabled=true
 ```
 
@@ -349,6 +351,7 @@ function aws_cli_error_log() {
 - Part 1 of 3 of https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-1.html
 - Dropped languages: .NET, C++ (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The account IDs (`111122223333`) in the sample output and ARNs are the page's own placeholders, not real accounts.
+- Adapted: the trailing spaces after the line-continuation backslashes in the Linux point-in-time recovery command are removed.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Table details **"; the space just inside the emphasis marker was removed (MD037); the wording is unchanged.

@@ -120,36 +120,38 @@ aws dynamodb put-item ^
 
 #### PartiQL for DynamoDB
 
+Adapted (not in the official docs): `Awards` is written as a number literal instead of the source's string so it has the same `N` type as the console and `put-item` paths.
+
 **Linux**
 
 ```
 aws dynamodb execute-statement --statement "INSERT INTO Music  \
                 VALUE  \
-                {'Artist':'No One You Know','SongTitle':'Call Me Today', 'AlbumTitle':'Somewhat Famous', 'Awards':'1'}"
+                {'Artist':'No One You Know','SongTitle':'Call Me Today', 'AlbumTitle':'Somewhat Famous', 'Awards':1}"
 
 aws dynamodb execute-statement --statement "INSERT INTO Music  \
                 VALUE  \
-                {'Artist':'No One You Know','SongTitle':'Howdy', 'AlbumTitle':'Somewhat Famous', 'Awards':'2'}"
+                {'Artist':'No One You Know','SongTitle':'Howdy', 'AlbumTitle':'Somewhat Famous', 'Awards':2}"
 
 aws dynamodb execute-statement --statement "INSERT INTO Music  \
                 VALUE  \
-                {'Artist':'Acme Band','SongTitle':'Happy Day', 'AlbumTitle':'Songs About Life', 'Awards':'10'}"
+                {'Artist':'Acme Band','SongTitle':'Happy Day', 'AlbumTitle':'Songs About Life', 'Awards':10}"
                             
 aws dynamodb execute-statement --statement "INSERT INTO Music  \
                 VALUE  \
-                {'Artist':'Acme Band','SongTitle':'PartiQL Rocks', 'AlbumTitle':'Another Album Title', 'Awards':'8'}"
+                {'Artist':'Acme Band','SongTitle':'PartiQL Rocks', 'AlbumTitle':'Another Album Title', 'Awards':8}"
 ```
 
 **Windows CMD**
 
 ```
-aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'No One You Know','SongTitle':'Call Me Today', 'AlbumTitle':'Somewhat Famous', 'Awards':'1'}"
+aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'No One You Know','SongTitle':'Call Me Today', 'AlbumTitle':'Somewhat Famous', 'Awards':1}"
 
-aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'No One You Know','SongTitle':'Howdy', 'AlbumTitle':'Somewhat Famous', 'Awards':'2'}"
+aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'No One You Know','SongTitle':'Howdy', 'AlbumTitle':'Somewhat Famous', 'Awards':2}"
 
-aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'Acme Band','SongTitle':'Happy Day', 'AlbumTitle':'Songs About Life', 'Awards':'10'}"
+aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'Acme Band','SongTitle':'Happy Day', 'AlbumTitle':'Songs About Life', 'Awards':10}"
                             
-aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'Acme Band','SongTitle':'PartiQL Rocks', 'AlbumTitle':'Another Album Title', 'Awards':'8'}"
+aws dynamodb execute-statement --statement "INSERT INTO Music VALUE {'Artist':'Acme Band','SongTitle':'PartiQL Rocks', 'AlbumTitle':'Another Album Title', 'Awards':8}"
 ```
 
 For more information about writing data with PartiQL, see [PartiQL insert statements](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.insert.html).
@@ -315,12 +317,14 @@ function aws_cli_error_log() {
 **Example 1: To add an item to a table**  
 The following `put-item` example adds a new item to the *MusicCollection* table.  
 
+Adapted (not in the official docs): the source marks placeholders with double curly braces (`{{...}}`), which the AWS CLI does not substitute; the braces are removed so the command is runnable.
+
 ```
 aws dynamodb put-item \
-    --table-name {{MusicCollection}} \
-    --item {{file://item.json}} \
-    --return-consumed-capacity {{TOTAL}} \
-    --return-item-collection-metrics {{SIZE}}
+    --table-name MusicCollection \
+    --item file://item.json \
+    --return-consumed-capacity TOTAL \
+    --return-item-collection-metrics SIZE
 ```
 Contents of `item.json`:  
 
@@ -356,14 +360,16 @@ For more information, see [Writing an Item](https://docs.aws.amazon.com/amazondy
 **Example 2: To conditionally overwrite an item in a table**  
 The following `put-item` example overwrites an existing item in the `MusicCollection` table only if that existing item has an `AlbumTitle` attribute with a value of `Greatest Hits`. The command returns the previous value of the item.  
 
+Adapted (not in the official docs): the source marks placeholders with double curly braces (`{{...}}`), which the AWS CLI does not substitute; the braces are removed so the command is runnable.
+
 ```
 aws dynamodb put-item \
-    --table-name {{MusicCollection}} \
-    --item {{file://item.json}} \
-    --condition-expression {{"#A = :A"}} \
-    --expression-attribute-names {{file://names.json}} \
-    --expression-attribute-values {{file://values.json}} \
-    --return-values {{ALL_OLD}}
+    --table-name MusicCollection \
+    --item file://item.json \
+    --condition-expression "#A = :A" \
+    --expression-attribute-names file://names.json \
+    --expression-attribute-values file://values.json \
+    --return-values ALL_OLD
 ```
 Contents of `item.json`:  
 
@@ -575,6 +581,8 @@ class Movies:
 **SDK for Rust**  
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/rustv1/examples/dynamodb#code-examples). 
 
+Adapted (not in the official docs): PutItem returns no attributes unless `ReturnValues` is set, so the source's `resp.attributes().unwrap()` panics on success; the returned values are built from the values that were sent, and the attribute name is no longer looked up as `p_type` (it is stored as `account_type`).
+
 ```rust
 pub async fn add_item(client: &Client, item: Item, table: &String) -> Result<ItemOut, Error> {
     let user_av = AttributeValue::S(item.username);
@@ -586,23 +594,21 @@ pub async fn add_item(client: &Client, item: Item, table: &String) -> Result<Ite
     let request = client
         .put_item()
         .table_name(table)
-        .item("username", user_av)
-        .item("account_type", type_av)
-        .item("age", age_av)
-        .item("first_name", first_av)
-        .item("last_name", last_av);
+        .item("username", user_av.clone())
+        .item("account_type", type_av.clone())
+        .item("age", age_av.clone())
+        .item("first_name", first_av.clone())
+        .item("last_name", last_av.clone());
 
     println!("Executing request [{request:?}] to add item...");
 
-    let resp = request.send().await?;
+    request.send().await?;
 
-    let attributes = resp.attributes().unwrap();
-
-    let username = attributes.get("username").cloned();
-    let first_name = attributes.get("first_name").cloned();
-    let last_name = attributes.get("last_name").cloned();
-    let age = attributes.get("age").cloned();
-    let p_type = attributes.get("p_type").cloned();
+    let username = Some(user_av);
+    let first_name = Some(first_av);
+    let last_name = Some(last_av);
+    let age = Some(age_av);
+    let p_type = Some(type_av);
 
     println!(
         "Added user {:?}, {:?} {:?}, age {:?} as {:?} user",
@@ -628,6 +634,8 @@ After writing data to your table, proceed to [Step 3: Read data from a DynamoDB 
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted: the Rust example builds its result from the sent values instead of `resp.attributes().unwrap()` (PutItem returns no attributes without `ReturnValues`), and the `Awards` value in the PartiQL INSERT statements is a number literal (`'Awards':1`) instead of the source's string (`'Awards':'1'`) so it matches the `N` type stored by the console and `put-item` paths.
+- Adapted: the double curly braces (`{{...}}`) around CLI placeholder values in the source are removed because the AWS CLI does not substitute them.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related

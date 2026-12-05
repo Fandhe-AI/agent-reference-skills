@@ -58,7 +58,7 @@ Using `get-item` returns the following sample result.
             "S": "Songs About Life"
         },
         "Awards": {
-            "S": "10"
+            "N": "10"
         },
         "Artist": {
             "S": "Acme Band"
@@ -270,11 +270,13 @@ function aws_cli_error_log() {
 **Example 1: To read an item in a table**  
 The following `get-item` example retrieves an item from the `MusicCollection` table. The table has a hash-and-range primary key (`Artist` and `SongTitle`), so you must specify both of these attributes. The command also requests information about the read capacity consumed by the operation.  
 
+Adapted (not in the official docs): the source marks placeholders with double curly braces (`{{...}}`), which the AWS CLI does not substitute; the braces are removed so the command is runnable.
+
 ```
 aws dynamodb get-item \
-    --table-name {{MusicCollection}} \
-    --key {{file://key.json}} \
-    --return-consumed-capacity {{TOTAL}}
+    --table-name MusicCollection \
+    --key file://key.json \
+    --return-consumed-capacity TOTAL
 ```
 Contents of `key.json`:  
 
@@ -309,12 +311,14 @@ For more information, see [Reading an Item](https://docs.aws.amazon.com/amazondy
 **Example 2: To read an item using a consistent read**  
 The following `get-item` example retrieves an item from the `MusicCollection` table using strongly consistent reads.  
 
+Adapted (not in the official docs): the source marks placeholders with double curly braces (`{{...}}`), which the AWS CLI does not substitute; the braces are removed so the command is runnable.
+
 ```
 aws dynamodb get-item \
-    --table-name {{MusicCollection}} \
-    --key {{file://key.json}} \
+    --table-name MusicCollection \
+    --key file://key.json \
     --consistent-read \
-    --return-consumed-capacity {{TOTAL}}
+    --return-consumed-capacity TOTAL
 ```
 Contents of `key.json`:  
 
@@ -349,12 +353,14 @@ For more information, see [Reading an Item](https://docs.aws.amazon.com/amazondy
 **Example 3: To retrieve specific attributes of an item**  
 The following `get-item` example uses a projection expression to retrieve only three attributes of the desired item.  
 
+Adapted (not in the official docs): the source marks placeholders with double curly braces (`{{...}}`), which the AWS CLI does not substitute; the braces are removed so the command is runnable.
+
 ```
 aws dynamodb get-item \
-    --table-name {{ProductCatalog}} \
-    --key '{{{"Id": {"N": "102"}}}}' \
-    --projection-expression {{"#T, #C, #P"}} \
-    --expression-attribute-names {{file://names.json}}
+    --table-name ProductCatalog \
+    --key '{"Id": {"N": "102"}}' \
+    --projection-expression "#T, #C, #P" \
+    --expression-attribute-names file://names.json
 ```
 Contents of `names.json`:  
 
@@ -541,6 +547,8 @@ To update the data in your table, proceed to [Step 4: Update data in a DynamoDB 
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted: the GetItem output shows `Awards` as `"N": "10"` (the source shows `"S"`), matching the number stored by the earlier steps.
+- Adapted: the double curly braces (`{{...}}`) around CLI placeholder values in the source are removed because the AWS CLI does not substitute them.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
