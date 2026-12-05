@@ -66,7 +66,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:::access-grants/{{instance-id}}"
+                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
                           ]
                       }
                   }
@@ -91,7 +91,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:::access-grants/{{instance-id}}"
+                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
                           ]
                       }
                   }
@@ -111,7 +111,7 @@ Before you can get started with this tutorial, you'll need to set up the followi
                       },
                       "ArnEquals": {
                           "s3:AccessGrantsInstanceArn": [
-                          "arn:aws:s3:::access-grants/{{instance-id}}"
+                          "arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default"
                           ]
                       }
                   }
@@ -207,7 +207,7 @@ If you have an Amazon S3 Access Grants instance with a registered location and y
 - Omitted: the JSON tab label and divider lines of the source; the label is kept as an italic `*JSON*` line before each policy.
 - Corrected from the official docs: the source says "\"Resource\": \"*\""; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html (retrieved 2026-12-02) states that the `Principal` element is used in a role trust policy to specify who can assume the role, and https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html (retrieved 2026-12-02) shows the S3 Access Grants trust policy with `"Principal": {"Service": "access-grants.s3.amazonaws.com"}` and no `Resource`.
 - Adapted (not in the official docs): in the trust policy example, `"Resource": "*",` is replaced by the S3 Access Grants service principal in both statements; the other lines are as in the source.
-- Source inconsistency: the `s3:AccessGrantsInstanceArn` conditions keep the source value `"arn:aws:s3:::access-grants/{{instance-id}}"` verbatim; the same page gives the default instance ARN as `arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default`, and the Amazon S3 resource types table of the `aws-s3` skill (`references/iam-actions/`, generated from https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) lists the `accessgrantsinstance` ARN as `arn:${Partition}:s3:${Region}:${Account}:access-grants/default`; check the ARN format of your own instance before using the policy.
+- Corrected from the official docs: the source says "arn:aws:s3:::access-grants/{{instance-id}}" in the `s3:AccessGrantsInstanceArn` conditions; the same page gives the default instance ARN as `arn:aws:s3:{{Your-Region}}:{{Your-AWS-Account-ID}}:access-grants/default`, and the Amazon S3 resource types table of the `aws-s3` skill (`references/iam-actions/`, generated from https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-02) lists the `accessgrantsinstance` ARN as `arn:${Partition}:s3:${Region}:${Account}:access-grants/default`, so the three conditions use the default instance ARN. If your instance is not the default one, check the ARN format of your own instance.
 - Caution: the example permission policy is intentionally broad (`arn:aws:s3:::*` for the object and bucket statements and `"Resource": ["*"]` for the KMS statement, as in the source); narrow `Resource`, and remove the optional KMS statement if you do not use SSE-KMS. Replace the `{{...}}` placeholders with your own values.
 
 ## Related

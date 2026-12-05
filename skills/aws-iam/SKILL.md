@@ -33,7 +33,7 @@ skills/aws-iam/
       README.md
       <model>/                    14 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
-    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 25）
+    getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
     identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
     access-management/            # 手書きガイド: ポリシーと権限・managed / inline・data perimeters・permissions boundaries・タグによるアクセス制御・cross-account・FAS・identity-based ポリシー例・ポリシー管理・ポリシー概要・IAM 管理用ポリシー例・IAM temporary delegation（README + 121）
     account-access-manager/       # 手書きガイド: account access manager の有効化・delegated administration・IAM ロール準備・割り当て・sessions・account access portal・security・AWS managed policies・quotas（README + 10）
