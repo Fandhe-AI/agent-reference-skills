@@ -687,28 +687,7 @@ Because `launchType` is immutable during updates, switching from `launchType` to
 
 **Workaround**
 
-While we work on a long-term solution, you can use the following [escape hatch](https://docs.aws.amazon.com/cdk/v2/guide/cfn-layer.html) to preserve your service during the migration:
-
-```ts
-declare const cluster: ecs.Cluster;
-declare const taskDefinition: ecs.TaskDefinition;
-declare const miCapacityProvider: ecs.ManagedInstancesCapacityProvider;
-
-const service = new ecs.FargateService(this, 'Service', {
-  cluster,
-  taskDefinition,
-  capacityProviderStrategies: [
-    {
-      capacityProvider: miCapacityProvider.capacityProviderName,
-      weight: 1,
-    },
-  ],
-});
-
-// Escape hatch: Force launchType at the CloudFormation level to prevent service replacement
-const cfnService = service.node.defaultChild as ecs.CfnService;
-cfnService.launchType = 'FARGATE'; // or 'FARGATE_SPOT' depending on your capacity provider
-```
+Adapted (not in the official docs): the source's escape-hatch example is removed. It kept `capacityProviderStrategies` on the service and also set `cfnService.launchType`, which the `CreateService` API does not allow (see above), and `FARGATE_SPOT` is a capacity provider name, not a `launchType` value. Plan for the service replacement described above instead.
 
 #### Cluster Default Provider Strategy
 
@@ -1253,6 +1232,7 @@ Valid values:
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); `*` list markers are written as `-` (MD004); the wording is unchanged. Part 2 holds the source lines 1252-2491.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCapacityProvider ↔ AWS::ECS::CapacityProvider, CfnCluster ↔ AWS::ECS::Cluster, CfnClusterCapacityProviderAssociations ↔ AWS::ECS::ClusterCapacityProviderAssociations, CfnDaemon ↔ AWS::ECS::Daemon, CfnDaemonTaskDefinition ↔ AWS::ECS::DaemonTaskDefinition, CfnExpressGatewayService ↔ AWS::ECS::ExpressGatewayService, CfnGateway ↔ AWS::ECS::Gateway, CfnGatewayClusterAssociations ↔ AWS::ECS::GatewayClusterAssociations, CfnPrimaryTaskSet ↔ AWS::ECS::PrimaryTaskSet, CfnService ↔ AWS::ECS::Service, CfnTaskDefinition ↔ AWS::ECS::TaskDefinition, CfnTaskSet ↔ AWS::ECS::TaskSet.
 - Distance: Amazon ECS here means the CDK construct library; building and running container images (`ContainerImage.fromAsset` builds from a Dockerfile) is the docker skill. the Lambda functions used as ECS lifecycle hooks and drain hooks run on AWS Lambda, whose counterparts on other platforms are the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted (not in the official docs): the source's "Workaround" example for the LaunchType to CapacityProviderStrategy migration combines `capacityProviderStrategies` with `cfnService.launchType = 'FARGATE'` (comment: or `'FARGATE_SPOT'`). This contradicts the same section (the ECS CreateService API does not accept both `launchType` and `capacityProviderStrategies`) and `FARGATE_SPOT` is not a `launchType` value (valid: `EC2`, `FARGATE`, `EXTERNAL`; https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html, retrieved 2026-12-06), so the example is omitted.
 
 ## Related
 

@@ -659,6 +659,8 @@ const queueProcessingFargateService = new ecsPatterns.QueueProcessingFargateServ
 
 #### Set a custom container-level Healthcheck for QueueProcessingFargateService
 
+Adapted (not in the official docs): the health check values are changed to ECS-valid values (`interval` 5-300 seconds, `startPeriod` 0-300 seconds, `timeout` 2-60 seconds, `retries` 1-10).
+
 ```ts
 declare const vpc: ec2.Vpc;
 declare const securityGroup: ec2.SecurityGroup;
@@ -670,10 +672,10 @@ const queueProcessingFargateService = new ecsPatterns.QueueProcessingFargateServ
   healthCheck: {
     command: [ "CMD-SHELL", "curl -f http://localhost/ || exit 1" ],
     // the properties below are optional
-    interval: Duration.minutes(30),
-    retries: 123,
-    startPeriod: Duration.minutes(30),
-    timeout: Duration.minutes(30),
+    interval: Duration.seconds(30),
+    retries: 3,
+    startPeriod: Duration.seconds(60),
+    timeout: Duration.seconds(10),
   },
 });
 ```
@@ -1286,6 +1288,7 @@ const applicationLoadBalancedEc2Service = new ecsPatterns.ApplicationLoadBalance
 - Caution: the examples that use `Certificate.fromCertificateArn(this, 'Cert', 'helloworld')` pass a placeholder string where a certificate ARN is required; replace it with the ARN of a real ACM certificate in the load balancer Region. The `ApplicationProtocol.HTTPS` listeners need that certificate to exist.
 - Caution: the QueueProcessingFargateService examples that set `assignPublicIp: true` give each task a public IP address; use private subnets with a NAT gateway or VPC endpoints unless public addressing is required. Load balancers created by these patterns are Internet-facing by default (`publicLoadBalancer`), and `openListener: true` allows the listener from 0.0.0.0/0; see the Security Considerations paragraph above.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted (not in the official docs): the source says `interval: Duration.minutes(30), retries: 123, startPeriod: Duration.minutes(30), timeout: Duration.minutes(30)` in the QueueProcessingFargateService health check example; the ECS HealthCheck API allows `interval` 5-300 seconds, `startPeriod` 0-300 seconds, `timeout` 2-60 seconds and `retries` 1-10 (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_HealthCheck.html, retrieved 2026-12-06), so the example uses 30 seconds, 3 retries, 60 seconds and 10 seconds.
 
 ## Related
 
