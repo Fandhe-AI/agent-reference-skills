@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-cloudformation
 
-AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜22 部のみ**。
+AWS (Amazon Web Services) の AWS CloudFormation 系スキル。**現時点で収録しているのは Cloud Control API と CloudFormation の operation・データ型、`cloudformation:` の IAM アクション表、ガイド第 1〜23 部のみ**。
 
 - 収録済み: Cloud Control API (`cloudcontrol`) の 8 operation とデータ型・エラー型、boto3 メソッド名・AWS CLI コマンド名
 - 収録済み: CloudFormation (`cloudformation`、protocol `awsQuery`、version `2010-05-15`) の 92 operation とデータ型・エラー型
@@ -45,6 +45,7 @@ skills/aws-cloudformation/
     monitoring-with-eventbridge/  # EventBridge（README + 10 ページ）
     cloud-control/                # Cloud Control API ユーザーガイド（README + 16 ページ）
     hooks/                        # CloudFormation Hooks（README + 43 ページ）
+    extensions/                   # CloudFormation CLI（CFN-CLI）による拡張開発（README + 27 ページ）
     iam-actions/                  # 機械生成: Service Authorization Reference
 ```
 
@@ -90,6 +91,7 @@ skills/aws-cloudformation/
 | event pattern・event detail（stack / resource / drift / StackSet / Git sync）を扱いたい | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
 | Cloud Control API のガイド（概要・始め方・resource type・対応リソース型・create / update / delete-resource・ProgressEvent・patch document・list-resources・get-resource・list-resource-requests / get-resource-request-status / cancel-resource-request・primary identifier・IAM / アカウント範囲・PrivateLink・CloudFormation Hooks）を知りたい | cloud-control | [references/cloud-control/README.md](references/cloud-control/README.md) |
 | CloudFormation Hooks（概要・concepts・有効化 / 無効化・invocation 結果・AWS-managed proactive controls・Guard Hooks・Lambda Hooks・custom Hooks の前提・init・modeling・register / test / update / deregister・公開と contract test の入力・schema・configuration schema・stack / target filter・wildcard・IAM 権限・KMS key policy）を知りたい | hooks | [references/hooks/README.md](references/hooks/README.md) |
+| CFN-CLI で resource type・module を開発・テスト・登録・公開したい（CFN-CLI の install・Lambda runtime 更新・resource type schema・modeling パターン・false drift・handler contract・contract tests・handler error codes・ProgressEvent・stabilization・walkthrough・troubleshooting・StackSets での複数 Region 公開・cfn init / generate / validate / invoke / test） | extensions | [references/extensions/README.md](references/extensions/README.md) |
 | cloudformation: アクションのアクセスレベル・リソース型・condition key、operation に要る IAM アクション | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
@@ -107,6 +109,7 @@ skills/aws-cloudformation/
 - 手書きガイド: AWS CloudFormation Template Reference Guide（`https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: Cloud Control API User Guide（`https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS CloudFormation Hooks User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: CloudFormation Command Line Interface (CLI) User Guide（`https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - ポリシー例: CloudFormation User Guide の `control-access-with-iam.html`（取得 2026-12-01、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cloudcontrol`・`cloudformation` ページ
