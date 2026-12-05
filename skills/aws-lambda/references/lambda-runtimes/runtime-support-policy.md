@@ -194,6 +194,8 @@ The following examples provide code snippets using the V3 AWS SDK for JavaScript
 
 **Example JavaScript code to find last invocation time for a function**  
 
+Adapted (not in the official docs): a null `lastEventTimestamp` (no log events) is checked before the date conversion, so `new Date(null)` no longer prints 1970.
+
 ```js
 import { CloudWatchLogsClient, DescribeLogStreamsCommand } from "@aws-sdk/client-cloudwatch-logs";
 const cloudWatchLogsClient = new CloudWatchLogsClient();
@@ -207,10 +209,14 @@ try {
     const response = await cloudWatchLogsClient.send(command);
     const lastEventTimestamp = response.logStreams.length > 0 ? 
         response.logStreams[0].lastEventTimestamp : null;
-    // Convert the UNIX timestamp to a human-readable format for display
-    const date = new Date(lastEventTimestamp).toLocaleDateString();
-    const time = new Date(lastEventTimestamp).toLocaleTimeString();
-    console.log(`${date} ${time}`);
+    if (lastEventTimestamp == null) {
+        console.log('No log events found.');
+    } else {
+        // Convert the UNIX timestamp to a human-readable format for display
+        const date = new Date(lastEventTimestamp).toLocaleDateString();
+        const time = new Date(lastEventTimestamp).toLocaleTimeString();
+        console.log(`${date} ${time}`);
+    }
     
 } catch (e){
     console.error('Log group not found.')
@@ -221,26 +227,28 @@ try {
 
 **Example Python code to find last invocation time for a function**  
 
+Adapted (not in the official docs): the `describe_log_streams` call is moved inside `try`, only `ResourceNotFoundException` is handled as "Log group not found", and a missing `lastEventTimestamp` prints a message.
+
 ```python
 import boto3
 from datetime import datetime
 
 cloudwatch_logs_client  = boto3.client('logs')
 
-response = cloudwatch_logs_client.describe_log_streams(
-    logGroupName='{{<your_log_group_name>}}',
-    orderBy='LastEventTime',
-    descending=True,
-    limit=1
-)
-
 try:
-    if len(response['logStreams']) > 0:
+    response = cloudwatch_logs_client.describe_log_streams(
+        logGroupName='{{<your_log_group_name>}}',
+        orderBy='LastEventTime',
+        descending=True,
+        limit=1
+    )
+    if len(response['logStreams']) > 0 and 'lastEventTimestamp' in response['logStreams'][0]:
         last_event_timestamp = response['logStreams'][0]['lastEventTimestamp']
         print(datetime.fromtimestamp(last_event_timestamp/1000)) # Convert timestamp from ms to seconds
     else:
         last_event_timestamp = None
-except:
+        print('No log events found.')
+except cloudwatch_logs_client.exceptions.ResourceNotFoundException:
     print('Log group not found')
 ```
 
@@ -362,6 +370,7 @@ In almost all cases, the end-of-life date of a language version or operating sys
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted (not in the official docs): the JavaScript last-invocation example checks for a null `lastEventTimestamp` before converting it to a date, and the Python example moves `describe_log_streams` into the `try` block and catches `ResourceNotFoundException` explicitly, so a missing log group reaches the "Log group not found" message and an empty log group prints a message instead of failing or showing 1970.
 
 ## Related
 

@@ -122,6 +122,7 @@ For more information about shared responsibility with AWS, see [Shared Responsib
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Caution: the source says "Denying access to this operation causes all functions to default to the **Auto** mode." The same page describes `PutRuntimeManagementConfig` as the operation used to choose the runtime update mode, so denying it blocks later changes to that setting. Before applying a deny policy or SCP, check the runtime management configuration of each function version and change any that is not **Auto** (for example **Manual** or **Function update**) to **Auto**; do not assume the deny policy resets existing settings.
 
 ## Related
 
