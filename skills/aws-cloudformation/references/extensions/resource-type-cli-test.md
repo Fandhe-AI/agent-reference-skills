@@ -23,52 +23,6 @@ $ cfn test
     [--enforce-timeout <value>]
 ```
 
-### Options
-
-`--endpoint <value>`
-
-The endpoint at which the type can be invoked. Alternately, you can also specify an actual Lambda endpoint and function name in your AWS account.
-
-Default: `http://127.0.0.1.3001`
-
-`--function-name <value>`
-
-The logical Lambda function name in the AWS SAM template. Alternately, you can also specify an actual Lambda endpoint and function name in your AWS account.
-
-Default: `TestEntrypoint`
-
-`--region <value>`
-
-The region to use for temporary credentials.
-
-Default: `us-east-1`
-
-`--role-arn <value>`
-
-The Amazon Resource Name (ARN) of the IAM execution role for the contract tests to assume and use when performing operations.
-
-If you don't specify an execution role, the contract tests use the environment credentials or the credentials specified in the [Boto 3 credentials chain](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html).
-
-`-- -k <value>`
-
-Runs a single unit test. For more information, see [Using `-k expr` to select tests based on their name](https://doc.pytest.org/en/latest/example/markers.html#using-k-expr-to-select-tests-based-on-their-name) from the `pytest` documentation.
-
-`-- --tb=<value>`
-
-*Default*: `auto`
-
-The following are valid values for the traceback. For more information, see [Modifying Python traceback printing](https://docs.pytest.org/en/6.2.x/usage.html#modifying-python-traceback-printing) from the `pytest` documentation.
-- *auto* – `long` tracebacks for the first and last entry, but `short` tracebacks for all other entries.
-- *long* – exhaustive and informative traceback formatting.
-- *short* – shorter traceback format.
-- *line* – only one line per failure.
-- *native* – standard library formatting.
-- *no* – no traceback.
-
-`--enforce-timeout <value>`
-
-Sets the timeout threshold, in seconds, for the read and list handlers to the specified value. The create, update, and delete handler thresholds are double that value (for example, `--enforce-timeout 60` gives 60 seconds for read and list and 120 seconds for create, update, and delete).
-
 ### Examples
 
 The following command performs contract tests on the handlers of the extension type.
@@ -101,6 +55,18 @@ The following command starts a Lambda service and uses the test command to perfo
 $ sam local start-lambda
 $ cfn test -v --enforce-timeout 90
 ```
+
+## Options / Props
+
+| Name | Description | Default |
+| --- | --- | --- |
+| `--endpoint <value>` | The endpoint at which the type can be invoked. Alternately, you can also specify an actual Lambda endpoint and function name in your AWS account. | `http://127.0.0.1.3001` |
+| `--function-name <value>` | The logical Lambda function name in the AWS SAM template. Alternately, you can also specify an actual Lambda endpoint and function name in your AWS account. | `TestEntrypoint` |
+| `--region <value>` | The region to use for temporary credentials. | `us-east-1` |
+| `--role-arn <value>` | The Amazon Resource Name (ARN) of the IAM execution role for the contract tests to assume and use when performing operations.<br>If you don't specify an execution role, the contract tests use the environment credentials or the credentials specified in the [Boto 3 credentials chain](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html). | — |
+| `-- -k <value>` | Runs a single unit test. For more information, see [Using `-k expr` to select tests based on their name](https://doc.pytest.org/en/latest/example/markers.html#using-k-expr-to-select-tests-based-on-their-name) from the `pytest` documentation. | — |
+| `-- --tb=<value>` | The following are valid values for the traceback. For more information, see [Modifying Python traceback printing](https://docs.pytest.org/en/6.2.x/usage.html#modifying-python-traceback-printing) from the `pytest` documentation.<br>- *auto* – `long` tracebacks for the first and last entry, but `short` tracebacks for all other entries.<br>- *long* – exhaustive and informative traceback formatting.<br>- *short* – shorter traceback format.<br>- *line* – only one line per failure.<br>- *native* – standard library formatting.<br>- *no* – no traceback. | `auto` |
+| `--enforce-timeout <value>` | Sets the timeout threshold, in seconds, for the read and list handlers to the specified value. The create, update, and delete handler thresholds are double that value (for example, `--enforce-timeout 60` gives 60 seconds for read and list and 120 seconds for create, update, and delete). | — |
 
 ## Notes
 

@@ -94,7 +94,6 @@ In the example below, if `whitelist` is specified for the Forward property in yo
                 "Forward"
                 ]
         },
-     ],
         {
             "additionalProperties": false,
             "properties": {
@@ -118,7 +117,8 @@ In the example below, if `whitelist` is specified for the Forward property in yo
                 "Forward",
                 "WhitelistedNames"
             ]
-        },
+        }
+    ],
     "type": "object"
     }
 }
@@ -128,6 +128,7 @@ In the example below, if `whitelist` is specified for the Forward property in yo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-howtos.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-howtos.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Corrected from the official docs: in the `oneOf` example the source closes the `oneOf` array after the first condition and places the second condition outside it, so the JSON is invalid and the `whitelist` / `WhitelistedNames` condition is not part of `oneOf`. Both conditions are placed in the same `oneOf` array, and `"type": "object"` follows the array.
 
 ## Related
 

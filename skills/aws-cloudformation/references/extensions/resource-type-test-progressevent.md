@@ -29,43 +29,18 @@ Below is the syntax for the ProgressEvent object.
     }
 ```
 
-### Properties
+## Options / Props
 
-`OperationStatus`
-Indicates whether the handler has reached a terminal state or is still computing and requires more time to complete.
-Values: `PENDING` \| `IN_PROGRESS` \| `SUCCESS` \| `FAILED`
- *Required*: No
-
-`HandlerErrorCode`
-A handler error code should be provided when the event operation status is `FAILED` or `IN_PROGRESS`.
-For a list of handler error codes, see [Handler Error Codes](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-contract-errors.html).
- *Required*: Conditional. A handler error codes MUST be returned from the handler whenever there is a progress event with an operation status of `FAILED`.
-
-`Message`
-Information which can be shown to users to indicate the nature of a progress transition or callback delay.
- *Required*: No
-
-`CallbackContext`
-Arbitrary information which the handler can return in an event with operation status of `IN_PROGRESS`, to allow the passing through of additional state or metadata between subsequent retries. For example, to pass through a resource identifier which can be used to continue polling for stabilization.
-For more detailed examples, see [Progress chaining, stabilization and callback pattern](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-develop-stabilize.html).
-*Required*: No
-
-`CallbackDelaySeconds`
-A callback will be scheduled with an initial delay of no less than the number of seconds specified.
-Set this value to less than 0 to indicate no callback should be made.
-*Required*: No
-
-`ResourceModel`
-Resource model returned by a `read` or `list` operation response for synchronous results, or for final response validation/confirmation by `create`, `update`, and `delete` operations.
-*Required*: No
-
-`ResourceModels`
-List of resource models returned by a `list` operation response for synchronous results.
- *Required*: Conditional. Required for List handlers.
-
-`NextToken`
-Token used to request additional pages of resources from a `list` operation response.
-*Required*: Conditional. Required for List handlers.
+| Name | Description | Required |
+| --- | --- | --- |
+| `OperationStatus` | Indicates whether the handler has reached a terminal state or is still computing and requires more time to complete.<br>Values: `PENDING` \\| `IN_PROGRESS` \\| `SUCCESS` \\| `FAILED` | No |
+| `HandlerErrorCode` | A handler error code should be provided when the event operation status is `FAILED` or `IN_PROGRESS`.<br>For a list of handler error codes, see [Handler Error Codes](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-contract-errors.html). | Conditional. A handler error codes MUST be returned from the handler whenever there is a progress event with an operation status of `FAILED`. |
+| `Message` | Information which can be shown to users to indicate the nature of a progress transition or callback delay. | No |
+| `CallbackContext` | Arbitrary information which the handler can return in an event with operation status of `IN_PROGRESS`, to allow the passing through of additional state or metadata between subsequent retries. For example, to pass through a resource identifier which can be used to continue polling for stabilization.<br>For more detailed examples, see [Progress chaining, stabilization and callback pattern](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-develop-stabilize.html). | No |
+| `CallbackDelaySeconds` | A callback will be scheduled with an initial delay of no less than the number of seconds specified.<br>Set this value to less than 0 to indicate no callback should be made. | No |
+| `ResourceModel` | Resource model returned by a `read` or `list` operation response for synchronous results, or for final response validation/confirmation by `create`, `update`, and `delete` operations. | No |
+| `ResourceModels` | List of resource models returned by a `list` operation response for synchronous results. | Conditional. Required for List handlers. |
+| `NextToken` | Token used to request additional pages of resources from a `list` operation response. | Conditional. Required for List handlers. |
 
 ## Notes
 

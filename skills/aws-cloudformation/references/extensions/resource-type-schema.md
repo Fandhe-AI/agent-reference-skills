@@ -117,7 +117,35 @@ Below is the structure for a typical resource type schema. For the complete meta
 }
 ```
 
-### Properties
+## Options / Props
+
+| Name | Description | Required |
+| --- | --- | --- |
+| `typeName` | The unique name for your resource. Specifies a three-part namespace for your resource, with a recommended pattern of `Organization::Service::Resource`. | Yes |
+| `description` | A short description of the resource. This will be displayed in the CloudFormation console. | Yes |
+| `sourceUrl` | The URL of the source code for this resource, if public. | — |
+| `documentationUrl` | The URL of a page providing detailed documentation for this resource. | — |
+| `replacementStrategy` | The order of replacement when a resource update necessitates replacing the existing resource with a new resource. For example, updating a resource property that is listed in `createonlyProperties` results in a new resource being created to replace the existing resource. | — |
+| `taggable` | Deprecated. Use the `tagging` element instead. | — |
+| `tagging` | Contains properties that specify the resource type's support for tags. | — |
+| `definitions` | Use the `definitions` block to provide shared resource property schemas. | — |
+| `properties` | The properties of the resource. | Yes |
+| `propertyTransform` | One or more transforms to apply to the property value when comparing for drift. For more information, see [Preventing false drift detection results for resource types](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-model-false-drift.html). | — |
+| `remote` | Reserved for CloudFormation use. | — |
+| `readOnlyProperties` | Resource properties that can be returned by a `read` or `list` request, but can't be set by the user. | — |
+| `writeOnlyProperties` | Resource properties that can be specified by the user, but can't be returned by a `read` or `list` request. Write-only properties are often used to contain passwords, secrets, or other sensitive data. | — |
+| `conditionalCreateOnlyProperties` | A list of JSON pointers for properties that can only be updated under certain conditions. For example, you can upgrade the engine version of an RDS DBInstance but you cannot downgrade it. When updating this property for a resource in a CloudFormation stack, the resource will be replaced if it cannot be updated. | — |
+| `nonPublicProperties` | A list of JSON pointers for properties that are hidden. These properties will still be used but will not be visible | — |
+| `nonPublicDefinitions` | A list of JSON pointers for definitions that are hidden. These definitions will still be used but will not be visible | — |
+| `createOnlyProperties` | Resource properties that can be specified by the user only during resource creation. | — |
+| `deprecatedProperties` | Resource properties that have been deprecated by the underlying service provider. These properties are still accepted in create and update operations. However they may be ignored, or converted to a consistent model on application. Deprecated properties are not guaranteed to be returned by read operations. | — |
+| `primaryIdentifier` | The uniquely identifier for an instance of this resource type. An identifier is a non-zero-length list of JSON pointers to properties that form a single key. An identifier can be a single or multiple properties to support composite-key identifiers. | Yes |
+| `additionalIdentifiers` | An optional list of lists of supplementary identifiers, each of which uniquely identifies an instance of this resource type. An identifier can be a single property, or multiple properties to construct composite-key identifiers. | — |
+| `handlers` | Specifies the provisioning operations which can be performed on this resource type. The handlers specified determine what provisioning actions CloudFormation takes with respect to the resource during various stack operations. | Yes |
+| `resourceLink` | A template-able link to a resource instance. External service links must be absolute, HTTPS URIs. | Yes |
+| `typeConfiguration` | A type configuration schema that defines any properties that the user must specify for all instances of the extension in a given account and Region. For example, if your extension needs to access a third-party web service, you can include a configuration schema for the user to specify their credentials for that service. | — |
+
+### Property details
 
 Below are the properties for a typical resource type schema.
 
