@@ -651,6 +651,11 @@ const bucketPolicy = new s3.CfnBucketPolicy(this, "BucketPolicy", {
         Principal: {
           AWS: '*',
         },
+        Condition: {
+          StringNotEquals: {
+            'aws:PrincipalServiceName': 'logging.s3.amazonaws.com',
+          },
+        },
         Resource: [
           accessLogsBucket.bucketArn,
           `${accessLogsBucket.bucketArn}/*`
@@ -677,7 +682,7 @@ behaviours.
 As noted above, we highly discourage the mixed usage of L1 and L2 Constructs. The recommended
 approach would to define the bucket policy using `addToResourcePolicy` method.
 
-Adapted (not in the official docs): added `effect: iam.Effect.DENY,` so the statement matches the Deny statement of the L1 `CfnBucketPolicy` example it replaces; without it `PolicyStatement` defaults to Allow and grants `s3:*` to any principal.
+Adapted (not in the official docs): added a `StringNotEquals` condition on `aws:PrincipalServiceName` (`logging.s3.amazonaws.com`) to the Deny statements of the L1 and L2 examples, because an unconditional `s3:*` Deny for every principal also blocks server access log delivery; and added `effect: iam.Effect.DENY,` so the statement matches the Deny statement of the L1 `CfnBucketPolicy` example it replaces; without it `PolicyStatement` defaults to Allow and grants `s3:*` to any principal.
 
 ```ts
 const accessLogsBucket = new s3.Bucket(this, 'AccessLogsBucket', {
@@ -690,6 +695,9 @@ accessLogsBucket.addToResourcePolicy(
     actions: ['s3:*'],
     resources: [accessLogsBucket.bucketArn, accessLogsBucket.arnForObjects('*')],
     principals: [new iam.AnyPrincipal()],
+    conditions: {
+      StringNotEquals: { 'aws:PrincipalServiceName': 'logging.s3.amazonaws.com' },
+    },
   })
 )
 
@@ -718,6 +726,11 @@ const bucketPolicy = new s3.CfnBucketPolicy(this, "BucketPolicy", {
         Effect: 'Deny',
         Principal: {
           AWS: '*',
+        },
+        Condition: {
+          StringNotEquals: {
+            'aws:PrincipalServiceName': 'logging.s3.amazonaws.com',
+          },
         },
         Resource: [
           accessLogsBucket.bucketArn,
@@ -1263,6 +1276,7 @@ new s3.CfnBucketPolicy(this, 'Policy', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the source's unused link reference definition `[s3 eventbridge notifications]` is kept and MD053 is disabled for the file by a comment; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccessGrant ↔ AWS::S3::AccessGrant, CfnAccessGrantsInstance ↔ AWS::S3::AccessGrantsInstance, CfnAccessGrantsLocation ↔ AWS::S3::AccessGrantsLocation, CfnAccessPoint ↔ AWS::S3::AccessPoint, CfnBucket ↔ AWS::S3::Bucket, CfnBucketPolicy ↔ AWS::S3::BucketPolicy, CfnMultiRegionAccessPoint ↔ AWS::S3::MultiRegionAccessPoint, CfnMultiRegionAccessPointPolicy ↔ AWS::S3::MultiRegionAccessPointPolicy, CfnStorageLens ↔ AWS::S3::StorageLens, CfnStorageLensGroup ↔ AWS::S3::StorageLensGroup
+- Adapted from the official docs: the Deny statements of the L1 `CfnBucketPolicy` and L2 `addToResourcePolicy` examples in the server access logs section carry a `StringNotEquals` condition on `aws:PrincipalServiceName` = `logging.s3.amazonaws.com`; the unconditional `s3:*` Deny in the source would also deny log delivery by the S3 logging service principal. These are illustrations of the L1/L2 overwrite problem, not a complete log-delivery policy.
 - Adapted from the official docs: the `addToResourcePolicy` example of the recommended approach adds `effect: iam.Effect.DENY`, matching the Deny statement of the L1 `CfnBucketPolicy` example it replaces; `PolicyStatement` defaults to `Effect.ALLOW` (https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-iam/lib/policy-statement.ts, retrieved 2026-12-02), so without it the statement would allow `s3:*` to any principal.
 - Caution: the examples that set `publicReadAccess: true` or relax `blockPublicAccess` (for example `blockPublicPolicy: false`) make the bucket content publicly readable, and the `BucketPolicyStatements` mixin example allows `s3:GetObject` on `*` to `AnyPrincipal`; use them only for intentionally public content. The examples that combine `removalPolicy: cdk.RemovalPolicy.DESTROY` with `autoDeleteObjects: true` delete the bucket and every object in it when the stack is deleted; use them only for disposable buckets.
 - Distance: Amazon S3 itself is the aws-s3 skill; Cloudflare R2 is the cloudflare-storage skill, Google Cloud Storage is the gcp-storage skill and Supabase Storage is the supabase skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

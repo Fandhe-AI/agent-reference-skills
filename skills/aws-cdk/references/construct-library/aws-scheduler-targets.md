@@ -36,13 +36,15 @@ The code snippet below creates an event rule with a Lambda function as a target
 called every hour by EventBridge Scheduler with a custom payload. You can optionally attach a
 [dead letter queue](https://docs.aws.amazon.com/eventbridge/latest/userguide/rule-dlq.html).
 
+Adapted (not in the official docs): the inline code `exports.handler = async () => 'ok';` references an undefined `handler` and throws a ReferenceError at load time; it now exports a function.
+
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
 const fn = new lambda.Function(this, 'MyFunc', {
     runtime: lambda.Runtime.NODEJS_LATEST,
     handler: 'index.handler',
-    code: lambda.Code.fromInline(`exports.handler = handler.toString()`),
+    code: lambda.Code.fromInline(`exports.handler = async () => 'ok';`),
 });
 
 const dlq = new sqs.Queue(this, "DLQ", {
@@ -399,6 +401,7 @@ new Schedule(this, 'Schedule', {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_scheduler_targets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Adapted from the official docs: the inline Lambda code `exports.handler = handler.toString()` throws a ReferenceError (`handler` is undefined), so it is replaced with `exports.handler = async () => 'ok';`.
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - Caution: the example that sets `iamResources: ['*']` grants the schedule's role access to every resource of the called API; scope it to the ARNs the schedule actually needs.
 - Distance: Lambda functions as schedule targets are the aws-lambda skill; Cloud Scheduler on Google Cloud is the gcp-run skill, and running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

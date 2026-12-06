@@ -171,7 +171,7 @@ its respective value and deliver it to the target. See
 4. `ContextAttribute.attemptNumber()` – A counter that identifies the attempt number for the current invocation, e.g., 1.
 
 ```ts
-const text = `Attempt number: ${ContextAttribute.attemptNumber}`;
+const text = `Attempt number: ${ContextAttribute.attemptNumber()}`;
 const input = ScheduleTargetInput.fromText(text);
 ```
 
@@ -322,6 +322,7 @@ in the *AWS EventBridge Scheduler User Guide*.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_scheduler-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Corrected from the official docs: the example interpolates `ContextAttribute.attemptNumber` without parentheses; it is a method (listed above as `attemptNumber()`), so the example calls it.
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnSchedule ↔ AWS::Scheduler::Schedule, CfnScheduleGroup ↔ AWS::Scheduler::ScheduleGroup
 - Distance: Lambda functions as schedule targets are the aws-lambda skill; Cloud Scheduler on Google Cloud is the gcp-run skill, and running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
