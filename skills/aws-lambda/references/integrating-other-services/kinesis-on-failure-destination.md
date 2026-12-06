@@ -50,10 +50,13 @@ To configure an on-failure destination using the console, follow these steps:
 
 You can also configure an on-failure destination using the AWS Command Line Interface (AWS CLI). For example, the following [create-event-source-mapping](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/create-event-source-mapping.html) command adds an event source mapping with an SQS on-failure destination to `MyFunction`:
 
+Adapted (not in the official docs): `--starting-position LATEST` is added because Kinesis event source mappings require a starting position (`TRIM_HORIZON` reads from the oldest record).
+
 ```
 aws lambda create-event-source-mapping \
 --function-name "MyFunction" \
 --event-source-arn arn:aws:kinesis:us-east-2:123456789012:stream/lambda-stream \
+--starting-position LATEST \
 --destination-config '{"OnFailure": {"Destination": "arn:aws:sqs:us-east-1:123456789012:dest-queue"}}'
 ```
 
@@ -103,7 +106,7 @@ The following example shows an IAM policy that limits your function's `s3:PutObj
             ],
             "Condition": {
                 "StringEquals": {
-                    "s3:ResourceAccount": {{"111122223333"}}
+                    "s3:ResourceAccount": "111122223333"
                 }
             }
         }
@@ -147,9 +150,9 @@ To add a permissions policy to your function's execution role using the AWS Mana
 
    ```
    aws iam put-role-policy \
-   --role-name {{my_lambda_role}} \
+   --role-name my_lambda_role \
    --policy-name LambdaS3DestinationPolicy \
-   --policy-document file://{{my_policy.json}}
+   --policy-document file://my_policy.json
    ```
 
 #### Example Amazon SNS and Amazon SQS invocation record
@@ -226,6 +229,7 @@ aws/lambda/<ESM-UUID>/<shardID>/YYYY/MM/DD/YYYY-MM-DDTHH.MM.SS-<Random UUID>
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` (required for Kinesis) and the `{{ }}` highlighting braces are removed from the JSON and shell examples.
 
 ## Related
 

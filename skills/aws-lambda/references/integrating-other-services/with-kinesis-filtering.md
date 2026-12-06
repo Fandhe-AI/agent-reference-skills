@@ -87,10 +87,13 @@ To add this filter using the console, follow the instructions in [Attaching filt
 
 To create a new event source mapping with these filter criteria using the AWS Command Line Interface (AWS CLI), run the following command.
 
+Adapted (not in the official docs): `--starting-position LATEST` is added (required for Kinesis; `TRIM_HORIZON` reads from the oldest record) and the `{{ }}` highlighting braces are removed.
+
 ```
 aws lambda create-event-source-mapping \
-    --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:kinesis:us-east-2:123456789012:stream/my-stream}} \
+    --function-name my-function \
+    --event-source-arn arn:aws:kinesis:us-east-2:123456789012:stream/my-stream \
+    --starting-position LATEST \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : { \"order\" : { \"type\" : [ \"buy\" ] } } }"}]}'
 ```
 
@@ -132,6 +135,7 @@ To learn more about Kinesis record aggregation, refer to the [Aggregation](https
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` because Kinesis requires a starting position.
 
 ## Related
 

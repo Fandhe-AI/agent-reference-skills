@@ -108,7 +108,7 @@ To filter only those records where the `timeout` field is greater than 0, the `F
 {
     "Filters": [
         {
-            "Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0] } } ] } }"
+            "Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0 ] } ] } }"
         }
     ]
 }
@@ -138,10 +138,14 @@ to add this filter using the console, follow the instructions in [Attaching filt
 
 To create a new event source mapping with these filter criteria using the AWS Command Line Interface (AWS CLI), run the following command.
 
+Adapted (not in the official docs): `--queues` and `--source-access-configurations` (BASIC_AUTH secret in AWS Secrets Manager) are added because an Amazon MQ event source mapping requires them, and the `{{ }}` highlighting braces are removed.
+
 ```
 aws lambda create-event-source-mapping \
-    --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8}} \
+    --function-name my-function \
+    --event-source-arn arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8 \
+    --queues my-queue \
+    --source-access-configurations Type=BASIC_AUTH,URI=arn:aws:secretsmanager:us-east-2:123456789012:secret:my-mq-secret-AbCdEf \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0 ] } ] } }"}]}'
 ```
 
@@ -209,10 +213,14 @@ To add this filter using the console, follow the instructions in [Attaching filt
 
 To create a new event source mapping with these filter criteria using the AWS Command Line Interface (AWS CLI), run the following command.
 
+Adapted (not in the official docs): `--queues` and `--source-access-configurations` (BASIC_AUTH secret in AWS Secrets Manager) are added because an Amazon MQ event source mapping requires them, and the `{{ }}` highlighting braces are removed.
+
 ```
 aws lambda create-event-source-mapping \
-    --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8}} \
+    --function-name my-function \
+    --event-source-arn arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8 \
+    --queues my-queue \
+    --source-access-configurations Type=BASIC_AUTH,URI=arn:aws:secretsmanager:us-east-2:123456789012:secret:my-mq-secret-AbCdEf \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : [ { \"prefix\": \"Result: \" } ] }"}]}'
 ```
 
@@ -231,7 +239,7 @@ To add this filter using AWS SAM, add the following snippet to the YAML template
 ```YAML
 FilterCriteria:
   Filters:
-    - Pattern: '{ "data" : [ { "prefix": "Result " } ] }'
+    - Pattern: '{ "data" : [ { "prefix": "Result: " } ] }'
 ```
 
 Amazon MQ messages must be UTF-8 encoded strings, either plain strings or in JSON format. That's because Lambda decodes Amazon MQ byte arrays into UTF-8 before applying filter criteria. If your messages use another encoding, such as UTF-16 or ASCII, or if the message format doesn't match the `FilterCriteria` format, Lambda processes metadata filters only. The following table summarizes the specific behavior:
@@ -249,6 +257,7 @@ Amazon MQ messages must be UTF-8 encoded strings, either plain strings or in JSO
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-mq-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-mq-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the invalid extra closing brace is removed from the first `Pattern`, the SAM prefix is `Result: ` like the other examples, and `create-event-source-mapping` adds the required `--queues` and BASIC_AUTH `--source-access-configurations`.
 
 ## Related
 

@@ -154,6 +154,8 @@ def lambda_handler(event, context):
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-kinesis-to-lambda) repository.
 Consuming an Kinesis event with Lambda using Rust.
 
+Adapted (not in the official docs): the handler returns the error for a record that cannot be decoded instead of logging it and reporting success.
+
 ```rust
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -166,7 +168,7 @@ async fn function_handler(event: LambdaEvent<KinesisEvent>) -> Result<(), Error>
         return Ok(());
     }
 
-    event.payload.records.iter().for_each(|record| {
+    for record in event.payload.records.iter() {
         tracing::info!("EventId: {}",record.event_id.as_deref().unwrap_or_default());
 
         let record_data = std::str::from_utf8(&record.kinesis.data);
@@ -178,9 +180,11 @@ async fn function_handler(event: LambdaEvent<KinesisEvent>) -> Result<(), Error>
             }
             Err(e) => {
                 tracing::error!("Error: {}", e);
+                // Return the error so that Lambda retries the batch instead of treating it as processed
+                return Err(e.into());
             }
         }
-    });
+    }
 
     tracing::info!(
         "Successfully processed {} records",
@@ -344,8 +348,11 @@ In the response, you can verify the status value is `enabled`. Event source mapp
 
 To test the event source mapping, add event records to your Kinesis stream. The `--data` value is a string that the CLI encodes to base64 before sending it to Kinesis. You can run the same command more than once to add multiple records to the stream.
 
+Adapted (not in the official docs): `--cli-binary-format raw-in-base64-out` is added because AWS CLI version 2 otherwise expects base64 input for `--data`.
+
 ```
 aws kinesis put-record --stream-name lambda-stream --partition-key 1 \
+--cli-binary-format raw-in-base64-out \
 --data "Hello, this is a test."
 ```
 
@@ -391,6 +398,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted from the official docs: `put-record` adds `--cli-binary-format raw-in-base64-out` (AWS CLI v2), and the Rust handler returns decoding errors instead of swallowing them.
 
 ## Related
 

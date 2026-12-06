@@ -263,6 +263,8 @@ Consuming an S3 event with Lambda using Python.
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-s3-to-lambda) repository.
 Consuming an S3 event with Lambda using Rust.
 
+   Adapted (not in the official docs): the handler returns the S3 `GetObject` error instead of logging it and reporting success.
+
    ```rust
    // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
    // SPDX-License-Identifier: Apache-2.0
@@ -315,9 +317,13 @@ Consuming an S3 event with Lambda using Rust.
    
        match s3_get_object_result {
            Ok(_) => tracing::info!("S3 Get Object success, the s3GetObjectResult contains a 'body' property of type ByteStream"),
-           Err(_) => tracing::info!("Failure with S3 Get Object request")
+           Err(e) => {
+               tracing::error!("Failure with S3 Get Object request");
+               // Return the error so that the invocation is reported as failed
+               return Err(e.into());
+           }
        }
-   
+
        Ok(())
    }
    ```
@@ -484,9 +490,13 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 **To delete the S3 bucket**
 
+Adapted (not in the official docs): a step that empties the bucket is added before it is deleted, because Amazon S3 does not delete a bucket that still holds objects.
+
 1. Open the [Amazon S3 console.](https://console.aws.amazon.com/s3/home#)
 
 1. Select the bucket you created.
+
+1. Choose **Empty**, type **permanently delete** in the text input field and choose **Empty** to delete the objects in the bucket (a bucket that still contains objects cannot be deleted).
 
 1. Choose **Delete**.
 
@@ -503,6 +513,7 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
+- Adapted from the official docs: the Rust handler returns the `GetObject` error, and the clean-up steps empty the bucket before deleting it.
 
 ## Related
 

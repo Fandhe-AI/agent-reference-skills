@@ -39,7 +39,7 @@ Elastic Load Balancing invokes your Lambda Event Function synchronously with an 
         "x-imforwards": "20"
     },
     "body": "",
-    "isBase64Encoded": False
+    "isBase64Encoded": false
 }
 ```
 
@@ -47,11 +47,13 @@ Your function processes the event and returns a response document to the load ba
 
 **Example response document format**
 
+Adapted (not in the official docs): the Python-style `False` is written as the JSON boolean `false` here and in the request example above.
+
 ```
 {
     "statusCode": 200,
     "statusDescription": "200 OK",
-    "isBase64Encoded": False,
+    "isBase64Encoded": false,
     "headers": {
         "Content-Type": "text/html"
     },
@@ -120,6 +122,7 @@ def lambda_handler(event: dict, context: LambdaContext) -> dict:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-alb.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-alb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the `add-permission` example grants `elasticloadbalancing.amazonaws.com` permission to invoke the function without `--source-arn` or `--source-account`, as in the source (the output example below it has no condition either). Without a source condition, any Application Load Balancer target group that points at the function can invoke it, including one in another AWS account; the AWS IoT page of this category (`services-iot`) warns about the same omission for its principal and passes both options, and https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html describes resource-based policy conditions. Add the target group ARN as `--source-arn` for real use; the source does not show that form, so the example is not changed.
+- Adapted from the official docs: `False` is changed to the JSON value `false` in the request and response examples.
 
 ## Related
 
