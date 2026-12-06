@@ -86,55 +86,6 @@ If an object already exists with the new specified name, the operation will fail
 
 #### Using the AWS SDKs
 
-##### SDK for Python (Boto3)
-
-You can use the AWS SDK for Python (Boto3) to rename your objects. To use these examples, replace the {{user input placeholders}} with your own information.
-
-The following example demonstrates how to rename an object using the AWS SDK for Python (Boto3).
-
-Adapted (not in the official docs): `RenameSource` includes the bucket name (`bucket/key`), as in the next example.
-
-```Python
-def basic_rename(bucket, source_key, destination_key):
-    try:
-        s3.rename_object(
-            Bucket={{amzn-s3-demo-bucket--usw2-az1--x-s3}},
-            Key={{destination_key}},
-            RenameSource=f"{{{amzn-s3-demo-bucket--usw2-az1--x-s3}}}/{{{source_key}}}"
-        )
-        print(f"Successfully renamed {{{source_key}}} to {{{destination_key}}}")
-    except ClientError as e:
-        print(f"Error renaming object: {e}")
-```
-
-This code does the following:
-- Renames an object from {{source\_key}} to {{destination\_key}} in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
-- Prints a success message if the renaming of your object is successful or prints an error message if it fails.
-
-The following example demonstrate how to rename an object with the `SourceIfMatch` and `DestinationIfNoneMatch` conditions using the AWS SDK for Python (Boto3).
-
-Adapted (not in the official docs): `DestinationIfNoneMatch` takes `"*"` instead of an ETag value, as the `RenameObject` API reference requires.
-
-```Python
-def rename_with_conditions(bucket, source_key, destination_key, source_etag, dest_etag):
-    try:
-        s3.rename_object(
-            Bucket={{amzn-s3-demo-bucket--usw2-az1--x-s3}},
-            Key={{destination_key}},
-            RenameSource=f"{{{amzn-s3-demo-bucket--usw2-az1--x-s3}}}/{{{source_key}}}",
-            SourceIfMatch={{source_ETag}},
-            DestinationIfNoneMatch="*"
-        )
-        print(f"Successfully renamed {{{source_key}}} to {{{destination_key}}} with conditions")
-    except ClientError as e:
-        print(f"Error renaming object: {e}")
-```
-
-This code does the following:
-- Performs a conditional rename operation and applies two conditions, `SourceIfMatch` and `DestinationIfNoneMatch`. The combination of these conditions ensures that the object hasn't been modified and that an object doesn't already exist with the new specified name.
-- Renames an object from {{source\_key}} to {{destination\_key}} in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
-- Prints a success message if the renaming of your object is successful, or prints an error message if it fails or if conditions aren't met.
-
 ##### SDK for Rust
 
 You can use the SDK for Rust to rename your objects. To use these examples, replace the {{user input placeholders}} with your own information.
@@ -172,12 +123,12 @@ Starting with the 1.19.0 version or higher, Mountpoint for Amazon S3 supports re
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-rename.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-rename.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted (not in the official docs): in the first CLI example, the first Python example and the Rust example, the rename source includes the bucket name (`bucket/key`). The `RenameObject` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html; API model commit `5f67801`, as recorded in `references/api/s3/operations-4.md`) gives the pattern `^\/?.+\/.+$` for `RenameSource`, and the second CLI example and the second Python example on this page pass `bucket/key`. The first CLI example also had trailing spaces after `\`, and the Rust `.bucket(...)` value had a leading space; both are removed.
-- Adapted (not in the official docs): the second CLI example and the second Python example pass `*` to `--destination-if-none-match` / `DestinationIfNoneMatch` instead of an ETag; the `RenameObject` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html) states that `DestinationIfNoneMatch` "Expects the `*` character (asterisk)" and that S3 returns `412 Precondition Failed` if an object with the new name exists. The `dest_etag` parameter of `rename_with_conditions` is kept as in the source and is not used.
+- Adapted (not in the official docs): in the first CLI example and the Rust example, the rename source includes the bucket name (`bucket/key`). The `RenameObject` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html; API model commit `5f67801`, as recorded in `references/api/s3/operations-4.md`) gives the pattern `^\/?.+\/.+$` for `RenameSource`, and the second CLI example on this page passes `bucket/key`. The first CLI example also had trailing spaces after `\`, and the Rust `.bucket(...)` value had a leading space; both are removed.
+- Adapted (not in the official docs): the second CLI example passes `*` to `--destination-if-none-match` instead of an ETag; the `RenameObject` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html) states that `DestinationIfNoneMatch` "Expects the `*` character (asterisk)" and that S3 returns `412 Precondition Failed` if an object with the new name exists.
 - Corrected from the official docs: the source says "the object exists and the object's ETag doesn't match "{{e5f3g7h8i9j0}}"."; the `RenameObject` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html) states that `DestinationIfNoneMatch` renames the object "only if the destination does not already exist in the specified directory bucket".
 - Corrected from the official docs: the source says "new specified name and the matching ETag"; with `If-None-Match:*` the rename fails with `412 Precondition Failed` whenever an object with the new name exists (https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html).
 - Corrected from the official docs: the source says "{{old-name.tx}}"; the Rust example on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-rename.html, retrieved 2026-12-02) uses `{{old-name.txt}}`.
-- The `{{...}}` values in the Python examples are placeholders, as the text above the examples says: replace each one with a Python value (for example, a quoted bucket name string or a variable such as `source_key`).
+- Omitted: the SDK for Python (Boto3) subsection (its heading, introductory text, both examples and their descriptions). As written, the examples pass unquoted `{{...}}` placeholders as Python values, build `RenameSource` with triple-brace f-strings, pass an ETag to `DestinationIfNoneMatch`, and do not use the function parameters, so they raise `NameError` or `TypeError`; fixing them would need code that is not in the source.
 
 ## Related
 

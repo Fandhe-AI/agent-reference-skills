@@ -50,7 +50,7 @@ When uploading a part, in addition to the upload ID, you must specify a part num
 
 A part number uniquely identifies a part and its position in the object that you are uploading. If you upload a new part by using the same part number as a previously uploaded part, the previously uploaded part is overwritten.
 
-Whenever you upload a part, Amazon S3 returns an entity tag (ETag) header in its response. For each part upload, you must record the part number and the ETag value. The ETag values for all object part uploads will remain the same, but each part will be assigned a different part number. You must include these values in the subsequent request to complete the multipart upload.
+Whenever you upload a part, Amazon S3 returns an entity tag (ETag) header in its response. For each part upload, you must record the part number and the ETag value. Each part will have its own ETag at the time of upload, and each part will be assigned a different part number. You must include these values in the subsequent request to complete the multipart upload.
 
 Amazon S3 automatically encrypts all new objects that are uploaded to an S3 bucket. When doing a multipart upload, if you don't specify encryption information in your request, the encryption setting of the uploaded parts is set to the default encryption configuration of the destination bucket. The default encryption configuration of an Amazon S3 bucket is always enabled and is at a minimum set to server-side encryption with Amazon S3 managed keys (SSE-S3). For directory buckets, SSE-S3 and server-side encryption with AWS KMS keys (SSE-KMS) are supported. For more information, see [Data protection and encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-data-protection.html).
 
@@ -193,51 +193,6 @@ For more information, see [create-multipart-upload](https://awscli.amazonaws.com
 
 The following examples show how to upload parts of a multipart upload.
 
-##### Using the AWS SDKs
-
-###### SDK for Python (Boto3)
-
-The following example shows how to break a single object into parts and then upload those parts to a directory bucket by using the AWS SDK for Python (Boto3).
-
-**Example**
-
-```Python
-def multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_size):
-    '''
-    Break up a file into multiple parts and upload those parts to a directory bucket
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: Destination bucket for the multipart upload
-    :param key_name: Key name for object to be uploaded and for the local file that's being uploaded
-    :param mpu_id: The UploadId returned from the create_multipart_upload call
-    :param part_size: The size parts that the object will be broken into, in bytes. 
-                      Minimum 5 MiB, Maximum 5 GiB. There is no minimum size for the last part of your multipart upload.
-    :return: part_list for the multipart upload if all parts are uploaded successfully, else None
-    '''
-    
-    part_list = []
-    try:
-        with open(key_name, 'rb') as file:
-            part_counter = 1
-            while True:
-                file_part = file.read(part_size)
-                if not len(file_part):
-                    break
-                upload_part = s3_client.upload_part(
-                    Bucket = bucket_name,
-                    Key = key_name,
-                    UploadId = mpu_id,
-                    Body = file_part,
-                    PartNumber = part_counter
-                )
-                part_list.append({'PartNumber': part_counter, 'ETag': upload_part['ETag']})
-                part_counter += 1
-    except ClientError as e:
-        logging.error(e)
-        return None
-    return part_list
-```
-
 ##### Using the AWS CLI
 
 This example shows how to break a single object into parts and then upload those parts to a directory bucket by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
@@ -251,58 +206,6 @@ For more information, see [upload-part](https://awscli.amazonaws.com/v2/document
 #### Completing a multipart upload
 
 The following examples show how to complete a multipart upload.
-
-##### Using the AWS SDKs
-
-###### SDK for Python (Boto3)
-
-The following examples show how to complete a multipart upload by using the SDK for Python (Boto3).
-
-**Example**
-
-```Python
-def complete_multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_list):
-    '''
-    Completes a multipart upload to a directory bucket
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: The destination bucket for the multipart upload
-    :param key_name: The key name for the object to be uploaded
-    :param mpu_id: The UploadId returned from the create_multipart_upload call
-    :param part_list: The list of uploaded part numbers with their associated ETags 
-    :return: True if the multipart upload was completed successfully, else False
-    '''
-    
-    try:
-        s3_client.complete_multipart_upload(
-            Bucket = bucket_name,
-            Key = key_name,
-            UploadId = mpu_id,
-            MultipartUpload = {
-                'Parts': part_list
-            }
-        )
-    except ClientError as e:
-        logging.error(e)
-        return False
-    return True
-    
-if __name__ == '__main__':
-    MB = 1024 ** 2
-    region = '{{us-west-2}}'
-    bucket_name = '{{BUCKET_NAME}}'
-    key_name = '{{OBJECT_NAME}}'
-    part_size = 10 * MB
-    s3_client = boto3.client('s3', region_name = region)
-    mpu_id = create_multipart_upload(s3_client, bucket_name, key_name)
-    if mpu_id is not None:
-        part_list = multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_size)
-        if part_list is not None:
-            if complete_multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_list):
-                print (f'{key_name} successfully uploaded through a ultipart upload to {bucket_name}')
-            else:
-                print (f'Could not upload {key_name} hrough a multipart upload to {bucket_name}')
-```
 
 ##### Using the AWS CLI
 
@@ -404,142 +307,6 @@ For more information, see [abort-multipart-upload](https://awscli.amazonaws.com/
 
 The following examples show how to copy objects from one bucket to another using a multipart upload.
 
-##### Using the AWS SDKs
-
-###### SDK for Python (Boto3)
-
-The following example shows how to use a multipart upload to programmatically copy an object from one bucket to another by using the SDK for Python (Boto3).
-
-**Example**
-
-```Python
-import logging
-import boto3
-from botocore.exceptions import ClientError
-
-def head_object(s3_client, bucket_name, key_name):
-    '''
-    Returns metadata for an object in a directory bucket
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: Bucket that contains the object to query for metadata
-    :param key_name: Key name to query for metadata
-    :return: Metadata for the specified object if successful, else None
-    '''
-
-    try:
-        response = s3_client.head_object(
-            Bucket = bucket_name,
-            Key = key_name
-        )
-        return response
-    except ClientError as e:
-        logging.error(e)
-        return None
-    
-def create_multipart_upload(s3_client, bucket_name, key_name):
-    '''
-    Create a multipart upload to a directory bucket
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: Destination bucket for the multipart upload
-    :param key_name: Key name of the object to be uploaded
-    :return: UploadId for the multipart upload if created successfully, else None
-    '''
-    
-    try:
-        mpu = s3_client.create_multipart_upload(Bucket = bucket_name, Key = key_name)
-        return mpu['UploadId'] 
-    except ClientError as e:
-        logging.error(e)
-        return None
-
-def multipart_copy_upload(s3_client, source_bucket_name, key_name, target_bucket_name, mpu_id, part_size):
-    '''
-    Copy an object in a directory bucket to another bucket in multiple parts of a specified size
-    
-    :param s3_client: boto3 S3 client
-    :param source_bucket_name: Bucket where the source object exists
-    :param key_name: Key name of the object to be copied
-    :param target_bucket_name: Destination bucket for copied object
-    :param mpu_id: The UploadId returned from the create_multipart_upload call
-    :param part_size: The size parts that the object will be broken into, in bytes. 
-                      Minimum 5 MiB, Maximum 5 GiB. There is no minimum size for the last part of your multipart upload.
-    :return: part_list for the multipart copy if all parts are copied successfully, else None
-    '''
-    
-    part_list = []
-    copy_source = {
-        'Bucket': source_bucket_name,
-        'Key': key_name
-    }
-    try:
-        part_counter = 1
-        object_size = head_object(s3_client, source_bucket_name, key_name)
-        if object_size is not None:
-            object_size = object_size['ContentLength']
-        while (part_counter - 1) * part_size <object_size:
-            bytes_start = (part_counter - 1) * part_size
-            bytes_end = (part_counter * part_size) - 1
-            upload_copy_part = s3_client.upload_part_copy (
-                Bucket = target_bucket_name,
-                CopySource = copy_source,
-                CopySourceRange = f'bytes={bytes_start}-{bytes_end}',
-                Key = key_name,
-                PartNumber = part_counter,
-                UploadId = mpu_id
-            )
-            part_list.append({'PartNumber': part_counter, 'ETag': upload_copy_part['CopyPartResult']['ETag']})
-            part_counter += 1
-    except ClientError as e:
-        logging.error(e)
-        return None
-    return part_list
-
-def complete_multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_list):
-    '''
-    Completes a multipart upload to a directory bucket
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: Destination bucket for the multipart upload
-    :param key_name: Key name of the object to be uploaded
-    :param mpu_id: The UploadId returned from the create_multipart_upload call
-    :param part_list: List of uploaded part numbers with associated ETags 
-    :return: True if the multipart upload was completed successfully, else False
-    '''
-    
-    try:
-        s3_client.complete_multipart_upload(
-            Bucket = bucket_name,
-            Key = key_name,
-            UploadId = mpu_id,
-            MultipartUpload = {
-                'Parts': part_list
-            }
-        )
-    except ClientError as e:
-        logging.error(e)
-        return False
-    return True
-
-if __name__ == '__main__':
-    MB = 1024 ** 2
-    region = '{{us-west-2}}'
-    source_bucket_name = '{{SOURCE_BUCKET_NAME}}'
-    target_bucket_name = '{{TARGET_BUCKET_NAME}}'
-    key_name = '{{KEY_NAME}}'
-    part_size = 10 * MB
-    s3_client = boto3.client('s3', region_name = region)
-    mpu_id = create_multipart_upload(s3_client, target_bucket_name, key_name)
-    if mpu_id is not None:
-        part_list = multipart_copy_upload(s3_client, source_bucket_name, key_name, target_bucket_name, mpu_id, part_size)
-        if part_list is not None:
-            if complete_multipart_upload(s3_client, target_bucket_name, key_name, mpu_id, part_list):
-                print (f'{key_name} successfully copied through multipart copy from {source_bucket_name} to {target_bucket_name}')
-            else:
-                print (f'Could not copy {key_name} through multipart copy from {source_bucket_name} to {target_bucket_name}')
-```
-
 ##### Using the AWS CLI
 
 The following example shows how to use a multipart upload to programmatically copy an object from one bucket to a directory bucket using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
@@ -553,48 +320,6 @@ For more information, see [upload-part-copy](https://awscli.amazonaws.com/v2/doc
 #### Listing in-progress multipart uploads
 
 To list in-progress multipart uploads to a directory bucket, you can use the AWS SDKs, or the AWS CLI.
-
-##### Using the AWS SDKs
-
-###### SDK for Python (Boto3)
-
-The following examples show how to list in-progress (incomplete) multipart uploads by using the SDK for Python (Boto3).
-
-**Example**
-
-```Python
-import logging
-import boto3
-from botocore.exceptions import ClientError
-
-def list_multipart_uploads(s3_client, bucket_name):
-    '''
-    List any incomplete multipart uploads in a directory bucket in e specified gion
-
-    :param s3_client: boto3 S3 client
-    :param bucket_name: Bucket to check for incomplete multipart uploads
-    :return: List of incomplete multipart uploads if there are any, None if not
-    '''
-    
-    try:
-        response = s3_client.list_multipart_uploads(Bucket = bucket_name)
-        if 'Uploads' in response.keys():
-            return response['Uploads']
-        else:
-            return None 
-    except ClientError as e:
-        logging.error(e)
-
-if __name__ == '__main__':
-    bucket_name = '{{BUCKET_NAME}}'
-    region = '{{us-west-2}}'
-    s3_client = boto3.client('s3', region_name = region)
-    multipart_uploads = list_multipart_uploads(s3_client, bucket_name)
-    if multipart_uploads is not None:
-        print (f'There are {len(multipart_uploads)} ncomplete multipart uploads for {bucket_name}')
-    else:
-        print (f'There are no incomplete multipart uploads for {bucket_name}')
-```
 
 ##### Using the AWS CLI
 
@@ -696,10 +421,8 @@ For more information, see [list-parts](https://awscli.amazonaws.com/v2/documenta
 - Corrected from the official docs: the source says "`s3:ListBucketMultipartUploads`"; the Authenticating and authorizing requests page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html, retrieved 2026-12-02) lists `ListMultipartUploads` with the `s3express:CreateSession` permission, and the `ListMultipartUploads` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html; API model commit `5f67801`, as recorded in `references/api/s3/operations-3.md`) says to grant `s3express:CreateSession` on the directory bucket.
 - Corrected from the official docs: the source says "Directory buckets don't support S3 Lifecycle configurations."; the Working with S3 Lifecycle for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.html, retrieved 2026-12-02) states that you can create an S3 Lifecycle configuration for a directory bucket, including rules that delete incomplete multipart uploads.
 - Adapted (not in the official docs): the `list_parts` example passes `PartNumberMarker`; the `ListParts` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html; `references/api/s3/operations-3.md`) has the request parameter `PartNumberMarker` (output `NextPartNumberMarker`) and no `NextPartMarker` request parameter. The `create_multipart_upload` example is re-indented (the source mixes three and four spaces), and the file name line is removed from the `parts.json` fence; the code is otherwise unchanged.
-- Caution: the source says the ETag values for all part uploads remain the same. Record the ETag that each `UploadPart` (or `UploadPartCopy`) response returns, as the same paragraph says, and pass each part's own value in the complete request.
-- Caution: the Python examples are kept as in the source and do not handle every failure. `multipart_upload` catches only `ClientError` (an error reading the local file is not caught), and the `__main__` blocks of the upload and copy examples do not abort the multipart upload when a step fails; abort it (or let a Lifecycle rule delete it) so that you are not billed for the uploaded parts.
-- Caution: in the multipart copy example, if `head_object` fails, `object_size` stays `None` and the `while` comparison raises a `TypeError`; the last `CopySourceRange` is computed as `part_counter * part_size - 1` even when this is past the end of the object.
-- Caution: the `list_multipart_uploads` example reads only the first response; as the text above says, each request returns at most 1,000 multipart uploads, so more uploads need further requests.
+- Corrected from the official docs: the source says "The ETag values for all object part uploads will remain the same, but"; the Uploading and copying objects using multipart upload page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html, retrieved 2026-12-02; `references/working-with-objects/mpuoverview.md`) states "Each part will have its own ETag at the time of upload."
+- Omitted: the SDK for Python (Boto3) examples (with their headings, introductory sentences and code) for uploading the parts, completing a multipart upload, the multipart copy operation, and listing in-progress multipart uploads. As written they leave the multipart upload in place when a step fails (`multipart_upload` catches only `ClientError`, and the `__main__` blocks do not abort the upload), the copy example raises a `TypeError` when `head_object` fails and computes a last `CopySourceRange` past the end of the object, and the listing example reads only the first page of at most 1,000 uploads; fixing them would need code that is not in the source. The AWS CLI examples of these sections are kept.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
