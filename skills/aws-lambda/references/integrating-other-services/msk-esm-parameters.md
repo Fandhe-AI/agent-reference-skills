@@ -37,7 +37,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 | FunctionName | Y | N/A |  |
 | KMSKeyArn | N | N/A | [Encryption of filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filter-criteria-encryption) |
 | MaximumBatchingWindowInSeconds | N | 500 ms | [Batching behavior](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html#invocation-eventsourcemapping-batching) |
-| ProvisionedPollersConfig | N | `MinimumPollers`: default value of 1 if not specified<br />`MaximumPollers`: default value of 200 if not specified<br />`PollerGroupName`: N/A | [Provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/kafka-scaling-modes.html#kafka-provisioned-mode) |
+| ProvisionedPollerConfig | N | `MinimumPollers`: default value of 1 if not specified<br />`MaximumPollers`: default value of 200 if not specified<br />`PollerGroupName`: N/A | [Provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/kafka-scaling-modes.html#kafka-provisioned-mode) |
 | SourceAccessConfigurations | N | No credentials | SASL/SCRAM or CLIENT\_CERTIFICATE\_TLS\_AUTH (MutualTLS) authentication credentials for your event source |
 | StartingPosition | Y | N/A | AT\_TIMESTAMP, TRIM\_HORIZON, or LATEST<br />Can set only on Create |
 | StartingPositionTimestamp | N | N/A | Required if StartingPosition is set to AT\_TIMESTAMP |
@@ -54,6 +54,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/msk-esm-parameters.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/msk-esm-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the parameter name is `ProvisionedPollerConfig` (the page wrote `ProvisionedPollersConfig`).
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/msk-esm-create.html (retrieved 2026-12-02): the source page has no code, so the CLI command that creates an Amazon MSK event source mapping is shown here, because it sets parameters of the table on this page (`--event-source-arn`, `--topics`, `--starting-position`, `--function-name`).
 
 ## Related

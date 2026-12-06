@@ -43,7 +43,7 @@ If only users within a VPC can access your self-managed Apache Kafka cluster, yo
 
 To access other AWS services that your self-managed Apache Kafka cluster uses, Lambda uses the permissions policies that you define in your Lambda Event Function's [execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html).
 
-By default, Lambda is not permitted to perform the required or optional actions for a self-managed Apache Kafka cluster. You must create and define these actions in an [IAM trust policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html) for your execution role. This example shows how you might create a policy that allows Lambda to access your Amazon VPC resources.
+By default, Lambda is not permitted to perform the required or optional actions for a self-managed Apache Kafka cluster. You must create and define these actions in an identity-based permissions policy attached to your execution role (see [Changing permissions for an IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-permissions.html)); a trust policy only controls who can assume the role. This example shows how you might create a policy that allows Lambda to access your Amazon VPC resources.
 
 #### JSON
 
@@ -76,6 +76,7 @@ For troubleshooting authentication and authorization errors, see [Troubleshootin
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-permissions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the execution role's actions are added to an identity-based permissions policy, not an IAM trust policy (a trust policy only controls who can assume the role).
 - Omitted: the **Topics** link list (page navigation).
 - Intentionally broad: the example policy grants the listed Amazon EC2 actions on all resources (`"Resource":"*"`) as written in the source; review and narrow it for real use.
 

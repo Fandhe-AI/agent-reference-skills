@@ -88,7 +88,7 @@ aws lambda create-event-source-mapping \
   --event-source-arn arn:aws:kafka:us-east-1:123456789012:cluster/my-cluster/a1b2c3d4-5678-90ab-cdef-11111EXAMPLE \
   --topics my-kafka-topic \
   --provisioned-poller-config MinimumPollers=1,MaximumPollers=1 \
-  --amazon-managed-kafka-event-source-mapping '{
+  --amazon-managed-kafka-event-source-config '{
       "SchemaRegistryConfig" : {
           "SchemaRegistryURI": "https://abcd-ef123.us-west-2.aws.confluent.cloud",
           "AccessConfigs": [{
@@ -112,7 +112,7 @@ aws lambda create-event-source-mapping \
 ```
 aws lambda update-event-source-mapping \
     --uuid a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 \
-    --amazon-managed-kafka-event-source-mapping '{
+    --amazon-managed-kafka-event-source-config '{
         "SchemaRegistryConfig" : {
             "SchemaRegistryURI": "arn:aws:glue:us-east-1:123456789012:registry/registryName",
             "EventRecordFormat": "JSON",
@@ -132,7 +132,7 @@ aws lambda update-event-source-mapping \
 ```
 aws lambda update-event-source-mapping \
     --uuid a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 \
-    --amazon-managed-kafka-event-source-mapping '{
+    --amazon-managed-kafka-event-source-config '{
         "SchemaRegistryConfig" : {
             "SchemaRegistryURI": "https://abcd-ef123.us-west-2.aws.confluent.cloud",
             "AccessConfigs": [{
@@ -156,7 +156,7 @@ aws lambda update-event-source-mapping \
 ```
 aws lambda update-event-source-mapping \
     --uuid a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 \
-    --amazon-managed-kafka-event-source-mapping '{
+    --amazon-managed-kafka-event-source-config '{
         "SchemaRegistryConfig" : {
             "SchemaRegistryURI": "https://abcd-ef123.us-west-2.aws.confluent.cloud",
             "EventRecordFormat": "JSON",
@@ -178,7 +178,7 @@ To remove a schema registry configuration from your event source mapping, you ca
 ```
 aws lambda update-event-source-mapping \
     --uuid a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 \
-    --amazon-managed-kafka-event-source-mapping '{
+    --amazon-managed-kafka-event-source-config '{
         "SchemaRegistryConfig" : {}
     }'
 ```
@@ -191,20 +191,25 @@ aws lambda update-event-source-mapping \
 > When being deserialized, Avro is converted to standard JSON, which means it cannot be directly converted back to an Avro object. If you need to convert to an Avro object, use the SOURCE format instead.
 > For Protobuf deserialization, field names in the resulting JSON match those defined in your schema, rather than being converted to camel case as Protobuf typically does. Keep this in mind when creating filtering patterns.
 
+Adapted (not in the official docs): replaced the non-existent `--kafka-bootstrap-servers` / `--schema-registry-config` options with `--self-managed-event-source` and `--self-managed-kafka-event-source-config`, and added `--provisioned-poller-config` (schema registry requires provisioned mode).
+
 ```
 aws lambda create-event-source-mapping \
     --function-name myAvroFunction \
     --topics myAvroTopic \
     --starting-position TRIM_HORIZON \
-    --kafka-bootstrap-servers '["broker1:9092", "broker2:9092"]' \
-    --schema-registry-config '{
-        "SchemaRegistryURI": "arn:aws:glue:us-east-1:123456789012:registry/myAvroRegistry",
-        "EventRecordFormat": "JSON",
-        "SchemaValidationConfigs": [
-            { 
-                "Attribute": "VALUE" 
-            }
-        ]
+    --self-managed-event-source '{"Endpoints":{"KAFKA_BOOTSTRAP_SERVERS":["broker1:9092","broker2:9092"]}}' \
+    --provisioned-poller-config MinimumPollers=1,MaximumPollers=1 \
+    --self-managed-kafka-event-source-config '{
+        "SchemaRegistryConfig": {
+            "SchemaRegistryURI": "arn:aws:glue:us-east-1:123456789012:registry/myAvroRegistry",
+            "EventRecordFormat": "JSON",
+            "SchemaValidationConfigs": [
+                {
+                    "Attribute": "VALUE"
+                }
+            ]
+        }
     }' \
     --filter-criteria '{
         "Filters": [
@@ -481,7 +486,7 @@ type Value = {
     price: number;
 };
 
-const schema = '{   
+const schema = `{   
     "type": "record",   
     "name": "Product",   
     "fields": [     
@@ -489,13 +494,13 @@ const schema = '{
         { "name": "name", "type": "string" },     
         { "name": "price", "type": "double" }   
     ] 
-}';
+}`;
 
 export const handler = kafkaConsumer<string, Value>(
     (event: ConsumerRecords<string, Value>, _context: Context) => {
         for (const record of event.records) {
-            logger.info(Processing record with key: ${record.key});
-            logger.info(Record value: ${JSON.stringify(record.value)});
+            logger.info(`Processing record with key: ${record.key}`);
+            logger.info(`Record value: ${JSON.stringify(record.value)}`);
             // You can add more processing logic here
         }
     },
@@ -637,8 +642,8 @@ type Value = {
 export const handler = kafkaConsumer<string, Value>(
     (event: ConsumerRecords<string, Value>, _context: Context) => {
         for (const record of event.records) {
-            logger.info(Processing record with key: ${record.key});
-            logger.info(Record value: ${JSON.stringify(record.value)});
+            logger.info(`Processing record with key: ${record.key}`);
+            logger.info(`Record value: ${JSON.stringify(record.value)}`);
         }
     },
     {
@@ -771,8 +776,8 @@ type Value = {
 export const handler = kafkaConsumer<string, Value>(
     (event: ConsumerRecords<string, Value>, _context: Context) => {
         for (const record of event.records) {
-            logger.info(Processing record with key: ${record.key});
-            logger.info(Record value: ${JSON.stringify(record.value)});
+            logger.info(`Processing record with key: ${record.key}`);
+            logger.info(`Record value: ${JSON.stringify(record.value)}`);
             // You can add more processing logic here
         }
     },
@@ -858,10 +863,10 @@ If you're working with a Confluent schema registry, you can choose one of four s
 - **OAUTHBEARER\_AUTH** — Lambda requests an access token from your OAuth 2.0 identity provider and sends it to your registry as a bearer token. Lambda refreshes the token before it expires. If you choose this option, provide the Secrets Manager ARN containing your OAuth secret in the URI field. The secret uses the same fields as the secret for broker authentication, and supports the same two grant types. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
 - **NO\_AUTH** — The public CA certificate must be signed by a certificate authority (CA) that's in the Lambda trust store. For a private CA/self-signed certificate, you configure the server root CA certificate. To use this option, omit the `AccessConfigs` parameter.
 
- Additionally, if Lambda needs access to a private CA certificate to verify your schema registry's TLS certificate, choose `SERVER_ROOT_CA_CERT` as the `Type` and provide the Secrets Manager ARN to the certificate in the URI field.
+ Additionally, if Lambda needs access to a private CA certificate to verify your schema registry's TLS certificate, choose `SERVER_ROOT_CA_CERTIFICATE` as the `Type` and provide the Secrets Manager ARN to the certificate in the URI field.
 
 > [!NOTE]
-> To configure the `SERVER_ROOT_CA_CERT` option in the console, provide the secret ARN containing the certificate in the **Encryption** field.
+> To configure the `SERVER_ROOT_CA_CERTIFICATE` option in the console, provide the secret ARN containing the certificate in the **Encryption** field.
 
  The authentication configuration for your schema registry is separate from any authentication you've configured for your Kafka cluster. You must configure both separately, even if they use similar authentication methods.
 
@@ -942,6 +947,8 @@ Self-managed schema registry errors
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-consume-kafka-events.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-consume-kafka-events.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#services-consume-kafka-events-auth`, `#services-consume-kafka-events-payload`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/services-consume-kafka-events.html#<fragment>); the wording is unchanged.
 - Omitted: the **Topics** link list (page navigation).
+- Corrected from the official docs: the AWS CLI examples use `--amazon-managed-kafka-event-source-config` (the page's `--amazon-managed-kafka-event-source-mapping` is not a CLI option) and the `SERVER_ROOT_CA_CERTIFICATE` access-config type (the page's `SERVER_ROOT_CA_CERT` is not a valid `KafkaSchemaRegistryAuthType`). The Avro filtering example passes brokers via `--self-managed-event-source` and `SchemaRegistryConfig` inside `--self-managed-kafka-event-source-config`, with provisioned mode set.
+- Adapted from the official docs: in the TypeScript examples the `logger.info` messages are template literals (backticks added) and the multi-line Avro `schema` string uses backticks instead of single quotes, so that the code compiles.
 
 ## Related
 

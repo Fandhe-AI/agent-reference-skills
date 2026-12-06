@@ -44,7 +44,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 | FunctionName | Y | N/A |  |
 | KMSKeyArn | N | N/A | [Encryption of filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filter-criteria-encryption) |
 | MaximumBatchingWindowInSeconds | N | 500 ms | [Batching behavior](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html#invocation-eventsourcemapping-batching)<br />Does not apply when `ConsumptionMode` is `Queue`. |
-| ProvisionedPollersConfig | N | `MinimumPollers`: default value of 1 if not specified<br />`MaximumPollers`: default value of 200 if not specified<br />`PollerGroupName`: N/A | [Provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/kafka-scaling-modes.html#kafka-provisioned-mode) |
+| ProvisionedPollerConfig | N | `MinimumPollers`: default value of 1 if not specified<br />`MaximumPollers`: default value of 200 if not specified<br />`PollerGroupName`: N/A | [Provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/kafka-scaling-modes.html#kafka-provisioned-mode) |
 | SelfManagedEventSource | Y | N/A | List of Kafka Brokers. Can set only on Create |
 | SelfManagedKafkaEventSourceConfig | N | Contains the ConsumerGroupId field which defaults to a unique value. | Can set only on Create |
 | SourceAccessConfigurations | N | No credentials | VPC information or authentication credentials for the cluster <br /> For SASL\_PLAIN, set to BASIC\_AUTH |
@@ -63,6 +63,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-esm-parameters.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-esm-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the parameter name is `ProvisionedPollerConfig` (the page wrote `ProvisionedPollersConfig`).
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/polling-kafka-queue.html (retrieved 2026-12-02): the source page has no code, so the CloudFormation snippet that sets `SelfManagedKafkaEventSourceConfig` / `ConsumptionMode` is shown here, because the table on this page lists the parameter `SelfManagedKafkaEventSourceConfig`.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 

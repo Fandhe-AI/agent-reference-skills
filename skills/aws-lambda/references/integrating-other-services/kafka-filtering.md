@@ -83,6 +83,7 @@ To create a new event source mapping with these filter criteria using the AWS Co
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
     --event-source-arn {{arn:aws:kafka:us-east-2:123456789012:cluster/my-cluster/b-8ac7cc01-5898-482d-be2f-a6b596050ea8}} \
+    --topics {{my-topic}} \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"value\" : { \"device_ID\" : [ { \"prefix\":  \"AB\" } ] } }"}]}'
 ```
 
@@ -146,6 +147,7 @@ To create a new event source mapping with these filter criteria using the AWS Co
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
     --event-source-arn {{arn:aws:kafka:us-east-2:123456789012:cluster/my-cluster/b-8ac7cc01-5898-482d-be2f-a6b596050ea8}} \
+    --topics {{my-topic}} \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"value\" : [ { \"anything-but\": [ \"error\" ] } ] }"}]}'
 ```
 
@@ -182,6 +184,7 @@ Kafka messages must be UTF-8 encoded strings, either plain strings or in JSON fo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the two `create-event-source-mapping` examples gained `--topics {{my-topic}}`, which the command requires for Kafka sources.
 - Omitted: the **Topics** link list (page navigation).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 

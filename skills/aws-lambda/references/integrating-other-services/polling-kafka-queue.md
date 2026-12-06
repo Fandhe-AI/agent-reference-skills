@@ -87,7 +87,7 @@ The following table lists the parameters that are applicable to Queue mode event
 | BatchSize | Maximum number of records per batch sent to the function | 1–10,000. Default: 100 |
 | Enabled | Whether the event source mapping is active | true or false. Default: true |
 | FilterCriteria | Event filtering patterns to process only matching records | Up to 5 filter patterns |
-| MaximumRetryAttempts | Maximum retries for failed records | -1–10,000. Default: 0 (in Queue mode, the Kafka broker performs retries when no on-failure destination is configured) |
+| MaximumRetryAttempts | Maximum retries for failed records | 0–10,000 (-1 is not supported in Queue mode). Default: 0 (in Queue mode, the Kafka broker performs retries when no on-failure destination is configured) |
 | BisectBatchOnFunctionError | Split batch in half on function error | true or false. Default: false |
 | ProvisionedPollerConfig.MinimumPollers | Minimum event pollers (provisioned mode) | 1–200. Default: 1 |
 | ProvisionedPollerConfig.MaximumPollers | Maximum event pollers (provisioned mode) | 1–2,000. Default: 200 |
@@ -150,7 +150,7 @@ aws lambda create-event-source-mapping \
   --topics {{my-queue-topic}} \
   --batch-size 100 \
   --self-managed-kafka-event-source-config '{"ConsumptionMode": "Queue"}' \
-  --source-access-configurations '[{"Type":"VPC_SUBNET","URI":"{{subnet-0123456789abcdef0}}"},{"Type":"VPC_SUBNET","URI":"{{subnet-0123456789abcdef1}}"},{"Type":"VPC_SECURITY_GROUP","URI":"{{sg-0123456789abcdef0}}"}]'
+  --source-access-configurations '[{"Type":"VPC_SUBNET","URI":"subnet:{{subnet-0123456789abcdef0}}"},{"Type":"VPC_SUBNET","URI":"subnet:{{subnet-0123456789abcdef1}}"},{"Type":"VPC_SECURITY_GROUP","URI":"security_group:{{sg-0123456789abcdef0}}"}]'
 ```
 
 #### Provisioned mode
@@ -187,7 +187,7 @@ aws lambda create-event-source-mapping \
   --batch-size 100 \
   --self-managed-kafka-event-source-config '{"ConsumptionMode": "Queue"}' \
   --provisioned-poller-config '{"MinimumPollers": 5, "MaximumPollers": 100}' \
-  --source-access-configurations '[{"Type":"VPC_SUBNET","URI":"{{subnet-0123456789abcdef0}}"},{"Type":"VPC_SUBNET","URI":"{{subnet-0123456789abcdef1}}"},{"Type":"VPC_SECURITY_GROUP","URI":"{{sg-0123456789abcdef0}}"}]'
+  --source-access-configurations '[{"Type":"VPC_SUBNET","URI":"subnet:{{subnet-0123456789abcdef0}}"},{"Type":"VPC_SUBNET","URI":"subnet:{{subnet-0123456789abcdef1}}"},{"Type":"VPC_SECURITY_GROUP","URI":"security_group:{{sg-0123456789abcdef0}}"}]'
 ```
 
 Replace the following placeholders with your own values:
@@ -277,6 +277,7 @@ Lambda event source mappings process each event at least once, so duplicate proc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/polling-kafka-queue.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/polling-kafka-queue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the `VPC_SUBNET` and `VPC_SECURITY_GROUP` `URI` values carry the `subnet:` and `security_group:` prefixes, and `MaximumRetryAttempts` is listed as 0–10,000 because -1 (infinite) is not supported in Queue mode.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Adapted from the official docs: the `PROMPT> ` shell prompt prefix on the first line of the four AWS CLI examples (three `create-event-source-mapping` commands and one `update-event-source-mapping` command) was removed so that the commands can be copied as written.
 
