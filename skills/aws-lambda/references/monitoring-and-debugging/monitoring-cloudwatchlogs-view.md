@@ -257,7 +257,7 @@ Adapted (not in the official docs): the `\|` escapes of the table cell were chan
 ```
 filter @type = "REPORT"
 | fields @requestId, @billedDuration
-| sort by @billedDuration desc
+| sort @billedDuration desc
 | limit 100
 ```
 
@@ -280,9 +280,9 @@ Adapted (not in the official docs): the `\|` escapes of the table cell were chan
 filter @type = "REPORT"
 | stats
     avg(@billedDuration) as Average,
-    percentile(@billedDuration, 99) as NinetyNinth,
-    percentile(@billedDuration, 95) as NinetyFifth,
-    percentile(@billedDuration, 90) as Ninetieth
+    pct(@billedDuration, 99) as NinetyNinth,
+    pct(@billedDuration, 95) as NinetyFifth,
+    pct(@billedDuration, 90) as Ninetieth
     by bin(30m)
 ```
 
@@ -295,7 +295,7 @@ filter @type="REPORT"
 | stats avg(@maxMemoryUsed/1024/1024) as mean_MemoryUsed,
     min(@maxMemoryUsed/1024/1024) as min_MemoryUsed,
     max(@maxMemoryUsed/1024/1024) as max_MemoryUsed,
-    percentile(@maxMemoryUsed/1024/1024, 95) as Percentile95
+    pct(@maxMemoryUsed/1024/1024, 95) as Percentile95
 ```
 
 **Invocations using 100% of assigned memory**
@@ -394,6 +394,7 @@ After you have finished building the visualization, you can optionally add the g
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: in "Useful Insights queries" the source puts each query in a table cell with the pipe characters escaped as `\|`, which would be copied literally; CloudWatch Logs Insights separates commands with the pipe character ("To create queries that contain multiple commands, separate the commands with the pipe character", https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html, retrieved 2026-12-06), and the source's own queries in "Parsing logs and structured logging" and "Log visualization and dashboards" use `|`.
 - Adapted (not in the official docs): the table of "Useful Insights queries" (12 rows of a description and a fenced query) was rewritten as a bold description line followed by the query fence, because a Markdown table cannot hold a fenced block; the `\|` escapes of 11 queries were changed to `|`. The descriptions and the other query text are unchanged.
+- Corrected from the official docs: in "Useful Insights queries" the source queries use `sort by @billedDuration desc` and `percentile(field, N)`; the CloudWatch Logs Insights query syntax is `sort fieldName desc` and the percentile function is `pct(fieldName, percent)` (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html, retrieved 2026-12-06), so `by` was removed and `percentile(...)` was changed to `pct(...)` in 3 queries.
 - Source inconsistency: the source says "`--log-type Tail` returns only the last 4 KB of the invocation logs"; the `LogResult` documentation of the Lambda API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, the commit pinned by this skill; see `references/api/lambda/shapes-2.md`) states that "The last 4 KB of the execution log, which is base64-encoded."
 - Omitted: the source query for "Average memory used across invocations" starts mid-expression (`avgMemoryUsedPERC,`) and is incomplete, so it does not run; it is not reproduced here.
 - Caution: `nextForwardToken` and `nextBackwardToken` in the example output of `get-log-events` are pagination tokens of the source sample, not credentials.
