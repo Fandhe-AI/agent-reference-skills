@@ -57,7 +57,7 @@ This policy has two statements:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says that `ListAllMyDirectoryBuckets` and `CreateSession` both do not support resource-level permissions; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the resource types `accesspoint, bucket*` for `s3express:CreateSession` and `not listed` for `s3express:ListAllMyDirectoryBuckets`. The body now says only `ListAllMyDirectoryBuckets` lacks resource-level permissions. The policy itself is kept as in the source.
+- Corrected from the official docs: the source says "These actions don't support resource-level permissions, so the `Resource` is `"*"`."; the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html; as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) lists the resource types `accesspoint, bucket*` for `s3express:CreateSession` and no resource type for `s3express:ListAllMyDirectoryBuckets`. The policy itself is kept as in the source.
 - The second statement (`"Resource": "*"` for `s3express:ListAllMyDirectoryBuckets` and `s3express:CreateSession`) is intentionally broad: it allows `CreateSession` for all directory buckets. For real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
 
 ## Related

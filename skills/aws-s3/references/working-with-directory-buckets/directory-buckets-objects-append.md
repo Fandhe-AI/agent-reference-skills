@@ -36,6 +36,8 @@ You can append data to your objects by using the AWS Command Line Interface (AWS
 
 The following `put-object` example command shows how you can use the AWS CLI to append data to an object. To run this command, replace the {{user input placeholders}} with your own information
 
+Adapted (not in the official docs): the `--write-offset-bytes` value `size-of-sampleinput/file001.bin` is replaced with a numeric placeholder.
+
 ```bash
 aws s3api put-object --bucket {{amzn-s3-demo-bucket}}--{{azid}}--x-s3 --key {{sampleinput/file001.bin}} --body bucket-seed/file001.bin --write-offset-bytes {{SIZE_OF_EXISTING_OBJECT_IN_BYTES}}
 ```
@@ -56,7 +58,7 @@ You can send REST requests to append data to an object. For more information, se
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted (not in the official docs): the `--write-offset-bytes` value in the CLI example is a placeholder for the size in bytes of the existing object; it must be a number.
+- Adapted (not in the official docs): the source passes `size-of-sampleinput/file001.bin` to `--write-offset-bytes`; the option takes the size in bytes of the existing object (a number), as the text above says, so the example uses the placeholder `{{SIZE_OF_EXISTING_OBJECT_IN_BYTES}}`.
 
 ## Related
 

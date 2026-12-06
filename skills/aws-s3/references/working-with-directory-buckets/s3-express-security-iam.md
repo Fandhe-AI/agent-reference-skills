@@ -48,6 +48,8 @@ arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{base-bucket-name}}--{{zone-
 
 To access and perform actions on your access point for a directory bucket, you must use the following ARN format:
 
+Adapted (not in the official docs): the access point ARN starts with `arn:aws:s3express:` (one colon after `aws`), like the bucket ARN format above.
+
 ```
 arn:aws:s3express:{{region}}:{{account-id}}:accesspoint/{{accesspoint-basename}}--{{zone-id}}--xa-s3
 ```
@@ -72,8 +74,8 @@ For more information, see [Actions, resources, and condition keys for Amazon S3 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-- Corrected from the official docs: the source writes the access point ARN as `arn:aws::s3express:...` (double colon after `aws`); the bucket ARN format on the same page and the access point ARN on `access-points-directory-buckets-policies.md` use `arn:aws:s3express:...`, which is used here.
-- Corrected from the official docs: the source says the `CreateSession` credentials are used for all Zonal endpoint API operations; `s3-express-authenticating-authorizing.md` in this guide states that `CopyObject`, `UploadPartCopy`, and `HeadBucket` are signed with IAM credentials, so these exceptions are added to that sentence.
+- Adapted (not in the official docs): the source writes the access point ARN as `arn:aws::s3express:...` (two colons after `aws`); the bucket ARN format on the same page is `arn:aws:s3express:...`, and the access point ARN uses the same format.
+- Corrected from the official docs: the source says "used for all other Zonal endpoint API operations."; the `CopyObject` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html), `UploadPartCopy` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html) and `HeadBucket` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html) API references (API model commit `5f67801`, as recorded in `references/api/s3/operations-1.md`, `operations-4.md` and `operations-2.md`) each state that for directory buckets you must use IAM credentials for the operation instead of the temporary security credentials from `CreateSession`.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

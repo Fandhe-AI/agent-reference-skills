@@ -15,6 +15,8 @@ For example, suppose you have the following configuration:
 
 The following example shows the `resources` section of a CloudTrail log entry for the preceding configuration:
 
+Adapted (not in the official docs): the two ARNs are written in the `arn:aws:s3express:region:...` format, and the `accountId` value `"c"` is replaced with the account ID `123456789012` of the preceding configuration.
+
 ```
 "resources": [
         {"type": "AWS::S3Express::Object",
@@ -37,7 +39,7 @@ For more information about AWS CloudTrail, see [What is AWS CloudTrail?](https:/
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-monitoring-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-monitoring-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes the ARNs as `arn:aws::s3express:...` and `arn:aws:s3express-region:...`; they are written as `arn:aws:s3express:region:...` here, matching the ARN format on `s3-express-security-iam.md`.
+- Adapted (not in the official docs): the source log example writes the ARNs as `arn:aws:s3express-region:...` and `arn:aws::s3express:...`, and one `accountId` as `"c"`. The Authorizing Regional endpoint API operations with IAM page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html, retrieved 2026-12-02) gives the directory bucket ARN format `arn:aws:s3express:{{region}}:{{account-id}}:bucket/...`, and the configuration above uses the account ID `123456789012`; the example uses these.
 
 ## Related
 

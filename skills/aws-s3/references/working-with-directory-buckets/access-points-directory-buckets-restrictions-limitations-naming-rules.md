@@ -62,7 +62,7 @@ S3 access points don't support access through HTTP. Access points support only s
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-naming.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-naming.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Referencing access points for directory buckets" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the access point name format with the `--xa-s3` suffix that these naming rules describe.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-- Corrected from the official docs: the source writes the required suffix as `{{zoneid}}--xa--s3`; the examples on this page and on `creating-access-points-directory-buckets.md` use `--xa-s3`, which is used here.
+- Corrected from the official docs: the source says "--xa--s3"; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) states that an access point name consists of a base name, the Zone ID, "and then `--xa-s3`" (for example, `{{accesspointname}}--{{zoneID}}--xa-s3`).
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

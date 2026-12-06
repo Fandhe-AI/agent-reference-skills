@@ -46,6 +46,8 @@ You can delete objects from an Amazon S3 directory bucket by using the Amazon S3
 
 The following example deletes objects in a directory bucket by using the AWS SDK for Python (Boto3).
 
+Adapted (not in the official docs): the caller tests `results is not False` instead of `results is not None`, because `delete_objects` returns `False` on error.
+
 ```Python
 import logging
 import boto3
@@ -171,7 +173,7 @@ You can use AWS CloudTrail data event logs to monitor actions taken by S3 Lifecy
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: the console steps and the `delete-object` / `delete-objects` examples delete objects from a directory bucket and the deletion cannot be undone (the source warning above says so). Run them only against the bucket and keys you intend to delete; for `delete-objects`, check the keys in `delete.json` first.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-- Corrected from the official docs: the Python example's caller tests `results is not None`, but `delete_objects` returns `False` on error, so the failure case would raise a `TypeError`; the test is `results is not False`.
+- Adapted (not in the official docs): the Python example's caller tests `results is not None` in the source, but `delete_objects` returns `False` on error (its docstring says "Response output, else False"), so the failure case would raise a `TypeError`; the test is `results is not False`.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

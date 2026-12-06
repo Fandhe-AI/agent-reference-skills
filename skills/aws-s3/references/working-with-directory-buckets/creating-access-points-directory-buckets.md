@@ -95,6 +95,8 @@ For more information and examples, see [create-access-point](https://awscli.amaz
 
 The following example command creates an access point named {{example-ap}} for the bucket {{{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3}} in the account {{111122223333}} and access restricted through the VPC {{vpc-id}} (optional).
 
+Adapted (not in the official docs): the stray `s` after the bucket name in the `<Bucket>` element is removed.
+
 ```bash,sh,zsh
 PUT /v20180820/accesspoint/{{example-ap}}--{{zoneID}}--xa-s3 HTTP/1.1
 Host: s3express-control.{{region}}.amazonaws.com
@@ -130,8 +132,9 @@ You can use the AWS SDKs to create an access point. For more information, see [l
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source tells you to include the `--vpc` parameter and the VPC ID; in `aws s3control create-access-point help` (AWS CLI 2.34.38) the option is `--vpc-configuration` (shorthand `VpcId=string`), and `--vpc {{vpc-id}}` is read as an abbreviation of `--vpc-configuration` and fails with a shorthand parsing error, so the second CLI example uses `--vpc-configuration VpcId={{vpc-id}}`. The sentence above the example is kept as in the source.
-- Corrected from the official docs: the REST request example's `<Bucket>` value has a stray trailing `s` in the source; it is removed here.
-- Corrected from the official docs: the access point name example uses `--` before the Zone ID (`{{myaccesspoint}}--{{zoneID}}--xa-s3`), matching the naming rules and the CLI examples; the prefix limit is that the total length of all prefixes is less than 256 bytes (`references/api/s3-control/shapes-2.md`, `Scope` / `Prefixes`), not 512 characters.
+- Adapted (not in the official docs): the REST request example's `<Bucket>` value has a stray trailing `s` after `--x-s3}}` in the source; it is removed, because a directory bucket name ends with `--x-s3`.
+- Corrected from the official docs: the source says "`{{myaccesspoint}}-{{zoneID}}--xa-s3`"; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) gives the format `{{accesspointname}}--{{zoneID}}--xa-s3`, and the CLI examples on this page use `{{example-ap}}--{{zoneID}}--xa-s3`.
+- Corrected from the official docs: the source says "character limit of 512 total characters for all prefixes."; the `Scope` data type in the S3 Control API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_Scope.html; API model commit `5f67801`, as recorded in `references/api/s3-control/shapes-2.md`) states that "the total length of characters of all prefixes must be less than 256 bytes in size".
 
 ## Related
 

@@ -50,7 +50,7 @@ When uploading a part, in addition to the upload ID, you must specify a part num
 
 A part number uniquely identifies a part and its position in the object that you are uploading. If you upload a new part by using the same part number as a previously uploaded part, the previously uploaded part is overwritten.
 
-Whenever you upload a part, Amazon S3 returns an entity tag (ETag) header in its response. For each part upload, you must record the part number and the ETag value. Each part upload returns its own ETag value, and each part is assigned a different part number. You must include these values in the subsequent request to complete the multipart upload.
+Whenever you upload a part, Amazon S3 returns an entity tag (ETag) header in its response. For each part upload, you must record the part number and the ETag value. The ETag values for all object part uploads will remain the same, but each part will be assigned a different part number. You must include these values in the subsequent request to complete the multipart upload.
 
 Amazon S3 automatically encrypts all new objects that are uploaded to an S3 bucket. When doing a multipart upload, if you don't specify encryption information in your request, the encryption setting of the uploaded parts is set to the default encryption configuration of the destination bucket. The default encryption configuration of an Amazon S3 bucket is always enabled and is at a minimum set to server-side encryption with Amazon S3 managed keys (SSE-S3). For directory buckets, SSE-S3 and server-side encryption with AWS KMS keys (SSE-KMS) are supported. For more information, see [Data protection and encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-data-protection.html).
 
@@ -99,7 +99,7 @@ After you initiate a multipart upload, Amazon S3 retains all the parts until you
 > [!IMPORTANT]
 > If the complete multipart upload request isn't sent successfully, the object parts aren't assembled and an object isn't created. You are billed for all storage associated with uploaded parts. It's important that you either complete the multipart upload to have the object created or abort the multipart upload to remove any uploaded parts.
 >
-> Before you can delete a directory bucket, you must complete or abort all in-progress multipart uploads. You can use S3 Lifecycle rules to delete incomplete multipart uploads in directory buckets (see `directory-buckets-objects-lifecycle.md`). If needed, you can also list your active multipart uploads, then abort the uploads, and then delete your bucket.
+> Before you can delete a directory bucket, you must complete or abort all in-progress multipart uploads. Directory buckets support S3 Lifecycle configurations. If needed, you can list your active multipart uploads, then abort the uploads, and then delete your bucket.
 
 ### Multipart upload API operations and permissions
 
@@ -118,7 +118,7 @@ You can identify the initiator of a multipart upload through the `Initiator` ele
 | Complete a multipart upload | To complete a multipart upload, you must be allowed to perform the `s3express:CreateSession` action on the directory bucket. <br />For the initiator to complete a multipart upload, the bucket owner must allow the initiator to perform the `s3express:CreateSession` action on the object. |
 | Abort a multipart upload | To abort a multipart upload, you must be allowed to perform the `s3express:CreateSession` action. <br />For the initiator to abort a multipart upload, the initiator must be granted explicit allow access to perform the `s3express:CreateSession` action.  |
 | List parts | To list the parts in a multipart upload, you must be allowed to perform the `s3express:CreateSession` action on the directory bucket. |
-| List in-progress multipart uploads | To list the in-progress multipart uploads to a bucket, you must be allowed to perform the `s3express:CreateSession` action on the directory bucket. |
+| List in-progress multipart uploads | To list the in-progress multipart uploads to a bucket, you must be allowed to perform the `s3express:CreateSession` action on that bucket. |
 
 #### API operation support for multipart uploads
 
@@ -157,6 +157,8 @@ The following examples show how to create a multipart upload.
 ###### SDK for Python (Boto3)
 
 **Example**
+
+Adapted (not in the official docs): the docstring and the `try:` line are indented with four spaces like the rest of the function body; in the source they have three spaces, which is an `IndentationError`.
 
 ```Python
 def create_multipart_upload(s3_client, bucket_name, key_name):
@@ -230,7 +232,7 @@ def multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_size):
                 )
                 part_list.append({'PartNumber': part_counter, 'ETag': upload_part['ETag']})
                 part_counter += 1
-    except (ClientError, OSError) as e:
+    except ClientError as e:
         logging.error(e)
         return None
     return part_list
@@ -299,11 +301,7 @@ if __name__ == '__main__':
             if complete_multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_list):
                 print (f'{key_name} successfully uploaded through a ultipart upload to {bucket_name}')
             else:
-                print (f'Could not complete the multipart upload of {key_name} to {bucket_name}')
-                s3_client.abort_multipart_upload(Bucket = bucket_name, Key = key_name, UploadId = mpu_id)
-        else:
-            print (f'Could not upload {key_name} through a multipart upload to {bucket_name}')
-            s3_client.abort_multipart_upload(Bucket = bucket_name, Key = key_name, UploadId = mpu_id)
+                print (f'Could not upload {key_name} hrough a multipart upload to {bucket_name}')
 ```
 
 ##### Using the AWS CLI
@@ -317,6 +315,8 @@ aws s3api complete-multipart-upload --bucket {{bucket-base-name}}--{{zone-id}}--
 This example takes a JSON structure that describes the parts of the multipart upload that should be reassembled into the complete file. In this example, the `file://` prefix is used to load the JSON structure from a file in the local folder named `parts`.
 
 parts.json:
+
+Adapted (not in the official docs): the file name line `parts.json` inside the source fence is removed, because it is not part of the JSON file content.
 
 ```json
 {
@@ -377,7 +377,7 @@ if __name__ == '__main__':
     region = '{{us-west-2}}'
     bucket_name = '{{BUCKET_NAME}}'
     key_name = '{{KEY_NAME}}'
-    upload_id = '{{UPLOAD_ID}}'
+        upload_id = '{{UPLOAD_ID}}'
     s3_client = boto3.client('s3', region_name = region)
     if abort_multipart_upload(s3_client, bucket_name, key_name, upload_id):
         print (f'Multipart upload for object {key_name} in {bucket_name} bucket has been aborted')
@@ -476,12 +476,11 @@ def multipart_copy_upload(s3_client, source_bucket_name, key_name, target_bucket
     try:
         part_counter = 1
         object_size = head_object(s3_client, source_bucket_name, key_name)
-        if object_size is None:
-            return None
-        object_size = object_size['ContentLength']
+        if object_size is not None:
+            object_size = object_size['ContentLength']
         while (part_counter - 1) * part_size <object_size:
             bytes_start = (part_counter - 1) * part_size
-            bytes_end = min(part_counter * part_size, object_size) - 1
+            bytes_end = (part_counter * part_size) - 1
             upload_copy_part = s3_client.upload_part_copy (
                 Bucket = target_bucket_name,
                 CopySource = copy_source,
@@ -539,10 +538,6 @@ if __name__ == '__main__':
                 print (f'{key_name} successfully copied through multipart copy from {source_bucket_name} to {target_bucket_name}')
             else:
                 print (f'Could not copy {key_name} through multipart copy from {source_bucket_name} to {target_bucket_name}')
-                s3_client.abort_multipart_upload(Bucket = target_bucket_name, Key = key_name, UploadId = mpu_id)
-        else:
-            print (f'Could not copy {key_name} through multipart copy from {source_bucket_name} to {target_bucket_name}')
-            s3_client.abort_multipart_upload(Bucket = target_bucket_name, Key = key_name, UploadId = mpu_id)
 ```
 
 ##### Using the AWS CLI
@@ -582,11 +577,11 @@ def list_multipart_uploads(s3_client, bucket_name):
     '''
     
     try:
-        uploads = []
-        paginator = s3_client.get_paginator('list_multipart_uploads')
-        for page in paginator.paginate(Bucket = bucket_name):
-            uploads.extend(page.get('Uploads', []))
-        return uploads if uploads else None
+        response = s3_client.list_multipart_uploads(Bucket = bucket_name)
+        if 'Uploads' in response.keys():
+            return response['Uploads']
+        else:
+            return None 
     except ClientError as e:
         logging.error(e)
 
@@ -620,6 +615,8 @@ The following examples show how to list the parts of a multipart upload to a dir
 ###### SDK for Python (Boto3)
 
 The following examples show how to list the parts of a multipart upload to a directory bucket by using SDK for Python (Boto3).
+
+Adapted (not in the official docs): the `list_parts` call passes the request parameter `PartNumberMarker` instead of `NextPartMarker`, which is not a `ListParts` request parameter.
 
 ```Python
 import logging
@@ -696,8 +693,14 @@ For more information, see [list-parts](https://awscli.amazonaws.com/v2/documenta
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-using-multipart-upload.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-using-multipart-upload.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): the code fence of the Python (Boto3) abort example is tagged `python` instead of the source's `JavaV2`, because the code is Python; the code is unchanged.
+- Corrected from the official docs: the source says "`s3:ListBucketMultipartUploads`"; the Authenticating and authorizing requests page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html, retrieved 2026-12-02) lists `ListMultipartUploads` with the `s3express:CreateSession` permission, and the `ListMultipartUploads` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html; API model commit `5f67801`, as recorded in `references/api/s3/operations-3.md`) says to grant `s3express:CreateSession` on the directory bucket.
+- Corrected from the official docs: the source says "Directory buckets don't support S3 Lifecycle configurations."; the Working with S3 Lifecycle for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.html, retrieved 2026-12-02) states that you can create an S3 Lifecycle configuration for a directory bucket, including rules that delete incomplete multipart uploads.
+- Adapted (not in the official docs): the `list_parts` example passes `PartNumberMarker`; the `ListParts` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html; `references/api/s3/operations-3.md`) has the request parameter `PartNumberMarker` (output `NextPartNumberMarker`) and no `NextPartMarker` request parameter. The `create_multipart_upload` example is re-indented (the source mixes three and four spaces), and the file name line is removed from the `parts.json` fence; the code is otherwise unchanged.
+- Caution: the source says the ETag values for all part uploads remain the same. Record the ETag that each `UploadPart` (or `UploadPartCopy`) response returns, as the same paragraph says, and pass each part's own value in the complete request.
+- Caution: the Python examples are kept as in the source and do not handle every failure. `multipart_upload` catches only `ClientError` (an error reading the local file is not caught), and the `__main__` blocks of the upload and copy examples do not abort the multipart upload when a step fails; abort it (or let a Lifecycle rule delete it) so that you are not billed for the uploaded parts.
+- Caution: in the multipart copy example, if `head_object` fails, `object_size` stays `None` and the `while` comparison raises a `TypeError`; the last `CopySourceRange` is computed as `part_counter * part_size - 1` even when this is past the end of the object.
+- Caution: the `list_multipart_uploads` example reads only the first response; as the text above says, each request returns at most 1,000 multipart uploads, so more uploads need further requests.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-- Corrected from the official docs: (1) the source's "List in-progress multipart uploads" row names the `s3:ListBucketMultipartUploads` action, which does not exist for `s3express` (`references/iam-actions/s3express.md`); like every other row it needs `s3express:CreateSession`. (2) The source says directory buckets don't support S3 Lifecycle configurations; `directory-buckets-objects-lifecycle.md` in this guide describes Lifecycle rules (expiration and deleting incomplete multipart uploads) for directory buckets. (3) The `list_parts` example in the source passes the non-existent `NextPartMarker`; the parameter is `PartNumberMarker`. (4) Python examples: indentation fixed, the `parts.json` fence has no file-name line, the multipart copy example stops and aborts the upload when `head_object` or a later step fails, and `list_multipart_uploads` uses a paginator so that all pages are read. (5) Each part upload returns its own ETag (see the multipart upload overview in this skill); the source's statement that the ETag values of all parts stay the same is removed. (6) The regular multipart upload example also catches `OSError` from reading the local file, returns `None`, and so reaches the abort call; it aborts the upload when uploading parts or completing fails, and the multipart copy example computes the last `bytes_end` as at most `object_size - 1`.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related
