@@ -21,7 +21,7 @@ The following example shows the `resources` section of a CloudTrail log entry fo
         
             "ARN": "arn:aws:s3express:region:123456789012:bucket/{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3/my-image.jpg"
         },
-        {"accountId": "c",
+        {"accountId": "123456789012",
             "type": "AWS::S3Express::DirectoryBucket",
             "ARN": "arn:aws:s3express:region:123456789012:bucket/{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3"
         },

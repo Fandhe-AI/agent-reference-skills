@@ -12,7 +12,7 @@ An access point is associated with exactly one Amazon S3 directory bucket. If yo
 
 You can also create a cross-account access point that's associated with a bucket in another AWS account, as long as you know the bucket name and the bucket owner's account ID. However, creating cross-account access points doesn't grant you access to data in the bucket until you are granted permissions from the bucket owner. The bucket owner must grant the access point owner's account (your account) access to the bucket through the bucket policy. For more information, see [Granting permissions for cross-account access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-cross-account).
 
-You can create an access point for any directory bucket with the AWS Management Console, AWS CLI, REST API, or AWS SDKs. Each access point is associated with a single directory bucket, and you can create hundreds of access points per bucket. When creating an access point, you choose the name of the access point and the directory bucket to associate it with. The access point name consists of a base name that you provide and suffix that includes the Zone ID of your bucket location, followed by `--xa-s3`. For example, `{{myaccesspoint}}-{{zoneID}}--xa-s3`. you can also restrict access to the access point through a Virtual Private Cloud (VPC). Then, you can immediately begin reading and writing data through your access point by using its name, just like you use a directory bucket name.
+You can create an access point for any directory bucket with the AWS Management Console, AWS CLI, REST API, or AWS SDKs. Each access point is associated with a single directory bucket, and you can create hundreds of access points per bucket. When creating an access point, you choose the name of the access point and the directory bucket to associate it with. The access point name consists of a base name that you provide and suffix that includes the Zone ID of your bucket location, followed by `--xa-s3`. For example, `{{myaccesspoint}}--{{zoneID}}--xa-s3`. you can also restrict access to the access point through a Virtual Private Cloud (VPC). Then, you can immediately begin reading and writing data through your access point by using its name, just like you use a directory bucket name.
 
 You can use the access point scope to restrict access to the directory bucket through the access point to specific prefixes or API operations. If you don't add a scope to the access point, all prefixes in the directory bucket and all API operations can be performed on objects in the bucket when accessed through the access point. After you create the access point, you can add, modify, or delete scope using the AWS CLI, AWS SDKs, or REST API. For more information, see [Manage the scope of your access points for directory buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-manage-scope.html).
 
@@ -59,7 +59,7 @@ After you create the access point, you can configure your access point IAM resou
    1. To limit access to prefixes in the directory bucket, in **Prefixes**, enter one or more prefixes. To add another prefix, choose **Add prefix**. To remove a prefix, choose **Remove**.
 
    > [!NOTE]
-   > An access point scope has a character limit of 512 total characters for all prefixes. You can see the quantity of characters remaining below **Add prefix**.
+   > An access point scope has a limit on the total length of all prefixes of less than 256 bytes. You can see the quantity of characters remaining below **Add prefix**.
 
    1. In **Permissions**, choose one or more API operations that the access point will allow. To remove a data operation, choose the **X** next to the data operation name.
 
@@ -132,6 +132,7 @@ You can use the AWS SDKs to create an access point. For more information, see [l
 - Corrected from the official docs: the source tells you to include the `--vpc` parameter and the VPC ID; in `aws s3control create-access-point help` (AWS CLI 2.34.38) the option is `--vpc-configuration` (shorthand `VpcId=string`), and `--vpc {{vpc-id}}` is read as an abbreviation of `--vpc-configuration` and fails with a shorthand parsing error, so the second CLI example uses `--vpc-configuration VpcId={{vpc-id}}`. The sentence above the example is kept as in the source.
 - Caution: the `<Bucket>` value of the REST request example ends with an extra `s` after `--x-s3` (`...--x-s3}}s`); a directory bucket name ends with the suffix `--x-s3` (see `directory-bucket-naming-rules.md`), so do not copy the trailing `s`. The example is kept as in the source.
 - Corrected from the official docs: the REST request example's `<Bucket>` value has a stray trailing `s` in the source; it is removed here.
+- Corrected from the official docs: the access point name example uses `--` before the Zone ID (`{{myaccesspoint}}--{{zoneID}}--xa-s3`), matching the naming rules and the CLI examples; the prefix limit is that the total length of all prefixes is less than 256 bytes (`references/api/s3-control/shapes-2.md`, `Scope` / `Prefixes`), not 512 characters.
 
 ## Related
 

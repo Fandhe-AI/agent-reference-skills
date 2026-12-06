@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authent
 
 ## Signature / Usage
 
-By default, directory buckets are private and can be accessed only by users who are explicitly granted access. The access control boundary for directory buckets is set only at the bucket level. In contrast, the access control boundary for general purpose buckets can be set at the bucket, prefix, or object tag level. This difference means that directory buckets are the only resource that you can include in bucket policies or IAM identity policies for S3 Express One Zone access.
+By default, directory buckets are private and can be accessed only by users who are explicitly granted access. The access control boundary for directory buckets is set only at the bucket level. In contrast, the access control boundary for general purpose buckets can be set at the bucket, prefix, or object tag level. This difference means that directory buckets (and access points for directory buckets) are the only resources that you can include in bucket policies or IAM identity policies for S3 Express One Zone access.
 
 Amazon S3 Express One Zone supports both AWS Identity and Access Management (AWS IAM) authorization and session-based authorization:
 - To use Regional endpoint API operations (bucket-level, or control plane, operations) with S3 Express One Zone, you use the IAM authorization model, which doesn't involve session management. Permissions are granted for actions individually. For more information, see [Authorizing Regional endpoint API operations with IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html).
@@ -129,6 +129,7 @@ For more information, see [CreateSession](https://docs.aws.amazon.com/AmazonS3/l
 - The borrowed identity-based policy has a second statement with `"Resource": "*"` for `s3express:ListAllMyDirectoryBuckets` and `s3express:CreateSession`, which allows `CreateSession` for all directory buckets. It is intentionally broad as in the source; for real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
+- Corrected from the official docs: the source says directory buckets are the only resource you can include in policies; `references/iam-actions/s3express.md` lists the `accesspoint` resource type for `s3express:CreateSession` and the access point actions, so access point ARNs are also valid.
 
 ## Related
 

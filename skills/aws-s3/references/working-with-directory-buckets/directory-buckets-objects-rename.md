@@ -51,10 +51,10 @@ The `rename-object` examples show how you can use the AWS CLI to rename an objec
 The following example shows how to rename an object with a conditional check on the source object's ETag.
 
 ```bash
-aws s3api rename-object \                                    
+aws s3api rename-object \
     --bucket {{amzn-s3-demo-bucket--usw2-az1--x-s3}} \
     --key {{new-file.txt}} \
-    --rename-source {{original-file.txt}} \
+    --rename-source {{amzn-s3-demo-bucket--usw2-az1--x-s3}}/{{original-file.txt}} \
     --source-if-match "\"{{a1b7c3d2e5f6}}\""
 ```
 
@@ -92,9 +92,9 @@ The following example demonstrates how to rename an object using the AWS SDK for
 def basic_rename(bucket, source_key, destination_key):
     try:
         s3.rename_object(
-            Bucket="{{amzn-s3-demo-bucket--usw2-az1--x-s3}}",
+            Bucket=bucket,
             Key=destination_key,
-            RenameSource=source_key
+            RenameSource=f"{bucket}/{source_key}"
         )
         print(f"Successfully renamed {source_key} to {destination_key}")
     except ClientError as e:
@@ -102,7 +102,7 @@ def basic_rename(bucket, source_key, destination_key):
 ```
 
 This code does the following:
-- Renames an object from {{source\_key}} to {{destination\_key}} in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
+- Renames an object from {{source\_key}} to {{destination\_key}} in the directory bucket passed as `bucket`.
 - Prints a success message if the renaming of your object is successful or prints an error message if it fails.
 
 The following example demonstrate how to rename an object with the `SourceIfMatch` and `DestinationIfNoneMatch` conditions using the AWS SDK for Python (Boto3).
@@ -111,9 +111,9 @@ The following example demonstrate how to rename an object with the `SourceIfMatc
 def rename_with_conditions(bucket, source_key, destination_key, source_etag):
     try:
         s3.rename_object(
-            Bucket="{{amzn-s3-demo-bucket--usw2-az1--x-s3}}",
+            Bucket=bucket,
             Key=destination_key,
-            RenameSource="{{amzn-s3-demo-bucket--usw2-az1--x-s3}}/" + source_key,
+            RenameSource=f"{bucket}/{source_key}",
             SourceIfMatch=source_etag,
             DestinationIfNoneMatch="*"
         )
@@ -124,7 +124,7 @@ def rename_with_conditions(bucket, source_key, destination_key, source_etag):
 
 This code does the following:
 - Performs a conditional rename operation and applies two conditions, `SourceIfMatch` (the source object's ETag) and `DestinationIfNoneMatch` (`"*"`). The combination of these conditions ensures that the object hasn't been modified and that an object doesn't already exist with the new specified name.
-- Renames an object from {{source\_key}} to {{destination\_key}} in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
+- Renames an object from {{source\_key}} to {{destination\_key}} in the directory bucket passed as `bucket`.
 - Prints a success message if the renaming of your object is successful, or prints an error message if it fails or if conditions aren't met.
 
 ##### SDK for Rust
@@ -137,9 +137,9 @@ The following example demonstrates how to rename an object in the {{amzn-s3-demo
 async fn basic_rename_example(client: &Client) -> Result<(), Box<dyn Error>> {
     let response = client
         .rename_object()
-        .bucket(" {{amzn-s3-demo-bucket--usw2-az1--x-s3}}")
+        .bucket("{{amzn-s3-demo-bucket--usw2-az1--x-s3}}")
         .key("{{new-name.txt}}")  // New name/path for the object
-        .rename_source("{{old-name.txt}}")  // Original object name/path
+        .rename_source("{{amzn-s3-demo-bucket--usw2-az1--x-s3}}/{{old-name.txt}}")  // Original object name/path
         .send()
         .await?;
     Ok(())
@@ -147,7 +147,7 @@ async fn basic_rename_example(client: &Client) -> Result<(), Box<dyn Error>> {
 ```
 
 This code does the following:
-- Creates a request to rename an object from "{{old-name.tx}}" to "{{new-name.txt}}" in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
+- Creates a request to rename an object from "{{old-name.txt}}" to "{{new-name.txt}}" in the {{amzn-s3-demo-bucket--usw2-az1--x-s3}} directory bucket.
 - Returns a `Result` type to handle potential errors.
 
 #### Using the REST API
@@ -162,7 +162,7 @@ Starting with the 1.19.0 version or higher, Mountpoint for Amazon S3 supports re
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-rename.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-rename.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Corrected from the official docs: the source passes an ETag to `--destination-if-none-match` / `DestinationIfNoneMatch` and describes it as an ETag comparison; the condition takes `*` and fails the rename with `412 Precondition Failed` when an object with the new name already exists, as stated in the page text on `If-None-Match`. The Python examples are also written as valid Python: the bucket name is a quoted string (`{{...}}` is this skill's placeholder marker, not Python syntax), and the keys and ETag are plain variables, not set expressions.
+- Corrected from the official docs: the source passes an ETag to `--destination-if-none-match` / `DestinationIfNoneMatch` and describes it as an ETag comparison; the condition takes `*` and fails the rename with `412 Precondition Failed` when an object with the new name already exists, as stated in the page text on `If-None-Match`. The Python examples are also written as valid Python: the bucket name is a quoted string (`{{...}}` is this skill's placeholder marker, not Python syntax), and the keys and ETag are plain variables, not set expressions. `RenameSource` must include the bucket name (`bucket/key`, matching the API pattern `^\/?.+\/.+$`; URL-encode key names that contain special characters), so the CLI, Python and Rust examples pass `bucket/key`, and the Python examples use their `bucket` argument. The CLI line continuation and the Rust `.bucket(...)` value had stray spaces and were removed.
 
 ## Related
 

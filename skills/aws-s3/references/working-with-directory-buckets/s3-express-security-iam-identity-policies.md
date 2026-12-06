@@ -52,12 +52,12 @@ Before you can create directory buckets, you must grant the necessary permission
 
 This policy has two statements:
 - The first statement grants permissions for Regional endpoint (bucket-level) API operations on a specific directory bucket. You can remove actions that you don't need for your use case.
-- The second statement grants permissions for `ListAllMyDirectoryBuckets` and `CreateSession`. These actions don't support resource-level permissions, so the `Resource` is `"*"`. The `CreateSession` permission enables all Zonal endpoint (object-level) API operations, such as `PutObject`, `GetObject`, and `DeleteObject`.
+- The second statement grants permissions for `ListAllMyDirectoryBuckets` and `CreateSession`. `ListAllMyDirectoryBuckets` doesn't support resource-level permissions, so the `Resource` is `"*"`; `CreateSession` does support resource-level permissions (bucket and access point resources), and `"*"` here allows it for all of them. The `CreateSession` permission enables all Zonal endpoint (object-level) API operations, such as `PutObject`, `GetObject`, and `DeleteObject`.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-identity-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source says that `ListAllMyDirectoryBuckets` and `CreateSession` do not support resource-level permissions, so the `Resource` is `"*"`; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the resource types `accesspoint, bucket*` for `s3express:CreateSession` and `not listed` for `s3express:ListAllMyDirectoryBuckets`. The policy is kept as in the source.
+- Corrected from the official docs: the source says that `ListAllMyDirectoryBuckets` and `CreateSession` both do not support resource-level permissions; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the resource types `accesspoint, bucket*` for `s3express:CreateSession` and `not listed` for `s3express:ListAllMyDirectoryBuckets`. The body now says only `ListAllMyDirectoryBuckets` lacks resource-level permissions. The policy itself is kept as in the source.
 - The second statement (`"Resource": "*"` for `s3express:ListAllMyDirectoryBuckets` and `s3express:CreateSession`) is intentionally broad: it allows `CreateSession` for all directory buckets. For real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
 
 ## Related
