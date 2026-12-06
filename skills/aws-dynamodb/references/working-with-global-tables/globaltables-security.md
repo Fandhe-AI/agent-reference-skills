@@ -38,12 +38,14 @@ An IAM policy with the following condition does not impact required permissions 
 
 The following example shows how to exclude service-linked role principals from deny statements:
 
+Adapted (not in the official docs): the role ARNs use `arn:aws:iam::` (the source writes `arn:aws::iam::`, which is not a valid ARN).
+
 ```json
 "Condition": {
     "StringNotEquals": {
         "aws:PrincipalArn": [
-            "arn:aws::iam::{{111122223333}}:role/aws-service-role/replication.dynamodb.amazonaws.com/{{AWSServiceRoleForDynamoDBReplication}}",
-            "arn:aws::iam::{{111122223333}}:role/aws-service-role/dynamodb.application-autoscaling.amazonaws.com/{{AWSServiceRoleForApplicationAutoScaling_DynamoDBTable}}"
+            "arn:aws:iam::{{111122223333}}:role/aws-service-role/replication.dynamodb.amazonaws.com/{{AWSServiceRoleForDynamoDBReplication}}",
+            "arn:aws:iam::{{111122223333}}:role/aws-service-role/dynamodb.application-autoscaling.amazonaws.com/{{AWSServiceRoleForApplicationAutoScaling_DynamoDBTable}}"
         ]
     }
 }
@@ -200,6 +202,8 @@ The following identity-based policy allows you to create DynamoDB global tables 
 
 The following identity-based policy allows you to a create a DynamoDB MRSC global table named "users" with replicas in us-east-1 and us-east-2 and a witness in us-west-2, including creating the required DynamoDB replication service-linked role.
 
+Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN, which the witness permissions are evaluated against.
+
 ####### JSON
 
 ```json
@@ -224,7 +228,8 @@ The following identity-based policy allows you to a create a DynamoDB MRSC globa
       ],
       "Resource": [
         "arn:aws:dynamodb:{{us-east-1:123456789012}}:table/{{users}}",
-        "arn:aws:dynamodb:{{us-east-2:123456789012}}:table/{{users}}"
+        "arn:aws:dynamodb:{{us-east-2:123456789012}}:table/{{users}}",
+        "arn:aws:dynamodb:{{us-west-2:123456789012}}:table/{{users}}"
       ]
     },
     {
@@ -377,6 +382,8 @@ This identity-based policy allows you to delete a DynamoDB global table named "u
 
 This identity-based policy allows you to delete the replica and the witness of a MRSC global table named "users":
 
+Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN.
+
 ####### JSON
 
 ```json
@@ -393,7 +400,8 @@ This identity-based policy allows you to delete the replica and the witness of a
       ],
       "Resource": [
         "arn:aws:dynamodb:{{us-east-1:123456789012}}:table/{{users}}",
-        "arn:aws:dynamodb:{{us-east-2:123456789012}}:table/{{users}}"
+        "arn:aws:dynamodb:{{us-east-2:123456789012}}:table/{{users}}",
+        "arn:aws:dynamodb:{{us-west-2:123456789012}}:table/{{users}}"
       ]
     }
   ]
@@ -419,7 +427,8 @@ If you disable or revoke DynamoDB's access to a customer managed key used to enc
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-security.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the example policy uses `"Resource": "*"`, which is intentionally broad in the source; narrow it to specific resource ARNs (for example the table ARNs in the Regions that hold replicas) before using it in a real account.
-- Source inconsistency: the policy example that excludes service-linked roles writes the role ARNs as `arn:aws::iam::...`, with two colons after `aws`; this skill's aws-iam reference (references/iam-actions/iam.md) gives the role ARN format as `arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}`. The source text is kept as written.
+- Adapted from the official docs: the service-linked role exclusion example writes the role ARNs as `arn:aws::iam::...` in the source (two colons after `aws`); corrected to `arn:aws:iam::...`, the format given in this skill's aws-iam reference (references/iam-actions/iam.md: `arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}`).
+- Adapted from the official docs: the MRSC-with-witness create and delete example policies list only the two replica Region table ARNs in the source; the witness Region (us-west-2) table ARN was added, consistent with the preceding text that requires the permission in all participating Regions including the witness Region.
 - IAM policy syntax and the AWS KMS key policy model in general are covered by the aws-iam skill; this skill covers DynamoDB only.
 
 ## Related

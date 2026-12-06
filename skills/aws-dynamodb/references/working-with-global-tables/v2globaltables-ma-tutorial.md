@@ -151,6 +151,8 @@ The following examples show how to create a multi-account global table using the
 
 Use the following AWS CLI commands to create a multi-account global table with cross-account replication.
 
+Adapted (not in the official docs): each command carries `--profile`, with `account-111122223333` and `account-444455556666` standing for named AWS CLI profiles with credentials for the first and the second account (replace them with your own profiles); the source does not switch credentials between the two accounts.
+
 ```bash
 # STEP 1: Setting resource policy for the table in account 111122223333
 
@@ -207,7 +209,8 @@ aws dynamodb create-table \
     --stream-specification StreamEnabled=true,StreamViewType=NEW_AND_OLD_IMAGES \
     --global-table-settings-replication-mode ENABLED \
     --resource-policy file:///tmp/source-resource-policy.json \
-    --region us-east-2 
+    --region us-east-2 \
+    --profile account-111122223333
 
 
 # Step 3: Creating replica table in account 444455556666
@@ -247,45 +250,53 @@ aws dynamodb create-table \
     --global-table-source-arn "arn:aws:dynamodb:us-east-2:111122223333:table/MusicTable" \
     --resource-policy file:///tmp/dest-resource-policy.json \
     --global-table-settings-replication-mode ENABLED \
-    --region us-east-1
+    --region us-east-1 \
+    --profile account-444455556666
 
 # Step 4: View the list of replicas created using describe-table
 aws dynamodb describe-table \
     --table-name MusicTable \
     --region us-east-2 \
-    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*].{Region:RegionName,Status:ReplicaStatus}}'
+    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*].{Region:RegionName,Status:ReplicaStatus}}' \
+    --profile account-111122223333
 
 # Step 5: To verify that replication is working, add a new item to the Music table in US East (Ohio)
 aws dynamodb put-item \
     --table-name MusicTable \
     --item '{"Artist": {"S":"item_1"},"SongTitle": {"S":"Song Value 1"}}' \
-    --region us-east-2
+    --region us-east-2 \
+    --profile account-111122223333
 
 # Step 6: Wait for a few seconds, and then check to see whether the item has been 
 # successfully replicated to US East (N. Virginia) and Europe (Ireland)
 aws dynamodb get-item \
     --table-name MusicTable \
     --key '{"Artist": {"S":"item_1"},"SongTitle": {"S":"Song Value 1"}}' \
-    --region us-east-1
+    --region us-east-1 \
+    --profile account-444455556666
 
 aws dynamodb get-item \
     --table-name MusicTable \
     --key '{"Artist": {"S":"item_1"},"SongTitle": {"S":"Song Value 1"}}' \
-    --region us-east-2
+    --region us-east-2 \
+    --profile account-111122223333
 
 # Step 7: Delete the replica table in US East (N. Virginia) Region
 aws dynamodb delete-table \
     --table-name MusicTable \
-    --region us-east-1
+    --region us-east-1 \
+    --profile account-444455556666
 
 # Clean up: Delete the primary table
 aws dynamodb delete-table \
     --table-name MusicTable \
-    --region us-east-2
+    --region us-east-2 \
+    --profile account-111122223333
 ```
 
 ## Notes
 
+- Adapted from the official docs: the multi-account CLI steps run in two different accounts, but the source gives no credential switch; `--profile account-111122223333` / `--profile account-444455556666` were added per command (steps 1 to 3 create in the account that owns the target table; the replica table creation, its `get-item` and its `delete-table` use the second account).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_MA.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_MA.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation.
 - Caution: the CLI example replaces the policy fields with the placeholders `{{111122223333}}` / `{{444455556666}}` or with the fictitious account IDs of the source; use your own account IDs and keep the `aws:SourceAccount` / `aws:SourceArn` conditions so that only the replicas of this table can use the replication permissions.

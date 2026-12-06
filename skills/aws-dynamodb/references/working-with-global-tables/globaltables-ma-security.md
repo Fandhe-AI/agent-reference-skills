@@ -235,6 +235,8 @@ In this setup, there are 3 replicas ReplicaA, ReplicaB, and ReplicaC in Account 
 
 - Finally, the administrator of Account C creates a replica with the following policy allowing replication permissions between all members. The policy doesn't allow any further replicas to be added.
 
+Adapted (not in the official docs): `aws:SourceAccount` and `aws:SourceArn` also list Account C and ReplicaC, matching the ReplicaA and ReplicaB policies above, so replication to and from ReplicaC itself is permitted.
+
 ####### JSON
 
 ```json
@@ -253,10 +255,11 @@ In this setup, there are 3 replicas ReplicaA, ReplicaB, and ReplicaC in Account 
             "Principal": {"Service": ["replication.dynamodb.amazonaws.com"]},
             "Condition": {
                 "StringEquals": {
-                    "aws:SourceAccount": [ "{{111122223333}}", "{{444455556666}}" ],
+                    "aws:SourceAccount": [ "{{111122223333}}", "{{444455556666}}", "{{123456789012}}" ],
                     "aws:SourceArn": [
                         "arn:aws:dynamodb:ap-east-1:{{111122223333}}:table/ReplicaA",
-                        "arn:aws:dynamodb:eu-south-1:{{444455556666}}:table/ReplicaB"
+                        "arn:aws:dynamodb:eu-south-1:{{444455556666}}:table/ReplicaB",
+                        "arn:aws:dynamodb:us-east-1:{{123456789012}}:table/ReplicaC"
                     ]
                 }
             }
@@ -363,6 +366,7 @@ The AWS KMS policy allows DynamoDB to access both AWS KMS keys for replication b
 
 ## Notes
 
+- Adapted from the official docs: the ReplicaC policy in the three-replica example lists only Account A / Account B and ReplicaA / ReplicaB in its `Condition`; Account C (123456789012) and ReplicaC were added to `aws:SourceAccount` and `aws:SourceArn` to match the ReplicaA and ReplicaB policies.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_MA_security.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_MA_security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the example policy uses `"Resource": "*"`, which is intentionally broad in the source; narrow it to specific resource ARNs (for example the table ARNs in the Regions that hold replicas) before using it in a real account. In a KMS key policy the resource `*` refers to the key that the policy is attached to.
 - IAM policy syntax and the AWS KMS key policy model in general are covered by the aws-iam skill; this skill covers DynamoDB only.

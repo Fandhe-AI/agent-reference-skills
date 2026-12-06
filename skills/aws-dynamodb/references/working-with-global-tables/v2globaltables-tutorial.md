@@ -91,6 +91,8 @@ The following code example shows how to manage DynamoDB global tables with multi
 **AWS CLI with Bash script**
 Create a table with multi-Region replication.
 
+Adapted (not in the official docs): `aws dynamodb wait table-exists` lines were added after each create-table and update-table call (and before the cleanup of the MREC script), so the next request is not issued while the table is still `CREATING` or `UPDATING`.
+
 ```bash
 # Step 1: Create a new table (MusicTable) in US East (Ohio), with DynamoDB Streams enabled (NEW_AND_OLD_IMAGES)
 aws dynamodb create-table \
@@ -104,6 +106,9 @@ aws dynamodb create-table \
     --billing-mode PAY_PER_REQUEST \
     --stream-specification StreamEnabled=true,StreamViewType=NEW_AND_OLD_IMAGES \
     --region us-east-2
+
+# Wait for the table to become ACTIVE
+aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
 
 # Step 2: Create an identical MusicTable table in US East (N. Virginia)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -119,6 +124,9 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 }' \
 --region us-east-2
 
+# Wait for the table to return to ACTIVE before the next update
+aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+
 # Step 3: Create a table in Europe (Ireland)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
 '{
@@ -132,6 +140,9 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
   ]
 }' \
 --region us-east-2
+
+# Wait for the table to return to ACTIVE before describing it
+aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
 ```
 Describe the multi-Region table.
 
@@ -183,6 +194,9 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 }' \
 --region us-east-2
 
+# Wait for the table to return to ACTIVE before the next update
+aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+
 # Delete the replica table in US East (N. Virginia) Region
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
 '{
@@ -196,6 +210,9 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
   ]
 }' \
 --region us-east-2
+
+# Wait for the table to return to ACTIVE before deleting it
+aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
 ```
 Clean up by deleting the table.
 
@@ -409,6 +426,7 @@ aws dynamodb delete-table \
 
 ## Notes
 
+- Adapted from the official docs: the MREC CLI create and delete sequences run `create-table` and `update-table` back to back in the source; `aws dynamodb wait table-exists --table-name MusicTable --region us-east-2` was added after each, which returns once the table status is `ACTIVE`. Replica status can be checked with `describe-table` (`Replicas[*].ReplicaStatus`) before the next step.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The headings "using the AWS CLI or Java" are kept as in the source although the Java tabs are dropped.
