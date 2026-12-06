@@ -673,13 +673,16 @@ makes it possible to pass (for example) the generated URL of a load balancer to 
 To use Stack Outputs, expose the `CfnOutput` object you're interested in, and
 pass it to `envFromCfnOutputs` of the `ShellStep`:
 
+Adapted (not in the official docs): a `Stage` has no stack of its own, so the `CfnOutput` is created in a `Stack` defined inside the stage (`new CfnOutput(this, ...)` directly in the `Stage` fails at construction).
+
 ```ts
 class MyOutputStage extends Stage {
   public readonly loadBalancerAddress: CfnOutput;
 
   constructor(scope: Construct, id: string, props?: StageProps) {
     super(scope, id, props);
-    this.loadBalancerAddress = new CfnOutput(this, 'Output', {
+    const stack = new Stack(this, 'OutputStack');
+    this.loadBalancerAddress = new CfnOutput(stack, 'Output', {
       value: 'value',
     });
   }
@@ -1191,6 +1194,7 @@ const creds = pipelines.DockerCredential.dockerHub(dockerHubSecret, {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1182 of the source README (up to the end of the section before "CDK Environment Bootstrapping"); the two links to "Using a different deployment engine" are written as absolute URLs of the source page (MD051), because the section is in part 2 of this split; the wording is unchanged.
+- Adapted from the official docs: in the Stack Outputs example, the `CfnOutput` is created in a `Stack` inside `MyOutputStage`, because a `Stage` has no stack and `new CfnOutput(this, ...)` in the `Stage` fails at construction.
 - Caution: `privileged: true` (CodeBuild privileged mode) is needed only for steps that run Docker commands; enable it only when required.
 - Caution: connection ARNs, secret names and account IDs in the examples (such as `222222222222` and `123456789012`) are placeholders; the source stores the GitHub token and registry credentials in AWS Secrets Manager, and real credentials should come from there.
 - Distance: container images built in a pipeline are built with Docker, which is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill; Google Cloud Build / Cloud Deploy is the gcp-devops skill.
