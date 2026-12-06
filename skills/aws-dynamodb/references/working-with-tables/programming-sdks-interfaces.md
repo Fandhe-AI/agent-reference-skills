@@ -19,16 +19,12 @@ In some cases, you will need to identify the data types of the attributes using 
 > [!NOTE]
 > A low-level interface is available in every language-specific AWS SDK.
 
-The following Java program uses the low-level interface of the AWS SDK for Java.
-
 ### Document interfaces that work with DynamoDB
 
 Many AWS SDKs provide a document interface, allowing you to perform data plane operations (create, read, update, delete) on tables and indexes. With a document interface, you do not need to specify [Data type descriptors](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html#Programming.LowLevelAPI.DataTypeDescriptors). The data types are implied by the semantics of the data itself. These AWS SDKs also provide methods to easily convert JSON documents to and from native Amazon DynamoDB data types.
 
 > [!NOTE]
 > Document interfaces are available in the AWS SDKs for [Java](https://aws.amazon.com/sdk-for-java), [.NET](https://aws.amazon.com/sdk-for-net), [Node.js](https://aws.amazon.com/sdk-for-node-js), and [JavaScript SDK](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/).
-
-The following Java program uses the document interface of the AWS SDK for Java. The program creates a `Table` object that represents the `Music` table, and then asks that object to use `GetItem` to retrieve a song. The program then prints the year that the song was released.
 
 The `com.amazonaws.services.dynamodbv2.document.DynamoDB` class implements the DynamoDB document interface. Note how `DynamoDB` acts as a wrapper around the low-level client (`AmazonDynamoDB`).
 
@@ -126,7 +122,7 @@ def update_dynamodb_table_warm_throughput(
 - Corrected from the official docs: the source says "software.amazon.dynamodb.document.DynamoDB"; https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/services/dynamodbv2/document/DynamoDB.html (retrieved 2026-12-06) shows com.amazonaws.services.dynamodbv2.document.DynamoDB.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes the low-level interface of the AWS SDKs and the borrowed fence uses the low-level `boto3` client to call `UpdateTable`.
-- The source page contains only Java programs, so after the Java code blocks are dropped only the prose of the page remains; the sentences "The following Java program uses ..." describe Java programs that are not reproduced here; see the source page https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html for them. The borrowed Python snippet below is not one of those programs.
+- The source page contains only Java programs, so after the Java code blocks are dropped only prose remains. The sentences "The following Java program uses ..." that introduce those programs are omitted because the programs are not reproduced here; see the Java programs at https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html. The borrowed Python snippet below is not one of those programs.
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 

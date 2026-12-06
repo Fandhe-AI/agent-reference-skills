@@ -32,6 +32,8 @@ The following AWS CLI example shows you how to create a DynamoDB table with cust
 
 1. Run the `create-table` operation to create the following DynamoDB table.
 
+   Adapted (not in the official docs): the global secondary index projection of the CLI example is changed to `KEYS_ONLY`; `UserId` is the table's partition key, and primary key attributes are projected into an index automatically, so listing it in `NonKeyAttributes` is not a valid index definition.
+
    ```
    aws dynamodb create-table \
        --table-name GameScores \
@@ -48,8 +50,7 @@ The following AWS CLI example shows you how to create a DynamoDB table with cust
                    \"KeySchema\": [{\"AttributeName\":\"GameTitle\",\"KeyType\":\"HASH\"},
                                    {\"AttributeName\":\"TopScore\",\"KeyType\":\"RANGE\"}],
                    \"Projection\":{
-                       \"ProjectionType\":\"INCLUDE\",
-                       \"NonKeyAttributes\":[\"UserId\"]
+                       \"ProjectionType\":\"KEYS_ONLY\"
                    },
                    \"ProvisionedThroughput\": {
                        \"ReadCapacityUnits\": 50,
@@ -65,6 +66,8 @@ The following AWS CLI example shows you how to create a DynamoDB table with cust
    ```
 
 1. You’ll receive a response similar to the one below. Your `WarmThroughput` settings will be displayed as `ReadUnitsPerSecond` and `WriteUnitsPerSecond`. The `Status` will be `UPDATING` when the warm throughput value is being updated, and `ACTIVE` when the new warm throughput value is set.
+
+   Adapted (not in the official docs): the global secondary index projection of the example response is changed to `KEYS_ONLY`; `UserId` is the table's partition key, and primary key attributes are projected into an index automatically, so listing it in `NonKeyAttributes` is not a valid index definition.
 
    ```
    {
@@ -119,10 +122,7 @@ The following AWS CLI example shows you how to create a DynamoDB table with cust
                        }
                    ],
                    "Projection": {
-                       "ProjectionType": "INCLUDE",
-                       "NonKeyAttributes": [
-                           "UserId"
-                       ]
+                       "ProjectionType": "KEYS_ONLY"
                    },
                    "IndexStatus": "CREATING",
                    "ProvisionedThroughput": {
@@ -369,6 +369,7 @@ def create_dynamodb_table_warm_throughput(
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Corrected from the official docs: the source says "throughput **field"; the space is moved to the other side of the bold marker so that the Markdown renders the emphasis of the console field name.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Adapted (not in the official docs): the global secondary index projection of the CLI example and the example response was `INCLUDE` with `NonKeyAttributes` [`UserId`] in the source; `UserId` is the partition key of the table, so it is changed to `KEYS_ONLY` (primary key attributes are always projected into the index).
 
 ## Related
 

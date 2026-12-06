@@ -32,6 +32,8 @@ The following AWS CLI example shows you how to check your DynamoDB table's warm 
 
 1. You’ll receive a response similar to the one below. Your `WarmThroughput` settings will be displayed as `ReadUnitsPerSecond` and `WriteUnitsPerSecond`. The `Status` will be `UPDATING` when the warm throughput value is being updated, and `ACTIVE` when the new warm throughput value is set.
 
+   Adapted (not in the official docs): the global secondary index projection of the example response is changed to `KEYS_ONLY`; `UserId` is the table's partition key, and primary key attributes are projected into an index automatically, so listing it in `NonKeyAttributes` is not a valid index definition.
+
    ```
    {
        "Table": {
@@ -89,10 +91,7 @@ The following AWS CLI example shows you how to check your DynamoDB table's warm 
                        }
                    ],
                    "Projection": {
-                       "ProjectionType": "INCLUDE",
-                       "NonKeyAttributes": [
-                           "UserId"
-                       ]
+                       "ProjectionType": "KEYS_ONLY"
                    },
                    "IndexStatus": "ACTIVE",
                    "ProvisionedThroughput": {
@@ -135,6 +134,7 @@ Warm throughput values are available by default for all tables and secondary ind
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/check-warm-throughput.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/check-warm-throughput.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Warm throughput" (decision 2026-12-02).
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Adapted (not in the official docs): the global secondary index projection of the example response was `INCLUDE` with `NonKeyAttributes` [`UserId`] in the source; `UserId` is the partition key of the table, so it is changed to `KEYS_ONLY` (primary key attributes are always projected into the index).
 
 ## Related
 

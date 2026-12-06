@@ -61,6 +61,8 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
 
    Adapted (not in the official docs): the global secondary index `WarmThroughput` values of the response are changed from 50 / 25 to 15000 / 5000 to match the raised index values of the request above, because warm throughput cannot be decreased.
 
+   Adapted (not in the official docs): the global secondary index projection of the example response is changed to `KEYS_ONLY`; `UserId` is the table's partition key, and primary key attributes are projected into an index automatically, so listing it in `NonKeyAttributes` is not a valid index definition.
+
    ```
    {
        "TableDescription": {
@@ -114,10 +116,7 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
                        }
                    ],
                    "Projection": {
-                       "ProjectionType": "INCLUDE",
-                       "NonKeyAttributes": [
-                           "UserId"
-                       ]
+                       "ProjectionType": "KEYS_ONLY"
                    },
                    "IndexStatus": "ACTIVE",
                    "ProvisionedThroughput": {
@@ -286,6 +285,7 @@ def update_dynamodb_table_warm_throughput(
 - Adapted from the official docs: the global secondary index `WarmThroughput` of the example response (50 / 25) is changed to 15000 / 5000 so that it is consistent with the adapted request and with the existing index warm throughput in the check and create examples.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Adapted (not in the official docs): the global secondary index projection of the example response was `INCLUDE` with `NonKeyAttributes` [`UserId`] in the source; `UserId` is the partition key of the table, so it is changed to `KEYS_ONLY` (primary key attributes are always projected into the index).
 
 ## Related
 
