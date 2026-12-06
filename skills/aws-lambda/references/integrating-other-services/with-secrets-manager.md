@@ -60,7 +60,7 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `lambda_function.py` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
 
-   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`print(f"Retrieved secret: {secret}")`) is removed.
+   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`print(f"Retrieved secret: {secret}")`) is removed; the secret name is passed through `requests` `params` so that it is URL-encoded; `raise_for_status()` sends a failed retrieval to the error path.
 
    ```python
    import json
@@ -77,12 +77,14 @@ Choose your preferred runtime and follow the steps to create a function that ret
            # the handler so the token stays fresh after a SnapStart restore.
            session_token = boto3.Session().get_credentials().get_frozen_credentials().token
 
-           secrets_extension_endpoint = f"http://localhost:2773/secretsmanager/get?secretId={secret_name}"
+           secrets_extension_endpoint = "http://localhost:2773/secretsmanager/get"
            headers = {"X-Aws-Parameters-Secrets-Token": session_token}
 
-           response = requests.get(secrets_extension_endpoint, headers=headers)
+           # params URL-encodes the secret name (for example, "+" becomes "%2B")
+           response = requests.get(secrets_extension_endpoint, params={"secretId": secret_name}, headers=headers)
            print(f"Response status code: {response.status_code}")
 
+           response.raise_for_status()
            secret = json.loads(response.text)["SecretString"]
 
            return {
@@ -135,7 +137,7 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `index.mjs` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
 
-   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`console.log('Retrieved secret:', secret);`) is removed.
+   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`console.log('Retrieved secret:', secret);`) is removed; the secret name is URL-encoded with `URLSearchParams`; the HTTP status and the presence of `SecretString` are checked so that a failed retrieval goes to the error path.
 
    ```javascript
    import http from 'http';
@@ -151,10 +153,13 @@ Choose your preferred runtime and follow the steps to create a function that ret
            // the handler so the token stays fresh after a SnapStart restore.
            const { sessionToken } = await fromNodeProviderChain()();
 
+           // URLSearchParams URL-encodes the secret name (for example, "+" becomes "%2B")
+           const query = new URLSearchParams({ secretId: secretName }).toString();
+
            const options = {
                hostname: 'localhost',
                port: 2773,
-               path: `/secretsmanager/get?secretId=${secretName}`,
+               path: `/secretsmanager/get?${query}`,
                headers: {
                    'X-Aws-Parameters-Secrets-Token': sessionToken
                }
@@ -173,7 +178,14 @@ Choose your preferred runtime and follow the steps to create a function that ret
                }).on('error', reject);
            });
 
+           // http.get does not reject on HTTP error statuses, so check the status and the payload
+           if (response.statusCode !== 200) {
+               throw new Error(`Secrets extension returned HTTP ${response.statusCode}`);
+           }
            const secret = JSON.parse(response.body).SecretString;
+           if (secret === undefined) {
+               throw new Error('The response does not contain SecretString');
+           }
 
            return {
                statusCode: response.statusCode,
@@ -284,15 +296,15 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 #### Working with secret rotation
 
-If you rotate secrets frequently, the default 300-second cache duration might cause your function to use outdated secrets. You have two options to ensure your function uses the latest secret value:
-- Reduce the cache TTL by setting the `SECRETS_MANAGER_TTL` environment variable to a lower value (in seconds). For example, setting it to `60` ensures your function will never use a secret that's more than one minute old.
-- Use the `AWSCURRENT` or `AWSPREVIOUS` staging labels in your secret request to ensure you get the specific version you want:
+If you rotate secrets frequently, the default 300-second cache duration might cause your function to use outdated secrets. To limit how stale a secret can be, reduce the cache TTL by setting the `SECRETS_MANAGER_TTL` environment variable to a lower value (in seconds). For example, setting it to `60` ensures your function will never use a secret that's more than one minute old. Setting it to `0` disables caching.
+
+Staging labels select which version of the secret is requested; they do not refresh the extension's cache. Within the TTL, the cached value can be returned even after rotation, regardless of the label. To pick a specific version, use the `AWSCURRENT` or `AWSPREVIOUS` staging label in your secret request:
 
   ```
   secretsmanager/get?secretId=YOUR_SECRET_NAME&versionStage=AWSCURRENT
   ```
 
-Choose the approach that best balances your needs for performance and freshness. A lower TTL means more frequent calls to Secrets Manager but ensures you're working with the most recent secret values.
+Choose the TTL that best balances your needs for performance and freshness. A lower TTL means more frequent calls to Secrets Manager but ensures you're working with the most recent secret values.
 
 ### Using the parameters utility from Powertools for AWS Lambda
 
@@ -421,6 +433,7 @@ The AWS Parameters and Secrets Lambda extension uses the following default setti
 - Dropped languages: Java, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the Python example no longer runs `print(f"Retrieved secret: {secret}")` and the Node.js example no longer runs `console.log('Retrieved secret:', secret);`, because both lines write the value of the secret to Amazon CloudWatch Logs.
 - Caution: the inline policy example grants `secretsmanager:GetSecretValue` on one secret ARN; keep `Resource` limited to the secret that the function reads.
+- Corrected from the official docs: the official text presents the staging labels as a way to get the latest value; the extension cache is not invalidated by a label, so freshness is controlled by `SECRETS_MANAGER_TTL` and the label only selects the version.
 - Mechanical change (MD051): the in-page fragment links (`#lambda-secrets-manager-env-vars`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#<fragment>); the wording is unchanged.
 
 ## Related

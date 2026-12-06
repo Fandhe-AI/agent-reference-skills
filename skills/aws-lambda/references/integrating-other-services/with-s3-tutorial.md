@@ -599,13 +599,15 @@ For your Lambda Event Function to run when you upload an image to your source bu
 
 1. Save the following JSON in a file named `notification.json`. When applied to your source bucket, this JSON configures the bucket to send a notification to your Lambda Event Function every time a new object is added. Replace the AWS account number and AWS Region in the Lambda Event Function ARN with your own account number and region.
 
+   Adapted (not in the official docs): `Events` is `s3:ObjectCreated:*` instead of `s3:ObjectCreated:Put`, so that objects created by multipart upload or copy also invoke the function (the same event types as the console procedure).
+
    ```JSON
    {
    "LambdaFunctionConfigurations": [
        {
          "Id": "CreateThumbnailEventConfiguration",
          "LambdaFunctionArn": "arn:aws:lambda:{{us-east-1:123456789012}}:function:CreateThumbnail",
-         "Events": [ "s3:ObjectCreated:Put" ]
+         "Events": [ "s3:ObjectCreated:*" ]
        }
      ]
    }
@@ -877,6 +879,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 ## Notes
 
+- Adapted from the official docs: the AWS CLI notification configuration subscribes to `s3:ObjectCreated:*` instead of `s3:ObjectCreated:Put`, so that multipart uploads and copies also invoke the function.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: in the permissions policy of both tabs (console and AWS CLI) the `s3:GetObject` permission is limited to `arn:aws:s3:::amzn-s3-demo-source-bucket/*` and the `s3:PutObject` permission to `arn:aws:s3:::amzn-s3-demo-source-bucket-resized/*` (the two buckets created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets). The statement for `arn:aws:logs:*:*:*` is unchanged.
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
