@@ -120,7 +120,7 @@ For more information about custom resources, see [Custom resources](https://docs
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-cloudformation.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-cloudformation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source shows the resource types `AWS::CloudFormation::CustomResource` and `AWS::Serverless::Function` as Markdown links inside the YAML examples (`Type: [AWS::...](https://...)`), which is not valid template syntax; the examples use the plain resource type names.
-- Caution: the custom resource function example uses the `nodejs16.x` runtime and the `aws-sdk` (v2) module as in the source; check the currently supported runtimes before you deploy it.
+- Caution: the custom resource function example uses the `nodejs16.x` runtime and the `aws-sdk` (v2) module as in the source; Node.js 16 (`nodejs16.x`) is deprecated (see [runtime-support-policy](../lambda-runtimes/runtime-support-policy.md)), so migrate the example to a currently supported runtime and a supported AWS SDK (v3 on current Node.js runtimes) before you deploy it.
 - Distance: CloudFormation itself is covered by the aws-cloudformation skill, and infrastructure as code on Google Cloud by gcp-iac.
 
 ## Related

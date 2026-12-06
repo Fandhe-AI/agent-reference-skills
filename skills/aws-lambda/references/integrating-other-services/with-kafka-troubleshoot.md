@@ -23,9 +23,9 @@ For SASL/SCRAM or mTLS, this error indicates that the provided user doesn't have
 - Describe Topic
 - Read Topic
 
-When you create Kafka ACLs with the required `kafka-cluster` permissions, specify the topic and group as resources. The topic name must match the topic in the event source mapping. The group name must match the event source mapping's UUID.
+Configure these ACLs on the Kafka cluster for the authenticated Kafka principal (the SASL/SCRAM user or the mTLS client certificate identity); adding permissions to the Lambda execution role does not resolve this error for SASL/SCRAM or mTLS. When you create the Kafka ACLs, specify the topic and group as resources. The topic name must match the topic in the event source mapping. The group name must match the event source mapping's UUID.
 
-After you add the required permissions to the execution role, it might take several minutes for the changes to take effect.
+After you add the required ACLs on the Kafka cluster, it might take several minutes for the changes to take effect. The `kafka-cluster:*` IAM permissions on the execution role apply only to IAM access control (Amazon MSK IAM authentication), which is a separate mechanism.
 
 The following is an example ESM system-level log after enabling [Logging Config](https://docs.aws.amazon.com/lambda/latest/dg/esm-logging.html) for this issue:
 
@@ -213,6 +213,7 @@ The function configuration isn't valid.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-troubleshoot.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: for SASL/SCRAM and mTLS the missing permissions are Kafka ACLs on the authenticated Kafka principal, not execution role permissions; the source's "add the required permissions to the execution role" sentence applies only to IAM access control and is separated accordingly.
 - Omitted: the **Topics** link list (page navigation).
 
 ## Related
