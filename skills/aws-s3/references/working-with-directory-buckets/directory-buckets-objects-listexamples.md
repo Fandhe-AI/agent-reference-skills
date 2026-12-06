@@ -23,7 +23,7 @@ The following examples show how to list directory buckets by using the AWS Manag
 **Example**
 The following example lists directory buckets by using the AWS SDK for Python (Boto3).
 
-Adapted (not in the official docs): the body of `list_directory_buckets` is indented (the source has no indentation, which is not valid Python) and trailing whitespace is removed.
+Adapted (not in the official docs): the body of `list_directory_buckets` is indented (the source has no indentation, which is not valid Python) trailing whitespace is removed, and the call uses the `list_directory_buckets` paginator so that all pages (`ContinuationToken`) are read.
 
 ```python
 import logging
@@ -38,9 +38,10 @@ def list_directory_buckets(s3_client):
     :return: True if there are buckets in the Region, else False
     '''
     try:
-        response = s3_client.list_directory_buckets()
-        for bucket in response['Buckets']:
-            print (bucket['Name'])
+        paginator = s3_client.get_paginator('list_directory_buckets')
+        for page in paginator.paginate():
+            for bucket in page['Buckets']:
+                print (bucket['Name'])
     except ClientError as e:
         logging.error(e)
         return False
