@@ -993,7 +993,7 @@ instance.addRotationSingleUser({
 });
 ```
 
-See also [aws-cdk-lib/aws-secretsmanager](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-secretsmanager/README.md) for credentials rotation of existing clusters/instances.
+See also [aws-cdk-lib/aws-secretsmanager](https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-secretsmanager/README.md) for credentials rotation of existing clusters/instances.
 
 By default, any stack updates will cause AWS Secrets Manager to rotate a secret immediately. To prevent this behavior and wait until the next scheduled rotation window specified via the `automaticallyAfter` property, set the `rotateImmediatelyOnUpdate` property to false:
 
@@ -1276,6 +1276,7 @@ new rds.DatabaseCluster(this, 'dbcluster', {
 
 ## Notes
 
+- Adapted from the official docs: the aws-secretsmanager README link is pinned to the tag v2.278.0 (the version this page describes) instead of the `main` branch.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_rds-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1273 of the source README; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnClusterSnapshot ↔ AWS::RDS::ClusterSnapshot, CfnCustomDBEngineVersion ↔ AWS::RDS::CustomDBEngineVersion, CfnDBCluster ↔ AWS::RDS::DBCluster, CfnDBClusterEndpoint ↔ AWS::RDS::DBClusterEndpoint, CfnDBClusterParameterGroup ↔ AWS::RDS::DBClusterParameterGroup, CfnDBInstance ↔ AWS::RDS::DBInstance, CfnDBParameterGroup ↔ AWS::RDS::DBParameterGroup, CfnDBProxy ↔ AWS::RDS::DBProxy, CfnDBProxyEndpoint ↔ AWS::RDS::DBProxyEndpoint, CfnDBProxyTargetGroup ↔ AWS::RDS::DBProxyTargetGroup, CfnDBSecurityGroup ↔ AWS::RDS::DBSecurityGroup, CfnDBSecurityGroupIngress ↔ AWS::RDS::DBSecurityGroupIngress, CfnDBShardGroup ↔ AWS::RDS::DBShardGroup, CfnDBSnapshot ↔ AWS::RDS::DBSnapshot, CfnDBSubnetGroup ↔ AWS::RDS::DBSubnetGroup, CfnDeployment ↔ AWS::RDS::Deployment, CfnEventSubscription ↔ AWS::RDS::EventSubscription, CfnGlobalCluster ↔ AWS::RDS::GlobalCluster, CfnIntegration ↔ AWS::RDS::Integration, CfnOptionGroup ↔ AWS::RDS::OptionGroup

@@ -19,8 +19,8 @@ Every log operation creates a "log event", which can consist of a simple string
 or a single-line JSON object. JSON objects have the advantage that they afford
 more filtering abilities (see below).
 
-The only configurable attribute for log streams is the retention period, which
-configures after how much time the events in the log stream expire and are
+The only configurable attribute for log groups is the retention period, which
+configures after how much time the events in the log group expire and are
 deleted.
 
 The default retention period if not supplied is 2 years, but it can be set to
@@ -610,6 +610,7 @@ See the documentation of the `logs` module for more information.
 
 ## Notes
 
+- Corrected from the official docs: the source says "The only configurable attribute for log streams is the retention period"; retention is a property of the log group (`LogGroup` `retention`, as the example below shows), not of individual log streams, so the text says "log groups".
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_logs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_logs_destinations-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02): merged as "AWS CloudWatch Logs Subscription Destination Library"; the module README has no code of its own and only refers to this README (decision 2026-12-02).
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the README of the aws_logs_destinations module is merged as the last subsection (see the second Source line); the `## Notes` section of the aws_logs README is kept as `### Notes`; the wording is unchanged.

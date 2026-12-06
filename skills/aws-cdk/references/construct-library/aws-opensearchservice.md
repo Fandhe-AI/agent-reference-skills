@@ -623,6 +623,7 @@ const domain = new Domain(this, 'Domain', {
 
 ## Notes
 
+- Not pinned: the "Migrating to OpenSearch" link keeps the official URL under `docs.aws.amazon.com/cdk/api/latest/`, which tracks the latest CDK version rather than v2.278.0; the pinned-tag source does not host that v1-era page.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_opensearchservice-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::OpenSearchService::Application, CfnDomain ↔ AWS::OpenSearchService::Domain

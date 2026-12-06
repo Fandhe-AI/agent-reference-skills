@@ -81,7 +81,7 @@ For monorepos, the reference architecture becomes:
 
 All properties of `lambda.Function` can be used to customize the underlying `lambda.Function`.
 
-See also the [AWS Lambda construct library](https://github.com/aws/aws-cdk/tree/main/packages/aws-cdk-lib/aws-lambda).
+See also the [AWS Lambda construct library](https://github.com/aws/aws-cdk/tree/v2.278.0/packages/aws-cdk-lib/aws-lambda).
 
 The `NodejsFunction` construct automatically [reuses existing connections](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/node-reusing-connections.html)
 when working with the AWS SDK v2 for JavaScript. Set the `awsSdkConnectionReuse` prop to `false` to disable it.
@@ -404,7 +404,7 @@ new nodejs.NodejsFunction(this, 'my-handler', {
 This image should have `esbuild` installed **globally**. If you plan to use `nodeModules` it
 should also have `npm`, `yarn`, `bun` or `pnpm` depending on the lock file you're using.
 
-Use the [default image provided by `aws-cdk-lib/aws-lambda-nodejs`](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile)
+Use the [default image provided by `aws-cdk-lib/aws-lambda-nodejs`](https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile)
 as a source of inspiration.
 
 You can set additional Docker options to configure the build environment:
@@ -515,6 +515,7 @@ where the `build-output` would be a directory that contains an `index.js` file w
 
 ## Notes
 
+- Adapted from the official docs: the links to github.com/aws/aws-cdk in the sentences "See also the AWS Lambda construct library" and "Use the default image provided by `aws-cdk-lib/aws-lambda-nodejs`" are pinned to the tag v2.278.0 (the version this page describes) instead of the `main` branch.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda_nodejs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Caution: `'process.env.API_KEY': JSON.stringify('xxx-xxxx-xxx')` in the `define` example is a placeholder value, not a real key. The Node.js 16 deprecation warning is kept with the date given in the source (June 12, 2024).
