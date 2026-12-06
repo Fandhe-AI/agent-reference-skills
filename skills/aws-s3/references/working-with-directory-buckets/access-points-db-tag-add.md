@@ -54,19 +54,6 @@ For information about the Amazon S3 REST API support for adding tags to an acces
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-The following CLI example shows you how to add tags to a directory bucket by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
-
-**Request:**
-
-Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:`.
-
-```bash
-aws s3control tag-resource \
---account-id {{111122223333}} \
---resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3 \
---tags "Key={{key1}},Value={{value1}}"
-```
-
 **Response:**
 
 ```json
@@ -87,9 +74,7 @@ aws s3control tag-resource \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tag-add.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tag-add.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- The CLI example's `--account-id` (`{{111122223333}}`) differs from the account in `--resource-arn` (`{{444455556666}}`) as in the source; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/operations-2.md`) describes the `TagResource` `AccountId` as "The Amazon Web Services account ID that created the S3 resource that you're trying to add tags to or the requester's account ID."
-- Adapted (not in the official docs): the source writes the ARN as `arn:aws::s3express:...` (two colons after `aws`); the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) gives the resource ARN formats `arn:${Partition}:s3express:${Region}:${Account}:accesspoint/${AccessPointName}` and `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`, so the examples use `arn:aws:s3express:...`.
-- Caution: the CLI example passes a directory bucket ARN (`bucket/prefix--{{use1-az4}}--x-s3`) as `--resource-arn` although this page is about tagging an access point; the access point ARN format in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, retrieved 2026-12-01) is `arn:${Partition}:s3express:${Region}:${Account}:accesspoint/${AccessPointName}`.
+- Omitted: the source's CLI request example and the sentence that introduces it; the example adds tags to a directory bucket (`--resource-arn` in the `bucket/` form) although this page is about tagging an access point for directory buckets. The response example is kept.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 
