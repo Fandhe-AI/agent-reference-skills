@@ -349,6 +349,8 @@ Creating the runtime version in every Region first doesn't affect any functions.
    done
    ```
 
+   The `update-runtime-alias` command in this script doesn't include the `--release-lifecycle` option. If you omit `--release-lifecycle`, Lambda clears any lifecycle on the alias (its deprecation date and its function create and update block dates), and the runtime-level lifecycle applies. If the alias has its own lifecycle, run `get-runtime-alias` in each Region before the update to get the current lifecycle. Then pass the complete lifecycle in the `--release-lifecycle` option of the update. For more information, see [Runtime aliases](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html) and [Runtime lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/cmr-lifecycle.html).
+
    For the first release, the `prod` alias doesn't exist yet. Use the `create-runtime-alias` command with the same parameters instead. For more information, see [Runtime aliases](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html).
 
 1. While the script pauses, wait for your bake period. Then check the `RuntimeInvocations` and `RuntimeInvocationErrors` metrics for the runtime alias in that Region. For more information, see [Monitoring customer-managed runtimes](https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html).
@@ -371,6 +373,8 @@ If a Region shows problems after you update the alias, point the alias in that R
     --name {{prod}} \
     --runtime-version {{v8.3.1}}
   ```
+
+The rollback example doesn't include the `--release-lifecycle` option, so it also clears any lifecycle on the alias in that Region. If the alias has its own lifecycle, get the current lifecycle with `get-runtime-alias` before you roll back, and pass the complete lifecycle in the `--release-lifecycle` option.
 
 Roll back each Region that you already updated, as needed. For more information about rollbacks, see [Deploying runtime updates](https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html).
 
@@ -403,6 +407,7 @@ A deployment pipeline for a multi-Region runtime typically includes the followin
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-multi-region.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-multi-region.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-multi-region-automation`, `#cmr-multi-region-deploy`, `#cmr-multi-region-deploy-update`, `#cmr-multi-region-images`, `#cmr-multi-region-naming`, `#cmr-multi-region-resource-model`, `#cmr-multi-region-rollout`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-multi-region.html#<fragment>); the wording is unchanged.
+- Update-alias lifecycle (from cmr-aliases): if you omit `--release-lifecycle` in `update-runtime-alias`, Lambda clears the alias lifecycle; the update and rollback examples above omit it as written in the source page, so pass the complete lifecycle when the alias has its own. Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html (retrieved 2026-12-02)
 
 ## Related
 

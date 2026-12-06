@@ -132,7 +132,7 @@ A runtime is the top-level resource for a customer-managed runtime. Functions re
      --runtime-name my-runtime \
      --query Arn \
      --output text)
-   echo ${RUNTIME_ARN}
+   echo "${RUNTIME_ARN}"
    ```
 
    You should see output similar to the following:
@@ -161,7 +161,7 @@ A container image defines the contents of each runtime version. The image contai
 1. To build the image, run the `docker build` command.
 
    ```bash
-   docker build --platform linux/amd64 --tag ${REPO_URI}:v1 .
+   docker build --platform linux/amd64 --tag "${REPO_URI}:v1" .
    ```
 
    The `--platform linux/amd64` option builds an x86\_64 image on any computer. The tag `v1` identifies the first image. This tutorial uses x86\_64 because the function in this tutorial uses x86\_64, and a runtime version supports only the architectures that its image includes. To build for arm64 instead, use the `python:3.14-arm64` base image and `--platform linux/arm64`, and create the function with `--architectures arm64`. For more information about multi-architecture images, see [Architectures](https://docs.aws.amazon.com/lambda/latest/dg/cmr-building-images.html#cmr-building-images-architectures).
@@ -215,7 +215,7 @@ Lambda reads runtime images from an Amazon ECR repository in the same Region as 
    ```bash
    aws ecr get-login-password | docker login \
      --username AWS \
-     --password-stdin ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+     --password-stdin "${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
    ```
 
    You should see the message `Login Succeeded`.
@@ -223,7 +223,7 @@ Lambda reads runtime images from an Amazon ECR repository in the same Region as 
 1. To upload the image, run the `docker push` command.
 
    ```bash
-   docker push ${REPO_URI}:v1
+   docker push "${REPO_URI}:v1"
    ```
 
 ### Step 5: Create a runtime version
@@ -238,7 +238,7 @@ A runtime version points to one container image in Amazon ECR. Runtime versions 
    aws lambda-core create-runtime-version \
      --runtime-name my-runtime \
      --name v1 \
-     --image-uri ${REPO_URI}:v1
+     --image-uri "${REPO_URI}:v1"
    ```
 
    You should see output similar to the following. Lambda resolves the image tag to a digest and reads the architecture from the image.
@@ -340,10 +340,10 @@ Now you switch to the runtime consumer role. To use a customer-managed runtime, 
    aws lambda create-function \
      --function-name my-cmr-function \
      --runtime custom \
-     --runtime-config RuntimeArn=${RUNTIME_ARN},RuntimeAlias=prod \
+     --runtime-config "RuntimeArn=${RUNTIME_ARN},RuntimeAlias=prod" \
      --handler lambda_function.lambda_handler \
      --zip-file fileb://function.zip \
-     --role arn:aws:iam::${ACCOUNT_ID}:role/cmr-tutorial-role \
+     --role "arn:aws:iam::${ACCOUNT_ID}:role/cmr-tutorial-role" \
      --architectures x86_64
    ```
 
@@ -449,13 +449,13 @@ Each runtime update starts with a new container image. Use a new image tag for e
 1. To build the updated image with the tag `v2`, run the `docker build` command.
 
    ```bash
-   docker build --platform linux/amd64 --tag ${REPO_URI}:v2 .
+   docker build --platform linux/amd64 --tag "${REPO_URI}:v2" .
    ```
 
 1. To upload the updated image, run the `docker push` command.
 
    ```bash
-   docker push ${REPO_URI}:v2
+   docker push "${REPO_URI}:v2"
    ```
 
    If the push fails with an authentication error, run the `docker login` command from [Step 4: Push the runtime image to Amazon ECR](https://docs.aws.amazon.com/lambda/latest/dg/cmr-tutorial.html#cmr-tutorial-push-image) again.
@@ -472,7 +472,7 @@ Create runtime version `v2` from the updated image. No function uses the new run
    aws lambda-core create-runtime-version \
      --runtime-name my-runtime \
      --name v2 \
-     --image-uri ${REPO_URI}:v2
+     --image-uri "${REPO_URI}:v2"
    ```
 
 1. To wait until the new runtime version is ready, run the following command.
@@ -665,7 +665,7 @@ Lambda doesn't delete runtime resources immediately. Instead, Lambda schedules e
 1. (Optional) To remove the runtime images from your computer, run the `docker rmi` command. The `docker build` command stored a copy of each image locally, and deleting the Amazon ECR repository doesn't remove them.
 
    ```bash
-   docker rmi ${REPO_URI}:v1 ${REPO_URI}:v2
+   docker rmi "${REPO_URI}:v1" "${REPO_URI}:v2"
    ```
 
 > [!NOTE]
@@ -678,6 +678,7 @@ Lambda doesn't delete runtime resources immediately. Instead, Lambda schedules e
 - Mechanical change (MD051): the in-page fragment links (`#cmr-tutorial-cleanup`, `#cmr-tutorial-create-role`, `#cmr-tutorial-push-image`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-tutorial.html#<fragment>); the wording is unchanged.
 - Caution: the Clean up commands (`aws lambda delete-function`, `aws lambda-core delete-runtime-alias`, `aws lambda-core delete-runtime-version`, `aws lambda-core delete-runtime`, `aws ecr delete-repository --repository-name my-runtime --force`, `aws iam delete-role`, `aws logs delete-log-group`) delete resources; `--force` deletes the Amazon ECR repository together with its images. Run them only against the resources that this tutorial created.
 - Source inconsistency: the `ecr-policy.json` of this tutorial allows the `lambda.amazonaws.com` service principal without a `Condition`; the Runtime versions page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html, retrieved 2026-12-02) uses the same `LambdaReadAccess` statement with `aws:SourceAccount` and `aws:SourceArn` conditions and states that "The conditions restrict access to runtimes in your account." Add equivalent conditions for real use.
+- Adapted from the official docs: shell variable expansions in the commands are wrapped in double quotes so that values from AWS CLI output are not word-split or glob-expanded.
 
 ## Related
 
