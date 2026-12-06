@@ -27,7 +27,7 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
               "principalId": "{{AROAIDPPEZS35WEXAMPLE}}",
               "arn": "arn:aws:iam::{{111122223333:role/RoleToBeAssumed}}",
               "accountId": "{{111122223333}}",
-              "userName":"{{RoleToBeAssumed}}
+              "userName":"{{RoleToBeAssumed}}"
             },
             
             "attributes": {
@@ -43,16 +43,16 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
         "sourceIPAddress": "72.21.198.68",
         "userAgent": "aws-sdk-java/2.20.160-SNAPSHOT Linux/5.10.216-225.855.amzn2.x86_64 OpenJDK_64-Bit_Server_VM/11.0.23+9-LTS Java/11.0.23 vendor/Amazon.com_Inc. md/internal exec-env/AWS_Lambda_java11 io/sync http/Apache cfg/retry-mode/standard",
         "requestParameters": {
-          "bucketName": {{"bucket-base-name--usw2-az1}}--x-s3".
-            "host": {{"bucket-base-name--usw2-az1}}--x-s3.s3express-usw2-az1.us-west-2.amazonaws.com",
+          "bucketName": "{{bucket-base-name--usw2-az1}}--x-s3",
+            "host": "{{bucket-base-name--usw2-az1}}--x-s3.s3express-usw2-az1.us-west-2.amazonaws.com",
             "x-amz-create-session-mode": "ReadWrite"
         },
         "responseElements": {
             "credentials": {
-                "accessKeyId": "AKIAI44QH8DHBEXAMPLE"
-                "expiration": ""Mar 20, 2024, 11:16:09 PM",
+                "accessKeyId": "AKIAI44QH8DHBEXAMPLE",
+                "expiration": "Mar 20, 2024, 11:16:09 PM",
                 "sessionToken": "<session token string>"
-           },
+           }
         },
         "additionalEventData": {
             "SignatureVersion": "SigV4",
@@ -72,7 +72,7 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
               "ARNPrefix": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
             },
             {
-              "accountId": "111122223333"  
+              "accountId": "111122223333",
               "type": "AWS::S3Express::DirectoryBucket",
               "ARN": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
              }
@@ -115,9 +115,9 @@ The following example shows a CloudTrail log file example that demonstrates the 
         "sourceIPAddress": "72.21.198.68",
         "userAgent": "aws-sdk-java/2.25.66 Linux/5.10.216-225.855.amzn2.x86_64 OpenJDK_64-Bit_Server_VM/17.0.11+9-LTS Java/17.0.11 vendor/Amazon.com_Inc. md/internal exec-env/AWS_Lambda_java17 io/sync http/Apache cfg/retry-mode/legacy",  
         "requestParameters": {
-          "bucketName": {{"bucket-base-name--usw2-az1}}--x-s3",
+          "bucketName": "{{bucket-base-name--usw2-az1}}--x-s3",
           "x-amz-checksum-mode": "ENABLED",
-          "Host": {{"bucket-base-name--usw2-az1}}--x-s3.s3express-usw2-az1.us-west-2.amazonaws.com",
+          "Host": "{{bucket-base-name--usw2-az1}}--x-s3.s3express-usw2-az1.us-west-2.amazonaws.com",
           "key": "test-get-obj-with-checksum"
         },
         "responseElements": null,
@@ -164,60 +164,55 @@ The following example shows a CloudTrail log entry that demonstrates a `DeleteOb
 Adapted (not in the official docs): the real-looking account ID of the source is written as the placeholder account ID `111122223333`.
 
 ```json
-eventVersion:"1.09",
-  userIdentity:{
-
-    type:"AWSService",
-    invokedBy:"lifecycle.s3.amazonaws.com"
+{
+"eventVersion":"1.09",
+  "userIdentity":{
+    "type":"AWSService",
+    "invokedBy":"lifecycle.s3.amazonaws.com"
   },
-  eventTime:"2024-09-11T00:55:54Z",
-  eventSource:"s3express.amazonaws.com",
-  eventName:"DeleteObjects",
-  awsRegion:"us-east-2",
-  sourceIPAddress:"lifecycle.s3.amazonaws.com",
-  userAgent:"gamma.lifecycle.s3.amazonaws.com",
-  requestParameters:{
-
-    bucketName:"amzn-s3-demo-bucket--use2-az2--x-s3",
-    'x-amz-expected-bucket-owner':"111122223333",
-    Host:"amzn-s3-demo-bucket--use2-az2--x-s3.gamma.use2-az2.express.s3.aws.dev",
-    delete:"",
-    'x-amz-sdk-checksum-algorithm':"CRC32C"
+  "eventTime":"2024-09-11T00:55:54Z",
+  "eventSource":"s3express.amazonaws.com",
+  "eventName":"DeleteObjects",
+  "awsRegion":"us-east-2",
+  "sourceIPAddress":"lifecycle.s3.amazonaws.com",
+  "userAgent":"gamma.lifecycle.s3.amazonaws.com",
+  "requestParameters":{
+    "bucketName":"amzn-s3-demo-bucket--use2-az2--x-s3",
+    "x-amz-expected-bucket-owner":"111122223333",
+    "Host":"amzn-s3-demo-bucket--use2-az2--x-s3.gamma.use2-az2.express.s3.aws.dev",
+    "delete":"",
+    "x-amz-sdk-checksum-algorithm":"CRC32C"
   },
-  responseElements:null,
-  additionalEventData:{
-
-    SignatureVersion:"Sigv4",
-    CipherSuite:"TLS_AES_128_GCM_SHA256",
-    bytesTransferredIn:41903,
-    AuthenticationMethod:"AuthHeader",
-    'x-amz-id-2':"9H5YWZY0",
-    bytesTransferredOut:35316,
-    availabilityZone:"use2-az2",
-    sessionModeApplied:"ReadWrite"
+  "responseElements":null,
+  "additionalEventData":{
+    "SignatureVersion":"Sigv4",
+    "CipherSuite":"TLS_AES_128_GCM_SHA256",
+    "bytesTransferredIn":41903,
+    "AuthenticationMethod":"AuthHeader",
+    "x-amz-id-2":"9H5YWZY0",
+    "bytesTransferredOut":35316,
+    "availabilityZone":"use2-az2",
+    "sessionModeApplied":"ReadWrite"
   },
-  requestID:"011eeadd04000191",
-  eventID:"d3d8b116-219d-4ee6-a072-5f9950733c74",
-  readOnly:false,
-  resources:[
-
+  "requestID":"011eeadd04000191",
+  "eventID":"d3d8b116-219d-4ee6-a072-5f9950733c74",
+  "readOnly":false,
+  "resources":[
     {
-
-      type:"AWS::S3Express::Object",
-      ARNPrefix:"arn:aws:s3express:us-east-2:111122223333:bucket/amzn-s3-demo-bucket--use2-az2--x-s3/"
+      "type":"AWS::S3Express::Object",
+      "ARNPrefix":"arn:aws:s3express:us-east-2:111122223333:bucket/amzn-s3-demo-bucket--use2-az2--x-s3/"
     },
     {
-
-      accountId:"111122223333",
-      type:"AWS::S3Express::DirectoryBucket",
-      ARN:"arn:aws:s3express:us-east-2:111122223333:bucket/amzn-s3-demo-bucket--use2-az2--x-s3"
+      "accountId":"111122223333",
+      "type":"AWS::S3Express::DirectoryBucket",
+      "ARN":"arn:aws:s3express:us-east-2:111122223333:bucket/amzn-s3-demo-bucket--use2-az2--x-s3"
     }
   ],
-  eventType:"AwsApiCall",
-  managementEvent:false,
-  recipientAccountId:"111122223333",
-  sharedEventID:"59f877ac-1dd9-415d-b315-9bb8133289ce",
-  eventCategory:"Data"
+  "eventType":"AwsApiCall",
+  "managementEvent":false,
+  "recipientAccountId":"111122223333",
+  "sharedEventID":"59f877ac-1dd9-415d-b315-9bb8133289ce",
+  "eventCategory":"Data"
 }
 ```
 
@@ -283,6 +278,7 @@ Adapted (not in the official docs): the real-looking account ID of the source is
 - Adapted (not in the official docs): the source's lifecycle `DeleteObjects` log examples uses an account ID that looks like a real account ID; the example uses the placeholder account ID `111122223333` that the other examples use.
 - Caution: the log examples are illustrative and several do not parse as JSON as written (for example the missing comma after `"accessKeyId": "AKIAI44QH8DHBEXAMPLE"`, the unquoted `{{"bucket-base-name--usw2-az1}}--x-s3"` value and the keys without quotes in the `DeleteObjects` example); the `arn` placeholders such as `{{111122223333assumed-role/RoleToBeAssumed/MySessionName}}` are kept as in the source.
 - Caution: the `DeleteObjects` lifecycle examples show the host names `gamma.lifecycle.s3.amazonaws.com` and `amzn-s3-demo-bucket--use2-az2--x-s3.gamma.use2-az2.express.s3.aws.dev` as in the source; they are not endpoints to call (see `s3-express-regions-and-zones.md` for the Regional and Zonal endpoints).
+- Corrected from the official docs: the CloudTrail examples are not valid JSON as written (a missing closing quote on `userName`, a `.` instead of `,` after `bucketName`, `{{"...}}` placeholders whose quote sits inside the braces, missing commas after `accessKeyId` and `accountId`, a doubled quote before `Mar 20`, a trailing comma after `credentials`, and a `DeleteObjects` example without the opening brace and with unquoted keys and single-quoted keys). They are written with the same values as valid JSON.
 
 ## Related
 

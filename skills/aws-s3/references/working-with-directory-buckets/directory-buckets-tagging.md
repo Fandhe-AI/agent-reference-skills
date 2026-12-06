@@ -139,7 +139,6 @@ Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is writ
 
 ```json
 {
-{
   "Version": "2012-10-17",
   "Statement": [
     {

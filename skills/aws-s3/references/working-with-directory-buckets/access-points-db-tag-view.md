@@ -55,12 +55,12 @@ The following CLI example shows you how to view tags applied to an access point 
 
 **Request:**
 
-Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:`.
+Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:`, and the resource ARN, which the source gives in `bucket/` form, is written in the `accesspoint/` form (access point name ending in `--<ZoneID>--xa-s3`) because the example views the tags of an access point.
 
 ```bash
 aws s3control list-tags-for-resource \
 --account-id {{111122223333}} \
---resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3 \
+--resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:accesspoint/{{my-access-point}}--{{use1-az4}}--xa-s3
 ```
 
 **Response - tags present:**

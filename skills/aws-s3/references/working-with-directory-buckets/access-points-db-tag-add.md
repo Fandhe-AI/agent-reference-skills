@@ -54,16 +54,16 @@ For information about the Amazon S3 REST API support for adding tags to an acces
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-The following CLI example shows you how to add tags to a directory bucket by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
+The following CLI example shows you how to add tags to an access point for directory buckets by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
 
 **Request:**
 
-Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:`.
+Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:`, and the resource ARN, which the source gives in `bucket/` form, is written in the `accesspoint/` form (access point name ending in `--<ZoneID>--xa-s3`) because the example tags an access point.
 
 ```bash
 aws s3control tag-resource \
 --account-id {{111122223333}} \
---resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3 \
+--resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:accesspoint/{{my-access-point}}--{{use1-az4}}--xa-s3 \
 --tags "Key={{key1}},Value={{value1}}"
 ```
 

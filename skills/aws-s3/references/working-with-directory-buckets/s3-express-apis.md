@@ -63,6 +63,8 @@ The following Zonal endpoint API operations are supported for directory buckets:
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.html
 
+Adapted (not in the official docs): the trailing `/*` is removed from the bucket-level `Resource` ARN, and `s3express:ListAllMyDirectoryBuckets` is moved to its own statement with `"Resource": "*"`.
+
 ```json
 {
      "Version":"2012-10-17",
@@ -75,11 +77,15 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
                  "s3express:DeleteBucketPolicy",
                  "s3express:CreateBucket",
                  "s3express:PutBucketPolicy",
-                 "s3express:GetBucketPolicy",
-                 "s3express:ListAllMyDirectoryBuckets"
+                 "s3express:GetBucketPolicy"
              ],
-
-             "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}/*"
+             "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}"
+         },
+         {
+             "Sid": "AllowListAllMyDirectoryBuckets",
+             "Effect": "Allow",
+             "Action": "s3express:ListAllMyDirectoryBuckets",
+             "Resource": "*"
          },
          {
              "Sid": "AllowCreateSession",
@@ -95,7 +101,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows an IAM policy for the Regional endpoint API operations and `CreateSession` that this page lists.
-- The borrowed policy has a second statement with `"Resource": "*"` for `s3express:CreateSession`, which allows `CreateSession` for all directory buckets. It is intentionally broad as in the source; for real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
+- Adapted (not in the official docs): the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) lists the bucket-level actions as acting on the `bucket` resource type (`.../bucket/${BucketName}`, no `/*`) and `ListAllMyDirectoryBuckets` as having no resource type, so it needs `"Resource": "*"`.
+- The borrowed policy has a final statement with `"Resource": "*"` for `s3express:CreateSession`, which allows `CreateSession` for all directory buckets. It is intentionally broad as in the source; for real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
 
 ## Related
 

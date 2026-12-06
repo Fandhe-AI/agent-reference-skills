@@ -33,7 +33,7 @@ You can use an AWS Identity and Access Management (IAM) access point policy to c
 
 ### Using the AWS CLI
 
-You can use the `get-acccess-point-policy`, `put-access-point-policy`, and `delete-access-point-policy` commands to view, edit, or delete an access point policy. For more information, see [get-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/get-access-point-policy.html#get-access-point-policy), [put-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-access-point-policy.html#put-access-point-policy), or [delete-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/delete-access-point-policy.html#delete-access-point-policy) in the AWS CLI Command Reference.
+You can use the `get-access-point-policy`, `put-access-point-policy`, and `delete-access-point-policy` commands to view, edit, or delete an access point policy. For more information, see [get-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/get-access-point-policy.html#get-access-point-policy), [put-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-access-point-policy.html#put-access-point-policy), or [delete-access-point-policy](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/delete-access-point-policy.html#delete-access-point-policy) in the AWS CLI Command Reference.
 
 ### Using the REST API
 
@@ -41,23 +41,29 @@ You can use the REST API `GetAccessPointPolicy`, `DeleteAccessPointPolicy`, and 
 
 ### Using the AWS SDKs
 
-You can use the AWS SDKs to view, delete, or edit an access point policy. For more information, see the list of supported SDKs for [GetAccessControlPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso), [DeleteAccessControlPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso), and [PutAccessControlPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso) in the Amazon Simple Storage Service API Reference.
+You can use the AWS SDKs to view, delete, or edit an access point policy. For more information, see the list of supported SDKs for [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso), [DeleteAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso), and [PutAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html#API_control_PutAccessPointPolicy_SeeAlso) in the Amazon Simple Storage Service API Reference.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html
+
+Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is written `arn:aws:s3express:` and the resource type `access-point/` is written `accesspoint/`.
 
 ```json
 {
-    "Version":"2012-10-17",
-    "Statement": [
+  "Version": "2012-10-17",
+  "Statement": [
     {
-        "Effect": "Deny",
-        "Action": "s3express:CreateAccessPoint",
-        "Resource": "*",
-        "Condition": {
-            "StringNotEquals": {
-                "s3express:AccessPointNetworkOrigin": "VPC"
-            }
+      "Sid": "AllowObjectOperations",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "{{111122223333}}"
+      },
+      "Action": "s3express:CreateSession",
+      "Resource": "arn:aws:s3express:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/project": "${aws:PrincipalTag/project}"
         }
+      }
     }
   ]
 }
@@ -66,8 +72,9 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows an IAM policy for access points for directory buckets.
-- The borrowed service control policy is a `Deny` statement with `"Resource": "*"`; it applies to every `CreateAccessPoint` request in the scope it is attached to, so check that scope before use.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html (retrieved 2026-12-02): the source page has no code, so an access point resource policy from a related page of this skill is borrowed. A previously borrowed service control policy restricted `CreateAccessPoint` and was not an access point policy.
+- Corrected from the official docs: the source writes the CLI command `get-acccess-point-policy` and the SDK links as `GetAccessControlPolicy` / `DeleteAccessControlPolicy` / `PutAccessControlPolicy`; they are written `get-access-point-policy`, `GetAccessPointPolicy`, `DeleteAccessPointPolicy` and `PutAccessPointPolicy`, the operation names of the linked API pages.
+- The borrowed policy is an access point policy for one account principal; the principal tag condition requires the `project` tag on both the principal and the access point.
 
 ## Related
 

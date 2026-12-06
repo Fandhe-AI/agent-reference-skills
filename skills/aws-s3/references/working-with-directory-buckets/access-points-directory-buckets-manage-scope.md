@@ -50,10 +50,10 @@ For more information and examples, see [get-access-point-scope](https://awscli.a
         "Permissions": [
             "ListBucket",
             "PutObject"
-        ]
-  "Prefixes": [
-            "Prefix": "MyPrefix1*",
-            "Prefix": "MyObjectName.csv"
+        ],
+        "Prefixes": [
+            "MyPrefix1*",
+            "MyObjectName.csv"
         ]
     }
 }
@@ -86,7 +86,7 @@ x-amz-account-id: {{111122223333}}
                   <Permission>ListBucket</Permission>                 
                   <Permission>PutObject</Permission>
               </Permissions>     
-              <Scope>
+          </Scope>
       </GetAccessPointScopeResult>
 ```
 
@@ -104,7 +104,7 @@ You can include one or more of the following API operations as permissions:
 - `DeleteObject`
 - `ListBucket` (required for `ListObjectsV2`)
 - `GetObjectAttributes`
-- `AbortMultipartUploads`
+- `AbortMultipartUpload`
 - `ListBucketMultipartUploads`
 - `ListMultipartUploadParts`
 
@@ -185,7 +185,7 @@ x-amz-account-id: {{111122223333}}
                 <Permission>PutObject</Permission>
                 <Permission>GetObject</Permission>
             </Permissions>   
-            <Scope>
+        </Scope>
     </PutAccessPointScopeRequest>
 ```
 
@@ -256,8 +256,8 @@ You can use the AWS SDKs to delete the scope of your access point. For more info
 - Adapted (not in the official docs): the source writes the access point name in the `delete-access-point-scope` example as `{{{{my-access-point}}}}--{{region}}-{{zoneID}}--xa-s3`; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) states that an access point name consists of a base name, the Zone ID, "and then `--xa-s3`", so the Region is not part of the name and the example uses `{{{{my-access-point}}}}--{{zoneID}}--xa-s3`.
 - Corrected from the official docs: the source says "{{region}}-{{zoneID}}"; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) states that an access point name consists of a base name, the Zone ID, "and then `--xa-s3`", so the Region is not part of the name; written as "{{zoneID}}".
 - The `delete-access-point-scope` command and the `DELETE` scope request delete all prefixes and permissions of the access point scope; keep the access point name and account ID targets when adapting them.
-- Caution: the example results are illustrative and do not parse as written: the JSON example of `get-access-point-scope` lists `"Prefix"` entries as key-value pairs inside an array, and the XML examples close the `Scope` element with `<Scope>` instead of `</Scope>`.
-- Source inconsistency: the source lists the scope permission `AbortMultipartUploads`; the Configuring IAM policies for using access points for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html, retrieved 2026-12-02) lists `AbortMultipartUpload` for the `s3express:Permissions` condition key.
+- Corrected from the official docs: the JSON example of `get-access-point-scope` listed `"Prefix"` entries as key-value pairs inside an array and lacked the comma after the `Permissions` array; it is written as a string array (`"Prefixes": ["MyPrefix1*", "MyObjectName.csv"]`). The XML examples closed the `Scope` element with `<Scope>`; they are written with `</Scope>`.
+- Corrected from the official docs: the source lists the scope permission `AbortMultipartUploads`, written here as `AbortMultipartUpload`; the Configuring IAM policies for using access points for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html, retrieved 2026-12-02) lists `AbortMultipartUpload` for the `s3express:Permissions` condition key.
 
 ## Related
 
