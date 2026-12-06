@@ -84,7 +84,7 @@ Encrypted Streams can also be imported by their attributes via the `Stream.fromS
 const importedStream = kinesis.Stream.fromStreamAttributes(this, 'ImportedEncryptedStream', {
   streamArn: 'arn:aws:kinesis:us-east-2:123456789012:stream/f3j09j2230j',
   encryptionKey: kms.Key.fromKeyArn(this, 'key',
-    'arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012',
+    'arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012',
   ),
 });
 ```
@@ -351,6 +351,7 @@ new kinesis.ResourcePolicy(this, 'StreamConsumerResourcePolicy', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesis-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the "Table Of Contents" section, which holds only in-page links, is omitted; the wording is unchanged.
 - Corrected from the official docs: the official example creates two `ResourcePolicy` constructs with the same construct ID `'ResourcePolicy'` in one scope, which fails at synthesis with a duplicate ID error, and reuses the stream's `kinesis:GetRecords` policy (resource `stream.streamArn`) for the stream consumer. The `addToResourcePolicy` example for the consumer also passes `stream.streamArn`, which cannot grant `kinesis:DescribeStreamConsumer` on the consumer. The examples use distinct IDs and a consumer policy with `kinesis:DescribeStreamConsumer` on `streamConsumer.streamConsumerArn`.
+- Corrected from the official docs: the official encrypted-stream import example uses a stream ARN in `us-east-2` with a KMS key ARN in `us-east-1`; a Kinesis stream and its KMS key must be in the same Region, so the key ARN uses `us-east-2` (see https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html).
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnChannel ↔ AWS::Kinesis::Channel, CfnResourcePolicy ↔ AWS::Kinesis::ResourcePolicy, CfnStream ↔ AWS::Kinesis::Stream, CfnStreamConsumer ↔ AWS::Kinesis::StreamConsumer
 - Caution: the resource policy examples use `new iam.AnyPrincipal()` to show the API; restrict the principals to the accounts and roles that need access in real use. The account IDs and ARNs in the examples (for example `123456789012`) are placeholders.
 - Distance: Google Cloud streaming ingestion is the gcp-messaging-workflows skill (Pub/Sub). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

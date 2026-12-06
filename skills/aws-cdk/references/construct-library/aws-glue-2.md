@@ -66,7 +66,7 @@ new glue.S3Table(this, 'MyTable', {
 });
 
 // with an explicit KMS key
-new glue.S3Table(this, 'MyTable', {
+new glue.S3Table(this, 'MyTableWithKey', {
   storage: glue.S3TableStorage.managedBucket(glue.S3TableEncryption.kms(new kms.Key(this, 'MyKey'))),
   // ...
   database: myDatabase,
@@ -111,7 +111,7 @@ new glue.S3Table(this, 'MyTable', {
 });
 
 // with an explicit KMS key
-new glue.S3Table(this, 'MyTable', {
+new glue.S3Table(this, 'MyTableWithKey', {
   clientSideEncryption: glue.TableClientSideEncryption.kms(new kms.Key(this, 'MyKey')),
   // ...
   database: myDatabase,
@@ -228,6 +228,7 @@ current CDK L1 Glue experience.
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_glue-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 2 holds the source lines 1269-1483 (from "Data Quality Ruleset" to the end); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnBlueprint ↔ AWS::Glue::Blueprint, CfnCatalog ↔ AWS::Glue::Catalog, CfnClassifier ↔ AWS::Glue::Classifier, CfnConnection ↔ AWS::Glue::Connection, CfnConnectionType ↔ AWS::Glue::ConnectionType, CfnCrawler ↔ AWS::Glue::Crawler, CfnCustomEntityType ↔ AWS::Glue::CustomEntityType, CfnDataCatalogEncryptionSettings ↔ AWS::Glue::DataCatalogEncryptionSettings, CfnDataQualityRuleset ↔ AWS::Glue::DataQualityRuleset, CfnDatabase ↔ AWS::Glue::Database, CfnDevEndpoint ↔ AWS::Glue::DevEndpoint, CfnIdentityCenterConfiguration ↔ AWS::Glue::IdentityCenterConfiguration, CfnIntegration ↔ AWS::Glue::Integration, CfnIntegrationResourceProperty ↔ AWS::Glue::IntegrationResourceProperty, CfnJob ↔ AWS::Glue::Job, CfnMLTransform ↔ AWS::Glue::MLTransform, CfnPartition ↔ AWS::Glue::Partition, CfnRegistry ↔ AWS::Glue::Registry, CfnSchema ↔ AWS::Glue::Schema, CfnSchemaVersion ↔ AWS::Glue::SchemaVersion, CfnSchemaVersionMetadata ↔ AWS::Glue::SchemaVersionMetadata, CfnSecurityConfiguration ↔ AWS::Glue::SecurityConfiguration, CfnSession ↔ AWS::Glue::Session, CfnTable ↔ AWS::Glue::Table, CfnTableOptimizer ↔ AWS::Glue::TableOptimizer, CfnTrigger ↔ AWS::Glue::Trigger, CfnUsageProfile ↔ AWS::Glue::UsageProfile, CfnUserDefinedFunction ↔ AWS::Glue::UserDefinedFunction, CfnWorkflow ↔ AWS::Glue::Workflow
+- Corrected from the official docs: the official S3 server-side and client-side encryption examples create two `glue.S3Table` constructs with the same construct ID `'MyTable'` in one scope, which fails at synthesis with a duplicate ID error. The second table in each example uses the ID `'MyTableWithKey'`.
 - Distance: Amazon Glue Data Catalog and ETL jobs correspond to the Google Cloud skills gcp-knowledge-catalog and gcp-data-pipelines; Amazon S3 and Lambda are the aws-s3 and aws-lambda skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related
