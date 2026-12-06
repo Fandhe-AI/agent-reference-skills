@@ -61,8 +61,6 @@ Note that you can't reuse an existing Amazon S3 event-based function for batch o
 
 In the [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) that you create for the Amazon S3 batch job, ensure that you set permission for the job to invoke your Lambda Event Function.
 
-In the execution role for the function, set a [trust policy for Amazon S3 to assume the role when it runs your function](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html).
-
 If your function uses the AWS SDK to manage Amazon S3 resources, you need to add Amazon S3 permissions in the execution role.
 
 When the job runs, Amazon S3 starts multiple function instances to process the Amazon S3 objects in parallel, up to the [concurrency limit](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html) of the function. Amazon S3 limits the initial ramp-up of instances to avoid excess cost for smaller jobs.
@@ -77,7 +75,7 @@ For an example of how to use a Lambda Event Function in Amazon S3 batch operatio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-s3-batch.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-s3-batch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
-- Source inconsistency: the source says "In the execution role for the function, set a trust policy for Amazon S3 to assume the role when it runs your function"; the linked Amazon S3 User Guide page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html, retrieved 2026-12-02) states that "When you create an S3 Batch Operations job, you specify the IAM role that you want the job to use" and "To allow the S3 Batch Operations service principal to assume the IAM role, attach the following trust policy to the role."
+- Omitted: the sentence "In the execution role for the function, set a trust policy for Amazon S3 to assume the role when it runs your function." The linked Amazon S3 User Guide page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html, retrieved 2026-12-02) states that "When you create an S3 Batch Operations job, you specify the IAM role that you want the job to use" and "To allow the S3 Batch Operations service principal to assume the IAM role, attach the following trust policy to the role."
 
 ## Related
 

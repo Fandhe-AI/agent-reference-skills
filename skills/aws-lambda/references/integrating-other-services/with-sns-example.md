@@ -50,34 +50,6 @@ The tutorial requires a command line terminal or shell to run commands. In Linux
 
   Make a note of the Amazon Resource Name (ARN) of your topic. You'll need it later in the tutorial when you add permissions to your Lambda Event Function to subscribe to the topic.
 
-### Create a function execution role (account B)
-
-An execution role is an IAM role that grants a Lambda Event Function permission to access AWS services and resources. Before you create your function in **account B**, you create a role that gives the function basic permissions to write logs to CloudWatch Logs. We'll add the permissions to read from your Amazon SNS topic in a later step.
-
-**To create an execution role**
-
-1. In **account B** open the [roles page](https://console.aws.amazon.com/iam/home#/roles) in the IAM console.
-
-1. Choose **Create role**.
-
-1. For **Trusted entity type**, choose **AWS service**.
-
-1. For **Use case**, choose **Lambda**.
-
-1. Choose **Next**.
-
-1. Add a basic permissions policy to the role by doing the following:
-
-   1. In the **Permissions policies** search box, enter **AWSLambdaBasicExecutionRole**.
-
-   1. Choose **Next**.
-
-1. Finalize the role creation by doing the following:
-
-   1. Under **Role details**, enter **lambda-sns-role** for **Role name**.
-
-   1. Choose **Create role**.
-
 ### Create a Lambda Event Function (account B)
 
 Create a Lambda Event Function that processes your Amazon SNS messages. The function code logs the message contents of each record to Amazon CloudWatch Logs.
@@ -409,7 +381,7 @@ In **Account B**, clean up your execution role, Lambda Event Function, and Amazo
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Caution: the console step enters **AWSLambdaBasicExecutionRole** in the **Permissions policies** search box but does not say to select the policy; the console procedure of https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) has the step "In the search results, select the check box for" the policy it searched for.
+- Omitted: the section "Create a function execution role (account B)". Its console procedure enters **AWSLambdaBasicExecutionRole** in the **Permissions policies** search box and then chooses **Next** without a step that selects the policy, so the role is created without it; completing it would need a step that is not in the source. The AWS CLI `create-function` command of this page passes `--role arn:aws:iam::<AccountB_ID>:role/lambda-sns-role`, the role that the omitted section created.
 - Adapted from the official docs: in the `aws sns add-permission` command, the two spaces after the line-continuation backslash on the second line are removed (the source has `\  `), because a backslash followed by spaces does not continue the command.
 
 ## Related

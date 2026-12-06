@@ -19,24 +19,6 @@ Lambda processes SNS messages asynchronously by queuing the messages and handlin
 
 The idempotency utility from Powertools for AWS Lambda makes your Lambda Event Functions idempotent. It is available for Python, TypeScript, Java, and .NET. For more information, see [Idempotency utility](https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/) in the *Powertools for AWS Lambda (Python) documentation*, [Idempotency Utility](https://docs.aws.amazon.com/powertools/typescript/2.1.1/utilities/idempotency/) in the *Powertools for AWS Lambda (TypeScript) documentation*, [Idempotency Utility](https://docs.aws.amazon.com/powertools/java/latest/utilities/idempotency/) in the *Powertools for AWS Lambda (Java) documentation*, and [Idempotency Utility](https://docs.aws.amazon.com/powertools/dotnet/utilities/idempotency/) in the *Powertools for AWS Lambda (.NET) documentation*.
 
-### Adding an Amazon SNS topic trigger for a Lambda Event Function using the console
-
-To add an SNS topic as a trigger for a Lambda Event Function, the easiest way is to use the Lambda console. When you add the trigger through the console, Lambda automatically sets up the necessary permissions and subscriptions to start receiving events from the SNS topic.
-
-**To add an SNS topic as a trigger for a Lambda Event Function (console)**
-
-1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
-
-1. Choose the name of a function you want to add the trigger for.
-
-1. Choose **Configuration**, and then choose **Triggers**.
-
-1. Choose **Add trigger**.
-
-1. Under **Trigger configuration**, in the dropdown menu, choose **SNS**.
-
-1. For **SNS topic**, choose the SNS topic to subscribe to.
-
 ### Manually adding an Amazon SNS topic trigger for a Lambda Event Function
 
 To set up an SNS trigger for a Lambda Event Function manually, you need to complete the following steps:
@@ -107,7 +89,7 @@ Amazon SNS invokes your function [asynchronously](https://docs.aws.amazon.com/la
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sns.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the console procedure of the source ends at choosing the SNS topic; it has no step that saves the trigger.
+- Omitted: the section "Adding an Amazon SNS topic trigger for a Lambda Event Function using the console". Its procedure ends at choosing the SNS topic and has no step that saves the trigger; completing it would need a step that is not in the source.
 
 ## Related
 

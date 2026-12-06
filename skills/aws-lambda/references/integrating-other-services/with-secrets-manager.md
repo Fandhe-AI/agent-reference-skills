@@ -43,164 +43,6 @@ The AWS parameters and secrets Lambda extension uses a simple HTTP interface com
 
 This section assumes that you already have a Secrets Manager secret. To create a secret, see [Create an AWS Secrets Manager secret](https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html).
 
-##### Create the deployment package
-
-Choose your preferred runtime and follow the steps to create a function that retrieves secrets from Secrets Manager. The example function retrieves a secret from Secrets Manager and can be used to access database credentials, API keys, or other sensitive configuration data in your applications.
-
-###### Python
-
-**To create a Python Event Function**
-
-1. Create and navigate to a new project directory. Example:
-
-   ```
-   mkdir my_function
-   cd my_function
-   ```
-
-1. Create a file named `lambda_function.py` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
-
-   Adapted (not in the official docs): the line `print(f"Retrieved secret: {secret}")` is removed, because it writes the value of the secret to the logs.
-
-   ```python
-   import json
-   import boto3
-   import requests
-   
-   def lambda_handler(event, context):
-       try:
-           # Replace with the name or ARN of your secret
-           secret_name = "{{arn:aws:secretsmanager:us-east-1:111122223333:secret:SECRET_NAME}}"
-   
-           # Resolve the session token from the credential provider chain so that this
-           # works across all initialization modes, including SnapStart. Resolve inside
-           # the handler so the token stays fresh after a SnapStart restore.
-           session_token = boto3.Session().get_credentials().get_frozen_credentials().token
-   
-           secrets_extension_endpoint = f"http://localhost:2773/secretsmanager/get?secretId={secret_name}"
-           headers = {"X-Aws-Parameters-Secrets-Token": session_token}
-   
-           response = requests.get(secrets_extension_endpoint, headers=headers)
-           print(f"Response status code: {response.status_code}")
-           
-           secret = json.loads(response.text)["SecretString"]
-           
-           return {
-               'statusCode': response.status_code,
-               'body': json.dumps({
-                   'message': 'Successfully retrieved secret',
-                   'secretRetrieved': True
-               })
-           }
-       
-       except Exception as e:
-           print(f"Error: {str(e)}")
-           return {
-               'statusCode': 500,
-               'body': json.dumps({
-                   'message': 'Error retrieving secret',
-                   'error': str(e)
-               })
-           }
-   ```
-
-1. Create a file named `requirements.txt` with this content:
-
-   ```
-   requests
-   ```
-
-1. Install the dependencies:
-
-   ```
-   pip install -r requirements.txt -t .
-   ```
-
-1. Create a .zip file containing all files:
-
-   ```
-   zip -r function.zip .
-   ```
-
-###### Node.js
-
-**To create a Node.js Event Function**
-
-1. Create and navigate to a new project directory. Example:
-
-   ```
-   mkdir my_function
-   cd my_function
-   ```
-
-1. Create a file named `index.mjs` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
-
-   Adapted (not in the official docs): the line `console.log('Retrieved secret:', secret);` is removed, because it writes the value of the secret to the logs.
-
-   ```javascript
-   import http from 'http';
-   import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
-   
-   export const handler = async (event) => {
-       try {
-           // Replace with the name or ARN of your secret
-           const secretName = "{{arn:aws:secretsmanager:us-east-1:111122223333:secret:SECRET_NAME}}";
-   
-           // Resolve the session token from the credential provider chain so that this
-           // works across all initialization modes, including SnapStart. Resolve inside
-           // the handler so the token stays fresh after a SnapStart restore.
-           const { sessionToken } = await fromNodeProviderChain()();
-   
-           const options = {
-               hostname: 'localhost',
-               port: 2773,
-               path: `/secretsmanager/get?secretId=${secretName}`,
-               headers: {
-                   'X-Aws-Parameters-Secrets-Token': sessionToken
-               }
-           };
-   
-           const response = await new Promise((resolve, reject) => {
-               http.get(options, (res) => {
-                   let data = '';
-                   res.on('data', (chunk) => { data += chunk; });
-                   res.on('end', () => {
-                       resolve({ 
-                           statusCode: res.statusCode, 
-                           body: data 
-                       });
-                   });
-               }).on('error', reject);
-           });
-   
-           const secret = JSON.parse(response.body).SecretString;
-   
-           return {
-               statusCode: response.statusCode,
-               body: JSON.stringify({
-                   message: 'Successfully retrieved secret',
-                   secretRetrieved: true
-               })
-           };
-       } catch (error) {
-           console.error('Error:', error);
-           return {
-               statusCode: 500,
-               body: JSON.stringify({
-                   message: 'Error retrieving secret',
-                   error: error.message
-               })
-           };
-       }
-   };
-   ```
-
-1. Create a .zip file containing the `index.mjs` file:
-
-   ```
-   zip -r function.zip index.mjs
-   ```
-
 ##### Create the Event Function
 
 1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
@@ -214,14 +56,6 @@ Choose your preferred runtime and follow the steps to create a function that ret
 1. Choose your preferred **Runtime**.
 
 1. Choose **Create Event Function**.
-
-**To upload the deployment package**
-
-1. In the function's **Code** tab, choose **Upload from** and select **.zip file** (for Python and Node.js) or **.jar file** (for Java).
-
-1. Upload the deployment package you created earlier.
-
-1. Choose **Save**.
 
 ##### Add the extension
 
@@ -271,28 +105,6 @@ Choose your preferred runtime and follow the steps to create a function that ret
 1. Enter a name for the policy.
 
 1. Choose **Create policy**.
-
-##### Test the Event Function
-
-**To test the Event Function**
-
-1. Return to the Lambda console.
-
-1. Select the **Test** tab.
-
-1. Choose **Test**. You should see the following response:  
-
-#### Working with secret rotation
-
-If you rotate secrets frequently, the default 300-second cache duration might cause your function to use outdated secrets. You have two options to ensure your function uses the latest secret value:
-- Reduce the cache TTL by setting the `SECRETS_MANAGER_TTL` environment variable to a lower value (in seconds). For example, setting it to `60` ensures your function will never use a secret that's more than one minute old.
-- Use the `AWSCURRENT` or `AWSPREVIOUS` staging labels in your secret request to ensure you get the specific version you want:
-
-  ```
-  secretsmanager/get?secretId=YOUR_SECRET_NAME&versionStage=AWSCURRENT
-  ```
-
-Choose the approach that best balances your needs for performance and freshness. A lower TTL means more frequent calls to Secrets Manager but ensures you're working with the most recent secret values.
 
 ### Using the parameters utility from Powertools for AWS Lambda
 
@@ -419,11 +231,9 @@ The AWS Parameters and Secrets Lambda extension uses the following default setti
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted from the official docs: the Python example no longer runs `print(f"Retrieved secret: {secret}")` and the Node.js example no longer runs `console.log('Retrieved secret:', secret);`, because both lines write the value of the secret to Amazon CloudWatch Logs.
+- Omitted: the "Create the deployment package" section (its introduction and the Python and Node.js procedures with their handler examples and `requirements.txt`), the "To upload the deployment package" procedure and the "Test the Event Function" section. Both handlers insert the secret name into the `secretId` query string without URL encoding and read `SecretString` without checking the HTTP status code of the response, and both log the value of the secret; fixing them would need code that is not in the source.
+- Omitted: the "Working with secret rotation" section. It presents the `AWSCURRENT` or `AWSPREVIOUS` staging labels as one of "two options to ensure your function uses the latest secret value", but it does not state whether a request with `versionStage` bypasses the extension cache, whose time-to-live is set by `SECRETS_MANAGER_TTL` (see the environment variables table).
 - Caution: the inline policy example grants `secretsmanager:GetSecretValue` on one secret ARN; keep `Resource` limited to the secret that the function reads.
-- Caution: the Python and Node.js examples insert the secret name into the `secretId` query string as is (without URL encoding) and read `SecretString` from the response without checking its HTTP status code.
-- Caution: `requirements.txt` lists only `requests`. The python-package page of the Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/python-package.html, retrieved 2026-12-02) states "If you deploy your own version of a Boto3 dependency, you must also deploy Boto3 as a dependency in your deployment package."
-- Caution: the source presents the staging labels as one of two options to use the latest secret value; it does not state whether a request with `versionStage` bypasses the extension cache, whose time-to-live is set by `SECRETS_MANAGER_TTL` (see the environment variables table).
 - Mechanical change (MD051): the in-page fragment links (`#lambda-secrets-manager-env-vars`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#<fragment>); the wording is unchanged.
 
 ## Related
