@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-func
 
 ## Signature / Usage
 
-Returns a number representing an attribute's size in bytes. The following are valid data types for use with size. For more information, see the DynamoDB [size](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions) function.
+Returns a number representing an attribute's size. For a String it is the length of the string, for Binary the number of bytes, for a Set the number of elements, and for a List or Map the number of child elements. The following are valid data types for use with size. For more information, see the DynamoDB [size](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions) function.
 
 ### Syntax
 

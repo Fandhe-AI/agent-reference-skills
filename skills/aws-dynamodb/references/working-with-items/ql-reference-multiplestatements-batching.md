@@ -57,6 +57,8 @@ This section describes how to use batch statements with PartiQL for DynamoDB.
 
 1. Save the following json to a file called partiql.json
 
+   Adapted (not in the official docs): the UPDATE statement repeats `SET` for each attribute instead of separating assignments with a comma.
+
    ```json
    [
       {
@@ -64,7 +66,7 @@ This section describes how to use batch statements with PartiQL for DynamoDB.
    	  "Parameters": [{"S": "Acme Band"}, {"S": "Best Song"}]
    	},
    	{
-   	 "Statement": "UPDATE Music SET AwardsWon=1, AwardDetail={'Grammys':[2020, 2018]} WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'"
+   	 "Statement": "UPDATE Music SET AwardsWon=1 SET AwardDetail={'Grammys':[2020, 2018]} WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'"
        }
    ]
    ```
@@ -77,6 +79,7 @@ This section describes how to use batch statements with PartiQL for DynamoDB.
 
 ## Notes
 
+- Adapted from the official docs: the UPDATE statement uses `SET AwardsWon=1 SET AwardDetail=...` instead of a comma-separated `SET` list, matching the PartiQL UPDATE syntax in `ql-reference-update.md`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.batching.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.batching.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 

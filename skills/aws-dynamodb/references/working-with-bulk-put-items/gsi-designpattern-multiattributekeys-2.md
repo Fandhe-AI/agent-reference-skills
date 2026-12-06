@@ -10,6 +10,8 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.Des
 
 #### Code example
 
+Adapted (not in the official docs): a `waitUntilTableExists` call is added after `CreateTableCommand`, because writes fail while the table is still `CREATING`.
+
 ```javascript
 // 1. Create table with GSI using multi-attribute keys
 await client.send(new CreateTableCommand({
@@ -36,6 +38,9 @@ await client.send(new CreateTableCommand({
     }],
     BillingMode: 'PAY_PER_REQUEST'
 }));
+
+// Wait until the table is ACTIVE before writing (requires waitUntilTableExists from @aws-sdk/client-dynamodb)
+await waitUntilTableExists({ client, maxWaitTime: 120 }, { TableName: 'MyTable' });
 
 // 2. Insert items with native attributes (no concatenation needed for GSI)
 await docClient.send(new PutCommand({
@@ -80,6 +85,7 @@ await docClient.send(new QueryCommand({
 
 ## Notes
 
+- Adapted (not in the official docs): `waitUntilTableExists` is added after `CreateTableCommand` so the first `PutCommand` runs against an `ACTIVE` table (as the full example in part 1 does).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

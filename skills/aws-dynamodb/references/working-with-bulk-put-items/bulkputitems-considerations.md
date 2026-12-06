@@ -135,7 +135,7 @@ Bulk put items requires the following IAM actions. A minimum policy must include
 | dynamodb:BulkPutItems | The target table | Required to write items to the target table during a bulk put items operation. |
 | dynamodb:DescribeBulkOperation | The operation ARN | Required to monitor an operation. |
 | dynamodb:CancelBulkOperation | The operation ARN | Required to cancel an operation. |
-| dynamodb:ListBulkOperations | bulk-operation/\* | Required to list operations. |
+| dynamodb:ListBulkOperations | `*` (resource-level permissions are not supported) | Required to list operations. |
 
 In addition to the DynamoDB actions, the IAM principal that calls `StartBulkPutItems` needs the Amazon S3 permissions in the example policy. For buckets in another account, see [Cross-account access](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.html#BulkPutItems.Considerations.CrossAccount). The input bucket can also be in a different Region from the table.
 
@@ -144,6 +144,8 @@ DynamoDB checks the caller's permissions again while the operation runs. If the 
 DynamoDB supports bulk operations on encrypted tables, and also supports reading from encrypted data sources and delivering the error output to encrypted Amazon S3 buckets.
 
 #### Example IAM policy
+
+Adapted (not in the official docs): `dynamodb:ListBulkOperations` is split into its own statement with `Resource` `*`.
 
 The following IAM policy grants the minimum permissions required to run a bulk put items operation. Replace the placeholder values with your account ID, Region, table name, and bucket names.
 
@@ -168,10 +170,15 @@ The following IAM policy grants the minimum permissions required to run a bulk p
             "Effect": "Allow",
             "Action": [
                 "dynamodb:DescribeBulkOperation",
-                "dynamodb:CancelBulkOperation",
-                "dynamodb:ListBulkOperations"
+                "dynamodb:CancelBulkOperation"
             ],
             "Resource": "arn:aws:dynamodb:us-east-1:111122223333:bulk-operation/*"
+        },
+        {
+            "Sid": "AllowListBulkOperations",
+            "Effect": "Allow",
+            "Action": "dynamodb:ListBulkOperations",
+            "Resource": "*"
         },
         {
             "Sid": "AllowS3ReadInput",
@@ -214,6 +221,7 @@ If you use AWS KMS encryption on the Amazon S3 objects or the DynamoDB table, ad
 
 ## Notes
 
+- Adapted from the official docs: `dynamodb:ListBulkOperations` does not support resource-level permissions (see `iam-actions/dynamodb.md`), so the example policy grants it with `Resource: "*"` in a separate statement and the permissions table shows `*` as its scope.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
