@@ -228,7 +228,7 @@ The following `delete-access-point-scope` example command shows how you can use 
 
 The following command deletes the scope of the access point {{{{my-access-point}}}}--{{zoneID}}--xa-s3 for AWS account {{111122223333}}.
 
-Adapted (not in the official docs): the access point name `{{{{my-access-point}}}}--{{zoneID}}--xa-s3` is written `{{{{my-access-point}}}}--{{zoneID}}--xa-s3`, the name format used by the other examples on this page.
+Adapted (not in the official docs): the access point name is written `{{{{my-access-point}}}}--{{zoneID}}--xa-s3` here (the source has `{{{{my-access-point}}}}--{{region}}-{{zoneID}}--xa-s3`), the name format used by the other examples on this page.
 
 ```bash,sh,zsh
 aws s3control delete-access-point-scope --name {{{{my-access-point}}}}--{{zoneID}}--xa-s3 --account-id {{111122223333}}
