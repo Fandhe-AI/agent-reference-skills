@@ -12,7 +12,7 @@ You can use S3 Batch Operations with Object Lock to add legal holds to many Amaz
 
 S3 Batch Operations verifies that Object Lock is enabled on your S3 bucket before processing any objects in the manifest. To perform the object operations and bucket-level validation, S3 Batch Operations needs the `s3:PutObjectLegalHold` and `s3:GetBucketObjectLockConfiguration` in an AWS Identity and Access Management (IAM) role. These permissions allow S3 Batch Operations to call S3 Object Lock on your behalf. 
 
-When you create an S3 Batch Operations job to remove a legal hold, you only need to specify `Off` as the legal hold status. For more information, see [Object Lock considerations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html).
+When you create an S3 Batch Operations job to remove a legal hold, you only need to specify `OFF` as the legal hold status. For more information, see [Object Lock considerations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html).
 
 For information about how to use this operation with the Amazon S3 REST API, see `S3PutObjectLegalHold` in the [CreateJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html) operation in the *Amazon Simple Storage Service API Reference*. 
 
@@ -75,6 +75,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-legal-hold.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-legal-hold.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source page writes the legal hold status as `Off`; the `S3ObjectLockLegalHoldStatus` enumeration in the CreateJob API accepts `OFF` and `ON` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_S3SetObjectLegalHoldOperation.html).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (retrieved 2026-12-02): the source page has no code, so the Object Lock legal hold IAM permissions policy is borrowed from a related page of this skill.
 
 ## Related

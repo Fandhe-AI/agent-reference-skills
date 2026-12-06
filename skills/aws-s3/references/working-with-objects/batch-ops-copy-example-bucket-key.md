@@ -49,7 +49,7 @@ The easiest way to set up an inventory is by using the AWS Management Console. B
 
 1. For **Output format**, choose **CSV**.
 
-1. (Optional) In the **Additional fields – *optional*** section, choose **Encryption** and any other report fields that interest you. Set the frequency for report deliveries to **Daily** so that the first report is delivered to your bucket sooner.
+1. (Optional) In the **Additional fields – *optional*** section, choose **Encryption** and any other report fields that interest you. To filter by S3 Bucket Key status in Step 2, you must also select **Bucket Key Status** (a separate optional field from **Encryption**). Set the frequency for report deliveries to **Daily** so that the first report is delivered to your bucket sooner.
 
 1. Choose **Create** to save your configuration.
 
@@ -91,6 +91,8 @@ Although the following steps show how to filter by using [Amazon S3 Select](http
 
    If versioning *is* activated, depending on how you set up the inventory report, the `fileSchema` might include the following: `Bucket`, `Key`, `VersionId`, `IsLatest`, `IsDeleteMarker`, `BucketKeyStatus`. So pay attention to columns 1, 2, 3, and 6 when you run your query. 
 
+   In the 3-column schema (`Bucket`, `Key`, `BucketKeyStatus`), `BucketKeyStatus` is column 3, so filter on `s._3` and return only columns 1 and 2 (`Bucket` and `Key`) to the manifest.
+
    S3 Batch Operations needs the bucket, key, and version ID as inputs to perform the job, in addition to the field to search by, which is `BucketKeyStatus`. You don't need the `VersionID` field, but it helps to specify the `VersionID` field when you operate on a versioned bucket. For more information, see [Working with objects in a versioning-enabled bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-objects-versioned-bucket.html).
 
 1. Locate the data files for the inventory report. The `manifest.json` object lists the data files under **files**.
@@ -104,6 +106,12 @@ Although the following steps show how to filter by using [Amazon S3 Select](http
 1. Enter the columns to reference in the SQL expression field, and choose **Run SQL**. The following expression returns columns 1–3 for all objects without an S3 Bucket Key configured.
 
    `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'`
+
+   For the 3-column schema (no versioning), use the following expression instead, which returns only `Bucket` and `Key`.
+
+   ```sql
+   select s._1, s._2 from s3object s where s._3 = 'DISABLED'
+   ```
 
    The following are example results.
 
@@ -319,6 +327,7 @@ The setup wizard automatically returns you to the S3 Batch Operations section of
 
 ## Notes
 
+- Corrected from the official docs: the Inventory field to select is **Bucket Key Status** (`BucketKeyStatus`, referenced by the SQL), not **Encryption** (`EncryptionStatus`); the non-versioned `fileSchema` has only 3 columns, so the filter uses column 3 (`s._3`) there.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
