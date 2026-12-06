@@ -7,14 +7,15 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜5 部（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜6 部の途中まで（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
   - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 16 件、operation と IAM アクションの対応
   - ガイド第 1〜4 部（Lambda Developer Guide）: `overview`（概要・クォータ・セキュリティ）・`core-concepts`（仕組み・ライフサイクル・入門）・`programming-languages`（Node.js / TypeScript / Python / .NET / Rust）・`lambda-runtimes`（ランタイム一覧・更新モード・非推奨・wrapper script・OSS RIC）
   - ガイド第 5 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
-- 未収録（今後追加）: ガイドの残りの部（Lambda@Edge を含む）
+  - ガイド第 6 部（途中まで）: `configuring-event-functions`（.zip・コンテナイメージ・暗号化・self-managed S3 コード保管・メモリ・エフェメラルストレージ・アーキテクチャ・タイムアウト・環境変数・VPC・ファイルシステム・alias / version・タグ・レスポンスストリーミング）
+- 未収録（今後追加）: 第 6 部の残り（metadata endpoint・レスポンスストリーミングのチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
@@ -28,25 +29,10 @@ skills/aws-lambda/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      lambda/
-        README.md                 # operation 一覧（91）
-        operations-1.md
-        operations-2.md
-        operations-3.md
-        shapes-1.md
-        shapes-2.md
-      lambda-core/
-        README.md                 # operation 一覧（22）
-        operations-1.md
-        shapes-1.md
-      lambda-microvms/
-        README.md                 # operation 一覧（24）
-        operations-1.md
-        shapes-1.md
-      lambda-web/
-        README.md                 # operation 一覧（20）
-        operations-1.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
-        shapes-1.md               # データ型・エラー型
+      <model>/                    # lambda（91）/ lambda-core（22）/ lambda-microvms（24）/ lambda-web（20）
+        README.md                 # operation 一覧
+        operations-N.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
+        shapes-N.md               # データ型・エラー型
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       lambda.md                   # lambda: プレフィックスのアクション・リソース型・condition key
@@ -55,6 +41,7 @@ skills/aws-lambda/
     programming-languages/        # 手書きガイド: Node.js / TypeScript / Python / .NET / Rust（README + 39）
     lambda-runtimes/              # 手書きガイド: ランタイム一覧・更新・非推奨（README + 6）
     customer-managed-runtimes/    # 手書きガイド: ランタイムイメージ・Runtime API・runtime / version / alias（README + 18）
+    configuring-event-functions/  # 手書きガイド: 関数の設定（README + 25）
 ```
 
 ## 探索手順
@@ -83,6 +70,7 @@ skills/aws-lambda/
 | Node.js / TypeScript / Python の Lambda 関数（handler・.zip / コンテナイメージのデプロイ・layer・context・ログ・テスト・X-Ray トレース）、.NET の Lambda 関数（Global CLI・SAM・CDK・Native AOT・ログ・トレース・テスト）、Rust の Lambda 関数（handler・context・HTTP イベント・.zip・ログ） | programming-languages | [references/programming-languages/README.md](references/programming-languages/README.md) |
 | ランタイム識別子・サポート期限・ランタイム更新モード / ロールバック・非推奨ポリシー・wrapper script・OSS RIC | lambda-runtimes | [references/lambda-runtimes/README.md](references/lambda-runtimes/README.md) |
 | customer-managed runtime のイメージ構築・Runtime API・runtime / version / alias の作成と利用・更新の展開・監視・共有と権限・ライフサイクル・削除と復元 | customer-managed-runtimes | [references/customer-managed-runtimes/README.md](references/customer-managed-runtimes/README.md) |
+| 関数の設定: .zip / コンテナイメージ・暗号化・メモリ・エフェメラルストレージ・タイムアウト・環境変数・VPC・EFS / S3 Files・alias / version・タグ・レスポンスストリーミング | configuring-event-functions | [references/configuring-event-functions/README.md](references/configuring-event-functions/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
