@@ -147,8 +147,6 @@ A `Scan` operation performs eventually consistent reads, by default. This means 
 
 If you require strongly consistent reads, as of the time that the `Scan` begins, set the `ConsistentRead` parameter to `true` in the `Scan` request. This ensures that all of the write operations that completed before the `Scan` began are included in the `Scan` response.
 
-Setting `ConsistentRead` to `true` can be useful in table backup or replication scenarios, in conjunction with [DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). You first use `Scan` with `ConsistentRead` set to true to obtain a consistent copy of the data in the table. During the `Scan`, DynamoDB Streams records any additional write activity that occurs on the table. After the `Scan` is complete, you can apply the write activity from the stream to the table.
-
 > [!NOTE]
 > A `Scan` operation with `ConsistentRead` set to `true` consumes twice as many read capacity units as compared to leaving `ConsistentRead` at its default value (`false`).
 
@@ -170,8 +168,6 @@ DynamoDB assigns items to *segments* by applying a hash function to each item's 
 
 Because *segment* assignment is based solely on the partition key hash, segments can be unevenly distributed. Some segments might contain no items, while others might contain many partition keys with large item collections. As a result, increasing the total number of segments does not guarantee faster scan performance, particularly when partition keys are not uniformly distributed across the keyspace.
 
-The values for `Segment` and `TotalSegments` apply to individual `Scan` requests, and you can use different values at any time. You might need to experiment with these values, and the number of workers you use, until your application achieves its best performance.
-
 > [!NOTE]
 > A parallel scan with a large number of workers can easily consume all of the provisioned throughput for the table or index being scanned. It is best to avoid such scans if the table or index is also incurring heavy read or write activity from other applications.
 > To control the amount of data returned per request, use the `Limit` parameter. This can help prevent situations where one worker consumes all of the provisioned throughput, at the expense of all other workers.
@@ -184,7 +180,8 @@ The values for `Segment` and `TotalSegments` apply to individual `Scan` requests
 - Corrected from the official docs: the source says "--limit 1`"; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (retrieved 2026-12-02) states that "by default the AWS CLI automatically makes multiple calls to return all possible results" and that "Disabling pagination has the AWS CLI only call once for the first page of command results", so the command now includes `--no-paginate`.
 - Source inconsistency: the source says that `ConsistentRead` set to `true` gives strongly consistent reads "as of the time that the `Scan` begins"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-2.md`) says in the `ConsistentRead` parameter that "all of the write operations that completed before the `Scan` began are guaranteed to be contained in the `Scan` response", and in the `Scan` operation that "Strong consistency only relates to the consistency of the read at the item level" and "DynamoDB does not provide snapshot isolation for a scan operation when the `ConsistentRead` parameter is set to true."
 - Caution: the same `ConsistentRead` parameter says "The `ConsistentRead` parameter is not supported on global secondary indexes. If you scan a global secondary index with `ConsistentRead` set to true, you will receive a `ValidationException`."
-- Caution: the source says the values for `Segment` and `TotalSegments` "apply to individual `Scan` requests, and you can use different values at any time"; the `Segment` parameter in the same API model says "The value of `LastEvaluatedKey` returned from a parallel `Scan` request must be used as `ExclusiveStartKey` with the same segment ID in a subsequent `Scan` operation."
+- Omitted: the paragraph that uses `Scan` with `ConsistentRead` set to true "to obtain a consistent copy of the data in the table" for backup or replication with DynamoDB Streams, because the `Scan` operation in the API model cited above says that DynamoDB does not provide snapshot isolation for a scan operation when `ConsistentRead` is set to true.
+- Omitted: the paragraph that says the values for `Segment` and `TotalSegments` "apply to individual `Scan` requests, and you can use different values at any time", because the `Segment` parameter in the same API model says "The value of `LastEvaluatedKey` returned from a parallel `Scan` request must be used as `ExclusiveStartKey` with the same segment ID in a subsequent `Scan` operation."
 
 ## Related
 

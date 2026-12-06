@@ -163,31 +163,6 @@ It is fairly simple to get the current time in epoch time format, as in the foll
 
 ### Enable DynamoDB TTL using CloudFormation
 
-```
-AWSTemplateFormatVersion: "2010-09-09"
-Resources:
-  TTLExampleTable:
-    Type: AWS::DynamoDB::Table
-    Description: "A DynamoDB table with TTL Specification enabled"
-    Properties:
-      AttributeDefinitions:
-        - AttributeName: "Album"
-          AttributeType: "S"
-        - AttributeName: "Artist"
-          AttributeType: "S"
-      KeySchema:
-        - AttributeName: "Album"
-          KeyType: "HASH"
-        - AttributeName: "Artist"
-          KeyType: "RANGE"
-      ProvisionedThroughput:
-        ReadCapacityUnits: "5"
-        WriteCapacityUnits: "5"
-      TimeToLiveSpecification:
-        AttributeName: "TTLExampleAttribute"
-        Enabled: true
-```
-
 Additional details on using TTL within your CloudFormation templates can be found [here](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-dynamodb-table-timetolivespecification.html).
 
 ### Using time to live (TTL) in DynamoDB
@@ -211,7 +186,7 @@ For more information about TTL, see these topics:
 - Images of the source page are not reproduced.
 - Caution: the source labels the third CLI step as using the BASH shell; the `date -d` syntax in that step is that of GNU date (Linux).
 - Corrected from the official docs: the source says "either `ENABLED` or `DISABLED`"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/shapes-2.md`) shows that the `TimeToLiveStatus` enum has the values `ENABLING`, `DISABLING`, `ENABLED` and `DISABLED`.
-- Caution: the CloudFormation template puts a `Description` key directly under the `AWS::DynamoDB::Table` resource, next to `Type` and `Properties`; the syntax in https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (retrieved 2026-12-02) shows only `Type` and `Properties` for a resource.
+- Omitted: the CloudFormation template of "Enable DynamoDB TTL using CloudFormation", because it puts a `Description` key directly under the `AWS::DynamoDB::Table` resource, next to `Type` and `Properties`.
 
 ## Related
 

@@ -346,9 +346,6 @@ After `Hammer` and `Nails` are removed, the remaining elements are shifted. The 
 
 ### ADD — updating numbers and sets
 
-> [!NOTE]
-> In general, we recommend using `SET` rather than `ADD` to ensure idempotent operations.
-
 Use the `ADD` action in an update expression to add a new attribute and its values to an item.
 
 If the attribute already exists, the behavior of `ADD` depends on the attribute's data type:
@@ -482,7 +479,7 @@ aws dynamodb update-item \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "to 15"; the command on the same page (`--update-expression "SET Price = Price - :p REMOVE InStock"` with `:p` = 15, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html, retrieved 2026-12-02) shows that 15 is subtracted from `Price`, so the text now says "by 15".
-- Caution: the note recommends `SET` rather than `ADD` for idempotent operations, but a `SET` that computes from the current value (for example `SET Price = Price - :p` or `list_append`) changes the item again on every retry. For atomic counters, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html (retrieved 2026-12-02) states that "the updates are not idempotent".
+- Omitted: the note in "ADD — updating numbers and sets" that recommends `SET` rather than `ADD` to ensure idempotent operations, because a `SET` that computes from the current value (for example `SET Price = Price - :p` on this page) is not idempotent; for atomic counters, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html (retrieved 2026-12-02) states that "the updates are not idempotent".
 
 ## Related
 

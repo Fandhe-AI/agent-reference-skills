@@ -75,61 +75,6 @@ WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'
 RETURNING ALL OLD *
 ```
 
-This returns the following:
-
-```json
-{
-    "Items": [
-        {
-            "Artist": {
-                "S": "Acme Band"
-            },
-            "SongTitle": {
-                "S": "PartiQL Rocks"
-            }
-        }
-    ]
-}
-```
-
-You can add `RETURNING ALL NEW *` to return the attributes as they appeared after the `Update` operation.
-
-```sql
-UPDATE "Music" 
-SET AwardsWon=1 
-SET AwardDetail={'Grammys':[2020, 2018]}  
-WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'
-RETURNING ALL NEW *
-```
-
-This returns the following:
-
-```json
-{
-    "Items": [
-        {
-            "AwardDetail": {
-                "M": {
-                    "Grammys": {
-                        "L": [
-                            {
-                                "N": "2020"
-                            },
-                            {
-                                "N": "2018"
-                            }
-                        ]
-                    }
-                }
-            },
-            "AwardsWon": {
-                "N": "1"
-            }
-        }
-    ]
-}
-```
-
 The following query updates an item in the `"Music"` table by appending to a list `AwardDetail.Grammys`.
 
 ```sql
@@ -173,7 +118,7 @@ WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Source inconsistency: the response example for `RETURNING ALL NEW *` lists no `Artist` or `SongTitle` attribute, while the same page says that `ALL NEW *` "Returns all of the attributes of the item, as they appear after the update operation."
+- Omitted: the response example of `RETURNING ALL NEW *` ("This returns the following:"), because it lists no `Artist` or `SongTitle` attribute although the same page says that `ALL NEW *` "Returns all of the attributes of the item, as they appear after the update operation."
 
 ## Related
 

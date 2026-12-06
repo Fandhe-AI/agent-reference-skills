@@ -66,58 +66,6 @@ export function createDynamoDBItem(table_name, region, partition_key, sort_key) 
 ```
 - For API details, see [PutItem](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/dynamodb/command/PutItemCommand) in *AWS SDK for JavaScript API Reference*.
 
-#### Python
-
-**SDK for Python (Boto3)**
-
-```python
-from datetime import datetime, timedelta
-
-import boto3
-
-
-def create_dynamodb_item(table_name, region, primary_key, sort_key):
-    """
-    Creates a DynamoDB item with an attached expiry attribute.
-
-    :param table_name: Table name for the boto3 resource to target when creating an item
-    :param region: string representing the AWS region. Example: `us-east-1`
-    :param primary_key: one attribute known as the partition key.
-    :param sort_key: Also known as a range attribute.
-    :return: Void (nothing)
-    """
-    try:
-        dynamodb = boto3.resource("dynamodb", region_name=region)
-        table = dynamodb.Table(table_name)
-
-        # Get the current time in epoch second format
-        current_time = int(datetime.now().timestamp())
-
-        # Calculate the expiration time (90 days from now) in epoch second format
-        expiration_time = int((datetime.now() + timedelta(days=90)).timestamp())
-
-        item = {
-            "primaryKey": primary_key,
-            "sortKey": sort_key,
-            "creationDate": current_time,
-            "expireAt": expiration_time,
-        }
-        response = table.put_item(Item=item)
-
-        print("Item created successfully.")
-        return response
-    except Exception as e:
-        print(f"Error creating item: {e}")
-        raise e
-
-
-# Use your own values
-create_dynamodb_item(
-    "your-table-name", "us-west-2", "your-partition-key-value", "your-sort-key-value"
-)
-```
-- For API details, see [PutItem](https://docs.aws.amazon.com/goto/boto3/dynamodb-2012-08-10/PutItem) in *AWS SDK for Python (Boto3) API Reference*.
-
 ### Update an item and refresh the Time to Live
 
 This example is a continuation of the one from the [previous section](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-before-you-start.html#time-to-live-ttl-before-you-start-create). The expiration time can be recomputed if the item is updated. The following example recomputes the `expireAt` timestamp to be 90 days from the current time.
@@ -229,7 +177,7 @@ The TTL examples discussed in this introduction demonstrate a method to make sur
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): removed `ProvisionedThroughput` from the JavaScript `PutItemCommand` example because the `PutItem` request has no such parameter.
 - Adapted (not in the official docs): the JavaScript `UpdateItemCommand` example now sets `ReturnValues: "ALL_NEW"`; without it the response has no `Attributes` to unmarshall.
-- Source inconsistency: the key attribute names differ between the examples: the JavaScript examples use `partitionKey`, the Python create example uses `primaryKey` and the Python update example uses `partitionKey`. Use the key attribute names of your table's key schema.
+- Omitted: the Python (Boto3) example of creating an item with TTL, because it stores the key attribute `primaryKey` while the Python update example that continues it uses `partitionKey`, so the two examples do not work on the same table.
 
 ## Related
 
