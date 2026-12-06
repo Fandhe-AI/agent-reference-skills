@@ -145,7 +145,7 @@ DynamoDB calculates the number of read capacity units consumed based on the numb
 
 A `Scan` operation performs eventually consistent reads, by default. This means that the `Scan` results might not reflect changes due to recently completed `PutItem` or `UpdateItem` operations. For more information, see [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
 
-If you require strongly consistent reads of each item as the `Scan` iterates through the items, set the `ConsistentRead` parameter to `true` in the `Scan` request. This is supported only when scanning the table or a local secondary index (LSI); a `Scan` on a global secondary index (GSI) with `ConsistentRead` set to `true` returns a `ValidationException`. Strong consistency only relates to the consistency of the read at the item level; DynamoDB does not provide snapshot isolation for a `Scan` with `ConsistentRead` set to `true`.
+If you require strongly consistent reads, as of the time that the `Scan` begins, set the `ConsistentRead` parameter to `true` in the `Scan` request. This ensures that all of the write operations that completed before the `Scan` began are included in the `Scan` response.
 
 Setting `ConsistentRead` to `true` can be useful in table backup or replication scenarios, in conjunction with [DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). You first use `Scan` with `ConsistentRead` set to true to obtain a consistent copy of the data in the table. During the `Scan`, DynamoDB Streams records any additional write activity that occurs on the table. After the `Scan` is complete, you can apply the write activity from the stream to the table.
 
@@ -170,8 +170,6 @@ DynamoDB assigns items to *segments* by applying a hash function to each item's 
 
 Because *segment* assignment is based solely on the partition key hash, segments can be unevenly distributed. Some segments might contain no items, while others might contain many partition keys with large item collections. As a result, increasing the total number of segments does not guarantee faster scan performance, particularly when partition keys are not uniformly distributed across the keyspace.
 
-Adapted (not in the official docs): the sentence below applies between independent scans only; see Notes.
-
 The values for `Segment` and `TotalSegments` apply to individual `Scan` requests, and you can use different values at any time. You might need to experiment with these values, and the number of workers you use, until your application achieves its best performance.
 
 > [!NOTE]
@@ -180,13 +178,13 @@ The values for `Segment` and `TotalSegments` apply to individual `Scan` requests
 
 ## Notes
 
-- Corrected from the official docs: the "different values at any time" sentence applies between independent scans only. Within one scan, pass the `LastEvaluatedKey` of a segment as the `ExclusiveStartKey` of the next request for the same `Segment`, and keep `Segment` and `TotalSegments` unchanged until that segment is finished. Changing them mid-scan can skip or duplicate items.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Images of the source page are not reproduced.
 - Adapted (not in the official docs): the source says "./Streams.html"; changed to the absolute URL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html because the Markdown twin left a relative link.
-- Corrected from the official docs: the source says "strongly consistent reads, as of the time that the `Scan` begins, set the `ConsistentRead` parameter to `true` in the `Scan` request. This ensures that all of the write operations that completed before the `Scan` began are included in the `Scan` response."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-2.md`) shows "Strong consistency only relates to the consistency of the read at the item level." and "DynamoDB does not provide snapshot isolation for a scan operation when the `ConsistentRead` parameter is set to true."
-- Corrected from the official docs: the source says "--limit 1`"; the AWS CLI help for `aws dynamodb scan` (AWS CLI v2, retrieved 2026-12-06) states that automatic pagination is disabled with `--no-paginate` so that only one call is made for the first page of results, so `--limit 1 --no-paginate` returns a `LastEvaluatedKey`.
-- Adapted (not in the official docs): added that `ConsistentRead` = `true` is not supported on a global secondary index and returns a `ValidationException`.
+- Corrected from the official docs: the source says "--limit 1`"; https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html (retrieved 2026-12-02) states that "by default the AWS CLI automatically makes multiple calls to return all possible results" and that "Disabling pagination has the AWS CLI only call once for the first page of command results", so the command now includes `--no-paginate`.
+- Source inconsistency: the source says that `ConsistentRead` set to `true` gives strongly consistent reads "as of the time that the `Scan` begins"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-2.md`) says in the `ConsistentRead` parameter that "all of the write operations that completed before the `Scan` began are guaranteed to be contained in the `Scan` response", and in the `Scan` operation that "Strong consistency only relates to the consistency of the read at the item level" and "DynamoDB does not provide snapshot isolation for a scan operation when the `ConsistentRead` parameter is set to true."
+- Caution: the same `ConsistentRead` parameter says "The `ConsistentRead` parameter is not supported on global secondary indexes. If you scan a global secondary index with `ConsistentRead` set to true, you will receive a `ValidationException`."
+- Caution: the source says the values for `Segment` and `TotalSegments` "apply to individual `Scan` requests, and you can use different values at any time"; the `Segment` parameter in the same API model says "The value of `LastEvaluatedKey` returned from a parallel `Scan` request must be used as `ExclusiveStartKey` with the same segment ID in a subsequent `Scan` operation."
 
 ## Related
 

@@ -287,7 +287,7 @@ aws dynamodb update-item \
 
 ### Conditional writes
 
-By default, the DynamoDB write operations (`PutItem`, `DeleteItem`) are *unconditional*: they run without checking the current item. `PutItem` replaces an existing item that has the specified primary key, and `DeleteItem` deletes the item with that key.
+By default, the DynamoDB write operations (`PutItem`, `DeleteItem`) are *unconditional*: `PutItem` overwrites an existing item that has the specified primary key, and `DeleteItem` deletes the item with the specified key.
 
 DynamoDB optionally supports conditional writes for these operations. A conditional write succeeds only if the item attributes meet one or more expected conditions. Otherwise, it returns an error.
 
@@ -420,7 +420,7 @@ For storage billing purposes, each item includes a per-item storage overhead tha
 - Adapted (not in the official docs): the source says "(3 bytes) *"; changed to "(3 bytes)*" (the space inside the closing emphasis marker is removed, MD037).
 - Images of the source page are not reproduced.
 - Corrected from the official docs: the source says "returns the keys and data from the `GetItem` request that failed"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-1.md`) shows that the keys of unread items are returned in `UnprocessedKeys` and that you should retry the batch operation on those items.
-- Corrected from the official docs: the source says both `PutItem` and `DeleteItem` overwrite an existing item; `DeleteItem` deletes it (see the operation sections of this page).
+- Corrected from the official docs: the source says "Each operation overwrites an existing item that has the specified primary key."; the `DeleteItem` section of the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html, retrieved 2026-12-02) says "`DeleteItem` deletes the item with the specified key."
 
 ## Related
 

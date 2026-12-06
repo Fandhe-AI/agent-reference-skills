@@ -125,18 +125,18 @@ query_dynamodb_items("Music", "your-partition-key-value")
 
 A condition expression can be used to avoid writes against expired items. The code snippet below is a conditional update that checks whether the expiration time is greater than the current time. If true, the write operation will continue.
 
-The following code examples show how to conditionally update an attribute of an item that has not expired (the examples update `newAttribute`, not the TTL attribute `expireAt`).
+The following code examples show how to conditionally update an item's TTL.
 
 #### JavaScript
 
 **SDK for JavaScript (v3)**
-Conditionally update an attribute (`newAttribute`) on an existing DynamoDB item whose `expireAt` has not passed.
+Update TTL on on an existing DynamoDB Item in a table, with a condition.
 
 ```javascript
 import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
 
-export const updateItemIfNotExpired = async (tableName, partitionKey, sortKey, region = 'us-east-1', newAttribute = 'default-value') => {
+export const updateItemConditional = async (tableName, partitionKey, sortKey, region = 'us-east-1', newAttribute = 'default-value') => {
     const client = new DynamoDBClient({
         region: region,
         endpoint: `https://dynamodb.${region}.amazonaws.com`
@@ -175,33 +175,33 @@ export const updateItemIfNotExpired = async (tableName, partitionKey, sortKey, r
 };
 
 // Example usage (commented out for testing)
-// updateItemIfNotExpired('your-table-name', 'your-partition-key-value', 'your-sort-key-value');
+// updateItemConditional('your-table-name', 'your-partition-key-value', 'your-sort-key-value');
 ```
 - For API details, see [UpdateItem](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/dynamodb/command/UpdateItemCommand) in *AWS SDK for JavaScript API Reference*.
 
 #### Python
 
 **SDK for Python (Boto3)**
-Conditionally update an attribute (`newAttribute`) on an existing DynamoDB item whose `expireAt` has not passed.
+Update TTL on on an existing DynamoDB Item in a table, with a condition.
 
-Adapted (not in the official docs): the condition now compares `expireAt` with the current epoch time (`:val2`) instead of a time 90 days in the future, as described in the text above; the unused `timedelta` import was removed.
+Adapted (not in the official docs): the condition value `:val2` is the current epoch time instead of a time 90 days from now.
 
 ```python
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import boto3
 from botocore.exceptions import ClientError
 
 
-def update_dynamodb_item_if_not_expired(table_name, region, primary_key, sort_key, ttl_attribute):
+def update_dynamodb_item_ttl(table_name, region, primary_key, sort_key, ttl_attribute):
     """
-    Updates an attribute of an existing record in a DynamoDB table, only if its TTL attribute `expireAt` has not expired.
+    Updates an existing record in a DynamoDB table with a new or updated TTL attribute.
 
     :param table_name: Name of the DynamoDB table
     :param region: AWS Region of the table - example `us-east-1`
     :param primary_key: one attribute known as the partition key.
     :param sort_key: Also known as a range attribute.
-    :param ttl_attribute: value to store in the attribute `newAttribute` (the TTL attribute `expireAt` is used only in the condition and is not modified)
+    :param ttl_attribute: name of the TTL attribute in the target DynamoDB table
     :return:
     """
     try:
@@ -239,7 +239,7 @@ def update_dynamodb_item_if_not_expired(table_name, region, primary_key, sort_ke
 
 
 # replace with your values
-update_dynamodb_item_if_not_expired(
+update_dynamodb_item_ttl(
     "your-table-name",
     "us-east-1",
     "your-partition-key-value",
@@ -281,8 +281,9 @@ The following JSON shows the relevant portion of a single streams record:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): the Python query example imports `Key` and `Attr` from `boto3.dynamodb.conditions` (source: `dynamodb.conditions.Key` / `dynamodb.conditions.Attr` on the resource object, which has no `conditions` attribute).
-- Adapted (not in the official docs): the Python conditional update compares `expireAt` with the current epoch time (source: a time 90 days from now), which matches the page text "checks whether the expiration time is greater than the current time".
-- Adapted (not in the official docs): the source describes the conditional update examples as updating the item's TTL, but they only set `newAttribute` and never change `expireAt`; the descriptions, function names and the `ttl_attribute` parameter description now say so.
+- Adapted (not in the official docs): the Python conditional update compares `expireAt` with the current epoch time (source: a time 90 days from now), which matches the page text "checks whether the expiration time is greater than the current time" and the JavaScript example.
+- Caution: the JavaScript and Python query examples send one `Query` request and print only the items of the first page; they do not read `LastEvaluatedKey`. https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html (retrieved 2026-12-02) states that a single `Query` only returns a result set that fits within the 1 MB size limit, that the `LastEvaluatedKey` from a `Query` response should be used as the `ExclusiveStartKey` for the next `Query` request, and that with a `FilterExpression` a page can return zero matching items and still include a `LastEvaluatedKey`. See [query-pagination](./query-pagination.md).
+- Source inconsistency: the source describes the conditional update examples as "conditionally update an item's TTL" and "Update TTL on on an existing DynamoDB Item", but the code on the same page sets only `newAttribute` (`SET newAttribute = ...`) and uses `expireAt` only in the condition expression; neither example changes the TTL attribute.
 
 ## Related
 

@@ -104,18 +104,10 @@ RETURNING ALL NEW *
 
 This returns the following:
 
-Adapted (not in the official docs): the response now also lists the primary key attributes `Artist` and `SongTitle`, because `ALL NEW` returns all attributes of the item.
-
 ```json
 {
     "Items": [
         {
-            "Artist": {
-                "S": "Acme Band"
-            },
-            "SongTitle": {
-                "S": "PartiQL Rocks"
-            },
             "AwardDetail": {
                 "M": {
                     "Grammys": {
@@ -181,7 +173,7 @@ WHERE Artist='Acme Band' AND SongTitle='PartiQL Rocks'
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.update.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the `RETURNING ALL NEW *` response example now includes `Artist` and `SongTitle`; the same page says `ALL NEW *` "Returns all of the attributes of the item, as they appear after the update operation."
+- Source inconsistency: the response example for `RETURNING ALL NEW *` lists no `Artist` or `SongTitle` attribute, while the same page says that `ALL NEW *` "Returns all of the attributes of the item, as they appear after the update operation."
 
 ## Related
 

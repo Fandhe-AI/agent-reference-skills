@@ -45,8 +45,8 @@ Note that `Views` is a reserved word in DynamoDB (see [Reserved words in DynamoD
 
 ## Notes
 
-- Corrected from the official docs: function names are lowercase and case-sensitive (`contains`, `begins_with`, `size`), and there is no `EXISTS` operator; attribute existence is checked with `attribute_exists` / `attribute_not_exists` (see the Expressions.OperatorsAndFunctions page).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "the `CONTAINS` operator, the `IN` operator, the `BEGINS_WITH` operator, the `BETWEEN` operator, the `EXISTS` operator, and the `SIZE` operator"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html (retrieved 2026-12-02) lists `contains`, `begins_with`, `attribute_exists` and `size` as functions in its `function ::=` syntax, has no `EXISTS` operator, and says "These function names are case sensitive."
 - Adapted (not in the official docs): the AWS CLI example uses `begins_with(Subject, :sub)` (source: `Subject begins_with :sub`), the function syntax that DynamoDB expressions require.
 
 ## Related

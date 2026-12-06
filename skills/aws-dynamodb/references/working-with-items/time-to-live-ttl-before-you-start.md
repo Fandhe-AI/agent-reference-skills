@@ -70,8 +70,6 @@ export function createDynamoDBItem(table_name, region, partition_key, sort_key) 
 
 **SDK for Python (Boto3)**
 
-Adapted (not in the official docs): renamed the key attribute `primaryKey` to `partitionKey` so that it matches the update example below.
-
 ```python
 from datetime import datetime, timedelta
 
@@ -99,7 +97,7 @@ def create_dynamodb_item(table_name, region, primary_key, sort_key):
         expiration_time = int((datetime.now() + timedelta(days=90)).timestamp())
 
         item = {
-            "partitionKey": primary_key,
+            "primaryKey": primary_key,
             "sortKey": sort_key,
             "creationDate": current_time,
             "expireAt": expiration_time,
@@ -231,7 +229,7 @@ The TTL examples discussed in this introduction demonstrate a method to make sur
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): removed `ProvisionedThroughput` from the JavaScript `PutItemCommand` example because the `PutItem` request has no such parameter.
 - Adapted (not in the official docs): the JavaScript `UpdateItemCommand` example now sets `ReturnValues: "ALL_NEW"`; without it the response has no `Attributes` to unmarshall.
-- Adapted (not in the official docs): the Python create example uses the key attribute name `partitionKey` (source: `primaryKey`) to match the Python update example.
+- Source inconsistency: the key attribute names differ between the examples: the JavaScript examples use `partitionKey`, the Python create example uses `primaryKey` and the Python update example uses `partitionKey`. Use the key attribute names of your table's key schema.
 
 ## Related
 

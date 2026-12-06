@@ -76,7 +76,7 @@ Use the following functions to determine whether an attribute exists in an item,
 | `attribute_type ({{path}}, {{type}})` | True if the attribute at the specified path is of a particular data type. The `type` parameter must be one of the following:+  `S` – String <br />+  `SS` – String set <br />+  `N` – Number <br />+  `NS` – Number set <br />+  `B` – Binary <br />+  `BS` – Binary set <br />+  `BOOL` – Boolean <br />+  `NULL` – Null <br />+  `L` – List <br />+  `M` – Map <br />You must use an expression attribute value for the `type` parameter.<br />Example: Check whether the `QuantityOnHand` attribute is of type List. In this example, `:v_sub` is a placeholder for the string `L`.+   `attribute_type (ProductReviews.FiveStar, :v_sub)` <br />You must use an expression attribute value for the `type` parameter.  |
 | `begins_with ({{path}}, {{substr}})` | True if the attribute specified by `path` begins with a particular substring.<br />Example: Check whether the first few characters of the front view picture URL are `http://`.+  `begins_with (Pictures.FrontView, :v_sub)` <br />The expression attribute value `:v_sub` is a placeholder for `http://`. |
 | `contains ({{path}}, {{operand}})` | True if the attribute specified by `path` is one of the following:+  A `String` that contains a particular substring. <br />+  A `Set` that contains a particular element within the set. <br />+  A `List` that contains a particular element within the list. <br />If the attribute specified by `path` is a `String`, the `operand` must be a `String`. If the attribute specified by `path` is a `Set`, the `operand` must be the set's element type.<br />The path and the operand must be distinct. That is, `contains (a, a)` returns an error.<br />Example: Check whether the `Brand` attribute contains the substring `Company`.+  `contains (Brand, :v_sub)` <br />The expression attribute value `:v_sub` is a placeholder for `Company`.<br />Example: Check whether the product is available in red.+  `contains (Color, :v_sub)` <br />The expression attribute value `:v_sub` is a placeholder for `Red`. |
-| `size ({{path}})` | Returns a number that represents an attribute's size. The following are valid data types for use with `size`.<br /><br />If the attribute is of type `String`, `size` returns the length of the string.<br />Example: Check whether the string `Brand` is less than or equal to 20 characters. The expression attribute value `:v_sub` is a placeholder for `20`.+  `size (Brand) <= :v_sub` <br /><br />If the attribute is of type `Binary`, `size` returns the number of bytes in the attribute value.<br />Example: Suppose that the `ProductCatalog` item has a binary attribute named `VideoClip` that contains a short video of the product in use. The following expression checks whether `VideoClip` exceeds 64,000 bytes. The expression attribute value `:v_sub` is a placeholder for `64000`. +  `size(VideoClip) > :v_sub` <br /><br />If the attribute is a `Set` data type, `size` returns the number of elements in the set. <br />Example: Check whether the product is available in more than one color. The expression attribute value `:v_sub` is a placeholder for `1`.+  `size (Color) > :v_sub` <br /><br />If the attribute is of type `List` or `Map`, `size` returns the number of child elements.<br />Example: Check whether the number of `OneStar` reviews has exceeded a certain threshold. The expression attribute value `:v_sub` is a placeholder for `3`.+  `size(ProductReviews.OneStar) > :v_sub`  |
+| `size ({{path}})` | Returns a number that represents an attribute's size. The following are valid data types for use with `size`.<br /><br />If the attribute is of type `String`, `size` returns the length of the string.<br />Example: Check whether the string `Brand` is less than or equal to 20 characters. The expression attribute value `:v_sub` is a placeholder for `20`.+  `size (Brand) <= :v_sub` <br /><br />If the attribute is of type `Binary`, `size` returns the number of bytes in the attribute value.<br />Example: Suppose that the `ProductCatalog` item has a binary attribute named `VideoClip` that contains a short video of the product in use. The following expression checks whether `VideoClip` exceeds 64,000 bytes. The expression attribute value `:v_sub` is a placeholder for `64000`. +  `size(VideoClip) > :v_sub` <br /><br />If the attribute is a `Set` data type, `size` returns the number of elements in the set. <br />Example: Check whether the product is available in more than one color. The expression attribute value `:v_sub` is a placeholder for `1`.+  `size (Color) < :v_sub` <br /><br />If the attribute is of type `List` or `Map`, `size` returns the number of child elements.<br />Example: Check whether the number of `OneStar` reviews has exceeded a certain threshold. The expression attribute value `:v_sub` is a placeholder for `3`.+  `size(ProductReviews.OneStar) > :v_sub`  |
 
 ### Logical evaluations
 
@@ -87,12 +87,7 @@ Use the `AND`, `OR`, and `NOT` keywords to perform logical evaluations. In the f
 
 The following is a code example of AND in an operation.
 
-Adapted (not in the official docs): the source example mixes `attribute_type` with an unquoted type name and curly quotes; this version passes the type as an expression attribute value and uses plain ASCII quotes.
-
-```text
-(attribute_type(b, :t) OR (a = :five AND c = :coffee))
--- ExpressionAttributeValues: {":t": {"S": "S"}, ":five": {"N": "5"}, ":coffee": {"S": "coffee"}}
-```
+`dynamodb-local (*)> select * from exprtest where a > 3 and a < 5;`
 
 ### Parentheses
 
@@ -104,15 +99,6 @@ However, if you enclose a condition in parentheses, it is evaluated first. For e
 
 > [!NOTE]
 > You can nest parentheses in an expression. The innermost ones are evaluated first.
-
-The following is a code example with parentheses in a logical evaluation.
-
-Adapted (not in the official docs): the source line mixes a SELECT statement with the condition-expression function `attribute_type`, passes an unquoted type name, and uses curly quotes; this version is a valid condition expression with the type and values passed as expression attribute values.
-
-```text
-attribute_type(b, :t) OR (a = :five AND c = :coffee)
--- ExpressionAttributeValues: {":t": {"S": "S"}, ":five": {"N": "5"}, ":coffee": {"S": "coffee"}}
-```
 
 ### Precedence in conditions
 
@@ -129,8 +115,8 @@ attribute_type(b, :t) OR (a = :five AND c = :coffee)
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source example `size (Color) < :v_sub` with `:v_sub` = `1` is true only for sets with fewer than one element, so it does not check "more than one color"; the comparison is now `>`.
-- Adapted (not in the official docs): the parentheses example is rewritten as a valid condition expression (type passed as an expression attribute value, straight quotes via `:coffee`) because the source line (`attribute_type(b, string)`, curly quotes) is not executable.
+- Omitted: the code example with parentheses (`select * from exprtest where attribute_type(b, string) or ...`) and the sentence introducing it, because it passes an unquoted type name to `attribute_type` and uses curly quotes, so it does not run as written.
+- Source inconsistency: the `size` row's example says "Check whether the product is available in more than one color. The expression attribute value `:v_sub` is a placeholder for `1`.", but the expression shown is `size (Color) < :v_sub`, which is true only for a set with fewer than one element.
 
 ## Related
 

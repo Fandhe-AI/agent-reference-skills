@@ -73,7 +73,7 @@ def enable_ttl(table_name, ttl_attribute_name):
 enable_ttl('your-table-name', 'expirationDate')
 ```
 
-You can confirm TTL is enabled by using the [DescribeTimeToLive](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb/client/describe_time_to_live.html) operation, which describes the TTL status on a table. The `TimeToLiveStatus` is one of `ENABLING`, `DISABLING`, `ENABLED`, or `DISABLED`. Right after enabling, `ENABLING` is normal; poll `DescribeTimeToLive` until it becomes `ENABLED`.
+You can confirm TTL is enabled by using the [DescribeTimeToLive](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb/client/describe_time_to_live.html) operation, which describes the TTL status on a table. The `TimeToLive` status is one of `ENABLING`, `DISABLING`, `ENABLED`, or `DISABLED`.
 
 ```python
 # create a DynamoDB client
@@ -168,6 +168,7 @@ AWSTemplateFormatVersion: "2010-09-09"
 Resources:
   TTLExampleTable:
     Type: AWS::DynamoDB::Table
+    Description: "A DynamoDB table with TTL Specification enabled"
     Properties:
       AttributeDefinitions:
         - AttributeName: "Album"
@@ -209,8 +210,8 @@ For more information about TTL, see these topics:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using time to live (TTL) in DynamoDB" (decision 2026-12-02).
 - Images of the source page are not reproduced.
 - Caution: the source labels the third CLI step as using the BASH shell; the `date -d` syntax in that step is that of GNU date (Linux).
-- Corrected from the official docs: the source says the status is either `ENABLED` or `DISABLED`; `TimeToLiveStatus` in this skill's `references/api/dynamodb/shapes-1.md` also lists `ENABLING` and `DISABLING`.
-- Adapted (not in the official docs): the CloudFormation template omits the `Description` line the source placed directly under the `AWS::DynamoDB::Table` resource, because `Description` is not a valid resource-level key.
+- Corrected from the official docs: the source says "either `ENABLED` or `DISABLED`"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/shapes-2.md`) shows that the `TimeToLiveStatus` enum has the values `ENABLING`, `DISABLING`, `ENABLED` and `DISABLED`.
+- Caution: the CloudFormation template puts a `Description` key directly under the `AWS::DynamoDB::Table` resource, next to `Type` and `Properties`; the syntax in https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html (retrieved 2026-12-02) shows only `Type` and `Properties` for a resource.
 
 ## Related
 
