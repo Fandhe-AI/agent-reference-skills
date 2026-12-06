@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜10 部の途中まで（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜10 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -17,8 +17,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 6 部（レスポンスストリーミングのチュートリアルを除く）: `configuring-event-functions`（.zip・コンテナイメージ・暗号化・メモリ・ストレージ・タイムアウト・環境変数・VPC・ファイルシステム・alias / version・タグ・レスポンスストリーミング・metadata endpoint）
   - ガイド第 7〜8 部（途中まで）: `invoking-event-functions`（同期・非同期呼び出し・event source mapping・フィルタリング・関数の状態・再帰ループ検出・関数 URL）、`event-function-scaling`（同時実行・reserved / provisioned concurrency・スケーリング・監視）
   - ガイド第 9 部: `monitoring-and-debugging`（CloudWatch メトリクス・ログ・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ）
-  - ガイド第 10 部（途中まで）: `integrating-other-services`（Kafka / Amazon MSK の event source mapping・クラスター / ネットワーク設定・権限・認証・クロスアカウント・パラメータ・チュートリアル・poller のスケーリング・Queue mode・フィルタリング・スキーマレジストリ・低レイテンシ・リトライ設定・on-failure destination・ESM logging・トラブルシューティング、API Gateway（function URL との比較を含む）・Infrastructure Composer・CloudFormation、Amazon DocumentDB（チュートリアルを含む）、DynamoDB Streams（ESM 作成・partial batch response・on-failure・tumbling window・パラメータ・フィルタリング・チュートリアル）、Kinesis Data Streams（ESM・partial batch response・on-failure・stateful 処理・パラメータ・フィルタリング・チュートリアル）、Amazon MQ、RDS（DynamoDB との選択を含む）、S3（トリガーのチュートリアルを含む）、EC2・ALB・EventBridge Scheduler・IoT・Kubernetes）
-- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（SQS・SNS・Step Functions・Secrets Manager・S3 Batch Operations・S3 / API Gateway のチュートリアル等の他サービス連携）、ガイドの残りの部（Lambda@Edge を含む）
+  - ガイド第 10 部（API Gateway のチュートリアルを除く）: `integrating-other-services`（Kafka / Amazon MSK の event source mapping・クラスター / ネットワーク設定・権限・認証・クロスアカウント・パラメータ・チュートリアル・poller のスケーリング・Queue mode・フィルタリング・スキーマレジストリ・低レイテンシ・リトライ設定・on-failure destination・ESM logging・トラブルシューティング、API Gateway（function URL との比較を含む）・Infrastructure Composer・CloudFormation、Amazon DocumentDB（チュートリアルを含む）、DynamoDB Streams（ESM 作成・partial batch response・on-failure・tumbling window・パラメータ・フィルタリング・チュートリアル）、Kinesis Data Streams（ESM・partial batch response・on-failure・stateful 処理・パラメータ・フィルタリング・チュートリアル）、Amazon MQ、RDS（DynamoDB との選択を含む）、S3（トリガーのチュートリアル・サムネイル作成のチュートリアル・S3 Batch Operations を含む）、SQS（ESM 作成・パラメータ・スケーリング・エラー処理 / partial batch response・フィルタリング・チュートリアル・クロスアカウント、Step Functions を `with-sqs.md` に統合）、SNS（チュートリアルを含む）、Secrets Manager、EC2・ALB・EventBridge Scheduler・IoT・Kubernetes）
+- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
@@ -48,7 +48,7 @@ skills/aws-lambda/
     invoking-event-functions/     # 手書きガイド: 同期・非同期呼び出し・ESM・関数 URL（README + 16）
     event-function-scaling/       # 手書きガイド: 同時実行・スケーリング（README + 4）
     monitoring-and-debugging/     # 手書きガイド: メトリクス・ログ・CloudTrail・X-Ray・Insights・デバッグ（README + 18）
-    integrating-other-services/   # 手書きガイド: Kafka / MSK・API Gateway・DocumentDB・DynamoDB / Kinesis Streams・MQ・RDS・S3 等（README + 60）
+    integrating-other-services/   # 手書きガイド: Kafka / MSK・API Gateway・DocumentDB・DynamoDB / Kinesis Streams・MQ・RDS・S3・SQS・SNS・Secrets Manager 等（README + 72）
 ```
 
 ## 探索手順
@@ -81,7 +81,7 @@ skills/aws-lambda/
 | 関数の呼び出し: 同期 / 非同期呼び出し・リトライ・destination・DLQ・event source mapping・イベントフィルタリング・コンソールテスト・関数の状態・再帰ループ検出・関数 URL（認証・CORS・呼び出し・監視） | invoking-event-functions | [references/invoking-event-functions/README.md](references/invoking-event-functions/README.md) |
 | 同時実行・reserved / provisioned concurrency・スケーリング動作・同時実行のモニタリング | event-function-scaling | [references/event-function-scaling/README.md](references/event-function-scaling/README.md) |
 | CloudWatch メトリクス・ログ（形式・ログレベル・ロググループ・Logs Insights）・Firehose / S3 へのログ配信・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ | monitoring-and-debugging | [references/monitoring-and-debugging/README.md](references/monitoring-and-debugging/README.md) |
-| 他サービスからの呼び出し・トリガー、API Gateway・DocumentDB・DynamoDB Streams・Kinesis・Amazon MQ・RDS・S3・EventBridge Scheduler・ALB、MSK / self-managed Kafka の event source mapping（クラスター / ネットワーク・権限・認証・provisioned mode・Queue mode・フィルタリング・スキーマレジストリ・リトライ・on-failure・ログ） | integrating-other-services | [references/integrating-other-services/README.md](references/integrating-other-services/README.md) |
+| 他サービスからの呼び出し・トリガー、API Gateway・DocumentDB・DynamoDB Streams・Kinesis・Amazon MQ・RDS・S3（Batch Operations・サムネイルのチュートリアル）・SQS・SNS・Step Functions（`with-sqs.md` に統合）・Secrets Manager・EventBridge Scheduler・ALB、MSK / self-managed Kafka の event source mapping（クラスター / ネットワーク・権限・認証・provisioned mode・Queue mode・フィルタリング・スキーマレジストリ・リトライ・on-failure・ログ） | integrating-other-services | [references/integrating-other-services/README.md](references/integrating-other-services/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
