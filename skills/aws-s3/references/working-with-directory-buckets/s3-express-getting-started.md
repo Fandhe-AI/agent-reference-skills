@@ -92,7 +92,7 @@ To use Regional endpoint API operations (bucket-level or control plane operation
 1. Name the policy.
 
 > [!NOTE]
-> Bucket tags are not supported for S3 Express One Zone.
+> Object tags are not supported for S3 Express One Zone. Bucket tags are supported for directory buckets (`TagResource` / `UntagResource`, the `s3express:BucketTag/${TagKey}` condition key, and `Tags` in `CreateBucketConfiguration`).
 
 1. Select **Create policy**.
 
@@ -114,7 +114,7 @@ To use Regional endpoint API operations (bucket-level or control plane operation
 - The example IAM policy is a tutorial policy: it allows `s3express:CreateSession` on `"Resource": "*"` (every directory bucket) and the Regional endpoint actions on one bucket. The wide `CreateSession` grant is intentional in this example; scope it to specific directory bucket ARNs for real use.
 - Adapted (not in the official docs): the bucket resource ends in `bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}` without the source's trailing `/*`, because the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, retrieved 2026-12-01; see `references/iam-actions/s3express.md`) gives the `bucket` resource type ARN as `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`; `s3express:ListAllMyDirectoryBuckets` is in its own statement with `"Resource": "*"` because that action has no resource type listed there.
 - Caution: the example uses the Region placeholder `{{us-east-1}}` with the bucket name `{{amzn-s3-demo-bucket--usw2-az1--x-s3}}`, whose Availability Zone ID `usw2-az1` belongs to `us-west-2`. Use the Region of your own bucket.
-- Source inconsistency: the source says "Bucket tags are not supported for S3 Express One Zone."; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the condition key `s3express:BucketTag/${TagKey}` for `s3express:CreateBucket` and other bucket actions, so bucket tags are supported there. The sentence is kept verbatim; this page says nothing about object tags.
+- Corrected from the official docs: the source says "Bucket tags are not supported for S3 Express One Zone."; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the condition key `s3express:BucketTag/${TagKey}` for bucket actions, so bucket tags are supported. The note above distinguishes bucket tags (supported) from object tags (not supported, see `s3-express-differences.md`).
 
 ## Related
 
