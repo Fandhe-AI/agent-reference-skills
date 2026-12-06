@@ -52,7 +52,7 @@ To read all of the items with an *AnimalType* of *Dog*, you can issue a `Query` 
 To query only some of the *Dog* items, you can apply a condition to the sort key (for example, only the *Dog* items where *Name* begins with a letter that is within the range `A` through `K`).
 
 > [!NOTE]
-> In a DynamoDB table, there is no upper limit on the number of distinct sort key values per partition key value. If you needed to store many billions of *Dog* items in the *Pets* table, DynamoDB would allocate enough storage to handle this requirement automatically.
+> In a DynamoDB table, there is no upper limit on the number of distinct sort key values per partition key value unless the table has a local secondary index, in which case each item collection is limited to 10 GB. If you needed to store many billions of *Dog* items in the *Pets* table, DynamoDB would allocate enough storage to handle this requirement automatically.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.CreateTable.html
 
@@ -89,6 +89,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the 10 GB item collection size limit applies only to tables with a local secondary index, so the note on unlimited sort key values carries that exception.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.CreateTable.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because this page explains how the partition key determines data distribution and the borrowed `CreateTable` parameters define the partition key (`HASH`) and the sort key (`RANGE`).
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 - Other key-value and NoSQL services are covered by their own skills (for example upstash for Redis and gcp-databases-nosql for Firestore / Bigtable); this skill covers DynamoDB only.

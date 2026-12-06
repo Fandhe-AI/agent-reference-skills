@@ -34,7 +34,7 @@ In DynamoDB, you can create and use a *secondary index* for similar purposes.
 Indexes in DynamoDB are different from their relational counterparts. When you create a secondary index, you must specify its key attributes. A local secondary index requires a partition key and a sort key; a global secondary index requires a partition key, and a sort key is optional. After you create the secondary index, you can `Query` it or `Scan` it just as you would with a table. DynamoDB does not have a query optimizer, so a secondary index is only used when you `Query` it or `Scan` it.
 
 DynamoDB supports two different kinds of indexes:
-- Global secondary indexes – The primary key of the index can be any two attributes from its table. 
+- Global secondary indexes – The partition key of the index can be any attribute from its table; a sort key is optional and, if used, can be any other attribute. 
 - Local secondary indexes – The partition key of the index must be the same as the partition key of its table. However, the sort key can be any other attribute.
 
 DynamoDB ensures that the data in a secondary index is eventually consistent with its table. You can request strongly consistent `Query` or `Scan` operations on a table or a local secondary index. However, global secondary indexes support only eventual consistency.

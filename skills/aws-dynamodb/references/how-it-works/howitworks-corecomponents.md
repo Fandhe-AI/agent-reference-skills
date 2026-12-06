@@ -157,7 +157,7 @@ Each primary key attribute must be a scalar (meaning that it can hold only a sin
 You can create one or more secondary indexes on a table. A *secondary index* lets you query the data in the table using an alternate key, in addition to queries against the primary key. DynamoDB doesn't require that you use indexes, but they give your applications more flexibility when querying your data. After you create a secondary index on a table, you can read data from the index in much the same way as you do from the table.
 
 DynamoDB supports two kinds of indexes:
-- Global secondary index – An index with a partition key and sort key that can be different from those on the table. The primary key values in global secondary indexes don't need to be unique.
+- Global secondary index – An index with a partition key (and an optional sort key) that can be different from those on the table. The primary key values in global secondary indexes don't need to be unique.
 - Local secondary index – An index that has the same partition key as the table, but a different sort key.
 
 In DynamoDB, global secondary indexes (GSIs) are indexes that span the entire table, allowing you to query across all partition keys. Local secondary indexes (LSIs) are indexes that have the same partition key as the base table but a different sort key.
@@ -209,6 +209,7 @@ For more information, see [Change data capture for DynamoDB Streams](https://doc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says a global secondary index has a partition key and sort key; the sort key of a global secondary index is optional.
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 - Other key-value and NoSQL services are covered by their own skills (for example upstash for Redis and gcp-databases-nosql for Firestore / Bigtable); this skill covers DynamoDB only.
 

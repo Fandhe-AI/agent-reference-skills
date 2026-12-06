@@ -19,7 +19,7 @@ This cheat sheet provides a quick reference for working with Amazon DynamoDB and
 ### SDK or CLI
 
 > [!NOTE]
-> When you use the AWS CLI on Windows, a backslash (\\) that is not inside a quote is treated as a carriage return. Also, you must escape any quotes and braces inside other quotes. For an example, see the **Windows** tab in "Create a table" in the next section.
+> When you use the AWS CLI on Windows, an unquoted backslash (\\) is not a line continuation in CMD, which uses a caret (^) instead. Also, you must escape any quotes and braces inside other quotes. For an example, see the **Windows** tab in "Create a table" in the next section.
 
 ### Basic actions
 
@@ -128,7 +128,7 @@ aws dynamodb list-tables
 - The minimum length of a partition key value is 1 byte. The maximum length is 2048 bytes.
 - There is no practical limit on the number of distinct partition key values, for tables or for secondary indexes.
 - The minimum length of a sort key value is 1 byte. The maximum length is 1024 bytes.
-- In general, there is no practical limit on the number of distinct sort key values per partition key value. The exception is for tables with secondary indexes.
+- In general, there is no practical limit on the number of distinct sort key values per partition key value. The exception is for tables with local secondary indexes, where each item collection is limited to 10 GB.
 
 **Limits for commonly used data types**
 - **String** – The length of a string is constrained by the maximum item size of 400 KB. Strings are Unicode with UTF-8 binary encoding.
@@ -152,6 +152,7 @@ For expression parameters, the maximum length of any expression string is 4 KB.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: (1) the source says an unquoted backslash is treated as a carriage return on Windows; CMD does not treat a backslash as a line continuation and uses `^`, matching the Windows example. (2) the 10 GB item collection limit applies only to tables with a local secondary index (see the `LocalSecondaryIndexes` description in the DynamoDB API reference).
 - Corrected from the official docs: the source says "SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.SignUpForAWS"; the relative link target resolves against https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.html (retrieved 2026-12-02) to https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.SignUpForAWS.
 - Corrected from the official docs: the source says "SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.GetCredentials"; the relative link target resolves against https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.html (retrieved 2026-12-02) to https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.GetCredentials.
 - Corrected from the official docs: the source says "SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.ConfigureCredentials"; the relative link target resolves against https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.html (retrieved 2026-12-02) to https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SettingUp.DynamoWebService.html#SettingUp.DynamoWebService.ConfigureCredentials.
