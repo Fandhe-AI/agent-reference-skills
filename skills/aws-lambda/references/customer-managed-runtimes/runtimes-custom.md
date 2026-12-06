@@ -66,9 +66,11 @@ Here's an example `bootstrap` file that uses a bundled version of Node.js to run
 
 **Example bootstrap**  
 
+Adapted (not in the official docs): quoted the `LAMBDA_TASK_ROOT` variable.
+
 ```
 #!/bin/sh
-    cd $LAMBDA_TASK_ROOT
+    cd "${LAMBDA_TASK_ROOT}"
     ./node-v11.1.0-linux-x64/bin/node runtime.js
 ```
 
@@ -127,6 +129,7 @@ For more information about Lambda Managed Instances execution environments, see 
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: the example `bootstrap` quotes `LAMBDA_TASK_ROOT` as `cd "${LAMBDA_TASK_ROOT}"`.
 - Mechanical change (MD051): the in-page fragment links (`#runtimes-custom-managed-instances`, `#runtimes-custom-response-streaming`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html#<fragment>); the wording is unchanged.
 
 ## Related

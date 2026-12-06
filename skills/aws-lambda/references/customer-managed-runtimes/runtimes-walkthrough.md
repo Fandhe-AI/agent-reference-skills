@@ -108,13 +108,15 @@ Create the `bootstrap` script. In the next step, you install the script at `/var
 
 1. Create a file named `bootstrap` with the following content:
 
+   Adapted (not in the official docs): quoted the shell variables and the command substitution; quoted the handler command substitution.
+
    ```bash
    #!/bin/bash
    
    set -euo pipefail
    
    # Initialization - load function handler
-   source $LAMBDA_TASK_ROOT/"$(echo $_HANDLER | cut -d. -f1).sh"
+   source "${LAMBDA_TASK_ROOT}/$(echo "${_HANDLER}" | cut -d. -f1).sh"
    
    # Processing
    while true
@@ -130,7 +132,7 @@ Create the `bootstrap` script. In the next step, you install the script at `/var
      INVOCATION_ID=$(grep -Fi Lambda-Runtime-Invocation-Id "$HEADERS" | tr -d '[:space:]' | cut -d: -f2 || true)
    
      # Run the handler function from the script
-     RESPONSE=$($(echo "$_HANDLER" | cut -d. -f2) "$EVENT_DATA")
+     RESPONSE=$("$(echo "$_HANDLER" | cut -d. -f2)" "$EVENT_DATA")
    
      # Send the response, echoing the invocation ID
      curl -sS "http://${AWS_LAMBDA_RUNTIME_API}/2018-06-01/runtime/invocation/$REQUEST_ID/response"  -d "$RESPONSE" \
@@ -175,8 +177,10 @@ Each runtime version gets its contents from a container image in Amazon Elastic 
 
 1. To build the runtime image, run the `docker build` command.
 
+   Adapted (not in the official docs): quoted the shell variables.
+
    ```bash
-   docker build --platform linux/amd64 --tag ${REPO_URI}:v1 .
+   docker build --platform linux/amd64 --tag "${REPO_URI}:v1" .
    ```
 
    The `--platform linux/amd64` option builds an x86\_64 image on any computer.
@@ -193,6 +197,8 @@ Next, create an Amazon ECR repository, allow Lambda to read from the repository,
 
 1. Create a file named `ecr-policy.json` with the following content. The repository policy allows the Lambda service principal to read images from the repository.
 
+   Adapted (not in the official docs): added `aws:SourceAccount` and `aws:SourceArn` conditions, as in the Runtime versions page.
+
    ```json
    {
      "Version": "2012-10-17",
@@ -207,7 +213,15 @@ Next, create an Amazon ECR repository, allow Lambda to read from the repository,
            "ecr:BatchGetImage",
            "ecr:DescribeImages",
            "ecr:GetDownloadUrlForLayer"
-         ]
+         ],
+         "Condition": {
+           "StringEquals": {
+             "aws:SourceAccount": "{{123456789012}}"
+           },
+           "ArnLike": {
+             "aws:SourceArn": "arn:aws:lambda:{{us-east-1}}:{{123456789012}}:runtime/*"
+           }
+         }
        }
      ]
    }
@@ -223,18 +237,22 @@ Next, create an Amazon ECR repository, allow Lambda to read from the repository,
 
 1. To authenticate Docker to your Amazon ECR registry, run the following command.
 
+   Adapted (not in the official docs): quoted the shell variables.
+
    ```bash
    aws ecr get-login-password | docker login \
      --username AWS \
-     --password-stdin ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+     --password-stdin "${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
    ```
 
    You should see the message `Login Succeeded`.
 
 1. To upload the runtime image, run the `docker push` command.
 
+   Adapted (not in the official docs): quoted the shell variables.
+
    ```bash
-   docker push ${REPO_URI}:v1
+   docker push "${REPO_URI}:v1"
    ```
 
 ### Step 4: Create the runtime, runtime version, and alias
@@ -266,23 +284,27 @@ Functions use a customer-managed runtime through three resources. The runtime is
 
 1. To save the runtime ARN in a shell variable for later steps, run the `get-runtime` command.
 
+   Adapted (not in the official docs): quoted the shell variable.
+
    ```bash
    export RUNTIME_ARN=$(aws lambda-core get-runtime \
      --runtime-name bash-runtime \
      --query Arn \
      --output text)
-   echo ${RUNTIME_ARN}
+   echo "${RUNTIME_ARN}"
    ```
 
 **To create a runtime version**
 
 1. To create a runtime version named `v1` from the runtime image, run the `create-runtime-version` command.
 
+   Adapted (not in the official docs): quoted the shell variable.
+
    ```bash
    aws lambda-core create-runtime-version \
      --runtime-name bash-runtime \
      --name v1 \
-     --image-uri ${REPO_URI}:v1
+     --image-uri "${REPO_URI}:v1"
    ```
 
    The following example shows an excerpt of the output. Lambda resolves the image tag to a digest and reads the platform (architecture and OS) from the runtime image.
@@ -357,13 +379,15 @@ Create a function that uses the Bash runtime. The function's .zip file archive h
 
 1. Create a file named `function.sh` with the following content. The `handler` function takes the event data, logs the event data to `stderr`, and returns a response.
 
+   Adapted (not in the official docs): replaced the unquoted `echo $RESPONSE` with `printf` and a quoted variable.
+
    ```bash
    function handler () {
      EVENT_DATA=$1
      echo "$EVENT_DATA" 1>&2;
      RESPONSE="Echoing request: '$EVENT_DATA'"
    
-     echo $RESPONSE
+     printf '%s\n' "${RESPONSE}"
    }
    ```
 
@@ -376,14 +400,16 @@ Create a function that uses the Bash runtime. The function's .zip file archive h
 
 1. To create the function, run the `create-function` command. For `--role`, use the ARN of the `bash-tutorial-role` execution role that you created in [Step 1: Create an execution role](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-walkthrough.html#runtimes-walkthrough-role).
 
+   Adapted (not in the official docs): quoted the shell variables.
+
    ```bash
    aws lambda create-function \
      --function-name bash-function \
      --runtime custom \
-     --runtime-config RuntimeArn=${RUNTIME_ARN},RuntimeAlias=prod \
+     --runtime-config "RuntimeArn=${RUNTIME_ARN},RuntimeAlias=prod" \
      --handler function.handler \
      --zip-file fileb://function.zip \
-     --role arn:aws:iam::${ACCOUNT_ID}:role/bash-tutorial-role \
+     --role "arn:aws:iam::${ACCOUNT_ID}:role/bash-tutorial-role" \
      --architectures x86_64
    ```
 
@@ -514,8 +540,10 @@ Lambda doesn't delete runtime resources right away. First, Lambda schedules each
 
 1. (Optional) To remove the runtime image from your computer, run the `docker rmi` command. The `docker build` command stored a copy of the image locally, and deleting the Amazon ECR repository doesn't remove it.
 
+   Adapted (not in the official docs): quoted the shell variable.
+
    ```bash
-   docker rmi ${REPO_URI}:v1
+   docker rmi "${REPO_URI}:v1"
    ```
 
 > [!NOTE]
@@ -527,6 +555,7 @@ Lambda doesn't delete runtime resources right away. First, Lambda schedules each
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#runtimes-walkthrough-cleanup`, `#runtimes-walkthrough-role`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/runtimes-walkthrough.html#<fragment>); the wording is unchanged.
 - Caution: the Clean up commands (`aws lambda delete-function`, `aws lambda-core delete-runtime-alias`, `aws lambda-core delete-runtime-version`, `aws lambda-core delete-runtime`, `aws ecr delete-repository --repository-name bash-runtime --force`, `aws iam delete-role`, `aws logs delete-log-group`) delete resources; `--force` deletes the Amazon ECR repository together with its images. Run them only against the resources that this tutorial created.
+- Adapted from the official docs: the shell commands and scripts quote externally derived variables (`RESPONSE`, `REPO_URI`, `RUNTIME_ARN`, `ACCOUNT_ID`, `LAMBDA_TASK_ROOT`, `_HANDLER`) and print the response with `printf '%s\n' "${RESPONSE}"`; the `ecr-policy.json` adds the `aws:SourceAccount` and `aws:SourceArn` conditions used on the Runtime versions page.
 - Source inconsistency: the `ecr-policy.json` of this tutorial allows the `lambda.amazonaws.com` service principal without a `Condition`; the Runtime versions page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html, retrieved 2026-12-02) uses the same `LambdaReadAccess` statement with `aws:SourceAccount` and `aws:SourceArn` conditions and states that "The conditions restrict access to runtimes in your account." Add equivalent conditions for real use.
 
 ## Related
