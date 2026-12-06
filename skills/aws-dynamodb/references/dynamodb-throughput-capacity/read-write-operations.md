@@ -68,6 +68,7 @@ aws dynamodb create-table \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says "suppose your query returns 10 items whose combined size is 40.8 KB"; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html (retrieved 2026-12-02) states that "DynamoDB calculates the number of read capacity units consumed based on item size, not on the amount of data that is returned to an application" and that "The number will also be the same whether or not you use a `FilterExpression`". Caution: the size used for a `Query` is that of the items read before a `FilterExpression` is applied, so an estimate based only on the returned items can be too low when a filter is used.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page explains how read and write units are consumed and the borrowed `create-table` command sets `ReadCapacityUnits` and `WriteCapacityUnits`.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 

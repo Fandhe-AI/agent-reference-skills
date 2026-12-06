@@ -48,8 +48,8 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
                    \"Update\": {
                        \"IndexName\": \"GameTitleIndex\",
                        \"WarmThroughput\": {
-                           \"ReadUnitsPerSecond\": 88,
-                           \"WriteUnitsPerSecond\": 77
+                           \"ReadUnitsPerSecond\": 15000,
+                           \"WriteUnitsPerSecond\": 5000
                        }
                    }
                }
