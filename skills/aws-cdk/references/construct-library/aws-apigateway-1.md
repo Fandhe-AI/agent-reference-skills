@@ -55,12 +55,14 @@ To help with this, Resources and Methods for the same REST API can be re-organiz
 way to do this is to have a stack per Resource or groups of Resources, but this is not the only possible way.
 The following example uses sets up two Resources '/pets' and '/books' in separate stacks using nested stacks:
 
+Adapted (not in the official docs): the imports of the CDK source tree (`../../core`, `../lib`) were replaced with the public `aws-cdk-lib` imports.
+
 ```ts lit=aws-apigateway/test/integ.restapi-import.lit.ts
 import type { Construct } from 'constructs';
-import type { NestedStackProps } from '../../core';
-import { App, CfnOutput, NestedStack, Stack } from '../../core';
-import type { Method } from '../lib';
-import { Deployment, MockIntegration, PassthroughBehavior, RestApi, Stage } from '../lib';
+import type { NestedStackProps } from 'aws-cdk-lib';
+import { App, CfnOutput, NestedStack, Stack } from 'aws-cdk-lib';
+import type { Method } from 'aws-cdk-lib/aws-apigateway';
+import { Deployment, MockIntegration, PassthroughBehavior, RestApi, Stage } from 'aws-cdk-lib/aws-apigateway';
 
 /**
  * This file showcases how to split up a RestApi's Resources and Methods across nested stacks.
@@ -1076,11 +1078,13 @@ books.addMethod('GET', new apigateway.HttpIntegration('http://amazon.com'), {
 
 A full working example is shown below.
 
+Adapted (not in the official docs): the imports of the CDK source tree (`../../../aws-lambda`, `../../../core`, `../../lib`) were replaced with the public `aws-cdk-lib` imports.
+
 ```ts lit=aws-apigateway/test/authorizers/integ.request-authorizer.lit.ts
 import * as path from 'path';
-import * as lambda from '../../../aws-lambda';
-import { App, Stack } from '../../../core';
-import { MockIntegration, PassthroughBehavior, RestApi, RequestAuthorizer, IdentitySource } from '../../lib';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import { App, Stack } from 'aws-cdk-lib';
+import { MockIntegration, PassthroughBehavior, RestApi, RequestAuthorizer, IdentitySource } from 'aws-cdk-lib/aws-apigateway';
 
 // Against the RestApi endpoint from the stack output, run
 // `curl -s -o /dev/null -w "%{http_code}" <url>` should return 401
@@ -1197,6 +1201,7 @@ Instructions for configuring your trust store can be found [here](https://aws.am
 - Request authorizer: the source paragraph in the Authorizers section is kept verbatim. For REST APIs the Lambda REQUEST authorizer event contains headers, path, query string parameters, stage variables and `requestContext`, not the request body; validate the body in the backend integration. The identity sources are configured with the plural `identitySources` property of `RequestAuthorizer` (as in the examples); they are used mainly for the authorizer cache key and to check that the required values are present, not to select which request data is passed to the handler.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Adapted (not in the official docs): in the "integ.restapi-import" and "integ.request-authorizer" integration test examples, the CDK source tree imports `../../core` / `../../../core`, `../lib` / `../../lib` and `../../../aws-lambda` were replaced with `aws-cdk-lib`, `aws-cdk-lib/aws-apigateway` and `aws-cdk-lib/aws-lambda`, because the relative paths resolve only inside the aws-cdk repository.
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html
 - Mechanical change: heading levels are shifted under the template sections; the "Table of Contents" section (a list of in-page links) is omitted; the wording is unchanged. Part 1 holds the source lines 1-1226 (up to the end of the "Mutual TLS (mTLS)" section); part 2 holds the rest.
 - Mechanical change (MD051): the in-page fragment link "#controlled-triggering-of-deployments" was made an absolute URL of this page (https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html#controlled-triggering-of-deployments); the heading is in part 2 of 2; the wording is unchanged.

@@ -59,7 +59,7 @@ const secret = secretsmanager.Secret.fromSecretAttributes(this, 'ImportedSecret'
 SecretsManager secret values can only be used in select set of properties. For the
 list of properties, see [the CloudFormation Dynamic References documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html).
 
-A secret can set `RemovalPolicy`. If it set to `RETAIN`, removing that secret will fail.
+A secret can set `RemovalPolicy`. If it set to `RETAIN`, removing that secret from the stack leaves it retained in the account, but orphaned from the stack.
 
 ### Grant permission to use the secret to a role
 
@@ -312,6 +312,7 @@ are actual "secrets".
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_secretsmanager-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnResourcePolicy ↔ AWS::SecretsManager::ResourcePolicy, CfnRotationSchedule ↔ AWS::SecretsManager::RotationSchedule, CfnSecret ↔ AWS::SecretsManager::Secret, CfnSecretTargetAttachment ↔ AWS::SecretsManager::SecretTargetAttachment
+- Corrected from the official docs: the source says "If it set to `RETAIN`, removing that secret will fail."; https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.RemovalPolicy.html (retrieved 2026-12-06) shows that `RETAIN` "uses the 'Retain' DeletionPolicy, which will cause the resource to be retained in the account, but orphaned from the stack.", so the sentence says the secret is retained and orphaned instead of saying that the removal fails.
 - Caution: `SecretValue.unsafePlainText(...)` in the "Creating JSON Secrets" example is used for non-secret values (`username` and `database`, as the source explains); a real secret passed this way is written to the synthesized template in plain text.
 - Caution: the `AccountRootPrincipal` role, the `"password": "mypassword"` JSON and the account IDs and ARNs in the examples (for example `1234` and `111111111111`) are placeholders and are not suitable for production as written.
 - Distance: Secrets Manager here is the AWS service; Google Cloud Secret Manager is the gcp-security skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
