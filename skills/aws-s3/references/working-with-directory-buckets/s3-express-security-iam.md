@@ -58,7 +58,7 @@ For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs
 
 In an IAM identity-based policy or resource-based policy, you define which S3 actions are allowed or denied. Actions correspond to specific API operations. With directory buckets, you must use the S3 Express One Zone namespace to grant permissions, called `s3express`.
 
-When you allow the `s3express:CreateSession` permission, the `CreateSession` API operation retrieves a temporary session token for all Zonal endpoint API (object level) operations. The session token returns credentials that are used for all other Zonal endpoint API operations. As a result, you don't grant access permissions to Zonal API operations with IAM policies. Instead, `CreateSession` enables access for all object level operations. For the list of Zonal API operations and permissions, see [Authenticating and authorizing requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html).
+When you allow the `s3express:CreateSession` permission, the `CreateSession` API operation retrieves a temporary session token for all Zonal endpoint API (object level) operations. The session token returns credentials that are used for all other Zonal endpoint API operations, except `CopyObject`, `UploadPartCopy`, and `HeadBucket`, which must be authenticated and signed by using IAM credentials instead (they are still authorized by `s3express:CreateSession`). As a result, you don't grant access permissions to Zonal API operations with IAM policies. Instead, `CreateSession` enables access for all object level operations. For the list of Zonal API operations and permissions, see [Authenticating and authorizing requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html).
 
 To learn more about the `CreateSession` API operation, see [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html) in the *Amazon Simple Storage Service API Reference*.
 
@@ -73,6 +73,7 @@ For more information, see [Actions, resources, and condition keys for Amazon S3 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 - Corrected from the official docs: the source writes the access point ARN as `arn:aws::s3express:...` (double colon after `aws`); the bucket ARN format on the same page and the access point ARN on `access-points-directory-buckets-policies.md` use `arn:aws:s3express:...`, which is used here.
+- Corrected from the official docs: the source says the `CreateSession` credentials are used for all Zonal endpoint API operations; `s3-express-authenticating-authorizing.md` in this guide states that `CopyObject`, `UploadPartCopy`, and `HeadBucket` are signed with IAM credentials, so these exceptions are added to that sentence.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related
