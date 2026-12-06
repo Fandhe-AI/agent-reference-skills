@@ -164,6 +164,9 @@ Tumbling window aggregations do not support resharding. When the shard ends, Lam
 Tumbling windows fully support the existing retry policies `maxRetryAttempts` and `maxRecordAge`.
 
 **Example Handler.py – Aggregation and processing**
+
+Adapted (not in the official docs): the aggregation loop reads the attribute value (`['N']`) instead of using the whole attribute-value dictionary as a key, and falls back to `Keys` for `REMOVE` records, which have no `NewImage`.
+
 The following Python function demonstrates how to aggregate and then process your final state:
 
 ```python
@@ -185,7 +188,10 @@ def lambda_handler(event, context):
     #Aggregation logic
     state = event['state']
     for record in event['Records']:
-        state[record['dynamodb']['NewImage']['Id']] = state.get(record['dynamodb']['NewImage']['Id'], 0) + 1
+        # REMOVE records have no NewImage; fall back to Keys (always present)
+        image = record['dynamodb'].get('NewImage') or record['dynamodb']['Keys']
+        record_id = image['Id']['N']
+        state[record_id] = state.get(record_id, 0) + 1
 
     print('Returning state: ', state)
     return {'state': state}
@@ -195,6 +201,7 @@ def lambda_handler(event, context):
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-windows.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-windows.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Corrected from the official docs: the aggregation loop of the Python example used `NewImage.Id` (a dictionary such as `{"N": "101"}`) as a dictionary key, which raises `TypeError: unhashable type: 'dict'`, and `REMOVE` records have no `NewImage`. The example extracts the `N` value and uses `Keys` for `REMOVE` records.
 
 ## Related
 

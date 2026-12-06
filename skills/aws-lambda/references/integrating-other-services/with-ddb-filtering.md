@@ -93,7 +93,8 @@ To create a new event source mapping with these filter criteria using the AWS Co
 ```
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table}} \
+    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table/stream/2024-06-10T19:26:16.525}} \
+    --starting-position LATEST \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"Keys\" : { \"CustomerName\" : { \"S\" : [ \"AnyCompany Industries\" ] } } } }"}]}'
 ```
 
@@ -160,7 +161,8 @@ To create a new event source mapping with these filter criteria using the AWS Co
 ```
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table}} \
+    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table/stream/2024-06-10T19:26:16.525}} \
+    --starting-position LATEST \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\", \"Shirley Rodriguez\" ] } } } }"}]}'
 ```
 
@@ -186,11 +188,13 @@ FilterCriteria:
 
 You can also create filters using Boolean AND expressions. These expressions can include both your table's key and attribute parameters. Suppose you want to filter records where the `NewImage` value of `AccountManager` is "Pat Candella" and the `OldImage` value is "Terry Whitlock". The `FilterCriteria` object would be as follows.
 
+Adapted (not in the official docs): the AND examples below use one `dynamodb` key that contains both `NewImage` and `OldImage` (the source repeats the `dynamodb` key); the CLI examples use a stream ARN and `--starting-position LATEST`.
+
 ```
 {
     "Filters": [
         {
-            "Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } }"
+            "Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } , \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } }"
         }
     ]
 }
@@ -207,9 +211,7 @@ For added clarity, here is the value of the filter's `Pattern` expanded in plain
                     "Pat Candella" 
                 ] 
             } 
-        } 
-    }, 
-    "dynamodb": { 
+        }, 
         "OldImage": { 
             "AccountManager": { 
                 "S": [ 
@@ -228,7 +230,7 @@ You can add your filter using the console, AWS CLI or an AWS SAM template.
 To add this filter using the console, follow the instructions in [Attaching filter criteria to an event source mapping (console)](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filtering-console) and enter the following string for the **Filter criteria**.
 
 ```
-{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } } , "dynamodb" : { "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }
+{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } , "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }
 ```
 
 #### AWS CLI
@@ -238,8 +240,9 @@ To create a new event source mapping with these filter criteria using the AWS Co
 ```
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
-    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table}} \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
+    --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table/stream/2024-06-10T19:26:16.525}} \
+    --starting-position LATEST \
+    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } , \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
 ```
 
 To add these filter criteria to an existing event source mapping, run the following command.
@@ -247,7 +250,7 @@ To add these filter criteria to an existing event source mapping, run the follow
 ```
 aws lambda update-event-source-mapping \
     --uuid {{"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}} \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
+    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } , \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
 ```
 
 #### AWS SAM
@@ -257,7 +260,7 @@ To add this filter using AWS SAM, add the following snippet to the YAML template
 ```YAML
 FilterCriteria:
   Filters:
-    - Pattern: '{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } } , "dynamodb" : { "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }'
+    - Pattern: '{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } , "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }'
 ```
 
 > [!NOTE]
@@ -310,6 +313,7 @@ To properly filter events from DynamoDB sources, both the data field and your fi
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-ddb-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Omitted: the **Topics** link list (page navigation).
+- Corrected from the official docs: the AND filter examples repeated the `dynamodb` key in one object (a duplicate key keeps only the last one, so the `NewImage` condition was lost); `NewImage` and `OldImage` are placed under a single `dynamodb` key. The `create-event-source-mapping` examples used a table ARN for `--event-source-arn` and omitted the required `--starting-position`; they use a stream ARN (`.../stream/<timestamp>`) and `--starting-position LATEST`.
 
 ## Related
 

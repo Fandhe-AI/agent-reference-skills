@@ -183,8 +183,7 @@ Lambda uses the same partition key from the original record when producing to th
               "Effect": "Allow",
               "Action": [
                   "kafka:DescribeCluster",
-                  "kafka:GetBootstrapBrokers",
-                  "kafka:Produce"
+                  "kafka:GetBootstrapBrokers"
               ],
               "Resource": "arn:aws:kafka:*:*:cluster/*"
           },
@@ -207,6 +206,7 @@ Lambda uses the same partition key from the original record when producing to th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure-destination.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure-destination.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the example policy listed `kafka:Produce`, which is not an IAM action of Amazon MSK; it was removed. Write access to the destination topic is granted by `kafka-cluster:WriteData` on the topic ARN (`TopicPermissions` statement), as documented in the Amazon MSK IAM access control actions.
 - Intentionally broad: the example policies use wildcard Kafka ARNs (`arn:aws:kafka:*:*:cluster/*`, `arn:aws:kafka:*:*:topic/*/*`) and `"Resource": "*"` for the Amazon EC2 network-interface actions, as in the source; replace the wildcards with the ARNs of your own cluster and topic wherever the action supports resource-level permissions.
 
 ## Related

@@ -83,6 +83,8 @@ export const handler = async (event) => {
 ```
 Reporting DynamoDB batch item failures with Lambda using TypeScript.
 
+Adapted (not in the official docs): only records whose processing fails are added to `batchItemFailures` (the source adds every record).
+
 ```javascript
 import {
   DynamoDBBatchResponse,
@@ -99,10 +101,14 @@ export const handler = async (
   for (const record of event.Records) {
     curRecordSequenceNumber = record.dynamodb?.SequenceNumber;
 
-    if (curRecordSequenceNumber) {
-      batchItemFailures.push({
-        itemIdentifier: curRecordSequenceNumber,
-      });
+    try {
+      // Process your record here; throw an error if processing fails
+    } catch (e) {
+      if (curRecordSequenceNumber) {
+        batchItemFailures.push({
+          itemIdentifier: curRecordSequenceNumber,
+        });
+      }
     }
   }
 
@@ -272,6 +278,7 @@ export const handler = async (event: DynamoDBStreamEvent, context: Context) => {
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Corrected from the official docs: the TypeScript example added every record to `batchItemFailures`; it adds only the records that fail processing.
 
 ## Related
 

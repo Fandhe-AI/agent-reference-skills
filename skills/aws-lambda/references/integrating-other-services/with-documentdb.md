@@ -268,7 +268,7 @@ After creation, you can use the [`update-event-source-mapping`](https://awscli.a
 aws lambda update-event-source-mapping --function-name my-function \
     --uuid f89f8514-cdd9-4602-9e1f-01a5b77d449b \
     --batch-size 1000 \
-    --batch-window 10
+    --maximum-batching-window-in-seconds 10
 ```
 
 You should see this output that looks like this:
@@ -351,6 +351,7 @@ Lambda supports payloads of up to 6 MB. However, Amazon DocumentDB change stream
 - Omitted: the **Topics** link list (page navigation).
 - Corrected from the official docs: the Secrets Manager endpoint policy example writes the ARNs as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (an extra colon after `aws`), which is not a valid ARN format; the example uses `arn:aws:iam::...` and `arn:aws:secretsmanager:...`. Replace the placeholders with the full ARNs of your own resources.
 - Intentionally broad: the AWS STS and Lambda VPC endpoint policy examples use `"Resource": "*"`, which the source requires for these endpoints (the principal is limited to the Lambda service principal). The source also states that Amazon VPC endpoints have open IAM policies by default and recommends restricting them; review the endpoint policies before real use.
+- Corrected from the official docs: the `update-event-source-mapping` example used `--batch-window`, which is not an option of that command; the example uses `--maximum-batching-window-in-seconds`.
 - Mechanical change (MD051): the in-page fragment links (`#docdb-api`, `#docdb-network`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#<fragment>); the wording is unchanged.
 
 ## Related

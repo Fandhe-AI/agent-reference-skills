@@ -54,6 +54,7 @@ You can also configure an on-failure destination using the AWS Command Line Inte
 aws lambda create-event-source-mapping \
 --function-name "MyFunction" \
 --event-source-arn arn:aws:dynamodb:us-east-2:123456789012:table/my-table/stream/2024-06-10T19:26:16.525 \
+--starting-position LATEST \
 --destination-config '{"OnFailure": {"Destination": "arn:aws:sqs:us-east-1:123456789012:dest-queue"}}'
 ```
 
@@ -228,6 +229,7 @@ aws/lambda/<ESM-UUID>/<shardID>/YYYY/MM/DD/YYYY-MM-DDTHH.MM.SS-<Random UUID>
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Intentionally broad: the example policy lists `"Resource": ["arn:aws:s3:::*/*", "arn:aws:s3:::*"]` as in the source; it is limited to buckets of your own account by the `s3:ResourceAccount` condition, and in real use you can narrow the resources to the destination bucket.
+- Corrected from the official docs: the `create-event-source-mapping` example for a DynamoDB stream omitted the required `--starting-position`; it uses `LATEST` (use `TRIM_HORIZON` to read from the oldest available record).
 
 ## Related
 

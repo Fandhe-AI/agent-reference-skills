@@ -110,7 +110,7 @@ For this tutorial, you'll track changes to the `products` collection of the `doc
 
 ### Create interface VPC endpoints
 
-Next, create [interface VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws) to ensure that Lambda and Secrets Manager (used later to store our cluster access credentials) can connect to your default VPC.
+Next, create [interface VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws) to ensure that Lambda, AWS STS and Secrets Manager (used later to store our cluster access credentials) can connect to your default VPC.
 
 **To create interface VPC endpoints**
 
@@ -131,6 +131,19 @@ Next, create [interface VPC endpoints](https://docs.aws.amazon.com/vpc/latest/pr
    - For **Name tag**, enter `secretsmanager-default-vpc`.
    - For **Service category**, choose AWS services.
    - For **Services**, enter `secretsmanager` in the search box. Choose the service with format `com.amazonaws.<region>.secretsmanager`.
+   - For **VPC**, choose the VPC that your Amazon DocumentDB cluster is in. This is typically the [default VPC](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html).
+   - For **Subnets**, check the boxes next to each availability zone. Choose the correct subnet ID for each availability zone.
+   - For **IP address type**, select IPv4.
+   - For **Security groups**, choose the security group that your Amazon DocumentDB cluster uses. This is typically the `default` security group.
+   - Keep all other default settings.
+   - Choose **Create endpoint**.
+
+Adapted (not in the official docs): the following step adds an AWS STS interface endpoint, because the event source mapping must reach STS (see Configure network security in the Amazon DocumentDB event source guide); the source tutorial creates only the Lambda and Secrets Manager endpoints.
+
+1. Again, choose **Create endpoint**. Create an endpoint with the following configuration:
+   - For **Name tag**, enter `sts-default-vpc`.
+   - For **Service category**, choose AWS services.
+   - For **Services**, enter `sts` in the search box. Choose the service with format `com.amazonaws.<region>.sts`.
    - For **VPC**, choose the VPC that your Amazon DocumentDB cluster is in. This is typically the [default VPC](https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html).
    - For **Subnets**, check the boxes next to each availability zone. Choose the correct subnet ID for each availability zone.
    - For **IP address type**, select IPv4.
@@ -555,6 +568,7 @@ If you don't see any database events in your function's CloudWatch logs, check t
 - Intentionally broad: the execution role policy of the tutorial allows the Amazon EC2, AWS KMS and Amazon RDS actions with `"Resource": "*"` as in the source; narrow the resources for real use.
 - The **Clean up your resources** section of the source deletes the resources that the tutorial created (the Lambda Event Function, the Amazon DocumentDB cluster, the Secrets Manager secret, the VPC endpoints and the IAM role and policy); check the resource names before you delete anything.
 - Mechanical change (MD051): the in-page fragment links (`#docdb-connect-to-cluster`, `#docdb-create-interface-vpc-endpoints`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb-tutorial.html#<fragment>); the wording is unchanged.
+- Adapted (not in the official docs): an AWS STS interface VPC endpoint (`com.amazonaws.<region>.sts`) step was added to the network setup, because with-documentdb requires the event source mapping to reach STS and the troubleshooting text of this page lists STS as required. A NAT gateway is an alternative route. Delete the endpoint with the others during cleanup.
 
 ## Related
 
