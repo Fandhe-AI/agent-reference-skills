@@ -380,10 +380,12 @@ For more information, see [High throughput FIFO topics in Amazon SNS](https://do
 
 You can configure high-throughput mode for your FIFO topics by setting the `fifoThroughputScope` property:
 
+Adapted (not in the official docs): `fifoThroughputScope` is `sns.FifoThroughputScope.MESSAGE_GROUP` instead of `sns.FifoThroughputScope.TOPIC`, the value that enables high throughput.
+
 ```ts
 const topic = new sns.Topic(this, 'MyTopic', {
   fifo: true,
-  fifoThroughputScope: sns.FifoThroughputScope.TOPIC,
+  fifoThroughputScope: sns.FifoThroughputScope.MESSAGE_GROUP,
 });
 ```
 
@@ -392,6 +394,8 @@ const topic = new sns.Topic(this, 'MyTopic', {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_sns-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Corrected from the official docs: the high-throughput example sets `fifoThroughputScope: sns.FifoThroughputScope.TOPIC`; https://docs.aws.amazon.com/sns/latest/dg/fifo-high-throughput.html (retrieved 2026-12-06) says that by default FIFO topics have `FifoThroughputScope` "set to `Topic` and have more restricted throughput quotas" and "To enable high throughput for your Amazon SNS FIFO topic, update the `FifoThroughputScope` attribute to `MessageGroup`.", and in https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-sns/lib/topic.ts `FifoThroughputScope.MESSAGE_GROUP` is `'MessageGroup'`, so the example uses `sns.FifoThroughputScope.MESSAGE_GROUP`.
+- Caution: the same SNS page says "Once you've enabled a topic's `FifoThroughputScope` to `MessageGroup`, it cannot be reverted back to the `Topic` throughput."
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnSubscription ↔ AWS::SNS::Subscription, CfnTopic ↔ AWS::SNS::Topic, CfnTopicInlinePolicy ↔ AWS::SNS::TopicInlinePolicy, CfnTopicPolicy ↔ AWS::SNS::TopicPolicy
 - Caution: the Topic Policy examples (`TopicPolicy`, `PolicyDocument`, `TopicGrants.fromTopic(topic).subscribe`, `topic.grants.subscribe`) grant `sns:Subscribe` to `iam.AnyPrincipal()`, which lets any principal subscribe; this is the official examples' deliberately broad setting, so restrict the principal in real use.
