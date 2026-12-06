@@ -82,3 +82,8 @@
 | AWS Lambda Construct Library (part 3 of 3) | A WebFunction creates one endpoint. | [aws-lambda-3.md](./aws-lambda-3.md) |
 | Amazon Lambda Destinations Library | This library provides constructs for adding destinations to a Lambda function. | [aws-lambda-destinations.md](./aws-lambda-destinations.md) |
 | AWS Lambda Event Sources | An event source mapping is an AWS Lambda resource that reads from an event source and invokes a Lambda function. | [aws-lambda-event-sources.md](./aws-lambda-event-sources.md) |
+| Amazon Lambda Node.js Library | This library provides constructs for Node.js Lambda functions. | [aws-lambda-nodejs.md](./aws-lambda-nodejs.md) |
+| Amazon CloudWatch Logs Construct Library | This library supplies constructs for working with CloudWatch Logs. | [aws-logs.md](./aws-logs.md) |
+| Amazon OpenSearch Service Construct Library | See [Migrating to OpenSearch](https://docs.aws.amazon.com/cdk/api/latest/docs/aws-elasticsearch-readme.html#migrating-to-opensearch) for migration instructions from `aws-cdk-lib/aws-elasticsearch` to this module, `aws-cdk-lib/aws-opensearchservice`. | [aws-opensearchservice.md](./aws-opensearchservice.md) |
+| Amazon Relational Database Service Construct Library (part 1 of 2) | To set up a clustered database (like Aurora), define a `DatabaseCluster`. | [aws-rds-1.md](./aws-rds-1.md) |
+| Amazon Relational Database Service Construct Library (part 2 of 2) | Amazon RDS Proxy sits between your application and your relational database to efficiently manage connections to the database and improve scalability of the application. | [aws-rds-2.md](./aws-rds-2.md) |
