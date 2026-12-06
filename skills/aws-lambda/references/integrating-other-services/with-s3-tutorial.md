@@ -861,7 +861,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 1. Open the [Policies page](https://console.aws.amazon.com/iam/home#/policies) of the IAM console.
 
-1. Select the policy that you created (**AWSLambdaS3Policy**).
+1. Select the policy that you created (**LambdaS3Policy**).
 
 1. Choose **Policy actions**, **Delete**.
 
@@ -887,7 +887,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test images to the source bucket and the function writes thumbnails to the destination bucket, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
 - Caution: the console steps choose "Node.js 24.x or Python 3.14" (official: 22.x / 3.12), the AWS CLI commands create the function with `--runtime nodejs24.x` or `--runtime python3.14`, and the Python package is built with `--python-version 3.14` to match the `python3.14` runtime.
 - Adapted from the official docs: the Python package build uses `--python-version 3.14` (official: 3.12) so that the compiled Pillow wheel matches the `python3.14` runtime of the CLI-created function; the AWS CLI commands create the buckets without `--create-bucket-configuration` for `us-east-1` (official: `LocationConstraint=us-east-1`, which Amazon S3 rejects for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`); the Node.js handler processes every record in `event.Records` in a loop (official: `Records[0]` only; unsupported image types are skipped with `continue`), `npm install` for sharp targets the Lambda platform with `--platform=linux --arch=x64` (official: no flags, which installs the binary for the build machine), and the Node.js handler re-throws the caught error (official: `console.log(error); return;`) so that Lambda reports the asynchronous S3 invocation as failed and retries it.
-- Caution: the clean-up step selects the policy "AWSLambdaS3Policy", while the tutorial creates the policy `LambdaS3Policy`.
+- Corrected from the official docs: the clean-up step selects the policy `LambdaS3Policy` (official: "AWSLambdaS3Policy"), the name the tutorial gives the policy when creating it.
 - Mechanical change (MD051): the in-page fragment links (`#with-s3-tutorial-test-image`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html#<fragment>); the wording is unchanged.
 
 ## Related

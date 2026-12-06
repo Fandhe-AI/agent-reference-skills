@@ -37,6 +37,10 @@ To add an SNS topic as a trigger for a Lambda Event Function, the easiest way is
 
 1. For **SNS topic**, choose the SNS topic to subscribe to.
 
+Adapted (not in the official docs): the following step is added so that the trigger is saved.
+
+1. Choose **Add**.
+
 ### Manually adding an Amazon SNS topic trigger for a Lambda Event Function
 
 To set up an SNS trigger for a Lambda Event Function manually, you need to complete the following steps:
@@ -107,6 +111,7 @@ Amazon SNS invokes your function [asynchronously](https://docs.aws.amazon.com/la
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sns.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the console procedure ends at choosing the SNS topic; the final step "Choose **Add**." is added because the Lambda console does not create the trigger until **Add** is chosen (the same final step appears in the console procedures of the official file-processing and scheduled-task tutorials, e.g. `core-concepts/file-processing-app`).
 
 ## Related
 
