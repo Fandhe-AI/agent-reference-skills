@@ -59,6 +59,8 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
 
 1. You’ll receive a response similar to the one below. Your `WarmThroughput` settings will be displayed as `ReadUnitsPerSecond` and `WriteUnitsPerSecond`. The `Status` will be `UPDATING` when the warm throughput value is being updated, and `ACTIVE` when the new warm throughput value is set.
 
+   Adapted (not in the official docs): the global secondary index `WarmThroughput` values of the response are changed from 50 / 25 to 15000 / 5000 to match the raised index values of the request above, because warm throughput cannot be decreased.
+
    ```
    {
        "TableDescription": {
@@ -127,8 +129,8 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
                    "ItemCount": 0,
                    "IndexArn": "arn:aws:dynamodb:us-east-1:XXXXXXXXXXXX:table/GameScores/index/GameTitleIndex",
                    "WarmThroughput": {
-                       "ReadUnitsPerSecond": 50,
-                       "WriteUnitsPerSecond": 25,
+                       "ReadUnitsPerSecond": 15000,
+                       "WriteUnitsPerSecond": 5000,
                        "Status": "UPDATING"
                    }
                }
@@ -281,6 +283,7 @@ def update_dynamodb_table_warm_throughput(
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: the global secondary index `WarmThroughput` of the CLI example (88 / 77) is raised to 15000 / 5000; warm throughput cannot be decreased, and the original values are lower than the index warm throughput shown in [check-warm-throughput](./check-warm-throughput.md) and [create-table-warm-throughput](./create-table-warm-throughput.md).
+- Adapted from the official docs: the global secondary index `WarmThroughput` of the example response (50 / 25) is changed to 15000 / 5000 so that it is consistent with the adapted request and with the existing index warm throughput in the check and create examples.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 

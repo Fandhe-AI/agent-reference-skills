@@ -6,9 +6,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoSca
 
 ## Signature / Usage
 
-In addition to using the AWS Management Console and the AWS Command Line Interface (AWS CLI), you can write applications that interact with Amazon DynamoDB auto scaling. This section contains two Java programs that you can use to test this functionality:
-- `EnableDynamoDBAutoscaling.java`
-- `DisableDynamoDBAutoscaling.java`
+In addition to using the AWS Management Console and the AWS Command Line Interface (AWS CLI), you can write applications that interact with Amazon DynamoDB auto scaling.
 
 ### Enabling Application Auto Scaling for a table
 
@@ -38,7 +36,7 @@ aws application-autoscaling describe-scaling-policies \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.HowTo.SDK.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.HowTo.SDK.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java v1, Java v2 (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes the programs that set up and remove an auto scaling policy and the borrowed command lists the scaling policies that such a program creates.
-- The source page contains only Java programs, so after the Java tabs are dropped only the prose of the page remains; sentences that refer to the programs are kept verbatim.
+- The source page contains only Java programs, so after the Java tabs are dropped only the prose of the page remains. The sentences that introduce the two programs (`EnableDynamoDBAutoscaling.java`, `DisableDynamoDBAutoscaling.java`) are omitted; where the text still says "the following program" it describes those Java programs, which are not reproduced here. See the source page https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.HowTo.SDK.html for the programs.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related

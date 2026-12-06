@@ -20,7 +20,7 @@ Note that these burst capacity details might change in the future.
 
 ### Adaptive capacity
 
-DynamoDB automatically distributes your data across [partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html), which are stored on multiple servers in the AWS Cloud. It's not always possible to evenly distribute read and write activity all the time. When data access is imbalanced, a "hot" partition can receive a higher volume of read and write traffic compared to other partitions. Because read and write operations on a partition are managed independently, throttling will occur if a single partition receives more than 3000 read operation or more than 1000 write operations. Adaptive capacity works by automatically increasing throughput capacity for partitions that receive more traffic.
+DynamoDB automatically distributes your data across [partitions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html), which are stored on multiple servers in the AWS Cloud. It's not always possible to evenly distribute read and write activity all the time. When data access is imbalanced, a "hot" partition can receive a higher volume of read and write traffic compared to other partitions. Because read and write operations on a partition are managed independently, throttling will occur if a single partition receives more than 3,000 RCUs or more than 1,000 WCUs. Adaptive capacity works by automatically increasing throughput capacity for partitions that receive more traffic.
 
 To better accommodate uneven access patterns, DynamoDB adaptive capacity enables your application to continue reading and writing to hot partitions without being throttled, provided that traffic does not exceed your table’s total provisioned capacity or the partition maximum capacity. Adaptive capacity works by automatically and instantly increasing throughput capacity for partitions that receive more traffic.
 
@@ -47,6 +47,7 @@ aws dynamodb update-table --table-name Music \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because adaptive capacity works only while traffic stays within the table's total provisioned capacity and the borrowed `update-table` command sets a table's provisioned read and write capacity units.
+- Corrected from the official docs: the source says "3000 read operation or more than 1000 write operations"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html, retrieved 2026-12-02) states the partition maximum as "3,000 RCUs and 1,000 WCUs", so the limits are capacity units per second, not operation counts.
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 
 ## Related
