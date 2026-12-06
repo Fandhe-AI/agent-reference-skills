@@ -76,3 +76,30 @@
 | Tutorial: Transforming data for your application with S3 Object Lambda | Walk through an example of how to transform data in Amazon S3 using S3 Object Lambda to suit the needs of the requesting client or application. | [tutorial-s3-object-lambda-uppercase.md](./tutorial-s3-object-lambda-uppercase.md) |
 | Tutorial: Detecting and redacting PII data with S3 Object Lambda and Amazon Comprehend | Walk through an example of how to use S3 Object Lambda with an AWS Lambda function supported by Amazon Comprehend in the AWS Serverless Application Repository to detect, redact, and protect sensitive personally identifiable information (PII) data. | [tutorial-s3-object-lambda-redact-pii.md](./tutorial-s3-object-lambda-redact-pii.md) |
 | Performing object operations in bulk with Batch Operations |  | [batch-ops.md](./batch-ops.md) |
+| Granting permissions for Batch Operations | Grant the permissions that are required for creating and performing S3 Batch Operations jobs. | [batch-ops-iam-role-policies.md](./batch-ops-iam-role-policies.md) |
+| Creating an S3 Batch Operations job | Create a job to perform large-scale batch operations on Amazon S3 objects by using S3 Batch Operations. | [batch-ops-create-job.md](./batch-ops-create-job.md) |
+| Copy objects | You can use Amazon S3 Batch Operations to perform large-scale batch operations on Amazon S3 objects. | [batch-ops-copy-object.md](./batch-ops-copy-object.md) |
+| Using an inventory report to copy objects across AWS accounts | Use Amazon S3 Inventory to create an inventory report and use the report to create a list of objects to copy with S3 Batch Operations. | [specify-batchjob-manifest-xaccount-inventory.md](./specify-batchjob-manifest-xaccount-inventory.md) |
+| Using a CSV manifest to copy objects across AWS accounts | Learn how to use a CSV manifest that's stored in the source account to copy objects across AWS accounts with S3 Batch Operations. | [specify-batchjob-manifest-xaccount-csv.md](./specify-batchjob-manifest-xaccount-csv.md) |
+| Using Batch Operations to enable S3 Bucket Keys for SSE-KMS | Use the S3 Batch Operations Copy operation to apply S3 Bucket Keys to objects in a bucket in Amazon S3. | [batch-ops-copy-example-bucket-key.md](./batch-ops-copy-example-bucket-key.md) |
+| Compute checksums | Using S3 Batch Operations Compute checksum to calculate checksum values. | [batch-ops-compute-checksums.md](./batch-ops-compute-checksums.md) |
+| Invoke AWS Lambda function | Using S3 Batch Operations to invoke a Lambda function. | [batch-ops-invoke-lambda.md](./batch-ops-invoke-lambda.md) |
+| Replace access control list (ACL) | Using S3 Batch Operations to set object access control lists (ACLs) in Amazon S3. | [batch-ops-put-object-acl.md](./batch-ops-put-object-acl.md) |
+| Restore objects with Batch Operations | Use Amazon S3 Batch Operations to restore archived objects in Amazon S3. | [batch-ops-initiate-restore-object.md](./batch-ops-initiate-restore-object.md) |
+| Update object encryption | You can use Amazon S3 Batch Operations to perform large-scale batch operations on Amazon S3 objects. | [batch-ops-update-encryption.md](./batch-ops-update-encryption.md) |
+| Creating a Batch Operations job to update object encryption | Create an Amazon S3 Batch Operations job to update object encryption. | [batch-ops-update.md](./batch-ops-update.md) |
+| S3 Object Lock retention | Using S3 Batch Operations for retention dates. | [batch-ops-retention-date.md](./batch-ops-retention-date.md) |
+| S3 Object Lock legal hold | Use S3 Batch Operations to place or remove a legal hold on many Amazon S3 objects at the same time. | [batch-ops-legal-hold.md](./batch-ops-legal-hold.md) |
+| Managing S3 Batch Operations jobs | Amazon S3 provides a robust set of tools to help you manage your S3 Batch Operations jobs after you create them. | [batch-ops-managing-jobs.md](./batch-ops-managing-jobs.md) |
+| Listing jobs | Retrieve a list of S3 Batch Operations jobs. | [batch-ops-list-jobs.md](./batch-ops-list-jobs.md) |
+| Viewing job details | View details of your S3 Batch Operations jobs. | [batch-ops-job-details.md](./batch-ops-job-details.md) |
+| Assigning job priority | Assign a numeric priority to your S3 Batch Operations jobs. | [batch-ops-job-priority.md](./batch-ops-job-priority.md) |
+| Tracking job status and completion reports | With S3 Batch Operations, you can view and update job status, add notifications and logging, track job failures, and generate completion reports. | [batch-ops-job-status.md](./batch-ops-job-status.md) |
+| Examples: Tracking an S3 Batch Operations job in Amazon EventBridge through AWS CloudTrail | Manage and view S3 Batch Operations events using Amazon EventBridge. | [batch-ops-examples-event-bridge-cloud-trail.md](./batch-ops-examples-event-bridge-cloud-trail.md) |
+| Examples: S3 Batch Operations completion reports | Contains examples of S3 Batch Operations completion reports for jobs that have completed, failed, or been canceled. | [batch-ops-examples-reports.md](./batch-ops-examples-reports.md) |
+| Controlling access and labeling jobs using tags | You can label and control access to your S3 Batch Operations jobs by adding tags. | [batch-ops-job-tags.md](./batch-ops-job-tags.md) |
+| Creating a Batch Operations job with job tags used for labeling | Create an Amazon S3 Batch Operations job with job tags used for labeling. | [batch-ops-tags-create.md](./batch-ops-tags-create.md) |
+| Deleting the tags from an S3 Batch Operations job | Delete the tags from an Amazon S3 Batch Operations job. | [delete-job-tags.md](./delete-job-tags.md) |
+| Adding job tags to an existing Batch Operations job | Add job tags to an existing Amazon S3 Batch Operations job. | [put-job-tags.md](./put-job-tags.md) |
+| Getting the tags of a S3 Batch Operations job | Retrieve the tags of an Amazon S3 Batch Operations job. | [get-job-tags.md](./get-job-tags.md) |
+| Controlling permissions for Batch Operations using job tags | Examples of using job tags in policies to control access to your S3 Batch Operations jobs. | [batch-ops-job-tags-examples.md](./batch-ops-job-tags-examples.md) |
