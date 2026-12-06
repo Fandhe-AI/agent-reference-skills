@@ -12,7 +12,11 @@ The SQL language provides the `UPDATE` statement for modifying data. Amazon Dyna
 
 In SQL, you would use the `UPDATE` statement to modify one or more rows. The `SET` clause specifies new values for one or more columns, and the `WHERE` clause determines which rows are modified. The following is an example.
 
+Adapted (not in the official docs): the `Music` table from the `CREATE TABLE` example has no `RecordLabel` column, so the `ALTER TABLE` statement is added first (DynamoDB items can gain new attributes without a schema change).
+
 ```sql
+ALTER TABLE Music ADD COLUMN RecordLabel VARCHAR(30);
+
 UPDATE Music
 SET RecordLabel = 'Global Records'
 WHERE Artist = 'No One You Know' AND SongTitle = 'Call Me Today';
@@ -144,6 +148,7 @@ WHERE Artist='No One You Know' AND SongTitle='Call Me Today'
 
 ## Notes
 
+- Adapted from the official docs: added `ALTER TABLE Music ADD COLUMN RecordLabel VARCHAR(30);` before the SQL `UPDATE` because the `Music` table defined in the `CREATE TABLE` example has no `RecordLabel` column; DynamoDB needs no such step since items are schemaless apart from key attributes.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.UpdateData.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.UpdateData.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
