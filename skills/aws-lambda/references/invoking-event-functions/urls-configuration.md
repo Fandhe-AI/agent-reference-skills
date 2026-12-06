@@ -121,14 +121,14 @@ This creates a new function with a function URL for the `$LATEST` unpublished ve
 
 To create a function URL for an existing Lambda Event Function using the AWS Command Line Interface (AWS CLI), run the following command:
 
-Adapted (not in the official docs): removed the `// optional` annotations, which are not valid shell, added the line continuation missing after `--auth-type`, and wrote the `--cors-config` value in the CLI shorthand syntax (`AllowOrigins` is a list of strings).
+Adapted (not in the official docs): removed the `// optional` annotations, which are not valid shell, added the line continuation missing after `--auth-type`, and wrote the CLI option as `--cors` (the source's `--cors-config` does not exist) with the value in the CLI shorthand syntax (`AllowOrigins` is a list of strings).
 
 ```
 aws lambda create-function-url-config \
     --function-name {{my-function}} \
     --qualifier {{prod}} \
     --auth-type {{AWS_IAM}} \
-    --cors-config {{AllowOrigins=https://example.com}}
+    --cors {{AllowOrigins=https://example.com}}
 ```
 
 This adds a function URL to the **prod** qualifier for the function **my-function**. For more information about these configuration parameters, see [CreateFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunctionUrlConfig.html) in the API reference.
@@ -260,7 +260,7 @@ When you delete a function URL, you can't recover it. Creating a new function UR
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#create-url-cli`, `#create-url-console`, `#urls-cfn`, `#urls-cors`, `#urls-deactivating`, `#urls-throttling`, `#w2aac15c51c77c55`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html#<fragment>); the wording is unchanged.
-- Adapted from the official docs: the source `create-function-url-config` command marks `--qualifier` and `--cors-config` with `// optional` (a trailing `\ // optional` breaks the line continuation), lacks the `\` after `--auth-type`, and writes the CORS value as `{{{AllowOrigins="https://example.com"}}}`; the annotations were removed, the continuation added, and the value written as the shorthand `AllowOrigins=https://example.com` (`Cors.AllowOrigins` is a list of strings in the Lambda API reference). Both `--qualifier` and `--cors-config` remain optional.
+- Adapted from the official docs: the source `create-function-url-config` command marks `--qualifier` and `--cors-config` (the `create-function-url-config` option is `--cors`) with `// optional` (a trailing `\ // optional` breaks the line continuation), lacks the `\` after `--auth-type`, and writes the CORS value as `{{{AllowOrigins="https://example.com"}}}`; the annotations were removed, the continuation added, and the value written as the shorthand `AllowOrigins=https://example.com` (`Cors.AllowOrigins` is a list of strings in the Lambda API reference). Both `--qualifier` and `--cors` remain optional.
 - Distance: the `AWS::Lambda::Url` template syntax is an AWS CloudFormation resource; CloudFormation itself is covered by the aws-cloudformation skill, and other serverless platforms' HTTP endpoints by `cloudflare-workers`, `vercel` (Functions) and `gcp-run` (Cloud Run functions).
 
 ## Related

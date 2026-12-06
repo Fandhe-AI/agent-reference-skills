@@ -61,7 +61,9 @@ You should see the following output:
     "MaximumEventAgeInSeconds": 3600,
     "DestinationConfig": {
         "OnSuccess": {},
-        "OnFailure": {}
+        "OnFailure": {
+            "Destination": "arn:aws:sqs:us-east-1:123456789012:{{destination}}"
+        }
     }
 }
 ```
@@ -74,6 +76,8 @@ When an invocation event exceeds the maximum age or fails all retry attempts, La
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: the source writes `put-function-event-invoke-config \ ` with a space after the backslash in the first line of the AWS CLI example; a backslash followed by a space does not continue the line in a shell, so the backslash was placed at the end of the line (https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-function-event-invoke-config.html, retrieved 2026-12-06).
 - Adapted (not in the official docs): the space after the line-continuation backslash was removed in the `put-function-event-invoke-config` example.
+
+- Corrected from the official docs: the source output shows an empty `OnFailure` object although the command sets an SQS destination; the `Destination` ARN was added to the output to match the UpdateFunctionEventInvokeConfig API example.
 
 ## Related
 
