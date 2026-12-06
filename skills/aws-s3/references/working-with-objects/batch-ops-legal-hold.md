@@ -82,4 +82,5 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
 
 - [Performing object operations in bulk with Batch Operations](./batch-ops.md)
 - [S3 Object Lock retention](./batch-ops-retention-date.md)
+- [Using S3 Batch Operations to turn off S3 Object Lock legal holds](./batch-ops-legal-hold-off.md)
 - [working-with-objects](./README.md)
