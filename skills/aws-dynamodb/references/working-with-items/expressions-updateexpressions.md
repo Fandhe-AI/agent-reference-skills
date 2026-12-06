@@ -348,6 +348,8 @@ After `Hammer` and `Nails` are removed, the remaining elements are shifted. The 
 
 > [!NOTE]
 > In general, we recommend using `SET` rather than `ADD` to ensure idempotent operations.
+>
+> Corrected from the official docs: only assigning a fixed value (for example `SET #a = :v`) is idempotent. `SET Price = Price - :p` and `list_append` change the result on every retry, so use a `ConditionExpression` or a client-side token to prevent duplicate application.
 
 Use the `ADD` action in an update expression to add a new attribute and its values to an item.
 

@@ -73,7 +73,7 @@ def enable_ttl(table_name, ttl_attribute_name):
 enable_ttl('your-table-name', 'expirationDate')
 ```
 
-You can confirm TTL is enabled by using the [DescribeTimeToLive](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb/client/describe_time_to_live.html) operation, which describes the TTL status on a table. The `TimeToLive` status is either `ENABLED` or `DISABLED`.
+You can confirm TTL is enabled by using the [DescribeTimeToLive](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb/client/describe_time_to_live.html) operation, which describes the TTL status on a table. The `TimeToLiveStatus` is one of `ENABLING`, `DISABLING`, `ENABLED`, or `DISABLED`. Right after enabling, `ENABLING` is normal; poll `DescribeTimeToLive` until it becomes `ENABLED`.
 
 ```python
 # create a DynamoDB client
@@ -210,6 +210,7 @@ For more information about TTL, see these topics:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using time to live (TTL) in DynamoDB" (decision 2026-12-02).
 - Images of the source page are not reproduced.
 - Caution: the source labels the third CLI step as using the BASH shell; the `date -d` syntax in that step is that of GNU date (Linux).
+- Corrected from the official docs: the source says the status is either `ENABLED` or `DISABLED`; `TimeToLiveStatus` in this skill's `references/api/dynamodb/shapes-1.md` also lists `ENABLING` and `DISABLING`.
 
 ## Related
 
