@@ -113,6 +113,8 @@ A request payload has the following structure:
 }
 ```
 
+Adapted (not in the official docs): the `rawQueryString` example in the table below omits the leading `?` shown in the official table, to match the JSON event above.
+
 | Parameter | Description | Example |
 | --- | --- | --- |
 | `version` | The payload format version for this event. Lambda function URLs currently support [payload format version 2.0](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html#http-api-develop-integrations-lambda.proxy-format). | `2.0` |
@@ -213,6 +215,7 @@ To return cookies from your function, don't manually add `set-cookie` headers. I
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#urls-invocation-basics`, `#urls-payloads`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.html#<fragment>); the wording is unchanged.
 - Corrected from the official docs: the source shows `set-cookie: Cookie_1=Value2` in the HTTP response for the function output `Cookie_1=Value1`; it was changed to `Cookie_1=Value1` to match the function output.
+- Adapted from the official docs: the table example for `rawQueryString` is `"?parameter1=value1&parameter2=value2"` in the source; the leading `?` was removed because the source's own JSON event example shows `rawQueryString` without it (Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.md, retrieved 2026-12-06).
 
 ## Related
 
