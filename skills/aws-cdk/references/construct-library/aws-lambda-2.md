@@ -661,7 +661,7 @@ Use `DirectS3Read.disabled()` to opt-out from this feature.
 
 > Visit [S3FilesConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-s3filesconfig.html) for more details.
 
-Adapted (not in the official docs): the mount targets are kept in `mountTargets`, the function depends on them with `addDependency`, and the mount target security group allows inbound NFS (TCP 2049) from the function.
+Adapted (not in the official docs): the mount targets are kept in `mountTargets`, and the function depends on them with `addDependency`. `FileSystem.fromS3FilesAccessPoint` already opens TCP 2049 to the mount target security group, so no extra `allowFrom` is added.
 
 ```ts
 import * as cdk from 'aws-cdk-lib';
@@ -740,9 +740,6 @@ const fn = new lambda.Function(this, 'MyFunction', {
     directS3Read: lambda.DirectS3Read.enabled(bucket),
   }),
 });
-
-// Allow inbound NFS (TCP 2049) from the function to the mount targets.
-sg.connections.allowFrom(fn, ec2.Port.tcp(2049), 'Allow NFS from Lambda');
 
 // Wait for the mount targets to be created before the function is created.
 mountTargets.forEach((mountTarget) => fn.node.addDependency(mountTarget));
@@ -1266,7 +1263,7 @@ has one global domain, so its requests are signed with SigV4a for the Region set
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
-- Adapted (not in the official docs): in the S3 Files example, the mount targets are kept in a `mountTargets` variable, `fn.node.addDependency(mountTarget)` makes the function wait for each `CfnMountTarget`, and `sg.connections.allowFrom(fn, ec2.Port.tcp(2049), ...)` allows inbound NFS (TCP 2049) from the function to the mount target security group; the source example creates neither the ingress rule nor the dependency.
+- Adapted (not in the official docs): in the S3 Files example, the mount targets are kept in a `mountTargets` variable, and `fn.node.addDependency(mountTarget)` makes the function wait for each `CfnMountTarget`; the source example creates no dependency. No separate `allowFrom` is added because `FileSystem.fromS3FilesAccessPoint` already allows TCP 2049 to the mount target security group (a second rule would duplicate it).
 - Adapted (not in the official docs): in the "AutoScaling" integration test block, the CDK source tree imports `../../aws-applicationautoscaling`, `../../core`, `../../cx-api` and `../lib` were replaced with `aws-cdk-lib/aws-applicationautoscaling`, `aws-cdk-lib`, `aws-cdk-lib/cx-api` and `aws-cdk-lib/aws-lambda`.
 - Part 2 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); part 2 holds the source lines 1269-2515 (from "Defining event filter criteria" through the "Authentication" section of WebFunction); the "Event Sources" heading of the source is repeated at the top of this part so that the subsection keeps its parent; the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the in-page link to the `FunctionRuntimeConfig` mixin is written with the absolute URL of the source page (MD051), because that section is in part 3; the wording is unchanged.
