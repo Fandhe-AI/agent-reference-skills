@@ -344,6 +344,7 @@ For more DynamoDB examples, see [Code examples for DynamoDB using AWS SDKs](http
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-6.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-6.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- The JavaScript examples use AWS SDK for JavaScript v2 (`require("aws-sdk")`), which has reached end-of-support per the AWS SDK for JavaScript v2 developer guide (the end-of-support date was not confirmed on that page, so none is stated here); migrating to AWS SDK for JavaScript v3 (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`) is recommended. Source: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-06)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the double curly braces (`{{...}}`) around placeholder values in the AWS CLI examples are removed because the AWS CLI does not substitute them.
 - The `aws dynamodb delete-table` example and the SDK `DeleteTable` examples delete the `Music` table and all of its data; the `--table-name` target is kept as in the source.

@@ -805,6 +805,7 @@ If you no longer need the tutorial resources, you can optionally clean them up i
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-5.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-5.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- The JavaScript examples use AWS SDK for JavaScript v2 (`require("aws-sdk")`), which has reached end-of-support per the AWS SDK for JavaScript v2 developer guide (the end-of-support date was not confirmed on that page, so none is stated here); migrating to AWS SDK for JavaScript v3 (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`) is recommended. Source: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-06)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the double curly braces (`{{...}}`) around placeholder values in the AWS CLI examples are removed because the AWS CLI does not substitute them.
 - Adapted from the official docs: the sample outputs show `Awards` as `"N": "10"` and `"N": "8"` (the source shows `"S"` in the PartiQL output), matching the number stored by the earlier steps.
