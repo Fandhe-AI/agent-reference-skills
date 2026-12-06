@@ -202,76 +202,9 @@ An execution role is an IAM role that grants a Lambda Event Function permission 
    aws iam attach-role-policy --role-name LambdaS3Role --policy-arn arn:aws:iam::{{123456789012}}:policy/LambdaS3Policy
    ```
 
-### Create the Lambda Event Function
-
-#### AWS Management Console
-
-**To create the Event Function (console)**
-
-1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
-
-1. Make sure you're working in the same AWS Region you created your Amazon S3 bucket in. You can change your region using the drop-down list at the top of the screen.  
-
-1. Choose **Create Event Function**.
-
-1. Choose **Author from scratch**.
-
-1. Under **Basic information**, do the following:
-
-   1. For **Function name**, enter `CreateThumbnail`.
-
-   1. For **Runtime**, choose either **Node.js 22.x** or **Python 3.12** according to the language you chose for your function.
-
-   1. For **Architecture**, choose **x86\_64**.
-
-1. In the **Change default execution role** tab, do the following:
-
-   1. Expand the tab, then choose **Use an existing role**.
-
-   1. Select the `LambdaS3Role` you created earlier.
-
-1. Choose **Create Event Function**.
-
-### Configure Amazon S3 to invoke the Event Function
-
-For your Lambda Event Function to run when you upload an image to your source bucket, you need to configure a trigger for your function. You can configure the Amazon S3 trigger using either the console or the AWS CLI.
-
-> [!IMPORTANT]
-> This procedure configures the Amazon S3 bucket to invoke your function every time that an object is created in the bucket. Be sure to configure this only on the source bucket. If your Lambda Event Function creates objects in the same bucket that invokes it, your function can be [invoked continuously in a loop](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway). This can result in un expected charges being billed to your AWS account.
-
-#### AWS Management Console
-
-**To configure the Amazon S3 trigger (console)**
-
-1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console and choose your function (`CreateThumbnail`).
-
-1. Choose **Add trigger**.
-
-1. Select **S3**.
-
-1. Under **Bucket**, select your source bucket.
-
-1. Under **Event types**, select **All object create events**.
-
-1. Under **Recursive invocation**, select the check box to acknowledge that using the same Amazon S3 bucket for input and output is not recommended. You can learn more about recursive invocation patterns in Lambda by reading [Recursive patterns that cause run-away Lambda functions](https://serverlessland.com/content/service/lambda/guides/aws-lambda-operator-guide/recursive-runaway) in Serverless Land.
-
-1. Choose **Add**.
-
-   When you create a trigger using the Lambda console, Lambda automatically creates a [resource based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) to give the service you select permission to invoke your function.
-
 ### Clean up your resources
 
 You can now delete the resources that you created for this tutorial, unless you want to retain them. By deleting AWS resources that you're no longer using, you prevent unnecessary charges to your AWS account.
-
-**To delete the Lambda Event Function**
-
-1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
-
-1. Select the Event Function that you created.
-
-1. Choose **Actions**, **Delete**.
-
-1. Type **confirm** in the text input field and choose **Delete**.
 
 **To delete the policy that you created**
 
@@ -298,12 +231,11 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: in the permissions policy of both tabs (console and AWS CLI) the `s3:GetObject` permission is limited to `arn:aws:s3:::amzn-s3-demo-source-bucket/*` and the `s3:PutObject` permission to `arn:aws:s3:::amzn-s3-demo-source-bucket-resized/*` (the two buckets created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets). The statement for `arn:aws:logs:*:*:*` is unchanged.
 - Corrected from the official docs: the source says "AWSLambdaS3Policy"; https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) shows `LambdaS3Policy`, the policy name that the "Create a permissions policy" steps of the same page give (`aws iam create-policy --policy-name LambdaS3Policy`).
-- Omitted: the "Create the Event Function deployment package" section (the Node.js and Python handler examples, the `npm install sharp@0.32.6` and `pip install` steps and the .zip steps), the "To upload the Event Function code (console)" procedure, the AWS CLI tab of "Create the Lambda Event Function", the introductions of that section and of its console procedure, and the parts of the page that describe or test the handler: the introduction (what the function outputs, the list of tutorial steps and its closing paragraph), the sentence of the prerequisites on Python and Node.js tools, the section "Upload a test image to your source bucket" (used only by the tests), and the sections "Test your Lambda Event Function with a dummy event" and "Test your Event Function using the Amazon S3 trigger". The Node.js handler reads only the first record (`Records[0]`) of the S3 event and returns without an error when a step fails, the sharp binary is installed for the build machine, the Python handler leaves its files in `/tmp`, and the Python package is built for Python 3.12 while the AWS CLI command creates the function with `python3.14`; fixing them would need code and steps that are not in the source.
+- Omitted: the "Create the Event Function deployment package" section (the Node.js and Python handler examples, the `npm install sharp@0.32.6` and `pip install` steps and the .zip steps), the sections "Create the Lambda Event Function" and "Configure Amazon S3 to invoke the Event Function", the "To delete the Lambda Event Function" procedure, and the parts of the page that describe or test the handler: the introduction (what the function outputs, the list of tutorial steps and its closing paragraph), the sentence of the prerequisites on Python and Node.js tools, the section "Upload a test image to your source bucket" (used only by the tests), and the sections "Test your Lambda Event Function with a dummy event" and "Test your Event Function using the Amazon S3 trigger". The Node.js handler reads only the first record (`Records[0]`) of the S3 event and returns without an error when a step fails, the sharp binary is installed for the build machine, the Python handler leaves its files in `/tmp`, and the Python package is built for Python 3.12 while the AWS CLI command creates the function with `python3.14`; fixing them would need code and steps that are not in the source, and without a handler the function and its S3 trigger would not create thumbnails.
 - Omitted: the AWS CLI tab of "Create two Amazon S3 buckets". Its commands pass `LocationConstraint=us-east-1`, and the `BucketLocationConstraint` enum of the Amazon S3 API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/s3/service/2006-03-01/s3-2006-03-01.json`) has no `us-east-1` value.
-- Omitted: the AWS CLI tab of "Configure Amazon S3 to invoke the Event Function". Its `notification.json` subscribes to `s3:ObjectCreated:Put` only, while the console tab selects **All object create events**.
 - Omitted: the sentence "If you want to use the AWS CLI to complete the tutorial, install the latest version of the AWS Command Line Interface." of the prerequisites (its link target is empty in the source); the installation steps follow under "Install the AWS Command Line Interface".
-- Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test images to the source bucket and the function writes thumbnails to the destination bucket, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
-- Caution: the clean-up deletes the policy `LambdaS3Policy` before the execution role `LambdaS3Role` that it is attached to. The steps use the IAM console; for the `DeletePolicy` API, the IAM API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/iam/service/2010-05-08/iam-2010-05-08.json`) states "Before you can delete a managed policy, you must first detach the policy from all users, groups, and roles that it is attached to."
+- Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
+- Caution: the clean-up deletes the policy `LambdaS3Policy` before the execution role `LambdaS3Role` that it is attached to. The steps use the IAM console, and the console procedure "To delete a customer managed policy" of the IAM User Guide (https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-delete-console.html, retrieved 2026-12-02) has no detach step; for the `DeletePolicy` API, the IAM API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/iam/service/2010-05-08/iam-2010-05-08.json`) states "Before you can delete a managed policy, you must first detach the policy from all users, groups, and roles that it is attached to."
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
 
 ## Related

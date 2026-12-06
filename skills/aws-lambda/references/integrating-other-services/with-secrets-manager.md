@@ -39,73 +39,6 @@ Common scenarios for using Secrets Manager with Lambda include:
 
 The AWS parameters and secrets Lambda extension uses a simple HTTP interface compatible with any Lambda runtime. By default, it caches secrets for 300 seconds (5 minutes) and can hold up to 1,000 secrets. You can [customize these settings with environment variables](https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#lambda-secrets-manager-env-vars).
 
-#### Use Secrets Manager in a Lambda Event Function
-
-This section assumes that you already have a Secrets Manager secret. To create a secret, see [Create an AWS Secrets Manager secret](https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html).
-
-##### Create the Event Function
-
-1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
-
-1. Choose **Create Event Function**.
-
-1. Select **Author from scratch**.
-
-1. For **Function name**, enter **secret-retrieval-demo**.
-
-1. Choose your preferred **Runtime**.
-
-1. Choose **Create Event Function**.
-
-##### Add the extension
-
-**To add the AWS Parameters and Secrets Lambda extension as a layer**
-
-1. In the function's **Code** tab, scroll down to **Layers**.
-
-1. Choose **Add a layer**.
-
-1. Select **AWS layers**.
-
-1. Choose **AWS-Parameters-and-Secrets-Lambda-Extension**.
-
-1. Select the latest version.
-
-1. Choose **Add**.
-
-##### Add permissions
-
-**To add Secrets Manager permissions to your execution role**
-
-1. Choose the **Configuration** tab, and then choose **Permissions**.
-
-1. Under **Role name**, choose the link to your execution role. This link opens the role in the IAM console.  
-
-1. Choose **Add permissions**, and then choose **Create inline policy**.  
-
-1. Choose the **JSON** tab and add the following policy. For `Resource`, enter the ARN of your secret.
-
-   *JSON*
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Statement": [
-           {
-               "Effect": "Allow",
-               "Action": "secretsmanager:GetSecretValue",
-               "Resource": "{{arn:aws:secretsmanager:us-east-1:{{111122223333}}:secret:SECRET_NAME}}"
-           }
-       ]
-   }
-   ```
-
-1. Choose **Next**.
-
-1. Enter a name for the policy.
-
-1. Choose **Create policy**.
-
 ### Using the parameters utility from Powertools for AWS Lambda
 
 The parameters utility from Powertools for AWS Lambda provides a unified interface for retrieving secrets from multiple providers including Secrets Manager, parameter store, and AppConfig. It handles caching, transformations, and provides a more integrated development experience compared to the extension approach.
@@ -207,8 +140,6 @@ To use the Parameters utility, you need to:
 
 1. Configure any optional settings through [environment variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html).
 
-The required IAM permissions are the same as for the extension approach. The utility automatically handles caching and API calls to Secrets Manager based on your configuration.
-
 ## Options / Props
 
 ### Environment variables
@@ -231,9 +162,7 @@ The AWS Parameters and Secrets Lambda extension uses the following default setti
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Omitted: the "Create the deployment package" section (its introduction and the Python and Node.js procedures with their handler examples and `requirements.txt`), the "To upload the deployment package" procedure and the "Test the Event Function" section. Both handlers insert the secret name into the `secretId` query string without URL encoding and read `SecretString` without checking the HTTP status code of the response, and both log the value of the secret; fixing them would need code that is not in the source.
-- Omitted: the "Working with secret rotation" section. It presents the `AWSCURRENT` or `AWSPREVIOUS` staging labels as one of "two options to ensure your function uses the latest secret value", but it does not state whether a request with `versionStage` bypasses the extension cache, whose time-to-live is set by `SECRETS_MANAGER_TTL` (see the environment variables table).
-- Caution: the inline policy example grants `secretsmanager:GetSecretValue` on one secret ARN; keep `Resource` limited to the secret that the function reads.
+- Omitted: the subsection "Use Secrets Manager in a Lambda Event Function" (the deployment packages with the Python and Node.js handlers, function creation, the extension layer, the inline policy and the test), the paragraph that refers to its permissions ("The required IAM permissions are the same as for the extension approach. ..."), and the "Working with secret rotation" section. Both handlers insert the secret name into the `secretId` query string without URL encoding, read `SecretString` without checking the HTTP status code of the response, and log the value of the secret; the rotation section presents the `AWSCURRENT` or `AWSPREVIOUS` staging labels as one of "two options to ensure your function uses the latest secret value" without stating whether a request with `versionStage` bypasses the extension cache. Fixing them would need code or text that is not in the source.
 - Mechanical change (MD051): the in-page fragment links (`#lambda-secrets-manager-env-vars`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#<fragment>); the wording is unchanged.
 
 ## Related
