@@ -131,20 +131,6 @@ To send logs from CloudWatch Logs to Amazon S3, you need to create a subscriptio
    aws logs create-log-group --log-group-name my-logs --log-group-class DELIVERY --region REGION_NAME
    ```
 
-1. `PutSubscriptionFilter` to set up destination
-
-   Adapted (not in the official docs): the line-continuation backslashes missing at the end of the lines of the command were added so that the command runs as one command.
-
-   ```bash
-   aws logs put-subscription-filter \
-   --log-group-name my-logs \
-   --filter-name my-lambda-delivery \
-   --filter-pattern "" \
-   --destination-arn arn:aws:s3:::amzn-s3-demo-bucket2 \
-   --role-arn arn:aws:iam::123456789012:role/CWLtoS3Role \
-   --region REGION_NAME
-   ```
-
 ### Sending Lambda Event Function logs to Amazon S3
 
 In the Lambda console, you can send Event Function logs directly to Amazon S3 after creating a new Event Function. To do this, complete these steps:
@@ -189,9 +175,9 @@ For detailed instructions on setting up cross-account logging, including require
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#using-cwl-subscription-filter-lambda-s3`, `#logging-s3-permissions`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.html#<fragment>); the wording is unchanged.
-- Corrected from the official docs: the source writes the `put-subscription-filter` command on several lines without line-continuation backslashes, which a shell runs as separate commands; a backslash was added at the end of each line except the last (https://awscli.amazonaws.com/v2/documentation/api/latest/reference/logs/put-subscription-filter.html, retrieved 2026-12-06, shows the options `--log-group-name`, `--filter-name`, `--filter-pattern`, `--destination-arn`, `--role-arn` as parts of one command).
-- Adapted (not in the official docs): the `put-subscription-filter` command has a backslash at the end of each line but the last, and the `create-role` command and its JSON output are in two fences.
-- Source inconsistency: the source uses an Amazon S3 bucket ARN (`arn:aws:s3:::amzn-s3-demo-bucket2`) as the `--destination-arn` of `put-subscription-filter`; https://awscli.amazonaws.com/v2/documentation/api/latest/reference/logs/put-subscription-filter.html (retrieved 2026-12-06) states that "Currently, the supported destinations are:" and lists an Amazon Kinesis stream, a logical destination, a Kinesis Data Firehose delivery stream and a Lambda function, and does not list Amazon S3. The Amazon CloudWatch Logs User Guide, Log classes (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html, retrieved 2026-12-06), states that "Use the `Delivery` log class only for delivering AWS Lambda logs to store in Amazon S3 or Amazon Data Firehose", and the steps above create the log group with `--log-group-class DELIVERY`. The AWS CDK API Reference for `aws-cdk-lib.aws_logs` (https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_logs-readme.html, retrieved 2026-12-06) states that "The CloudWatch Logs Delivery log class is used to deliver logs to a destination such as Amazon S3 or Amazon Data Firehose (for example, Lambda vended logs). A Delivery log group does not store log events itself; it forwards them to a destination configured through a subscription filter." None of the pages above states that a `Delivery` log group cannot use an Amazon S3 bucket as the subscription filter destination, so the commands, the permissions policy and the destination are kept as written in the source.
+- Adapted (not in the official docs): the `create-role` command and its JSON output are in two fences (the source shows the output inside the command fence).
+- Omitted: step 5 of the source procedure ("`PutSubscriptionFilter` to set up destination") and its `aws logs put-subscription-filter` command, so the procedure above ends before the subscription filter is created. The source command sends the subscription filter to an Amazon S3 destination (`--destination-arn arn:aws:s3:::amzn-s3-demo-bucket2`), and https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html (retrieved 2026-12-06) states for `destinationArn` that "Currently, the supported destinations are:" and lists an Amazon Kinesis stream, a logical destination, a Kinesis Data Firehose delivery stream and a Lambda function, not Amazon S3. Fixing the example would need steps that are not in the source (a Firehose stream and its permissions), so the whole command was omitted. The Lambda console steps in "Sending Lambda Event Function logs to Amazon S3" above are kept as written in the source.
+- Source inconsistency: the Amazon CloudWatch Logs User Guide, Log classes (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html, retrieved 2026-12-06), states that "Use the `Delivery` log class only for delivering AWS Lambda logs to store in Amazon S3 or Amazon Data Firehose", and the AWS CDK API Reference for `aws-cdk-lib.aws_logs` (https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_logs-readme.html, retrieved 2026-12-06) states that "A Delivery log group does not store log events itself; it forwards them to a destination configured through a subscription filter."; neither page shows a `put-subscription-filter` command with an Amazon S3 destination, so no command for it is given on this page.
 - Distance: this page configures Amazon S3 as a log destination of AWS Lambda; for Cloudflare R2 see `cloudflare-storage`, for Google Cloud Storage `gcp-storage`, and for Supabase Storage `supabase`.
 
 ## Related
