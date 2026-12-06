@@ -111,3 +111,11 @@
 | Tasks for AWS Step Functions (part 2 of 2) | [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) is a web service that enables you to coordinate the components of distributed applications and microservices using visual workflows. | [aws-stepfunctions-tasks-2.md](./aws-stepfunctions-tasks-2.md) |
 | Amazon CloudWatch Synthetics Construct Library | Amazon CloudWatch Synthetics allow you to monitor your application by generating **synthetic** traffic. | [aws-synthetics.md](./aws-synthetics.md) |
 | Cloud Assembly Schema | This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aws-cdk) project. | [cloud-assembly-schema.md](./cloud-assembly-schema.md) |
+| AWS CDK Custom Resources | This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aws-cdk) project. | [custom-resources.md](./custom-resources.md) |
+| Cloud Executable API | This module is part of the [AWS Cloud Development Kit](https://github.com/aws/aws-cdk) project. | [cx-api.md](./cx-api.md) |
+| AWS Lambda Layer with AWS CLI | This module exports a single class called `AwsCliLayer` which is a `lambda.Layer` that bundles the AWS CLI. | [lambda-layer-awscli.md](./lambda-layer-awscli.md) |
+| AWS Lambda Layer with the NPM dependency proxy-agent | This module exports a single class called `NodeProxyAgentLayer` which is a `lambda.Layer` that bundles the NPM dependency [`proxy-agent`](https://www.npmjs.com/package/proxy-agent). | [lambda-layer-node-proxy-agent.md](./lambda-layer-node-proxy-agent.md) |
+| CDK Pipelines (part 1 of 2) | A construct library for painless Continuous Delivery of CDK applications. | [pipelines-1.md](./pipelines-1.md) |
+| CDK Pipelines (part 2 of 2) | A construct library for painless Continuous Delivery of CDK applications. | [pipelines-2.md](./pipelines-2.md) |
+| AWS Region-Specific Information Directory | Some information used in CDK Applications differs from one AWS region to another, such as service principals used in IAM policies, S3 static website endpoints, ... | [region-info.md](./region-info.md) |
+| Triggers | Triggers allows you to execute code during deployments. | [triggers.md](./triggers.md) |
