@@ -39,7 +39,7 @@ For more information and examples, see [list-access-points-for-directory-buckets
 The following example shows how you can use the REST API to list your access points.
 
 ```http
-GET /v20180820/directoryaccesspoint?directoryBucket={{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3&maxResults={{maxResults}} HTTP/1.1
+GET /v20180820/accesspointfordirectory?directoryBucket={{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3&maxResults={{maxResults}} HTTP/1.1
 Host: s3express-control.{{region}}.amazonaws.com 
 x-amz-account-id: {{111122223333}}
 ```

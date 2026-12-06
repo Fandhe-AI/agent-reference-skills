@@ -59,8 +59,8 @@ Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is writ
 
 ```bash
 aws s3control list-tags-for-resource \
---account-id {{111122223333}} \
---resource-arn arn:aws:s3express:{{us-east-1}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3 \
+--account-id {{444455556666}} \
+--resource-arn arn:aws:s3express:{{us-east-1}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3
 ```
 
 **Response - tags present:**

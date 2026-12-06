@@ -18,14 +18,14 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
         "userIdentity": {
           "type": "AssumedRole",
           "principalId": "{{AROAIDPPEZS35WEXAMPLE:AssumedRoleSessionName}}",
-          "arn": "arn:aws:sts::{{111122223333assumed-role/RoleToBeAssumed/MySessionName}}",
+          "arn": "arn:aws:sts::{{111122223333}}:assumed-role/{{RoleToBeAssumed}}/{{MySessionName}}",
           "accountId": "{{111122223333}}",
           "accessKeyId": "{{AKIAIOSFODNN7EXAMPLE}}",
           "sessionContext": {
             "sessionIssuer": {
               "type": "Role",
               "principalId": "{{AROAIDPPEZS35WEXAMPLE}}",
-              "arn": "arn:aws:iam::{{111122223333:role/RoleToBeAssumed}}",
+              "arn": "arn:aws:iam::{{111122223333}}:role/{{RoleToBeAssumed}}",
               "accountId": "{{111122223333}}",
               "userName":"{{RoleToBeAssumed}}"
             },
@@ -69,12 +69,12 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
           "resources": [
             {
               "type": "AWS::S3Express::Object",
-              "ARNPrefix": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
+              "ARNPrefix": "arn:aws:s3express:{{us-west-2}}:{{111122223333}}:bucket/{{bucket-base-name--usw2-az1}}--x-s3"
             },
             {
               "accountId": "111122223333",
               "type": "AWS::S3Express::DirectoryBucket",
-              "ARN": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
+              "ARN": "arn:aws:s3express:{{us-west-2}}:{{111122223333}}:bucket/{{bucket-base-name--usw2-az1}}--x-s3"
              }
            ],               
            "eventType": "AwsApiCall",
@@ -99,7 +99,7 @@ The following example shows a CloudTrail log file example that demonstrates the 
         "userIdentity": {
           "type": "AssumedRole",
           "principalId": "{{AROAIDPPEZS35WEXAMPLE:AssumedRoleSessionName}}",
-          "arn": "arn:aws:sts::{{111122223333assumed-role/RoleToBeAssumed/MySessionName}}",
+          "arn": "arn:aws:sts::{{111122223333}}:assumed-role/{{RoleToBeAssumed}}/{{MySessionName}}",
           "accountId": "{{111122223333}}",
           "accessKeyId": "AKIAI44QH8DHBEXAMPLE",
           "sessionContext": {
@@ -137,12 +137,12 @@ The following example shows a CloudTrail log file example that demonstrates the 
           "resources": [
             {
               "type": "AWS::S3Express::Object",
-              "ARNPrefix": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
+              "ARNPrefix": "arn:aws:s3express:{{us-west-2}}:{{111122223333}}:bucket/{{bucket-base-name--usw2-az1}}--x-s3"
             },
             {
               "accountId": "111122223333",  
               "type": "AWS::S3Express::DirectoryBucket",
-              "ARN": "arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3"
+              "ARN": "arn:aws:s3express:{{us-west-2}}:{{111122223333}}:bucket/{{bucket-base-name--usw2-az1}}--x-s3"
              }
            ],               
            "eventType": "AwsApiCall",
@@ -276,7 +276,7 @@ Adapted (not in the official docs): the real-looking account ID of the source is
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-log-files.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-log-files.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source's lifecycle `DeleteObjects` log examples uses an account ID that looks like a real account ID; the example uses the placeholder account ID `111122223333` that the other examples use.
-- Caution: the log examples are illustrative and several do not parse as JSON as written (for example the missing comma after `"accessKeyId": "AKIAI44QH8DHBEXAMPLE"`, the unquoted `{{"bucket-base-name--usw2-az1}}--x-s3"` value and the keys without quotes in the `DeleteObjects` example); the `arn` placeholders such as `{{111122223333assumed-role/RoleToBeAssumed/MySessionName}}` are kept as in the source.
+- Adapted (not in the official docs): the source's log examples are not valid JSON as written (missing comma after `"accessKeyId"`, an unquoted `bucket-base-name` value, unquoted keys in the `DeleteObjects` example) and its ARN placeholders drop the `:` after the account ID in STS ARNs and the `bucket/` prefix in S3 Express ARNs; the examples here are corrected to valid JSON, and the ARNs follow the formats in `references/iam-actions/s3express.md`.
 - Caution: the `DeleteObjects` lifecycle examples show the host names `gamma.lifecycle.s3.amazonaws.com` and `amzn-s3-demo-bucket--use2-az2--x-s3.gamma.use2-az2.express.s3.aws.dev` as in the source; they are not endpoints to call (see `s3-express-regions-and-zones.md` for the Regional and Zonal endpoints).
 - Corrected from the official docs: the CloudTrail examples are not valid JSON as written (a missing closing quote on `userName`, a `.` instead of `,` after `bucketName`, `{{"...}}` placeholders whose quote sits inside the braces, missing commas after `accessKeyId` and `accountId`, a doubled quote before `Mar 20`, a trailing comma after `credentials`, and a `DeleteObjects` example without the opening brace and with unquoted keys and single-quoted keys). They are written with the same values as valid JSON.
 

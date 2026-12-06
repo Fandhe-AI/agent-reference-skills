@@ -62,7 +62,7 @@ Adapted (not in the official docs): the ARN prefix `arn:aws::s3express:` is writ
 
 ```bash
 aws s3control tag-resource \
---account-id {{111122223333}} \
+--account-id {{444455556666}} \
 --resource-arn arn:aws:s3express:{{region}}:{{444455556666}}:accesspoint/{{my-access-point}}--{{use1-az4}}--xa-s3 \
 --tags "Key={{key1}},Value={{value1}}"
 ```
@@ -88,7 +88,6 @@ aws s3control tag-resource \
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tag-add.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tag-add.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): the source writes the ARN as `arn:aws::s3express:...` (two colons after `aws`); the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) gives the resource ARN formats `arn:${Partition}:s3express:${Region}:${Account}:accesspoint/${AccessPointName}` and `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`, so the examples use `arn:aws:s3express:...`.
-- Caution: the CLI example passes a directory bucket ARN (`bucket/prefix--{{use1-az4}}--x-s3`) as `--resource-arn` although this page is about tagging an access point; the access point ARN format in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, retrieved 2026-12-01) is `arn:${Partition}:s3express:${Region}:${Account}:accesspoint/${AccessPointName}`.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 
