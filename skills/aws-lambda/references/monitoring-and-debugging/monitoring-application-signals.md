@@ -20,9 +20,8 @@ You can attach this layer in one-click by [enabling Application Signals](https:/
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
 
 ```
-aws lambda update-function-configuration \
-  --function-name {{my-function}} \
-  --environment {{"Variables={BUCKET=amzn-s3-demo-bucket,KEY=file.txt}"}}
+aws lambda get-function-configuration \
+  --function-name {{my-function}}
 ```
 
 ### Pricing
@@ -93,7 +92,7 @@ To make the most out of your integration with Application Signals, you can creat
 - Mechanical change (MD051): the in-page fragment links (`#monitoring-application-signals-console`, `#monitoring-application-signals-runtimes`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/monitoring-application-signals.html#<fragment>); the wording is unchanged.
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the **Topics** list (links to the sections of this page).
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that sets environment variables of an Event Function is shown here, because the page says that enabling Application Signals adds the `AWS_LAMBDA_EXEC_WRAPPER` environment variable to the Event Function.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that reads the current configuration of an Event Function is shown here. Run it before changing environment variables, because the `update-function-configuration` command replaces the entire `Variables` structure (configuration-envvars page); to keep `AWS_LAMBDA_EXEC_WRAPPER` and the other existing variables, include all existing values in the request.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
