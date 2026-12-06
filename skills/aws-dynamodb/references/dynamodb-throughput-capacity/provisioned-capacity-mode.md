@@ -53,7 +53,6 @@ DynamoDB auto scaling actively manages provisioned throughput capacity for table
 With DynamoDB auto scaling, a table or a global secondary index can increase its provisioned read and write capacity to handle sudden increases in traffic, without request throttling. When the workload decreases, DynamoDB auto scaling can decrease the throughput so that you don't pay for unused provisioned capacity.
 
 > [!NOTE]
-> If you use the AWS Management Console to create a table or a global secondary index, DynamoDB auto scaling is enabled by default.
 > You can manage auto scaling settings at any time by using the console, the AWS CLI, or one of the AWS SDKs. For more information, see [Managing throughput capacity automatically with DynamoDB auto scaling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html).
 
 #### Utilization rate
@@ -91,6 +90,7 @@ aws dynamodb update-table --table-name Music \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/reserved-capacity.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/reserved-capacity.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Reserved capacity" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes provisioned capacity mode and the borrowed `update-table` command changes a table's provisioned read and write capacity units.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Omitted: the first line of the Note callout in the auto scaling section ("If you use the AWS Management Console to create a table or a global secondary index, DynamoDB auto scaling is enabled by default.") is omitted because its claim that creating a table or a global secondary index in the AWS Management Console enables DynamoDB auto scaling by default could not be verified against an official page that states what the console default selects; the Developer Guide also states "On-demand mode is the default and recommended throughput option for most DynamoDB workloads." (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html, retrieved 2026-12-06).
 
 ## Related
 

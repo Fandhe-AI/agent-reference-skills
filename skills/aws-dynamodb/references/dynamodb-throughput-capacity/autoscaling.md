@@ -11,7 +11,6 @@ Many database workloads are cyclical in nature, while others are difficult to pr
 Amazon DynamoDB auto scaling uses the AWS Application Auto Scaling service to dynamically adjust provisioned throughput capacity on your behalf, in response to actual traffic patterns. This enables a table or a global secondary index (GSI) to increase its provisioned read and write capacity to handle sudden increases in traffic, without throttling. When the workload decreases, Application Auto Scaling decreases the throughput so that you don't pay for unused provisioned capacity.
 
 > [!NOTE]
-> If you use the AWS Management Console to create a table or a global secondary index, DynamoDB auto scaling is enabled by default. You can modify your auto scaling settings at any time. For more information, see [Using the AWS Management Console with DynamoDB auto scaling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.html).
 > When you delete a table or global table replica then any associated scalable targets, scaling polices, or CloudWatch alarms are not automatically deleted with it.
 
 With Application Auto Scaling, you create a *scaling policy* for a table or a global secondary index. The scaling policy specifies whether you want to scale read capacity or write capacity (or both), and the minimum and maximum provisioned capacity unit settings for the table or index.
@@ -99,6 +98,7 @@ aws application-autoscaling register-scalable-target \
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes DynamoDB auto scaling and the borrowed command registers the table's write capacity as a scalable target with Application Auto Scaling.
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Omitted: the first line of the Note callout ("If you use the AWS Management Console to create a table or a global secondary index, DynamoDB auto scaling is enabled by default. You can modify your auto scaling settings at any time. For more information, see [Using the AWS Management Console with DynamoDB auto scaling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.html).") is omitted because its claim that creating a table or a global secondary index in the AWS Management Console enables DynamoDB auto scaling by default could not be verified against an official page that states what the console default selects; the Developer Guide also states "On-demand mode is the default and recommended throughput option for most DynamoDB workloads." (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html, retrieved 2026-12-06).
 
 ## Related
 

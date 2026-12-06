@@ -6,8 +6,6 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoSca
 
 ## Signature / Usage
 
-When you use the AWS Management Console to create a new table, Amazon DynamoDB auto scaling is enabled for that table by default. You can also use the console to enable auto scaling for existing tables, modify auto scaling settings, or disable auto scaling.
-
 > [!NOTE]
 > For more advanced features like setting scale-in and scale-out cooldown times, use the AWS Command Line Interface (AWS CLI) to manage DynamoDB auto scaling. For more information, see [Using the AWS CLI to manage DynamoDB auto scaling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html).
 
@@ -16,40 +14,6 @@ When you use the AWS Management Console to create a new table, Amazon DynamoDB a
 In AWS Identity and Access Management (IAM), the AWS managed policy `AmazonDynamoDBFullAccess` provides the required permissions for using the DynamoDB console. However, for DynamoDB auto scaling, users require additional permissions.
 
 To set up a user for DynamoDB console access and DynamoDB auto scaling, create a role and add the **AmazonDynamoDBFullAccess** policy to that role. Then assign the role to a user.
-
-### Creating a new table with auto scaling enabled
-
-> [!NOTE]
-> DynamoDB auto scaling requires the presence of a service-linked role (`AWSServiceRoleForApplicationAutoScaling_DynamoDBTable`) that performs auto scaling actions on your behalf. This role is created automatically for you. For more information, see [Service-linked roles for Application Auto Scaling](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-service-linked-roles.html) in the*Application Auto Scaling User Guide*.
-
-**To create a new table with auto scaling enabled**
-
-1. Open the DynamoDB console at [https://console.aws.amazon.com/dynamodb/](https://console.aws.amazon.com/dynamodb/).
-
-1. Choose **Create table**.
-
-1. On the **Create table** page, enter the **Table name** and primary key details.
-
-1. If you choose **Default settings**, auto scaling is enabled in the new table.
-
-   Otherwise, choose **Customize settings** and do the following to specify custom settings for the table:
-
-   1. For **Table class**, keep the default selection of **DynamoDB Standard**.
-
-   1. For **Read/write capacity settings**, keep the default selection of **Provisioned**, then do the following:
-
-      1. For **Read capacity**, make sure **Auto scaling** is set to **On**.
-
-      1. For **Write capacity**, make sure **Auto scaling** is set to **On**.
-
-      1. For **Read capacity** and **Write capacity**, set your desired scaling policy for the table and, optionally, all global secondary indexes of the table.
-         - **Minimum capacity units** – Enter your lower boundary for the auto scaling range.
-         - **Maximum capacity units** – Enter your upper boundary for the auto scaling range.
-         - **Target utilization** – Enter your target utilization percentage for the table.
-> [!NOTE]
-> If you create a global secondary index for the new table, the index's capacity at time of creation will be the same as your base table's capacity. You can change the index's capacity in the table's settings after you create the table.
-
-1. Choose **Create table**. This creates your table with the auto scaling parameters you specified.
 
 ### Enabling DynamoDB auto scaling on existing tables
 
@@ -111,6 +75,7 @@ aws application-autoscaling put-scaling-policy \
 - Omitted: the Important callout after the permissions paragraph ("To delete an auto scaling-enabled table, `application-autoscaling:*` permissions are required. The AWS managed policy `DynamoDBFullAccess` includes such permissions.") is omitted because its permission claim could not be verified against an official source: no official page checked (the DynamoDB Developer Guide, the Application Auto Scaling User Guide identity-based policy examples at https://docs.aws.amazon.com/autoscaling/application/userguide/security_iam_id-based-policy-examples.html, and the AWS Managed Policy Reference; retrieved 2026-12-06) states the permissions required to delete an auto scaling-enabled table, and the JSON policy document of `AmazonDynamoDBFullAccess` (policy version v15, https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess.html, retrieved 2026-12-06) grants seven individual `application-autoscaling` actions, not `application-autoscaling:*`.
 - Caution: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-security-iam.awsmanpol.html (retrieved 2026-12-06, update dated April 28, 2025) states that the `AmazonDynamoDBFullAccess` policy "has been replaced by a scoped-down policy named `AmazonDynamoDBFullAccess_v2`" and that "The `AmazonDynamoDBFullAccess` policy is deprecated and is no longer recommended". The body keeps the policy name that this page uses.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Omitted: the opening paragraph of the page ("When you use the AWS Management Console to create a new table, Amazon DynamoDB auto scaling is enabled for that table by default. You can also use the console to enable auto scaling for existing tables, modify auto scaling settings, or disable auto scaling.") and the whole "Creating a new table with auto scaling enabled" subsection (its Note on the service-linked role, the procedure "To create a new table with auto scaling enabled", which says "If you choose **Default settings**, auto scaling is enabled in the new table." and "For **Read/write capacity settings**, keep the default selection of **Provisioned**", and its Note on global secondary index capacity) are omitted because their claims about what the console selects by default could not be verified against an official page that states what the console default selects; the Developer Guide also states "On-demand mode is the default and recommended throughput option for most DynamoDB workloads." (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html, retrieved 2026-12-06). The procedure is omitted as a whole because without that step it no longer creates a table with auto scaling enabled. See https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.html#AutoScaling.Console.NewTable for the source procedure.
 
 ## Related
 
