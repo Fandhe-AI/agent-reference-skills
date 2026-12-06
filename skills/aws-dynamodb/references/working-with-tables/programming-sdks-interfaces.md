@@ -30,7 +30,7 @@ Many AWS SDKs provide a document interface, allowing you to perform data plane o
 
 The following Java program uses the document interface of the AWS SDK for Java. The program creates a `Table` object that represents the `Music` table, and then asks that object to use `GetItem` to retrieve a song. The program then prints the year that the song was released.
 
-The `software.amazon.dynamodb.document.DynamoDB` class implements the DynamoDB document interface. Note how `DynamoDB` acts as a wrapper around the low-level client (`AmazonDynamoDB`).
+The `com.amazonaws.services.dynamodbv2.document.DynamoDB` class implements the DynamoDB document interface. Note how `DynamoDB` acts as a wrapper around the low-level client (`AmazonDynamoDB`).
 
 ### Object persistence interfaces that work with DynamoDB
 
@@ -123,6 +123,7 @@ def update_dynamodb_table_warm_throughput(
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.SDKs.Interfaces.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HigherLevelInterfaces.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Higher-level programming interfaces" (decision 2026-12-02).
+- Corrected from the official docs: the class name is `com.amazonaws.services.dynamodbv2.document.DynamoDB` (the AWS SDK for Java v1 document API, which wraps `AmazonDynamoDB`); an earlier revision of this page used a nonexistent `software.amazon.dynamodb.document.DynamoDB` package.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes the low-level interface of the AWS SDKs and the borrowed fence uses the low-level `boto3` client to call `UpdateTable`.
 - The source page contains only Java programs, so after the Java code blocks are dropped only the prose of the page remains; sentences that refer to the Java programs are kept verbatim.

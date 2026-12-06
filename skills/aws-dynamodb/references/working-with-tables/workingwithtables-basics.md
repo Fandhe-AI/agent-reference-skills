@@ -237,7 +237,7 @@ aws dynamodb update-table --table-name Music \
 ```
 
 > [!NOTE]
-> When you issue an `UpdateTable` request, the status of the table changes from `AVAILABLE` to `UPDATING`. The table remains fully available for use while it is `UPDATING`. When this process is completed, the table status changes from `UPDATING` to `AVAILABLE`.
+> When you issue an `UpdateTable` request, the status of the table changes from `ACTIVE` to `UPDATING`. The table remains fully available for use while it is `UPDATING`. When this process is completed, the table status changes from `UPDATING` to `ACTIVE`.
 
 **Example**
 The following AWS CLI example shows how to modify a table's read/write capacity mode to on-demand mode.
@@ -332,6 +332,7 @@ The most cost-effective table class for your table depends on your table's expec
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Working with tables" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.tableclasses.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.tableclasses.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Considerations when choosing a table class in DynamoDB" (decision 2026-12-02).
 - The commands that delete resources (`aws dynamodb delete-table --table-name Music`) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / target arguments as written. Deleting a table is an unrecoverable operation.
+- Corrected from the official docs: the `UpdateTable` note says the table status changes between `AVAILABLE` and `UPDATING`, but `AVAILABLE` is not a `TableStatus` value; the valid value is `ACTIVE` (as in this page's `CreateTable` text, where `TableStatus` changes from `CREATING` to `ACTIVE`).
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related

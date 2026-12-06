@@ -36,6 +36,8 @@ The following AWS CLI example shows you how to update your DynamoDB table's warm
 
 1. Run the `update-table` operation on your DynamoDB table.
 
+   Adapted (not in the official docs): the global secondary index values are raised from 88 / 77 to 15000 / 5000, because warm throughput can only be increased and the values must exceed the index's existing warm throughput (12000 / 4000 in the check example of this skill).
+
    ```
    aws dynamodb update-table \
        --table-name GameScores \
@@ -278,6 +280,7 @@ def update_dynamodb_table_warm_throughput(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the global secondary index `WarmThroughput` of the CLI example (88 / 77) is raised to 15000 / 5000; warm throughput cannot be decreased, and the original values are lower than the index warm throughput shown in [check-warm-throughput](./check-warm-throughput.md) and [create-table-warm-throughput](./create-table-warm-throughput.md).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 

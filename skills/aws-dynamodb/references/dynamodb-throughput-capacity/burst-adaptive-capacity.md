@@ -36,25 +36,17 @@ If your application drives disproportionately high traffic to one or more items,
 
 If your application drives consistently high traffic to a single item, adaptive capacity might rebalance your data so that a partition contains only that single, frequently accessed item. In this case, DynamoDB can deliver throughput up to the partition maximum of 3,000 RCUs and 1,000 WCUs to that single item’s primary key. Adaptive capacity will not split item collections across multiple partitions of the table when there is a [local secondary index](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html) on the table.
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput-scenarios.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html
 
 ```
-"ProvisionedThroughput":
-    {
-        "ReadCapacityUnits": 4000,
-        "WriteCapacityUnits": 8000
-    }
-"WarmThroughput":
-    {
-        "ReadUnitsPerSecond": 30000,
-        "WriteUnitsPerSecond": 10000
-    }
+aws dynamodb update-table --table-name Music \
+    --provisioned-throughput ReadCapacityUnits=20,WriteCapacityUnits=10
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput-scenarios.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes burst and adaptive capacity beyond the provisioned throughput and the borrowed fence shows a table's `ProvisionedThroughput` next to the `WarmThroughput` it can instantly accommodate.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because adaptive capacity works only while traffic stays within the table's total provisioned capacity and the borrowed `update-table` command sets a table's provisioned read and write capacity units.
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 
 ## Related
