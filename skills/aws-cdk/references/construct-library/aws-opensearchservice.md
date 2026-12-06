@@ -422,11 +422,13 @@ const domain = new Domain(this, 'Domain', {
 
 UltraWarm nodes can be enabled to provide a cost-effective way to store large amounts of read-only data.
 
+Adapted (not in the official docs): `masterNodes` is 3 instead of 2, because the OpenSearch Service configuration API rejects two dedicated master nodes.
+
 ```ts
 const domain = new Domain(this, 'Domain', {
   version: EngineVersion.OPENSEARCH_1_0,
   capacity: {
-    masterNodes: 2,
+    masterNodes: 3,
     warmNodes: 2,
     warmInstanceType: 'ultrawarm1.medium.search',
   },
@@ -437,11 +439,13 @@ const domain = new Domain(this, 'Domain', {
 
 Cold storage can be enabled on the domain. You must enable UltraWarm storage to enable cold storage.
 
+Adapted (not in the official docs): `masterNodes` is 3 instead of 2, because the OpenSearch Service configuration API rejects two dedicated master nodes.
+
 ```ts
 const domain = new Domain(this, 'Domain', {
   version: EngineVersion.OPENSEARCH_1_0,
   capacity: {
-    masterNodes: 2,
+    masterNodes: 3,
     warmNodes: 2,
     warmInstanceType: 'ultrawarm1.medium.search',
   },
@@ -625,6 +629,7 @@ const domain = new Domain(this, 'Domain', {
 
 - Not pinned: the "Migrating to OpenSearch" link keeps the official URL under `docs.aws.amazon.com/cdk/api/latest/`, which tracks the latest CDK version rather than v2.278.0; the pinned-tag source does not host that v1-era page.
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_opensearchservice-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Adapted (not in the official docs): the UltraWarm and Cold storage examples set `masterNodes: 3` instead of 2; https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_ClusterConfig.html (retrieved 2026-12-06) says of `DedicatedMasterCount` "This number must be greater than 2 and not 4, otherwise you receive a validation exception.", and the developer guide (https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html, retrieved 2026-12-06) says "Never choose an even number of dedicated master nodes."
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::OpenSearchService::Application, CfnDomain ↔ AWS::OpenSearchService::Domain
 - Caution: `removalPolicy: RemovalPolicy.DESTROY` in the examples deletes the domain when the stack is deleted or the resource is replaced; keep the default retain policy for data you need.
