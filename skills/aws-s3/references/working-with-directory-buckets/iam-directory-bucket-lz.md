@@ -29,7 +29,7 @@ The following condition key can be used to further refine the conditions under w
 
 | API operations | Policy actions | Description | Condition key | Description | Type |
 | --- | --- | --- | --- | --- | --- |
-|  [Zonal endpoint API operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.html)  |  s3express:CreateSession  | Grants permission to create a session token, which is used for granting access to all Zonal endpoint API operations, such as `CreateSession`, `HeadBucket`, `CopyObject`, `PutObject`, and `GetObject`. |  s3express:AllAccessRestrictedToLocalZoneGroup  | Filters all access to the bucket unless the request originates from the AWS Local Zone network border groups provided in this condition key. <br />**Values:** Local Zone network border group value  |  String  |
+|  [Zonal endpoint API operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.html)  |  s3express:CreateSession  | Grants permission to create a session token, which is used for granting access to Zonal endpoint API operations, such as `PutObject` and `GetObject`. |  s3express:AllAccessRestrictedToLocalZoneGroup  | Filters all access to the bucket unless the request originates from the AWS Local Zone network border groups provided in this condition key. <br />**Values:** Local Zone network border group value  |  String  |
 
 ### Example policies
 
@@ -152,6 +152,7 @@ Adapted (not in the official docs): an `Allow` statement for `s3express:*` is ad
 - All four example policies are `Deny` statements. In them `"Principal": "*"`, `"Resource": "*"` and `s3express:*` set the scope of the denial on purpose, and the `StringNotEqualsIfExists` condition on `s3express:AllAccessRestrictedToLocalZoneGroup` limits it to requests that do not come from the listed Local Zone network border group. Replace the placeholder value with your own network border group.
 - Adapted (not in the official docs): the SCP example denies `s3express:CreateSession` instead of `s3express:*`.
 - Adapted (not in the official docs): the VPC endpoint policy example has an added `Allow` statement (`Principal` `*`, `Action` `s3express:*`, `Resource` `*`) ahead of the source's `Deny` statement, because a custom endpoint policy with only a `Deny` statement denies everything by default. The `Allow` statement is intentionally broad; narrow the principals, actions and resources for real use.
+- Corrected from the official docs: the source lists `CreateSession`, `HeadBucket` and `CopyObject` among operations authorized by the session token; `HeadBucket` and `CopyObject` are authenticated with IAM credentials rather than the `CreateSession` temporary credentials (`s3express:CreateSession` permission is still required to call them), so they are removed from the list here.
 
 ## Related
 

@@ -28,7 +28,7 @@ Use the following procedure to create a gateway endpoint that connects to S3 Exp
 
 1. For **VPC**, choose the VPC in which to create the endpoint.
 
-1. For **Route tables**, choose the route table on your Local Zone to be used by the endpoint. After the endpoint is created, a route record will be added to the route table that you select in this step.
+1. For **Route tables**, choose the route table associated with the VPC subnets of the clients that will use the endpoint. After the endpoint is created, a route record will be added to the route table that you select in this step.
 
 1. For **Policy**, choose **Full access** to allow all operations by all principals on all resources over the VPC endpoint. Otherwise, choose **Custom** to attach a VPC endpoint policy that controls the principals' permissions to perform actions on resources over the VPC endpoint.
 
@@ -53,6 +53,7 @@ aws s3api list-directory-buckets --region {{us-east-1}}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutorial-endpoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutorial-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a command that uses the Regional endpoint to list directory buckets once the gateway endpoint exists. The Local Zone `s3express:AllAccessRestrictedToLocalZoneGroup` policy is not used here, because that condition key applies only to Local Zones, not to Availability Zones.
+- Corrected from the official docs: the source says to choose "the route table on your Local Zone", which is Local Zone wording copied into this Availability Zone tutorial; a gateway endpoint adds its route to the route tables of the VPC subnets that access it, so the instruction is changed to the route table associated with the client subnets.
 
 ## Related
 

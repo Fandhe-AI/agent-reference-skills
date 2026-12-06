@@ -84,7 +84,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutoria
    - To choose from a list of available KMS keys, choose **Choose from your AWS KMS keys**, and choose your **KMS key** from **Available AWS KMS keys**.
 
      Only your customer managed keys appear in this list. The AWS managed key (`aws/s3`) isn't supported in directory buckets. For more information about customer managed keys, see [Customer keys and AWS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-mgmt) in the *AWS Key Management Service Developer Guide*.
-   - To enter the KMS key ARN or alias, choose **Enter AWS KMS key ARN**, and enter your KMS key ARN or alias in **AWS KMS key ARN**.
+   - To enter the KMS key ID or ARN, choose **Enter AWS KMS key ARN**, and enter your KMS key ID or ARN in **AWS KMS key ARN**.
    - To create a new customer managed key in the AWS KMS console, choose **Create a KMS key**.
 
      For more information about creating an AWS KMS key, see [Creating keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html) in the *AWS Key Management Service Developer Guide*.
@@ -126,6 +126,7 @@ aws s3api create-bucket \
 <!-- markdownlint-enable MD037 -->
 - Adapted (not in the official docs): trailing `\` line-continuation characters are added to the multi-line `aws s3api create-bucket` command, which the source writes without them.
 - Corrected from the official docs: the source says Bucket Keys are always enabled with default encryption "SSE-S3"; the next paragraph of the same page and https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys) show that Bucket Keys apply to SSE-KMS, so SSE-S3 is changed to SSE-KMS here.
+- Corrected from the official docs: the source says to enter the KMS key "ARN or alias"; `KMSMasterKeyID` in the `ServerSideEncryptionByDefault` shape (see `aws-s3` `references/api/s3/shapes-2.md`) states that directory buckets support only a key ID or key ARN and do not support aliases, so "alias" is replaced with "ID" here.
 
 ## Related
 
