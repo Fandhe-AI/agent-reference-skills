@@ -5,14 +5,14 @@
 #   bash declared-deps.sh --rate-limit
 #   bash declared-deps.sh --print-filter [--table JSON]
 # 役割: gh api + jq のコマンドをプロンプトで転記するとバックスラッシュが半減する（`\\b` が `\b` になり判定が黙って壊れる）ため、フィルタ本体を lib/declared-deps-lib.sh に置きハッシュで固定する
-# --numbers: 各イシューの本文を `gh api repos/<repo>/issues/<N>`（REST の core 枠。GraphQL 枠を消費しない）で 1 件ずつ読み、整数だけに正規化した 1 行 JSON {"number": N, "deps": [...], "sig": S} を出す。
+# --numbers: 全イシューの本文を GraphQL のエイリアスで 1 回（`gh api graphql`・読み取りの query だけ）に読み、取得できなければ `gh api repos/<repo>/issues/<N>`（REST の core 枠）で 1 件ずつ読み直し、整数だけに正規化した 1 行 JSON {"number": N, "deps": [...], "sig": S} を出す。
 #   sig は number と deps から計算した検査値（ホストが同じ式で再計算して照合する）。成功した行だけを出し、失敗したイシューは行を出さず標準エラーへ `FAILED #N`（空の宣言と取り違えない。欠落はホストの全件照合が検出して再試行する）。
 #   本文（非信頼データ）は出力しない。--repo を省くと gh が現在のリポジトリを使う。--table は兄弟のタスク ID の表（ホストの siblingTaskTableFor。省くと表なし）
 # --input-sha256（必須）: sha256("declared-deps\n" + numbers + "\n" + repo + "\n" + table)（repo と table は省けば空文字・末尾改行なし）。受け取った引数から計算し直し、不一致なら
 #   gh を呼ぶ前に標準エラーへ INPUT_MISMATCH を出して exit 2（転記で --table・--repo・番号が落ちると、sig はつじつまが合ったまま兄弟の依存が解決されない・別リポジトリの同じ番号を読む。期待値は出力しない = 転記し直しで通せない）
-# --rate-limit: gh api rate_limit の core 枠を {"remaining":…,"resetAt":"…","waitSeconds":…} で出す（待機はホストが行う）。--print-filter: jq フィルタをそのまま出す（ネットワークを使わない。確認とテスト用）
+# --rate-limit: gh api rate_limit の core 枠と graphql 枠のうち残量の少ない方を {"remaining":…,"resetAt":"…","waitSeconds":…} で出す（待機はホストが行う）。--print-filter: jq フィルタをそのまま出す（ネットワークを使わない。確認とテスト用）
 # 終了コード: 0 完了（--numbers は一部が FAILED でも 0。判定はホストの全件照合）/ 2 使い方の誤り・INPUT_MISMATCH / 3 gh が無い・入力のハッシュを計算できない。--rate-limit は gh の終了コードをそのまま返す
-# 自衛: gh api の GET（REST）だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。互換: macOS（bash 3.2）と Linux
+# 自衛: gh api の GET と GraphQL の query だけ。書き込み・マージ・設定変更は含まない。ファイルを作らない。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -121,6 +121,26 @@ fi
 
 filter=$(dd_filter "${table}")
 if [ "${have_repo}" -eq 1 ]; then repo_path=${repo}; else repo_path='{owner}/{repo}'; fi
+
+# 主経路: 全番号の本文を GraphQL 1 回（エイリアス）で読む。評価は gh の --jq（gojq）の中で行う（システムの jq とは正規表現エンジンが違うため、1 件ずつの経路と同じ評価器にする）。
+# 失敗・形の崩れ・行数の不一致は、標準出力（本文を含み得る）を捨てて 1 件ずつの経路へ倒れる。成功したときだけ全件の行を出す
+expected_lines=$(printf '%s' "${numbers}" | tr ',' '\n' | grep -c '')
+gq=$(dd_gql_query "${numbers}")
+gjq=$(dd_gql_jq "${numbers}" "${table}")
+gql_out=""
+if [ "${have_repo}" -eq 1 ]; then
+  gql_out=$(gh api graphql -f query="${gq}" -f owner="${repo%%/*}" -f name="${repo#*/}" --jq "${gjq}" 2>/dev/null </dev/null) && gql_rc=0 || gql_rc=1
+else
+  gql_out=$(gh api graphql -f query="${gq}" -F owner='{owner}' -F name='{repo}' --jq "${gjq}" 2>/dev/null </dev/null) && gql_rc=0 || gql_rc=1
+fi
+# 行数は空でない行だけを数える（空の出力は printf で 1 行になり、番号が 1 件のとき expected_lines と一致して空行を出して終わってしまう）。1 件ごとの行は JSON なので空行にならない
+if [ "${gql_rc}" -eq 0 ] && [ "$(printf '%s\n' "${gql_out}" | grep -c '.')" -eq "${expected_lines}" ]; then
+  printf '%s\n' "${gql_out}"
+  exit 0
+fi
+gql_out=""
+echo "declared-deps: GraphQL で取得できなかったため 1 件ずつ REST で取り直す" >&2
+
 oldifs=${IFS}
 IFS=,
 # shellcheck disable=SC2086  # dd_valid_numbers が数字とカンマだけと確かめた値の意図した単語分割

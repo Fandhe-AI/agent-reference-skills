@@ -3,7 +3,7 @@
 #
 # ツリー取得の出力（ノードごとの TSV 行）から検査値を作る定義。ホスト（implement-issue-tree.src.js の treeRowDigestLine / treeNodesDigest）は
 # 同じ定義を JavaScript で計算し直して照合する。定義を変えるときは両方と tests/fetch-tree-unit.test.mjs の表を同時に直す。
-# 役割: structSha256（構造 5 欄だけ）・title の表示形（制御文字を半角スペースへ）・行ダイジェスト・nodesSha256・入力の束縛 inputSha256・
+# 役割: GraphQL 一括取得のクエリ組み立て・応答の正規化 jq・バッチの切り出し（ft_gql_* / ft_batch_size）・structSha256（構造 5 欄だけ）・title の表示形（制御文字を半角スペースへ）・行ダイジェスト・nodesSha256・入力の束縛 inputSha256・
 #       第 7 欄 optinTests（opt-in テスト宣言）の抽出・正規化の jq 定義と optinSha256・ページ分割（ft_page_*。大きなツリーの TSV を 1 回の出力に収まる単位に分ける）
 # - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は stdout と return 値。set -e / set -u / trap / exit は置かない。signed-output.sh（so_sha256）を先に source する
 # - 互換: macOS（bash 3.2）と Linux。連想配列・mapfile・GNU 専用フラグを使わない
@@ -54,6 +54,78 @@ ft_is_count() {
 # 取得した子の件数がそのノードの subIssuesTotal と一致するか。$1 = 期待、$2 = 実際。
 ft_count_ok() {
   ft_is_count "$1" && ft_is_count "$2" && [ "$1" = "$2" ]
+}
+
+# GraphQL の一括取得（fetch-tree.sh の主経路）。親ごとのエイリアス p0・p1… に subIssues を並べ、1 回の問い合わせで複数の親の子を読む。
+# - 1 回の問い合わせの上限: 親 FT_GQL_ALIASES 個・子の見込み合計 FT_GQL_NODES 件（本文を含むので応答の大きさを抑える。1 親は subIssues の 1 ページ 100 件まで）
+# - クエリに直に埋めるのは検査済みの正の整数（親の番号）だけ。owner・name・ページ送りのカーソルは GraphQL 変数で渡す
+FT_GQL_ALIASES=20
+FT_GQL_NODES=100
+FT_GQL_SUBS_FIELDS='pageInfo{hasNextPage endCursor}nodes{number state title body subIssuesSummary{total}}'
+
+# $1 = root（ルートの属性とリポジトリ名つき・p0 の 1 件）/ children（$2 の番号を p0.. に並べる）/ cont（$2 の 1 件の続きのページ。変数 $c0）。stdout へクエリ文字列。
+ft_gql_query() {
+  local kind=$1 nums=${2-} n i=0 head body='' sel
+  head='query($owner:String!,$name:String!'
+  [ "${kind}" != cont ] || head="${head},\$c0:String!"
+  head="${head}){repository(owner:\$owner,name:\$name){"
+  case "${kind}" in
+    root)
+      is_uint "${nums}" || return 1
+      body="p0:issue(number:${nums}){number state title body subIssuesSummary{total} repository{nameWithOwner} subIssues(first:100){${FT_GQL_SUBS_FIELDS}}}"
+      ;;
+    cont)
+      is_uint "${nums}" || return 1
+      body="p0:issue(number:${nums}){subIssues(first:100,after:\$c0){${FT_GQL_SUBS_FIELDS}}}"
+      ;;
+    children)
+      sel="subIssues(first:100){${FT_GQL_SUBS_FIELDS}}"
+      for n in ${nums}; do
+        is_uint "${n}" || return 1
+        body="${body}p${i}:issue(number:${n}){${sel}} "
+        i=$((i + 1))
+      done
+      [ "${i}" -ge 1 ] || return 1
+      ;;
+    *) return 1 ;;
+  esac
+  printf '%s%s}}' "${head}" "${body}"
+}
+
+# GraphQL の応答を、親ごとの 1 行へ正規化する jq（引数 $nums = 親の番号の配列、$root = ルートの問い合わせか）。
+# 行: 親番号 TAB hasNextPage TAB "c" + endCursor TAB リポジトリ名（root 以外は -）TAB 親自身の REST 形（root 以外は -）TAB 子の REST 形の配列（compact JSON）
+# 子と親自身は REST の応答と同じ形 {number, state, title, body, sub_issues_summary:{total}} に写し、JQ_ROW（fetch-tree.sh）をそのまま使う。
+# state は OPEN → open・CLOSED → closed だけを写し、ほかは error（小文字も通さない）。errors・data の欠落・null ノード・型の崩れは jq の error（= 呼び出し側は REST へ倒れる）
+FT_JQ_GQL='def gstate: if . == "OPEN" then "open" elif . == "CLOSED" then "closed" else error("bad-state") end;
+def gitem: if type == "object" and has("body") and (.subIssuesSummary | type) == "object" then {number, state: (.state | gstate), title, body, sub_issues_summary: {total: .subIssuesSummary.total}} else error("bad-node") end;
+if (.errors // null) != null then error("errors") else . end
+| .data.repository as $r | if ($r | type) != "object" then error("no-repo") else . end
+| range(0; $nums | length) as $i | $r["p" + ($i | tostring)] as $p
+| if ($p | type) != "object" or ($p.subIssues | type) != "object" or ($p.subIssues.nodes | type) != "array" or ($p.subIssues.pageInfo | type) != "object" or ($p.subIssues.pageInfo.hasNextPage | type) != "boolean" or ($p.subIssues.pageInfo.endCursor | type) != "string" and $p.subIssues.pageInfo.endCursor != null then error("bad-parent") else . end
+| [($nums[$i] | tostring), ($p.subIssues.pageInfo.hasNextPage | tostring), "c" + ($p.subIssues.pageInfo.endCursor // ""), (if $root then ($p.repository.nameWithOwner | if type == "string" then . else error("bad-repo") end) else "-" end), (if $root then ($p | gitem | tojson) else "-" end), ([$p.subIssues.nodes[] | gitem] | tojson)] | join("\t")'
+
+# カーソルの形（GraphQL の endCursor は base64 風。許可文字と長さで縛る）。
+ft_gql_cursor_ok() {
+  case "$1" in
+    '' | *[!A-Za-z0-9+/=_-]*) return 1 ;;
+  esac
+  [ "${#1}" -le 200 ]
+}
+
+# $1 = 待ち行列（空白区切りの番号）、$2 = " 番号:総数 " の表。先頭から何個の親を 1 回の問い合わせへ入れるかを stdout へ（最低 1 個）。
+ft_batch_size() {
+  local n e w k=0 nodes=0
+  for n in $1; do
+    e=${2#*" ${n}:"}
+    e=${e%% *}
+    ft_is_count "${e}" || e=100
+    w=${e}
+    [ "${w}" -le 100 ] || w=100
+    if [ "${k}" -ge 1 ] && { [ "${k}" -ge "${FT_GQL_ALIASES}" ] || [ $((nodes + w)) -gt "${FT_GQL_NODES}" ]; }; then break; fi
+    k=$((k + 1))
+    nodes=$((nodes + w))
+  done
+  printf '%s' "${k}"
 }
 
 # 行ダイジェストの行テキスト: number TAB parent TAB siblingIndex TAB state TAB subIssuesTotal TAB sha256hex(title)。

@@ -552,6 +552,39 @@ merge 監視ループ（`runMergeLoop`）は「強制スレッド再走査の救
 
 `roundTimeoutExecReason`（ループ外で宣言・ラウンド先頭で `''` へリセット）が出所を運ぶ。宣言をループ外に置く理由は `forceThreadRescanBudgetUsed`（延長ラッチ・ラウンドを跨いで**保持する**契約）と同じ「ループ内宣言だと毎ラウンド初期化される」ためではなく、choke point・一過性 reason 分岐・ラウンド先頭リセットの 3 箇所すべてから同一変数を参照・代入する必要があるという JS のスコープ上の都合にすぎない。むしろ意味は逆で、この変数は**ラウンドを跨いで保持してはならない**（リセットを落とすと前ラウンドの merge-exec 由来 reason が今ラウンドの monitor 由来 timeout へ漏れ、`blocked` が静かに `failed` へ化ける）。一過性 reason 分岐（`head-moved` / `checks-not-green` / `merge-failed`）は分岐条件の**リテラル** `execReason` のみを代入し、エージェント自己申告の自由テキスト（`execSummaryText`）は代入しない（A03 インジェクション対策。分類入力に未検証文字列を混入させない）。`dev/implement-issue-tree/tests/merge-loop-rescan.test.mjs` の構造アサーションがリセット位置・代入内容の両方を固定する。
 
+## PR を取り残さないための停止と分類
+
+fix では直せない理由で止まる PR が、fix の回数を空費したり、止まった理由が分からないまま open で残ったりしないようにする。どのゲートも **止める向き（fix を呼ばない・新規着手を控える）にだけ働き**、マージ判定（merge-exec の自己取得）には何も渡さない。止めた PR は `blocked`（halt 非カウント・次のランで monitoring から再開）で終端し、分類を状態ファイルの項目の `strandedKind` と返却値 `strandedPrs` に載せる。
+
+### base 側の失敗のゲート（`args.baseRedGate`）
+
+- **既定と限界**: 既定は false（opt-in）。`true` を指定したランだけで働き、未指定・`false` では観測・集計・新規着手の控え・状態ファイルの `baseRedChecks` の読み戻しを行わない。判定が名前の一致だけの近似で、無関係な PR の同名チェックの失敗にも当たるため、#1113 で base 上の失敗の証拠による判定へ設計し直す予定。以下は `true` のときの挙動
+- **背景**: 依存に新しい advisory が出るなど、base 側の理由で全 PR の同じチェックが落ちることがある。fix は依存の更新などをできない（承認が要る）ので、PR ごとに fix が回数の上限まで空回りし、新規着手も止まらなかった。
+- **起動の合図**: monitor が needs-fix で `failedChecks`（失敗したチェックの名前）を申告した、または `baseFailureSuspected: true` を返したときだけ観測する。申告が無いラウンド（旧エージェント出力を含む）は従来どおり。`failedChecks` は件数・長さの上限を schema に置かない（大きな CI マトリクスの needs-fix が schema 検証で落ち、monitor の結果ごと失われてゲートが走らなくなるのを防ぐ。ホストは 1 件以上かだけを見る）。
+- **数える値**: 合図のあと、fix の前に `observe-pr.sh --mode failed-checks` の署名済み封筒（`merge:failed-checks:#N`。haiku・取り直しは sonnet）で HEAD の不合格のチェック名を取り直す。monitor の申告の名前は数えない。名前は check-run の `name` と commit status の `context` で、`checks --until settled` と同じ分類・重複排除（`lib/observe-checks-lib.sh`）。封筒に入れるのは安全な文字集合（先頭が英数字・英数字と空白 `. _ : / ( ) + , = @ # [ ] -`・100 文字以内）に合う名前だけで、合わないものは `unsafe` に数えるだけにする。
+- **判定**: 名前ごとに落ちた PR の集合を持つ。PR を観測するたびにその PR の分を今回の名前に置き換え、monitor がその PR の CI の通過（`ready`、または CI が通ったうえで未解決スレッドだけが残る `unresolved-comments`）を観測したら、その PR の分だけを集合から外す（直った PR を数え続けない。他の PR の記録は消さない）。ラン開始時には、前のランで `base-red` として止めた PR（blocked・保存済みの `baseRedChecks`・open の issue だけ）の分を集合へ読み戻す（再開した最初の PR が単独に数えられて fix を呼び、最後は `maxFixes` で `failed` になるのを防ぐ。読み戻しは止める向きにだけ働き、マージ判定には何も渡さない）。読み戻されるのは止めた PR 自身の記録だけで、判定を成立させた他の PR（修正上限で止まった PR 等）の観測は残らないので、保存済みの停止が 1 件でも、再開したその PR（保存済みの PR 番号が一致する blocked・`base-red`）が保存済みと同じ名前のチェックで落ち続けていれば `base-red` の停止を維持する（`carriedBaseRedChecks`。名前は安全な形の 5 件まで）。同じ名前が `BASE_RED_MIN_PRS`（2）件以上の PR で落ちていたら base 側の失敗とみて、その PR を fix を起動せず `blocked`（`base-red`）で止める。最初に落ちた 1 件はその時点では判定できないので fix へ進む（1 回は使う）。2 件目以降は fix を使わない。最初の PR も次の needs-fix で同じ判定に当たる。
+- **新規着手の控え**: 判定したら `baseRedHold` を立て、実装の新規着手を控える（halt とは別。再開・verify-close は止めない）。未着手のノードの note に理由が出る。控えは、控えの対象のチェックで落ちていた PR の CI が同じランで通った（`ready`・`unresolved-comments`）とき、そのチェックで落ちている PR が 2 件未満になれば解除する（まだ 2 件以上で落ちているチェックがあればその分に絞って続ける）。控えの対象のチェックで落ちていなかった PR（パスフィルタで同じチェックを走らせない PR 等）の通過では解除せず、他の PR の失敗の記録も消さない（`baseRedHoldAfterPass`）。
+- **誤検知**: 無関係な PR が同じ名前のチェック（lint・test 等）をそれぞれの変更で同時に落としている場合も一致する。止める向きにだけ働き、次のランで monitoring から再開する。続くなら `baseRedGate` を `false`（既定）に戻す。
+- **観測できないとき**: 封筒の照合・取得・形の失敗はゲートを飛ばして従来どおり fix へ進む（このゲートは空回りを省くためのもので、止めないときの最悪は従来の挙動 = fix の上限で有界）。
+
+### 対象外と記録したスレッドだけが残った PR
+
+- **背景**: fix が `outOfScopeComments` に記録したスレッドは返信も resolve もしないので、マージ条件（全スレッドの resolve）を満たさない。記録済みの threadId はログの重複を省くのにしか使われず、同じスレッドで fix が繰り返し起動された。
+- **判定**: monitor の全件の観測（`unresolved-comments` で一覧が 1〜19 件。`isFullThreadScan`）で、未解決スレッドの threadId がすべて記録済み（`outOfScopeSeen`）なら、fix を起動せず `blocked`（`out-of-scope-threads`）で止める。fix の回数の上限判定より前に置く。一覧が上限の 20 件で切れていて全件が記録済みのときは、全件の観測ではない（一覧の外に別の未解決スレッドが残り得る）が、記録済みを外すと fix に渡す指摘が空になるので、`unresolved-comments` に限り同じ分類で止める（理由に「上限で切れた」と書く）。`needs-fix` は CI の失敗の要約が残るので止めない。止める理由と `strandedPrs` の `threads` に、検証を通った URL と記録の理由を載せる。
+- **入力から外す**: 記録済みと未記録が混ざるときは、記録済みのスレッドを fix の入力（`finding.unresolvedComments`）から外し、外した threadId だけをプロンプトに示す。
+- **信頼境界**: 記録は fix の自己申告なので、止める向きにだけ使う。monitor・merge-exec には従来どおり渡さない。P0/P1・セキュリティを対象外にしない方針は fix の手順にあり、ホストは重要度を読まない。
+
+### 観測の失敗の再試行（`args.observeRetryWaitSeconds`）
+
+- **背景**: 監視中に gh の check-runs の取得が続けて失敗すると、監視エージェントが `blocked` を返し、その PR はそのランで止まった。
+- **合図**: monitor の `blocked` / `quality` に、`observeFailed: true`（観測コマンドの取得失敗だけが理由。自己申告）が付くか、手順 2 の checks 封筒が取得失敗（`err:1`。照合を通ったスクリプトの出力）だった。
+- **動き**: `observeRetryWaitSeconds`（既定 60 秒）待ってから同じランの中で監視し直す。回数は `OBSERVE_FAIL_RETRY_MAX`（2）で、監視の回数（`monitorsLeft`）は消費しない。救済ラウンドの予約は持ち越す。上限に届いたら従来どおり `blocked` で終え、分類 `observe-failed` を返す。`unrecoverable`・`unbound` は再試行しない。
+- **信頼境界**: 合図が偽でも、監視を最大 2 回余分に回すだけ（マージ判定には関わらない）。
+
+### 止まった PR の分類（`strandedPrs`）
+
+Merge ループの終端（`failMergeTerminal`）は分類を固定語彙の 1 欄 `strandedKind`（`base-red` / `out-of-scope-threads` / `fix-budget-exhausted` / `observe-failed`。どれでもなければ `''`）として状態ファイルへ書き、monitoring 再開の同期で `''` に戻す。`base-red` の終端だけは、次のランの集計へ読み戻すチェック名（`baseRedChecks`。安全な文字集合に合う名前を 5 件まで）を 1 欄で併せて書く。それ以外のチェック名・URL・理由などの自由文は欄にせず、note と返却値にだけ載せる（読込エージェントの書き写しを増やして照合に落ちないようにするため。note を射影から外した理由と同じ）。終了時は、開始時の状態ファイルの記録に、このランで書けた `status` / `pr` / `strandedKind` の写し（`updateStateDetailed` と終了時の一括書き込みが成功した patch だけ）を重ね、issue が merged / closed でない PR を返却値 `strandedPrs` に入れる。`status` は issue 処理の状態で PR 自体の状態ではないため、PR 自体が open かは確かめていない。このランで PR の state を観測できたもの（merge-verify が MERGED を確かめたがイシューのクローズを確認できなかった PR、merge-exec が `pr-closed` を返した PR）だけを、観測値（`strandedPrState`。状態ファイルへは書かない）で一覧から除く。観測の無い項目（前のランの保存値だけのもの、monitor が CLOSED とみて止めたものなど）は除かず、閉じた PR も入り得る。状態ファイルに `pr` が無い未監視の PR（`unmonitoredPrs`）も含める。`notifyBlocked: true` のルート issue へのコメントには番号と固定の分類だけを載せる。
+
 ## opt-in テスト実行記録ゲート（Issue #495）
 
 `#[ignore]` 付きテストや opt-in の e2e ターゲットのように既定の CI・テストでは走らないテストを

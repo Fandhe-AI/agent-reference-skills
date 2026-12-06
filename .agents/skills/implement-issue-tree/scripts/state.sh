@@ -12,7 +12,7 @@
 # 出力: 標準出力の最後の 1 行が `STATE_RESULT {"ok":true}` または `STATE_RESULT {"ok":false,"reason":"…"}`（reason は固定語彙: invalid-input / no-file / rewrite-failed / changed-concurrently / no-temp。patch の内容は出さない）。書き込みの失敗を含め結果を出せたら exit 0。
 #   verify だけは STATE_RESULT を出さず封筒 {nonce, payload, sha256} を 1 行で出す（lib/state-verify-lib.sh。outcome = ok / nofile / error。壊れた・読めないファイルは nofile にせず error）
 # 終了コード: 0 結果の行（verify は封筒）を出力した / 2 使い方の誤り（結果の行なし）/ 3 jq が無い・verify の封筒を作れない
-# 自衛: 書き込み先は _/issue-trees/<正の整数>.json の 1 形だけ。rm は自分が作った一時ファイルだけ。互換: macOS（bash 3.2）と Linux
+# 自衛: 書き込み先は _/issue-trees/<正の整数>.json の 1 形だけ。一時ファイルはその隣（<file>.XXXXXX・<file>.snap.XXXXXX・<file>.in.XXXXXX）に作り、TMPDIR を使わない。rm は自分が作った一時ファイルだけ。互換: macOS（bash 3.2）と Linux
 
 set -u
 unset POSIXLY_CORRECT
@@ -109,7 +109,10 @@ case "${mode}" in
       prog=${ST_INIT_JQ}
       var=entries
     fi
-    pf=$(mktemp "${TMPDIR:-/tmp}/state-in.XXXXXX") || result no-temp
+    # 入力の一時ファイルは状態ファイルと同じディレクトリに作る（TMPDIR は tmpfs で埋まることがあり、そこでの失敗で状態を記録できなくなるため）。
+    # merge はファイルを作らないので、無ければ一時ファイルを作る前に no-file で返す（ディレクトリが無いと mktemp の失敗が no-temp に化ける）
+    [ -f "${file}" ] || result no-file
+    pf=$(mktemp "${file}.in.XXXXXX") || result no-temp
     printf '%s\n' "${body}" >"${pf}" || result no-temp
     st_rewrite "${file}" "${prog}" --slurpfile "${var}" "${pf}" --arg ts "${ts}" || rc=$?
     ;;

@@ -146,6 +146,7 @@ export const EXEC_RULES = Object.freeze([
   rule('merge:added-files(?::#\\d+)?', 'observe-pr.sh', ['added-files'], 'envelope', null),
   rule('merge:policy-paths(?::#\\d+)?', 'observe-pr.sh', ['policy-paths'], 'envelope', null),
   rule('merge:fix-overlap(?::#\\d+)?', 'observe-pr.sh', ['fix-overlap'], 'envelope', null),
+  rule('merge:failed-checks(?::#\\d+)?', 'observe-pr.sh', ['failed-checks'], 'envelope', null),
   // opt-in テスト記録ゲートは observeGate の extra.label でこの名前になる（src の observeOptinRecord）。observeGate の
   // 既定の label（merge:optin-record:#N）は使われないため表に置かない（runner-exec-rules.test.mjs が全行の到達を縛る）
   rule('optin-record-(?:verify|reverify):#\\d+', 'observe-pr.sh', ['optin-record'], 'envelope', null),

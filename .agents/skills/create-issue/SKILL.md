@@ -14,6 +14,12 @@ GitHub Issue を親子構造で作成します。
 - `gh` CLI がインストールされ、認証済みであること
 - `gh auth status` で確認できる
 
+## 書き込みの間隔
+
+GitHub のコンテンツ作成の二次制限（毎分 80 件・毎時 500 件。Web・REST・GraphQL の合計）に当たらないよう、書き込み（`gh issue create`・`gh issue edit`・`gh api --method POST`）は 1 件ずつ直列に実行し、各書き込みの直前に `sleep "${WRITE_INTERVAL_SEC:-1}"`（1 秒以上）を置く。`&` や `xargs -P` で並列にしない。`WRITE_INTERVAL_SEC` は 0〜60 の整数だけを許し（`0` は待たないのでテスト専用）、各コードブロックの先頭で検証する。
+
+二次制限の応答（HTTP 403・429 でメッセージに `secondary rate limit` を含む）を受けたら、そこで止める。作成済みの issue 番号を控え、`retry-after` があればその秒数、無ければ 60 秒以上待つ。結果が分からない書き込みは `gh issue list` や `gh issue view` で実物を確かめてから、未完了の分だけを再開する（二重に作らない）。毎時 500 件を超える量は時間を分ける。
+
 ## フロー
 
 ### Step 1: タスク内容を分析する
@@ -48,7 +54,7 @@ MILESTONE_COUNT=$(gh api "repos/{owner}/{repo}/milestones?state=all" --jq 'lengt
     でオープン中の milestone 一覧（番号と名前）を提示し、選んでもらう
   - 一覧にない新規 milestone 名を使う場合は、`gh issue create --milestone` が既存名しか
     受け付けないため、先に `gh api --method POST "repos/{owner}/{repo}/milestones" --jq .number -f "title=<名前>"`
-    で作成し、応答の番号を使う。名前はコマンド文字列へ連結せず 1 つの引数としてだけ渡し、
+    で作成し（この POST の直前にも `sleep` を置く）、応答の番号を使う。名前はコマンド文字列へ連結せず 1 つの引数としてだけ渡し、
     `'` `"` `$` バッククォート `\` を含む名前はユーザーに別名を依頼する（同名の closed milestone があると 422 になるため reopen か別名をユーザーに確認する）
   - 決定した milestone の番号（数字のみ）を控える。名前はコマンドへ書き込まない。
     コードブロックはそれぞれ別のシェルで実行され変数は引き継がれないため、下の各コードブロックの
@@ -67,6 +73,9 @@ MILESTONE_COUNT=$(gh api "repos/{owner}/{repo}/milestones?state=all" --jq 'lengt
            || { echo "milestone の取得に失敗。中止する" >&2; exit 1; } ;;
     esac
     if [[ -n "${MILESTONE}" ]]; then
+      # 書き込みどうしの間隔（秒）。0〜60 の整数だけを許す（既定 1。0 は待たないのでテスト専用）
+      case "${WRITE_INTERVAL_SEC:-1}" in [0-9]|[0-5][0-9]|60) ;; *) echo "WRITE_INTERVAL_SEC は 0〜60 の整数にする" >&2; exit 1 ;; esac
+      sleep "${WRITE_INTERVAL_SEC:-1}"
       gh issue edit <親番号> --milestone "${MILESTONE}"
     fi
     ```
@@ -90,6 +99,9 @@ if [[ -n "${MILESTONE}" ]]; then
   PARENT_ARGS+=(--milestone "${MILESTONE}")
 fi
 
+# 書き込みどうしの間隔（秒）。0〜60 の整数だけを許す（既定 1。0 は待たないのでテスト専用）
+case "${WRITE_INTERVAL_SEC:-1}" in [0-9]|[0-5][0-9]|60) ;; *) echo "WRITE_INTERVAL_SEC は 0〜60 の整数にする" >&2; exit 1 ;; esac
+sleep "${WRITE_INTERVAL_SEC:-1}"
 gh issue create "${PARENT_ARGS[@]}" \
   --body "$(cat <<'EOF'
 ## 概要
@@ -113,7 +125,7 @@ EOF
 
 ### Step 3: 子 Issue を作成する
 
-各個別タスクを子 Issue として作成する。`MILESTONE_NUMBER` は親と同じ番号を、このコードブロックの先頭にも置く:
+各個別タスクを子 Issue として 1 件ずつ直列に作成する（子が複数あっても並列にしない）。`MILESTONE_NUMBER` は親と同じ番号を、このコードブロックの先頭にも置く:
 
 ```bash
 MILESTONE_NUMBER=   # Step 1.5 で控えた番号（割り当てないなら空のまま）
@@ -130,6 +142,10 @@ if [[ -n "${MILESTONE}" ]]; then
   CHILD_ARGS+=(--milestone "${MILESTONE}")
 fi
 
+# 書き込みどうしの間隔（秒）。0〜60 の整数だけを許す（既定 1。0 は待たないのでテスト専用）
+case "${WRITE_INTERVAL_SEC:-1}" in [0-9]|[0-5][0-9]|60) ;; *) echo "WRITE_INTERVAL_SEC は 0〜60 の整数にする" >&2; exit 1 ;; esac
+# 子ごとに（題名と本文を差し替えて）繰り返す。各作成の直前に待つ
+sleep "${WRITE_INTERVAL_SEC:-1}"
 gh issue create "${CHILD_ARGS[@]}" --body "..."
 ```
 
@@ -138,10 +154,13 @@ gh issue create "${CHILD_ARGS[@]}" --body "..."
 `gh api` を使用して子 Issue を親の sub-issues に追加する。GitHub sub-issues API は **issue 番号ではなく database id** を要求するため、先に `gh api` で database id を取得してから渡す:
 
 ```bash
+# 書き込みどうしの間隔（秒）。0〜60 の整数だけを許す（既定 1。0 は待たないのでテスト専用）
+case "${WRITE_INTERVAL_SEC:-1}" in [0-9]|[0-5][0-9]|60) ;; *) echo "WRITE_INTERVAL_SEC は 0〜60 の整数にする" >&2; exit 1 ;; esac
 # 子 Issue の database id を取得する（issue 番号 {child_number} から変換）
 child_id=$(gh api "repos/{owner}/{repo}/issues/{child_number}" --jq '.id')
 
-# database id を sub_issue_id に渡して紐付ける
+# database id を sub_issue_id に渡して紐付ける。子が複数あれば 1 件ずつ直列に、各 POST の直前に待つ
+sleep "${WRITE_INTERVAL_SEC:-1}"
 gh api \
   --method POST \
   "repos/{owner}/{repo}/issues/{parent_number}/sub_issues" \
@@ -179,6 +198,7 @@ gh api "repos/{owner}/{repo}/issues/<親Issue番号>/sub_issues" --jq '.[].numbe
 
 - Issue タイトルは Conventional Commits 形式を推奨
 - 子 Issue は独立して完了できる粒度にする
+- 書き込みは直列にし、各書き込みの直前に 1 秒以上空ける（「書き込みの間隔」節）。二次制限に当たったら止めて待ち、実物を確かめて未完了の分だけ再開する
 - milestone の要否は Step 1.5 の扱いに従って確認する（milestone が 1 件も存在しないリポジトリは Step 1.5 のガードによりスキップする）。ラベルが必要な場合も別途確認する（確認の扱いは Step 1.5 と同じ）
 
 ## sandbox 環境での実行

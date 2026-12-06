@@ -13,11 +13,13 @@
 #   apply-owner-relabel.sh --issue <n> --prereq <n>[,<n>...] --expect-sha256 <64 桁の小文字 16 進>
 #   --dry-run は書き込みをせず、提示用の sha256（[題名, 本文] の jq -c 出力の SHA-256）を出す。
 #   適用では --expect-sha256 が必須で、承認時に提示した値と現在の [題名, 本文] が違えば何も書かずに止まる。
+#   書き込み（本文の追記・ラベルの除去）の直前に、環境変数 WRITE_INTERVAL_SEC（0〜60 の整数・既定 1）の秒数だけ待つ
+#   （二次制限への配慮。0 は待たない・テスト専用）。dry-run・unchanged では待たない。
 #   番号は正整数。前提は重複なし・対象自身を含めず・10 件まで。リポジトリは gh の {owner}/{repo} で解決する。
 #
 # 終了コード（stdout 最終行は result=<dry-run|applied|unchanged> issue=<n> add=<#A,#B|-> declared=<#C|-> [sha256=<hex>]）:
 #   0 成功（dry-run / applied / unchanged。applied のときだけ本文とラベルが変わり得る）
-#   1 引数の誤り（本文・ラベルとも変更なし）
+#   1 引数の誤り・WRITE_INTERVAL_SEC が 0〜60 の整数でない（本文・ラベルとも変更なし）
 #   2 前提不備（gh・jq・sha256 の手段・同梱フィルタが無い、取得失敗、PR、closed、owner:joint 付き、前提の state が不適、
 #     ラベルが無いのに前提が足りない）。変更なし
 #   3 本文へ安全に追記できない（閉じていないコードフェンス、## 前提 が複数、追記後に前提が依存として読めない）。変更なし
@@ -63,6 +65,12 @@ else
 fi
 IFS=',' read -r -a PREREQS <<< "${PREREQ_RAW}"
 (( ${#PREREQS[@]} >= 1 && ${#PREREQS[@]} <= 10 )) || die 1 "--prereq は 1〜10 件にする"
+# 書き込みどうしの間隔（秒）。字句（1〜2 桁の数字）で検査してから算術に使う。gh を呼ぶ前に拒否する
+WRITE_INTERVAL="${WRITE_INTERVAL_SEC-1}"
+[[ -n "${WRITE_INTERVAL}" ]] || WRITE_INTERVAL=1
+[[ "${WRITE_INTERVAL}" =~ ^[0-9]{1,2}$ ]] && (( 10#${WRITE_INTERVAL} <= 60 )) \
+  || die 1 "WRITE_INTERVAL_SEC は 0〜60 の整数にする（既定 1。0 は待たないのでテスト専用）"
+WRITE_INTERVAL=$((10#${WRITE_INTERVAL}))
 SEEN=','
 for P in "${PREREQS[@]}"; do
   [[ "${P}" =~ ^[1-9][0-9]*$ ]] || die 1 "--prereq の要素は正整数にする"
@@ -230,6 +238,10 @@ if (( DRY == 1 )); then
 fi
 
 # --- 7. 書き込み直前の再取得 ---
+# 書き込み（本文の追記・ラベルの除去）の前に間隔を置く。待ちは再取得の前に置き、再取得から書き込みまでの間を広げない
+if (( WRITE_INTERVAL > 0 )); then
+  sleep "${WRITE_INTERVAL}" || die 2 "書き込み前の待機に失敗した（何も書いていない）"
+fi
 KEYQ='[.title, (.body // ""), ([.labels[]? | .name | select(type == "string") | ascii_downcase] | sort), .state]'
 RE="${TMPD}/re.json"
 fetch_issue "${ISSUE}" "${RE}" || die 5 "書き込み直前に #${ISSUE} を再取得できない（何も書かない）"
@@ -249,6 +261,11 @@ if (( ADD_COUNT > 0 )); then
 fi
 
 # --- 10. ラベルの除去（追記の確認の後） ---
+# 本文を書いた後の間隔。待てなくても止めず（止めると前提だけ追記されラベルが残る）、そのまま除去する。
+# 本文を書いていない（ADD_COUNT 0）ときは、直前に待っているので重ねない
+if (( ADD_COUNT > 0 && WRITE_INTERVAL > 0 )); then
+  sleep "${WRITE_INTERVAL}" || echo "警告: 書き込みの間隔の待機に失敗した（続行する）" >&2
+fi
 gh issue edit "${ISSUE}" --remove-label "${HUMAN_LABEL}" >/dev/null 2>&1 || true
 FIN="${TMPD}/fin.json"
 if ! fetch_issue "${ISSUE}" "${FIN}"; then

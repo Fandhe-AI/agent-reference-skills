@@ -13,7 +13,7 @@
 #
 # 数え方:
 #   0. 対象リポジトリは --repo で明示された値を使い、issues/<root> が対象リポジトリの issue（PR でない）と確かめる。
-#   1. ルート直下の子を、題名によらずすべて Phase 親として扱い、その子孫を list_subs（tree-lib.sh）で再帰的にたどる
+#   1. ルート直下の子を、題名によらずすべて Phase 親として扱い、その子孫を list_subs（tree-lib.sh。先に tree_prefetch が GraphQL で数階層をまとめて読み、読み切れない分は REST）で再帰的にたどる
 #      （closed の下も辿る。別リポジトリの要素は list_subs が除く。深さ 20 まで・訪問済みは再訪しない）。
 #      限界: ルート直下にある Phase 親でない issue（題名規約外のトラッキング等）の配下も走査に入る。ルート直下の要素
 #      そのものは決定 issue の候補にしない。誤採用は、判定条件（ラベル + 題名の接頭辞）と、SKILL.md 側の
@@ -28,7 +28,7 @@
 #            2 前提不備（gh・jq・tree-lib.sh が無い）/ 3 GitHub の読み取りの失敗、応答の形の崩れ
 #            （1 件のオブジェクトでない・repository_url の欠落や形式違い・番号の食い違いを含む）
 #
-# 自衛: gh api の GET だけ。書き込みも一時ファイルも無い。bash 3.2 で動く（連想配列・mapfile は使わない）。
+# 自衛: gh api の GET と GraphQL の query（読み取り）だけ。書き込みも一時ファイルも無い。bash 3.2 で動く（連想配列・mapfile は使わない）。
 unset -f gh jq cat dirname readlink pwd cd command printf echo declare source set exit shift local
 unset -f true false : '[' break continue return export
 set +x
@@ -91,10 +91,11 @@ while [[ -L "${SCRIPT_PATH}" ]]; do
 done
 SCRIPT_DIR=$(cd -P -- "$(dirname -- "${SCRIPT_PATH}")" && pwd -P) || die 2 "スクリプトの場所を決められません。"
 unset TREE_LIB_LOADED CELL
-unset -f list_subs
+unset -f list_subs tree_prefetch
 # shellcheck source=tree-lib.sh
 source "${SCRIPT_DIR}/tree-lib.sh" 2>/dev/null || die 2 "tree-lib.sh を読み込めません。"
-declare -F list_subs >/dev/null || die 2 "読み込んだ tree-lib.sh が list_subs を定義していません。"
+declare -F list_subs >/dev/null && declare -F tree_prefetch >/dev/null \
+  || die 2 "読み込んだ tree-lib.sh が list_subs か tree_prefetch を定義していません。"
 
 # ---- 対象リポジトリ（--repo で明示。gh の解決先には頼らない）----
 HOST="${REPO%%/*}"
@@ -126,6 +127,8 @@ case "${WHY}" in
 esac
 
 # ---- 1. Phase 親と子孫の走査 ----
+# 先読み: GraphQL の入れ子の subIssues で数階層をまとめて読み、list_subs が使い回す（親シェルで 1 回。失敗しても REST で読む）
+tree_prefetch "${ROOT_NUMBER}" "${HOST}" "${SLUG}"
 # 要素は番号・state・題名・ラベルの型を確かめて取り込む（崩れていれば exit 3）。本文は取り込まない
 read_children() {
   local subs

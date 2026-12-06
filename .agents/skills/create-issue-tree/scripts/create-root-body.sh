@@ -11,6 +11,8 @@
 #           記録したリポジトリ。別のリポジトリの同じ番号のルートを更新しない）。省略時は gh の {owner}/{repo} の解決に従う
 #         引数が無ければ環境変数 ROOT_NUMBER / GRANULARITY を使う（SKILL.md の既存フロー互換）。
 #
+# 読み取り: 起点以下の sub-issues は tree_prefetch が GraphQL でまとめて読む（失敗時は list_subs の REST。tree-lib.sh）。
+#
 # 不変条件:
 #   - 表は実ツリーからのみ生成し、タイトルは非信頼データとして無害化する（tree-lib.sh の CELL）。
 #   - プレースホルダー残り・Phase 行数不一致の本文では gh issue edit を呼ばない（fail-closed）。
@@ -75,6 +77,8 @@ trap 'rm -f "${BODY_FILE}" "${SUMMARY_FILE}" "${DETAIL_FILE}"' EXIT
 BODY_FILE=$(mktemp) && SUMMARY_FILE=$(mktemp) && DETAIL_FILE=$(mktemp) \
   || die 1 "一時ファイルを作成できません。中止します。"
 
+# 読み取り専用の経路なので、ルート以下を GraphQL でまとめて先読みする（失敗しても REST で読む）
+tree_prefetch "${ROOT_NUMBER}" ${LS_ARGS[@]+"${LS_ARGS[@]}"}
 PHASES=$(list_subs "${ROOT_NUMBER}" ${LS_ARGS[@]+"${LS_ARGS[@]}"}) \
   || die 1 "ルート #${ROOT_NUMBER} の sub-issues を取得できません。中止します。"
 PHASE_COUNT=$(printf '%s' "${PHASES}" | jq 'length') \

@@ -25,6 +25,27 @@ SKILL.md「引数」表のうち説明が長い行の全文を置く。表には
 
 **`args.repo` が未指定のランでは値によらず base 取り込みは起動しない**（`args.repo` の形式不正は起動時にエラーで停止しラン自体が始まらない。`repo` 行参照）。PR が base とコンフリクト（`mergeable: CONFLICTING`。monitor の `conflicting` 経路、または merge-exec の `not-mergeable` 写像のいずれか）した際に、fix 予算（`fixCount`）を消費せず自動起動する base 取り込み専用エージェント（`baseMergePrompt`。routing 照合・fetch・merge・push の検証は `scripts/base-merge.sh` が行い、エージェントは 1 コマンドを実行して結果を転記する）の回数上限（0〜10 の整数）。`monitorsLeft` と独立の第 2 の停止性ガードとして機能する。上限到達時は `blocked` / `blockedReason: "quality"` で終端する（halt 非カウント。fixCount 上限到達時の needs-fix と異なり、上限到達後も human が PR ブランチへ直接 base を取り込んで push すればコンフリクトが解消し、次回 monitor は `conflicting` を返さずこの分岐自体を再度通らないため `unrecoverable` は使わない。blocked 終端後の再実行は monitoring として直接再開する — Recover / PR Create フェーズは通らない。baseMergeCount は上限到達値のまま引き継がれるため、上限到達後の解消には人間が PR ブランチへ base を直接取り込んで push する必要がある）。`0` は自動 base 取り込みを無効化し、コンフリクト検出時点で即 `blocked` にする明示オプトアウト（この場合も `blockedReason: "quality"`）。**負値・非整数・小数はエラーで停止**（マージゲート入力と同じ厳格さ）
 
+## `maxFixes`
+
+- 必須: 任意
+- 既定: `6`
+
+Review と Merge の fix の合計回数（`fixCount`）の上限（1〜20 の整数。範囲外・整数以外は起動時にエラーで停止）。監視の回数の上限は `max(7, maxFixes + 1)`。上限に届いた PR は分類 `fix-budget-exhausted` で状態ファイルの `strandedKind` と返却値 `strandedPrs` に載る。monitoring 再開時は保存済みの `fixCount` を（上限で切り詰めずに）引き継ぐので、上限に届いて `blocked`（未解決スレッドが残っていた `unresolved-comments` 起点）で止まった PR を続けるには値を上げて再実行する（上限を下げて再開してから戻しても、消費済みの回数は戻らない）。`needs-fix`（CI の失敗）で上限に届いた PR は `failed` で終端し、`isActiveMonitoring` の対象（`monitoring` / `blocked`）外のため、値を上げても監視は再開しない。再実行は Recover から始まり、既存の open PR を再利用して `fixCount` は 0 から数え直す（先に人が PR を直すのが基本。`recovery.md` の `fix-budget-exhausted` の行）。
+
+## `baseRedGate`
+
+- 必須: 任意
+- 既定: `false`（opt-in）
+
+base 側の失敗のゲート。名前の一致だけで判定する限界があり、#1113 で base 上の失敗の証拠による判定へ設計し直す予定のため、既定は無効。`true` のときだけ働き、未指定・`false` では観測・集計・新規着手の控え・状態ファイルの読み戻しを行わない。monitor が needs-fix で失敗したチェックを申告したとき、fix の前に `observe-pr.sh --mode failed-checks` の署名済み封筒で不合格のチェック名を取り直し、同じランで同じ名前が 2 件以上の PR で落ちていたら fix を起動せず `blocked`（分類 `base-red`）で止め、実装の新規着手を控える。PR の CI が通った（monitor の `ready`）時点で、その PR だけを集計から外す（控えは、控えの対象のチェックで落ちていた PR が通ったときだけ解く）。無関係な PR が同じ名前のチェックをそれぞれの変更で同時に落とした場合も一致するので、誤検知が続くなら `false`（または未指定）に戻す。boolean 以外はエラーで停止。設計は `automerge-design.md` の「base 側の失敗のゲート」。
+
+## `observeRetryWaitSeconds`
+
+- 必須: 任意
+- 既定: `60`
+
+監視エージェントが観測の失敗（gh の取得失敗）だけを理由に `blocked` / `quality` を返したとき（`observeFailed: true`、または手順 2 の checks 封筒の取得失敗）、監視し直す前に待つ秒数（0〜600 の整数。範囲外・整数以外は起動時にエラーで停止）。監視し直すのは 2 回までで、監視の回数は消費しない。上限に届いたら従来どおり `blocked` で終え、分類 `observe-failed` を返す。
+
 ## `repo`
 
 - 必須: 任意（`maxBaseMerges > 0` で base 取り込みを使うなら実質必須）
@@ -46,7 +67,7 @@ SKILL.md「引数」表のうち説明が長い行の全文を置く。表には
 
 API 残量ゲート（Issue #1022）。REST の core と GraphQL の残量を、ラン開始時・新規着手と monitoring 再開の前（dispatch の周回ごとに 1 回まで）・ラン終了時に読む（`gh api rate_limit`。core 枠は消費しない）。
 
-- `rateLimitCoreMin` / `rateLimitGraphqlMin`: 軸ごとの残量の下限（0〜100000 の整数）。下回ると新規着手と monitoring 再開を保留する。実行中ノードの完了は優先し、実行中がある間は待たない。`0` でその軸のゲートを無効にする（残量の記録は続ける）。
+- `rateLimitCoreMin` / `rateLimitGraphqlMin`: 軸ごとの残量の下限（0〜100000 の整数）。下回ると新規着手と monitoring 再開を保留する。実行中ノードの完了は優先し、実行中がある間は待たない。`0` でその軸のゲートを無効にする（残量の記録は続ける）。既定 500 の妥当性とラン開始時の取得の消費は [api-rate-limit.md](api-rate-limit.md) の「ラン開始時の取得の消費」節。
 - `rateLimitMaxWaitSeconds`: 実行中が 0 のときの復帰待ちに、1 ランで使える**合計**秒数（0〜14400 の整数）。1 回の待ちは「復帰までの秒 + 5 秒・下限 30 秒」で、1 ランで 8 回まで。超えるなら待たずに新規着手を止め、返却値 `apiRate.stopped` と未着手の note に理由・残量・下限・再開可能時刻を返す。`0` は待たずに即停止。
 - 範囲外・非整数・文字列は**起動時エラーで停止**する（エージェントを 1 回も呼ばない）。
 - 待ちは `fixCount`・`monitorsLeft`・連続失敗・依存宣言の attempt などの再試行の回数に数えない。

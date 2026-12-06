@@ -26,6 +26,13 @@
     "boolean 以外": "エラーで停止する（誤記を黙って読み替えない）"
   },
   "_maxBaseMerges": "PR が base とコンフリクト（mergeable: CONFLICTING）した際に自動起動する base 取り込み専用エージェントの回数上限（0〜10 の整数。省略時 3）。fixCount（レビュー指摘対応）とは独立の予算軸で、品質問題ではないため fixCount を消費しない（Issue #441）。0 は自動 base 取り込みを無効化し、コンフリクト検出時点で即 blocked にする。ただし repo が未指定のランでは maxBaseMerges の値によらず起動しない（repo の形式不正は起動時エラーで停止しラン自体が始まらない。PR #443 codex P0）",
+  "_maxFixes": "Review と Merge の fix の合計回数の上限（1〜20 の整数。省略時 6）。上限に届いた PR は返却値 strandedPrs で分類 fix-budget-exhausted として返す",
+  "_baseRedGate": {
+    "true": "base 側の失敗のゲートを有効にする（opt-in。名前の一致だけで判定する限界があり、#1113 で設計し直す予定）。同じランで同じ名前のチェックが 2 件以上の PR で落ちたら、fix を呼ばずに blocked（base-red）で止め、新規着手を控える",
+    "未指定 / false": "ゲートを無効にする（既定）。観測も集計も新規着手の控えも状態ファイルの読み戻しも行わず、従来どおり fix へ進む",
+    "boolean 以外": "エラーで停止する（誤記を黙って読み替えない）"
+  },
+  "_observeRetryWaitSeconds": "監視が観測の失敗（gh の取得失敗）だけで blocked を返したとき、監視し直す前に待つ秒数（0〜600 の整数。省略時 60）。監視し直すのは 2 回まで",
   "_optinTestCommands": {
     "未指定 / []": "opt-in テストの承認一覧なし。イシュー本文に <!-- optin-tests: ... --> 宣言があっても全件 invalid として実装起動前に blocked で停止する（fail-closed。本文だけでは新しいコマンドを持ち込めない）",
     "[\"make e2e-three-client\"]": "正規化後にこの文字列と完全一致するイシュー本文の宣言だけが実装エージェントへ渡る。一致しない宣言（例: make deploy）は invalid のまま",

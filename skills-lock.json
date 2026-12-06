@@ -5,7 +5,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/comment-code/SKILL.md",
-      "computedHash": "c46c3a955ec0b3ad590cfa4cb78c49fff5911f1e808700852104082e55929ef8"
+      "computedHash": "64d08822a5571ffa73d414b486cd6a0d6c1a3018bcf15081bbb77334124ad5e0"
     },
     "contribute-skill": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -17,19 +17,19 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/create-commit/SKILL.md",
-      "computedHash": "ab6dbb7188ea8fb37c1c746639eb27a2dc1866b69c2d99871304dedda4ed6487"
+      "computedHash": "955d7f7037eac717a248b0833eddc1f36e1ac82ac50d8641ba78729a70e5df62"
     },
     "create-issue": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/create-issue/SKILL.md",
-      "computedHash": "499805f5e20cde174e8cf3bdb6a671e8fee33230af34a1652585162b6fdf69e3"
+      "computedHash": "d276eefef4a21568dc4f3daf94968149de16263d50e1de8db61b297c6660837d"
     },
     "create-issue-tree": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/create-issue-tree/SKILL.md",
-      "computedHash": "5dc9c8593815d0dafcded35be900e10c76326464abd530d2e0cdc40b0e6f12f8"
+      "computedHash": "ae0d35d51c936562535b2b8dd35dc32aa3d725bd8befd16c521484d3aee32a28"
     },
     "create-plan": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -53,7 +53,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/implement-issue-tree/SKILL.md",
-      "computedHash": "af2758c454882249b493f3fbe0911d9bbca8cf8bbff61de564d258bdbb21ff46"
+      "computedHash": "3d6a7d39276cb977be30792181aff91e8b82072b2d8f02ce866bae456bc52c46"
     },
     "implement-review": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -77,19 +77,19 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/project-add-items/SKILL.md",
-      "computedHash": "64afecf8969e1102b1e2a6a78ead5cfd37562cc7428a18d1df6a76afd28b760d"
+      "computedHash": "c6da9ba0a582e1a909ca431e125f4d68459078e6ea5a6df9a4dc574d7661f5d2"
     },
     "project-archive-done": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/project-archive-done/SKILL.md",
-      "computedHash": "7517e25fb7a218a06b470240ff1e9232fc238cb0e474f583cd387d700abb98ae"
+      "computedHash": "b69d074a5c4324ac58ecb4d84d695e6dab1b0ca78f6fa0615773319976842d25"
     },
     "project-create-issues": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/project-create-issues/SKILL.md",
-      "computedHash": "62b93a44c2351756e65728da87d7bd08b97b7fed78088189be850dc6cd4ef8cd"
+      "computedHash": "209434334dfb3492ccc5f02266136099f008f2badacd46e7fc398fc66229a52e"
     },
     "project-init": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -101,13 +101,13 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/project-sync-issues/SKILL.md",
-      "computedHash": "caebe1f4fe1ceaea78ce297914eaba5b526a2b2b938fd50f5eca7641dfd3e9eb"
+      "computedHash": "8a941d49999d59f31927722b9bf7b96b49e0249d3a750b450376572c53847318"
     },
     "project-update-items": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/project-update-items/SKILL.md",
-      "computedHash": "dc60deb2bc2ce8b9e0b236de42de116ae5e6ecffb65bd1d09768d144407de571"
+      "computedHash": "3b25a9aaac84a83530f78d167e09edb6fc21699e6270795770ec293dd25b481b"
     },
     "project-view-status": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -137,7 +137,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/update-issue-tree/SKILL.md",
-      "computedHash": "67748a7232fe6867906c262e8f16995950e50a09d2fc7f66266d0268ec87a1cc"
+      "computedHash": "17a3d58615437aa3555fb386a8cf3d30b1ac7df585b5f0c932db7b8e7bd00046"
     }
   }
 }

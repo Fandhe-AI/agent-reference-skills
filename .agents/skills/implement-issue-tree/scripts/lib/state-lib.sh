@@ -10,6 +10,7 @@
 #   st_create         状態ファイルが無ければ空の状態 {"parent":N,"items":{}} を作る。あれば何もしない
 #   ST_MERGE_JQ / ST_INIT_JQ / ST_HW_MAX_JQ / ST_HW_SET_JQ  書き換えの jq プログラム（固定。外部入力は --slurpfile / --argjson で渡す）
 # - 契約: 外部入力（patch の自由文を含む）は jq のプログラム文字列に埋め込まない。書き換えは同じディレクトリの一時ファイルへ出力してから mv する（部分書き込みを残さない）。
+#   スナップショットも状態ファイルと同じディレクトリ（<file>.snap.XXXXXX）に作り、TMPDIR（tmpfs のことがある）を使わない。
 #   .items がオブジェクトでないファイルは書き換えない。st_rewrite の戻り値: 0 成功 / 1 入力の形・jq の失敗 / 2 ファイルが無い / 3 一時ファイルを作れない / 4 変更の検知が 3 回続いた。exit しない
 # - 限界: 『変更なしの確認』から mv までの間（数ミリ秒）の書き込みは検知しない。確認は別ランが同じ状態ファイルを書いた場合を検出するもの（アドバイザリで排他ロックではない。同一ランの書き込みはホストが直列化する）
 # - 互換: macOS（bash 3.2）と Linux。paste・bc・mapfile・GNU 専用フラグを使わない
@@ -90,7 +91,7 @@ st_rewrite() {
   while [ "${try}" -lt 3 ]; do
     try=$((try + 1))
     [ -f "${f}" ] || return 2
-    ST_SNAP=$(mktemp "${TMPDIR:-/tmp}/state-snap.XXXXXX") || { ST_SNAP=""; return 3; }
+    ST_SNAP=$(mktemp "${f}.snap.XXXXXX") || { ST_SNAP=""; return 3; }
     cp -- "${f}" "${ST_SNAP}" || { st_drop; return 3; }
     ST_TMP=$(mktemp "${f}.XXXXXX") || { ST_TMP=""; st_drop; return 3; }
     if ! jq -e '.items | type == "object"' "${ST_SNAP}" >/dev/null 2>&1 \

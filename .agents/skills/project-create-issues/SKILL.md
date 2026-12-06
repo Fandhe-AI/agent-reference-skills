@@ -72,22 +72,25 @@ gh project item-list <number> \
 
 ### Step 5: Issue を作成してプロジェクトに追加する
 
-各ドラフトアイテムに対して:
+各ドラフトアイテムに対して、1 件ずつ直列に（各書き込みの前に `sleep 1` 以上を置いて）実行する:
 
 ```bash
 # 1. Issue を作成
+sleep 1
 gh issue create \
   --title "<ドラフトのタイトル>" \
   --body "<ドラフトの本文>" \
   --repo <owner>/<repo>
 
 # 2. 作成した Issue をプロジェクトに追加
+sleep 1
 gh project item-add <number> \
   --owner <owner> \
   --url <issue-url> \
   --format json
 
-# 3. 新しいアイテムにフィールド値をコピー
+# 3. 新しいアイテムにフィールド値をコピー（フィールドごとに 1 回ずつ。1 回を 1 件と数える）
+sleep 1
 gh project item-edit \
   --id <new-item-id> \
   --field-id <field-id> \
@@ -95,6 +98,7 @@ gh project item-edit \
   --single-select-option-id <option-id>
 
 # 4. 元のドラフトアイテムを削除
+sleep 1
 gh project item-delete <number> \
   --owner <owner> \
   --id <draft-item-id>
@@ -111,6 +115,7 @@ Issue タイトルは Conventional Commits 形式を推奨: `feat:`, `fix:`, `ch
 ```bash
 # 子 Issue の database id（ノード ID ではない数値 id）を取得する
 child_id=$(gh api "repos/{owner}/{repo}/issues/{child_number}" --jq '.id')
+sleep 1
 gh api \
   --method POST \
   "repos/{owner}/{repo}/issues/{parent_number}/sub_issues" \
@@ -133,7 +138,7 @@ gh api \
 - Issue タイトルは Conventional Commits 形式を推奨
 - ドラフト→Issue 変換時にフィールド値が失われるため、Step 4 で事前に保存しておく
 - ラベル・アサイニー・マイルストーンが必要な場合はユーザーに確認する（Step 2 と同じ扱い）
-- 大量のドラフト変換時は GitHub API レート制限に注意する
+- **書き込みの間隔と二次制限:** 書き込み（`gh issue create`・`gh project item-add`・`item-edit`・`item-delete`・`gh api --method POST`）は 1 件ずつ直列に実行し、各コマンドの前に `sleep 1` 以上を置く（`&` や `xargs -P` で並列にしない。GitHub のコンテンツ作成の二次制限は毎分 80 件・毎時 500 件）。1 件のドラフトで書き込みが何回も続くので、その回数を件数として数える。二次制限の応答（HTTP 403・429 でメッセージに `secondary rate limit` を含む）を受けたら、そこで止め、完了した件を控える。`retry-after` があればその秒数、無ければ 60 秒以上待つ。結果が分からない件は `gh project item-list` で実物を確かめ、未完了の分だけを再開する（二重に作らない）。毎時 500 件を超える量は時間を分ける
 - ネットワークを要する（主に API 経由。後述の「sandbox 環境での実行」節を参照）
 
 ## 検証

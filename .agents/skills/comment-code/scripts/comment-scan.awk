@@ -42,7 +42,7 @@ END {
 }
 
 function init(  k, part) {
-  N = 0; mq = 0; dblk = 0; blk = ""; sd = ""; hd = ""; bt = 0; fence = 0; dt = 0; seen = 0; lastcode = ""
+  N = 0; mq = 0; shu = 0; cj = 0; dblk = 0; blk = ""; sd = ""; hd = ""; bt = 0; fence = 0; dt = 0; seen = 0; lastcode = ""
   split("", cg); docok = 0; docdone = 0; pend = 0; depth = 0; cont = 0; pc = 0; bs = 0; prev = ""
   fn = (name != "") ? name : FILENAME
   sub(/^\.\//, "", fn)
@@ -163,14 +163,86 @@ function openq(line,  i, n, c, d, s, p) {
 }
 function bsend(line) { return match(line, /\\+$/) && RLENGTH % 2 == 1 }
 function after(line) { return substr(line, index(line, "*/") + 2) }
+# sh の行から、ヒアドキュメントを始めない区間を除く。確定できない形は除かず、main と同じく行全体で照合させる。
+# - 除く: 最上位（引用符・$( )・${ }・( )・[[ ]] の外。対応の無い ) の後は extglob の中かもしれないので除外しない〔ng〕）の行頭かエスケープでない空白の後の # から行末、arith() が確定した算術、同じ行で閉じる字句だけの '…'・"…"・${…} の中の <
+# - 字句だけの区間は $( ) を閉じた後（pp）は見ない。中に case のある $( ) が閉じたら、行をそのまま返して要目視にする（a) を閉じと取り違えると、引用符の内外が逆になるため）
+# - 追えない形（`・$'…'・${ } の入れ子・$( ) の中の #）と、語が続く行継続の次の行（cj。末尾の \ の前がエスケープでない空白でない。foo\ や foo\ \ の次の #bar）は行をそのまま返す
+# - これらと行末で文脈が閉じない行の後は、以降の行も除かない（shu）。(( と extglob（@( 等）が開いたまま終わる行は、次の行の # がコメントとは限らないので要目視（mq）にもする
+function shcode(line, cl,  i, j, n, c, k, o, st, dp, bk, e, ua, pp, ps, ng) {
+  if (shu) return line
+  if (cl && cj) { shu = 1; return line }
+  n = length(line); o = ""; k = 1; st[1] = "c"; dp[1] = 0; bk = 0; e = 0; ua = 0
+  for (i = 1; i <= n; i++) {
+    c = substr(line, i, 1)
+    if (c == "`" && st[k] != "s") { shu = 1; return line }
+    if (st[k] == "s") { if (c == "\047") k--; o = o c; continue }
+    if (st[k] == "b") {
+      if (index("${\"\\\047", c)) { shu = 1; return line }
+      if (c == "}") k--
+      o = o c; continue
+    }
+    if (c == "\\") { o = o substr(line, i, 2); i++; e = i; continue }
+    if (c == "(" && (st[k] == "c" || substr(line, i - 1, 1) == "$") && (j = arith(line, i))) { o = o "()"; i = j; continue }
+    if (c == "$" && substr(line, i + 1, 1) == "(" && !arith(line, i + 1)) { o = o "$("; i++; st[++k] = "c"; dp[k] = 0; ps[k] = i; continue }
+    if (c == "$" && substr(line, i + 1, 1) == "{") {
+      if (!pp && (j = lit(line, i + 2, "}", "${(\"\\\047`"))) { o = o "${" nolt(substr(line, i + 2, j - i - 1)); i = j; continue }
+      o = o "${"; i++; st[++k] = "b"; continue
+    }
+    if (st[k] == "q") { if (c == "\"") k--; o = o c; continue }
+    if (c == "#" && (i == 1 || (i - 1 != e && substr(line, i - 1, 1) ~ /[[:space:]]/))) {
+      if (k == 1 && dp[1] == 0 && bk == 0 && !ng) return o
+      shu = 1; return line
+    }
+    if (c == "\047") {
+      if (substr(line, i - 1, 1) == "$") { shu = 1; return line }
+      if (!pp && (j = lit(line, i + 1, "\047", ""))) { o = o nolt(substr(line, i, j - i + 1)); i = j; continue }
+      st[++k] = "s"
+    }
+    else if (c == "\"") {
+      if (!pp && (j = lit(line, i + 1, "\"", "$\\`"))) { o = o nolt(substr(line, i, j - i + 1)); i = j; continue }
+      st[++k] = "q"
+    }
+    else if (c == "(") { dp[k]++; if (substr(line, i + 1, 1) == "(" || substr(line, i - 1, 1) ~ /[?*+@!]/) ua = 1 }
+    else if (c == ")") {
+      if (k > 1 && dp[k] == 0) { if (substr(line, ps[k], i - ps[k]) ~ /(^|[^[:alnum:]_])case([^[:alnum:]_]|$)/) { shu = 1; mq = 1; return line } k--; pp = 1 }
+      else if (--dp[k] < 0) ng = 1
+    }
+    else if (k == 1 && substr(line, i, 2) == "[[") bk++
+    else if (k == 1 && substr(line, i, 2) == "]]") bk--
+    o = o c
+  }
+  if (ua && dp[1] > 0) mq = 1
+  if (k != 1 || bk != 0 || (ua && dp[1] > 0)) shu = 1
+  return o
+}
+# i 文字目からの (( が算術と確定すれば、閉じの )) の 2 文字目の位置を返す。違えば 0。
+# bash と同じく、2 つ目の ( に対応する ) の直後が ) のときだけ算術とする（`((cat <<EOF); (cmd))` は二重サブシェル）。
+# 中身は英数字・空白・算術の演算子だけを許す（引用符・$( 等があれば確定しない）。; は行頭か ;・&・|・( の後の for の直後の (( でだけ許す。
+function arith(line, i,  j, n, c, d, f) {
+  if (substr(line, i, 2) != "((") return 0
+  n = length(line); d = 1; f = substr(line, 1, i - 1) ~ /(^|[^\\][;&|(])[[:space:]]*for[[:space:]]*$/
+  for (j = i + 2; j <= n; j++) {
+    c = substr(line, j, 1)
+    if (!(c ~ /[[:alnum:]]/ || index(" \t_+*/%<>=!&|^~?:,.#@[]{}()$-", c) || (f && c == ";")) || substr(line, j, 2) == "$(") return 0
+    if (c == "(") d++; else if (c == ")" && --d == 0) break
+  }
+  return (j < n && substr(line, j + 1, 1) == ")") ? j + 1 : 0
+}
+# p 文字目以降で最初の d の位置。それより前に bad の文字があるか、d が無ければ 0（字句だけで閉じる区間の判定）。
+function lit(line, p, d, bad,  j, c) {
+  for (j = p; j <= length(line); j++) { c = substr(line, j, 1); if (c == d) return j; if (bad != "" && index(bad, c)) return 0 }
+  return 0
+}
+function nolt(s) { gsub(/</, ".", s); return s }
 # コード行の後続追跡（引用符・ヒアドキュメント・バッククォート）。継続行（V）にも同じ追跡を適用する。
-function trk(line,  w, nx, q, t, nh) {
+# sh のヒアドキュメントは shcode() で行末コメントと算術を除いた部分だけで探す。行継続（cont・cj）も同じ部分で判定する（確定した行末コメントの中の末尾 \ は継続ではない。確定できない行は行全体のまま）。
+function trk(line, cl,  w, nx, q, t, nh, h) {
   if (openq(line)) mq = 1
   if (sh) {
-    cont = bsend(line); t = line; gsub(/<<</, "", t); nh = cnt(t, "<<")
+    h = shcode(line, cl); cont = bsend(h); cj = cont && h !~ /(^|[^\\])[[:space:]]\\$/; t = h; gsub(/<<</, "", t); nh = cnt(t, "<<")
     if (nh >= 2) mq = 1
-    if (nh >= 1 && match(line, /(^|[^<])<<-?[[:space:]]*["'\\]?[A-Za-z_][A-Za-z0-9_]*/)) {
-      w = substr(line, RSTART, RLENGTH); nx = substr(line, RSTART + RLENGTH, 1); hdtab = (w ~ /<<-/)
+    if (nh >= 1 && match(h, /(^|[^<])<<-?[[:space:]]*["'\\]?[A-Za-z_][A-Za-z0-9_]*/)) {
+      w = substr(h, RSTART, RLENGTH); nx = substr(h, RSTART + RLENGTH, 1); hdtab = (w ~ /<<-/)
       q = (w ~ /<<-?[[:space:]]*'/) ? "'" : (w ~ /<<-?[[:space:]]*"/) ? "\"" : ""
       sub(/^[^<]?<<-?[[:space:]]*["'\\]?/, "", w); hd = w
       if (q != "") { if (nx != q) mq = 1 } else if (nx != "" && nx !~ /^[[:space:];|&<>)]$/) mq = 1
@@ -200,7 +272,7 @@ function classify(line,  w, m, lead, t, nh, nx, q) {
     if (w == hd) hd = ""
     return
   }
-  if (cont) { add("V", line); cont = bsend(line); trk(line); return }
+  if (cont) { add("V", line); cont = bsend(line); trk(line, 1); return }
   if (bt) { add("V", line); if (ticks(line) % 2 == 1) bt = 0; return }
   if (blk == "c") {
     if (!index(line, "*/")) { addc(line, dblk); return }

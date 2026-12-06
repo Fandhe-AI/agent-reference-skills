@@ -152,3 +152,13 @@ volta run --node 22 node dev/implement-issue-tree/tests/tools/mutate.mjs --run a
   - 取得の封筒の `envelopeJson`（Issue #893）: `dev/implement-issue-tree/tests/fetch-tree-envelope-json.test.mjs` は、旧形式の欄を読まないこと・文字列の中の欠落を名指しで止めること・形の不備（無い・空・JSON でない・長すぎる・欄の過不足・禁止キー）の拒否と理由に中身が出ないこと・実 `fetch-tree.sh` の最終行がそのまま通ること・`TREE_FETCH_SCHEMA` の形を固定する。変異は FT34・FT35。
 - 既存テストの stub が `plan:issue-tree` に平らな `{ nodes }` を返す場合は、`dev/implement-issue-tree/tests/lib/stub-run.mjs` が封筒に包む（`wrapTreeReply`。封筒の形・null・Error はそのまま通す）。
 - 変異テスト: `node dev/implement-issue-tree/tests/tools/mutate.mjs --run FT1-host-digest-unchecked …`（`FT1`〜`FT10`）。
+
+## PR を取り残さないための停止と分類
+
+- `dev/implement-issue-tree/tests/base-red-gate.test.mjs`（base 側の失敗のゲート。lib の `checks_failed_names` の表と `observe-pr.sh --mode failed-checks` の実スクリプト〔偽 gh〕を bash ごとに、ホストの `classifyFailedChecks`・`noteFailedChecks`・`stopNote`、結合〔2 件目の PR で fix を起動せず blocked・新規着手の控えと note・申告が無ければ観測しない・`baseRedGate: false`・無関係な PR の通過では記録も控えも消さず落ちていた PR の通過でだけ解除〔`baseRedHoldAfterPass`〕・monitor の `failedChecks` に上限を置かない・前のランで止めた base-red の読み戻し〔`seedFailedChecks`〕と同じ PR が同じチェックで落ち続ければ 1 件でも停止を維持〔`carriedBaseRedChecks`〕・保存済みの分類が base-red でない PR は読まない・ゲートは既定 false の opt-in で、未指定なら観測・停止・控え・読み戻しのどれも働かない。ゲートを前提にするテストは `baseRedGate: true` を明示する〕）
+- `dev/implement-issue-tree/tests/out-of-scope-only-gate.test.mjs`（対象外と記録したスレッドだけが残ったゲート。判定・表示・fix の入力から外す純関数と、結合〔fix を起動せず blocked・記録済みと未記録が混ざる場合・上限の 20 件で切れた一覧が全件記録済みで空になる場合は止め、needs-fix は止めない〕）
+- `dev/implement-issue-tree/tests/fix-budget.test.mjs`（`args.maxFixes` の検証と、上限に届いた PR の分類 `fix-budget-exhausted`）
+- `dev/implement-issue-tree/tests/observe-fail-retry.test.mjs`（観測の失敗の再試行。`observeFailed`・checks 封筒の取得失敗を合図に、待って監視し直す回数と上限での分類 `observe-failed`。`observeRetryWaitSeconds: 0` で実時間を待たない）
+- `dev/implement-issue-tree/tests/stranded-prs.test.mjs`（返却値 `strandedPrs` の組み立て・PR の state を観測した issue の除外・状態の写し・ルート issue へのコメントの本文）
+- `state.sh` の一時ファイルの置き場は `state-script.test.mjs`（`TMPDIR` が無い・書けなくても書ける）
+- 変異テスト: `node dev/implement-issue-tree/tests/tools/mutate.mjs --run SP1-base-red-min-prs-one …`（`SP1`〜`SP32`。`SP30`〜`SP32` は PR の state を観測した issue を `strandedPrs` から除く判定。`SP28` は `baseRedGate` の既定を true に戻す変異）

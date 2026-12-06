@@ -28,17 +28,19 @@
 #      リポジトリの改名・ルートの移管で sub_issues の読み取りがリダイレクトされると、全要素の repository_url が別リポジトリに
 #      なって 1 の list_subs が全部落とし、open=0 humans=0 で成功してしまう（人手 issue は 0 件と誤って報告する）ため。
 #   1. ツリー: ルートの sub_issues を全ページ・再帰で読み（closed の issue の下も辿る）、repository_url が対象リポジトリの
-#      要素だけを集める（tree-lib.sh の list_subs。別リポジトリの sub-issue は番号が同じでも別物なので、数えず、その番号で
+#      要素だけを集める（tree-lib.sh の list_subs。先に tree_prefetch が GraphQL の入れ子の subIssues で数階層をまとめて読み、
+#      list_subs はその結果を使う。読み切れない・失敗したノードは REST の sub_issues で読み、止まる条件は REST と同じ。別リポジトリの sub-issue は番号が同じでも別物なので、数えず、その番号で
 #      子も読まない。その配下に対象リポジトリの issue があっても辿らず、数えない）。repository_url が無い・文字列でない・API の URL の形式でない要素は別リポジトリと確かめられないので、
 #      落とさずに exit 3。要素の番号・state・題名・ラベル（配列で、各要素がオブジェクトで name が文字列）の型も確かめ、
 #      欠落・null・false を空の値で埋めて数えずに exit 3（空の配列のラベルは正当な値として受け入れる）。ルート自身は含めない。
-#   2. 依存: open な issue ごとに issues/<n> を読み、同梱の declared-deps-filter.jq（下の「依存の抽出フィルタ」）を
+#   2. 依存: open な issue を 50 件ずつ GraphQL の 1 リクエスト（issueOrPullRequest の alias）でまとめて読み、失敗したチャンクだけ
+#      issues/<n> の REST で読み直す（警告を stderr に 1 行出す。止まる条件と終了コードは REST の経路のまま）。どちらも、同梱の declared-deps-filter.jq（下の「依存の抽出フィルタ」）を
 #      gh api --jq で通した deps を使う。フィルタは本文の欠落・false を空の本文として読むので、フィルタへ渡す前に同じ --jq の
 #      中で本文の形を確かめる（body が有り、文字列か null。GitHub は空の本文を null で返す）。それ以外は exit 3。
 #      同じ応答の repository_url と pull_request の有無も --jq の出力に足し、応答が対象リポジトリの issue（repository_url が
 #      API の URL の形式で owner/repo が --repo と一致する。大小を区別しない・GHES の /api/v3 も通る・host は比べない）で、
 #      番号が依頼した番号と一致し、PR でないことを確かめる。確かめられなければ exit 3（下の「個別の issue の応答の照合」）。
-#      issues/<n> の経路では本文を gh の --jq の中だけで読み、シェルの変数にも出力にも入れない（変数に入るのは
+#      どちらの経路でも本文を gh の --jq の中だけで読み、シェルの変数にも出力にも入れない（変数に入るのは
 #      {number, deps, sig, repository_url, pr}）。1 の sub_issues の応答は本文を含んだまま変数（SUBS）に入るが、NODES へ移すのは番号・state・
 #      題名・ラベルだけで、本文は出力しない。
 #   3. 辺: deps のうち、open でツリー内の issue（自分以外）だけを辺にする。closed・ツリー外の issue は辺にせず、経由もしない。
@@ -133,7 +135,7 @@
 #     bash skills/implement-issue-tree/scripts/declared-deps.sh --print-filter > skills/create-issue-tree/scripts/declared-deps-filter.jq
 #   作り直したら、冒頭の「写し」の cp で update-issue-tree の scripts/ へも写す。
 #
-# 自衛: gh api の GET だけ。書き込みはせず、ファイルも作らない（一時ファイルも使わない）。issue の題名・本文は非信頼データで、
+# 自衛: gh api の GET と GraphQL の query（読み取り。問い合わせは固定の雛形と添字だけで組み、番号は変数で渡す）だけ。書き込みはせず、ファイルも作らない（一時ファイルも使わない）。issue の題名・本文は非信頼データで、
 #       題名は CELL で変換してから出し、本文は出さない。集計のデータは標準入力で jq へ渡し、件数で伸びる値（ツリー外の前提を
 #       含む）をコマンドライン引数に載せない（引数の長さの上限で jq を起動できなくならないように）。
 # 互換: macOS（bash 3.2）と Linux。連想配列・mapfile を使わない。set -e は使わず、各所の `|| die` で失敗を明示処理する。
@@ -251,11 +253,11 @@ SCRIPT_DIR=$(cd -P -- "$(dirname -- "${SCRIPT_PATH}")" && pwd -P) || die 2 "ス�
 # tree-lib.sh は何も定義せずに return する。このスクリプトは単体実行専用なので、ここで消してから読む。読み込みの後で確かめる
 # list_subs と CELL も、環境の関数（export -f）・変数を tree-lib.sh の定義と取り違えないよう先に消す
 unset TREE_LIB_LOADED CELL
-unset -f list_subs
+unset -f list_subs tree_prefetch
 # shellcheck source=tree-lib.sh
 source "${SCRIPT_DIR}/tree-lib.sh" 2>/dev/null || die 2 "tree-lib.sh を読み込めません。"
-declare -F list_subs >/dev/null && [[ -n "${CELL:-}" ]] \
-  || die 2 "読み込んだ tree-lib.sh が list_subs か CELL を定義していません。数えません。"
+declare -F list_subs >/dev/null && declare -F tree_prefetch >/dev/null && [[ -n "${CELL:-}" ]] \
+  || die 2 "読み込んだ tree-lib.sh が list_subs・tree_prefetch・CELL のどれかを定義していません。数えません。"
 
 # 依存の抽出フィルタは同梱の写しを読む（冒頭コメントの「依存の抽出フィルタ」）。gh を呼ぶ前に読み、読めなければ前提不備で止める
 FILTER_FILE="${SCRIPT_DIR}/declared-deps-filter.jq"
@@ -309,6 +311,9 @@ WHY=$(printf '%s\n' "${OUT}" | jq -r -s --argjson n "${N}" --arg slug "${SLUG}" 
   || die 3 "ルート #${ROOT_NUMBER} の応答を ${REPO} の issue #${ROOT_NUMBER} と確かめられません（${WHY:-判定結果が空}）。数えません。リポジトリの改名・ルートの移管なら、対象リポジトリとルートの番号を確かめ直してください。"
 
 # ---- 1. ツリー（ルートの子孫。対象リポジトリの要素だけ・closed の下も辿る）----
+# 先読み: GraphQL の入れ子の subIssues で数階層をまとめて読み、list_subs が使い回す。親シェルで 1 回呼ぶ（tree-lib.sh の
+# tree_prefetch。失敗しても常に 0 を返し、list_subs が REST で読む）
+tree_prefetch "${ROOT_NUMBER}" "${HOST}" "${SLUG}"
 # NODES は [{number, state, title, labels（小文字）}]。SEEN は読んだ番号を空白で挟んで持つ（同じ issue を 2 度読まない）
 NODES='[]'
 QUEUE="${ROOT_NUMBER}"
@@ -342,31 +347,122 @@ NODES=$(printf '%s' "${NODES}" | jq -c 'unique_by(.number)') || die 3 "ツリー
 OPEN_NUMS=$(printf '%s' "${NODES}" | jq -r '.[] | select(.state == "open") | .number') \
   || die 3 "open な issue の番号を読めません。"
 DEPS=''
-for N in ${OPEN_NUMS}; do
-  OUT=$(gh api --hostname "${HOST}" "repos/${SLUG}/issues/${N}" --jq "${DEPS_JQ}") \
-    || die 3 "#${N} の依存を取り出せません（gh か jq の失敗、本文の形が想定外）。依存なしとして続けません。"
-  # 応答が対象リポジトリの issue #N であること（repository_url → 番号 → PR でないの順。冒頭コメントの「個別の issue の応答の照合」）
+
+# issue #N の応答 OUT を検証し、成功なら LINE に {number, deps} を入れて 0 を返す。失敗は VERR に理由を入れて 1。
+# 応答が対象リポジトリの issue #N であること（repository_url → 番号 → PR でないの順。冒頭コメントの「個別の issue の応答の照合」）。
+# REST と GraphQL のバッチは同じ検証を通る
+validate_dep() {
+  local n="$1" out="$2"
   # shellcheck disable=SC2016  # jq の $ 変数
-  WHY=$(printf '%s\n' "${OUT}" | jq -r -s --argjson n "${N}" --arg slug "${SLUG}" "${REPO_DEF}"'
+  WHY=$(printf '%s\n' "${out}" | jq -r -s --argjson n "${n}" --arg slug "${SLUG}" "${REPO_DEF}"'
       if length != 1 or (.[0] | type) != "object" then "応答が 1 件のオブジェクトでない"
       else .[0] | repo_why($slug) as $w
         | if $w != "ok" then $w
           elif (.number | type) != "number" or .number != $n then "応答の番号が違う"
           elif .pr != false then "PR である（issue ではない）"
-          else "ok" end end') \
-    || die 3 "#${N} の応答を ${REPO} の issue として照合できません（jq の失敗）。依存なしとして続けません。"
-  [[ "${WHY}" == "ok" ]] \
-    || die 3 "#${N} の応答を ${REPO} の issue #${N} と確かめられません（${WHY:-判定結果が空}）。依存なしとして続けません。"
+          else "ok" end end') || {
+    VERR="#${n} の応答を ${REPO} の issue として照合できません（jq の失敗）。依存なしとして続けません。"
+    return 1
+  }
+  [[ "${WHY}" == "ok" ]] || {
+    VERR="#${n} の応答を ${REPO} の issue #${n} と確かめられません（${WHY:-判定結果が空}）。依存なしとして続けません。"
+    return 1
+  }
   # 出力は {number, deps, sig, repository_url, pr} の 1 件だけで、number が依頼した番号、deps が正整数の配列であること
   # （repository_url と pr は上の WHY で照合済み。以降は number と deps だけを持つ）
-  LINE=$(printf '%s\n' "${OUT}" | jq -c -s --argjson n "${N}" '
+  LINE=$(printf '%s\n' "${out}" | jq -c -s --argjson n "${n}" '
       if length == 1 and (.[0] | type) == "object" and .[0].number == $n and (.[0].deps | type) == "array"
           and all(.[0].deps[]; type == "number" and . == floor and . > 0)
       then {number: .[0].number, deps: .[0].deps}
-      else error("依存の抽出結果の形が想定外") end') \
-    || die 3 "#${N} の依存の抽出結果が想定の形ではありません。依存なしとして続けません。"
-  DEPS="${DEPS}${LINE}"$'\n'
+      else error("依存の抽出結果の形が想定外") end') || {
+    VERR="#${n} の依存の抽出結果が想定の形ではありません。依存なしとして続けません。"
+    return 1
+  }
+  return 0
+}
+
+# REST（正本）: 番号ごとに issues/<n> を読む。失敗は止める
+deps_rest() {
+  local n out
+  for n in "$@"; do
+    out=$(gh api --hostname "${HOST}" "repos/${SLUG}/issues/${n}" --jq "${DEPS_JQ}") \
+      || die 3 "#${n} の依存を取り出せません（gh か jq の失敗、本文の形が想定外）。依存なしとして続けません。"
+    validate_dep "${n}" "${out}" || die 3 "${VERR}"
+    DEPS="${DEPS}${LINE}"$'\n'
+  done
+}
+
+# GraphQL のバッチ: 最大 50 件の issue を issueOrPullRequest の alias で 1 リクエストにまとめて読む。問い合わせは固定の雛形と
+# 添字の整数だけで組み立て、番号は -F の変数で渡す（題名・本文・slug は問い合わせに入れない）。本文は gh の --jq の中だけで
+# REST の応答と同じ形（{number, body, repository_url, pull_request?}）に直して DEPS_JQ へ通し、シェルの変数・出力に入れない。
+# 失敗（gh・jq の失敗、errors、alias の欠落・重複、形の崩れ、番号・リポジトリ・PR の照合の失敗）は 1 を返し、DEPS は変えない
+# （呼び出し側が同じ番号を REST で読み直す）
+# shellcheck disable=SC2016  # jq の $ 変数
+GQL_NODE_JQ='. as $n | ($n.repository.url | capture("^https?://(?<h>[^/]+)").h) as $h
+  | {number: $n.number,
+      repository_url: (if $h == "github.com" then "https://api.github.com/repos/" + $n.repository.nameWithOwner
+                      else "https://" + $h + "/api/v3/repos/" + $n.repository.nameWithOwner end)}
+    + (if $n | has("body") then {body: $n.body} else {} end)
+    + (if $n.__typename == "PullRequest" then {pull_request: {}} else {} end)'
+# shellcheck disable=SC2016  # jq の $ 変数
+GQL_SELECT_JQ='if has("errors") or (.data.repository | type) != "object" then error("shape") else
+  .data.repository | to_entries[] | select(.key | test("^i[0-9]+$")) | .key as $a | .value
+  | if type == "object" then . else error("node") end'
+deps_gql() {
+  local q b k n acc out total one
+  local -a ga
+  # shellcheck disable=SC2016  # GraphQL の変数
+  q='query($owner:String!,$name:String!'
+  b=''
+  ga=(-f owner="${SLUG%%/*}" -f name="${SLUG#*/}")
+  k=0
+  for n in "$@"; do
+    [[ "${n}" =~ ^[1-9][0-9]*$ ]] || return 1
+    q="${q},\$n${k}:Int!"
+    b="${b} i${k}:issueOrPullRequest(number:\$n${k}){__typename ... on Issue{number body repository{nameWithOwner url}} ... on PullRequest{number body repository{nameWithOwner url}}}"
+    ga=("${ga[@]}" -F "n${k}=${n}")
+    k=$((k + 1))
+  done
+  q="${q}){repository(owner:\$owner,name:\$name){${b}}}"
+  out=$(gh api --hostname "${HOST}" graphql -f query="${q}" "${ga[@]}" \
+    --jq "${GQL_SELECT_JQ} | (${GQL_NODE_JQ}) | (${DEPS_JQ}) | . + {alias: \$a} end" 2>/dev/null) || return 1
+  total=$(printf '%s\n' "${out}" | jq -s 'length') || return 1
+  [[ "${total}" == "${k}" ]] || return 1
+  acc=''
+  k=0
+  for n in "$@"; do
+    one=$(printf '%s\n' "${out}" | jq -c -s --arg a "i${k}" '[.[] | select(.alias == $a)] | if length == 1 then .[0] else error("alias") end') || return 1
+    validate_dep "${n}" "${one}" || return 1
+    acc="${acc}${LINE}"$'\n'
+    k=$((k + 1))
+  done
+  DEPS="${DEPS}${acc}"
+  return 0
+}
+
+# 1 チャンク（最大 50 件）を GraphQL で読み、失敗したらそのチャンクだけ REST で読み直す（止まる条件と終了コードは REST 経路のまま）
+deps_chunk() {
+  if ! deps_gql "$@"; then
+    echo "human-blockers: GraphQL での本文の一括取得に失敗したため REST で読みます（$# 件）" >&2
+    deps_rest "$@"
+  fi
+}
+CHUNK=''
+CHUNK_N=0
+for N in ${OPEN_NUMS}; do
+  CHUNK="${CHUNK} ${N}"
+  CHUNK_N=$((CHUNK_N + 1))
+  if [[ "${CHUNK_N}" -ge 50 ]]; then
+    # shellcheck disable=SC2086  # 番号は空白区切りの正整数だけ
+    deps_chunk ${CHUNK}
+    CHUNK=''
+    CHUNK_N=0
+  fi
 done
+if [[ "${CHUNK_N}" -gt 0 ]]; then
+  # shellcheck disable=SC2086
+  deps_chunk ${CHUNK}
+fi
 
 # 人手 issue の判定（下の 2 つの jq で共有する）
 HUMAN_DEF='def human: .state == "open" and any(.labels[]; . == "owner:human" or . == "owner:joint");'

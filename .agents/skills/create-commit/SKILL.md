@@ -64,8 +64,7 @@ RE_ASSIGN_OK='\$\{|\$\(|%[A-Za-z_]+%|process\.env|os\.environ|ENV\[|getenv|<[A-Z
 # 除外側は「実値が生き残ること」を先に確かめる。この向きでないと、除外パターンの構文エラーで
 # grep が非ゼロ終了した場合に「除外された」と区別できず、テスト自体が fail-open する
 {
-  printf '+++ b/x\n+password: Hunter2Hunter2Hunter2\n' \
-    | grep -E '^\+' | grep -vE '^\+\+\+' | grep -qiE "${RE_ASSIGN}" \
+  printf '+password: Hunter2Hunter2Hunter2\n' | grep -qiE "${RE_ASSIGN}" \
   && tok="notarealvalue""0123456789abcdef" \
   && printf '+GITHUB_TOKEN=%s\n' "${tok}" | grep -qiE "${RE_ASSIGN}" \
   && printf '+GITHUB_TOKEN=%s\n' "${tok}" | grep -vE "${RE_ASSIGN_OK}" | grep -q . \
@@ -212,9 +211,50 @@ unstage・該当行の除去を案内する（示すのはファイル名と「�
 
 #### (b) 目視レビュー（機械照合が「検出なし」でも必須）
 
+追加行を `ファイル:行<TAB>本文` で出す。(a) と同じ抽出（hunk の中だけを読む）を使うため、本文が
+`++` で始まる行も落ちない。本文は秘密値を含み得るので、読む以外に使わない。(a) の変数は引き継がれない
+ため、このブロックだけで完結させる。
+
 ```bash
-# 追加行のみを対象に、秘密情報の観点で staged 差分を読む
-git diff --staged --no-relative --diff-filter=ACMR | grep -E '^\+' | grep -vE '^\+\+\+'
+stop() { echo "表示失敗: ${1}。目視レビューを済んだ扱いにせず、コミットを中止する" >&2; exit 1; }
+
+# パスの基準をリポジトリのトップに固定する（理由は (a) と同じ）
+TOP=$(git rev-parse --show-toplevel) || stop "リポジトリのトップを取れない"
+cd "${TOP}" || stop "リポジトリのトップへ移動できない"
+
+TAB=$(printf '\t')
+NL='
+'
+LIST=$(mktemp) || stop "一時ファイルを作れない"
+trap 'rm -f "${LIST}"' EXIT
+
+# (a) の AWK_ADDED と逐語で同じ（テストで一致を固定している）。@@ の残行数で hunk の中だけを読む
+AWK_ADDED='
+  /^@@ / { s = $3; sub(/^\+/, "", s); split(s, a, ","); n = a[1]; rem = (a[2] == "" ? 1 : a[2]); next }
+  rem > 0 && /^\+/ { print ENVIRON["F"] T n T substr($0, 2); n++; rem-- }
+  rem > 0 && /^ / { n++; rem-- }
+'
+[ "$(printf '@@ -0,0 +3,2 @@\n+a\n++++ k\n' | F='a\b' awk -v T="${TAB}" "${AWK_ADDED}" | tail -n 1)" = "a\\b${TAB}4${TAB}+++ k" ] \
+  || stop "行番号の抽出が機能していない"
+[ "$(printf '@@ -1,3 +3,3 @@\n+a\n b\n-x\n+c\n' | F=f awk -v T="${TAB}" "${AWK_ADDED}" | tail -n 1)" = "f${TAB}5${TAB}c" ] \
+  || stop "文脈行を挟んだ行番号の抽出が機能していない"
+
+ADDED=""
+git diff --staged --no-relative --name-only -z --diff-filter=ACMR > "${LIST}" || stop "git diff が異常終了"
+while IFS= read -r -d '' f; do
+  case "${f}" in *"${TAB}"*|*"${NL}"*) stop "TAB・改行を含むパスは表示できない" ;; esac
+  d=$(git diff --staged --no-relative -U0 --inter-hunk-context=0 --no-color --no-ext-diff --diff-filter=ACMR -- ":(top,literal)${f}") \
+    || stop "git diff が異常終了"
+  r=$(printf '%s\n' "${d}" | F="${f}" awk -v T="${TAB}" "${AWK_ADDED}") || stop "追加行の抽出が異常終了"
+  [ -z "${r}" ] || ADDED="${ADDED}${r}${NL}"
+done < "${LIST}"
+
+if [ -z "${ADDED}" ]; then
+  echo "追加行なし"
+else
+  echo "追加行: $(printf '%s' "${ADDED}" | wc -l | tr -d ' ') 行（ファイル:行<TAB>本文）"
+  printf '%s' "${ADDED}" | sed "s/${TAB}/:/"
+fi
 ```
 
 追加行を読み、次の観点で秘密情報が含まれていないかを判断する。
@@ -231,7 +271,7 @@ git diff --staged --no-relative --diff-filter=ACMR | grep -E '^\+' | grep -vE '^
 ローカルで確認してもらう。
 
 (b) で読んだ値は、ユーザーへの報告・コミットメッセージ・PR 本文・Issue へ転載しない。報告に書くのは
-件数・ファイル名・行番号だけにする。
+件数と「ファイル:行」だけにする。出力が空でも「追加行なし」の見出しが無ければ失敗として扱い、レビュー済みにしない。
 
 #### 機械照合の限界（この手順の契約）
 
