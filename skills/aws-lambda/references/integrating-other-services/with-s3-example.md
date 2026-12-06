@@ -66,6 +66,8 @@ Create a permissions policy that allows Lambda to get objects from an Amazon S3 
 
 #### JSON
 
+Adapted (not in the official docs): the `s3:GetObject` Resource is limited to the objects of the bucket you create for this tutorial (replace `amzn-s3-demo-bucket` with its name) instead of every bucket.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -84,7 +86,7 @@ Create a permissions policy that allows Lambda to get objects from an Amazon S3 
                "Action": [
                    "s3:GetObject"
                ],
-               "Resource": "arn:aws:s3:::*/*"
+               "Resource": "arn:aws:s3:::amzn-s3-demo-bucket/*"
            }
        ]
    }
@@ -540,7 +542,7 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
-- Adapted from the official docs: the Rust handler returns the `GetObject` error and URL-decodes the object key from the event (add the `urlencoding` crate), the clean-up steps empty the bucket before deleting it, and all language examples process every record in the S3 event instead of only the first.
+- Adapted from the official docs: the `s3:GetObject` permission in the tutorial IAM policy is limited to `arn:aws:s3:::amzn-s3-demo-bucket/*` instead of all buckets, the Rust handler returns the `GetObject` error and URL-decodes the object key from the event (add the `urlencoding` crate), the clean-up steps empty the bucket before deleting it, and all language examples process every record in the S3 event instead of only the first.
 
 ## Related
 

@@ -290,7 +290,7 @@ aws lambda invoke --function-name ProcessDynamoDBRecords \
 
 The **cli-binary-format** option is required if you're using AWS CLI version 2. To make this the default setting, run `aws configure set cli-binary-format raw-in-base64-out`. For more information, see [AWS CLI supported global command line options](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-list) in the *AWS Command Line Interface User Guide for Version 2*.
 
-The function returns the string `message` in the response body.
+The handler only writes the records to the logs and returns no `message` string, so the response file contains the handler's return value (`null` in the Node.js example) rather than a message.
 
 Verify the output in the `outputfile.txt` file.
 
