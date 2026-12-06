@@ -57,3 +57,22 @@
 | Deleting multiple objects | Delete a multiple objects directly from Amazon S3. | [delete-multiple-objects.md](./delete-multiple-objects.md) |
 | Organizing objects using prefixes | Use prefixes in Amazon S3 to organize object keys hierarchically. | [using-prefixes.md](./using-prefixes.md) |
 | Listing object keys programmatically | Use the Amazon S3 list operation to select and browse object keys hierarchically. | [listingkeysusingapis.md](./listingkeysusingapis.md) |
+| Organizing objects in the Amazon S3 console by using folders | Use the Amazon S3 console to create folders that you can use to group your objects. | [using-folders.md](./using-folders.md) |
+| Viewing object properties in the Amazon S3 console | View and configure Amazon S3 object properties using the console, including storage class, encryption settings, tags, and metadata. | [view-object-properties.md](./view-object-properties.md) |
+| Download and upload objects with presigned URLs |  | [using-presigned-url.md](./using-presigned-url.md) |
+| Sharing objects with presigned URLs | Describes how to set up your objects so that you can share them with others by creating a presigned URL to download the objects. | [shareobjectpresignedurl.md](./shareobjectpresignedurl.md) |
+| Uploading objects with presigned URLs | Upload objects by using presigned URLs when someone with permission has provided you with the URL resources. | [presignedurluploadobject.md](./presignedurluploadobject.md) |
+| Transforming objects with S3 Object Lambda |  | [transforming-objects.md](./transforming-objects.md) |
+| Creating Object Lambda Access Points |  | [olap-create.md](./olap-create.md) |
+| Automate S3 Object Lambda setup with a CloudFormation template | Use CloudFormation templates to quickly set up Object Lambda Access Points. | [olap-using-cfn-template.md](./olap-using-cfn-template.md) |
+| Using Amazon S3 Object Lambda Access Points | Use Amazon S3 Object Lambda Access Points to extend the functionality of standard Amazon S3 access points and perform data transformations on objects that are accessed through access points. | [olap-use.md](./olap-use.md) |
+| Security considerations for S3 Object Lambda Access Points |  | [olap-security.md](./olap-security.md) |
+| Configuring IAM policies for Object Lambda Access Points | Configure AWS Identity and Access Management (IAM) resource policies so that you can control the use of Object Lambda Access Points in Amazon S3. | [olap-policies.md](./olap-policies.md) |
+| Writing Lambda functions for S3 Object Lambda Access Points |  | [olap-writing-lambda.md](./olap-writing-lambda.md) |
+| Event context format and usage | Example request data fields sent by Object Lambda Access Points. | [olap-event-context.md](./olap-event-context.md) |
+| Working with Range and partNumber headers | Use only a byte Range or partNumber with Object Lambda Access Points. | [range-get-olap.md](./range-get-olap.md) |
+| Using AWS built Lambda functions | Use AWS built functions to create an AWS Lambda function to use with Amazon S3 Object Lambda Access Points. | [olap-examples.md](./olap-examples.md) |
+| Best practices and guidelines for S3 Object Lambda | When using S3 Object Lambda, follow these best practices and guidelines to optimize operations and performance. | [olap-best-practices.md](./olap-best-practices.md) |
+| Tutorial: Transforming data for your application with S3 Object Lambda | Walk through an example of how to transform data in Amazon S3 using S3 Object Lambda to suit the needs of the requesting client or application. | [tutorial-s3-object-lambda-uppercase.md](./tutorial-s3-object-lambda-uppercase.md) |
+| Tutorial: Detecting and redacting PII data with S3 Object Lambda and Amazon Comprehend | Walk through an example of how to use S3 Object Lambda with an AWS Lambda function supported by Amazon Comprehend in the AWS Serverless Application Repository to detect, redact, and protect sensitive personally identifiable information (PII) data. | [tutorial-s3-object-lambda-redact-pii.md](./tutorial-s3-object-lambda-redact-pii.md) |
+| Performing object operations in bulk with Batch Operations |  | [batch-ops.md](./batch-ops.md) |
