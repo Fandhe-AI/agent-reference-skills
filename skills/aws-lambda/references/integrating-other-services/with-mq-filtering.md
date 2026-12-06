@@ -157,14 +157,6 @@ aws lambda update-event-source-mapping \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0 ] } ] } }"}]}'
 ```
 
-To add these filter criteria to an existing event source mapping, run the following command.
-
-```
-aws lambda update-event-source-mapping \
-    --uuid {{"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}} \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0 ] } ] } }"}]}'
-```
-
 #### AWS SAM
 
 To add this filter using AWS SAM, add the following snippet to the YAML template for your event source.
