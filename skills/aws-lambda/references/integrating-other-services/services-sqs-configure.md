@@ -81,7 +81,7 @@ Add filter criteria to control which events Lambda sends to your function for pr
 The maximum number of concurrent functions that the event source can invoke. Cannot be used with Provisioned Mode enabled. For more information, see [Configuring maximum concurrency for Amazon SQS event sources](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html#events-sqs-max-concurrency).
 
 **Provisioned Mode**  
-When enabled, allocates dedicated polling resources for your event source mapping. You can configure the minimum (2-200) and maximum (2-2000) number of event pollers. Each event poller can handle up to 1 MB/sec of throughput, up to 10 concurrent invokes, or up to 10 Amazon SQS polling API calls per second.  
+When enabled, allocates dedicated polling resources for your event source mapping. You can configure the minimum (2-200) and maximum (2-10,000) number of event pollers. Each event poller can handle up to 1 MB/sec of throughput, up to 10 concurrent invokes, or up to 10 Amazon SQS polling API calls per second.  
 Note: You cannot use Provisioned Mode and Maximum concurrency together. When Provisioned Mode is enabled, use the maximum pollers setting to control concurrency.
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-example.html
@@ -101,12 +101,12 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 | --- | --- | --- | --- |
 | BatchSize | N | 10 | For standard queues, the maximum is 10,000. For FIFO queues, the maximum is 10, or 10,000 if the event source mapping uses [provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#sqs-provisioned-mode). For a batch size over 10, you must also set `MaximumBatchingWindowInSeconds` to at least 1 second. |
 | Enabled | N | true | none |
-| EventSourceArn | Y | N/A | The ARN of the data stream or a stream consumer |
+| EventSourceArn | Y | N/A | The ARN of the queue |
 | FunctionName | Y | N/A | none |
 | FilterCriteria | N | N/A | [Control which events Lambda sends to your Event Function](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html) |
 | FunctionResponseTypes | N | N/A | To let your Event Function report specific failures in a batch, include the value `ReportBatchItemFailures` in `FunctionResponseTypes`. For more information, see [Implementing partial batch responses](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html#services-sqs-batchfailurereporting). |
 | MaximumBatchingWindowInSeconds | N | 0 | 0 to 300 seconds. For FIFO queues, you can set a batching window only on event source mappings that use provisioned mode. |
-| ProvisionedPollerConfig | N | N/A | Configures the minimum (2-200) and maximum (2-2000) number of dedicated event pollers for the SQS event source mapping. Each poller can handle up to 1 MB/sec of throughput and 10 concurrent invokes. |
+| ProvisionedPollerConfig | N | N/A | Configures the minimum (2-200) and maximum (2-10,000) number of dedicated event pollers for the SQS event source mapping. Each poller can handle up to 1 MB/sec of throughput and 10 concurrent invokes. |
 | ScalingConfig | N | N/A | [Configuring maximum concurrency for Amazon SQS event sources](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html#events-sqs-max-concurrency) |
 
 ## Notes
@@ -114,8 +114,8 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-parameters.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Lambda parameters for Amazon SQS event source mappings" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-example.html (retrieved 2026-12-02): the source page has no code; the borrowed command creates an Amazon SQS event source mapping, which this page describes.
-- Source inconsistency: the source table says the `ProvisionedPollerConfig` maximum is "2-2000" (and the **Provisioned Mode** option above says "maximum (2-2000)"); https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html (retrieved 2026-12-02) states that "MaximumPollers" is "between 2 and 10,000, with default of 200", and the `CreateEventSourceMapping` API model of this skill (references/api/lambda, shape `ProvisionedPollerConfig`) gives "the accepted range is between 2 and 10,000, with a default of 200" for Amazon SQS.
-- Source inconsistency: the source table says the `EventSourceArn` parameter is "The ARN of the data stream or a stream consumer"; the **SQS queue** option above says "The Amazon SQS queue to read records from", and the `CreateEventSourceMapping` API model of this skill (references/api/lambda, shape `CreateEventSourceMappingRequest`) states "The Amazon Resource Name (ARN) of the event source."
+- Corrected from the official docs: the source says "2-2000"; the Lambda API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/lambda/service/2015-03-31/lambda-2015-03-31.json`, shape `ProvisionedPollerConfig`, member `MaximumPollers`) shows "For Amazon SQS event source mappings, the accepted range is between 2 and 10,000, with a default of 200.", and https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html (retrieved 2026-12-02) states that "MaximumPollers" is "between 2 and 10,000, with default of 200". The value is the maximum number of event pollers in the **Provisioned Mode** option and in the `ProvisionedPollerConfig` row.
+- Corrected from the official docs: the source says "The ARN of the data stream or a stream consumer"; the Lambda API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/lambda/service/2015-03-31/lambda-2015-03-31.json`, shape `CreateEventSourceMappingRequest`, member `EventSourceArn`) shows "Amazon Simple Queue Service – The ARN of the queue." (the source text is the Amazon Kinesis entry of the same list).
 
 ## Related
 
