@@ -7,13 +7,13 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜6 部（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜5 部（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
   - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 16 件、operation と IAM アクションの対応
   - ガイド第 1〜4 部（Lambda Developer Guide）: `overview`（概要・クォータ・セキュリティ）・`core-concepts`（仕組み・ライフサイクル・入門）・`programming-languages`（Node.js / TypeScript / Python / .NET / Rust）・`lambda-runtimes`（ランタイム一覧・更新モード・非推奨・wrapper script・OSS RIC）
-  - ガイド第 5〜6 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
+  - ガイド第 5 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
 - 未収録（今後追加）: ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
