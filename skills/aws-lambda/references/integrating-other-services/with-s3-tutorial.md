@@ -65,18 +65,20 @@ First create two Amazon S3 buckets. The first bucket is the source bucket you up
 
 1. Run the following CLI command to create your source bucket. The name you choose for your bucket must be globally unique and follow the Amazon S3 [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). Names can only contain lower case letters, numbers, dots (.), and hyphens (-). For `region` and `LocationConstraint`, choose the [AWS Region](https://docs.aws.amazon.com/general/latest/gr/lambda-service.html) closest to your geographical location.
 
+   Adapted (not in the official docs): `--create-bucket-configuration LocationConstraint=` is omitted because Amazon S3 rejects it for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`.
+
    ```
-   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket}} --region {{us-east-1}} \
-   --create-bucket-configuration LocationConstraint={{us-east-1}}
+   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket}} --region {{us-east-1}}
    ```
 
    Later in the tutorial, you must create your Lambda Event Function in the same AWS Region as your source bucket, so make a note of the region you chose.
 
 1. Run the following command to create your destination bucket. For the bucket name, you must use `amzn-s3-demo-source-bucket-resized`, where `amzn-s3-demo-source-bucket` is the name of the source bucket you created in step 1. For `region` and `LocationConstraint`, choose the same AWS Region you used to create your source bucket.
 
+   Adapted (not in the official docs): `--create-bucket-configuration LocationConstraint=` is omitted because Amazon S3 rejects it for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`.
+
    ```
-   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket-resized}} --region {{us-east-1}} \
-   --create-bucket-configuration LocationConstraint={{us-east-1}}
+   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket-resized}} --region {{us-east-1}}
    ```
 
 ### Upload a test image to your source bucket
@@ -288,6 +290,8 @@ To create your function, you create a *deployment package* containing your funct
 
 1. Save the following function code in a file named `index.mjs`. Make sure to replace `us-east-1` with the AWS Region in which you created your own source and destination buckets.
 
+   Adapted (not in the official docs): the `catch` blocks re-throw the error (official: `return;`) so that a failed asynchronous S3 invocation is reported to Lambda and retried.
+
    ```JavaScript
    // dependencies
    import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
@@ -347,7 +351,7 @@ To create your function, you create a *deployment package* containing your funct
 
    } catch (error) {
      console.log(error);
-     return;
+     throw error;
    }
 
 
@@ -360,7 +364,7 @@ To create your function, you create a *deployment package* containing your funct
 
    } catch (error) {
      console.log(error);
-     return;
+     throw error;
    }
 
    // Upload the thumbnail image to the destination bucket
@@ -376,7 +380,7 @@ To create your function, you create a *deployment package* containing your funct
 
      } catch (error) {
        console.log(error);
-       return;
+       throw error;
      }
 
      console.log('Successfully resized ' + srcBucket + '/' + srcKey +
@@ -448,13 +452,15 @@ To create your function, you create a *deployment package* containing your funct
 
 1. In the same directory in which you created your `lambda_function.py` file, create a new directory named `package` and install the [Pillow (PIL)](https://pypi.org/project/Pillow/) library and the AWS SDK for Python (Boto3). Although the Lambda Python runtime includes a version of the Boto3 SDK, we recommend that you add all of your function's dependencies to your deployment package, even if they are included in the runtime. For more information, see [Runtime dependencies in Python](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package-dependencies).
 
+   Adapted (not in the official docs): `--python-version 3.14` matches the `python3.14` runtime used by the CLI-created function.
+
    ```
    mkdir package
    pip install \
    --platform manylinux2014_x86_64 \
    --target=package \
    --implementation cp \
-   --python-version 3.12 \
+   --python-version 3.14 \
    --only-binary=:all: --upgrade \
    pillow boto3
    ```
@@ -872,7 +878,8 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Omitted: the sentence "If you want to use the AWS CLI to complete the tutorial, install the latest version of the AWS Command Line Interface." of the prerequisites (its link target is empty in the source); the installation steps follow under "Install the AWS Command Line Interface".
 - Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test images to the source bucket and the function writes thumbnails to the destination bucket, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
 - Caution: the Node.js handler reads only the first record (`Records[0]`) of the S3 event.
-- Caution: the console steps choose "Node.js 22.x or Python 3.12", the AWS CLI commands create the function with `--runtime nodejs24.x` or `--runtime python3.14`, and the Python package is built with `--python-version 3.12`.
+- Caution: the console steps choose "Node.js 22.x or Python 3.12", the AWS CLI commands create the function with `--runtime nodejs24.x` or `--runtime python3.14`, and the Python package is built with `--python-version 3.14` to match the `python3.14` runtime.
+- Adapted from the official docs: the Python package build uses `--python-version 3.14` (official: 3.12) so that the compiled Pillow wheel matches the `python3.14` runtime of the CLI-created function; the AWS CLI commands create the buckets without `--create-bucket-configuration` for `us-east-1` (official: `LocationConstraint=us-east-1`, which Amazon S3 rejects for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`); and the Node.js handler re-throws the caught error (official: `console.log(error); return;`) so that Lambda reports the asynchronous S3 invocation as failed and retries it.
 - Caution: the clean-up step selects the policy "AWSLambdaS3Policy", while the tutorial creates the policy `LambdaS3Policy`.
 - Mechanical change (MD051): the in-page fragment links (`#with-s3-tutorial-test-image`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html#<fragment>); the wording is unchanged.
 

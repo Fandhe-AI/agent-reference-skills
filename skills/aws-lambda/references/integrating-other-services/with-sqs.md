@@ -349,6 +349,7 @@ While Step Functions can orchestrate CPU-intensive tasks, Lambda Event Functions
 - Merge rationale: `with-step-functions` has no code and no related code in this skill; it is merged here because `concepts-event-driven-architectures` presents an Amazon SQS queue between functions and AWS Step Functions as the two common approaches to avoid one function calling another synchronously.
 - Figures not reproduced: the workflow graphs of the merged Step Functions section are images and are omitted.
 - Mechanical change (MD051): the in-page fragment links (`#sqs-provisioned-mode`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#<fragment>); the wording is unchanged.
+- Source inconsistency: the worked example states that a 1-second function duration gives "10 EPS" per poller, but the formula above gives min(ceiling(1024/3)=342, ceiling(10/1)*10=100, min(100,10*10)=100) = 100 EPS; the 100-minimum-pollers figure follows the 10 EPS statement. Verify with your own workload.
 
 ## Related
 

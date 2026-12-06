@@ -67,7 +67,7 @@
 | Using Lambda with Amazon SQS | You can use a Lambda Event Function to process messages in an Amazon Simple Queue Service (Amazon SQS) queue. | [with-sqs.md](./with-sqs.md) |
 | Creating and configuring an Amazon SQS event source mapping | Learn how to create and configure an Amazon SQS event source mapping in Lambda. | [services-sqs-configure.md](./services-sqs-configure.md) |
 | Configuring scaling behavior for SQS event source mappings | You can control the scaling behavior of your Amazon SQS event source mappings either through maximum concurrency settings or by enabling provisioned mode. | [services-sqs-scaling.md](./services-sqs-scaling.md) |
-| Handling errors for an SQS event source in Lambda | Learn how to handle errors and return partial batch item failures for an Quick event source. | [services-sqs-errorhandling.md](./services-sqs-errorhandling.md) |
+| Handling errors for an SQS event source in Lambda | Learn how to handle errors and return partial batch item failures for an SQS event source. | [services-sqs-errorhandling.md](./services-sqs-errorhandling.md) |
 | Using event filtering with an Amazon SQS event source | How to use event filtering with Amazon SQS event sources. | [with-sqs-filtering.md](./with-sqs-filtering.md) |
 | Tutorial: Using Lambda with Amazon SQS | Learn how to create a Lambda Event Function that consumes messages from an Amazon SQS queue. | [with-sqs-example.md](./with-sqs-example.md) |
 | Tutorial: Using a cross-account Amazon SQS queue as an event source | Learn how to use Lambda with an Amazon SQS queue in a different AWS account. | [with-sqs-cross-account-example.md](./with-sqs-cross-account-example.md) |

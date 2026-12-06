@@ -61,7 +61,9 @@ Note that you can't reuse an existing Amazon S3 event-based function for batch o
 
 In the [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) that you create for the Amazon S3 batch job, ensure that you set permission for the job to invoke your Lambda Event Function.
 
-In the execution role for the function, set a [trust policy for Amazon S3 to assume the role when it runs your function](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html).
+Adapted (not in the official docs): the S3 Batch Operations job uses its own IAM role, which trusts the principal `batchoperations.s3.amazonaws.com`; the function's execution role keeps trusting `lambda.amazonaws.com` and its trust policy is not replaced.
+
+For the IAM role that the Batch Operations job assumes, set a [trust policy for Amazon S3 to assume the role when it runs your function](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html).
 
 If your function uses the AWS SDK to manage Amazon S3 resources, you need to add Amazon S3 permissions in the execution role.
 
@@ -77,6 +79,8 @@ For an example of how to use a Lambda Event Function in Amazon S3 batch operatio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-s3-batch.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-s3-batch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
+
+- Corrected from the official docs: the source says "In the execution role for the function, set a trust policy for Amazon S3 to assume the role"; the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html) describes the trust policy for the Batch Operations job role (principal `batchoperations.s3.amazonaws.com`), separate from the function execution role.
 
 ## Related
 
