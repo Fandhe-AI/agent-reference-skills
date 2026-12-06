@@ -12,9 +12,8 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-contr
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型（`operations-N.md`・`shapes-N.md`）
 - 収録済み: `s3files`・`s3vectors` の各全 22 operation、`s3tables` の全 64 operation と各データ型
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件（`s3-1.md`・`s3-2.md`）、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20 ページ（概要・入門・バケット種別・アクセス制御・セキュリティ・コスト・監視・性能・タグ）、`working-with-general-purpose-buckets` 25 ページ（バケット作成・命名・一覧 / 削除・Mountpoint・Requester Pays）、`working-with-objects` 55 ページ（キー・メタデータ・注釈・タグ・S3 Metadata tables・アップロード・マルチパート・条件付き要求・コピー・整合性・削除）
+- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20 ページ（概要・入門・アクセス制御・セキュリティ・コスト・性能・タグ）、`working-with-general-purpose-buckets` 25 ページ（作成・命名・削除・Mountpoint・Requester Pays）、`working-with-objects` 74 ページ（キー・メタデータ・注釈・タグ・S3 Metadata tables・アップロード・マルチパート・条件付き要求・コピー・整合性・削除・フォルダー・presigned URL・S3 Object Lambda・Batch Operations 概要）
 - 未収録: `s3-outposts:` の IAM ページ、S3 User Guide の残り
-- `aws-services-index`（サービス名の逆引き）は別スキルで追加予定
 
 参照本文は英語（Smithy モデル・Service Authorization Reference の生成物と User Guide twin の転記）。
 
@@ -27,7 +26,7 @@ skills/aws-s3/
   references/
     overview/                     # 手書きガイド: 概要・入門・バケット種別・タグ（README + 20）
     working-with-general-purpose-buckets/  # 手書きガイド: 汎用バケットの操作全般（README + 25）
-    working-with-objects/         # 手書きガイド: オブジェクト操作・メタデータ・S3 Metadata tables（README + 55）
+    working-with-objects/         # 手書きガイド: オブジェクト操作・メタデータ・S3 Metadata tables（README + 74）
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       s3-control/                 # README + operations-1〜2・shapes-1〜2
@@ -60,7 +59,7 @@ skills/aws-s3/
 |--------|---------|------------|
 | S3 の概要・入門（console / CLI）、汎用 / ディレクトリ / table / vector バケット、S3 Files、アクセス制御、セキュリティ、コスト、監視、性能、静的サイト、タグ付け、クォータ | overview | [references/overview/README.md](references/overview/README.md) |
 | 汎用バケットの命名規則・名前空間・作成・一覧 / 空 / 削除、仮想ホスト形式、Mountpoint（mount-s3）、Storage Browser、Transfer Acceleration、Requester Pays | working-with-general-purpose-buckets | [references/working-with-general-purpose-buckets/README.md](references/working-with-general-purpose-buckets/README.md) |
-| オブジェクトのキー命名・メタデータ・注釈（annotations）・オブジェクトタグ、S3 Metadata tables（設定・権限・Athena クエリ）、アップロード・マルチパートアップロード、条件付き読み取り / 書き込み / 削除、コピー・ダウンロード・削除、整合性（チェックサム）、プレフィックス・キー一覧 | working-with-objects | [references/working-with-objects/README.md](references/working-with-objects/README.md) |
+| オブジェクトのキー命名・メタデータ・注釈（annotations）・オブジェクトタグ、S3 Metadata tables（設定・権限・Athena クエリ）、アップロード・マルチパートアップロード、条件付き読み取り / 書き込み / 削除、コピー・ダウンロード・削除、整合性（チェックサム）、プレフィックス・キー一覧、フォルダー / プロパティ（console）、presigned URL（共有・アップロード）、S3 Object Lambda（Access Point・関数・チュートリアル）、Batch Operations 概要 | working-with-objects | [references/working-with-objects/README.md](references/working-with-objects/README.md) |
 | S3 系 API の収録モデル（s3 / s3-control / s3files / s3tables / s3vectors）から目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | ListJobs / UpdateJobStatus / CreateJob / DescribeJob（S3 Batch Operations）、PutPublicAccessBlock / GetPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・CreateAccessGrant / GetDataAccess（S3 Access Grants）・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、boto3 名・AWS CLI 名・IAM アクション、データ型 | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / PutObjectTagging / RestoreObject、CreateBucket / PutBucketPolicy / PutBucketCors / CreateSession、GetObject / HeadObject / ListBuckets / PutObject / ListObjectsV2 の入力・出力・エラー、boto3 メソッド名・AWS CLI コマンド名（`aws s3api`）・IAM アクション、データ型（`StorageClass`・`LifecycleRule`・`NoSuchBucket` 等）を知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
@@ -68,8 +67,6 @@ skills/aws-s3/
 | CreateTableBucket / CreateNamespace / CreateTable / UpdateTableMetadataLocation / PutTableMaintenanceConfiguration / PutRows（Iceberg テーブル・マイグレーション）の入力・出力・エラー、データ型（`IcebergSchema` 等） | api (s3tables) | [references/api/s3tables/README.md](references/api/s3tables/README.md) |
 | CreateVectorBucket / CreateIndex / PutVectors / QueryVectors / GetVectors（S3 Vectors）の入力・出力・エラー、データ型（`DistanceMetric` 等） | api (s3vectors) | [references/api/s3vectors/README.md](references/api/s3vectors/README.md) |
 | ポリシーに書く S3 系 IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応（`s3`・`s3files`・`s3tables`）を引く | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
-
-`samples/` と `scripts/` は本スキルに無い。
 
 ## 他スキルとの使い分け
 
@@ -93,6 +90,6 @@ skills/aws-s3/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
