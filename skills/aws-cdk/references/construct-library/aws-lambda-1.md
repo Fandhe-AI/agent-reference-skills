@@ -753,6 +753,8 @@ If the invokeMode property is not specified, the default BUFFERED mode will be u
 The `lambda.LayerVersion` class can be used to define Lambda layers and manage
 granting permissions to other AWS accounts or organizations.
 
+Adapted (not in the official docs): the commented organization-sharing line calls `addPermission()` with an identifier, because `LayerVersion` has no `grantUsage()` method.
+
 ```ts lit=aws-lambda/test/integ.layer-version.lit.ts
 const layer = new lambda.LayerVersion(stack, 'MyLayer', {
   code: lambda.Code.fromAsset(path.join(__dirname, 'layer-code')),
@@ -765,7 +767,7 @@ const layer = new lambda.LayerVersion(stack, 'MyLayer', {
 layer.addPermission('remote-account-grant', { accountId: awsAccountId });
 
 // To grant usage to all accounts in some AWS Ogranization
-// layer.grantUsage({ accountId: '*', organizationId });
+// layer.addPermission('organization-grant', { accountId: '*', organizationId });
 
 new lambda.Function(stack, 'MyLayeredLambda', {
   code: new lambda.InlineCode('foo'),
@@ -1221,7 +1223,7 @@ AWS Lambda supports a [variety of event sources](https://docs.aws.amazon.com/lam
 
 In most cases, it is possible to trigger a function as a result of an event by
 using one of the `add<Event>Notification` methods on the source construct. For
-example, the `s3.Bucket` construct has an `onEvent` method which can be used to
+example, the `s3.Bucket` construct has an `addEventNotification()` method (and helpers such as `addObjectCreatedNotification()`) which can be used to
 trigger a Lambda when an event, such as PutObject occurs on an S3 bucket.
 
 An alternative way to add event sources to a function is to use `function.addEventSource(source)`.
@@ -1279,9 +1281,10 @@ fn.addEventSource(new eventsources.DynamoEventSource(table, {
 - Part 1 of 3 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); a list indented by one space is dedented (MD007); the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the in-page link to the "Bundling Asset Code" section is written with the absolute URL of the source page (MD051), because that section is in part 2; part 1 holds the source lines 1-1268; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAlias ↔ AWS::Lambda::Alias, CfnCapacityProvider ↔ AWS::Lambda::CapacityProvider, CfnCodeSigningConfig ↔ AWS::Lambda::CodeSigningConfig, CfnEventInvokeConfig ↔ AWS::Lambda::EventInvokeConfig, CfnEventSourceMapping ↔ AWS::Lambda::EventSourceMapping, CfnFunction ↔ AWS::Lambda::Function, CfnLayerVersion ↔ AWS::Lambda::LayerVersion, CfnLayerVersionPermission ↔ AWS::Lambda::LayerVersionPermission, CfnMicrovmImage ↔ AWS::Lambda::MicrovmImage, CfnNetworkConnector ↔ AWS::Lambda::NetworkConnector, CfnPermission ↔ AWS::Lambda::Permission, CfnResourcePolicy ↔ AWS::Lambda::ResourcePolicy, CfnRuntime ↔ AWS::Lambda::Runtime, CfnRuntimeAlias ↔ AWS::Lambda::RuntimeAlias, CfnRuntimeVersion ↔ AWS::Lambda::RuntimeVersion, CfnUrl ↔ AWS::Lambda::Url, CfnVersion ↔ AWS::Lambda::Version, CfnWebFunction ↔ AWS::Lambda::WebFunction, CfnWebFunctionEndpoint ↔ AWS::Lambda::WebFunctionEndpoint, CfnWebFunctionRevision ↔ AWS::Lambda::WebFunctionRevision
-- Caution: `FunctionUrlAuthType.NONE` creates a Function URL that anyone on the internet can call without signing; use `AWS_IAM` unless the function must be public. The CORS comment `['*']` allows every origin, and the commented-out `layer.grantUsage({ accountId: '*', organizationId })` would share the layer with all accounts; restrict both in real use.
+- Caution: `FunctionUrlAuthType.NONE` creates a Function URL that anyone on the internet can call without signing; use `AWS_IAM` unless the function must be public. The CORS comment `['*']` allows every origin, and the commented-out `layer.addPermission('organization-grant', { accountId: '*', organizationId })` shares the layer with every account in the specified organization only (`organizationId` must be set); restrict both in real use.
 - Corrected from the official docs: the Function URL IAM section names `grantInvokeFunctionUrl()`, which does not exist; the method on `FunctionUrl` is `grantInvokeUrl()` (as used in the example). The `maxVCpuCount` description ("Maximum number of EC2 instances") is corrected to a maximum total vCPU count, as the property name indicates.
 - Corrected from the official docs: in the Capacity Provider Versions example, `const version = fn.latestVersion` is written as `fn.currentVersion`; `latestVersion` returns an `IVersion` for `$LATEST` (see the `currentVersion` section of this page) and publishes no version, so `currentVersionOptions` would not take effect.
+- Corrected from the official docs: the Event Sources text names an `onEvent` method on `s3.Bucket`, which does not exist; the S3 bucket methods are `addEventNotification()` and `addObjectCreatedNotification()` / `addObjectRemovedNotification()`. The Layers example calls `layer.grantUsage()`, which does not exist on `LayerVersion`; `addPermission(id, { accountId: '*', organizationId })` is the method.
 - Caution: the account IDs and ARNs in the examples (for example `123456789012`, `111122223333`) are placeholders.
 - Distance: Lambda functions are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Container images (the Docker Images section) are built with Docker, which is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
