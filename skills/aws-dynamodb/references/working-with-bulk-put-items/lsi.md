@@ -234,7 +234,7 @@ To reduce the size of an item collection, you can do one of the following:
 
 When the total size of the item collection drops below 10 GB, you can once again add items with the same partition key value.
 
-We recommend as a best practice that you instrument your application to monitor the sizes of your item collections. One way to do so is to set the `ReturnItemCollectionMetrics` parameter to `SIZE` whenever you use `BatchWriteItem`, `DeleteItem`, `PutItem`, or `UpdateItem`. Your application should examine the `ReturnItemCollectionMetrics` object in the output and log an error message whenever an item collection exceeds a user-defined limit (8 GB, for example). Setting a limit that is less than 10 GB would provide an early warning system so you know that an item collection is approaching the limit in time to do something about it.
+We recommend as a best practice that you instrument your application to monitor the sizes of your item collections. One way to do so is to set the `ReturnItemCollectionMetrics` parameter to `SIZE` whenever you use `BatchWriteItem`, `DeleteItem`, `PutItem`, or `UpdateItem`. Your application should examine the `ItemCollectionMetrics` object in the output and log an error message whenever an item collection exceeds a user-defined limit (8 GB, for example). Setting a limit that is less than 10 GB would provide an early warning system so you know that an item collection is approaching the limit in time to do something about it.
 
 #### Item collections and partitions
 
@@ -245,6 +245,7 @@ You should design your applications so that table data is evenly distributed acr
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "examine the `ReturnItemCollectionMetrics` object"; `ReturnItemCollectionMetrics` is the request parameter, and the `UpdateItem` example output on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html, retrieved 2026-12-02) shows the size information in the `ItemCollectionMetrics` object, so the object name is corrected.
 
 ## Related
 
