@@ -75,7 +75,7 @@ An attribute is said to be *top level* if it is not embedded within another attr
 - `Comment`
 - `Safety.Warning`
 
-All of these top-level attributes are scalars, except for `Color` (list), `RelatedItems` (list), `Pictures` (map), and `ProductReviews` (map).
+All of these top-level attributes are scalars, except for `Color` (`String Set`), `RelatedItems` (list), `Pictures` (map), and `ProductReviews` (map).
 
 ### Nested attributes
 
@@ -141,6 +141,7 @@ For more information, see [Expression attribute names (aliases) in DynamoDB](htt
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.Attributes.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.Attributes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "`Color` (list)"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.Attributes.html, retrieved 2026-12-02) says "One attribute (`Color`) is a `String Set`."
 
 ## Related
 

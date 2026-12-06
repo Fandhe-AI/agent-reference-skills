@@ -14,7 +14,7 @@ The computed expiration time must be in epoch format, in seconds. To be consider
 
 The following example demonstrates how to calculate the expiration time when creating a new item, using `expireAt` as the TTL attribute name. An assignment statement obtains the current time as a variable. In the example, the expiration time is calculated as 90 days from the current time. The time is then converted to epoch format and saved as an integer data type in the TTL attribute.
 
-The following code examples show how to create an item with TTL.
+The following code example shows how to create an item with TTL.
 
 #### JavaScript
 
@@ -178,6 +178,7 @@ The TTL examples discussed in this introduction demonstrate a method to make sur
 - Adapted (not in the official docs): removed `ProvisionedThroughput` from the JavaScript `PutItemCommand` example because the `PutItem` request has no such parameter.
 - Adapted (not in the official docs): the JavaScript `UpdateItemCommand` example now sets `ReturnValues: "ALL_NEW"`; without it the response has no `Attributes` to unmarshall.
 - Omitted: the Python (Boto3) example of creating an item with TTL, because it stores the key attribute `primaryKey` while the Python update example that continues it uses `partitionKey`, so the two examples do not work on the same table.
+- Adapted (not in the official docs): the source says "examples show"; changed to "example shows" because only the JavaScript example of creating an item is kept (the Java example is dropped and the Python example is omitted, see above).
 
 ## Related
 
