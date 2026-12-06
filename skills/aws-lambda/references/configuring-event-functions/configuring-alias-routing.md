@@ -106,7 +106,7 @@ In a rolling deployment, AWS SAM performs these tasks:
 
 #### Example AWS SAM template
 
-The following example shows an [AWS SAM template](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-template-basics.html) for a simple rolling deployment.
+The following example shows an [AWS SAM template](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-template-basics.html) for a simple rolling deployment. For the resource type, see [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html).
 
 ```yaml
 AWSTemplateFormatVersion : '2010-09-09'
@@ -116,7 +116,7 @@ Description: A sample SAM template for deploying Lambda functions
 Resources:
 # Details about the myDateTimeFunction Lambda function
   myDateTimeFunction:
-    Type: [AWS::Serverless::Function](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html)
+    Type: AWS::Serverless::Function
     Properties:
       Handler: myDateTimeFunction.handler
       Runtime: nodejs24.x
@@ -142,6 +142,7 @@ For more information on how to create rolling deployments with CodeDeploy and AW
 
 ## Notes
 
+- Corrected from the official docs: in the SAM template, the resource `Type` value was rendered in the source twin as a Markdown link; it is restored to the plain string `AWS::Serverless::Function` and the link is placed in the sentence before the code block.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "**AutoPublishAlias **"; the spaces just inside the emphasis markers were removed (MD037).

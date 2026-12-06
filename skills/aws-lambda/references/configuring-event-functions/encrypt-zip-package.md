@@ -185,12 +185,14 @@ In the following [update-function-code](https://awscli.amazonaws.com/v2/document
 - `--s3-object-version`: For versioned objects, the version of the deployment package object to use.
 - `--source-kms-key-arn`: Specifies the customer managed key to encrypt the zipped version of the deployment package. Lambda uses an AWS owned key to encrypt the unzipped package for function invocations. If you want to use a customer managed key to encrypt the unzipped version of the package, run the [update-function-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-function-configuration.html) command with the `--kms-key-arn` option.
 
+Adapted (not in the official docs): added the missing line continuation after `--s3-object-version` so that `--source-kms-key-arn` belongs to the same command, and removed the space inside the placeholder.
+
 ```
 aws lambda update-function-code \
   --function-name myFunction \
   --s3-bucket {{amzn-s3-demo-bucket}} \
   --s3-key {{myFileName.zip}} \
-  --s3-object-version {{myObject Version}}
+  --s3-object-version {{myObjectVersion}} \
   --source-kms-key-arn {{arn:aws:kms:us-east-1:111122223333:key/key-id}}
 ```
 
@@ -208,6 +210,7 @@ aws lambda update-function-code \
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: the `update-function-code` example with `--s3-object-version` lacked a trailing `\` (so `--source-kms-key-arn` ran as a separate command), and its placeholder was written `{{myObject Version}}` with a space; both are corrected.
 
 ## Related
 

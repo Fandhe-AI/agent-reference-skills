@@ -219,7 +219,7 @@ let region = process.env.AWS_REGION
 
 ```python
 import os
-  region = os.environ['AWS_REGION']
+region = os.environ['AWS_REGION']
 ```
 
 > [!NOTE]
@@ -276,6 +276,7 @@ The sample values shown reflect the latest runtimes. The presence of specific va
 
 ## Notes
 
+- Corrected from the official docs: in the Python example `region = os.environ['AWS_REGION']`, the source indents the top-level assignment by two spaces, which is an `IndentationError`; the leading spaces were removed.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: C#, Go, Java, PowerShell, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.

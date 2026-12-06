@@ -81,21 +81,20 @@ You can configure the instruction set architecture for new and existing Lambda f
 
 1. Choose **Save**.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/golang-package.html
 
 ```
-aws lambda update-function-code \
-  --function-name my-function \
-  --s3-bucket {{my-bucket}} \
-  --s3-key {{my-function.zip}} \
-  --s3-object-version {{abc123}} \
-  --s3-object-storage-mode REFERENCE
+aws lambda create-function --function-name myFunction \
+--runtime provided.al2023 --handler {{bootstrap}} \
+--architectures {{arm64}} \
+--role {{arn:aws:iam::111122223333:role/lambda-ex}} \
+--zip-file fileb://myFunction.zip
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html (retrieved 2026-12-02): the source page has no code, and the page describes the instruction set architecture of a Lambda function, which the function configuration of a .zip function selects (the source of the donor page has a "Changing the architecture" section); the borrowed AWS CLI command updates the code of a function from an Amazon S3 .zip file archive.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/golang-package.html (retrieved 2026-12-06): the source page has no code; the borrowed `create-function` example sets the instruction set architecture with `--architectures` (`arm64`; the default is `x86_64`), which is what this page describes. The `bootstrap` handler and `provided.al2023` runtime are those of the donor page's Go example.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related

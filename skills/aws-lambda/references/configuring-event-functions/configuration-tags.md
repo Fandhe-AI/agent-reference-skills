@@ -99,11 +99,14 @@ To create a new Lambda function with tags, use the [CreateFunction](https://docs
 
 Before using the tags parameter with `CreateFunction`, ensure that your role has permission to tag resources alongside the usual permissions needed for this operation. For more information about permissions for tagging, see [Permissions required for working with tags](https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html#fxn-tags-required-permissions). This example adds two tags, one with the key {{Department}} and one with the key {{CostCenter}}.
 
+Adapted (not in the official docs): added the missing line continuation after the function name, added `--zip-file` to specify the deployment package, and changed the handler from `index.js` to `index.handler` (file name `index`, exported function `handler`).
+
 ```bash
-aws lambda create-function --function-name {{my-function}}
---handler index.js --runtime nodejs24.x \
---role arn:aws:iam::{{123456789012}}:role/{{lambda-role}} \
---tags Department=Marketing,CostCenter=1234ABCD
+aws lambda create-function --function-name {{my-function}} \
+  --zip-file fileb://{{function.zip}} \
+  --handler index.handler --runtime nodejs24.x \
+  --role arn:aws:iam::{{123456789012}}:role/{{lambda-role}} \
+  --tags Department=Marketing,CostCenter=1234ABCD
 ```
 
 #### Viewing tags on a function
@@ -132,6 +135,7 @@ You can call this operation using the `get-resources` AWS CLI command. For examp
 
 ## Notes
 
+- Adapted from the official docs: the `create-function` example lacked a line continuation after the function name, a deployment package (`--zip-file`), and used `index.js` as the handler; these were corrected (the handler is `<file>.<exported function>`, here `index.handler`).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#fxn-tags-required-permissions`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html#<fragment>); the wording is unchanged.

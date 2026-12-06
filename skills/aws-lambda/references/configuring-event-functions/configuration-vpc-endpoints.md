@@ -67,12 +67,14 @@ For information about creating and configuring an endpoint using CloudFormation,
 **To create an interface endpoint for Lambda (AWS CLI)**
 Use the [create-vpc-endpoint](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/create-vpc-endpoint.html) command and specify the VPC ID, VPC endpoint type (interface), service name, subnets that use the endpoint, and security groups to associate with the endpoint's network interfaces. For example:
 
+Adapted (not in the official docs): added the line continuation `\` to every line except the last, which the source omits.
+
 ```
-aws ec2 create-vpc-endpoint 
-  --vpc-id {{vpc-ec43eb89}}
-  --vpc-endpoint-type Interface
-  --service-name com.amazonaws.us-east-1.lambda
-  --subnet-id subnet-abababab
+aws ec2 create-vpc-endpoint \
+  --vpc-id {{vpc-ec43eb89}} \
+  --vpc-endpoint-type Interface \
+  --service-name com.amazonaws.us-east-1.lambda \
+  --subnet-id subnet-abababab \
   --security-group-id {{sg-1a2b3c4d}}
 ```
 
@@ -116,6 +118,7 @@ To give your function access to resources in a VPC that belongs to another AWS a
 
 ## Notes
 
+- Adapted from the official docs: the `create-vpc-endpoint` example had no line continuation characters, so a shell would run each line as a separate command; `\` was added to all lines except the last.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 

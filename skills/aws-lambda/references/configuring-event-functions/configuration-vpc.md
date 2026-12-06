@@ -382,6 +382,8 @@ To deny users access to specific subnets, use `StringEquals` to check the value 
 
 To deny users access to specific security groups, use `StringEquals` to check the value of the `lambda:SecurityGroupIds` condition. The following example denies users access to `sg-1` and `sg-2`.
 
+Adapted (not in the official docs): removed the stray closing `]` and `}` after the statement.
+
 ```
 {
       "Sid": "EnforceOutOfSecurityGroups",
@@ -397,8 +399,6 @@ To deny users access to specific security groups, use `StringEquals` to check th
         }
       }
     }
-  ]
-}
 ```
 
 ##### Allow users to create and update functions with specific VPC settings
@@ -434,6 +434,8 @@ To allow users to access specific VPCs, use `StringEquals` to check the value of
 
 To allow users to access specific subnets, use `StringEquals` to check the value of the `lambda:SubnetIds` condition. The following example allows users to access `subnet-1` and `subnet-2`.
 
+Adapted (not in the official docs): added a `Null` condition on `lambda:SubnetIds` so that requests without the key are not allowed.
+
 ```
 {
       "Sid": "EnforceStayInSpecificSubnets",
@@ -446,12 +448,17 @@ To allow users to access specific subnets, use `StringEquals` to check the value
       "Condition": {
         "ForAllValues:StringEquals": {
             "lambda:SubnetIds": ["subnet-1", "subnet-2"]
+        },
+        "Null": {
+            "lambda:SubnetIds": "false"
         }
       }
     }
 ```
 
 To allow users to access specific security groups, use `StringEquals` to check the value of the `lambda:SecurityGroupIds` condition. The following example allows users to access `sg-1` and `sg-2`.
+
+Adapted (not in the official docs): added a `Null` condition on `lambda:SecurityGroupIds` so that requests without the key are not allowed, and removed the stray closing `]` and `}` after the statement.
 
 ```
 {
@@ -465,11 +472,12 @@ To allow users to access specific security groups, use `StringEquals` to check t
       "Condition": {
         "ForAllValues:StringEquals": {
             "lambda:SecurityGroupIds": ["sg-1", "sg-2"]
+        },
+        "Null": {
+            "lambda:SecurityGroupIds": "false"
         }
       }
     }
-  ]
-}
 ```
 
 ### VPC tutorials
@@ -488,7 +496,8 @@ To connect your function to resources in a VPC that belongs to another AWS accou
 - Mechanical change (MD051): the in-page fragment links (`#configuration-vpc-best-practice-security`, `#configuration-vpc-enis`, `#configuration-vpc-ipv6`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html#<fragment>); the wording is unchanged.
 - Distance: the template example uses the `Transform: AWS::Serverless-2016-10-31` header of AWS CloudFormation templates; CloudFormation itself is covered by the aws-cloudformation skill, and infrastructure as code on Google Cloud by gcp-iac.
 - Intentionally broad: the permissions that the source allows "on all resources (`"Resource": "*"`)" and the `Allow` statements with `"Resource": "*"` (`EnforceStayInSpecificVpc`, `EnforceStayInSpecificSubnets`, `EnforceStayInSpecificSecurityGroup`) are as in the source; in real use, narrow the resources to what the function needs.
-- Caution: the `ForAllValues:StringEquals` conditions of `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` are also true when the request carries no `lambda:SubnetIds` / `lambda:SecurityGroupIds` values (for example a `CreateFunction` request without a VPC configuration), so those `Allow` statements do not by themselves require the listed subnets or security groups (see "Set operators for multivalued context keys" in the IAM User Guide, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html). To require them, add an existence check such as a `Null` condition on the context key.
+- Adapted from the official docs: `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` have an added `Null` condition (`"false"`) requiring the context key to be present; the stray closing `]` and `}` after the security group statements (deny and allow) were removed so that each example is a single statement fragment.
+- Caution (applies to the source wording; the adapted examples add the `Null` check): the `ForAllValues:StringEquals` conditions of `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` are also true when the request carries no `lambda:SubnetIds` / `lambda:SecurityGroupIds` values (for example a `CreateFunction` request without a VPC configuration), so those `Allow` statements do not by themselves require the listed subnets or security groups (see "Set operators for multivalued context keys" in the IAM User Guide, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html). To require them, add an existence check such as a `Null` condition on the context key.
 
 ## Related
 

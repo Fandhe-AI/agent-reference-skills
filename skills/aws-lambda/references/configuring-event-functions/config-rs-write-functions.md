@@ -50,10 +50,16 @@ Starting with Node.js 24, Lambda no longer waits for unresolved promises to comp
 
 **Example ending a stream with pipeline()**
 
+Adapted (not in the official docs): added the `Readable` import and the `requestStream` definition, taken from the preceding example, because the source example references `requestStream` without defining it.
+
 ```
 import { pipeline } from 'node:stream/promises';
+import { Readable } from 'node:stream';
 
 export const handler = awslambda.streamifyResponse(async (event, responseStream, _context) => {
+  // As an example, convert event to a readable stream.
+  const requestStream = Readable.from(Buffer.from(JSON.stringify(event)));
+
   await pipeline(requestStream, responseStream);
 });
 ```
@@ -72,6 +78,7 @@ export const handler = awslambda.streamifyResponse(async (event, responseStream,
 
 ## Notes
 
+- Adapted from the official docs: the "ending a stream with pipeline()" example uses `requestStream` without defining it; the definition and `Readable` import from the previous example were added.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/config-rs-write-functions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/config-rs-write-functions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
