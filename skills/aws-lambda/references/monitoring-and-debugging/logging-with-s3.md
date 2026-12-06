@@ -105,15 +105,15 @@ To send logs from CloudWatch Logs to Amazon S3, you need to create a subscriptio
       }
       ```
 
-1. Create a permissions policy to define what actions CloudWatch Logs can do on your account. First, use a text editor to create a permissions policy in a file `~/PermissionsForCWL.json`:
+1. Create a permissions policy to define what actions CloudWatch Logs can do on your account. Amazon S3 is not a supported `PutSubscriptionFilter` destination, so the role lets CloudWatch Logs write to a Firehose delivery stream that you create with this bucket as its Amazon S3 destination (the Firehose stream has its own service role with `s3:PutObject` on the bucket; see https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-s3). Adapted (not in the official docs): the permissions of the source (`s3:PutObject` on the bucket) were replaced by the Firehose permissions below. First, use a text editor to create a permissions policy in a file `~/PermissionsForCWL.json`:
 
    ```json
    {
      "Statement": [
        {
          "Effect": "Allow",
-         "Action": ["s3:PutObject"],
-         "Resource": ["arn:aws:s3:::amzn-s3-demo-bucket2/*"]
+         "Action": ["firehose:PutRecord", "firehose:PutRecordBatch"],
+         "Resource": ["arn:aws:firehose:REGION_NAME:123456789012:deliverystream/my-delivery-stream"]
        }
      ]
    }
@@ -133,14 +133,14 @@ To send logs from CloudWatch Logs to Amazon S3, you need to create a subscriptio
 
 1. `PutSubscriptionFilter` to set up destination
 
-   Adapted (not in the official docs): the line-continuation backslashes missing at the end of the lines of the command were added so that the command runs as one command.
+   Adapted (not in the official docs): the `--destination-arn` is the ARN of a Firehose delivery stream that delivers to the Amazon S3 bucket, because `PutSubscriptionFilter` does not accept an Amazon S3 bucket ARN; the line-continuation backslashes missing at the end of the lines of the command were added so that the command runs as one command.
 
    ```bash
    aws logs put-subscription-filter \
    --log-group-name my-logs \
    --filter-name my-lambda-delivery \
    --filter-pattern "" \
-   --destination-arn arn:aws:s3:::amzn-s3-demo-bucket2 \
+   --destination-arn arn:aws:firehose:REGION_NAME:123456789012:deliverystream/my-delivery-stream \
    --role-arn arn:aws:iam::123456789012:role/CWLtoS3Role \
    --region REGION_NAME
    ```
@@ -191,6 +191,7 @@ For detailed instructions on setting up cross-account logging, including require
 - Mechanical change (MD051): the in-page fragment links (`#using-cwl-subscription-filter-lambda-s3`, `#logging-s3-permissions`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.html#<fragment>); the wording is unchanged.
 - Corrected from the official docs: the source writes the `put-subscription-filter` command on several lines without line-continuation backslashes, which a shell runs as separate commands; a backslash was added at the end of each line except the last (https://awscli.amazonaws.com/v2/documentation/api/latest/reference/logs/put-subscription-filter.html, retrieved 2026-12-06, shows the options `--log-group-name`, `--filter-name`, `--filter-pattern`, `--destination-arn`, `--role-arn` as parts of one command).
 - Adapted (not in the official docs): the `put-subscription-filter` command has a backslash at the end of each line but the last, and the `create-role` command and its JSON output are in two fences.
+- Corrected from the official docs: the steps now use a Firehose delivery stream (with the Amazon S3 bucket as its destination) as the `--destination-arn` and give CloudWatch Logs `firehose:PutRecord` / `firehose:PutRecordBatch` instead of `s3:PutObject`, because of the inconsistency below.
 - Source inconsistency: the source uses an Amazon S3 bucket ARN (`arn:aws:s3:::amzn-s3-demo-bucket2`) as the `--destination-arn` of `put-subscription-filter`; https://awscli.amazonaws.com/v2/documentation/api/latest/reference/logs/put-subscription-filter.html (retrieved 2026-12-06) states that "Currently, the supported destinations are:" and lists an Amazon Kinesis stream, a logical destination, a Kinesis Data Firehose delivery stream and a Lambda function, and does not list Amazon S3.
 - Distance: this page configures Amazon S3 as a log destination of AWS Lambda; for Cloudflare R2 see `cloudflare-storage`, for Google Cloud Storage `gcp-storage`, and for Supabase Storage `supabase`.
 

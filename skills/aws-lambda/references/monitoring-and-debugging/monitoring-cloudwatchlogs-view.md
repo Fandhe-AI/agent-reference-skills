@@ -18,7 +18,7 @@ Amazon CloudWatch Logs Live Tail helps you quickly troubleshoot your Event Funct
 #### Comparing Live Tail and --log-type Tail
 
 There are several differences between CloudWatch Logs Live Tail and the [LogType: Tail](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html#lambda-Invoke-request-LogType) option in the Lambda API (`--log-type Tail` in the AWS CLI):
-- `--log-type Tail` returns only the first 4 KB of the invocation logs. Live Tail does not share this limit, and can receive up to 500 log events per second.
+- `--log-type Tail` returns only the last 4 KB of the invocation logs. Live Tail does not share this limit, and can receive up to 500 log events per second.
 - `--log-type Tail` captures and sends the logs with the response, which can impact the Event Function's response latency. Live Tail does not affect Event Function response latency.
 - `--log-type Tail` supports synchronous invocations only. Live Tail works for both synchronous and asynchronous invocations.
 
@@ -309,14 +309,6 @@ filter @type = "REPORT" and @maxMemoryUsed=@memorySize
     by bin(30m)
 ```
 
-**Average memory used across invocations**
-
-```
-avgMemoryUsedPERC,
-    avg(@billedDuration) as avgDurationMS
-    by bin(5m)
-```
-
 **Visualization of memory statistics**
 
 Adapted (not in the official docs): the `\|` escapes of the table cell were changed to `|` (the pipe character of the query syntax).
@@ -402,8 +394,8 @@ After you have finished building the visualization, you can optionally add the g
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Corrected from the official docs: in "Useful Insights queries" the source puts each query in a table cell with the pipe characters escaped as `\|`, which would be copied literally; CloudWatch Logs Insights separates commands with the pipe character ("To create queries that contain multiple commands, separate the commands with the pipe character", https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html, retrieved 2026-12-06), and the source's own queries in "Parsing logs and structured logging" and "Log visualization and dashboards" use `|`.
 - Adapted (not in the official docs): the table of "Useful Insights queries" (12 rows of a description and a fenced query) was rewritten as a bold description line followed by the query fence, because a Markdown table cannot hold a fenced block; the `\|` escapes of 11 queries were changed to `|`. The descriptions and the other query text are unchanged.
-- Source inconsistency: the source says "`--log-type Tail` returns only the first 4 KB of the invocation logs"; the `LogResult` documentation of the Lambda API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, the commit pinned by this skill; see `references/api/lambda/shapes-2.md`) states that "The last 4 KB of the execution log, which is base64-encoded."
-- Caution: the source query for "Average memory used across invocations" starts mid-expression (`avgMemoryUsedPERC,`) and is incomplete; it does not run as shown.
+- Source inconsistency: the source says "`--log-type Tail` returns only the last 4 KB of the invocation logs"; the `LogResult` documentation of the Lambda API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, the commit pinned by this skill; see `references/api/lambda/shapes-2.md`) states that "The last 4 KB of the execution log, which is base64-encoded."
+- Omitted: the source query for "Average memory used across invocations" starts mid-expression (`avgMemoryUsedPERC,`) and is incomplete, so it does not run; it is not reproduced here.
 - Caution: `nextForwardToken` and `nextBackwardToken` in the example output of `get-log-events` are pagination tokens of the source sample, not credentials.
 - Adapted from the official docs: the `AWS_SESSION_TOKEN` value is removed from the sample output of the decoded log (`base64 --decode`), because the session token is a credential.
 
