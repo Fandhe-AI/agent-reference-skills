@@ -157,6 +157,10 @@ As part of copying the objects, specify that Amazon S3 should encrypt the object
 
    1. Replace `{{amzn-s3-demo-completion-report-bucket}}` with the name of the bucket where you want to save your completion reports.
 
+   1. Replace `{{kms-key-arn}}` with the ARN of the AWS KMS key that the job uses to encrypt the copied objects. In addition to this policy, the key policy of that KMS key must allow the Batch Operations IAM role (created in the next section) to use the key. If the key policy doesn't already grant access to the account through IAM policies, add a statement that allows the role to call `kms:GenerateDataKey` and `kms:Decrypt`.
+
+   Adapted (not in the official docs): the `UseKmsKeyForBucketKey` statement is added because the job copies objects with SSE-KMS, which requires `kms:GenerateDataKey` and `kms:Decrypt` on the target key.
+
    ```json
      {
        "Version":"2012-10-17",
@@ -200,6 +204,15 @@ As part of copying the objects, specify that Amazon S3 should encrypt the object
              "s3:PutObject"
            ],
            "Resource": "arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}/*"
+         },
+         {
+           "Sid": "UseKmsKeyForBucketKey",
+           "Effect": "Allow",
+           "Action": [
+             "kms:GenerateDataKey",
+             "kms:Decrypt"
+           ],
+           "Resource": "{{kms-key-arn}}"
          }
        ]
      }
@@ -327,6 +340,7 @@ The setup wizard automatically returns you to the S3 Batch Operations section of
 
 ## Notes
 
+- Adapted from the official docs: the IAM policy gains a `kms:GenerateDataKey` / `kms:Decrypt` statement on the target KMS key, and the key policy must also allow the Batch Operations role; without them the SSE-KMS copy fails with AccessDenied.
 - Corrected from the official docs: the Inventory field to select is **Bucket Key Status** (`BucketKeyStatus`, referenced by the SQL), not **Encryption** (`EncryptionStatus`); the non-versioned `fileSchema` has only 3 columns, so the filter uses column 3 (`s._3`) there.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 

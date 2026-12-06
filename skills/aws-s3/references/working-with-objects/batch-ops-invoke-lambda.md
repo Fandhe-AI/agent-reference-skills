@@ -350,13 +350,16 @@ def lambda_handler(event, context):
         result_code = None
         result_string = None
         task_id = task["taskId"]
-        # The revision type is packed with the object key as a pipe-delimited string.
-        obj_key, revision = parse.unquote_plus(task["s3Key"], encoding="utf-8").split("|")
-        bucket_name = task["s3BucketArn"].split(":")[-1]
-
-        logger.info("Got task: apply revision %s to %s.", revision, obj_key)
+        obj_key = task.get("s3Key")
+        revision = None
 
         try:
+            # The revision type is packed with the object key as a pipe-delimited string.
+            obj_key, revision = parse.unquote_plus(task["s3Key"], encoding="utf-8").split("|")
+            bucket_name = task["s3BucketArn"].split(":")[-1]
+
+            logger.info("Got task: apply revision %s to %s.", revision, obj_key)
+
             stanza_obj = s3.Bucket(bucket_name).Object(obj_key)
             stanza = stanza_obj.get()["Body"].read().decode("utf-8")
             if revision == "lower":
@@ -396,6 +399,12 @@ def lambda_handler(event, context):
                     f"to {obj_key}: {error}."
                 )
                 logger.exception(result_string)
+        except Exception as error:
+            # Parsing errors (ValueError, KeyError), unknown revisions (TypeError) and
+            # decode errors must fail only this task, not the whole invocation.
+            result_code = "PermanentFailure"
+            result_string = f"Got exception for task {task_id}: {error}."
+            logger.exception(result_string)
         finally:
             results.append(
                 {
@@ -419,6 +428,7 @@ The following tutorial presents complete end-to-end procedures for some Batch Op
 
 ## Notes
 
+- Adapted from the official docs: in the revision handler, key parsing moved inside the per-task `try` and a broad `except Exception` records a `PermanentFailure` for that task only, so one bad task never drops the other tasks' results or triggers a retry of the whole invocation.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the job requirements list named the action parameter `LambdaInvokeFunction`; the `JobOperation` member (and the CLI example) is `LambdaInvoke`. The CLI example lacked line-continuation backslashes, so they were added to every line except the last. In it, `JobManifestLocation.ObjectArn` must be the manifest object ARN including its key (`arn:aws:s3:::<bucket>/<key>`), not the bucket ARN. In the example request, `s3BucketArn` is an S3 bucket ARN, which has no Region or account ID (`arn:aws:s3:::amzn-s3-demo-bucket1`); the Python examples take the bucket name from the last `:`-separated field. In the example response, the quote after `Mary Major` in `resultString` is escaped so the JSON is valid.
 - Adapted (not in the official docs): the two Python handlers iterate over every entry of `event["tasks"]` and return one result per `taskId`, instead of processing only `event["tasks"][0]`; with `treatMissingKeysAs` set to `PermanentFailure`, any task left without a result would otherwise fail.
