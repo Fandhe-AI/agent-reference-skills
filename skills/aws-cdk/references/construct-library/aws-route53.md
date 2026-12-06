@@ -151,11 +151,17 @@ new route53.HttpsRecord(this, 'HttpsRecord-CloudFrontAlias', {
   zone: myZone,
   target: route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(distribution)),
 });
+```
+
+``` ts
 // ServiceMode (priority >= 1)
 new route53.HttpsRecord(this, 'HttpsRecord-ServiceMode', {
   zone: myZone,
   values: [route53.HttpsRecordValue.service({ alpn: [route53.Alpn.H3, route53.Alpn.H2] })],
 });
+```
+
+``` ts
 // AliasMode (priority = 0)
 new route53.HttpsRecord(this, 'HttpsRecord-AliasMode', {
   zone: myZone,
@@ -709,6 +715,7 @@ new route53.VpcEndpointServiceDomainName(this, 'EndpointDomain', {
 - Adapted from the official docs: the CIDR routing example uses `locationName: 'my_location'` for the record so that it matches the `my_location` location defined in the CIDR collection.
 - Adapted from the official docs: the Hosted Zone import examples use distinct construct IDs (`MyZoneFromAttributes`, `MyZoneFromId`, `MyPublicZoneFromAttributes`, `MyPublicZoneFromId`, `MyPrivateZoneFromAttributes`, `MyPrivateZoneFromId`, `MyDelegationZone`) because the source reuses one ID in the same scope, which makes synthesis fail with a duplicate construct ID.
 - Caution: the three `HttpsRecord` constructs in the HTTPS record example omit `recordName`, which defaults to the zone root (`recordName` in https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_route53.HttpsRecordProps.html, retrieved 2026-12-06: "Default: zone root"; `props.recordName || props.zone.zoneName` in https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-route53/lib/record-set.ts), so all three are HTTPS records with the same name in the same zone. Treat them as alternatives (an alias to CloudFront, ServiceMode, AliasMode) rather than records to create together; the example is kept verbatim from the official docs.
+- The source shows these three HttpsRecord examples in one code block; they are split here because they are alternatives, not one program. Every line is kept verbatim and in the original order.
 - `ARecord.fromARecordAttributes()` is a factory that creates a new `ARecord` with an alias target built from `targetDNS` (it does not import an existing record): https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-route53/lib/record-set.ts (retrieved 2026-12-06). The example is kept verbatim from the official docs.
 
 ## Related
