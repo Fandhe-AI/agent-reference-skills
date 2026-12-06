@@ -271,6 +271,8 @@ You can access your Aurora DB cluster using the built-in Data API. The Data API 
 
 The following example shows granting Data API access to a Lambda function.
 
+Adapted (not in the official docs): the `DatabaseCluster` example gains a `writer` instance, which the construct requires.
+
 ```ts
 declare const vpc: ec2.Vpc;
 declare const fn: lambda.Function;
@@ -287,6 +289,7 @@ serverlessV1Cluster.grantDataApiAccess(fn);
 // Create an Aurora cluster
 const cluster = new rds.DatabaseCluster(this, 'Cluster', {
   engine: rds.DatabaseClusterEngine.AURORA_MYSQL,
+  writer: rds.ClusterInstance.provisioned('writer'),
   vpc,
   enableDataApi: true, // Optional - will be automatically set if you call grantDataApiAccess()
 });
@@ -612,6 +615,7 @@ new rds.DatabaseCluster(this, 'LimitlessDatabaseCluster', {
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnClusterSnapshot ↔ AWS::RDS::ClusterSnapshot, CfnCustomDBEngineVersion ↔ AWS::RDS::CustomDBEngineVersion, CfnDBCluster ↔ AWS::RDS::DBCluster, CfnDBClusterEndpoint ↔ AWS::RDS::DBClusterEndpoint, CfnDBClusterParameterGroup ↔ AWS::RDS::DBClusterParameterGroup, CfnDBInstance ↔ AWS::RDS::DBInstance, CfnDBParameterGroup ↔ AWS::RDS::DBParameterGroup, CfnDBProxy ↔ AWS::RDS::DBProxy, CfnDBProxyEndpoint ↔ AWS::RDS::DBProxyEndpoint, CfnDBProxyTargetGroup ↔ AWS::RDS::DBProxyTargetGroup, CfnDBSecurityGroup ↔ AWS::RDS::DBSecurityGroup, CfnDBSecurityGroupIngress ↔ AWS::RDS::DBSecurityGroupIngress, CfnDBShardGroup ↔ AWS::RDS::DBShardGroup, CfnDBSnapshot ↔ AWS::RDS::DBSnapshot, CfnDBSubnetGroup ↔ AWS::RDS::DBSubnetGroup, CfnDeployment ↔ AWS::RDS::Deployment, CfnEventSubscription ↔ AWS::RDS::EventSubscription, CfnGlobalCluster ↔ AWS::RDS::GlobalCluster, CfnIntegration ↔ AWS::RDS::Integration, CfnOptionGroup ↔ AWS::RDS::OptionGroup
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Amazon RDS / Aurora here is the AWS service; Google Cloud SQL and AlloyDB are the gcp-databases-relational skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the Data API `DatabaseCluster` example has no `writer` (or legacy `instanceProps`), so it would fail at synthesis; a `writer` using `rds.ClusterInstance.provisioned('writer')` was added.
 
 ## Related
 

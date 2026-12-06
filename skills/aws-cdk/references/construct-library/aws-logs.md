@@ -309,8 +309,8 @@ line.
 
 - `FilterPattern.allTerms(term, term, ...)`: matches if all of the given terms
   (substrings) appear in the log event.
-- `FilterPattern.anyTerm(term, term, ...)`: matches if all of the given terms
-  (substrings) appear in the log event.
+- `FilterPattern.anyTerm(term, term, ...)`: matches if any of the given terms
+  (substrings) appears in the log event.
 - `FilterPattern.anyTermGroup([term, term, ...], [term, term, ...], ...)`: matches if
   all of the terms in any of the groups (specified as arrays) matches. This is
   an OR match.
@@ -617,6 +617,7 @@ See the documentation of the `logs` module for more information.
 - Caution: if the removal policy of a log group is set to `RemovalPolicy.DESTROY`, the log group is deleted when the stack is deleted (the source states that the group is retained by default).
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: CloudWatch Logs here is the AWS service; Google Cloud logging is the gcp-observability skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the source describes `FilterPattern.anyTerm` as matching "if all of the given terms" appear, the same wording as `allTerms`; `anyTerm` is an OR match that matches when any one of the given terms appears, so the sentence now says "any".
 
 ## Related
 

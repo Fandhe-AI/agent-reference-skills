@@ -156,10 +156,10 @@ new rds.DatabaseCluster(this, 'DatabaseCluster', {
 Database cluster instances may be updated in bulk or on a rolling basis.
 
 An update to all instances in a cluster may cause significant downtime. To reduce the downtime, set the
-`instanceUpdateBehavior` property in `DatabaseClusterBaseProps` to `InstanceUpdateBehavior.ROLLING`.
+`instanceUpdateBehaviour` property in `DatabaseClusterBaseProps` to `InstanceUpdateBehaviour.ROLLING`.
 This adds a dependency between each instance so the update is performed on only one instance at a time.
 
-Use `InstanceUpdateBehavior.BULK` to update all instances at once.
+Use `InstanceUpdateBehaviour.BULK` to update all instances at once.
 
 ```ts
 declare const vpc: ec2.Vpc;
@@ -1285,6 +1285,7 @@ new rds.DatabaseCluster(this, 'dbcluster', {
 - Caution: the "Setting Public Accessibility" examples set `publiclyAccessible: true`, which exposes the database endpoint publicly; this is a deliberate sample setting, so use it only when you need it.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Amazon RDS / Aurora here is the AWS service; Google Cloud SQL and AlloyDB are the gcp-databases-relational skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the prose in "Updating the database instances in a cluster" writes `instanceUpdateBehavior` and `InstanceUpdateBehavior` (American spelling), but the API and the code example on the same page use `instanceUpdateBehaviour` and `InstanceUpdateBehaviour`; the prose now uses the API spelling.
 
 ## Related
 
