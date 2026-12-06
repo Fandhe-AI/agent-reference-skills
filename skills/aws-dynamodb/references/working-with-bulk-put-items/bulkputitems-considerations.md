@@ -135,7 +135,7 @@ Bulk put items requires the following IAM actions. A minimum policy must include
 | dynamodb:BulkPutItems | The target table | Required to write items to the target table during a bulk put items operation. |
 | dynamodb:DescribeBulkOperation | The operation ARN | Required to monitor an operation. |
 | dynamodb:CancelBulkOperation | The operation ARN | Required to cancel an operation. |
-| dynamodb:ListBulkOperations | `*` (resource-level permissions are not supported) | Required to list operations. |
+| dynamodb:ListBulkOperations | `*` | Required to list operations. |
 
 In addition to the DynamoDB actions, the IAM principal that calls `StartBulkPutItems` needs the Amazon S3 permissions in the example policy. For buckets in another account, see [Cross-account access](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.html#BulkPutItems.Considerations.CrossAccount). The input bucket can also be in a different Region from the table.
 
@@ -145,9 +145,9 @@ DynamoDB supports bulk operations on encrypted tables, and also supports reading
 
 #### Example IAM policy
 
-Adapted (not in the official docs): `dynamodb:ListBulkOperations` is split into its own statement with `Resource` `*`.
-
 The following IAM policy grants the minimum permissions required to run a bulk put items operation. Replace the placeholder values with your account ID, Region, table name, and bucket names.
+
+Adapted (not in the official docs): `dynamodb:ListBulkOperations` is split into its own statement with `Resource` `*`.
 
 ```json
 {
@@ -221,8 +221,9 @@ If you use AWS KMS encryption on the Amazon S3 objects or the DynamoDB table, ad
 
 ## Notes
 
-- Adapted from the official docs: `dynamodb:ListBulkOperations` does not support resource-level permissions (see `iam-actions/dynamodb.md`), so the example policy grants it with `Resource: "*"` in a separate statement and the permissions table shows `*` as its scope.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Considerations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "bulk-operation/\*"; as the scope of `dynamodb:ListBulkOperations`, the table now shows `*` because the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01) lists no resource type for `dynamodb:ListBulkOperations`, and https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_actions-resources-contextkeys.html (retrieved 2026-12-02) states that "If the column is empty, then the action does not support resource-level permissions and you must specify all resources ("\*") in your policy".
+- Adapted (not in the official docs): for the same reason, the example IAM policy moves `dynamodb:ListBulkOperations` out of the statement scoped to `arn:aws:dynamodb:us-east-1:111122223333:bulk-operation/*` into its own statement (`AllowListBulkOperations`) with `"Resource": "*"`.
 
 ## Related
 

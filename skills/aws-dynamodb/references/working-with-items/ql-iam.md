@@ -204,7 +204,7 @@ The following IAM policy grants permissions to run the `select` statement on a s
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-iam.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says Insert, Update and Delete need permission "on the table or index"; the action table in ../iam-actions/dynamodb.md lists `table*` as the only resource type for `dynamodb:PartiQLInsert`, `dynamodb:PartiQLUpdate` and `dynamodb:PartiQLDelete`, so only `dynamodb:PartiQLSelect` applies to an index.
+- Corrected from the official docs: the source says "table or index"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01) lists `table*` as the only resource type for `dynamodb:PartiQLInsert`, `dynamodb:PartiQLUpdate` and `dynamodb:PartiQLDelete` (and `index, table*` for `dynamodb:PartiQLSelect`), so the insert, update and delete lines say "table".
 
 ## Related
 

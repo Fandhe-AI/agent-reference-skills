@@ -56,7 +56,7 @@ The following example runs multiple statements as a transaction.
 
    Adapted (not in the official docs): the `Parameters` entries are valid JSON (no backslash before the quotes) and the second placeholder is a bare `?` so that the two placeholders match the two parameters.
 
-   ```json
+   ```
    [
        {
            "Statement": "EXISTS(SELECT * FROM \"Music\" where Artist='No One You Know' and SongTitle='Call Me Today' and Awards is  MISSING)"
@@ -83,7 +83,7 @@ The following example shows the different return values when DynamoDB reads item
 
 1. Save the following JSON code to a file called partiql.json.
 
-   Adapted (not in the official docs): the quotes around `Music` are escaped and the explanatory comments are removed so that the file is valid JSON. The three statements read, in order, an item with the projected attribute present, an item whose projected attribute does not exist, and an item that does not exist.
+   Adapted (not in the official docs): the quotes around `Music` are escaped and the `//` comments are removed so that the file is valid JSON (Notes quotes the comments).
 
    ```json
    [
@@ -133,9 +133,10 @@ The following example shows the different return values when DynamoDB reads item
 
 ## Notes
 
-- Adapted from the official docs: both input JSON examples are made valid JSON (unneeded backslashes removed, `Music` quotes escaped, comments removed), and `'SongTitle':'?'` becomes `'SongTitle':?` because a quoted `?` is a string literal, not a placeholder.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.transactions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.transactions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): in the first AWS CLI input file, the source writes `"Parameters": [{\"S\": \"Acme Band\"}, {\"S\": \"Best Song\"}]` (backslashes outside a JSON string) and `'SongTitle':'?'` (a quoted `?`, so the statement has one placeholder for two parameters); the same INSERT in https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.batching.html (retrieved 2026-12-02) is written `"INSERT INTO Music VALUE {'Artist':?,'SongTitle':?}"` with `"Parameters": [{"S": "Acme Band"}, {"S": "Best Song"}]`.
+- Adapted (not in the official docs): in the second AWS CLI input file, the source writes `"Music"` unescaped inside the `Statement` strings and adds `//` comments, which are not valid JSON; the quotes are escaped as `\"Music\"` (as in the first input file on this page) and the comments are removed. The comments said, in order: "Item exists and projected attribute exists", "Item exists but projected attributes do not exist", "Item does not exist".
 - Corrected from the official docs: the source says "1.  following command in a command prompt."; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.multiplestatements.transactions.html, retrieved 2026-12-02) states "1. Run the following command in a command prompt." in the first AWS CLI example, so the missing words "Run the" are restored.
 
 ## Related

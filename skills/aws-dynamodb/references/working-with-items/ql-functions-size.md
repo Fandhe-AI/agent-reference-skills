@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-func
 
 ## Signature / Usage
 
-Returns a number representing an attribute's size. For a String it is the length of the string, for Binary the number of bytes, for a Set the number of elements, and for a List or Map the number of child elements. The following are valid data types for use with size. For more information, see the DynamoDB [size](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions) function.
+Returns a number representing an attribute's size in bytes. The following are valid data types for use with size. For more information, see the DynamoDB [size](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions) function.
 
 ### Syntax
 
@@ -32,8 +32,8 @@ For supported types, see DynamoDB [size](https://docs.aws.amazon.com/amazondynam
 
 ## Notes
 
-- Source inconsistency: the source says that `size` "returns a number representing an attribute's size" with type-specific rules (String length, Binary bytes, Set element count, List/Map child count) and then "The following are valid data types for use with size" without listing them; the PartiQL page for the same function describes the result as a size in bytes (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.html, retrieved 2026-12-02), while the type rules come from the `size` condition expression function (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions, retrieved 2026-12-02). The body keeps the condition-expression rules; refer to that page for the supported types.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says "Returns a number representing an attribute's size in bytes"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html (retrieved 2026-12-02) states that for the `size` function "If the attribute is of type `String`, `size` returns the length of the string", "If the attribute is a `Set` data type, `size` returns the number of elements in the set" and "If the attribute is of type `List` or `Map`, `size` returns the number of child elements" (only for `Binary` does it return "the number of bytes in the attribute value").
 
 ## Related
 

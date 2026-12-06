@@ -178,6 +178,8 @@ Now both `ProductCatalog` and `PriceIndex` have the same number of items.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.ViolationDetection.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.ViolationDetection.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the source says "= ``//{{local/path/filename.csv}}`<br />`detectionOutputPath = ``s3"; in the rendered page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.ViolationDetection.html, retrieved 2026-12-07) each example is two adjacent code elements (`detectionOutputPath =` and the path), so the doubled backticks that the Markdown twin leaves between them are removed and each example is written as one code span.
+- Adapted (not in the official docs): the source says "= ``//{{local/path/filename.csv}}`<br />`correctionOutputPath = ``s3"; in the rendered page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.ViolationDetection.html, retrieved 2026-12-07) each example is two adjacent code elements (`correctionOutputPath =` and the path), so the doubled backticks that the Markdown twin leaves between them are removed and each example is written as one code span.
 
 ## Related
 

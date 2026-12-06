@@ -43,21 +43,14 @@ The key difference between traditional and multi-attribute approaches becomes cl
 
 **Traditional Global Secondary Index approach (concatenated keys):**
 
-Adapted (not in the official docs): the local variables used by the template literals are declared first so that the snippet runs without a ReferenceError.
-
 ```javascript
 // Manual concatenation required for GSI keys
-const tournamentId = 'WINTER2024';
-const region = 'NA-EAST';
-const round = 'SEMIFINALS';
-const bracket = 'UPPER';
-const matchId = 'match-001';
 const item = {
-    matchId,                                                       // Base table PK
-    tournamentId,
-    region,
-    round,
-    bracket,
+    matchId: 'match-001',                                          // Base table PK
+    tournamentId: 'WINTER2024',
+    region: 'NA-EAST',
+    round: 'SEMIFINALS',
+    bracket: 'UPPER',
     player1Id: '101',
     // Synthetic keys needed for GSI
     GSI_PK: `TOURNAMENT#${tournamentId}#REGION#${region}`,       // Must concatenate
@@ -184,10 +177,8 @@ Create a table with a simple base key structure and GSIs that use multi-attribut
 
 ##### Code example
 
-Adapted (not in the official docs): `waitUntilTableExists` is imported and called after `CreateTableCommand` so that Step 2 writes run against an `ACTIVE` table.
-
 ```javascript
-import { DynamoDBClient, CreateTableCommand, waitUntilTableExists } from "@aws-sdk/client-dynamodb";
+import { DynamoDBClient, CreateTableCommand } from "@aws-sdk/client-dynamodb";
 
 const client = new DynamoDBClient({ region: 'us-west-2' });
 
@@ -235,9 +226,6 @@ const response = await client.send(new CreateTableCommand({
     
     BillingMode: 'PAY_PER_REQUEST'
 }));
-
-// Wait until the table is ACTIVE before writing
-await waitUntilTableExists({ client, maxWaitTime: 120 }, { TableName: 'TournamentMatches' });
 
 console.log("Table with multi-attribute GSI keys created successfully");
 ```
@@ -409,7 +397,8 @@ const response = await docClient.send(new QueryCommand({
     IndexName: 'TournamentRegionIndex',
     KeyConditionExpression: 'tournamentId = :tournament AND #region = :region',
     ExpressionAttributeNames: {
-        '#region': 'region'  // 'region' is a reserved keyword
+        '#region': 'region',  // 'region' is a reserved keyword
+        '#tournament': 'tournament'
     },
     ExpressionAttributeValues: {
         ':tournament': 'WINTER2024',
@@ -872,8 +861,6 @@ Model organizational hierarchies
 
 ##### Code example
 
-Adapted (not in the official docs): `NonKeyAttributes` lists only `name`, because `employeeId` is a base table key attribute that is projected automatically and DynamoDB rejects key attributes in `NonKeyAttributes`.
-
 ```javascript
 {
     TableName: 'Employees',
@@ -910,7 +897,7 @@ Adapted (not in the official docs): `NonKeyAttributes` lists only `name`, becaus
                 { AttributeName: 'skillLevel', KeyType: 'RANGE' },
                 { AttributeName: 'yearsExperience', KeyType: 'RANGE' }
             ],
-            Projection: { ProjectionType: 'INCLUDE', NonKeyAttributes: ['name'] }
+            Projection: { ProjectionType: 'INCLUDE', NonKeyAttributes: ['employeeId', 'name'] }
         }
     ],
     BillingMode: 'PAY_PER_REQUEST'
@@ -1251,10 +1238,12 @@ multiAttributeKeysDemo().catch(console.error);
 
 ## Notes
 
-- Adapted (not in the official docs): `waitUntilTableExists` is added after `CreateTableCommand` in Step 1; `NonKeyAttributes` of `SkillsIndex` is reduced to `['name']` (Corrected from the official docs: `employeeId` is a base table key and is projected automatically).
-- Adapted (not in the official docs): in the "Traditional" snippet the variables `tournamentId`, `region`, `round`, `bracket` and `matchId` are declared before the item; in the query example the unused `#tournament` entry is removed from `ExpressionAttributeNames` because DynamoDB rejects unused name placeholders with a `ValidationException`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Design patterns" (decision 2026-12-02).
+- Caution: the "Traditional Global Secondary Index approach" snippet is a fragment: its template literals use `tournamentId`, `region`, `round`, `bracket` and `matchId`, which the snippet does not declare as variables (they appear only as properties of `item`).
+- Caution: the Step 1 code example does not wait for the table to become `ACTIVE` after `CreateTableCommand`; the complete example on this page calls `waitUntilTableExists` after `CreateTableCommand` before it writes items.
+- Caution: in the Step 3 code example, `ExpressionAttributeNames` defines `#tournament`, but `KeyConditionExpression` does not use it (it names `tournamentId` directly).
+- Caution: in the hierarchical organization example, `employeeId` is the partition key of the `Employees` table and is also listed in `NonKeyAttributes` of `SkillsIndex`; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states that "The partition key and sort key of the table are always projected into the index".
 - Destructive command: the `cleanup` function in the example code calls `DeleteTableCommand` to delete the `TournamentMatches` table; the call to it is commented out in the source and must stay deliberate.
 - The prerequisites grant the AWS managed policy `AmazonDynamoDBFullAccessV2`, which the source describes as suitable for this tutorial only; for production, narrow it to the permissions you need, as the source's own security note says.
 - The `export AWS_ACCESS_KEY_ID=your_access_key_here` and `AWS_SECRET_ACCESS_KEY=your_secret_key_here` lines are the page's own placeholders, not credentials.
