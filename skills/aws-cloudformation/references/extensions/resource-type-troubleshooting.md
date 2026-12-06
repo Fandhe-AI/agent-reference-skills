@@ -11,7 +11,7 @@ This topic contains common issues regarding resource type development, and sugge
 ### Updates
 - **Problem:** My service API implements Update actions as an Upsert, can I implement my CloudFormation resource type in this way?
 
-  **Solution:** No, CloudFormation requires that `update` actions to a non-existing resource always throw a `ResourceNotFoundException`.
+  **Solution:** No, CloudFormation requires that `update` actions to a non-existing resource always return `FAILED` with a `NotFound` error code.
 
 ### Schema development
 - **Problem:** How can I re-use existing schemas, or establish relationships to other resource types in my schema?
@@ -122,6 +122,7 @@ This topic contains common issues regarding resource type development, and sugge
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Corrected from the official docs: the source says "always throw a `ResourceNotFoundException`"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-contract.html (retrieved 2026-12-02) shows "An `update` handler MUST return FAILED with a `NotFound` error code if the resource didn't exist before the `update` request." (see [Resource type handler contract](./resource-type-test-contract.md)). The handler's response is a progress event with `FAILED` and the `NotFound` handler error code, not an exception that the handler throws to CloudFormation.
 - Consistency: `resource-type-cli-test.md` describes `--enforce-timeout <value>` the same way (value = read and list threshold, double for create, update, and delete); the fixed 60 / 120 second wording in its source was corrected there.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the Java code blocks (and the sentences that only introduce them).

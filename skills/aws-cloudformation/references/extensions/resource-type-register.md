@@ -60,6 +60,7 @@ You can't deregister an extension using the CloudFormation console.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-register.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-register.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Source inconsistency: the source says "you must set the `TargetStacks` to `ALL` in the `HookConfiguration` section" and the command sets `"TargetStacks":"ALL"`; both are kept as written. The CloudFormation Hooks User Guide (https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hook-configuration-schema.html, retrieved 2026-12-02) describes `TargetStacks` as "Available for backward compatibility. Use `HookInvocationStatus` instead." and says "To enable your Hook to proactively inspect the configuration of your stack, set the `HookInvocationStatus` to `ENABLED` after the Hook has been registered and activated in your account." For the current Hook configuration, see [Hook configuration schema](../hooks/hook-configuration-schema.md).
 - The `{{...}}` markers in the code block are placeholders from the source (values to replace), so the block is not valid as written until the markers are replaced.
 
 ## Related
