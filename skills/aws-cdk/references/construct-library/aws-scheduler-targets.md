@@ -377,12 +377,18 @@ By default, an IAM policy for the Scheduler is extracted from the API call. The 
 Re-using the example above, the action will be `rds:stopDBCluster`. Note that not all IAM actions follow the same pattern. In such scenario, please use the
 `policyStatements` prop to override the policy:
 
+Adapted (not in the official docs): the example adds `input` with the required `QueueUrl` and `MessageBody` parameters of the SQS `SendMessage` API.
+
 ```ts
 new Schedule(this, 'Schedule', {
   schedule: ScheduleExpression.rate(Duration.minutes(60)),
   target: new targets.Universal({
     service: 'sqs',
     action: 'sendMessage',
+    input: ScheduleTargetInput.fromObject({
+      QueueUrl: 'https://sqs.us-east-1.amazonaws.com/123456789012/my_queue',
+      MessageBody: 'test',
+    }),
     policyStatements: [
       new iam.PolicyStatement({
         actions: ['sqs:SendMessage'],
@@ -407,6 +413,7 @@ new Schedule(this, 'Schedule', {
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - Caution: the example that sets `iamResources: ['*']` grants the schedule's role access to every resource of the called API; scope it to the ARNs the schedule actually needs.
 - Distance: Lambda functions as schedule targets are the aws-lambda skill; Cloud Scheduler on Google Cloud is the gcp-run skill, and running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the Universal `sqs` `sendMessage` example adds `input` (`ScheduleTargetInput.fromObject`) with the required `QueueUrl` and `MessageBody`.
 - Adapted from the official docs: the `StopDBCluster` example uses the input key `DBClusterIdentifier`, the RDS API parameter name, instead of `DbClusterIdentifier`.
 
 ## Related
