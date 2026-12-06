@@ -42,6 +42,8 @@ If your cluster uses authentication, you can also restrict the endpoint policy f
 
 **Example VPC endpoint policy — Secrets Manager endpoint**
 
+Adapted (not in the official docs): the ARNs are corrected to `arn:aws:iam::...` and `arn:aws:secretsmanager:...` (the source has an extra colon after `aws`).
+
 ```JSON
 {
       "Statement": [
@@ -50,10 +52,10 @@ If your cluster uses authentication, you can also restrict the endpoint policy f
               "Effect": "Allow",
               "Principal": {
                   "AWS": [
-                      "arn:aws::iam::123456789012:role/{{my-role}}"
+                      "arn:aws:iam::123456789012:role/{{my-role}}"
                   ]
               },
-              "Resource": "arn:aws::secretsmanager:{{us-west-2}}:123456789012:secret:{{my-secret}}"
+              "Resource": "arn:aws:secretsmanager:{{us-west-2}}:123456789012:secret:{{my-secret}}"
           }
       ]
   }
@@ -109,7 +111,7 @@ The following example VPC endpoint policies show how to grant the required acces
 - Omitted: the **Topics** link list (page navigation).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Intentionally broad: the AWS STS and Lambda VPC endpoint policy examples use `"Resource": "*"` with the principal limited to `lambda.amazonaws.com`. The source also states that Amazon VPC endpoints have open IAM policies by default and that best practice is to restrict them; review the endpoint policies before real use.
-- Caution: the placeholder ARNs in the Secrets Manager endpoint policy example are written in the source as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (two colons after `aws`) and are kept verbatim; replace them with the full ARNs of your own resources.
+- Corrected from the official docs: the Secrets Manager endpoint policy example writes the ARNs as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (an extra colon after `aws`), which is not a valid ARN format; the example uses `arn:aws:iam::...` and `arn:aws:secretsmanager:...`. Replace the placeholders with the full ARNs of your own resources.
 
 ## Related
 

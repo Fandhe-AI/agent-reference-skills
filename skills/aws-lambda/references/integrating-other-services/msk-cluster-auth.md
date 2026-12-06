@@ -26,8 +26,8 @@ For more information about using Secrets Manager, see [Sign-in credentials authe
 Mutual TLS (mTLS) provides two-way authentication between the client and the server. The client sends a certificate to the server for the server to verify the client. The server also sends a certificate to the client for the client to verify the server.
 
 For Amazon MSK integrations with Lambda, your MSK cluster acts as the server, and Lambda acts as the client.
-- For Lambda to verify your MSK cluster, you configure a client certificate as a secret in Secrets Manager, and reference this certificate in your event source mapping configuration. The client certificate must be signed by a certificate authority (CA) in the server's trust store.
-- The MSK cluster also sends a server certificate to Lambda. The server certificate must be signed by a certificate authority (CA) in the AWS trust store.
+- For your MSK cluster to verify Lambda (client authentication), you configure a client certificate as a secret in Secrets Manager, and reference this certificate in your event source mapping configuration. The client certificate must be signed by a certificate authority (CA) in the server's trust store.
+- For Lambda to verify your MSK cluster (server authentication), the MSK cluster sends a server certificate to Lambda. The server certificate must be signed by a certificate authority (CA) in the AWS trust store.
 
 Amazon MSK doesn't support self-signed server certificates. All brokers in Amazon MSK use [public certificates](https://docs.aws.amazon.com/msk/latest/developerguide/msk-encryption.html) signed by [Amazon Trust Services CAs](https://www.amazontrust.com/repository/), which Lambda trusts by default.
 
@@ -115,6 +115,7 @@ Lambda chooses a [bootstrap broker](https://docs.aws.amazon.com/msk/latest/devel
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/msk-cluster-auth.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/msk-cluster-auth.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says the client certificate is for "Lambda to verify your MSK cluster"; the client certificate is what the MSK cluster uses to verify Lambda, and the server certificate is what Lambda uses to verify the cluster (consistent with the mTLS description in the same section and in kafka-cluster-auth.md).
 - Omitted: the **Topics** link list (page navigation).
 - Caution: the secret contents in the examples (`testpassword`, truncated PEM blocks) are documentation placeholders from the source, not real credentials; store real certificates, private keys and passwords only in AWS Secrets Manager.
 

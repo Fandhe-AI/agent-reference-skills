@@ -54,7 +54,7 @@ If your brokers present a certificate signed by a private CA, also provide `SERV
 
 If your cluster is an Amazon MSK cluster that you reach through your own networking setup, you can register it as a self-managed Kafka event source and authenticate with IAM. Custom networking setups include a custom domain name in front of your brokers or a connection from another account. Lambda signs each connection with the credentials of your function's execution role, so you don't store any credentials in Secrets Manager.
 
-To use this method, turn on IAM access control on your cluster. Then choose `IAM_AUTH` as the `Type` of a source access configuration and omit the `URI` field. Your function's execution role needs the cluster permissions described in [Configuring Lambda execution role permissions](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-permissions.html).
+To use this method, turn on IAM access control on your cluster. Then choose `IAM_AUTH` as the `Type` of a source access configuration and omit the `URI` field. Your function's execution role needs the cluster permissions described in [Configuring Lambda execution role permissions](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-permissions.html). The `kafka-cluster:*` IAM access-control actions (for example `kafka-cluster:Connect`, `kafka-cluster:DescribeGroup`, `kafka-cluster:ReadData`) are listed in [with-msk-permissions.md](./with-msk-permissions.md).
 
 If your brokers present a certificate signed by a private CA, also provide `SERVER_ROOT_CA_CERTIFICATE` so that Lambda can verify them. A custom domain name in front of your brokers usually needs this.
 
@@ -185,6 +185,7 @@ You can rotate the credentials in the secret without recreating the event source
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#smaa-auth-ca-cert`, `#smaa-auth-oauth-secret`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#<fragment>); the wording is unchanged.
+- Added (not in the official docs): the pointer to `with-msk-permissions.md` in the IAM authentication section; `with-kafka-permissions.md` does not list the `kafka-cluster:*` actions.
 - Caution: the secret contents in the examples (`testpassword`, `my-client-secret`, `<private key contents>`, truncated PEM blocks) are documentation placeholders from the source, not real credentials; store real certificates, private keys, client secrets and passwords only in AWS Secrets Manager.
 
 ## Related
