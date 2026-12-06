@@ -265,6 +265,8 @@ new route53.ARecord(this, 'ARecordMultiValue1', {
 
 To enable [IP-based routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-ipbased.html), use the `cidrRoutingConfig` parameter:
 
+Adapted (not in the official docs): `locationName` of the record is `my_location` to match the location defined in the CIDR collection.
+
 ```ts
 declare const myZone: route53.HostedZone;
 
@@ -282,12 +284,12 @@ new route53.ARecord(this, 'CidrRoutingConfig', {
   setIdentifier: 'test',
   cidrRoutingConfig: route53.CidrRoutingConfig.create({
     collectionId: cidrCollection.attrId,
-    locationName: 'test_location'
+    locationName: 'my_location'
   }),
 });
 ```
 
-To use the default CIDR record, call the `route53.CidrRoutingConfig.default`. This sets the `locationName` to `*`. The `collectionId` is still required.
+To use the default CIDR record, call the `route53.CidrRoutingConfig.withDefaultLocationName`. This sets the `locationName` to `*`. The `collectionId` is still required.
 ```ts
 declare const myZone: route53.HostedZone;
 
@@ -693,6 +695,8 @@ new route53.VpcEndpointServiceDomainName(this, 'EndpointDomain', {
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCidrCollection ↔ AWS::Route53::CidrCollection, CfnDNSSEC ↔ AWS::Route53::DNSSEC, CfnDelegationSet ↔ AWS::Route53::DelegationSet, CfnHealthCheck ↔ AWS::Route53::HealthCheck, CfnHealthCheckSource ↔ AWS::Route53::HealthCheckSource, CfnHostedZone ↔ AWS::Route53::HostedZone, CfnKeySigningKey ↔ AWS::Route53::KeySigningKey, CfnQueryLoggingConfig ↔ AWS::Route53::QueryLoggingConfig, CfnRecordSet ↔ AWS::Route53::RecordSet, CfnRecordSetGroup ↔ AWS::Route53::RecordSetGroup, CfnRecordSetProtection ↔ AWS::Route53::RecordSetProtection, CfnTrafficPolicy ↔ AWS::Route53::TrafficPolicy, CfnTrafficPolicyInstance ↔ AWS::Route53::TrafficPolicyInstance
 - Caution: the examples use the placeholder account ID `12345678901` in `iam.AccountPrincipal(...)`; a real AWS account ID has 12 digits, so replace it with your own account ID and review which account may assume the delegation role.
 - Distance: Google Cloud DNS is the gcp-networking skill (Cloud DNS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the source says "route53.CidrRoutingConfig.default"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-route53/lib/record-set.ts (retrieved 2026-12-06) shows the static method `withDefaultLocationName`, which the example below it uses.
+- Adapted from the official docs: the CIDR routing example uses `locationName: 'my_location'` for the record so that it matches the `my_location` location defined in the CIDR collection.
 
 ## Related
 

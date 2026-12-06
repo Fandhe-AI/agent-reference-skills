@@ -353,6 +353,8 @@ Use the `Universal` target to invoke AWS API. See <https://docs.aws.amazon.com/s
 The code snippet below creates an event rule with AWS API as the target which is
 called at midnight every day by EventBridge Scheduler.
 
+Adapted (not in the official docs): the input key is `DBClusterIdentifier` (the RDS API parameter name) instead of `DbClusterIdentifier`.
+
 ```ts
 new Schedule(this, 'Schedule', {
   schedule: ScheduleExpression.cron({
@@ -363,7 +365,7 @@ new Schedule(this, 'Schedule', {
     service: 'rds',
     action: 'stopDBCluster',
     input: ScheduleTargetInput.fromObject({
-      DbClusterIdentifier: 'my-db',
+      DBClusterIdentifier: 'my-db',
     }),
   }),
 });
@@ -405,6 +407,7 @@ new Schedule(this, 'Schedule', {
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - Caution: the example that sets `iamResources: ['*']` grants the schedule's role access to every resource of the called API; scope it to the ARNs the schedule actually needs.
 - Distance: Lambda functions as schedule targets are the aws-lambda skill; Cloud Scheduler on Google Cloud is the gcp-run skill, and running code on Cloudflare Workers, Vercel or Google Cloud Run is the cloudflare-workers, vercel and gcp-run skills. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the `StopDBCluster` example uses the input key `DBClusterIdentifier`, the RDS API parameter name, instead of `DbClusterIdentifier`.
 
 ## Related
 

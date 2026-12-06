@@ -170,6 +170,8 @@ its respective value and deliver it to the target. See
 3. `ContextAttribute.executionId()` – The unique ID that EventBridge Scheduler assigns for each attempted invocation of a target, e.g., d32c5kddcf5bb8c3.
 4. `ContextAttribute.attemptNumber()` – A counter that identifies the attempt number for the current invocation, e.g., 1.
 
+Adapted (not in the official docs): `ContextAttribute.attemptNumber` is called as the method `attemptNumber()`.
+
 ```ts
 const text = `Attempt number: ${ContextAttribute.attemptNumber()}`;
 const input = ScheduleTargetInput.fromText(text);

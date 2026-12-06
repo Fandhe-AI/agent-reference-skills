@@ -87,7 +87,7 @@ construct, enable the `@aws-cdk/aws-route53-patterns:useDistribution` [feature f
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_route53_patterns-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
-- Corrected from the official docs: the feature flag name is written `@aws-cdk/aws-route53-patters:useCertificate` in the source; it is `@aws-cdk/aws-route53-patterns:useCertificate` (the module name `aws-route53-patterns`, consistent with the rest of this page).
+- Corrected from the official docs: the source says "aws-route53-patters"; https://github.com/aws/aws-cdk/tree/v2.278.0/packages/aws-cdk-lib/aws-route53-patterns (retrieved 2026-12-06) shows the module and feature flag name `@aws-cdk/aws-route53-patterns:useCertificate`.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Distance: Google Cloud DNS is the gcp-networking skill (Cloud DNS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

@@ -159,6 +159,8 @@ See [the Developer Guide](https://docs.aws.amazon.com/Route53/latest/DeveloperGu
 
 By providing optional properties, you can specify whether to evaluate target health.
 
+Adapted (not in the official docs): `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY` is added; `publicReadAccess: true` fails at creation while the bucket's Block Public Access blocks public bucket policies.
+
 ```ts
 import * as s3 from 'aws-cdk-lib/aws-s3';
 
@@ -168,6 +170,7 @@ const domainName = 'example.com';
 const bucketWebsite = new s3.Bucket(this, 'BucketWebsite', {
   bucketName: [recordName, domainName].join('.'), // www.example.com
   publicReadAccess: true,
+  blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY,
   websiteIndexDocument: 'index.html',
 });
 
@@ -277,6 +280,7 @@ See the documentation of `aws-cdk-lib/aws-route53` for more information.
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - Caution: the website-bucket example sets `publicReadAccess: true`, which makes every object in the bucket readable by anyone; use it only for intentionally public content.
 - Distance: Google Cloud DNS is the gcp-networking skill (Cloud DNS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the website bucket example adds `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY`. A public-read website bucket needs the bucket-level Block Public Access setting that blocks public bucket policies to be off, and account-level Block Public Access settings, if enabled, must also allow it.
 
 ## Related
 

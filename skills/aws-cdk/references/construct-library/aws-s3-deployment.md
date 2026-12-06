@@ -12,10 +12,13 @@ from other S3 buckets or from local disk.
 The following example defines a publicly accessible S3 bucket with web hosting
 enabled and populates it from a local directory on disk.
 
+Adapted (not in the official docs): `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY` is added; `publicReadAccess: true` fails at creation while the bucket's Block Public Access blocks public bucket policies.
+
 ```ts
 const websiteBucket = new s3.Bucket(this, 'WebsiteBucket', {
   websiteIndexDocument: 'index.html',
   publicReadAccess: true,
+  blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY,
 });
 
 new s3deploy.BucketDeployment(this, 'DeployWebsite', {
@@ -315,10 +318,13 @@ You can find more information about system defined metadata keys in
 [S3 PutObject documentation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 and [`aws s3 sync` documentation](https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html).
 
+Adapted (not in the official docs): `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY` is added; `publicReadAccess: true` fails at creation while the bucket's Block Public Access blocks public bucket policies.
+
 ```ts
 const websiteBucket = new s3.Bucket(this, 'WebsiteBucket', {
   websiteIndexDocument: 'index.html',
   publicReadAccess: true,
+  blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY,
 });
 
 new s3deploy.BucketDeployment(this, 'DeployWebsite', {
@@ -570,19 +576,15 @@ new cdk.CfnOutput(this, 'ObjectKey', {
 
 By default, the keys of the source objects copied to the destination bucket are returned in the Data property of the custom resource. However, you can disable this behavior by setting the outputObjectKeys property to false. This is particularly useful when the number of objects is too large and might exceed the size limit of the responseData property.
 
-```ts
-import * as cdk from 'aws-cdk-lib';
+Adapted (not in the official docs): the `objectKeys` `CfnOutput` and the `cdk` import are removed because with `outputObjectKeys: false` reading `objectKeys` throws.
 
+```ts
 declare const destinationBucket: s3.Bucket;
 
-const myBucketDeployment = new s3deploy.BucketDeployment(this, 'DeployMeWithoutExtractingFilesOnDestination', {
+new s3deploy.BucketDeployment(this, 'DeployMeWithoutExtractingFilesOnDestination', {
   sources: [s3deploy.Source.asset(path.join(__dirname, 'my-website'))],
   destinationBucket,
   outputObjectKeys: false,
-});
-
-new cdk.CfnOutput(this, 'ObjectKey', {
-  value: cdk.Fn.select(0, myBucketDeployment.objectKeys),
 });
 ```
 
@@ -685,6 +687,7 @@ might be tricky to build on Windows.
 - Mechanical change: heading levels are shifted under the template sections; the wording is unchanged.
 - Caution: the examples that set `publicReadAccess: true` make the deployed objects readable by anyone; `prune` (default) deletes existing objects in the destination that are not in the sources, and `retainOnDelete: false` removes the deployed objects when the deployment resource is deleted; the `Source.jsonData` example writes `param.stringValue` (an SSM parameter value) as plain text into `config.json` in the bucket, so do not use it for secrets.
 - Distance: Amazon S3 itself is the aws-s3 skill; Cloudflare R2 is the cloudflare-storage skill, Google Cloud Storage is the gcp-storage skill and Supabase Storage is the supabase skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Adapted from the official docs: the two website bucket examples add `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY`, because `publicReadAccess: true` needs the bucket-level Block Public Access setting that blocks public bucket policies to be off (account-level settings, if enabled, must also allow it). The `outputObjectKeys: false` example no longer outputs `objectKeys`: the custom resource does not return the keys when it is disabled, and reading `objectKeys` then throws (as the `objectVersionIds` text above also states).
 
 ## Related
 
