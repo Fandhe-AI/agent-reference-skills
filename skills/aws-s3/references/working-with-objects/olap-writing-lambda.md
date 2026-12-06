@@ -27,6 +27,8 @@ This section assumes that your Object Lambda Access Point is configured to call 
 
 **Example 1: Respond with HTTP status code 403 (Forbidden)**
 
+Adapted (not in the official docs): in the Node.js example, `responseType: 'arraybuffer'` was added to the `axios.get` call so that the object body is received as bytes instead of being parsed (for example, as JSON).
+
 You can use `WriteGetObjectResponse` to respond with the HTTP status code 403 (Forbidden) based on the content of the object.
 
 #### Python
@@ -100,7 +102,7 @@ exports.handler = async (event) => {
     } else {
         // If the user presented our custom 'SuperSecretToken' header, we send the requested object back to the user.
         // Again, note the presence of 'await'.
-        const presignedResponse = await axios.get(inputS3Url);
+        const presignedResponse = await axios.get(inputS3Url, { responseType: 'arraybuffer' });
         await s3.writeGetObjectResponse({
             RequestRoute: outputRoute,
             RequestToken: outputToken,
@@ -196,6 +198,8 @@ exports.handler = async (event) => {
 
 When you're compressing objects, compressed data is produced incrementally. Consequently, you can use your `WriteGetObjectResponse` request to return the compressed data as soon as it's ready. As shown in this example, you don't need to know the length of the completed transformation.
 
+Adapted (not in the official docs): in the Python example, `__iter__()` is called with its missing colon, `zlib.compressobj(wbits=31)` is used so that the output is actually gzip (the original produced zlib format while declaring `ContentEncoding="gzip"`), and `__iter__` now iterates the whole input, skipping empty chunks and flushing only at the end (the original stopped at the first empty chunk, dropping the rest, and did not handle `StopIteration`).
+
 #### Python
 
 ```python
@@ -212,20 +216,19 @@ implements 'read' and '__iter__' so that the SDK can stream the response.
 class Compress:
     def __init__(self, content_iter):
         self.content = content_iter
-        self.compressed_obj = zlib.compressobj()
+        # wbits=31 (16 + 15) produces gzip-format output, matching ContentEncoding="gzip".
+        self.compressed_obj = zlib.compressobj(wbits=31)
 
     def read(self, _size):
-        for data in self.__iter__()
+        for data in self.__iter__():
             return data
 
     def __iter__(self):
-        while True:
-            data = next(self.content)
+        # Iterate the whole input; skip empty chunks that the compressor buffers, and flush only at the end.
+        for data in self.content:
             chunk = self.compressed_obj.compress(data)
-            if not chunk:
-                break
-
-            yield chunk
+            if chunk:
+                yield chunk
 
         yield self.compressed_obj.flush()
 
@@ -335,8 +338,8 @@ The following example shows a Lambda JSON input payload for `HeadObject`.
 ```json
 {
   "xAmzRequestId": "{{requestId}}",
-  "**headObjectContext**": {
-    "**inputS3Url**": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/example?X-Amz-Security-Token=<snip>"
+  "headObjectContext": {
+    "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/example?X-Amz-Security-Token=<snip>"
   },
   "configuration": {
        "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
@@ -424,12 +427,12 @@ The following example shows the structure of the Lambda response JSON for `HeadO
 
 The following example shows how to use the presigned URL to populate your response by modifying the header values as needed before returning the JSON.
 
+Adapted (not in the official docs): the `print(event)` line was removed because the event contains the presigned URL (`inputS3Url`), which must not be written to CloudWatch Logs.
+
 ```python
 import requests
 
 def lambda_handler(event, context):
-    print(event)
-    
     # Extract the presigned URL from the input.
     s3_url = event["headObjectContext"]["inputS3Url"]
 
@@ -476,8 +479,8 @@ The following example shows the Lambda JSON input payload for `ListObjects`.
 ```json
 {
     "xAmzRequestId": "{{requestId}}",
-     "**listObjectsContext**": {
-     "**inputS3Url**": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?X-Amz-Security-Token=<snip>",
+     "listObjectsContext": {
+     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?X-Amz-Security-Token=<snip>",
      },
     "configuration": {
         "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
@@ -522,6 +525,8 @@ S3 Object Lambda does not process or validate `listResultXml`, but instead forwa
 
 The following example demonstrates how to use the presigned URL to call Amazon S3 and use the result to populate a response, including error checking.
 
+Adapted (not in the official docs): in this example, `force_list=('Contents',)` and `.get('Contents', [])` were added so that responses with zero or one object do not fail, and the `listBucketResult` branch (`sanitize_response_dict`) was removed because it left `maxKeys`, `size`, and `isTruncated` as strings; the example returns `listResultXml` only. The response structure below still documents `listBucketResult`.
+
 ```python
 import requests 
 import xmltodict
@@ -544,10 +549,10 @@ def lambda_handler(event, context):
         }
 
     # Store the XML result in a dict.
-    response_dict = xmltodict.parse(response.content)
+    response_dict = xmltodict.parse(response.content, force_list=('Contents',))
 
     # This obscures StorageClass in a transformation, it is optional to add
-    for item in response_dict['ListBucketResult']['Contents']:
+    for item in response_dict['ListBucketResult'].get('Contents', []):
         item['StorageClass'] = ""
 
     # Convert back to XML.
@@ -559,33 +564,8 @@ def lambda_handler(event, context):
         'listResultXml': listResultXml
     }
 
-    # Create response with listBucketResult.
-    response_dict['ListBucketResult'] = sanitize_response_dict(response_dict['ListBucketResult'])
-    response_with_list_bucket_result = {
-        'statusCode': 200,
-        'listBucketResult': response_dict['ListBucketResult']
-    }
-
     # Return the list to S3 Object Lambda.
-    # Can return response_with_list_result_xml or response_with_list_bucket_result
     return response_with_list_result_xml
-
-# Converting the response_dict's key to correct casing
-def sanitize_response_dict(response_dict: dict):
-    new_response_dict = dict()
-    for key, value in response_dict.items():
-        new_key = key[0].lower() + key[1:] if key != "ID" else 'id'
-        if type(value) == list:
-            newlist = []
-            for element in value:
-                if type(element) == type(dict()):
-                    element = sanitize_response_dict(element)
-                newlist.append(element)
-            value = newlist
-        elif type(value) == dict:
-            value = sanitize_response_dict(value)
-        new_response_dict[new_key] = value
-    return new_response_dict
 ```
 
 The following example shows the structure of the Lambda response JSON for `ListObjects`.
@@ -645,8 +625,8 @@ The following example shows the Lambda JSON input payload for `ListObjectsV2`.
 ```json
 {
     "xAmzRequestId": "{{requestId}}",
-     "**listObjectsV2Context**": {
-     "**inputS3Url**": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?list-type=2&X-Amz-Security-Token=<snip>",
+     "listObjectsV2Context": {
+     "inputS3Url": "https://{{my-s3-ap-111122223333}}.s3-accesspoint.{{us-east-1}}.amazonaws.com/?list-type=2&X-Amz-Security-Token=<snip>",
      },
     "configuration": {
         "accessPointArn": "arn:aws:s3-object-lambda:{{us-east-1}}:{{111122223333}}:accesspoint/{{example-object-lambda-ap}}",
@@ -691,6 +671,8 @@ S3 Object Lambda does not process or validate `listResultXml`, but instead forwa
 
 The following example demonstrates how to use the presigned URL to call Amazon S3 and use the result to populate a response, including error checking.
 
+Adapted (not in the official docs): in this example, `force_list=('Contents',)` and `.get('Contents', [])` were added so that responses with zero or one object do not fail, and the `listBucketResult` branch (`sanitize_response_dict`) was removed because it left `maxKeys`, `size`, and `isTruncated` as strings; the example returns `listResultXml` only. The response structure below still documents `listBucketResult`.
+
 ```python
 import requests 
 import xmltodict
@@ -713,10 +695,10 @@ def lambda_handler(event, context):
         }
 
     # Store the XML result in a dict.
-    response_dict = xmltodict.parse(response.content)
+    response_dict = xmltodict.parse(response.content, force_list=('Contents',))
 
     # This obscures StorageClass in a transformation, it is optional to add
-    for item in response_dict['ListBucketResult']['Contents']:
+    for item in response_dict['ListBucketResult'].get('Contents', []):
         item['StorageClass'] = ""
 
     # Convert back to XML.
@@ -728,33 +710,8 @@ def lambda_handler(event, context):
         'listResultXml': listResultXml
     }
 
-    # Create response with listBucketResult.
-    response_dict['ListBucketResult'] = sanitize_response_dict(response_dict['ListBucketResult'])
-    response_with_list_bucket_result = {
-        'statusCode': 200,
-        'listBucketResult': response_dict['ListBucketResult']
-    }
-
     # Return the list to S3 Object Lambda.
-    # Can return response_with_list_result_xml or response_with_list_bucket_result
     return response_with_list_result_xml
-
-# Converting the response_dict's key to correct casing
-def sanitize_response_dict(response_dict: dict):
-    new_response_dict = dict()
-    for key, value in response_dict.items():
-        new_key = key[0].lower() + key[1:] if key != "ID" else 'id'
-        if type(value) == list:
-            newlist = []
-            for element in value:
-                if type(element) == type(dict()):
-                    element = sanitize_response_dict(element)
-                newlist.append(element)
-            value = newlist
-        elif type(value) == dict:
-            value = sanitize_response_dict(value)
-        new_response_dict[new_key] = value
-    return new_response_dict
 ```
 
 The following example shows the structure of the Lambda response JSON for `ListObjectsV2`.
@@ -803,6 +760,7 @@ The following example shows the structure of the Lambda response JSON for `ListO
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-writing-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Caution: the `SuperSecretToken` request-header check in Example 1 only demonstrates how to return a 403 with `WriteGetObjectResponse`. The presence of a caller-supplied header is not authentication, so do not use it for access control; use IAM and access point policies for that.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

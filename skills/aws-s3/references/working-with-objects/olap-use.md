@@ -12,7 +12,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.html
 Making requests through Amazon S3 Object Lambda Access Points works the same as making requests through other access points. For more information about how to make requests through an access point, see [Using Amazon S3 access points for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-access-points.html). You can make requests through Object Lambda Access Points by using the Amazon S3 console, AWS Command Line Interface (AWS CLI), AWS SDKs, or Amazon S3 REST API.
 
 > [!IMPORTANT]
-> The Amazon Resource Names (ARNs) for Object Lambda Access Points use a service name of `s3-object-lambda`. Thus, Object Lambda Access Point ARNs begin with `arn:aws::s3-object-lambda`, instead of `arn:aws::s3`, which is used with other access points.
+> The Amazon Resource Names (ARNs) for Object Lambda Access Points use a service name of `s3-object-lambda`. Thus, Object Lambda Access Point ARNs begin with `arn:aws:s3-object-lambda`, instead of `arn:aws:s3`, which is used with other access points.
 
 ### How to find the ARN for your Object Lambda Access Point
 
@@ -96,7 +96,7 @@ When you create an Object Lambda Access Point, Amazon S3 automatically generates
 ```bash
 aws s3control create-access-point-for-object-lambda --account-id {{111122223333}} --name {{my-object-lambda-access-point}} --configuration file://{{my-olap-configuration.json}}
 {
-    "ObjectLambdaAccessPointArn": "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{my-access-point}}",
+    "ObjectLambdaAccessPointArn": "arn:aws:s3-object-lambda:{{region}}:{{111122223333}}:accesspoint/{{my-object-lambda-access-point}}",
     "Alias": {
         "Value": "{{my-object-lambda-acc}}-{{1a4n8yjrb3kda96f67zwrwiiuse1a}}--ol-s3",
         "Status": "READY"
@@ -131,6 +131,7 @@ The limitations of an Object Lambda Access Point alias are the same as those of 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-use.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the ARN prefixes `arn:aws::s3-object-lambda` / `arn:aws::s3` (extra colon) are written as `arn:aws:s3-object-lambda` / `arn:aws:s3`, and the `create-access-point-for-object-lambda` example output shows an Object Lambda Access Point ARN instead of a standard access point ARN, matching the ARN format shown elsewhere on this page.
 
 ## Related
 

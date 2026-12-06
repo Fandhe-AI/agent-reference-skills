@@ -88,11 +88,11 @@ Use one of the following procedures to create your Object Lambda Access Point.
 
    ```bash
    aws cloudformation deploy --template-file s3objectlambda_defaultconfig.yaml \
-    --stack-name {{CloudFormation stack name}} \ 
+    --stack-name {{CloudFormation stack name}} \
     --parameter-overrides ObjectLambdaAccessPointName={{Object Lambda Access Point name}} \
      SupportingAccessPointName={{Amazon S3 access point}} S3BucketName={{Amazon S3 bucket}} \
-     LambdaFunctionS3BucketName={{Amazon S3 bucket containing your Lambda package}} \ 
-     LambdaFunctionS3Key={{Lambda object key}} LambdaFunctionS3ObjectVersion={{Lambda object version}} \ 
+     LambdaFunctionS3BucketName={{Amazon S3 bucket containing your Lambda package}} \
+     LambdaFunctionS3Key={{Lambda object key}} LambdaFunctionS3ObjectVersion={{Lambda object version}} \
      LambdaFunctionRuntime={{Lambda function runtime}} --capabilities {{capability_IAM}}
    ```
 
@@ -126,7 +126,7 @@ This example uses the AWS prebuilt function `decompress`. For more information a
            "ContentTransformation" : {
                "AwsLambda": {
                    "FunctionPayload" : "{\"compressionType\":\"gzip\"}",
-                   "FunctionArn" : "arn:aws:lambda:{{us-east-1}}:{{111122223333}}:function/compress"
+                   "FunctionArn" : "arn:aws:lambda:{{us-east-1}}:{{111122223333}}:function:compress"
                }
            }
        }]
@@ -197,7 +197,7 @@ This example uses the AWS prebuilt function `decompress`. For more information a
        "CloudWatchMetricsEnabled": {{false}},
        "AllowedFeatures": ["GetObject-Range", "GetObject-PartNumber", "HeadObject-Range", "HeadObject-PartNumber"],        
        "TransformationConfigurations": [{
-           "Action": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"],
+           "Actions": ["GetObject", "HeadObject", "ListObjects", "ListObjectsV2"],
            "ContentTransformation": {
                "AwsLambda": {
                    "FunctionArn":"{{FunctionArn}}",
@@ -288,7 +288,7 @@ For more information about configuring Object Lambda Access Points by using the 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: in the source, the first configuration of the CLI procedure uses `"Actions"` in `TransformationConfigurations`, while the second payload example uses `"Action"`. Both are kept verbatim; the source does not say that the two spellings are interchangeable.
+- Corrected from the official docs: the second payload example on the source page spells the key `"Action"` in `TransformationConfigurations`; it is changed to `"Actions"`, the property name used by the first configuration and the API. The Lambda function ARN `function/compress` is also changed to `function:compress`, and trailing spaces after line-continuation backslashes in the CloudFormation command are removed so that the command runs.
 
 ## Related
 

@@ -43,7 +43,7 @@ To get started, deploy the following Lambda function in your account and add the
 The following is an example ARN for this function:
 
 ```
-arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}::applications/ComprehendPiiRedactionS3ObjectLambda
+arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/ComprehendPiiRedactionS3ObjectLambda
 ```
 
 You can add or view this function on the AWS Management Console by using the following AWS Serverless Application Repository link: [ComprehendPiiRedactionS3ObjectLambda](https://console.aws.amazon.com/lambda/home#/create/app?applicationId=arn:aws:serverlessrepo:us-east-1:839782855223:applications/ComprehendPiiRedactionS3ObjectLambda).
@@ -61,7 +61,7 @@ To get started, deploy the following Lambda function in your account and add the
 The following is an example ARN for this function:
 
 ```
-arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}::applications/S3ObjectLambdaDecompression
+arn:aws:serverlessrepo:{{us-east-1}}:{{111122223333}}:applications/S3ObjectLambdaDecompression
 ```
 
 You can add or view this function on the AWS Management Console by using the following AWS Serverless Application Repository link: [S3ObjectLambdaDecompression](https://eu-west-1.console.aws.amazon.com/lambda/home?region=eu-west-1#/create/app?applicationId=arn:aws:serverlessrepo:eu-west-1:123065155563:applications/S3ObjectLambdaDecompression).

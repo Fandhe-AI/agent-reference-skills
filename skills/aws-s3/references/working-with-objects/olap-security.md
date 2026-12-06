@@ -76,7 +76,10 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-po
         "s3:List*"
       ],
       "Effect": "Allow",
-      "Resource": "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{my-access-point}}/*",
+      "Resource": [
+        "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{my-access-point}}",
+        "arn:aws:s3:{{us-east-1}}:{{111122223333}}:accesspoint/{{my-access-point}}/*"
+      ],
       "Condition": {
         "ForAnyValue:StringEquals": {
           "aws:CalledVia": [
@@ -102,6 +105,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-po
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it grants the `lambda:InvokeFunction` permission (limited with `aws:CalledVia`) that this page says is required.
+- Corrected from the official docs: in the borrowed policy, `s3:List*` (for example, `s3:ListBucket`) applies to the access point ARN itself, so the `Resource` lists the access point ARN and the object ARN separately.
 
 ## Related
 
