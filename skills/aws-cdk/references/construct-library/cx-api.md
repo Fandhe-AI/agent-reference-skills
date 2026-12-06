@@ -511,11 +511,13 @@ This is a feature flag as the old behavior was technically incorrect but users m
 
 _cdk.json_
 
+Adapted (not in the official docs): trailing commas removed so the JSON is valid.
+
 ```json
 {
   "context": {
-    "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": false,
-  },
+    "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": false
+  }
 }
 ```
 
@@ -816,6 +818,7 @@ _cdk.json_
 - Caution: some feature flags change resource properties that CloudFormation cannot update in place, so enabling a flag on a deployed stack can replace or delete resources; read each flag's description in this page before enabling it.
 - Corrected from the official docs: the `_cdk.json_` examples for `@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission` and `@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm` use their own flag keys; the source README shows `@aws-cdk/aws-ec2:appSyncGraphQLAPIScopeLambdaPermission` and `@aws-cdk/aws-ec2:ebsDefaultGp3Volume` there.
 - Corrected from the official docs: the `@aws-cdk/cognito:logUserPoolClientSecretValue` example sets the flag to `false` (the source example sets `true`); enabling it writes the user pool client secret to the Lambda logs, which exposes a secret value.
+- Corrected from the official docs: the `_cdk.json_` example for `@aws-cdk/aws-dynamodb:resourcePolicyPerReplica` has the trailing commas after the flag line and the `context` object removed so the JSON parses.
 - Account ID values such as `123456789876` are placeholders from the source.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
