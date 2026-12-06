@@ -163,6 +163,8 @@ Note that this app must NOT be using the shared buckets because of chicken & egg
 The following code assumes you have created and are managing your buckets in the aforementioned
 separate cdk repo and are just importing them for use in one of your (many) pipelines.
 
+Adapted (not in the official docs): `kms.Key.fromKeyArn` for `UsWest1BucketKeyArn` receives `sharedXRegionUsWest1KeyArn` instead of the bucket ARN.
+
 ```ts
 declare const sharedXRegionUsWest1BucketArn: string;
 declare const sharedXRegionUsWest1KeyArn: string;
@@ -175,7 +177,7 @@ const usWest1Bucket = s3.Bucket.fromBucketAttributes(scope, 'UsWest1Bucket', {
   encryptionKey: kms.Key.fromKeyArn(
     scope,
     'UsWest1BucketKeyArn',
-    sharedXRegionUsWest1BucketArn
+    sharedXRegionUsWest1KeyArn
   ),
 });
 
@@ -535,11 +537,13 @@ The most automated way to solve the issue is to introduce a secondary bootstrap 
 that the pipeline stack looks for, a change will be detected and the impacted policies and resources will be updated.
 A hypothetical recovery workflow would look something like this:
 
+Adapted (not in the official docs): the bootstrap `--qualifier` is `randchars1234` so that it matches the qualifier used in the `DefaultStackSynthesizer` example below.
+
 - First, for all impacted environments, create a secondary bootstrap stack:
 
 ```sh
 $ env CDK_NEW_BOOTSTRAP=1 npx cdk bootstrap \
-    --qualifier random1234 \
+    --qualifier randchars1234 \
     --toolkit-stack-name CDKToolkitTemp \
     aws://111111111111/us-east-1
 ```
@@ -727,6 +731,7 @@ cannot be remedied by CDK at this point. They are reproduced here for completene
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1183-1896 of the source README (part 2 starts at the "CDK Environment Bootstrapping" section); the wording is unchanged.
 - Caution: the `--cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess` and `--trust` options in the bootstrap examples are intentionally broad. Narrow the execution policies for real use, and trust only a pipeline account that deploys code you trust, as the page's own warning says.
+- Corrected from the official docs: `kms.Key.fromKeyArn` for `UsWest1BucketKeyArn` uses `sharedXRegionUsWest1KeyArn` (the source passes the bucket ARN), and the recovery workflow bootstraps with `--qualifier randchars1234` (the source uses `random1234`, which does not match the synthesizer qualifier).
 - Caution: account IDs such as `111111111111` in the examples are placeholders.
 - Distance: Docker-compatible replacements and container images are the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

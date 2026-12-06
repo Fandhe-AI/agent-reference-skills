@@ -369,12 +369,14 @@ When enabled, remove default deployment alarm settings.
 
 When this feature flag is enabled, remove the default deployment alarm settings when creating a AWS ECS service.
 
+Adapted (not in the official docs): the `cdk.json` key below is `@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm`.
+
 _cdk.json_
 
 ```json
 {
   "context": {
-    "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": true
+    "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": true
   }
 }
 ```
@@ -448,6 +450,8 @@ _cdk.json_
 
 - `@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission`
 
+Adapted (not in the official docs): the `cdk.json` key below uses the `aws-appsync` namespace.
+
 Currently, when using a Lambda authorizer with an AppSync GraphQL API, the AWS CDK automatically generates the necessary AWS::Lambda::Permission to allow the AppSync API to invoke the Lambda authorizer. This permission is overly permissive because it lacks a SourceArn, meaning it allows invocations from any source.
 
 When this feature flag is enabled, the AWS::Lambda::Permission will be properly scoped with the SourceArn corresponding to the specific AppSync GraphQL API.
@@ -457,7 +461,7 @@ _cdk.json_
 ```json
 {
   "context": {
-    "@aws-cdk/aws-ec2:appSyncGraphQLAPIScopeLambdaPermission": true
+    "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": true
   }
 }
 ```
@@ -806,6 +810,7 @@ _cdk.json_
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.cx_api-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Caution: some feature flags change resource properties that CloudFormation cannot update in place, so enabling a flag on a deployed stack can replace or delete resources; read each flag's description in this page before enabling it.
+- Corrected from the official docs: the `_cdk.json_` examples for `@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission` and `@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm` use their own flag keys; the source README shows `@aws-cdk/aws-ec2:appSyncGraphQLAPIScopeLambdaPermission` and `@aws-cdk/aws-ec2:ebsDefaultGp3Volume` there.
 - Account ID values such as `123456789876` are placeholders from the source.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

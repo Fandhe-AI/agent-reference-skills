@@ -752,6 +752,8 @@ For comparison, configuring `logging` with `Logging.all()` would result in the r
 
 ##### Get the latest version of a secure SSM parameter
 
+Adapted (not in the official docs): `logging: cr.Logging.withDataHidden()` is added so the decrypted value is not written to the logs.
+
 ```ts
 const getParameter = new cr.AwsCustomResource(this, 'GetParameter', {
   onUpdate: { // will also be called for a CREATE event
@@ -762,6 +764,7 @@ const getParameter = new cr.AwsCustomResource(this, 'GetParameter', {
       WithDecryption: true,
     },
     physicalResourceId: cr.PhysicalResourceId.of(Date.now().toString()), // Update physical id to always fetch the latest version
+    logging: cr.Logging.withDataHidden(),
   },
   policy: cr.AwsCustomResourcePolicy.fromSdkCalls({
     resources: cr.AwsCustomResourcePolicy.ANY_RESOURCE,
@@ -813,6 +816,8 @@ The following formats are accepted for `action`:
 
 For readability, we recommend using the short forms going forward:
 
+Adapted (not in the official docs): `logging: cr.Logging.withDataHidden()` is added so the decrypted value is not written to the logs.
+
 ```ts
 new cr.AwsCustomResource(this, 'GetParameter', {
   resourceType: 'Custom::SSMParameter',
@@ -824,6 +829,7 @@ new cr.AwsCustomResource(this, 'GetParameter', {
       WithDecryption: true,
     },
     physicalResourceId: cr.PhysicalResourceId.fromResponse('Parameter.ARN'),
+    logging: cr.Logging.withDataHidden(),
   },
 });
 ```
@@ -1035,6 +1041,7 @@ new s3deploy.BucketDeployment(stack, 's3deploy', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.custom_resources-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Caution: `AwsCustomResourcePolicy.ANY_RESOURCE` and the `PolicyStatement` with `resources: ['*']` in the examples are intentionally broad; for real use, restrict the IAM statements to the resources the custom resource needs.
+- Adapted from the official docs: the two `WithDecryption: true` SSM `GetParameter` examples under "Custom Resource Examples" set `logging: cr.Logging.withDataHidden()`, because the default `Logging.all()` writes the decrypted value to the logs.
 - Caution: values such as `secret-value`, `gho_xxxxxxx`, `unique-secret-value-12345` and `ThisIsSecret!123` in the examples are placeholders, not real secrets; in real use, read secrets from AWS Secrets Manager or another secret store instead of writing them in code. The source describes `NoEcho` and `Logging.withDataHidden()` for masking output.
 - Caution: ARNs and account IDs in the examples (such as `OTHERACCOUNT` and `1234567890123`) are placeholders.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill. Lambda functions that back a provider are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills.
