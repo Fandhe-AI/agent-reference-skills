@@ -8,9 +8,9 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-iam.
 
 The following permissions are required:
 - To read items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLSelect` permission on the table or index.
-- To insert items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLInsert` permission on the table or index.
-- To update items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLUpdate` permission on the table or index.
-- To delete items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLDelete` permission on the table or index.
+- To insert items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLInsert` permission on the table.
+- To update items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLUpdate` permission on the table.
+- To delete items using PartiQL for DynamoDB, you must have `dynamodb:PartiQLDelete` permission on the table.
 
 ### Example: Allow all PartiQL for DynamoDB statements (Select/Insert/Update/Delete) on a table
 
@@ -204,6 +204,7 @@ The following IAM policy grants permissions to run the `select` statement on a s
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-iam.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says Insert, Update and Delete need permission "on the table or index"; the action table in ../iam-actions/dynamodb.md lists `table*` as the only resource type for `dynamodb:PartiQLInsert`, `dynamodb:PartiQLUpdate` and `dynamodb:PartiQLDelete`, so only `dynamodb:PartiQLSelect` applies to an index.
 
 ## Related
 
