@@ -276,7 +276,8 @@ You can additionally update other global table configurations, such as auto scal
 
 To update Time to Live settings with the `UpdateTimeToLive` API, you must have the following permission on the table resource in all Regions containing replicas: `dynamodb:UpdateTimeToLive`
 
-To update a replica auto scaling policy with the `UpdateTableReplicaAutoScaling` API, you must have the following permissions on the table resource in all Regions containing replicas:
+To update a replica auto scaling policy with the `UpdateTableReplicaAutoScaling` API, you must have the following permissions in all Regions containing replicas. Grant `dynamodb:UpdateTableReplicaAutoScaling` on the table resource, and grant the `application-autoscaling:*` actions below separately (see the Notes for the resource to use):
+- `dynamodb:UpdateTableReplicaAutoScaling`
 - `application-autoscaling:DeleteScalingPolicy`
 - `application-autoscaling:DeleteScheduledAction`
 - `application-autoscaling:DeregisterScalableTarget`
@@ -369,6 +370,7 @@ The AWS KMS policy allows DynamoDB to access both AWS KMS keys for replication b
 - Adapted from the official docs: the ReplicaC policy in the three-replica example lists only Account A / Account B and ReplicaA / ReplicaB in its `Condition`; Account C (123456789012) and ReplicaC were added to `aws:SourceAccount` and `aws:SourceArn` to match the ReplicaA and ReplicaB policies.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_MA_security.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_MA_security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the example policy uses `"Resource": "*"`, which is the form a KMS key policy uses for the key itself; in a KMS key policy the resource `*` refers to the key that the policy is attached to, so keep it as written and do not replace it with a table ARN; restrict the grant with the `Principal` and the `Condition` keys (`aws:SourceAccount`, `aws:SourceArn`) instead.
+- Corrected from the official docs: the source states that the `application-autoscaling:*` actions for `UpdateTableReplicaAutoScaling` are required "on the table resource", but `application-autoscaling` actions are authorized against Application Auto Scaling resources, not a DynamoDB table ARN. Use the scalable-target ARN (`arn:aws:application-autoscaling:<region>:<account-id>:scalable-target/*`) for the actions that support resource-level permissions, and `*` for the `Describe*` actions, which do not (per the Application Auto Scaling service authorization reference; this skill does not carry that service's action table, and IAM policy modelling is covered by the aws-iam skill). The call also requires `dynamodb:UpdateTableReplicaAutoScaling` on the table resource, which the source list omits (see api/dynamodb/operations-2.md).
 - IAM policy syntax and the AWS KMS key policy model in general are covered by the aws-iam skill; this skill covers DynamoDB only.
 
 ## Related

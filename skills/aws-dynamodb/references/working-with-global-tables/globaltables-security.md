@@ -309,7 +309,8 @@ To modify replica settings for an existing global table using the [`UpdateTable`
 - `dynamodb:UpdateTable`
 
 You can additionally update other global table configurations, such as auto scaling policies and Time to Live settings. The following permissions are required for these additional update operations:
-- To update a replica auto scaling policy with the [`UpdateTableReplicaAutoScaling`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTableReplicaAutoScaling.html) API, you must have the following permissions on the table resource in all Regions containing replicas:
+- To update a replica auto scaling policy with the [`UpdateTableReplicaAutoScaling`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTableReplicaAutoScaling.html) API, you must have the following permissions in all Regions containing replicas. Grant `dynamodb:UpdateTableReplicaAutoScaling` on the table resource, and grant the `application-autoscaling:*` actions below separately (see the Notes for the resource to use):
+  - `dynamodb:UpdateTableReplicaAutoScaling`
   - `application-autoscaling:DeleteScalingPolicy`
   - `application-autoscaling:DeleteScheduledAction`
   - `application-autoscaling:DeregisterScalableTarget`
@@ -429,6 +430,7 @@ If you disable or revoke DynamoDB's access to a customer managed key used to enc
 - Caution: the example policy uses `"Resource": "*"`, which is intentionally broad in the source; narrow it to specific resource ARNs (for example the table ARNs in the Regions that hold replicas) before using it in a real account.
 - Adapted from the official docs: the service-linked role exclusion example writes the role ARNs as `arn:aws::iam::...` in the source (two colons after `aws`); corrected to `arn:aws:iam::...`, the format given in this skill's aws-iam reference (references/iam-actions/iam.md: `arn:${Partition}:iam::${Account}:role/${RoleNameWithPath}`).
 - Adapted from the official docs: the MRSC-with-witness create and delete example policies list only the two replica Region table ARNs in the source; the witness Region (us-west-2) table ARN was added, consistent with the preceding text that requires the permission in all participating Regions including the witness Region.
+- Corrected from the official docs: the source states that the `application-autoscaling:*` actions for `UpdateTableReplicaAutoScaling` are required "on the table resource", but `application-autoscaling` actions are authorized against Application Auto Scaling resources, not a DynamoDB table ARN. Use the scalable-target ARN (`arn:aws:application-autoscaling:<region>:<account-id>:scalable-target/*`) for the actions that support resource-level permissions, and `*` for the `Describe*` actions, which do not (per the Application Auto Scaling service authorization reference; this skill does not carry that service's action table, and IAM policy modelling is covered by the aws-iam skill). The call also requires `dynamodb:UpdateTableReplicaAutoScaling` on the table resource, which the source list omits (see api/dynamodb/operations-2.md).
 - IAM policy syntax and the AWS KMS key policy model in general are covered by the aws-iam skill; this skill covers DynamoDB only.
 
 ## Related
