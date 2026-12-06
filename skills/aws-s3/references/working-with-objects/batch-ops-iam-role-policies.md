@@ -61,6 +61,8 @@ Before you configure permissions, note the following:
 
 #### Copy objects: PutObject
 
+Adapted (not in the official docs): `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging` are added to the source-bucket statement for manifests that specify version IDs (see Notes).
+
 ##### JSON
 
 ```json
@@ -81,6 +83,9 @@ Before you configure permissions, note the following:
                 "s3:GetObject",
                 "s3:GetObjectAcl",
                 "s3:GetObjectTagging",
+                "s3:GetObjectVersion",
+                "s3:GetObjectVersionAcl",
+                "s3:GetObjectVersionTagging",
                 "s3:ListBucket"
             ],
             "Effect": "Allow",
@@ -572,6 +577,7 @@ You must attach the following permissions policy to allow Batch Operations to re
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The trust policy trusts the service principal `batchoperations.s3.amazonaws.com`; the permissions policies use `{{...}}` placeholders and example bucket names that must be replaced with your own resources.
+- Adapted (not in the official docs): the source-bucket statement of the Copy policy also lists `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging`. The same page states that version-specific permissions such as `s3:GetObjectVersion` are required when the manifest specifies version IDs, so a manifest with a VersionId column would otherwise fail with AccessDenied on the source objects. Drop them if the manifest has no version IDs.
 
 ## Related
 

@@ -39,6 +39,8 @@ For examples that show the copy operation with tags using the AWS CLI and AWS SD
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html
 
+Adapted (not in the official docs): `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging` are added to the source-bucket statement for manifests that specify version IDs (see Notes).
+
 ```json
 {
     "Version":"2012-10-17",
@@ -57,6 +59,9 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
                 "s3:GetObject",
                 "s3:GetObjectAcl",
                 "s3:GetObjectTagging",
+                "s3:GetObjectVersion",
+                "s3:GetObjectVersionAcl",
+                "s3:GetObjectVersionTagging",
                 "s3:ListBucket"
             ],
             "Effect": "Allow",
@@ -93,6 +98,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-object.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-copy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-copy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Copying objects using S3 Batch Operations" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (retrieved 2026-12-02): the source page has no code, so the Copy objects IAM permissions policy is borrowed from a related page of this skill.
+- Adapted (not in the official docs): the source-bucket statement of the Copy policy also lists `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging`. The same page states that version-specific permissions such as `s3:GetObjectVersion` are required when the manifest specifies version IDs, so a manifest with a VersionId column would otherwise fail with AccessDenied on the source objects. Drop them if the manifest has no version IDs.
 
 ## Related
 

@@ -399,7 +399,7 @@ Batch Operations jobs that perform actions on directory buckets require specific
        --manifest-generator '{
            "S3JobManifestGenerator": {
              "ExpectedBucketOwner": "{{012345678901}}",
-             "SourceBucket": "arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}",
+             "SourceBucket": "arn:aws:s3:::{{{{amzn-s3-demo-destination-bucket}}}}",
              "EnableManifestOutput": true,
              "ManifestOutputLocation": {
                "ExpectedManifestBucketOwner": "{{012345678901}}",
@@ -509,6 +509,7 @@ To track and monitor your job, you can also provide a description of up to 256 c
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "reports *that"; the closing emphasis marker is moved to "reports* that" (markdownlint MD037).
+- Corrected from the official docs: in the `--manifest-generator` example the source says `SourceBucket` is `amzn-s3-demo-source-bucket`, but the preceding policy grants `s3:DeleteObjectTagging` and `s3:PutInventoryConfiguration` only on `amzn-s3-demo-destination-bucket`, the bucket that contains the objects. The placeholder is changed to `amzn-s3-demo-destination-bucket` so that one bucket is used throughout.
 
 ## Related
 
