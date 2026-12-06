@@ -170,6 +170,8 @@ DynamoDB assigns items to *segments* by applying a hash function to each item's 
 
 Because *segment* assignment is based solely on the partition key hash, segments can be unevenly distributed. Some segments might contain no items, while others might contain many partition keys with large item collections. As a result, increasing the total number of segments does not guarantee faster scan performance, particularly when partition keys are not uniformly distributed across the keyspace.
 
+Adapted (not in the official docs): the sentence below applies between independent scans only; see Notes.
+
 The values for `Segment` and `TotalSegments` apply to individual `Scan` requests, and you can use different values at any time. You might need to experiment with these values, and the number of workers you use, until your application achieves its best performance.
 
 > [!NOTE]
@@ -178,6 +180,7 @@ The values for `Segment` and `TotalSegments` apply to individual `Scan` requests
 
 ## Notes
 
+- Corrected from the official docs: the "different values at any time" sentence applies between independent scans only. Within one scan, pass the `LastEvaluatedKey` of a segment as the `ExclusiveStartKey` of the next request for the same `Segment`, and keep `Segment` and `TotalSegments` unchanged until that segment is finished. Changing them mid-scan can skip or duplicate items.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Images of the source page are not reproduced.
 - Adapted (not in the official docs): the source says "./Streams.html"; changed to the absolute URL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html because the Markdown twin left a relative link.
