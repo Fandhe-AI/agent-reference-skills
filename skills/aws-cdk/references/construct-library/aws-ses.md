@@ -242,6 +242,8 @@ new ses.ConfigurationSet(this, 'ConfigurationSet', {
 
 You can also override account level settings with configuration set-level suppression enabled. Email sent with this configuration set will only use the suppression conditions you enabled for it (bounces, complaints, or bounces and complaints) - regardless of what your account-level suppression list settings are, it will override them.
 
+Adapted (not in the official docs): the second and third configuration sets use the construct IDs `ConfigurationSetComplaintsOnly` and `ConfigurationSetBouncesAndComplaints` instead of reusing `ConfigurationSet` in the same scope.
+
 ``` ts
 // Only bounces will be suppressed.
 new ses.ConfigurationSet(this, 'ConfigurationSet', {
@@ -249,12 +251,12 @@ new ses.ConfigurationSet(this, 'ConfigurationSet', {
 });
 
 // Only complaints will be suppressed.
-new ses.ConfigurationSet(this, 'ConfigurationSet', {
+new ses.ConfigurationSet(this, 'ConfigurationSetComplaintsOnly', {
   suppressionReasons: ses.SuppressionReasons.COMPLAINTS_ONLY,
 });
 
 // Both bounces and complaints will be suppressed.
-new ses.ConfigurationSet(this, 'ConfigurationSet', {
+new ses.ConfigurationSet(this, 'ConfigurationSetBouncesAndComplaints', {
   suppressionReasons: ses.SuppressionReasons.BOUNCES_AND_COMPLAINTS,
 });
 ```
@@ -422,6 +424,7 @@ See the README of `aws-cdk-lib/aws-ses` for more information.
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ses-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ses_actions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02): merged as "Amazon Simple Email Service Actions Library"; the module README has no code of its own and only refers to this README (decision 2026-12-02).
+- Adapted from the official docs: the configuration set-level suppression example creates three `ConfigurationSet` constructs with the construct ID `ConfigurationSet` in the same scope (`this`); construct IDs must be unique within their scope (https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html, retrieved 2026-12-06), so synthesis would fail with a duplicate ID. The second and third use `ConfigurationSetComplaintsOnly` and `ConfigurationSetBouncesAndComplaints`.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the README of the aws_ses_actions module is merged as the last subsection (see the second Source line); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnConfigurationSet ↔ AWS::SES::ConfigurationSet, CfnConfigurationSetEventDestination ↔ AWS::SES::ConfigurationSetEventDestination, CfnContactList ↔ AWS::SES::ContactList, CfnCustomVerificationEmailTemplate ↔ AWS::SES::CustomVerificationEmailTemplate, CfnDedicatedIpPool ↔ AWS::SES::DedicatedIpPool, CfnEmailIdentity ↔ AWS::SES::EmailIdentity, CfnEmailIdentityCertificate ↔ AWS::SES::EmailIdentityCertificate, CfnMailManagerAddonInstance ↔ AWS::SES::MailManagerAddonInstance, CfnMailManagerAddonSubscription ↔ AWS::SES::MailManagerAddonSubscription, CfnMailManagerAddressList ↔ AWS::SES::MailManagerAddressList, CfnMailManagerArchive ↔ AWS::SES::MailManagerArchive, CfnMailManagerIngressPoint ↔ AWS::SES::MailManagerIngressPoint, CfnMailManagerRelay ↔ AWS::SES::MailManagerRelay, CfnMailManagerRuleSet ↔ AWS::SES::MailManagerRuleSet, CfnMailManagerTrafficPolicy ↔ AWS::SES::MailManagerTrafficPolicy, CfnMultiRegionEndpoint ↔ AWS::SES::MultiRegionEndpoint, CfnReceiptFilter ↔ AWS::SES::ReceiptFilter, CfnReceiptRule ↔ AWS::SES::ReceiptRule, CfnReceiptRuleSet ↔ AWS::SES::ReceiptRuleSet, CfnTemplate ↔ AWS::SES::Template, CfnTenant ↔ AWS::SES::Tenant, CfnVdmAttributes ↔ AWS::SES::VdmAttributes
 - Caution: the two `addEventDestination` calls with the id `'ToFirehose'` in the Firehose example are alternatives (automatic IAM role and a specified role); using both on the same configuration set would create two constructs with the same id and fail, so give them different ids if you need both.

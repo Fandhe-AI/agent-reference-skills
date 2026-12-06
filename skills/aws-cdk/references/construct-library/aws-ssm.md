@@ -214,6 +214,8 @@ or missing a '/' in the parameter ARN.
 without any '/' is considered a simple name, thus you should set `simpleName` to `true`.
 If the parameter name includes '/', set `simpleName` to `false`.
 
+Adapted (not in the official docs): the second `StringParameter` uses the construct ID `NonSimpleStringParameter` instead of reusing `StringParameter` in the same scope.
+
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
@@ -225,7 +227,7 @@ const simpleParameter = new ssm.StringParameter(this, 'StringParameter', {
 });
 
 declare const func: lambda.IFunction;
-const nonSimpleParameter = new ssm.StringParameter(this, 'StringParameter', {
+const nonSimpleParameter = new ssm.StringParameter(this, 'NonSimpleStringParameter', {
   // the parameter name contains '/'
   parameterName: `/${func.functionName}/my/app/param`,
   stringValue: 'SOME_VALUE',
@@ -237,6 +239,7 @@ const nonSimpleParameter = new ssm.StringParameter(this, 'StringParameter', {
 
 - Adapted (not in the official docs): the source says "*SecureString* cannot be created directly from a CDK application; if you want"; the emphasis markers `*` were changed to `_` (MD049), and the wording is unchanged. <!-- markdownlint-disable-line MD049 -->
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ssm-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Adapted from the official docs: in the "Using Tokens in parameter name" example the source creates both parameters with the construct ID `StringParameter` in the same scope (`this`); construct IDs must be unique within their scope (https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html, retrieved 2026-12-06), so synthesis would fail with a duplicate ID. The second parameter uses `NonSimpleStringParameter`.
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAssociation ↔ AWS::SSM::Association, CfnCloudConnector ↔ AWS::SSM::CloudConnector, CfnDefaultHostManagementConfiguration ↔ AWS::SSM::DefaultHostManagementConfiguration, CfnDocument ↔ AWS::SSM::Document, CfnMaintenanceWindow ↔ AWS::SSM::MaintenanceWindow, CfnMaintenanceWindowTarget ↔ AWS::SSM::MaintenanceWindowTarget, CfnMaintenanceWindowTask ↔ AWS::SSM::MaintenanceWindowTask, CfnOpsItem ↔ AWS::SSM::OpsItem, CfnParameter ↔ AWS::SSM::Parameter, CfnPatchBaseline ↔ AWS::SSM::PatchBaseline, CfnResourceDataSync ↔ AWS::SSM::ResourceDataSync, CfnResourcePolicy ↔ AWS::SSM::ResourcePolicy, CfnServiceSetting ↔ AWS::SSM::ServiceSetting
 - Caution: the account IDs and ARNs in the examples (for example `1234567890`) are placeholders.

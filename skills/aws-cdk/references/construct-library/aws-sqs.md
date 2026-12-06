@@ -42,6 +42,8 @@ The following encryption modes are supported:
 To learn more about SSE-SQS on Amazon SQS, please visit the
 [Amazon SQS documentation](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html).
 
+Adapted (not in the official docs): the second to fourth queues use the construct IDs `QueueWithCustomKey`, `QueueWithSqsManagedEncryption` and `UnencryptedQueue` instead of reusing `Queue` in the same scope.
+
 ```ts
 // Use managed key
 new sqs.Queue(this, 'Queue', {
@@ -51,18 +53,18 @@ new sqs.Queue(this, 'Queue', {
 // Use custom key
 const myKey = new kms.Key(this, 'Key');
 
-new sqs.Queue(this, 'Queue', {
+new sqs.Queue(this, 'QueueWithCustomKey', {
   encryption: sqs.QueueEncryption.KMS,
   encryptionMasterKey: myKey,
 });
 
 // Use SQS managed server side encryption (SSE-SQS)
-new sqs.Queue(this, 'Queue', {
+new sqs.Queue(this, 'QueueWithSqsManagedEncryption', {
   encryption: sqs.QueueEncryption.SQS_MANAGED,
 });
 
 // Unencrypted queue
-new sqs.Queue(this, 'Queue', {
+new sqs.Queue(this, 'UnencryptedQueue', {
   encryption: sqs.QueueEncryption.UNENCRYPTED,
 });
 ```
@@ -185,6 +187,7 @@ Caveats:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_sqs-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Adapted from the official docs: the encryption example creates four `Queue` constructs with the construct ID `Queue` in the same scope (`this`); construct IDs must be unique within their scope (https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html, retrieved 2026-12-06), so synthesis would fail with a duplicate ID. The second to fourth use `QueueWithCustomKey`, `QueueWithSqsManagedEncryption` and `UnencryptedQueue`.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnQueue ↔ AWS::SQS::Queue, CfnQueueInlinePolicy ↔ AWS::SQS::QueueInlinePolicy, CfnQueuePolicy ↔ AWS::SQS::QueuePolicy
 - Distance: Amazon SQS here is the AWS service; Google Cloud Pub/Sub is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
