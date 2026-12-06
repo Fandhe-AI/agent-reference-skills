@@ -111,6 +111,7 @@ aws dynamodb get-item \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the page describes MRSC consistency and the borrowed `get-item --consistent-read` command reads the latest version of an item from another Region.
 - Other key-value and NoSQL services are covered by their own skills (for example upstash for Redis and gcp-databases-nosql for Firestore / Bigtable); this skill covers DynamoDB only.
+- Source inconsistency: the source says "there are no replica-specific read or write capacity settings to manage" for on-demand mode; the DynamoDB API reference of this skill (`references/api/dynamodb/shapes-2.md`, `ReplicaUpdate` / `ReplicaDescription` `OnDemandThroughputOverride`; `shapes-1.md#ondemandthroughputoverride`) allows a per-replica maximum read throughput (`MaxReadRequestUnits`) to be set. Read this as: capacity adjustment is automatic (DynamoDB scales on-demand capacity itself), while the per-replica maximum read throughput is a user-configurable limit via `OnDemandThroughputOverride`; `MaxWriteRequestUnits` cannot be overridden per replica.
 
 ## Related
 
