@@ -245,7 +245,7 @@ In **Account B**, clean up the Amazon SQS queue.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-cross-account-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-cross-account-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: the queue policy grants only `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` to the execution role of Account A (official: `sqs:*`), the permissions Lambda needs to read from the queue (see `services-sqs-configure`).
+- Adapted from the official docs: the queue policy grants only `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` to the execution role of Account A (official: `sqs:*`), the permissions that https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html (retrieved 2026-12-02) names for reading messages from the queue ("`sqs:ReceiveMessage`, `sqs:DeleteMessage`, or`sqs:GetQueueAttributes`"); the Sid is renamed from `Queue1_AllActions` to `Queue1_ConsumeMessages` to match.
 
 ## Related
 

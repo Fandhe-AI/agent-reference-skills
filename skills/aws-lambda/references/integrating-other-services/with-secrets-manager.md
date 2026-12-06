@@ -60,33 +60,31 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `lambda_function.py` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
 
-   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`print(f"Retrieved secret: {secret}")`) is removed; the secret name is passed through `requests` `params` so that it is URL-encoded; `raise_for_status()` sends a failed retrieval to the error path.
+   Adapted (not in the official docs): the line `print(f"Retrieved secret: {secret}")` is removed, because it writes the value of the secret to the logs.
 
    ```python
    import json
    import boto3
    import requests
-
+   
    def lambda_handler(event, context):
        try:
            # Replace with the name or ARN of your secret
            secret_name = "{{arn:aws:secretsmanager:us-east-1:111122223333:secret:SECRET_NAME}}"
-
+   
            # Resolve the session token from the credential provider chain so that this
            # works across all initialization modes, including SnapStart. Resolve inside
            # the handler so the token stays fresh after a SnapStart restore.
            session_token = boto3.Session().get_credentials().get_frozen_credentials().token
-
-           secrets_extension_endpoint = "http://localhost:2773/secretsmanager/get"
+   
+           secrets_extension_endpoint = f"http://localhost:2773/secretsmanager/get?secretId={secret_name}"
            headers = {"X-Aws-Parameters-Secrets-Token": session_token}
-
-           # params URL-encodes the secret name (for example, "+" becomes "%2B")
-           response = requests.get(secrets_extension_endpoint, params={"secretId": secret_name}, headers=headers)
+   
+           response = requests.get(secrets_extension_endpoint, headers=headers)
            print(f"Response status code: {response.status_code}")
-
-           response.raise_for_status()
+           
            secret = json.loads(response.text)["SecretString"]
-
+           
            return {
                'statusCode': response.status_code,
                'body': json.dumps({
@@ -94,7 +92,7 @@ Choose your preferred runtime and follow the steps to create a function that ret
                    'secretRetrieved': True
                })
            }
-
+       
        except Exception as e:
            print(f"Error: {str(e)}")
            return {
@@ -108,11 +106,8 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `requirements.txt` with this content:
 
-   Adapted (not in the official docs): `boto3` is added to `requirements.txt` so that boto3 and `urllib3` are resolved and packaged together.
-
    ```
    requests
-   boto3
    ```
 
 1. Install the dependencies:
@@ -140,56 +135,46 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `index.mjs` with the following code. For `secret_name`, use the name or Amazon Resource Name (ARN) of your secret.
 
-   Adapted (not in the official docs): the line that writes the retrieved secret value to the logs (`console.log('Retrieved secret:', secret);`) is removed; the secret name is URL-encoded with `URLSearchParams`; the HTTP status and the presence of `SecretString` are checked so that a failed retrieval goes to the error path.
+   Adapted (not in the official docs): the line `console.log('Retrieved secret:', secret);` is removed, because it writes the value of the secret to the logs.
 
    ```javascript
    import http from 'http';
    import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
-
+   
    export const handler = async (event) => {
        try {
            // Replace with the name or ARN of your secret
            const secretName = "{{arn:aws:secretsmanager:us-east-1:111122223333:secret:SECRET_NAME}}";
-
+   
            // Resolve the session token from the credential provider chain so that this
            // works across all initialization modes, including SnapStart. Resolve inside
            // the handler so the token stays fresh after a SnapStart restore.
            const { sessionToken } = await fromNodeProviderChain()();
-
-           // URLSearchParams URL-encodes the secret name (for example, "+" becomes "%2B")
-           const query = new URLSearchParams({ secretId: secretName }).toString();
-
+   
            const options = {
                hostname: 'localhost',
                port: 2773,
-               path: `/secretsmanager/get?${query}`,
+               path: `/secretsmanager/get?secretId=${secretName}`,
                headers: {
                    'X-Aws-Parameters-Secrets-Token': sessionToken
                }
            };
-
+   
            const response = await new Promise((resolve, reject) => {
                http.get(options, (res) => {
                    let data = '';
                    res.on('data', (chunk) => { data += chunk; });
                    res.on('end', () => {
-                       resolve({
-                           statusCode: res.statusCode,
-                           body: data
+                       resolve({ 
+                           statusCode: res.statusCode, 
+                           body: data 
                        });
                    });
                }).on('error', reject);
            });
-
-           // http.get does not reject on HTTP error statuses, so check the status and the payload
-           if (response.statusCode !== 200) {
-               throw new Error(`Secrets extension returned HTTP ${response.statusCode}`);
-           }
+   
            const secret = JSON.parse(response.body).SecretString;
-           if (secret === undefined) {
-               throw new Error('The response does not contain SecretString');
-           }
-
+   
            return {
                statusCode: response.statusCode,
                body: JSON.stringify({
@@ -299,15 +284,15 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 #### Working with secret rotation
 
-If you rotate secrets frequently, the default 300-second cache duration might cause your function to use outdated secrets. To limit how stale a secret can be, reduce the cache TTL by setting the `SECRETS_MANAGER_TTL` environment variable to a lower value (in seconds). For example, setting it to `60` ensures your function will never use a secret that's more than one minute old. Setting it to `0` disables caching.
-
-Staging labels select which version of the secret is requested; they do not refresh the extension's cache. Within the TTL, the cached value can be returned even after rotation, regardless of the label. To pick a specific version, use the `AWSCURRENT` or `AWSPREVIOUS` staging label in your secret request:
+If you rotate secrets frequently, the default 300-second cache duration might cause your function to use outdated secrets. You have two options to ensure your function uses the latest secret value:
+- Reduce the cache TTL by setting the `SECRETS_MANAGER_TTL` environment variable to a lower value (in seconds). For example, setting it to `60` ensures your function will never use a secret that's more than one minute old.
+- Use the `AWSCURRENT` or `AWSPREVIOUS` staging labels in your secret request to ensure you get the specific version you want:
 
   ```
   secretsmanager/get?secretId=YOUR_SECRET_NAME&versionStage=AWSCURRENT
   ```
 
-Choose the TTL that best balances your needs for performance and freshness. A lower TTL means more frequent calls to Secrets Manager but ensures you're working with the most recent secret values.
+Choose the approach that best balances your needs for performance and freshness. A lower TTL means more frequent calls to Secrets Manager but ensures you're working with the most recent secret values.
 
 ### Using the parameters utility from Powertools for AWS Lambda
 
@@ -436,8 +421,9 @@ The AWS Parameters and Secrets Lambda extension uses the following default setti
 - Dropped languages: Java, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the Python example no longer runs `print(f"Retrieved secret: {secret}")` and the Node.js example no longer runs `console.log('Retrieved secret:', secret);`, because both lines write the value of the secret to Amazon CloudWatch Logs.
 - Caution: the inline policy example grants `secretsmanager:GetSecretValue` on one secret ARN; keep `Resource` limited to the secret that the function reads.
-- Adapted from the official docs: the Python `requirements.txt` also lists `boto3` (the source lists only `requests`), so that pip resolves boto3 and `urllib3` together; bundling only `requests` and `urllib3` can override the runtime's SDK and cause compatibility problems (see the python-package page of this skill).
-- Corrected from the official docs: the official text presents the staging labels as a way to get the latest value; the extension cache is not invalidated by a label, so freshness is controlled by `SECRETS_MANAGER_TTL` and the label only selects the version.
+- Caution: the Python and Node.js examples insert the secret name into the `secretId` query string as is (without URL encoding) and read `SecretString` from the response without checking its HTTP status code.
+- Caution: `requirements.txt` lists only `requests`. The python-package page of the Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/python-package.html, retrieved 2026-12-02) states "If you deploy your own version of a Boto3 dependency, you must also deploy Boto3 as a dependency in your deployment package."
+- Caution: the source presents the staging labels as one of two options to use the latest secret value; it does not state whether a request with `versionStage` bypasses the extension cache, whose time-to-live is set by `SECRETS_MANAGER_TTL` (see the environment variables table).
 - Mechanical change (MD051): the in-page fragment links (`#lambda-secrets-manager-env-vars`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#<fragment>); the wording is unchanged.
 
 ## Related

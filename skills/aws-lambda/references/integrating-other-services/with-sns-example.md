@@ -68,7 +68,7 @@ An execution role is an IAM role that grants a Lambda Event Function permission 
 
 1. Add a basic permissions policy to the role by doing the following:
 
-   1. In the **Permissions policies** search box, enter **AWSLambdaBasicExecutionRole**, and then select the check box for the policy in the search results.
+   1. In the **Permissions policies** search box, enter **AWSLambdaBasicExecutionRole**.
 
    1. Choose **Next**.
 
@@ -295,6 +295,8 @@ For your Lambda Event Function in **account B** to subscribe to the Amazon SNS t
 **To grant permission for account B to subscribe to the topic**
 - In **account A**, run the following AWS CLI command. Use the ARN for the Amazon SNS topic you recorded earlier.
 
+  Adapted (not in the official docs): removed the two spaces after the line-continuation backslash on the second line, so that the backslash continues the command.
+
   ```
   aws sns add-permission --label lambda-access --aws-account-id {{<AccountB_ID>}} \
       --topic-arn arn:aws:sns:{{us-east-1:<AccountA_ID>}}:sns-topic-for-lambda \
@@ -407,7 +409,8 @@ In **Account B**, clean up your execution role, Lambda Event Function, and Amazo
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Corrected from the official docs: the source says "enter **AWSLambdaBasicExecutionRole**."; https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) shows the same console step as "In the search results, select the check box for" the policy, without which the policy is not attached to the role.
+- Caution: the console step enters **AWSLambdaBasicExecutionRole** in the **Permissions policies** search box but does not say to select the policy; the console procedure of https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) has the step "In the search results, select the check box for" the policy it searched for.
+- Adapted from the official docs: in the `aws sns add-permission` command, the two spaces after the line-continuation backslash on the second line are removed (the source has `\  `), because a backslash followed by spaces does not continue the command.
 
 ## Related
 

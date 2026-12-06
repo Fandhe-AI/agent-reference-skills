@@ -65,20 +65,18 @@ First create two Amazon S3 buckets. The first bucket is the source bucket you up
 
 1. Run the following CLI command to create your source bucket. The name you choose for your bucket must be globally unique and follow the Amazon S3 [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). Names can only contain lower case letters, numbers, dots (.), and hyphens (-). For `region` and `LocationConstraint`, choose the [AWS Region](https://docs.aws.amazon.com/general/latest/gr/lambda-service.html) closest to your geographical location.
 
-   Adapted (not in the official docs): `--create-bucket-configuration LocationConstraint=` is omitted because Amazon S3 rejects it for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`.
-
    ```
-   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket}} --region {{us-east-1}}
+   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket}} --region {{us-east-1}} \
+   --create-bucket-configuration LocationConstraint={{us-east-1}}
    ```
 
    Later in the tutorial, you must create your Lambda Event Function in the same AWS Region as your source bucket, so make a note of the region you chose.
 
 1. Run the following command to create your destination bucket. For the bucket name, you must use `amzn-s3-demo-source-bucket-resized`, where `amzn-s3-demo-source-bucket` is the name of the source bucket you created in step 1. For `region` and `LocationConstraint`, choose the same AWS Region you used to create your source bucket.
 
-   Adapted (not in the official docs): `--create-bucket-configuration LocationConstraint=` is omitted because Amazon S3 rejects it for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`.
-
    ```
-   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket-resized}} --region {{us-east-1}}
+   aws s3api create-bucket --bucket {{amzn-s3-demo-source-bucket-resized}} --region {{us-east-1}} \
+   --create-bucket-configuration LocationConstraint={{us-east-1}}
    ```
 
 ### Upload a test image to your source bucket
@@ -290,113 +288,106 @@ To create your function, you create a *deployment package* containing your funct
 
 1. Save the following function code in a file named `index.mjs`. Make sure to replace `us-east-1` with the AWS Region in which you created your own source and destination buckets.
 
-   Adapted (not in the official docs): the handler loops over all records of `event.Records` (official: `Records[0]` only), and the `catch` blocks re-throw the error (official: `return;`) so that a failed asynchronous S3 invocation is reported to Lambda and retried.
-
    ```JavaScript
    // dependencies
    import { S3Client, GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
-
+   
    import { Readable } from 'stream';
-
+   
    import sharp from 'sharp';
    import util from 'util';
-
-
+   
+   
    // create S3 client
    const s3 = new S3Client({region: {{'us-east-1'}}});
-
+   
    // define the handler function
    export const handler = async (event, context) => {
-
-   // Read options from the event parameter. An event can contain several records.
+   
+   // Read options from the event parameter and get the source bucket
    console.log("Reading options from event:\n", util.inspect(event, {depth: 5}));
-
-   for (const record of event.Records) {
-     const srcBucket = record.s3.bucket.name;
-
-     // Object key may have spaces or unicode non-ASCII characters
-     const srcKey    = decodeURIComponent(record.s3.object.key.replace(/\+/g, " "));
-     const dstBucket = srcBucket + "-resized";
-     const dstKey    = "resized-" + srcKey;
-
-     // Infer the image type from the file suffix
-     const typeMatch = srcKey.match(/\.([^.]*)$/);
-     if (!typeMatch) {
-       console.log("Could not determine the image type.");
-       continue;
-     }
-
-     // Check that the image type is supported
-     const imageType = typeMatch[1].toLowerCase();
-     if (imageType != "jpg" && imageType != "png") {
-       console.log(`Unsupported image type: ${imageType}`);
-       continue;
-     }
-
-     // Get the image from the source bucket. GetObjectCommand returns a stream.
-     try {
-       const params = {
-         Bucket: srcBucket,
-         Key: srcKey
-       };
-       var response = await s3.send(new GetObjectCommand(params));
-       var stream = response.Body;
-
-     // Convert stream to buffer to pass to sharp resize function.
-       if (stream instanceof Readable) {
-         var content_buffer = Buffer.concat(await stream.toArray());
-
-       } else {
-         throw new Error('Unknown object stream type');
-       }
-
-
-     } catch (error) {
-       console.log(error);
-       throw error;
-     }
-
-
-     // set thumbnail width. Resize will set the height automatically to maintain aspect ratio.
-     const width  = 200;
-
-     // Use the sharp module to resize the image and save in a buffer.
-     try {
-       var output_buffer = await sharp(content_buffer).resize(width).toBuffer();
-
-     } catch (error) {
-       console.log(error);
-       throw error;
-     }
-
-     // Upload the thumbnail image to the destination bucket
-     try {
-       const destparams = {
-         Bucket: dstBucket,
-         Key: dstKey,
-         Body: output_buffer,
-         ContentType: "image"
-       };
-
-       const putResult = await s3.send(new PutObjectCommand(destparams));
-
-       } catch (error) {
-         console.log(error);
-         throw error;
-       }
-
-       console.log('Successfully resized ' + srcBucket + '/' + srcKey +
-         ' and uploaded to ' + dstBucket + '/' + dstKey);
+     const srcBucket = event.Records[0].s3.bucket.name;
+     
+   // Object key may have spaces or unicode non-ASCII characters
+   const srcKey    = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, " "));
+   const dstBucket = srcBucket + "-resized";
+   const dstKey    = "resized-" + srcKey;
+   
+   // Infer the image type from the file suffix
+   const typeMatch = srcKey.match(/\.([^.]*)$/);
+   if (!typeMatch) {
+     console.log("Could not determine the image type.");
+     return;
    }
-   };
+   
+   // Check that the image type is supported
+   const imageType = typeMatch[1].toLowerCase();
+   if (imageType != "jpg" && imageType != "png") {
+     console.log(`Unsupported image type: ${imageType}`);
+     return;
+   }
+   
+   // Get the image from the source bucket. GetObjectCommand returns a stream.
+   try {
+     const params = {
+       Bucket: srcBucket,
+       Key: srcKey
+     };
+     var response = await s3.send(new GetObjectCommand(params));
+     var stream = response.Body;
+     
+   // Convert stream to buffer to pass to sharp resize function.
+     if (stream instanceof Readable) {
+       var content_buffer = Buffer.concat(await stream.toArray());
+       
+     } else {
+       throw new Error('Unknown object stream type');
+     }
+   
+   
+   } catch (error) {
+     console.log(error);
+     return;
+   }
+   
+     
+   // set thumbnail width. Resize will set the height automatically to maintain aspect ratio.
+   const width  = 200;
+   
+   // Use the sharp module to resize the image and save in a buffer.
+   try {    
+     var output_buffer = await sharp(content_buffer).resize(width).toBuffer();
+   
+   } catch (error) {
+     console.log(error);
+     return;
+   }
+   
+   // Upload the thumbnail image to the destination bucket
+   try {
+     const destparams = {
+       Bucket: dstBucket,
+       Key: dstKey,
+       Body: output_buffer,
+       ContentType: "image"
+     };
+   
+     const putResult = await s3.send(new PutObjectCommand(destparams));
+   
+     } catch (error) {
+       console.log(error);
+       return;
+     }
+   
+     console.log('Successfully resized ' + srcBucket + '/' + srcKey +
+       ' and uploaded to ' + dstBucket + '/' + dstKey);
+     };
    ```
 
 1. In your `lambda-s3` directory, install the sharp library using npm. Note that the latest version of sharp (0.33) isn't compatible with Lambda. Install version 0.32.6 to complete this tutorial.
 
-   Adapted (not in the official docs): `--platform=linux --arch=x64` installs the sharp binary for the Lambda x86\_64 Linux environment instead of the build machine.
-
    ```
-   npm install --platform=linux --arch=x64 sharp@0.32.6
+   npm install sharp@0.32.6
    ```
 
    The npm `install` command creates a `node_modules` directory for your modules. After this step, your directory structure should look like the following.
@@ -427,8 +418,6 @@ To create your function, you create a *deployment package* containing your funct
 
 1. Save the example code as a file named `lambda_function.py`.
 
-   Adapted (not in the official docs): each record is processed in `try` / `finally` so that the downloaded and resized files in `/tmp` are deleted even when processing fails, because `/tmp` persists across invocations in a reused execution environment.
-
    ```
    import boto3
    import os
@@ -437,14 +426,14 @@ To create your function, you create a *deployment package* containing your funct
    from urllib.parse import unquote_plus
    from PIL import Image
    import PIL.Image
-
+               
    s3_client = boto3.client('s3')
-
+               
    def resize_image(image_path, resized_path):
      with Image.open(image_path) as image:
        image.thumbnail(tuple(x / 2 for x in image.size))
        image.save(resized_path)
-
+               
    def lambda_handler(event, context):
      for record in event['Records']:
        bucket = record['s3']['bucket']['name']
@@ -452,19 +441,12 @@ To create your function, you create a *deployment package* containing your funct
        tmpkey = key.replace('/', '')
        download_path = '/tmp/{}{}'.format(uuid.uuid4(), tmpkey)
        upload_path = '/tmp/resized-{}'.format(tmpkey)
-       try:
-         s3_client.download_file(bucket, key, download_path)
-         resize_image(download_path, upload_path)
-         s3_client.upload_file(upload_path, '{}-resized'.format(bucket), 'resized-{}'.format(key))
-       finally:
-         for path in (download_path, upload_path):
-           if os.path.exists(path):
-             os.remove(path)
+       s3_client.download_file(bucket, key, download_path)
+       resize_image(download_path, upload_path)
+       s3_client.upload_file(upload_path, '{}-resized'.format(bucket), 'resized-{}'.format(key))
    ```
 
 1. In the same directory in which you created your `lambda_function.py` file, create a new directory named `package` and install the [Pillow (PIL)](https://pypi.org/project/Pillow/) library and the AWS SDK for Python (Boto3). Although the Lambda Python runtime includes a version of the Boto3 SDK, we recommend that you add all of your function's dependencies to your deployment package, even if they are included in the runtime. For more information, see [Runtime dependencies in Python](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package-dependencies).
-
-   Adapted (not in the official docs): `--python-version 3.14` matches the `python3.14` runtime used by the CLI-created function.
 
    ```
    mkdir package
@@ -472,7 +454,7 @@ To create your function, you create a *deployment package* containing your funct
    --platform manylinux2014_x86_64 \
    --target=package \
    --implementation cp \
-   --python-version 3.14 \
+   --python-version 3.12 \
    --only-binary=:all: --upgrade \
    pillow boto3
    ```
@@ -514,7 +496,7 @@ To create your Lambda Event Function using the console, you first create a basic
 
    1. For **Function name**, enter `CreateThumbnail`.
 
-   1. For **Runtime**, choose either **Node.js 24.x** or **Python 3.14** according to the language you chose for your function.
+   1. For **Runtime**, choose either **Node.js 22.x** or **Python 3.12** according to the language you chose for your function.
 
    1. For **Architecture**, choose **x86\_64**.
 
@@ -606,15 +588,13 @@ For your Lambda Event Function to run when you upload an image to your source bu
 
 1. Save the following JSON in a file named `notification.json`. When applied to your source bucket, this JSON configures the bucket to send a notification to your Lambda Event Function every time a new object is added. Replace the AWS account number and AWS Region in the Lambda Event Function ARN with your own account number and region.
 
-   Adapted (not in the official docs): `Events` is `s3:ObjectCreated:*` instead of `s3:ObjectCreated:Put`, so that objects created by multipart upload or copy also invoke the function (the same event types as the console procedure).
-
    ```JSON
    {
    "LambdaFunctionConfigurations": [
        {
          "Id": "CreateThumbnailEventConfiguration",
          "LambdaFunctionArn": "arn:aws:lambda:{{us-east-1:123456789012}}:function:CreateThumbnail",
-         "Events": [ "s3:ObjectCreated:*" ]
+         "Events": [ "s3:ObjectCreated:Put" ]
        }
      ]
    }
@@ -864,18 +844,6 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 1. Type **confirm** in the text input field and choose **Delete**.
 
-**To delete the execution role**
-
-1. Open the [Roles page](https://console.aws.amazon.com/iam/home#/roles) of the IAM console.
-
-1. Select the execution role that you created.
-
-1. Choose **Delete**.
-
-1. Enter the name of the role in the text input field and choose **Delete**.
-
-Adapted (not in the official docs): the execution role is deleted before the policy, because IAM does not delete a policy that is still attached to a role; deleting the role detaches `LambdaS3Policy`.
-
 **To delete the policy that you created**
 
 1. Open the [Policies page](https://console.aws.amazon.com/iam/home#/policies) of the IAM console.
@@ -886,18 +854,31 @@ Adapted (not in the official docs): the execution role is deleted before the pol
 
 1. Choose **Delete**.
 
+**To delete the execution role**
+
+1. Open the [Roles page](https://console.aws.amazon.com/iam/home#/roles) of the IAM console.
+
+1. Select the execution role that you created.
+
+1. Choose **Delete**.
+
+1. Enter the name of the role in the text input field and choose **Delete**.
+
 ## Notes
 
-- Adapted from the official docs: the AWS CLI notification configuration subscribes to `s3:ObjectCreated:*` instead of `s3:ObjectCreated:Put`, so that multipart uploads and copies also invoke the function.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: in the permissions policy of both tabs (console and AWS CLI) the `s3:GetObject` permission is limited to `arn:aws:s3:::amzn-s3-demo-source-bucket/*` and the `s3:PutObject` permission to `arn:aws:s3:::amzn-s3-demo-source-bucket-resized/*` (the two buckets created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets). The statement for `arn:aws:logs:*:*:*` is unchanged.
-- Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
+- Corrected from the official docs: the source says "AWSLambdaS3Policy"; https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) shows `LambdaS3Policy`, the policy name that the "Create a permissions policy" steps of the same page give (`aws iam create-policy --policy-name LambdaS3Policy`).
+- Caution: the AWS CLI commands that create the buckets use the placeholder Region `us-east-1` for both `--region` and `LocationConstraint`. The `BucketLocationConstraint` enum of the Amazon S3 API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/s3/service/2006-03-01/s3-2006-03-01.json`) has no `us-east-1` value, and the model's `LocationConstraint` documentation states "If you don't specify a Region, the bucket is created in the US East (N. Virginia) Region (us-east-1) by default."
+- Source inconsistency: the console steps choose "**Node.js 22.x** or **Python 3.12**" and the Python package is built with `--python-version 3.12`, while the AWS CLI commands of the same page (https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html, retrieved 2026-12-02) create the function with `--runtime nodejs24.x` and `--runtime python3.14`.
+- Caution: the Node.js handler reads only `event.Records[0]`, and when a step fails it logs the error and returns without throwing it.
+- Caution: `npm install sharp@0.32.6` runs on the build machine, and the function is created with the **x86\_64** architecture; the source does not say how to install sharp when the build machine is not Linux x86\_64.
+- Caution: the Python handler writes the downloaded image and the thumbnail to `/tmp` and does not delete them.
+- Source inconsistency: the console procedure selects **All object create events**, while the AWS CLI `notification.json` of the same page subscribes to `s3:ObjectCreated:Put` only.
+- Caution: the clean-up deletes the policy `LambdaS3Policy` before the execution role `LambdaS3Role` that it is attached to. The steps use the IAM console; for the `DeletePolicy` API, the IAM API model (https://github.com/aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, 2026-11-30, `models/iam/service/2010-05-08/iam-2010-05-08.json`) states "Before you can delete a managed policy, you must first detach the policy from all users, groups, and roles that it is attached to."
 - Omitted: the sentence "If you want to use the AWS CLI to complete the tutorial, install the latest version of the AWS Command Line Interface." of the prerequisites (its link target is empty in the source); the installation steps follow under "Install the AWS Command Line Interface".
 - Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test images to the source bucket and the function writes thumbnails to the destination bucket, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
-- Caution: the console steps choose "Node.js 24.x or Python 3.14" (official: 22.x / 3.12), the AWS CLI commands create the function with `--runtime nodejs24.x` or `--runtime python3.14`, and the Python package is built with `--python-version 3.14` to match the `python3.14` runtime.
-- Adapted from the official docs: the Python package build uses `--python-version 3.14` (official: 3.12) so that the compiled Pillow wheel matches the `python3.14` runtime of the CLI-created function; the AWS CLI commands create the buckets without `--create-bucket-configuration` for `us-east-1` (official: `LocationConstraint=us-east-1`, which Amazon S3 rejects for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`); the Node.js handler processes every record in `event.Records` in a loop (official: `Records[0]` only; unsupported image types are skipped with `continue`), `npm install` for sharp targets the Lambda platform with `--platform=linux --arch=x64` (official: no flags, which installs the binary for the build machine), and the Node.js handler re-throws the caught error (official: `console.log(error); return;`) so that Lambda reports the asynchronous S3 invocation as failed and retries it.
-- Adapted from the official docs: the Python handler deletes the temporary files in `/tmp` in a `finally` block, and the clean-up deletes the execution role before the policy so that `LambdaS3Policy` is no longer attached when it is deleted.
-- Corrected from the official docs: the clean-up step selects the policy `LambdaS3Policy` (official: "AWSLambdaS3Policy"), the name the tutorial gives the policy when creating it.
+- Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
 - Mechanical change (MD051): the in-page fragment links (`#with-s3-tutorial-test-image`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html#<fragment>); the wording is unchanged.
 
 ## Related
