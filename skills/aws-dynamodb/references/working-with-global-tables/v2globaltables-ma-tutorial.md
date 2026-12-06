@@ -151,9 +151,20 @@ The following examples show how to create a multi-account global table using the
 
 Use the following AWS CLI commands to create a multi-account global table with cross-account replication.
 
-Adapted (not in the official docs): each command carries `--profile`, with `account-111122223333` and `account-444455556666` standing for named AWS CLI profiles with credentials for the first and the second account (replace them with your own profiles); the source does not switch credentials between the two accounts.
+Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until the table and every replica are `ACTIVE`, and stops the script on failure or after about 15 minutes) and `wait_active` / `wait table-not-exists` calls were added after each create and delete so the next step runs only once the asynchronous operation has finished; the cleanup must run at least 24 hours after the replica was added; each command carries `--profile`, with `account-111122223333` and `account-444455556666` standing for named AWS CLI profiles with credentials for the first and the second account (replace them with your own profiles); the source does not switch credentials between the two accounts.
 
 ```bash
+wait_active() {
+    for i in $(seq 1 90); do
+        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+            --output text)" || return 1
+        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        sleep 10
+    done
+    return 1
+}
+
 # STEP 1: Setting resource policy for the table in account 111122223333
 
 cat > /tmp/source-resource-policy.json << 'EOF'
@@ -212,6 +223,7 @@ aws dynamodb create-table \
     --region us-east-2 \
     --profile account-111122223333
 
+wait_active MusicTable us-east-2 account-111122223333 || exit 1
 
 # Step 3: Creating replica table in account 444455556666
 
@@ -253,6 +265,9 @@ aws dynamodb create-table \
     --region us-east-1 \
     --profile account-444455556666
 
+wait_active MusicTable us-east-1 account-444455556666 || exit 1
+wait_active MusicTable us-east-2 account-111122223333 || exit 1
+
 # Step 4: View the list of replicas created using describe-table
 aws dynamodb describe-table \
     --table-name MusicTable \
@@ -287,6 +302,9 @@ aws dynamodb delete-table \
     --region us-east-1 \
     --profile account-444455556666
 
+aws dynamodb wait table-not-exists --table-name MusicTable --region us-east-1 --profile account-444455556666 || exit 1
+wait_active MusicTable us-east-2 account-111122223333 || exit 1
+
 # Clean up: Delete the primary table
 aws dynamodb delete-table \
     --table-name MusicTable \
@@ -297,6 +315,7 @@ aws dynamodb delete-table \
 ## Notes
 
 - Adapted from the official docs: the multi-account CLI steps run in two different accounts, but the source gives no credential switch; `--profile account-111122223333` / `--profile account-444455556666` were added per command (steps 1 to 3 create in the account that owns the target table; the replica table creation, its `get-item` and its `delete-table` use the second account).
+- Source inconsistency: the cleanup deletes the table that was used as the source of the new replica right after the replica is added, while this skill's globaltables-coreconcepts.md and v2globaltables-howitworks.md (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html, retrieved 2026-12-02) state that "You can't delete a table used to add a new global table replica until 24 hours have elapsed since the new replica was created." Run the cleanup 24 hours or more after the replica was added.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_MA.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_MA.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation.
 - Caution: the CLI example replaces the policy fields with the placeholders `{{111122223333}}` / `{{444455556666}}` or with the fictitious account IDs of the source; use your own account IDs and keep the `aws:SourceAccount` / `aws:SourceArn` conditions so that only the replicas of this table can use the replication permissions.

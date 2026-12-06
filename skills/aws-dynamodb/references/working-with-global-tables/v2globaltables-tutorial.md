@@ -91,9 +91,20 @@ The following code example shows how to manage DynamoDB global tables with multi
 **AWS CLI with Bash script**
 Create a table with multi-Region replication.
 
-Adapted (not in the official docs): `aws dynamodb wait table-exists` lines were added after each create-table and update-table call (and before the cleanup of the MREC script), so the next request is not issued while the table is still `CREATING` or `UPDATING`.
+Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until `TableStatus` and every `ReplicaStatus` / `WitnessStatus` are `ACTIVE`, and stops the script on failure or after about 15 minutes) was added, and `wait_active` calls were added after each create-table and update-table call (and before the cleanup of the MREC script), so the next request is not issued while the table or a replica is still `CREATING` or `UPDATING`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then.
 
 ```bash
+wait_active() {
+    for i in $(seq 1 90); do
+        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+            --output text)" || return 1
+        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        sleep 10
+    done
+    return 1
+}
+
 # Step 1: Create a new table (MusicTable) in US East (Ohio), with DynamoDB Streams enabled (NEW_AND_OLD_IMAGES)
 aws dynamodb create-table \
     --table-name MusicTable \
@@ -108,7 +119,7 @@ aws dynamodb create-table \
     --region us-east-2
 
 # Wait for the table to become ACTIVE
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 
 # Step 2: Create an identical MusicTable table in US East (N. Virginia)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -125,7 +136,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before the next update
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 
 # Step 3: Create a table in Europe (Ireland)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -142,7 +153,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before describing it
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 ```
 Describe the multi-Region table.
 
@@ -179,6 +190,8 @@ aws dynamodb get-item \
 ```
 Remove replicas.
 
+Adapted (not in the official docs): the `wait_active` calls between the replica removals and before the delete are the ones described above; run the cleanup at least 24 hours after the replicas were added.
+
 ```bash
 # Step 7: Delete the replica table in Europe (Ireland) Region
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -195,7 +208,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before the next update
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 
 # Delete the replica table in US East (N. Virginia) Region
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -212,7 +225,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before deleting it
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 ```
 Clean up by deleting the table.
 
@@ -337,7 +350,20 @@ The following code examples show how to create and manage DynamoDB global tables
 **AWS CLI with Bash script**
 Create a table with Multi-Region Strong Consistency.
 
+Adapted (not in the official docs): the same `wait_active` function as in the MREC script above was added; the replica and witness creation is followed by `wait_active` so that the reads and writes run only after every replica and the witness are `ACTIVE`, the witness status is read from `WitnessStatus` (the `GlobalTableWitnessDescription` field; `ReplicaStatus` does not exist there), and the fixed `sleep 30` before the delete was replaced by `wait_active`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then.
+
 ```bash
+wait_active() {
+    for i in $(seq 1 90); do
+        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+            --output text)" || return 1
+        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        sleep 10
+    done
+    return 1
+}
+
 # Step 1: Create a new table in us-east-2 (primary region for MRSC)
 # Note: Table must be empty when enabling MRSC
 aws dynamodb create-table \
@@ -352,7 +378,7 @@ aws dynamodb create-table \
     --region us-east-2
 
 # Wait for table to become active
-aws dynamodb wait table-exists --table-name MusicTable --region us-east-2
+wait_active MusicTable us-east-2 || exit 1
 
 # Step 2: Add replica and witness with Multi-Region Strong Consistency
 # MRSC requires exactly three replicas in supported regions
@@ -362,15 +388,17 @@ aws dynamodb update-table \
     --global-table-witness-updates '[{"Create": {"RegionName": "us-west-2"}}]' \
     --multi-region-consistency STRONG \
     --region us-east-2
+
+wait_active MusicTable us-east-2 || exit 1
 ```
-Verify MRSC configuration and replica status.
+Adapted (not in the official docs): the witness status is read from `WitnessStatus`, the field of the `GlobalTableWitnessDescription` object, instead of `ReplicaStatus`.
 
 ```bash
 # Verify the global table configuration and MRSC setting
 aws dynamodb describe-table \
     --table-name MusicTable \
     --region us-east-2 \
-    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*],GlobalTableWitnesses:GlobalTableWitnesses[*].{Region:RegionName,Status:ReplicaStatus}}'
+    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*],GlobalTableWitnesses:GlobalTableWitnesses[*].{Region:RegionName,Status:WitnessStatus}}'
 ```
 Test strong consistency with immediate reads across Regions.
 
@@ -406,6 +434,8 @@ aws dynamodb update-item \
 ```
 Clean up MRSC global table resources.
 
+Adapted (not in the official docs): the fixed `sleep 30` was replaced by `wait_active`; run the cleanup at least 24 hours after the replicas were added.
+
 ```bash
 # Remove replica tables (must be done before deleting the primary table)
 aws dynamodb update-table \
@@ -414,9 +444,7 @@ aws dynamodb update-table \
     --global-table-witness-updates '[{"Delete": {"RegionName": "us-west-2"}}]' \
     --region us-east-2
 
-# Wait for replicas to be deleted
-echo "Waiting for replicas to be deleted..."
-sleep 30
+wait_active MusicTable us-east-2 || exit 1
 
 # Delete the primary table
 aws dynamodb delete-table \
@@ -426,12 +454,14 @@ aws dynamodb delete-table \
 
 ## Notes
 
-- Adapted from the official docs: the MREC CLI create and delete sequences run `create-table` and `update-table` back to back in the source; `aws dynamodb wait table-exists --table-name MusicTable --region us-east-2` was added after each, which returns once the table status is `ACTIVE`. Replica status can be checked with `describe-table` (`Replicas[*].ReplicaStatus`) before the next step.
+- Adapted from the official docs: the MREC CLI create and delete sequences run `create-table` and `update-table` back to back in the source; a `wait_active` function and `wait_active` calls were added after each, which return only once the table status and every replica status are `ACTIVE`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The headings "using the AWS CLI or Java" are kept as in the source although the Java tabs are dropped.
 - The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation.
-- Caution: the commands of the source script run `update-table` requests back to back; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (referenced from this skill's api/dynamodb/operations-2.md) states that while a table is `UPDATING` you can't issue another `UpdateTable` request, so wait until the table (and each replica) is `ACTIVE` again (for example with `aws dynamodb wait table-exists --table-name MusicTable --region us-east-2`) before running the next `update-table` command.
+- Caution: the commands of the source script run `update-table` requests back to back; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (referenced from this skill's api/dynamodb/operations-2.md) states that while a table is `UPDATING` you can't issue another `UpdateTable` request, so wait until the table (and each replica) is `ACTIVE` again (the `wait_active` function does this) before running the next `update-table` command.
+- Adapted (not in the official docs): the MRSC CLI query read the witness status from `ReplicaStatus`; it now reads `WitnessStatus` (`GlobalTableWitnesses[*].WitnessStatus`), because `ReplicaStatus` is not a field of the witness description and the query would return null. The MRSC create and delete steps also wait with `wait_active` instead of reading the status once or using a fixed `sleep 30`.
+- Source inconsistency: the cleanup of both scripts deletes the table that was used as the source of the new replicas, while this skill's globaltables-coreconcepts.md and v2globaltables-howitworks.md (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html, retrieved 2026-12-02) state that "You can't delete a table used to add a new global table replica until 24 hours have elapsed since the new replica was created." Run the cleanup 24 hours or more after the replicas were added.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related

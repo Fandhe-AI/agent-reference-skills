@@ -202,9 +202,9 @@ The following identity-based policy allows you to create DynamoDB global tables 
 
 The following identity-based policy allows you to a create a DynamoDB MRSC global table named "users" with replicas in us-east-1 and us-east-2 and a witness in us-west-2, including creating the required DynamoDB replication service-linked role.
 
-Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN, which the witness permissions are evaluated against.
-
 ####### JSON
+
+Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN, which the witness permissions are evaluated against.
 
 ```json
 {
@@ -382,9 +382,9 @@ This identity-based policy allows you to delete a DynamoDB global table named "u
 
 This identity-based policy allows you to delete the replica and the witness of a MRSC global table named "users":
 
-Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN.
-
 ####### JSON
+
+Adapted (not in the official docs): the `Resource` list includes the witness Region (us-west-2) table ARN.
 
 ```json
 {
