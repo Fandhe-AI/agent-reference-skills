@@ -142,6 +142,7 @@ For more information about creating customer managed keys, see [Programming the 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 - Corrected from the official docs: the source tells you to pass `--server-side-encryption aws:kms` and `--ssekms-key-id` to `put-bucket-encryption`, but that command has no such options; it takes `--server-side-encryption-configuration` (see `s3-express-bucket-encryption.md` for the command).
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html (as recorded in `references/api/s3/operations-2.md`, `HeadBucket`): the source text above says Zonal endpoint API operations except `CopyObject` and `UploadPartCopy` are authenticated through `CreateSession`, but the `HeadBucket` API reference states that for directory buckets you must use IAM credentials to authenticate and authorize `HeadBucket`, instead of the temporary security credentials from `CreateSession`. Treat `HeadBucket` as an additional exception; the source text is kept verbatim.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related

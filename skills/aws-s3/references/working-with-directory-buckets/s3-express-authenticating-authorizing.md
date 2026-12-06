@@ -51,10 +51,10 @@ The following table lists authentication and authorization information for direc
 | AbortMultipartUpload | Zonal | s3express:CreateSession | Yes  |
 | ListParts | Zonal | s3express:CreateSession | Yes  |
 | ListMultipartUploads | Zonal | s3express:CreateSession | Yes  |
-| ListAccessPointsForDirectoryBuckets | Zonal | s3express:ListAccessPointsForDirectoryBuckets | Yes |
-| GetAccessPointScope | Zonal | s3express:GetAccessPointScope | Yes |
-| PutAccessPointScope | Zonal | s3express:PutAccessPointScope | Yes |
-| DeleteAccessPointScope | Zonal | s3express:DeleteAccessPointScope | Yes |
+| ListAccessPointsForDirectoryBuckets | Regional | s3express:ListAccessPointsForDirectoryBuckets | Yes |
+| GetAccessPointScope | Regional | s3express:GetAccessPointScope | Yes |
+| PutAccessPointScope | Regional | s3express:PutAccessPointScope | Yes |
+| DeleteAccessPointScope | Regional | s3express:DeleteAccessPointScope | Yes |
 
 **Topics**
 
@@ -131,6 +131,7 @@ For more information, see [CreateSession](https://docs.aws.amazon.com/AmazonS3/l
 <!-- markdownlint-disable-file MD051 -->
 - Corrected from the official docs: the source lists `UploadPartCopy` with `CreateSession` session authentication in the operation table and omits it from the exceptions; the `UploadPartCopy` API reference (`references/api/s3/operations-4.md`) states that directory buckets require IAM credentials for `UploadPartCopy` instead of the temporary `CreateSession` credentials, so `UploadPartCopy` is listed together with `CopyObject` and `HeadBucket` as an exception. The `s3express:CreateSession` permission is still required for the source and destination directory buckets.
 - Corrected from the official docs: the source says directory buckets are the only resource you can include in policies; `references/iam-actions/s3express.md` lists the `accesspoint` resource type for `s3express:CreateSession` and the access point actions, so access point ARNs are also valid.
+- Corrected from the official docs: the source table lists `ListAccessPointsForDirectoryBuckets`, `GetAccessPointScope`, `PutAccessPointScope` and `DeleteAccessPointScope` as Zonal, but they are S3 Control (Regional endpoint) management APIs, as defined in `references/api/s3-control/operations-1.md` and `operations-2.md` (the `s3express:*` IAM actions are unchanged). Also, the source table lists `HeadBucket` as Zonal with `CreateSession`, but the `HeadBucket` API reference (`references/api/s3/operations-2.md`) requires IAM credentials for directory buckets instead of `CreateSession`; that row is kept as in the source.
 
 ## Related
 

@@ -77,6 +77,7 @@ This documentation will help you understand how to apply the shared responsibili
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Security for directory buckets" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows an AWS CLI `put-object` command that uses the directory bucket default encryption configured with SSE-KMS.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadBucket.html (as recorded in `references/api/s3/operations-2.md`, `HeadBucket`): the source text above says Zonal endpoint API operations except `CopyObject` and `UploadPartCopy` are authenticated through `CreateSession`, but the `HeadBucket` API reference states that for directory buckets you must use IAM credentials to authenticate and authorize `HeadBucket`, instead of the temporary security credentials from `CreateSession`. Treat `HeadBucket` as an additional exception; the source text is kept verbatim.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related
