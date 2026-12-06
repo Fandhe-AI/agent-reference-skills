@@ -44,6 +44,8 @@ To restrict object access to requests from within a data residency boundary that
 
 **Example – SCP policy**
 
+Adapted (not in the official docs): `"Action": ["s3express:*"]` is written as `"Action": ["s3express:CreateSession"]`, because `s3express:AllAccessRestrictedToLocalZoneGroup` applies only to `s3express:CreateSession` (see the condition key table above); with `s3express:*`, actions without this key, such as `CreateBucket` and `DeleteBucket`, would also be denied.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -52,7 +54,7 @@ To restrict object access to requests from within a data residency boundary that
             "Sid": "Access-to-specific-LocalZones-only",
             "Effect": "Deny",
             "Action": [
-                "s3express:*"
+                "s3express:CreateSession"
             ],
             "Resource": "*",
             "Condition": {
@@ -89,10 +91,19 @@ To restrict object access to requests from within a data residency boundary that
 
 **Example – VPC endpoint policy**
 
+Adapted (not in the official docs): an `Allow` statement for `s3express:*` is added before the `Deny` statement, because a custom VPC endpoint policy that contains only a `Deny` statement allows nothing (implicit deny).
+
 ```json
 {
     "Version":"2012-10-17",
     "Statement": [
+        {
+            "Sid": "Allow-s3express-access",
+            "Principal": "*",
+            "Action": "s3express:*",
+            "Effect": "Allow",
+            "Resource": "*"
+        },
         {       
             "Sid": "Access-to-specific-LocalZones-only",
             "Principal": "*",
@@ -139,6 +150,8 @@ To restrict object access to requests from within a data residency boundary that
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/iam-directory-bucket-LZ.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/iam-directory-bucket-LZ.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - All four example policies are `Deny` statements. In them `"Principal": "*"`, `"Resource": "*"` and `s3express:*` set the scope of the denial on purpose, and the `StringNotEqualsIfExists` condition on `s3express:AllAccessRestrictedToLocalZoneGroup` limits it to requests that do not come from the listed Local Zone network border group. Replace the placeholder value with your own network border group.
+- Adapted (not in the official docs): the SCP example denies `s3express:CreateSession` instead of `s3express:*`.
+- Adapted (not in the official docs): the VPC endpoint policy example has an added `Allow` statement (`Principal` `*`, `Action` `s3express:*`, `Resource` `*`) ahead of the source's `Deny` statement, because a custom endpoint policy with only a `Deny` statement denies everything by default. The `Allow` statement is intentionally broad; narrow the principals, actions and resources for real use.
 
 ## Related
 

@@ -52,6 +52,8 @@ To use Regional endpoint API operations (bucket-level or control plane operation
 
 *JSON*
 
+   Adapted (not in the official docs): the bucket-level actions use the bucket ARN without a trailing `/*`, and `s3express:ListAllMyDirectoryBuckets` is moved to its own statement with `"Resource": "*"`.
+
    ```json
    {
         "Version":"2012-10-17",
@@ -64,11 +66,16 @@ To use Regional endpoint API operations (bucket-level or control plane operation
                     "s3express:DeleteBucketPolicy",
                     "s3express:CreateBucket",
                     "s3express:PutBucketPolicy",
-                    "s3express:GetBucketPolicy",
-                    "s3express:ListAllMyDirectoryBuckets"
+                    "s3express:GetBucketPolicy"
                 ],
 
-                "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}/*"
+                "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}"
+            },
+            {
+                "Sid": "AllowListAllMyDirectoryBuckets",
+                "Effect": "Allow",
+                "Action": "s3express:ListAllMyDirectoryBuckets",
+                "Resource": "*"
             },
             {
                 "Sid": "AllowCreateSession",
@@ -105,8 +112,9 @@ To use Regional endpoint API operations (bucket-level or control plane operation
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The example IAM policy is a tutorial policy: it allows `s3express:CreateSession` on `"Resource": "*"` (every directory bucket) and the Regional endpoint actions on one bucket. The wide `CreateSession` grant is intentional in this example; scope it to specific directory bucket ARNs for real use.
-- Source inconsistency: the source writes the bucket resource as `arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}/*` (ending in `/*`); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, retrieved 2026-12-01; see `references/iam-actions/s3express.md`) gives the `bucket` resource type ARN as `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}` without a trailing `/*`, and lists `s3express:ListAllMyDirectoryBuckets` with the resource type "not listed". The example is kept verbatim.
+- Adapted (not in the official docs): the bucket resource ends in `bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}` without the source's trailing `/*`, because the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, retrieved 2026-12-01; see `references/iam-actions/s3express.md`) gives the `bucket` resource type ARN as `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`; `s3express:ListAllMyDirectoryBuckets` is in its own statement with `"Resource": "*"` because that action has no resource type listed there.
 - Caution: the example uses the Region placeholder `{{us-east-1}}` with the bucket name `{{amzn-s3-demo-bucket--usw2-az1--x-s3}}`, whose Availability Zone ID `usw2-az1` belongs to `us-west-2`. Use the Region of your own bucket.
+- Source inconsistency: the source says "Bucket tags are not supported for S3 Express One Zone."; `references/iam-actions/s3express.md` (Service Authorization Reference, retrieved 2026-12-01) lists the condition key `s3express:BucketTag/${TagKey}` for `s3express:CreateBucket` and other bucket actions, so bucket tags are supported there. The sentence is kept verbatim; this page says nothing about object tags.
 
 ## Related
 

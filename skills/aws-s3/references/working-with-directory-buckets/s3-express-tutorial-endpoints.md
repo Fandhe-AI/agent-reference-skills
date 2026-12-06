@@ -43,34 +43,16 @@ Use the following procedure to create a gateway endpoint that connects to S3 Exp
 
 After creating a gateway endpoint, you can use Regional API endpoints and Zonal API endpoints to access Amazon S3 Express One Zone storage class objects and directory buckets.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/iam-directory-bucket-LZ.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.html
 
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {       
-            "Sid": "Access-to-specific-LocalZones-only",
-            "Principal": "*",
-            "Action": "s3express:CreateSession",
-            "Effect": "Deny",
-            "Resource": "*",
-            "Condition": {
-                 "StringNotEqualsIfExists": {
-                     "s3express:AllAccessRestrictedToLocalZoneGroup": [
-                         "{{local-zone-network-border-group-value}}"
-                     ]
-                 }   
-            }
-        }
-    ]
-}
+```bash
+aws s3api list-directory-buckets --region {{us-east-1}} 
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutorial-endpoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutorial-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/iam-directory-bucket-LZ.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a VPC endpoint policy for directory buckets.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a command that uses the Regional endpoint to list directory buckets once the gateway endpoint exists. The Local Zone `s3express:AllAccessRestrictedToLocalZoneGroup` policy is not used here, because that condition key applies only to Local Zones, not to Availability Zones.
 
 ## Related
 

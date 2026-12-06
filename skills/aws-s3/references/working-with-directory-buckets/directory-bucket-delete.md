@@ -41,6 +41,8 @@ The following examples delete a directory bucket by using the AWS SDK for Java 2
 
 **Example**
 
+Adapted (not in the official docs): the call `delete_bucket(s3_client, bucket_name)` is added under `if __name__ == '__main__':` (the source defines the function but never calls it).
+
 ```python
 import logging
 import boto3
@@ -66,6 +68,7 @@ if __name__ == '__main__':
     bucket_name = '{{BUCKET_NAME}}'
     region = '{{us-west-2}}'
     s3_client = boto3.client('s3', region_name = region)
+    delete_bucket(s3_client, bucket_name)
 ```
 
 ### Using the AWS CLI
@@ -83,6 +86,7 @@ For more information, see [delete-bucket](https://awscli.amazonaws.com/v2/docume
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Destructive: deleting a directory bucket can't be undone (the source's Important note). `aws s3api delete-bucket` is kept verbatim with its `--bucket` and `--region` targets.
+- Adapted (not in the official docs): the Python example calls `delete_bucket(s3_client, bucket_name)`; this deletes the directory bucket named by `bucket_name` (replace `{{BUCKET_NAME}}` first and confirm the target).
 
 ## Related
 

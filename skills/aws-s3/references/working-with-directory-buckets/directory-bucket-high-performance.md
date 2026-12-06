@@ -123,10 +123,12 @@ You can use the following AWS services with the S3 Express One Zone storage clas
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html
 
+Adapted (not in the official docs): a trailing `\` is added to each line of the multi-line command (line continuation).
+
 ```bash
-aws s3api create-bucket
---bucket {{bucket-base-name}}--{{zone-id}}--x-s3
---create-bucket-configuration 'Location={Type=AvailabilityZone,Name={{usw2-az1}}},Bucket={DataRedundancy=SingleAvailabilityZone,Type=Directory}'
+aws s3api create-bucket \
+--bucket {{bucket-base-name}}--{{zone-id}}--x-s3 \
+--create-bucket-configuration 'Location={Type=AvailabilityZone,Name={{usw2-az1}}},Bucket={DataRedundancy=SingleAvailabilityZone,Type=Directory}' \
 --region {{us-west-2}}
 ```
 
@@ -135,7 +137,7 @@ aws s3api create-bucket
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-high-performance.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-high-performance.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows how a directory bucket is created in an Availability Zone.
 - Distance from other skills: this page describes an Amazon S3 storage class; Cloudflare R2 is covered by `cloudflare-storage`, Google Cloud Storage by `gcp-storage`, and Supabase Storage by `supabase`.
-- Caution: the multi-line `aws s3api create-bucket` command is written without line-continuation characters in the source; join the lines or add a trailing `\` before running it.
+- Adapted (not in the official docs): trailing `\` line-continuation characters are added to the multi-line `aws s3api create-bucket` command, which the source writes without them.
 
 ## Related
 

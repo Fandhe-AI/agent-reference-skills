@@ -23,28 +23,30 @@ The following examples show how to list directory buckets by using the AWS Manag
 **Example**
 The following example lists directory buckets by using the AWS SDK for Python (Boto3).
 
+Adapted (not in the official docs): the body of `list_directory_buckets` is indented (the source has no indentation, which is not valid Python) and trailing whitespace is removed.
+
 ```python
 import logging
 import boto3
 from botocore.exceptions import ClientError
                                        
 def list_directory_buckets(s3_client):
-'''
-Prints a list of all directory buckets in a Region
-                                           
-:param s3_client: boto3 S3 client                                         
-:return: True if there are buckets in the Region, else False
-'''
-try:
-    response = s3_client.list_directory_buckets()
-    for bucket in response['Buckets']:
-        print (bucket['Name'])
-except ClientError as e:
-    logging.error(e)
-    return False
-return True
-                                          
-                                          
+    '''
+    Prints a list of all directory buckets in a Region
+
+    :param s3_client: boto3 S3 client
+    :return: True if there are buckets in the Region, else False
+    '''
+    try:
+        response = s3_client.list_directory_buckets()
+        for bucket in response['Buckets']:
+            print (bucket['Name'])
+    except ClientError as e:
+        logging.error(e)
+        return False
+    return True
+
+
 if __name__ == '__main__': 
     region = '{{us-east-1}}'
     s3_client = boto3.client('s3', region_name = region)
@@ -65,6 +67,7 @@ For more information, see [list-directory-buckets](https://awscli.amazonaws.com/
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): the Python example is indented so that it is valid Python; the source shows the function body without indentation.
 
 ## Related
 

@@ -12,7 +12,7 @@ For more information about how directory buckets are different, see the followin
 
 ### Differences for directory buckets
 - **Directory bucket names**
-  - A directory bucket name consists of a base name that you provide and a suffix that contains the ID of the AWS Zone (an Availability Zone or Local Zone) that your bucket is located in, followed by `--x-s`. For a list of rules and examples of directory bucket names, see [Directory bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html).
+  - A directory bucket name consists of a base name that you provide and a suffix that contains the ID of the AWS Zone (an Availability Zone or Local Zone) that your bucket is located in, followed by `--x-s3`. For a list of rules and examples of directory bucket names, see [Directory bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html).
 - **`ListObjectsV2` behavior**
   - For directory buckets, `ListObjectsV2` does not return objects in lexicographical (alphabetical) order. Additionally, prefixes must end in a delimiter and only "/" can be specified as the delimiter.
   - For directory buckets, `ListObjectsV2` response includes the prefixes that are related only to in-progress multipart uploads.
@@ -75,6 +75,7 @@ aws s3api list-directory-buckets --region {{us-east-1}}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-differences.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-ListExamples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows an AWS CLI command for a directory bucket API operation.
+- Corrected from the official docs: the source says "followed by `--x-s`"; written as "followed by `--x-s3`" as on https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-naming-rules.html (see `directory-bucket-naming-rules.md`), which states the suffix `--{{zone-id}}--x-s3`.
 
 ## Related
 

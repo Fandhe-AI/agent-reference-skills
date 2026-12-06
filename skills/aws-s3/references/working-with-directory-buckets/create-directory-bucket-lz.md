@@ -78,10 +78,12 @@ This example shows how to create a directory bucket in a Local Zone by using the
 
 When you create a directory bucket, you must provide configuration details and use the following naming convention: `{{bucket-base-name}}--{{zone-id}}--x-s3`.
 
+Adapted (not in the official docs): a trailing `\` is added to each line of the multi-line command (line continuation).
+
 ```bash
-aws s3api create-bucket
---bucket {{bucket-base-name}}--{{zone-id}}--x-s3
---create-bucket-configuration 'Location={Type=LocalZone,Name={{local-zone-id}}},Bucket={DataRedundancy=SingleLocalZone,Type=Directory}'
+aws s3api create-bucket \
+--bucket {{bucket-base-name}}--{{zone-id}}--x-s3 \
+--create-bucket-configuration 'Location={Type=LocalZone,Name={{local-zone-id}}},Bucket={DataRedundancy=SingleLocalZone,Type=Directory}' \
 --region {{parent-region-code}}
 ```
 
@@ -172,7 +174,7 @@ if __name__ == '__main__':
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-directory-bucket-LZ.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-directory-bucket-LZ.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Caution: the multi-line `aws s3api create-bucket` command is written without line-continuation characters in the source; join the lines or add a trailing `\` before running it.
+- Adapted (not in the official docs): trailing `\` line-continuation characters are added to the multi-line `aws s3api create-bucket` command, which the source writes without them.
 
 ## Related
 

@@ -108,10 +108,12 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-tutoria
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html
 
+Adapted (not in the official docs): a trailing `\` is added to each line of the multi-line command (line continuation).
+
 ```bash
-aws s3api create-bucket
---bucket {{bucket-base-name}}--{{zone-id}}--x-s3
---create-bucket-configuration 'Location={Type=AvailabilityZone,Name={{usw2-az1}}},Bucket={DataRedundancy=SingleAvailabilityZone,Type=Directory}'
+aws s3api create-bucket \
+--bucket {{bucket-base-name}}--{{zone-id}}--x-s3 \
+--create-bucket-configuration 'Location={Type=AvailabilityZone,Name={{usw2-az1}}},Bucket={DataRedundancy=SingleAvailabilityZone,Type=Directory}' \
 --region {{us-west-2}}
 ```
 
@@ -122,7 +124,8 @@ aws s3api create-bucket
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** AWS KMS key**"; written as "**AWS KMS key**" so that the emphasis markers enclose the text (MD037).
 <!-- markdownlint-enable MD037 -->
-- Caution: the multi-line `aws s3api create-bucket` command is written without line-continuation characters in the source; join the lines or add a trailing `\` before running it.
+- Adapted (not in the official docs): trailing `\` line-continuation characters are added to the multi-line `aws s3api create-bucket` command, which the source writes without them.
+- Source inconsistency: the source says "S3 Bucket Keys are always enabled when you configure your directory bucket to use default encryption with SSE-S3"; the next paragraph of the same page says "S3 Bucket Keys lower the cost of encryption by decreasing request traffic from Amazon S3 to AWS KMS" and links "Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html), i.e. Bucket Keys reduce the cost of SSE-KMS. The text is kept verbatim.
 
 ## Related
 

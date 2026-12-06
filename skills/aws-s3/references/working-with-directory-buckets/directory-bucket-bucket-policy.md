@@ -62,6 +62,8 @@ bucket\_policy.json:
 
 *JSON*
 
+Adapted (not in the official docs): `"Action": "s3express*"` is written as `"Action": "s3express:*"` (the action prefix needs the colon).
+
 ```json
 {
     "Version":"2012-10-17",
@@ -72,7 +74,7 @@ bucket\_policy.json:
             "Principal": {
                 "AWS": "{{111122223333}}"
             },
-            "Action": "s3express*",
+            "Action": "s3express:*",
             "Resource": "arn:aws:s3express:us-west-2:{{111122223333}}:bucket/amzn-s3-demo-bucket--usw2-az1--x-s3"
         }
     ]
@@ -137,7 +139,7 @@ You can view and configure the properties for an Amazon S3 directory bucket by u
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Bucket ARN **"; written as "**Bucket ARN**" so that the emphasis markers enclose the text (MD037).
 <!-- markdownlint-enable MD037 -->
-- The example bucket policy allows the account principal every action matching `"Action": "s3express*"` on the bucket (the source writes the action without a colon; it is kept verbatim). Narrow the principal and the actions for real use.
+- Adapted (not in the official docs): the source writes `"Action": "s3express*"` without a colon; the example uses `"Action": "s3express:*"`. The example bucket policy allows the account principal every `s3express:` action on the bucket and is intentionally broad; narrow the principal and the actions for real use.
 - Destructive: `aws s3api delete-bucket-policy` removes the bucket policy of the target bucket; the command is kept verbatim with its `--bucket` target.
 
 ## Related

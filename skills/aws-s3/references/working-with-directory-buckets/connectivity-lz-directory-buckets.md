@@ -44,10 +44,19 @@ To learn more about gateway VPC endpoints, see [Gateway endpoints](https://docs.
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/iam-directory-bucket-LZ.html
 
+Adapted (not in the official docs): an `Allow` statement for `s3express:*` is added before the `Deny` statement, because a custom VPC endpoint policy that contains only a `Deny` statement allows nothing (implicit deny).
+
 ```json
 {
     "Version":"2012-10-17",
     "Statement": [
+        {
+            "Sid": "Allow-s3express-access",
+            "Principal": "*",
+            "Action": "s3express:*",
+            "Effect": "Allow",
+            "Resource": "*"
+        },
         {       
             "Sid": "Access-to-specific-LocalZones-only",
             "Principal": "*",
@@ -114,6 +123,7 @@ To further protect your data in Amazon S3, by default, you only have access to t
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "AWS Local Zones* User Guide*"; written as "AWS Local Zones *User Guide*" so that the emphasis markers enclose the text (MD037).
 <!-- markdownlint-enable MD037 -->
+- Adapted (not in the official docs): the VPC endpoint policy example has an added `Allow` statement (`Principal` `*`, `Action` `s3express:*`, `Resource` `*`) ahead of the source's `Deny` statement, because a custom endpoint policy with only a `Deny` statement denies everything by default. The `Allow` statement is intentionally broad; narrow the principals, actions and resources for real use.
 
 ## Related
 

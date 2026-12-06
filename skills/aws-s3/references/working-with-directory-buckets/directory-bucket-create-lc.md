@@ -25,6 +25,8 @@ Save the lifecycle configuration policy to a JSON file. In this example, the fil
 
 **Example**
 
+Adapted (not in the official docs): `"Prefix": {{"myprefix/"}}` is written as `"Prefix": "myprefix/"` (valid JSON).
+
 ```json
 {
     "Rules": [
@@ -35,7 +37,7 @@ Save the lifecycle configuration policy to a JSON file. In this example, the fil
         "ID": "Lifecycle expiration rule",
         "Filter": {
             "And": {
-                "Prefix": {{"myprefix/"}},
+                "Prefix": "myprefix/",
                 "ObjectSizeGreaterThan": 500,
                 "ObjectSizeLessThan": 64000
             }
@@ -48,8 +50,10 @@ Save the lifecycle configuration policy to a JSON file. In this example, the fil
 
 Submit the JSON file as part of the `put-bucket-lifecycle-configuration` CLI command. To use this command, replace each {{user input placeholder}} with your own information.
 
+Adapted (not in the official docs): `file:{{//lc-policy.json}}` is written as `file://lc-policy.json` (a `file://` URI).
+
 ```bash
-aws s3api put-bucket-lifecycle-configuration --region {{us-west-2}} --profile default --bucket {{amzn-s3-demo-bucket--usw2-az1--x-s3}} --lifecycle-configuration file:{{//lc-policy.json}} --checksum-algorithm {{crc32c}} 
+aws s3api put-bucket-lifecycle-configuration --region {{us-west-2}} --profile default --bucket {{amzn-s3-demo-bucket--usw2-az1--x-s3}} --lifecycle-configuration file://lc-policy.json --checksum-algorithm {{crc32c}} 
 ```
 
 **Example**
@@ -132,6 +136,7 @@ client.delete_bucket_lifecycle(
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create-lc.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create-lc.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Go, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Destructive: the lifecycle examples expire (delete) the objects that match the prefix and size filters after the stated days (7 days in the AWS CLI example, 1 day in the Python example), and `delete-bucket-lifecycle` / `delete_bucket_lifecycle` removes the lifecycle configuration. Check the filters and the target bucket before running them.
+- Adapted (not in the official docs): in the AWS CLI example, the JSON `Prefix` value is the quoted string `"myprefix/"` and the `--lifecycle-configuration` argument is `file://lc-policy.json`; the source wraps both in `{{...}}` placeholder markers, which makes the JSON and the `file://` URI invalid.
 
 ## Related
 
