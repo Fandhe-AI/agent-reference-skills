@@ -1,0 +1,29 @@
+# working-with-directory-buckets
+
+| Name | Description | Path |
+| --- | --- | --- |
+| High performance workloads | You can use Amazon S3 Express One Zone for high-performance workloads. | [directory-bucket-high-performance.md](./directory-bucket-high-performance.md) |
+| Tutorial: Getting started with S3 Express One Zone | Amazon S3 Express One Zone is the first S3 storage class where you can select a single Availability Zone with the option to co-locate your object storage with your compute resources which provides the highest possible access speed. | [s3-express-getting-started.md](./s3-express-getting-started.md) |
+| Step 1: Configure a gateway VPC endpoint to reach S3 Express One Zone directory buckets | Configure a gateway VPC endpoint to access S3 Express One Zone directory buckets and objects without traversing a NAT Gateway, improving network efficiency and reducing costs. | [s3-express-tutorial-endpoints.md](./s3-express-tutorial-endpoints.md) |
+| Step 2: Create a S3 Express One Zone directory bucket | Learn how to create a directory bucket in Amazon S3 using the AWS Management Console. | [s3-express-tutorial-create-directory-bucket.md](./s3-express-tutorial-create-directory-bucket.md) |
+| Step 3: Importing data into a S3 Express One Zone directory bucket | Learn how to import objects from a general purpose bucket into an S3 Express One Zone directory bucket using the Import action in the S3 console. | [s3-express-tutorial-import.md](./s3-express-tutorial-import.md) |
+| Step 4: Manually upload objects to your S3 Express One Zone directory bucket | Learn how to manually upload objects to an S3 Express One Zone directory bucket using the AWS Management Console, including steps for selecting regions, choosing checksums, and adding metadata. | [s3-express-tutorial-upload.md](./s3-express-tutorial-upload.md) |
+| Step 6: Delete your S3 Express One Zone directory bucket | Learn how to delete an S3 Express One Zone directory bucket using the AWS Management Console after emptying the bucket and stopping multipart uploads. | [s3-express-tutoiral-delete.md](./s3-express-tutoiral-delete.md) |
+| S3 Express One Zone Availability Zones and Regions | Learn about the Amazon S3 Express One Zone storage class Regions and Availability Zones. | [s3-express-endpoints.md](./s3-express-endpoints.md) |
+| Networking for directory buckets in an Availability Zone | Using Regional and Zonal API endpoints to access objects in directory buckets in an Availability Zone. | [directory-bucket-az-networking.md](./directory-bucket-az-networking.md) |
+| Creating directory buckets in an Availability Zone | Learn how to create a directory bucket so that you can store objects in the Amazon S3 Express One Zone storage class. | [directory-bucket-create.md](./directory-bucket-create.md) |
+| Regional and Zonal endpoints for directory buckets in an Availability Zone | A list of Regional and Zonal endpoints for directory buckets in an Availability Zone. | [endpoint-directory-buckets-az.md](./endpoint-directory-buckets-az.md) |
+| Private connectivity from your VPC | The topic describes configuring gateway VPC endpoints between your VPC and S3 in Local Zones. | [connectivity-lz-directory-buckets.md](./connectivity-lz-directory-buckets.md) |
+| Creating a directory bucket in a Local Zone | The topic describes how to create a directory bucket in a Local Zone. | [create-directory-bucket-lz.md](./create-directory-bucket-lz.md) |
+| Authenticating and authorizing for directory buckets in Local Zones | This topic describes how to authenticate and authorize for directory bucket in a Local Zone. | [iam-directory-bucket-lz.md](./iam-directory-bucket-lz.md) |
+| Differences for directory buckets | Notable differences for directory buckets | [s3-express-differences.md](./s3-express-differences.md) |
+| Networking for directory buckets | Using Regional and Zonal API endpoints to access objects in directory buckets. | [s3-express-networking.md](./s3-express-networking.md) |
+| Directory bucket naming rules | Use the directory bucket naming rules when you create a directory bucket in Amazon S3. | [directory-bucket-naming-rules.md](./directory-bucket-naming-rules.md) |
+| Managing directory bucket policies | Learn how to work with bucket policies for Amazon S3 directory buckets by using the Amazon S3 console and the AWS SDKs. | [directory-bucket-bucket-policy.md](./directory-bucket-bucket-policy.md) |
+| Emptying a directory bucket | Learn how to empty an Amazon S3 directory bucket. | [directory-bucket-empty.md](./directory-bucket-empty.md) |
+| Deleting a directory bucket | Learn how to delete an Amazon S3 directory bucket. | [directory-bucket-delete.md](./directory-bucket-delete.md) |
+| Listing directory buckets | Use AWS SDK and CLI examples to list Amazon S3 directory buckets. | [directory-buckets-objects-listexamples.md](./directory-buckets-objects-listexamples.md) |
+| Determining whether you can access a directory bucket | See AWS SDK examples of using the HeadBucket API operation with Amazon S3 directory buckets. | [directory-buckets-objects-headexamples.md](./directory-buckets-objects-headexamples.md) |
+| Importing objects into a directory bucket | Learn how to import objects from an Amazon S3 general purpose bucket into an Amazon S3 directory bucket. | [create-import-job.md](./create-import-job.md) |
+| Working with S3 Lifecycle for directory buckets | S3 Lifecycle helps you store objects in S3 Express One Zone in directory buckets cost effectively by deleting expired objects on your behalf. | [directory-buckets-objects-lifecycle.md](./directory-buckets-objects-lifecycle.md) |
+| Creating and managing a Lifecycle configuration for your directory bucket | You can create a lifecycle configuration for directory buckets by using the AWS Command Line Interface (AWS CLI), AWS SDKs and REST APIs. | [directory-bucket-create-lc.md](./directory-bucket-create-lc.md) |
