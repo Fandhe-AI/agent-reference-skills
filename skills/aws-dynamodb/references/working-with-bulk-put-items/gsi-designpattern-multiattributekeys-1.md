@@ -39,26 +39,6 @@ In this walkthrough, the tournament match tracking system supports three primary
 - **Solution:** Global Secondary Index with single partition key (`player1Id`) and multi-attribute sort key (`matchDate` \+ `round`)
 - **Example queries:** "All matches for player 101" or "Player 101's matches in January 2024"
 
-The key difference between traditional and multi-attribute approaches becomes clear when examining the item structure:
-
-**Traditional Global Secondary Index approach (concatenated keys):**
-
-```javascript
-// Manual concatenation required for GSI keys
-const item = {
-    matchId: 'match-001',                                          // Base table PK
-    tournamentId: 'WINTER2024',
-    region: 'NA-EAST',
-    round: 'SEMIFINALS',
-    bracket: 'UPPER',
-    player1Id: '101',
-    // Synthetic keys needed for GSI
-    GSI_PK: `TOURNAMENT#${tournamentId}#REGION#${region}`,       // Must concatenate
-    GSI_SK: `${round}#${bracket}#${matchId}`,                    // Must concatenate
-    // ... other attributes
-};
-```
-
 **Multi-attribute Global Secondary Index approach (native keys):**
 
 ```javascript
@@ -174,61 +154,6 @@ npm install @aws-sdk/client-dynamodb @aws-sdk/lib-dynamodb
 #### Step 1: Create table with GSIs using multi-attribute keys
 
 Create a table with a simple base key structure and GSIs that use multi-attribute keys.
-
-##### Code example
-
-```javascript
-import { DynamoDBClient, CreateTableCommand } from "@aws-sdk/client-dynamodb";
-
-const client = new DynamoDBClient({ region: 'us-west-2' });
-
-const response = await client.send(new CreateTableCommand({
-    TableName: 'TournamentMatches',
-    
-    // Base table: Simple partition key
-    KeySchema: [
-        { AttributeName: 'matchId', KeyType: 'HASH' }              // Simple PK
-    ],
-    
-    AttributeDefinitions: [
-        { AttributeName: 'matchId', AttributeType: 'S' },
-        { AttributeName: 'tournamentId', AttributeType: 'S' },
-        { AttributeName: 'region', AttributeType: 'S' },
-        { AttributeName: 'round', AttributeType: 'S' },
-        { AttributeName: 'bracket', AttributeType: 'S' },
-        { AttributeName: 'player1Id', AttributeType: 'S' },
-        { AttributeName: 'matchDate', AttributeType: 'S' }
-    ],
-    
-    // GSIs with multi-attribute keys
-    GlobalSecondaryIndexes: [
-        {
-            IndexName: 'TournamentRegionIndex',
-            KeySchema: [
-                { AttributeName: 'tournamentId', KeyType: 'HASH' },    // GSI PK attribute 1
-                { AttributeName: 'region', KeyType: 'HASH' },          // GSI PK attribute 2
-                { AttributeName: 'round', KeyType: 'RANGE' },          // GSI SK attribute 1
-                { AttributeName: 'bracket', KeyType: 'RANGE' },        // GSI SK attribute 2
-                { AttributeName: 'matchId', KeyType: 'RANGE' }         // GSI SK attribute 3
-            ],
-            Projection: { ProjectionType: 'ALL' }
-        },
-        {
-            IndexName: 'PlayerMatchHistoryIndex',
-            KeySchema: [
-                { AttributeName: 'player1Id', KeyType: 'HASH' },       // GSI PK
-                { AttributeName: 'matchDate', KeyType: 'RANGE' },      // GSI SK attribute 1
-                { AttributeName: 'round', KeyType: 'RANGE' }           // GSI SK attribute 2
-            ],
-            Projection: { ProjectionType: 'ALL' }
-        }
-    ],
-    
-    BillingMode: 'PAY_PER_REQUEST'
-}));
-
-console.log("Table with multi-attribute GSI keys created successfully");
-```
 
 **Key design decisions:**
 
@@ -383,58 +308,6 @@ console.log("No synthetic keys created - GSIs use native attributes automaticall
 This example queries the TournamentRegionIndex Global Secondary Index which has a multi-attribute partition key (`tournamentId` \+ `region`). All partition key attributes must be specified with equality conditions in queries—you cannot query with just `tournamentId` alone or use inequality operators on partition key attributes.
 
 ##### Code example
-
-```javascript
-import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient, QueryCommand } from "@aws-sdk/lib-dynamodb";
-
-const client = new DynamoDBClient({ region: 'us-west-2' });
-const docClient = DynamoDBDocumentClient.from(client);
-
-// Query GSI: All matches for WINTER2024 tournament in NA-EAST region
-const response = await docClient.send(new QueryCommand({
-    TableName: 'TournamentMatches',
-    IndexName: 'TournamentRegionIndex',
-    KeyConditionExpression: 'tournamentId = :tournament AND #region = :region',
-    ExpressionAttributeNames: {
-        '#region': 'region',  // 'region' is a reserved keyword
-        '#tournament': 'tournament'
-    },
-    ExpressionAttributeValues: {
-        ':tournament': 'WINTER2024',
-        ':region': 'NA-EAST'
-    }
-}));
-
-console.log(`Found ${response.Items.length} matches for WINTER2024/NA-EAST:\n`);
-response.Items.forEach(match => {
-    console.log(`  ${match.round} | ${match.bracket} | ${match.matchId}`);
-    console.log(`    Players: ${match.player1Id} vs ${match.player2Id}`);
-    console.log(`    Winner: ${match.winner}, Score: ${match.score}\n`);
-});
-```
-
-**Expected output:**
-
-```
-Found 4 matches for WINTER2024/NA-EAST:
-
-  FINALS | CHAMPIONSHIP | match-001
-    Players: 101 vs 103
-    Winner: 101, Score: 3-1
-
-  QUARTERFINALS | UPPER | match-004
-    Players: 101 vs 109
-    Winner: 101, Score: 3-1
-
-  SEMIFINALS | UPPER | match-002
-    Players: 101 vs 105
-    Winner: 101, Score: 3-2
-
-  SEMIFINALS | UPPER | match-003
-    Players: 103 vs 107
-    Winner: 103, Score: 3-0
-```
 
 **Invalid queries:**
 
@@ -859,59 +732,6 @@ Track orders with multiple dimensions
 
 Model organizational hierarchies
 
-##### Code example
-
-```javascript
-{
-    TableName: 'Employees',
-    // Base table: Simple partition key
-    KeySchema: [
-        { AttributeName: 'employeeId', KeyType: 'HASH' }
-    ],
-    AttributeDefinitions: [
-        { AttributeName: 'employeeId', AttributeType: 'S' },
-        { AttributeName: 'companyId', AttributeType: 'S' },
-        { AttributeName: 'divisionId', AttributeType: 'S' },
-        { AttributeName: 'departmentId', AttributeType: 'S' },
-        { AttributeName: 'teamId', AttributeType: 'S' },
-        { AttributeName: 'skillCategory', AttributeType: 'S' },
-        { AttributeName: 'skillLevel', AttributeType: 'S' },
-        { AttributeName: 'yearsExperience', AttributeType: 'N' }
-    ],
-    GlobalSecondaryIndexes: [
-        {
-            IndexName: 'OrganizationIndex',
-            KeySchema: [
-                { AttributeName: 'companyId', KeyType: 'HASH' },
-                { AttributeName: 'divisionId', KeyType: 'HASH' },
-                { AttributeName: 'departmentId', KeyType: 'RANGE' },
-                { AttributeName: 'teamId', KeyType: 'RANGE' },
-                { AttributeName: 'employeeId', KeyType: 'RANGE' }
-            ],
-            Projection: { ProjectionType: 'ALL' }
-        },
-        {
-            IndexName: 'SkillsIndex',
-            KeySchema: [
-                { AttributeName: 'skillCategory', KeyType: 'HASH' },
-                { AttributeName: 'skillLevel', KeyType: 'RANGE' },
-                { AttributeName: 'yearsExperience', KeyType: 'RANGE' }
-            ],
-            Projection: { ProjectionType: 'INCLUDE', NonKeyAttributes: ['employeeId', 'name'] }
-        }
-    ],
-    BillingMode: 'PAY_PER_REQUEST'
-}
-
-// OrganizationIndex GSI query patterns:
-// - All employees in company/division
-// - Employees in specific department
-// - Employees in specific team
-
-// SkillsIndex GSI query patterns:
-// - Employees by skill and experience level
-```
-
 #### Sparse multi-attribute keys
 
 Combine multi-attribute keys to make a sparse GSI
@@ -1240,10 +1060,10 @@ multiAttributeKeysDemo().catch(console.error);
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Design patterns" (decision 2026-12-02).
-- Caution: the "Traditional Global Secondary Index approach" snippet is a fragment: its template literals use `tournamentId`, `region`, `round`, `bracket` and `matchId`, which the snippet does not declare as variables (they appear only as properties of `item`).
-- Caution: the Step 1 code example does not wait for the table to become `ACTIVE` after `CreateTableCommand`; the complete example on this page calls `waitUntilTableExists` after `CreateTableCommand` before it writes items.
-- Caution: in the Step 3 code example, `ExpressionAttributeNames` defines `#tournament`, but `KeyConditionExpression` does not use it (it names `tournamentId` directly).
-- Caution: in the hierarchical organization example, `employeeId` is the partition key of the `Employees` table and is also listed in `NonKeyAttributes` of `SkillsIndex`; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states that "The partition key and sort key of the table are always projected into the index".
+- Omitted: the "Traditional Global Secondary Index approach (concatenated keys)" example, its label and the sentence that introduces it together with the multi-attribute example ("The key difference between traditional and multi-attribute approaches ..."). Its template literals use `tournamentId`, `region`, `round`, `bracket` and `matchId`, which the snippet declares only as properties of `item`, not as variables, so it does not run as written.
+- Omitted: the Step 1 code example (`CreateTableCommand` for `TournamentMatches`). It does not wait for the table to become `ACTIVE` before the writes of Step 2; the Complete example on this page creates the same table and calls `waitUntilTableExists` before it writes items.
+- Omitted: the Step 3 code example and its "Expected output". Its `ExpressionAttributeNames` defines `#tournament`, which `KeyConditionExpression` does not use.
+- Omitted: the code example of "Hierarchical organization data". It lists `employeeId`, the partition key of the `Employees` table, in `NonKeyAttributes` of `SkillsIndex`; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states that "The partition key and sort key of the table are always projected into the index".
 - Destructive command: the `cleanup` function in the example code calls `DeleteTableCommand` to delete the `TournamentMatches` table; the call to it is commented out in the source and must stay deliberate.
 - The prerequisites grant the AWS managed policy `AmazonDynamoDBFullAccessV2`, which the source describes as suitable for this tutorial only; for production, narrow it to the permissions you need, as the source's own security note says.
 - The `export AWS_ACCESS_KEY_ID=your_access_key_here` and `AWS_SECRET_ACCESS_KEY=your_secret_key_here` lines are the page's own placeholders, not credentials.
