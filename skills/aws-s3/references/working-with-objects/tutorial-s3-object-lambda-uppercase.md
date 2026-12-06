@@ -187,10 +187,19 @@ To transform original data, create a Lambda function for use with your S3 Object
 
 1. In the `object-lambda` folder, create a file with a Lambda function that changes all text in the original object to uppercase. For example, you can use the following function written in Python. Save this function in a file named `transform.py`. 
 
+   Adapted (not in the official docs): the function forwards the signed headers of the presigned `inputS3Url` and reports a failed download with `WriteGetObjectResponse` instead of returning the error body as the object.
+
    ```python
    import boto3
    import requests
    from botocore.config import Config
+   from urllib.parse import urlparse, parse_qs
+
+   def signed_request_headers(s3_url, user_request_headers):
+       # Forward the headers named in X-Amz-SignedHeaders (except Host) from the original request.
+       names = parse_qs(urlparse(s3_url).query).get("X-Amz-SignedHeaders", [""])[0].split(";")
+       wanted = {n.lower() for n in names if n and n.lower() != "host"}
+       return {k: v for k, v in user_request_headers.items() if k.lower() in wanted}
    
    # This function capitalizes all text in the original object
    def lambda_handler(event, context):
@@ -203,7 +212,17 @@ To transform original data, create a Lambda function for use with your S3 Object
        request_token = object_context["outputToken"]
        
        # Get the original S3 object using the presigned URL
-       response = requests.get(s3_url)
+       response = requests.get(s3_url, headers=signed_request_headers(s3_url, event["userRequest"]["headers"]))
+       s3 = boto3.client('s3', config=Config(signature_version='s3v4'))
+       if response.status_code >= 400:
+           # Report the failure instead of returning the error body as the object
+           s3.write_get_object_response(
+               RequestRoute=request_route,
+               RequestToken=request_token,
+               StatusCode=response.status_code,
+               ErrorCode="RequestFailure",
+               ErrorMessage="Request to S3 failed")
+           return {'status_code': 200}
        original_object = response.content.decode("utf-8")
    
        # Transform all text in the original object to uppercase
@@ -211,7 +230,6 @@ To transform original data, create a Lambda function for use with your S3 Object
        transformed_object = original_object.upper()
    
        # Write object back to S3 Object Lambda
-       s3 = boto3.client('s3', config=Config(signature_version='s3v4'))
        # The WriteGetObjectResponse API sends the transformed data
        # back to S3 Object Lambda and then to the user
        s3.write_get_object_response(
@@ -688,6 +706,7 @@ With S3 Object Lambda, you can add your own code to process data retrieved from 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "S3 Object Lambda tutorials" (decision 2026-12-02).
+- Adapted from the official docs: the Python function forwards the signed headers of `inputS3Url` (as required by the event context format) and checks the download status before transforming.
 - Caution: the tutorial creates an IAM user and attaches broad AWS managed policies (`AmazonS3FullAccess`, `AWSLambda_FullAccess`, `IAMFullAccess`, `IAMAccessAnalyzerReadOnlyAccess`, `CloudWatchLogsFullAccess`) so it can create buckets, an access point, an Object Lambda Access Point, a Lambda function and a role; the source itself says that for production use you should grant only the minimum permissions and follow IAM security best practices. Run it only in a test account, and finish Step 8 (clean up) to delete the Object Lambda Access Point, the access point, the Lambda function and its role, the CloudWatch log group, the objects, the bucket and the IAM user, because these resources can accrue charges until they are removed. Per the source, S3 Object Lambda is available only to existing customers and select AWS Partner Network (APN) partners as of November 7th, 2025.
 
 ## Related
