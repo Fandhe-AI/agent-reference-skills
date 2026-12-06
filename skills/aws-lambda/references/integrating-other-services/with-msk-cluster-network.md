@@ -109,7 +109,7 @@ The following steps guide you through configuring a PrivateLink endpoint using t
 
 1. Under **Services**, start typing the name of the service. For example, to create an endpoint to connect to Lambda, type `lambda` in the search box.
 
-1. In the results, you should see the service endpoint in the current region. For example, in the US East (N. Virginia) region, you should see `com.amazonaws.us-east-2.lambda`. Select this service.
+1. In the results, you should see the service endpoint in the current region. For example, in the US East (N. Virginia) region, you should see `com.amazonaws.us-east-1.lambda`. Select this service.
 
 1. Under **Network settings**, select the VPC that contains your MSK cluster.
 
@@ -192,6 +192,7 @@ For the AWS STS and Lambda endpoints, you can restrict the calling principal to 
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Intentionally broad: the AWS STS and Lambda VPC endpoint policy examples use `"Resource": "*"`, which the source requires for these endpoints (the principal is limited to `lambda.amazonaws.com`). The source also states that Amazon VPC endpoints have open IAM policies by default and recommends restricting them; review the endpoint policies before real use.
 - Corrected from the official docs: the Secrets Manager endpoint policy example writes the ARNs as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (an extra colon after `aws`), which is not a valid ARN format; the example uses `arn:aws:iam::...` and `arn:aws:secretsmanager:...`. Replace the placeholders with the full ARNs of your own resources.
+- Corrected from the official docs: the source shows `com.amazonaws.us-east-2.lambda` for US East (N. Virginia); the N. Virginia region code is `us-east-1` (`us-east-2` is Ohio), so the example uses `com.amazonaws.us-east-1.lambda`.
 
 ## Related
 
