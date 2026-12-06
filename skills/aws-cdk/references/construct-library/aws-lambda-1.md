@@ -1025,6 +1025,8 @@ When publishing Lambda versions that use capacity providers, you can configure s
 
 To publish a permanent version with specific scaling properties, you can use the [`currentVersion`](#currentversion-updated-hashing-logic) property of the function:
 
+Adapted (not in the official docs): the last line uses `fn.currentVersion` instead of `fn.latestVersion`, because `latestVersion` only refers to `$LATEST` and creates no version resource.
+
 ```ts
 const fn = new lambda.Function(this, 'MyFunction', {
   runtime: lambda.Runtime.NODEJS_LATEST,
@@ -1035,7 +1037,7 @@ const fn = new lambda.Function(this, 'MyFunction', {
   }
 });
 
-const version = fn.latestVersion
+const version = fn.currentVersion
 ```
 
 You can also specify scaling properties for the special `$LATEST.PUBLISHED` version when attaching the function to the capacity provider.
@@ -1278,6 +1280,7 @@ fn.addEventSource(new eventsources.DynamoEventSource(table, {
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); a list indented by one space is dedented (MD007); the mixed `__x__` and `**x**` strong markers of the source are kept and MD050 is disabled for the file by a comment; the in-page link to the "Bundling Asset Code" section is written with the absolute URL of the source page (MD051), because that section is in part 2; part 1 holds the source lines 1-1268; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAlias ↔ AWS::Lambda::Alias, CfnCapacityProvider ↔ AWS::Lambda::CapacityProvider, CfnCodeSigningConfig ↔ AWS::Lambda::CodeSigningConfig, CfnEventInvokeConfig ↔ AWS::Lambda::EventInvokeConfig, CfnEventSourceMapping ↔ AWS::Lambda::EventSourceMapping, CfnFunction ↔ AWS::Lambda::Function, CfnLayerVersion ↔ AWS::Lambda::LayerVersion, CfnLayerVersionPermission ↔ AWS::Lambda::LayerVersionPermission, CfnMicrovmImage ↔ AWS::Lambda::MicrovmImage, CfnNetworkConnector ↔ AWS::Lambda::NetworkConnector, CfnPermission ↔ AWS::Lambda::Permission, CfnResourcePolicy ↔ AWS::Lambda::ResourcePolicy, CfnRuntime ↔ AWS::Lambda::Runtime, CfnRuntimeAlias ↔ AWS::Lambda::RuntimeAlias, CfnRuntimeVersion ↔ AWS::Lambda::RuntimeVersion, CfnUrl ↔ AWS::Lambda::Url, CfnVersion ↔ AWS::Lambda::Version, CfnWebFunction ↔ AWS::Lambda::WebFunction, CfnWebFunctionEndpoint ↔ AWS::Lambda::WebFunctionEndpoint, CfnWebFunctionRevision ↔ AWS::Lambda::WebFunctionRevision
 - Caution: `FunctionUrlAuthType.NONE` creates a Function URL that anyone on the internet can call without signing; use `AWS_IAM` unless the function must be public. The CORS comment `['*']` allows every origin, and the commented-out `layer.grantUsage({ accountId: '*', organizationId })` would share the layer with all accounts; restrict both in real use.
+- Corrected from the official docs: in the Capacity Provider Versions example, `const version = fn.latestVersion` is written as `fn.currentVersion`; `latestVersion` returns an `IVersion` for `$LATEST` (see the `currentVersion` section of this page) and publishes no version, so `currentVersionOptions` would not take effect.
 - Caution: the account IDs and ARNs in the examples (for example `123456789012`, `111122223333`) are placeholders.
 - Distance: Lambda functions are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Container images (the Docker Images section) are built with Docker, which is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
