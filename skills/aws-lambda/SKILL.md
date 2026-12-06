@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜8 部の途中まで（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜9 部の途中まで（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -16,6 +16,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 5 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
   - ガイド第 6 部（レスポンスストリーミングのチュートリアルを除く）: `configuring-event-functions`（.zip・コンテナイメージ・暗号化・メモリ・ストレージ・タイムアウト・環境変数・VPC・ファイルシステム・alias / version・タグ・レスポンスストリーミング・metadata endpoint）
   - ガイド第 7〜8 部（途中まで）: `invoking-event-functions`（同期・非同期呼び出し・event source mapping・フィルタリング・関数の状態・再帰ループ検出・関数 URL）、`event-function-scaling`（同時実行・reserved / provisioned concurrency・スケーリング・監視）
+  - ガイド第 9 部（途中まで）: `monitoring-and-debugging`（CloudWatch メトリクス・ログ・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ）
 - 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -45,6 +46,7 @@ skills/aws-lambda/
     configuring-event-functions/  # 手書きガイド: 関数の設定（README + 26）
     invoking-event-functions/     # 手書きガイド: 同期・非同期呼び出し・ESM・関数 URL（README + 16）
     event-function-scaling/       # 手書きガイド: 同時実行・スケーリング（README + 4）
+    monitoring-and-debugging/     # 手書きガイド: メトリクス・ログ・CloudTrail・X-Ray・Insights・デバッグ（README + 18）
 ```
 
 ## 探索手順
@@ -76,6 +78,7 @@ skills/aws-lambda/
 | 関数の設定: .zip / コンテナイメージ・暗号化・メモリ・エフェメラルストレージ・タイムアウト・環境変数・VPC・EFS / S3 Files・alias / version・タグ・レスポンスストリーミング・metadata endpoint | configuring-event-functions | [references/configuring-event-functions/README.md](references/configuring-event-functions/README.md) |
 | 関数の呼び出し: 同期 / 非同期呼び出し・リトライ・destination・DLQ・event source mapping・イベントフィルタリング・コンソールテスト・関数の状態・再帰ループ検出・関数 URL（認証・CORS・呼び出し・監視） | invoking-event-functions | [references/invoking-event-functions/README.md](references/invoking-event-functions/README.md) |
 | 同時実行・reserved / provisioned concurrency・スケーリング動作・同時実行のモニタリング | event-function-scaling | [references/event-function-scaling/README.md](references/event-function-scaling/README.md) |
+| CloudWatch メトリクス・ログ（形式・ログレベル・ロググループ・Logs Insights）・Firehose / S3 へのログ配信・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ | monitoring-and-debugging | [references/monitoring-and-debugging/README.md](references/monitoring-and-debugging/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
