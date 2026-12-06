@@ -62,7 +62,7 @@ Your filter pattern can include metadata properties, data properties, or both. T
 {
     "messageId": "059f36b4-87a3-44ab-83d2-661975830a7d",
     "receiptHandle": "AQEBwJnKyrHigUMZj6rYigCgxlaS3SLy0a...",
-    "body": "{\\n \"City\": \"Seattle\",\\n \"State\": \"WA\",\\n \"Temperature\": \"46\"\\n}",
+    "body": "{\n \"City\": \"Seattle\",\n \"State\": \"WA\",\n \"Temperature\": \"46\"\n}",
     "attributes": {
         "ApproximateReceiveCount": "1",
         "SentTimestamp": "1545082649183",
@@ -522,6 +522,7 @@ The following sections give examples of filter patterns for different types of e
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** Triggers**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->
+- Corrected from the official docs: the source writes the newlines inside the Amazon SQS example `body` string as `\\n` (a double-escaped backslash followed by `n`), which is not a valid JSON newline escape for the intended multi-line string; they were written as a single JSON escape `\n`.
 
 ## Related
 

@@ -74,8 +74,8 @@ You should see output that looks like the following:
 
 ```
 {
-  "Requested ProvisionedConcurrentExecutions": 100,
-  "Allocated ProvisionedConcurrentExecutions": 0,
+  "RequestedProvisionedConcurrentExecutions": 100,
+  "AllocatedProvisionedConcurrentExecutions": 0,
   "Status": "IN_PROGRESS",
   "LastModified": "2023-01-21T11:30:00+0000"
 }
@@ -221,6 +221,7 @@ For more information on target tracking scaling policies, see [Target tracking s
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** If this Event Function is critical to your application and you need a low-latency response on every invocation**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->
+- Corrected from the official docs: the source writes the response fields as "Requested ProvisionedConcurrentExecutions" and "Allocated ProvisionedConcurrentExecutions" (with a space); the GetProvisionedConcurrencyConfig API reference (https://docs.aws.amazon.com/lambda/latest/api/API_GetProvisionedConcurrencyConfig.html, retrieved 2026-12-06) names them `RequestedProvisionedConcurrentExecutions` and `AllocatedProvisionedConcurrentExecutions`.
 
 ## Related
 
