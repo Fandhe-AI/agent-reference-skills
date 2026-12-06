@@ -191,6 +191,26 @@ Follow these steps systematically to identify and resolve permission issues.
    aws iam get-role --role-name {{role-name}} --query 'Role.AssumeRolePolicyDocument'
    ```
 
+   `AssumeRolePolicyDocument` is the trust policy only. It does not show whether the role is allowed to perform the S3 operation, read the manifest, or write the completion report. Review the role's permissions policies as well, as in the next step.
+
+1. Use the following commands to review the role's permissions policies (inline and managed), and confirm that they allow the operation, manifest read, and completion report write.
+
+   Adapted (not in the official docs): the following IAM commands are added so that the permissions policies are checked separately from the trust policy; they are not part of the official troubleshooting steps.
+
+   ```bash,sh,zsh
+   aws iam list-role-policies --role-name {{role-name}}
+   aws iam get-role-policy --role-name {{role-name}} --policy-name {{inline-policy-name}}
+   aws iam list-attached-role-policies --role-name {{role-name}}
+   aws iam get-policy-version --policy-arn {{policy-arn}} --version-id {{version-id}}
+   ```
+
+   To test specific actions without running a job, use the IAM Policy Simulator or `aws iam simulate-principal-policy`.
+
+   ```bash,sh,zsh
+   aws iam simulate-principal-policy --policy-source-arn {{role-arn}} \
+       --action-names s3:GetObject s3:PutObject --resource-arns {{resource-arn}}
+   ```
+
 1. Use the following command to test access to the manifest and source buckets.
 
    ```bash,sh,zsh
@@ -470,6 +490,7 @@ For detailed manifest format specifications and examples, see the following:
 - Adapted (not in the official docs): in the exponential backoff example, the source writes `wait_time=$((2**attempt)) echo "..." sleep $wait_time` on one line, so `sleep` never runs as a command; the three commands are written on separate lines and `fi` is aligned with `if`.
 - Adapted (not in the official docs): in the `aws logs put-metric-filter` example, the source has spaces after two line-continuation backslashes, which break the continuation; the trailing spaces are removed.
 - Corrected from the official docs: the `aws logs filter-log-events` query for CloudTrail events in the `SlowDown` steps read `eventTime` and the other fields directly under `events`, but CloudWatch Logs returns the CloudTrail record as a JSON string in `message`; the command extracts `message` and parses it with `jq`. The CLI retry guidance names `retry_mode` and `max_attempts` instead of `cli-read-timeout` / `cli-connect-timeout`, which are timeouts and not retry settings. The version ID guidance and the object count limits are aligned with the Batch Operations pages of this skill (`batch-ops-create-job.md`, `batch-ops.md`): by default 4 billion objects for all operations, and up to 20 billion for Copy, Object Tagging, Object Lock, Invoke AWS Lambda function, Update object encryption, Replace ACL, and Batch Replication jobs.
+- Adapted (not in the official docs): the AccessDeniedException steps only fetch the caller identity and the role's trust policy, which cannot show missing S3 permissions; a step is added that reads the role's permissions policies (`aws iam list-role-policies`, `get-role-policy`, `list-attached-role-policies`, `get-policy-version`) and tests actions with `aws iam simulate-principal-policy`. These are standard AWS CLI IAM commands, not in the source page.
 
 ## Related
 
