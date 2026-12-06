@@ -298,16 +298,6 @@ filter @type="REPORT"
     pct(@maxMemoryUsed/1024/1024, 95) as Percentile95
 ```
 
-**Average memory used across invocations**
-
-Adapted (not in the official docs): this fragment is reproduced as written in the source; it starts mid-expression and does not run as shown (see Notes).
-
-```
-avgMemoryUsedPERC,
-    avg(@billedDuration) as avgDurationMS
-    by bin(5m)
-```
-
 **Invocations using 100% of assigned memory**
 
 Adapted (not in the official docs): the `\|` escapes of the table cell were changed to `|` (the pipe character of the query syntax).
@@ -406,7 +396,7 @@ After you have finished building the visualization, you can optionally add the g
 - Adapted (not in the official docs): the table of "Useful Insights queries" (12 rows of a description and a fenced query) was rewritten as a bold description line followed by the query fence, because a Markdown table cannot hold a fenced block; the `\|` escapes of 11 queries were changed to `|`. The descriptions and the other query text are unchanged.
 - Corrected from the official docs: in "Useful Insights queries" the source queries use `sort by @billedDuration desc` and `percentile(field, N)`; the CloudWatch Logs Insights query syntax is `sort fieldName desc` and the percentile function is `pct(fieldName, percent)` (https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html, retrieved 2026-12-06), so `by` was removed and `percentile(...)` was changed to `pct(...)` in 3 queries.
 - Source inconsistency: the source says "`--log-type Tail` returns only the last 4 KB of the invocation logs"; the `LogResult` documentation of the Lambda API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, the commit pinned by this skill; see `references/api/lambda/shapes-2.md`) states that "The last 4 KB of the execution log, which is base64-encoded."
-- Caution: the source query for "Average memory used across invocations" starts mid-expression (`avgMemoryUsedPERC,`) and is incomplete, so it does not run; it is kept as written in the source and should not be run as is.
+- Omitted: the source query for "Average memory used across invocations" starts mid-expression (`avgMemoryUsedPERC,`) and has no command or aggregation, so it does not run; the official page gives no complete form, so the query is not reproduced.
 - Caution: `nextForwardToken` and `nextBackwardToken` in the example output of `get-log-events` are pagination tokens of the source sample, not credentials.
 - Adapted from the official docs: the `AWS_SESSION_TOKEN` value is removed from the sample output of the decoded log (`base64 --decode`), because the session token is a credential.
 
