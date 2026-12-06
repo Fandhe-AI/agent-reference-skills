@@ -64,7 +64,7 @@ a pipeline in account `111111111111`:
 $ npx cdk bootstrap \
     [--profile admin-profile-2] \
     --cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess \
-    --trust 11111111111 \
+    --trust 111111111111 \
     aws://222222222222/us-east-2
 ```
 
@@ -75,7 +75,7 @@ If you only want to trust an account to do lookups (e.g, when your CDK applicati
 $ npx cdk bootstrap \
     [--profile admin-profile-2] \
     --cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess \
-    --trust-for-lookup 11111111111 \
+    --trust-for-lookup 111111111111 \
     aws://222222222222/us-east-2
 ```
 
@@ -506,7 +506,7 @@ following:
 ```json
 {
   "context": {
-    "aws-cdk-lib/aws-iam:minimizePolicies": true
+    "@aws-cdk/aws-iam:minimizePolicies": true
   }
 }
 ```
@@ -537,13 +537,13 @@ The most automated way to solve the issue is to introduce a secondary bootstrap 
 that the pipeline stack looks for, a change will be detected and the impacted policies and resources will be updated.
 A hypothetical recovery workflow would look something like this:
 
-Adapted (not in the official docs): the bootstrap `--qualifier` is `randchars1234` so that it matches the qualifier used in the `DefaultStackSynthesizer` example below.
+Adapted (not in the official docs): the bootstrap `--qualifier` is `randchars1` so that it matches the qualifier used in the `DefaultStackSynthesizer` example below.
 
 - First, for all impacted environments, create a secondary bootstrap stack:
 
 ```sh
 $ env CDK_NEW_BOOTSTRAP=1 npx cdk bootstrap \
-    --qualifier randchars1234 \
+    --qualifier randchars1 \
     --toolkit-stack-name CDKToolkitTemp \
     aws://111111111111/us-east-1
 ```
@@ -555,7 +555,7 @@ $ env CDK_NEW_BOOTSTRAP=1 npx cdk bootstrap \
 new Stack(this, 'MyStack', {
   // Update this qualifier to match the one used above.
   synthesizer: new cdk.DefaultStackSynthesizer({
-    qualifier: 'randchars1234',
+    qualifier: 'randchars1',
   }),
 });
 ```
@@ -731,7 +731,7 @@ cannot be remedied by CDK at this point. They are reproduced here for completene
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1183-1896 of the source README (part 2 starts at the "CDK Environment Bootstrapping" section); the wording is unchanged.
 - Caution: the `--cloudformation-execution-policies arn:aws:iam::aws:policy/AdministratorAccess` and `--trust` options in the bootstrap examples are intentionally broad. Narrow the execution policies for real use, and trust only a pipeline account that deploys code you trust, as the page's own warning says.
-- Corrected from the official docs: `kms.Key.fromKeyArn` for `UsWest1BucketKeyArn` uses `sharedXRegionUsWest1KeyArn` (the source passes the bucket ARN), and the recovery workflow bootstraps with `--qualifier randchars1234` (the source uses `random1234`, which does not match the synthesizer qualifier).
+- Corrected from the official docs: `kms.Key.fromKeyArn` for `UsWest1BucketKeyArn` uses `sharedXRegionUsWest1KeyArn` (the source passes the bucket ARN), and the recovery workflow bootstraps with `--qualifier randchars1` (the source uses `random1234`, which does not match the synthesizer qualifier).
 - Caution: account IDs such as `111111111111` in the examples are placeholders.
 - Distance: Docker-compatible replacements and container images are the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 

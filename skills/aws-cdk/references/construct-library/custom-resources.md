@@ -831,6 +831,9 @@ new cr.AwsCustomResource(this, 'GetParameter', {
     physicalResourceId: cr.PhysicalResourceId.fromResponse('Parameter.ARN'),
     logging: cr.Logging.withDataHidden(),
   },
+  policy: cr.AwsCustomResourcePolicy.fromSdkCalls({
+    resources: cr.AwsCustomResourcePolicy.ANY_RESOURCE,
+  }),
 });
 ```
 
@@ -1012,7 +1015,7 @@ const stack = new cdk.Stack(app, 'Stack');
 CustomResourceConfig.of(app).addLogRetentionLifetime(logs.RetentionDays.TEN_YEARS);
 CustomResourceConfig.of(app).addRemovalPolicy(cdk.RemovalPolicy.DESTROY);
 
-new ses.ReceiptRuleSet(app, 'RuleSet', {
+new ses.ReceiptRuleSet(stack, 'RuleSet', {
   dropSpam: true,
 });
 ```

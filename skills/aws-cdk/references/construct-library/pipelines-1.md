@@ -656,7 +656,7 @@ For convenience, `Step.sequence()` will take an array of steps and dependencies 
 so that the whole list executes in order:
 
 ```ts
-// Step A will depend on step B and step B will depend on step C
+// Steps run in the order A, B, C: step B will depend on step A and step C will depend on step B
 const orderedSteps = pipelines.Step.sequence([
   new pipelines.ManualApprovalStep('A'),
   new pipelines.ManualApprovalStep('B'),
@@ -694,7 +694,7 @@ pipeline.addStage(lbApp, {
         // Make the load balancer address available as $URL inside the commands
         URL: lbApp.loadBalancerAddress,
       },
-      commands: ['curl -Ssf $URL'],
+      commands: ['curl -Ssf "${URL}"'],
     }),
   ],
 });
@@ -1138,12 +1138,12 @@ const customRegSecret = secretsmanager.Secret.fromSecretCompleteArn(
 );
 const repo1 = ecr.Repository.fromRepositoryArn(
   this,
-  'Repo',
+  'Repo1',
   'arn:aws:ecr:eu-west-1:0123456789012:repository/Repo1'
 );
 const repo2 = ecr.Repository.fromRepositoryArn(
   this,
-  'Repo',
+  'Repo2',
   'arn:aws:ecr:eu-west-1:0123456789012:repository/Repo2'
 );
 

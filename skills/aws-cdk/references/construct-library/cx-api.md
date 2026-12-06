@@ -690,13 +690,17 @@ resource lambda function logs.
 
 _cdk.json_
 
+Adapted (not in the official docs): the example value is `false` so the user pool client secret is not written to the logs.
+
 ```json
 {
   "context": {
-    "@aws-cdk/cognito:logUserPoolClientSecretValue": true
+    "@aws-cdk/cognito:logUserPoolClientSecretValue": false
   }
 }
 ```
+
+Note: enabling this flag (`true`) writes the user pool client secret to the custom resource Lambda logs, so keep it `false` (the example value) unless you accept that exposure.
 
 - `@aws-cdk/aws-s3:publicAccessBlockedByDefault`
 
