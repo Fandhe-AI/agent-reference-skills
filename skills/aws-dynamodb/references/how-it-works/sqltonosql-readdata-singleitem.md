@@ -69,6 +69,8 @@ By default, `GetItem` returns the entire item with all of its attributes.
 
 You can add a `ProjectionExpression` parameter to return only some of the attributes.
 
+Adapted (not in the official docs): `Year` is a DynamoDB reserved word, so it is replaced by the expression attribute name `#yr` in `ProjectionExpression` and `"ExpressionAttributeNames": {"#yr": "Year"}` is added.
+
 ```
 {
     TableName: "Music",
@@ -76,7 +78,8 @@ You can add a `ProjectionExpression` parameter to return only some of the attrib
         "Artist": "No One You Know",
         "SongTitle": "Call Me Today"
     },
-    "ProjectionExpression": "AlbumTitle, Year, Price"
+    "ProjectionExpression": "AlbumTitle, #yr, Price",
+    "ExpressionAttributeNames": {"#yr": "Year"}
 }
 ```
 
@@ -110,6 +113,7 @@ For code examples using `Select` and `ExecuteStatement`, see [PartiQL select sta
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.SingleItem.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.SingleItem.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): `Year` is a DynamoDB reserved word, so the `GetItem` `ProjectionExpression` example uses `#yr` with `ExpressionAttributeNames` instead of `Year`; the source example would fail with a `ValidationException`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Differences between a relational (SQL) database and DynamoDB when reading data from a table" (decision 2026-12-02).
 
 ## Related

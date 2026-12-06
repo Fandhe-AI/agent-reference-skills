@@ -717,6 +717,8 @@ class Movies:
 
 Query items and project them to return a subset of data.  
 
+Adapted (not in the official docs): `raise` now runs for every `ClientError`, including `ValidationException`, so the caller can tell that the query failed instead of receiving `None`.
+
 ```python
 class UpdateQueryWrapper:
     def __init__(self, table):
@@ -757,7 +759,7 @@ class UpdateQueryWrapper:
                     err.response["Error"]["Code"],
                     err.response["Error"]["Message"],
                 )
-                raise
+            raise
         else:
             return response["Items"]
 ```
@@ -806,6 +808,8 @@ If you no longer need the tutorial resources, you can optionally clean them up i
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the double curly braces (`{{...}}`) around placeholder values in the AWS CLI examples are removed because the AWS CLI does not substitute them.
 - Adapted from the official docs: the sample outputs show `Awards` as `"N": "10"` and `"N": "8"` (the source shows `"S"` in the PartiQL output), matching the number stored by the earlier steps.
+- Adapted (not in the official docs): in the Python `query_and_project_movies` example, `raise` is moved out of the `else` branch so that a `ValidationException` is re-raised like every other `ClientError` instead of returning `None`.
+- Caution: the Python `query_movies` / `query_and_project_movies` and Rust `movies_in_year` examples (like the other single `Query` calls on this page) return only the first page of results (at most 1 MB per `Query` call); if the response contains `LastEvaluatedKey`, call `Query` again with `ExclusiveStartKey` set to that value to read the remaining items.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
