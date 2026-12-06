@@ -13,31 +13,6 @@ The completion report contains additional information for each task, including t
 > [!NOTE]
 > Completion reports are always encrypted with Amazon S3 managed keys (SSE-S3).
 
-**Example — Top-level manifest result file**  
-The top-level `manifest.json` file contains the locations of each succeeded report and (if the job had any failures) the location of failed reports, as shown in the following example.  
-
-```json
-{
-    "Format": "Report_CSV_20180820",
-    "ReportCreationDate": "2019-04-05T17:48:39.725Z",
-    "Results": [
-        {
-            "TaskExecutionStatus": "succeeded",
-            "Bucket": "my-job-reports",
-            "MD5Checksum": "83b1c4cbe93fc893f54053697e10fd6e",
-            "Key": "job-f8fb9d89-a3aa-461d-bddc-ea6a1b131955/results/6217b0fab0de85c408b4be96aeaca9b195a7daa5.csv"
-        },
-        {
-            "TaskExecutionStatus": "failed",
-            "Bucket": "my-job-reports",
-            "MD5Checksum": "22ee037f3515975f7719699e5c416eaa",
-            "Key": "job-f8fb9d89-a3aa-461d-bddc-ea6a1b131955/results/b2ddad417e94331e9f37b44f1faf8c7ed5873f2e.csv"
-        }
-    ],
-    "ReportSchema": "Bucket, Key, VersionId, TaskStatus, ErrorCode, HTTPStatusCode, ResultMessage"
-}
-```
-
 **Succeeded task reports**
 
 Succeeded tasks reports contain the following for the *successful* tasks:
@@ -99,7 +74,8 @@ Adapted (not in the official docs): double quotes inside the quoted `ResultMessa
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-reports.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-reports.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): in the failed Compute checksum rows, double quotes inside the quoted `ResultMessage` field are doubled (`""`); the source mixes `""` and single `"` there, which ends the quoted field early.
-- Source inconsistency: `ReportSchema` and the column lists on this page give the order `TaskStatus, ErrorCode, HTTPStatusCode`, but every example data row (for example `succeeded,200,,` and `failed,200,PermanentFailure`) carries the HTTP status before the error code. No other official page states the column order, so the schema and lists are kept as in the source; read the columns of a real report by position from its data rows.
+- Omitted: the source's "Example — Top-level manifest result file" (`manifest.json` with `Format`, `ReportCreationDate`, `Results` and `ReportSchema`) is left out. Its `ReportSchema` gives the column order `TaskStatus, ErrorCode, HTTPStatusCode`, which conflicts with the example data rows on the same page, and no official page states which order is correct.
+- Source inconsistency: the column lists on this page (and the `ReportSchema` of the omitted `manifest.json` example) give the order `TaskStatus, ErrorCode, HTTPStatusCode`, but every example data row (for example `succeeded,200,,` and `failed,200,PermanentFailure`) carries the HTTP status before the error code. No other official page states the column order, so the schema and lists are kept as in the source; read the columns of a real report by position from its data rows.
 
 ## Related
 
