@@ -440,8 +440,6 @@ For detailed manifest format specifications and examples, see the following:
 
    1. Copy: 20 billion objects maximum.
 
-   1. Delete: 4 billion objects maximum.
-
    1. Restore: 4 billion objects maximum.
 
    1. Tagging: 20 billion objects maximum.
@@ -465,6 +463,7 @@ For detailed manifest format specifications and examples, see the following:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-batch-operations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-batch-operations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source lists "Delete: 4 billion objects maximum" among the Batch Operations object count limits; the S3 Control `JobOperation` structure has no object-delete operation (the only delete-related operation is `S3DeleteObjectTagging`), so the item is removed.
 - Adapted (not in the official docs): the source joins two `aws s3control list-jobs` commands on one line in the step that checks other Regions; they are written on separate lines, with the same tokens as in the source.
 - Adapted (not in the official docs): in the CloudTrail `aws logs filter-log-events` example of the `NoSuchJobException` steps, the source puts the line-continuation backslashes in the middle of one line (`... \ --filter-pattern ... \ --start-time ...`), so the shell would pass them as literal arguments; the command is split at the backslashes, with the same tokens as in the source.
 - Corrected from the official docs: the source says "aws sts get-caller-identity {{111122223333}}"; the AWS CLI v2 help for `aws sts get-caller-identity` (aws-cli 2.34.38, `aws sts get-caller-identity help`, retrieved 2026-12-06) shows no positional parameter in its synopsis.

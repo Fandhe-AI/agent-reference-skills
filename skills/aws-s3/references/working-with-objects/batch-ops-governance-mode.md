@@ -16,7 +16,7 @@ The following AWS CLI examples show how to use Batch Operations to apply S3 Obje
 
 **Example — Apply S3 Object Lock retention governance across multiple objects with the retain until date of January 30, 2025**  
 
-Adapted (not in the official docs): the unbalanced nested placeholder in `ObjectArn` (`{{{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv}}` in the source) is written as `{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv`.
+Adapted (not in the official docs): the unbalanced nested placeholder in `ObjectArn` (`{{{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv}}` in the source) is written as `{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv`, and the stray trailing `T` in the completion report `Bucket` ARN is removed.
 
 ```
 export AWS_PROFILE='{{aws-user}}'
@@ -53,7 +53,7 @@ EOF
 
 read -d '' {{REPORT}} <<EOF
 {
-  "Bucket": "arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}T",
+  "Bucket": "arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}",
   "Format": "Report_CSV_20180820",
   "Enabled": true,
   "Prefix": "{{reports/governance-objects}}",
@@ -158,6 +158,7 @@ aws \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-governance-mode.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-governance-mode.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes the completion report bucket ARN as `arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}T`; the trailing `T` is removed because it makes the ARN point to a different bucket name once the placeholder is replaced.
 - Adapted (not in the official docs): the source writes the `ObjectArn` placeholders with unbalanced nested braces (`{{{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv}}`); they are written as `{{amzn-s3-demo-manifest-bucket}}/governance-objects-manifest.csv`.
 - Adapted (not in the official docs): in the bypass example the source attaches the permissions policy to the role `{{batch-operations-objectlock}}` but sets `ROLE_ARN` to the role `{{batch_operations-objectlock}}` (the name used on the rest of the page); the `put-role-policy` command uses `{{batch_operations-objectlock}}` so that the role that runs the job receives `s3:BypassGovernanceRetention`.
 - Source inconsistency: in the first example the source's `Bucket` placeholder of the completion report ends with a stray `T` (`{{amzn-s3-demo-completion-report-bucket}}T`), which the second example does not have. Replace the whole ARN with your report bucket's ARN.
