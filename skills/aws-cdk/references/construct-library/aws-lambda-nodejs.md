@@ -109,7 +109,7 @@ new nodejs.NodejsFunction(this, 'my-function', {
 });
 ```
 
-With the `@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion` disabled, the runtime will default to `NODEJ_16_X`.
+With the `@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion` disabled, the runtime will default to `NODEJS_16_X`.
 
 ### Lock file
 
@@ -254,22 +254,25 @@ new nodejs.NodejsFunction(this, 'my-handler', {
 
 It is possible to run additional commands by specifying the `commandHooks` prop:
 
-Adapted (not in the official docs): `inputDir` and `outputDir` are double-quoted in the returned shell commands.
+Adapted (not in the official docs): `inputDir` and `outputDir` are passed through a `shellQuote` helper (POSIX single-quote escaping) in the returned shell commands, so quotes, `$()` and backticks in a path are not interpreted by the shell.
 
 ```text
 // This example only available in TypeScript
+// POSIX shell quoting helper (not in the official docs)
+const shellQuote = (s: string): string => `'${s.replace(/'/g, `'\\''`)}'`;
+
 // Run additional props via `commandHooks`
 new nodejs.NodejsFunction(this, 'my-handler-with-commands', {
   bundling: {
     commandHooks: {
       beforeBundling(inputDir: string, outputDir: string): string[] {
         return [
-          `echo hello > "${inputDir}/a.txt"`,
-          `cp "${inputDir}/a.txt" "${outputDir}"`,
+          `echo hello > ${shellQuote(`${inputDir}/a.txt`)}`,
+          `cp ${shellQuote(`${inputDir}/a.txt`)} ${shellQuote(outputDir)}`,
         ];
       },
       afterBundling(inputDir: string, outputDir: string): string[] {
-        return [`cp "${inputDir}/b.txt" "${outputDir}/txt"`];
+        return [`cp ${shellQuote(`${inputDir}/b.txt`)} ${shellQuote(`${outputDir}/txt`)}`];
       },
       beforeInstall() {
         return [];
@@ -517,7 +520,8 @@ where the `build-output` would be a directory that contains an `index.js` file w
 - Caution: `'process.env.API_KEY': JSON.stringify('xxx-xxxx-xxx')` in the `define` example is a placeholder value, not a real key. The Node.js 16 deprecation warning is kept with the date given in the source (June 12, 2024).
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Lambda functions are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Docker bundling here means the CDK bundling option; Dockerfile and image build usage itself is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
-- Adapted from the official docs: in the `commandHooks` example the paths `inputDir` and `outputDir` are double-quoted, because the returned commands are run through a shell and the paths may contain spaces or shell metacharacters.
+- Adapted from the official docs: in the `commandHooks` example the paths `inputDir` and `outputDir` are escaped with a `shellQuote` helper (single quotes, with each embedded `'` written as `'\''`), because the returned commands are run through a POSIX shell and the paths may contain spaces or shell metacharacters; double quotes alone would still let `$()`, backticks and `"` in a path be interpreted by the shell.
+- Corrected from the official docs: the source writes `NODEJ_16_X` in the sentence about the default runtime when `@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion` is disabled; the identifier is `NODEJS_16_X` (a typo in the source), and the body is corrected accordingly.
 
 ## Related
 

@@ -454,9 +454,9 @@ For more information, see [Protect sensitive log data with masking](https://docs
 
 For a list of types of managed identifiers that can be audited and masked, see [Types of data that you can protect](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data-types.html).
 
-If a new identifier is supported but not yet in the `DataIdentifiers` enum, the name of the identifier can be supplied as `name` in the constructor instead.
+If a new identifier is supported but not yet in the `DataIdentifier` class, the name of the identifier can be supplied as `name` in the constructor instead.
 
-To add a custom data identifier, supply a custom `name` and `regex` to the `CustomDataIdentifiers` constructor.
+To add a custom data identifier, supply a custom `name` and `regex` to the `CustomDataIdentifier` constructor.
 For more information on custom data identifiers, see [Custom data identifiers](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-custom-data-identifiers.html).
 
 Each policy may consist of a log group, S3 bucket, and/or Firehose delivery stream audit destination.
@@ -618,6 +618,7 @@ See the documentation of the `logs` module for more information.
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: CloudWatch Logs here is the AWS service; Google Cloud logging is the gcp-observability skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the source describes `FilterPattern.anyTerm` as matching "if all of the given terms" appear, the same wording as `allTerms`; `anyTerm` is an OR match that matches when any one of the given terms appears, so the sentence now says "any".
+- Corrected from the official docs: the source refers to `DataIdentifiers` (an enum) and `CustomDataIdentifiers`; no such classes exist. The classes are `DataIdentifier` (a class with static members for managed identifiers and a `name` constructor argument, not an enum) and `CustomDataIdentifier`, as used in the example below the sentences, and the body is corrected accordingly.
 
 ## Related
 

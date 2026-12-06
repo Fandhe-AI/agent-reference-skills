@@ -915,7 +915,7 @@ declare const cluster: rds.DatabaseCluster;
 cluster.connections.allowFromAnyIpv4(ec2.Port.allTraffic(), 'Open to the world');
 ```
 
-The endpoints to access your database cluster will be available as the `.clusterEndpoint` and `.readerEndpoint`
+The endpoints to access your database cluster will be available as the `.clusterEndpoint` and `.clusterReadEndpoint`
 attributes:
 
 ```ts
@@ -1286,6 +1286,7 @@ new rds.DatabaseCluster(this, 'dbcluster', {
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Amazon RDS / Aurora here is the AWS service; Google Cloud SQL and AlloyDB are the gcp-databases-relational skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the prose in "Updating the database instances in a cluster" writes `instanceUpdateBehavior` and `InstanceUpdateBehavior` (American spelling), but the API and the code example on the same page use `instanceUpdateBehaviour` and `InstanceUpdateBehaviour`; the prose now uses the API spelling.
+- Corrected from the official docs: the source names the reader endpoint attribute of `DatabaseCluster` as `.readerEndpoint`; no such attribute exists. The attribute is `clusterReadEndpoint` (a typo in the source), and the body is corrected accordingly.
 
 ## Related
 
