@@ -151,15 +151,23 @@ The following examples show how to create a multi-account global table using the
 
 Use the following AWS CLI commands to create a multi-account global table with cross-account replication.
 
-Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until the table and every replica are `ACTIVE`, and stops the script on failure or after about 15 minutes) and `wait_active` / `wait table-not-exists` calls were added after each create and delete so the next step runs only once the asynchronous operation has finished; the cleanup must run at least 24 hours after the replica was added; each command carries `--profile`, with `account-111122223333` and `account-444455556666` standing for named AWS CLI profiles with credentials for the first and the second account (replace them with your own profiles); the source does not switch credentials between the two accounts.
+Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until the table and every replica are `ACTIVE`, and stops the script on failure or after about 15 minutes) and `wait_active` / `wait table-not-exists` calls were added after each create and delete so the next step runs only once the asynchronous operation has finished; the cleanup must run at least 24 hours after the replica was added; each command carries `--profile`, with `account-111122223333` and `account-444455556666` standing for named AWS CLI profiles with credentials for the first and the second account (replace them with your own profiles); the source does not switch credentials between the two accounts. `set -e` was added at the top so that a failed create-table / update-table / delete-table (for example because a table with the same name already exists) stops the script before any later update, write or cleanup delete reaches an existing table, so save the commands as a script and run it with bash. `wait_active` takes the expected replica count, witness count and consistency mode (`STRONG` for MRSC, `-` to skip) and returns only when `describe-table` shows exactly that state, because `DescribeTable` is eventually consistent and can still return the stale pre-update `ACTIVE` snapshot.
 
 ```bash
+set -e
+
+# wait_active TABLE REGION PROFILE(or "") EXPECTED_REPLICAS EXPECTED_WITNESSES EXPECTED_MODE(STRONG or -)
+# DescribeTable is eventually consistent, so a stale ACTIVE snapshot taken right after a
+# create / update must not pass: the replica count, the witness count and (for MRSC) the
+# consistency mode have to match the expected state as well.
 wait_active() {
     for i in $(seq 1 90); do
-        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
-            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+        read -r st nrep brep nwit bwit mode <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas || `[]`), length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`), Table.MultiRegionConsistency]' \
             --output text)" || return 1
-        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        if [ "$st" = "ACTIVE" ] && [ "$nrep" = "$4" ] && [ "$brep" = "0" ] && [ "$nwit" = "$5" ] && [ "$bwit" = "0" ] && { [ "$6" = "-" ] || [ "$mode" = "$6" ]; }; then
+            return 0
+        fi
         sleep 10
     done
     return 1
@@ -223,7 +231,7 @@ aws dynamodb create-table \
     --region us-east-2 \
     --profile account-111122223333
 
-wait_active MusicTable us-east-2 account-111122223333 || exit 1
+wait_active MusicTable us-east-2 account-111122223333 0 0 - || exit 1
 
 # Step 3: Creating replica table in account 444455556666
 
@@ -265,8 +273,8 @@ aws dynamodb create-table \
     --region us-east-1 \
     --profile account-444455556666
 
-wait_active MusicTable us-east-1 account-444455556666 || exit 1
-wait_active MusicTable us-east-2 account-111122223333 || exit 1
+wait_active MusicTable us-east-1 account-444455556666 1 0 - || exit 1
+wait_active MusicTable us-east-2 account-111122223333 1 0 - || exit 1
 
 # Step 4: View the list of replicas created using describe-table
 aws dynamodb describe-table \
@@ -303,7 +311,7 @@ aws dynamodb delete-table \
     --profile account-444455556666
 
 aws dynamodb wait table-not-exists --table-name MusicTable --region us-east-1 --profile account-444455556666 || exit 1
-wait_active MusicTable us-east-2 account-111122223333 || exit 1
+wait_active MusicTable us-east-2 account-111122223333 0 0 - || exit 1
 
 # Clean up: Delete the primary table
 aws dynamodb delete-table \

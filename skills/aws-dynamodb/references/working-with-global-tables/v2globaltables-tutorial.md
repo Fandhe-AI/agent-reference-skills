@@ -91,15 +91,23 @@ The following code example shows how to manage DynamoDB global tables with multi
 **AWS CLI with Bash script**
 Create a table with multi-Region replication.
 
-Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until `TableStatus` and every `ReplicaStatus` / `WitnessStatus` are `ACTIVE`, and stops the script on failure or after about 15 minutes) was added, and `wait_active` calls were added after each create-table and update-table call (and before the cleanup of the MREC script), so the next request is not issued while the table or a replica is still `CREATING` or `UPDATING`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then.
+Adapted (not in the official docs): a `wait_active` function (polls `describe-table` until `TableStatus` and every `ReplicaStatus` / `WitnessStatus` are `ACTIVE`, and stops the script on failure or after about 15 minutes) was added, and `wait_active` calls were added after each create-table and update-table call (and before the cleanup of the MREC script), so the next request is not issued while the table or a replica is still `CREATING` or `UPDATING`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then. `set -e` was added at the top so that a failed create-table / update-table / delete-table (for example because a table with the same name already exists) stops the script before any later update, write or cleanup delete reaches an existing table, so save the commands as a script and run it with bash. `wait_active` takes the expected replica count, witness count and consistency mode (`STRONG` for MRSC, `-` to skip) and returns only when `describe-table` shows exactly that state, because `DescribeTable` is eventually consistent and can still return the stale pre-update `ACTIVE` snapshot.
 
 ```bash
+set -e
+
+# wait_active TABLE REGION PROFILE(or "") EXPECTED_REPLICAS EXPECTED_WITNESSES EXPECTED_MODE(STRONG or -)
+# DescribeTable is eventually consistent, so a stale ACTIVE snapshot taken right after a
+# create / update must not pass: the replica count, the witness count and (for MRSC) the
+# consistency mode have to match the expected state as well.
 wait_active() {
     for i in $(seq 1 90); do
-        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
-            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+        read -r st nrep brep nwit bwit mode <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas || `[]`), length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`), Table.MultiRegionConsistency]' \
             --output text)" || return 1
-        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        if [ "$st" = "ACTIVE" ] && [ "$nrep" = "$4" ] && [ "$brep" = "0" ] && [ "$nwit" = "$5" ] && [ "$bwit" = "0" ] && { [ "$6" = "-" ] || [ "$mode" = "$6" ]; }; then
+            return 0
+        fi
         sleep 10
     done
     return 1
@@ -119,7 +127,7 @@ aws dynamodb create-table \
     --region us-east-2
 
 # Wait for the table to become ACTIVE
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 0 0 -  || exit 1
 
 # Step 2: Create an identical MusicTable table in US East (N. Virginia)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -136,7 +144,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before the next update
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 1 0 - || exit 1
 
 # Step 3: Create a table in Europe (Ireland)
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -153,7 +161,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before describing it
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 2 0 - || exit 1
 ```
 Describe the multi-Region table.
 
@@ -208,7 +216,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before the next update
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 1 0 - || exit 1
 
 # Delete the replica table in US East (N. Virginia) Region
 aws dynamodb update-table --table-name MusicTable --cli-input-json \
@@ -225,7 +233,7 @@ aws dynamodb update-table --table-name MusicTable --cli-input-json \
 --region us-east-2
 
 # Wait for the table to return to ACTIVE before deleting it
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 0 0 - || exit 1
 ```
 Clean up by deleting the table.
 
@@ -350,15 +358,23 @@ The following code examples show how to create and manage DynamoDB global tables
 **AWS CLI with Bash script**
 Create a table with Multi-Region Strong Consistency.
 
-Adapted (not in the official docs): the same `wait_active` function as in the MREC script above was added; the replica and witness creation is followed by `wait_active` so that the reads and writes run only after every replica and the witness are `ACTIVE`, the witness status is read from `WitnessStatus` (the `GlobalTableWitnessDescription` field; `ReplicaStatus` does not exist there), and the fixed `sleep 30` before the delete was replaced by `wait_active`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then.
+Adapted (not in the official docs): the same `wait_active` function as in the MREC script above was added; the replica and witness creation is followed by `wait_active` so that the reads and writes run only after every replica and the witness are `ACTIVE`, the witness status is read from `WitnessStatus` (the `GlobalTableWitnessDescription` field; `ReplicaStatus` does not exist there), and the fixed `sleep 30` before the delete was replaced by `wait_active`. Run the cleanup only at least 24 hours after the replicas were added, because the table used as the source of a new replica cannot be deleted before then. `set -e` was added at the top so that a failed create-table / update-table / delete-table (for example because a table with the same name already exists) stops the script before any later update, write or cleanup delete reaches an existing table, so save the commands as a script and run it with bash. `wait_active` takes the expected replica count, witness count and consistency mode (`STRONG` for MRSC, `-` to skip) and returns only when `describe-table` shows exactly that state, because `DescribeTable` is eventually consistent and can still return the stale pre-update `ACTIVE` snapshot.
 
 ```bash
+set -e
+
+# wait_active TABLE REGION PROFILE(or "") EXPECTED_REPLICAS EXPECTED_WITNESSES EXPECTED_MODE(STRONG or -)
+# DescribeTable is eventually consistent, so a stale ACTIVE snapshot taken right after a
+# create / update must not pass: the replica count, the witness count and (for MRSC) the
+# consistency mode have to match the expected state as well.
 wait_active() {
     for i in $(seq 1 90); do
-        read -r st rep wit <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
-            --query '[Table.TableStatus, length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`)]' \
+        read -r st nrep brep nwit bwit mode <<< "$(aws dynamodb describe-table --table-name "$1" --region "$2" ${3:+--profile "$3"} \
+            --query '[Table.TableStatus, length(Table.Replicas || `[]`), length(Table.Replicas[?ReplicaStatus!=`ACTIVE`] || `[]`), length(Table.GlobalTableWitnesses || `[]`), length(Table.GlobalTableWitnesses[?WitnessStatus!=`ACTIVE`] || `[]`), Table.MultiRegionConsistency]' \
             --output text)" || return 1
-        [ "$st" = "ACTIVE" ] && [ "$rep" = "0" ] && [ "$wit" = "0" ] && return 0
+        if [ "$st" = "ACTIVE" ] && [ "$nrep" = "$4" ] && [ "$brep" = "0" ] && [ "$nwit" = "$5" ] && [ "$bwit" = "0" ] && { [ "$6" = "-" ] || [ "$mode" = "$6" ]; }; then
+            return 0
+        fi
         sleep 10
     done
     return 1
@@ -378,7 +394,7 @@ aws dynamodb create-table \
     --region us-east-2
 
 # Wait for table to become active
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 0 0 - || exit 1
 
 # Step 2: Add replica and witness with Multi-Region Strong Consistency
 # MRSC requires exactly three replicas in supported regions
@@ -389,7 +405,7 @@ aws dynamodb update-table \
     --multi-region-consistency STRONG \
     --region us-east-2
 
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 1 1 STRONG || exit 1
 ```
 Adapted (not in the official docs): the witness status is read from `WitnessStatus`, the field of the `GlobalTableWitnessDescription` object, instead of `ReplicaStatus`.
 
@@ -444,7 +460,7 @@ aws dynamodb update-table \
     --global-table-witness-updates '[{"Delete": {"RegionName": "us-west-2"}}]' \
     --region us-east-2
 
-wait_active MusicTable us-east-2 || exit 1
+wait_active MusicTable us-east-2 "" 0 0 - || exit 1
 
 # Delete the primary table
 aws dynamodb delete-table \
@@ -454,6 +470,7 @@ aws dynamodb delete-table \
 
 ## Notes
 
+- Adapted (not in the official docs): the scripts run with `set -e`, and `wait_active` checks the expected replica / witness counts and consistency mode, to avoid acting on a stale `DescribeTable` snapshot or on a pre-existing table after a failed `create-table`.
 - Adapted from the official docs: the MREC CLI create and delete sequences run `create-table` and `update-table` back to back in the source; a `wait_active` function and `wait_active` calls were added after each, which return only once the table status and every replica status are `ACTIVE`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
