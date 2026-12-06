@@ -13,10 +13,10 @@ When you use the AWS Management Console to create a new table, Amazon DynamoDB a
 
 ### Before you begin: Granting user permissions for DynamoDB auto scaling
 
-In AWS Identity and Access Management (IAM), the AWS managed policy `DynamoDBFullAccess` provides the required permissions for using the DynamoDB console. However, for DynamoDB auto scaling, users require additional permissions.
+In AWS Identity and Access Management (IAM), the AWS managed policy `AmazonDynamoDBFullAccess` provides the required permissions for using the DynamoDB console. However, for DynamoDB auto scaling, users require additional permissions.
 
 > [!IMPORTANT]
-> To delete an auto scaling-enabled table, `application-autoscaling:*` permissions are required. The AWS managed policy `DynamoDBFullAccess` includes such permissions.
+> To delete an auto scaling-enabled table, `application-autoscaling:*` permissions are required. The AWS managed policy `AmazonDynamoDBFullAccess` includes such permissions.
 
 To set up a user for DynamoDB console access and DynamoDB auto scaling, create a role and add the **AmazonDynamoDBFullAccess** policy to that role. Then assign the role to a user.
 
@@ -110,6 +110,8 @@ aws application-autoscaling put-scaling-policy \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.Console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.CLI.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes the console procedure for auto scaling and the borrowed command creates the same target tracking scaling policy with the AWS CLI.
+- Corrected from the official docs: the source says "managed policy `DynamoDBFullAccess`"; it appears twice (in the permissions paragraph and in the Important callout), and the AWS Managed Policy Reference https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess.html (retrieved 2026-12-06) shows that the AWS managed policy is named `AmazonDynamoDBFullAccess` (ARN `arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess`, "Provides full access to Amazon DynamoDB via the AWS Management Console."), the same name that the source uses in the next paragraph.
+- Source inconsistency: the source says that `application-autoscaling:*` permissions are required to delete an auto scaling-enabled table and that the managed policy includes such permissions; the JSON policy document of `AmazonDynamoDBFullAccess` (policy version v15, https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBFullAccess.html, retrieved 2026-12-06) grants seven specific `application-autoscaling` actions (`DeleteScalingPolicy`, `DeregisterScalableTarget`, `DescribeScalableTargets`, `DescribeScalingActivities`, `DescribeScalingPolicies`, `PutScalingPolicy`, `RegisterScalableTarget`) rather than `application-autoscaling:*`.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
