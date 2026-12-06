@@ -49,10 +49,10 @@ To process lifecycle events from Amazon EC2, EventBridge (CloudWatch Events) nee
     "Service": "events.amazonaws.com"
   },
   "Action": "lambda:InvokeFunction",
-  "Resource": "arn:aws:lambda:us-east-1:12456789012:function:my-function",
+  "Resource": "arn:aws:lambda:us-east-1:123456789012:function:my-function",
   "Condition": {
     "ArnLike": {
-      "AWS:SourceArn": "arn:aws:events:us-east-1:12456789012:rule/*"
+      "AWS:SourceArn": "arn:aws:events:us-east-1:123456789012:rule/*"
     }
   }
 }
@@ -62,7 +62,7 @@ To add a statement, use the `add-permission` AWS CLI command.
 
 ```
 aws lambda add-permission --action lambda:InvokeFunction --statement-id ec2-events \
---principal events.amazonaws.com --function-name {{my-function}} --source-arn 'arn:aws:events:us-east-1:{{12456789012}}:rule/*'
+--principal events.amazonaws.com --function-name {{my-function}} --source-arn 'arn:aws:events:us-east-1:{{123456789012}}:rule/*'
 ```
 
 If your function uses the AWS SDK to manage Amazon EC2 resources, add Amazon EC2 permissions to the function's [execution role](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html).

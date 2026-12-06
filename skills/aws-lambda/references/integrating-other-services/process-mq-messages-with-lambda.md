@@ -135,6 +135,8 @@ To read records from an Amazon MQ broker, your Lambda Event Function needs the f
 
 1. In the **Policy editor**, choose **JSON**. Enter the following policy. Your function needs these permissions to read from an Amazon MQ broker.
 
+Adapted (not in the official docs): `mq:DescribeBroker` and `secretsmanager:GetSecretValue` are split into separate statements scoped to your broker and secret ARNs instead of `"Resource": "*"`.
+
 #### JSON
 
    ```json
@@ -143,18 +145,26 @@ To read records from an Amazon MQ broker, your Lambda Event Function needs the f
        "Statement": [
          {
            "Effect": "Allow",
+           "Action": "mq:DescribeBroker",
+           "Resource": "arn:aws:mq:{{us-west-2}}:{{123456789012}}:broker:{{my-broker}}:{{broker-id}}"
+         },
+         {
+           "Effect": "Allow",
+           "Action": "secretsmanager:GetSecretValue",
+           "Resource": "arn:aws:secretsmanager:{{us-west-2}}:{{123456789012}}:secret:{{my-secret}}"
+         },
+         {
+           "Effect": "Allow",
            "Action": [
-             "mq:DescribeBroker",
-             "secretsmanager:GetSecretValue",
              "ec2:CreateNetworkInterface",
              "ec2:DeleteNetworkInterface",
-             "ec2:DescribeNetworkInterfaces", 
+             "ec2:DescribeNetworkInterfaces",
              "ec2:DescribeSecurityGroups",
              "ec2:DescribeSubnets",
              "ec2:DescribeVpcs",
              "logs:CreateLogGroup",
-             "logs:CreateLogStream", 
-             "logs:PutLogEvents"		
+             "logs:CreateLogStream",
+             "logs:PutLogEvents"
            ],
            "Resource": "*"
          }
@@ -205,7 +215,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 - Corrected from the official docs: the source adds that provisioned mode removes the need for AWS PrivateLink VPC endpoints, but provisioned mode applies only to Amazon SQS, Amazon MSK and self-managed Apache Kafka event sources (see `invocation-eventsourcemapping.md`), not to Amazon MQ, so the sentence is omitted.
 - Corrected from the official docs: the Secrets Manager endpoint policy example writes the ARNs as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (an extra colon after `aws`), which is not a valid ARN format; the example uses `arn:aws:iam::...` and `arn:aws:secretsmanager:...`. Replace the placeholders with the full ARNs of your own resources.
 - Intentionally broad: the AWS STS and Lambda VPC endpoint policy examples use `"Resource": "*"`, which the source requires for these endpoints (the principal is limited to the Lambda service principal). The source also states that Amazon VPC endpoints have open IAM policies by default and recommends restricting them; review the endpoint policies before real use.
-- Intentionally broad: the execution role example lists the Amazon MQ, Secrets Manager, EC2 network interface and CloudWatch Logs actions with `"Resource": "*"` as in the source; narrow `Resource` to your broker, secret and log group ARNs where the action supports resource-level permissions.
+- Adapted from the official docs: the execution role example scopes `mq:DescribeBroker` and `secretsmanager:GetSecretValue` to your broker and secret ARNs in separate statements (the source uses `"Resource": "*"` for all actions); the EC2 network interface and CloudWatch Logs actions keep `"Resource": "*"` as in the source.
 
 ## Related
 
