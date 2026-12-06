@@ -89,6 +89,7 @@ Enable DSSE encryption:
 ```
 const bucket = new s3.Bucket(stack, 'MyDSSEBucket', {
   encryption: s3.BucketEncryption.DSSE_MANAGED,
+  bucketKeyEnabled: true,
 });
 ```
 
@@ -1295,7 +1296,9 @@ new s3.CfnBucketPolicy(this, 'Policy', {
 - Corrected from the official docs: the source says "BucketEncryption.ManagedKms"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-s3/lib/bucket.ts (retrieved 2026-12-06) shows the enum member `BucketEncryption.KMS_MANAGED`, which the example below it uses.
 - Adapted from the official docs: in the lifecycle rule example `abortIncompleteMultipartUploadAfter` accepts whole days only (`Duration.minutes(30)` replaced with `Duration.days(1)`), and `expirationDate` is removed because `expiration` and `expirationDate` are mutually exclusive.
 
-- Adapted from the official docs: the S3 inventory destination policy for an imported bucket adds `aws:SourceAccount` and `aws:SourceArn` conditions, and the DSSE example omits `bucketKeyEnabled` because S3 Bucket Keys are not supported with DSSE-KMS.
+- Adapted from the official docs: the S3 inventory destination policy for an imported bucket adds `aws:SourceAccount` and `aws:SourceArn` conditions.
+- Source inconsistency: the DSSE example sets `bucketKeyEnabled: true`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html (retrieved 2026-12-06) states that "S3 Bucket Keys aren't supported for DSSE-KMS." The example is kept verbatim from the official docs.
+- Source inconsistency: the imported-bucket example uses the notification filter `{ prefix: 'home/myusername/*' }`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html (retrieved 2026-12-06) states that a wildcard character (`*`) "can't be used in filters as a prefix or suffix." The example is kept verbatim from the official docs.
 - Adapted from the official docs: `noncurrentVersionsToRetain` in the lifecycle rule example is `100` instead of `123`; S3 allows at most 100 (see the aws-s3 skill, `references/api/s3/shapes-2.md`).
 
 ## Related
