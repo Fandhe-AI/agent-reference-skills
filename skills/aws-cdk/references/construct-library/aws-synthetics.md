@@ -423,7 +423,7 @@ Canary artifacts are encrypted at rest using an AWS-managed key by default.
 
 You can choose the encryption options SSE-S3 or SSE-KMS by setting the `artifactS3EncryptionMode` property.
 
-When you use SSE-KMS, you can also supply your own external KMS key by specifying the `kmsKey` property. If you don't, a KMS key will be automatically created and associated with the canary.
+When you use SSE-KMS, you can also supply your own external KMS key by specifying the `artifactS3KmsKey` property. If you don't, a KMS key will be automatically created and associated with the canary.
 
 ```ts
 import * as kms from 'aws-cdk-lib/aws-kms';
@@ -559,6 +559,7 @@ For more information about groups, see the [CloudWatch Synthetics Groups documen
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_synthetics-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the first-level heading of the source is used as the page title; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnCanary ↔ AWS::Synthetics::Canary, CfnGroup ↔ AWS::Synthetics::Group
+- Corrected from the official docs: the SSE-KMS paragraph names the property `artifactS3KmsKey` (as used in the example that follows) instead of `kmsKey`.
 - Caution: setting `provisionedResourceCleanup` to `true` (or the deprecated `cleanup: Cleanup.LAMBDA`) makes the canary's underlying Lambda function be deleted when the canary is deleted; the source says the S3 buckets and CloudWatch logs still have to be deleted manually. Review the change set before deploying.
 - Caution: the Lambda function and role ARNs, bucket names and KMS key identifiers in the examples are placeholders; the canary script samples (for example `Code.fromInline('/* Synthetics handler code')`) are not complete handlers.
 - Distance: the Lambda function that runs a canary is the aws-lambda skill; uptime checks on Google Cloud (Cloud Monitoring) are the gcp-observability skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

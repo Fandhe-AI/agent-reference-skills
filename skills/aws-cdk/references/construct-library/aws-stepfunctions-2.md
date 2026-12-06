@@ -244,6 +244,7 @@ const stateMachine = new sfn.StateMachine(this, 'StateMachineWithCMKEncryptionCo
 
 #### Encrypting state machine logs in Cloud Watch Logs
 If a state machine is encrypted with a customer managed key and has logging enabled, its decrypted execution history will be stored in CloudWatch Logs. If you want to encrypt the logs from the state machine using your own KMS key, you can do so by configuring the `LogGroup` associated with the state machine to use a KMS key.
+Adapted (not in the official docs): `sep: ':'` is replaced by `arnFormat: cdk.ArnFormat.COLON_RESOURCE_NAME` because `ArnComponents` has no `sep` property.
 ```ts
 import * as kms from 'aws-cdk-lib/aws-kms';
 import * as cdk from 'aws-cdk-lib';
@@ -265,7 +266,7 @@ logGroupKey.addToResourcePolicy(new cdk.aws_iam.PolicyStatement({
       'kms:EncryptionContext:aws:logs:arn': cdk.Stack.of(this).formatArn({
         service: 'logs',
         resource: 'log-group',
-        sep: ':',
+        arnFormat: cdk.ArnFormat.COLON_RESOURCE_NAME,
         resourceName: '/aws/vendedlogs/states/MyLogGroup',
       }),
     },
@@ -408,7 +409,7 @@ stateMachine.grantRead(role);
 The following read permissions are provided to a service principal by the `grantRead()` API:
 
 - `states:ListExecutions` - to state machine
-- `states:ListStateMachines` - to state machine
+- `states:ListStateMachines` - to `*`
 - `states:DescribeExecution` - to executions
 - `states:DescribeStateMachineForExecution` - to executions
 - `states:GetExecutionHistory` - to executions
@@ -526,6 +527,8 @@ sfn.StateMachine.fromStateMachineName(
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1250-1760 of the source README (part 2 starts at its "Task Credentials" section); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnActivity ↔ AWS::StepFunctions::Activity, CfnStateMachine ↔ AWS::StepFunctions::StateMachine, CfnStateMachineAlias ↔ AWS::StepFunctions::StateMachineAlias, CfnStateMachineVersion ↔ AWS::StepFunctions::StateMachineVersion
 - Caution: the `Encrypting state machine logs in Cloud Watch Logs` example adds a key policy statement with `resources: ['*']` and wildcard actions (`kms:Encrypt*`, `kms:Decrypt*`, `kms:ReEncrypt*`, `kms:GenerateDataKey*`, `kms:Describe*`) for the CloudWatch Logs service principal. It is kept verbatim from the source, which links the CloudWatch Logs documentation for the required key policy; review it against that documentation before applying it to a real key.
+- Corrected from the official docs: in the `Encrypting state machine logs in Cloud Watch Logs` example, `formatArn` no longer passes the non-existent `sep: ':'` option (`ArnComponents` has no `sep`); `arnFormat: cdk.ArnFormat.COLON_RESOURCE_NAME` is used instead.
+- Corrected from the official docs: `states:ListStateMachines` does not support resource-level permissions, so the `grantRead()` list shows its target as `*` rather than the state machine.
 - Caution: the Import example uses the placeholder account ID `123456789012`; replace it with your own state machine ARN.
 - Source layout: in the "State Machine Permission Grants" section the heading "Execution-level Permissions" is followed directly by "Redrive Execution Permission", and the `grantExecution()` example appears after the redrive example with no heading of its own; the layout is kept as in the source.
 - Distance: AWS Step Functions here is the AWS service; Google Cloud Workflows is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
