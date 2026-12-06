@@ -89,7 +89,6 @@ Enable DSSE encryption:
 ```
 const bucket = new s3.Bucket(stack, 'MyDSSEBucket', {
   encryption: s3.BucketEncryption.DSSE_MANAGED,
-  bucketKeyEnabled: true,
 });
 ```
 
@@ -790,6 +789,8 @@ const dataBucket = new s3.Bucket(this, 'DataBucket', {
 If the destination bucket is created as part of the same CDK application, the necessary permissions will be automatically added to the bucket policy.
 However, if you use an imported bucket (i.e `Bucket.fromXXX()`), you'll have to make sure it contains the following policy document:
 
+Adapted (not in the official docs): added a `Condition` with `aws:SourceAccount` and `aws:SourceArn` so that only S3 inventory deliveries from your own source bucket are allowed (replace the account ID and bucket ARN with your own).
+
 ```json
 {
   "Version": "2012-10-17",
@@ -799,7 +800,11 @@ However, if you use an imported bucket (i.e `Bucket.fromXXX()`), you'll have to 
       "Effect": "Allow",
       "Principal": { "Service": "s3.amazonaws.com" },
       "Action": "s3:PutObject",
-      "Resource": ["arn:aws:s3:::amzn-s3-demo-destination-bucket/*"]
+      "Resource": ["arn:aws:s3:::amzn-s3-demo-destination-bucket/*"],
+      "Condition": {
+        "StringEquals": { "aws:SourceAccount": "111122223333" },
+        "ArnLike": { "aws:SourceArn": "arn:aws:s3:::amzn-s3-demo-source-bucket" }
+      }
     }
   ]
 }
@@ -1288,6 +1293,7 @@ new s3.CfnBucketPolicy(this, 'Policy', {
 - Corrected from the official docs: the source says "BucketEncryption.ManagedKms"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-s3/lib/bucket.ts (retrieved 2026-12-06) shows the enum member `BucketEncryption.KMS_MANAGED`, which the example below it uses.
 - Adapted from the official docs: in the lifecycle rule example `abortIncompleteMultipartUploadAfter` accepts whole days only (`Duration.minutes(30)` replaced with `Duration.days(1)`), and `expirationDate` is removed because `expiration` and `expirationDate` are mutually exclusive.
 
+- Adapted from the official docs: the S3 inventory destination policy for an imported bucket adds `aws:SourceAccount` and `aws:SourceArn` conditions, and the DSSE example omits `bucketKeyEnabled` because S3 Bucket Keys are not supported with DSSE-KMS.
 ## Related
 
 - [construct-library](./README.md)

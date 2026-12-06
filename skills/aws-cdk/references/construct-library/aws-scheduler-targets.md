@@ -36,7 +36,7 @@ The code snippet below creates an event rule with a Lambda function as a target
 called every hour by EventBridge Scheduler with a custom payload. You can optionally attach a
 [dead letter queue](https://docs.aws.amazon.com/eventbridge/latest/userguide/rule-dlq.html).
 
-Adapted (not in the official docs): the inline code `exports.handler = async () => 'ok';` references an undefined `handler` and throws a ReferenceError at load time; it now exports a function.
+Adapted (not in the official docs): the official inline code `exports.handler = handler.toString()` references an undefined `handler` and throws a ReferenceError at load time; the code below replaces it with `exports.handler = async () => 'ok';`.
 
 ```ts
 import * as lambda from 'aws-cdk-lib/aws-lambda';

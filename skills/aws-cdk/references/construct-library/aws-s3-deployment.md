@@ -612,6 +612,8 @@ new s3deploy.BucketDeployment(this, 'DeployToS3', {
 By default, when you specify a VPC, the BucketDeployment function is deployed in the private subnets of that VPC.
 However, you can customize the subnet selection using the vpcSubnets property.
 
+Adapted (not in the official docs): `SubnetType.PRIVATE_WITH_EGRESS` replaces `SubnetType.PUBLIC`; a Lambda function in a public subnet gets no public IP and cannot reach S3, so the VPC needs a NAT gateway for private subnets with egress (or the required VPC endpoints).
+
 ```ts
 const vpc = ec2.Vpc.fromLookup(this, 'ExistingVPC', { vpcId: 'vpc-12345678' });
 const bucket = new s3.Bucket(this, 'MyBucket');
@@ -619,7 +621,7 @@ const bucket = new s3.Bucket(this, 'MyBucket');
 new s3deploy.BucketDeployment(this, 'DeployToS3', {
     destinationBucket: bucket,
     vpc: vpc,
-    vpcSubnets: { subnetType: ec2.SubnetType.PUBLIC },
+    vpcSubnets: { subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS },
     sources: [s3deploy.Source.asset('./website')],
 });
 ```
@@ -689,6 +691,7 @@ might be tricky to build on Windows.
 - Distance: Amazon S3 itself is the aws-s3 skill; Cloudflare R2 is the cloudflare-storage skill, Google Cloud Storage is the gcp-storage skill and Supabase Storage is the supabase skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Adapted from the official docs: the two website bucket examples add `blockPublicAccess: s3.BlockPublicAccess.BLOCK_ACLS_ONLY`, because `publicReadAccess: true` needs the bucket-level Block Public Access setting that blocks public bucket policies to be off (account-level settings, if enabled, must also allow it). The `outputObjectKeys: false` example no longer outputs `objectKeys`: the custom resource does not return the keys when it is disabled, and reading `objectKeys` then throws (as the `objectVersionIds` text above also states).
 
+- Adapted from the official docs: the `vpcSubnets` example uses `SubnetType.PRIVATE_WITH_EGRESS` instead of `SubnetType.PUBLIC`, because the deployment Lambda function in a public subnet has no route to the internet or S3.
 ## Related
 
 - [construct-library](./README.md)
