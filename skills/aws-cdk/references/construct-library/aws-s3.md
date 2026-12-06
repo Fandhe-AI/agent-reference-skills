@@ -983,6 +983,8 @@ new s3.Bucket(this, 'MyBucket', {
 
 Adapted (not in the official docs): `abortIncompleteMultipartUploadAfter` is `Duration.days(1)` instead of `Duration.minutes(30)` (whole days only), and `expirationDate` is removed because it is mutually exclusive with `expiration`.
 
+Adapted (not in the official docs): `noncurrentVersionsToRetain` is `100` instead of `123`, because S3 accepts at most 100 noncurrent versions to retain.
+
 ```ts
 const bucket = new s3.Bucket(this, 'MyBucket', {
   lifecycleRules: [
@@ -995,14 +997,14 @@ const bucket = new s3.Bucket(this, 'MyBucket', {
       noncurrentVersionExpiration: Duration.days(30),
 
       // the properties below are optional
-      noncurrentVersionsToRetain: 123,
+      noncurrentVersionsToRetain: 100,
       noncurrentVersionTransitions: [
         {
           storageClass: s3.StorageClass.GLACIER,
           transitionAfter: Duration.days(30),
 
           // the properties below are optional
-          noncurrentVersionsToRetain: 123,
+          noncurrentVersionsToRetain: 100,
         },
       ],
       objectSizeGreaterThan: 500,
@@ -1294,6 +1296,8 @@ new s3.CfnBucketPolicy(this, 'Policy', {
 - Adapted from the official docs: in the lifecycle rule example `abortIncompleteMultipartUploadAfter` accepts whole days only (`Duration.minutes(30)` replaced with `Duration.days(1)`), and `expirationDate` is removed because `expiration` and `expirationDate` are mutually exclusive.
 
 - Adapted from the official docs: the S3 inventory destination policy for an imported bucket adds `aws:SourceAccount` and `aws:SourceArn` conditions, and the DSSE example omits `bucketKeyEnabled` because S3 Bucket Keys are not supported with DSSE-KMS.
+- Adapted from the official docs: `noncurrentVersionsToRetain` in the lifecycle rule example is `100` instead of `123`; S3 allows at most 100 (see the aws-s3 skill, `references/api/s3/shapes-2.md`).
+
 ## Related
 
 - [construct-library](./README.md)

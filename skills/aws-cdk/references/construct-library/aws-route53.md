@@ -585,8 +585,10 @@ new MyDevStack(app, 'dev', {
 
 If you know the ID and Name of a Hosted Zone, you can import it directly:
 
+Adapted (not in the official docs): the construct IDs are made unique (they were all `MyZone` / `MyPrivateZone` under the same `this`).
+
 ```ts
-const zone = route53.HostedZone.fromHostedZoneAttributes(this, 'MyZone', {
+const zone = route53.HostedZone.fromHostedZoneAttributes(this, 'MyZoneFromAttributes', {
   zoneName: 'example.com',
   hostedZoneId: 'ZOJJZC49E0EPZ',
 });
@@ -596,35 +598,43 @@ Alternatively, use the `HostedZone.fromHostedZoneId` to import hosted zones if
 you know the ID and the retrieval for the `zoneName` is undesirable.
 Note that any records created with a hosted zone obtained this way must have their name be fully qualified
 
+Adapted (not in the official docs): the construct IDs are made unique (they were all `MyZone` / `MyPrivateZone` under the same `this`).
+
 ```ts
-const zone = route53.HostedZone.fromHostedZoneId(this, 'MyZone', 'ZOJJZC49E0EPZ');
+const zone = route53.HostedZone.fromHostedZoneId(this, 'MyZoneFromId', 'ZOJJZC49E0EPZ');
 ```
 
 You can import a Public Hosted Zone as well with the similar `PublicHostedZone.fromPublicHostedZoneId` and `PublicHostedZone.fromPublicHostedZoneAttributes` methods:
 
+Adapted (not in the official docs): the construct IDs are made unique (they were all `MyZone` / `MyPrivateZone` under the same `this`).
+
 ```ts
-const zoneFromAttributes = route53.PublicHostedZone.fromPublicHostedZoneAttributes(this, 'MyZone', {
+const zoneFromAttributes = route53.PublicHostedZone.fromPublicHostedZoneAttributes(this, 'MyPublicZoneFromAttributes', {
   zoneName: 'example.com',
   hostedZoneId: 'ZOJJZC49E0EPZ',
 });
 
 // Does not know zoneName
-const zoneFromId = route53.PublicHostedZone.fromPublicHostedZoneId(this, 'MyZone', 'ZOJJZC49E0EPZ');
+const zoneFromId = route53.PublicHostedZone.fromPublicHostedZoneId(this, 'MyPublicZoneFromId', 'ZOJJZC49E0EPZ');
 ```
 
 You can import a Private Hosted Zone with `PrivateHostedZone.fromPrivateHostedZoneId` and `PrivateHostedZone.fromPrivateHostedZoneAttributes` methods:
 
+Adapted (not in the official docs): the construct IDs are made unique (they were all `MyZone` / `MyPrivateZone` under the same `this`).
+
 ```ts
-const privateZoneFromAttributes = route53.PrivateHostedZone.fromPrivateHostedZoneAttributes(this, 'MyPrivateZone', {
+const privateZoneFromAttributes = route53.PrivateHostedZone.fromPrivateHostedZoneAttributes(this, 'MyPrivateZoneFromAttributes', {
   zoneName: 'example.local',
   hostedZoneId: 'ZOJJZC49E0EPZ',
 });
 
 // Does not know zoneName
-const privateZoneFromId = route53.PrivateHostedZone.fromPrivateHostedZoneId(this, 'MyPrivateZone', 'ZOJJZC49E0EPZ');
+const privateZoneFromId = route53.PrivateHostedZone.fromPrivateHostedZoneId(this, 'MyPrivateZoneFromId', 'ZOJJZC49E0EPZ');
 ```
 
 You can use `CrossAccountZoneDelegationRecord` on imported Hosted Zones with the `grantDelegation` method:
+
+Adapted (not in the official docs): the construct IDs are made unique (they were all `MyZone` / `MyPrivateZone` under the same `this`).
 
 ```ts
 const crossAccountRole = new iam.Role(this, 'CrossAccountRole', {
@@ -634,13 +644,13 @@ const crossAccountRole = new iam.Role(this, 'CrossAccountRole', {
   assumedBy: new iam.AccountPrincipal('12345678901'),
 });
 
-const zoneFromId = route53.HostedZone.fromHostedZoneId(this, 'MyZone', 'zone-id');
+const zoneFromId = route53.HostedZone.fromHostedZoneId(this, 'MyDelegationZone', 'zone-id');
 zoneFromId.grantDelegation(crossAccountRole);
 
 const publicZoneFromId = route53.PublicHostedZone.fromPublicHostedZoneId(this, 'MyPublicZone', 'public-zone-id');
 publicZoneFromId.grantDelegation(crossAccountRole);
 
-const privateZoneFromId = route53.PrivateHostedZone.fromPrivateHostedZoneId(this, 'MyPrivateZone', 'private-zone-id');
+const privateZoneFromId = route53.PrivateHostedZone.fromPrivateHostedZoneId(this, 'MyPrivateZoneFromId', 'private-zone-id');
 privateZoneFromId.grantDelegation(crossAccountRole);
 ```
 
@@ -697,6 +707,7 @@ new route53.VpcEndpointServiceDomainName(this, 'EndpointDomain', {
 - Distance: Google Cloud DNS is the gcp-networking skill (Cloud DNS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the source says "route53.CidrRoutingConfig.default"; https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-route53/lib/record-set.ts (retrieved 2026-12-06) shows the static method `withDefaultLocationName`, which the example below it uses.
 - Adapted from the official docs: the CIDR routing example uses `locationName: 'my_location'` for the record so that it matches the `my_location` location defined in the CIDR collection.
+- Adapted from the official docs: the Hosted Zone import examples use distinct construct IDs (`MyZoneFromAttributes`, `MyZoneFromId`, `MyPublicZoneFromAttributes`, `MyPublicZoneFromId`, `MyPrivateZoneFromAttributes`, `MyPrivateZoneFromId`, `MyDelegationZone`) because the source reuses one ID in the same scope, which makes synthesis fail with a duplicate construct ID.
 
 ## Related
 
