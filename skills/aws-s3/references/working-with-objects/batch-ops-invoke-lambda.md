@@ -142,6 +142,8 @@ The following example Python Lambda removes a delete marker from a versioned obj
 
 As the example shows, keys from S3 Batch Operations are URL encoded. To use Amazon S3 with other AWS services, it's important that you URL decode the key that is passed from S3 Batch Operations.
 
+Adapted (not in the official docs): the handler loops over every task in `event["tasks"]` and returns one result per `taskId`.
+
 ```python
 import logging
 from urllib import parse
@@ -170,81 +172,81 @@ def lambda_handler(event, context):
     invocation_schema_version = event["invocationSchemaVersion"]
 
     results = []
-    result_code = None
-    result_string = None
 
-    task = event["tasks"][0]
-    task_id = task["taskId"]
-
-    try:
-        obj_key = parse.unquote_plus(task["s3Key"], encoding="utf-8")
-        obj_version_id = task["s3VersionId"]
-        bucket_name = task["s3BucketArn"].split(":")[-1]
-
-        logger.info(
-            "Got task: remove delete marker %s from object %s.", obj_version_id, obj_key
-        )
+    for task in event["tasks"]:
+        result_code = None
+        result_string = None
+        task_id = task["taskId"]
 
         try:
-            # If this call does not raise an error, the object version is not a delete
-            # marker and should not be deleted.
-            response = s3.head_object(
-                Bucket=bucket_name, Key=obj_key, VersionId=obj_version_id
-            )
-            result_code = "PermanentFailure"
-            result_string = (
-                f"Object {obj_key}, ID {obj_version_id} is not " f"a delete marker."
+            obj_key = parse.unquote_plus(task["s3Key"], encoding="utf-8")
+            obj_version_id = task["s3VersionId"]
+            bucket_name = task["s3BucketArn"].split(":")[-1]
+
+            logger.info(
+                "Got task: remove delete marker %s from object %s.", obj_version_id, obj_key
             )
 
-            logger.debug(response)
-            logger.warning(result_string)
-        except ClientError as error:
-            delete_marker = error.response["ResponseMetadata"]["HTTPHeaders"].get(
-                "x-amz-delete-marker", "false"
-            )
-            if delete_marker == "true":
-                logger.info(
-                    "Object %s, version %s is a delete marker.", obj_key, obj_version_id
+            try:
+                # If this call does not raise an error, the object version is not a delete
+                # marker and should not be deleted.
+                response = s3.head_object(
+                    Bucket=bucket_name, Key=obj_key, VersionId=obj_version_id
                 )
-                try:
-                    s3.delete_object(
-                        Bucket=bucket_name, Key=obj_key, VersionId=obj_version_id
+                result_code = "PermanentFailure"
+                result_string = (
+                    f"Object {obj_key}, ID {obj_version_id} is not " f"a delete marker."
+                )
+
+                logger.debug(response)
+                logger.warning(result_string)
+            except ClientError as error:
+                delete_marker = error.response["ResponseMetadata"]["HTTPHeaders"].get(
+                    "x-amz-delete-marker", "false"
+                )
+                if delete_marker == "true":
+                    logger.info(
+                        "Object %s, version %s is a delete marker.", obj_key, obj_version_id
                     )
-                    result_code = "Succeeded"
-                    result_string = (
-                        f"Successfully removed delete marker "
-                        f"{obj_version_id} from object {obj_key}."
-                    )
-                    logger.info(result_string)
-                except ClientError as error:
-                    # Mark request timeout as a temporary failure so it will be retried.
-                    if error.response["Error"]["Code"] == "RequestTimeout":
-                        result_code = "TemporaryFailure"
+                    try:
+                        s3.delete_object(
+                            Bucket=bucket_name, Key=obj_key, VersionId=obj_version_id
+                        )
+                        result_code = "Succeeded"
                         result_string = (
-                            f"Attempt to remove delete marker from  "
-                            f"object {obj_key} timed out."
+                            f"Successfully removed delete marker "
+                            f"{obj_version_id} from object {obj_key}."
                         )
                         logger.info(result_string)
-                    else:
-                        raise
-            else:
-                raise ValueError(
-                    f"The x-amz-delete-marker header is either not "
-                    f"present or is not 'true'."
-                )
-    except Exception as error:
-        # Mark all other exceptions as permanent failures.
-        result_code = "PermanentFailure"
-        result_string = str(error)
-        logger.exception(error)
-    finally:
-        results.append(
-            {
-                "taskId": task_id,
-                "resultCode": result_code,
-                "resultString": result_string,
-            }
-        )
+                    except ClientError as error:
+                        # Mark request timeout as a temporary failure so it will be retried.
+                        if error.response["Error"]["Code"] == "RequestTimeout":
+                            result_code = "TemporaryFailure"
+                            result_string = (
+                                f"Attempt to remove delete marker from  "
+                                f"object {obj_key} timed out."
+                            )
+                            logger.info(result_string)
+                        else:
+                            raise
+                else:
+                    raise ValueError(
+                        f"The x-amz-delete-marker header is either not "
+                        f"present or is not 'true'."
+                    )
+        except Exception as error:
+            # Mark all other exceptions as permanent failures.
+            result_code = "PermanentFailure"
+            result_string = str(error)
+            logger.exception(error)
+        finally:
+            results.append(
+                {
+                    "taskId": task_id,
+                    "resultCode": result_code,
+                    "resultString": result_string,
+                }
+            )
     return {
         "invocationSchemaVersion": invocation_schema_version,
         "treatMissingKeysAs": "PermanentFailure",
@@ -314,6 +316,8 @@ This URL-encoded manifest example contains pipe-delimited object keys for the fo
 ```
 This Lambda function shows how to parse a pipe-delimited task that's encoded into the S3 Batch Operations manifest. The task indicates which revision operation is applied to the specified object.  
 
+Adapted (not in the official docs): the handler loops over every task in `event["tasks"]` and returns one result per `taskId`.
+
 ```python
 import logging
 from urllib import parse
@@ -341,65 +345,65 @@ def lambda_handler(event, context):
     invocation_schema_version = event["invocationSchemaVersion"]
 
     results = []
-    result_code = None
-    result_string = None
 
-    task = event["tasks"][0]
-    task_id = task["taskId"]
-    # The revision type is packed with the object key as a pipe-delimited string.
-    obj_key, revision = parse.unquote_plus(task["s3Key"], encoding="utf-8").split("|")
-    bucket_name = task["s3BucketArn"].split(":")[-1]
+    for task in event["tasks"]:
+        result_code = None
+        result_string = None
+        task_id = task["taskId"]
+        # The revision type is packed with the object key as a pipe-delimited string.
+        obj_key, revision = parse.unquote_plus(task["s3Key"], encoding="utf-8").split("|")
+        bucket_name = task["s3BucketArn"].split(":")[-1]
 
-    logger.info("Got task: apply revision %s to %s.", revision, obj_key)
+        logger.info("Got task: apply revision %s to %s.", revision, obj_key)
 
-    try:
-        stanza_obj = s3.Bucket(bucket_name).Object(obj_key)
-        stanza = stanza_obj.get()["Body"].read().decode("utf-8")
-        if revision == "lower":
-            stanza = stanza.lower()
-        elif revision == "upper":
-            stanza = stanza.upper()
-        elif revision == "reverse":
-            stanza = stanza[::-1]
-        elif revision == "delete":
-            pass
-        else:
-            raise TypeError(f"Can't handle revision type '{revision}'.")
+        try:
+            stanza_obj = s3.Bucket(bucket_name).Object(obj_key)
+            stanza = stanza_obj.get()["Body"].read().decode("utf-8")
+            if revision == "lower":
+                stanza = stanza.lower()
+            elif revision == "upper":
+                stanza = stanza.upper()
+            elif revision == "reverse":
+                stanza = stanza[::-1]
+            elif revision == "delete":
+                pass
+            else:
+                raise TypeError(f"Can't handle revision type '{revision}'.")
 
-        if revision == "delete":
-            stanza_obj.delete()
-            result_string = f"Deleted stanza {stanza_obj.key}."
-        else:
-            stanza_obj.put(Body=bytes(stanza, "utf-8"))
-            result_string = (
-                f"Applied revision type '{revision}' to " f"stanza {stanza_obj.key}."
-            )
+            if revision == "delete":
+                stanza_obj.delete()
+                result_string = f"Deleted stanza {stanza_obj.key}."
+            else:
+                stanza_obj.put(Body=bytes(stanza, "utf-8"))
+                result_string = (
+                    f"Applied revision type '{revision}' to " f"stanza {stanza_obj.key}."
+                )
 
-        logger.info(result_string)
-        result_code = "Succeeded"
-    except ClientError as error:
-        if error.response["Error"]["Code"] == "NoSuchKey":
-            result_code = "Succeeded"
-            result_string = (
-                f"Stanza {obj_key} not found, assuming it was deleted "
-                f"in an earlier revision."
-            )
             logger.info(result_string)
-        else:
-            result_code = "PermanentFailure"
-            result_string = (
-                f"Got exception when applying revision type '{revision}' "
-                f"to {obj_key}: {error}."
+            result_code = "Succeeded"
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "NoSuchKey":
+                result_code = "Succeeded"
+                result_string = (
+                    f"Stanza {obj_key} not found, assuming it was deleted "
+                    f"in an earlier revision."
+                )
+                logger.info(result_string)
+            else:
+                result_code = "PermanentFailure"
+                result_string = (
+                    f"Got exception when applying revision type '{revision}' "
+                    f"to {obj_key}: {error}."
+                )
+                logger.exception(result_string)
+        finally:
+            results.append(
+                {
+                    "taskId": task_id,
+                    "resultCode": result_code,
+                    "resultString": result_string,
+                }
             )
-            logger.exception(result_string)
-    finally:
-        results.append(
-            {
-                "taskId": task_id,
-                "resultCode": result_code,
-                "resultString": result_string,
-            }
-        )
     return {
         "invocationSchemaVersion": invocation_schema_version,
         "treatMissingKeysAs": "PermanentFailure",
@@ -417,6 +421,7 @@ The following tutorial presents complete end-to-end procedures for some Batch Op
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the job requirements list named the action parameter `LambdaInvokeFunction`; the `JobOperation` member (and the CLI example) is `LambdaInvoke`. The CLI example lacked line-continuation backslashes, so they were added to every line except the last. In it, `JobManifestLocation.ObjectArn` must be the manifest object ARN including its key (`arn:aws:s3:::<bucket>/<key>`), not the bucket ARN. In the example request, `s3BucketArn` is an S3 bucket ARN, which has no Region or account ID (`arn:aws:s3:::amzn-s3-demo-bucket1`); the Python examples take the bucket name from the last `:`-separated field. In the example response, the quote after `Mary Major` in `resultString` is escaped so the JSON is valid.
+- Adapted (not in the official docs): the two Python handlers iterate over every entry of `event["tasks"]` and return one result per `taskId`, instead of processing only `event["tasks"][0]`; with `treatMissingKeysAs` set to `PermanentFailure`, any task left without a result would otherwise fail.
 - The example Lambda IAM policy uses `"Resource": "*"` with `s3:GetObject`, `s3:GetObjectVersion`, `s3:PutObject`, and `lambda:InvokeFunction`. It is intentionally broad as an example; narrow `Resource` to the specific bucket and function ARNs before real use.
 - The example Python function calls `delete_object` with a `VersionId`, which permanently removes that object version (here, a delete marker) from the bucket. Run it only against a bucket and manifest that you have checked.
 - This page covers only AWS Lambda invoked by S3 Batch Operations; for other serverless runtimes see the cloudflare-workers, vercel, and gcp-run skills.

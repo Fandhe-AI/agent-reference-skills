@@ -55,7 +55,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
         "s3:RestoreObject"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket1}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/*"
       ]
     },
     {
@@ -65,7 +65,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
         "s3:GetObjectVersion"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket2}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket2}}/*"
       ]
     },
     {
@@ -74,7 +74,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
         "s3:PutObject"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket3}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket3}}/*"
       ]
     }
   ]

@@ -478,7 +478,7 @@ Use this policy if you're trying to use the **Compute checksum** operation with 
         "s3:RestoreObject"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket1}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/*"
       ]
     },
     {
@@ -488,7 +488,7 @@ Use this policy if you're trying to use the **Compute checksum** operation with 
         "s3:GetObjectVersion"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket2}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket2}}/*"
       ]
     },
     {
@@ -497,7 +497,7 @@ Use this policy if you're trying to use the **Compute checksum** operation with 
         "s3:PutObject"
       ],
       "Resource": [
-        "arn:aws:s3:::{{{{amzn-s3-demo-bucket3}}}}/*"
+        "arn:aws:s3:::{{amzn-s3-demo-bucket3}}/*"
       ]
     }
   ]
