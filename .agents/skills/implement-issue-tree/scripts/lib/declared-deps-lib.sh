@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # declared-deps-lib.sh — declared-deps.sh の jq フィルタと入力検証だけを持つ定義（source 専用）
 #
-# 役割: 1) イシュー本文から依存宣言を抽出する jq フィルタ（dd_filter）、2) gh api rate_limit の jq（DD_RATE_LIMIT_JQ）、
+# 役割: 1) イシュー本文から依存宣言を抽出する jq フィルタ（dd_filter）、2) gh api rate_limit の jq（DD_RATE_LIMIT_JQ・core と graphql の 2 軸）と GraphQL 一括取得のクエリ・包み（dd_gql_query・dd_gql_jq）、
 #       3) 番号の並び・リポジトリ・兄弟のタスク ID の表の検証関数
 # - スクリプトに置く理由: プロンプトで転記するとバックスラッシュが半減し（`\\b` が `\b` になる）、判定が黙って壊れる。run-verified.sh のハッシュで内容を固定する
 # - エスケープ: フィルタは引用符つきヒアドキュメント（<<'JQ'）で置く。書いたバックスラッシュがそのまま jq（gojq）の文字列リテラルになる。基準の文字列との一致は tests/declared-deps-script.test.mjs が固定する
@@ -81,9 +81,28 @@ DD_JQ_HEAD=${DD_JQ_HEAD% }
 DD_JQ_TAIL=${DD_JQ_TAIL//$'\n'/ }
 DD_JQ_TAIL=${DD_JQ_TAIL% }
 
-# gh api rate_limit の core 枠を読む jq。レート制限の復帰時刻と待ち秒数だけを出す（単一引用符・バックスラッシュを含まない）。
+# gh api rate_limit の core 枠と graphql 枠を読む jq。残量の少ない軸を {remaining, resetAt, waitSeconds} で出す（単一引用符・バックスラッシュを含まない）。
+# どちらかが 0 なら 0 の軸のうち復帰が最も遅いもの（待たせる先）、そうでなければ remaining が最小の軸（同数なら復帰の早い方）。
 # shellcheck disable=SC2034  # source 元（declared-deps.sh）が使う
-DD_RATE_LIMIT_JQ='.resources.core | {remaining, resetAt: (.reset | todate), waitSeconds: ([.reset - now, 0] | max | ceil)}'
+DD_RATE_LIMIT_JQ='.resources | [.core, .graphql] as $a | (([$a[] | select(.remaining == 0)] | sort_by(.reset) | .[-1]) // ($a | sort_by([.remaining, .reset]) | .[0])) | {remaining, resetAt: (.reset | todate), waitSeconds: ([.reset - now, 0] | max | ceil)}'
+
+# 本文の一括取得（GraphQL のエイリアス i<N>: issue(number:N)）。$1 = dd_valid_numbers を通した番号のカンマ区切り。クエリを stdout へ（owner・name は変数で渡す）。
+dd_gql_query() {
+  local n body=''
+  local IFS=,
+  # shellcheck disable=SC2086  # 数字とカンマだけと確かめたあとの意図した単語分割
+  for n in $1; do body="${body}i${n}:issue(number:${n}){number body} "; done
+  printf 'query($owner:String!,$name:String!){repository(owner:$owner,name:$name){%s}}' "${body}"
+}
+
+# 一括取得の応答から、番号の並びの順に dd_filter を適用する jq（gh api --jq へ渡す。gojq で評価され、フィルタ本体は 1 件ずつの取得と同じ文字列）。
+# 先に全エイリアスを検査し、errors・data の欠落・null の issue・番号の不一致・body の型の崩れが 1 件でもあれば出力を始めずに error にする（呼び出し側は 1 件ずつの取得へ倒れる）。
+# $1 = 番号のカンマ区切り、$2 = 兄弟のタスク ID の表（dd_filter と同じ）。包みに単一引用符・バックスラッシュ・\uXXXX を入れない。
+dd_gql_jq() {
+  printf '%s%s%s %s %s' \
+    'if (.errors // null) != null then error("errors") else . end | .data.repository as $dd_r | [' "$1" '] as $dd_ns | if ($dd_r | type) != "object" or ([$dd_ns[] | . as $dd_n | $dd_r["i" + ($dd_n | tostring)] | select((type == "object" and has("body") and .number == $dd_n and ((.body | type) == "string" or (.body | type) == "null")) | not)] | length) > 0 then error("bad") else . end | $dd_ns[] | . as $dd_n | $dd_r["i" + ($dd_n | tostring)] |' \
+    "$(dd_filter "$2")" ''
+}
 
 # 兄弟のタスク ID の表がないときの既定
 # shellcheck disable=SC2034  # source 元が使う

@@ -17,6 +17,8 @@
 #     今回の Phase 行へ置き換える位置として awk が読む。`## 運用` 見出しは Phase セクションの挿入位置。
 #     文言を変えるときは Step 3 の雛形とテスト (n) を合わせて直す。
 #
+# 読み取り: 起点以下の sub-issues は tree_prefetch が GraphQL でまとめて読む（失敗時は list_subs の REST。tree-lib.sh）。
+#
 # 不変条件:
 #   - Phase 行・セクションは実ツリーからのみ生成し、タイトルは非信頼データとして無害化する（CELL）。
 #   - 最終本文にプレースホルダーが残る・検査に失敗する場合は gh issue edit を呼ばない（fail-closed）。
@@ -117,6 +119,8 @@ NEW_BODY="$(printf '<!-- granularity: %s -->\n' "${GRANULARITY}"; printf '%s\n' 
 # 今回の Phase 行（PHASE_ROW）と「### Phase N: ...」セクション（PHASE_SECTION）を実ツリーから生成する
 PTITLE=$(gh issue view "${PHASE_NUMBER}" ${GH_REPO_ARGS[@]+"${GH_REPO_ARGS[@]}"} --json title --jq ".title | ${CELL}") \
   || die 1 "Phase 親 #${PHASE_NUMBER} を取得できません。中止します。"
+# 読み取り専用の経路なので、Phase 親以下を GraphQL でまとめて先読みする（失敗しても REST で読む）
+tree_prefetch "${PHASE_NUMBER}" ${LS_ARGS[@]+"${LS_ARGS[@]}"}
 ALL_CHILDREN=$(list_subs "${PHASE_NUMBER}" ${LS_ARGS[@]+"${LS_ARGS[@]}"}) \
   || die 1 "Phase 親 #${PHASE_NUMBER} の sub-issues を取得できません。中止します。"
 # jq が失敗（API 応答の形が想定外）したまま空値で Phase 行・セクションを作ると、既存本文を誤内容で

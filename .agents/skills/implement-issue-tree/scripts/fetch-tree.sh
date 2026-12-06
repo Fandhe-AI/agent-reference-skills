@@ -4,7 +4,7 @@
 #   bash fetch-tree.sh --nonce <nonce> --root <親イシュー番号> [--repo <owner/repo>]   取得（既定）
 #   bash fetch-tree.sh --nonce <nonce> --page <P> --dir <封筒の dir>                  P ページ目（1 以上）の行と、そのページの封筒を出す
 #   bash fetch-tree.sh --release --dir <封筒の dir>                                    一時ディレクトリを片づける
-# 役割: 幅優先の取得（sub_issues のページ送り・closed ノードの貫通・siblingIndex の付与・件数の自己点検）を決定的にする。エージェントは標準出力を nodes へ書き写し封筒の値を転記するだけで、ホストが同じ定義で計算し直して照合する。1 ページ（20000 バイト）に収まらないツリーは全行を一時ファイルへ書き、取得モードは封筒だけを出す（行は --page で 1 ページごとに別のエージェントが読み、ページの封筒で照合してから連結する）
+# 役割: 幅優先の取得（sub_issues のページ送り・closed ノードの貫通・siblingIndex の付与・件数の自己点検）を決定的にする。主経路は GraphQL の階層ごとの一括取得（子を持つ親を最大 20 個ずつエイリアスで並べて 1 回で読む）、GraphQL が失敗・形の崩れのときは途中結果を捨てて REST の幅優先で最初から取り直す（REST の失敗は exit 5）。件数の不一致・番号の重複（exit 6）は取得経路によらずそのまま止める。エージェントは標準出力を nodes へ書き写し封筒の値を転記するだけで、ホストが同じ定義で計算し直して照合する。1 ページ（20000 バイト）に収まらないツリーは全行を一時ファイルへ書き、取得モードは封筒だけを出す（行は --page で 1 ページごとに別のエージェントが読み、ページの封筒で照合してから連結する）
 # 出力（取得モード。成功時のみ・失敗時は何も出さない）: TSV 行 number TAB parent TAB siblingIndex TAB state TAB subIssuesTotal TAB title TAB optinTests（発見順。ルートは parent 0・siblingIndex 0。title は制御文字を半角スペースへ置換した表示形。
 #   optinTests は本文の optin-tests 宣言を正規化した compact JSON〔open ノードだけ・無ければ `[]`。抽出と上限は lib/fetch-tree-lib.sh の FT_JQ_OPTIN〕）に続けて封筒。ページ数 2 以上は封筒 1 行だけ
 # 封筒 payload: {count, dir, inputSha256, nodesSha256, optinSha256, pages, repo, structSha256, taskIdSha256, tsvSha256}（キー昇順。ページ数 1 は dir・tsvSha256 を含まない）。各ダイジェストの定義は lib/fetch-tree-lib.sh
@@ -12,7 +12,7 @@
 # --page モードの出力: 指定ページの TSV 行 + そのページだけの封筒 1 行（payload は {count, inputSha256 = sha256("fetch-tree-page\n" + tsvSha256 + "\n" + P), nodesSha256, optinSha256, page, structSha256, taskIdSha256}。ダイジェストはそのページの行だけに対する値）
 # 終了コード: 0 成功 / 2 使い方の誤り・--page の範囲外 / 3 封筒を作れない（sha256sum / shasum か jq が無い）/ 4 一時ディレクトリ・ファイルの作成・読み出し・--dir の検証の失敗（tree.tsv 以外の項目の混入は件数だけを出して区別し、--release でも片づけず残す）/
 #   5 gh の失敗・応答が想定外の形（gh は HTTP エラー本文も標準出力へ出すため終了コードで判定する）/ 6 不完全（子の件数が subIssuesTotal と一致しない・番号の重複）/ 7 ページ数が MAX_PAGES を超える（親の分け方の案内を標準エラーへ出す）。標準エラーは固定語彙と番号だけ（title など外部由来の文字列は出さない）
-# 副作用: gh api GET のみ。ページ数 2 以上のときだけ TMPDIR（無ければ /tmp）に専用ディレクトリ iit-tree.XXXXXX を 1 つ作り（umask 077）、全行を tree.tsv に書く。削除は --release だけで tree.tsv の rm -f と rmdir しか行わない（再帰削除を持たない）。--dir は名前・所有者・シンボリックリンクでないこと・中身を検証してから使う
+# 副作用: gh api の GET と GraphQL の query（読み取り）のみ。失敗時に gh が標準出力へ出す生の応答（本文を含み得る）は変数で受けて捨て、どこにも出さない。ページ数 2 以上のときだけ TMPDIR（無ければ /tmp）に専用ディレクトリ iit-tree.XXXXXX を 1 つ作り（umask 077）、全行を tree.tsv に書く。削除は --release だけで tree.tsv の rm -f と rmdir しか行わない（再帰削除を持たない）。--dir は名前・所有者・シンボリックリンクでないこと・中身を検証してから使う
 # 限界: 約 4,500 ノード相当（MAX_PAGES = 30）を超えるツリーは exit 7。Phase の親など直下の子を親にして分けて実行する。互換: macOS（bash 3.2）と Linux
 
 set -u
@@ -129,46 +129,31 @@ def row($parent; $sib):
   then [(.number | tostring), ($parent | tostring), ($sib | tostring), .state, (.sub_issues_summary.total | tostring), (.title | disp), (optin_list | tojson)] | join("\t")
   else error("bad-node") end;'
 
-# ルート
-root_json=$(gh api "${base}/issues/${root}" 2>/dev/null) || { echo "fetch-tree: gh 失敗（ルート #${root}）" >&2; exit 5; }
-root_row=$(printf '%s' "${root_json}" | jq -r --argjson r "${root}" "${JQ_ROW}"' if .number == $r then row(0; 0) else error("root-mismatch") end' 2>/dev/null) \
-  || { echo "fetch-tree: ルートの応答が想定外の形（#${root}）" >&2; exit 5; }
-
-# ツリーのリポジトリ。--repo があればその値、無ければルートの repository_url（…/repos/OWNER/REPO）の末尾 2 成分。
-# 取れない・形が違うときは応答が想定外として止める（空のまま出して、ホストが別のリポジトリを走査する経路を作らない）
-if [ -n "${repo}" ]; then
-  tree_repo=${repo}
-else
-  tree_repo=$(printf '%s' "${root_json}" | jq -r '.repository_url | if type == "string" then split("/") | .[-2:] | join("/") else error("bad-url") end' 2>/dev/null) \
-    && valid_repo "${tree_repo}" || { echo "fetch-tree: ルートの repository_url が想定外の形（#${root}）" >&2; exit 5; }
-fi
-
-rows="${root_row}"
-seen=" ${root} "
+rows=""
+seen=""
 pending=""
-rtotal=$(printf '%s' "${root_row}" | cut -f5)
-[ "${rtotal}" = "0" ] || pending="${root}"
-totals=" ${root}:${rtotal} "
+totals=""
+root_row=""
+tree_repo=""
+rest_mode=0
 
-while [ -n "${pending}" ]; do
-  n=${pending%% *}
-  if [ "${pending}" = "${n}" ]; then pending=""; else pending=${pending#* }; fi
+# 親 $1 の子（REST 形の配列を並べた応答 $2）を 1 件ずつ検証して rows / seen / totals / pending へ足す。
+# 戻り値: 0 成功 / 5 応答が想定外の形（rest_mode=1 のときだけ標準エラーへ）/ 6 件数の不一致・番号の重複（標準エラーへ）
+ft_take_kids() {
+  local n=$1 resp=$2 expected kids actual=0 line cnum ctot
   expected=${totals#*" ${n}:"}
   expected=${expected%% *}
-  resp=$(gh api --paginate "${base}/issues/${n}/sub_issues?per_page=100" 2>/dev/null) \
-    || { echo "fetch-tree: gh 失敗（sub_issues #${n}）" >&2; exit 5; }
   kids=$(printf '%s' "${resp}" | jq -s -r --argjson p "${n}" "${JQ_ROW}"'
     (add // []) as $a | if ($a | type) != "array" then error("not-array") else . end
     | range(0; $a | length) as $i | $a[$i] | row($p; $i)' 2>/dev/null) \
-    || { echo "fetch-tree: sub_issues の応答が想定外の形（#${n}）" >&2; exit 5; }
-  actual=0
+    || { [ "${rest_mode}" = 0 ] || echo "fetch-tree: sub_issues の応答が想定外の形（#${n}）" >&2; return 5; }
   if [ -n "${kids}" ]; then
     while IFS= read -r line; do
       actual=$((actual + 1))
       cnum=$(printf '%s' "${line}" | cut -f1)
       ctot=$(printf '%s' "${line}" | cut -f5)
       case "${seen}" in
-        *" ${cnum} "*) echo "fetch-tree: 番号の重複（#${cnum}、親 #${n}）" >&2; exit 6 ;;
+        *" ${cnum} "*) echo "fetch-tree: 番号の重複（#${cnum}、親 #${n}）" >&2; return 6 ;;
       esac
       seen="${seen}${cnum} "
       totals="${totals}${cnum}:${ctot} "
@@ -178,8 +163,136 @@ while [ -n "${pending}" ]; do
 ${kids}
 EOF_KIDS
   fi
-  ft_count_ok "${expected}" "${actual}" || { echo "fetch-tree: 子の件数が subIssuesTotal と不一致（#${n} 期待 ${expected} 実際 ${actual}）" >&2; exit 6; }
-done
+  ft_count_ok "${expected}" "${actual}" || { echo "fetch-tree: 子の件数が subIssuesTotal と不一致（#${n} 期待 ${expected} 実際 ${actual}）" >&2; return 6; }
+  return 0
+}
+
+# ルートの行を作って状態を初期化する。$1 = ルートの REST 形の JSON。失敗は 1。
+ft_start_root() {
+  root_row=$(printf '%s' "$1" | jq -r --argjson r "${root}" "${JQ_ROW}"' if .number == $r then row(0; 0) else error("root-mismatch") end' 2>/dev/null) || return 1
+  rows="${root_row}"
+  seen=" ${root} "
+  pending=""
+  local rtotal
+  rtotal=$(printf '%s' "${root_row}" | cut -f5)
+  [ "${rtotal}" = "0" ] || pending="${root}"
+  totals=" ${root}:${rtotal} "
+}
+
+# gh api graphql（読み取りの query だけ）。$1 = クエリ、$2 = カーソル（任意・変数 c0）。応答は標準出力へ。失敗時の標準出力は呼び出し側が変数で受けて捨てる（本文を含み得る）。
+ft_gql() {
+  local q=$1 c=${2-}
+  if [ -n "${repo}" ]; then
+    if [ -n "${c}" ]; then gh api graphql -f query="${q}" -f owner="${repo%%/*}" -f name="${repo#*/}" -f c0="${c}" 2>/dev/null </dev/null
+    else gh api graphql -f query="${q}" -f owner="${repo%%/*}" -f name="${repo#*/}" 2>/dev/null </dev/null; fi
+  else
+    if [ -n "${c}" ]; then gh api graphql -f query="${q}" -F owner='{owner}' -F name='{repo}' -f c0="${c}" 2>/dev/null </dev/null
+    else gh api graphql -f query="${q}" -F owner='{owner}' -F name='{repo}' 2>/dev/null </dev/null; fi
+  fi
+}
+
+# 親 1 件の子を全ページ読む。$1 = 親番号、$2 = 1 ページ目の hasNextPage、$3 = そのカーソル（先頭の c を除いた値）、$4 = 1 ページ目の子。結果の子の配列の連結を gql_kids へ。失敗は 1。
+ft_gql_more() {
+  local n=$1 more=$2 cur=$3 resp line gp ghn gcur gr gs gi guard=0
+  gql_kids=$4
+  while [ "${more}" = "true" ]; do
+    guard=$((guard + 1))
+    [ "${guard}" -le 50 ] && ft_gql_cursor_ok "${cur}" || return 1
+    resp=$(ft_gql "$(ft_gql_query cont "${n}")" "${cur}") || return 1
+    line=$(printf '%s' "${resp}" | jq -r --argjson nums "[${n}]" --argjson root false "${FT_JQ_GQL}" 2>/dev/null) || return 1
+    IFS=$'\t' read -r gp ghn gcur gr gs gi <<EOF_L
+${line}
+EOF_L
+    [ "${gp}" = "${n}" ] && [ "${gr}" = "-" ] && [ "${gs}" = "-" ] && [ -n "${gi}" ] || return 1
+    gql_kids="${gql_kids}${nl}${gi}"
+    gcur=${gcur#c}
+    [ "${gcur}" != "${cur}" ] || return 1
+    more=${ghn}
+    cur=${gcur}
+  done
+}
+
+# 主経路: GraphQL の階層ごとの一括取得。戻り値: 0 成功 / 1 取得できない・応答が想定外（REST で取り直す。途中の結果は呼び出し側が捨てる）。件数の不一致・番号の重複は exit 6
+# 親の処理順（待ち行列の先頭から・子は親ごとに全ページ → 連結）は、1 親ずつ順に取る REST 経路と同じ行順・同じ siblingIndex になる
+ft_walk_gql() {
+  local resp line gp ghn gcur grepo gself gi batch rest n k i nums rc
+  resp=$(ft_gql "$(ft_gql_query root "${root}")") || return 1
+  line=$(printf '%s' "${resp}" | jq -r --argjson nums "[${root}]" --argjson root true "${FT_JQ_GQL}" 2>/dev/null) || return 1
+  IFS=$'\t' read -r gp ghn gcur grepo gself gi <<EOF_L
+${line}
+EOF_L
+  [ "${gp}" = "${root}" ] && [ -n "${gi}" ] && [ "${gself}" != "-" ] || return 1
+  ft_start_root "${gself}" || return 1
+  if [ -n "${repo}" ]; then tree_repo=${repo}; else tree_repo=${grepo}; valid_repo "${tree_repo}" || return 1; fi
+  ft_gql_more "${root}" "${ghn}" "${gcur#c}" "${gi}" || return 1
+  if [ "${pending}" = "${root}" ]; then
+    pending=""
+    ft_take_kids "${root}" "${gql_kids}"; rc=$?
+    [ "${rc}" != 6 ] || exit 6
+    [ "${rc}" = 0 ] || return 1
+  fi
+  while [ -n "${pending}" ]; do
+    k=$(ft_batch_size "${pending}" "${totals}")
+    batch=""
+    rest=${pending}
+    i=0
+    while [ "${i}" -lt "${k}" ]; do
+      n=${rest%% *}
+      if [ "${rest}" = "${n}" ]; then rest=""; else rest=${rest#* }; fi
+      batch="${batch:+${batch} }${n}"
+      i=$((i + 1))
+    done
+    pending=${rest}
+    resp=$(ft_gql "$(ft_gql_query children "${batch}")") || return 1
+    nums="[$(printf '%s' "${batch}" | tr ' ' ',')]"
+    line=$(printf '%s' "${resp}" | jq -r --argjson nums "${nums}" --argjson root false "${FT_JQ_GQL}" 2>/dev/null) || return 1
+    resp=""
+    rest=${batch}
+    while IFS=$'\t' read -r gp ghn gcur grepo gself gi; do
+      n=${rest%% *}
+      if [ "${rest}" = "${n}" ]; then rest=""; else rest=${rest#* }; fi
+      [ "${gp}" = "${n}" ] && [ "${grepo}" = "-" ] && [ -n "${gi}" ] || return 1
+      ft_gql_more "${n}" "${ghn}" "${gcur#c}" "${gi}" || return 1
+      ft_take_kids "${n}" "${gql_kids}"; rc=$?
+      [ "${rc}" != 6 ] || exit 6
+      [ "${rc}" = 0 ] || return 1
+    done <<EOF_B
+${line}
+EOF_B
+    [ -z "${rest}" ] || return 1
+  done
+  return 0
+}
+
+# 予備経路: REST の幅優先（gh の失敗・応答の形の崩れは exit 5）。主経路が使えないとき最初から取り直す。
+ft_walk_rest() {
+  local root_json n resp rc
+  rest_mode=1
+  root_json=$(gh api "${base}/issues/${root}" 2>/dev/null) || { echo "fetch-tree: gh 失敗（ルート #${root}）" >&2; exit 5; }
+  ft_start_root "${root_json}" || { echo "fetch-tree: ルートの応答が想定外の形（#${root}）" >&2; exit 5; }
+  # ツリーのリポジトリ。--repo があればその値、無ければルートの repository_url（…/repos/OWNER/REPO）の末尾 2 成分。
+  # 取れない・形が違うときは応答が想定外として止める（空のまま出して、ホストが別のリポジトリを走査する経路を作らない）
+  if [ -n "${repo}" ]; then
+    tree_repo=${repo}
+  else
+    tree_repo=$(printf '%s' "${root_json}" | jq -r '.repository_url | if type == "string" then split("/") | .[-2:] | join("/") else error("bad-url") end' 2>/dev/null) \
+      && valid_repo "${tree_repo}" || { echo "fetch-tree: ルートの repository_url が想定外の形（#${root}）" >&2; exit 5; }
+  fi
+  while [ -n "${pending}" ]; do
+    n=${pending%% *}
+    if [ "${pending}" = "${n}" ]; then pending=""; else pending=${pending#* }; fi
+    resp=$(gh api --paginate "${base}/issues/${n}/sub_issues?per_page=100" 2>/dev/null) \
+      || { echo "fetch-tree: gh 失敗（sub_issues #${n}）" >&2; exit 5; }
+    ft_take_kids "${n}" "${resp}"; rc=$?
+    [ "${rc}" = 0 ] || exit "${rc}"
+  done
+}
+
+if ! ft_walk_gql; then
+  echo "fetch-tree: GraphQL で取得できなかったため REST で取り直す" >&2
+  rows=""
+  ft_walk_rest
+fi
 
 count=$(printf '%s\n' "${rows}" | grep -c '')
 

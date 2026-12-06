@@ -46,6 +46,11 @@
 # --old-parent の同時指定は引数の誤り（exit 1）。body が判定できない形（キー欠落・文字列でも null でもない）は exit 2。
 # 検出は緩く、本文のどこかにリテラルがあれば該当とする（迷えば紐付けない側）。
 #
+# 書き込みの間隔: DELETE・POST・補償 POST の直前に、環境変数 WRITE_INTERVAL_SEC（0〜60 の整数・既定 1）の秒数だけ待つ
+# （GitHub のコンテンツ作成の二次制限への配慮。0 は待たない・テスト専用）。不正な値は API を呼ぶ前に exit 1（無変更）。
+# 書き込む前に止まる経路（already-attached・exit 6・7 等）では待たない。DELETE と POST の間で孤児になっている時間が
+# 間隔の分だけ伸びる。DELETE 後の待ちに失敗しても POST へ進む（止まると孤児が残る）。
+#
 # 終了コードと stdout 最終行（result=<state> ...）は skills/update-issue-tree/SKILL.md の
 # 「付け替えスクリプトの呼び出し規約」節を正とする。呼び出し側は非ゼロ終了を 1 件も握り潰さず、
 # 完了レポートの「要確認事項」へ記載すること。
@@ -153,6 +158,27 @@ else
   # gh api の {owner}/{repo} は gh 自身が cwd の git remote から解決するプレースホルダ
   REPO_PATH="{owner}/{repo}"
 fi
+
+# 書き込みどうしの間隔（秒）。字句（1〜2 桁の数字）で検査してから算術に使う。不正なら API を呼ぶ前に exit 1（無変更）
+WRITE_INTERVAL="${WRITE_INTERVAL_SEC-1}"
+[[ -n "${WRITE_INTERVAL}" ]] || WRITE_INTERVAL=1
+if ! [[ "${WRITE_INTERVAL}" =~ ^[0-9]{1,2}$ ]] || (( 10#${WRITE_INTERVAL} > 60 )); then
+  echo "エラー: WRITE_INTERVAL_SEC は 0〜60 の整数で指定する（既定 1。0 は待たないのでテスト専用）。何も変更していない" >&2
+  exit 1
+fi
+WRITE_INTERVAL=$((10#${WRITE_INTERVAL}))
+
+# 書き込み（DELETE・POST・補償 POST）の直前に WRITE_INTERVAL 秒待つ（GitHub の二次制限への配慮）。
+# 前の書き込みの時刻は追わず毎回待つので、Step 3/4 のループで続けて呼んでも各書き込みの前に間隔が入る。
+# 待てなければ 1 を返す。DELETE 済みで POST・補償 POST に進む前の呼び出しは、失敗しても止まらず警告だけで書き込む
+# （止まると孤児が残る）。その代償として、DELETE と POST の間で孤児でいる時間が間隔の分だけ伸びる
+write_gap() {
+  [[ "${WRITE_INTERVAL}" -gt 0 ]] || return 0
+  if ! sleep "${WRITE_INTERVAL}"; then
+    echo "警告: 書き込みの間隔の待機（sleep ${WRITE_INTERVAL}）に失敗した" >&2
+    return 1
+  fi
+}
 
 if ! command -v gh &> /dev/null; then
   echo "エラー: gh CLI がインストールされていません" >&2
@@ -603,7 +629,9 @@ recover_after_post_failure() {
     fi
 
     # 実測でも孤児（想定どおり DELETE のみ成立し POST が未達）と安定確認できた。
-    # 承認済みの操作の逆操作（旧親へ戻す）は承認範囲内であるため、ここでのみ補償 POST を撃つ
+    # 承認済みの操作の逆操作（旧親へ戻す）は承認範囲内であるため、ここでのみ補償 POST を撃つ。
+    # 孤児のまま止まらないよう、間隔の待ちに失敗しても撃つ
+    write_gap || true
     if ! COMP_POST_OUT=$(gh api --method POST "repos/${REPO_PATH}/issues/${CURRENT_PARENT}/sub_issues" -F "sub_issue_id=${ISSUE_ID}" 2>&1); then
       echo "エラー: 旧親 #${CURRENT_PARENT} への補償復旧 POST が失敗した" >&2
       echo "${COMP_POST_OUT}" >&2
@@ -987,6 +1015,7 @@ fi
 
 if [[ -z "${CURRENT_PARENT}" ]]; then
   # 孤児（どの親にも属していない）: DELETE を飛ばして POST のみ
+  write_gap || { echo "エラー: 書き込み前の待機に失敗したため何も変更していない" >&2; exit 2; }
   if ! POST_OUT=$(gh api --method POST "repos/${REPO_PATH}/issues/${NEW_PARENT}/sub_issues" -F "sub_issue_id=${ISSUE_ID}" 2>&1); then
     echo "${POST_OUT}" >&2
     if printf '%s' "${POST_OUT}" | grep -qi "only have one parent"; then
@@ -1005,6 +1034,7 @@ else
   # DELETE のパスは単数形 sub_issue（複数形 sub_issues を渡すと 404 になり、旧親から
   # 外れないまま POST して「Sub issue may only have one parent」で必ず失敗する。GitHub 側の
   # 仕様上の単複非対称。POST 側は複数形 sub_issues のまま）
+  write_gap || { echo "エラー: 書き込み前の待機に失敗したため何も変更していない" >&2; exit 2; }
   if ! DEL_OUT=$(gh api --method DELETE "repos/${REPO_PATH}/issues/${CURRENT_PARENT}/sub_issue" -F "sub_issue_id=${ISSUE_ID}" 2>&1); then
     echo "エラー: 旧親 #${CURRENT_PARENT} からの取り外しに失敗した" >&2
     echo "${DEL_OUT}" >&2
@@ -1017,6 +1047,8 @@ else
     recover_after_delete_failure
   fi
 
+  # DELETE は成立済み。待ちに失敗しても POST へ進む（ここで止まると孤児のまま残る）
+  write_gap || true
   if ! POST_OUT=$(gh api --method POST "repos/${REPO_PATH}/issues/${NEW_PARENT}/sub_issues" -F "sub_issue_id=${ISSUE_ID}" 2>&1); then
     echo "エラー: 新親 #${NEW_PARENT} への紐付けに失敗した" >&2
     echo "${POST_OUT}" >&2

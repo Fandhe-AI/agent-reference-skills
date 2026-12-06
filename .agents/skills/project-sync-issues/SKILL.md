@@ -243,13 +243,14 @@ gh pr list --state open --json number,url,title --limit 999
 
 #### Step B-6: 同期を実行する
 
-Step B-5 で承認を得たら、更新・追加を実行する。
+Step B-5 で承認を得たら、更新・追加を 1 件ずつ直列に（各書き込みの前に `sleep 1` 以上を置いて）実行する。
 
 ```bash
-# フィールドメタデータを取得
+# フィールドメタデータを取得（読み取りなので待たない）
 gh project field-list <number> --owner <owner> --format json
 
 # ステータス更新
+sleep 1
 gh project item-edit \
   --id <item-id> \
   --field-id <status-field-id> \
@@ -257,6 +258,7 @@ gh project item-edit \
   --single-select-option-id <option-id>
 
 # 新規追加
+sleep 1
 gh project item-add <number> \
   --owner <owner> \
   --url <issue-or-pr-url> \
@@ -279,6 +281,7 @@ gh project item-add <number> \
 - **PR ライフサイクル:** ビルトインワークフローは closed/merged のみ対応。opened→In Progress, review_requested→In Review は Actions でのみ自動化可能
 - **プライベートリポジトリ:** org の Settings → Actions → General でプライベートリポジトリからの Action 共有を許可する必要あり
 - 手動補正モードは同期前にユーザーの確認を得る（Step B-5 の確認を参照）
+- **書き込みの間隔と二次制限:** 書き込み（手動補正モードの `gh project item-edit`・`item-add`）は 1 件ずつ直列に実行し、各コマンドの前に `sleep 1` 以上を置く（`&` や `xargs -P` で並列にしない。GitHub のコンテンツ作成の二次制限は毎分 80 件・毎時 500 件）。二次制限の応答（HTTP 403・429 でメッセージに `secondary rate limit` を含む）を受けたら、そこで止め、完了した件を控える。`retry-after` があればその秒数、無ければ 60 秒以上待つ。結果が分からない件は `gh project item-list` で実物を確かめ、未完了の分だけを再開する（二重に作らない）。毎時 500 件を超える量は時間を分ける
 - DraftIssue タイプのアイテムは同期対象外（実 Issue が存在しないため）
 - ネットワークを要する（主に API 経由。後述の「sandbox 環境での実行」節を参照）
 - **サードパーティ action は必ずコミット SHA で固定する**: `@main` / `@vN` 等の可動参照は生成しない。上流のタグ付け替え・ブランチ改変が未検証のまま流れ込むサプライチェーンリスクを避けるため（SHA 更新時は差分を確認してから更新する）。**`Fandhe-AI/actions/*`（内製 action）は `@latest` 参照とする**（組織内で管理・レビューされるため。オーナー決定）

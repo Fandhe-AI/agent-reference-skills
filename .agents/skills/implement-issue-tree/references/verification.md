@@ -10,7 +10,7 @@
 
 ```bash
 # 全子孫（ひ孫以下を含む）を最下層まで再帰して状態を確認する。
-# preview-tree.sh は 100 件超のページングと循環保護付きで全ノードを辿り、各ノードの [open]/[closed] を表示する。
+# preview-tree.sh は fetch-tree.sh（GraphQL の一括取得・REST の予備・件数と番号重複の自己点検）で全ノードを取得し、各ノードの [open]/[closed] を post-order で表示する。取得に失敗・循環や重複のときは終了コードを伝えて表を出さない。
 bash skills/implement-issue-tree/scripts/preview-tree.sh <parent>
 
 # 手動で確認する場合: 直下を取得し、sub_issues_summary.total > 0 の子について同じ呼び出しを繰り返す

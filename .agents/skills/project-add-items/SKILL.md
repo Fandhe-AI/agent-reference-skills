@@ -69,9 +69,10 @@ gh project field-list <number> --owner <owner> --format json
 
 ### Step 4: アイテムを一括作成する
 
-抽出した各アイテムに対して:
+抽出した各アイテムに対して、1 件ずつ直列に（各書き込みの前に `sleep 1` 以上を置いて）実行する:
 
 ```bash
+sleep 1
 gh project item-create <number> \
   --owner <owner> \
   --title "<タイトル>" \
@@ -83,10 +84,11 @@ gh project item-create <number> \
 
 ### Step 5: フィールド値を設定する
 
-各アイテムに対してフィールド値を設定:
+各アイテムに対してフィールド値を設定する。`item-edit` も書き込みなので、1 回ごとに `sleep 1` 以上を置く（1 アイテムで最大 3 回）:
 
 ```bash
 # Priority を設定
+sleep 1
 gh project item-edit \
   --id <item-id> \
   --field-id <priority-field-id> \
@@ -94,6 +96,7 @@ gh project item-edit \
   --single-select-option-id <option-id>
 
 # Size を設定
+sleep 1
 gh project item-edit \
   --id <item-id> \
   --field-id <size-field-id> \
@@ -101,6 +104,7 @@ gh project item-edit \
   --single-select-option-id <option-id>
 
 # Status を設定（デフォルト: Todo）
+sleep 1
 gh project item-edit \
   --id <item-id> \
   --field-id <status-field-id> \
@@ -122,7 +126,7 @@ gh project item-edit \
 - 大量のアイテム（20件以上）を作成する場合は、件数を示してからバッチ実行する。ユーザーに確認し、明示的な返答を待つ。「この Issue をプロジェクトに追加して」等、このスキルを起動する依頼そのものは、この確認の承認にならない。起動時の指示にこの確認を省くことの明示（例: 「確認なしで進めてよい」）が含まれている場合に限り、確認を省いて続行してよい。承認が無く対話もできない環境では、書き込みをせず確認事項を報告して止める。
 - ソースの形式が不明な場合はユーザーに確認する（Step 1 と同じ扱い）
 - フィールド値がプロジェクトのオプションに一致しない場合はスキップして警告する
-- GitHub API レート制限に注意し、必要に応じてバッチサイズを調整する
+- **書き込みの間隔と二次制限:** 書き込み（`gh project item-create`・`item-edit`）は 1 件ずつ直列に実行し、各コマンドの前に `sleep 1` 以上を置く（`&` や `xargs -P` で並列にしない。GitHub のコンテンツ作成の二次制限は毎分 80 件・毎時 500 件）。1 アイテムで `item-create` と `item-edit`（最大 3 回）が続くので、その回数を件数として数える。二次制限の応答（HTTP 403・429 でメッセージに `secondary rate limit` を含む）を受けたら、そこで止め、完了した件を控える。`retry-after` があればその秒数、無ければ 60 秒以上待つ。結果が分からない件は `gh project item-list` で実物を確かめ、未完了の分だけを再開する（二重に作らない）。毎時 500 件を超える量は時間を分ける
 - ネットワークを要する（主に API 経由。後述の「sandbox 環境での実行」節を参照）
 
 ## 検証

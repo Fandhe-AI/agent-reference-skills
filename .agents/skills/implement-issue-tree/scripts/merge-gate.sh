@@ -9,6 +9,7 @@
 #          required でない client-only の check-run / status・取得失敗 → server-enforcement-missing / integration_id が数値でない → issuer-unbound / 束縛した App の check-run が HEAD に未発行の required → checks-not-green（一過性）
 #   checks gh pr checks が 1 件以上あり全件 SUCCESS / NEUTRAL / SKIPPED でなければ checks-not-green（終了コード 8 = pending は一過性で err 0。それ以外の非 0・時間切れ・解析失敗は取得失敗 err 1）
 #   threads 未解決スレッド（GraphQL 全ページ）→ unresolved-threads、取得失敗は head-moved。mergeable: CONFLICTING → not-mergeable（UNKNOWN は止めない）
+#          取得元: rules / rulesets / apps / workflows / runs / trees は REST（毎回取り直す。gh の --cache は使わない）。check-runs・statuses・reviews は observe-pr.sh と同じ GraphQL のスナップショット（g0 で 1 回、external で 1 回）。スナップショットの head が view の HEAD と違えば head-moved（g0 / external の head-changed）
 #   external --external の App ごと。cursor はレビュー 0 件か CHANGES_REQUESTED → external-review-missing。その他は check-run 全件合格（でなければ checks-not-green）、0 件なら APPROVED 1 件以上かつ他の state 0 件（でなければ external-review-missing）。取得失敗は external-review-missing
 # --org-workflows [{path, sha}]: 宣言があるときだけ、規則が workflows だけで全 workflow が宣言と完全一致・詳細が Organization・active・bypass_actors 空の Organization ruleset を許し、宣言した workflow が HEAD で発行した成功の check-run を client-only から除く（sha の固定は ruleset の強制だけが根拠）。
 #   strict_required_status_checks_policy は読まない（意図的な非要件。ruleset-policy.md）
@@ -30,6 +31,9 @@ script_dir=$(cd "$(dirname "$0")" && pwd -P) || exit 2
 . "${script_dir}/lib/base-merge-lib.sh" || exit 3
 # shellcheck source=lib/merge-gate-lib.sh
 . "${script_dir}/lib/merge-gate-lib.sh" || exit 3
+# SNAPSHOT_QUERY・snapshot_page・snapshot_review_states（check-runs・statuses・reviews を GraphQL 1 回で取る。observe-pr.sh と共有する）
+# shellcheck source=lib/observe-snapshot-lib.sh
+. "${script_dir}/lib/observe-snapshot-lib.sh" || exit 3
 
 usage() {
   echo "使い方: merge-gate.sh --nonce N --pr NUM --base BRANCH [--repo O/R] [--expect-sha SHA] [--external JSON] [--org-workflows JSON]" >&2
@@ -255,6 +259,40 @@ emit() {
   }
 }
 
+# gate_snapshot WITH_CHECKS WITH_REVIEWS: PrObserveSnapshot（observe-pr.sh と同じ問い合わせ）で check-runs・statuses・reviews を取る。
+# 結果は SNAP_HEAD（スナップショットの head）・SNAP_RUNS・SNAP_STS・SNAP_REVIEWS（REST 形に写した配列。重複は畳まない）。
+# 失敗（取得・形の崩れ・errors・ページ数超過・ページ間の head の変化）は return 1。呼び出し側が SNAP_HEAD と view の HEAD の一致を検査する
+SNAP_HEAD=""; SNAP_RUNS='[]'; SNAP_STS='[]'; SNAP_REVIEWS='[]'
+gate_snapshot() {
+  local wc=$1 wr=$2 cc="" rc="" pages=0 page head0="" row
+  SNAP_HEAD=""; SNAP_RUNS='[]'; SNAP_STS='[]'; SNAP_REVIEWS='[]'
+  while :; do
+    pages=$((pages + 1))
+    [ "${pages}" -le 50 ] || return 1
+    set -- -f query="${SNAPSHOT_QUERY}" -F owner="${gql_owner}" -F name="${gql_name}" -F number="${pr}" \
+      -F withChecks="$([ "${wc}" -eq 1 ] && echo true || echo false)" -F withReviews="$([ "${wr}" -eq 1 ] && echo true || echo false)" -F withThreads=false
+    [ -z "${cc}" ] || set -- "$@" -F cc="${cc}"
+    [ -z "${rc}" ] || set -- "$@" -F rc="${rc}"
+    gh_api graphql "$@" || return 1
+    page=$(printf '%s' "${OUT}" | snapshot_page "" "" "${wc}" "${wr}" 0) || return 1
+    row=$(printf '%s' "${page}" | jq -r '.head') || return 1
+    if [ "${pages}" -eq 1 ]; then
+      SNAP_HEAD=${row}
+      head0=${row}
+    else
+      [ "${row}" = "${head0}" ] || return 1
+    fi
+    SNAP_RUNS=$(printf '%s\n%s\n' "${SNAP_RUNS}" "$(printf '%s' "${page}" | jq -c '.runs')" | jq -sc 'add') || return 1
+    SNAP_STS=$(printf '%s\n%s\n' "${SNAP_STS}" "$(printf '%s' "${page}" | jq -c '.sts')" | jq -sc 'add') || return 1
+    SNAP_REVIEWS=$(printf '%s\n%s\n' "${SNAP_REVIEWS}" "$(printf '%s' "${page}" | jq -c '.reviews')" | jq -sc 'add') || return 1
+    cc=$(printf '%s' "${page}" | jq -r '.next.c // empty'); rc=$(printf '%s' "${page}" | jq -r '.next.r // empty')
+    [ -n "${cc}${rc}" ] || break
+    [ -n "${cc}" ] && wc=1 || wc=0
+    [ -n "${rc}" ] && wr=1 || wr=0
+  done
+  return 0
+}
+
 # ---- view: PR の状態を 1 回取得する ----
 stage=view
 if [ -n "${repo}" ]; then
@@ -333,14 +371,15 @@ while [ "${i}" -lt "${n_ext}" ]; do
   i=$((i + 1))
 done
 
-# client-only チェックの不在: HEAD 上の check-run 名・commit status の context がすべて required に含まれること
-gh_api --paginate "${repo_path}/commits/${HEAD}/check-runs" || stop server-enforcement-missing g0 client-only-fetch 1
-runs_raw=${OUT}
-cr_names=$(printf '%s' "${runs_raw}" | jq -sc '[.[].check_runs[].name]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+# client-only チェックの不在: HEAD 上の check-run 名・commit status の context がすべて required に含まれること。
+# check-runs と statuses は GraphQL のスナップショット 1 回（100 件を超える接続だけ追いページ）から取り、head は view の HEAD に固定する
+gate_snapshot 1 0 || stop server-enforcement-missing g0 client-only-fetch 1
+[ "${SNAP_HEAD}" = "${HEAD}" ] || stop head-moved g0 head-changed
+cr_names=$(printf '%s' "${SNAP_RUNS}" | jq -c '[.[].name]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
 # 宣言した組織の workflow が発行した成功 check-run を client-only から check-run 単位で除く（宣言なしなら何も照会しない）
 if [ "${ow_eff}" != '[]' ]; then
-  # check-run は判定に要る項目だけへ射影する（output.text 等で引数が MAX_ARG_STRLEN を超え E2BIG になるのを避ける）
-  runs_flat=$(printf '%s' "${runs_raw}" | jq -sc '[.[].check_runs[] | {name, status, conclusion, app: {id: .app.id, slug: .app.slug}, check_suite: {id: .check_suite.id}}]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+  # check-run は判定に要る項目だけへ射影する
+  runs_flat=$(printf '%s' "${SNAP_RUNS}" | jq -c '[.[] | {name, status, conclusion, app: {id: .app.id, slug: .app.slug}, check_suite: {id: .check_suite.id}}]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
   suites=$(mg_orgwf_suites "${rsc}" "${runs_flat}") || stop server-enforcement-missing g0 client-only-fetch 1
   n_suites=$(printf '%s' "${suites}" | jq 'length') || stop server-enforcement-missing g0 client-only-fetch 1
   # 候補が多いときは照会しない（壁時計の上限を守る）。除かないので client-only として止まる
@@ -373,15 +412,14 @@ if [ "${ow_eff}" != '[]' ]; then
     cr_names=$(mg_cr_names_kept "${runs_flat}" "${verified}") || stop server-enforcement-missing g0 client-only-fetch 1
   fi
 fi
-gh_api --paginate "${repo_path}/commits/${HEAD}/statuses" || stop server-enforcement-missing g0 client-only-fetch 1
-st_ctx=$(printf '%s' "${OUT}" | jq -sc '[.[][].context]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
+st_ctx=$(printf '%s' "${SNAP_STS}" | jq -c '[.[].context]' 2>/dev/null) || stop server-enforcement-missing g0 client-only-fetch 1
 N_CLIENTONLY=$(mg_client_only_count "${rsc}" "${cr_names}" "${st_ctx}") || stop server-enforcement-missing g0 client-only-fetch 1
 [ "${N_CLIENTONLY}" = 0 ] || stop server-enforcement-missing g0 client-only
 
 # 発行元束縛: integration_id が数値でない required check（偽装可能）→ issuer-unbound、未発行（一過性）→ checks-not-green
 N_UNBOUND=$(mg_unbound_count "${rsc}") || stop issuer-unbound g0 rsc-format 1
 [ "${N_UNBOUND}" = 0 ] || stop issuer-unbound g0 unbound
-runs=$(printf '%s' "${runs_raw}" | jq -sc '[.[].check_runs[] | {n: .name, a: .app.id}]' 2>/dev/null) || stop issuer-unbound g0 rsc-format 1
+runs=$(printf '%s' "${SNAP_RUNS}" | jq -c '[.[] | {n: .name, a: .app.id}]' 2>/dev/null) || stop issuer-unbound g0 rsc-format 1
 N_UNISSUED=$(mg_unissued_count "${rsc}" "${runs}") || stop issuer-unbound g0 rsc-format 1
 [ "${N_UNISSUED}" = 0 ] || stop checks-not-green g0 unissued
 
@@ -438,17 +476,21 @@ stage=mergeable
 
 # ---- external: 宣言した外部チェック App が HEAD に対して合格しているか（本文・チェック名は取得しない）----
 stage=external
+# 外部 App が 1 件以上あるときだけ、reviews（cursor 以外の App があれば check-runs も）を GraphQL のスナップショット 1 回で取り、App ごとのループで使い回す
+if [ "${n_ext}" -ge 1 ]; then
+  ext_checks=$(printf '%s' "${ext_json}" | jq -r 'if any(.[]; .app != "cursor") then 1 else 0 end') || stop external-review-missing external external-fetch 1
+  gate_snapshot "${ext_checks}" 1 || stop external-review-missing external external-fetch 1
+  [ "${SNAP_HEAD}" = "${HEAD}" ] || stop head-moved external head-changed
+fi
 i=0
 while [ "${i}" -lt "${n_ext}" ]; do
   slug=$(printf '%s' "${ext_json}" | jq -r --argjson i "${i}" '.[$i].app')
   kind=other
   [ "${slug}" != cursor ] || kind=cursor
-  gh_api --paginate "${repo_path}/pulls/${pr}/reviews" || stop external-review-missing external external-fetch 1
-  rv=$(printf '%s' "${OUT}" | jq -sc --arg l "${slug}[bot]" --arg h "${HEAD}" '[.[][] | select(.user.login == $l and .commit_id == $h) | .state]' 2>/dev/null) || stop external-review-missing external external-fetch 1
+  rv=$(printf '%s' "${SNAP_REVIEWS}" | snapshot_review_states "${slug}" "${HEAD}") || stop external-review-missing external external-fetch 1
   cr='[]'
   if [ "${kind}" = other ]; then
-    gh_api --paginate "${repo_path}/commits/${HEAD}/check-runs" || stop external-review-missing external external-fetch 1
-    cr=$(printf '%s' "${OUT}" | jq -sc --arg s "${slug}" '[.[].check_runs[] | select(.app.slug == $s) | (.conclusion // .status)]' 2>/dev/null) || stop external-review-missing external external-fetch 1
+    cr=$(printf '%s' "${SNAP_RUNS}" | jq -c --arg s "${slug}" '[.[] | select(.app.slug == $s) | (.conclusion // .status)]' 2>/dev/null) || stop external-review-missing external external-fetch 1
   fi
   ev=$(mg_external_verdict "${kind}" "${cr}" "${rv}") || stop external-review-missing external external-fetch 1
   case "${ev}" in
