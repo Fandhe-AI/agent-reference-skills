@@ -32,6 +32,7 @@ For supported types, see DynamoDB [size](https://docs.aws.amazon.com/amazondynam
 
 ## Notes
 
+- Source inconsistency: the source says that `size` "returns a number representing an attribute's size" with type-specific rules (String length, Binary bytes, Set element count, List/Map child count) and then "The following are valid data types for use with size" without listing them; the PartiQL page for the same function describes the result as a size in bytes (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.html, retrieved 2026-12-02), while the type rules come from the `size` condition expression function (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html#Expressions.OperatorsAndFunctions.Functions, retrieved 2026-12-02). The body keeps the condition-expression rules; refer to that page for the supported types.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-functions.size.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

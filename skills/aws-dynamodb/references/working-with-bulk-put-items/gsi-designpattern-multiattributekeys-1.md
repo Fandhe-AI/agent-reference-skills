@@ -184,8 +184,10 @@ Create a table with a simple base key structure and GSIs that use multi-attribut
 
 ##### Code example
 
+Adapted (not in the official docs): `waitUntilTableExists` is imported and called after `CreateTableCommand` so that Step 2 writes run against an `ACTIVE` table.
+
 ```javascript
-import { DynamoDBClient, CreateTableCommand } from "@aws-sdk/client-dynamodb";
+import { DynamoDBClient, CreateTableCommand, waitUntilTableExists } from "@aws-sdk/client-dynamodb";
 
 const client = new DynamoDBClient({ region: 'us-west-2' });
 
@@ -233,6 +235,9 @@ const response = await client.send(new CreateTableCommand({
     
     BillingMode: 'PAY_PER_REQUEST'
 }));
+
+// Wait until the table is ACTIVE before writing
+await waitUntilTableExists({ client, maxWaitTime: 120 }, { TableName: 'TournamentMatches' });
 
 console.log("Table with multi-attribute GSI keys created successfully");
 ```
@@ -867,6 +872,8 @@ Model organizational hierarchies
 
 ##### Code example
 
+Adapted (not in the official docs): `NonKeyAttributes` lists only `name`, because `employeeId` is a base table key attribute that is projected automatically and DynamoDB rejects key attributes in `NonKeyAttributes`.
+
 ```javascript
 {
     TableName: 'Employees',
@@ -903,7 +910,7 @@ Model organizational hierarchies
                 { AttributeName: 'skillLevel', KeyType: 'RANGE' },
                 { AttributeName: 'yearsExperience', KeyType: 'RANGE' }
             ],
-            Projection: { ProjectionType: 'INCLUDE', NonKeyAttributes: ['employeeId', 'name'] }
+            Projection: { ProjectionType: 'INCLUDE', NonKeyAttributes: ['name'] }
         }
     ],
     BillingMode: 'PAY_PER_REQUEST'
@@ -1246,6 +1253,7 @@ multiAttributeKeysDemo().catch(console.error);
 
 ## Notes
 
+- Adapted (not in the official docs): `waitUntilTableExists` is added after `CreateTableCommand` in Step 1; `NonKeyAttributes` of `SkillsIndex` is reduced to `['name']` (Corrected from the official docs: `employeeId` is a base table key and is projected automatically).
 - Adapted (not in the official docs): in the "Traditional" snippet the variables `tournamentId`, `region`, `round`, `bracket` and `matchId` are declared before the item; in the query example the unused `#tournament` entry is removed from `ExpressionAttributeNames` because DynamoDB rejects unused name placeholders with a `ValidationException`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Design patterns" (decision 2026-12-02).
