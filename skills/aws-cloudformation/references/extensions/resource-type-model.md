@@ -85,74 +85,15 @@ Use the `typeConfiguration` element of the [provider definition meta-schema](htt
 > [!IMPORTANT]
 > It's strongly recommended that you use dynamic references to restrict sensitive configuration definitions, such as third-party credentials, as in the example below. For more details on dynamic references, see [Using dynamic references to specify template values](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) in the *AWS CloudFormation User Guide*.
 
-#### Example: Defining a configuration definition to specify third-party credentials
-
-The following example illustrates how you might model third-party credentials in an extension. The schema below for the `MyOrg::MyService::Resource` resource type includes a `typeConfiguration` section. The configuration definition includes a required property, `ServiceCredentials`, of type `Credentials`. As defined in the `definitions` section, the `Credentials` type includes two properties for the user to specify their credentials for a third-party service: `ApiKey` and `ApplicationKey`.
-
-In this example, both properties must be dynamic references, as represented by the regex pattern for each property. By using dynamic references here, CloudFormation never stores the actual credential values, but instead retrieves them from AWS Secrets Manager or Systems Manager Parameter Store only when necessary. For more information about dynamic references, including how CloudFormation distinguishes which service to retrieve values from, see [Using dynamic references to specify template values](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html) in the *AWS CloudFormation User Guide*.
-
 To see how users set configuration data for their extensions, see [Configuring extensions at the account level](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-private.html#registry-set-configuration) in the *AWS CloudFormation User Guide*.
-
-```json
-{
-    "typeName": "MyOrg::MyService::Resource",
-    "description": "Example resource type that requires third-party credentials",
-    "additionalProperties": false,
-    "typeConfiguration": {
-        "properties": {
-            "ServiceCredentials": {
-                "$ref": "#/definitions/Credentials"
-            }
-        },
-        "additionalProperties": false,
-        "required": [
-            "ServiceCredentials"
-        ]
-    },
-    "definitions": {
-        "Credentials": {
-            "type": "object",
-            "properties": {
-                "ApiKey": {
-                    "description": "Third-party API key",
-                    "type": "string",
-                    "pattern": "{{resolve:.*:[a-zA-Z0-9_.-/]+}}"
-                },
-                "ApplicationKey": {
-                    "description": "Third-party application key",
-                    "type": "string",
-                    "pattern": "{{resolve:.*:[a-zA-Z0-9_.-/]+}}"
-                }
-            },
-            "additionalProperties": false
-        }
-    },
-    "properties": {
-        "Id": {
-            "type": "string"
-        },
-        "Name": {
-            "type": "string"
-        }
-    },
-    "primaryIdentifier": [
-        "/properties/Id"
-    ],
-    "additionalIdentifiers": [
-        ["/properties/Name"]
-    ],
-    "handlers": {
-    }
-}
-```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-model.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-model.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
 - Corrected from the official docs: the source says "create, read, and update handlers"; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (retrieved 2026-12-02) shows that without `create`, `read`, and `delete` handlers "CloudFormation can't actually provision the resource" (without `update`, the resource is replaced on update), so the prose names the create, read, and delete handlers.
 - Adapted (not in the official docs): the source minimal example uses `identifiers`, which is not an element of the resource type schema, and has no top-level `description`; https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-schema.html (retrieved 2026-12-02) lists `primaryIdentifier` and `description` as required, so the example uses them.
-- Caution: the `pattern` values `{{resolve:.*:[a-zA-Z0-9_.-/]+}}` in the credentials example are shown as in the source and do not enforce "both properties must be dynamic references" on their own. JSON Schema draft-07 (https://json-schema.org/draft-07/draft-handrews-json-schema-validation-01.html, section 6.3.3, retrieved 2026-12-06) says "Recall: regular expressions are not implicitly anchored", so a value that only contains a dynamic reference somewhere (for example `plaintext{{resolve:ssm:/valid}}`) also matches. In `[a-zA-Z0-9_.-/]`, `.-/` is a character range (`.` to `/`) that does not include `-`, so a parameter name with a hyphen after the last `:` (for example `{{resolve:ssm-secure:/prod/api-key}}`) does not match. No page of this guide gives a corrected pattern; review the pattern (anchoring and the allowed characters) before you rely on it to reject plaintext credentials.
-- `{{resolve:...}}` in the `pattern` values of the credentials example is a CloudFormation dynamic reference syntax and is kept as written; it is not a placeholder to replace. `{{SubnetExport}}` in `resource-type-test.md` is a stack export reference that the CloudFormation CLI resolves when it runs the tests, so it is kept as written too. Only markers such as `{{n}}` (an integer in file names) are placeholders to replace.
+- Omitted: the source section "Example: Defining a configuration definition to specify third-party credentials" (its description and the JSON schema of `MyOrg::MyService::Resource`) is not included. Its `ApiKey` and `ApplicationKey` properties use `"pattern": "{{resolve:.*:[a-zA-Z0-9_.-/]+}}"` to require dynamic references, but that pattern is not valid or safe as written: in `[a-zA-Z0-9_.-/]`, `.-/` is a character range (`.` to `/`) that does not include `-`, so a reference such as `{{resolve:ssm-secure:/prod/api-key}}` does not match, and the pattern is not anchored (JSON Schema draft-07, https://json-schema.org/draft-07/draft-handrews-json-schema-validation-01.html section 6.3.3, retrieved 2026-12-06: "Recall: regular expressions are not implicitly anchored"), so a plaintext value that contains a dynamic reference (for example `plaintext{{resolve:ssm:/valid}}`) also matches. No page of this guide gives a corrected pattern, so the example is omitted rather than shown with an editor-written pattern. The "example below" in the `[!IMPORTANT]` note above refers to this omitted example. For dynamic references, see https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html.
+- `{{SubnetExport}}` in `resource-type-test.md` is a stack export reference that the CloudFormation CLI resolves when it runs the tests, so it is kept as written. Only markers such as `{{n}}` (an integer in file names) are placeholders to replace.
 
 ## Related
 

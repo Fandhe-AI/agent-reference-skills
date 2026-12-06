@@ -66,18 +66,6 @@ If the image can't be downloaded and a previously downloaded copy is available l
 
 As with the default command, the CloudFormation CLI selects the appropriate tests based on the handlers and properties specified in your resource type schema. The CloudFormation CLI reads test input from the files in the `inputs` directory packaged in your handler package. The same `inputs_1_create.json` / `inputs_1_update.json` / `inputs_1_invalid.json` conventions apply. Note that `overrides.json` is not used by `--v2` — specify input data using input files.
 
-The following options are supported with `--v2`.
-
-| Option | Description |
-| --- | --- |
-| `--region` | The Region used for temporary credentials and resource provisioning. |
-| `--profile` | The AWS profile used for temporary credentials. |
-| `--role-arn` | The IAM role assumed when performing handler operations. |
-| `--source-account`, `--source-arn` | Values passed when assuming the role, matching the trust policy conditions of generated execution roles. |
-| `--typeconfig` | The type configuration file supplying additional input to the handler. |
-
-Other `cfn test` options, including `--endpoint`, `--function-name`, `--log-group-name`, `--log-role-arn`, and `--docker-image`, apply only to the default command and have no effect when you specify `--v2`. Arguments passed through to pytest after `--` are likewise not used.
-
 > [!NOTE]
 > Results can differ from registration if your local test runner image is older than the image used at registration, or when handler behavior depends on the Lambda execution environment.
 
@@ -389,6 +377,22 @@ Once you've written the input files, do the following to debug your handlers:
 1. Step through the code to debug any handler errors.
 
 For more information about testing using the AWS SAM CLI, see [Testing and Debugging Serverless Applications](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-test-and-debug.html) in the *AWS Serverless Application Model Developer Guide*.
+
+## Options / Props
+
+### Options supported with `--v2`
+
+The following options are supported with `--v2`.
+
+| Option | Description |
+| --- | --- |
+| `--region` | The Region used for temporary credentials and resource provisioning. |
+| `--profile` | The AWS profile used for temporary credentials. |
+| `--role-arn` | The IAM role assumed when performing handler operations. |
+| `--source-account`, `--source-arn` | Values passed when assuming the role, matching the trust policy conditions of generated execution roles. |
+| `--typeconfig` | The type configuration file supplying additional input to the handler. |
+
+Other `cfn test` options, including `--endpoint`, `--function-name`, `--log-group-name`, `--log-role-arn`, and `--docker-image`, apply only to the default command and have no effect when you specify `--v2`. Arguments passed through to pytest after `--` are likewise not used.
 
 ## Notes
 
