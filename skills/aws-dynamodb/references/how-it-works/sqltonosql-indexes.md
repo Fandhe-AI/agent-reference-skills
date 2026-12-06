@@ -31,7 +31,7 @@ ON Music (genre, price);
 
 In DynamoDB, you can create and use a *secondary index* for similar purposes.
 
-Indexes in DynamoDB are different from their relational counterparts. When you create a secondary index, you must specify its key attributes—a partition key and a sort key. After you create the secondary index, you can `Query` it or `Scan` it just as you would with a table. DynamoDB does not have a query optimizer, so a secondary index is only used when you `Query` it or `Scan` it.
+Indexes in DynamoDB are different from their relational counterparts. When you create a secondary index, you must specify its key attributes. A local secondary index requires a partition key and a sort key; a global secondary index requires a partition key, and a sort key is optional. After you create the secondary index, you can `Query` it or `Scan` it just as you would with a table. DynamoDB does not have a query optimizer, so a secondary index is only used when you `Query` it or `Scan` it.
 
 DynamoDB supports two different kinds of indexes:
 - Global secondary indexes – The primary key of the index can be any two attributes from its table. 
@@ -77,7 +77,7 @@ You must provide the following parameters to `UpdateTable`:
   - `Projection` – Attributes from the table that are copied to the index. In this case, `ALL` means that all of the attributes are copied.
   - `ProvisionedThroughput (for provisioned tables)` – The number of reads and writes per second that you need for this index. (This is separate from the provisioned throughput settings of the table.) 
 
-Part of this operation involves backfilling data from the table into the new index. During backfilling, the table remains available. However, the index is not ready until its `Backfilling` attribute changes from true to false. You can use the `DescribeTable` operation to view this attribute.
+Part of this operation involves backfilling data from the table into the new index. During backfilling, the table remains available. However, the index is not ready until its `IndexStatus` is `ACTIVE` (the `Backfilling` attribute is `true` while backfilling is in progress). You can use the `DescribeTable` operation to view these attributes.
 
 ### Differences between a relational (SQL) database and DynamoDB when querying and scanning an index
 
@@ -171,7 +171,7 @@ WHERE Genre = 'Rock'
 
 SELECT * 
 FROM Music.GenreAndPriceIndex
-WHERE Genre = 'Rock' AND Price < 0.50
+WHERE Genre = 'Country' AND Price < 0.50
 ```
 
 The following is a scan on *GenreAndPriceIndex*.
@@ -189,6 +189,8 @@ FROM Music.GenreAndPriceIndex
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.Indexes.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.Indexes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+
+- Corrected from the official docs: (1) the source says every secondary index needs a partition key and a sort key; a global secondary index's sort key is optional (only the local secondary index requires one). (2) the source says the index is ready when `Backfilling` becomes false; readiness is determined by `IndexStatus` = `ACTIVE` (`GlobalSecondaryIndexDescription`). (3) the PartiQL "cheap country songs" example is changed from `Genre = 'Rock'` to `Genre = 'Country'` to match the SQL and API examples.
 
 ## Related
 

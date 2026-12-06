@@ -229,6 +229,8 @@ export const main = async () => {
 **SDK for JavaScript (v2)**  
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javascript/example_code/dynamodb#code-examples). 
 
+Adapted (not in the official docs): every remaining `err` is handled, and `Success` is printed only when there is no error.
+
 ```javascript
 // Load the AWS SDK for Node.js
 var AWS = require("aws-sdk");
@@ -248,6 +250,8 @@ ddb.deleteTable(params, function (err, data) {
     console.log("Error: Table not found");
   } else if (err && err.code === "ResourceInUseException") {
     console.log("Error: Table in use");
+  } else if (err) {
+    console.log("Error", err);
   } else {
     console.log("Success", data);
   }
@@ -343,6 +347,7 @@ For more DynamoDB examples, see [Code examples for DynamoDB using AWS SDKs](http
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the double curly braces (`{{...}}`) around placeholder values in the AWS CLI examples are removed because the AWS CLI does not substitute them.
 - The `aws dynamodb delete-table` example and the SDK `DeleteTable` examples delete the `Music` table and all of its data; the `--table-name` target is kept as in the source.
+- Adapted from the official docs: the JavaScript (v2) `deleteTable` example handles every remaining `err` (for example `AccessDeniedException` or network errors) and prints `Success` only when there is no error.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related

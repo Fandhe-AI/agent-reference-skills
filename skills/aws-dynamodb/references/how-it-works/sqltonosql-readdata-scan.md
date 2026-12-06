@@ -25,8 +25,8 @@ SELECT * FROM Music;
 ```
 
 ```
-/* Return all of the values for Artist and Title */
-SELECT Artist, Title FROM Music;
+/* Return all of the values for Artist and SongTitle */
+SELECT Artist, SongTitle FROM Music;
 ```
 
 ### Scanning a table in DynamoDB
@@ -45,10 +45,10 @@ With the DynamoDB API, you use the `Scan` operation to return one or more items 
 ```
 
 ```
-// Return all of the values for Artist and Title
+// Return all of the values for Artist and SongTitle
 {
     TableName:  "Music",
-    ProjectionExpression: "Artist, Title"
+    ProjectionExpression: "Artist, SongTitle"
 }
 ```
 
@@ -70,6 +70,8 @@ For code examples using `Select` and `ExecuteStatement`, see [PartiQL select sta
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.Scan.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.ReadData.Scan.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+
+- Corrected from the official docs: the source projects `Title`, but the `Music` table defines the attribute as `SongTitle`; the examples and comments use `SongTitle`.
 
 ## Related
 

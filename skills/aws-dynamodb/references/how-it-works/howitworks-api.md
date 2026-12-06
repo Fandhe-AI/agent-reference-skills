@@ -42,7 +42,7 @@ You can use [PartiQL - a SQL-compatible query language for Amazon DynamoDB](http
 
 - `GetItem` – Retrieves a single item from a table. You must specify the primary key for the item that you want. You can retrieve the entire item, or just a subset of its attributes.
 - `BatchGetItem` – Retrieves up to 100 items from one or more tables. This is more efficient than calling `GetItem` multiple times because your application only needs a single network round trip to read the items.
-- `Query` – Retrieves all items that have a specific partition key. You must specify the partition key value. You can retrieve entire items, or just a subset of their attributes. Optionally, you can apply a condition to the sort key values so that you only retrieve a subset of the data that has the same partition key. You can use this operation on a table, provided that the table has both a partition key and a sort key. You can also use this operation on an index, provided that the index has both a partition key and a sort key.
+- `Query` – Retrieves all items that have a specific partition key. You must specify the partition key value. You can retrieve entire items, or just a subset of their attributes. Optionally, you can apply a condition to the sort key values so that you only retrieve a subset of the data that has the same partition key. You can use this operation on a table or on an index. The sort key is optional: a table or index that has only a partition key can also be queried (a sort key condition can be applied only when a sort key is defined).
 - `Scan` – Retrieves all items in the specified table or index. You can retrieve entire items, or just a subset of their attributes. Optionally, you can apply a filtering condition to return only the values that you are interested in and discard the rest.
 
 ##### Updating data
@@ -92,6 +92,8 @@ aws dynamodb put-item \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.API.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.API.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CheatSheet.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because this page lists the data plane operations and the borrowed command is an AWS CLI example of the `PutItem` operation.
+
+- Corrected from the official docs: the source says `Query` requires both a partition key and a sort key; the `Query` API reference states that the sort key is optional (`KeyConditionExpression` needs only the partition key equality condition).
 
 ## Related
 

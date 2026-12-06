@@ -189,9 +189,11 @@ For more information, see [Improving data access with secondary indexes in Dynam
 DynamoDB Streams is an optional feature that captures data modification events in DynamoDB tables. The data about these events appear in the stream in near-real time, and in the order that the events occurred.
 
 Each event is represented by a *stream record*. If you enable a stream on a table, DynamoDB Streams writes a stream record whenever one of the following events occurs:
-- A new item is added to the table: The stream captures an image of the entire item, including all of its attributes.
-- An item is updated: The stream captures the "before" and "after" image of any attributes that were modified in the item.
-- An item is deleted from the table: The stream captures an image of the entire item before it was deleted.
+- A new item is added to the table: with `NEW_IMAGE` or `NEW_AND_OLD_IMAGES`, the stream captures an image of the entire item, including all of its attributes.
+- An item is updated: with `NEW_IMAGE` / `OLD_IMAGE` / `NEW_AND_OLD_IMAGES`, the stream captures the entire item after and/or before the update (not only the modified attributes).
+- An item is deleted from the table: with `OLD_IMAGE` or `NEW_AND_OLD_IMAGES`, the stream captures an image of the entire item before it was deleted.
+
+With `KEYS_ONLY`, only the key attributes of the item are captured and no item image is included. The `StreamViewType` setting of the stream determines which of these are captured.
 
 Each stream record also contains the name of the table, the event timestamp, and other metadata. Stream records have a lifetime of 24 hours; after that, they are automatically removed from the stream.
 
@@ -209,6 +211,8 @@ For more information, see [Change data capture for DynamoDB Streams](https://doc
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Figures of the source page are not reproduced; sentences that refer to a figure are kept verbatim.
 - Other key-value and NoSQL services are covered by their own skills (for example upstash for Redis and gcp-databases-nosql for Firestore / Bigtable); this skill covers DynamoDB only.
+
+- Corrected from the official docs: the source says the stream always captures item images (and only modified attributes on update); the `StreamViewType` setting (`KEYS_ONLY`, `NEW_IMAGE`, `OLD_IMAGE`, `NEW_AND_OLD_IMAGES`) determines what is captured, and update images cover the entire item. See https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html.
 
 ## Related
 

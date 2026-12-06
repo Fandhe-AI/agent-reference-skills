@@ -111,7 +111,7 @@ aws dynamodb execute-statement --statement "SELECT * FROM Music WHERE Artist='Ac
 
 Using the `Select` statement in this way returns all the songs associated with this particular `Artist`.
 
-Adapted (not in the official docs): `Awards` is shown as `"N": "10"` instead of the source's `"S": "10"`, matching the number stored by the earlier steps.
+Adapted (not in the official docs): `Awards` is shown as `"N": "10"` and `"N": "8"` instead of the source's `"S"` types, matching the number stored by the earlier steps.
 
 ```json
 {
@@ -135,7 +135,7 @@ Adapted (not in the official docs): `Awards` is shown as `"N": "10"` instead of 
                 "S": "Another Album Title"
             },
             "Awards": {
-                "S": "8"
+                "N": "8"
             },
             "Artist": {
                 "S": "Acme Band"
@@ -798,14 +798,14 @@ pub async fn movies_in_year(
 
 For more DynamoDB examples, see [Code examples for DynamoDB using AWS SDKs](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/service_code_examples.html).
 
-To create a global secondary index for your table, proceed to [Step 6: (Optional) Delete your DynamoDB table to clean up resources](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-6.html).
+If you no longer need the tutorial resources, you can optionally clean them up in [Step 6: (Optional) Delete your DynamoDB table to clean up resources](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-6.html).
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-5.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-5.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the double curly braces (`{{...}}`) around placeholder values in the AWS CLI examples are removed because the AWS CLI does not substitute them.
-- Adapted from the official docs: the sample outputs show `Awards` as `"N": "10"` (the source shows `"S": "10"`), matching the number stored by the earlier steps.
+- Adapted from the official docs: the sample outputs show `Awards` as `"N": "10"` and `"N": "8"` (the source shows `"S"` in the PartiQL output), matching the number stored by the earlier steps.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
