@@ -101,23 +101,7 @@ Although the following steps show how to filter by using [Amazon S3 Select](http
 
 1. To review your inventory report’s format before proceeding, choose **Show file preview**.
 
-1. Enter the columns to reference in the SQL expression field, and choose **Run SQL**. The following expression returns columns 1–3 for all objects without an S3 Bucket Key configured.
-
-   `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'`
-
-   The following are example results.
-
-   ```json
-         batchoperationsdemo,0100059%7Ethumb.jpg,lsrtIxksLu0R0ZkYPL.LhgD5caTYn6vu
-         batchoperationsdemo,0100074%7Ethumb.jpg,sd2M60g6Fdazoi6D5kNARIE7KzUibmHR
-         batchoperationsdemo,0100075%7Ethumb.jpg,TLYESLnl1mXD5c4BwiOIinqFrktddkoL
-         batchoperationsdemo,0200147%7Ethumb.jpg,amufzfMi_fEw0Rs99rxR_HrDFlE.l3Y0
-         batchoperationsdemo,0301420%7Ethumb.jpg,9qGU2SEscL.C.c_sK89trmXYIwooABSh
-         batchoperationsdemo,0401524%7Ethumb.jpg,ORnEWNuB1QhHrrYAGFsZhbyvEYJ3DUor
-         batchoperationsdemo,200907200065HQ%7Ethumb.jpg,d8LgvIVjbDR5mUVwW6pu9ahTfReyn5V4
-         batchoperationsdemo,200907200076HQ%7Ethumb.jpg,XUT25d7.gK40u_GmnupdaZg3BVx2jN40
-         batchoperationsdemo,201103190002HQ%7Ethumb.jpg,z.2sVRh0myqVi0BuIrngWlsRPQdb7qOS
-   ```
+1. Enter the columns to reference in the SQL expression field, and choose **Run SQL**.
 
 1. Download the results, save them into a CSV format, and upload them to Amazon S3 as your list of objects for the S3 Batch Operations job.
 
@@ -335,7 +319,7 @@ The setup wizard automatically returns you to the S3 Batch Operations section of
 - Corrected from the official docs: the source says "choose **Encryption** and any other report fields"; the S3 Inventory list contents (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html, retrieved 2026-12-06) list **S3 Bucket Key status** as its own field, separate from **Encryption status**, and the `BucketKeyStatus` column that the query on this page filters on comes from that field.
 - Corrected from the official docs: the source says "`{{{{amzn-s3-demo-source-bucket}}}}`"; the doubled braces are reduced to `{{amzn-s3-demo-source-bucket}}`, the placeholder used in the policy on this page.
 - Corrected from the official docs: the source says "`{{{{amzn-s3-demo-destination-bucket}}}}`"; the doubled braces are reduced to `{{amzn-s3-demo-destination-bucket}}`, the placeholder used in the policy on this page.
-- Caution: the query `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'` uses the 6-column versioned schema. This page also states that without versioning (or for latest versions only) the `fileSchema` is `Bucket`, `Key`, and `BucketKeyStatus`, so in that case `BucketKeyStatus` is column 3 and there is no column 6.
+- Omitted: the source's S3 Select example (the sentence "The following expression returns columns 1–3 for all objects without an S3 Bucket Key configured.", the expression `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'` and its example results) is left out. It works only for the 6-column versioned `fileSchema`; this page also states that without versioning (or for latest versions only) the `fileSchema` is `Bucket`, `Key`, and `BucketKeyStatus`, which has no column 6, and the source gives no expression for that 3-column format. Build the expression from the `fileSchema` of your own `manifest.json` (filter on the `BucketKeyStatus` column).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
