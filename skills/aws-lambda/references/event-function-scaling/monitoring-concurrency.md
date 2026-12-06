@@ -18,7 +18,7 @@ Lambda emits Amazon CloudWatch metrics to help you monitor concurrency for your 
 Use the following metrics to monitor concurrency for your Lambda Event Functions. The granularity for each metric is 1 minute.
 - `ConcurrentExecutions` – The number of active concurrent invocations at a given point in time. Lambda emits this metric for all Event Functions, versions, and aliases. For any Event Function in the Lambda console, Lambda displays the graph for `ConcurrentExecutions` natively in the **Monitoring** tab, under **Metrics**. View this metric using **MAX**.
 - `UnreservedConcurrentExecutions` – The number of active concurrent invocations that are using unreserved concurrency. Lambda emits this metric across all Event Functions in a region. View this metric using **MAX**.
-- `ClaimedAccountConcurrency` – The amount of concurrency that is unavailable for on-demand invocations. `ClaimedAccountConcurrency` is equal to `UnreservedConcurrentExecutions` plus the amount of allocated concurrency (i.e. the total reserved concurrency plus total provisioned concurrency). If `ClaimedAccountConcurrency` exceeds your account concurrency limit, you can [request a higher account concurrency limit](https://aws.amazon.com/premiumsupport/knowledge-center/lambda-concurrency-limit-increase/).
+- `ClaimedAccountConcurrency` – The amount of concurrency that is unavailable for on-demand invocations. `ClaimedAccountConcurrency` is equal to `UnreservedConcurrentExecutions` plus the amount of allocated concurrency (i.e. the total reserved concurrency plus the provisioned concurrency of Event Functions that have no reserved concurrency). If `ClaimedAccountConcurrency` exceeds your account concurrency limit, you can [request a higher account concurrency limit](https://aws.amazon.com/premiumsupport/knowledge-center/lambda-concurrency-limit-increase/).
 
   View this metric using **MAX**. For more information, see [Working with the `ClaimedAccountConcurrency` metric](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html#claimed-account-concurrency).
 
@@ -95,6 +95,7 @@ The previous screenshot also includes a CloudWatch alarm that goes into `ALARM` 
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): the in-page fragment links (`#claimed-account-concurrency`, `#general-concurrency-metrics`, `#provisioned-concurrency-metrics`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html#<fragment>); the wording is unchanged.
+- Corrected from the official docs: the source says "the total reserved concurrency plus total provisioned concurrency"; adding every provisioned concurrency would count twice the units that an Event Function with both reserved and provisioned concurrency already contributes through its reserved concurrency, and the "Working with the `ClaimedAccountConcurrency` metric" section of this page (https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html, retrieved 2026-12-06) defines allocated concurrency as the total `RC` plus the total `PC` of Event Functions that use `PC`, excluding those that use `RC`.
 
 ## Related
 

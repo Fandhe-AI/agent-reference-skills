@@ -79,13 +79,14 @@ Alternatively, recall that you can also [calculate concurrency](https://docs.aws
 Concurrency = (average requests per second) * (average request duration in seconds)
 ```
 
-Multiplying average requests per second with the average request duration in seconds gives you a rough estimate of how much concurrency you need to reserve. You can estimate average requests per second using the `Invocation` metric, and the average request duration in seconds using the `Duration` metric. See [Using CloudWatch metrics with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html) for more details.
+Multiplying average requests per second with the average request duration in seconds gives you a rough estimate of how much concurrency you need to reserve. You can estimate average requests per second using the `Invocations` metric, and the average request duration in seconds using the `Duration` metric. See [Using CloudWatch metrics with Lambda](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html) for more details.
 
 You should also be familiar with your upstream and downstream throughput constraints. While Lambda Event Functions scale seamlessly with load, upstream and downstream dependencies might not have the same throughput capabilities. If you need to limit how high your Event Function can scale, configure reserved concurrency on your Event Function.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "`Invocation` metric"; the Lambda metrics reference (https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html, retrieved 2026-12-06) names the metric `Invocations`. `Invocations` counts invocations per period, so dividing its Sum by the number of seconds in the period gives the average requests per second.
 - Mechanical change (MD051): the in-page fragment links (`#configuring-concurrency-reserved`, `#estimating-reserved-concurrency`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html#<fragment>); the wording is unchanged.
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** If this Event Function is critical to your application and you don't want to drop any requests**"; the space just inside the emphasis marker was removed (MD037).

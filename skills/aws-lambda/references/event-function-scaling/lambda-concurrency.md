@@ -303,7 +303,7 @@ You should see output that looks like the following:
 }
 ```
 
-`ConcurrentExecutions` is your total account-level concurrency quota. `UnreservedConcurrentExecutions` is the amount of reserved concurrency that you can still allocate to your Event Functions.
+`ConcurrentExecutions` is your total account-level concurrency quota. `UnreservedConcurrentExecutions` is the number of concurrent executions available to Event Functions that do not have concurrency limits set.
 
 As your Event Function receives more requests, Lambda automatically scales up the number of execution environments to handle these requests until your account reaches its concurrency quota. However, to protect against over-scaling in response to sudden bursts of traffic, Lambda limits how fast your functions can scale. This **concurrency scaling rate** is the maximum rate at which Event Functions in your account can scale in response to increased requests. (That is, how quickly Lambda can create new execution environments.) The concurrency scaling rate differs from the account-level concurrency limit, which is the total amount of concurrency available to your Event Functions.
 
@@ -343,6 +343,7 @@ As long as your Event Function continues to receive increasing numbers of reques
 - Corrected from the official docs: the source says "** concurrency scaling rate**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->
 - Source inconsistency: the source says "a burst increase of 500 concurrency every 10 seconds, or by 5,000 requests per second every 10 seconds" in the requests-per-second example, while the same page (and `gettingstarted-limits` in the overview category) states a concurrency scaling rate of "1,000 execution environment instances every 10 seconds (or 10,000 requests per second every 10 seconds)"; both are kept as in the source, so check the current quota in the Lambda quotas page before relying on either figure.
+- Corrected from the official docs: the source says "`UnreservedConcurrentExecutions` is the amount of reserved concurrency that you can still allocate to your Event Functions"; the AccountLimit API reference (https://docs.aws.amazon.com/lambda/latest/api/API_AccountLimit.html, retrieved 2026-12-06) defines `UnreservedConcurrentExecutions` as the number of concurrent executions available to functions that do not have concurrency limits set. It is not the amount that can still be reserved: you can reserve at most this value minus 100 (see the reserved concurrency page of this skill), so with the value 900 in the example output at most 800 units can be reserved.
 
 ## Related
 

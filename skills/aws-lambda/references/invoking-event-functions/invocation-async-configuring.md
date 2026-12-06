@@ -34,8 +34,10 @@ Use the Lambda console or AWS CLI to configure error handling settings on an Eve
 
 To configure asynchronous invocation with the AWS CLI, use the [put-function-event-invoke-config](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-function-event-invoke-config.html) command. The following example configures an Event Function with a maximum event age of 1 hour and no retries.
 
+Adapted (not in the official docs): the space after the first-line backslash was removed so that the line continuation works.
+
 ```
-aws lambda put-function-event-invoke-config \ 
+aws lambda put-function-event-invoke-config \
   --function-name error \
   --maximum-event-age-in-seconds {{3600}} \
   --maximum-retry-attempts {{0}}
@@ -70,6 +72,8 @@ When an invocation event exceeds the maximum age or fails all retry attempts, La
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Corrected from the official docs: the source writes `put-function-event-invoke-config \ ` with a space after the backslash in the first line of the AWS CLI example; a backslash followed by a space does not continue the line in a shell, so the backslash was placed at the end of the line (https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-function-event-invoke-config.html, retrieved 2026-12-06).
+- Adapted (not in the official docs): the space after the line-continuation backslash was removed in the `put-function-event-invoke-config` example.
 
 ## Related
 

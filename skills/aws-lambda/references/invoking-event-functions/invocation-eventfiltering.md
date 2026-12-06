@@ -98,11 +98,13 @@ Event filtering can handle multi-level JSON filtering. For example, consider the
 
 Suppose you want to process only those records where the value of the sort key `Number` is 4567. In this case, your `FilterCriteria` object would look like this:
 
+Adapted (not in the official docs): the quotes around 4567 inside the `Pattern` string are escaped so that the value is valid JSON.
+
 ```
 {
     "Filters": [
         {
-            "Pattern": "{ \"dynamodb\": { \"Keys\": { \"Number\": { \"N\": [ "4567" ] } } } }"
+            "Pattern": "{ \"dynamodb\": { \"Keys\": { \"Number\": { \"N\": [ \"4567\" ] } } } }"
         }
     ]
 }
@@ -388,12 +390,12 @@ aws lambda create-event-source-mapping --function-name my-function \
 
 If you have an existing event source mapping, use the [UpdateEventSourceMapping](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateEventSourceMapping.html) AWS CLI command instead. Specify the KMS key ARN with the `--kms-key-arn` flag.
 
-Adapted (not in the official docs): the `--filter-criteria` value is valid JSON with the member names `Filters` and `Pattern` (the inner pattern string has escaped quotes), as in the other commands on this page.
+Adapted (not in the official docs): the `--filter-criteria` value is valid JSON with the member names `Filters` and `Pattern` (the inner pattern string has escaped quotes), as in the other commands on this page; the command identifies the mapping with the required `--uuid` instead of `--function-name` and `--event-source-arn`.
 
 ```
-aws lambda update-event-source-mapping --function-name my-function \
+aws lambda update-event-source-mapping \
+    --uuid {{"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}} \
     --maximum-batching-window-in-seconds 60 \
-    --event-source-arn {{arn:aws:sqs:us-east-1:123456789012:my-queue}} \
     --filter-criteria '{"Filters": [{"Pattern": "{ \"a\" : [ \"1\", \"2\" ]}"}]}' \
     --kms-key-arn {{arn:aws:kms:us-east-1:123456789012:key/055efbb4-xmpl-4336-ba9c-538c7d31f599}}
 ```
@@ -515,6 +517,8 @@ The following sections give examples of filter patterns for different types of e
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#filter-criteria-encryption`, `#filtering-basics`, `#filtering-by-service`, `#filtering-cli`, `#filtering-console`, `#filtering-criteria-not-met`, `#filtering-sam`, `#filtering-syntax`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#<fragment>); the wording is unchanged.
 - Corrected from the official docs: the source writes `--filter-criteria "{\"filters\": [{\"pattern\": \"{\"a\": [\"1\", \"2\"]}\" }]}"` in the KMS `create-event-source-mapping` and `update-event-source-mapping` examples; the Lambda API reference (https://docs.aws.amazon.com/lambda/latest/api/API_FilterCriteria.html and `Filter`) names the members `Filters` and `Pattern` (not lowercase), and the unescaped inner quotes make the value invalid JSON, so the value was written in the form used by the other commands on this page.
+- Corrected from the official docs: the source writes `[ "4567" ]` inside the `Pattern` string of the DynamoDB `FilterCriteria` example; the unescaped inner quotes make the value invalid JSON (https://docs.aws.amazon.com/lambda/latest/api/API_FilterCriteria.html, retrieved 2026-12-06), so they were escaped as `[ \"4567\" ]`.
+- Corrected from the official docs: the source writes `aws lambda update-event-source-mapping --function-name my-function` with `--event-source-arn` in the KMS example; the AWS CLI help (https://docs.aws.amazon.com/cli/latest/reference/lambda/update-event-source-mapping.html, retrieved 2026-12-06) has no `--event-source-arn` option and requires `--uuid`, so the command was written with `--uuid`.
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** Triggers**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->

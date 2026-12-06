@@ -95,7 +95,7 @@ Recall that you can also [calculate concurrency](https://docs.aws.amazon.com/lam
 Concurrency = (average requests per second) * (average request duration in seconds)
 ```
 
-To estimate how much concurrency you need, multiply average requests per second with the average request duration in seconds. You can estimate average requests per second using the `Invocation` metric, and the average request duration in seconds using the `Duration` metric.
+To estimate how much concurrency you need, multiply average requests per second with the average request duration in seconds. You can estimate average requests per second using the `Invocations` metric, and the average request duration in seconds using the `Duration` metric.
 
 When configuring provisioned concurrency, Lambda suggests adding a 10% buffer on top of the amount of concurrency your Event Function typically needs. For example, if your Event Function usually peaks at 200 concurrent requests, set the provisioned concurrency to 220 (200 concurrent requests \+ 10% = 220 provisioned concurrency).
 
@@ -216,6 +216,7 @@ For more information on target tracking scaling policies, see [Target tracking s
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "`Invocation` metric"; the Lambda metrics reference (https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html, retrieved 2026-12-06) names the metric `Invocations`. `Invocations` counts invocations per period, so dividing its Sum by the number of seconds in the period gives the average requests per second.
 - Mechanical change (MD051): the in-page fragment links (`#configuring-provisioned-concurrency`, `#estimating-provisioned-concurrency`, `#managing-provisioned-concurency`, `#optimizing-latency`, `#pc-environment-variables`, `#pc-logging-behavior`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html#<fragment>); the wording is unchanged.
 <!-- markdownlint-disable MD037 MD039 -->
 - Corrected from the official docs: the source says "** If this Event Function is critical to your application and you need a low-latency response on every invocation**"; the space just inside the emphasis marker was removed (MD037).
