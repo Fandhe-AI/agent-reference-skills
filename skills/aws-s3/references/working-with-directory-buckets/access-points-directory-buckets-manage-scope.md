@@ -44,6 +44,8 @@ For more information and examples, see [get-access-point-scope](https://awscli.a
 
 **Example result of `get-access-point-scope`**
 
+Adapted (not in the official docs): `Prefixes` is written as a string array and the comma after the `Permissions` array is added.
+
 ```JSON
 {
     "Scope": {
@@ -51,7 +53,7 @@ For more information and examples, see [get-access-point-scope](https://awscli.a
             "ListBucket",
             "PutObject"
         ],
-        "Prefixes": [
+  "Prefixes": [
             "MyPrefix1*",
             "MyObjectName.csv"
         ]
@@ -73,6 +75,8 @@ x-amz-account-id: {{111122223333}}
 
 **Example result of `GetAccessPointScope`**
 
+Adapted (not in the official docs): the `Scope` element is closed with `</Scope>`.
+
 ```JSON
       HTTP/1.1 200
       <?xml version="1.0" encoding="UTF-8"?>
@@ -86,7 +90,7 @@ x-amz-account-id: {{111122223333}}
                   <Permission>ListBucket</Permission>                 
                   <Permission>PutObject</Permission>
               </Permissions>     
-          </Scope>
+              </Scope>
       </GetAccessPointScopeResult>
 ```
 
@@ -171,6 +175,8 @@ The following request modifies the access point scope of {{{{my-access-point}}}}
 > All prefixes have an implicit '\*' ending, meaning all paths withing the prefix will be included.
 > When you modify the scope of an access point with the API, you replace the existing scope.
 
+Adapted (not in the official docs): the `Scope` element is closed with `</Scope>`.
+
 ```http
 PUT /v20180820/accesspoint/{{{{my-access-point}}}}--{{zoneID}}--xa-s3/scope HTTP/1.1 
 Host: s3express-control.{{region}}.amazonaws.com 
@@ -185,7 +191,7 @@ x-amz-account-id: {{111122223333}}
                 <Permission>PutObject</Permission>
                 <Permission>GetObject</Permission>
             </Permissions>   
-        </Scope>
+            </Scope>
     </PutAccessPointScopeRequest>
 ```
 
@@ -256,8 +262,8 @@ You can use the AWS SDKs to delete the scope of your access point. For more info
 - Adapted (not in the official docs): the source writes the access point name in the `delete-access-point-scope` example as `{{{{my-access-point}}}}--{{region}}-{{zoneID}}--xa-s3`; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) states that an access point name consists of a base name, the Zone ID, "and then `--xa-s3`", so the Region is not part of the name and the example uses `{{{{my-access-point}}}}--{{zoneID}}--xa-s3`.
 - Corrected from the official docs: the source says "{{region}}-{{zoneID}}"; the Managing access to shared datasets in directory buckets with access points page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html, retrieved 2026-12-02) states that an access point name consists of a base name, the Zone ID, "and then `--xa-s3`", so the Region is not part of the name; written as "{{zoneID}}".
 - The `delete-access-point-scope` command and the `DELETE` scope request delete all prefixes and permissions of the access point scope; keep the access point name and account ID targets when adapting them.
-- Corrected from the official docs: the JSON example of `get-access-point-scope` listed `"Prefix"` entries as key-value pairs inside an array and lacked the comma after the `Permissions` array; it is written as a string array (`"Prefixes": ["MyPrefix1*", "MyObjectName.csv"]`). The XML examples closed the `Scope` element with `<Scope>`; they are written with `</Scope>`.
-- Corrected from the official docs: the source lists the scope permission `AbortMultipartUploads`, written here as `AbortMultipartUpload`; the Configuring IAM policies for using access points for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html, retrieved 2026-12-02) lists `AbortMultipartUpload` for the `s3express:Permissions` condition key.
+- Adapted (not in the official docs): the source's example results do not parse as written: the JSON example of `get-access-point-scope` lists `"Prefix"` entries as key-value pairs inside an array without a comma after the `Permissions` array, and the XML examples close the `Scope` element with `<Scope>`; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/shapes-2.md`) defines `Scope` `Prefixes` as `list<string>`, so `Prefixes` is a string array, and the XML examples use `</Scope>`.
+- Corrected from the official docs: the source says "AbortMultipartUploads"; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/shapes-2.md`) lists `AbortMultipartUpload` in the `ScopePermission` enum, and the Configuring IAM policies for using access points for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html, retrieved 2026-12-02) lists `AbortMultipartUpload` for the `s3express:Permissions` condition key.
 
 ## Related
 

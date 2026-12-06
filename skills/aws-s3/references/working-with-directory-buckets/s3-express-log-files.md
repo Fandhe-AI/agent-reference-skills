@@ -12,6 +12,8 @@ A CloudTrail log file includes information about the requested API operation, th
 
 The following example shows a CloudTrail log file example that demonstrates [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
+Adapted (not in the official docs): the example is written as valid JSON (the closing quote of `userName`, the `,` after `bucketName` and `accessKeyId`, the quotes of the `bucketName` and `host` values, the doubled quote before `Mar 20`, the trailing comma after `credentials`, the comma after `accountId`), the STS ARN has `:` before `assumed-role/`, and the S3 Express ARNs have `bucket/` before the bucket name.
+
 ```json
     {
         "eventVersion": "1.09",
@@ -25,7 +27,7 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
             "sessionIssuer": {
               "type": "Role",
               "principalId": "{{AROAIDPPEZS35WEXAMPLE}}",
-              "arn": "arn:aws:iam::{{111122223333}}:role/{{RoleToBeAssumed}}",
+              "arn": "arn:aws:iam::{{111122223333:role/RoleToBeAssumed}}",
               "accountId": "{{111122223333}}",
               "userName":"{{RoleToBeAssumed}}"
             },
@@ -92,6 +94,8 @@ The following example shows a CloudTrail log file example that demonstrates [Cre
 To use Zonal endpoint API operations (object-level, or data plane, operations), you can use the `CreateSession` API operation to create and manage sessions that are optimized for low-latency authorization of data requests. You can also use `CreateSession` to reduce the amount of logging. To identify which Zonal API operations were performed during a session, you can match the `accessKeyId` under the `responseElements` in your `CreateSession` log file to the `accessKeyId` in the log file of other Zonal API operations. For more information, see [`CreateSession` authorization](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-create-session.html).
 
 The following example shows a CloudTrail log file example that demonstrates the [`GetObject`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html) API operation that was authenticated by `CreateSession`.
+
+Adapted (not in the official docs): the quotes of the `bucketName` and `Host` values are placed around the whole value, the STS ARN has `:` before `assumed-role/`, and the S3 Express ARNs have `bucket/` before the bucket name.
 
 ```json
     {
@@ -161,7 +165,7 @@ In the `GetObject` log file example above, the `accessKeyId`(AKIAI44QH8DHBEXAMPL
 
 The following example shows a CloudTrail log entry that demonstrates a `DeleteObjects` action on a directory bucket, invoked by S3 Lifecycle. For more information, see [Working with S3 Lifecycle for directory buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.html).
 
-Adapted (not in the official docs): the real-looking account ID of the source is written as the placeholder account ID `111122223333`.
+Adapted (not in the official docs): the real-looking account ID of the source is written as the placeholder account ID `111122223333`, and the example is written as valid JSON (an opening brace, keys in double quotes, no blank lines).
 
 ```json
 {
@@ -276,9 +280,9 @@ Adapted (not in the official docs): the real-looking account ID of the source is
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-log-files.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-log-files.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source's lifecycle `DeleteObjects` log examples uses an account ID that looks like a real account ID; the example uses the placeholder account ID `111122223333` that the other examples use.
-- Adapted (not in the official docs): the source's log examples are not valid JSON as written (missing comma after `"accessKeyId"`, an unquoted `bucket-base-name` value, unquoted keys in the `DeleteObjects` example) and its ARN placeholders drop the `:` after the account ID in STS ARNs and the `bucket/` prefix in S3 Express ARNs; the examples here are corrected to valid JSON, and the ARNs follow the formats in `references/iam-actions/s3express.md`.
+- Adapted (not in the official docs): the source's log examples are not valid JSON as written (a missing closing quote on `userName`, a `.` instead of `,` after `bucketName`, `{{"...}}` placeholders whose quote sits inside the braces, missing commas after `accessKeyId` and `accountId`, a doubled quote before `Mar 20`, a trailing comma after `credentials`, and a `DeleteObjects` example without the opening brace and with unquoted and single-quoted keys); they are written with the same values as valid JSON.
 - Caution: the `DeleteObjects` lifecycle examples show the host names `gamma.lifecycle.s3.amazonaws.com` and `amzn-s3-demo-bucket--use2-az2--x-s3.gamma.use2-az2.express.s3.aws.dev` as in the source; they are not endpoints to call (see `s3-express-regions-and-zones.md` for the Regional and Zonal endpoints).
-- Corrected from the official docs: the CloudTrail examples are not valid JSON as written (a missing closing quote on `userName`, a `.` instead of `,` after `bucketName`, `{{"...}}` placeholders whose quote sits inside the braces, missing commas after `accessKeyId` and `accountId`, a doubled quote before `Mar 20`, a trailing comma after `credentials`, and a `DeleteObjects` example without the opening brace and with unquoted keys and single-quoted keys). They are written with the same values as valid JSON.
+- Corrected from the official docs: the source writes the STS ARNs as `arn:aws:sts::{{111122223333assumed-role/RoleToBeAssumed/MySessionName}}` and the S3 Express ARNs as `arn:aws:s3express:{{us-west-2:111122223333:bucket-base-name--usw2-az1}}--x-s3`; the IAM identifiers page of the IAM User Guide (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html, retrieved 2026-12-02) gives `arn:aws:sts::{{account}}:assumed-role/{{role-name}}/{{role-session-name}}`, and the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) gives `arn:${Partition}:s3express:${Region}:${Account}:bucket/${BucketName}`, so the examples use those formats.
 
 ## Related
 

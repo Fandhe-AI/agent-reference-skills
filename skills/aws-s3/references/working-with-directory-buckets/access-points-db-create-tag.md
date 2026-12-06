@@ -46,8 +46,8 @@ To create an access point for directory buckets with tags using the Amazon S3 co
 
 ### Using the REST API
 
-For information about the Amazon S3 REST API support for creating an access point for directory buckets with tags, see the following section in the *Amazon S3 Control API Reference*:
-- [CreateAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html)
+For information about the Amazon S3 REST API support for creating a directory bucket with tags, see the following section in the *Amazon Simple Storage Service API Reference*:
+- [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
 
 ### Using the AWS CLI
 
@@ -59,11 +59,13 @@ When you create an access point for directory buckets you must provide configura
 
 **Request:**
 
+Adapted (not in the official docs): the space after the backslash that ends the `--account-id` line is removed, and the `--name` value ends in `--{{zone-id}}--xa-s3`.
+
 ```bash
 aws s3control create-access-point \
 --account-id {{111122223333}} \
---name {{my-access-point}}--{{zone-id}}--xa-s3 \
---bucket {{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3 \
+--name {{{{my-access-point}}}}--{{zone-id}}--xa-s3 \
+--bucket {{{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3}} \
 --profile personal \
 --tags Key={{key1}},Value={{value1}} Key={{MyKey2}},Value={{value2}} \
 --region {{region}}
@@ -72,8 +74,10 @@ aws s3control create-access-point \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-create-tag.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-create-tag.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the CLI example is corrected from the source so that the access point name ends in the required `--<ZoneID>--xa-s3` suffix, the doubled/tripled placeholder braces and the trailing space after a line-continuation backslash are removed, and the REST API pointer is `CreateAccessPoint` (the source points to `CreateBucket`).
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Corrected from the official docs: the source says "{{my-access-point}}"; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/operations-1.md`) states for the `CreateAccessPoint` `Name` that "For directory buckets, the access point name must consist of a base name that you provide and suffix that includes the `ZoneID` (Amazon Web Services Availability Zone or Local Zone) of your bucket location, followed by `--xa-s3`.", so the naming convention and the `--name` value end in `--{{zone-id}}--xa-s3`.
+- Adapted (not in the official docs): the source has a space after the backslash that ends the `--account-id` line, so the shell does not continue the command; the space is removed.
+- Caution: the "Using the REST API" section points to `CreateBucket`, which creates a directory bucket, while this page creates an access point (the CLI example uses `create-access-point`); the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/operations-1.md`) gives `CreateAccessPoint` a `Tags` member: "An array of tags that you can apply to an access point."
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 

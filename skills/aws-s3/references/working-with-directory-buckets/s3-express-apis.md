@@ -54,55 +54,64 @@ The following Zonal endpoint API operations are supported for directory buckets:
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [RenameObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RenameObject.html)
 - [AbortMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html)
-- [CompleteMultiPartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+- [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
 - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
 - [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads)
 - [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html)
 - [UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html)
 - [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html)
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html
 
-Adapted (not in the official docs): the trailing `/*` is removed from the bucket-level `Resource` ARN, and `s3express:ListAllMyDirectoryBuckets` is moved to its own statement with `"Resource": "*"`.
+```python
+import logging
+import boto3
+from botocore.exceptions import ClientError
 
-```json
-{
-     "Version":"2012-10-17",
-     "Statement": [ 
-         {
-             "Sid": "AllowAccessRegionalEndpointAPIs",
-             "Effect": "Allow",
-             "Action": [
-                 "s3express:DeleteBucket",
-                 "s3express:DeleteBucketPolicy",
-                 "s3express:CreateBucket",
-                 "s3express:PutBucketPolicy",
-                 "s3express:GetBucketPolicy"
-             ],
-             "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}"
-         },
-         {
-             "Sid": "AllowListAllMyDirectoryBuckets",
-             "Effect": "Allow",
-             "Action": "s3express:ListAllMyDirectoryBuckets",
-             "Resource": "*"
-         },
-         {
-             "Sid": "AllowCreateSession",
-             "Effect": "Allow",
-             "Action": "s3express:CreateSession",
-             "Resource": "*"
-         }
-     ]
- }
+def create_bucket(s3_client, bucket_name, availability_zone):
+    '''
+    Create a directory bucket in a specified Availability Zone
+
+    :param s3_client: boto3 S3 client
+    :param bucket_name: Bucket to create; for example, '{{doc-example-bucket}}--{{usw2-az1}}--x-s3'
+    :param availability_zone: String; Availability Zone ID to create the bucket in, for example, 'usw2-az1'
+    :return: True if bucket is created, else False
+    '''
+
+    try:
+        bucket_config = {
+                'Location': {
+                    'Type': 'AvailabilityZone',
+                    'Name': availability_zone
+                },
+                'Bucket': {
+                    'Type': 'Directory', 
+                    'DataRedundancy': 'SingleAvailabilityZone'
+                }
+            }
+        s3_client.create_bucket(
+            Bucket = bucket_name,
+            CreateBucketConfiguration = bucket_config
+        )
+    except ClientError as e:
+        logging.error(e)
+        return False
+    return True
+
+
+if __name__ == '__main__':
+    bucket_name = '{{BUCKET_NAME}}'
+    region = '{{us-west-2}}'
+    availability_zone = '{{usw2-az1}}'
+    s3_client = boto3.client('s3', region_name = region)
+    create_bucket(s3_client, bucket_name, availability_zone)
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-APIs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-getting-started.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows an IAM policy for the Regional endpoint API operations and `CreateSession` that this page lists.
-- Adapted (not in the official docs): the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html, as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) lists the bucket-level actions as acting on the `bucket` resource type (`.../bucket/${BucketName}`, no `/*`) and `ListAllMyDirectoryBuckets` as having no resource type, so it needs `"Resource": "*"`.
-- The borrowed policy has a final statement with `"Resource": "*"` for `s3express:CreateSession`, which allows `CreateSession` for all directory buckets. It is intentionally broad as in the source; for real use, narrow `Resource` for `CreateSession` to the bucket ARNs you need.
+- Corrected from the official docs: the source says "CompleteMultiPartUpload"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md`) names the operation `CompleteMultipartUpload`, the operation of the linked API page.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-bucket-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it calls `CreateBucket`, one of the Regional endpoint API operations that this page lists.
 
 ## Related
 

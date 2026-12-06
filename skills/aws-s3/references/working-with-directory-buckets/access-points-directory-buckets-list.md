@@ -38,8 +38,10 @@ For more information and examples, see [list-access-points-for-directory-buckets
 
 The following example shows how you can use the REST API to list your access points.
 
+Adapted (not in the official docs): the request path `directoryaccesspoint` is written `accesspointfordirectory`, and the request line, which the source breaks before `&maxResults`, is joined into one line.
+
 ```http
-GET /v20180820/accesspointfordirectory?directoryBucket={{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3&maxResults={{maxResults}} HTTP/1.1
+GET /v20180820/accesspointfordirectory?directoryBucket={{{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3}}&maxResults={{maxResults}} HTTP/1.1
 Host: s3express-control.{{region}}.amazonaws.com 
 x-amz-account-id: {{111122223333}}
 ```
@@ -73,6 +75,8 @@ You can use the AWS SDKs to list your access points. For more information, see [
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source's REST example requests `GET /v20180820/directoryaccesspoint`; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3-control/operations-1.md`) binds `ListAccessPointsForDirectoryBuckets` to `GET /v20180820/accesspointfordirectory`, so the example uses that path.
+- Adapted (not in the official docs): the source breaks the REST request line before `&maxResults`, so `HTTP/1.1` is not on the request line; the example joins it into one line.
 
 ## Related
 
