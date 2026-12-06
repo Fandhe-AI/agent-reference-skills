@@ -47,7 +47,7 @@ The following information summarizes the main differences between the two option
 
 #### Scaling
 - **Function URLs** scale directly with your Lambda Event Function's concurrency limits and handle traffic spikes by scaling your function up to its maximum configured concurrency limit. Once that limit is reached, Lambda responds to additional requests with HTTP 429 responses. There's no built-in queuing mechanism, so handling scaling is entirely dependent on your Lambda Event Function's configuration. By default, Lambda Event Functions have a limit of 1,000 concurrent executions per AWS Region.
-- **API Gateway** provides additional scaling capabilities on top of Lambda's own scaling. It includes built-in request queuing and throttling controls, allowing you to manage traffic spikes more gracefully. API Gateway can handle up to 10,000 requests per second per region by default, with a burst capacity of 5,000 requests per second. It also provides tools to throttle requests at different levels (API, stage, or method) to protect your backend.
+- **API Gateway** provides additional scaling capabilities on top of Lambda's own scaling. It includes throttling controls, allowing you to manage traffic spikes more gracefully; requests that exceed the throttling limits are rejected with HTTP 429 responses. If you need to buffer requests, configure a queue such as Amazon SQS separately. API Gateway can handle up to 10,000 requests per second per region by default, with a burst capacity of 5,000 requests per second. It also provides tools to throttle requests at different levels (API, stage, or method) to protect your backend.
 
 #### Monitoring
 - **Function URLs** offer basic monitoring through Amazon CloudWatch metrics, including request count, latency, and error rates. You get access to standard Lambda metrics and logs, which show the raw requests coming into your function. While this provides essential operational visibility, the metrics are focused mainly on function execution.
@@ -58,7 +58,7 @@ The following information summarizes the main differences between the two option
 - **API Gateway** offers a [free tier](https://aws.amazon.com/api-gateway/pricing/#Free_Tier) that includes one million API calls received for REST APIs and one million API calls received for HTTP APIs. After this, API Gateway charges for API calls, data transfer, and caching (if enabled). Refer to the API Gateway [pricing page](https://aws.amazon.com/api-gateway/pricing/) to understand the costs for your own use case.
 
 #### Other features
-- **Function URLs** are designed for simplicity and direct Lambda integration. They support both HTTP and HTTPS endpoints, offer built-in CORS support, and provide dual-stack (IPv4 and IPv6) endpoints. While they lack advanced features, they excel in scenarios where you need a quick, straightforward way to expose Lambda Event Functions via HTTP.
+- **Function URLs** are designed for simplicity and direct Lambda integration. They provide HTTPS endpoints only, offer built-in CORS support, and provide dual-stack (IPv4 and IPv6) endpoints. While they lack advanced features, they excel in scenarios where you need a quick, straightforward way to expose Lambda Event Functions via HTTP.
 - **API Gateway** includes numerous additional features such as API versioning, stage management, API keys for usage plans, API documentation through Swagger/OpenAPI, WebSocket APIs, private APIs within a VPC, and WAF integration for additional security. It also supports canary deployments, mock integrations for testing, and integration with other AWS services beyond Lambda.
 
 ### Select a method to invoke your Lambda Event Function
@@ -103,6 +103,8 @@ curl -v 'https://abcdefg.lambda-url.us-east-1.on.aws/?message=HelloWorld' \
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/furls-http-invoke-decision.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/furls-http-invoke-decision.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/urls-invocation.html (retrieved 2026-12-02): the source page has no code; the page compares function URLs with API Gateway for HTTP invocation, and the borrowed curl command calls a function URL with a POST request.
+- Corrected from the official docs: the source says function URLs "support both HTTP and HTTPS endpoints"; function URLs are HTTPS endpoints only (the URL format is `https://<url-id>.lambda-url.<region>.on.aws`; see https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html, retrieved 2026-12-02).
+- Corrected from the official docs: the source says API Gateway "includes built-in request queuing"; API Gateway has no built-in request queue. Requests over the throttling limits receive 429 Too Many Requests (https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html, retrieved 2026-12-02). Use a separately configured queue such as Amazon SQS to buffer requests.
 - Distance: this page describes AWS Lambda only; for other serverless platforms see `cloudflare-workers`, `vercel` (Functions) and `gcp-run` (Cloud Run functions).
 
 ## Related
