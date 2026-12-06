@@ -87,7 +87,12 @@ Use the `AND`, `OR`, and `NOT` keywords to perform logical evaluations. In the f
 
 The following is a code example of AND in an operation.
 
-`dynamodb-local (*)> select * from exprtest where a > 3 and a < 5;`
+Adapted (not in the official docs): the source example mixes `attribute_type` with an unquoted type name and curly quotes; this version passes the type as an expression attribute value and uses plain ASCII quotes.
+
+```text
+(attribute_type(b, :t) OR (a = :five AND c = :coffee))
+-- ExpressionAttributeValues: {":t": {"S": "S"}, ":five": {"N": "5"}, ":coffee": {"S": "coffee"}}
+```
 
 ### Parentheses
 
@@ -120,6 +125,7 @@ The following is a code example with parentheses in a logical evaluation.
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.OperatorsAndFunctions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source example `size (Color) < :v_sub` with `:v_sub` = `1` is true only for sets with fewer than one element, so it does not check "more than one color"; the comparison is now `>`.
+- Adapted (not in the official docs): the parentheses example is rewritten as a valid condition expression (type passed as an expression attribute value, straight quotes via `:coffee`) because the source line (`attribute_type(b, string)`, curly quotes) is not executable.
 
 ## Related
 
