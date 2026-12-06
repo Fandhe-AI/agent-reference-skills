@@ -68,7 +68,7 @@ An execution role is an IAM role that grants a Lambda Event Function permission 
 
 1. Add a basic permissions policy to the role by doing the following:
 
-   1. In the **Permissions policies** search box, enter **AWSLambdaBasicExecutionRole**.
+   1. In the **Permissions policies** search box, enter **AWSLambdaBasicExecutionRole**, and then select the check box for the policy in the search results.
 
    1. Choose **Next**.
 
@@ -407,6 +407,7 @@ In **Account B**, clean up your execution role, Lambda Event Function, and Amazo
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sns-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Corrected from the official docs: the source says "enter **AWSLambdaBasicExecutionRole**."; https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html (retrieved 2026-12-02) shows the same console step as "In the search results, select the check box for" the policy, without which the policy is not attached to the role.
 
 ## Related
 

@@ -108,8 +108,11 @@ Choose your preferred runtime and follow the steps to create a function that ret
 
 1. Create a file named `requirements.txt` with this content:
 
+   Adapted (not in the official docs): `boto3` is added to `requirements.txt` so that boto3 and `urllib3` are resolved and packaged together.
+
    ```
    requests
+   boto3
    ```
 
 1. Install the dependencies:
@@ -433,6 +436,7 @@ The AWS Parameters and Secrets Lambda extension uses the following default setti
 - Dropped languages: Java, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: the Python example no longer runs `print(f"Retrieved secret: {secret}")` and the Node.js example no longer runs `console.log('Retrieved secret:', secret);`, because both lines write the value of the secret to Amazon CloudWatch Logs.
 - Caution: the inline policy example grants `secretsmanager:GetSecretValue` on one secret ARN; keep `Resource` limited to the secret that the function reads.
+- Adapted from the official docs: the Python `requirements.txt` also lists `boto3` (the source lists only `requests`), so that pip resolves boto3 and `urllib3` together; bundling only `requests` and `urllib3` can override the runtime's SDK and cause compatibility problems (see the python-package page of this skill).
 - Corrected from the official docs: the official text presents the staging labels as a way to get the latest value; the extension cache is not invalidated by a label, so freshness is controlled by `SECRETS_MANAGER_TTL` and the label only selects the version.
 - Mechanical change (MD051): the in-page fragment links (`#lambda-secrets-manager-env-vars`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html#<fragment>); the wording is unchanged.
 
