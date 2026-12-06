@@ -140,20 +140,26 @@ In **Account B**, create an Amazon SQS queue that the Lambda Event Function in *
 
      *JSON*
 
+     Adapted (not in the official docs): the queue policy allows only `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` (official: `"Action": "sqs:*"`, Sid `Queue1_AllActions`).
+
      ```json
      {
          "Version":"2012-10-17",
          "Id": "Queue1_Policy_UUID",
          "Statement": [
              {
-                 "Sid": "Queue1_AllActions",
+                 "Sid": "Queue1_ConsumeMessages",
                  "Effect": "Allow",
                  "Principal": {
                      "AWS": [
                          "arn:aws:iam::{{111122223333}}:role/cross-account-lambda-sqs-role"
                      ]
                  },
-                 "Action": "sqs:*",
+                 "Action": [
+                     "sqs:ReceiveMessage",
+                     "sqs:DeleteMessage",
+                     "sqs:GetQueueAttributes"
+                 ],
                  "Resource": "arn:aws:sqs:us-east-1:{{444455556666}}:LambdaCrossAccountQueue"
              }
          ]
@@ -239,7 +245,7 @@ In **Account B**, clean up the Amazon SQS queue.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-cross-account-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-cross-account-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the example queue policy grants `sqs:*` on the queue to the execution role of Account A; it is intentionally broad and must be narrowed for real use, for example to the permissions that Lambda needs to read from the queue (the `AWSLambdaSQSQueueExecutionRole` managed policy, see `services-sqs-configure`).
+- Adapted from the official docs: the queue policy grants only `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` to the execution role of Account A (official: `sqs:*`), the permissions Lambda needs to read from the queue (see `services-sqs-configure`).
 
 ## Related
 

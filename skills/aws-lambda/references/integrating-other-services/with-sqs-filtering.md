@@ -27,11 +27,13 @@ Suppose your Amazon SQS queue contains messages in the following JSON format.
 
 An example record for this queue would look as follows.
 
+Adapted (not in the official docs): the quotation marks inside the `body` string are escaped as `\"` so that the example is valid JSON.
+
 ```
 {
     "messageId": "059f36b4-87a3-44ab-83d2-661975830a7d",
     "receiptHandle": "AQEBwJnKyrHigUMZj6rYigCgxlaS3SLy0a...",
-    "body": "{\n "RecordNumber": 1234,\n "TimeStamp": "yyyy-mm-ddThh:mm:ss",\n "RequestCode": "AAAA"\n}",
+    "body": "{\n \"RecordNumber\": 1234,\n \"TimeStamp\": \"yyyy-mm-ddThh:mm:ss\",\n \"RequestCode\": \"AAAA\"\n}",
     "attributes": {
         "ApproximateReceiveCount": "1",
         "SentTimestamp": "1545082649183",
@@ -188,6 +190,7 @@ To avoid this issue, ensure that the format of body in your `FilterCriteria` mat
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-sqs-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: in the example record, the quotation marks inside the `body` string are escaped (`\"`) because the official example is not valid JSON.
 
 ## Related
 
