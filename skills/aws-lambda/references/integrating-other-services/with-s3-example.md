@@ -446,7 +446,7 @@ You can see this error if you previously configured a trigger for another Lambda
 
    ```
    Response
-   "image/jpeg"
+   ["image/jpeg"]
    
    Function Logs
    START RequestId: 12b3cae7-5f4e-415e-93e6-416b8f8b66e6 Version: $LATEST

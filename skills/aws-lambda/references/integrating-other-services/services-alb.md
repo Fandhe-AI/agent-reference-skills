@@ -65,17 +65,20 @@ To configure an Application Load Balancer as a function trigger, grant Elastic L
 
 Use the `add-permission` command to add a permission statement to your function's resource-based policy.
 
+Adapted (not in the official docs): `--source-arn` is added so that only the target group you create can invoke the function, and the output example shows the resulting `Condition`.
+
 ```
 aws lambda add-permission --function-name {{alb-function}} \
 --statement-id load-balancer --action "lambda:InvokeFunction" \
---principal elasticloadbalancing.amazonaws.com
+--principal elasticloadbalancing.amazonaws.com \
+--source-arn arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/alb-function-tg/1234567890abcdef
 ```
 
 You should see the following output:
 
 ```
 {
-    "Statement": "{\"Sid\":\"load-balancer\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"elasticloadbalancing.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-west-2:123456789012:function:alb-function\"}"
+    "Statement": "{\"Sid\":\"load-balancer\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"elasticloadbalancing.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-west-2:123456789012:function:alb-function\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/alb-function-tg/1234567890abcdef\"}}}"
 }
 ```
 
@@ -121,7 +124,7 @@ def lambda_handler(event: dict, context: LambdaContext) -> dict:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-alb.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-alb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the `add-permission` example grants `elasticloadbalancing.amazonaws.com` permission to invoke the function without `--source-arn` or `--source-account`, as in the source (the output example below it has no condition either). Without a source condition, any Application Load Balancer target group that points at the function can invoke it, including one in another AWS account; the AWS IoT page of this category (`services-iot`) warns about the same omission for its principal and passes both options, and https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html describes resource-based policy conditions. Add the target group ARN as `--source-arn` for real use; the source does not show that form, so the example is not changed.
+- Adapted from the official docs: the source `add-permission` example (and its output) has no `--source-arn` / `--source-account`, which would let any Application Load Balancer target group, including one in another AWS account, invoke the function. The example now passes the target group ARN as `--source-arn` (create the target group first, or update the ARN afterwards); see https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html for resource-based policy conditions, and the `services-iot` page of this category for the same pattern.
 - Adapted from the official docs: `False` is changed to the JSON value `false` in the request and response examples.
 
 ## Related
