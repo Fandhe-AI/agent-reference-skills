@@ -6,20 +6,6 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html
 
 ## Signature / Usage
 
-In this tutorial, you use the console to create a Lambda Event Function and configure a trigger for an Amazon Simple Storage Service (Amazon S3) bucket. Every time that you add an object to your Amazon S3 bucket, your function runs and outputs the object type to Amazon CloudWatch Logs.
-
-This tutorial demonstrates how to:
-
-1. Create an Amazon S3 bucket.
-
-1. Create a Lambda Event Function that returns the object type of objects in an Amazon S3 bucket.
-
-1. Configure a Lambda trigger that invokes your function when objects are uploaded to your bucket.
-
-1. Test your function, first with a dummy event, and then using the trigger.
-
-By completing these steps, you'll learn how to configure a Lambda Event Function to run whenever objects are added to or deleted from an Amazon S3 bucket. You can complete this tutorial using only the AWS Management Console.
-
 ### Create an Amazon S3 bucket
 
 **To create an Amazon S3 bucket**
@@ -37,20 +23,6 @@ By completing these steps, you'll learn how to configure a Lambda Event Function
    1. For **Bucket name**, enter a globally unique name that meets the Amazon S3 [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). Bucket names can contain only lower case letters, numbers, dots (.), and hyphens (-).
 
 1. Leave all other options set to their default values and choose **Create bucket**.
-
-### Upload a test object to your bucket
-
-**To upload a test object**
-
-1. Open the [Buckets](https://console.aws.amazon.com/s3/buckets) page of the Amazon S3 console and choose the bucket you created during the previous step.
-
-1. Choose **Upload**.
-
-1. Choose **Add files** and select the object that you want to upload. You can select any file (for example, `HappyFace.jpg`).
-
-1. Choose **Open**, then choose **Upload**.
-
-Later in the tutorial, you'll test your Lambda Event Function using this object.
 
 ### Create a permissions policy
 
@@ -175,113 +147,6 @@ An error occurred when creating the trigger: Unable to validate the following de
 ```
 You can see this error if you previously configured a trigger for another Lambda Event Function using the same bucket, and you have since deleted the function or modified its permissions policies.
 
-### Test your Lambda Event Function with a dummy event
-
-**To test the Lambda Event Function with a dummy event**
-
-1. In the Lambda console page for your function, choose the **Test** tab.
-
-1. For **Event name**, enter `MyTestEvent`.
-
-1. In the **Event JSON**, paste the following test event. Be sure to replace these values:
-   - Replace `us-east-1` with the region you created your Amazon S3 bucket in.
-   - Replace both instances of `amzn-s3-demo-bucket` with the name of your own Amazon S3 bucket.
-   - Replace `test%2FKey` with the name of the test object you uploaded to your bucket earlier (for example, `HappyFace.jpg`).
-
-   ```JSON
-   {
-     "Records": [
-       {
-         "eventVersion": "2.0",
-         "eventSource": "aws:s3",
-         "awsRegion": "{{us-east-1}}",
-         "eventTime": "1970-01-01T00:00:00.000Z",
-         "eventName": "ObjectCreated:Put",
-         "userIdentity": {
-           "principalId": "EXAMPLE"
-         },
-         "requestParameters": {
-           "sourceIPAddress": "127.0.0.1"
-         },
-         "responseElements": {
-           "x-amz-request-id": "EXAMPLE123456789",
-           "x-amz-id-2": "EXAMPLE123/5678abcdefghijklambdaisawesome/mnopqrstuvwxyzABCDEFGH"
-         },
-         "s3": {
-           "s3SchemaVersion": "1.0",
-           "configurationId": "testConfigRule",
-           "bucket": {
-             "name": "{{amzn-s3-demo-bucket}}",
-             "ownerIdentity": {
-               "principalId": "EXAMPLE"
-             },
-             "arn": "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
-           },
-           "object": {
-             "key": "{{test%2Fkey}}",
-             "size": 1024,
-             "eTag": "0123456789abcdef0123456789abcdef",
-             "sequencer": "0A1B2C3D4E5F678901"
-           }
-         }
-       }
-     ]
-   }
-   ```
-
-1. Choose **Save**.
-
-1. Choose **Test**.
-
-1. If your function runs successfully, you'll see output similar to the following in the **Execution results** tab.
-
-   ```
-   Response
-   "image/jpeg"
-   
-   Function Logs
-   START RequestId: 12b3cae7-5f4e-415e-93e6-416b8f8b66e6 Version: $LATEST
-   2021-02-18T21:40:59.280Z    12b3cae7-5f4e-415e-93e6-416b8f8b66e6    INFO    INPUT BUCKET AND KEY:  { Bucket: 'amzn-s3-demo-bucket', Key: 'HappyFace.jpg' }
-   2021-02-18T21:41:00.215Z    12b3cae7-5f4e-415e-93e6-416b8f8b66e6    INFO    CONTENT TYPE: image/jpeg
-   END RequestId: 12b3cae7-5f4e-415e-93e6-416b8f8b66e6
-   REPORT RequestId: 12b3cae7-5f4e-415e-93e6-416b8f8b66e6    Duration: 976.25 ms    Billed Duration: 977 ms    Memory Size: 128 MB    Max Memory Used: 90 MB    Init Duration: 430.47 ms        
-   
-   Request ID
-   12b3cae7-5f4e-415e-93e6-416b8f8b66e6
-   ```
-
-#### Test the Lambda Event Function with the Amazon S3 trigger
-
-To test your function with the configured trigger, upload an object to your Amazon S3 bucket using the console. To verify that your Lambda Event Function ran as expected, use CloudWatch Logs to view your function's output.
-
-**To upload an object to your Amazon S3 bucket**
-
-1. Open the [Buckets](https://console.aws.amazon.com/s3/buckets) page of the Amazon S3 console and choose the bucket that you created earlier.
-
-1. Choose **Upload**.
-
-1. Choose **Add files** and use the file selector to choose an object you want to upload. This object can be any file you choose.
-
-1. Choose **Open**, then choose **Upload**.
-
-**To verify the Event Function invocation using CloudWatch Logs**
-
-1. Open the [CloudWatch](https://console.aws.amazon.com/cloudwatch/home) console.
-
-1. Make sure you're working in the same AWS Region you created your Lambda Event Function in. You can change your Region using the drop-down list at the top of the screen.
-
-1. Choose **Logs**, then choose **Log groups**.
-
-1. Choose the log group for your function (`/aws/lambda/s3-trigger-tutorial`).
-
-1. Under **Log streams**, choose the most recent log stream.
-
-1. If your function was invoked correctly in response to your Amazon S3 trigger, you'll see output similar to the following. The `CONTENT TYPE` you see depends on the type of file you uploaded to your bucket.
-
-   ```
-   2022-05-09T23:17:28.702Z	0cae7f5a-b0af-4c73-8563-a3430333cc10	INFO	CONTENT TYPE: {{image/jpeg}}
-   ```
-
 ### Clean up your resources
 
 You can now delete the resources that you created for this tutorial, unless you want to retain them. By deleting AWS resources that you're no longer using, you prevent unnecessary charges to your AWS account.
@@ -316,8 +181,8 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
 - Adapted from the official docs: the `s3:GetObject` permission in the tutorial IAM policy is limited to `arn:aws:s3:::amzn-s3-demo-bucket/*` (the bucket created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets).
-- Omitted: the "Deploy the Event Function code" section (its introduction, the deploy steps and the JavaScript, TypeScript, Python and Rust handler examples). All four handlers read only the first record (`Records[0]`) of the S3 event; the Rust handler also passes the object key to `GetObject` without URL-decoding it and returns `Ok(())` after a failed `GetObject` call, so Lambda reports the invocation as successful. Fixing them needs code that the source does not give.
-- Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test objects, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06) states "Before you can delete a general purpose bucket, you must empty it".
+- Omitted: the "Deploy the Event Function code" section (its introduction, the deploy steps and the JavaScript, TypeScript, Python and Rust handler examples), and the parts of the page that describe or test that handler: the introduction (what the function outputs, the list of tutorial steps and its closing paragraph) the section "Upload a test object to your bucket" (used only by the tests), and the sections "Test your Lambda Event Function with a dummy event" and "Test the Lambda Event Function with the Amazon S3 trigger". All four handlers read only the first record (`Records[0]`) of the S3 event; the Rust handler also passes the object key to `GetObject` without URL-decoding it and returns `Ok(())` after a failed `GetObject` call, so Lambda reports the invocation as successful. Fixing them needs code that the source does not give.
+- Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the source tutorial uploads test objects to it, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06) states "Before you can delete a general purpose bucket, you must empty it".
 
 ## Related
 

@@ -290,8 +290,6 @@ aws lambda invoke --function-name ProcessDynamoDBRecords \
 
 The **cli-binary-format** option is required if you're using AWS CLI version 2. To make this the default setting, run `aws configure set cli-binary-format raw-in-base64-out`. For more information, see [AWS CLI supported global command line options](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html#cli-configure-options-list) in the *AWS Command Line Interface User Guide for Version 2*.
 
-The function returns the string `message` in the response body.
-
 Verify the output in the `outputfile.txt` file.
 
 ### Create a DynamoDB table with a stream enabled
@@ -410,7 +408,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-ddb-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-ddb-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon DynamoDB Streams here trigger AWS Lambda; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`.
-- Source inconsistency: the source says "The function returns the string `message` in the response body."; the JavaScript, TypeScript and Python handlers on this page only log the records and return nothing (the Rust handler returns `Ok(())`), so the response file does not contain a `message` string. The sentence is kept as in the source.
+- Omitted: the sentence "The function returns the string `message` in the response body." The JavaScript, TypeScript and Python handlers on this page only log the records and return nothing, and the Rust handler returns `Ok(())`, so no `message` string is returned.
 
 ## Related
 
