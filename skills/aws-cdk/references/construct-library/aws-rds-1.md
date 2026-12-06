@@ -812,6 +812,8 @@ An alternative username (and password) may be specified for the admin user inste
 
 The following examples use a `DatabaseInstance`, but the same usage is applicable to `DatabaseCluster`.
 
+Adapted (not in the official docs): `secretsmanager.Secret.fromSecretName` was changed to `secretsmanager.Secret.fromSecretNameV2`, because `fromSecretName` does not exist in aws-cdk-lib v2.
+
 ```ts
 declare const vpc: ec2.Vpc;
 const engine = rds.DatabaseInstanceEngine.postgres({ version: rds.PostgresEngineVersion.VER_16_3 });
@@ -827,7 +829,7 @@ new rds.DatabaseInstance(this, 'InstanceWithUsernameAndPassword', {
   credentials: rds.Credentials.fromPassword('postgres', SecretValue.ssmSecure('/dbPassword', '1')), // Use password from SSM
 });
 
-const mySecret = secretsmanager.Secret.fromSecretName(this, 'DBSecret', 'myDBLoginInfo');
+const mySecret = secretsmanager.Secret.fromSecretNameV2(this, 'DBSecret', 'myDBLoginInfo');
 new rds.DatabaseInstance(this, 'InstanceWithSecretLogin', {
   engine,
   vpc,
@@ -1155,6 +1157,8 @@ const instance = new rds.DatabaseInstance(this, 'Instance', {
 
 You can also use the Kerberos authentication for an Aurora database cluster.
 
+Adapted (not in the official docs): the Aurora cluster example uses Aurora PostgreSQL (`auroraPostgres` / `AuroraPostgresEngineVersion.VER_15_2`) instead of Aurora MySQL.
+
 ```ts
 declare const vpc: ec2.Vpc;
 const iamRole = new iam.Role(this, 'Role', {
@@ -1168,7 +1172,7 @@ const iamRole = new iam.Role(this, 'Role', {
 });
 
 new rds.DatabaseCluster(this, 'Database', {
-  engine: rds.DatabaseClusterEngine.auroraMysql({ version: rds.AuroraMysqlEngineVersion.VER_3_05_1 }),
+  engine: rds.DatabaseClusterEngine.auroraPostgres({ version: rds.AuroraPostgresEngineVersion.VER_15_2 }),
   writer: rds.ClusterInstance.provisioned('Instance', {
     instanceType: ec2.InstanceType.of(ec2.InstanceClass.BURSTABLE3, ec2.InstanceSize.MEDIUM),
   }),
@@ -1288,6 +1292,8 @@ new rds.DatabaseCluster(this, 'dbcluster', {
 - Distance: Amazon RDS / Aurora here is the AWS service; Google Cloud SQL and AlloyDB are the gcp-databases-relational skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the prose in "Updating the database instances in a cluster" writes `instanceUpdateBehavior` and `InstanceUpdateBehavior` (American spelling), but the API and the code example on the same page use `instanceUpdateBehaviour` and `InstanceUpdateBehaviour`; the prose now uses the API spelling.
 - Corrected from the official docs: the source names the reader endpoint attribute of `DatabaseCluster` as `.readerEndpoint`; no such attribute exists. The attribute is `clusterReadEndpoint` (a typo in the source), and the body is corrected accordingly.
+- Corrected from the official docs: the source says "secretsmanager.Secret.fromSecretName(this, 'DBSecret', 'myDBLoginInfo')"; https://github.com/aws/aws-cdk tag v2.278.0 (retrieved 2026-12-06) shows that `Secret.fromSecretName` does not exist in aws-cdk-lib v2 and the method is `Secret.fromSecretNameV2`.
+- Adapted (not in the official docs): the Kerberos Aurora cluster example in the source uses `auroraMysql` with `AuroraMysqlEngineVersion.VER_3_05_1`; it was changed to `auroraPostgres` with `AuroraPostgresEngineVersion.VER_15_2` (already used on this page) because the example is meant for Aurora PostgreSQL.
 
 ## Related
 

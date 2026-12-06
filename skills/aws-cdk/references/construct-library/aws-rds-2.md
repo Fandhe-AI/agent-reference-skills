@@ -32,12 +32,14 @@ const proxy = dbInstance.addProxy('proxy', {
 #### Proxy Endpoint
 The following example add additional endpoint to RDS Proxy.
 
+Adapted (not in the official docs): the proxy targets a `DatabaseCluster` (`dbCluster.addProxy`) instead of a single `DatabaseInstance`, because a `READ_ONLY` endpoint is for an Aurora cluster with readers.
+
 ```ts
 declare const vpc: ec2.Vpc;
 declare const secrets: secretsmanager.Secret[];
-declare const dbInstance: rds.DatabaseInstance;
+declare const dbCluster: rds.DatabaseCluster;
 
-const proxy = dbInstance.addProxy('Proxy', {
+const proxy = dbCluster.addProxy('Proxy', {
   secrets,
   vpc,
 });
@@ -616,6 +618,7 @@ new rds.DatabaseCluster(this, 'LimitlessDatabaseCluster', {
 - Caution: the account IDs, ARNs and secret names in the examples (for example `123456789012`) are placeholders.
 - Distance: Amazon RDS / Aurora here is the AWS service; Google Cloud SQL and AlloyDB are the gcp-databases-relational skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Adapted from the official docs: the Data API `DatabaseCluster` example has no `writer` (or legacy `instanceProps`), so it would fail at synthesis; a `writer` using `rds.ClusterInstance.provisioned('writer')` was added.
+- Adapted (not in the official docs): the Proxy Endpoint example in the source declares `rds.DatabaseInstance` and calls `dbInstance.addProxy`; it was changed to `declare const dbCluster: rds.DatabaseCluster` and `dbCluster.addProxy` because the `READ_ONLY` target role is for Aurora clusters with reader instances, not a single DB instance.
 
 ## Related
 
