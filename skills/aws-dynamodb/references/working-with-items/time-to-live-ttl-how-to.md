@@ -168,7 +168,6 @@ AWSTemplateFormatVersion: "2010-09-09"
 Resources:
   TTLExampleTable:
     Type: AWS::DynamoDB::Table
-    Description: "A DynamoDB table with TTL Specification enabled"
     Properties:
       AttributeDefinitions:
         - AttributeName: "Album"
@@ -211,6 +210,7 @@ For more information about TTL, see these topics:
 - Images of the source page are not reproduced.
 - Caution: the source labels the third CLI step as using the BASH shell; the `date -d` syntax in that step is that of GNU date (Linux).
 - Corrected from the official docs: the source says the status is either `ENABLED` or `DISABLED`; `TimeToLiveStatus` in this skill's `references/api/dynamodb/shapes-1.md` also lists `ENABLING` and `DISABLING`.
+- Adapted (not in the official docs): the CloudFormation template omits the `Description` line the source placed directly under the `AWS::DynamoDB::Table` resource, because `Description` is not a valid resource-level key.
 
 ## Related
 

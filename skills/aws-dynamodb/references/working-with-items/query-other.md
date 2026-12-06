@@ -50,7 +50,7 @@ DynamoDB calculates the number of read capacity units consumed based on the numb
 
 A `Query` operation performs eventually consistent reads, by default. This means that the `Query` results might not reflect changes due to recently completed `PutItem` or `UpdateItem` operations. For more information, see [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
 
-If you require strongly consistent reads, set the `ConsistentRead` parameter to `true` in the `Query` request.
+If you require strongly consistent reads, set the `ConsistentRead` parameter to `true` in the `Query` request. Strongly consistent reads are supported only on the table and local secondary indexes (LSI); a `Query` on a global secondary index (GSI) with `ConsistentRead` set to `true` returns a `ValidationException`.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html
 
@@ -68,6 +68,7 @@ aws dynamodb query --table-name Movies \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Other.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Other.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows paginated Query requests with the AWS CLI, which this page's Query topics (result limits, counts, capacity and read consistency) apply to.
+- Adapted (not in the official docs): added that `ConsistentRead` = `true` is not supported on a global secondary index and returns a `ValidationException`.
 
 ## Related
 

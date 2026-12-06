@@ -457,7 +457,7 @@ aws dynamodb update-item \
 The result is `{"id": "1", "b": 1, "c": 2}`. Even though `a` is removed and `b` is reassigned in the same expression, both references resolve to their original values.
 
 **Example**
-If you want to modify an attribute's value and completely remove another attribute, you could use a SET and a REMOVE action in a single statement. This operation would reduce the `Price` value to 15 while also removing the `InStock` attribute from the item.
+If you want to modify an attribute's value and completely remove another attribute, you could use a SET and a REMOVE action in a single statement. This operation would reduce the `Price` value by 15 (`:p` = 15 is subtracted) while also removing the `InStock` attribute from the item.
 
 ```
 aws dynamodb update-item \
@@ -483,6 +483,7 @@ aws dynamodb update-item \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says the operation "would reduce the `Price` value to 15", but `SET Price = Price - :p` with `:p` = 15 subtracts 15 from the current `Price`; the text now says "by 15".
 
 ## Related
 

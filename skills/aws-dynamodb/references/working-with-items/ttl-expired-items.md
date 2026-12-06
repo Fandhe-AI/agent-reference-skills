@@ -125,18 +125,18 @@ query_dynamodb_items("Music", "your-partition-key-value")
 
 A condition expression can be used to avoid writes against expired items. The code snippet below is a conditional update that checks whether the expiration time is greater than the current time. If true, the write operation will continue.
 
-The following code examples show how to conditionally update an item's TTL.
+The following code examples show how to conditionally update an attribute of an item that has not expired (the examples update `newAttribute`, not the TTL attribute `expireAt`).
 
 #### JavaScript
 
 **SDK for JavaScript (v3)**
-Update TTL on on an existing DynamoDB Item in a table, with a condition.
+Conditionally update an attribute (`newAttribute`) on an existing DynamoDB item whose `expireAt` has not passed.
 
 ```javascript
 import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
 
-export const updateItemConditional = async (tableName, partitionKey, sortKey, region = 'us-east-1', newAttribute = 'default-value') => {
+export const updateItemIfNotExpired = async (tableName, partitionKey, sortKey, region = 'us-east-1', newAttribute = 'default-value') => {
     const client = new DynamoDBClient({
         region: region,
         endpoint: `https://dynamodb.${region}.amazonaws.com`
@@ -175,14 +175,14 @@ export const updateItemConditional = async (tableName, partitionKey, sortKey, re
 };
 
 // Example usage (commented out for testing)
-// updateItemConditional('your-table-name', 'your-partition-key-value', 'your-sort-key-value');
+// updateItemIfNotExpired('your-table-name', 'your-partition-key-value', 'your-sort-key-value');
 ```
 - For API details, see [UpdateItem](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/dynamodb/command/UpdateItemCommand) in *AWS SDK for JavaScript API Reference*.
 
 #### Python
 
 **SDK for Python (Boto3)**
-Update TTL on on an existing DynamoDB Item in a table, with a condition.
+Conditionally update an attribute (`newAttribute`) on an existing DynamoDB item whose `expireAt` has not passed.
 
 Adapted (not in the official docs): the condition now compares `expireAt` with the current epoch time (`:val2`) instead of a time 90 days in the future, as described in the text above; the unused `timedelta` import was removed.
 
@@ -193,15 +193,15 @@ import boto3
 from botocore.exceptions import ClientError
 
 
-def update_dynamodb_item_ttl(table_name, region, primary_key, sort_key, ttl_attribute):
+def update_dynamodb_item_if_not_expired(table_name, region, primary_key, sort_key, ttl_attribute):
     """
-    Updates an existing record in a DynamoDB table with a new or updated TTL attribute.
+    Updates an attribute of an existing record in a DynamoDB table, only if its TTL attribute `expireAt` has not expired.
 
     :param table_name: Name of the DynamoDB table
     :param region: AWS Region of the table - example `us-east-1`
     :param primary_key: one attribute known as the partition key.
     :param sort_key: Also known as a range attribute.
-    :param ttl_attribute: name of the TTL attribute in the target DynamoDB table
+    :param ttl_attribute: value to store in the attribute `newAttribute` (the TTL attribute `expireAt` is used only in the condition and is not modified)
     :return:
     """
     try:
@@ -239,7 +239,7 @@ def update_dynamodb_item_ttl(table_name, region, primary_key, sort_key, ttl_attr
 
 
 # replace with your values
-update_dynamodb_item_ttl(
+update_dynamodb_item_if_not_expired(
     "your-table-name",
     "us-east-1",
     "your-partition-key-value",
@@ -282,6 +282,7 @@ The following JSON shows the relevant portion of a single streams record:
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): the Python query example imports `Key` and `Attr` from `boto3.dynamodb.conditions` (source: `dynamodb.conditions.Key` / `dynamodb.conditions.Attr` on the resource object, which has no `conditions` attribute).
 - Adapted (not in the official docs): the Python conditional update compares `expireAt` with the current epoch time (source: a time 90 days from now), which matches the page text "checks whether the expiration time is greater than the current time".
+- Adapted (not in the official docs): the source describes the conditional update examples as updating the item's TTL, but they only set `newAttribute` and never change `expireAt`; the descriptions, function names and the `ttl_attribute` parameter description now say so.
 
 ## Related
 
