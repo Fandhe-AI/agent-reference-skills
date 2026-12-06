@@ -222,3 +222,4 @@ The following IAM policy grants permissions to run the `select` statement on a s
 - [ql-functions-size](./ql-functions-size.md)
 - [ql-operators](./ql-operators.md)
 - [ql-reference-multiplestatements-transactions](./ql-reference-multiplestatements-transactions.md)
+- [ql-reference-multiplestatements-batching](./ql-reference-multiplestatements-batching.md)

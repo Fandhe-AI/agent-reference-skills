@@ -1249,8 +1249,6 @@ multiAttributeKeysDemo().catch(console.error);
 // cleanup().catch(console.error);
 ```
 
-**Minimal code scaffold**
-
 ## Notes
 
 - Adapted (not in the official docs): `waitUntilTableExists` is added after `CreateTableCommand` in Step 1; `NonKeyAttributes` of `SkillsIndex` is reduced to `['name']` (Corrected from the official docs: `employeeId` is a base table key and is projected automatically).
