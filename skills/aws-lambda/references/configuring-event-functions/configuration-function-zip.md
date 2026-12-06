@@ -175,11 +175,12 @@ In the `AWS::Lambda::Function` resource, set the following properties to create 
   - PackageType – Set to `Zip`.
   - Code – Enter the Amazon S3 bucket name and .zip file name in the `S3Bucket` and `S3Key`fields. For Node.js or Python, you can provide inline source code of your Lambda function.
   - Runtime – Set the runtime value.
-  - Architecture – Set the architecture value to `arm64` to use AWS Graviton processors. By default, the architecture value is `x86_64`.
-  - S3ObjectStorageMode – (Optional) Set to `REFERENCE` to use [self-managed S3 code storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-self-managed-storage.html). Set to `COPY` (default) to use Lambda-managed storage.
+  - Architectures – Set the architecture value to `[arm64]` (a list with one element) to use AWS Graviton processors. By default, the architecture value is `[x86_64]`.
+  - Code.S3ObjectStorageMode – (Optional) Set the `S3ObjectStorageMode` field inside the `Code` property (not as a direct property of the resource, see the example in [configuration-self-managed-storage](./configuration-self-managed-storage.md)) to `REFERENCE` to use [self-managed S3 code storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-self-managed-storage.html). Set to `COPY` (default) to use Lambda-managed storage.
 
 ## Notes
 
+- Corrected from the official docs: the CloudFormation property is `Architectures` (a list, for example `[arm64]`), not `Architecture`; and `S3ObjectStorageMode` is a field of the `Code` property (`Code.S3ObjectStorageMode`), not a property at the same level as `Runtime`. See https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html (retrieved 2026-12-06).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: C#, Go, Java, PowerShell, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
