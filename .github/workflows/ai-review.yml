@@ -1,9 +1,25 @@
-# Fandhe-AI/actions の ai-review reusable workflow を呼び出す薄い wrapper
-# （旧 codex-review.yml から移行）。導入手順・runner 要件・受容済み残留リスクは
-# Fandhe-AI/actions の ai-review/README.md を参照。
+# ai-review wrapper テンプレート（複数モデルでの同時レビュー: ai-review-multi.yml を 1 つ呼ぶ）。
+# 呼び出し側リポジトリの .github/workflows/ai-review.yml へコピーして使う。
+# 導入手順は Fandhe-AI/actions の ai-review/README.md「複数モデルでの同時レビュー」を参照。
 #
-# 有効化のスイッチは呼び出し先 reusable workflow の fail-closed ガードに従う:
-# Actions variable `CODEX_HOME_DIR` が未設定の間は review / post_feedback が skip される。
+# 呼ぶ provider（現在は codex と antigravity）と集約の判定（ai-review-gate）は ai-review-multi.yml が持つ。
+# provider の追加・削除は Fandhe-AI/actions 側の変更だけで済み、この wrapper は変えなくてよい。
+# 資格情報は各 provider のランナー内の決まったパスから読む（Actions variable / secret の設定は要らない）。
+#
+# 必須チェック（ruleset / branch protection）には `ai-review / ai-review-gate` の 1 本を登録する
+# （ジョブ ID `ai-review` が check 名の先頭になる。provider ごとの check は
+# `ai-review / codex / review` のように出る）。gate は fail-closed で、全 provider が
+# レビューを実行して通ったときだけ成功する（fork の PR と skip-branch-prefixes の一致は除く）。
+#
+# 既定では、イベント発生者が write 未満（許可 bot の dependabot[bot] を除く）だと各 provider の
+# preflight と ai-review-gate が失敗する。調整が要る場合は with: に追加する:
+#   # collaborators-only: false        # write 未満の actor もレビュー対象にする（既定 true）
+#   # allowed-bot-actors: "dependabot[bot],renovate[bot]"  # 権限によらず許可する bot（既定 dependabot[bot]）
+#
+# 自動生成 PR（日次同期 PR 等）をレビュー対象外にする場合は with: に skip-branch-prefixes を追加する
+# （例 "chore/skills-update-,chore/submodule-update-"）。push できる主体はブランチ名で gate を
+# 回避できる（受容済み残留リスク。ai-review/README.md 参照。第三者の write コラボレーターが
+# いる場合は指定しない）。
 name: AI PR review
 
 on:
@@ -20,21 +36,15 @@ permissions:
   contents: read
 
 jobs:
-  # ジョブ ID が check 名の先頭になる（codex / preflight・codex / review・codex / post_feedback）。
-  # ruleset の required status checks はこの 3 つを登録する（preflight の失敗時は後続が
-  # skipped になり、skipped は required check を満たすため preflight も必ず required にする）
-  codex:
-    # review ジョブは runner 既定値（provider と同名の用途ラベル codex = self-hosted の codex 専用
-    # runner）を使う。fork PR では reusable workflow 側が fail-closed で実行を拒否するため、
-    # untrusted コードが self-hosted runner 上で実行されることはない。
-    # preflight / post_feedback は資格情報に触れないため、public リポジトリの組織 runner 方針
-    # どおり GitHub ホステッド（ubuntu-latest）を使う（Fandhe-AI/actions docs/runner-policy.md）。
-    uses: Fandhe-AI/actions/.github/workflows/ai-review.yml@latest
+  ai-review:
+    # 呼び出し先は可変タグ @latest（main へ自動追従）で参照する
+    uses: Fandhe-AI/actions/.github/workflows/ai-review-multi.yml@latest
+    # 中の ai-review.yml の post_feedback が PR レビューを投稿するため pull-requests: write を渡す
+    # （入れ子の呼び出しでは、ここで渡した権限より広げられない）
     permissions:
       contents: read
       pull-requests: write
     with:
-      provider: codex
       # update-external.yml が生成する日次同期 PR は上流の取り込みそのもので、
       # AI の指摘があってもこの PR では直せない（修正先は取り込み元の上流リポジトリ）。
       # 判定はブランチ名の接頭辞のみで行うため、push できる主体は該当接頭辞の
