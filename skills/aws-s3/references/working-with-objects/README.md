@@ -105,3 +105,20 @@
 | Adding job tags to an existing Batch Operations job | Add job tags to an existing Amazon S3 Batch Operations job. | [put-job-tags.md](./put-job-tags.md) |
 | Getting the tags of a S3 Batch Operations job | Retrieve the tags of an Amazon S3 Batch Operations job. | [get-job-tags.md](./get-job-tags.md) |
 | Controlling permissions for Batch Operations using job tags | Examples of using job tags in policies to control access to your S3 Batch Operations jobs. | [batch-ops-job-tags-examples.md](./batch-ops-job-tags-examples.md) |
+| Enabling S3 Object Lock using S3 Batch Operations | Enable Amazon S3 Object Lock by using S3 Batch Operations. | [batch-ops-object-lock.md](./batch-ops-object-lock.md) |
+| Setting Object Lock retention using Batch Operations | Set Amazon Object Lock retention by using Batch Operations. | [batch-ops-object-lock-retention.md](./batch-ops-object-lock-retention.md) |
+| Using S3 Batch Operations with S3 Object Lock retention compliance mode | Use Amazon S3 Batch Operations to set S3 Object Lock retention compliance mode. | [batch-ops-compliance-mode.md](./batch-ops-compliance-mode.md) |
+| Use S3 Batch Operations with S3 Object Lock retention governance mode | Use Amazon S3 Batch Operations to apply S3 Object Lock retention governance mode. | [batch-ops-governance-mode.md](./batch-ops-governance-mode.md) |
+| Using S3 Batch Operations to turn off S3 Object Lock legal holds | Use Amazon S3 Batch Operations to turn off S3 Object Lock legal holds. | [batch-ops-legal-hold-off.md](./batch-ops-legal-hold-off.md) |
+| Troubleshooting S3 Batch Operations | This section provides troubleshooting guidance for common issues with Amazon S3 Batch Operations. | [troubleshooting-batch-operations.md](./troubleshooting-batch-operations.md) |
+| Querying data in place with Amazon S3 Select | With Amazon S3 Select, you can use structured query language (SQL) statements to filter the contents of an Amazon S3 object and retrieve only the subset of data that you need. | [selecting-content-from-objects.md](./selecting-content-from-objects.md) |
+| Examples of using Amazon S3 Select on an object | You can use S3 Select to select content from one object by using the Amazon S3 console, the REST API, and the AWS SDKs. | [using-select.md](./using-select.md) |
+| SELECT command | Overview of the SELECT SQL command supported by Amazon S3 Select. | [s3-select-sql-reference-select.md](./s3-select-sql-reference-select.md) |
+| Data types | Overview of the data types supported by Amazon S3 Select. | [s3-select-sql-reference-data-types.md](./s3-select-sql-reference-data-types.md) |
+| Operators | Overview of the operators supported by Amazon S3 Select. | [s3-select-sql-reference-operators.md](./s3-select-sql-reference-operators.md) |
+| Reserved keywords | The following is the list of reserved keywords for Amazon S3 Select. | [s3-select-sql-reference-keyword-list.md](./s3-select-sql-reference-keyword-list.md) |
+| Aggregate functions | Amazon S3 Select supports the following aggregate functions. | [s3-select-sql-reference-aggregate.md](./s3-select-sql-reference-aggregate.md) |
+| Conditional functions | Amazon S3 Select supports the following conditional functions. | [s3-select-sql-reference-conditional.md](./s3-select-sql-reference-conditional.md) |
+| Conversion functions | Amazon S3 Select supports the following conversion function. | [s3-select-sql-reference-conversion.md](./s3-select-sql-reference-conversion.md) |
+| Date functions | Amazon S3 Select supports the following date functions. | [s3-select-sql-reference-date.md](./s3-select-sql-reference-date.md) |
+| String functions | Amazon S3 Select supports the following string functions. | [s3-select-sql-reference-string.md](./s3-select-sql-reference-string.md) |
