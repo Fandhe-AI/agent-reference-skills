@@ -85,6 +85,8 @@
 | Compute checksums | Using S3 Batch Operations Compute checksum to calculate checksum values. | [batch-ops-compute-checksums.md](./batch-ops-compute-checksums.md) |
 | Invoke AWS Lambda function | Using S3 Batch Operations to invoke a Lambda function. | [batch-ops-invoke-lambda.md](./batch-ops-invoke-lambda.md) |
 | Replace access control list (ACL) | Using S3 Batch Operations to set object access control lists (ACLs) in Amazon S3. | [batch-ops-put-object-acl.md](./batch-ops-put-object-acl.md) |
+| Replace all object tags (Batch Operations) | Replace the object tags on every object in a Batch Operations manifest; covered in the ACL page. | [batch-ops-put-object-acl.md](./batch-ops-put-object-acl.md) |
+| Delete all object tags (Batch Operations) | Remove all object tag sets from every object in a Batch Operations manifest; covered in the ACL page. | [batch-ops-put-object-acl.md](./batch-ops-put-object-acl.md) |
 | Restore objects with Batch Operations | Use Amazon S3 Batch Operations to restore archived objects in Amazon S3. | [batch-ops-initiate-restore-object.md](./batch-ops-initiate-restore-object.md) |
 | Update object encryption | You can use Amazon S3 Batch Operations to perform large-scale batch operations on Amazon S3 objects. | [batch-ops-update-encryption.md](./batch-ops-update-encryption.md) |
 | Creating a Batch Operations job to update object encryption | Create an Amazon S3 Batch Operations job to update object encryption. | [batch-ops-update.md](./batch-ops-update.md) |

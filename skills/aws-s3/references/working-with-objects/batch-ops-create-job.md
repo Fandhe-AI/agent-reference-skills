@@ -446,8 +446,6 @@ When you create a job through the AWS CLI, AWS SDKs, or REST API, you can set S3
 
 When you create a job through the Amazon S3 console, you must review the job details and confirm that you want to run the job before Batch Operations can begin to process it. If a job remains in the suspended state for over 30 days, it will fail.
 
-## Options / Props
-
 ### Batch Operations job request elements
 
 To create an S3 Batch Operations job, you must provide the following information:
@@ -494,6 +492,18 @@ For more information, see [Controlling access and labeling jobs using tags](http
 
 **Description (optional)**  
 To track and monitor your job, you can also provide a description of up to 256 characters. Amazon S3 includes this description whenever it returns information about a job or displays job details on the Amazon S3 console. You can then easily sort and filter jobs according to the descriptions that you assigned. Descriptions don't need to be unique, so you can use descriptions as categories (for example, "Weekly Log Copy Jobs") to help you track groups of similar jobs.
+
+## Options / Props
+
+| Name | Required | Description |
+| --- | --- | --- |
+| Operation | Yes | Operation that S3 Batch Operations runs against every object in the manifest; each operation type has its own parameters. |
+| Manifest | Yes | Object list to act upon: generated from metadata, generated from a replication configuration, created manually, or an existing manifest. Must be stored in a general purpose bucket; if it has version IDs, every object needs one. |
+| Priority | Yes | Relative priority of the job within the same account and Region; a higher number means higher priority, strict ordering is not guaranteed. |
+| RoleArn | Yes | IAM role that runs the job; needs permission for the operation, for reading the manifest, and for writing the completion report. |
+| Report | Yes | Whether to generate a completion report. If requested: report bucket (general purpose), format, all tasks or only failed tasks, and an optional prefix. Always encrypted with SSE-S3. |
+| Tags | No | Job tags used to label jobs and control access to them. |
+| Description | No | Description of up to 256 characters returned with job information. |
 
 ## Notes
 

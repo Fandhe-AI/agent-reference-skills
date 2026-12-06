@@ -109,67 +109,68 @@ This policy introduces two new restrictions on S3 Batch Operations job creation 
 
 ```json
 {
-        "Version": "2012-10-17",
-        "Statement": [
-        {
-        "Effect": "Allow",
-        "Action": "s3:CreateJob",
-        "Resource": "*",
-        "Condition": {
-            "StringEquals": {
-                "aws:RequestTag/department": "${aws:PrincipalTag/department}",
-                "aws:RequestTag/stage": "QA"
-            },
-            "NumericLessThanEquals": {
-                "s3:RequestJobPriority": 100
-            }
-        }
-    },
-    {
-        "Effect": "Allow",
-        "Action": [
-            "s3:UpdateJobStatus"
-        ],
-        "Resource": "*",
-        "Condition": {
-            "StringEquals": {
-                "aws:ResourceTag/department": "${aws:PrincipalTag/department}"
-            }
-        }
-    },
-    {
-        "Effect": "Allow",
-        "Action": "s3:UpdateJobPriority",
-        "Resource": "*",
-        "Condition": {
-            "StringEquals": {
-                "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
-                "aws:ResourceTag/stage": "QA"
-            },
-            "NumericLessThanEquals": {
-                "s3:RequestJobPriority": 100
-            }
-        }
-    },
-    {
-        "Effect": "Allow",
-        "Action": "s3:PutJobTagging",
-        "Resource": "*",
-        "Condition": {
-            "StringEquals": {
-                "aws:RequestTag/department" : "${aws:PrincipalTag/department}",
-                "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
-                "aws:RequestTag/stage": "QA",
-                "aws:ResourceTag/stage": "QA"
-            }
-        }
-    },
-    {
-        "Effect": "Allow",
-        "Action": "s3:GetJobTagging",
-        "Resource": "*"
-    }
-    ]
+        "Version": "2012-10-17",
+        "Statement": [
+        {
+        "Effect": "Allow",
+        "Action": "s3:CreateJob",
+        "Resource": "*",
+        "Condition": {
+            "StringEquals": {
+                "aws:RequestTag/department": "${aws:PrincipalTag/department}",
+                "aws:RequestTag/stage": "QA"
+            },
+            "NumericLessThanEquals": {
+                "s3:RequestJobPriority": 100
+            }
+        }
+    },
+    {
+        "Effect": "Allow",
+        "Action": [
+            "s3:UpdateJobStatus"
+        ],
+        "Resource": "*",
+        "Condition": {
+            "StringEquals": {
+                "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
+                "aws:ResourceTag/stage": "QA"
+            }
+        }
+    },
+    {
+        "Effect": "Allow",
+        "Action": "s3:UpdateJobPriority",
+        "Resource": "*",
+        "Condition": {
+            "StringEquals": {
+                "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
+                "aws:ResourceTag/stage": "QA"
+            },
+            "NumericLessThanEquals": {
+                "s3:RequestJobPriority": 100
+            }
+        }
+    },
+    {
+        "Effect": "Allow",
+        "Action": "s3:PutJobTagging",
+        "Resource": "*",
+        "Condition": {
+            "StringEquals": {
+                "aws:RequestTag/department" : "${aws:PrincipalTag/department}",
+                "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
+                "aws:RequestTag/stage": "QA",
+                "aws:ResourceTag/stage": "QA"
+            }
+        }
+    },
+    {
+        "Effect": "Allow",
+        "Action": "s3:GetJobTagging",
+        "Resource": "*"
+    }
+    ]
 }
 ```
 
@@ -214,7 +215,8 @@ This policy does the following:
                 "Resource": "*",
                 "Condition": {
                       "StringEquals": {
-                            "aws:ResourceTag/department": "${aws:PrincipalTag/department}"      
+                            "aws:ResourceTag/department": "${aws:PrincipalTag/department}",
+                            "aws:ResourceTag/stage": ["QA", "Production"]
                 }    
             }  
         },
@@ -265,6 +267,7 @@ This policy does the following:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-job-tags-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-job-tags-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the `s3:UpdateJobStatus` statements in the low-priority policy (`aws:ResourceTag/stage` = `QA`) and the high-priority policy (`aws:ResourceTag/stage` = `QA` or `Production`) gain a stage condition, because the source checks only the department tag there and would let a QA-only user start or cancel Production jobs. Non-breaking whitespace characters in the policy indentation were replaced with regular spaces.
 - Several example statements use `"Resource": "*"` and rely on `Condition` keys on job tags. `Resource` is broad in these examples; narrow it to specific job or role ARNs before real use.
 
 ## Related

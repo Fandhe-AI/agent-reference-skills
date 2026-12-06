@@ -44,7 +44,7 @@ To perform the `UpdateObjectEncryption` operation, add the following AWS Identit
             ],
             "Resource": [
                  "arn:aws:s3:::{{amzn-s3-demo-bucket-target}}",
-                "arn:aws:s3:::{{amzn-s3-demo-bucket-target}}-target/*"
+                "arn:aws:s3:::{{amzn-s3-demo-bucket-target}}/*"
             ]
         },
         {
@@ -100,6 +100,7 @@ For the trust policy and permissions policy that you must attach to the IAM role
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-update-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-update-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the object ARN resource `arn:aws:s3:::<bucket>-target/*` carried an extra `-target` suffix that pointed at a different bucket than the bucket ARN above it; it is now `arn:aws:s3:::<bucket>/*`.
 
 ## Related
 
