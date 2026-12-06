@@ -54,32 +54,6 @@ The following service control policy requires all new access points are to be cr
 }
 ```
 
-**Example 2 – Access point policy to limit bucket access to access points with VPC network origin**
-
-The following access point policy limits all access to the bucket {{amzn-s3-demo-bucket--zoneID--x-s3}} to an access point with a VPC networking origin.
-
-Adapted (not in the official docs): a `StringNotEquals` condition on `s3express:AccessPointNetworkOrigin` (`VPC`) is added to the `Deny` statement, because the source statement has no condition and would deny every `CreateSession` request.
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "DenyCreateSessionFromNonVPC",
-            "Principal": "*",
-            "Action": "s3express:CreateSession",
-            "Effect": "Deny",
-            "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}",
-            "Condition": {
-                "StringNotEquals": {
-                    "s3express:AccessPointNetworkOrigin": "VPC"
-                }
-            }
-        }
-    ]
-}
-```
-
 ### Condition keys
 
 Access points for directory buckets have condition keys that you can use in IAM policies to control access to your resources. The following condition keys represent only part of an IAM policy. For full policy examples, see [Access points for directory buckets policy examples](#access-points-directory-buckets-policy-examples), [Delegating access control to access points](#access-points-directory-buckets-delegating-control), and [Granting permissions for cross-account access points](#access-points-directory-buckets-cross-account).
@@ -204,7 +178,7 @@ Adapted (not in the official docs): a `StringEquals` condition on `s3express:Dat
 - Adapted (not in the official docs): the cross-account bucket policy has an added `StringEquals` condition on `s3express:DataAccessPointAccount` (the condition key described in the "Condition keys" section of this page), because the source policy has `"Principal": {"AWS": "*"}` and only an `s3express:Permissions` condition, which would allow access points owned by any account.
 - The delegation bucket policy has `"Principal": {"AWS": "*"}` and `"Action": "*"`. It is intentionally broad and limited only by the `s3express:DataAccessPointAccount` condition; for real use, narrow the principal and the actions to what the access points need.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-- Adapted (not in the official docs): the "limit bucket access to access points with VPC network origin" `Deny` statement has an added `StringNotEquals` condition on `s3express:AccessPointNetworkOrigin` (`VPC`); the source statement has no `Condition` and would deny all `CreateSession` requests.
+- Omitted: "Example 2 – Access point policy to limit bucket access to access points with VPC network origin" (its heading, introductory sentence and policy). As written, the `Deny` statement on `s3express:CreateSession` has no `Condition` and denies every `CreateSession` request on the bucket, and the Service Authorization Reference for Amazon S3 Express (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html; as recorded in `references/iam-actions/s3express.md`, retrieved 2026-12-01) lists no `s3express:AccessPointNetworkOrigin` condition key for `CreateSession`, so the example cannot be corrected from the source.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related

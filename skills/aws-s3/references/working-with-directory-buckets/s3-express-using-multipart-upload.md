@@ -343,7 +343,7 @@ The following example shows how to abort a multipart upload by using the SDK for
 
 **Example**
 
-Adapted (not in the official docs): the fence language is `python` instead of `JavaV2`, because the code is Python (SDK for Python (Boto3)).
+Adapted (not in the official docs): the fence language is `python` instead of `JavaV2`, because the code is Python (SDK for Python (Boto3)), and the `upload_id = ...` line is indented with four spaces instead of eight, which is an `IndentationError`.
 
 ```python
 import logging
@@ -377,7 +377,7 @@ if __name__ == '__main__':
     region = '{{us-west-2}}'
     bucket_name = '{{BUCKET_NAME}}'
     key_name = '{{KEY_NAME}}'
-        upload_id = '{{UPLOAD_ID}}'
+    upload_id = '{{UPLOAD_ID}}'
     s3_client = boto3.client('s3', region_name = region)
     if abort_multipart_upload(s3_client, bucket_name, key_name, upload_id):
         print (f'Multipart upload for object {key_name} in {bucket_name} bucket has been aborted')
@@ -692,7 +692,7 @@ For more information, see [list-parts](https://awscli.amazonaws.com/v2/documenta
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-using-multipart-upload.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-using-multipart-upload.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted (not in the official docs): the code fence of the Python (Boto3) abort example is tagged `python` instead of the source's `JavaV2`, because the code is Python; the code is unchanged.
+- Adapted (not in the official docs): the code fence of the Python (Boto3) abort example is tagged `python` instead of the source's `JavaV2`, because the code is Python; in its `__main__` block, the `upload_id = '{{UPLOAD_ID}}'` line is indented with four spaces like the lines around it (the source has eight spaces, an `IndentationError`). The code is otherwise unchanged.
 - Corrected from the official docs: the source says "`s3:ListBucketMultipartUploads`"; the Authenticating and authorizing requests page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html, retrieved 2026-12-02) lists `ListMultipartUploads` with the `s3express:CreateSession` permission, and the `ListMultipartUploads` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html; API model commit `5f67801`, as recorded in `references/api/s3/operations-3.md`) says to grant `s3express:CreateSession` on the directory bucket.
 - Corrected from the official docs: the source says "Directory buckets don't support S3 Lifecycle configurations."; the Working with S3 Lifecycle for directory buckets page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-lifecycle.html, retrieved 2026-12-02) states that you can create an S3 Lifecycle configuration for a directory bucket, including rules that delete incomplete multipart uploads.
 - Adapted (not in the official docs): the `list_parts` example passes `PartNumberMarker`; the `ListParts` API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html; `references/api/s3/operations-3.md`) has the request parameter `PartNumberMarker` (output `NextPartNumberMarker`) and no `NextPartMarker` request parameter. The `create_multipart_upload` example is re-indented (the source mixes three and four spaces), and the file name line is removed from the `parts.json` fence; the code is otherwise unchanged.
