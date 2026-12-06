@@ -137,15 +137,25 @@ To read records from an Amazon MQ broker, your Lambda Event Function needs the f
 
 #### JSON
 
+Adapted (not in the official docs): `mq:DescribeBroker` and `secretsmanager:GetSecretValue` are moved to separate statements scoped to your broker and secret ARNs instead of `"Resource": "*"`.
+
    ```json
    {
        "Version":"2012-10-17",
        "Statement": [
          {
            "Effect": "Allow",
+           "Action": "mq:DescribeBroker",
+           "Resource": "arn:aws:mq:{{us-west-2}}:{{123456789012}}:broker:{{my-broker}}:{{broker-id}}"
+         },
+         {
+           "Effect": "Allow",
+           "Action": "secretsmanager:GetSecretValue",
+           "Resource": "arn:aws:secretsmanager:{{us-west-2}}:{{123456789012}}:secret:{{my-secret}}-??????"
+         },
+         {
+           "Effect": "Allow",
            "Action": [
-             "mq:DescribeBroker",
-             "secretsmanager:GetSecretValue",
              "ec2:CreateNetworkInterface",
              "ec2:DeleteNetworkInterface",
              "ec2:DescribeNetworkInterfaces",
@@ -206,7 +216,7 @@ All Lambda event source types share the same [CreateEventSourceMapping](https://
 - Corrected from the official docs: the Secrets Manager endpoint policy example writes the ARNs as `arn:aws::iam::...` and `arn:aws::secretsmanager:...` (an extra colon after `aws`), which is not a valid ARN format; the example uses `arn:aws:iam::...` and `arn:aws:secretsmanager:...`. Replace the placeholders with the full ARNs of your own resources.
 - Intentionally broad: the AWS STS and Lambda VPC endpoint policy examples use `"Resource": "*"`, which the source requires for these endpoints (the principal is limited to the Lambda service principal). The source also states that Amazon VPC endpoints have open IAM policies by default and recommends restricting them; review the endpoint policies before real use.
 - Corrected from the official docs: the source says "`[kms:Decrypt](https://docs.aws.amazon.com/msk/1.0/apireference/clusters-clusterarn-bootstrap-brokers.html#clusters-clusterarn-bootstrap-brokersget)`"; the AWS KMS actions table of the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_awskeymanagementservice.html, retrieved 2026-12-06) links the `kms:Decrypt` action to the AWS KMS `Decrypt` API reference (https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html), as do other pages of this guide (for example `with-msk-permissions.md` and `with-kafka-permissions.md`), while the source link points to the Amazon MSK `BootstrapBrokers` API page. The link target is corrected, and the backticks are moved inside the link text so that it renders as a linked code span as on the HTML page.
-- Intentionally broad: the execution role example lists the Amazon MQ, Secrets Manager, EC2 network interface and CloudWatch Logs actions with `"Resource": "*"` as in the source; narrow `Resource` to your broker, secret and log group ARNs where the action supports resource-level permissions.
+- Adapted from the official docs: the execution role example grants `mq:DescribeBroker` and `secretsmanager:GetSecretValue` with `"Resource": "*"` in the source; they are moved to separate statements scoped to the broker ARN (`arn:${Partition}:mq:${Region}:${Account}:broker:${BrokerName}:${BrokerId}`, the `brokers*` resource type of `mq:DescribeBroker` in the Service Authorization Reference, https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonmq.html, retrieved 2026-12-06) and to the secret ARN with the `-??????` wildcard for the six random characters that Secrets Manager appends (https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_iam-policies.html, retrieved 2026-12-06). Replace the placeholders with your broker and secret. The EC2 network interface and CloudWatch Logs actions keep `"Resource": "*"` as in the source.
 
 ## Related
 

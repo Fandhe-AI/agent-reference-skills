@@ -148,62 +148,6 @@ def lambda_handler(event, context):
     print(f"Successfully processed {len(event['Records'])} records.")
 ```
 
-#### Rust
-
-**SDK for Rust**
-There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-kinesis-to-lambda) repository.
-Consuming an Kinesis event with Lambda using Rust.
-
-```rust
-// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
-use aws_lambda_events::event::kinesis::KinesisEvent;
-use lambda_runtime::{run, service_fn, Error, LambdaEvent};
-
-async fn function_handler(event: LambdaEvent<KinesisEvent>) -> Result<(), Error> {
-    if event.payload.records.is_empty() {
-        tracing::info!("No records found. Exiting.");
-        return Ok(());
-    }
-
-    event.payload.records.iter().for_each(|record| {
-        tracing::info!("EventId: {}",record.event_id.as_deref().unwrap_or_default());
-
-        let record_data = std::str::from_utf8(&record.kinesis.data);
-
-        match record_data {
-            Ok(data) => {
-                // log the record data
-                tracing::info!("Data: {}", data);
-            }
-            Err(e) => {
-                tracing::error!("Error: {}", e);
-            }
-        }
-    });
-
-    tracing::info!(
-        "Successfully processed {} records",
-        event.payload.records.len()
-    );
-
-    Ok(())
-}
-
-#[tokio::main]
-async fn main() -> Result<(), Error> {
-    tracing_subscriber::fmt()
-        .with_max_level(tracing::Level::INFO)
-        // disable printing the name of the module in every log line.
-        .with_target(false)
-        // disabling time is handy because CloudWatch will add the ingestion time.
-        .without_time()
-        .init();
-
-    run(service_fn(function_handler)).await
-}
-```
-
 **To create the Event Function**
 
 1. Create a directory for the project, and then switch to that directory.
@@ -395,7 +339,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted from the official docs: `put-record` adds `--cli-binary-format raw-in-base64-out`; the source states on this page that the **cli-binary-format** option is required with AWS CLI version 2, where blob arguments such as `--data` are otherwise read as base64.
-- Caution: the Rust handler is kept as in the source: when a record's data is not valid UTF-8 it logs the error and still returns `Ok(())`, so Lambda treats the batch as processed and does not retry it. Return the error in real code if such records must not be skipped.
+- Omitted: the Rust (SDK for Rust) handler example. When a record's data is not valid UTF-8 it logs the error and still returns `Ok(())`, so Lambda treats the batch as processed and does not retry it; fixing it needs code that the source does not give.
 - Corrected from the official docs: the source says "out.txt"; the sentence "The response is saved to ..." follows an `invoke` command on the same page that saves the response to `outputfile.txt`, so the file name is corrected.
 
 ## Related
