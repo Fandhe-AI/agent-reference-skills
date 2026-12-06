@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-contr
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型（`operations-N.md`・`shapes-N.md`）
 - 収録済み: `s3files`・`s3vectors` の各全 22 operation、`s3tables` の全 64 operation と各データ型
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件（`s3-1.md`・`s3-2.md`）、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20 ページ、`working-with-general-purpose-buckets` 25 ページ、`working-with-objects` 118 ページ（キー・メタデータ・アップロード・presigned URL・Object Lambda・Batch Operations・S3 Select）、`working-with-directory-buckets` 25 ページ（S3 Express One Zone・Local Zones・エンドポイント・import・Lifecycle）
+- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20 ページ、`working-with-general-purpose-buckets` 25 ページ、`working-with-objects` 118 ページ、`working-with-directory-buckets` 51 ページ（S3 Express One Zone・Local Zones・エンドポイント・import・Lifecycle・オブジェクト操作・セキュリティ・アクセスポイント）
 - 未収録: `s3-outposts:` の IAM ページ、S3 User Guide の残り
 
 参照本文は英語（Smithy モデル・Service Authorization Reference の生成物と User Guide twin の転記）。
@@ -22,21 +22,21 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control API (`s3-contr
 ```text
 skills/aws-s3/
   SKILL.md
-  LICENSE.md                      # ライセンス・帰属表示
+  LICENSE.md                 # ライセンス・帰属表示
   references/
-    overview/                     # 手書きガイド: 概要・入門（README + 20）
-    working-with-general-purpose-buckets/  # 手書きガイド: 汎用バケット（README + 25）
-    working-with-objects/         # 手書きガイド: オブジェクト操作（README + 118）
-    working-with-directory-buckets/  # 手書きガイド: ディレクトリバケット（README + 25）
-    api/                          # 機械生成: api-models-aws の Smithy モデル
+    overview/                # ガイド: 概要・入門（README + 20）
+    working-with-general-purpose-buckets/  # ガイド: 汎用バケット（README + 25）
+    working-with-objects/    # ガイド: オブジェクト操作（README + 118）
+    working-with-directory-buckets/  # ガイド: ディレクトリバケット（README + 51）
+    api/                     # 機械生成: api-models-aws の Smithy モデル
       README.md
-      s3-control/                 # README + operations-1〜2・shapes-1〜2
-      s3/                         # README + operations-1〜4・shapes-1〜2
-      s3files/                    # README + operations-1・shapes-1
-      s3tables/                   # README + operations-1〜2・shapes-1
-      s3vectors/                  # README + operations-1・shapes-1
-    iam-actions/                  # 機械生成: Service Authorization Reference
-      README.md                   # + s3-1・s3-2・s3-object-lambda・s3express・s3files・s3tables・s3vectors
+      s3-control/            # README + operations-1〜2・shapes-1〜2
+      s3/                    # README + operations-1〜4・shapes-1〜2
+      s3files/               # README + operations-1・shapes-1
+      s3tables/              # README + operations-1〜2・shapes-1
+      s3vectors/             # README + operations-1・shapes-1
+    iam-actions/             # 機械生成: Service Authorization Reference
+      README.md              # + s3-1・s3-2・s3-object-lambda・s3express・s3files・s3tables・s3vectors
 ```
 
 ## 探索手順
@@ -61,7 +61,7 @@ skills/aws-s3/
 | S3 の概要・入門（console / CLI）、汎用 / ディレクトリ / table / vector バケット、S3 Files、アクセス制御、セキュリティ、コスト、監視、性能、静的サイト、タグ付け、クォータ | overview | [references/overview/README.md](references/overview/README.md) |
 | 汎用バケットの命名規則・名前空間・作成・一覧 / 空 / 削除、Mountpoint（mount-s3）、Storage Browser、Transfer Acceleration、Requester Pays | working-with-general-purpose-buckets | [references/working-with-general-purpose-buckets/README.md](references/working-with-general-purpose-buckets/README.md) |
 | オブジェクトのキー命名・メタデータ・注釈（annotations）・オブジェクトタグ、S3 Metadata tables、アップロード・マルチパートアップロード、条件付き読み取り / 書き込み / 削除、コピー・ダウンロード・削除、チェックサム、キー一覧、フォルダー / プロパティ（console）、presigned URL、S3 Object Lambda、Batch Operations（権限・ジョブ・Object Lock・障害対応）、S3 Select（SQL リファレンス） | working-with-objects | [references/working-with-objects/README.md](references/working-with-objects/README.md) |
-| ディレクトリバケット（S3 Express One Zone）の作成・命名規則・Regional / Zonal endpoint・VPC endpoint・Local Zones・バケットポリシー・空 / 削除・一覧・import・Lifecycle | working-with-directory-buckets | [references/working-with-directory-buckets/README.md](references/working-with-directory-buckets/README.md) |
+| ディレクトリバケット（S3 Express One Zone）の作成・命名規則・Regional / Zonal endpoint・VPC endpoint・Local Zones・バケットポリシー・空 / 削除・一覧・import・Lifecycle、オブジェクト操作（append / rename / マルチパート）、SSE-KMS・CreateSession・IAM、アクセスポイント | working-with-directory-buckets | [references/working-with-directory-buckets/README.md](references/working-with-directory-buckets/README.md) |
 | S3 系 API の収録モデル（s3 / s3-control / s3files / s3tables / s3vectors）から目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
 | ListJobs / UpdateJobStatus / CreateJob / DescribeJob（S3 Batch Operations）、PutPublicAccessBlock / GetPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・CreateAccessGrant / GetDataAccess（S3 Access Grants）・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、boto3 名・AWS CLI 名・IAM アクション、データ型 | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / PutObjectTagging / RestoreObject、CreateBucket / PutBucketPolicy / PutBucketCors / CreateSession、GetObject / HeadObject / ListBuckets / PutObject / ListObjectsV2 の入力・出力・エラー、boto3 メソッド名・AWS CLI コマンド名（`aws s3api`）・IAM アクション、データ型（`StorageClass`・`LifecycleRule`・`NoSuchBucket` 等）を知りたい | api (s3) | [references/api/s3/README.md](references/api/s3/README.md) |
