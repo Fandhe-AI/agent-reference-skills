@@ -14,7 +14,8 @@ AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。DynamoDB 本体（`
 - 収録済み（IAM）: `dynamodb:` の IAM アクション 85 件（アクセスレベル・リソース型・condition key・ARN 形式・operation 対応・ポリシー例）と、別の行に `dax:` の IAM アクション 30 件（リソース型・condition key）
 - 収録済み（ガイド第 1 部）: Amazon DynamoDB Developer Guide の overview 12 ページ（概要・移行・入門・容量・DAX・データモデリング・運用・クォータ等）
 - 収録済み（ガイド第 2 部）: アクセス手段・web service の setup・ExtendDB・DynamoDB local（デプロイ・usage notes・telemetry）・チュートリアル Step 1〜3
-- 未収録: Developer Guide の残り（How it works・テーブル・item・PartiQL・Streams・グローバルテーブル・ベクトルインデックス等）
+- 収録済み（ガイド第 3 部）: チュートリアル Step 4〜6・Console-to-Code、How it works（cheat sheet・core components・DynamoDB API・データ型と命名規則・テーブルクラス・パーティション・SQL から NoSQL への対照・学習リソース）
+- 未収録: Developer Guide の残り（テーブル・item・PartiQL・Streams・グローバルテーブル・ベクトルインデックス等）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 `dynamodb:` プレフィックスの IAM ページは、`dynamodb`（本体）と `dynamodbstreams`（Streams）の両 SDK クライアントの operation を対応表に載せる（末尾の表の「SDK client」列）。
@@ -29,7 +30,8 @@ skills/aws-dynamodb/
   LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ（README + 12 ページ）
-    getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜3（README + 14 ページ）
+    getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜6・Console-to-Code（README + 18 ページ）
+    how-it-works/                 # 手書きガイド: cheat sheet・core components・API・データ型・パーティション・SQL → NoSQL・学習リソース（README + 17 ページ）
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       dax/                        # README（operation 一覧）・operations-1.md・shapes-1.md
@@ -55,7 +57,7 @@ skills/aws-dynamodb/
 - DAX の operation（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）→ `references/api/dax/README.md` から `operations-1.md` のアンカーへ。型は `dax/shapes-1.md`。CLI 名は `aws dax ...`、boto3 の client は `dax`。各 operation の `IAM actions` 行に `dax:` アクションが載る（CreateCluster には `iam:PassRole` も付く）。`dax:` のアクション・リソース型・condition key は `references/iam-actions/dax.md`
 - DynamoDB 本体のデータ型（`AttributeValue`・`KeySchemaElement`・`TableDescription`・`GlobalSecondaryIndex` 等）→ `references/api/dynamodb/README.md` から `shapes-1.md` / `shapes-2.md` へ。本体 operation の入力・出力・エラーは同 README から `operations-1.md` / `operations-2.md` のアンカーへ（CLI は `aws dynamodb ...`、boto3 client は `dynamodb`、HTTP は `awsJson1_0` の `X-Amz-Target`）。一部 operation の `IAM actions` 行には `dax:` アクションも併記される
 - IAM ポリシーに書くアクション名（`dynamodb:GetItem`・`dynamodb:GetRecords` 等）・リソース ARN（table / index / stream）・condition key → `references/iam-actions/dynamodb.md`
-- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータの account ID はプレースホルダーに置換）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
+- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータの account ID はプレースホルダーに置換）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
 - `Generated example (not in the official docs)` は、モデルから組み立てた要求行（値を含まない）の注記。`dax/operations-1.md` のみにある（本体 operation の JSON 例はモデルの `smithy.api#examples` を verbatim）
 - `not listed` は operation に対応する IAM アクションがドキュメントに無いことを示す
 
@@ -64,7 +66,8 @@ skills/aws-dynamodb/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | DynamoDB の概要・リレーショナル DB からの移行・入門・オンデマンド / プロビジョンド容量・読み書き・DAX の概要・データモデリング / NoSQL Workbench・バックアップ・セキュリティ・監視・ベストプラクティス・生成 AI 連携・クォータを知りたい | overview | [references/overview/README.md](references/overview/README.md) |
-| DynamoDB local・ExtendDB・console / AWS CLI / API でのアクセス・web service の setup・Step 1〜3 のチュートリアルを知りたい | getting-started-with-dynamodb | [references/getting-started-with-dynamodb/README.md](references/getting-started-with-dynamodb/README.md) |
+| DynamoDB local・ExtendDB・console / AWS CLI / API でのアクセス・web service の setup・Step 1〜6 のチュートリアル（作成・書き込み・読み取り・更新・クエリ・削除）・Console-to-Code を知りたい | getting-started-with-dynamodb | [references/getting-started-with-dynamodb/README.md](references/getting-started-with-dynamodb/README.md) |
+| DynamoDB の cheat sheet・core components（テーブル・item・属性・主キー・インデックス）・データ型と命名規則・テーブルクラス・パーティション・SQL から NoSQL への対照（CREATE / INSERT / SELECT / UPDATE / DELETE と DynamoDB operation）・学習リソースを知りたい | how-it-works | [references/how-it-works/README.md](references/how-it-works/README.md) |
 | API 一覧から operation（DescribeStream・GetRecords・CreateCluster・GetItem 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | Streams の GetRecords / GetShardIterator / DescribeStream / ListStreams の入力・出力・エラー・boto3 / CLI 名、StreamRecord・StreamViewType 等の型を知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
 | DAX の operation（CreateCluster・DescribeClusters・UpdateCluster 等）の入力・出力・エラー・boto3 / CLI 名・IAM アクション、Cluster・ParameterGroup 等の型を知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
@@ -74,7 +77,7 @@ skills/aws-dynamodb/
 ## 他スキルとの使い分け
 
 - Redis・KV の他社サービスは `upstash`、Google Cloud の NoSQL は `gcp-databases-nosql`、Docker・Compose 自体は `docker`
-- Lambda は `aws-lambda`、S3 は `aws-s3`、IAM は `aws-iam`、CloudFormation は `aws-cloudformation`、CLI 全般は `aws-cli`、SDK は `aws-sdk-js` / `aws-sdk-python`
+- Lambda は `aws-lambda`、S3 は `aws-s3`、IAM は `aws-iam`、CloudFormation・Console-to-Code が出す CloudFormation は `aws-cloudformation`、CDK は `aws-cdk`（Google Cloud の IaC は `gcp-iac`）、CLI 全般は `aws-cli`、SDK は `aws-sdk-js` / `aws-sdk-python`
 - Bedrock 経由の Claude Code は `anthropic-claude-code-deploy`
 
 ## 出典・ライセンス・改変
@@ -89,8 +92,8 @@ skills/aws-dynamodb/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/overview/`・`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（`references/overview/` のコードとポリシー例）は MIT-0
+- AWS ドキュメントの本文由来の内容（手書きガイドの `references/overview/`・`references/getting-started-with-dynamodb/`・`references/how-it-works/`、`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（手書きガイド 3 カテゴリのコードと `references/iam-actions/` のポリシー例）は MIT-0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

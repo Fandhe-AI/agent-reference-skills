@@ -552,6 +552,7 @@ To update the data in your table, proceed to [Step 4: Update data in a DynamoDB 
 ## Notes
 
 - Adapted from the official docs: the Python `get_movie` example uses `response.get("Item")` (returns `None` when no item matches) and `ConsistentRead=True` instead of `response["Item"]` with the default eventually consistent read.
+- The JavaScript examples use AWS SDK for JavaScript v2 (`require("aws-sdk")`), which has reached end-of-support per the AWS SDK for JavaScript v2 developer guide (the end-of-support date was not confirmed on that page, so none is stated here); migrating to AWS SDK for JavaScript v3 (`@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`) is recommended. Source: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/welcome.html (retrieved 2026-12-06)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/getting-started-step-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, C++, Go, Java, Kotlin, PHP, PowerShell, Ruby, SAP ABAP, Swift (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted: the GetItem and PartiQL SELECT outputs show `Awards` as `"N": "10"` (the source shows `"S"`), matching the number stored by the earlier steps.
