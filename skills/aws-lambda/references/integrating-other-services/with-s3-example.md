@@ -171,10 +171,6 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 1. Enter the name of the role in the text input field and choose **Delete**.
 
-### Next steps
-
-In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html), the Amazon S3 trigger invokes a function that creates a thumbnail image for each image file that is uploaded to a bucket. This tutorial requires a moderate level of AWS and Lambda domain knowledge. It demonstrates how to create resources using the AWS Command Line Interface (AWS CLI) and how to create a .zip file archive deployment package for the function and its dependencies.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
@@ -183,6 +179,7 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Adapted from the official docs: the `s3:GetObject` permission in the tutorial IAM policy is limited to `arn:aws:s3:::amzn-s3-demo-bucket/*` (the bucket created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets).
 - Omitted: the "Deploy the Event Function code" section (its introduction, the deploy steps and the JavaScript, TypeScript, Python and Rust handler examples), and the parts of the page that describe or test that handler: the introduction (what the function outputs, the list of tutorial steps and its closing paragraph) the section "Upload a test object to your bucket" (used only by the tests), and the sections "Test your Lambda Event Function with a dummy event" and "Test the Lambda Event Function with the Amazon S3 trigger". All four handlers read only the first record (`Records[0]`) of the S3 event; the Rust handler also passes the object key to `GetObject` without URL-decoding it and returns `Ok(())` after a failed `GetObject` call, so Lambda reports the invocation as successful. Fixing them needs code that the source does not give.
 - Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the source tutorial uploads test objects to it, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06) states "Before you can delete a general purpose bucket, you must empty it".
+- Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 
 ## Related
 

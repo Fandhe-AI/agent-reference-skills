@@ -363,10 +363,6 @@ Test the end-to-end experience. As you perform table updates, DynamoDB writes ev
 
 1. Your function runs and creates logs in Amazon CloudWatch. You can verify the logs reported in the Amazon CloudWatch console.
 
-### Next steps
-
-This tutorial showed you the basics of processing DynamoDB stream events with Lambda. For production workloads, consider implementing partial batch response logic to handle individual record failures more efficiently. The [batch processor utility](https://docs.aws.amazon.com/powertools/python/latest/utilities/batch/) from Powertools for AWS Lambda is available in Python, TypeScript, .NET, and Java and provides a robust solution for this, automatically handling the complexity of partial batch responses and reducing the number of retries for successfully processed records.
-
 ### Clean up your resources
 
 You can now delete the resources that you created for this tutorial, unless you want to retain them. By deleting AWS resources that you're no longer using, you prevent unnecessary charges to your AWS account.
@@ -409,6 +405,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon DynamoDB Streams here trigger AWS Lambda; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`.
 - Omitted: the sentence "The function returns the string `message` in the response body." The JavaScript, TypeScript and Python handlers on this page only log the records and return nothing, and the Rust handler returns `Ok(())`, so no `message` string is returned.
+- Omitted: the `Next steps` section (advice after the tutorial, not part of the procedure).
 
 ## Related
 
