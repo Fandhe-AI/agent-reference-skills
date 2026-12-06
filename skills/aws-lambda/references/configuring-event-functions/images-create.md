@@ -168,6 +168,8 @@ In the following example, your [Amazon ECR repository permissions policy](https:
 
 **Example — Add cross-account permission to your repository**
 
+Adapted (not in the official docs): the `Resource` ARN of both statements uses the repository owner account `111122223333` instead of the consuming account `123456789012`; `Principal` and `aws:sourceARN` stay the consuming account.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -182,7 +184,7 @@ In the following example, your [Amazon ECR repository permissions policy](https:
       "Principal": {
         "AWS": "arn:aws:iam::{{123456789012}}:root"
       },
-      "Resource": "arn:aws:ecr:{{us-east-1}}:{{123456789012}}:repository/{{example-lambda-repository}}"
+      "Resource": "arn:aws:ecr:{{us-east-1}}:{{111122223333}}:repository/{{example-lambda-repository}}"
     },
     {
       "Sid": "LambdaECRImageCrossAccountRetrievalPolicy",
@@ -199,7 +201,7 @@ In the following example, your [Amazon ECR repository permissions policy](https:
           "aws:sourceARN": "arn:aws:lambda:{{us-east-1}}:{{123456789012}}:function:*"
         }
       },
-      "Resource": "arn:aws:ecr:{{us-east-1}}:{{123456789012}}:repository/{{example-lambda-repository}}"
+      "Resource": "arn:aws:ecr:{{us-east-1}}:{{111122223333}}:repository/{{example-lambda-repository}}"
     }
   ]
 }
@@ -226,6 +228,7 @@ You can use the Lambda API to get information about a function's state. For more
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/images-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#configuration-images-xaccount-permissions`, `#images-ric`, `#images-types`, `#runtimes-images-lp`, `#runtimes-images-provided`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#<fragment>); the wording is unchanged.
+- Adapted from the official docs: in the cross-account example the `Resource` ARN of both statements named the consuming account `123456789012`, which does not match an ECR repository in the owning account; it now uses the owner account placeholder `111122223333`, while `Principal` and `aws:sourceARN` keep `123456789012`.
 - Caution: the same-account Amazon ECR repository policy statement `LambdaECRImageRetrievalPolicy` has no `Condition`, while the cross-account example on this page restricts the Lambda service principal with an `ArnLike` condition on `aws:sourceARN`; for real use consider adding such a condition to the same-account statement as well.
 - Distance: this page is about Lambda container images and Amazon ECR repository permissions; building and running containers with Docker itself is covered by the docker skill.
 

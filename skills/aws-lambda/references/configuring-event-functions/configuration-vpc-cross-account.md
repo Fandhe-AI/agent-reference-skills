@@ -260,13 +260,13 @@ Additionally, you can check your function's logs to verify the logs are as you e
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
 
-Adapted (not in the official docs): changed the handler from `index.js` to `index.handler` (file name `index`, exported function `handler`).
+Adapted (not in the official docs): changed the handler from `index.js` to `index.handler` (file name `index`, exported function `handler`); changed `Ipv6AllowedForDualStack` from `true` to `false` because this procedure builds an IPv4 VPC and a dual-stack setting would fail with IPv4-only subnets.
 
 ```
 aws lambda create-function --function-name {{my-function}} \
 --runtime {{nodejs24.x}} --handler {{index.handler}} --zip-file {{fileb://function.zip}} \
 --role {{arn:aws:iam::123456789012:role/lambda-role}} \
---vpc-config Ipv6AllowedForDualStack={{true}},SubnetIds={{subnet-071f712345678e7c8}},{{subnet-07fd123456788a036}},SecurityGroupIds={{sg-085912345678492fb}}
+--vpc-config Ipv6AllowedForDualStack={{false}},SubnetIds={{subnet-071f712345678e7c8}},{{subnet-07fd123456788a036}},SecurityGroupIds={{sg-085912345678492fb}}
 ```
 
 ## Notes
@@ -274,7 +274,7 @@ aws lambda create-function --function-name {{my-function}} \
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-cross-account.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-cross-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html (retrieved 2026-12-02): the source page has no code, and the page is about attaching a function to a VPC (here a VPC in another account); the borrowed AWS CLI command creates a function and attaches it to a VPC with `--vpc-config`.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Adapted from the official docs: the `create-function` example used `index.js` as the handler; corrected to `index.handler` (the handler is `<file>.<exported function>`).
+- Adapted from the official docs: the `create-function` example used `index.js` as the handler; corrected to `index.handler` (the handler is `<file>.<exported function>`); `Ipv6AllowedForDualStack=true` changed to `false` because the VPC built in this procedure is IPv4 only.
 
 ## Related
 
