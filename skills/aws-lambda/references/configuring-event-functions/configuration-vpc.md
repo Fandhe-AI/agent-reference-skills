@@ -91,9 +91,11 @@ Lambda functions can't connect directly to a VPC with [dedicated instance tenanc
 **To attach a function to an Amazon VPC when you create it**
 - To create a Lambda function and attach it to a VPC, run the following CLI `create-function` command.
 
+  Adapted (not in the official docs): changed the handler from `index.js` to `index.handler` (file name `index`, exported function `handler`).
+
   ```
   aws lambda create-function --function-name {{my-function}} \
-  --runtime {{nodejs24.x}} --handler {{index.js}} --zip-file {{fileb://function.zip}} \
+  --runtime {{nodejs24.x}} --handler {{index.handler}} --zip-file {{fileb://function.zip}} \
   --role {{arn:aws:iam::123456789012:role/lambda-role}} \
   --vpc-config Ipv6AllowedForDualStack={{true}},SubnetIds={{subnet-071f712345678e7c8}},{{subnet-07fd123456788a036}},SecurityGroupIds={{sg-085912345678492fb}}
   ```
@@ -184,7 +186,11 @@ You can update your function code to explicitly connect to subnet resources over
 
 **Example — Connect to IPv6 server**
 
+Adapted (not in the official docs): added the missing `import socket` so that the example does not raise NameError.
+
 ```python
+import socket
+
 def connect_to_server(event, context):
     server_address = event['host']
     server_port = event['port']
@@ -498,6 +504,8 @@ To connect your function to resources in a VPC that belongs to another AWS accou
 - Intentionally broad: the permissions that the source allows "on all resources (`"Resource": "*"`)" and the `Allow` statements with `"Resource": "*"` (`EnforceStayInSpecificVpc`, `EnforceStayInSpecificSubnets`, `EnforceStayInSpecificSecurityGroup`) are as in the source; in real use, narrow the resources to what the function needs.
 - Adapted from the official docs: `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` have an added `Null` condition (`"false"`) requiring the context key to be present; the stray closing `]` and `}` after the security group statements (deny and allow) were removed so that each example is a single statement fragment.
 - Caution (applies to the source wording; the adapted examples add the `Null` check): the `ForAllValues:StringEquals` conditions of `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` are also true when the request carries no `lambda:SubnetIds` / `lambda:SecurityGroupIds` values (for example a `CreateFunction` request without a VPC configuration), so those `Allow` statements do not by themselves require the listed subnets or security groups (see "Set operators for multivalued context keys" in the IAM User Guide, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html). To require them, add an existence check such as a `Null` condition on the context key.
+- Adapted from the official docs: the `create-function` example used `index.js` as the handler; corrected to `index.handler` (the handler is `<file>.<exported function>`).
+- Adapted from the official docs: the IPv6 Python example used `socket` without importing it; `import socket` was added.
 
 ## Related
 

@@ -45,10 +45,13 @@ aws lambda update-function-url-config \
 
 **To set the invoke mode of a function's URL (CloudFormation)**
 
+Adapted (not in the official docs): added the required `TargetFunctionArn` property (here referencing a function resource `MyFunction` in the same template via `!GetAtt`).
+
 ```
 MyFunctionUrl:
   Type: AWS::Lambda::Url
   Properties:
+    TargetFunctionArn: !GetAtt MyFunction.Arn
     AuthType: AWS_IAM
     InvokeMode: RESPONSE_STREAM
 ```
@@ -58,6 +61,7 @@ For more information about configuring function URLs, see [Lambda function URLs]
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/config-rs-invoke-furls.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/config-rs-invoke-furls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the `AWS::Lambda::Url` example lacked the required `TargetFunctionArn`; it was added (`MyFunction` is a placeholder for the function resource in your template).
 
 ## Related
 

@@ -80,9 +80,11 @@ Amazon EFS for Lambda is available in all [commercial Regions](https://docs.aws.
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html
 
+Adapted (not in the official docs): changed the handler from `index.js` to `index.handler` (file name `index`, exported function `handler`).
+
 ```
 aws lambda create-function --function-name {{my-function}} \
---runtime {{nodejs24.x}} --handler {{index.js}} --zip-file {{fileb://function.zip}} \
+--runtime {{nodejs24.x}} --handler {{index.handler}} --zip-file {{fileb://function.zip}} \
 --role {{arn:aws:iam::123456789012:role/lambda-role}} \
 --vpc-config Ipv6AllowedForDualStack={{true}},SubnetIds={{subnet-071f712345678e7c8}},{{subnet-07fd123456788a036}},SecurityGroupIds={{sg-085912345678492fb}}
 ```
@@ -102,6 +104,7 @@ You can configure a Lambda function to mount a file system to a local directory.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "File systems" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html (retrieved 2026-12-02): the source page has no code, and an Amazon EFS file system is reached over the local network of a VPC (the page itself refers to the VPC permissions of the VPC page); the borrowed AWS CLI command creates a function and attaches it to a VPC with `--vpc-config`.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: the `create-function` example used `index.js` as the handler; corrected to `index.handler` (the handler is `<file>.<exported function>`).
 
 ## Related
 
