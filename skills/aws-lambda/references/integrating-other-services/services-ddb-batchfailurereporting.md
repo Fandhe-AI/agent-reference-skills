@@ -63,15 +63,18 @@ Here are some examples of function code that return the list of failed message I
  There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-ddb-to-lambda-with-batch-item-handling) repository.
 Reporting DynamoDB batch item failures with Lambda using JavaScript.
 
+Adapted (not in the official docs): the sequence number is captured before processing, so a failure returns the failing record's number (the source captures it after processing).
+
 ```javascript
 export const handler = async (event) => {
   const records = event.Records;
   let curRecordSequenceNumber = "";
 
   for (const record of records) {
+    // Capture the current sequence number before processing
+    curRecordSequenceNumber = record.dynamodb.SequenceNumber;
     try {
       // Process your record
-      curRecordSequenceNumber = record.dynamodb.SequenceNumber;
     } catch (e) {
       // Return failed record's sequence number
       return { batchItemFailures: [{ itemIdentifier: curRecordSequenceNumber }] };
@@ -122,6 +125,8 @@ export const handler = async (
  There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-ddb-to-lambda-with-batch-item-handling) repository.
 Reporting DynamoDB batch item failures with Lambda using Python.
 
+Adapted (not in the official docs): the sequence number is captured before processing, so a failure returns the failing record's number (the source captures it after processing).
+
 ```python
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
@@ -130,9 +135,11 @@ def handler(event, context):
     curRecordSequenceNumber = ""
     
     for record in records:
+        # Capture the current sequence number before processing
+        curRecordSequenceNumber = record["dynamodb"]["SequenceNumber"]
         try:
             # Process your record
-            curRecordSequenceNumber = record["dynamodb"]["SequenceNumber"]
+            pass
         except Exception as e:
             # Return failed record's sequence number
             return {"batchItemFailures":[{"itemIdentifier": curRecordSequenceNumber}]}

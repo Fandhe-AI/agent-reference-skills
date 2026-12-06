@@ -100,7 +100,7 @@ To give Lambda full access to Amazon DocumentDB through your event source mappin
 When you use Amazon DocumentDB with Lambda, create [AWS PrivateLink VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html) that provide your Event Function access to the resources in your Amazon VPC.
 
 > [!NOTE]
-> AWS PrivateLink VPC endpoints are required for functions with event source mappings that use the default (on-demand) mode for event pollers. If your event source mapping uses [provisioned mode](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html#invocation-eventsourcemapping-provisioned-mode), you don't need to configure AWS PrivateLink VPC endpoints.
+> AWS PrivateLink VPC endpoints are required for functions with event source mappings that use the default (on-demand) mode for event pollers.
 
 Create an endpoint to provide access to the following resources:
 - Lambda — Create an endpoint for the Lambda service principal.
@@ -346,6 +346,7 @@ Lambda supports payloads of up to 6 MB. However, Amazon DocumentDB change stream
 
 ## Notes
 
+- Corrected from the official docs: the source adds that provisioned mode removes the need for AWS PrivateLink VPC endpoints, but provisioned mode applies only to SQS, Amazon MSK and self-managed Apache Kafka event sources (see `invocation-eventsourcemapping.md`), not to Amazon DocumentDB, so the sentence is omitted.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Omitted: the **Topics** link list (page navigation).
