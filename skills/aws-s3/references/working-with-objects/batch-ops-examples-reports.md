@@ -34,7 +34,7 @@ The top-level `manifest.json` file contains the locations of each succeeded repo
             "Key": "job-f8fb9d89-a3aa-461d-bddc-ea6a1b131955/results/b2ddad417e94331e9f37b44f1faf8c7ed5873f2e.csv"
         }
     ],
-    "ReportSchema": "Bucket, Key, VersionId, TaskStatus, HTTPStatusCode, ErrorCode, ResultMessage"
+    "ReportSchema": "Bucket, Key, VersionId, TaskStatus, ErrorCode, HTTPStatusCode, ResultMessage"
 }
 ```
 
@@ -45,8 +45,8 @@ Succeeded tasks reports contain the following for the *successful* tasks:
 - `Key`
 - `VersionId`
 - `TaskStatus`
-- `HTTPStatusCode`
 - `ErrorCode`
+- `HTTPStatusCode`
 - `ResultMessage`
 
 **Failed task reports**
@@ -56,8 +56,8 @@ Failed task reports contain the following information for all *failed* tasks:
 - `Key`
 - `VersionId`
 - `TaskStatus`
-- `HTTPStatusCode`
 - `ErrorCode`
+- `HTTPStatusCode`
 - `ResultMessage`
 
 **Example — Lambda function task report**  
@@ -87,6 +87,8 @@ In the following example, the **Compute checksum** operation successfully calcul
 ```
 The following example report shows what happens when a **Compute checksum** operation fails, resulting in a failed task report:  
 
+Adapted (not in the official docs): double quotes inside the quoted `ResultMessage` field are doubled (`""`) so that each row is valid CSV.
+
 ```
 {{amzn-s3-demo-bucket1}},image_14975,,failed,200,PermanentFailure,"error details: {""failureMessage"":""Task 2845ca0d-38d9-4c4b-abcf-379dc749c452 SSE-C encryption type is not supported for this operation"", ""errorCode"": ""400""}"
 {{amzn-s3-demo-bucket1}},image_14975,,failed,200,PermanentFailure,"error details: {""failureMessage"":""Task 2845ca0d-38d9-4c4b-abcf-379dc749c452 Key not found"", ""errorCode"": ""404""}"
@@ -96,8 +98,8 @@ The following example report shows what happens when a **Compute checksum** oper
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-reports.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-examples-reports.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-
-- Corrected from the official docs: double quotes inside the quoted `ResultMessage` field of the failed Compute checksum rows are doubled (`""`) per CSV rules. The source lists the columns as `ErrorCode, HTTPStatusCode` in `ReportSchema` and the column lists, but every data row (succeeded and failed) carries the HTTP status first (for example `succeeded,200,,` and `failed,200,PermanentFailure`); the schema string and column lists are reordered to `HTTPStatusCode, ErrorCode` to match the data rows.
+- Adapted (not in the official docs): in the failed Compute checksum rows, double quotes inside the quoted `ResultMessage` field are doubled (`""`); the source mixes `""` and single `"` there, which ends the quoted field early.
+- Source inconsistency: `ReportSchema` and the column lists on this page give the order `TaskStatus, ErrorCode, HTTPStatusCode`, but every example data row (for example `succeeded,200,,` and `failed,200,PermanentFailure`) carries the HTTP status before the error code. No other official page states the column order, so the schema and lists are kept as in the source; read the columns of a real report by position from its data rows.
 
 ## Related
 

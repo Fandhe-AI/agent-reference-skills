@@ -107,6 +107,8 @@ This policy introduces two new restrictions on S3 Batch Operations job creation 
 - It allows users to create or update jobs in their department with a new condition that requires the job to include the tag `stage=QA`.
 - It allows users to create or update a job’s priority up to a new maximum priority of 100.
 
+Adapted (not in the official docs): the `s3:UpdateJobStatus` statement also checks `aws:ResourceTag/stage` = `QA` (see Notes).
+
 ```json
 {
         "Version": "2012-10-17",
@@ -183,6 +185,8 @@ This policy does the following:
 - Allows users to create or update a job’s priority up to a maximum of 300.
 
 ##### JSON
+
+Adapted (not in the official docs): the `s3:UpdateJobStatus` statement also checks `aws:ResourceTag/stage` = `QA` or `Production` (see Notes).
 
 ```json
 {

@@ -49,7 +49,7 @@ The easiest way to set up an inventory is by using the AWS Management Console. B
 
 1. For **Output format**, choose **CSV**.
 
-1. (Optional) In the **Additional fields – *optional*** section, choose **Encryption** and any other report fields that interest you. To filter by S3 Bucket Key status in Step 2, you must also select **Bucket Key Status** (a separate optional field from **Encryption**). Set the frequency for report deliveries to **Daily** so that the first report is delivered to your bucket sooner.
+1. (Optional) In the **Additional fields – *optional*** section, choose **Encryption**, **S3 Bucket Key status**, and any other report fields that interest you. Set the frequency for report deliveries to **Daily** so that the first report is delivered to your bucket sooner.
 
 1. Choose **Create** to save your configuration.
 
@@ -91,8 +91,6 @@ Although the following steps show how to filter by using [Amazon S3 Select](http
 
    If versioning *is* activated, depending on how you set up the inventory report, the `fileSchema` might include the following: `Bucket`, `Key`, `VersionId`, `IsLatest`, `IsDeleteMarker`, `BucketKeyStatus`. So pay attention to columns 1, 2, 3, and 6 when you run your query. 
 
-   In the 3-column schema (`Bucket`, `Key`, `BucketKeyStatus`), `BucketKeyStatus` is column 3, so filter on `s._3` and return only columns 1 and 2 (`Bucket` and `Key`) to the manifest.
-
    S3 Batch Operations needs the bucket, key, and version ID as inputs to perform the job, in addition to the field to search by, which is `BucketKeyStatus`. You don't need the `VersionID` field, but it helps to specify the `VersionID` field when you operate on a versioned bucket. For more information, see [Working with objects in a versioning-enabled bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-objects-versioned-bucket.html).
 
 1. Locate the data files for the inventory report. The `manifest.json` object lists the data files under **files**.
@@ -106,12 +104,6 @@ Although the following steps show how to filter by using [Amazon S3 Select](http
 1. Enter the columns to reference in the SQL expression field, and choose **Run SQL**. The following expression returns columns 1–3 for all objects without an S3 Bucket Key configured.
 
    `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'`
-
-   For the 3-column schema (no versioning), use the following expression instead, which returns only `Bucket` and `Key`.
-
-   ```sql
-   select s._1, s._2 from s3object s where s._3 = 'DISABLED'
-   ```
 
    The following are example results.
 
@@ -157,9 +149,7 @@ As part of copying the objects, specify that Amazon S3 should encrypt the object
 
    1. Replace `{{amzn-s3-demo-completion-report-bucket}}` with the name of the bucket where you want to save your completion reports.
 
-   1. Replace `{{kms-key-arn}}` with the ARN of the AWS KMS key that the job uses to encrypt the copied objects. In addition to this policy, the key policy of that KMS key must allow the Batch Operations IAM role (created in the next section) to use the key. If the key policy doesn't already grant access to the account through IAM policies, add a statement that allows the role to call `kms:GenerateDataKey` and `kms:Decrypt`.
-
-   Adapted (not in the official docs): the `UseKmsKeyForBucketKey` statement is added because the job copies objects with SSE-KMS, which requires `kms:GenerateDataKey` and `kms:Decrypt` on the target key.
+   Adapted (not in the official docs): the `UseKmsKeyForBucketKey` statement is added because the job copies objects with SSE-KMS, which requires `kms:GenerateDataKey` and `kms:Decrypt` on the target key; replace `{{kms-key-arn}}` with the ARN of the KMS key that the job uses to encrypt the copied objects (see Notes for the key policy and for objects encrypted with another key).
 
    ```json
      {
@@ -340,8 +330,12 @@ The setup wizard automatically returns you to the S3 Batch Operations section of
 
 ## Notes
 
-- Adapted from the official docs: the IAM policy gains a `kms:GenerateDataKey` / `kms:Decrypt` statement on the target KMS key, and the key policy must also allow the Batch Operations role; without them the SSE-KMS copy fails with AccessDenied.
-- Corrected from the official docs: the Inventory field to select is **Bucket Key Status** (`BucketKeyStatus`, referenced by the SQL), not **Encryption** (`EncryptionStatus`); the non-versioned `fileSchema` has only 3 columns, so the filter uses column 3 (`s._3`) there.
+- Adapted (not in the official docs): the IAM policy gains a `kms:GenerateDataKey` / `kms:Decrypt` statement on `{{kms-key-arn}}`, the KMS key that encrypts the copied objects. The S3 User Guide states that "If you are running S3 Batch Operations on encrypted objects, the IAM role must also have access to the AWS KMS keys used to encrypt them" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html, retrieved 2026-12-06).
+- Caution: the policy grants KMS permissions only on `{{kms-key-arn}}`. If the existing objects are encrypted with a different KMS key, the role also needs `kms:Decrypt` on that key: "To download an object encrypted with an AWS KMS key, you need `kms:Decrypt` permissions for the key" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html, retrieved 2026-12-06). An IAM policy alone is not enough for either key: "Unless the key policy explicitly allows it, you cannot use IAM policies to *allow* access to a KMS key" (https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html, retrieved 2026-12-06), so each key policy must allow the Batch Operations role or enable IAM policies.
+- Corrected from the official docs: the source says "choose **Encryption** and any other report fields"; the S3 Inventory list contents (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html, retrieved 2026-12-06) list **S3 Bucket Key status** as its own field, separate from **Encryption status**, and the `BucketKeyStatus` column that the query on this page filters on comes from that field.
+- Corrected from the official docs: the source says "`{{{{amzn-s3-demo-source-bucket}}}}`"; the doubled braces are reduced to `{{amzn-s3-demo-source-bucket}}`, the placeholder used in the policy on this page.
+- Corrected from the official docs: the source says "`{{{{amzn-s3-demo-destination-bucket}}}}`"; the doubled braces are reduced to `{{amzn-s3-demo-destination-bucket}}`, the placeholder used in the policy on this page.
+- Caution: the query `select s._1, s._2, s._3 from s3object s where s._6 = 'DISABLED'` uses the 6-column versioned schema. This page also states that without versioning (or for latest versions only) the `fileSchema` is `Bucket`, `Key`, and `BucketKeyStatus`, so in that case `BucketKeyStatus` is column 3 and there is no column 6.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-copy-example-bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

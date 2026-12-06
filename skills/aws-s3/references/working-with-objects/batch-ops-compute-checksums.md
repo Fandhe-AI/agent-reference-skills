@@ -43,6 +43,8 @@ When you create a **Compute checksum** job, you can request an S3 Batch Operatio
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html
 
+Adapted (not in the official docs): the doubled braces of the bucket placeholder (`{{{{...}}}}` in the source) are reduced to `{{...}}`.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -85,6 +87,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-compute-checksums.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-compute-checksums.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (retrieved 2026-12-02): the source page has no code, so the Compute checksum IAM permissions policy is borrowed from a related page of this skill.
+- Adapted (not in the official docs): the source writes some bucket placeholders in the policy and command examples with doubled braces (`{{{{...}}}}`); they are written as `{{...}}`, like the other placeholders on the page.
 
 ## Related
 

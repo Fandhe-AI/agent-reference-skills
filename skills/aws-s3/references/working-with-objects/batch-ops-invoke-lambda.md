@@ -100,6 +100,8 @@ This section provides request and response examples for the Lambda function.
 **Example Request**  
 The following is a JSON example of a request for the Lambda function.  
 
+Adapted (not in the official docs): `s3BucketArn` is written as an S3 bucket ARN without Region and account ID (see Notes).
+
 ```json
 {
     "invocationSchemaVersion": "1.0",
@@ -120,6 +122,8 @@ The following is a JSON example of a request for the Lambda function.
 
 **Example Response**  
 The following is a JSON example of a response for the Lambda function.  
+
+Adapted (not in the official docs): the quote after `Mary Major` in `resultString` is escaped so that the JSON is valid (see Notes).
 
 ```json
 {
@@ -265,6 +269,8 @@ When creating an S3 Batch Operations job to invoke a Lambda function, you must p
 For more information about creating an S3 Batch Operations job, see [Creating an S3 Batch Operations job](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html) and [Operations supported by S3 Batch Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-operations.html).
 
 The following example creates an S3 Batch Operations job that invokes a Lambda function by using the AWS CLI. To use this example, replace the {{`user input placeholders`}} with your own information.
+
+Adapted (not in the official docs): line-continuation backslashes are added and `ObjectArn` is the manifest object ARN (see Notes).
 
 ```bash
 aws s3control create-job \
@@ -430,7 +436,8 @@ The following tutorial presents complete end-to-end procedures for some Batch Op
 
 - Adapted from the official docs: in the revision handler, key parsing moved inside the per-task `try` and a broad `except Exception` records a `PermanentFailure` for that task only, so one bad task never drops the other tasks' results or triggers a retry of the whole invocation.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-invoke-lambda.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the job requirements list named the action parameter `LambdaInvokeFunction`; the `JobOperation` member (and the CLI example) is `LambdaInvoke`. The CLI example lacked line-continuation backslashes, so they were added to every line except the last. In it, `JobManifestLocation.ObjectArn` must be the manifest object ARN including its key (`arn:aws:s3:::<bucket>/<key>`), not the bucket ARN. In the example request, `s3BucketArn` is an S3 bucket ARN, which has no Region or account ID (`arn:aws:s3:::amzn-s3-demo-bucket1`); the Python examples take the bucket name from the last `:`-separated field. In the example response, the quote after `Mary Major` in `resultString` is escaped so the JSON is valid.
+- Corrected from the official docs: the source says "`LambdaInvokeFunction`"; the JobOperation data type in the S3 Control API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_JobOperation.html, retrieved 2026-12-06) names the member `LambdaInvoke`, as the CLI example on this page does.
+- Adapted from the official docs: The CLI example lacked line-continuation backslashes, so they were added to every line except the last. In it, `JobManifestLocation.ObjectArn` must be the manifest object ARN including its key (`arn:aws:s3:::<bucket>/<key>`), not the bucket ARN. In the example request, `s3BucketArn` is an S3 bucket ARN, which has no Region or account ID (`arn:aws:s3:::amzn-s3-demo-bucket1`); the Python examples take the bucket name from the last `:`-separated field. In the example response, the quote after `Mary Major` in `resultString` is escaped so the JSON is valid.
 - Adapted (not in the official docs): the two Python handlers iterate over every entry of `event["tasks"]` and return one result per `taskId`, instead of processing only `event["tasks"][0]`; with `treatMissingKeysAs` set to `PermanentFailure`, any task left without a result would otherwise fail.
 - The example Lambda IAM policy uses `"Resource": "*"` with `s3:GetObject`, `s3:GetObjectVersion`, `s3:PutObject`, and `lambda:InvokeFunction`. It is intentionally broad as an example; narrow `Resource` to the specific bucket and function ARNs before real use.
 - The example Python function calls `delete_object` with a `VersionId`, which permanently removes that object version (here, a delete marker) from the bucket. Run it only against a bucket and manifest that you have checked.

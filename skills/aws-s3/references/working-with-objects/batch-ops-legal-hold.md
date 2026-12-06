@@ -75,7 +75,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-o
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-legal-hold.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-legal-hold.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source page writes the legal hold status as `Off`; the `S3ObjectLockLegalHoldStatus` enumeration in the CreateJob API accepts `OFF` and `ON` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_S3SetObjectLegalHoldOperation.html).
+- Corrected from the official docs: the source says "you only need to specify `Off` as the legal hold status"; the S3ObjectLockLegalHold data type in the S3 Control API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_S3ObjectLockLegalHold.html, retrieved 2026-12-06) lists `Status` "Valid Values: `OFF | ON`".
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (retrieved 2026-12-02): the source page has no code, so the Object Lock legal hold IAM permissions policy is borrowed from a related page of this skill.
 
 ## Related

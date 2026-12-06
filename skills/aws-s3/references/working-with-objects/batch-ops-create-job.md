@@ -219,6 +219,8 @@ Batch Operations jobs that perform actions on directory buckets require specific
       - Replace {{`amzn-s3-demo-manifest-bucket`}} with the name of the bucket that contains the manifest.
       - Replace {{`amzn-s3-demo-completion-report-bucket`}} with the name of the bucket where you want the completion report to be delivered to. 
 
+      Adapted (not in the official docs): the doubled braces of the bucket placeholder (`{{{{...}}}}` in the source) are reduced to `{{...}}`.
+
       ```
       aws iam put-role-policy \
         --role-name {{S3BatchJobRole}} \
@@ -383,6 +385,8 @@ Batch Operations jobs that perform actions on directory buckets require specific
 
    To use this example command, replace the `{{user input placeholders}}` with your own information. Replace {{`IAM-role`}} with the ARN of the IAM role that you created earlier. 
 
+   Adapted (not in the official docs): `SourceBucket` uses `{{amzn-s3-demo-destination-bucket}}` instead of the source's `{{{{amzn-s3-demo-source-bucket}}}}` (see Notes).
+
    ```bash
    aws s3control create-job \
        --account-id {{012345678901}} \
@@ -497,19 +501,20 @@ To track and monitor your job, you can also provide a description of up to 256 c
 
 | Name | Required | Description |
 | --- | --- | --- |
-| Operation | Yes | Operation that S3 Batch Operations runs against every object in the manifest; each operation type has its own parameters. |
-| Manifest | Yes | Object list to act upon: generated from metadata, generated from a replication configuration, created manually, or an existing manifest. Must be stored in a general purpose bucket; if it has version IDs, every object needs one. |
-| Priority | Yes | Relative priority of the job within the same account and Region; a higher number means higher priority, strict ordering is not guaranteed. |
-| RoleArn | Yes | IAM role that runs the job; needs permission for the operation, for reading the manifest, and for writing the completion report. |
-| Report | Yes | Whether to generate a completion report. If requested: report bucket (general purpose), format, all tasks or only failed tasks, and an optional prefix. Always encrypted with SSE-S3. |
-| Tags | No | Job tags used to label jobs and control access to them. |
-| Description | No | Description of up to 256 characters returned with job information. |
+| Operation | Yes | Specify the operation that you want S3 Batch Operations to run against the objects in the manifest. Each operation type accepts parameters that are specific to that operation. |
+| Manifest | Yes | A *manifest* is an Amazon S3 object list that contains the object keys that you want Amazon S3 to act upon.<br>Regardless of how you specify the objects to work on, the manifest itself must be stored in a general purpose bucket.<br>If your manifest includes a version ID field, you must provide a version ID for all objects in the manifest. |
+| Priority | Yes | Use job priorities to indicate the relative priority of this job to others running in your account. A higher number indicates higher priority.<br>S3 Batch Operations prioritizes jobs according to priority numbers, but strict ordering isn't guaranteed. |
+| RoleArn | Yes | Specify an AWS Identity and Access Management (IAM) role to run the job.<br>The role also needs permissions to read the manifest and write the completion report. |
+| Report | Yes | Specify whether you want S3 Batch Operations to generate a completion report.<br>Completion reports are always encrypted with server-side encryption with Amazon S3 managed keys (SSE-S3). |
+| Tags | No | You can label and control access to your S3 Batch Operations jobs by adding *tags*. |
+| Description | No | To track and monitor your job, you can also provide a description of up to 256 characters. |
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-create-job.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "reports *that"; the closing emphasis marker is moved to "reports* that" (markdownlint MD037).
 - Corrected from the official docs: in the `--manifest-generator` example the source says `SourceBucket` is `amzn-s3-demo-source-bucket`, but the preceding policy grants `s3:DeleteObjectTagging` and `s3:PutInventoryConfiguration` only on `amzn-s3-demo-destination-bucket`, the bucket that contains the objects. The placeholder is changed to `amzn-s3-demo-destination-bucket` so that one bucket is used throughout.
+- Adapted (not in the official docs): the source writes some bucket placeholders in the policy and command examples with doubled braces (`{{{{...}}}}`); they are written as `{{...}}`, like the other placeholders on the page.
 
 ## Related
 

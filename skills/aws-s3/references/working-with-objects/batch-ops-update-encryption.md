@@ -30,6 +30,8 @@ For more information about `UpdateObjectEncryption`, see [Updating server-side e
 
 To perform the `UpdateObjectEncryption` operation, add the following AWS Identity and Access Management (IAM) policy to your IAM principal (user, role, or group). To use this policy, replace `{{amzn-s3-demo-bucket-target}}` with the name of the bucket that contains the objects that you want to update encryption for. Replace `{{amzn-s3-demo-bucket-manifest}}` with the name of the bucket that contains your manifest, and replace `{{amzn-s3-demo-bucket-completion-report}}` with the name of the bucket where you want to store your completion report.
 
+Adapted (not in the official docs): the object ARN `arn:aws:s3:::{{amzn-s3-demo-bucket-target}}-target/*` is changed to `arn:aws:s3:::{{amzn-s3-demo-bucket-target}}/*` (see Notes).
+
 ```json
 {
     "Version": "2012-10-17",
@@ -100,7 +102,8 @@ For the trust policy and permissions policy that you must attach to the IAM role
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-update-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-update-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the object ARN resource `arn:aws:s3:::<bucket>-target/*` carried an extra `-target` suffix that pointed at a different bucket than the bucket ARN above it; it is now `arn:aws:s3:::<bucket>/*`.
+- Adapted (not in the official docs): the object ARN resource `arn:aws:s3:::{{amzn-s3-demo-bucket-target}}-target/*` carried an extra `-target` suffix that pointed at a different bucket than the bucket ARN above it; it is now `arn:aws:s3:::{{amzn-s3-demo-bucket-target}}/*`.
+- Corrected from the official docs: the source says "replace {{`{{amzn-s3-demo-bucket}}`}} with the name of the bucket that contains the objects that you want to update encryption for. Replace `{{amzn-s3-demo-manifest-bucket}}` with the name of the bucket that contains your manifest, and replace `{{amzn-s3-demo-completion-report-bucket}}`"; the policy on this page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-update-encryption.html, retrieved 2026-12-02) uses `{{amzn-s3-demo-bucket-target}}`, `{{amzn-s3-demo-bucket-manifest}}` and `{{amzn-s3-demo-bucket-completion-report}}`, so the sentence uses those placeholder names.
 
 ## Related
 

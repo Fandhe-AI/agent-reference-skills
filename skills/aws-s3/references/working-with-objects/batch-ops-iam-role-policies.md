@@ -61,9 +61,9 @@ Before you configure permissions, note the following:
 
 #### Copy objects: PutObject
 
-Adapted (not in the official docs): `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging` are added to the source-bucket statement for manifests that specify version IDs (see Notes).
-
 ##### JSON
+
+Adapted (not in the official docs): `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging` are added to the source-bucket statement for manifests that specify version IDs (see Notes).
 
 ```json
 {
@@ -466,6 +466,8 @@ Use this policy if you're using a user supplied manifest. For more information a
 
 Use this policy if you're trying to use the **Compute checksum** operation with S3 Batch Operations. Permissions for `GetObject`, `GetObjectVersion`, and `RestoreObject` are required to obtain and read the bytes of stored data. Replace the user input placeholders with your own information. For more information about **Compute checksum**, see [Checking object integrity for data at rest in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-at-rest.html).
 
+Adapted (not in the official docs): the doubled braces of the bucket placeholder (`{{{{...}}}}` in the source) are reduced to `{{...}}`.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -578,6 +580,7 @@ You must attach the following permissions policy to allow Batch Operations to re
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-iam-role-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The trust policy trusts the service principal `batchoperations.s3.amazonaws.com`; the permissions policies use `{{...}}` placeholders and example bucket names that must be replaced with your own resources.
 - Adapted (not in the official docs): the source-bucket statement of the Copy policy also lists `s3:GetObjectVersion`, `s3:GetObjectVersionAcl` and `s3:GetObjectVersionTagging`. The same page states that version-specific permissions such as `s3:GetObjectVersion` are required when the manifest specifies version IDs, so a manifest with a VersionId column would otherwise fail with AccessDenied on the source objects. Drop them if the manifest has no version IDs.
+- Adapted (not in the official docs): the source writes some bucket placeholders in the policy and command examples with doubled braces (`{{{{...}}}}`); they are written as `{{...}}`, like the other placeholders on the page.
 
 ## Related
 
