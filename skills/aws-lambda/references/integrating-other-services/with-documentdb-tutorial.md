@@ -430,7 +430,7 @@ Consuming a Amazon DocumentDB event with Lambda using Rust.
    - **Batch size**: 1
    - **Starting position**: Latest
    - **Authentication**: BASIC\_AUTH
-   - **Secrets Manager key**: Choose the secret for your Amazon DocumentDB cluster. It is called something like `rds!cluster-12345678-a6f0-52c0-b290-db4aga89274f`.
+   - **Secrets Manager key**: Choose the `DocumentDBSecret` secret that you created earlier.
    - **Batch window**: 1
    - **Full document configuration**: UpdateLookup
 
@@ -565,6 +565,7 @@ If you don't see any database events in your function's CloudWatch logs, check t
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Caution: this tutorial creates resources that incur charges and changes an existing AWS environment: an Amazon DocumentDB cluster in the default VPC with the default security group, a secret in Secrets Manager that stores the cluster password, interface Amazon VPC endpoints, an IAM policy and role, and a Lambda Event Function with an event source mapping. Run it in a test account or environment. Before you reuse any of it in production, narrow the security group rules, the `"Resource": "*"` statements of the execution role policy and the VPC endpoint policies, and review deletion protection.
+- Corrected from the official docs: the **Secrets Manager key** of the event source mapping is the `DocumentDBSecret` secret created earlier in this tutorial (the source named a `rds!cluster-...` secret, which this tutorial does not create and the execution role does not allow).
 - Intentionally broad: the execution role policy of the tutorial allows the Amazon EC2, AWS KMS and Amazon RDS actions with `"Resource": "*"` as in the source; narrow the resources for real use.
 - The **Clean up your resources** section of the source deletes the resources that the tutorial created (the Lambda Event Function, the Amazon DocumentDB cluster, the Secrets Manager secret, the VPC endpoints and the IAM role and policy); check the resource names before you delete anything.
 - Mechanical change (MD051): the in-page fragment links (`#docdb-connect-to-cluster`, `#docdb-create-interface-vpc-endpoints`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb-tutorial.html#<fragment>); the wording is unchanged.

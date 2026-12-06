@@ -285,6 +285,7 @@ export const handler = async (event: DynamoDBStreamEvent, context: Context) => {
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby, csharp, java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted from the official docs: the JavaScript and Python examples capture the sequence number before processing each record, so a failure returns the failing record's number (the source captures it after processing).
 - Corrected from the official docs: the TypeScript example added every record to `batchItemFailures`; it adds only the records that fail processing.
 
 ## Related

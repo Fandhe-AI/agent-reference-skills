@@ -188,7 +188,7 @@ The source ARN in this example grants permission to an integration on the GET me
 
 **Resource patterns**
 - `mnh1xmpli7/*/GET/*` – GET method on all resources in all stages.
-- `mnh1xmpli7/prod/ANY/user` – ANY method on the `user` resource in the `prod` stage.
+- `mnh1xmpli7/prod/*/user` – Any method on the `user` resource in the `prod` stage.
 - `mnh1xmpli7/*/*/*` – Any method on all resources in all stages.
 
 For details on viewing the policy and removing statements, see [Working with resource-based policies in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html).
@@ -255,6 +255,7 @@ export const handler = async (event: unknown, context: Context) => {
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Omitted: the **Topics** link list (page navigation).
+- Corrected from the official docs: the source resource pattern `mnh1xmpli7/prod/ANY/user` was changed to `mnh1xmpli7/prod/*/user`; the invoked method (GET, POST, ...) appears in the source ARN, so `ANY` does not act as a wildcard there.
 - Mechanical change (MD051): the in-page fragment links (`#services-apigateway-apitypes`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html#<fragment>); the wording is unchanged.
 
 ## Related
