@@ -29,3 +29,4 @@
 | validate | Validates a project's specification against the appropriate extension schema. | [resource-type-cli-validate.md](./resource-type-cli-validate.md) |
 | invoke | Use the `invoke` command to test a single handler. | [resource-type-cli-invoke.md](./resource-type-cli-invoke.md) |
 | test | Performs contract tests on the handlers of an extension type. | [resource-type-cli-test.md](./resource-type-cli-test.md) |
+| submit | Registers the extension with CloudFormation, in the specified region. | [resource-type-cli-submit.md](./resource-type-cli-submit.md) |
