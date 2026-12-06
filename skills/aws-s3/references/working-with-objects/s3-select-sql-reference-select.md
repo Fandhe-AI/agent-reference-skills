@@ -204,7 +204,7 @@ The `SELECT` and `WHERE` clauses can refer to record data by using one of the me
 
 With Amazon S3 Select, you can use double quotation marks to indicate that column headers (for CSV objects) and attributes (for JSON objects) are case sensitive. Without double quotation marks, object headers and attributes are case insensitive. An error is thrown in cases of ambiguity.
 
-The following examples are either 1) Amazon S3 objects in CSV format with the specified column headers, and with `FileHeaderInfo` set to `"Use"` for the query request; or 2) Amazon S3 objects in JSON format with the specified attributes.
+The following examples are either 1) Amazon S3 objects in CSV format with the specified column headers, and with `FileHeaderInfo` set to `"USE"` for the query request; or 2) Amazon S3 objects in JSON format with the specified attributes.
 
 *Example \#1:* The object being queried has the header or attribute `NAME`.
 - The following expression successfully returns values from the object. Because there are no quotation marks, the query is case insensitive.
@@ -236,7 +236,7 @@ Amazon S3 Select has a set of reserved keywords that are needed to run the SQL e
 
 For the full list of reserved keywords, see [Reserved keywords](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-keyword-list.html).
 
-The following example is either 1) an Amazon S3 object in CSV format with the specified column headers, with `FileHeaderInfo` set to `"Use"` for the query request, or 2) an Amazon S3 object in JSON format with the specified attributes.
+The following example is either 1) an Amazon S3 object in CSV format with the specified column headers, with `FileHeaderInfo` set to `"USE"` for the query request, or 2) an Amazon S3 object in JSON format with the specified attributes.
 
 *Example:* The object being queried has a header or attribute named `CAST`, which is a reserved keyword.
 - The following expression successfully returns values from the object. Because quotation marks are used in the query, S3 Select uses the user-defined header or attribute.
@@ -274,6 +274,7 @@ Within the `WHERE` clause and the `SELECT` list, you can have SQL *scalar expres
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-select.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-select.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says `FileHeaderInfo` set to "Use"; the S3 API model (`references/api/s3/shapes-1.md`) defines the `FileHeaderInfo` values as `USE | IGNORE | NONE`, so the two examples' descriptions use "USE".
 
 ## Related
 
