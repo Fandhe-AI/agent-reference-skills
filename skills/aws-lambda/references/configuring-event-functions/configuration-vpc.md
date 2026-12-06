@@ -186,7 +186,7 @@ You can update your function code to explicitly connect to subnet resources over
 
 **Example — Connect to IPv6 server**
 
-Adapted (not in the official docs): added the missing `import socket` so that the example does not raise NameError.
+Adapted (not in the official docs): added the missing `import socket` so that the example does not raise NameError, and changed the receive loop to read until `recv()` returns an empty bytes object (EOF) instead of stopping at a short read.
 
 ```python
 import socket
@@ -207,10 +207,10 @@ def run_connect_to_server(server_address, server_port, message):
         data = b''
         while True:
             segment = sock.recv(BUFF_SIZE)
-            data += segment
-            # Either 0 or end of data
-            if len(segment) < BUFF_SIZE:
+            # An empty bytes object means the peer closed the connection (EOF)
+            if not segment:
                 break
+            data += segment
         return data
     finally:
         sock.close()
@@ -505,7 +505,7 @@ To connect your function to resources in a VPC that belongs to another AWS accou
 - Adapted from the official docs: `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` have an added `Null` condition (`"false"`) requiring the context key to be present; the stray closing `]` and `}` after the security group statements (deny and allow) were removed so that each example is a single statement fragment.
 - Caution (applies to the source wording; the adapted examples add the `Null` check): the `ForAllValues:StringEquals` conditions of `EnforceStayInSpecificSubnets` and `EnforceStayInSpecificSecurityGroup` are also true when the request carries no `lambda:SubnetIds` / `lambda:SecurityGroupIds` values (for example a `CreateFunction` request without a VPC configuration), so those `Allow` statements do not by themselves require the listed subnets or security groups (see "Set operators for multivalued context keys" in the IAM User Guide, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html). To require them, add an existence check such as a `Null` condition on the context key.
 - Adapted from the official docs: the `create-function` example used `index.js` as the handler; corrected to `index.handler` (the handler is `<file>.<exported function>`).
-- Adapted from the official docs: the IPv6 Python example used `socket` without importing it; `import socket` was added.
+- Adapted from the official docs: the IPv6 Python example used `socket` without importing it; `import socket` was added. The receive loop also treated a short `recv()` as the end of the response, which can truncate data; it now reads until `recv()` returns empty bytes (EOF).
 
 ## Related
 
