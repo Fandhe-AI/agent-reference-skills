@@ -464,7 +464,7 @@ aws dynamodb update-item \
 ```
 
 **Example**
-If you want to add to a list while also changing another attribute's value, you could use two SET actions in a single statement. This operation would add "Nails" to the `RelatedItems` list attribute and also set the `Price` value to 21.
+If you want to add to a list while also changing another attribute's value, you could use two SET actions in a single statement. This operation would replace the element `RelatedItems[1]` of the `RelatedItems` list attribute with "Nails" and also set the `Price` value to 21.
 
 ```
 aws dynamodb update-item \
@@ -480,6 +480,7 @@ aws dynamodb update-item \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "to 15"; the command on the same page (`--update-expression "SET Price = Price - :p REMOVE InStock"` with `:p` = 15, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html, retrieved 2026-12-02) shows that 15 is subtracted from `Price`, so the text now says "by 15".
 - Omitted: the note in "ADD — updating numbers and sets" that recommends `SET` rather than `ADD` to ensure idempotent operations, because a `SET` that computes from the current value (for example `SET Price = Price - :p` on this page) is not idempotent; for atomic counters, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html (retrieved 2026-12-02) states that "the updates are not idempotent".
+- Corrected from the official docs: the source says "add "Nails" to the `RelatedItems` list attribute"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html, retrieved 2026-12-02) says "When you use `SET` to update a list element, the contents of that element are replaced with the new data that you specify. If the element doesn't already exist, `SET` appends the new element at the end of the list.", and the command uses `SET RelatedItems[1] = :newValue`.
 
 ## Related
 

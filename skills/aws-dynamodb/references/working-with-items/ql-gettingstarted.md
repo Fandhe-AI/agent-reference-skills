@@ -161,14 +161,12 @@ response = dynamodb_client.execute_statement(
 )
 ```
 
-> [!NOTE]
-> The Java example in the preceding getting started section uses parameterized statements throughout. The `getPartiQLParameters()` method builds the parameter list, and each statement uses `?` placeholders instead of inline values.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-gettingstarted.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-gettingstarted.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java, Java parameterized (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Images of the source page are not reproduced.
+- The note about the parameterized Java example and its `getPartiQLParameters()` method is dropped together with the Java examples.
 
 ## Related
 
