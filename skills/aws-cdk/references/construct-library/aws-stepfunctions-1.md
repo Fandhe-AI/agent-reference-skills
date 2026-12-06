@@ -1162,4 +1162,6 @@ const definition = sfn.Chain
 - [construct-library](./README.md)
 - [aws-sns](./aws-sns.md)
 - [aws-sqs](./aws-sqs.md)
+- [AWS Step Functions Construct Library (part 2 of 2)](./aws-stepfunctions-2.md)
+- [Tasks for AWS Step Functions (part 1 of 2)](./aws-stepfunctions-tasks-1.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)
