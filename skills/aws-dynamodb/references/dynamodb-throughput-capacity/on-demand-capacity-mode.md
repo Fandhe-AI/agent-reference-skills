@@ -27,9 +27,9 @@ For more information about switching between read and write capacity modes, see 
 
 DynamoDB charges you for the reads and writes that your application performs on your tables in terms of *read request units* and *write request units*.
 
-One *read request unit* represents one strongly consistent read operation per second, or two eventually consistent read operations per second, for an item up to 4 KB in size. For more information about DynamoDB read consistency models, see [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
+One *read request unit* represents one strongly consistent read operation, or two eventually consistent read operations, for an item up to 4 KB in size. For more information about DynamoDB read consistency models, see [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
 
-One *write request unit* represents one write operation per second, for an item up to 1 KB in size.
+One *write request unit* represents one write operation, for an item up to 1 KB in size.
 
 For more information about how read and write units are consumed, see [DynamoDB read and write operations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html).
 
@@ -53,6 +53,8 @@ aws dynamodb update-table --table-name Music \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes on-demand capacity mode and the borrowed `update-table` command switches a table to `PAY_PER_REQUEST`.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
+- Corrected from the official docs: the source says "one strongly consistent read operation per second, or two eventually consistent read operations per second, for an item"; the Amazon DynamoDB on-demand pricing page https://aws.amazon.com/dynamodb/pricing/on-demand/ (retrieved 2026-12-06) defines the read request unit per request, not per second: "Read request unit (RRU): API calls to read data from your table are billed in read request units. RRUs are consumed in 4 KB increments." and "Strongly consistent reads consume one RRU per 4 KB or part thereof", while for provisioned capacity it states that "RCUs are consumed in 4 KB increments, per second". The Developer Guide page https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html (retrieved 2026-12-02) uses the same per-second wording as the source.
+- Corrected from the official docs: the source says "One *write request unit* represents one write operation per second, for an item"; the same pricing page https://aws.amazon.com/dynamodb/pricing/on-demand/ (retrieved 2026-12-06) states "Write request unit (WRU): API calls to write data to your table are billed in write request units. WRUs are consumed in 1 KB increments." and "Standard writes require 1 WRU per 1 KB or part thereof", without a per-second rate.
 
 ## Related
 
