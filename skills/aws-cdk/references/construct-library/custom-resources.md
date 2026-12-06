@@ -1005,6 +1005,8 @@ new s3deploy.BucketDeployment(nestedStackB, "s3deployB", {
 
 The `addLogRetentionLifetime` method of `CustomResourceConfig` will associate a log group with a AWS-vended custom resource lambda.
 The `addRemovalPolicy` method will configure the custom resource lambda log group removal policy to `DESTROY`.
+Adapted (not in the official docs): the `ReceiptRuleSet` is created in the `stack` defined just above instead of in the `app`, because an `App` is not a valid scope for a stack-level resource.
+
 ```ts
 import * as cdk from 'aws-cdk-lib';
 import * as ses from 'aws-cdk-lib/aws-ses';
@@ -1042,7 +1044,8 @@ new s3deploy.BucketDeployment(stack, 's3deploy', {
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.custom_resources-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged except for the adaptations listed below.
+- Adapted from the official docs: in the "CustomResourceConfig" log retention example, `ReceiptRuleSet` is created with `stack` as its scope instead of `app`, because the `stack` is defined directly above and a construct that is not a `Stack` cannot be created in the `App` scope.
 - Caution: `AwsCustomResourcePolicy.ANY_RESOURCE` and the `PolicyStatement` with `resources: ['*']` in the examples are intentionally broad; for real use, restrict the IAM statements to the resources the custom resource needs.
 - Adapted from the official docs: the two `WithDecryption: true` SSM `GetParameter` examples under "Custom Resource Examples" set `logging: cr.Logging.withDataHidden()`, because the default `Logging.all()` writes the decrypted value to the logs.
 - Caution: values such as `secret-value`, `gho_xxxxxxx`, `unique-secret-value-12345` and `ThisIsSecret!123` in the examples are placeholders, not real secrets; in real use, read secrets from AWS Secrets Manager or another secret store instead of writing them in code. The source describes `NoEcho` and `Logging.withDataHidden()` for masking output.

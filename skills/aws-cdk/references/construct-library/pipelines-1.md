@@ -655,6 +655,8 @@ secondStep.addStepDependency(firstStep);
 For convenience, `Step.sequence()` will take an array of steps and dependencies between adjacent steps,
 so that the whole list executes in order:
 
+Corrected from the official docs: the comment in the following example states the dependency direction as "step B will depend on step A and step C will depend on step B"; the source README comment states the dependency direction the other way round (A depends on B), which contradicts the behaviour described in the sentence above it.
+
 ```ts
 // Steps run in the order A, B, C: step B will depend on step A and step C will depend on step B
 const orderedSteps = pipelines.Step.sequence([
@@ -673,7 +675,7 @@ makes it possible to pass (for example) the generated URL of a load balancer to 
 To use Stack Outputs, expose the `CfnOutput` object you're interested in, and
 pass it to `envFromCfnOutputs` of the `ShellStep`:
 
-Adapted (not in the official docs): a `Stage` has no stack of its own, so the `CfnOutput` is created in a `Stack` defined inside the stage (`new CfnOutput(this, ...)` directly in the `Stage` fails at construction).
+Adapted (not in the official docs): a `Stage` has no stack of its own, so the `CfnOutput` is created in a `Stack` defined inside the stage (`new CfnOutput(this, ...)` directly in the `Stage` fails at construction). The `curl` command also quotes the URL as `"${URL}"` so that the value is passed as a single argument.
 
 ```ts
 class MyOutputStage extends Stage {
@@ -1193,7 +1195,9 @@ const creds = pipelines.DockerCredential.dockerHub(dockerHubSecret, {
 
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.pipelines-readme.html
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1182 of the source README (up to the end of the section before "CDK Environment Bootstrapping"); the two links to "Using a different deployment engine" are written as absolute URLs of the source page (MD051), because the section is in part 2 of this split; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1182 of the source README (up to the end of the section before "CDK Environment Bootstrapping"); the two links to "Using a different deployment engine" are written as absolute URLs of the source page (MD051), because the section is in part 2 of this split; the wording is unchanged except for the corrections listed below.
+- Corrected from the official docs: the comment of the `Step.sequence()` example is written as "step B will depend on step A and step C will depend on step B" (dependency direction); the source comment states the opposite direction.
+- Adapted from the official docs: in the Stack Outputs example, the `curl` command quotes the URL (`"${URL}"`) so that the value of `$URL` is not word-split or globbed by the shell.
 - Adapted from the official docs: in the Stack Outputs example, the `CfnOutput` is created in a `Stack` inside `MyOutputStage`, because a `Stage` has no stack and `new CfnOutput(this, ...)` in the `Stage` fails at construction.
 - Caution: `privileged: true` (CodeBuild privileged mode) is needed only for steps that run Docker commands; enable it only when required.
 - Caution: connection ARNs, secret names and account IDs in the examples (such as `222222222222` and `123456789012`) are placeholders; the source stores the GitHub token and registry credentials in AWS Secrets Manager, and real credentials should come from there.
