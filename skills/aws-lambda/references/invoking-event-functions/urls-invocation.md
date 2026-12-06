@@ -118,7 +118,7 @@ A request payload has the following structure:
 | `version` | The payload format version for this event. Lambda function URLs currently support [payload format version 2.0](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html#http-api-develop-integrations-lambda.proxy-format). | `2.0` |
 | `routeKey` | Function URLs don't use this parameter. Lambda sets this to `$default` as a placeholder. | `$default` |
 | `rawPath` | The request path. For example, if the request URL is `https://{url-id}.lambda-url.{region}.on.aws/example/test/demo`, then the raw path value is `/example/test/demo`. | `/example/test/demo` |
-| `rawQueryString` | The raw string containing the request's query string parameters. Supported characters include `a-z`, `A-Z`, `0-9`, `.`, `_`, `-`, `%`, `&`, `=`, and `+`. | `"?parameter1=value1&parameter2=value2"` |
+| `rawQueryString` | The raw string containing the request's query string parameters. Supported characters include `a-z`, `A-Z`, `0-9`, `.`, `_`, `-`, `%`, `&`, `=`, and `+`. | `"parameter1=value1&parameter2=value2"` |
 | `cookies` | An array containing all cookies sent as part of the request. | `["Cookie_1=Value_1", "Cookie_2=Value_2"]` |
 | `headers` | The list of request headers, presented as key-value pairs. | `{"header1": "value1", "header2": "value2"}` |
 | `queryStringParameters` | The query parameters for the request. For example, if the request URL is `https://{url-id}.lambda-url.{region}.on.aws/example?name=Jane`, then the `queryStringParameters` value is a JSON object with a key of `name` and a value of `Jane`. | `{"name": "Jane"}` |

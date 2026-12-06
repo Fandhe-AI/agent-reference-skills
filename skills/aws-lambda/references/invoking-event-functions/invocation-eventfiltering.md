@@ -76,7 +76,7 @@ Your filter pattern can include metadata properties, data properties, or both. T
     "awsRegion": "us-east-2"
 }
 ```
-- **Metadata properties** are the fields containing information about the event that created the record. In the example Amazon SQS record, the metadata properties include fields such as `messageID`, `eventSourceArn`, and `awsRegion`.
+- **Metadata properties** are the fields containing information about the event that created the record. In the example Amazon SQS record, the metadata properties include fields such as `messageId`, `eventSourceARN`, and `awsRegion`.
 - **Data properties** are the fields of the record containing the data from your stream or queue. In the Amazon SQS event example, the key for the data field is `body`, and the data properties are the fields `City` `State`, and `Temperature`.
 
 Different types of event source use different key values for their data fields. To filter on data properties, make sure that you use the correct key in your filter's pattern. For a list of data filtering keys, and to see examples of filter patterns for each supported AWS service, refer to [Using filters with different AWS services](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filtering-by-service).
@@ -523,6 +523,7 @@ The following sections give examples of filter patterns for different types of e
 - Corrected from the official docs: the source says "** Triggers**"; the space just inside the emphasis marker was removed (MD037).
 <!-- markdownlint-enable MD037 MD039 -->
 - Corrected from the official docs: the source writes the newlines inside the Amazon SQS example `body` string as `\\n` (a double-escaped backslash followed by `n`), which is not a valid JSON newline escape for the intended multi-line string; they were written as a single JSON escape `\n`.
+- Corrected from the official docs: the source text names the SQS metadata fields `messageID` and `eventSourceArn`; the SQS record on the same page uses `messageId` and `eventSourceARN` (filter patterns are case-sensitive), so the field names were written to match the record.
 
 ## Related
 
