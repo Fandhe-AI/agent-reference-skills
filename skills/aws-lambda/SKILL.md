@@ -16,7 +16,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 5 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
   - ガイド第 6 部（レスポンスストリーミングのチュートリアルを除く）: `configuring-event-functions`（.zip・コンテナイメージ・暗号化・メモリ・ストレージ・タイムアウト・環境変数・VPC・ファイルシステム・alias / version・タグ・レスポンスストリーミング・metadata endpoint）
   - ガイド第 7〜8 部（途中まで）: `invoking-event-functions`（同期・非同期呼び出し・event source mapping・フィルタリング・関数の状態・再帰ループ検出・関数 URL）、`event-function-scaling`（同時実行・reserved / provisioned concurrency・スケーリング・監視）
-  - ガイド第 9 部（途中まで）: `monitoring-and-debugging`（CloudWatch メトリクス・ログ・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ）
+  - ガイド第 9 部: `monitoring-and-debugging`（CloudWatch メトリクス・ログ・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ）
 - 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
