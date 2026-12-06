@@ -117,9 +117,18 @@ Below is the structure for a typical resource type schema. For the complete meta
 }
 ```
 
-## Options / Props
+### `patternProperties`
 
-Below are the properties for a typical resource type schema.
+Use to specify a specification for key-value pairs.
+
+```json
+"type": "object",
+"propertyNames": {
+   "format": "regex"
+}
+```
+
+## Options / Props
 
 | Name | Description |
 | --- | --- |
@@ -167,47 +176,13 @@ Below are the properties for a typical resource type schema.
 | `insertionOrder` | For properties of type `array`, set to `true` to specify that the order in which array items are specified must be honored, and that changing the order of the array will indicate a change in the property.<br>The default is `true`. |
 | `dependencies` | Any properties that are required if this property is specified. |
 | `patternProperties` | Use to specify a specification for key-value pairs. |
-
-```json
-"type": "object",
-"propertyNames": {
-   "format": "regex"
-}
-```
-
-| Name | Description |
-| --- | --- |
 | `properties` | *Minimum*: 1 |
 | `patternProperties` | *Pattern:* `^[A-Za-z0-9]{1,64}$`<br>Specifies a pattern that properties must match to be valid. |
 | `allOf` | The property must contain all of the data structures define here.<br>Contains an array of schemas.<br>*Minimum*: 1 |
 | `anyOf` | The property can contain any number of the data structures define here.<br>Contains an array of schemas.<br>*Minimum*: 1 |
 | `oneOf` | The property must contain only one of the data structures define here.<br>Contains an array of schemas.<br>*Minimum*: 1 |
 | `items` | For properties of type array, defines the data structure of each array item.<br>Contains a single schema. A list of schemas is not allowed. |
-
-In addition, the following elements, defined in [draft-07](https://json-schema.org/draft-07) of the [JSON Schema](https://json-schema.org/), are allowed in the `properties` object:
-- $ref
-- $comment
-- title
-- description
-- examples
-- default
-- multipleOf
-- maximum
-- exclusiveMaximum
-- minimum
-- exclusiveMinimum
-- minLength
-- pattern
-- maxItems
-- minItems
-- uniqueItems
-- contains
-- maxProperties
-- required
-- const
-- enum
-- type
-- format
+|  | In addition, the following elements, defined in [draft-07](https://json-schema.org/draft-07) of the [JSON Schema](https://json-schema.org/), are allowed in the `properties` object:<br>- $ref<br>- $comment<br>- title<br>- description<br>- examples<br>- default<br>- multipleOf<br>- maximum<br>- exclusiveMaximum<br>- minimum<br>- exclusiveMinimum<br>- minLength<br>- pattern<br>- maxItems<br>- minItems<br>- uniqueItems<br>- contains<br>- maxProperties<br>- required<br>- const<br>- enum<br>- type<br>- format |
 
 ### `handlers`
 

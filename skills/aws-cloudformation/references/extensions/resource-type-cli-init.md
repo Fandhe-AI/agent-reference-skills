@@ -43,8 +43,6 @@ Do you want to develop a new resource(r) or a module(m) or a hook(h)?
 
 ### Global parameters
 
-The following parameters can be used with any CloudFormation CLI command.
-
 | Name | Description |
 | --- | --- |
 | `-h`, `--help` | Shows the help message and exits. |
@@ -53,7 +51,7 @@ The following parameters can be used with any CloudFormation CLI command.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-init.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-init.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
-- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-global-parameters.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-global-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08): merged as "Global parameters" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-global-parameters.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-cli-global-parameters.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08): merged as "Global parameters" (decision 2026-12-02). The source says "The following parameters can be used with any CloudFormation CLI command."
 
 ## Related
 
