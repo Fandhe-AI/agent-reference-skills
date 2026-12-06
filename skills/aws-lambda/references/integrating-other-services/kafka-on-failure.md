@@ -49,10 +49,13 @@ To configure an on-failure destination using the console, follow these steps:
 
 You can also configure an on-failure destination using the AWS CLI. For example, the following [create-event-source-mapping](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/create-event-source-mapping.html) command adds an event source mapping with an SQS on-failure destination to `MyFunction`:
 
+Adapted (not in the official docs): added the required `--topics` option (placeholder topic name `my-topic`).
+
 ```
 aws lambda create-event-source-mapping \
 --function-name "MyFunction" \
 --event-source-arn arn:aws:kafka:us-east-1:123456789012:cluster/vpc-2priv-2pub/751d2973-a626-431c-9d4e-d7975eb44dd7-2 \
+--topics my-topic \
 --destination-config '{"OnFailure": {"Destination": "arn:aws:sqs:us-east-1:123456789012:dest-queue"}}'
 ```
 
@@ -240,6 +243,7 @@ For S3 destinations, Lambda sends the entire invocation record along with the me
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kafka-on-failure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Intentionally broad: the example policy lists `"Resource": ["arn:aws:s3:::*/*", "arn:aws:s3:::*"]` as in the source; it is limited to buckets of your own account by the `s3:ResourceAccount` condition, and in real use you can narrow the resources to the destination bucket.
+- Adapted from the official docs: the `create-event-source-mapping` example adds `--topics my-topic`, because `Topics` is required for an Amazon MSK event source mapping (see msk-esm-parameters).
 
 ## Related
 

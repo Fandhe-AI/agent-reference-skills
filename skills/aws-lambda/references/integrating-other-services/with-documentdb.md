@@ -233,12 +233,12 @@ To create the event source mapping with the AWS CLI, use the [`create-event-sour
 
 ```
 aws lambda create-event-source-mapping --function-name my-function \
-    --event-source-arn arn:aws:rds:us-west-2:123456789012:cluster:privatecluster7de2-epzcyvu4pjoy
+    --event-source-arn arn:aws:rds:us-west-2:123456789012:cluster:privatecluster7de2-epzcyvu4pjoy \
     --batch-size 500 \
     --starting-position AT_TIMESTAMP \
     --starting-position-timestamp 1541139109 \
     --source-access-configurations '[{"Type":"BASIC_AUTH","URI":"arn:aws:secretsmanager:us-east-1:123456789012:secret:DocDBSecret-BAtjxi"}]' \
-    --document-db-event-source-config '{"DatabaseName":"test_database", "CollectionName": "test_collection"}' \
+    --document-db-event-source-config '{"DatabaseName":"test_database", "CollectionName": "test_collection"}'
 ```
 
 You should see output that looks like this:
@@ -262,7 +262,7 @@ You should see output that looks like this:
 }
 ```
 
-After creation, you can use the [`update-event-source-mapping`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-event-source-mapping.html) command to update the settings for your Amazon DocumentDB event source. The following example updates the batch size to 1,000 and the batch window to 10 seconds. For this command, you need the UUID of your event source mapping, which you can retrieve using the `list-event-source-mapping` command or the Lambda console.
+After creation, you can use the [`update-event-source-mapping`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-event-source-mapping.html) command to update the settings for your Amazon DocumentDB event source. The following example updates the batch size to 1,000 and the batch window to 10 seconds. For this command, you need the UUID of your event source mapping, which you can retrieve using the `list-event-source-mappings` command or the Lambda console.
 
 ```
 aws lambda update-event-source-mapping --function-name my-function \
