@@ -232,7 +232,7 @@ Batch Operations jobs that perform actions on directory buckets require specific
               "s3:PutObjectTagging",
               "s3:PutObjectVersionTagging"
             ],
-            "Resource": "arn:aws:s3:::{{{{amzn-s3-demo-destination-bucket}}}}/*"
+            "Resource": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}/*"
           },
           {
             "Effect": "Allow",
@@ -399,7 +399,7 @@ Batch Operations jobs that perform actions on directory buckets require specific
        --manifest-generator '{
            "S3JobManifestGenerator": {
              "ExpectedBucketOwner": "{{012345678901}}",
-             "SourceBucket": "arn:aws:s3:::{{{{amzn-s3-demo-destination-bucket}}}}",
+             "SourceBucket": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}",
              "EnableManifestOutput": true,
              "ManifestOutputLocation": {
                "ExpectedManifestBucketOwner": "{{012345678901}}",

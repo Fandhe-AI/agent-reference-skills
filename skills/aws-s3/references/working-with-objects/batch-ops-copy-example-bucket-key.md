@@ -149,9 +149,9 @@ As part of copying the objects, specify that Amazon S3 should encrypt the object
 
    After copying the policy example into your [IAM Console](https://console.aws.amazon.com/iam/), replace the following:
 
-   1. Replace `{{{{amzn-s3-demo-source-bucket}}}}` with the name of your source bucket to copy objects from.
+   1. Replace `{{amzn-s3-demo-source-bucket}}` with the name of your source bucket to copy objects from.
 
-   1. Replace `{{{{amzn-s3-demo-destination-bucket}}}}` with the name of your destination bucket to copy objects to.
+   1. Replace `{{amzn-s3-demo-destination-bucket}}` with the name of your destination bucket to copy objects to.
 
    1. Replace `{{amzn-s3-demo-manifest-bucket}}/{{manifest-key}}` with the name of your manifest object.
 
