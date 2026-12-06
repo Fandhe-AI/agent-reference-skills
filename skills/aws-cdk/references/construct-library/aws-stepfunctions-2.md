@@ -138,6 +138,8 @@ new CfnOutput(this, 'ActivityArn', { value: activity.activityArn });
 
 Granting IAM permissions to an activity can be achieved by calling the `grant(principal, actions)` API:
 
+Adapted (not in the official docs): the action is `states:DescribeActivity` because `states:SendTaskSuccess` does not support resource-level permissions and needs `Resource: '*'`.
+
 ```ts
 const activity = new sfn.Activity(this, 'Activity');
 
@@ -145,7 +147,7 @@ const role = new iam.Role(this, 'Role', {
   assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
 });
 
-activity.grant(role, 'states:SendTaskSuccess');
+activity.grant(role, 'states:DescribeActivity');
 ```
 
 This will grant the IAM principal the specified actions onto the activity.
@@ -432,11 +434,11 @@ const stateMachine = new sfn.StateMachine(this, 'StateMachine', {
 stateMachine.grantTaskResponse(role);
 ```
 
-The following read permissions are provided to a service principal by the `grantRead()` API:
+The following permissions are provided to a service principal by the `grantTaskResponse()` API (these actions do not support resource-level permissions, so the resource is `*`):
 
-- `states:SendTaskSuccess` - to state machine
-- `states:SendTaskFailure` - to state machine
-- `states:SendTaskHeartbeat` - to state machine
+- `states:SendTaskSuccess` - to `*`
+- `states:SendTaskFailure` - to `*`
+- `states:SendTaskHeartbeat` - to `*`
 
 #### Execution-level Permissions
 
@@ -480,6 +482,8 @@ stateMachine.grantExecution(role, 'states:GetExecutionHistory');
 
 You can add any set of permissions to a state machine by calling the `grant()` API.
 
+Adapted (not in the official docs): the action is `states:DescribeStateMachine` because `states:SendTaskSuccess` does not support resource-level permissions and needs `Resource: '*'`; use `grantTaskResponse()` for task responses.
+
 ```ts
 const user = new iam.User(this, 'MyUser');
 
@@ -488,8 +492,8 @@ const stateMachine = new sfn.StateMachine(this, 'StateMachine', {
   definitionBody: sfn.DefinitionBody.fromChainable(definition),
 });
 
-//give user permission to send task success to the state machine
-stateMachine.grant(user, 'states:SendTaskSuccess');
+//give user permission to describe the state machine
+stateMachine.grant(user, 'states:DescribeStateMachine');
 ```
 
 ### Import
@@ -525,6 +529,7 @@ sfn.StateMachine.fromStateMachineName(
 - Caution: the Import example uses the placeholder account ID `123456789012`; replace it with your own state machine ARN.
 - Source layout: in the "State Machine Permission Grants" section the heading "Execution-level Permissions" is followed directly by "Redrive Execution Permission", and the `grantExecution()` example appears after the redrive example with no heading of its own; the layout is kept as in the source.
 - Distance: AWS Step Functions here is the AWS service; Google Cloud Workflows is the gcp-messaging-workflows skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the source grants `states:SendTaskSuccess` through `activity.grant()` and `stateMachine.grant()` and lists the `grantTaskResponse()` actions as scoped to the state machine; `SendTaskSuccess`, `SendTaskFailure` and `SendTaskHeartbeat` do not support resource-level permissions and require `Resource: '*'` (https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsstepfunctions.html, retrieved 2026-12-06), so the examples use other actions and the task-response actions are listed against `*`; use `stateMachine.grantTaskResponse()` for task responses.
 
 ## Related
 

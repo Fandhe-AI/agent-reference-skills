@@ -809,12 +809,11 @@ const child = new sfn.StateMachine(this, 'ChildStateMachine', {
   definition: sfn.Chain.start(new sfn.Pass(this, 'PassState')),
 });
 
-// Include the state machine in a Task state with callback pattern
+// Include the state machine in a Task state and wait for the child execution to finish
 const task = new tasks.StepFunctionsStartExecution(this, 'ChildTask', {
   stateMachine: child,
-  integrationPattern: sfn.IntegrationPattern.WAIT_FOR_TASK_TOKEN,
+  integrationPattern: sfn.IntegrationPattern.RUN_JOB,
   input: sfn.TaskInput.fromObject({
-    token: sfn.JsonPath.taskToken,
     foo: 'bar',
   }),
   name: 'MyExecutionName',
@@ -926,6 +925,7 @@ const task2 = new tasks.SqsSendMessage(this, 'Send2', {
 - Caution: `EmrContainersDeleteVirtualCluster` deletes a virtual cluster when the state machine runs; point it only at a cluster you intend to remove.
 - Caution: the identifiers in the examples (`ClusterId`, `InstanceFleetName`, and the account IDs in ARNs such as `123456789012` and `xxxxxxxxxxxx`) are placeholders.
 - Distance: Lambda functions invoked by tasks are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Amazon SNS and SQS are the AWS services; Google Cloud Pub/Sub is the gcp-messaging-workflows skill. EventBridge Scheduler corresponds to Cloud Scheduler on Google Cloud, which is the gcp-run skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the `StepFunctionsStartExecution` example passes `WAIT_FOR_TASK_TOKEN`, but the child state machine only runs a `Pass` state and never calls `SendTaskSuccess` / `SendTaskFailure` with the token, so the parent would wait until it times out. The example uses `RUN_JOB`, which waits for the child execution to complete (https://docs.aws.amazon.com/step-functions/latest/dg/connect-stepfunctions.html, retrieved 2026-12-06).
 
 ## Related
 

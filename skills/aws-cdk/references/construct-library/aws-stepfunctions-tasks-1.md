@@ -818,6 +818,8 @@ By setting the property cpu or memoryMiB, you can override the Fargate or EC2 ta
 
 see: https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TaskOverride.html
 
+Adapted (not in the official docs): the `memoryMiB` override is `'2048'` because Fargate requires at least 2048 MiB for 1024 CPU units.
+
 ```ts
 const vpc = ec2.Vpc.fromLookup(this, 'Vpc', {
   isDefault: true,
@@ -840,7 +842,7 @@ const runTask = new tasks.EcsRunTask(this, 'Run', {
   taskDefinition,
   launchTarget: new tasks.EcsFargateLaunchTarget(),
   cpu: '1024',
-  memoryMiB: '1048'
+  memoryMiB: '2048'
 });
 ```
 
@@ -908,7 +910,6 @@ autoScalingRole.assumeRolePolicy?.addStatements(
       'sts:AssumeRole',
     ],
   }));
-)
 
 new tasks.EmrCreateCluster(this, 'Create Cluster', {
   instances: {},
@@ -1192,6 +1193,8 @@ new tasks.EmrCancelStep(this, 'Task', {
 - Caution: `DynamoDeleteItem` and `EmrTerminateCluster` delete an item and terminate a cluster when the state machine runs; point them only at resources you intend to remove.
 - Caution: the identifiers in the examples (`ClusterId`, `StepId`, table and bucket names) are placeholders.
 - Distance: Amazon Bedrock as the backend of Claude Code is covered by the anthropic-claude-code-deploy skill; Amazon DynamoDB tables are the aws-dynamodb skill, and Redis-style stores or Google Cloud NoSQL are the upstash and gcp-databases-nosql skills; container images run by ECS or Batch tasks are built with Docker, which is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the official docs: the Fargate override example in the ECS RunTask section uses `cpu: '1024'` with `memoryMiB: '1048'`, which is not a valid Fargate combination (1024 CPU units need 2048 MiB or more: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-cpu-memory-error.html, retrieved 2026-12-06), so `memoryMiB` is `'2048'`.
+- Corrected from the official docs: the EMR `CreateCluster` example closes `autoScalingRole.assumeRolePolicy?.addStatements(` with `}));` and then a stray `)`, which is a syntax error; the stray `)` is removed.
 
 ## Related
 

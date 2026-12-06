@@ -63,7 +63,7 @@ See [Contribution Guide](https://github.com/cdklabs/cloud-assembly-schema/blob/m
 Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-ca.html
 
 ```typescript
-import { Toolkit } from '@aws-cdk/toolkit-lib';
+import { Toolkit, StackSelectionStrategy } from '@aws-cdk/toolkit-lib';
 
 // Create a toolkit instance
 const toolkit = new Toolkit();
@@ -73,7 +73,10 @@ const cloudAssemblySource = await toolkit.fromAssemblyDirectory("cdk.out");
 
 // Deploy using the cloud assembly source
 await toolkit.deploy(cloudAssemblySource, {
-    stacks: ['MyStack']
+    stacks: {
+      strategy: StackSelectionStrategy.PATTERN_MUST_MATCH,
+      patterns: ['MyStack'],
+    }
 });
 ```
 
@@ -84,6 +87,7 @@ await toolkit.deploy(cloudAssemblySource, {
 - Snippet taken from https://docs.aws.amazon.com/cdk/v2/guide/toolkit-library-configure-ca.html (retrieved 2026-12-02): the source README has no code; this example consumes a pre-synthesized cloud assembly directory (`cdk.out`, which contains `manifest.json`), the output that the schema describes.
 - Corrected from the official docs: the source says "./schema/cloud-assembly.schema.json"; that path is relative to the aws-cdk-lib source tree and does not resolve inside this skill, so the two links point to https://github.com/cdklabs/cloud-assembly-schema/blob/main/schema/cloud-assembly.schema.json instead. The source says the schema's source code has moved to CDKLabs, and that repository has the `schema/cloud-assembly.schema.json` file on its main branch (checked 2026-12-06). No release tag matching the `@aws-cdk/cloud-assembly-schema` 55.x dependency of aws-cdk-lib 2.278.0 was found in the repository, so the link follows its main branch and may describe a newer schema version than the one in aws-cdk-lib 2.278.0.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
+- Corrected from the snippet source: the `stacks` option of `Toolkit.deploy` takes a `StackSelector` object (`strategy` and `patterns`), not a string array; the example uses `StackSelectionStrategy.PATTERN_MUST_MATCH` as in the cdk-toolkit-library skill page `toolkit-library-configure-ca.md`.
 
 ## Related
 
