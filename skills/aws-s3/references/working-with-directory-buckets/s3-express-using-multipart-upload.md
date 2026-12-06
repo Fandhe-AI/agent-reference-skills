@@ -299,11 +299,11 @@ if __name__ == '__main__':
             if complete_multipart_upload(s3_client, bucket_name, key_name, mpu_id, part_list):
                 print (f'{key_name} successfully uploaded through a ultipart upload to {bucket_name}')
             else:
+                print (f'Could not complete the multipart upload of {key_name} to {bucket_name}')
                 s3_client.abort_multipart_upload(Bucket = bucket_name, Key = key_name, UploadId = mpu_id)
         else:
+            print (f'Could not upload {key_name} through a multipart upload to {bucket_name}')
             s3_client.abort_multipart_upload(Bucket = bucket_name, Key = key_name, UploadId = mpu_id)
-            else:
-                print (f'Could not upload {key_name} hrough a multipart upload to {bucket_name}')
 ```
 
 ##### Using the AWS CLI

@@ -31,9 +31,9 @@ The [supported AWS SDKs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s
 
 **Signing requests with IAM credentials**
 
-All Regional (bucket-level) API calls must be authenticated and signed by AWS Identity and Access Management (IAM) credentials instead of temporary session credentials. IAM credentials consist of the access key ID and secret access key for the IAM identities. All `CopyObject` and `HeadBucket` requests must also be authenticated and signed by using IAM credentials.
+All Regional (bucket-level) API calls must be authenticated and signed by AWS Identity and Access Management (IAM) credentials instead of temporary session credentials. IAM credentials consist of the access key ID and secret access key for the IAM identities. All `CopyObject`, `UploadPartCopy`, and `HeadBucket` requests must also be authenticated and signed by using IAM credentials.
 
-To achieve the lowest latency for your Zonal (object-level) operation calls, we recommend using credentials obtained from calling `CreateSession` to sign your requests, except for requests to `CopyObject` and `HeadBucket`.
+To achieve the lowest latency for your Zonal (object-level) operation calls, we recommend using credentials obtained from calling `CreateSession` to sign your requests, except for requests to `CopyObject`, `UploadPartCopy`, and `HeadBucket`.
 
 ### Use AWS CloudTrail
 
@@ -116,6 +116,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-best-practices.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a bucket policy that limits `CreateSession` to read-only sessions, an example of least privilege.
 - The borrowed bucket policy uses `"Resource": "*"` as in the source; it is intentionally broad. For real use, set `Resource` to the directory bucket ARN.
+- Corrected from the official docs: the source lists only `CopyObject` and `HeadBucket` as Zonal operations that need IAM credentials instead of `CreateSession` credentials; the `UploadPartCopy` API reference (`references/api/s3/operations-4.md`) states the same requirement for `UploadPartCopy`, so it is listed as an exception too.
 - Corrected from the official docs: the source writes the session token header as `x-amzn-s3session-token`; the CreateSession definition in this skill (`references/api/s3/operations-1.md`) uses `x-amz-s3session-token`.
 
 ## Related

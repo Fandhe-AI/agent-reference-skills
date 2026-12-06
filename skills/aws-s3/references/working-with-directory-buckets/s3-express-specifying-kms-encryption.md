@@ -46,7 +46,7 @@ For [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.
 - [Amazon S3 REST API operations that support SSE-KMS](#s3-express-sse-request-headers-kms)
 - [Encryption context (`x-amz-server-side-encryption-context`)](#s3-express-s3-kms-encryption-context)
 - [AWS KMS key ID (`x-amz-server-side-encryption-aws-kms-key-id`)](#s3-express-s3-kms-key-id-api)
-- [S3 Bucket Keys (`x-amz-server-side-encryption-aws-bucket-key-enabled`)](#s3-express-bucket-key-api)
+- [S3 Bucket Keys (`x-amz-server-side-encryption-bucket-key-enabled`)](#s3-express-bucket-key-api)
 
 #### Amazon S3 REST API operations that support SSE-KMS
 
@@ -92,7 +92,7 @@ To use a new customer managed key for your data, we recommend copying your exist
 
 For information about the encryption context in directory buckets, see [AWS KMS keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-UsingKMSEncryption.html#s3-express-aws-managed-customer-managed-keys).
 
-#### S3 Bucket Keys (`x-amz-server-side-encryption-aws-bucket-key-enabled`)
+#### S3 Bucket Keys (`x-amz-server-side-encryption-bucket-key-enabled`)
 
 S3 Bucket Keys are always enabled for `GET` and `PUT` operations in a directory bucket and can’t be disabled. S3 Bucket Keys aren't supported, when you copy SSE-KMS encrypted objects from general purpose buckets to directory buckets, from directory buckets to general purpose buckets, or between directory buckets, through [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html), [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html), [the Copy operation in Batch Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-Batch-Ops.html), or [the import jobs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-import-job.html). In this case, Amazon S3 makes a call to AWS KMS every time a copy request is made for a KMS-encrypted object. For information about the S3 Bucket Keys in directory buckets, see [Encryption context](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-UsingKMSEncryption.html#s3-express-encryption-context).
 
