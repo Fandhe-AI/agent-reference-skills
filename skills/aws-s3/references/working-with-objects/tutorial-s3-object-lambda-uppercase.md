@@ -21,7 +21,7 @@ In this tutorial, you learn how to add custom code to standard S3 GET requests t
 
 ### Prerequisites
 
-Before you start this tutorial, you must have an AWS account that you can sign in to as an AWS Identity and Access Management (IAM) user with correct permissions. You also must install Python version 3.8 or later.
+Before you start this tutorial, you must have an AWS account that you can sign in to as an AWS Identity and Access Management (IAM) user with correct permissions. You also must install Python version 3.12 or later.
 
 #### Create an IAM user with permissions in your AWS account (console)
 
@@ -38,9 +38,9 @@ Your IAM user requires the following policies:
 > For simplicity, this tutorial creates and uses an IAM user. After completing this tutorial, remember to [Delete the IAM user](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.html#ol-upper-step8-delete-user). For production use, we recommend that you follow the [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the *IAM User Guide*. A best practice requires human users to use federation with an identity provider to access AWS with temporary credentials. Another best practice is to require workloads to use temporary credentials with IAM roles to access AWS. To learn about using AWS IAM Identity Center to create users with temporary credentials, see [Getting started](https://docs.aws.amazon.com/singlesignon/latest/userguide/getting-started.html) in the *AWS IAM Identity Center User Guide*.
 > This tutorial also uses full-access AWS managed policies. For production use, we recommend that you instead grant only the minimum permissions necessary for your use case, in accordance with [security best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html#security-best-practices-prevent).
 
-#### Install Python 3.8 or later on your local machine
+#### Install Python 3.12 or later on your local machine
 
-Use the following procedure to install Python 3.8 or later on your local machine. For more installation instructions, see the [Downloading Python](https://wiki.python.org/moin/BeginnersGuide/Download) page in the *Python Beginners Guide*.
+Use the following procedure to install Python 3.12 or later on your local machine. For more installation instructions, see the [Downloading Python](https://wiki.python.org/moin/BeginnersGuide/Download) page in the *Python Beginners Guide*.
 
 1. Open your local terminal or shell and run the following command to determine whether Python is already installed, and if so, which version is installed. 
 
@@ -48,7 +48,7 @@ Use the following procedure to install Python 3.8 or later on your local machine
    python --version
    ```
 
-1. If you don't have Python 3.8 or later, download the [official installer](https://www.python.org/downloads/) of Python 3.8 or later that's suitable for your local machine. 
+1. If you don't have Python 3.12 or later, download the [official installer](https://www.python.org/downloads/) of Python 3.12 or later that's suitable for your local machine. 
 
 1. Run the installer by double-clicking the downloaded file, and follow the steps to complete the installation. 
 
@@ -56,7 +56,7 @@ Use the following procedure to install Python 3.8 or later on your local machine
 
 1. Restart your terminal by closing and reopening it. 
 
-1. Run the following command to verify that Python 3.8 or later is installed correctly. 
+1. Run the following command to verify that Python 3.12 or later is installed correctly. 
 
    For **macOS users**, run this command: 
 
@@ -70,7 +70,7 @@ Use the following procedure to install Python 3.8 or later on your local machine
    python --version
    ```
 
-1. Run the following command to verify that the pip3 package manager is installed. If you see a pip version number and python 3.8 or later in the command response, that means the pip3 package manager is installed successfully.
+1. Run the following command to verify that the pip3 package manager is installed. If you see a pip version number and python 3.12 or later in the command response, that means the pip3 package manager is installed successfully.
 
    ```xml
    pip --version
@@ -308,8 +308,10 @@ To transform original data, create a Lambda function for use with your S3 Object
 
    For **macOS users**, run these commands:
 
+   Adapted (not in the official docs): the path uses `python3.12` instead of the source's `python3.8`.
+
    ```xml
-   cd venv/lib/python3.8/site-packages 
+   cd venv/lib/python3.12/site-packages 
    ```
 
    ```xml
@@ -377,7 +379,7 @@ To transform original data, create a Lambda function for use with your S3 Object
 
    1. For **Function name**, enter **tutorial-object-lambda-function**.
 
-   1. For **Runtime**, choose **Python 3.8** or a later version.
+   1. For **Runtime**, choose **Python 3.12** or a later version.
 
 1. Expand the **Change default execution role** section. Under **Execution role**, choose **Create a new role with basic Lambda permissions**.
 
@@ -403,7 +405,7 @@ To transform original data, create a Lambda function for use with your S3 Object
 
 1. In the **Runtime settings** section, choose **Edit**. 
 
-1. On the **Edit runtime settings** page, confirm that **Runtime** is set to **Python 3.8** or a later version. 
+1. On the **Edit runtime settings** page, confirm that **Runtime** is set to **Python 3.12** or a later version. 
 
 1. To tell the Lambda runtime which handler method in your Lambda function code to invoke, enter **transform.lambda\_handler** for **Handler**.
 
@@ -710,6 +712,7 @@ With S3 Object Lambda, you can add your own code to process data retrieved from 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "S3 Object Lambda tutorials" (decision 2026-12-02).
 - Adapted from the official docs: the range and part number check boxes are left cleared because the tutorial function returns the whole transformed object (implement range extraction and the proper response before enabling them).
 - Adapted from the official docs: the Python function forwards the signed headers of `inputS3Url` (as required by the event context format) and checks the download status before transforming.
+- Corrected from the official docs: the source specifies Python 3.8 (install requirement, Lambda runtime, and the `venv/lib/python3.8/site-packages` path), but the Lambda Python 3.8 runtime (`python3.8`) reached end of support on Oct 14, 2024 (see the `aws-lambda` skill, `lambda-runtimes/runtime-support-policy.md`), so this page uses Python 3.12 (`python3.12`, supported until Oct 31, 2028 per `lambda-runtimes/lambda-runtimes.md`) or a later supported runtime.
 - Caution: the tutorial creates an IAM user and attaches broad AWS managed policies (`AmazonS3FullAccess`, `AWSLambda_FullAccess`, `IAMFullAccess`, `IAMAccessAnalyzerReadOnlyAccess`, `CloudWatchLogsFullAccess`) so it can create buckets, an access point, an Object Lambda Access Point, a Lambda function and a role; the source itself says that for production use you should grant only the minimum permissions and follow IAM security best practices. Run it only in a test account, and finish Step 8 (clean up) to delete the Object Lambda Access Point, the access point, the Lambda function and its role, the CloudWatch log group, the objects, the bucket and the IAM user, because these resources can accrue charges until they are removed. Per the source, S3 Object Lambda is available only to existing customers and select AWS Partner Network (APN) partners as of November 7th, 2025.
 
 ## Related
