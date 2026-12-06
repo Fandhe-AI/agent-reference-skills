@@ -427,6 +427,8 @@ To create your function, you create a *deployment package* containing your funct
 
 1. Save the example code as a file named `lambda_function.py`.
 
+   Adapted (not in the official docs): each record is processed in `try` / `finally` so that the downloaded and resized files in `/tmp` are deleted even when processing fails, because `/tmp` persists across invocations in a reused execution environment.
+
    ```
    import boto3
    import os
@@ -450,9 +452,14 @@ To create your function, you create a *deployment package* containing your funct
        tmpkey = key.replace('/', '')
        download_path = '/tmp/{}{}'.format(uuid.uuid4(), tmpkey)
        upload_path = '/tmp/resized-{}'.format(tmpkey)
-       s3_client.download_file(bucket, key, download_path)
-       resize_image(download_path, upload_path)
-       s3_client.upload_file(upload_path, '{}-resized'.format(bucket), 'resized-{}'.format(key))
+       try:
+         s3_client.download_file(bucket, key, download_path)
+         resize_image(download_path, upload_path)
+         s3_client.upload_file(upload_path, '{}-resized'.format(bucket), 'resized-{}'.format(key))
+       finally:
+         for path in (download_path, upload_path):
+           if os.path.exists(path):
+             os.remove(path)
    ```
 
 1. In the same directory in which you created your `lambda_function.py` file, create a new directory named `package` and install the [Pillow (PIL)](https://pypi.org/project/Pillow/) library and the AWS SDK for Python (Boto3). Although the Lambda Python runtime includes a version of the Boto3 SDK, we recommend that you add all of your function's dependencies to your deployment package, even if they are included in the runtime. For more information, see [Runtime dependencies in Python](https://docs.aws.amazon.com/lambda/latest/dg/python-package.html#python-package-dependencies).
@@ -857,16 +864,6 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 1. Type **confirm** in the text input field and choose **Delete**.
 
-**To delete the policy that you created**
-
-1. Open the [Policies page](https://console.aws.amazon.com/iam/home#/policies) of the IAM console.
-
-1. Select the policy that you created (**LambdaS3Policy**).
-
-1. Choose **Policy actions**, **Delete**.
-
-1. Choose **Delete**.
-
 **To delete the execution role**
 
 1. Open the [Roles page](https://console.aws.amazon.com/iam/home#/roles) of the IAM console.
@@ -876,6 +873,18 @@ You can now delete the resources that you created for this tutorial, unless you 
 1. Choose **Delete**.
 
 1. Enter the name of the role in the text input field and choose **Delete**.
+
+Adapted (not in the official docs): the execution role is deleted before the policy, because IAM does not delete a policy that is still attached to a role; deleting the role detaches `LambdaS3Policy`.
+
+**To delete the policy that you created**
+
+1. Open the [Policies page](https://console.aws.amazon.com/iam/home#/policies) of the IAM console.
+
+1. Select the policy that you created (**LambdaS3Policy**).
+
+1. Choose **Policy actions**, **Delete**.
+
+1. Choose **Delete**.
 
 ## Notes
 
@@ -887,6 +896,7 @@ You can now delete the resources that you created for this tutorial, unless you 
 - Omitted: the "To delete the S3 bucket" procedure. It deletes the bucket without emptying it, but the tutorial uploads test images to the source bucket and the function writes thumbnails to the destination bucket, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06, as recorded in `with-s3-example`) states "Before you can delete a general purpose bucket, you must empty it".
 - Caution: the console steps choose "Node.js 24.x or Python 3.14" (official: 22.x / 3.12), the AWS CLI commands create the function with `--runtime nodejs24.x` or `--runtime python3.14`, and the Python package is built with `--python-version 3.14` to match the `python3.14` runtime.
 - Adapted from the official docs: the Python package build uses `--python-version 3.14` (official: 3.12) so that the compiled Pillow wheel matches the `python3.14` runtime of the CLI-created function; the AWS CLI commands create the buckets without `--create-bucket-configuration` for `us-east-1` (official: `LocationConstraint=us-east-1`, which Amazon S3 rejects for `us-east-1`; for any other Region add `--create-bucket-configuration LocationConstraint=<region>`); the Node.js handler processes every record in `event.Records` in a loop (official: `Records[0]` only; unsupported image types are skipped with `continue`), `npm install` for sharp targets the Lambda platform with `--platform=linux --arch=x64` (official: no flags, which installs the binary for the build machine), and the Node.js handler re-throws the caught error (official: `console.log(error); return;`) so that Lambda reports the asynchronous S3 invocation as failed and retries it.
+- Adapted from the official docs: the Python handler deletes the temporary files in `/tmp` in a `finally` block, and the clean-up deletes the execution role before the policy so that `LambdaS3Policy` is no longer attached when it is deleted.
 - Corrected from the official docs: the clean-up step selects the policy `LambdaS3Policy` (official: "AWSLambdaS3Policy"), the name the tutorial gives the policy when creating it.
 - Mechanical change (MD051): the in-page fragment links (`#with-s3-tutorial-test-image`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html#<fragment>); the wording is unchanged.
 
