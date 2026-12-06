@@ -459,7 +459,9 @@ An S3 Object Lambda Access Point provides the flexibility to invoke a Lambda fun
 
 1. For **Lambda function version**, choose **$LATEST** (the latest version of the Lambda function that you created in [Step 4](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.html#ol-upper-step4)).
 
-1. (Optional) If you need your Lambda function to recognize and process GET requests with range and part number headers, select **Lambda function supports requests using range** and **Lambda function supports requests using part numbers**. Otherwise, clear these two check boxes.
+Adapted (not in the official docs): the function in this tutorial returns the whole transformed object and does not process `Range` or `partNumber`, so keep both check boxes cleared.
+
+1. (Optional) If you need your Lambda function to recognize and process GET requests with range and part number headers, select **Lambda function supports requests using range** and **Lambda function supports requests using part numbers**. Otherwise, clear these two check boxes. Do not select them for the function in this tutorial: it does not process `Range` or `partNumber` and always returns the whole transformed object, so it would not meet the contract described in the range-get-olap page linked below.
 
    For more information about how to use range or part numbers with S3 Object Lambda, see [Working with Range and partNumber headers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/range-get-olap.html).
 
@@ -706,6 +708,7 @@ With S3 Object Lambda, you can add your own code to process data retrieved from 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tutorial-s3-object-lambda-uppercase.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-tutorials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "S3 Object Lambda tutorials" (decision 2026-12-02).
+- Adapted from the official docs: the range and part number check boxes are left cleared because the tutorial function returns the whole transformed object (implement range extraction and the proper response before enabling them).
 - Adapted from the official docs: the Python function forwards the signed headers of `inputS3Url` (as required by the event context format) and checks the download status before transforming.
 - Caution: the tutorial creates an IAM user and attaches broad AWS managed policies (`AmazonS3FullAccess`, `AWSLambda_FullAccess`, `IAMFullAccess`, `IAMAccessAnalyzerReadOnlyAccess`, `CloudWatchLogsFullAccess`) so it can create buckets, an access point, an Object Lambda Access Point, a Lambda function and a role; the source itself says that for production use you should grant only the minimum permissions and follow IAM security best practices. Run it only in a test account, and finish Step 8 (clean up) to delete the Object Lambda Access Point, the access point, the Lambda function and its role, the CloudWatch log group, the objects, the bucket and the IAM user, because these resources can accrue charges until they are removed. Per the source, S3 Object Lambda is available only to existing customers and select AWS Partner Network (APN) partners as of November 7th, 2025.
 

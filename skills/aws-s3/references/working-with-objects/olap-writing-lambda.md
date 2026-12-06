@@ -27,7 +27,7 @@ This section assumes that your Object Lambda Access Point is configured to call 
 
 **Example 1: Respond with HTTP status code 403 (Forbidden)**
 
-Adapted (not in the official docs): in the Node.js example, `responseType: 'arraybuffer'` was added to the `axios.get` call so that the object body is received as bytes instead of being parsed (for example, as JSON).
+Adapted (not in the official docs): in the Node.js example, `responseType: 'arraybuffer'` was added to the `axios.get` call so that the object body is received as bytes instead of being parsed (for example, as JSON), `decompress: false` stops Axios from automatically decompressing a `Content-Encoding: gzip` object, and the `ContentEncoding` of the source object is passed through; in the Python example, the body is read with `stream=True` and `response.raw.read()` because `response.content` would decompress a gzip object and change the stored bytes (the `Content-Encoding` header is passed through as well).
 
 You can use `WriteGetObjectResponse` to respond with the HTTP status code 403 (Forbidden) based on the content of the object.
 
@@ -65,13 +65,16 @@ def handler(event, context):
 
     if is_token_present:
         # If the user presented our custom 'SuperSecretToken' header, we send the requested object back to the user.
-        response = requests.get(s3_url, headers=signed_request_headers(s3_url, user_request_headers))
+        response = requests.get(s3_url, headers=signed_request_headers(s3_url, user_request_headers), stream=True)
         if response.status_code >= 400:
             # Do not return the error body as a successful object; report the failure to the caller.
             s3.write_get_object_response(RequestRoute=route, RequestToken=token, StatusCode=response.status_code,
                                          ErrorCode="RequestFailure", ErrorMessage="Request to S3 failed")
             return { 'status_code': 200 }
-        s3.write_get_object_response(RequestRoute=route, RequestToken=token, Body=response.content)
+        # response.raw.read() returns the stored bytes without decoding Content-Encoding (response.content would decompress gzip).
+        encoding_args = {'ContentEncoding': response.headers['Content-Encoding']} if 'Content-Encoding' in response.headers else {}
+        s3.write_get_object_response(RequestRoute=route, RequestToken=token,
+                                     Body=response.raw.read(), **encoding_args)
     else:
         # If the token is not present, we send an error back to the user. 
         s3.write_get_object_response(RequestRoute=route, RequestToken=token, StatusCode=403,
@@ -123,12 +126,14 @@ exports.handler = async (event) => {
         // Again, note the presence of 'await'.
         const presignedResponse = await axios.get(inputS3Url, {
             responseType: 'arraybuffer',
+            decompress: false,
             headers: signedRequestHeaders(inputS3Url, userRequest.headers),
         });
         await s3.writeGetObjectResponse({
             RequestRoute: outputRoute,
             RequestToken: outputToken,
             Body: presignedResponse.data,
+            ContentEncoding: presignedResponse.headers['content-encoding'],
         }).promise();
     }
 
