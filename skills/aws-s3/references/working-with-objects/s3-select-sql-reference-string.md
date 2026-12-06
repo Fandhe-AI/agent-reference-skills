@@ -92,12 +92,12 @@ The length of the substring to return. If not present, proceed to the end of the
 #### Examples
 
 ```sql
-SUBSTRING("123456789", 0)      -- "123456789"
-SUBSTRING("123456789", 1)      -- "123456789"
-SUBSTRING("123456789", 2)      -- "23456789"
-SUBSTRING("123456789", -4)     -- "123456789"
-SUBSTRING("123456789", 0, 999) -- "123456789" 
-SUBSTRING("123456789", 1, 5)   -- "12345"
+SUBSTRING('123456789', 0)      -- "123456789"
+SUBSTRING('123456789', 1)      -- "123456789"
+SUBSTRING('123456789', 2)      -- "23456789"
+SUBSTRING('123456789', -4)     -- "123456789"
+SUBSTRING('123456789', 0, 999) -- "123456789" 
+SUBSTRING('123456789', 1, 5)   -- "12345"
 ```
 
 ### TRIM
@@ -157,6 +157,7 @@ UPPER('AbCdEfG!@#$') -- 'ABCDEFG!@#$'
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-string.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-string.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
+- Corrected from the official docs: the `SUBSTRING` examples quote the input string with double quotes, which S3 Select reads as an identifier; they are changed to single-quoted string literals.
 
 ## Related
 

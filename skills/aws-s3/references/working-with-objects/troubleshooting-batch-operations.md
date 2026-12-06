@@ -257,7 +257,7 @@ Related error messages:
 
 Most AWS SDKs include built-in retry logic for rate limiting errors. Configure them as follows:
 
-1. **AWS CLI** – Use `cli-read-timeout` and `cli-connect-timeout` parameters.
+1. **AWS CLI** – Configure the retry settings `retry_mode` and `max_attempts` (in the shared config file or the `AWS_RETRY_MODE` and `AWS_MAX_ATTEMPTS` environment variables).
 
 1. **AWS SDK for Python (Boto3)** – Configure retry modes and max attempts in your client configuration.
 
@@ -293,7 +293,8 @@ For more information about retry patterns and best practices, see [Retry with ba
        --log-group-name CloudTrail/S3BatchOperations \
        --filter-pattern "{ $.eventName = CreateJob || $.eventName = DescribeJob }" \
        --start-time {{timestamp}} \
-       --query 'events[*].[eventTime,sourceIPAddress,userIdentity.type,eventName]'
+       --query 'events[*].message' --output json \
+       | jq -r '.[] | fromjson | [.eventTime, .sourceIPAddress, .userIdentity.type, .eventName] | @tsv'
    ```
 
 1. Review polling frequency.
@@ -389,7 +390,7 @@ Common manifest issues and solutions:
 
 1. **Large manifest files** – Split manifests with more than the operation limit into multiple smaller manifests and create separate jobs.
 
-1. **Invalid version IDs** – Ensure version IDs are properly formatted alphanumeric strings. Remove version ID column if not needed.
+1. **Invalid version IDs** – Use the version IDs exactly as Amazon S3 returned them (they can contain characters such as `_` and `.`), and confirm that each version exists in the bucket. Remove version ID column if not needed.
 
 1. **Encoding issues** – Save manifest files as UTF-8 without BOM. Avoid copying manifests through systems that might alter encoding.
 
@@ -437,15 +438,15 @@ For detailed manifest format specifications and examples, see the following:
 
 1. Check object count limits:
 
-   1. Copy: 1 billion objects maximum.
+   1. Copy: 20 billion objects maximum.
 
-   1. Delete: 1 billion objects maximum.
+   1. Delete: 4 billion objects maximum.
 
-   1. Restore: 1 billion objects maximum.
+   1. Restore: 4 billion objects maximum.
 
-   1. Tagging: 1 billion objects maximum.
+   1. Tagging: 20 billion objects maximum.
 
-   1. ACL: 1 billion objects maximum.
+   1. ACL: 20 billion objects maximum.
 
 1. Create a test manifest with a few objects from your original manifest.
 
@@ -469,6 +470,7 @@ For detailed manifest format specifications and examples, see the following:
 - Corrected from the official docs: the source says "aws sts get-caller-identity {{111122223333}}"; the AWS CLI v2 help for `aws sts get-caller-identity` (aws-cli 2.34.38, `aws sts get-caller-identity help`, retrieved 2026-12-06) shows no positional parameter in its synopsis.
 - Adapted (not in the official docs): in the exponential backoff example, the source writes `wait_time=$((2**attempt)) echo "..." sleep $wait_time` on one line, so `sleep` never runs as a command; the three commands are written on separate lines and `fi` is aligned with `if`.
 - Adapted (not in the official docs): in the `aws logs put-metric-filter` example, the source has spaces after two line-continuation backslashes, which break the continuation; the trailing spaces are removed.
+- Corrected from the official docs: the `aws logs filter-log-events` query for CloudTrail events in the `SlowDown` steps read `eventTime` and the other fields directly under `events`, but CloudWatch Logs returns the CloudTrail record as a JSON string in `message`; the command extracts `message` and parses it with `jq`. The CLI retry guidance names `retry_mode` and `max_attempts` instead of `cli-read-timeout` / `cli-connect-timeout`, which are timeouts and not retry settings. The version ID guidance and the object count limits are aligned with the Batch Operations pages of this skill (`batch-ops-create-job.md`, `batch-ops.md`): by default 4 billion objects for all operations, and up to 20 billion for Copy, Object Tagging, Object Lock, Invoke AWS Lambda function, Update object encryption, Replace ACL, and Batch Replication jobs.
 
 ## Related
 

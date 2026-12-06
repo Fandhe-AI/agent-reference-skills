@@ -76,7 +76,7 @@ The second timestamp to compare.
 
 ```sql
 DATE_DIFF(year, `2010-01-01T`, `2011-01-01T`)            -- 1
-DATE_DIFF(year, `2010T`, `2010-05T`)                     -- 4 (2010T is equivalent to 2010-01-01T00:00:00.000Z)
+DATE_DIFF(month, `2010T`, `2010-05T`)                    -- 4 (2010T is equivalent to 2010-01-01T00:00:00.000Z)
 DATE_DIFF(month, `2010T`, `2011T`)                       -- 12
 DATE_DIFF(month, `2011T`, `2010T`)                       -- -12
 DATE_DIFF(day, `2010-01-01T23:00`, `2010-01-02T01:00`) -- 0 (need to be at least 24h apart to be 1 day apart)
@@ -127,7 +127,7 @@ Given a timestamp and a format pattern, `TO_STRING` returns a string representat
 #### Syntax
 
 ```sql
-TO_STRING ( {{timestamp}} {{time_format_pattern}} )
+TO_STRING ( {{timestamp}}, {{time_format_pattern}} )
 ```
 
 #### Parameters
@@ -186,7 +186,7 @@ TO_STRING(`1969-07-20T20:18Z`, 'M-d-yy')                        -- "7-20-69"
 TO_STRING(`1969-07-20T20:18Z`, 'MM-d-y')                        -- "07-20-1969"
 TO_STRING(`1969-07-20T20:18Z`, 'MMMM d, y h:m a')               -- "July 20, 1969 8:18 PM"
 TO_STRING(`1969-07-20T20:18Z`, 'y-MM-dd''T''H:m:ssX')           -- "1969-07-20T20:18:00Z"
-TO_STRING(`1969-07-20T20:18+08:00Z`, 'y-MM-dd''T''H:m:ssX')     -- "1969-07-20T20:18:00Z"
+TO_STRING(`1969-07-20T20:18+08:00`, 'y-MM-dd''T''H:m:ssX')      -- "1969-07-20T20:18:00+08"
 TO_STRING(`1969-07-20T20:18+08:00`, 'y-MM-dd''T''H:m:ssXXXX')   -- "1969-07-20T20:18:00+0800"
 TO_STRING(`1969-07-20T20:18+08:00`, 'y-MM-dd''T''H:m:ssXXXXX')  -- "1969-07-20T20:18:00+08:00"
 ```
@@ -237,6 +237,7 @@ UTCNOW() -- 2017-10-13T16:02:11.123Z
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-date.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-select-sql-reference-date.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are. The sentence "For the definition of `date_part`, see DATE\_ADD." of DATE\_DIFF is also omitted, because its in-page anchor does not exist here; the `date_part` values are listed under DATE\_ADD.
+- Corrected from the official docs: the `TO_STRING` syntax in the source has no comma between `timestamp` and `time_format_pattern`, although every example passes a comma; the comma is added. The `DATE_DIFF` example `DATE_DIFF(year, `2010T`, `2010-05T`) -- 4` returns a 4-month difference, so the date part is corrected to `month`. The `TO_STRING` example whose input was `1969-07-20T20:18+08:00Z` (an offset and `Z` together is not a valid timestamp) is changed to the input `1969-07-20T20:18+08:00`; `TO_STRING` does not convert to UTC, so the `X` pattern prints the input offset as `+08`, as `XXXX` and `XXXXX` do in the following examples.
 
 ## Related
 

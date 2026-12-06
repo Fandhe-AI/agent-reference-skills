@@ -69,8 +69,7 @@ To use the following examples, replace the {{`user input placeholders`}} with yo
                "Effect": "Allow",
                "Action": [
                    "s3:GetObject",
-                   "s3:GetObjectVersion",
-                   "s3:GetBucketLocation"
+                   "s3:GetObjectVersion"
                ],
                "Resource": [
                    "arn:aws:s3:::{{amzn-s3-demo-manifest-bucket}}/*"
@@ -78,12 +77,17 @@ To use the following examples, replace the {{`user input placeholders`}} with yo
            },
            {
                "Effect": "Allow",
-               "Action": [
-                   "s3:PutObject",
-                   "s3:GetBucketLocation"
-               ],
+               "Action": "s3:PutObject",
                "Resource": [
                    "arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}/*"
+               ]
+           },
+           {
+               "Effect": "Allow",
+               "Action": "s3:GetBucketLocation",
+               "Resource": [
+                   "arn:aws:s3:::{{amzn-s3-demo-manifest-bucket}}",
+                   "arn:aws:s3:::{{amzn-s3-demo-completion-report-bucket}}"
                ]
            }
        ]
@@ -100,6 +104,7 @@ To use the following examples, replace the {{`user input placeholders`}} with yo
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-object-lock.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-object-lock.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source inconsistency: this page's permissions policy grants `s3:GetBucketObjectLockConfiguration` on the manifest bucket and has no `s3:PutObjectRetention` or `s3:PutObjectLegalHold` statement, while the S3 Object Lock retention page of this skill (https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-retention-date.html, retrieved 2026-12-02) states that Batch Operations needs `s3:GetBucketObjectLockConfiguration` and `s3:PutObjectRetention` in the IAM role and that Object Lock is verified on the bucket the job runs on. The retention and legal hold pages of this skill add `s3:PutObjectRetention` / `s3:PutObjectLegalHold` in separate steps.
 - Adapted (not in the official docs): the source writes some bucket placeholders in the policy and command examples with doubled braces (`{{{{...}}}}`); they are written as `{{...}}`, like the other placeholders on the page.
+- Corrected from the official docs: `s3:GetBucketLocation` is a bucket-level action, but the source lists it in statements whose Resource is the object ARN (`/*`), where it has no effect. It is moved to its own statement on the two bucket ARNs.
 - The trust policy in the first step lets `batchoperations.s3.amazonaws.com` assume the role; the second step attaches the permissions policy to the role named in the first step.
 
 ## Related
