@@ -107,7 +107,12 @@ However, if you enclose a condition in parentheses, it is evaluated first. For e
 
 The following is a code example with parentheses in a logical evaluation.
 
-`dynamodb-local (*)> select * from exprtest where attribute_type(b, string) or ( a = 5 and c = “coffee”);`
+Adapted (not in the official docs): the source line mixes a SELECT statement with the condition-expression function `attribute_type`, passes an unquoted type name, and uses curly quotes; this version is a valid condition expression with the type and values passed as expression attribute values.
+
+```text
+attribute_type(b, :t) OR (a = :five AND c = :coffee)
+-- ExpressionAttributeValues: {":t": {"S": "S"}, ":five": {"N": "5"}, ":coffee": {"S": "coffee"}}
+```
 
 ### Precedence in conditions
 
