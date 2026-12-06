@@ -25,7 +25,7 @@ You authenticate and authorize requests to Zonal endpoint API operations through
 
 **Signing requests with credentials for directory bucket management**
 
-You use your credentials to sign Zonal endpoint (object level) API requests with AWS Signature Version 4, with `s3express` as the service name. When you sign your requests, use the secret key that's returned from `CreateSession` and also provide the session token with the `x-amzn-s3session-token header`. For more information, see [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
+You use your credentials to sign Zonal endpoint (object level) API requests with AWS Signature Version 4, with `s3express` as the service name. When you sign your requests, use the secret key that's returned from `CreateSession` and also provide the session token with the `x-amz-s3session-token header`. For more information, see [CreateSession](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html).
 
 The [supported AWS SDKs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-SDKs.html#s3-express-getting-started-accessing-sdks) manage credentials and signing on your behalf. We recommend using the AWS SDKs to refresh credentials and sign requests for you.
 
@@ -116,6 +116,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-expr
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-best-practices.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam-example-bucket-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows a bucket policy that limits `CreateSession` to read-only sessions, an example of least privilege.
 - The borrowed bucket policy uses `"Resource": "*"` as in the source; it is intentionally broad. For real use, set `Resource` to the directory bucket ARN.
+- Corrected from the official docs: the source writes the session token header as `x-amzn-s3session-token`; the CreateSession definition in this skill (`references/api/s3/operations-1.md`) uses `x-amz-s3session-token`.
 
 ## Related
 

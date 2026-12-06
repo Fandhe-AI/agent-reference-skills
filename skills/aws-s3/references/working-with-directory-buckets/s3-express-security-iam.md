@@ -49,7 +49,7 @@ arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{base-bucket-name}}--{{zone-
 To access and perform actions on your access point for a directory bucket, you must use the following ARN format:
 
 ```
-arn:aws::s3express:{{region}}:{{account-id}}:accesspoint/{{accesspoint-basename}}--{{zone-id}}--xa-s3
+arn:aws:s3express:{{region}}:{{account-id}}:accesspoint/{{accesspoint-basename}}--{{zone-id}}--xa-s3
 ```
 
 For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) in the *IAM User Guide*. For more information about resources, see [IAM JSON Policy Elements: Resource](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html) in the *IAM User Guide*.
@@ -71,8 +71,8 @@ For more information, see [Actions, resources, and condition keys for Amazon S3 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the access point ARN format in the source is `arn:aws::s3express:...` (double colon after `aws`), while the bucket ARN format on the same page and the access point ARN on `access-points-directory-buckets-policies.md` are `arn:aws:s3express:...`. The format is kept as in the source.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Corrected from the official docs: the source writes the access point ARN as `arn:aws::s3express:...` (double colon after `aws`); the bucket ARN format on the same page and the access point ARN on `access-points-directory-buckets-policies.md` use `arn:aws:s3express:...`, which is used here.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

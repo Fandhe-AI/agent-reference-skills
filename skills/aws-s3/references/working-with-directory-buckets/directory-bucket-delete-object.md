@@ -97,7 +97,7 @@ if __name__ == '__main__':
     
     s3_client = boto3.client('s3', region_name = region)
     results = delete_objects(s3_client, bucket_name, objects)
-    if results is not None:
+    if results is not False:
         if 'Deleted' in results:
             print (f'Deleted {len(results["Deleted"])} objects from {bucket_name}')
         if 'Errors' in results:
@@ -171,6 +171,7 @@ You can use AWS CloudTrail data event logs to monitor actions taken by S3 Lifecy
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: the console steps and the `delete-object` / `delete-objects` examples delete objects from a directory bucket and the deletion cannot be undone (the source warning above says so). Run them only against the bucket and keys you intend to delete; for `delete-objects`, check the keys in `delete.json` first.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Corrected from the official docs: the Python example's caller tests `results is not None`, but `delete_objects` returns `False` on error, so the failure case would raise a `TypeError`; the test is `results is not False`.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

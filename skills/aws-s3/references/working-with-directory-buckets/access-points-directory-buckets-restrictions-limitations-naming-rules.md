@@ -22,7 +22,7 @@ Access point names must be DNS-compliant and must meet the following conditions:
 - The base name you provide must be between 3 and 50 characters long
 - Can't begin or end with a hyphen (`-`)
 - Can't contain underscores (`_`), uppercase letters, spaces, or periods (`.`)
-- Must end with the suffix `{{zoneid}}--xa--s3`.
+- Must end with the suffix `{{zoneid}}--xa-s3`.
 
 ### Restrictions and limitations for access points for directory buckets
 
@@ -61,8 +61,8 @@ S3 access points don't support access through HTTP. Access points support only s
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-restrictions-limitations-naming-rules.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-restrictions-limitations-naming-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-naming.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-naming.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Referencing access points for directory buckets" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it shows the access point name format with the `--xa-s3` suffix that these naming rules describe.
-- Source inconsistency: the naming rules say the name must end with the suffix `{{zoneid}}--xa--s3`, while the examples on `creating-access-points-directory-buckets.md` and the ARN formats on `s3-express-security-iam.md` and `access-points-directory-buckets-policies.md` use `--xa-s3`. The text is kept as in the source.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Corrected from the official docs: the source writes the required suffix as `{{zoneid}}--xa--s3`; the examples on this page and on `creating-access-points-directory-buckets.md` use `--xa-s3`, which is used here.
 <!-- markdownlint-disable-file MD051 -->
 
 ## Related

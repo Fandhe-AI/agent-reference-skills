@@ -105,7 +105,7 @@ S3 Bucket Keys are always enabled for `GET` and `PUT` operations in a directory 
 
 To use the following example AWS CLI commands, replace the `{{user input placeholders}}` with your own information.
 
-When you upload a new object or copy an existing object, you can specify the use of server-side encryption with AWS KMS keys to encrypt your data. To do this, use the `put-bucket-encryption` command to set the directory bucket's default encryption configuration as SSE-KMS (`aws:kms`). Specifically, add the `--server-side-encryption aws:kms` header to the request. Use the `--ssekms-key-id {{example-key-id}}` to add your [customer managed AWS KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) that you created. If you specify `--server-side-encryption aws:kms`, you must provide an AWS KMS key ID of your customer managed key. Directory buckets don't use an AWS managed key. For an example command, see [Using the AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html#s3-express-default-bucket-encryption-cli).
+When you upload a new object or copy an existing object, you can specify the use of server-side encryption with AWS KMS keys to encrypt your data. To do this, use the `put-bucket-encryption` command to set the directory bucket's default encryption configuration as SSE-KMS (`aws:kms`). Specifically, pass `--server-side-encryption-configuration` with `SSEAlgorithm` set to `aws:kms` and `KMSMasterKeyID` set to the ID of your [customer managed AWS KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) that you created. If you specify `aws:kms`, you must provide an AWS KMS key ID of your customer managed key. Directory buckets don't use an AWS managed key. For an example command, see [Using the AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-bucket-encryption.html#s3-express-default-bucket-encryption-cli).
 
 Then, when you upload a new object with the following command, Amazon S3 uses the bucket settings for default encryption to encrypt the object by default.
 
@@ -141,6 +141,7 @@ For more information about creating customer managed keys, see [Programming the 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Corrected from the official docs: the source tells you to pass `--server-side-encryption aws:kms` and `--ssekms-key-id` to `put-bucket-encryption`, but that command has no such options; it takes `--server-side-encryption-configuration` (see `s3-express-bucket-encryption.md` for the command).
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related

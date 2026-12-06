@@ -58,6 +58,8 @@ The following service control policy requires all new access points are to be cr
 
 The following access point policy limits all access to the bucket {{amzn-s3-demo-bucket--zoneID--x-s3}} to an access point with a VPC networking origin.
 
+Adapted (not in the official docs): a `StringNotEquals` condition on `s3express:AccessPointNetworkOrigin` (`VPC`) is added to the `Deny` statement, because the source statement has no condition and would deny every `CreateSession` request.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -67,7 +69,12 @@ The following access point policy limits all access to the bucket {{amzn-s3-demo
             "Principal": "*",
             "Action": "s3express:CreateSession",
             "Effect": "Deny",
-            "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}"
+            "Resource": "arn:aws:s3express:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket--usw2-az1--x-s3}}",
+            "Condition": {
+                "StringNotEquals": {
+                    "s3express:AccessPointNetworkOrigin": "VPC"
+                }
+            }
         }
     ]
 }
@@ -163,7 +170,7 @@ Replace {{Bucket ARN}} with the ARN of the bucket.
 
 **Example of bucket policy delegating permissions to another AWS account**
 
-Adapted (not in the official docs): a `StringEquals` condition on `s3express:DataAccessPointAccount` is added, with the placeholder `{{111122223333}}` used for the access point owner account elsewhere on this page, because the source statement uses `"Principal": {"AWS": "*"}` without any account restriction while the text says to delegate to a trusted account.
+Adapted (not in the official docs): a `StringEquals` condition on `s3express:DataAccessPointAccount` is added, with the placeholder `{{444455556666}}` for the trusted access point owner account (a different account from the bucket owner `{{111122223333}}` in the `Resource` ARN), because the source statement uses `"Principal": {"AWS": "*"}` without any account restriction while the text says to delegate to a trusted account.
 
 ```json
 {
@@ -177,7 +184,7 @@ Adapted (not in the official docs): a `StringEquals` condition on `s3express:Dat
         "Resource" : [ "{{arn:aws:s3express:us-west-2:111122223333:bucket/amzn-s3-demo-bucket--usw2-az1--x-s3}}" ],
         "Condition": {
             "StringEquals": {
-                "s3express:DataAccessPointAccount": "{{111122223333}}"
+                "s3express:DataAccessPointAccount": "{{444455556666}}"
             },
             "ForAllValues:StringEquals": {
                 "s3express:Permissions": [
@@ -197,6 +204,7 @@ Adapted (not in the official docs): a `StringEquals` condition on `s3express:Dat
 - Adapted (not in the official docs): the cross-account bucket policy has an added `StringEquals` condition on `s3express:DataAccessPointAccount` (the condition key described in the "Condition keys" section of this page), because the source policy has `"Principal": {"AWS": "*"}` and only an `s3express:Permissions` condition, which would allow access points owned by any account.
 - The delegation bucket policy has `"Principal": {"AWS": "*"}` and `"Action": "*"`. It is intentionally broad and limited only by the `s3express:DataAccessPointAccount` condition; for real use, narrow the principal and the actions to what the access points need.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Adapted (not in the official docs): the "limit bucket access to access points with VPC network origin" `Deny` statement has an added `StringNotEquals` condition on `s3express:AccessPointNetworkOrigin` (`VPC`); the source statement has no `Condition` and would deny all `CreateSession` requests.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related

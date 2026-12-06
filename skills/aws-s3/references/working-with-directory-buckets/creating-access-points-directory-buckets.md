@@ -101,7 +101,7 @@ Host: s3express-control.{{region}}.amazonaws.com
 x-amz-account-id: {{111122223333}}
 <?xml version="1.0" encoding="UTF-8"?>
 <CreateAccessPointRequest>
-   <Bucket>{{{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3}}s</Bucket>
+   <Bucket>{{{{amzn-s3-demo-bucket}}--{{zone-id}}--x-s3}}</Bucket>
    <BucketAccountId>{{111122223333}}</BucketAccountId>
    <VpcConfiguration>
        <VpcId>{{vpc-id}}</VpcId>
@@ -131,6 +131,7 @@ You can use the AWS SDKs to create an access point. For more information, see [l
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points-directory-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source tells you to include the `--vpc` parameter and the VPC ID; in `aws s3control create-access-point help` (AWS CLI 2.34.38) the option is `--vpc-configuration` (shorthand `VpcId=string`), and `--vpc {{vpc-id}}` is read as an abbreviation of `--vpc-configuration` and fails with a shorthand parsing error, so the second CLI example uses `--vpc-configuration VpcId={{vpc-id}}`. The sentence above the example is kept as in the source.
 - Caution: the `<Bucket>` value of the REST request example ends with an extra `s` after `--x-s3` (`...--x-s3}}s`); a directory bucket name ends with the suffix `--x-s3` (see `directory-bucket-naming-rules.md`), so do not copy the trailing `s`. The example is kept as in the source.
+- Corrected from the official docs: the REST request example's `<Bucket>` value has a stray trailing `s` in the source; it is removed here.
 
 ## Related
 

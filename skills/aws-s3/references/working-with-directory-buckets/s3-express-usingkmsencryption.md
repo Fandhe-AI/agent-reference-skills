@@ -104,7 +104,7 @@ In the `requestParameters` field of a CloudTrail log file, if you use SSE-KMS on
 
 ```
 "encryptionContext": {
-    "aws:s3express:arn": "arn:aws:s3:::{{arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{bucket-base-name}}--{{zone-id}}--x-s3}}"
+    "aws:s3express:arn": "arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{bucket-base-name}}--{{zone-id}}--x-s3"
 }
 ```
 
@@ -135,6 +135,7 @@ To audit the usage of your AWS KMS keys for your SSE-KMS encrypted data, you can
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-UsingKMSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-UsingKMSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
+- Corrected from the official docs: the `aws:s3express:arn` encryption context value in the CloudTrail example has a stray `arn:aws:s3:::` prefix in the source; it is the S3 Express bucket ARN only, as stated in the text above it.
 <!-- markdownlint-disable-file MD039 MD051 -->
 
 ## Related
