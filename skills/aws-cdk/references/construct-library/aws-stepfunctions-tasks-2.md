@@ -510,7 +510,8 @@ new tasks.LambdaInvoke(this, 'Invoke and combine function response with task inp
 You can have Step Functions pause a task, and wait for an external process to
 return a task token. Read more about the [callback pattern](https://docs.aws.amazon.com/step-functions/latest/dg/callback-task-sample-sqs.html#call-back-lambda-example)
 
-To use the callback pattern, set the `token` property on the task. Call the Step
+To use the callback pattern, set `integrationPattern` to `WAIT_FOR_TASK_TOKEN` and pass
+`JsonPath.taskToken` in the task `payload`. Call the Step
 Functions `SendTaskSuccess` or `SendTaskFailure` APIs with the token to
 indicate that the task has completed and the state machine should resume execution.
 
@@ -926,6 +927,7 @@ const task2 = new tasks.SqsSendMessage(this, 'Send2', {
 - Caution: the identifiers in the examples (`ClusterId`, `InstanceFleetName`, and the account IDs in ARNs such as `123456789012` and `xxxxxxxxxxxx`) are placeholders.
 - Distance: Lambda functions invoked by tasks are the aws-lambda skill; running code on Cloudflare Workers, Vercel or Google Cloud Run functions is the cloudflare-workers, vercel and gcp-run skills. Amazon SNS and SQS are the AWS services; Google Cloud Pub/Sub is the gcp-messaging-workflows skill. EventBridge Scheduler corresponds to Cloud Scheduler on Google Cloud, which is the gcp-run skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 - Corrected from the official docs: the `StepFunctionsStartExecution` example passes `WAIT_FOR_TASK_TOKEN`, but the child state machine only runs a `Pass` state and never calls `SendTaskSuccess` / `SendTaskFailure` with the token, so the parent would wait until it times out. The example uses `RUN_JOB`, which waits for the child execution to complete (https://docs.aws.amazon.com/step-functions/latest/dg/connect-stepfunctions.html, retrieved 2026-12-06).
+- Corrected from the official docs: the source says to set a `token` property on the task, but `LambdaInvoke` has no such property; the callback pattern is configured with `integrationPattern: WAIT_FOR_TASK_TOKEN` and `JsonPath.taskToken` inside `payload` (the `token` key in the example is only a field name of the payload object) (https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token, retrieved 2026-12-06).
 
 ## Related
 
