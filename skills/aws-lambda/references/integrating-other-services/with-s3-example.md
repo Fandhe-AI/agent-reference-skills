@@ -263,7 +263,7 @@ Consuming an S3 event with Lambda using Python.
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-s3-to-lambda) repository.
 Consuming an S3 event with Lambda using Rust.
 
-   Adapted (not in the official docs): the handler returns the S3 `GetObject` error instead of logging it and reporting success.
+   Adapted (not in the official docs): the handler returns the S3 `GetObject` error instead of logging it and reporting success, and the object key from the event is URL-decoded (using the `urlencoding` crate) before it is passed to `GetObject`.
 
    ```rust
    // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -304,14 +304,16 @@ Consuming an S3 event with Lambda using Rust.
        }
    
        let bucket = evt.payload.records[0].s3.bucket.name.as_ref().expect("Bucket name to exist");
-       let key = evt.payload.records[0].s3.object.key.as_ref().expect("Object key to exist");
+       let raw_key = evt.payload.records[0].s3.object.key.as_ref().expect("Object key to exist");
+       // The key in the event is URL-encoded: replace '+' with a space, then percent-decode
+       let key = urlencoding::decode(&raw_key.replace('+', " ")).expect("Object key to be valid UTF-8").into_owned();
    
        tracing::info!("Request is for {} and object {}", bucket, key);
    
        let s3_get_object_result = s3_client
            .get_object()
            .bucket(bucket)
-           .key(key)
+           .key(&key)
            .send()
            .await;
    
@@ -513,7 +515,7 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
-- Adapted from the official docs: the Rust handler returns the `GetObject` error, and the clean-up steps empty the bucket before deleting it.
+- Adapted from the official docs: the Rust handler returns the `GetObject` error and URL-decodes the object key from the event (add the `urlencoding` crate), and the clean-up steps empty the bucket before deleting it.
 
 ## Related
 

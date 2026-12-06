@@ -153,7 +153,7 @@ let connectionConfig = {
 
 **Example Python connection config for OCI function**
 
-Adapted (not in the official docs): the highlighting braces `{{ }}` are removed so the code is valid.
+Adapted (not in the official docs): the highlighting braces `{{ }}` are removed so the code is valid, and `check_hostname` is set to `True` so that the server host name is verified.
 
 ```python
 connection = pymysql.connect(
@@ -162,7 +162,7 @@ connection = pymysql.connect(
     password=token,
     db=db_name,
     port=port,
-    ssl={'ca': '/us-east-1-bundle.pem'}  #Path to the certificate in container
+    ssl={'ca': '/us-east-1-bundle.pem', 'check_hostname': True}  #Path to the certificate in container; verify the server host name
 )
 ```
 
@@ -179,7 +179,7 @@ The following code examples shows how to implement a Lambda Event Function that 
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/lambda-function-connect-rds-iam) repository.
 Connecting to an Amazon RDS database in a Lambda function using JavaScript.
 
-Adapted (not in the official docs): the connection is closed in a `finally` block, the port used to sign the authentication token is also passed to the connection, and the PyMySQL `ssl.ca` value is the path of a certificate file packaged with the function instead of the string `Amazon RDS`.
+Adapted (not in the official docs): the connection is closed in a `finally` block, the port used to sign the authentication token is also passed to the connection, the PyMySQL connections set `check_hostname` to verify the server host name, a failed database call is re-raised so that Lambda reports the invocation as failed, and the PyMySQL `ssl.ca` value is the path of a certificate file packaged with the function instead of the string `Amazon RDS`.
 
 ```javascript
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -298,6 +298,7 @@ async function dbOps(): Promise<mysql.QueryResult | undefined> {
     }
     catch (err) {
         console.log(err);
+        throw err; // Re-throw so that Lambda reports the invocation as failed
     }
 }
 
@@ -364,7 +365,7 @@ def lambda_handler(event, context):
             password=token,
             db=db_name,
             port=port,
-            ssl={'ca': SSL_CA_PATH}  # Path of the RDS CA bundle file packaged with the function
+            ssl={'ca': SSL_CA_PATH, 'check_hostname': True}  # Path of the RDS CA bundle file packaged with the function; verify the server host name
         )
 
         try:
@@ -377,7 +378,8 @@ def lambda_handler(event, context):
         return result
         
     except Exception as e:
-        return (f"Error: {str(e)}")  # Return an error message if an exception occurs
+        print(f"Error: {str(e)}")
+        raise  # Re-raise so that Lambda reports the invocation as failed
 ```
 
 #### Rust

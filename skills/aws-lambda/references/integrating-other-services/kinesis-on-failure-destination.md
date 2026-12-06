@@ -216,7 +216,7 @@ The following example shows what Lambda sends to an Amazon S3 bucket for a faile
         "batchSize": 500,
         "streamArn": "arn:aws:kinesis:us-east-2:123456789012:stream/mystream"
     },
-    "payload": "<Whole Event>" // Only available in S3
+    "payload": "<Whole Event>"
 }
 ```
 
@@ -229,7 +229,7 @@ aws/lambda/<ESM-UUID>/<shardID>/YYYY/MM/DD/YYYY-MM-DDTHH.MM.SS-<Random UUID>
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` (required for Kinesis) and the `{{ }}` highlighting braces are removed from the JSON and shell examples.
+- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` (required for Kinesis) and the `{{ }}` highlighting braces are removed from the JSON and shell examples, and the `// Only available in S3` comment is removed from the JSON record (it applies to the `payload` field, which is only available for S3 destinations).
 
 ## Related
 
