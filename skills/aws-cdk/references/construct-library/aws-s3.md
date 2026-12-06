@@ -86,10 +86,11 @@ The `encryption` property reports the default encryption mode that S3 applies to
 
 Enable DSSE encryption:
 
+Adapted (not in the official docs): `bucketKeyEnabled: true` is removed, because S3 Bucket Keys aren't supported for DSSE-KMS.
+
 ```
 const bucket = new s3.Bucket(stack, 'MyDSSEBucket', {
   encryption: s3.BucketEncryption.DSSE_MANAGED,
-  bucketKeyEnabled: true,
 });
 ```
 
@@ -364,6 +365,8 @@ Note that this method allows importing buckets with legacy names containing uppe
 permitted for buckets created before March 1, 2018. For buckets created after this date, uppercase letters and underscores
 are not allowed in the bucket name.
 
+Adapted (not in the official docs): the notification filter prefix is `'home/myusername/'` instead of `'home/myusername/*'`, because a wildcard character can't be used in a prefix filter.
+
 ```ts
 declare const myLambda: lambda.Function;
 const bucket = s3.Bucket.fromBucketAttributes(this, 'ImportedBucket', {
@@ -371,7 +374,7 @@ const bucket = s3.Bucket.fromBucketAttributes(this, 'ImportedBucket', {
 });
 
 // now you can just call methods on the bucket
-const filter: s3.NotificationKeyFilter = { prefix: 'home/myusername/*' };
+const filter: s3.NotificationKeyFilter = { prefix: 'home/myusername/' };
 bucket.addEventNotification(s3.EventType.OBJECT_CREATED, new s3n.LambdaDestination(myLambda), filter);
 ```
 
@@ -1297,8 +1300,8 @@ new s3.CfnBucketPolicy(this, 'Policy', {
 - Adapted from the official docs: in the lifecycle rule example `abortIncompleteMultipartUploadAfter` accepts whole days only (`Duration.minutes(30)` replaced with `Duration.days(1)`), and `expirationDate` is removed because `expiration` and `expirationDate` are mutually exclusive.
 
 - Adapted from the official docs: the S3 inventory destination policy for an imported bucket adds `aws:SourceAccount` and `aws:SourceArn` conditions.
-- Source inconsistency: the DSSE example sets `bucketKeyEnabled: true`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html (retrieved 2026-12-06) states that "S3 Bucket Keys aren't supported for DSSE-KMS." The example is kept verbatim from the official docs.
-- Source inconsistency: the imported-bucket example uses the notification filter `{ prefix: 'home/myusername/*' }`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html (retrieved 2026-12-06) states that a wildcard character (`*`) "can't be used in filters as a prefix or suffix." The example is kept verbatim from the official docs.
+- Corrected from the official docs: the source says "`bucketKeyEnabled: true`" in the DSSE example; https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html (retrieved 2026-12-06) shows "S3 Bucket Keys aren't supported for DSSE-KMS.", so the example omits `bucketKeyEnabled`.
+- Corrected from the official docs: the source says "`{ prefix: 'home/myusername/*' }`" in the imported-bucket example; https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html (retrieved 2026-12-06) shows "A wildcard character ("\*") can't be used in filters as a prefix or suffix.", so the example uses the prefix `'home/myusername/'`.
 - Adapted from the official docs: `noncurrentVersionsToRetain` in the lifecycle rule example is `100` instead of `123`; S3 allows at most 100 (see the aws-s3 skill, `references/api/s3/shapes-2.md`).
 
 ## Related
