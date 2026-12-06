@@ -104,6 +104,8 @@ For both Active MQ and Rabbit MQ brokers, you can use event filtering to filter 
 
 To filter only those records where the `timeout` field is greater than 0, the `FilterCriteria` object would be as follows.
 
+Adapted (not in the official docs): the extra closing brace after the `numeric` condition in `Pattern` is removed so that the pattern is valid JSON.
+
 ```
 {
     "Filters": [
@@ -135,19 +137,6 @@ to add this filter using the console, follow the instructions in [Attaching filt
 ```
 
 #### AWS CLI
-
-To create a new event source mapping with these filter criteria using the AWS Command Line Interface (AWS CLI), run the following command.
-
-Adapted (not in the official docs): `--queues` and `--source-access-configurations` (BASIC_AUTH secret in AWS Secrets Manager) are added because an Amazon MQ event source mapping requires them, and the `{{ }}` highlighting braces are removed.
-
-```
-aws lambda create-event-source-mapping \
-    --function-name my-function \
-    --event-source-arn arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8 \
-    --queues my-queue \
-    --source-access-configurations Type=BASIC_AUTH,URI=arn:aws:secretsmanager:us-east-2:123456789012:secret:my-mq-secret-AbCdEf \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : { \"timeout\" : [ { \"numeric\": [ \">\", 0 ] } ] } }"}]}'
-```
 
 To add these filter criteria to an existing event source mapping, run the following command.
 
@@ -203,19 +192,6 @@ To add this filter using the console, follow the instructions in [Attaching filt
 
 #### AWS CLI
 
-To create a new event source mapping with these filter criteria using the AWS Command Line Interface (AWS CLI), run the following command.
-
-Adapted (not in the official docs): `--queues` and `--source-access-configurations` (BASIC_AUTH secret in AWS Secrets Manager) are added because an Amazon MQ event source mapping requires them, and the `{{ }}` highlighting braces are removed.
-
-```
-aws lambda create-event-source-mapping \
-    --function-name my-function \
-    --event-source-arn arn:aws:mq:us-east-2:123456789012:broker:my-broker:b-8ac7cc01-5898-482d-be2f-a6b596050ea8 \
-    --queues my-queue \
-    --source-access-configurations Type=BASIC_AUTH,URI=arn:aws:secretsmanager:us-east-2:123456789012:secret:my-mq-secret-AbCdEf \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"data\" : [ { \"prefix\": \"Result: \" } ] }"}]}'
-```
-
 To add these filter criteria to an existing event source mapping, run the following command.
 
 ```
@@ -227,6 +203,8 @@ aws lambda update-event-source-mapping \
 #### AWS SAM
 
 To add this filter using AWS SAM, add the following snippet to the YAML template for your event source.
+
+Adapted (not in the official docs): the prefix is `Result: ` (with the colon), as in the text and the other examples of this section.
 
 ```YAML
 FilterCriteria:
@@ -249,7 +227,9 @@ Amazon MQ messages must be UTF-8 encoded strings, either plain strings or in JSO
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-mq-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-mq-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: the invalid extra closing brace is removed from the first `Pattern`, the SAM prefix is `Result: ` like the other examples, and `create-event-source-mapping` adds the required `--queues` and BASIC_AUTH `--source-access-configurations`.
+- Adapted from the official docs: the invalid extra closing brace is removed from the first `Pattern`, and the SAM prefix is `Result: ` like the text (messages that begin with `Result: `) and the other examples of the same section.
+- Omitted: in both AWS CLI sections, the source's "To create a new event source mapping with these filter criteria" command passes only `--function-name`, `--event-source-arn` and `--filter-criteria`; an Amazon MQ event source mapping also needs the queue (`--queues`) and the broker credentials (`--source-access-configurations`, see `process-mq-messages-with-lambda.md`), which the source does not give, so the sentence and command are omitted. The `update-event-source-mapping` command for an existing mapping is kept.
+- Omitted: in the first AWS CLI section, the source repeats the paragraph "To add these filter criteria to an existing event source mapping, run the following command." and its `update-event-source-mapping` command twice in a row; the duplicate is omitted.
 
 ## Related
 

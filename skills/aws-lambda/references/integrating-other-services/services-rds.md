@@ -121,6 +121,8 @@ To make secure SSL/TLS connections to an Amazon RDS database instance, your Lamb
   It might take up to 4 weeks for Amazon RDS certificates for new AWS Regions to be added to the Lambda managed runtimes.
 - [Container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html): AWS base images include only CA certificates. If your function connects to an Amazon RDS database instance, you must include the appropriate certificates in your container image. In your Dockerfile, download the [certificate bundle that corresponds with the AWS Region where you host your database.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.CertificatesDownload) Example:
 
+  Adapted (not in the official docs): the `{{ }}` highlighting braces are removed so that the URL and the output path are passed to `curl` as written.
+
   ```
   RUN curl https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem -o /us-east-1-bundle.pem
   ```
@@ -132,6 +134,8 @@ This command downloads the Amazon RDS certificate bundle and saves it at the abs
 The `readFileSync` function is required because Node.js database clients need the actual certificate content in memory, not just the path to the certificate file. Without `readFileSync`, the client interprets the path string as certificate content, resulting in a "self-signed certificate in certificate chain" error.
 
 **Example Node.js connection config for OCI function**
+
+Adapted (not in the official docs): the `{{ }}` highlighting braces are removed so that the code is valid JavaScript.
 
 ```javascript
 import { readFileSync } from 'fs';
@@ -153,7 +157,7 @@ let connectionConfig = {
 
 **Example Python connection config for OCI function**
 
-Adapted (not in the official docs): the highlighting braces `{{ }}` are removed so the code is valid, and `check_hostname` is set to `True` so that the server host name is verified.
+Adapted (not in the official docs): the `{{ }}` highlighting braces are removed so that the code is valid Python.
 
 ```python
 connection = pymysql.connect(
@@ -162,7 +166,7 @@ connection = pymysql.connect(
     password=token,
     db=db_name,
     port=port,
-    ssl={'ca': '/us-east-1-bundle.pem', 'check_hostname': True}  #Path to the certificate in container; verify the server host name
+    ssl={'ca': '/us-east-1-bundle.pem'}  #Path to the certificate in container
 )
 ```
 
@@ -179,8 +183,6 @@ The following code examples shows how to implement a Lambda Event Function that 
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/lambda-function-connect-rds-iam) repository.
 Connecting to an Amazon RDS database in a Lambda function using JavaScript.
 
-Adapted (not in the official docs): the connection is closed in a `finally` block, the port used to sign the authentication token is also passed to the connection, the PyMySQL connections set `check_hostname` to verify the server host name, a failed database call is re-raised so that Lambda reports the invocation as failed, and the PyMySQL `ssl.ca` value is the path of a certificate file packaged with the function instead of the string `Amazon RDS`.
-
 ```javascript
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -196,7 +198,7 @@ async function createAuthToken() {
   const dbinfo = {
 
     hostname: process.env.ProxyHostName,
-    port: Number(process.env.Port),
+    port: process.env.Port,
     username: process.env.DBUserName,
     region: process.env.AWS_REGION,
 
@@ -217,7 +219,6 @@ async function dbOps() {
   // Define connection configuration
   let connectionConfig = {
     host: process.env.ProxyHostName,
-    port: Number(process.env.Port),
     user: process.env.DBUserName,
     password: token,
     database: process.env.DBName,
@@ -225,14 +226,9 @@ async function dbOps() {
   }
   // Create the connection to the DB
   const conn = await mysql.createConnection(connectionConfig);
-  try {
-    // Obtain the result of the query
-    const [res,] = await conn.execute('select ?+? as sum', [3, 2]);
-    return res;
-  } finally {
-    // Release the connection so that it is not left open after each invocation
-    await conn.end();
-  }
+  // Obtain the result of the query
+  const [res,] = await conn.execute('select ?+? as sum', [3, 2]);
+  return res;
 
 }
 
@@ -282,23 +278,17 @@ async function dbOps(): Promise<mysql.QueryResult | undefined> {
         const token = await createAuthToken();
         const conn = await mysql.createConnection({
             host: proxy_host_name,
-            port: port,
             user: db_user_name,
             password: token,
             database: db_name,
             ssl: 'Amazon RDS' // Ensure you have the CA bundle for SSL connection
         });
-        try {
-            const [rows, fields] = await conn.execute('SELECT ? + ? AS sum', [3, 2]);
-            console.log('result:', rows);
-            return rows;
-        } finally {
-            await conn.end();
-        }
+        const [rows, fields] = await conn.execute('SELECT ? + ? AS sum', [3, 2]);
+        console.log('result:', rows);
+        return rows;
     }
     catch (err) {
         console.log(err);
-        throw err; // Re-throw so that Lambda reports the invocation as failed
     }
 }
 
@@ -321,72 +311,13 @@ export const lambdaHandler = async (event: any): Promise<{ statusCode: number; b
 };
 ```
 
-#### Python
-
-**SDK for Python (Boto3)**
-There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/lambda-function-connect-rds-iam) repository.
-Connecting to an Amazon RDS database in a Lambda function using Python.
-
-Adapted (not in the official docs): commas are added after `Port=port` and `DBUsername=db_user_name`, which the source omits (a syntax error in a call with several keyword arguments).
-
-```python
-import json
-import os
-import boto3
-import pymysql
-
-# RDS settings
-proxy_host_name = os.environ['PROXY_HOST_NAME']
-port = int(os.environ['PORT'])
-db_name = os.environ['DB_NAME']
-db_user_name = os.environ['DB_USER_NAME']
-aws_region = os.environ['AWS_REGION']
-# Download the RDS CA bundle for your Region (for example us-east-1-bundle.pem) and include it in the deployment package
-SSL_CA_PATH = os.path.join(os.environ['LAMBDA_TASK_ROOT'], 'us-east-1-bundle.pem')
-
-
-# Fetch RDS Auth Token
-def get_auth_token():
-    client = boto3.client('rds')
-    token = client.generate_db_auth_token(
-        DBHostname=proxy_host_name,
-        Port=port,
-        DBUsername=db_user_name,
-        Region=aws_region
-    )
-    return token
-
-def lambda_handler(event, context):
-    token = get_auth_token()
-    try:
-        connection = pymysql.connect(
-            host=proxy_host_name,
-            user=db_user_name,
-            password=token,
-            db=db_name,
-            port=port,
-            ssl={'ca': SSL_CA_PATH, 'check_hostname': True}  # Path of the RDS CA bundle file packaged with the function; verify the server host name
-        )
-
-        try:
-            with connection.cursor() as cursor:
-                cursor.execute('SELECT %s + %s AS sum', (3, 2))
-                result = cursor.fetchone()
-        finally:
-            connection.close()
-
-        return result
-        
-    except Exception as e:
-        print(f"Error: {str(e)}")
-        raise  # Re-raise so that Lambda reports the invocation as failed
-```
-
 #### Rust
 
 **SDK for Rust**
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/lambda-function-connect-rds-iam) repository.
 Connecting to an Amazon RDS database in a Lambda function using Rust.
+
+Adapted (not in the official docs): the connection uses `PgSslMode::VerifyFull` instead of `PgSslMode::Require` so that the server host name is also verified.
 
 ```rust
 use aws_config::BehaviorVersion;
@@ -537,10 +468,12 @@ For more information about configuring an Amazon RDS database to send notificati
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-rds.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted from the official docs: the Python connection example adds the two missing commas in the `generate_db_auth_token` call (`Port=port,` and `DBUsername=db_user_name,`); the source does not run as written.
+- Omitted: the Python (SDK for Python (Boto3)) example of "Connecting to an Amazon RDS database in a Lambda Event Function" passes `ssl={'ca': 'Amazon RDS'}` to `pymysql.connect`; PyMySQL treats `ca` as the path of a CA certificate file (`ssl.create_default_context(cafile=ca)` in `pymysql/connections.py`, PyMySQL v1.2.4, commit ee868184476c8e3f320f7288e9ec54fc250c46cd), so the example fails unless a file named `Amazon RDS` exists, and fixing it needs a certificate packaging step that the source does not give. The whole Python example is omitted; the OCI Python connection config above shows a CA bundle path. (The source call also lacks two commas in `generate_db_auth_token`.)
 - Intentionally broad: the example permissions policy is for the IAM principal that uses the console to create and connect RDS resources and lists its actions with `"Resource": "*"` as in the source. It includes `iam:CreateRole`, `iam:CreatePolicy` and `iam:AttachRolePolicy`, which can be used to obtain further permissions; grant it only to administrators who configure these resources and narrow `Resource` where the actions support it.
-- Caution: the Rust example connects with `PgSslMode::VerifyFull` and loads the RDS root certificate (`ssl_root_cert_from_pem`); the source text requires the function to verify the database server's identity with a trusted certificate. `VerifyFull` checks both the certificate chain and that the host name matches the certificate (`Require` does not check the host name), so keep the root certificate configured and connect to a host name covered by the certificate.
-- Adapted from the official docs: the Rust example uses `PgSslMode::VerifyFull` instead of `Require`; the Node.js and Python examples close the database connection after each query, pass the signing port to the connection and drop the `{{ }}` highlighting braces; the PyMySQL example reads the certificate from a file packaged with the function (download the bundle and add it to the deployment package).
+- Adapted from the official docs: the Rust example uses `PgSslMode::VerifyFull` instead of `PgSslMode::Require`. In sqlx, `Require` with a root certificate verifies the connection as `VerifyCa` (certificate issued by a trusted CA), while `VerifyFull` also verifies "that the requested server host name matches that in the certificate" (https://docs.rs/sqlx/latest/sqlx/postgres/enum.PgSslMode.html, retrieved 2026-12-06); the source text requires the function to verify the database server's identity. Keep the root certificate configured and connect to a host name covered by the certificate.
+- Adapted from the official docs: the `{{ }}` highlighting braces are removed from the Dockerfile `RUN curl` line and from the Node.js and Python OCI connection configs, where they make the code invalid.
+- Caution: the PyMySQL OCI connection config passes only `ca`; PyMySQL then verifies both the certificate and the server host name by default (`ctx.check_hostname = not hasnoca and sslp.get("check_hostname", True)` and `CERT_REQUIRED` when a CA is given, `pymysql/connections.py`, PyMySQL v1.2.4, commit ee868184476c8e3f320f7288e9ec54fc250c46cd), so the example is kept as in the source.
+- Caution: the JavaScript and TypeScript connection examples are kept as in the source: they sign the authentication token with the port from the environment but do not pass that port to `mysql.createConnection` (the default MySQL port is used), they do not close the connection after the query, and the TypeScript example catches a database error and returns a `statusCode: 500` response instead of throwing it, so Lambda reports the invocation itself as successful. Pass the same port, close the connection (for example with `conn.end()`), and decide how errors are reported in real code.
 - Mechanical change (MD051): the in-page fragment links (`#oci-certificate`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html#<fragment>); the wording is unchanged.
 
 ## Related

@@ -12,6 +12,8 @@ Elastic Load Balancing invokes your Lambda Event Function synchronously with an 
 
 **Example Application Load Balancer request event**
 
+Adapted (not in the official docs): the Python-style `False` is written as the JSON boolean `false`.
+
 ```
 {
     "requestContext": {
@@ -47,7 +49,7 @@ Your function processes the event and returns a response document to the load ba
 
 **Example response document format**
 
-Adapted (not in the official docs): the Python-style `False` is written as the JSON boolean `false` here and in the request example above.
+Adapted (not in the official docs): the Python-style `False` is written as the JSON boolean `false`.
 
 ```
 {
@@ -65,21 +67,13 @@ To configure an Application Load Balancer as a function trigger, grant Elastic L
 
 Use the `add-permission` command to add a permission statement to your function's resource-based policy.
 
-Adapted (not in the official docs): `--source-arn` is added so that only the target group you create can invoke the function, and the output example shows the resulting `Condition`.
+Adapted (not in the official docs): `--source-arn` is added so that only the target group you create can invoke the function.
 
 ```
 aws lambda add-permission --function-name {{alb-function}} \
 --statement-id load-balancer --action "lambda:InvokeFunction" \
 --principal elasticloadbalancing.amazonaws.com \
 --source-arn arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/alb-function-tg/1234567890abcdef
-```
-
-You should see the following output:
-
-```
-{
-    "Statement": "{\"Sid\":\"load-balancer\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"elasticloadbalancing.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-west-2:123456789012:function:alb-function\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/alb-function-tg/1234567890abcdef\"}}}"
-}
 ```
 
 For instructions on configuring the Application Load Balancer listener and target group, see [Lambda functions as a target](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html) in the *User Guide for Application Load Balancers*.
@@ -124,8 +118,9 @@ def lambda_handler(event: dict, context: LambdaContext) -> dict:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-alb.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-alb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: the source `add-permission` example (and its output) has no `--source-arn` / `--source-account`, which would let any Application Load Balancer target group, including one in another AWS account, invoke the function. The example now passes the target group ARN as `--source-arn` (create the target group first, or update the ARN afterwards); see https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html for resource-based policy conditions, and the `services-iot` page of this category for the same pattern.
+- Adapted from the official docs: the source `add-permission` example has no `--source-arn` / `--source-account`, which would let any Application Load Balancer target group, including one in another AWS account, invoke the function. The example now passes the target group ARN as `--source-arn` (create the target group first, or update the ARN afterwards); see https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html for resource-based policy conditions, and the `services-iot` page of this category for the same pattern.
 - Adapted from the official docs: `False` is changed to the JSON value `false` in the request and response examples.
+- Omitted: the source's "You should see the following output:" example shows the policy statement that the source command (without `--source-arn`) creates, so it does not match the adapted command and is not reproduced.
 
 ## Related
 

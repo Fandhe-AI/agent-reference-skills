@@ -166,46 +166,35 @@ The Lambda Event Function retrieves the key name of the uploaded object and the 
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-s3-to-lambda) repository.
 Consuming an S3 event with Lambda using JavaScript.
 
-Adapted (not in the official docs): the handler loops over every record in `event.Records` instead of only the first, and a failure is thrown so that the invocation is reported as failed.
-
    ```javascript
    import { S3Client, HeadObjectCommand } from "@aws-sdk/client-s3";
    
    const client = new S3Client();
    
    export const handler = async (event, context) => {
-
-       const contentTypes = [];
-
-       // Process every record in the event; a failure is thrown so that Lambda reports the invocation as failed
-       for (const record of event.Records) {
-           // Get the object from the record and show its content type
-           const bucket = record.s3.bucket.name;
-           const key = decodeURIComponent(record.s3.object.key.replace(/\+/g, ' '));
-
-           try {
-               const { ContentType } = await client.send(new HeadObjectCommand({
-                   Bucket: bucket,
-                   Key: key,
-               }));
-
-               console.log('CONTENT TYPE:', ContentType);
-               contentTypes.push(ContentType);
-
-           } catch (err) {
-               console.log(err);
-               const message = `Error getting object ${key} from bucket ${bucket}. Make sure they exist and your bucket is in the same region as this function.`;
-               console.log(message);
-               throw new Error(message);
-           }
+   
+       // Get the object from the event and show its content type
+       const bucket = event.Records[0].s3.bucket.name;
+       const key = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, ' '));
+   
+       try {
+           const { ContentType } = await client.send(new HeadObjectCommand({
+               Bucket: bucket,
+               Key: key,
+           }));
+   
+           console.log('CONTENT TYPE:', ContentType);
+           return ContentType;
+   
+       } catch (err) {
+           console.log(err);
+           const message = `Error getting object ${key} from bucket ${bucket}. Make sure they exist and your bucket is in the same region as this function.`;
+           console.log(message);
+           throw new Error(message);
        }
-
-       return contentTypes;
    };
    ```
 Consuming an S3 event with Lambda using TypeScript.
-
-Adapted (not in the official docs): the handler loops over every record in `event.Records` instead of only the first, and a failure is thrown so that the invocation is reported as failed.
 
    ```javascript
    // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -215,29 +204,24 @@ Adapted (not in the official docs): the handler loops over every record in `even
    
    const s3 = new S3Client({ region: process.env.AWS_REGION });
    
-   export const handler = async (event: S3Event): Promise<(string | undefined)[]> => {
-     const contentTypes: (string | undefined)[] = [];
-     // Process every record in the event; a failure is thrown so that Lambda reports the invocation as failed
-     for (const record of event.Records) {
-       // Get the object from the record and show its content type
-       const bucket = record.s3.bucket.name;
-       const key = decodeURIComponent(record.s3.object.key.replace(/\+/g, ' '));
-       const params = {
-         Bucket: bucket,
-         Key: key,
-       };
-       try {
-         const { ContentType } = await s3.send(new HeadObjectCommand(params));
-         console.log('CONTENT TYPE:', ContentType);
-         contentTypes.push(ContentType);
-       } catch (err) {
-         console.log(err);
-         const message = `Error getting object ${key} from bucket ${bucket}. Make sure they exist and your bucket is in the same region as this function.`;
-         console.log(message);
-         throw new Error(message);
-       }
+   export const handler = async (event: S3Event): Promise<string | undefined> => {
+     // Get the object from the event and show its content type
+     const bucket = event.Records[0].s3.bucket.name;
+     const key = decodeURIComponent(event.Records[0].s3.object.key.replace(/\+/g, ' '));
+     const params = {
+       Bucket: bucket,
+       Key: key,
+     };
+     try {
+       const { ContentType } = await s3.send(new HeadObjectCommand(params));
+       console.log('CONTENT TYPE:', ContentType);
+       return ContentType;
+     } catch (err) {
+       console.log(err);
+       const message = `Error getting object ${key} from bucket ${bucket}. Make sure they exist and your bucket is in the same region as this function.`;
+       console.log(message);
+       throw new Error(message);
      }
-     return contentTypes;
    };
    ```
 
@@ -246,8 +230,6 @@ Adapted (not in the official docs): the handler loops over every record in `even
 **SDK for Python (Boto3)**
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-s3-to-lambda) repository.
 Consuming an S3 event with Lambda using Python.
-
-Adapted (not in the official docs): the handler loops over every record in `event['Records']` instead of only the first, and a failure is re-raised so that the invocation is reported as failed.
 
    ```python
    # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -264,21 +246,17 @@ Adapted (not in the official docs): the handler loops over every record in `even
    def lambda_handler(event, context):
        #print("Received event: " + json.dumps(event, indent=2))
    
-       content_types = []
-       # Process every record in the event; a failure is re-raised so that Lambda reports the invocation as failed
-       for record in event['Records']:
-           # Get the object from the record and show its content type
-           bucket = record['s3']['bucket']['name']
-           key = urllib.parse.unquote_plus(record['s3']['object']['key'], encoding='utf-8')
-           try:
-               response = s3.get_object(Bucket=bucket, Key=key)
-               print("CONTENT TYPE: " + response['ContentType'])
-               content_types.append(response['ContentType'])
-           except Exception as e:
-               print(e)
-               print('Error getting object {} from bucket {}. Make sure they exist and your bucket is in the same region as this function.'.format(key, bucket))
-               raise e
-       return content_types
+       # Get the object from the event and show its content type
+       bucket = event['Records'][0]['s3']['bucket']['name']
+       key = urllib.parse.unquote_plus(event['Records'][0]['s3']['object']['key'], encoding='utf-8')
+       try:
+           response = s3.get_object(Bucket=bucket, Key=key)
+           print("CONTENT TYPE: " + response['ContentType'])
+           return response['ContentType']
+       except Exception as e:
+           print(e)
+           print('Error getting object {} from bucket {}. Make sure they exist and your bucket is in the same region as this function.'.format(key, bucket))
+           raise e
    ```
 
 #### Rust
@@ -286,8 +264,6 @@ Adapted (not in the official docs): the handler loops over every record in `even
 **SDK for Rust**
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-s3-to-lambda) repository.
 Consuming an S3 event with Lambda using Rust.
-
-   Adapted (not in the official docs): the handler returns the S3 `GetObject` error instead of logging it and reporting success, and the object key from the event is URL-decoded (using the `urlencoding` crate) before it is passed to `GetObject`, and every record in the event is processed (not only the first).
 
    ```rust
    // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -327,32 +303,23 @@ Consuming an S3 event with Lambda using Rust.
            tracing::info!("Empty S3 event received");
        }
    
-       // Process every record in the event
-       for record in &evt.payload.records {
-           let bucket = record.s3.bucket.name.as_ref().expect("Bucket name to exist");
-           let raw_key = record.s3.object.key.as_ref().expect("Object key to exist");
-           // The key in the event is URL-encoded: replace '+' with a space, then percent-decode
-           let key = urlencoding::decode(&raw_key.replace('+', " ")).expect("Object key to be valid UTF-8").into_owned();
-
-           tracing::info!("Request is for {} and object {}", bucket, key);
-
-           let s3_get_object_result = s3_client
-               .get_object()
-               .bucket(bucket)
-               .key(&key)
-               .send()
-               .await;
-
-           match s3_get_object_result {
-               Ok(_) => tracing::info!("S3 Get Object success, the s3GetObjectResult contains a 'body' property of type ByteStream"),
-               Err(e) => {
-                   tracing::error!("Failure with S3 Get Object request");
-                   // Return the error so that the invocation is reported as failed
-                   return Err(e.into());
-               }
-           }
+       let bucket = evt.payload.records[0].s3.bucket.name.as_ref().expect("Bucket name to exist");
+       let key = evt.payload.records[0].s3.object.key.as_ref().expect("Object key to exist");
+   
+       tracing::info!("Request is for {} and object {}", bucket, key);
+   
+       let s3_get_object_result = s3_client
+           .get_object()
+           .bucket(bucket)
+           .key(key)
+           .send()
+           .await;
+   
+       match s3_get_object_result {
+           Ok(_) => tracing::info!("S3 Get Object success, the s3GetObjectResult contains a 'body' property of type ByteStream"),
+           Err(_) => tracing::info!("Failure with S3 Get Object request")
        }
-
+   
        Ok(())
    }
    ```
@@ -448,7 +415,7 @@ You can see this error if you previously configured a trigger for another Lambda
 
    ```
    Response
-   ["image/jpeg"]
+   "image/jpeg"
    
    Function Logs
    START RequestId: 12b3cae7-5f4e-415e-93e6-416b8f8b66e6 Version: $LATEST
@@ -519,13 +486,9 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 **To delete the S3 bucket**
 
-Adapted (not in the official docs): a step that empties the bucket is added before it is deleted, because Amazon S3 does not delete a bucket that still holds objects.
-
 1. Open the [Amazon S3 console.](https://console.aws.amazon.com/s3/home#)
 
 1. Select the bucket you created.
-
-1. Choose **Empty**, type **permanently delete** in the text input field and choose **Empty** to delete the objects in the bucket (a bucket that still contains objects cannot be deleted).
 
 1. Choose **Delete**.
 
@@ -542,7 +505,9 @@ In [Tutorial: Using an Amazon S3 trigger to create thumbnail images](https://doc
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Distance: Amazon S3 here is AWS object storage and invokes AWS Lambda; for Cloudflare R2, Google Cloud Storage and Supabase Storage see `cloudflare-storage`, `gcp-storage` and `supabase`.
-- Adapted from the official docs: the `s3:GetObject` permission in the tutorial IAM policy is limited to `arn:aws:s3:::amzn-s3-demo-bucket/*` instead of all buckets, the Rust handler returns the `GetObject` error and URL-decodes the object key from the event (add the `urlencoding` crate), the clean-up steps empty the bucket before deleting it, and all language examples process every record in the S3 event instead of only the first.
+- Adapted from the official docs: the `s3:GetObject` permission in the tutorial IAM policy is limited to `arn:aws:s3:::amzn-s3-demo-bucket/*` (the bucket created in this tutorial) instead of `arn:aws:s3:::*/*` (objects in all buckets).
+- Caution: the JavaScript, TypeScript, Python and Rust handlers are kept as in the source: they read only the first record (`Records[0]`) of the S3 event. The Rust handler also passes the object key from the event to `GetObject` without URL-decoding it (the other languages decode it), and it logs a failed `GetObject` call and still returns `Ok(())`, so Lambda reports the invocation as successful. Handle every record, decode the key and return errors in real code.
+- Caution: the clean-up steps delete the S3 bucket without emptying it first, as in the source. The tutorial uploads a test object, and the Amazon S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html, retrieved 2026-12-06) states "Before you can delete a general purpose bucket, you must empty it"; empty the bucket (see https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html) before you delete it.
 
 ## Related
 

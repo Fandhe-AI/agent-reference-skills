@@ -62,7 +62,7 @@ By understanding these factors, you can select the option that best meets the ne
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html
 
-Adapted (not in the official docs): the highlighting braces `{{ }}` are removed so the code is valid Python, and `check_hostname` is set to `True` so that the server host name is verified.
+Adapted (not in the official docs): the highlighting braces `{{ }}` are removed so the code is valid Python.
 
 ```python
 connection = pymysql.connect(
@@ -71,7 +71,7 @@ connection = pymysql.connect(
     password=token,
     db=db_name,
     port=port,
-    ssl={'ca': '/us-east-1-bundle.pem', 'check_hostname': True}  #Path to the certificate in container; verify the server host name
+    ssl={'ca': '/us-east-1-bundle.pem'}  #Path to the certificate in container
 )
 ```
 
@@ -80,7 +80,7 @@ connection = pymysql.connect(
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/services-rds.html (retrieved 2026-12-02): the source page has no code; the borrowed example shows how a Lambda Event Function connects to an Amazon RDS database (connection management), which this page compares with DynamoDB.
 - Distance: this page compares Amazon RDS and Amazon DynamoDB for AWS Lambda; for Upstash and Google Cloud NoSQL databases see `upstash` and `gcp-databases-nosql`.
-- Adapted from the official docs: the `{{ }}` highlighting braces are removed from the borrowed snippet, and `check_hostname` is set to `True` so that PyMySQL verifies the server host name.
+- Adapted from the official docs: the `{{ }}` highlighting braces are removed from the borrowed snippet. With `ca` set, PyMySQL verifies the certificate and the server host name by default (`pymysql/connections.py`, PyMySQL v1.2.4, commit ee868184476c8e3f320f7288e9ec54fc250c46cd).
 
 ## Related
 

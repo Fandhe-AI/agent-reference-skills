@@ -154,8 +154,6 @@ def lambda_handler(event, context):
 There's more on GitHub. Find the complete example and learn how to set up and run in the [Serverless examples](https://github.com/aws-samples/serverless-snippets/tree/main/integration-kinesis-to-lambda) repository.
 Consuming an Kinesis event with Lambda using Rust.
 
-Adapted (not in the official docs): the handler returns the error for a record that cannot be decoded instead of logging it and reporting success.
-
 ```rust
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
@@ -168,7 +166,7 @@ async fn function_handler(event: LambdaEvent<KinesisEvent>) -> Result<(), Error>
         return Ok(());
     }
 
-    for record in event.payload.records.iter() {
+    event.payload.records.iter().for_each(|record| {
         tracing::info!("EventId: {}",record.event_id.as_deref().unwrap_or_default());
 
         let record_data = std::str::from_utf8(&record.kinesis.data);
@@ -180,11 +178,9 @@ async fn function_handler(event: LambdaEvent<KinesisEvent>) -> Result<(), Error>
             }
             Err(e) => {
                 tracing::error!("Error: {}", e);
-                // Return the error so that Lambda retries the batch instead of treating it as processed
-                return Err(e.into());
             }
         }
-    }
+    });
 
     tracing::info!(
         "Successfully processed {} records",
@@ -398,7 +394,9 @@ You can now delete the resources that you created for this tutorial, unless you 
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Adapted from the official docs: `put-record` adds `--cli-binary-format raw-in-base64-out` (AWS CLI v2), and the Rust handler returns decoding errors instead of swallowing them.
+- Adapted from the official docs: `put-record` adds `--cli-binary-format raw-in-base64-out`; the source states on this page that the **cli-binary-format** option is required with AWS CLI version 2, where blob arguments such as `--data` are otherwise read as base64.
+- Caution: the Rust handler is kept as in the source: when a record's data is not valid UTF-8 it logs the error and still returns `Ok(())`, so Lambda treats the batch as processed and does not retry it. Return the error in real code if such records must not be skipped.
+- Corrected from the official docs: the source says "out.txt"; the sentence "The response is saved to ..." follows an `invoke` command on the same page that saves the response to `outputfile.txt`, so the file name is corrected.
 
 ## Related
 

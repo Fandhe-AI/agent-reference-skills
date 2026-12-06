@@ -135,7 +135,7 @@ To learn more about Kinesis record aggregation, refer to the [Aggregation](https
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-filtering.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` because Kinesis requires a starting position.
+- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` because Kinesis requires a starting position (the `StartingPosition` parameter in the AWS Lambda CreateEventSourceMapping API reference, https://docs.aws.amazon.com/lambda/latest/api/API_CreateEventSourceMapping.html, retrieved 2026-12-06, is "Required for Amazon Kinesis and Amazon DynamoDB Stream event sources"), and the `{{ }}` highlighting braces are removed from that command.
 
 ## Related
 

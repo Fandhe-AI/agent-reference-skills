@@ -41,6 +41,8 @@ To process lifecycle events from Amazon EC2, EventBridge (CloudWatch Events) nee
 
 **Example resource-based policy statement for Amazon EC2 lifecycle notifications**
 
+Adapted (not in the official docs): the 11-digit account ID `12456789012` is written as the 12-digit `123456789012`.
+
 ```
 {
   "Sid": "ec2-events",
@@ -59,6 +61,8 @@ To process lifecycle events from Amazon EC2, EventBridge (CloudWatch Events) nee
 ```
 
 To add a statement, use the `add-permission` AWS CLI command.
+
+Adapted (not in the official docs): the 11-digit account ID `12456789012` is written as the 12-digit `123456789012`.
 
 ```
 aws lambda add-permission --action lambda:InvokeFunction --statement-id ec2-events \
@@ -105,6 +109,7 @@ To learn more about using Crossplane with Lambda, see the following:
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/services-ec2.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/services-ec2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/with-kubernetes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-kubernetes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using Lambda with Kubernetes" (decision 2026-12-02).
 - Merge rationale: `with-kubernetes` has no code and no related code in this skill; it is merged here because the source of `lambda-services` names Kubernetes next to Amazon EC2 as a non-event-driven way to use Lambda.
+- Adapted from the official docs: the policy statement and `add-permission` examples use the account ID `12456789012`, which has 11 digits; an AWS account ID has 12 digits (the `SourceAccount` parameter in the AWS Lambda AddPermission API reference, https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html, retrieved 2026-12-06, has the pattern `\d{12}`), so the examples use `123456789012`.
 
 ## Related
 

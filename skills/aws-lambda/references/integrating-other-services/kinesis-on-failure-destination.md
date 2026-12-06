@@ -89,6 +89,8 @@ Deleting an S3 bucket that's configured as a destination without removing the de
 
 The following example shows an IAM policy that limits your function's `s3:PutObject` permissions to buckets in your account. This policy also gives Lambda the `s3:ListBucket` permission it needs to use an S3 bucket as a destination.
 
+Adapted (not in the official docs): the `{{ }}` highlighting braces around the account ID are removed so that the policy is valid JSON.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -150,9 +152,9 @@ To add a permissions policy to your function's execution role using the AWS Mana
 
    ```
    aws iam put-role-policy \
-   --role-name my_lambda_role \
+   --role-name {{my_lambda_role}} \
    --policy-name LambdaS3DestinationPolicy \
-   --policy-document file://my_policy.json
+   --policy-document file://{{my_policy.json}}
    ```
 
 #### Example Amazon SNS and Amazon SQS invocation record
@@ -192,6 +194,8 @@ You can use this information to retrieve the affected records from the stream fo
 
 The following example shows what Lambda sends to an Amazon S3 bucket for a failed Kinesis event source invocation. In addition to all of the fields from the previous example for SQS and SNS destinations, the `payload` field contains the original invocation record as an escaped JSON string.
 
+Adapted (not in the official docs): the `// Only available in S3` comment after the `payload` field is removed so that the record is valid JSON.
+
 ```json
 {
     "requestContext": {
@@ -229,7 +233,7 @@ aws/lambda/<ESM-UUID>/<shardID>/YYYY/MM/DD/YYYY-MM-DDTHH.MM.SS-<Random UUID>
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` (required for Kinesis) and the `{{ }}` highlighting braces are removed from the JSON and shell examples, and the `// Only available in S3` comment is removed from the JSON record (it applies to the `payload` field, which is only available for S3 destinations).
+- Adapted from the official docs: `--starting-position LATEST` is added to `create-event-source-mapping` (required for Kinesis) (the `StartingPosition` parameter in the AWS Lambda CreateEventSourceMapping API reference, https://docs.aws.amazon.com/lambda/latest/api/API_CreateEventSourceMapping.html, retrieved 2026-12-06, is "Required for Amazon Kinesis and Amazon DynamoDB Stream event sources") and the `{{ }}` highlighting braces are removed from the JSON policy example, and the `// Only available in S3` comment is removed from the JSON record (it applies to the `payload` field, which is only available for S3 destinations).
 
 ## Related
 
