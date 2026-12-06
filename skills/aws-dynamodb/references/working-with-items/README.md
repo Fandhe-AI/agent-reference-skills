@@ -2,8 +2,8 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Working with items and attributes in DynamoDB |  | [workingwithitems.md](./workingwithitems.md) |
-| Using expressions in DynamoDB |  | [expressions.md](./expressions.md) |
+| Working with items and attributes in DynamoDB | In Amazon DynamoDB, an *item* is a collection of attributes. | [workingwithitems.md](./workingwithitems.md) |
+| Using expressions in DynamoDB | In Amazon DynamoDB, you can use *expressions* to specify which attributes to read from an item, write data when a condition is met, specify how to update an item, define queries and filter the results of a query. | [expressions.md](./expressions.md) |
 | Referring to item attributes when using expressions in DynamoDB | Learn the basics of specifying item attributes in an expression in Amazon DynamoDB when you need to specify a condition that must be met for an operation to complete. | [expressions-attributes.md](./expressions-attributes.md) |
 | Expression attribute names (aliases) in DynamoDB | When querying or scanning in Amazon DynamoDB, use an expression attribute name, a placeholder used as an alternative to an actual attribute name in an expression. | [expressions-expressionattributenames.md](./expressions-expressionattributenames.md) |
 | Using expression attribute values in DynamoDB | If you need to compare an attribute with a value in a DynamoDB that you might not know until runtime, define an expression attribute value as a placeholder for an actual value. | [expressions-expressionattributevalues.md](./expressions-expressionattributevalues.md) |
@@ -19,7 +19,7 @@
 | Paginating table query results in DynamoDB | Learn to use pagination when querying Amazon DynamoDB tables. | [query-pagination.md](./query-pagination.md) |
 | Other aspects of working with the Query operation in DynamoDB | Learn how to limit the number of items returned, to receive a count of the number of items returned, to find out how many capacity units were consumed in the query, and how to receive strongly consistent reads if desired. | [query-other.md](./query-other.md) |
 | Scanning tables in DynamoDB | If you need to search in any item's attribute in a DynamoDB table, use a scan to examine all data in the entire table. | [scan.md](./scan.md) |
-| PartiQL - a SQL-compatible query language for Amazon DynamoDB |  | [ql-reference.md](./ql-reference.md) |
+| PartiQL - a SQL-compatible query language for Amazon DynamoDB | Amazon DynamoDB supports [PartiQL](https://partiql.org/), a SQL-compatible query language, to select, insert, update, and delete data in Amazon DynamoDB. | [ql-reference.md](./ql-reference.md) |
 | Getting started with PartiQL for DynamoDB | Use PartiQL for DynamoDB using the console, AWS CLI, or API. | [ql-gettingstarted.md](./ql-gettingstarted.md) |
 | PartiQL data types for DynamoDB | Explore the supported data types, with examples of each, for the DynamoDB implementation of the PartiQL query language. | [ql-reference-data-types.md](./ql-reference-data-types.md) |
 | PartiQL select statements for DynamoDB | Learn about the SELECT statement when using PartiQL query language for DynamoDB. | [ql-reference-select.md](./ql-reference-select.md) |

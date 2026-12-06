@@ -189,7 +189,7 @@ For applications that need to read or write multiple items, DynamoDB provides th
 
 The batch operations are essentially wrappers around multiple read or write requests. For example, if a `BatchGetItem` request contains five items, DynamoDB performs five `GetItem` operations on your behalf. Similarly, if a `BatchWriteItem` request contains two put requests and four delete requests, DynamoDB performs two `PutItem` and four `DeleteItem` requests.
 
-In general, a batch operation does not fail unless *all* the requests in the batch fail. For example, suppose that you perform a `BatchGetItem` operation, but one of the individual `GetItem` requests in the batch fails. In this case, `BatchGetItem` returns the keys and data from the `GetItem` request that failed. The other `GetItem` requests in the batch are not affected.
+In general, a batch operation does not fail unless *all* the requests in the batch fail. For example, suppose that you perform a `BatchGetItem` operation, but one of the individual `GetItem` requests in the batch fails. In this case, `BatchGetItem` returns the items that were read successfully in `Responses` and the keys that were not processed in `UnprocessedKeys`, which you should retry. The other `GetItem` requests in the batch are not affected.
 
 #### BatchGetItem
 
@@ -419,6 +419,7 @@ For storage billing purposes, each item includes a per-item storage overhead tha
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CapacityUnitCalculations.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CapacityUnitCalculations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "DynamoDB item sizes and formats" (decision 2026-12-02).
 - Adapted (not in the official docs): the source says "(3 bytes) *"; changed to "(3 bytes)*" (the space inside the closing emphasis marker is removed, MD037).
 - Images of the source page are not reproduced.
+- Corrected from the official docs: the source says "returns the keys and data from the `GetItem` request that failed"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-1.md`) shows that the keys of unread items are returned in `UnprocessedKeys` and that you should retry the batch operation on those items.
 
 ## Related
 

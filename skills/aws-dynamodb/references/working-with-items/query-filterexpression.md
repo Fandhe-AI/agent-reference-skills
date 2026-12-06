@@ -19,10 +19,12 @@ The syntax for a filter expression is similar to that of a key condition express
 **Example**
 The following AWS CLI example queries the `Thread` table for a particular `ForumName` (partition key) and `Subject` (sort key). Of the items that are found, only the most popular discussion threads are returned—in other words, only those threads with more than a certain number of `Views`.
 
+Adapted (not in the official docs): the key condition expression uses the function form `begins_with(Subject, :sub)` instead of the invalid infix form.
+
 ```
 aws dynamodb query \
     --table-name Thread \
-    --key-condition-expression "ForumName = :fn and Subject begins_with :sub" \
+    --key-condition-expression "ForumName = :fn and begins_with(Subject, :sub)" \
     --filter-expression "#v >= :num" \
     --expression-attribute-names '{"#v": "Views"}' \
     --expression-attribute-values file://values.json
@@ -44,6 +46,7 @@ Note that `Views` is a reserved word in DynamoDB (see [Reserved words in DynamoD
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the AWS CLI example uses `begins_with(Subject, :sub)` (source: `Subject begins_with :sub`), the function syntax that DynamoDB expressions require.
 
 ## Related
 

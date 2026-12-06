@@ -72,10 +72,13 @@ export const queryFiltered = async (tableName, primaryKey, region = 'us-east-1')
 **SDK for Python (Boto3)**
 Query Filtered Expression to gather TTL items in a DynamoDB table using AWS SDK for Python (Boto3).
 
+Adapted (not in the official docs): imported `Key` and `Attr` from `boto3.dynamodb.conditions` and used them in place of `dynamodb.conditions`, because a boto3 resource object has no `conditions` attribute.
+
 ```python
 from datetime import datetime
 
 import boto3
+from boto3.dynamodb.conditions import Attr, Key
 
 
 def query_dynamodb_items(table_name, partition_key):
@@ -101,8 +104,8 @@ def query_dynamodb_items(table_name, partition_key):
         #    FilterExpression=boto3.dynamodb.conditions.Attr('expireAt').gt(current_time)
         # )
         response = table.query(
-            KeyConditionExpression=dynamodb.conditions.Key("partitionKey").eq(partition_key),
-            FilterExpression=dynamodb.conditions.Attr("expireAt").gt(current_time),
+            KeyConditionExpression=Key("partitionKey").eq(partition_key),
+            FilterExpression=Attr("expireAt").gt(current_time),
         )
 
         # Print the items that are not expired
@@ -181,8 +184,10 @@ export const updateItemConditional = async (tableName, partitionKey, sortKey, re
 **SDK for Python (Boto3)**
 Update TTL on on an existing DynamoDB Item in a table, with a condition.
 
+Adapted (not in the official docs): the condition now compares `expireAt` with the current epoch time (`:val2`) instead of a time 90 days in the future, as described in the text above; the unused `timedelta` import was removed.
+
 ```python
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import boto3
 from botocore.exceptions import ClientError
@@ -203,8 +208,8 @@ def update_dynamodb_item_ttl(table_name, region, primary_key, sort_key, ttl_attr
         dynamodb = boto3.resource("dynamodb", region_name=region)
         table = dynamodb.Table(table_name)
 
-        # Generate updated TTL in epoch second format
-        updated_expiration_time = int((datetime.now() + timedelta(days=90)).timestamp())
+        # Get the current time in epoch second format
+        current_time = int(datetime.now().timestamp())
 
         # Define the update expression for adding/updating a new attribute
         update_expression = "SET newAttribute = :val1"
@@ -213,7 +218,7 @@ def update_dynamodb_item_ttl(table_name, region, primary_key, sort_key, ttl_attr
         condition_expression = "expireAt > :val2"
 
         # Define the expression attribute values
-        expression_attribute_values = {":val1": ttl_attribute, ":val2": updated_expiration_time}
+        expression_attribute_values = {":val1": ttl_attribute, ":val2": current_time}
 
         response = table.update_item(
             Key={"primaryKey": primary_key, "sortKey": sort_key},
@@ -275,6 +280,8 @@ The following JSON shows the relevant portion of a single streams record:
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ttl-expired-items.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): the Python query example imports `Key` and `Attr` from `boto3.dynamodb.conditions` (source: `dynamodb.conditions.Key` / `dynamodb.conditions.Attr` on the resource object, which has no `conditions` attribute).
+- Adapted (not in the official docs): the Python conditional update compares `expireAt` with the current epoch time (source: a time 90 days from now), which matches the page text "checks whether the expiration time is greater than the current time".
 
 ## Related
 

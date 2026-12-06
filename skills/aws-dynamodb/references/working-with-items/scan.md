@@ -82,7 +82,7 @@ Ordinarily, the AWS CLI handles pagination automatically. However, in this examp
 > [!NOTE]
 > Your pagination results will also differ based on the input parameters you pass.
 > Using `aws dynamodb scan --table-name Prices --max-items 1` returns a `NextToken`
-> Using `aws dynamodb scan --table-name Prices --limit 1` returns a `LastEvaluatedKey`.
+> Using `aws dynamodb scan --table-name Prices --limit 1 --no-paginate` returns a `LastEvaluatedKey`.
 > Also be aware that using `--starting-token` in particular requires the `NextToken` value.
 
 If you run the example, the first response from DynamoDB looks similar to the following.
@@ -145,7 +145,7 @@ DynamoDB calculates the number of read capacity units consumed based on the numb
 
 A `Scan` operation performs eventually consistent reads, by default. This means that the `Scan` results might not reflect changes due to recently completed `PutItem` or `UpdateItem` operations. For more information, see [DynamoDB read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html).
 
-If you require strongly consistent reads, as of the time that the `Scan` begins, set the `ConsistentRead` parameter to `true` in the `Scan` request. This ensures that all of the write operations that completed before the `Scan` began are included in the `Scan` response.
+If you require strongly consistent reads of each item as the `Scan` iterates through the items, set the `ConsistentRead` parameter to `true` in the `Scan` request. Strong consistency only relates to the consistency of the read at the item level; DynamoDB does not provide snapshot isolation for a `Scan` with `ConsistentRead` set to `true`.
 
 Setting `ConsistentRead` to `true` can be useful in table backup or replication scenarios, in conjunction with [DynamoDB Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html). You first use `Scan` with `ConsistentRead` set to true to obtain a consistent copy of the data in the table. During the `Scan`, DynamoDB Streams records any additional write activity that occurs on the table. After the `Scan` is complete, you can apply the write activity from the stream to the table.
 
@@ -181,6 +181,8 @@ The values for `Segment` and `TotalSegments` apply to individual `Scan` requests
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Images of the source page are not reproduced.
 - Adapted (not in the official docs): the source says "./Streams.html"; changed to the absolute URL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html because the Markdown twin left a relative link.
+- Corrected from the official docs: the source says "strongly consistent reads, as of the time that the `Scan` begins, set the `ConsistentRead` parameter to `true` in the `Scan` request. This ensures that all of the write operations that completed before the `Scan` began are included in the `Scan` response."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json (retrieved 2026-12-06; bundled in this skill's `references/api/dynamodb/operations-2.md`) shows "Strong consistency only relates to the consistency of the read at the item level." and "DynamoDB does not provide snapshot isolation for a scan operation when the `ConsistentRead` parameter is set to true."
+- Corrected from the official docs: the source says "--limit 1`"; the AWS CLI help for `aws dynamodb scan` (AWS CLI v2, retrieved 2026-12-06) states that automatic pagination is disabled with `--no-paginate` so that only one call is made for the first page of results, so `--limit 1 --no-paginate` returns a `LastEvaluatedKey`.
 
 ## Related
 

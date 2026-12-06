@@ -20,6 +20,8 @@ The following code examples show how to create an item with TTL.
 
 **SDK for JavaScript (v3)**
 
+Adapted (not in the official docs): removed the `ProvisionedThroughput` parameter from `PutItemCommand`, which `PutItem` does not accept.
+
 ```javascript
 import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
 
@@ -46,10 +48,6 @@ export function createDynamoDBItem(table_name, region, partition_key, sort_key) 
     const putItemCommand = new PutItemCommand({
         TableName: table_name,
         Item: item,
-        ProvisionedThroughput: {
-            ReadCapacityUnits: 1,
-            WriteCapacityUnits: 1,
-        },
     });
 
     client.send(putItemCommand, function(err, data) {
@@ -71,6 +69,8 @@ export function createDynamoDBItem(table_name, region, partition_key, sort_key) 
 #### Python
 
 **SDK for Python (Boto3)**
+
+Adapted (not in the official docs): renamed the key attribute `primaryKey` to `partitionKey` so that it matches the update example below.
 
 ```python
 from datetime import datetime, timedelta
@@ -99,7 +99,7 @@ def create_dynamodb_item(table_name, region, primary_key, sort_key):
         expiration_time = int((datetime.now() + timedelta(days=90)).timestamp())
 
         item = {
-            "primaryKey": primary_key,
+            "partitionKey": primary_key,
             "sortKey": sort_key,
             "creationDate": current_time,
             "expireAt": expiration_time,
@@ -130,6 +130,8 @@ The following code examples show how to update an item's TTL.
 
 **SDK for JavaScript (v3)**
 
+Adapted (not in the official docs): added `ReturnValues: "ALL_NEW"` to the `UpdateItemCommand` parameters so that `data.Attributes` is returned.
+
 ```javascript
 import { DynamoDBClient, UpdateItemCommand } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
@@ -154,6 +156,7 @@ export const updateItem = async (tableName, partitionKey, sortKey, region = 'us-
             ":c": currentTime,
             ":e": expireAt
         }),
+        ReturnValues: "ALL_NEW",
     };
 
     try {
@@ -226,6 +229,9 @@ The TTL examples discussed in this introduction demonstrate a method to make sur
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-before-you-start.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-before-you-start.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): removed `ProvisionedThroughput` from the JavaScript `PutItemCommand` example because the `PutItem` request has no such parameter.
+- Adapted (not in the official docs): the JavaScript `UpdateItemCommand` example now sets `ReturnValues: "ALL_NEW"`; without it the response has no `Attributes` to unmarshall.
+- Adapted (not in the official docs): the Python create example uses the key attribute name `partitionKey` (source: `primaryKey`) to match the Python update example.
 
 ## Related
 
