@@ -502,7 +502,7 @@ To track and monitor your job, you can also provide a description of up to 256 c
 | Name | Required | Description |
 | --- | --- | --- |
 | Operation | Yes | Specify the operation that you want S3 Batch Operations to run against the objects in the manifest. Each operation type accepts parameters that are specific to that operation. |
-| Manifest | Yes | A *manifest* is an Amazon S3 object list that contains the object keys that you want Amazon S3 to act upon.<br>Regardless of how you specify the objects to work on, the manifest itself must be stored in a general purpose bucket.<br>If your manifest includes a version ID field, you must provide a version ID for all objects in the manifest. |
+| Manifest | No | A *manifest* is an Amazon S3 object list that contains the object keys that you want Amazon S3 to act upon.<br>Regardless of how you specify the objects to work on, the manifest itself must be stored in a general purpose bucket.<br>If your manifest includes a version ID field, you must provide a version ID for all objects in the manifest. |
 | Priority | Yes | Use job priorities to indicate the relative priority of this job to others running in your account. A higher number indicates higher priority.<br>S3 Batch Operations prioritizes jobs according to priority numbers, but strict ordering isn't guaranteed. |
 | RoleArn | Yes | Specify an AWS Identity and Access Management (IAM) role to run the job.<br>The role also needs permissions to read the manifest and write the completion report. |
 | Report | Yes | Specify whether you want S3 Batch Operations to generate a completion report.<br>Completion reports are always encrypted with server-side encryption with Amazon S3 managed keys (SSE-S3). |
@@ -515,6 +515,7 @@ To track and monitor your job, you can also provide a description of up to 256 c
 - Corrected from the official docs: the source says "reports *that"; the closing emphasis marker is moved to "reports* that" (markdownlint MD037).
 - Corrected from the official docs: in the `--manifest-generator` example the source says `SourceBucket` is `amzn-s3-demo-source-bucket`, but the preceding policy grants `s3:DeleteObjectTagging` and `s3:PutInventoryConfiguration` only on `amzn-s3-demo-destination-bucket`, the bucket that contains the objects. The placeholder is changed to `amzn-s3-demo-destination-bucket` so that one bucket is used throughout.
 - Adapted (not in the official docs): the source writes some bucket placeholders in the policy and command examples with doubled braces (`{{{{...}}}}`); they are written as `{{...}}`, like the other placeholders on the page.
+- Corrected from the official docs: the Options / Props table listed Manifest as required (`Yes`); the CreateJob API reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html, retrieved 2026-12-06) gives `Manifest` "Required: No" and states: "Jobs must be created with either a manifest file or a ManifestGenerator, but not both."
 
 ## Related
 
