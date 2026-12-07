@@ -175,6 +175,7 @@ All three are INFO in family `conversation_content`; the body is the scrubbed pa
 - Credential scrubbing for `tool_io`: pattern-based scrubber plus a key-based pass that redacts values under credential-named keys (`password`, `passcode`, `passphrase`, `secret`, `token`, `auth`, `authorization`, `credential`, `cookie`, `pin`, `otp`, `ssn` and compounds, `key` after `api` / `access` / `secret` / `private` / `account`). Metadata-like keys (`token_count`, `token_type`, `api_key_id`, `auth_url`) keep values. Nested objects keep shape; header rows, card fields, and sensitive table columns are redacted; JSON inside text is walked. A document with a redaction exports compact. Details are on the official page.
 - Not recorded for `routine_run`: a run paused on approval and settled by the resumed turn, a run that failed before the Bot ran its turn, a run closed before any turn, and personal (team-less) owner runs.
 - This page condenses the official wire reference; per-attribute edge cases (for example `grok_bot.decision` source semantics and `delegation` known limits) are on the official page.
+- Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Source: https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export/wire (retrieved 2026-12-07)
 
 ## Related

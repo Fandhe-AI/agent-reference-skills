@@ -139,14 +139,14 @@ An example `.mobileconfig` file for macOS:
 
 The example below demonstrates configuration of the `AllowedExtensions` policy. The policy value starts empty in the sample file (no extensions are allowed).
 
-```bash
+```xml
 <key>AllowedExtensions</key>
 <string></string>
 ```
 
 Add the appropriate JSON string defining your policy between the `<string>` tags.
 
-```bash
+```xml
 <key>AllowedExtensions</key>
 <string>{"anysphere": true, "github": true}</string>
 ```
@@ -155,14 +155,14 @@ The `AllowedExtensions` policy accepts a JSON object where: keys can be publishe
 
 For the `AllowedTeamId` policy, add the comma-separated list of team IDs:
 
-```bash
+```xml
 <key>AllowedTeamId</key>
 <string>1,3,7</string>
 ```
 
 For the `NetworkDisableHttp2` policy, use a boolean value to disable HTTP/2:
 
-```bash
+```xml
 <key>NetworkDisableHttp2</key>
 <true/>
 ```
@@ -171,14 +171,14 @@ For the `NetworkDisableHttp2` policy, use a boolean value to disable HTTP/2:
 
 For boolean policies like `WorkspaceTrustEnabled`, use `<true/>` or `<false/>` tags:
 
-```bash
+```xml
 <key>WorkspaceTrustEnabled</key>
 <false/>
 ```
 
 Or to enable the feature:
 
-```bash
+```xml
 <key>WorkspaceTrustEnabled</key>
 <true/>
 ```
@@ -187,7 +187,7 @@ Or to enable the feature:
 
 The `UpdateMode` policy controls how Grok Build handles automatic updates. This is useful for organizations that want to control when and how updates are deployed. Available values are in the UpdateMode values table below. To disable automatic updates:
 
-```bash
+```xml
 <key>UpdateMode</key>
 <string>none</string>
 ```
@@ -196,7 +196,7 @@ The `UpdateMode` policy controls how Grok Build handles automatic updates. This 
 
 The `WorkspaceTrustEnabled` policy controls whether [Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) is enabled. When enabled, Grok Build prompts users to choose between normal or restricted mode for new workspaces. Use a boolean value:
 
-```bash
+```xml
 <key>WorkspaceTrustEnabled</key>
 <true/>
 ```
@@ -205,7 +205,7 @@ The `WorkspaceTrustEnabled` policy controls whether [Workspace Trust](https://co
 
 The `ExtensionGalleryServiceUrl` policy configures the extension marketplace URL. This is useful for organizations that want to use a custom extension marketplace or mirror. Set the URL as a string value:
 
-```bash
+```xml
 <key>ExtensionGalleryServiceUrl</key>
 <string>https://marketplace.example.com</string>
 ```

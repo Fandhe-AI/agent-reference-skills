@@ -28,6 +28,8 @@ fi
 
 Hook that scans file contents for GitHub API keys and blocks access if found:
 
+Adapted (not in the official docs): the hook exits `0` after printing the deny response instead of `exit 3`; Grok Build reads the JSON only on exit `0`, and any code other than `0` or `2` is a hook failure that lets the action proceed.
+
 ```bash
 #!/bin/bash
 input=$(cat)
@@ -39,11 +41,13 @@ if echo "$content" | grep -qE 'gh[ps]_[A-Za-z0-9]{36}'; then
   "permission": "deny"
 }
 EOF
-    exit 3
+    exit 0
 fi
 ```
 
 Hooks-based DLP, before prompt submission:
+
+Adapted (not in the official docs): the hook exits `0` after printing the `"continue": false` response instead of `exit 1`, for the same reason (exit `1` is a hook failure and the prompt is sent).
 
 ```bash
 #!/bin/bash
@@ -58,7 +62,7 @@ if echo "$prompt" | grep -qE 'api[_-]?key.*[A-Za-z0-9]{32}'; then
   "userMessage": "Prompt contains what looks like an API key. Remove it and try again."
 }
 EOF
-    exit 1
+    exit 0
 fi
 
 # Allow if no sensitive data found
@@ -131,6 +135,7 @@ chmod 700 /etc/app/secrets
 - Rules, commands, hooks, MCP, sandboxing and approvals here are Grok Build features, distinct from Claude Code (anthropic-claude-code-extend, anthropic-claude-code-admin), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Adapted from the official docs: the third-party DLP hook in the source interpolates `$content` (file contents) and `$violation` directly into JSON strings, which produces invalid JSON for content containing quotes or newlines; the request body and the deny response are built with `jq -n --arg` instead.
+- Adapted from the official docs: the GitHub-key scan hook ends with `exit 3` and the prompt DLP hook with `exit 1` after printing the block response. The hooks page (https://docs.grok.com/build/agents-window/hooks) says exit `0` uses the JSON output, exit `2` blocks the action, and other codes are a hook failure where the action proceeds (fail-open by default), so with the source exit codes the secret is still read or sent. Both examples exit `0` so the deny / `continue: false` response is applied.
 - Omitted: the "after code generation" DLP example that posts to `https://dlp.yourcompany.com/scan` (see the official page).
 - Source: https://docs.grok.com/build/agents-window/enterprise/llm-safety-and-controls (retrieved 2026-12-07)
 

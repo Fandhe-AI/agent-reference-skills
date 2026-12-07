@@ -10,13 +10,21 @@ Service accounts are non-human accounts (Enterprise plan) that let teams automat
 
 Use the service account API key in the `Authorization` header for the Cloud Agents API:
 
+Adapted (not in the official docs): the request uses the Cloud Agents API v1 contract (`POST /v1/agents` with `prompt.text` and `repos[].url`) instead of the source's `POST /agents` with a `repo` string and a string `prompt`, which matches neither v1 nor v0.
+
 ```bash
-curl -X POST https://api.cursor.com/agents \
+curl -X POST https://api.cursor.com/v1/agents \
   -H "Authorization: Bearer YOUR_SERVICE_ACCOUNT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "repo": "owner/repo",
-    "prompt": "Implement the feature described in issue #123"
+    "prompt": {
+      "text": "Implement the feature described in issue #123"
+    },
+    "repos": [
+      {
+        "url": "https://github.com/owner/repo"
+      }
+    ]
   }'
 ```
 
@@ -47,6 +55,7 @@ cursor-agent worker --pool start
 ## Notes
 
 - Adapted from the official docs: the install one-liner (`curl ... | bash`) is split into download, inspect, and run steps.
+- Adapted from the official docs: the service accounts page posts `{"repo": "owner/repo", "prompt": "..."}` to `https://api.cursor.com/agents`; the Cloud Agents API v1 reference (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints) defines `POST /v1/agents` with `prompt.text` (object) and `repos[].url` (required repository URL), and v0 uses `/v0/agents` with object `prompt` and `source`. The example keeps the service-account Bearer header and the prompt text and uses the v1 body.
 
 - Key features: no extra seat; usage counts against the team pool and appears in analytics and billing; cloud agent runs initiated by service accounts are visible to all team admins.
 - Repository access: a key can start cloud agent runs only on repositories in its scope that are authorized via the Cursor GitHub App; the GitHub integration must be connected at the team level (Grok Dashboard -> Settings -> Integrations), otherwise service accounts can't start runs.
