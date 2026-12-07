@@ -26,14 +26,14 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
   - Antigravity SDK: v0.1.24（2026-11-16）
   - Antigravity IDE: v2.10.0（2026-12-04）
   - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.0（2026-11-19）。Zed・Xcode は `changelog-ide-extensions.md` を参照
-- 後継関係: Gemini CLI からの移行は `references/migration/gemini-cli-migration.md`（`agy plugin import gemini`、skills パスは `.gemini/skills/` → `.agents/skills/`、MCP は `mcp_config.json` に分離）（`migration` は後続 PR で投入）
+- 後継関係: Gemini CLI からの移行は `references/migration/gemini-cli-migration.md`（`agy plugin import gemini`、skills パスは `.gemini/skills/` → `.agents/skills/`、MCP は `mcp_config.json` に分離）
 
 ## 他スキルとの使い分け
 
 - `google-gemini-cli` — 前身の Gemini CLI（`gemini` コマンド、企業向け保守モード）。Antigravity CLI（`agy`）側は本スキルが担当。移行ページの記載: `GEMINI.md` / `AGENTS.md` のルールは両 CLI で共通、Gemini CLI の extensions は Antigravity の plugins に対応、MCP 設定は `settings.json` から `mcp_config.json` へ分離、ワークスペースの skills は `.gemini/skills/` から `.agents/skills/` へ移す
 - `google-gemini-api` — Gemini Developer API・`GEMINI_API_KEY`・Google GenAI SDK の API 本体。Antigravity から Gemini API キーを使う設定（`references/get-started/authenticate-cli-gemini-api-key.md` 等）のみ本スキル
 - `anthropic-claude-code` / `anthropic-claude-code-extend` / `anthropic-claude-code-admin` / `anthropic-agent-sdk` — Claude Code と Claude Agent SDK は別製品。Antigravity の skills・MCP・hooks・subagents は Antigravity 独自の仕組みで、`SKILL.md` の形式と `.agents/skills/` のパスは重なるが別物として扱われる（`references/get-started/overview.md`、`references/customize/skill-locations.md` の記載）。Claude Code からの取り込みは `references/migration/` を参照（`customize` は後続 PR で投入）
-- `openai-codex` / `openai-agents` — OpenAI Codex CLI と OpenAI Agents SDK は別製品。Codex 設定の取り込みは `references/migration/import-from-codex.md`（`migration` は後続 PR で投入）
+- `openai-codex` / `openai-agents` — OpenAI Codex CLI と OpenAI Agents SDK は別製品。Codex 設定の取り込みは `references/migration/import-from-codex.md`
 - `opencode-usage` — OpenCode は別製品
 - `hermes-agent` — Hermes Agent は別製品
 - `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Antigravity から MCP サーバーへ接続する設定・運用と SDK 側の MCP 設定のみ
@@ -50,9 +50,13 @@ skills/google-antigravity/
       README.md
     app-agent/              # 33 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows ほか
       README.md
+    cli/                    # 45 ページ: headless*, acp, reference-*, command-*, conversations, modes, statusline
+      README.md
     ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
       README.md
     learn/                  # 6 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, build-3d-browser-world
+      README.md
+    migration/              # 9 ページ: import-from-claude-code / codex / cursor, gemini-cli-migration, workflows-to-skills
       README.md
 ```
 
@@ -77,8 +81,12 @@ skills/google-antigravity/
 | App の artifacts・implementation plan・walkthrough・review changes・browser 操作を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
 | swarm / teamwork・fork・boost・sidecars・projects・dynamic workflows を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
 | remote agents・remote control・SSH・voice mode・Jupyter notebooks を設定したい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| `agy` のフラグ・サブコマンド・スラッシュコマンド・keybindings・settings を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
+| headless mode・ACP・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
+| `/goal` `/schedule` `/compact` `/btw` 等の CLI コマンドを知りたい | cli | [references/cli/README.md](references/cli/README.md) |
 | VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse / Android Studio の拡張を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
 | IDE 側の agent side panel・Tab (Supercomplete / Tab-to-Jump)・browser・ACP・allowlist / denylist を設定したい | ide | [references/ide/README.md](references/ide/README.md) |
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
+| Gemini CLI・Claude Code・Codex・Cursor の設定を Antigravity へ移行したい | migration | [references/migration/README.md](references/migration/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `cli`・`customize`・`migration`・`sdk`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `customize`・`sdk`・`samples`・`scripts`。
