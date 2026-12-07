@@ -59,15 +59,13 @@ Adapted (not in the official docs): the sample `apiKey` value in this response i
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | string | required | Human-readable name for the API key. Should not be empty. |
-| `acls` | array\<string> | — | By default API keys don't have access to anything. In order to actually use an API key, you must grant it access to (1) endpoints and (2) models. Access is granted via strings of the form \`api-key:endpoint:\[endpoint name]\` and \`api-key:model:\[model name]\` where \`endpoint name\` and \`model name\` can be retrieved via the \`/auth/teams/\{team\_id}/endpoints\` and \`/auth/teams/\{team\_id}/models\` endpoints respectively. ACLs also support wildcards. If you want to create an API key that has access to all models and endpoints, then add the two ACLs \`api-key:endpoint:\*\` and \`api-key:model:\*\`. |
+| `acls` | array\<string> | — | By default API keys don't have access to anything. In order to actually use an API key, you must grant it access to (1) endpoints and (2) models. Access is granted via strings of the form `api-key:endpoint:[endpoint name]` and `api-key:model:[model name]` where `endpoint name` and `model name` can be retrieved via the `/auth/teams/{team_id}/endpoints` and `/auth/teams/{team_id}/models` endpoints respectively. ACLs also support wildcards. If you want to create an API key that has access to all models and endpoints, then add the two ACLs `api-key:endpoint:*` and `api-key:model:*`. |
 | `qps` | integer | — | If set, the API key is limited to performing this number of queries per second. |
 | `qpm` | integer | — | If set, the API key is limited to performing this number of queries per minute. |
 | `tpm` | string | — | If set, the API key is limited to producing/consuming the set number of tokens per minute. The limiter engages when the limit is strictly exceeded. In-flight requests that cause the limit to get exceeded will not be aborted. |
 | `expireTime` | string | — | Expiration time for the API key. If set and in the past, the key is rejected. |
 
 ### Response Body (API key object)
-
-This object is shared by the create, update and rotate responses and by `apiKeys[]` in the list response.
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -84,10 +82,11 @@ This object is shared by the create, update and rotate responses and by `apiKeys
 | `qps` | integer | — | If set, this API key can only perform the stated number of requests per second. |
 | `qpm` | integer | — | If set, this API key can only perform the stated number of requests per minute. |
 | `tpm` | string | — | If set, the API key is limited to producing/consuming the set number of tokens per minute. The limiter engages when the limit is strictly exceeded. In-flight requests that cause the limit to get exceeded will not be aborted. |
-| `aclStrings` | array\<string> | — | The permissions the API key has. By default, API keys don't have any permissions, which means all requests fail if this field is empty. There are two kind of permissions users can grant: (1) endpoints and (2) models via the \`api-key:endpoint:\[endpoint name]\` and \`api-key:model:\[model name]\` ACLs. If you want to grant access to specific endpoints and ACLs, you can use the corresponding \`/endpoints\` and \`/models\` endpoints to retrieve possible values for \`endpoint name\` and \`model name\`. If you want to create an API key that has access to all endpoints and models, you can use the wildcard ACLs \`api-key:endpoint:\*\` and \`api-key:model:\*\`. |
+| `aclStrings` | array\<string> | — | The permissions the API key has. By default, API keys don't have any permissions, which means all requests fail if this field is empty. There are two kind of permissions users can grant: (1) endpoints and (2) models via the `api-key:endpoint:[endpoint name]` and `api-key:model:[model name]` ACLs. If you want to grant access to specific endpoints and ACLs, you can use the corresponding `/endpoints` and `/models` endpoints to retrieve possible values for `endpoint name` and `model name`. If you want to create an API key that has access to all endpoints and models, you can use the wildcard ACLs `api-key:endpoint:*` and `api-key:model:*`. |
 
 ## Notes
 
+- Response Body (API key object): this object is shared by the create, update and rotate responses and by `apiKeys[]` in the list response.
 - Uses `https://management-api.x.ai` with a Management API key (see [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) for a curl example). This is a different key from the inference API key returned by [api-key-get.md](./api-key-get.md).
 - The page [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) shows the same call with `qps`, `qpm` and `tpm` set.
 - This is the xAI Grok API, not the Groq inference service.

@@ -41,8 +41,8 @@ Response example:
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `apiKeyId` | string | — | ID of this key. |
-| `teamId` | string | — | \[DEPRECATED] Use scope and scope\_id instead. ID of the team on whose behalf the key can act. |
-| `scope` | "SCOPE\_UNSPECIFIED" \| "SCOPE\_TEAM" \| "SCOPE\_ORGANIZATION" | — | Scope the key is associated with. |
+| `teamId` | string | — | [DEPRECATED] Use scope and scope_id instead. ID of the team on whose behalf the key can act. |
+| `scope` | "SCOPE_UNSPECIFIED" \| "SCOPE_TEAM" \| "SCOPE_ORGANIZATION" | — | Scope the key is associated with. |
 | `scopeId` | string | — | ID of the scope the key is associated with. |
 | `ownerUserId` | string | — | ID of the user who owns this key. |
 | `createTime` | string | — | Time when the key was created. |
@@ -59,8 +59,8 @@ Response example:
 - The example response spells the redacted key field `reactedApiKey` while the schema lists `redactedApiKey`; reproduced as published.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
+- See also: management-overview.md (https://docs.grok.com/developers/rest-api-reference/management)
 
 ## Related
 
 - [auth-api-keys-create.md](./auth-api-keys-create.md)
-- [management-overview.md](https://docs.grok.com/developers/rest-api-reference/management)

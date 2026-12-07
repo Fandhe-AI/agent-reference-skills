@@ -4,7 +4,7 @@ source: https://docs.grok.com/developers/rest-api-reference/management/audit
 
 # GET /audit/teams/{filter.teamId}/model-events
 
-List model audit events (API endpoint for GET requests to /audit/teams/\{filter.teamId}/model-events).
+List model audit events (API endpoint for GET requests to /audit/teams/{filter.teamId}/model-events).
 
 ## Signature / Usage
 
@@ -60,7 +60,7 @@ Response example:
 | `filter.requestIds` | array\<string> | — | — |
 | `pageSize` | integer | — | — |
 | `cursor` | string | — | — |
-| `orderBy` | "TIME\_ASCENDING" \| "TIME\_DESCENDING" | — | — |
+| `orderBy` | "TIME_ASCENDING" \| "TIME_DESCENDING" | — | — |
 
 ### Response Body
 

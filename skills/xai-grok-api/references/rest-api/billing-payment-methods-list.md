@@ -64,7 +64,7 @@ Response example:
 | `paymentMethods[].paymentMethodId` | string | — | — |
 | `paymentMethods[].billingInfo` | object | — | Billing info. Same fields as the `billingInfo` object in [billing-info-get.md](./billing-info-get.md). |
 | `paymentMethods[].cardDetails` | object | — | A redacted version of card details. The actual card details are handled by third-party payment providers. |
-| `paymentMethods[].cardDetails.brand` | string | — | Card brand. Can be \`amex\`, \`diners\`, \`discover\`, \`eftpos\_au\`, \`jcb\`, \`mastercard\`, \`unionpay\`, \`visa\`, or \`unknown\`. |
+| `paymentMethods[].cardDetails.brand` | string | — | Card brand. Can be `amex`, `diners`, `discover`, `eftpos_au`, `jcb`, `mastercard`, `unionpay`, `visa`, or `unknown`. |
 | `paymentMethods[].cardDetails.expMonth` | string | — | Two-digit number representing the card's expiration month. |
 | `paymentMethods[].cardDetails.expYear` | string | — | Four-digit number representing the card's expiration year. |
 | `paymentMethods[].cardDetails.last4` | string | — | The last four digits of the card. |

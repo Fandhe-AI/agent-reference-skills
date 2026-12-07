@@ -45,7 +45,7 @@ Response example:
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `spendingLimits` | object | — | Postpaid monthly spending limit. Override might not exist, hence optional (actually, this comes from &#x20;either default hard\_spending\_limit override or monthly &#x20;hard\_spending\_limit override). |
+| `spendingLimits` | object | — | Postpaid monthly spending limit. Override might not exist, hence optional (actually, this comes from either default hard_spending_limit override or monthly hard_spending_limit override). |
 | `spendingLimits.hardSlOverride` | object | — | Representation of USD Cents: `val` (string). |
 | `spendingLimits.hardSlAuto` | object | — | Representation of USD Cents: `val` (string). |
 | `spendingLimits.effectiveHardSl` | object | — | Representation of USD Cents: `val` (string). |

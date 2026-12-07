@@ -107,14 +107,14 @@ Response example:
 | `invoices[].invoiceId` | string | — | The Invoice ID. |
 | `invoices[].invoiceNumber` | string | — | The Invoice number. |
 | `invoices[].createTime` | string | — | The creation time of the invoice. |
-| `invoices[].invoiceStatus` | "INVALID" \| "PENDING" \| "PAID" \| "WILL\_NEVER\_BE\_CHARGED" \| "FAILED" | — | Charging status of the invoice. |
+| `invoices[].invoiceStatus` | "INVALID" \| "PENDING" \| "PAID" \| "WILL_NEVER_BE_CHARGED" \| "FAILED" | — | Charging status of the invoice. |
 | `invoices[].firstDesiredNextCycleTs` | string | — | When customer is expected to be charged. |
 | `invoices[].chargerAttempts` | array\<object> | — | Fields: `ticket` (integer), `successful` (boolean), `paymentMethodId` (string, The payment method that was tried in this attempt). |
 | `invoices[].lines` | array\<object> | — | List of items composing the invoice. |
 | `invoices[].lines[].clusterName` | string | — | The cluster on which the resource is consumed. |
 | `invoices[].lines[].description` | string | — | The description of the line item. |
 | `invoices[].lines[].unitType` | string | — | The unit in which the price is measured. |
-| `invoices[].lines[].unitPrice` | string | — | The price per unit in ticks of 1e-10 USD (1/100\_000\_000 USD cents). |
+| `invoices[].lines[].unitPrice` | string | — | The price per unit in ticks of 1e-10 USD (1/100_000_000 USD cents). |
 | `invoices[].lines[].numUnits` | string | — | The number of units. |
 | `invoices[].lines[].amount` | string | — | Total amount of the line item (USD cents). |
 | `invoices[].subtotal` | string | — | — |

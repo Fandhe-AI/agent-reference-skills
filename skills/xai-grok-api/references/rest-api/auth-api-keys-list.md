@@ -46,7 +46,7 @@ Response example:
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `pageSize` | integer | — | Control page size for result. It None, result is returned as one page. |
-| `paginationToken` | string | — | Pagination token received from a previous call when using pagination. Set to \`undefined\` to retrieve the first page. |
+| `paginationToken` | string | — | Pagination token received from a previous call when using pagination. Set to `undefined` to retrieve the first page. |
 | `aclFilters` | array\<string> | — | Optional filter to only return API keys that match the given ACLs. |
 | `activeOnly` | boolean | — | If true, only return non-expired API keys. Defaults to false (return all keys). |
 
@@ -55,7 +55,7 @@ Response example:
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `apiKeys` | array\<object> | — | API keys belonging to the team. Each element is the API key object described in [auth-api-keys-create.md](./auth-api-keys-create.md). |
-| `paginationToken` | string | — | Include this token on a follow-up request to retrieve the next page. If \`undefined\`, this is the last page. |
+| `paginationToken` | string | — | Include this token on a follow-up request to retrieve the next page. If `undefined`, this is the last page. |
 
 ## Notes
 

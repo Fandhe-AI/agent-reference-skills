@@ -4,7 +4,7 @@ source: https://docs.grok.com/developers/rest-api-reference/management/audit
 
 # GET /audit/teams/{teamId}/events
 
-List audit events of a team (API endpoint for GET requests to /audit/teams/\{teamId}/events).
+List audit events of a team (API endpoint for GET requests to /audit/teams/{teamId}/events).
 
 ## Signature / Usage
 
@@ -59,13 +59,13 @@ Response example:
 | `eventFilter.eventId` | string | — | Search for a specific event by id. |
 | `eventTimeFrom` | string | — | Filter events from and/or to certain time (optional). |
 | `eventTimeTo` | string | — | — |
-| `orderBy` | "TIME\_ASCENDING" \| "TIME\_DESCENDING" | — | — |
+| `orderBy` | "TIME_ASCENDING" \| "TIME_DESCENDING" | — | — |
 
 ### Response Body
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `events` | array\<object> | — | Requested events. Ordered by event\_time. |
+| `events` | array\<object> | — | Requested events. Ordered by event_time. |
 | `events[].eventTime` | string | — | — |
 | `events[].eventId` | string | — | Identifier to reference this log. Not bound to anything else in the system. |
 | `events[].description` | string | — | Free form description of the event in English. |
@@ -84,8 +84,8 @@ Response example:
 - Uses `https://management-api.x.ai` with a Management API key.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/audit (retrieved 2026-12-07)
+- See also: management-api-guide.md (https://docs.grok.com/developers/management-api-guide)
 
 ## Related
 
 - [audit-model-events-list.md](./audit-model-events-list.md)
-- [management-api-guide.md](https://docs.grok.com/developers/management-api-guide)

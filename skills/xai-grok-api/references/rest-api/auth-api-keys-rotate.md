@@ -51,7 +51,9 @@ Adapted (not in the official docs): the sample `apiKey` value in this response i
 
 ### Response Body
 
-The response is the API key object described in [auth-api-keys-create.md](./auth-api-keys-create.md).
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| (response body) | object | — | The API key object described in [auth-api-keys-create.md](./auth-api-keys-create.md). |
 
 ## Notes
 

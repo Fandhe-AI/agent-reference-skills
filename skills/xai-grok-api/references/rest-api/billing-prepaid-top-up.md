@@ -62,8 +62,8 @@ Response example:
 | --- | --- | --- | --- |
 | `change` | object | — | Change item on the prepaid credit balance. |
 | `change.teamId` | string | — | The team ID. |
-| `change.changeOrigin` | "INVALID\_ORIGIN" \| "PURCHASE" \| "SPEND" \| "REFUND" \| "MANUAL" \| "AUTO\_PURCHASE" | — | The reason for the change. &#x20;\- PURCHASE: Purchase by user. \`amount\` field will be negative. &#x20;\- SPEND: Spending by user. \`amount\` field will be positive. &#x20;\- REFUND: A refund issued to user. \`amount\` field will be negative. &#x20;\- MANUAL: Can be either positive or negative, performed by xAI staff. &#x20;\- AUTO\_PURCHASE: Can only be negative. |
-| `change.topupStatus` | "INVALID\_STATUS" \| "TO\_GENERATE\_INVOICE" \| "FAILED\_TO\_GEMNERATE\_INVOICE" \| "TO\_CHARGE" \| "FAILED\_TO\_CHARGE" \| "SUCCEEDED" | — | Status of the top up. |
+| `change.changeOrigin` | "INVALID_ORIGIN" \| "PURCHASE" \| "SPEND" \| "REFUND" \| "MANUAL" \| "AUTO_PURCHASE" | — | The reason for the change. - PURCHASE: Purchase by user. `amount` field will be negative. - SPEND: Spending by user. `amount` field will be positive. - REFUND: A refund issued to user. `amount` field will be negative. - MANUAL: Can be either positive or negative, performed by xAI staff. - AUTO_PURCHASE: Can only be negative. |
+| `change.topupStatus` | "INVALID_STATUS" \| "TO_GENERATE_INVOICE" \| "FAILED_TO_GEMNERATE_INVOICE" \| "TO_CHARGE" \| "FAILED_TO_CHARGE" \| "SUCCEEDED" | — | Status of the top up. |
 | `change.amount` | object | — | Representation of USD Cents: `val` (string). |
 | `change.invoiceId` | string | — | Invoice ID. |
 | `change.invoiceNumber` | string | — | Invoice number. |

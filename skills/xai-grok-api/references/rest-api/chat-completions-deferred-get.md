@@ -4,7 +4,7 @@ source: https://docs.grok.com/developers/rest-api-reference/inference/chat-compl
 
 # GET /v1/chat/deferred-completion/{request_id}
 
-Tries to fetch a result for a previously-started deferred completion. Returns \`200 Success\` with the response body, if the request has been completed. Returns \`202 Accepted\` when the request is pending processing.
+Tries to fetch a result for a previously-started deferred completion. Returns `200 Success` with the response body, if the request has been completed. Returns `202 Accepted` when the request is pending processing.
 
 ## Signature / Usage
 
@@ -62,7 +62,9 @@ Response example:
 
 ### Response Body
 
-The response body fields are identical to the Response Body of [chat-completions-create.md](./chat-completions-create.md) (`choices`, `citations`, `created`, `id`, `model`, `object`, `output_files`, `service_tier`, `system_fingerprint`, `usage` and their nested fields).
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| (response body) | object | — | Fields identical to the Response Body of [chat-completions-create.md](./chat-completions-create.md) (`choices`, `citations`, `created`, `id`, `model`, `object`, `output_files`, `service_tier`, `system_fingerprint`, `usage` and their nested fields). |
 
 ## Notes
 

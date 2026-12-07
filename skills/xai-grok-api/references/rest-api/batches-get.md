@@ -43,7 +43,9 @@ Response example:
 
 ### Response Body
 
-The response body fields are identical to the Response Body of [batches-create.md](./batches-create.md).
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| (response body) | object | — | Fields identical to the Response Body of [batches-create.md](./batches-create.md). |
 
 ## Notes
 

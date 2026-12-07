@@ -51,7 +51,7 @@ Response example:
 | `billingInfo.address.line1` | string | — | Address line 1 (e.g., street, PO Box, or company name). |
 | `billingInfo.address.line2` | string | — | Address line 2 (e.g., apartment, suite, unit, or building). |
 | `billingInfo.address.city` | string | — | City, district, suburb, town, or village. |
-| `billingInfo.address.country` | string | — | Two-letter country code (\[ISO 3166-1 alpha-2]\(https://en.wikipedia.org/wiki/ISO\_3166-1\_alpha-2)). |
+| `billingInfo.address.country` | string | — | Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)). |
 | `billingInfo.address.postalCode` | string | — | ZIP or postal code. |
 | `billingInfo.address.state` | string | — | State, county, province, or region. |
 | `billingInfo.email` | string | — | The customer's email. |

@@ -127,17 +127,15 @@ Response example (excerpt of the official example: the first element of the `tim
 | `analyticsRequest.timeRange` | object | — | Allows the user to specify a time range in their local timezone. Because of the way we aggregate logs, we can't rely on UTC timestamps. |
 | `analyticsRequest.timeRange.startTime` | string | — | The from-time in the format YYYY-MM-DD HH:MM:SS. |
 | `analyticsRequest.timeRange.endTime` | string | — | The to-time in the format YYYY-MM-DD HH:MM:SS (not including). |
-| `analyticsRequest.timeRange.timezone` | string | — | The timezone that all timestamps are reported in. The timezone must be represented by the IANA time zone identifier (e.g. America/New\_York). |
-| `analyticsRequest.timeUnit` | "TIME\_UNIT\_INVALID" \| "TIME\_UNIT\_MONTH" \| "TIME\_UNIT\_CALENDAR\_WEEK" \| "TIME\_UNIT\_DAY" \| "TIME\_UNIT\_HOUR" \| "TIME\_UNIT\_QUARTER\_HOUR" \| "TIME\_UNIT\_MINUTE" \| "TIME\_UNIT\_SECOND" \| "TIME\_UNIT\_NONE" | — | Time series are created by aggregating value into buckets we call \`TimeUnit\`. &#x20;\- TIME\_UNIT\_NONE: None means having one single time bucket for all events. This can be used to count total number of events ever for example. |
+| `analyticsRequest.timeRange.timezone` | string | — | The timezone that all timestamps are reported in. The timezone must be represented by the IANA time zone identifier (e.g. America/New_York). |
+| `analyticsRequest.timeUnit` | "TIME_UNIT_INVALID" \| "TIME_UNIT_MONTH" \| "TIME_UNIT_CALENDAR_WEEK" \| "TIME_UNIT_DAY" \| "TIME_UNIT_HOUR" \| "TIME_UNIT_QUARTER_HOUR" \| "TIME_UNIT_MINUTE" \| "TIME_UNIT_SECOND" \| "TIME_UNIT_NONE" | — | Time series are created by aggregating value into buckets we call `TimeUnit`. - TIME_UNIT_NONE: None means having one single time bucket for all events. This can be used to count total number of events ever for example. |
 | `analyticsRequest.values` | array\<object> | — | Name of the fields to aggregate. |
 | `analyticsRequest.values[].name` | string | — | Name of the value to measure. Valid names, and the aggregations each one supports, depend on the endpoint; see the endpoint's request description. |
-| `analyticsRequest.values[].aggregation` | "AGGREGATION\_NONE" \| "AGGREGATION\_SUM" \| "AGGREGATION\_AVG" \| "AGGREGATION\_VAR" \| "AGGREGATION\_STD" \| "AGGREGATION\_MIN" \| "AGGREGATION\_MAX" \| "AGGREGATION\_P50" \| "AGGREGATION\_P90" \| "AGGREGATION\_P99" \| "AGGREGATION\_P999" \| "AGGREGATION\_COUNT" \| "AGGREGATION\_COUNT\_DISTINCT" | — | Each value is an aggregate of the individual values in the time bucket. Note that not every field supports every aggregation method. |
+| `analyticsRequest.values[].aggregation` | "AGGREGATION_NONE" \| "AGGREGATION_SUM" \| "AGGREGATION_AVG" \| "AGGREGATION_VAR" \| "AGGREGATION_STD" \| "AGGREGATION_MIN" \| "AGGREGATION_MAX" \| "AGGREGATION_P50" \| "AGGREGATION_P90" \| "AGGREGATION_P99" \| "AGGREGATION_P999" \| "AGGREGATION_COUNT" \| "AGGREGATION_COUNT_DISTINCT" | — | Each value is an aggregate of the individual values in the time bucket. Note that not every field supports every aggregation method. |
 | `analyticsRequest.groupBy` | array\<string> | — | For each value of the group-by tuple, we return one time series. |
 | `analyticsRequest.filters` | array\<string> | — | All filter conditions are combined using AND. |
 
 ### Daily token usage: `values[].name`
-
-Each value supports only `AGGREGATION_SUM`.
 
 | Value | Measures |
 | --- | --- |
@@ -145,8 +143,6 @@ Each value supports only `AGGREGATION_SUM`.
 | `units` | Tokens for token unit types; other units, such as images or audio seconds, for the rest |
 | `items` | Billing items; one request produces an item for each priced dimension |
 | `transactions` | Requests |
-
-You can group and filter by `unit_type`, `description`, `api_key_id`, `product`, `request_ip`, `user_id`, and `unit_price`. `unit_type` is the token type, such as `Prompt text tokens`, `Cached prompt text tokens`, `Completion text tokens`, or `Reasoning text tokens`. `Prompt text tokens` counts only uncached input; cached input is reported as `Cached prompt text tokens`. `description` is the product name followed by the billed resource, usually the model.
 
 ### Response Body
 
@@ -162,6 +158,7 @@ You can group and filter by `unit_type`, `description`, `api_key_id`, `product`,
 
 ## Notes
 
+- Daily token usage (`values[].name` table): each value supports only `AGGREGATION_SUM`. You can group and filter by `unit_type`, `description`, `api_key_id`, `product`, `request_ip`, `user_id`, and `unit_price`. `unit_type` is the token type, such as `Prompt text tokens`, `Cached prompt text tokens`, `Completion text tokens`, or `Reasoning text tokens`. `Prompt text tokens` counts only uncached input; cached input is reported as `Cached prompt text tokens`. `description` is the product name followed by the billed resource, usually the model.
 - The response has one entry in `timeSeries` for each combination of group values. Its `group` array lists those values in `groupBy` order, so with the curl above the token type comes first and the description second. `dataPoints` has one entry per day in the range, and `values[0]` holds that day's token count.
 - `startTime` and `endTime` use the format `YYYY-MM-DD HH:MM:SS` in the IANA time zone given by `timezone`, which also sets the day boundaries. `endTime` is exclusive.
 - Keep `unit_type` in `groupBy` when you measure `units`. Grouping by `description` alone adds every unit type for a model into one number.
@@ -177,8 +174,8 @@ You can group and filter by `unit_type`, `description`, `api_key_id`, `product`,
 ```json
 "groupBy": ["unit_type", "description", "unit_price"]
 ```
+- See also: management-api-guide.md (https://docs.grok.com/developers/management-api-guide)
 
 ## Related
 
 - [billing-invoices-list.md](./billing-invoices-list.md)
-- [management-api-guide.md](https://docs.grok.com/developers/management-api-guide)

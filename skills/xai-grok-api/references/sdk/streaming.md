@@ -43,7 +43,7 @@ console.log(response.toText());
 
 ## Options / Props
 
-`on()` helper events:
+### `on()` helper events
 
 | Event | Description |
 | --- | --- |

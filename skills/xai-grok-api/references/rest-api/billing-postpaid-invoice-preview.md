@@ -55,7 +55,7 @@ Response example:
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `coreInvoice` | object | — | The invoice object. |
-| `coreInvoice.lines` | array\<object> | — | Line items on the invoice: `clusterName` (The cluster on which the resource is consumed), `description` (The description of the line item), `unitType` (The unit in which the price is measured), `unitPrice` (The price per unit in ticks of 1e-10 USD (1/100\_000\_000 USD cents)), `numUnits` (The number of units), `amount` (Total amount of the line item (USD cents)). |
+| `coreInvoice.lines` | array\<object> | — | Line items on the invoice: `clusterName` (The cluster on which the resource is consumed), `description` (The description of the line item), `unitType` (The unit in which the price is measured), `unitPrice` (The price per unit in ticks of 1e-10 USD (1/100_000_000 USD cents)), `numUnits` (The number of units), `amount` (Total amount of the line item (USD cents)). |
 | `coreInvoice.amountBeforeVatLimited` | object | — | Representation of USD Cents: `val` (string). |
 | `coreInvoice.amountBeforeVatUnlimited` | object | — | Representation of USD Cents: `val` (string). |
 | `coreInvoice.amountBeforeVatLimitedAndUnlimited` | object | — | Representation of USD Cents: `val` (string). |

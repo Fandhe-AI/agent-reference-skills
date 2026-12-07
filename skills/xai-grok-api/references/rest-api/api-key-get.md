@@ -40,7 +40,7 @@ Response example:
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `acls` | array\<string> | required | A list of ACLs authorized with the API key, e.g. \`"api-key:endpoint:\*"\`, \`"api-key:model:\*"\`. |
+| `acls` | array\<string> | required | A list of ACLs authorized with the API key, e.g. `"api-key:endpoint:*"`, `"api-key:model:*"`. |
 | `api_key_blocked` | boolean | required | Indicates whether the API key is blocked. |
 | `api_key_disabled` | boolean | required | Indicates whether the API key is disabled. |
 | `api_key_id` | string | required | ID of the API key. |
@@ -59,8 +59,5 @@ Response example:
 - This endpoint uses an inference API key (`https://api.x.ai`); managing keys uses the Management API with a management key (see [auth-api-keys-create.md](./auth-api-keys-create.md)).
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/other (retrieved 2026-12-07)
-
-## Related
-
-- [tokenize-text.md](https://docs.grok.com/developers/rest-api-reference/inference/other)
-- [overview.md](https://docs.grok.com/developers/rest-api-reference/inference)
+- See also: tokenize-text.md (https://docs.grok.com/developers/rest-api-reference/inference/other)
+- See also: overview.md (https://docs.grok.com/developers/rest-api-reference/inference)

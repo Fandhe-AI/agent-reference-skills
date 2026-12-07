@@ -60,7 +60,7 @@ Response example:
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `limit` | integer \| null | — | Number of elements to return. |
-| `pagination_token` | string \| null | — | Optional page token to retrieve a specific page. Provided by \`pagination\_token\` in \`ListBatchesResponse\`. |
+| `pagination_token` | string \| null | — | Optional page token to retrieve a specific page. Provided by `pagination_token` in `ListBatchesResponse`. |
 
 ### Response Body
 
