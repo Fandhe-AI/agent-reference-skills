@@ -16,7 +16,7 @@ lowercaseHex(SHA-256("<webhook-id>.<webhook-timestamp>.<raw-request-body>"))
 
 Verify the Ed25519 signature over the UTF-8 bytes of that hex digest against an active Origin JWKS key. Reject timestamps more than five minutes from now.
 
-Adapted (not in the official docs): the JWKS fetch checks `response.ok` and rejects the delivery instead of parsing an error body.
+Adapted (not in the official docs): the JWKS fetch checks `response.ok` and rejects the delivery instead of parsing an error body, and the `keys` elements are typed as JWKs (`JsonWebKeyInput["key"]`) rather than as the `JsonWebKeyInput` wrapper.
 
 ```typescript
 import {
@@ -57,7 +57,7 @@ export async function verifyOriginWebhook(
     return false;
   }
   const { keys } = (await keysResponse.json()) as {
-    keys: JsonWebKeyInput[];
+    keys: JsonWebKeyInput["key"][];
   };
 
   return keys.some((jwk) => {
@@ -156,6 +156,7 @@ Events:
 ## Notes
 
 - Adapted from the official docs: the verification example checks the JWKS `response.ok` before reading `keys`.
+- Adapted from the official docs: the source types the JWKS entries as `JsonWebKeyInput[]`, but in `@types/node` `JsonWebKeyInput` is the wrapper `{ key: JsonWebKey; format: "jwk" }` that `createPublicKey` takes, so `createPublicKey({ key: jwk, format: "jwk" })` does not type-check; the example types each entry as `JsonWebKeyInput["key"]` (the JWK itself).
 - Origin waits 10 seconds for response headers on every attempt. It retries transport errors, `429`, and `5xx` up to seven total attempts (waits 5 seconds, 30 seconds, 1 minute, 2 minutes, 4 minutes, 8 minutes); other `4xx` are terminal. `webhook-id` stays the same across attempts.
 - Standard Webhooks libraries do not verify Origin deliveries: Origin signs the SHA-256 digest under a `v1ed` version tag.
 - Automatic disable: delivery is disabled when the receiver fails at least 20 delivery rounds across a 72-hour window with no success and no app change, spanning at least two installer namespaces or including the app's own. Batch Redeliver then returns `FailedPrecondition` (HTTP 400). Clearing `webhookUrl` via Update App cancels pending deliveries.
