@@ -8,12 +8,10 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 You can send capacity provider system logs to Amazon Simple Storage Service. With Amazon S3, you can store logs cost-effectively for long-term retention and analyze them using services like Athena.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-cwl-view-logs.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.html
 
 ```
-aws logs get-log-events \
-  --log-group-name /aws/lambda/capacity-provider/{{my-capacity-provider}} \
-  --log-stream-name {{my-capacity-provider}}/managed-instances
+aws iam attach-role-policy --role-name {{your-role}} --policy-arn arn:aws:iam::aws:policy/AWSLambdaManagedEC2ResourceOperator
 ```
 
 > [!NOTE]
@@ -43,7 +41,7 @@ For instructions on setting up cross-account logging, including required IAM rol
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source inconsistency: the source says the subscription filter routes log events to an Amazon S3 bucket; the CloudWatch Logs API Reference for `PutSubscriptionFilter` (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html, retrieved 2026-12-06) lists only a Kinesis stream, a logical destination, a Firehose delivery stream and a Lambda function as supported `destinationArn` values, not Amazon S3. See also `monitoring-and-debugging/logging-with-s3.md` in this skill.
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-cwl-view-logs.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that reads a capacity provider's default log group is shown here, because the CloudWatch Logs subscription filter that this page describes is created on that log group.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that attaches the `AWSLambdaManagedEC2ResourceOperator` managed policy to the operator role is shown here. Lambda delivers system logs to the capacity provider's CloudWatch Logs log group only when the operator role has these permissions, and the subscription filter described on this page reads from that log group. The command does not create the subscription filter or configure delivery; follow the linked instructions for that.
 
 ## Related
 

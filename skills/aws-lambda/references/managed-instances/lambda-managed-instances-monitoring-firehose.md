@@ -8,12 +8,10 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 You can send capacity provider system logs to Amazon Data Firehose. With Firehose, you can stream logs in real time to various destinations, including third-party analytics tools and custom endpoints.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-cwl-view-logs.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.html
 
 ```
-aws logs get-log-events \
-  --log-group-name /aws/lambda/capacity-provider/{{my-capacity-provider}} \
-  --log-stream-name {{my-capacity-provider}}/managed-instances
+aws iam attach-role-policy --role-name {{your-role}} --policy-arn arn:aws:iam::aws:policy/AWSLambdaManagedEC2ResourceOperator
 ```
 
 > [!NOTE]
@@ -40,7 +38,7 @@ For instructions on setting up cross-account logging, including required IAM rol
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-firehose.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-cwl-view-logs.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that reads a capacity provider's default log group is shown here, because the CloudWatch Logs subscription filter that this page describes is created on that log group.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that attaches the `AWSLambdaManagedEC2ResourceOperator` managed policy to the operator role is shown here. Lambda delivers system logs to the capacity provider's CloudWatch Logs log group only when the operator role has these permissions, and the subscription filter described on this page reads from that log group. The command does not create the subscription filter or configure delivery; follow the linked instructions for that.
 
 ## Related
 

@@ -10,10 +10,15 @@ This page describes the service quotas for AWS Lambda Managed Instances. These q
 
 In addition to the quotas listed on this page, Lambda Managed Instances are subject to [Amazon EC2 service quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html) applied to your account. Quotas that commonly affect Lambda Managed Instances customers include [EC2 instance type vCPU limits](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html), [Amazon EBS volume limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-resource-quotas.html), and [available IP addresses in your VPC subnets](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html).
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html
 
-```
-aws lambda get-account-settings
+```bash
+aws lambda create-capacity-provider \
+  --capacity-provider-name my-capacity-provider \
+  --vpc-config SubnetIds=subnet-12345,subnet-67890,subnet-11111,SecurityGroupIds=sg-12345 \
+  --permissions-config CapacityProviderOperatorRoleArn=arn:aws:iam::123456789012:role/MyOperatorRole \
+  --instance-requirements Architectures=x86_64 \
+  --capacity-provider-scaling-config ScalingMode=Auto
 ```
 
 ### Requesting a quota increase
@@ -73,7 +78,7 @@ These quotas control the throughput and configuration limits for processing even
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that shows an account's Lambda quota values is shown here. It reports account-level Lambda limits (such as concurrency), not the Lambda Managed Instances quotas listed on this page; those are viewed and increased in the Service Quotas console as described below.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that creates a capacity provider is shown here. It is the operation that counts against the "Capacity providers" quota and the capacity provider write API rate quota listed below; it does not display quota values. Quota values are viewed and increased in the Service Quotas console as described above.
 
 ## Related
 

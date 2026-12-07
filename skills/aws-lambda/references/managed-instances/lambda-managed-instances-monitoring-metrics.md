@@ -8,13 +8,14 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 You can monitor Lambda Managed Instances using CloudWatch metrics. Lambda automatically publishes metrics to CloudWatch to help you monitor resource utilization, track costs, and optimize performance.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html
 
 ```bash
-aws cloudwatch list-metrics \
-  --region us-east-1 \
-  --namespace AWS/Lambda \
-  --dimensions Name=Runtime,Value={{companyphp8}}
+aws lambda put-function-scaling-config \
+  --function-name {{my-lmi-function}} \
+  --qualifier '$LATEST.PUBLISHED' \
+  --function-scaling-config MinExecutionEnvironments={{5}},MaxExecutionEnvironments={{20}} \
+  --region {{us-east-1}}
 ```
 
 ### Available metrics
@@ -92,7 +93,7 @@ Monitor capacity metrics to verify sufficient resources are available for your w
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI `list-metrics` command for the `AWS/Lambda` namespace is shown here, because this page's metrics are published to that namespace. The `Runtime` dimension in the snippet belongs to customer-managed runtime metrics; for the metrics on this page, use the `CapacityProviderName`, `InstanceType`, `FunctionName`, or `Resource` dimensions described above.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that sets the minimum and maximum number of execution environments is shown here. This is one of the scaling adjustments that the throttle reason metrics on this page point to (for example `ConcurrencyThrottles`); it does not read or list metrics. Replace `{{my-lmi-function}}`, `{{5}}`, `{{20}}`, and `{{us-east-1}}` with your own values.
 
 ## Related
 
