@@ -51,7 +51,7 @@ The following CLI example shows you how to view tags applied to a table bucket. 
 
 **Request:**
 
-Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`.
+Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`, the table part of the ARN is removed (the page lists the tags of a table bucket), and the no-tags response uses the `tags` map (`ListTagsForResourceResponse`).
 
 ```bash
 aws --region {{us-west-2}} \
@@ -74,7 +74,7 @@ s3tables list-tags-for-resource \
 
 ```json
 {
-  "Tags": []
+  "tags": {}
 }
 ```
 
@@ -82,7 +82,7 @@ s3tables list-tags-for-resource \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes the ARN as `arn:aws::s3tables:...` (two colons after `aws`); the Service Authorization Reference for Amazon S3 Tables (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, as recorded in `references/iam-actions/s3tables.md`, retrieved 2026-12-01) gives the table bucket ARN as `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}`, so the examples use `arn:aws:s3tables:...`.
-- Source inconsistency: the page is about the tags of a table bucket, but the `list-tags-for-resource` example uses a table ARN (`.../bucket/{{amzn-s3-demo-table-bucket}}/table/{{example_table}}`); the response examples are also written with `"tags"` (tags present) and `"Tags"` (no tags present). The examples are kept as in the source.
+- Adapted (not in the official docs): the source `list-tags-for-resource` example uses a table ARN (`.../table/{{example_table}}`) and writes the no-tags response as `"Tags": []`; the example uses the table bucket ARN, and the response is `"tags": {}` because `ListTagsForResourceResponse` has a lowercase `tags` member of type map of string to string.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 

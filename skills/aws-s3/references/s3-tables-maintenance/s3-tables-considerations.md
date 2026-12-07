@@ -23,9 +23,12 @@ The following considerations apply to compaction. For more information about com
 ### Considerations for snapshot management
 
 The following considerations apply to snapshot management. For more information about snapshot management, see [Maintenance for tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html).
-- Snapshots will be preserved only when both criteria are satisfied: the minimum number of snapshots to keep and the specified retention period.
+
+Adapted (not in the official docs): the source says snapshots are preserved only when both criteria are satisfied; corrected to match `IcebergSnapshotManagementSettings`.
+
+- Snapshots expire only when they exceed both the minimum number of snapshots to keep (`minimumSnapshots`) and the maximum snapshot age (`maximumSnapshotAge`). A snapshot that is within the minimum number of snapshots to keep, or within the retention period, is preserved.
 - Snapshot management deletes expired snapshot metadata from Apache Iceberg, preventing time travel queries for expired snapshots and optionally deleting associated data files.
-- Snapshot management does not support retention values you configure as Iceberg table properties in the `metadata.json` file or through an `ALTER TABLE SET TBLPROPERTIES` SQL command, including branch or tag-based retention. Snapshot management is disabled when you configure a branch or tag-based retention policy, or configure a retention policy on the `metadata.json` file that is longer than the values configured through the `PutTableMaintenanceConfiguration` API. In these cases S3 will not expire or remove snapshots and you will need to manually delete snapshots or remove the properties from your Iceberg table to avoid storage charges.
+- Snapshot management does not support retention values you configure as Iceberg table properties in the `metadata.json` file or through an `ALTER TABLE SET TBLPROPERTIES` SQL command, including branch or tag-based retention. Snapshot management is disabled when you configure a branch or tag-based retention policy, or set the `history.expire.max-snapshot-age-ms` or `history.expire.min-snapshots-to-keep` Iceberg table property (snapshot management fails for the entire table regardless of the configured value). In these cases S3 will not expire or remove snapshots and you will need to manually delete snapshots or remove the properties from your Iceberg table to avoid storage charges.
 - Snapshot expiration does not use `unreferencedDays` (a setting for unreferenced file removal) or evaluate an object's creation time. When snapshot expiration removes the last snapshot reference to an object, Amazon S3 immediately marks the object as noncurrent, regardless of its age. Amazon S3 permanently deletes the object after the configured `nonCurrentDays` period.
 
 ### Considerations for unreferenced file removal
@@ -62,6 +65,8 @@ aws s3tables put-table-maintenance-configuration \
 
 ## Notes
 
+- Corrected from the official docs: the source states "Snapshots will be preserved only when both criteria are satisfied: the minimum number of snapshots to keep and the specified retention period"; the `IcebergSnapshotManagementSettings` API reference says a snapshot expires only when it exceeds both, so the bullet was inverted accordingly.
+- Source inconsistency: this page says snapshot management is disabled when a branch or tag-based retention policy exists, or when an Iceberg retention table property in `metadata.json` is longer than the values set through `PutTableMaintenanceConfiguration`; `s3-tables-maintenance.md` says that if `history.expire.max-snapshot-age-ms` or `history.expire.min-snapshots-to-keep` is set as an Iceberg table property, snapshot management fails for the entire table regardless of the configured value. The bullet on this page follows the stricter condition of `s3-tables-maintenance.md`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-considerations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-considerations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html (retrieved 2026-12-02): the source page has no code, so the example that turns compaction off with `PutTableMaintenanceConfiguration` is borrowed from the table maintenance page of this skill.
 

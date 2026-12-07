@@ -113,13 +113,15 @@ LIMIT 10;
 
 The following example shows how to query your table with Spark:
 
+Adapted (not in the official docs): the boolean literal `true` in `.show(10, true)` is written `True` for PySpark.
+
 ```python
 spark.sql("""
     SELECT *
     FROM ice_catalog.inventory {{a}}
     JOIN ice_catalog.{{my_table}} {{b}}
     ON {{a}}.key = {{b}}.key
-""").show(10, true)
+""").show(10, True)
 ```
 
 The following example shows how to joining your AWS managed table with another table:
@@ -144,7 +146,7 @@ If you want the AWS managed table bucket and the tables stored in it to use the 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes the source bucket ARN of the first policy as `arn:aws:s3:::bucket/{{amzn-s3-demo-source-bucket}}`; the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) gives the general purpose bucket ARN as `arn:${Partition}:s3:::${BucketName}`, so the example uses that form.
-- Caution: the Spark example calls `.show(10, true)`; in PySpark the boolean literal is `True`, so `true` raises a `NameError` in Python. The example is kept as in the source.
+- Adapted (not in the official docs): the source writes `.show(10, true)`, which raises a `NameError` in PySpark; the example uses `True`.
 
 ## Related
 

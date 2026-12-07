@@ -48,7 +48,7 @@ By default, all tables are created in the S3 Standard storage class and cannot b
 
 #### Specifying S3 Intelligent-Tiering for table buckets
 
-You can specify S3 Intelligent-Tiering as the default storage class when creating a new table bucket by using the `storage-class-configuration` header with the `CreateTableBucket` operation.
+You can specify S3 Intelligent-Tiering as the default storage class when creating a new table bucket by using the `storageClassConfiguration` request body member of the `CreateTableBucket` operation.
 
 To check the default storage class on an existing table bucket, use the `GetTableBucketStorageClass` operation. To modify the default storage class of an existing table bucket, use the `PutTableBucketStorageClass` operation.
 
@@ -57,7 +57,7 @@ To check the default storage class on an existing table bucket, use the `GetTabl
 
 #### Specifying S3 Intelligent-Tiering for tables
 
-You can specify S3 Intelligent-Tiering as the storage class when creating a new table using the `storage-class-configuration` header with the `CreateTable` operation.
+You can specify S3 Intelligent-Tiering as the storage class when creating a new table using the `storageClassConfiguration` request body member of the `CreateTable` operation.
 
 If you do not specify a storage class at table creation, the table is created in the default storage class configured on the table bucket at that time. Once a table is created, you cannot modify its storage class.
 
@@ -87,6 +87,7 @@ aws s3tables create-table-bucket \
 
 ## Notes
 
+- Corrected from the official docs: the source calls `storage-class-configuration` a header; in the `CreateTableBucket` and `CreateTable` API references `storageClassConfiguration` is a JSON request body member, not an HTTP header.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-create.html (retrieved 2026-12-02): the source page has no code, so a `create-table-bucket` example is borrowed from the table bucket creation page of this skill, the call that the storage class setting of a new table bucket belongs to.
 
