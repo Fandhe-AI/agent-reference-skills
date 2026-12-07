@@ -387,11 +387,14 @@ The following types appear in the field lists of the events on this page.
 #### Event envelope
 
 Every system event has the following envelope fields:
-- `timestamp` (`String`) – RFC 3339 in UTC.
-- `level` (`Level`) – The level of the event.
-- `type` (`String`) – The event type (`platform.*`).
-- `region` (`String`) – The Region where the execution environment ran.
-- `record` (`Object`) – The event-specific fields.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `timestamp` | `String` | RFC 3339 in UTC. |
+| `level` | `Level` | The level of the event. |
+| `type` | `String` | The event type (`platform.*`). |
+| `region` | `String` | The Region where the execution environment ran. |
+| `record` | `Object` | The event-specific fields. |
 
 #### `InitType`
 
@@ -406,31 +409,46 @@ String enum for the level of a system event: `DEBUG`, `INFO`, or `WARN`. System 
 String enum that describes the outcome of a phase: `success` or `failure`. When it is `failure`, the record also contains `errorType`.
 
 #### `InitReportMetrics`
-- `totalDurationMs` (`Double`) – Wall-clock time of the initialization phase.
-- `totalCpuTimeMs` (`Double`) – CPU time consumed during initialization.
-- `maxMemoryUsageMb` (`Integer`) – Peak memory of the environment, in MiB.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalDurationMs` | `Double` | Wall-clock time of the initialization phase. |
+| `totalCpuTimeMs` | `Double` | CPU time consumed during initialization. |
+| `maxMemoryUsageMb` | `Integer` | Peak memory of the environment, in MiB. |
 
 #### `RequestCompleteMetrics`
-- `durationMs` (`Double`) – Wall-clock time of the request.
-- `responseBytes` (`Integer`) – Response body bytes sent.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `durationMs` | `Double` | Wall-clock time of the request. |
+| `responseBytes` | `Integer` | Response body bytes sent. |
 
 #### `InvokeSummaryMetrics`
-- `requests` (`Integer`) – Requests completed in the window.
-- `concurrentRequests` (`Integer`) – Maximum concurrent requests in the window.
-- `cpuTimeMs` (`Double`) – CPU time consumed in the window.
-- `maxMemoryUsageMb` (`Integer`) – Peak memory of the environment, in MiB.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `requests` | `Integer` | Requests completed in the window. |
+| `concurrentRequests` | `Integer` | Maximum concurrent requests in the window. |
+| `cpuTimeMs` | `Double` | CPU time consumed in the window. |
+| `maxMemoryUsageMb` | `Integer` | Peak memory of the environment, in MiB. |
 
 #### `InvokeReportMetrics`
-- `totalCpuTimeMs` (`Double`) – CPU time over the serving period.
-- `totalDurationMs` (`Double`) – Wall-clock time from invokeStart until the environment stopped serving.
-- `totalRequests` (`Integer`) – Total requests served.
-- `concurrentRequests` (`Integer`) – Maximum concurrent requests over the period.
-- `maxMemoryUsageMb` (`Integer`) – Peak memory of the environment, in MiB.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalCpuTimeMs` | `Double` | CPU time over the serving period. |
+| `totalDurationMs` | `Double` | Wall-clock time from invokeStart until the environment stopped serving. |
+| `totalRequests` | `Integer` | Total requests served. |
+| `concurrentRequests` | `Integer` | Maximum concurrent requests over the period. |
+| `maxMemoryUsageMb` | `Integer` | Peak memory of the environment, in MiB. |
 
 #### `SpinDownReportMetrics`
-- `totalDurationMs` (`Double`) – Wall-clock time of the shutdown phase.
-- `totalCpuTimeMs` (`Double`) – CPU time consumed during shutdown.
-- `maxMemoryUsageMb` (`Integer`) – Peak memory of the environment, in MiB.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `totalDurationMs` | `Double` | Wall-clock time of the shutdown phase. |
+| `totalCpuTimeMs` | `Double` | CPU time consumed during shutdown. |
+| `maxMemoryUsageMb` | `Integer` | Peak memory of the environment, in MiB. |
 
 ## Notes
 

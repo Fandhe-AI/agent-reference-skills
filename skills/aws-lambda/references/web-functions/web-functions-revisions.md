@@ -57,6 +57,8 @@ Before you create a revision, upload your .zip deployment package to a versioned
 
 1. To change configuration without changing code, specify the same code location with the new settings. The following example changes the timeout to 60 seconds and adds an environment variable.
 
+   Adapted (not in the official docs): the example adds `versionId` so that the new revision stays pinned to the S3 object version of the existing revision. Set `runtime` to the existing revision's runtime as well.
+
    ```bash
    aws lambda-web create-web-function-revision \
        --function-name {{my-web-app}} \
@@ -64,7 +66,8 @@ Before you create a revision, upload your .zip deployment package to a versioned
          "codeConfig": {
            "s3Object": {
              "bucket": "{{my-bucket}}",
-             "key": "{{my-app-v2.zip}}"
+             "key": "{{my-app-v2.zip}}",
+             "versionId": "{{existing-revision-object-version-id}}"
            }
          },
          "runtimeConfig": { "runtime": "nodejs24.x" }
@@ -184,6 +187,7 @@ All revision properties are immutable after creation. To change any configuratio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: for a configuration-only change, set `versionId` to the S3 object version of the existing revision (read it with `get-web-function-revision`) and keep the same `runtime`. If you omit `versionId`, Lambda uses the latest version of the object, which can include code changes that you did not intend.
 - `delete-web-function-revision` deletes the revision permanently; keep the `--function-name` and `--revision-id` flags so that the command targets only the revision you intend to remove.
 
 ## Related

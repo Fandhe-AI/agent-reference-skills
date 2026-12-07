@@ -52,7 +52,11 @@ curl https://{{your-endpoint-domain-name}}/
 
 ### Header limits
 
-The request line, request headers, and terminating blank line can total up to 128 KiB. Lambda rejects a request that exceeds this limit with HTTP 431 (Request Header Fields Too Large) before the request reaches your application. For troubleshooting, see [Request header limits](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-troubleshooting.html#web-functions-troubleshooting-header-limits).
+| Item | Limit | Behavior |
+| --- | --- | --- |
+| Request line, request headers, and terminating blank line | Up to 128 KiB in total | Lambda rejects a request that exceeds this limit with HTTP 431 (Request Header Fields Too Large) before the request reaches your application. |
+
+For troubleshooting, see [Request header limits](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-troubleshooting.html#web-functions-troubleshooting-header-limits).
 
 ## Notes
 

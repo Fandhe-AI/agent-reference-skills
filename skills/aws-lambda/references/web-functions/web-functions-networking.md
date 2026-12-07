@@ -368,6 +368,7 @@ Don't determine `IPv6` availability by inspecting interfaces inside an execution
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Caution (not in the official docs): adding an Allow for the CloudFront service principal does not by itself prevent direct access to an `IamAuth` endpoint. A principal in the same account that already has an identity-based Allow for invoking the endpoint can call the endpoint domain directly and bypass AWS WAF. Review and remove or restrict such existing invoke permissions as well, so that only the distribution can invoke the endpoint.
 - Omitted: the figure of a CloudFront front door in front of an endpoint is not reproduced.
 - The operator role permissions policies use wildcard `Resource` ARNs such as `arn:aws:ec2:*:*:network-interface/*`, as published; scope them to your own account and Regions for real use.
 
