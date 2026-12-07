@@ -75,30 +75,31 @@ The intermediary function pattern uses three components:
 
 The intermediary function receives the entire event from the event source mapping and invokes the durable function asynchronously. Use the execution name parameter to ensure idempotent execution starts, preventing duplicate processing if the event source mapping retries:
 
-Adapted (not in the official docs): the execution name is derived from the stable `messageId` values of the batch and passed as `DurableExecutionName`; the whole event is forwarded as the payload.
+Adapted (not in the official docs): one durable execution is started per SQS message, named by the stable `messageId` and passed as `DurableExecutionName`; the payload carries only the stable message fields (not `receiptHandle` or `ApproximateReceiveCount`, which change on redelivery). An already-started execution is treated as success.
 
 ##### TypeScript
 
 ```typescript
 import { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';
 import { SQSEvent } from 'aws-lambda';
-import { createHash } from 'crypto';
 
 const lambda = new LambdaClient({});
 
 export const handler = async (event: SQSEvent) => {
-  // Stable key: the same batch always yields the same execution name
-  const executionName = createHash('sha256')
-    .update(event.Records.map((r) => r.messageId).sort().join(','))
-    .digest('hex');
-
-  // Invoke durable function asynchronously with execution name
-  await lambda.send(new InvokeCommand({
-    FunctionName: 'arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
-    InvocationType: 'Event',
-    DurableExecutionName: executionName,
-    Payload: JSON.stringify({ event })
-  }));
+  for (const r of event.Records) {
+    try {
+      // Stable per-message key and payload: a redelivery (even in a different batch) maps to the same execution
+      await lambda.send(new InvokeCommand({
+        FunctionName: 'arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
+        InvocationType: 'Event',
+        DurableExecutionName: r.messageId,
+        Payload: JSON.stringify({ record: { messageId: r.messageId, body: r.body } })
+      }));
+    } catch (e: any) {
+      // Execution for this message was already started by an earlier delivery
+      if (e?.name !== 'DurableExecutionAlreadyStartedException') throw e;
+    }
+  }
 
   return { statusCode: 200 };
 };
@@ -109,29 +110,30 @@ export const handler = async (event: SQSEvent) => {
 ```python
 import boto3
 import json
-import hashlib
 
 lambda_client = boto3.client('lambda')
 
 def handler(event, context):
-    # Stable key: the same batch always yields the same execution name
-    ids = ','.join(sorted(r['messageId'] for r in event['Records']))
-    execution_name = hashlib.sha256(ids.encode()).hexdigest()
-
-    # Invoke durable function asynchronously with execution name
-    lambda_client.invoke(
-        FunctionName='arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
-        InvocationType='Event',
-        DurableExecutionName=execution_name,
-        Payload=json.dumps({'event': event})
-    )
+    for r in event['Records']:
+        try:
+            # Stable per-message key and payload: a redelivery (even in a different batch) maps to the same execution
+            lambda_client.invoke(
+                FunctionName='arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
+                InvocationType='Event',
+                DurableExecutionName=r['messageId'],
+                Payload=json.dumps({'record': {'messageId': r['messageId'], 'body': r['body']}})
+            )
+        except lambda_client.exceptions.ClientError as e:
+            # Execution for this message was already started by an earlier delivery
+            if e.response['Error']['Code'] != 'DurableExecutionAlreadyStartedException':
+                raise
 
     return {'statusCode': 200}
 ```
 
 For idempotency in the intermediary function itself, use [Powertools for AWS Lambda](https://docs.aws.amazon.com/powertools/) to prevent duplicate invocations of the durable function if the event source mapping retries the intermediary function.
 
-The durable function receives the payload with the execution name and processes all records with long-running logic:
+The durable function receives the payload for one message and processes it with long-running logic:
 
 ##### TypeScript
 
@@ -140,33 +142,28 @@ import { withDurableExecution, DurableContext } from '@aws/durable-execution-sdk
 
 export const handler = withDurableExecution(
   async (payload: any, context: DurableContext) => {
-    const sqsEvent = payload.event;
-    
-    // Process each record with complex, multi-step logic
-    const results = await context.map(
-      sqsEvent.Records,
-      async (ctx, record) => {
-        const validated = await ctx.step('validate', async () => {
-          return validateOrder(JSON.parse(record.body));
-        });
-        
-        // Wait for external approval (could take hours or days)
-        const approval = await ctx.waitForCallback(
-          'approval',
-          async (callbackId) => {
-            await requestApproval(callbackId, validated);
-          },
-          { timeout: { hours: 48 } }
-        );
-        
-        // Complete processing
-        return await ctx.step('complete', async () => {
-          return completeOrder(validated, approval);
-        });
-      }
+    const record = payload.record;
+
+    // Process the single record with complex, multi-step logic
+    const validated = await context.step('validate', async () => {
+      return validateOrder(JSON.parse(record.body));
+    });
+
+    // Wait for external approval (could take hours or days)
+    const approval = await context.waitForCallback(
+      'approval',
+      async (callbackId) => {
+        await requestApproval(callbackId, validated);
+      },
+      { timeout: { hours: 48 } }
     );
-    
-    return { statusCode: 200, processed: results.getResults().length };
+
+    // Complete processing
+    await context.step('complete', async () => {
+      return completeOrder(validated, approval);
+    });
+
+    return { statusCode: 200, processed: record.messageId };
   }
 );
 ```
@@ -176,7 +173,6 @@ export const handler = withDurableExecution(
 ```python
 from aws_durable_execution_sdk_python import durable_execution, DurableContext
 from aws_durable_execution_sdk_python.config import Duration, WaitForCallbackConfig
-from collections.abc import Sequence
 import json
 
 def validate_order(order_data: dict) -> dict:
@@ -193,43 +189,25 @@ def complete_order(validated_order: dict, approval_result: str) -> dict:
 
 @durable_execution
 def lambda_handler(payload, context: DurableContext):
-    sqs_event = payload['event']
+    record = payload['record']
 
-    def process_record(
-        ctx: DurableContext, 
-        record: dict, 
-        index: int, 
-        items: Sequence[dict]
-    ) -> dict:
-        validated = ctx.step(
-            lambda _: validate_order(json.loads(record['body'])),
-            name=f'validate-{index}'
-        )
-
-        approval = ctx.wait_for_callback(
-            submitter=lambda callback_id, wait_ctx: request_approval(callback_id, validated),
-            name=f'approval-{index}',
-            config=WaitForCallbackConfig(timeout=Duration.from_seconds(172800))
-        )
-
-        return ctx.step(
-            lambda _: complete_order(validated, approval),
-            name=f'complete-{index}'
-        )
-
-    results = context.map(
-        inputs=sqs_event['Records'],
-        func=process_record,
-        name='process-records'
+    validated = context.step(
+        lambda _: validate_order(json.loads(record['body'])),
+        name='validate'
     )
 
-    return {
-        'statusCode': 200, 
-        'started': results.started_count,
-        'completed': results.success_count,
-        'failed': results.failure_count,
-        'total': results.total_count
-    }
+    approval = context.wait_for_callback(
+        submitter=lambda callback_id, wait_ctx: request_approval(callback_id, validated),
+        name='approval',
+        config=WaitForCallbackConfig(timeout=Duration.from_seconds(172800))
+    )
+
+    context.step(
+        lambda _: complete_order(validated, approval),
+        name='complete'
+    )
+
+    return {'statusCode': 200, 'processed': record['messageId']}
 ```
 
 #### Key considerations
@@ -256,7 +234,7 @@ All event source types are subject to the durable execution limit described earl
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the official intermediary-function examples put `executionName` inside `Payload`, read `event.Name` (not a field of `SQSEvent`), used an undefined `execution_name` and read `event["name"]` (a `KeyError` for SQS events). In the Invoke operation of the Lambda API (`references/api/lambda/operations-2.md` in this skill), the execution name is the `DurableExecutionName` request parameter (header `X-Amz-Durable-Execution-Name`), not a payload field. The examples above derive the name from the batch's `messageId` values and forward the whole event.
+- Corrected from the official docs: the official intermediary-function examples put `executionName` inside `Payload`, read `event.Name` (not a field of `SQSEvent`), used an undefined `execution_name` and read `event["name"]` (a `KeyError` for SQS events). In the Invoke operation of the Lambda API (`references/api/lambda/operations-2.md` in this skill), the execution name is the `DurableExecutionName` request parameter (header `X-Amz-Durable-Execution-Name`), not a payload field. The examples above start one execution per message, named by its `messageId`, with a payload limited to stable fields (SQS redelivery changes `receiptHandle` and `ApproximateReceiveCount`, and can regroup messages into different batches, so a batch-level name or the whole event would break idempotency).
 - Caution: the durable-function example calls `validateOrder`, `requestApproval` and `completeOrder`, which the page does not define.
 
 ## Related

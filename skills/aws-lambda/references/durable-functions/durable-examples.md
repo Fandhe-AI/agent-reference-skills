@@ -82,7 +82,7 @@ def lambda_handler(event, context: DurableContext):
     return {'orderId': order_id, 'status': 'completed', 'shipment': shipment}
 ```
 
-If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing. This eliminates duplicate reservations and ensures consistent state across your distributed system.
+If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing. Completed steps are not re-run on replay, but a step that succeeded just before the checkpoint was saved (for example, a reservation made and then an interruption before the result was stored) runs again, so make `reserve` and payment calls idempotent (for example, with an idempotency key) and implement compensation yourself.
 
 #### Order processing with multiple steps
 
@@ -193,7 +193,7 @@ def lambda_handler(event, context: DurableContext):
     }
 ```
 
-This pattern ensures orders never get stuck in intermediate states. If validation fails, the order is rejected before payment authorization. If payment authorization fails, inventory isn't allocated. Each step builds on the previous one with automatic retry and recovery.
+This pattern reduces the chance that orders get stuck in intermediate states, but it does not guarantee it: when retries are exhausted or the execution times out, an order can stop part-way, so add compensating actions and your own idempotency. If validation fails, the order is rejected before payment authorization. If payment authorization fails, inventory isn't allocated. Each step builds on the previous one with automatic retry and recovery.
 
 > [!NOTE]
 > The conditional check `if (!validation.itemsValid)` is outside a step and re-executes during replay. This is safe because it's deterministic—it always produces the same result given the same validation object.
@@ -442,7 +442,7 @@ def lambda_handler(event, context: DurableContext):
     now = datetime.now()
     target_hour = 2
     ms_until_target = calculate_ms_until_hour(now, target_hour)
-    context.wait(ms_until_target // 1000)
+    context.wait(Duration.from_seconds(ms_until_target // 1000))
     
     # Stage 3: Load data to destination
     def load_data(_):
@@ -801,7 +801,7 @@ def lambda_handler(event, context: DurableContext):
     }
 ```
 
-Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation. This prevents duplicate calls to downstream services and ensures consistent execution across interruptions.
+Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation. This avoids re-invoking a completed downstream call on replay; an invocation interrupted before its result was checkpointed can still run again, so keep downstream functions idempotent.
 
 The invoked function can be any Lambda function, including a durable function with its own multi-step workflow, waits, and checkpoints. The calling function waits for the durable execution to finish and then receives the final result.
 
@@ -975,6 +975,7 @@ Records are split into manageable batches to avoid overwhelming memory or downst
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says the distributed-transaction example has "automatic rollback on failures". Checkpoints and retries do not roll back completed side effects, and the example has no compensating action (e.g. releasing the inventory reservation if payment fails); implement compensation yourself.
+- Corrected from the official docs: the checkpoint-replay model does not give exactly-once side effects. A step interrupted after its side effect but before its checkpoint is saved re-runs, and a step whose retries are exhausted or an execution that times out leaves earlier side effects in place. The wording about eliminating duplicate reservations, orders never getting stuck, and preventing duplicate downstream calls is qualified accordingly; idempotency keys and compensating actions are the application's responsibility.
 - Corrected from the official docs: the Python data-pipeline example uses `Duration` without importing it; the import `from aws_durable_execution_sdk_python.config import Duration` is added (marked as an adaptation).
 
 ## Related
