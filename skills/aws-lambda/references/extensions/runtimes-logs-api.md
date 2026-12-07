@@ -133,9 +133,9 @@ To subscribe to one or more of the log streams available in the Lambda execution
 
 **Body parameters**
 
-`destination` – See [Destination protocols](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html#runtimes-logs-api-dest). Required: yes. Type: strings.
+`destination` – See [Destination protocols](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html#runtimes-logs-api-dest). Required: yes. Type: Object.
 
-`buffering` – See [Buffering configuration](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html#runtimes-logs-api-buffering). Required: no. Type: strings.
+`buffering` – See [Buffering configuration](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html#runtimes-logs-api-buffering). Required: no. Type: Object.
 
 `types` – An array of the types of logs to receive. Required: yes. Type: array of strings. Valid values: "platform", "function", "extension".
 
@@ -162,11 +162,13 @@ HTTP/1.1 200 OK
 
 If the request fails, the subscriber receives an error response. For example:
 
+Adapted (not in the official docs): added the missing opening quote of the `errorMessage` value so the example is valid JSON.
+
 ```
 HTTP/1.1 400 OK
 {
     "errorType": "Logs.ValidationError",
-    "errorMessage": URI port is not provided; types should not be empty"
+    "errorMessage": "URI port is not provided; types should not be empty"
 }
 ```
 
@@ -298,18 +300,22 @@ Lambda generates a platform extension log when an extension registers with the e
 
 Lambda generates a platform logs subscription log when an extension subscribes to the logs API. The following example shows a logs subscription message.
 
+Adapted (not in the official docs): removed the trailing comma after the `types` array so the example is valid JSON.
+
 ```
 {
     "time": "2020-08-20T12:31:32.123Z",
     "type": "platform.logsSubscription",
     "record": {"name": "Foo.bar",
         "state": "Subscribed",
-        "types": ["function", "platform"],
+        "types": ["function", "platform"]
     }
 }
 ```
 
 Lambda generates a platform logs dropped log when an extension is not able to process the number of logs that it is receiving. The following example shows a `platform.logsDropped` log message.
+
+Adapted (not in the official docs): added the missing colon after `"droppedBytes"` so the example is valid JSON.
 
 ```
 {
@@ -317,7 +323,7 @@ Lambda generates a platform logs dropped log when an extension is not able to pr
     "type": "platform.logsDropped",
     "record": {"reason": "Consumer seems to have fallen behind as it has not acknowledged receipt of logs.",
         "droppedRecords": 123,
-        "droppedBytes" 12345
+        "droppedBytes": 12345
     }
 }
 ```
@@ -419,6 +425,8 @@ The **platform.restoreRuntimeDone** log message shows whether or not the `Restor
 - Corrected from the official docs: the source says "samples/logs-api-tcp-response.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/logs-api-tcp-response.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/schema-2021-03-18.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/schema-2021-03-18.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
+- Adapted (not in the official docs): three examples were invalid JSON and are fixed in the fences: the `errorMessage` value of the 400 error response lacked its opening quote, the `platform.logsSubscription` message ended the `types` array with a trailing comma, and the `platform.logsDropped` message lacked the colon after `"droppedBytes"`.
+- Corrected from the official docs: the source says "Type: strings"; `destination` and `buffering` are objects (the destination protocol and buffering configuration sections below define their attributes, and the Telemetry API reference of this skill gives `Type: Object` for the same parameters), so the Type is Object (https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html, retrieved 2026-12-02).
 
 ## Related
 

@@ -270,6 +270,7 @@ The following table summarizes all types of `Event` objects, and links to the [T
 - Corrected from the official docs: the source shows `"maxBytes": 256*1024` and single-quoted `'events': [ 'INVOKE', 'SHUTDOWN']` in request bodies, which are not valid JSON; the bodies here use the integer `262144` (256 x 1024, the documented default and minimum) and double quotes.
 - Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 - Adapted from the official docs: the listener example logs from `http_handler` on every received batch even though its own comment warns against it when `extension` logs are subscribed; that call is removed here.
+- Source inconsistency: the source says "Default: 10,000" for `maxItems`; https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02) states "Default: 1,000" for the same parameter. The `"maxItems": 1000` in the request examples is an example value, not the default; both pages keep the source text verbatim.
 
 ## Related
 

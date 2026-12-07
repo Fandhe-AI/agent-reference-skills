@@ -25,11 +25,11 @@ In the following tables, `e` represents the event coming from the telemetry sour
 | `Span.EndTime` | N/A, because the event hasn't completed yet. |
 | `Span.Kind` | Set to `Server`. |
 | `Span.Status` | Set to `Unset`. |
-| `Span.TraceId` | Parse the AWS X-Ray header found in `e.tracing.value`, then use the `TraceId` value. |
-| `Span.ParentId` | Parse the X-Ray header found in `e.tracing.value`, then use the `Parent` value. |
-| `Span.SpanId` | Use `e.tracing.spanId` if available. Otherwise, generate a new `SpanId`. |
+| `Span.TraceId` | Parse the AWS X-Ray header found in `e.record.tracing.value`, then use the `TraceId` value. |
+| `Span.ParentId` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Parent` value. |
+| `Span.SpanId` | Use `e.record.tracing.spanId` if available. Otherwise, generate a new `SpanId`. |
 | `Span.SpanContext.TraceState` | N/A for an X-Ray trace context. |
-| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.tracing.value`, then use the `Sampled` value. |
+| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Sampled` value. |
 | `Span.Attributes` | Your extension can add any custom values here. |
 
 **Mapping the \*RuntimeDone events**
@@ -37,18 +37,18 @@ In the following tables, `e` represents the event coming from the telemetry sour
 | OpenTelemetry | Lambda Telemetry API schema |
 | --- | --- |
 | `Span.Name` | Your extension generates the value based on the `type` field. |
-| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.metrics.durationMs`. |
+| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.record.metrics.durationMs`. |
 | `Span.EndTime` | N/A, because the event hasn't completed yet. |
 | `Span.Kind` | Set to `Server`. |
-| `Span.Status` | If `e.status` doesn't equal `success`, then set to `Error`.<br />Otherwise, set to `Ok`. |
-| `Span.Events[]` | Use `e.spans[]`. |
-| `Span.Events[i].Name` | Use `e.spans[i].name`. |
-| `Span.Events[i].Time` | Use `e.spans[i].start`. |
-| `Span.TraceId` | Parse the AWS X-Ray header found in `e.tracing.value`, then use the `TraceId` value. |
-| `Span.ParentId` | Parse the X-Ray header found in `e.tracing.value`, then use the `Parent` value. |
-| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.tracing.spanId`, or generate a new `SpanId`. |
+| `Span.Status` | If `e.record.status` doesn't equal `success`, then set to `Error`.<br />Otherwise, set to `Ok`. |
+| `Span.Events[]` | Use `e.record.spans[]`. |
+| `Span.Events[i].Name` | Use `e.record.spans[i].name`. |
+| `Span.Events[i].Time` | Use `e.record.spans[i].start`. |
+| `Span.TraceId` | Parse the AWS X-Ray header found in `e.record.tracing.value`, then use the `TraceId` value. |
+| `Span.ParentId` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Parent` value. |
+| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.record.tracing.spanId`, or generate a new `SpanId`. |
 | `Span.SpanContext.TraceState` | N/A for an X-Ray trace context. |
-| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.tracing.value`, then use the `Sampled` value. |
+| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Sampled` value. |
 | `Span.Attributes` | Your extension can add any custom values here. |
 
 **Mapping the \*Report events**
@@ -56,15 +56,15 @@ In the following tables, `e` represents the event coming from the telemetry sour
 | OpenTelemetry | Lambda Telemetry API schema |
 | --- | --- |
 | `Span.Name` | Your extension generates the value based on the `type` field. |
-| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.metrics.durationMs`. |
+| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.record.metrics.durationMs`. |
 | `Span.EndTime` | Use `e.time`. |
 | `Span.Kind` | Set to `Server`. |
-| `Span.Status` | Use the same value as the `*RuntimeDone` event. |
-| `Span.TraceId` | Parse the AWS X-Ray header found in `e.tracing.value`, then use the `TraceId` value. |
-| `Span.ParentId` | Parse the X-Ray header found in `e.tracing.value`, then use the `Parent` value. |
-| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.tracing.spanId`, or generate a new `SpanId`. |
+| `Span.Status` | Use the same value as the `*RuntimeDone` event. On Lambda Managed Instances, `platform.runtimeDone` is not delivered; use `e.record.status` of the `platform.report` event. |
+| `Span.TraceId` | Parse the AWS X-Ray header found in `e.record.tracing.value`, then use the `TraceId` value. |
+| `Span.ParentId` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Parent` value. |
+| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.record.tracing.spanId`, or generate a new `SpanId`. |
 | `Span.SpanContext.TraceState` | N/A for an X-Ray trace context. |
-| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.tracing.value`, then use the `Sampled` value. |
+| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Sampled` value. |
 | `Span.Attributes` | Your extension can add any custom values here. |
 
 ### Map to OTel Spans with Child Spans
@@ -76,19 +76,19 @@ The following table describes how to convert Lambda Telemetry API events into OT
 | OpenTelemetry | Lambda Telemetry API schema |
 | --- | --- |
 | `Span.Name` | Your extension generates the value based on the `type` field. |
-| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.metrics.durationMs`. |
+| `Span.StartTime` | Use `e.time` from the matching `*Start` event.<br />Alternatively, use `e.time - e.record.metrics.durationMs`. |
 | `Span.EndTime` | N/A, because the event hasn't completed yet. |
 | `Span.Kind` | Set to `Server`. |
-| `Span.Status` | If `e.status` doesn't equal `success`, then set to `Error`.<br />Otherwise, set to `Ok`. |
-| `Span.TraceId` | Parse the AWS X-Ray header found in `e.tracing.value`, then use the `TraceId` value. |
-| `Span.ParentId` | Parse the X-Ray header found in `e.tracing.value`, then use the `Parent` value. |
-| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.tracing.spanId`, or generate a new `SpanId`. |
+| `Span.Status` | If `e.record.status` doesn't equal `success`, then set to `Error`.<br />Otherwise, set to `Ok`. |
+| `Span.TraceId` | Parse the AWS X-Ray header found in `e.record.tracing.value`, then use the `TraceId` value. |
+| `Span.ParentId` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Parent` value. |
+| `Span.SpanId` | Use the same `SpanId` from the `*Start` event. If unavailable, then use `e.record.tracing.spanId`, or generate a new `SpanId`. |
 | `Span.SpanContext.TraceState` | N/A for an X-Ray trace context. |
-| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.tracing.value`, then use the `Sampled` value. |
+| `Span.SpanContext.TraceFlags` | Parse the X-Ray header found in `e.record.tracing.value`, then use the `Sampled` value. |
 | `Span.Attributes` | Your extension can add any custom values here. |
-| `ChildSpan[i].Name` | Use `e.spans[i].name`. |
-| `ChildSpan[i].StartTime` | Use `e.spans[i].start`. |
-| `ChildSpan[i].EndTime` | Use `e.spans[i].start + e.spans[i].durationMs` (convert `start` to a timestamp, then add `durationMs` in milliseconds). |
+| `ChildSpan[i].Name` | Use `e.record.spans[i].name`. |
+| `ChildSpan[i].StartTime` | Use `e.record.spans[i].start`. |
+| `ChildSpan[i].EndTime` | Use `e.record.spans[i].start + e.record.spans[i].durationMs` (convert `start` to a timestamp, then add `durationMs` in milliseconds). |
 | `ChildSpan[i].Kind` | Same as parent `Span.Kind`. |
 | `ChildSpan[i].Status` | Same as parent `Span.Status`. |
 | `ChildSpan[i].TraceId` | Same as parent `Span.TraceId`. |
@@ -108,9 +108,16 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-re
 
 ## Notes
 
-- Corrected from the official docs: the source names the third event `runtimeReport` and the span length field `durations`; the Telemetry API schema in this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) defines `platform.report` and `durationMs` (spans carry `start` and `durationMs`), so those names are used here.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-otel-spans.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-otel-spans.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed. The borrowed snippet is only the `destination` object of a Telemetry API subscription (where the events that this page converts are delivered); it is not a conversion example.
+- Caution: on Lambda Managed Instances the `*RuntimeDone` tables do not apply because `platform.runtimeDone` is not delivered; the `responseLatency` and `responseDuration` spans are carried by `platform.report` (`e.record.spans`), which can be mapped with the `*Report` table and the span mappings of the `*RuntimeDone` tables.
+- Corrected from the official docs: the source says "the `start`, `runtimeDone`, and `runtimeReport` events"; the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) defines the events `platform.start`, `platform.runtimeDone` and `platform.report`, so those names are used here.
+- Corrected from the official docs: the source says "e.spans[i].start + e.spans[i].durations`. |"; in the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) `Event` has `time`, `type` and `record`, `spans` is an attribute of `record`, and a span carries `start` and `durationMs`, so the text says `e.record.spans[i].start + e.record.spans[i].durationMs`.
+- Corrected from the official docs: the source says "e.tracing"; in the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) `tracing` is an attribute of `record`, so it is written `e.record.tracing` (`e.time` is unchanged).
+- Corrected from the official docs: the source says "e.metrics"; in the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) `metrics` is an attribute of `record`, so it is written `e.record.metrics`.
+- Corrected from the official docs: the source says "e.status"; in the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) `status` is an attribute of `record`, so it is written `e.record.status`.
+- Corrected from the official docs: the source says "e.spans"; in the Telemetry API schema of this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) `spans` is an attribute of `record`, so it is written `e.record.spans`.
+- Corrected from the official docs: the source says "Use the same value as the `*RuntimeDone` event. |"; Lambda Managed Instances do not receive `platform.runtimeDone` (see [telemetry-schema-reference](./telemetry-schema-reference.md), retrieved 2026-12-07), so the `*Report` status mapping adds that `e.record.status` of `platform.report` is used there.
 
 ## Related
 

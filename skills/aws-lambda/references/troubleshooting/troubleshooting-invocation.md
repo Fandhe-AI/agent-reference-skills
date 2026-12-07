@@ -193,7 +193,7 @@ Verify that the ENTRYPOINT to your container image includes the absolute path as
 
 **Error:** *You are using an CloudFormation template, and your container ENTRYPOINT is being overridden with a null or empty value.*
 
-Review the [ImageConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-imageconfig.html) resource in the CloudFormation template. If you declare an `ImageConfig` resource in your template, you must provide non-empty values for all three of the properties.
+Review the [ImageConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-imageconfig.html) resource in the CloudFormation template. If you declare an `ImageConfig` resource in your template, you must provide non-empty values for each of the properties that you declare.
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html
 
@@ -208,6 +208,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on alias routing with provisioned concurrency, and the borrowed snippet is an AWS CLI `update-alias` command that points an alias at a known-good version (the CloudFormation alias snippet is on that page too).
+- Corrected from the official docs: the source says "you must provide non-empty values for all three of the properties"; in the Lambda API model `ImageConfig` the `EntryPoint`, `Command` and `WorkingDirectory` members are all optional (api/lambda/shapes-1.md of this skill, built from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, retrieved 2026-12-07), so only the properties that you declare need non-empty values.
 
 ## Related
 
