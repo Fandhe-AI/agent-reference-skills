@@ -41,6 +41,7 @@ Output (`llmContent`): on approval, a message indicating the plan was approved a
 ## Notes
 
 - `enter_plan_mode` is not available when the CLI is in YOLO mode.
+- The confirmation and approval flow above is for interactive sessions. In non-interactive execution (headless scripts or CI/CD pipelines), the policy engine approves `enter_plan_mode` and `exit_plan_mode` without prompting for confirmation, and exiting Plan Mode switches to YOLO mode instead of Default mode, so the implementation steps run without tool approval prompts (Plan Mode page, "Non-interactive execution"; see [plan-mode.md](../mcp-models-agents/plan-mode.md)).
 - Gemini CLI Plan Mode is distinct from Plan modes of Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
 - Source inconsistency: this page gives the plans directory as `~/.gemini/tmp/<project>/plans/`, while the Plan Mode page (https://geminicli.com/docs/cli/plan-mode) gives the default as `~/.gemini/tmp/<project>/<session-id>/plans/` and allows a custom `general.plan.directory` inside the project root.
 - Source: https://geminicli.com/docs/tools/planning (v0.72.1, retrieved 2026-12-07)

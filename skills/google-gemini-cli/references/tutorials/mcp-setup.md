@@ -66,8 +66,8 @@ Reload server tools:
 - See the MCP servers reference for SSE and HTTP transports for remote servers. Official MCP server list: https://github.com/modelcontextprotocol/servers
 - This configures Gemini CLI as an MCP client via its own `settings.json`; Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage) use different configuration files, and the protocol itself is covered by mcp-spec.
 - Source: https://geminicli.com/docs/cli/tutorials/mcp-setup (v0.72.1)
-- See also: web-tools.md (https://geminicli.com/docs/cli/tutorials/web-tools)
 
 ## Related
 
+- web-tools.md (https://geminicli.com/docs/cli/tutorials/web-tools; added to this skill in a later split PR)
 - [skills-getting-started.md](./skills-getting-started.md)
