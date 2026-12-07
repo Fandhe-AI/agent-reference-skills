@@ -172,7 +172,7 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 
   // However, the DaxDocument client does not support the send operation.
   const daxClient = new DaxDocument({
-      endpoints: ['your-dax-endpoint'],
+      endpoint: 'your-dax-endpoint',
       region: 'us-west-2',
   });
 
@@ -190,11 +190,13 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
   ```
 - [Middleware Stack](https://aws.amazon.com/blogs/developer/middleware-stack-modular-aws-sdk-js/) – Dax Node.js V3 doesn’t support using Middleware functions.
 
+  Adapted (not in the official docs): `=>>` is corrected to `=>`, and `endpoints: [...]` to `endpoint` (string).
+
   ```javascript
   const dynamoDBClient = new DynamoDBClient({ region: 'us-west-2' });
   // The DynamoDB client supports the middlewareStack.
   dynamoDBClient.middlewareStack.add(
-    (next, context) =>> async (args) => {
+    (next, context) => async (args) => {
       console.log("Before operation:", args);
       const result = await next(args);
       console.log("After operation:", result);
@@ -208,7 +210,7 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 
   // However, the DaxDocument client does not support the middlewareStack.
   const daxClient = new DaxDocument({
-      endpoints: ['your-dax-endpoint'],
+      endpoint: 'your-dax-endpoint',
       region: 'us-west-2',
   });
 
@@ -232,7 +234,7 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): links to anchors of the source page that are not headings here (`#DAX...`) are written with the absolute URL of the source page; the anchors are unchanged.
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.40.1 URL is unchanged; verify the authenticity and integrity of the script before you run it.
-- Caution: the middleware example of "Features not in parity with AWS SDK V3" contains `(next, context) =>> async (args) => {`; the `=>>` is a typo of the source for `=>`.
+- Corrected from the official docs: the middleware example of "Features not in parity with AWS SDK V3" has `=>>` in the source (`(next, context) =>> async (args) => {`), which is a syntax error and is written `=>` here. The two `DaxDocument` examples use `endpoint: 'your-dax-endpoint'` (a string) instead of the source `endpoints: [...]`, because the V3 client option is `endpoint` (see dax-client-config-js.md).
 
 ## Related
 

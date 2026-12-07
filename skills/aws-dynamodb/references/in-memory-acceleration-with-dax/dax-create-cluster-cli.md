@@ -210,11 +210,14 @@ The nodes in your Amazon DynamoDB Accelerator (DAX) cluster use the default secu
 
    In the output, note the security group identifier—for example, `sg-01234567`.
 
+Adapted (not in the official docs): `--source-group` is added so the rule allows only members of the security group (as in the console procedure); the source example has no source.
+
 1. Then enter the following. Replace `{{sgID}}` with your actual security group identifier. Use port `8111` for unencrypted clusters and `9111` for encrypted clusters.
 
    ```
    aws ec2 authorize-security-group-ingress \
-       --group-id {{sgID}} --protocol tcp --port {{8111}}
+       --group-id {{sgID}} --protocol tcp --port {{8111}} \
+       --source-group {{sgID}}
    ```
 
 ## Notes
@@ -224,7 +227,7 @@ The nodes in your Amazon DynamoDB Accelerator (DAX) cluster use the default secu
 - Omitted: the "Topics" link list (the category README lists the pages); the tab markers (`------`, `#### [ ... ]`, `****`; the content of every tab is kept, and a tab name is kept as an italic label) of the source page.
 - Caution: the service role policy example allows the listed DynamoDB actions on `arn:aws:dynamodb:{{us-west-2}}:{{111122223333}}:*`, which is every table of the account in that Region. It is intentionally broad for the tutorial; restrict `Resource` to the tables that the cluster needs in production.
 - Source inconsistency: the text after the policy example says "Replace {{accountID}} with your AWS account ID", while the example ARN shows the placeholder `{{111122223333}}`. Replace the account ID placeholder of the ARN with your own 12-digit account ID.
-- Caution: the `aws ec2 authorize-security-group-ingress` example specifies only the group, protocol and port, and no source (`--cidr` or `--source-group`). Check which sources the rule allows and limit them to the clients of your cluster.
+- Corrected from the official docs: the source `aws ec2 authorize-security-group-ingress` example has no source (`--cidr` / `--source-group`). `--source-group {{sgID}}` is added, matching the console procedure that chooses the default security group as the source. If your clients use another security group, give its ID instead.
 
 ## Related
 

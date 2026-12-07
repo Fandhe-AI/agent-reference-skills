@@ -24,7 +24,7 @@ var client = new AWS.DynamoDB.DocumentClient();
 
 if (process.argv.length > 2) {
   var dax = new AmazonDaxClient({
-    endpoints: [process.argv[2]],
+    endpoint: process.argv[2],
     region: region,
   });
   client = new AWS.DynamoDB.DocumentClient({ service: dax });
@@ -33,8 +33,7 @@ if (process.argv.length > 2) {
 // Make Get Call using Dax
 var params = {
     TableName: 'TryDaxTable',
-    pk: 1,
-    sk: 1
+    Key: { pk: 1, sk: 1 }
 }
 client.get(params, function (err, data) {
     if (err) {
@@ -50,6 +49,8 @@ client.get(params, function (err, data) {
 
 ### V3 Node.js DAX usage
 
+Adapted (not in the official docs): the V3 example below omits the source's TypeScript type annotation on `client` and passes `endpoint` (a string, the V3 option) instead of `endpoints`; the V2 `get` example above passes the key as `Key`.
+
 For Using DAX Node.js V3 Node version 18 or above is the preferred version. To move to Node 18, use the following:
 
 ```javascript
@@ -57,13 +58,13 @@ import { DaxDocument } from '@amazon-dax-sdk/lib-dax';
 import { DynamoDBDocument } from '@aws-sdk/lib-dynamodb';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 
-let client: DynamoDBDocument | DaxDocument = DynamoDBDocument.from(
+let client = DynamoDBDocument.from(
   new DynamoDBClient({ region: 'us-west-2' })
 );
 
 if (process.argv.length > 2) {
   client = new DaxDocument({
-    endpoints: [process.argv[2]],
+    endpoint: process.argv[2],
     region: 'us-west-2',
   });
 }
@@ -83,6 +84,7 @@ try {
 
 ## Notes
 
+- Corrected from the official docs: (1) the V2 `get` params in the source put `pk` / `sk` at the top level; `DocumentClient.get` requires `Key: { pk: 1, sk: 1 }`. (2) The V3 `DaxDocument` option is `endpoint` (string, see dax-client-config-js.md), not the V2 `endpoints` array. (3) The TypeScript annotation `let client: DynamoDBDocument | DaxDocument` is removed so the `javascript` fence is valid JavaScript (ES module; Node.js 18 or later).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3-migrating.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3-migrating.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

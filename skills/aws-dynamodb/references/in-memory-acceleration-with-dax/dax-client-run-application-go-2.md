@@ -32,8 +32,11 @@ Follow this procedure to run the Amazon DynamoDB Accelerator (DAX) SDK for Go sa
 
 1. Install the sample Golang application.
 
+   Adapted (not in the official docs): a module is initialized first, and the sample is fetched at `v1.0.0`, the version that the `go run` paths below use.
+
    ```
-   go get github.com/aws-samples/sample-aws-dax-go-v2
+   go mod init dax-sample
+   go get github.com/aws-samples/sample-aws-dax-go-v2@v1.0.0
    ```
 
 1. Run the following Golang programs. The first program creates a DynamoDB table named `TryDaxGoTable`. The second program writes data to the table.
@@ -135,6 +138,7 @@ exit status 1
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-go-2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-go-2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The untagged Go code block of "Features not in parity with AWS SDK for Go V2 (the custom middleware example)" was omitted (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted from the official docs: the source runs `go get` without `go mod init` and without a version; `go get` outside a module fails in module mode, and the `go run` paths pin `@v1.0.0`, so the example initializes a module and fetches `@v1.0.0`.
 - Caution: the last step runs `go run ... -command delete-table`, which deletes the table `TryDaxGoTable`. Run it only against the sample table that you created for this tutorial.
 
 ## Related

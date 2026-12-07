@@ -20,8 +20,11 @@ This guide will walk you through the configuration options that allow you to fin
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-go-2.html
 
+Adapted (not in the official docs): a module is initialized first and the sample is fetched at `v1.0.0` (the version used by the run-application page).
+
 ```
-go get github.com/aws-samples/sample-aws-dax-go-v2
+go mod init dax-sample
+go get github.com/aws-samples/sample-aws-dax-go-v2@v1.0.0
 ```
 
 ## Options / Props
@@ -51,6 +54,7 @@ go get github.com/aws-samples/sample-aws-dax-go-v2
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX-client-config-Go.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX-client-config-Go.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: `go mod init` is added before `go get` and the version is pinned to `v1.0.0`, matching dax-client-run-application-go-2.md.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-go-2.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed `go get` command installs the DAX SDK for Go sample that uses the client options of this page.
 - The untagged Go code block of "Client creation" was omitted (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).

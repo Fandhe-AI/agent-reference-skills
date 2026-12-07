@@ -32,6 +32,8 @@ Another important part of monitoring DAX involves manually monitoring those item
   - Search and browse all of your AWS resource metrics.
   - Create and edit alarms to be notified of problems.
 
+Adapted (not in the official docs): the dimension name is `ClusterId` (the source example writes `ClusterID`).
+
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-creating-alarms.html
 
 ```
@@ -40,7 +42,7 @@ aws cloudwatch put-metric-alarm \
     --alarm-description "Alarm when a request causes an internal error" \
     --namespace AWS/DAX \
     --metric-name FaultRequestCount \
-    --dimensions Name=ClusterID,Value=myCluster \
+    --dimensions Name=ClusterId,Value=myCluster \
     --statistic Sum \
     --threshold 0 \
     --comparison-operator GreaterThanThreshold \
@@ -65,6 +67,7 @@ Before you start monitoring DAX, you should create a monitoring plan that includ
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-monitoring-automated-manual.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-monitoring-automated-manual.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the alarm example in the source uses `--dimensions Name=ClusterID`; the DAX metrics table (dax-metrics-dimensions-dax.md) defines the dimension as `ClusterId`, so the example uses `ClusterId`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Monitoring.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Monitoring DynamoDB Accelerator" (decision 2026-12-02).
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.

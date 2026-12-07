@@ -21,6 +21,8 @@ The following discussion focuses on access control for the DAX management APIs. 
 
 For the DAX management APIs, you can't scope API actions to a specific resource. The `Resource` element must be set to `"*"`. This is different from DAX data plane API operations, such as `GetItem`, `Query`, and `Scan`. Data plane operations are exposed through the DAX client, and those operations *can* be scoped to specific resources.
 
+Source inconsistency: the statement above does not match the Service Authorization Reference. Per [iam-actions/dax.md](../iam-actions/dax.md) (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html), `dax:CreateCluster`, `dax:DeleteCluster`, `dax:UpdateCluster`, `dax:IncreaseReplicationFactor`, `dax:DecreaseReplicationFactor`, `dax:RebootNode`, `dax:ListTags`, `dax:TagResource` and `dax:UntagResource` require the `application` resource type (`arn:${Partition}:dax:${Region}:${Account}:cache/${ClusterName}`), and `dax:DescribeClusters` accepts it as optional. Only the parameter-group, subnet-group, `DescribeDefaultParameters`, `DescribeEvents` and `DescribeParameters` actions list no resource type, so those need `"*"`. The two example policies below are kept verbatim from the source.
+
 To illustrate, consider the following IAM policy document.
 
 *JSON*
@@ -296,6 +298,7 @@ aws dax delete-cluster --cluster-name mydaxcluster
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says the management APIs cannot be scoped to a resource and that `Resource` must be `"*"`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html, retrieved 2026-12-02) lists the `application` resource type for the cluster-level actions. Scope cluster-level management actions to the cluster ARN and use `"*"` only for actions with no listed resource type. See [iam-actions/dax.md](../iam-actions/dax.md).
 - Omitted: the "Topics" link list (the category README lists the pages); the tab markers (`------`, `#### [ ... ]`, `****`; the content of every tab is kept, and a tab name is kept as an italic label) of the source page.
 - Caution: `aws dax delete-cluster --cluster-name mydaxcluster` deletes the cluster that is named by `--cluster-name`. Check the name and the Region of the cluster before you run it.
 

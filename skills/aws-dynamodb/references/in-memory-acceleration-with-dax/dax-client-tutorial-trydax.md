@@ -6,6 +6,8 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cli
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `createTable()` returns a success flag and the main sequence aborts on failure, deleting the table only when this run created it.
+
 ```javascript
 import { DynamoDB, waitUntilTableExists, waitUntilTableNotExists } from "@aws-sdk/client-dynamodb";
 import { DaxDocument, daxPaginateScan, daxPaginateQuery } from "@amazon-dax-sdk/lib-dax";
@@ -41,8 +43,10 @@ async function createTable() {
     await dynamodb.createTable(params);
     await waitUntilTableExists({ client: dynamodb, maxWaitTime: 30 }, { TableName: tableName });
     console.log("Successfully created table. Table status: ACTIVE");
+    return true;
   } catch (err) {
     console.error("Error in table creation:", err);
+    return false;
   }
 }
 
@@ -165,18 +169,25 @@ async function deleteTable() {
 
 // Execute functions sequentially
 (async function () {
-  await createTable();
-  await writeData();
-  await getItemTest();
-  await queryTest();
-  await scanTest();
-  await paginationTest();
-  await deleteTable();
+  const created = await createTable();
+  if (!created) {
+    return;
+  }
+  try {
+    await writeData();
+    await getItemTest();
+    await queryTest();
+    await scanTest();
+    await paginationTest();
+  } finally {
+    await deleteTable();
+  }
 })();
 ```
 
 ## Notes
 
+- Adapted from the official docs: `createTable()` now returns whether this run created the table, and the main sequence stops when it fails (for example when a `TryDaxTable` already exists) so that existing data is not overwritten and the table is deleted only when this run created it.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
