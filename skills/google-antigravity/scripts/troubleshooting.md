@@ -12,8 +12,10 @@ Commands to fix `agy: command not found`, keyring access failures, tmux clipboar
 
 Append to `~/.bashrc` or `~/.zshrc`:
 
+Adapted (not in the official docs): `$HOME` replaces the quoted `~`, which the shell does not expand inside double quotes.
+
 ```bash
-export PATH="~/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Reload your profile:
@@ -77,7 +79,7 @@ export AGY_CLI_DISABLE_AUTO_UPDATE=true
 
 ## Notes
 
-- Quoted `~` in `export PATH="~/.local/bin:$PATH"` is reproduced verbatim from the source. Shells such as bash and zsh do not expand a `~` inside double quotes, so the entry may not resolve to your home directory; `$HOME/.local/bin` is the unambiguous form (not in the official docs).
+- Adapted from the official docs: the source writes `export PATH="~/.local/bin:$PATH"`; bash and zsh do not expand `~` inside double quotes, so the example uses `$HOME/.local/bin`.
 - The CLI installs to `~/.local/bin` (Unix) or `%LOCALAPPDATA%\agy\bin` (Windows); ensure your user owns and can write to that directory so the self-updater works.
 - Keychain items are named `Antigravity CLI`; pasting screenshots over SSH is supported in iTerm2 and Ghostty with clipboard access enabled.
 - Source: https://antigravity.google/docs/cli/troubleshooting (retrieved 2026-12-07)

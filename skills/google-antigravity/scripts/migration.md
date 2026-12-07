@@ -92,13 +92,15 @@ mv .agents/workflows/deploy-staging.md .agents/skills/deploy-staging/SKILL.md
 
 Gemini CLI declared servers inline in `~/.gemini/settings.json`; Antigravity uses `~/.gemini/config/mcp_config.json` (global) or `.agents/mcp_config.json` (workspace) and the `serverUrl` key instead of `url` or `httpUrl`:
 
+Adapted (not in the official docs): the token is sent with `headers` (`Authorization: Bearer YOUR_API_TOKEN`, the form of the MCP configuration page) instead of `env`, which only applies to local `stdio` servers.
+
 ```json
 {
     "mcpServers": {
         "remote-indexer": {
             "serverUrl": "https://mcp.internal.enterprise.com/sse",
-            "env": {
-                "AUTH_TOKEN": "secure_alpha_token"
+            "headers": {
+                "Authorization": "Bearer YOUR_API_TOKEN"
             }
         }
     }
@@ -113,6 +115,7 @@ npx firebase-tools@latest studio:export <path>
 
 ## Notes
 
+- Adapted from the official docs: the Gemini CLI migration page puts `"AUTH_TOKEN": "secure_alpha_token"` under `env` for a remote `serverUrl` server, but the MCP configuration page defines `env` as environment variables for local `stdio` server processes and `headers` as the HTTP headers sent with remote `serverUrl` connections, so the example uses `headers`. Keep real tokens out of committed workspace files.
 - Gemini CLI workspace skills move from `.gemini/skills/` to `.agents/skills/`; the source tells you to rename or relocate the folder manually and gives no command. `.agents/skills/` is also where `npx skills add` places skills for Codex and OpenCode (see this skill's `SKILL.md`), so skills there can be read by those tools as well.
 - `GEMINI.md`, `AGENTS.md`, and `~/.gemini/GEMINI.md` context files need no changes.
 - `studio:export` is optimized for Next.js, Flutter, and Angular workspaces; other types may not migrate fully.

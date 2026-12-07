@@ -146,14 +146,6 @@ Add an `action(target)` rule under `permissions.allow` in `~/.gemini/antigravity
 }
 ```
 
-### Auto-approve every tool for a run
-
-> **Warning**: `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution. Prefer scoped `permissions.allow` rules unless you fully trust the prompt and environment.
-
-```bash
-agy -p "Run the test suite and report failures" --dangerously-skip-permissions
-```
-
 ### Handle exit codes and errors
 
 A successful run exits `0`. Pinning an unknown model exits `1` and returns an error envelope:
@@ -208,6 +200,7 @@ echo "$result" | jq -r '.response' > result.txt
 
 ## Notes
 
+- `--dangerously-skip-permissions` approves every tool call, including file writes and command execution, for the run; this page uses scoped `permissions.allow` rules instead. If you use the flag, run it only in a disposable, isolated environment without real credentials.
 - Headless mode uses cached credentials. Authenticate once with an interactive `agy` session first; an unauthenticated non-interactive run exits with an `authentication required` error.
 - A tool action that requires approval it cannot obtain in headless mode is soft-denied: the run continues, exits `0`, and prints a notice to `stderr`.
 - Streaming input: passing a prompt with `-p` is dropped, and slash commands such as `/model` or `/usage` cannot be sent into the stream; run them as a separate `agy -p /model` command.
