@@ -42,6 +42,7 @@ aws dax create-cluster \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.Burstable.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source text above is kept verbatim, but its `dax.t3.small` figures treat the node as 1 vCPU. A `t3.small` has 2 vCPUs (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode.html), and the 24 CPU credits per hour is the node total, i.e. a 20% baseline on each of the 2 vCPUs (2 vCPU × 20% × 60 minutes = 24 credits). The surcharge example therefore is 9.6 cents/vCPU-hour × 2 vCPU × 5% × 24 hours = 23.04 cents, not 11.52 cents. "20% of a CPU core" means 20% of each vCPU.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.cli.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the `--node-type` argument of the borrowed `create-cluster` command is where the fixed performance or burstable node type that this page compares is chosen.
 
 ## Related
