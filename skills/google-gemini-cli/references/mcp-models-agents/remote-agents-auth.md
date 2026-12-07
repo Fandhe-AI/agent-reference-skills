@@ -121,7 +121,7 @@ For `apiKey` and `http` auth types, secret values (`key`, `token`, `username`, `
 | Format | Description | Example |
 | --- | --- | --- |
 | `$ENV_VAR` | Read from an environment variable. | `$MY_API_KEY` |
-| `!command` | Execute a shell command and use the trimmed output. | `!gcloud auth print-token` |
+| `!command` | Execute a shell command and use the trimmed output. | `!gcloud auth print-access-token` |
 | literal | Use the string as-is. | `sk-abc123` |
 | `$$` / `!!` | Escape prefix. `$$FOO` becomes the literal `$FOO`. | `$$NOT_AN_ENV_VAR` |
 
@@ -185,6 +185,7 @@ For `apiKey` and `http` auth types, secret values (`key`, `token`, `username`, `
 
 ## Notes
 
+- Corrected from the official docs: the dynamic-values table shows `!gcloud auth print-token`, but gcloud has no `auth print-token` command; the example uses `gcloud auth print-access-token` (use `gcloud auth print-identity-token` when the remote agent expects an ID token).
 - Security tip: prefer `$ENV_VAR` or `!command` over embedding secrets directly in agent files, especially for project-level agents checked into version control.
 - `google-credentials` is the recommended auth method for agents hosted on Google Cloud infrastructure. Access tokens are scoped (default: `cloud-platform`) and fetched via `GoogleAuth.getClient()`; identity tokens set the audience to the target host and are fetched via `GoogleAuth.getIdTokenClient()`. Both token types are cached and automatically refreshed before expiry.
 - ADC setup: for local development run `gcloud auth application-default login`; for CI / Cloud environments use a service account and set `GOOGLE_APPLICATION_CREDENTIALS` to the key file path, or use workload identity on GKE / Cloud Run.

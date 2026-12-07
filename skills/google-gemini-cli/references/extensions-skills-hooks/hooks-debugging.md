@@ -135,6 +135,7 @@ Use hook panel:
 
 ## Notes
 
+- `.gemini/hooks/debug.log` records the first 100 characters of each hook input, which can include prompts or secrets, and it sits inside `.gemini/hooks/`, which the development practices page suggests committing with `git add .gemini/hooks/`. Keep the log out of version control (it is in the `.gitignore` example on that page) and delete it after debugging.
 - The most common cause of hook failure is polluting standard output: stdout is for JSON only; stderr is for logs and text.
 - Since hooks run in the background, writing to a dedicated log file is often the easiest way to debug complex logic.
 - Run hook scripts manually with sample JSON input before hooking them up to the CLI.
