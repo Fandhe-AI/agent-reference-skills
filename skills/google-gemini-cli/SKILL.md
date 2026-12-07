@@ -50,7 +50,7 @@ skills/google-gemini-cli/
       README.md
     configuration-reference/      # 33 ページ: settings-*, environment-variables, command-line-arguments ほか
       README.md
-    reference/                    # 25 ページ: slash-commands-*, at-commands, keyboard-*, policy-*, ツール別リファレンス
+    reference/                    # 24 ページ: slash-commands-*, at-commands, keyboard-*, policy-*, ツール別リファレンス
       README.md
     resources/                    # 6 ページ: faq, quota-and-pricing, tos-privacy, troubleshooting, exit-codes, uninstall
       README.md

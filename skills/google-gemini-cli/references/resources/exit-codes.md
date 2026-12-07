@@ -10,8 +10,10 @@ Gemini CLI uses specific exit codes to indicate the reason for termination, whic
 
 Run Gemini CLI with a prompt and inspect its exit code (non-interactive):
 
+Adapted (not in the official docs): `-p` is added so the prompt runs non-interactively; in v0.72.1 a positional prompt on a TTY starts an interactive session.
+
 ```text
-gemini "Hello"
+gemini -p "Hello"
 ```
 
 ## Options / Props
@@ -26,7 +28,7 @@ gemini "Hello"
 
 ## Notes
 
-- `gemini "Hello"` is taken from the v0.5.0 announcement (positional prompt for non-interactive use; synonymous with passing `-p`); the troubleshooting page itself has no command for this section.
+- Adapted from the official docs: `gemini "Hello"` is taken from the v0.5.0 announcement, which describes a positional prompt as non-interactive and synonymous with `-p`; the v0.72.1 CLI cheatsheet and automation tutorial say a positional prompt on a TTY starts an interactive session, so the example passes `-p`. The troubleshooting page itself has no command for this section.
 - Source: https://geminicli.com/docs/resources/troubleshooting (v0.72.1, retrieved 2026-12-07)
 
 ## Related

@@ -45,7 +45,7 @@ View active background shells:
 - Background processes: prompt `Start the React dev server in the background.`; Gemini runs the command (for example `npm run dev`) and detaches it. `/shells` opens a dashboard to view logs or kill runaway processes.
 - Interactive commands (like `git add -p` or confirmation prompts) are handled by streaming output; for highly interactive tools (like `vim` or `top`) run them yourself in a separate terminal or with the `!` prefix.
 - By default every shell command requested by the agent requires explicit approval.
-- Sandboxing runs all shell commands inside a secure Docker container and is strongly recommended for untrusted code or new projects. This is Gemini CLI's own sandbox, distinct from Claude Code sandboxing (anthropic-claude-code-admin) and OpenAI Codex sandbox (openai-codex).
+- Sandboxing runs all shell commands inside a secure Docker container and is strongly recommended for untrusted code or new projects. Source inconsistency: this tutorial names only Docker, while the sandboxing page ([sandbox.md](../features/sandbox.md)) also defines macOS Seatbelt, Podman, and other backends, and the isolation depends on the backend in use; `gemini --sandbox` alone does not guarantee a Docker container. This is Gemini CLI's own sandbox, distinct from Claude Code sandboxing (anthropic-claude-code-admin) and OpenAI Codex sandbox (openai-codex).
 - Source: https://geminicli.com/docs/cli/tutorials/shell-commands (v0.72.1)
 
 ## Related
