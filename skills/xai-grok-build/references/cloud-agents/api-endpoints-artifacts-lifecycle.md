@@ -73,8 +73,8 @@ curl --request DELETE \
 - Artifacts are agent-scoped because the workspace persists across runs. Each artifact `path` is relative to the workspace's `artifacts/` directory; v1 paths are relative and absolute v0 paths (`/opt/cursor/artifacts/...`) are not accepted.
 - Source inconsistency: the source says each artifact `path` "is relative to the workspace's `artifacts/` directory", but its List Artifacts response example and the Download `path` parameter description (for example, `artifacts/screenshot.png`; "Must be under artifacts/") include the `artifacts/` prefix. Pass the `path` value exactly as returned by List Artifacts, as the source also instructs, rather than building it yourself.
 - Archived agents remain readable but cannot accept new runs until unarchived. Archive and unarchive are idempotent (`200` with no change). Permanent delete is irreversible; use Archive for reversible removal.
-- See also: security.md (https://docs.grok.com/build/agents-window/cloud-agent/security)
 
 ## Related
 
 - [api-endpoints-agents-runs.md](./api-endpoints-agents-runs.md)
+- security.md (https://docs.grok.com/build/agents-window/cloud-agent/security; added to this skill in a later split PR)

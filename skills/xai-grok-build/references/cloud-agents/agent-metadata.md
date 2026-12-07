@@ -111,5 +111,8 @@ Errors:
 - Any process that can reach the socket can read every key. Metadata is not signed and not a credential; to prove identity, mint an OIDC token (see [identity-oidc.md](https://docs.grok.com/build/agents-window/cloud-agent/identity)).
 - Rate limit: 120 requests per minute per agent VM, bursts up to 20; at most 8 connections at once, shared with OIDC minting. Retry `429`, `503`, `500`, `502`, `504` with backoff; `403` is fatal. If the socket is missing right after boot, retry.
 - This is Grok Build agent metadata, not Claude Code or Codex session metadata (skills `anthropic-claude-code-*`, `openai-codex`).
-- See also: identity-oidc.md (https://docs.grok.com/build/agents-window/cloud-agent/identity)
-- See also: setup.md (https://docs.grok.com/build/agents-window/cloud-agent/setup)
+
+## Related
+
+- identity-oidc.md (https://docs.grok.com/build/agents-window/cloud-agent/identity; added to this skill in a later split PR)
+- setup.md (https://docs.grok.com/build/agents-window/cloud-agent/setup; added to this skill in a later split PR)

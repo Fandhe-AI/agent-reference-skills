@@ -330,12 +330,12 @@ SSE event types:
 - Streams: most events carry an opaque `id`; the leading `status` event has none and is re-sent on reconnect. Resume with `Last-Event-ID` (an id not belonging to the run or agent returns `400 invalid_last_event_id`). The agent stream accepts `lastEventId` as a query parameter (the header wins); it stays open across runs, carries runs you didn't start (such as Project coordinator turns), and ends when the agent is archived (`status` `CANCELLED`, then `done`; opening a stream for an archived agent returns `409 agent_archived`). Responses include `X-Cursor-Stream-Retention-Seconds`; afterwards `410 stream_expired` means read state via Get A Run. One caller can keep 50 agent streams open (`429 too_many_open_streams`); opening streams allows 60 requests a minute and 600 an hour. Open agent streams are closed on deploy with no final event; reconnect with `Last-Event-ID`.
 - Cancel is terminal; cancelling a terminal or never-active run returns `409 run_not_cancellable`. Usage totals include Task subagents and side chats, so `totalUsage` can exceed the sum of runs; token fields: `inputTokens`, `outputTokens`, `cacheWriteTokens`, `cacheReadTokens`, `totalTokens`.
 - Artifact and lifecycle endpoints are in [api-endpoints-artifacts-lifecycle.md](./api-endpoints-artifacts-lifecycle.md).
-- See also: api-endpoints-projects.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints)
-- See also: api-endpoints-environments.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints)
-- See also: api-endpoints-workers-pools.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints)
-- See also: api-webhooks.md (https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks)
-- See also: api-v0.md (https://docs.grok.com/build/agents-window/cloud-agent/api/v0)
 
 ## Related
 
 - [api-endpoints-artifacts-lifecycle.md](./api-endpoints-artifacts-lifecycle.md)
+- api-endpoints-projects.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints; added to this skill in a later split PR)
+- api-endpoints-environments.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints; added to this skill in a later split PR)
+- api-endpoints-workers-pools.md (https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints; added to this skill in a later split PR)
+- api-webhooks.md (https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks; added to this skill in a later split PR)
+- api-v0.md (https://docs.grok.com/build/agents-window/cloud-agent/api/v0; added to this skill in a later split PR)

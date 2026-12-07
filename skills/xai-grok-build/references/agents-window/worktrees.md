@@ -35,13 +35,16 @@ IDE commands:
 
 ### `worktrees.json` keys
 
-| Key | Description |
-| --- | --- |
-| `setup-worktree-unix` | Commands or a script path for macOS and Linux. Takes precedence over `setup-worktree` on Unix systems. |
-| `setup-worktree-windows` | Commands or a script path for Windows. Takes precedence over `setup-worktree` on Windows. |
-| `setup-worktree` | Generic fallback for all operating systems. |
+| Key | Type | Description |
+| --- | --- | --- |
+| `setup-worktree-unix` | array of shell commands, or string filepath | Commands or a script path for macOS and Linux. Takes precedence over `setup-worktree` on Unix systems. |
+| `setup-worktree-windows` | array of shell commands, or string filepath | Commands or a script path for Windows. Takes precedence over `setup-worktree` on Windows. |
+| `setup-worktree` | array of shell commands, or string filepath | Generic fallback for all operating systems. |
 
-Each key accepts an array of shell commands (executed sequentially in the worktree) or a string filepath (path to a script file relative to `.cursor/worktrees.json`).
+| Value form | Behavior |
+| --- | --- |
+| Array of shell commands | Executed sequentially in the worktree. |
+| String filepath | Path to a script file relative to `.cursor/worktrees.json`. |
 
 ### Cleanup settings (machine-scoped)
 
