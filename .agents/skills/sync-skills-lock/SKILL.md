@@ -942,7 +942,7 @@ def make_parent_dirs(parent):
     # os.makedirs を先に呼ぶと、中間ディレクトリが外向き symlink へ置換されて
     # いた場合にリンク先（リポジトリ外）へディレクトリを作ってしまう — 作成
     # 自体がスコープ逸脱であり、後段の containment チェックで停止しても外側の
-    # dir は残る（PR #412 Bugbot Medium 指摘）。そこで先に「存在する最深の祖先」
+    # dir は残る（PR #412 Medium のレビュー指摘）。そこで先に「存在する最深の祖先」
     # の realpath が許可先の内側か、許可先へ至る素の経路上（root の祖先）にある
     # ことを検証し、さらに作成は 1 階層ずつ lstat で symlink・非ディレクトリで
     # ないことを確認しながら os.mkdir で行う（symlink を辿る経路を残さない。

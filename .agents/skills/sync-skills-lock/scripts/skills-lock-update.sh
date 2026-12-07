@@ -120,7 +120,7 @@ fi
 
 # git-dir と common-dir の一致は linked worktree を除外するだけで、「実 Git
 # ディレクトリが署名対象の作業ツリー内にある」ことまでは保証しない
-# （PR #412 Bugbot High 指摘）。git clone --separate-git-dir（.git が gitdir を
+# （PR #412 High のレビュー指摘）。git clone --separate-git-dir（.git が gitdir を
 # 指す gitfile）・submodule checkout（.git/modules/<name>/ を指す gitfile）・
 # .git が symlink の構成では両者が一致したまま実体が作業ツリー外にあり、
 # path_state の走査（起点 .）が refs・hooks・objects を含まないため、npx の
@@ -142,7 +142,7 @@ if [[ "${GIT_DIR_PHYS}" != "${TOPLEVEL_PHYS}/.git" ]] \
   exit 1
 fi
 
-# カレントディレクトリが作業ツリールートであることの検証（Bugbot Medium 指摘）:
+# カレントディレクトリが作業ツリールートであることの検証（Medium のレビュー指摘）:
 # 上のブロックは GIT_DIR が <toplevel>/.git であることまでしか確認しない。
 # repo_state_signature は path_state の起点を「.」（cwd）にしているため、
 # サブディレクトリから実行すると .git（hooks・refs・config・objects）が起点の
@@ -488,8 +488,8 @@ filter_out_of_scope() {
 
 # npx が新規作成した .gitignore 対象ファイルのみを許可先配下から削除する
 # （revert_in_scope の補助）。`git clean -fdx` は npx 実行前から許可先配下に存在した
-# ignored ファイル（.DS_Store 等）まで削除してしまうため使わない（PR #412 Bugbot
-# Medium 指摘）。実行前インベントリ（SCOPE_INVENTORY_FILE。find -print0 の NUL 区切り
+# ignored ファイル（.DS_Store 等）まで削除してしまうため使わない（PR #412 の
+# Medium のレビュー指摘）。実行前インベントリ（SCOPE_INVENTORY_FILE。find -print0 の NUL 区切り
 # 全ファイル一覧）に存在しないパスに限り、許可先配下であることを再検証したうえで
 # 個別削除する。実行前から存在した ignored ファイルは内容が書き換えられていても
 # 削除しない（保全。変更・削除の検出と復元は restore_preexisting_ignored が
@@ -576,7 +576,7 @@ def make_parent_dirs(parent):
     # os.makedirs を先に呼ぶと、中間ディレクトリが外向き symlink へ置換されて
     # いた場合にリンク先（リポジトリ外）へディレクトリを作ってしまう — 作成
     # 自体がスコープ逸脱であり、後段の containment チェックで停止しても外側の
-    # dir は残る（PR #412 Bugbot Medium 指摘）。そこで先に「存在する最深の祖先」
+    # dir は残る（PR #412 Medium のレビュー指摘）。そこで先に「存在する最深の祖先」
     # の realpath が許可先の内側か、許可先へ至る素の経路上（root の祖先）にある
     # ことを検証し、さらに作成は 1 階層ずつ lstat で symlink・非ディレクトリで
     # ないことを確認しながら os.mkdir で行う（symlink を辿る経路を残さない。
@@ -769,7 +769,7 @@ revert_in_scope() {
     # 通常どおり `git checkout -- <契約パス>` を実行すると、その index（すでに
     # PRE_SYNC_TREE へ戻されている）を worktree へ書き戻し、restore_contract_scope が
     # 守ろうとした未退避の worktree 内容（checker / npx が作成した唯一のコピーで
-    # あり得る）を無音に上書きしてしまう（Bugbot 指摘: Index restore enables later
+    # あり得る）を無音に上書きしてしまう（レビュー指摘: Index restore enables later
     # overwrite / Issue #418 の再発）。既存 ignored の復元だけは untracked backup の
     # 失敗と無関係（別のバックアップ機構）のため、このブロックの外側で従来どおり実行する。
     #
@@ -1003,7 +1003,7 @@ if [[ -f scripts/check-skill-local-patches.sh ]]; then
     CHECKER_RUN_VERIFY_FAILED=0
     if [[ -z "${CHECKER_EXEC:-}" || ! -f "${CHECKER_EXEC}" \
       || "$(git hash-object -- "${CHECKER_EXEC}" 2>/dev/null || echo missing)" != "${CHECKER_APPROVED_HASH}" ]]; then
-      # 置換前の一時ファイルを明示的に削除してから再代入する（Bugbot Medium / codex
+      # 置換前の一時ファイルを明示的に削除してから再代入する（codex
       # P2 指摘: 再代入するだけだと EXIT trap は最後に代入された CHECKER_EXEC しか
       # 回収できず、途中で作られた旧一時ファイルが /tmp に残る。checker の apply に
       # よる自己書換えという通常ケースでもこの分岐は毎回通るため、mktemp の直前に
@@ -1057,7 +1057,7 @@ if [[ "${LOCAL_PATCH_GUARD}" == true ]]; then
   # 使う verify_outside_and_checker 等）まで伝播するとは限らない（`[[ ]]` の条件式は
   # errexit の伝播対象外であり、内部でコマンドが早期に失敗して空文字のまま関数を
   # 抜けても、その非ゼロ終了は握り潰されて文字列比較にしか使われない）。空 digest
-  # 同士が偶然一致すると「契約範囲外の変更なし」と誤判定し得るため（Bugbot Medium
+  # 同士が偶然一致すると「契約範囲外の変更なし」と誤判定し得るため（Medium のレビュー
   # 指摘）、失敗時は他の呼び出し・他の成功時 digest と絶対に一致しない一意な
   # エラーマーカーを出力したうえで明示的に非ゼロを返す。PID（$BASHPID。呼び出しごとに
   # 新しいサブシェルが fork されるため呼び出し間で重複しない）とナノ秒時刻を組み合わせ、
@@ -1232,7 +1232,7 @@ if [[ "${LOCAL_PATCH_GUARD}" == true ]]; then
     # (--staged) へ降格して worktree には触れないが、`git restore --staged` 自体は
     # tracked な契約パスの index を PRE_SYNC_TREE へ戻すため、この後 revert_in_scope
     # が無条件に `git checkout -- <契約パス>` を実行すると、その index を worktree へ
-    # 書き戻して未退避の worktree 内容を上書きしてしまう（Bugbot 指摘: Index restore
+    # 書き戻して未退避の worktree 内容を上書きしてしまう（レビュー指摘: Index restore
     # enables later overwrite）。revert_in_scope 側でこの global を見て checkout /
     # clean を丸ごとスキップし、退避が失敗した worktree を意図的に未復元のまま残す。
     CONTRACT_UNTRACKED_BACKUP_FAILED="${backup_failed}"
@@ -1273,7 +1273,7 @@ if [[ "${LOCAL_PATCH_GUARD}" == true ]]; then
       echo "契約範囲を同期開始前(PRE_SYNC_TREE=${PRE_SYNC_TREE})へ復元しました(範囲外 path の index・worktree には触れていません)。" >&2
     elif [[ "${backup_failed}" -eq 1 ]]; then
       echo "エラー: 未追跡ファイルの退避に失敗したため、契約範囲の復元は index のみで停止しました(worktree は未復元。fail-closed)。" >&2
-      # 呼び出し元が失敗を検知できるよう非ゼロを返す（Bugbot Medium 指摘: 従来は
+      # 呼び出し元が失敗を検知できるよう非ゼロを返す（Medium のレビュー指摘: 従来は
       # echo するだけで成功扱いのまま返っていたため、呼び出し元が fail-closed に
       # 分岐できなかった）。全呼び出し箇所は本関数の呼び出し文を
       # `restore_contract_scope || true` の形にしてこの非ゼロを吸収している —
@@ -1344,7 +1344,7 @@ LOCK_FILE_COMPROMISED=0
 # npx 実行前の許可先配下の全ファイルインベントリ（.gitignore 対象を含む。
 # find -print0 の NUL 区切り）。revert_in_scope（remove_new_ignored_in_scope）が
 # 「npx が新規作成した ignored ファイル」だけを選別削除するための基準になる
-# （実行前から存在した ignored ファイルの巻き添え削除防止。PR #412 Bugbot Medium
+# （実行前から存在した ignored ファイルの巻き添え削除防止。PR #412 Medium のレビュー
 # 指摘）。取得に失敗すると選別基準を失い、リバートが既存 ignored ファイルを誤削除
 # し得るため fail-closed で中止する（この時点では npx 未実行のため残置なし）。
 # 許可先が不存在（初回インストール）の場合は空インベントリ（npx が作るものはすべて
@@ -1507,7 +1507,7 @@ if ! verify_lock_file_after_run; then
   NPX_STATUS=1
 fi
 
-# 許可先配下の実行後 symlink 走査（PR #412 Bugbot High 指摘: TOCTOU）。事前走査は
+# 許可先配下の実行後 symlink 走査（PR #412 High のレビュー指摘: TOCTOU）。事前走査は
 # npx 実行前の 0 件しか保証せず、npx が実行中に配下へ作った外向き symlink とそれ
 # 経由の書き込みは、配下を署名から除外している前後比較にも、経路 3 要素しか見ない
 # verify_scope_path_after_run にも現れない。事後に見つかる symlink はすべて npx
@@ -1591,7 +1591,7 @@ if [[ "${NPX_STATUS}" -ne 0 ]]; then
   # return することがある（CONTRACT_UNTRACKED_BACKUP_FAILED / SCOPE_PATH_COMPROMISED
   # 等。いずれも関数内の警告 echo 済み）。ここで無条件に「リバートしました」と
   # 表示すると、実際には未復元の worktree 変更が残っているにもかかわらず復元完了
-  # したかのように見え、利用者が復旧不要と誤認する（Bugbot 指摘 / Issue #418 再発、
+  # したかのように見え、利用者が復旧不要と誤認する（レビュー指摘 / Issue #418 再発、
   # codex P1 指摘 / PR #420 の変種）。個別の原因フラグの寄せ集めではなく、関数が
   # スキップ有無を一元通知する REVERT_IN_SCOPE_SKIPPED のみで分岐する。
   if [[ "${REVERT_IN_SCOPE_SKIPPED:-0}" -ne 1 ]]; then
@@ -1625,7 +1625,7 @@ if ! git -c status.renames=false status --porcelain -z -uall > "${SNAP_AFTER}"; 
     restore_contract_scope || true
   fi
   revert_in_scope
-  # 上の分岐と同じ理由（Bugbot 指摘 / Issue #418 再発、codex P1 指摘 / PR #420 の
+  # 上の分岐と同じ理由（レビュー指摘 / Issue #418 再発、codex P1 指摘 / PR #420 の
   # 変種）: revert_in_scope が保全のため checkout・git clean・復元の一部をスキップ
   # した場合（CONTRACT_UNTRACKED_BACKUP_FAILED / SCOPE_PATH_COMPROMISED 等）、
   # worktree は未復元のまま残るため、無条件の「リバートしました」表示はしない。

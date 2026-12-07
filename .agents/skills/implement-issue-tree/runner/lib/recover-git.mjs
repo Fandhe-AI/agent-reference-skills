@@ -14,7 +14,7 @@
 // recover-prep.sh は wipCommitted:false を返して worktree は保全される）。
 // .git/config・.git/hooks・gitdir の commondir・gitdir・config.worktree・worktree の .git ファイルはアダプタが read のまま残す。
 // 比較と返すパスはメイン worktree の realpath を基準にする（mainRoot の途中の symlink〔macOS の /tmp → /private/tmp 等〕で
-// 判定が外れないように。PR #851 の Bugbot。run.mjs は realpath 済みの mainRoot を渡すので、ランナーの経路では従来と同じ値になる）。
+// 判定が外れないように。PR #851 のレビュー指摘。run.mjs は realpath 済みの mainRoot を渡すので、ランナーの経路では従来と同じ値になる）。
 // アダプタの検証（adapters/codex.mjs の checkRecoverGit）も同じ基準で受ける。
 //
 // 呼び出し元: lib/agent-host.mjs（req.recoverGit）。アダプタ側の検証と profile は adapters/codex.mjs の checkRecoverGit・buildProfileArgs。

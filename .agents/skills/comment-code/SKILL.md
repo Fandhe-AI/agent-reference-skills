@@ -53,7 +53,7 @@ comment-code <対象ファイルまたはディレクトリ> --trim            #
 - 他ファイルの内容の再掲 → パスで参照する
 - 自明なモジュールの「責務境界」節
 
-**触らないもの（両モード共通）:** ディレクティブ（`#!`・lint 抑制・`// @ts-`・`# noqa`・`//go:`・`# type:` 等）、doctest とコードフェンス、ライセンス・著作権・SPDX、生成物と vendored、ヒアドキュメント・テンプレートリテラル・複数行文字列の中の「コメント風の行」、行末コメント付きのコード行。実行時・ビルド時に読まれる doc も触らない（Python の `__doc__` を使う argparse / click / typer / FastAPI / pydantic / MCP・LLM ツール定義、Rust の clap / schemars / utoipa 等の derive が読む `///`、Go の swag の `// @…`・cgo の前置き・`//export`、checkJs 下の JSDoc の型、`@internal` / `@deprecated`、PHP のアノテーション、`$0` を読んで usage を出すシェルの冒頭）。判別できなければ触らない。ディレクティブの一覧の正本は整理モードのスクリプトの `PROT`。
+**触らないもの（両モード共通）:** ディレクティブ（`#!`・lint 抑制・`// @ts-`・`# noqa`・`//go:`・`# type:` 等）、doctest とコードフェンス、ライセンス・著作権・SPDX、生成物と vendored、ヒアドキュメント・テンプレートリテラル・複数行文字列の中の「コメント風の行」、行末コメント付きのコード行。実行時・ビルド時に読まれる doc も触らない（Python の `__doc__` を使う argparse / click / typer / FastAPI / pydantic / MCP・LLM ツール定義、Rust の clap / schemars / utoipa 等の derive が読む `///`、Go の swag の `// @…`・cgo の前置き・`//export`、checkJs 下の JSDoc の型、`@internal` / `@deprecated`、PHP のアノテーション、`$0` を読んで usage を出すシェルの冒頭）。整理モードの検証は、`__doc__`・typer・click・clap の印があるファイルの doc の変更を要目視にする。それ以外の読み手は検出しないので、判別できなければ触らない。ディレクティブの一覧の正本は整理モードのスクリプトの `PROT`。
 
 **長さの目安:**
 

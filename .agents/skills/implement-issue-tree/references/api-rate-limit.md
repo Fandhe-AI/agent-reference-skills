@@ -79,11 +79,11 @@ CI 完了待ちは 1 起動で最大 4 観測・最大 30 起動なので、1 PR
 
 ### 新旧の比較（同じ実 PR に新旧のスクリプトを当てた payload）
 
-`checks --until settled`・`checks`・`reviews`（`cursor`・`github-actions`・`chatgpt-codex-connector`）・`threads`・`required` の 7 通りを、次の 6 PR で比べた。**全 42 組が payload（`inputSha256` を含む）まで一致**した（`push` はローカルの HEAD に依存するため対象外で、偽 gh の単体・結合テストで確かめた）。
+`checks --until settled`・`checks`・`reviews`（外部レビュー App の slug・`github-actions`・`chatgpt-codex-connector`）・`threads`・`required` の 7 通りを、次の 6 PR で比べた。**全 42 組が payload（`inputSha256` を含む）まで一致**した（`push` はローカルの HEAD に依存するため対象外で、偽 gh の単体・結合テストで確かめた）。
 
 | PR | 特徴 |
 |----|------|
-| `agent-cli-skills#1088` | open・未解決スレッド 4・bot（cursor・github-actions）のレビュー・不合格 2 |
+| `agent-cli-skills#1088` | open・未解決スレッド 4・bot（外部レビュー App・github-actions）のレビュー・不合格 2 |
 | `agent-cli-skills#1099`・`#1102` | merged・チェック 15 件・スレッド解決済みと 0 件 |
 | `actions#340` | closed・check-run の再実行あり（REST で重複込み 8 件・一意 6 件） |
 | `actions#388` | 人（User）と bot のレビューが混在 |
@@ -93,8 +93,8 @@ CI 完了待ちは 1 起動で最大 4 観測・最大 30 起動なので、1 PR
 
 - **重複排除**: rollup の `contexts` は REST と同じく再実行の古い分も返す（`actions#340` は rollup 8 件で、REST の 8 件と id の集合が一致）。最新だけを返す機構ではないので、写像のあとに従来の規則（同じ `(app.id, name)` は id 最大の 1 件）で畳む。畳んだ結果は REST 経路と一致（settled の total 6・非 settled の total 8）。
 - **件数**: rollup の `totalCount` は REST の `total_count` + commit status の件数と同じ。non-settled の `total` は重複込みで REST と同じ数値になる。
-- **`checkSuite.app`**: GitHub Actions・Cursor Bugbot（2026-12-07 に契約終了。実測当時の事実）の check-run で null にならず、`databaseId`・`slug` が REST の `app.id`・`app.slug` と一致する。null の場合（外部の check-run など）は app 不明のキーとして畳まず数える。
-- **レビューの作者**: REST は `cursor[bot]`、GraphQL は `__typename: "Bot"` で login が `cursor`（`[bot]` なし）。`__typename` が `Bot` で login が slug か `slug[bot]` のものだけを App の作者とみなし、同名の User は数えない。
+- **`checkSuite.app`**: GitHub Actions と、測定時の外部レビュー App の check-run で null にならず、`databaseId`・`slug` が REST の `app.id`・`app.slug` と一致する。null の場合（外部の check-run など）は app 不明のキーとして畳まず数える。
+- **レビューの作者**: REST は `<slug>[bot]`（例: `sonarcloud[bot]`）、GraphQL は `__typename: "Bot"` で login が `<slug>`（`[bot]` なし。実測当時は外部レビュー App の slug）。`__typename` が `Bot` で login が slug か `slug[bot]` のものだけを App の作者とみなし、同名の User は数えない。
 - **StatusContext**: 測定した 4 リポジトリ（`agent-cli-skills`・`actions`・`fandhe-backend`・`fandhe-frontend`）の直近 PR に commit status を持つものが無く、**実データでは未測定**。次は設計上の扱いで、単体表（`observe-snapshot-unit.test.mjs`）で固定している。`state` は小文字化して REST と同じ語彙にする。`EXPECTED`（未報告の必須 context）は REST の `status`・`statuses` に現れないので外す。同じ context が複数あれば `createdAt` が最新の 1 件に畳む（rollup が最新だけを返す保証に頼らない）。
 
 ### 失敗の扱い
@@ -107,18 +107,18 @@ GraphQL の `errors`・`pullRequest` の欠落・最新コミットの oid が `
 
 `merge-gate.sh` は、`commits/<HEAD>/check-runs`・`commits/<HEAD>/statuses`・`pulls/<n>/reviews` の REST を、observe-pr.sh と同じ `PrObserveSnapshot`（`lib/observe-snapshot-lib.sh`）に置き換えた。ruleset（`rules/branches`・`rulesets/<id>`）・`apps/<slug>`・`actions/workflows`・`actions/runs`・`git/trees` は REST のまま。`gh pr view`・`gh pr checks`・スレッドの GraphQL は元から GraphQL なので触らない（`gh pr checks` は件数 `checks` の源）。判定語・段階・payload のキーは変えない。
 
-- g0 の client-only の位置で 1 回（`withChecks`）。external の段階に入るところで、外部 App が 1 件以上あるときだけ 1 回（`withReviews`。cursor 以外の App があれば `withChecks` も）取り、App ごとのループで使い回す。`args.coveredChecks` の宣言で checks 段から外す名前があるときだけ、`gh pr checks` の後に 1 回（`withChecks`）取り直す（Issue #1126）。100 件を超える接続だけ追いページ（上限 50 ページ）。
+- g0 の client-only の位置で 1 回（`withChecks`）。external の段階に入るところで、外部 App が 1 件以上あるときだけ 1 回（`withChecks` と `withReviews`）取り、App ごとのループで使い回す。`args.coveredChecks` の宣言で checks 段から外す名前があるときだけ、`gh pr checks` の後に 1 回（`withChecks`）取り直す（Issue #1126）。100 件を超える接続だけ追いページ（上限 50 ページ）。
 - スナップショットの `head` が view の HEAD と違えば `head-moved`（g0 は `g0/head-changed`、checks 段の取り直しは `checks/head-changed`、external は `external/head-changed`）で止める。REST は `commits/<HEAD>` で HEAD に固定していたので、その固定を保つための検査。
 - 既知の差: `checkSuite.app` が null の check-run は発行元を確認できず、`unissued`（`checks-not-green`）か external の not-green / missing に倒れる（合格には倒れない）。実行の途中で head が動いたとき、旧経路は古い HEAD のデータで先へ進み後段の `--match-head-commit` で落ちたが、新経路はゲートの中で止まる（どちらも辞退。早く止まるだけ）。
 
-| 1 回のゲート（k = 適用 ruleset 数・n = 宣言した外部 App 数・m = そのうち cursor 以外） | 変更前 | 変更後 |
+| 1 回のゲート（k = 適用 ruleset 数・n = 宣言した外部 App 数） | 変更前 | 変更後 |
 |--------------|--------|--------|
-| REST | rules 1 + rulesets k + apps n + check-runs 1 + statuses 1 + reviews n + check-runs m | rules 1 + rulesets k + apps n |
+| REST | rules 1 + rulesets k + apps n + check-runs 1 + statuses 1 + reviews n + check-runs n | rules 1 + rulesets k + apps n |
 | GraphQL | gh pr view 1 + gh pr checks 1 + スレッド 1 | 上 + スナップショット 1（g0）+ 1（n >= 1 のとき） |
 
-例: cursor だけを宣言（k = 1・n = 1・m = 0）なら REST は 6 回から 3 回、GraphQL は 3 回から 5 回（別の枠）。
+例: 外部 App を 1 件だけ宣言（k = 1・n = 1）なら REST は 7 回から 3 回、GraphQL は 3 回から 5 回（別の枠）。
 
-実測（2026-12-06・`Fandhe-AI/agent-cli-skills#1106`・gh のシムで数えた回数。ゲートは checks 段階で止まったので external は未到達）: `--external` が cursor のみの構成で REST 5 → 3、GraphQL 2 → 3。payload（`inputSha256` を除く）は新旧で一致した。external の段階まで進む場合は、REST の reviews 1 回（cursor 以外の App があればさらに check-runs 1 回）が App 数分だけ減り、GraphQL は 1 回増える。GraphQL は別の枠（5,000 points/時。1 回 1 point）で、core 枠の REST を減らすのが目的。
+実測（2026-12-06・`Fandhe-AI/agent-cli-skills#1106`・gh のシムで数えた回数。ゲートは checks 段階で止まったので external は未到達）: `--external` が外部レビュー App 1 つだけの構成で REST 5 → 3、GraphQL 2 → 3。payload（`inputSha256` を除く）は新旧で一致した。external の段階まで進む場合は、REST の reviews 1 回（当時レビュー型として扱っていた外部レビュー App 以外の App があればさらに check-runs 1 回）が App 数分だけ減り、GraphQL は 1 回増える。GraphQL は別の枠（5,000 points/時。1 回 1 point）で、core 枠の REST を減らすのが目的。
 
 ### rules/branches のキャッシュ
 

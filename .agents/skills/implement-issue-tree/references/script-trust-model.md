@@ -138,7 +138,7 @@ payload には**入力の束縛** `inputSha256` を入れる。残置バイト�
 | `checks`（チェック総数 = check-run + commit status） | monitor が 3e・3 の観測状態表で使う。ホストは `state: timeout` かつ `checksTotal === 0` を conflicting（base 取り込み）へ再判定する | **する**。monitor が `checksObservation` に転記した封筒を `applyChecksObservation` が nonce・sha256・`inputSha256`・`mode`・`err` で照合し、通ったときだけ total を `checksTotal` に採用する。欠落・不正・取得失敗は `checksTotal` を省略する（従来の「取得失敗は省略」と同じ。timeout は 0 件再判定を受けず次ラウンドへ回る） |
 | `pr`（state・mergeable・headSha・bound。取得失敗は err:1 かつ bound:-1 = 不明で、想定外の PR = 0 と区別する） | monitor の MERGED / CLOSED / CONFLICTING の分岐と PR 照合（bound = 想定ブランチ・base・fork でない・closing issue） | しない（monitor が読むだけ。ホストの PR 照合 `prBindingProblem` は別経路で独立に行う） |
 | `required`（required context の不足件数） | autoMerge ラン専用の 3g。`ready` を返す前の助言的確認 | しない（発行元束縛は merge-exec (v-b) が独立に検証する。名前の存在確認は助言） |
-| `reviews`（外部 App のレビュー・check-run 件数） | cursor のレビュー到着待ち・外部 App の起動確認 | しない（merge-exec が `external-review-missing` を独立に判定する） |
+| `reviews`（外部 App のレビュー・check-run 件数） | 外部 App の起動確認 | しない（merge-exec が `external-review-missing` を独立に判定する） |
 | `threads` / `threads-detail`（未解決スレッド） | unresolved-comments の判定と fix への指摘の受け渡し | しない（merge-exec が未解決スレッド数を自分で再取得する） |
 | `review-history`（PR の全スレッドの履歴） | push する fix が前の巡の指摘と箇所ごとの巡の数を知るため。手元の CLI での調査 | しない（表示専用。ホストは出力を読まず、マージ・resolve・停止の判定に使わない） |
 
@@ -467,7 +467,7 @@ payload に入れるのは整数・固定語彙（verdict / stage / detail）・
 | checks | `checks-not-green`（総数 0・合格以外あり・終了コード 8 = pending あり〔一過性 = `err 0`。出力が解析できれば解析結果で、全件 green に読めても止める〕。8 以外の非 0 終了・時間切れ・解析失敗は取得失敗 = `err 1`） | 手順 3 |
 | threads | `unresolved-threads` / `head-moved`（取得失敗） | 手順 4 |
 | mergeable | `not-mergeable`（CONFLICTING のみ。UNKNOWN は止めない） | 手順 4 |
-| external | `external-review-missing` / `checks-not-green`（cursor 以外の check-run が不合格） | 手順 4b |
+| external | `external-review-missing` / `checks-not-green`（check-run が不合格） | 手順 4x |
 
 移行時の手順との差は、各 ruleset の `enforcement` が `active` であることの検査を足した 1 点だけ（`evaluate` / `disabled` を通さない側にだけ厳しい。`ruleset-policy.md` の「strict 以外の必須構成」表の enforcement 行に対応）。
 
