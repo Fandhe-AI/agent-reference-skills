@@ -32,6 +32,7 @@ npm run build --workspace @google/gemini-cli
 ## Notes
 
 - Workspace benefits: `npm install` at the root installs and links all packages; packages in the workspace are symlinked so changes are immediately available to dependents; scripts run from the root with `--workspace`.
+- Source inconsistency: this page says `@google/gemini-cli` is published as a single executable bundle that includes `@google/gemini-cli-core`, while the release process page (https://geminicli.com/docs/releases) says npm publishes "standard, un-bundled Node.js packages" (with `packages/cli/dist` depending on `@google/gemini-cli-core`) and only the GitHub release carries the bundled `gemini.js`. Both statements are kept as written.
 - Source: https://geminicli.com/docs/npm (v0.72.1, retrieved 2026-12-07)
 
 ## Related

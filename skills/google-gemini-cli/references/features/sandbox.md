@@ -166,6 +166,7 @@ Limitations: Linux only; the container must already exist and be running; the wo
 ## Notes
 
 - The source's Windows Native Sandbox section begins with an ellipsis and contains only the "Troubleshooting and Side Effects" content in v0.72.1; no setup instructions are given.
+- Source inconsistency: Option B presents `BUILD_SANDBOX` as available after `npm install -g @google/gemini-cli`, but the same page's Troubleshooting section says "Automatic `BUILD_SANDBOX` builds are only available when running Gemini CLI from source; npm installs need a prebuilt image instead", and the configuration reference (https://geminicli.com/docs/reference/configuration) says "If you installed the CLI with npm, build the Docker image separately and reference that image in your sandbox configuration". With an npm install, build the image yourself and point to it with Option A (`tools.sandbox.image` in `settings.json` or `GEMINI_SANDBOX_IMAGE`).
 - Gemini CLI sandboxing is distinct from the sandbox/permission systems of Claude Code (anthropic-claude-code-admin), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/cli/sandbox (v0.72.1, retrieved 2026-12-07)
 

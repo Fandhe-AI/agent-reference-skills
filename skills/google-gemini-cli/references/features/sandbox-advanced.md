@@ -44,7 +44,7 @@ docker run -it \
 | `SANDBOX_FLAGS` | string | Custom flags injected into the `docker` or `podman` command; multiple flags are a space-separated string. |
 | `SANDBOX_SET_UID_GID` | `true`\|`false` | Override default Linux UID/GID mapping: `true` forces host UID/GID, `false` disables mapping. |
 | `GEMINI_SANDBOX_IMAGE` | string | Custom sandbox image (or LXC container name). |
-| `BUILD_SANDBOX` | string | Builds the image from `.gemini/sandbox.Dockerfile` automatically. |
+| `BUILD_SANDBOX` | string | Builds the image from `.gemini/sandbox.Dockerfile` automatically (only when running Gemini CLI from source; npm installs need a prebuilt image). |
 
 ### Tool sandboxing
 
