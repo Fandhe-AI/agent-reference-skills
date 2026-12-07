@@ -18,7 +18,7 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 ## 対象バージョン
 
 - 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin
-- SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`（`references/sdk/overview.md`・`references/sdk/reference-modules.md` は後続 PR で投入）
+- SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
 - changelog（`references/get-started/changelog-*.md`）の最新エントリは次のとおり（原文の記載）
   - Antigravity App: v2.38.0（2026-12-03）
   - Antigravity CLI (`agy`): v1.5.16（2026-11-24）
@@ -38,7 +38,6 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 - `hermes-agent` — Hermes Agent は別製品
 - `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Antigravity から MCP サーバーへ接続する設定・運用と SDK 側の MCP 設定のみ
 - 配布先パスの重なり: Antigravity のワークスペーススキルの置き場所 `<workspace-root>/.agents/skills/` は、`npx skills add -a codex` / `-a opencode` が本リポジトリのスキルを導入するパスと同じ（出典 `references/customize/skill-locations.md`）。そこに導入されたスキルは Antigravity からも見える、と同ページに記載がある
-- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `google-gemini-cli`（https://geminicli.com/docs/）
 
 ## ディレクトリ構成
 
@@ -54,7 +53,7 @@ skills/google-antigravity/
       README.md
     cli/                    # 45 ページ: headless*, acp, reference-*, command-*, conversations, modes, statusline
       README.md
-    sdk/                    # 8 / 64 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    sdk/                    # 63 / 64 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
     ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
       README.md
