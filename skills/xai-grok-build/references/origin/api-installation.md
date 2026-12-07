@@ -70,6 +70,7 @@ Receipt claims:
 
 - The workspace admin chooses the target owner, approved scopes, and either all repositories (`all`) or selected repositories (`selected`). Both modes cover mirrored repositories (read-only for the installation).
 - Verify the receipt: resolve the signing key from the JWKS by `kid`, require `alg` `EdDSA` and `typ` `origin-installation-receipt+jwt`, validate signature, `iss`, `aud`, `exp`. Store the installation ID from `sub`, not the `installation_id` query parameter. Receipts expire five minutes after issuance; `jti` is unique. `installedBy` never carries `handle`.
+- Also check the receipt's `state` claim: `state` is the anti-forgery value echoed as the receipt's `state` claim, so compare it with the one-time value stored for the session that started the install, reject a mismatch, and delete the stored value after use. Otherwise a valid receipt for the same app, issued for a different install, can be replayed into another user's callback (the source's verification list names only the signature, `iss`, `aud`, and `exp`).
 - The receipt is not an installation access token; never send it as a Bearer credential.
 - Use `GET /installation/repos` with an installation token to discover available repositories. Deleting an installation prevents new tokens from being minted.
 - Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)

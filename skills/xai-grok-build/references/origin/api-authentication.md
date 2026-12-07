@@ -60,8 +60,11 @@ git clone "https://x-access-token:${INSTALLATION_TOKEN}@origin.cursor.com/OWNER_
 git remote set-url origin "https://origin.cursor.com/OWNER_SLUG/REPO_NAME.git"
 ```
 
+Adapted (not in the official docs): the helper is in single quotes, so the token is read from the exported `INSTALLATION_TOKEN` when Git runs the helper, instead of being expanded into the `git` command line (where it is visible in the process list) and parsed by the shell a second time.
+
 ```bash
-git -c credential.helper="!f() { echo username=x-access-token; echo password=${INSTALLATION_TOKEN}; }; f" \
+export INSTALLATION_TOKEN
+git -c credential.helper='!f() { echo username=x-access-token; printf "password=%s\n" "$INSTALLATION_TOKEN"; }; f' \
   clone "https://origin.cursor.com/OWNER_SLUG/REPO_NAME.git"
 ```
 
@@ -120,6 +123,7 @@ curl https://api.cursor.com/v1/origin/keys
 - Git: clone/fetch/pull need `repository:contents:read`; push needs `repository:contents:write` and an eligible owner (user on Premium/Super/Ultra or legacy Start/Pro/Pro Student/Pro+/Ultra; team with an active paid plan, not Privacy Mode (Legacy), Origin not turned off), otherwise `403`. Embedding the token in the URL stores it in `.git/config`; rewrite the remote afterward. Git meters its own budget (`X-RateLimit-Resource` is `git`).
 - JWKS cache: `/keys` sends `Cache-Control: public, max-age=600, stale-if-error=600`; keys rotate weekly. Webhook signatures carry no key ID (try each key); receipts carry `kid`.
 - To act as a namespace member instead of the app, mint an installation user token (see acting-as-users).
+- Adapted from the official docs: the source writes `git -c credential.helper="!f() { echo username=x-access-token; echo password=${INSTALLATION_TOKEN}; }; f"`; the double quotes put the token on the `git` command line and the helper's shell parses it again, so the example single-quotes the helper and reads the exported variable.
 - Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)
 
 ## Related

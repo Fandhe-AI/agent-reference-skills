@@ -79,7 +79,7 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ## Notes
 
-- Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns).
+- Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns), which this skill split out of the same official page (its MDM sections), so both pages carry the same `source:` URL.
 - The `cursor-agent` command and `cursor.com` URLs are kept verbatim from the source.
 - Grok Build deployment is separate from Claude Code deployment (anthropic-claude-code-deploy), OpenAI Codex (openai-codex), and OpenCode (opencode-usage); the `grok` TUI is a different product from those CLIs.
 - Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-07)

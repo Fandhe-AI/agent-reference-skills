@@ -10,11 +10,13 @@ source: https://docs.grok.com/build/agents-window/origin/clonekit-ci
 
 Buildkite `checkout` hook (token from the Buildkite Agent API, scoped to the pipeline's repository):
 
+Adapted (not in the official docs): the request body is built with `jq -n --arg` instead of `printf`, so the repository URL is escaped as a JSON string.
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-body=$(printf '{"repo_url":"%s"}' "$BUILDKITE_REPO")
+body=$(jq -nc --arg repo_url "$BUILDKITE_REPO" '{repo_url: $repo_url}')
 token=$(printf 'Authorization: Token %s\n' "$BUILDKITE_AGENT_ACCESS_TOKEN" \
   | curl -fsS -X POST -H @- \
       -H 'Content-Type: application/json' -H 'Accept: application/json' \
@@ -74,7 +76,7 @@ git checkout -q "$COMMIT_SHA"
 
 GitHub Actions workflow (save as `.github/workflows/ci.yml`; set `ORIGIN_REPO` to the mirror's `{owner}/{repo}` on Origin):
 
-Adapted (not in the official docs): the official install step `curl -fsSL https://downloads.cursor.com/origin/install.sh | sh` is split into download, inspect, run.
+Adapted (not in the official docs): the official install step `curl -fsSL https://downloads.cursor.com/origin/install.sh | sh` is split into download, verify, run: the script is saved under `$RUNNER_TEMP` (so the clone destination `.` stays empty), checked against the SHA-256 of a copy you reviewed (repository variable `ORIGIN_INSTALL_SHA256`), run, and deleted; and the mirror sync request body is built with `jq -n --arg`, so a branch name with `"` or `\` stays valid JSON.
 
 ```yaml
 name: ci
@@ -94,10 +96,14 @@ jobs:
         shell: bash
     steps:
       - name: Install the Origin CLI
+        env:
+          ORIGIN_INSTALL_SHA256: ${{ vars.ORIGIN_INSTALL_SHA256 }}
         run: |
-          curl -fsSL https://downloads.cursor.com/origin/install.sh -o origin-install.sh
-          less origin-install.sh
-          sh origin-install.sh
+          installer="$RUNNER_TEMP/origin-install.sh"
+          curl -fsSL https://downloads.cursor.com/origin/install.sh -o "$installer"
+          echo "$ORIGIN_INSTALL_SHA256  $installer" | sha256sum -c -
+          sh "$installer"
+          rm -f "$installer"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Clone from Origin with clone-fast
@@ -136,7 +142,8 @@ jobs:
           origin_app_token
 
           # Origin mirrors GitHub with a delay. Wait up to about two minutes for this commit.
-          body=$(printf '{"ref":"refs/heads/%s","sha":"%s","wait":true}' "$BUILD_BRANCH" "$BUILD_SHA")
+          body=$(jq -nc --arg ref "refs/heads/$BUILD_BRANCH" --arg sha "$BUILD_SHA" \
+            '{ref: $ref, sha: $sha, wait: true}')
           printf 'Authorization: Bearer %s\n' "$CURSOR_AUTH_TOKEN" \
             | curl -fsS -X POST -H @- -H 'Content-Type: application/json' --data "$body" \
                 "https://api.cursor.com/v1/origin/repos/${ORIGIN_REPO}:syncMirror" \
@@ -180,6 +187,7 @@ Flags named in the docs: `--verify` (check hashes while downloading), `--no-top-
 - Verify first run with `--fallback never`. Success prints `mode: clone-kit`; `CO_DEBUG=1` prints diagnostics. Failures print `clone-kit-result: status=fallback phase=PHASE` or `status=failed phase=PHASE`.
 - Troubleshooting: manifest 404 means no kit exists (contact account team); 401 means expired/invalid token; 403 means the installation or Buildkite token doesn't cover the repository; `could not read Username for 'https://origin.cursor.com'` means the CLI is out of date or `CURSOR_AUTH_TOKEN` isn't exported (run `origin update`); `401 {"code":16,"message":"Issuer is not authorized"}` means `iss` is not a registered App ID or the key isn't registered. `origin auth status` `Token: valid` only means not expired.
 - Source: https://docs.grok.com/build/agents-window/origin/clonekit-ci (retrieved 2026-12-07)
+- Adapted from the official docs: in the GitHub Actions workflow the installer is downloaded to `$RUNNER_TEMP` and checked with `sha256sum -c` against `ORIGIN_INSTALL_SHA256` (the hash of a copy you reviewed; update it after reviewing a new installer) instead of being inspected with `less`, which does not review anything in a non-interactive job; a file left in the working directory would also make the clone destination `.` non-empty. The source builds the JSON bodies with `printf '{"repo_url":"%s"}'` and `printf '{"ref":"refs/heads/%s",...}'`; the examples use `jq -n --arg` so that values containing `"` or `\` (a pull request branch name can) are escaped.
 - Adapted from the official docs: the piped one-line installers (`curl ... | bash` / `curl ... | sh` / `irm ... | iex`) are split into download, inspect, run so the script can be reviewed before it executes.
 
 ## Related
