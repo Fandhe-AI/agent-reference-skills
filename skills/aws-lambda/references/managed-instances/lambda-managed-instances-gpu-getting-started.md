@@ -18,8 +18,8 @@ Create a capacity provider for your GPU-accelerated functions by listing at leas
 ```bash
 aws lambda create-capacity-provider \
   --capacity-provider-name my-gpu-capacity-provider \
-  --vpc-config SubnetIds=[$SUBNET_ID],SecurityGroupIds=[$SECURITY_GROUP_ID] \
-  --permissions-config CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyOperatorRole \
+  --vpc-config "SubnetIds=[${SUBNET_ID}],SecurityGroupIds=[${SECURITY_GROUP_ID}]" \
+  --permissions-config "CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyOperatorRole" \
   --instance-requirements '{
     "Architectures": ["x86_64"],
     "AllowedInstanceTypes": ["g6.4xlarge", "g5.4xlarge", "g4dn.4xlarge"]
@@ -67,14 +67,14 @@ def handler(event, context):
 Then, follow the instructions below to create an Amazon Elastic Container Registry (Amazon ECR) repository, build the image, and push it to the repository.
 
 ```bash
-aws ecr create-repository --repository-name my-gpu-image --region ${REGION}
+aws ecr create-repository --repository-name my-gpu-image --region "${REGION}"
 
-aws ecr get-login-password --region ${REGION} | \
-  docker login --username AWS --password-stdin ${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com
+aws ecr get-login-password --region "${REGION}" | \
+  docker login --username AWS --password-stdin "${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com"
 
 docker build -t my-gpu-image .
-docker tag my-gpu-image:latest ${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest
-docker push ${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest
+docker tag my-gpu-image:latest "${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest"
+docker push "${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest"
 ```
 
 ### Step 3: Create your GPU-accelerated Lambda event function
@@ -85,14 +85,14 @@ When creating a GPU-accelerated function, specify the accelerator memory (GPU VR
 aws lambda create-function \
   --function-name my-gpu-function \
   --package-type Image \
-  --code ImageUri=${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest \
-  --role arn:aws:iam::${ACCOUNT_ID}:role/MyLambdaExecutionRole \
+  --code "ImageUri=${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest" \
+  --role "arn:aws:iam::${ACCOUNT_ID}:role/MyLambdaExecutionRole" \
   --architectures x86_64 \
   --memory-size 10240 \
   --timeout 900 \
   --ephemeral-storage Size=32768 \
   --accelerator-config '{"AcceleratorMemorySize":16}' \
-  --capacity-provider-config LambdaManagedInstancesCapacityProviderConfig={CapacityProviderArn=arn:aws:lambda:${REGION}:${ACCOUNT_ID}:capacity-provider:my-gpu-capacity-provider}
+  --capacity-provider-config "LambdaManagedInstancesCapacityProviderConfig={CapacityProviderArn=arn:aws:lambda:${REGION}:${ACCOUNT_ID}:capacity-provider:my-gpu-capacity-provider}"
 ```
 
 When you set these parameters, keep the following in mind:
@@ -143,7 +143,7 @@ To avoid incurring charges, delete the resources you created:
 1. Delete the Amazon ECR repository:
 
    ```bash
-   aws ecr delete-repository --repository-name my-gpu-image --force --region ${REGION}
+   aws ecr delete-repository --repository-name my-gpu-image --force --region "${REGION}"
    ```
 
 ## Notes

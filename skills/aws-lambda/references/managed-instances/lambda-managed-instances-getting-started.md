@@ -160,7 +160,7 @@ Lambda Managed Instances run in your VPC and require a subnet and security group
 
    ```bash
    SUBNET_ID=$(aws ec2 create-subnet \
-     --vpc-id $VPC_ID \
+     --vpc-id "${VPC_ID}" \
      --cidr-block 10.0.1.0/24 \
      --query 'Subnet.SubnetId' \
      --output text)
@@ -172,7 +172,7 @@ Lambda Managed Instances run in your VPC and require a subnet and security group
    SECURITY_GROUP_ID=$(aws ec2 create-security-group \
      --group-name my-capacity-provider-sg \
      --description "Security group for Lambda Managed Instances" \
-     --vpc-id $VPC_ID \
+     --vpc-id "${VPC_ID}" \
      --query 'GroupId' \
      --output text)
    ```
@@ -191,8 +191,8 @@ ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
 aws lambda create-capacity-provider \
   --capacity-provider-name my-capacity-provider \
-  --vpc-config SubnetIds=[$SUBNET_ID],SecurityGroupIds=[$SECURITY_GROUP_ID] \
-  --permissions-config CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyCapacityProviderOperatorRole \
+  --vpc-config "SubnetIds=[${SUBNET_ID}],SecurityGroupIds=[${SECURITY_GROUP_ID}]" \
+  --permissions-config "CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyCapacityProviderOperatorRole" \
   --instance-requirements Architectures=[x86_64] \
   --capacity-provider-scaling-config MaxVCpuCount=30
 ```
@@ -244,11 +244,11 @@ This command creates a capacity provider with the following configuration:
      --runtime python3.13 \
      --handler lambda_function.lambda_handler \
      --zip-file fileb:///tmp/my-lambda-function/function.zip \
-     --role arn:aws:iam::${ACCOUNT_ID}:role/MyLambdaExecutionRole \
+     --role "arn:aws:iam::${ACCOUNT_ID}:role/MyLambdaExecutionRole" \
      --architectures x86_64 \
      --memory-size 2048 \
      --ephemeral-storage Size=512 \
-     --capacity-provider-config LambdaManagedInstancesCapacityProviderConfig={CapacityProviderArn=arn:aws:lambda:${REGION}:${ACCOUNT_ID}:capacity-provider:my-capacity-provider}
+     --capacity-provider-config "LambdaManagedInstancesCapacityProviderConfig={CapacityProviderArn=arn:aws:lambda:${REGION}:${ACCOUNT_ID}:capacity-provider:my-capacity-provider}"
    ```
 
    The function is created with:
@@ -280,6 +280,7 @@ After publishing, you can invoke your function.
 ```bash
 aws lambda invoke \
   --function-name my-managed-instance-function:1 \
+  --cli-binary-format raw-in-base64-out \
   --payload '{"name": "World"}' \
   response.json
 
@@ -308,9 +309,9 @@ To avoid incurring charges, delete the resources you created:
 1. Delete the VPC resources:
 
    ```bash
-   aws ec2 delete-security-group --group-id $SECURITY_GROUP_ID
-   aws ec2 delete-subnet --subnet-id $SUBNET_ID
-   aws ec2 delete-vpc --vpc-id $VPC_ID
+   aws ec2 delete-security-group --group-id "${SECURITY_GROUP_ID}"
+   aws ec2 delete-subnet --subnet-id "${SUBNET_ID}"
+   aws ec2 delete-vpc --vpc-id "${VPC_ID}"
    ```
 
 1. Delete the IAM roles:

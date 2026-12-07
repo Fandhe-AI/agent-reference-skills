@@ -35,13 +35,13 @@ REGION="us-east-2"
 REPOSITORY_NAME="my-function"
 ORIGINAL_IMAGE_TAG="v1"
 SOCI_IMAGE_TAG="v1-soci"
-REGISTRY="$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
+REGISTRY="${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com"
 
-aws ecr get-login-password --region $REGION | sudo nerdctl login -u AWS --password-stdin $REGISTRY
+aws ecr get-login-password --region "${REGION}" | sudo nerdctl login -u AWS --password-stdin "${REGISTRY}"
 
-sudo nerdctl pull $REGISTRY/$REPOSITORY_NAME:$ORIGINAL_IMAGE_TAG
-sudo nerdctl image convert --soci $REGISTRY/$REPOSITORY_NAME:$ORIGINAL_IMAGE_TAG $REGISTRY/$REPOSITORY_NAME:$SOCI_IMAGE_TAG
-sudo nerdctl push --platform linux/arm64 $REGISTRY/$REPOSITORY_NAME:$SOCI_IMAGE_TAG
+sudo nerdctl pull "${REGISTRY}/${REPOSITORY_NAME}:${ORIGINAL_IMAGE_TAG}"
+sudo nerdctl image convert --soci "${REGISTRY}/${REPOSITORY_NAME}:${ORIGINAL_IMAGE_TAG}" "${REGISTRY}/${REPOSITORY_NAME}:${SOCI_IMAGE_TAG}"
+sudo nerdctl push --platform linux/arm64 "${REGISTRY}/${REPOSITORY_NAME}:${SOCI_IMAGE_TAG}"
 ```
 
 > [!NOTE]

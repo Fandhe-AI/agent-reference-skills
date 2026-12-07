@@ -13,8 +13,8 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-i
 ```bash
 aws lambda create-capacity-provider \
   --capacity-provider-name my-gpu-capacity-provider \
-  --vpc-config SubnetIds=[$SUBNET_ID],SecurityGroupIds=[$SECURITY_GROUP_ID] \
-  --permissions-config CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyOperatorRole \
+  --vpc-config "SubnetIds=[${SUBNET_ID}],SecurityGroupIds=[${SECURITY_GROUP_ID}]" \
+  --permissions-config "CapacityProviderOperatorRoleArn=arn:aws:iam::${ACCOUNT_ID}:role/MyOperatorRole" \
   --instance-requirements '{
     "Architectures": ["x86_64"],
     "AllowedInstanceTypes": ["g6.4xlarge", "g5.4xlarge", "g4dn.4xlarge"]

@@ -54,16 +54,24 @@ def handler(event, context):
 
 **Example: Propagating deadlines to downstream calls**
 
-When making calls to downstream services, propagate the remaining time as a timeout to avoid hanging on network calls that would outlive your invocation. The boto3 SDK does not support per-request timeouts on an existing client, so you must create a client with the desired timeout. For high-throughput functions, evaluate whether a fixed timeout configured at initialization is more appropriate than per-request client creation.
+When making calls to downstream services, derive the client timeouts from the remaining time to avoid hanging on network calls that would outlive your invocation. `connect_timeout` and `read_timeout` apply per connection stage, not to the whole call, and SDK retries add further attempts, so the example disables retries and does not start the request when no time remains. The boto3 SDK does not support per-request timeouts on an existing client, so you must create a client with the desired timeout. For high-throughput functions, evaluate whether a fixed timeout configured at initialization is more appropriate than per-request client creation.
+
+Adapted (not in the official docs): the request is not started when the remaining time minus the buffer is zero or negative, SDK retries are disabled, and the budget is split between the connect and read timeouts.
 
 ```python
 import boto3
 from botocore.config import Config
 
 def handler(event, context):
-    remaining = context.get_remaining_time_in_millis() / 1000
-    timeout = max(1, remaining - 0.5)
-    s3 = boto3.client("s3", config=Config(read_timeout=timeout, connect_timeout=timeout))
+    budget = context.get_remaining_time_in_millis() / 1000 - 0.5
+    if budget <= 0:
+        raise TimeoutError("Not enough time remaining to start the request")
+    # total_max_attempts=1 disables SDK retries; connect and read each get half of the budget
+    s3 = boto3.client("s3", config=Config(
+        connect_timeout=budget / 2,
+        read_timeout=budget / 2,
+        retries={"total_max_attempts": 1},
+    ))
     response = s3.get_object(Bucket="my-bucket", Key="my-key")
     return {"statusCode": 200, "body": "Done"}
 ```
@@ -86,6 +94,7 @@ Powertools for AWS Lambda (Python) is compatible with Lambda Managed Instances a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-python-runtime.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-python-runtime.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: `connect_timeout` / `read_timeout` bound each connection stage, not the whole call, so they do not guarantee that the call finishes before the invocation deadline. The example disables SDK retries (`total_max_attempts=1`) and skips the request when no time remains.
 
 ## Related
 
