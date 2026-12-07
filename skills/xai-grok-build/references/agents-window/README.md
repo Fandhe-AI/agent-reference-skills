@@ -14,7 +14,7 @@
 | Grok Build Router | Model routing behind Auto, sending each request to a model that fits the task | [grok-build-router.md](./grok-build-router.md) |
 | Customize Grok Build | The Customize page for plugins, skills, and MCPs at user, team, or workspace level | [customize.md](./customize.md) |
 | Hook events reference | Input and output schemas for each Agents Window hook event | [hooks-events.md](./hooks-events.md) |
-| Hook examples | Worked examples: an audit log, a git blocker, a `stop` automation, and a manifest guard | [hooks-examples.md](./hooks-examples.md) |
+| Hook examples | Worked examples: an audit log and a `stop` automation | [hooks-examples.md](./hooks-examples.md) |
 | Models and pricing | Frontier models from Anthropic, Google, SpaceXSI, and others, with weekly usage pools by plan | [models-and-pricing.md](./models-and-pricing.md) |
 | Grok 4.7 | SpaceXSI frontier model with a larger base and stronger self-verification | [grok-4-7.md](./grok-4-7.md) |
 | Composer 2.5 | Grok Build's own agentic model with stronger performance on long agentic tasks | [composer-2-5.md](./composer-2-5.md) |
