@@ -1,0 +1,75 @@
+---
+name: google-antigravity
+description: >
+  Google Antigravity (agy CLI / Antigravity App / SDK / IDE 拡張、Gemini CLI の後継) の
+  利用・拡張リファレンス。Agent Skills (Antigravity), MCP サーバー連携,
+  Python SDK (google-antigravity), rules (AGENTS.md), Antigravity hook 設定,
+  plugin / marketplace, subagent, headless mode, ACP, sandbox / permissions,
+  企業向け SSO・VPC-SC, Gemini CLI / Claude Code / Codex からの移行。
+  Gemini CLI (gemini) 自体・Gemini API とは別。
+user-invocable: false
+---
+
+# google-antigravity
+
+Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つのサーフェス（Antigravity App、CLI `agy`、IDE 拡張、Python SDK）が共通のエージェントハーネスで動く。
+インストール・認証・モデル・料金・企業向け設定、App のエージェント機能（artifacts・browser・plan・swarm・remote agents・voice mode 等）、rules / Agent Skills (Antigravity) / subagent / hook / MCP サーバー連携 / plugin / marketplace / permissions / sandbox、CLI のコマンド・headless・ACP、Python SDK（`google-antigravity`）、IDE 拡張（VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse ほか）、学習ガイド、Gemini CLI・Claude Code・Codex・Cursor からの移行を収録する。
+
+## 対象バージョン
+
+- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin
+- SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`（`sdk` は後続 PR で投入）
+- changelog（`references/get-started/changelog-*.md`）の最新エントリは次のとおり（原文の記載）
+  - Antigravity App: v2.38.0（2026-12-03）
+  - Antigravity CLI (`agy`): v1.5.16（2026-11-24）
+    - ただし CLI の各ページには `v1.5.19`・`v1.5.22`・`v1.5.23` 以降と明記した機能があり、changelog の最新エントリより新しい（原文どおり。版数は各ページの記載に従う）
+  - Antigravity SDK: v0.1.24（2026-11-16）
+  - Antigravity IDE: v2.10.0（2026-12-04）
+  - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.0（2026-11-19）。Zed・Xcode は `changelog-ide-extensions.md` を参照
+- 後継関係: Gemini CLI からの移行は `references/migration/gemini-cli-migration.md`（`agy plugin import gemini`、skills パスは `.gemini/skills/` → `.agents/skills/`、MCP は `mcp_config.json` に分離）（`migration` は後続 PR で投入）
+
+## 他スキルとの使い分け
+
+- `google-gemini-cli` — 前身の Gemini CLI（`gemini` コマンド、企業向け保守モード）。Antigravity CLI（`agy`）側は本スキルが担当。移行ページの記載: `GEMINI.md` / `AGENTS.md` のルールは両 CLI で共通、Gemini CLI の extensions は Antigravity の plugins に対応、MCP 設定は `settings.json` から `mcp_config.json` へ分離、ワークスペースの skills は `.gemini/skills/` から `.agents/skills/` へ移す
+- `google-gemini-api` — Gemini Developer API・`GEMINI_API_KEY`・Google GenAI SDK の API 本体。Antigravity から Gemini API キーを使う設定（`references/get-started/authenticate-cli-gemini-api-key.md` 等）のみ本スキル
+- `anthropic-claude-code` / `anthropic-claude-code-extend` / `anthropic-claude-code-admin` / `anthropic-agent-sdk` — Claude Code と Claude Agent SDK は別製品。Antigravity の skills・MCP・hooks・subagents は Antigravity 独自の仕組みで、`SKILL.md` の形式と `.agents/skills/` のパスは重なるが別物として扱われる（`references/get-started/overview.md`、`references/customize/skill-locations.md` の記載）。Claude Code からの取り込みは `references/migration/` を参照（`customize` は後続 PR で投入）
+- `openai-codex` / `openai-agents` — OpenAI Codex CLI と OpenAI Agents SDK は別製品。Codex 設定の取り込みは `references/migration/import-from-codex.md`（`migration` は後続 PR で投入）
+- `opencode-usage` — OpenCode は別製品
+- `hermes-agent` — Hermes Agent は別製品
+- `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Antigravity から MCP サーバーへ接続する設定・運用と SDK 側の MCP 設定のみ
+- 配布先パスの重なり: Antigravity のワークスペーススキルの置き場所 `<workspace-root>/.agents/skills/` は、`npx skills add -a codex` / `-a opencode` が本リポジトリのスキルを導入するパスと同じ（出典 `references/customize/skill-locations.md`）。そこに導入されたスキルは Antigravity からも見える、と同ページに記載がある（`customize` は後続 PR で投入）
+- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `google-gemini-cli`（https://geminicli.com/docs/）
+
+## ディレクトリ構成
+
+```text
+skills/google-antigravity/
+  SKILL.md
+  references/
+    get-started/            # 34 ページ: overview, install-*, authenticate-*, models, plans, enterprise-*, cheatsheet-*, changelog-*
+      README.md
+    learn/                  # 6 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, build-3d-browser-world
+      README.md
+```
+
+各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| 4 サーフェス（App / CLI / IDE 拡張 / SDK）の全体像・Gemini 4 系モデル・料金プラン・FAQ を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| インストール・認証（Google ログイン / Gemini API キー / 企業 SSO）・チートシート・changelog を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| 企業向けのサインイン・モデル・ネットワーク・管理設定を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
+
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `app-agent`・`cli`・`customize`・`ide`・`migration`・`sdk`・`samples`・`scripts`。
