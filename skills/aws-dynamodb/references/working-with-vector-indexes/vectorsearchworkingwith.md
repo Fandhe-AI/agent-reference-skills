@@ -41,7 +41,7 @@ The typical flow is:
 **Choose your embedding model before creating the index**  
 Choose your embedding model before you create the vector index, because the model determines the number of dimensions. Common embedding models produce 384, 768, 1024, 1536, or 3072 dimensions. DynamoDB supports up to 4,096 dimensions. See [Requirements and limitations](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.Requirements.html).
 
-The distance function you choose interacts with how your model produces embeddings. `COSINE` compares direction and ignores magnitude, so it works with embeddings whether or not they are normalized. `DOT_PRODUCT` is sensitive to magnitude: if your embeddings are not normalized to unit length, larger vectors receive higher scores regardless of direction. If you use `DOT_PRODUCT` and want direction-based similarity, normalize your embeddings to unit length before you store them. See [How distance functions rank results](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html#VectorSearchWorkingWith.Ranking).
+The distance function you choose interacts with how your model produces embeddings. `COSINE` compares direction and ignores magnitude, so it works with embeddings whether or not they are normalized. `DOT_PRODUCT` is sensitive to magnitude: if your embeddings are not normalized to unit length, the score depends on both direction and length, so a longer vector can outscore a closer-aligned shorter one (and a longer vector pointing the opposite way scores lower, not higher). If you use `DOT_PRODUCT` and want direction-based similarity, normalize your embeddings to unit length before you store them. See [How distance functions rank results](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html#VectorSearchWorkingWith.Ranking).
 
 ### Creating a vector index
 
@@ -341,6 +341,7 @@ When you delete a vector index, DynamoDB removes the index and all of its data. 
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `update-table` command in "Deleting a vector index" deletes the vector index and all of its data; the base table and its items are not affected. Run it only against an index you intend to remove.
+- Corrected from the official docs: the source says that with `DOT_PRODUCT` and non-normalized embeddings "larger vectors receive higher scores regardless of direction". A dot product depends on both length and direction (for a query `[1,0]`, `[-10,0]` scores lower than `[-1,0]`), consistent with `vectorsearch.md` ("sensitive to both direction and magnitude"), so the sentence was reworded.
 
 ## Related
 
