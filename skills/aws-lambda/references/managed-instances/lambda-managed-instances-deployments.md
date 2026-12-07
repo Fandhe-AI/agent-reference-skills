@@ -111,51 +111,11 @@ Keep the following considerations in mind when you manage Lambda Managed Instanc
 - **Scaling configuration is per version.** Apply the minimum and maximum execution environment settings to each version or to `$LATEST.PUBLISHED`. If your IaC tool does not model scaling configuration directly, set it with the `put-function-scaling-config` AWS CLI command after deployment.
 - **Deployment packages must come from Amazon S3 when you use the AWS Cloud Control API.** The AWS Cloud Control API accepts a function's code only as an Amazon S3 location or a container image URI, not as a locally uploaded .zip file. If your IaC tool uses this API, upload your deployment package to an S3 bucket first and reference it by bucket and key. Use a versioned bucket so that updates to the object are detected.
 
-#### Example: CDK
-
-```typescript
-import * as cdk from 'aws-cdk-lib';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-
-const capacityProvider = new lambda.CfnCapacityProvider(this, 'MyCapacityProvider', {
-  capacityProviderName: 'my-capacity-provider',
-  vpcConfig: {
-    subnetIds: ['subnet-0123456789abcdef0'],
-    securityGroupIds: ['sg-0123456789abcdef0'],
-  },
-  permissionsConfig: {
-    capacityProviderOperatorRoleArn: operatorRole.roleArn,
-  },
-  instanceRequirements: {
-    architectures: ['arm64'],
-  },
-});
-
-const fn = new lambda.CfnFunction(this, 'MyFunction', {
-  functionName: 'my-managed-instance-function',
-  role: executionRole.roleArn,
-  runtime: 'python3.13',
-  handler: 'index.lambda_handler',
-  architectures: ['arm64'],
-  code: { s3Bucket: 'my-deployment-bucket', s3Key: 'function.zip' },
-  capacityProviderConfig: {
-    lambdaManagedInstancesCapacityProviderConfig: {
-      capacityProviderArn: capacityProvider.attrArn,
-    },
-  },
-  functionScalingConfig: {
-    minExecutionEnvironments: 3,
-    maxExecutionEnvironments: 20,
-  },
-  publishToLatestPublished: true,
-});
-fn.addDependency(capacityProvider);
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Omitted: the "Example: CloudFormation template" section (its introduction and the blue/green template) and the "Example: canary deployment with AWS CodeDeploy" section (its introduction and the CDK example), because a review raised as P0 that the template's `StableVersion` and `CanaryVersion` publish versions from the same function code and configuration (`PublishVersion` does not publish a new version when nothing changed) and that the fixed `AWS::Lambda::Version` / `CfnVersion` resources are not replaced when only the function code changes; correcting them would need template content that is not in the source. The introduction of the "Example: CDK" section, which describes that example as defining "the same capacity provider and function" as the omitted template, is omitted with it; the source says that `operatorRole` and `executionRole` are IAM roles defined elsewhere in your stack.
+- Omitted: the "Example: CloudFormation template" section (its introduction and the blue/green template) and the "Example: canary deployment with AWS CodeDeploy" section (its introduction and the CDK example), because a review raised as P0 that the template's `StableVersion` and `CanaryVersion` publish versions from the same function code and configuration (`PublishVersion` does not publish a new version when nothing changed) and that the fixed `AWS::Lambda::Version` / `CfnVersion` resources are not replaced when only the function code changes; correcting them would need template content that is not in the source.
+- Omitted: the "Example: CDK" section (the L1 `CfnCapacityProvider` / `CfnFunction` example), because a review raised as P0 that its `CfnFunction` sets no `memorySize`, so the API default of 128 MB applies, while https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu.html (retrieved 2026-12-02) lists `MemorySize` as "2,048 MB to 32,768 MB" for Event Functions on Lambda Managed Instances; adding the property would need code that is not in the source.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
 
 ## Related
