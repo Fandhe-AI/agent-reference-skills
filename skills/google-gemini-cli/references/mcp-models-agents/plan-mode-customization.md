@@ -170,14 +170,13 @@ If the high-reasoning model is unavailable or you don't have access to it, Gemin
 
 ## Notes
 
-- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - Any rule that does not explicitly specify `modes` is considered "always active" and applies to Plan Mode as well.
 - Persistent tool approvals are context-aware: approvals granted in modes like Default or Auto-Edit do not apply to Plan Mode. Approvals granted while in Plan Mode are treated as intentional choices for global trust and apply to all modes.
 - User-configured plans directory paths are restricted to the project root so a project's workspace cannot be used to escape and overwrite sensitive files elsewhere.
 - Built-in research subagents (`codebase_investigator`, `cli_help`) are enabled by default in Plan Mode; custom subagents need a policy rule. Tell Gemini CLI it can use these tools in your prompt, for example: "You can check ongoing changes in git."
 - When hooks are triggered by tool executions, they do not run when you manually toggle Plan Mode using the `/plan` command or the `Shift+Tab` keyboard shortcut. If you need hooks to execute on mode changes, ensure the transition is initiated by the agent (for example, by asking "start a plan for...").
 - Gemini CLI's hooks, skills, and policy engine here are distinct from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
-- Corrected from the official docs: the plan-archiving example creates the script as `.gemini/hooks/archive-plan.sh` in the project but registers `~/.gemini/hooks/archive-plan.sh`; the registration uses `$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh`, as in the hooks overview (https://geminicli.com/docs/hooks) and hooks best practices (https://geminicli.com/docs/hooks/best-practices). If you keep the script in your home directory instead, create it at `~/.gemini/hooks/archive-plan.sh`.
+- Corrected from the official docs: the plan-archiving example creates the script as `.gemini/hooks/archive-plan.sh` in the project but registers `~/.gemini/hooks/archive-plan.sh`; the registration uses `\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/archive-plan.sh`, the project path form of the hooks overview (https://geminicli.com/docs/hooks) and hooks best practices (https://geminicli.com/docs/hooks/best-practices), with `$GEMINI_PROJECT_DIR` quoted because the command string is run by a shell and project paths may contain spaces. If you keep the script in your home directory instead, create it at `~/.gemini/hooks/archive-plan.sh`.
 - Adapted from the official docs: the source joins `tool_input.plan_filename` to `$GEMINI_PLANS_DIR` unchanged, so a value containing `../` could point the upload at a file outside the plans directory; the example applies `basename` first.
 - Source: https://geminicli.com/docs/cli/plan-mode (v0.72.1, retrieved 2026-12-07)
 - See also: Subagents (https://geminicli.com/docs/core/subagents)
