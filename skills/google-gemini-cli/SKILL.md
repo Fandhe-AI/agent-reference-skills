@@ -17,7 +17,7 @@ Google Gemini CLI（コマンド `gemini`、npm パッケージ `@google/gemini-
 ## 対象バージョン
 
 - 対象: `@google/gemini-cli` v0.72.1（タグ `v0.72.1`、commit `dd310c7b1f60504c2e0776a1775379747937b52d`）。出典は `google-gemini/gemini-cli` リポジトリの `docs/`（`main` は参照しない）。`source:` は `https://geminicli.com/` 配下の URL
-- docs の changelog（`references/releases/`）の最新エントリは v0.70.0。v0.71 以降の変更は changelog 側に記録が無い（`releases` は後続 PR で投入）
+- docs の changelog（`references/releases/`）の最新エントリは v0.70.0。v0.71 以降の変更は changelog 側に記録が無い
 - 状況の告知: `references/get-started/overview.md` が引用するリポジトリ README の告知によると、Gemini CLI は Gemini Code Assist Standard / Enterprise と Code Assist for GitHub（Google Cloud）向けの位置づけ。無料の個人利用と Google AI Pro / Ultra は 2026-06-18 に Antigravity CLI（`agy`）へ移行済みで、Gemini 4 以降のシリーズ向けには最適化されていない。Antigravity 側は `google-antigravity` スキルが担当する。詳細は overview.md の原文を参照
 
 ## 他スキルとの使い分け
@@ -38,17 +38,25 @@ skills/google-gemini-cli/
   references/
     get-started/                  # 6 ページ: overview, quickstart, installation, authentication, gemini-3, cli-cheatsheet
       README.md
+    tutorials/                    # 10 / 11 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
     features/                     # 16 ページ: headless-mode, sandbox, checkpointing, rewind, ACP, IDE 連携, telemetry ほか
       README.md
     extensions-skills-hooks/      # 34 ページ: extensions-*, agent-skills-*, hooks-*
       README.md
-    mcp-models-agents/            # 20 / 21 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    mcp-models-agents/            # 21 ページ: mcp-*, model-*, plan-mode*, subagents, remote-agents*, gemma-setup
       README.md
     configuration/                # 16 ページ: settings-command, custom-commands*, gemini-md, themes, enterprise-*
       README.md
     configuration-reference/      # 33 ページ: settings-*, environment-variables, command-line-arguments ほか
       README.md
+    reference/                    # 25 ページ: slash-commands-*, at-commands, keyboard-*, policy-*, ツール別リファレンス
+      README.md
+    resources/                    # 6 ページ: faq, quota-and-pricing, tos-privacy, troubleshooting, exit-codes, uninstall
+      README.md
     development/                  # 15 ページ: contributing-*, テスト, release-*, npm-packages
+      README.md
+    releases/                     # 12 ページ: overview, stable-latest, preview-release, announcements-*
       README.md
 ```
 
@@ -69,18 +77,24 @@ skills/google-gemini-cli/
 |--------|---------|------------|
 | 保守モードの告知・ドキュメント全体の構成・Gemini 3 の利用を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | インストール・認証（Google ログイン / API キー / Vertex AI）・CLI チートシートを確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| ファイル操作・メモリ・シェル実行・セッション再開・Web ツール・MCP 設定を手順で学びたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
+| タスク計画 (write_todos)・Plan Mode とステアリング・headless 自動化を手順で学びたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
 | headless mode・ACP mode・sandbox・checkpointing・`/rewind` を使いたい | features | [references/features/README.md](references/features/README.md) |
 | IDE 連携・Git worktrees・通知・トークンキャッシュ・telemetry を設定したい | features | [references/features/README.md](references/features/README.md) |
 | extensions（gemini-extension.json・公開・設定）を作る・管理したい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
 | Agent Skills (Gemini CLI) の作成・管理・`activate_skill` を知りたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
 | hooks（イベント・設定・exit code・セキュリティ・デバッグ）を書きたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
-| MCP サーバー連携（設定・OAuth・`gemini mcp`・プロンプト・リソース）を設定したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
-| モデル選択・ルーティング・Plan Mode・subagents・Remote subagents・ローカル Gemma を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
+| MCP サーバー連携（設定・OAuth・`gemini mcp`・プロンプト・リソース）を設定したい | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
+| モデル選択・ルーティング・Plan Mode・subagents・Remote subagents・ローカル Gemma を使いたい | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
 | `/settings`・カスタムコマンド (TOML)・GEMINI.md・`.geminiignore`・テーマ・trusted folders を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | エンタープライズ設定（セキュリティ制御・ネットワーク / 認証・管理コンソール）を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | settings.json のキー・優先順位・環境変数・CLI 引数・設定カテゴリ別の既定値を引きたい | configuration-reference | [references/configuration-reference/README.md](references/configuration-reference/README.md) |
+| スラッシュコマンド・`@` / `!` コマンド・キーボードショートカット・keybindings を引きたい | reference | [references/reference/README.md](references/reference/README.md) |
+| policy engine（TOML ルール・優先度・approval modes）・組み込みツールの仕様を引きたい | reference | [references/reference/README.md](references/reference/README.md) |
+| FAQ・クォータと料金・利用規約とプライバシー・トラブルシュート・終了コード・アンインストールを確認したい | resources | [references/resources/README.md](references/resources/README.md) |
 | ソースからのビルド・テスト・リリースプロセス・コントリビュート手順を知りたい | development | [references/development/README.md](references/development/README.md) |
+| 版ごとの変更・破壊的変更・非推奨・stable / preview の状況を確認したい | releases | [references/releases/README.md](references/releases/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `samples`・`scripts`。
 
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `mcp-models-agents`。
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `tutorials`。
