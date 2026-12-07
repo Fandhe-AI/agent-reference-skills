@@ -72,7 +72,7 @@ You can enable data event logging for S3 Vectors resources when you create or up
 To enable data event logging for all S3 Vectors resources:
 - When creating or updating a trail, choose **Data events**.
 - For **Resource type**, choose `AWS::S3Vectors::VectorBucket`.
-- For **Resource ARN**, enter `arn:aws:s3vectors:_:_:bucket/*` to log events for all vector buckets, or specify individual vector bucket ARNs (for example, `arn:aws:s3vectors:{{us-east-1}}:{{123456789012}}:bucket/{{amzn-s3-demo-vector-bucket}}`).
+- For **Resource ARN**, enter `arn:aws:s3vectors:*:*:bucket/*` to log events for all vector buckets, or specify individual vector bucket ARNs (for example, `arn:aws:s3vectors:{{us-east-1}}:{{123456789012}}:bucket/{{amzn-s3-demo-vector-bucket}}`).
 
 To enable data event logging for specific vector indexes:
 - When creating or updating a trail, choose **Data events**.
@@ -139,6 +139,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-cloudtrail-log-example.html (retrieved 2026-12-02): a log entry of the events this page describes.
+- Corrected from the official docs: the all-vector-buckets Resource ARN was rendered as `arn:aws:s3vectors:_:_:bucket/*` (the `*` wildcards were corrupted into `_`); restored to `arn:aws:s3vectors:*:*:bucket/*`.
 
 ## Related
 

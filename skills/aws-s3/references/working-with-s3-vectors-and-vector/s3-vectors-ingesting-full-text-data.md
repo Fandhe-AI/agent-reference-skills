@@ -27,7 +27,7 @@ aws s3vectors put-vectors \
     --vectors '[
         {
             "key": "doc-42-chunk-3",
-            "data": { "float32": [0.013, -0.21, 0.04 ...] },
+            "data": { "float32": [0.013, -0.21, 0.04] },
             "metadata": {
                 "title": "Quarterly maintenance guide",
                 "passage_body": "Reset the controller after error code E1234 ..."
@@ -45,7 +45,7 @@ import boto3
 
 client = boto3.client("s3vectors")
 
-embedding = [0.013, -0.21, 0.04 ...]  # embedding from your model
+embedding = [0.013, -0.21, 0.04]  # replace with the embedding returned by your embedding model; its length must equal the index dimension
 
 client.put_vectors(
     vectorBucketName="my-vector-bucket",
@@ -71,6 +71,7 @@ client.put_vectors(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes the vector as `[0.013, -0.21, 0.04 ...]`, which is not valid JSON / Python; the placeholder is shortened to a three-element literal. A real vector must come from your embedding model and have exactly the index `dimension` elements.
 
 ## Related
 

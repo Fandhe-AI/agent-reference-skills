@@ -21,7 +21,7 @@ Use the `get-index` command to retrieve detailed vector index information, inclu
 
 ```bash
 aws s3vectors get-index \
-  --vector-bucket-name {{amzn-s3-demo-vector-bucket}}
+  --vector-bucket-name {{amzn-s3-demo-vector-bucket}} \
   --index-name {{amzn-s3-demo-vector-index}}
 ```
 

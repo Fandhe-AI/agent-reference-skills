@@ -88,64 +88,38 @@ Before using OpenSearch with S3 Vectors engine, ensure you have:
 
 To use OpenSearch with S3 Vectors engine, set your engine to `S3_Vectors` during index creation in OpenSearch. For more information about the template that you use when creating an index in OpenSearch Service, including where to specify the engine type, see [Methods and engines](https://docs.opensearch.org/docs/latest/field-types/supported-field-types/knn-methods-engines/). For more information about the integration between OpenSearch and S3 Vectors engine, see [Advanced search capabilities with an S3 Vectors engine](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html) in the *Amazon OpenSearch Service Developer Guide*.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html
+Snippet taken from https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html
 
-```Python
-# Populate a vector index with embeddings from Amazon Titan Text Embeddings V2.
-import boto3
-import json
-
-# Create Bedrock Runtime and S3 Vectors clients in the AWS Region of your choice. 
-bedrock = boto3.client("bedrock-runtime", region_name="us-west-2")
-s3vectors = boto3.client("s3vectors", region_name="us-west-2")
-
-# Texts to convert to embeddings.
-texts = [
-    "Star Wars: A farm boy joins rebels to fight an evil empire in space", 
-    "Jurassic Park: Scientists create dinosaurs in a theme park that goes wrong",
-    "Finding Nemo: A father fish searches the ocean to find his lost son"
-]
-
-# Generate vector embeddings.
-embeddings = []
-for text in texts:
-    response = bedrock.invoke_model(
-        modelId="amazon.titan-embed-text-v2:0",
-        body=json.dumps({"inputText": text})
-    )
-
-    # Extract embedding from response.
-    response_body = json.loads(response["body"].read())
-    embeddings.append(response_body["embedding"])
-
-# Write embeddings into vector index with metadata.
-s3vectors.put_vectors(
-    vectorBucketName="media-embeddings",   
-    indexName="movies",   
-    vectors=[
-        {
-            "key": "Star Wars",
-            "data": {"float32": embeddings[0]},
-            "metadata": {"source_text": texts[0], "genre":"scifi"}
+```json
+PUT my-first-s3vector-index
+{
+  "settings": {
+    "index": {
+      "knn": true
+    }
+  },
+  "mappings": {
+    "properties": {
+        "my_vector_1": {
+          "type": "knn_vector",
+          "dimension": 2,
+          "space_type": "l2",
+          "method": {
+            "engine": "s3vector"
+          }
         },
-        {
-            "key": "Jurassic Park",
-            "data": {"float32": embeddings[1]},
-            "metadata": {"source_text": texts[1], "genre":"scifi"}
-        },
-        {
-            "key": "Finding Nemo",
-            "data": {"float32": embeddings[2]},
-            "metadata": {"source_text": texts[2], "genre":"family"}
+        "price": {
+          "type": "float"
         }
-    ]
-)
+    }
+  }
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html (retrieved 2026-12-02): the S3 vector bucket with vector indexes containing your data that the prerequisite requires.
+- Snippet taken from https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html (retrieved 2026-12-07): creating an OpenSearch k-NN index with the `s3vector` engine. The console export flow (Export to OpenSearch Serverless) has no code in the source. The earlier borrowed Bedrock embedding snippet was removed because it did not show this page's integration.
 
 ## Related
 
