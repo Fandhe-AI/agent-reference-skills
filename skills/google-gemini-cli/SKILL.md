@@ -1,0 +1,71 @@
+---
+name: google-gemini-cli
+description: >
+  Google Gemini CLI (gemini コマンド、@google/gemini-cli のターミナル AI エージェント) の
+  利用・拡張リファレンス v0.72 (企業向け保守モード)。GEMINI.md, settings.json, headless mode (-p),
+  Plan Mode, policy engine, sandbox, Agent Skills (Gemini CLI), hooks, extensions (gemini-extension.json),
+  MCP サーバー連携, subagents, カスタムコマンド (TOML), checkpointing / rewind, ACP, telemetry。
+  後継 Antigravity CLI (agy)・Gemini API CLI とは別。
+user-invocable: false
+---
+
+# google-gemini-cli
+
+Google Gemini CLI（コマンド `gemini`、npm パッケージ `@google/gemini-cli`）の利用・設定・拡張リファレンス。
+インストール・認証、スラッシュコマンド・`@` / `!` コマンド、settings.json・GEMINI.md・カスタムコマンド、headless mode・ACP・sandbox・telemetry、Agent Skills (Gemini CLI)・hooks・extensions、MCP サーバー連携・モデル選択・Plan Mode・subagents、policy engine・エンタープライズ設定、リリース情報、開発者向けガイドを収録する。
+
+## 対象バージョン
+
+- 対象: `@google/gemini-cli` v0.72.1（タグ `v0.72.1`、commit `dd310c7b1f60504c2e0776a1775379747937b52d`）。出典は `google-gemini/gemini-cli` リポジトリの `docs/`（`main` は参照しない）。`source:` は `https://geminicli.com/` 配下の URL
+- docs の changelog（`references/releases/`）の最新エントリは v0.70.0。v0.71 以降の変更は changelog 側に記録が無い（`releases` は後続 PR で投入）
+- 状況の告知: `references/get-started/overview.md` が引用するリポジトリ README の告知によると、Gemini CLI は Gemini Code Assist Standard / Enterprise と Code Assist for GitHub（Google Cloud）向けの位置づけ。無料の個人利用と Google AI Pro / Ultra は 2026-06-18 に Antigravity CLI（`agy`）へ移行済みで、Gemini 4 以降のシリーズ向けには最適化されていない。Antigravity 側は `google-antigravity` スキルが担当する。詳細は overview.md の原文を参照
+
+## 他スキルとの使い分け
+
+- `google-antigravity` — 後継の Antigravity CLI（`agy`）と Antigravity App。無料枠・Google AI Pro / Ultra 利用者の移行先はこちら
+- `google-gemini-api` — Gemini Developer API・`gemini-api` CLI（ステートレスな API CLI でコーディングエージェントではない）・Google GenAI SDK。`gemini` コマンドとは別製品
+- `anthropic-claude-code` / `anthropic-claude-code-extend` / `anthropic-claude-code-admin` — Claude Code は別製品。Gemini CLI の Agent Skills・hooks・extensions・subagents・MCP 設定は独自仕様で、名前が同じでも形式・置き場所・意味に互換性はない
+- `openai-codex` — OpenAI Codex は別製品。承認・サンドボックス・設定は各製品に従う
+- `opencode-usage` — OpenCode は別製品。OpenCode の skills / plugins / permissions は Gemini CLI の設定と別物
+- `hermes-agent` — Hermes Agent は別製品。設定・ツール連携は互換しない
+- `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Gemini CLI から MCP サーバーへ接続する設定・運用のみを扱う
+- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `google-antigravity`（https://antigravity.google/docs）
+
+## ディレクトリ構成
+
+```text
+skills/google-gemini-cli/
+  SKILL.md
+  references/
+    get-started/                  # 6 ページ: overview, quickstart, installation, authentication, gemini-3, cli-cheatsheet
+      README.md
+    configuration/                # 16 ページ: settings-command, custom-commands*, gemini-md, themes, enterprise-*
+      README.md
+    configuration-reference/      # 22 / 33 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
+```
+
+各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| 保守モードの告知・ドキュメント全体の構成・Gemini 3 の利用を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| インストール・認証（Google ログイン / API キー / Vertex AI）・CLI チートシートを確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| `/settings`・カスタムコマンド (TOML)・GEMINI.md・`.geminiignore`・テーマ・trusted folders を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| エンタープライズ設定（セキュリティ制御・ネットワーク / 認証・管理コンソール）を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| settings.json のキー・優先順位・環境変数・CLI 引数・設定カテゴリ別の既定値を引きたい | configuration-reference | [references/configuration-reference/README.md](references/configuration-reference/README.md) |
+
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `development`・`extensions-skills-hooks`・`features`・`mcp-models-agents`・`reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
+
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `configuration-reference`。
