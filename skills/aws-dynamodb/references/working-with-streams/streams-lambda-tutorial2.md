@@ -62,7 +62,7 @@ You can specify up to 5 event filtering patterns for a Lambda function. Notice t
 
 To show event filtering functionality in practice, here is a sample CloudFormation template. This template will generate a Simple DynamoDB table with a Partition Key PK and a Sort Key SK with Amazon DynamoDB Streams enabled. It will create a lambda function and a simple Lambda Execution role that will allow write logs to Amazon CloudWatch, and read the events from the Amazon DynamoDB Stream. It will also add the event source mapping between the DynamoDB Streams and the Lambda function, so the function can be executed every time there is an event in the Amazon DynamoDB Stream.
 
-Adapted (not in the official docs): the trailing commas after the two `Version: "2012-10-17"` values are removed because they are invalid in YAML, the two-line `Description` is joined into one line, and `Runtime: python3.7` is changed to `python3.12`.
+Adapted (not in the official docs): the trailing commas after the two `Version: "2012-10-17"` values are removed because they are invalid in YAML, the two-line `Description` is joined into one line, `Runtime: python3.7` is changed to `python3.12`, and `dynamodb:ListStreams` is moved out of the statement scoped to the stream ARN into its own statement with `Resource: "*"`, as in the AWS managed policy AWSLambdaDynamoDBExecutionRole.
 
 ```
 AWSTemplateFormatVersion: "2010-09-09"
@@ -118,8 +118,11 @@ Resources:
                   - dynamodb:DescribeStream
                   - dynamodb:GetRecords
                   - dynamodb:GetShardIterator
-                  - dynamodb:ListStreams
                 Resource: !GetAtt StreamsSampleDDBTable.StreamArn
+              - Effect: Allow
+                Action:
+                  - dynamodb:ListStreams
+                Resource: "*"
 
   EventSourceDDBTableStream:
     Type: AWS::Lambda::EventSourceMapping
@@ -558,7 +561,7 @@ Are you sure you want to delete: DdbFiltersStack (y/n)? y
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the policy of the source grants `dynamodb:ListStreams` together with the stream actions on a stream ARN; the Service Authorization Reference for DynamoDB (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01; `references/iam-actions/dynamodb.md` of this skill) lists no resource type for `dynamodb:ListStreams`, so that statement does not allow `ListStreams`, which needs `"Resource": "*"`.
+- Corrected from the official docs: the source says "`Action: [dynamodb:DescribeStream, dynamodb:GetRecords, dynamodb:GetShardIterator, dynamodb:ListStreams]` with `Resource: !GetAtt StreamsSampleDDBTable.StreamArn`"; https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaDynamoDBExecutionRole.html (retrieved 2026-12-07) and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01) show ListStreams has no resource type, so it is granted on "*".
 - Caution: the CDK example creates the table with `removal_policy=cdk.RemovalPolicy.DESTROY` and the cleanup step runs `cdk destroy`, which deletes the stack and its resources, including the table; use them only for a disposable test stack. In the source, the `add_property_override` examples of the "start with some values" and "Either start with" filters wrap the pattern in `json.dumps({ { ... } })`, a set literal that contains a dictionary, which Python rejects as an unhashable type; the first filter example passes a dictionary. The two examples are adapted to pass the dictionary directly, and the closing parenthesis that the first of them lacks is added.
 - Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed; the `Description` of the template continues on an unindented second line, which is invalid YAML, so it is joined into one line; the source specifies `Runtime: python3.7`, for which the Lambda runtime support policy (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) gives a block function create date of Jan 9, 2024, so `python3.12`, a supported runtime in https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html (retrieved 2026-12-02), is used; likewise the CDK example specifies `_lambda.Runtime.PYTHON_3_9` (deprecation date Dec 15, 2025 on the same runtime support policy page), which is changed to `_lambda.Runtime.PYTHON_3_12`. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command uses `lambda/app.py`.
 - Corrected from the official docs: the source says "`app.py` file"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.html, retrieved 2026-12-02) states that "The Lambda function will be stored in the folder `lambda` under the file `app.py`", so the text uses `lambda/app.py`.

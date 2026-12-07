@@ -88,6 +88,8 @@ You also create a policy for the role. The policy contains all of the permission
 
    *JSON*
 
+   Adapted (not in the official docs): `dynamodb:ListStreams` is moved out of the statement scoped to the stream ARN into its own statement with `"Resource": "*"`, as in the AWS managed policy AWSLambdaDynamoDBExecutionRole.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -106,10 +108,16 @@ You also create a policy for the role. The policy contains all of the permission
                "Action": [
                    "dynamodb:DescribeStream",
                    "dynamodb:GetRecords",
-                   "dynamodb:GetShardIterator",
-                   "dynamodb:ListStreams"
+                   "dynamodb:GetShardIterator"
                ],
                "Resource": "arn:aws:dynamodb:{{us-east-1}}:{{111122223333}}:table/BarkTable/stream/*"
+           },
+           {
+               "Effect": "Allow",
+               "Action": [
+                   "dynamodb:ListStreams"
+               ],
+               "Resource": "*"
            },
            {
                "Effect": "Allow",
@@ -370,10 +378,10 @@ In [Step 4: Create and test a Lambda function](https://docs.aws.amazon.com/amazo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the policy of the source grants `dynamodb:ListStreams` together with the stream actions on a stream ARN; the Service Authorization Reference for DynamoDB (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01; `references/iam-actions/dynamodb.md` of this skill) lists no resource type for `dynamodb:ListStreams`, so that statement does not allow `ListStreams`, which needs `"Resource": "*"`.
+- Corrected from the official docs: the source says "`"Action": ["dynamodb:DescribeStream", "dynamodb:GetRecords", "dynamodb:GetShardIterator", "dynamodb:ListStreams"], "Resource": "arn:aws:dynamodb:{{us-east-1}}:{{111122223333}}:table/BarkTable/stream/*"`"; https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaDynamoDBExecutionRole.html (retrieved 2026-12-07) and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01) show ListStreams has no resource type, so it is granted on "*".
 - Corrected from the official docs: the source says "--event-source {{streamARN}}"; the page time-to-live-ttl-streams.md of this skill (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html, retrieved 2026-12-02) and the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html, retrieved 2026-12-02) pass the stream ARN to `aws lambda create-event-source-mapping` with `--event-source-arn`, so the command of Step 5 uses `--event-source-arn` (marked `Adapted (not in the official docs)` before the command).
 - Adapted from the official docs: the callback-style `sns.publish` of the source only logs a failure and the handler always returns success; the example awaits all publishes and lets a failure fail the invocation (the handler is `async`; the `callback` argument is no longer used). Retries may publish duplicate messages, so a production function should be idempotent.
-- Source inconsistency: the source says "The policy has four statements"; the example `role-policy.json` of Step 2 has three statements (CloudWatch Logs, the DynamoDB stream and Amazon SNS).
+- Source inconsistency: the source says "The policy has four statements"; the example `role-policy.json` of the source has three statements (CloudWatch Logs, the DynamoDB stream and Amazon SNS). The example on this page has four because `dynamodb:ListStreams` is in its own statement; none of them is about running a Lambda function.
 - Caution: the policy of Step 2 allows `sns:Publish` on `"Resource": ["*"]`, which is an intentionally broad tutorial policy; restrict the resource to the topic ARN of `wooferTopic` in a real deployment. The example function also uses `require("aws-sdk")` (AWS SDK for JavaScript v2) and the `nodejs16.x` runtime. The Lambda runtime deprecation page (https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html, retrieved 2026-12-02) lists `nodejs16.x` with deprecation date Jun 12, 2024, block function create Jul 29, 2027 and block function update Aug 31, 2027: a deprecated runtime no longer gets security updates or technical support, and you can no longer create or update functions with it in the Lambda console (only through the AWS CLI, AWS SAM or CloudFormation until the block dates). Use a currently supported runtime (that page uses `nodejs24.x` as an example runtime id; see the aws-lambda skill) and AWS SDK for JavaScript v3 for a real deployment.
 - Lambda itself is covered by the aws-lambda skill, not by cloudflare-workers, vercel or gcp-run; this skill covers DynamoDB only.
 - Omitted: the images and the videos (image links) of the source page; the text that introduces them is kept.
