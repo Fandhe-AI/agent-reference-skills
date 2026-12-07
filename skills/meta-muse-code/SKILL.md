@@ -17,7 +17,7 @@ Meta Muse Code — Muse Spark モデルを使うターミナル / CI 向けコ�
 ## 対象バージョン
 
 - 出典: https://dev.meta.ai/docs/muse-code の Markdown twin（`.md`）。公式リポジトリは無く、タグも無いため取得日 2026-12-07 で pin する
-- changelog の最新版は 1.4.25。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く（`changelog` は後続 PR で投入）
+- changelog の最新版は 1.4.25。各ページの挙動は取得日時点の公式ドキュメントに従い、版ごとの追加・変更は `references/changelog/` で引く
 - バージョン固有のフラグ・設定キーは changelog の該当ページと突き合わせて確認する
 
 ## 対象外
@@ -93,6 +93,53 @@ skills/meta-muse-code/
       agent-definitions.md
       replace-default-subagent.md
       agent-definition-files.md
+    changelog/
+      README.md
+      overview.md
+      v1-4-21-to-1-4-25.md
+      v1-4-16-to-1-4-20.md
+      v1-4-13-to-1-4-15.md
+      v1-4-9-to-1-4-12.md
+      v1-4-5-to-1-4-8.md
+      v1-4-2-to-1-4-4.md
+      v1-4-0-to-1-4-1.md
+      v0-1-to-1-2.md
+  samples/
+    README.md
+    headless-ci-exec.md
+    custom-agents-json.md
+    replace-default-subagent.md
+    agent-definition-file.md
+    workflow-requests.md
+    save-reusable-workflow.md
+    mcp-server-setup.md
+    permission-profile-and-approval.md
+    session-messaging-peers.md
+    skills-management.md
+    audit-agent-sessions.md
+    deterministic-replay.md
+    staged-approvals.md
+    contained-execution.md
+    immutable-guardrails.md
+    subagent-fanout.md
+    goal-tracking.md
+    bundled-skills.md
+    loop-and-cron.md
+    side-chats.md
+    organize-photos-with-subagents.md
+  scripts/
+    README.md
+    install.md
+    auth.md
+    headless-ci.md
+    launch-flags.md
+    permissions.md
+    config.md
+    agents.md
+    skills-and-mcp.md
+    workflows.md
+    session-commands.md
+    sdk-and-protocol.md
 ```
 
 ## 探索手順
@@ -102,7 +149,7 @@ skills/meta-muse-code/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
-4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く
 
 ## タスク → カテゴリ マッピング
 
@@ -120,5 +167,6 @@ skills/meta-muse-code/
 | サブエージェント・カスタムエージェント定義（--agents / Markdown ファイル）を作りたい | extending | [references/extending/README.md](references/extending/README.md) |
 | Agent Skills (muse)・hooks・MCP servers（OAuth ログイン含む）を設定したい | extending | [references/extending/README.md](references/extending/README.md) |
 | muse exec による headless / CI 実行・終了コード・セッション再開を知りたい | extending | [references/extending/README.md](references/extending/README.md) |
-
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://dev.meta.ai/docs/muse-code を引く）: `changelog`・`samples`・`scripts`。
+| 版ごとの追加・変更・設定キーの導入版・破壊的変更を確認したい | changelog | [references/changelog/README.md](references/changelog/README.md) |
+| 典型的な使い方・設定例（CI 実行・エージェント定義・workflow・MCP・承認・監査 / 再開・sandbox・subagent fanout・goal・loop / cron）を知りたい | samples | [samples/README.md](samples/README.md) |
+| インストール・認証・CLI コマンド・SDK / protocol コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
