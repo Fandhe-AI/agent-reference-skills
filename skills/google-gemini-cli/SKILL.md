@@ -29,7 +29,6 @@ Google Gemini CLI（コマンド `gemini`、npm パッケージ `@google/gemini-
 - `opencode-usage` — OpenCode は別製品。OpenCode の skills / plugins / permissions は Gemini CLI の設定と別物
 - `hermes-agent` — Hermes Agent は別製品。設定・ツール連携は互換しない
 - `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Gemini CLI から MCP サーバーへ接続する設定・運用のみを扱う
-- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `google-antigravity`（https://antigravity.google/docs）
 
 ## ディレクトリ構成
 
@@ -39,9 +38,15 @@ skills/google-gemini-cli/
   references/
     get-started/                  # 6 ページ: overview, quickstart, installation, authentication, gemini-3, cli-cheatsheet
       README.md
+    features/                     # 16 ページ: headless-mode, sandbox, checkpointing, rewind, ACP, IDE 連携, telemetry ほか
+      README.md
+    extensions-skills-hooks/      # 14 / 34 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
     configuration/                # 16 ページ: settings-command, custom-commands*, gemini-md, themes, enterprise-*
       README.md
-    configuration-reference/      # 22 / 33 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    configuration-reference/      # 33 ページ: settings-*, environment-variables, command-line-arguments ほか
+      README.md
+    development/                  # 15 ページ: contributing-*, テスト, release-*, npm-packages
       README.md
 ```
 
@@ -62,10 +67,16 @@ skills/google-gemini-cli/
 |--------|---------|------------|
 | 保守モードの告知・ドキュメント全体の構成・Gemini 3 の利用を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | インストール・認証（Google ログイン / API キー / Vertex AI）・CLI チートシートを確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| headless mode・ACP mode・sandbox・checkpointing・`/rewind` を使いたい | features | [references/features/README.md](references/features/README.md) |
+| IDE 連携・Git worktrees・通知・トークンキャッシュ・telemetry を設定したい | features | [references/features/README.md](references/features/README.md) |
+| extensions（gemini-extension.json・公開・設定）を作る・管理したい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| Agent Skills (Gemini CLI) の作成・管理・`activate_skill` を知りたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| hooks（イベント・設定・exit code・セキュリティ・デバッグ）を書きたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
 | `/settings`・カスタムコマンド (TOML)・GEMINI.md・`.geminiignore`・テーマ・trusted folders を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | エンタープライズ設定（セキュリティ制御・ネットワーク / 認証・管理コンソール）を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | settings.json のキー・優先順位・環境変数・CLI 引数・設定カテゴリ別の既定値を引きたい | configuration-reference | [references/configuration-reference/README.md](references/configuration-reference/README.md) |
+| ソースからのビルド・テスト・リリースプロセス・コントリビュート手順を知りたい | development | [references/development/README.md](references/development/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `development`・`extensions-skills-hooks`・`features`・`mcp-models-agents`・`reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `mcp-models-agents`・`reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
 
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `configuration-reference`。
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `extensions-skills-hooks`。
