@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-st
 
 ## Signature / Usage
 
-DynamoDB Streams supports attribute-based access control (ABAC), the same authorization strategy described in [Using resource-based policies for DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html). With DynamoDB Streams ABAC, you attach tags to your streams and use tag-based conditions in your IAM policies to control access to them.
+DynamoDB Streams supports attribute-based access control (ABAC), the same authorization strategy described in [Using attribute-based access control with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html). With DynamoDB Streams ABAC, you attach tags to your streams and use tag-based conditions in your IAM policies to control access to them.
 
 Stream resources do not inherit tags from their parent table, and you can manage tags on streams independently. You can add up to 50 tags for each DynamoDB stream. The maximum size supported for all the tags on a stream is 10 KB. For more information about tagging DynamoDB resources and tagging restrictions, see [Adding tags and labels to resources in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html) and [Tagging restrictions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html#TaggingRestrictions).
 
@@ -48,6 +48,7 @@ When you use ABAC with DynamoDB Streams, the following considerations apply:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-streams.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source labels the link to the attribute-based-access-control page "Using resource-based policies for DynamoDB"; the link text here is the target page title.
 
 ## Related
 

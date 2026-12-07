@@ -32,7 +32,7 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
      --region us-east-1)
 
    aws dynamodb tag-resource \
-     --resource-arn $STREAM_ARN \
+     --resource-arn "${STREAM_ARN}" \
      --tags Key=Team,Value=Analytics \
      --region us-east-1
    ```
@@ -66,9 +66,11 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
 
 1. Use the `describe-stream` AWS CLI command on the stream.
 
+   Adapted (not in the official docs): the command is `aws dynamodbstreams describe-stream` (there is no `aws dynamodb describe-stream`), and `${STREAM_ARN}` is quoted here and in the `tag-resource` command above.
+
    ```bash
-   aws dynamodb describe-stream \
-     --stream-arn $STREAM_ARN \
+   aws dynamodbstreams describe-stream \
+     --stream-arn "${STREAM_ARN}" \
      --region us-east-1
    ```
 
@@ -82,6 +84,7 @@ If Streams ABAC is enabled for your AWS account, the `DescribeStream` action com
 
 ## Notes
 
+- Adapted from the official docs: `aws dynamodb describe-stream` does not exist; `aws dynamodbstreams describe-stream` is used (see `references/api/dynamodb-streams/operations-1.md`). `$STREAM_ARN` is quoted as `"${STREAM_ARN}"`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streams-abac-example-1.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streams-abac-example-1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

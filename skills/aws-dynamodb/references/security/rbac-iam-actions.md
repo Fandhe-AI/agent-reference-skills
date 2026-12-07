@@ -72,7 +72,7 @@ The following table lists the API-level support provided by API operations relat
 
 ### Contributor Insights API operations
 
-The following table lists the API-level support provided by API operations related to [Continuous Backup/Restore (PITR)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html) for resource-based policies and cross-account access.
+The following table lists the API-level support provided by API operations related to [Contributor Insights](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights.html) for resource-based policies and cross-account access.
 
 ### Export API operations
 
@@ -248,6 +248,7 @@ The following table lists the API-level support of DynamoDB Streams APIs for res
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the intro of the first "Contributor Insights API operations" section links to the PITR page in the source; it links to the Contributor Insights page here.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html (retrieved 2026-12-02): a resource-based policy for a stream, one of the resource types whose API operations this page lists.
 
 ## Related

@@ -10,7 +10,7 @@ DynamoDB uses AWS managed policies to define a set of permissions the service ne
 
 DynamoDB might occasionally add additional permissions to an AWS managed policy to support new features. This type of update affects all identities (users, groups, and roles) where the policy is attached. An AWS managed policy is most likely to be updated when a new feature is launched or when new operations become available. DynamoDB will not remove permissions from an AWS managed policy, so policy updates won't break your existing permissions. For a full list of AWS managed policies, see [AWS managed policies](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/policy-list.html).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.html
+The following example is an ABAC inline policy that can be added to a role with the `AmazonDynamoDBReadOnlyAccess` AWS managed policy attached; it is not itself an AWS managed policy. Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.html
 
 ```json
 {

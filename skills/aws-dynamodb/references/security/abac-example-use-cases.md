@@ -149,17 +149,19 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
 
 1. Use the [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) API to put an item to the `myMusicTable`.
 
+   Adapted (not in the official docs): added the missing comma after `TableName`, used `ddb_client` (as in the earlier steps) instead of the undefined `client`, and wrote `Item` values as typed DynamoDB attribute values because the low-level client requires them.
+
    ```python
-   put_item_response = client.put_item(
-       TableName = 'myMusicTable'
+   put_item_response = ddb_client.put_item(
+       TableName = 'myMusicTable',
        Item = {
-           'id': '2023',
-           'title': 'Happy Day',
-           'info': {
-               'rating': '9',
-               'artists': ['Acme Band','No One You Know'],
-               'release_date': '2023-07-21'
-           }
+           'id': {'S': '2023'},
+           'title': {'S': 'Happy Day'},
+           'info': {'M': {
+               'rating': {'S': '9'},
+               'artists': {'L': [{'S': 'Acme Band'}, {'S': 'No One You Know'}]},
+               'release_date': {'S': '2023-07-21'}
+           }}
        }
    )
    ```
@@ -167,7 +169,7 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
 1. Scan the table to verify if the item was added to the table.
 
    ```python
-   scan_response = client.scan(
+   scan_response = ddb_client.scan(
        TableName='myMusicTable'
    )
    ```
@@ -414,6 +416,8 @@ An error occurred (AccessDeniedException) when calling the CreateTable operation
 
 ## Notes
 
+- Adapted from the official docs: the `put_item` / `scan` example in the PutItem step is corrected (missing comma, `client` renamed to `ddb_client`, typed attribute values for the low-level boto3 client).
+- `AmazonDynamoDBFullAccess` (attached to roles in two examples) is deprecated; `AmazonDynamoDBFullAccess_v2` replaces it. The source names the original policy and it is kept verbatim.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 

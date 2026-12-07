@@ -15,6 +15,8 @@ When you specify an ARN in the `Resource` field of a resource-based policy, the 
 
 The following resource-based policy attached to a DynamoDB table named {{MusicCollection}}, gives the IAM users {{John}} and {{Jane}} permission to perform [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) and [BatchGetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) actions on the {{MusicCollection}} resource.
 
+Adapted (not in the official docs): the second resource ends in `/index/*` (all indexes, including future ones) instead of a single `{{index-name}}`, to match the description above.
+
 #### JSON
 
 ```json
@@ -93,7 +95,7 @@ To allow a user to perform all actions on a table and all associated indexes wit
       "Action": "dynamodb:*",
       "Resource": [
         "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}",
-        "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}/index/{{index-name}}"
+        "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}/index/*"
       ]
     }
   ]
@@ -176,10 +178,12 @@ In addition to the preceding resource-based policy, the identity-based policy at
 
 The user John can make a `GetItem` request by specifying the table ARN in the `table-name` parameter for accessing the table {{MusicCollection}} in the account {{123456789012}}.
 
+Adapted (not in the official docs): added the missing closing brace to the `--key` JSON.
+
 ```
 aws dynamodb get-item \
     --table-name arn:aws:dynamodb:us-west-2:{{123456789012}}:table/{{MusicCollection}} \
-    --key '{"Artist": {"S": "{{Jane}}"}' \
+    --key '{"Artist": {"S": "{{Jane}}"}}' \
     --projection-expression 'Artist, SongTitle' \
     --return-consumed-capacity TOTAL
 ```
@@ -294,6 +298,7 @@ If the IAM principal is from the same account as the resource owner, a resource-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the all-indexes policy uses `/index/*` rather than a single `{{index-name}}`, and the cross-account `get-item --key` JSON gets its missing closing brace.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-auth-iam-id-based-policies-DDB.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-auth-iam-id-based-policies-DDB.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Authorization with IAM identity-based policies and DynamoDB resource-based policies" (decision 2026-12-02).
 - Caution: the policies in this page are examples of access control, not recommendations. Statements that use `"Principal": "*"`, `"Action": "dynamodb:*"` or `"Resource": "*"` are intentionally broad (or public) in the source; narrow the principals, actions and resources before you use them.
 - The account IDs `111111111111` and `123456789012` are the source's own placeholders.

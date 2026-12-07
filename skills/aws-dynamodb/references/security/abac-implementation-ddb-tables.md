@@ -12,8 +12,10 @@ The following steps show how to set up permissions using ABAC. In this example s
 
 You can add tags to new or existing DynamoDB tables using the AWS Management Console, AWS API, AWS Command Line Interface (AWS CLI), AWS SDK, or AWS CloudFormation. For example, the following [tag-resource](https://docs.aws.amazon.com/cli/latest/reference/dynamodb/tag-resource.html) CLI command adds a tag to a table named `MusicTable`.
 
+Adapted (not in the official docs): replaced the em-dash characters before `resource-arn` and `tags` with ASCII `--`.
+
 ```
-aws dynamodb tag-resource —resource-arn arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/MusicTable —tags Key=environment,Value=staging
+aws dynamodb tag-resource --resource-arn arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/MusicTable --tags Key=environment,Value=staging
 ```
 
 ### Step 2: Create an IAM role with a policy including tag-based conditions
@@ -58,6 +60,7 @@ You can also review the other [sample use cases](https://docs.aws.amazon.com/ama
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-implementation-ddb-tables.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-implementation-ddb-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the source twin renders the `tag-resource` options with em-dashes; they are `--resource-arn` and `--tags` in the AWS CLI.
 
 ## Related
 

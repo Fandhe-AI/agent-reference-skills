@@ -102,6 +102,7 @@ Make sure that you have configured the SDK to reuse connections. Otherwise, you 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: this page says the key is "refreshed once every 5 minutes per caller with active traffic"; `encryption-usagenotes.md` (same guide) says DynamoDB sends a new request to AWS KMS when it gets a request for the cached table key "after five minutes of inactivity". The source text is kept verbatim; treat the 5-minute figure as a cache interval and check the AWS KMS documentation for the exact refresh behavior.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html (retrieved 2026-12-02): a key policy for a customer managed key, the key type whose use by DynamoDB this page explains.
 - Corrected from the official docs: the source says "/kms/latest/developerguide/enabling-keys.html) and [ deleting keys.]( /kms/latest/developerguide/deleting-keys.html"; both links are relative to the site root, so they are written as absolute https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html and https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html URLs (same paths).
 

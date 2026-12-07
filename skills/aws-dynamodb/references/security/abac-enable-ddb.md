@@ -26,9 +26,11 @@ You need the `dynamodb:UpdateAbacStatus` permission to enable ABAC for your acco
 
 The following IAM policy grants the permission to enable ABAC and view its status for an account in the current Region.
 
+Adapted (not in the official docs): removed the stray `&TCX5-2025-waiver;` entity after `Version` so the policy is valid JSON.
+
 ```json
 {
-"Version": "2012-10-17",&TCX5-2025-waiver;
+"Version": "2012-10-17",
     "Statement": [
         {
             "Effect": "Allow",
@@ -66,6 +68,7 @@ The following IAM policy grants the permission to enable ABAC and view its statu
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-ddb.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-ddb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the source twin leaves a stray `&TCX5-2025-waiver;` after `"Version": "2012-10-17",` in the policy JSON; it is removed here.
 
 ## Related
 

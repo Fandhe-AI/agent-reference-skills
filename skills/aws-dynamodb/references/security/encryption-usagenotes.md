@@ -48,7 +48,7 @@ The DynamoDB encryption at rest feature uses an AWS KMS key and a hierarchy of d
 We recommend that you plan your encryption strategy before implementing your table in DynamoDB. If you store sensitive or confidential data in DynamoDB, consider including client-side encryption in your plan. This way you can encrypt data as close as possible to its origin, and make sure that it is protected throughout its lifecycle. For more information see the [DynamoDB encryption client](https://docs.aws.amazon.com/dynamodb-encryption-client/latest/devguide/what-is-ddb-encrypt.html) documentation.
 
 **AWS KMS key**
-Encryption at rest protects your DynamoDB tables under an AWS KMS key. By default, DynamoDB uses an [AWS owned key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk), a multi-tenant encryption key that is created and managed in a DynamoDB service account. But you can encrypt your DynamoDB tables under a [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) for DynamoDB (`aws/dynamodb`) in your AWS account. You can select a different KMS key for each table. The KMS key you select for a table is also used to encrypt its local and global secondary indexes, streams, and backups.
+Encryption at rest protects your DynamoDB tables under an AWS KMS key. By default, DynamoDB uses an [AWS owned key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-cmk), a multi-tenant encryption key that is created and managed in a DynamoDB service account. But you can encrypt your DynamoDB tables under an [AWS managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk) for DynamoDB (`aws/dynamodb`) or a [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) in your AWS account. You can select a different KMS key for each table. The KMS key you select for a table is also used to encrypt its local and global secondary indexes, streams, and backups.
 You select the KMS key for a table when you create or update the table. You can change the KMS key for a table at any time, either in the DynamoDB console or by using the [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) operation. The process of switching keys is seamless and does not require downtime or degrade service.
 When you specify a KMS key by using a key alias, DynamoDB resolves the alias to the underlying KMS key ID at the time you set it and associates that KMS key with the table. If you later change the alias to point to a different KMS key, the table continues to use the originally resolved KMS key; updating the alias does not change the KMS key that protects the table. To protect the table with a different KMS key, change the table's encryption key directly in the DynamoDB console or by using the [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) operation.
 DynamoDB supports only [symmetric KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#symmetric-cmks). You cannot use an [asymmetric KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html#asymmetric-cmks) to encrypt your DynamoDB tables.
@@ -216,9 +216,11 @@ The encryption context can also be used as a condition for authorization in poli
 
 In its requests to AWS KMS, DynamoDB uses an encryption context with two key–value pairs.
 
+Adapted (not in the official docs): added the missing comma between the two key-value pairs.
+
 ```
 "encryptionContextSubset": {
-    "aws:dynamodb:tableName": "Books"
+    "aws:dynamodb:tableName": "Books",
     "aws:dynamodb:subscriberId": "111122223333"
 }
 ```
@@ -428,6 +430,7 @@ The event that records the `CreateGrant` operation is similar to the following e
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: `aws/dynamodb` is the AWS managed key, not a customer managed key (see "Notes on using AWS managed keys" and the key policy section on this page); the `encryptionContextSubset` excerpt gets its missing comma.
 - Corrected from the official docs: the source says "/kms/latest/developerguide/enabling-keys.html) and [ deleting keys.]( /kms/latest/developerguide/deleting-keys.html"; both links are relative to the site root, so they are written as absolute https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html and https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html URLs (same paths).
 - The first key policy is the policy that AWS creates for the AWS managed key; its `"AWS": "*"` principal is limited by the `kms:CallerAccount` and `kms:ViaService` conditions in the same statement (as written in the source).
 
