@@ -1,0 +1,54 @@
+---
+source: https://antigravity.google/docs/remote-agents#environment-and-credentials
+---
+
+# Remote Agents: environment, rules and skills, source control, plugins
+
+Setup scripts, credentials, customization loading, source control, terminal, previews, browser use, plugins, and scheduled automations inside a Remote Agents cloud environment.
+
+## Signature / Usage
+
+Run `/env-setup` in any remote chat to have the agent inspect your attached repositories, uploaded files, or Google Drive files, verify the install commands, and save either `.agents/environment.json` (opening a pull request) or your project setup script interactively:
+
+```text
+/env-setup
+```
+
+Define repository setup in `<repo>/.agents/environment.json` with an `install` command and an optional `terminals` array:
+
+```text
+{"install": "<command>"}
+[{"name": "<tab>", "command": "<command>"}]
+```
+
+## Options / Props
+
+| Item | Description |
+| --- | --- |
+| Repository setup (`.agents/environment.json`) | Recommended for GitHub repositories shared with collaborators. Defines an `install` command and an optional `terminals` array for dev servers or watchers that should start automatically in background terminals after install. |
+| Project setup script | A bash script saved under **Project Settings** > **Environment** > **Setup script**. It runs at `/home/antigravity/env-setup.sh` after any repository `.agents/environment.json` commands. |
+| Network secrets (**+ Add secret**) | Never exposed inside your remote environment. The proxy injects the secret only on outbound HTTP requests to the allowed hosts you specify (via Bearer token, custom header, Basic auth, cookie, or query parameter). Use for API keys and tokens whenever possible. |
+| Environment variables (**+ Add variable**) | Available directly inside your remote environment as shell environment variables (`KEY=VALUE`, with `.env` paste support). Code and commands running in the environment can read these values. |
+
+## Notes
+
+- Available on: Antigravity App, Antigravity CLI, Web. Remote Agents is available to Google AI Pro and Google AI Ultra subscribers on personal Google Accounts.
+- Caution: don't hardcode secrets, API keys, or tokens in `.agents/environment.json` or in your project setup script. Use Network secrets or Environment variables instead.
+- Each new remote conversation starts in a fresh environment. Configure credentials globally under **Settings** > **Environment** (applied across all projects) or per project under **Project Settings** > **Environment** (which inherits global entries and lets you override them).
+- Rules and skills: `AGENTS.md` and `GEMINI.md` files in attached repositories and in your persistent `~/.gemini` directory load automatically into every remote conversation. Skills committed under `.agents/skills` in attached repositories are available in remote conversations. Personal skills: upload skill folders (each containing a `SKILL.md` file, up to 2 MiB and 100 files) from **Customizations** > **Skills** using the **+** (**Add Skill**) button; they are stored with your account and available across your remote conversations. Note that `.agents/skills` is also the install path used by Codex / OpenCode distributions of skills, and that these are Antigravity skills, not Claude Code Agent Skills (anthropic-claude-code-extend), openai-codex skills, or opencode-usage skills.
+- Git source control: in projects connected to GitHub repositories, inspect Git status and diffs, stage or unstage files, discard changes, commit, and push from the Review Changes pane (**Review** in the **Overview** panel) in the App and on antigravity.google.com.
+- Interactive terminal: once a remote conversation's environment is running, click **Terminal** in the **Overview** panel (or **+** > **Terminal** once the side panel is open) to launch an interactive shell inside the cloud environment, including interacting with background dev servers started by `.agents/environment.json` `terminals`.
+- Previews: when an agent starts a web server on a localhost port inside the cloud environment, preview the running web app directly in a desktop browser at antigravity.google.com (desktop web). Remote Agents render interactive HTML artifacts and visual previews in the conversation and artifact pane (App and web).
+- Browser use: Remote Agents include a built-in browser agent that runs inside the cloud environment. On desktop browsers at antigravity.google.com you can watch the remote browser live. Source control UI, interactive terminal tabs, previews, and live browser view aren't displayed in the Antigravity CLI.
+- Plugins (separate from project Resources, which attach repositories and files): in the App or on antigravity.google.com, open **Customizations** > **Marketplace** tab, browse plugins (**GitHub**, **Google Workspace** apps such as Drive, Docs, and Gmail, and partner integrations), and click **+** (**Add**); OAuth plugins open sign-in automatically; skills, keyless, and API-key plugins install directly. In a `--remote-agent` CLI session, run `/plugin` to add plugins from the **Discover** tab and manage them in the **Installed** tab. Newly added plugins take effect in new conversations; OAuth credentials are encrypted at rest.
+- Automations and Swarm: scheduled automations run recurring prompts in a remote environment even when your local machine is asleep or offline (manage from **Automations**, or run `/automation` in chat). Run `/swarm` in a remote conversation to split a task across a team of parallel agents inside your cloud environment.
+- Source: https://antigravity.google/docs/remote-agents (retrieved 2026-12-07)
+
+## Related
+
+- [remote-agents.md](./remote-agents.md)
+- [remote-agents-permissions-limits.md](./remote-agents-permissions-limits.md)
+- [swarm.md](./swarm.md)
+- [sidecars-automations-agentapi.md](./sidecars-automations-agentapi.md)
+- [review-changes.md](./review-changes.md)
+- Antigravity docs (plain text, other scopes): Plugins (https://antigravity.google/docs/plugins), Marketplace (https://antigravity.google/docs/marketplace), /automation (https://antigravity.google/docs/commands/automation), Browser use (https://antigravity.google/docs/browser)
