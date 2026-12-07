@@ -2,13 +2,14 @@
 # observe-snapshot-lib.sh — observe-pr.sh が PR の状態・チェック・レビュー・スレッドを GraphQL 1 回で取る問い合わせと、応答の検証・写像だけを持つ純関数（source 専用）
 #
 # - 契約: exit せず、git・gh・ネットワークを呼ばない。結果は標準出力と return 値。set -e / set -u / trap / exit は置かない。macOS（bash 3.2）と Linux で動く
+# - 前提: snapshot_statuses_latest だけは lib/observe-checks-lib.sh（checks_latest）を先に source しておく
 # - 応答の JSON は標準入力で渡す（大きな JSON を引数にすると Linux の 1 引数 128 KiB 上限で E2BIG になる）。形が崩れた入力は何も出力せず return 1（0 件へ畳まない）
 # - チェックは REST と同じ形 {id, name, status, conclusion, app:{id, slug}} / {id:null, context, state} へ写し、分類・重複排除は observe-checks-lib.sh の規則をそのまま使う。
 #   GraphQL の列挙値（COMPLETED・SUCCESS など）は小文字へ直す。rollup の CheckRun は REST と同様に再実行の古い分も返すので、重複は写像の後で畳む
 # - 最新コミットの oid が headRefOid と一致しない応答は取得失敗（古い head のチェックを今の head のものとして数えない）。statusCheckRollup が null で oid が一致する場合だけチェック 0 件
 # - StatusContext の EXPECTED（未報告の必須 context）は REST の status / statuses に現れないので、写像から外す（REST と同じ件数・判定にそろえる）
 # - レビューの作者は GraphQL では Bot の login が `cursor` のように [bot] なしで返る。__typename が Bot で login が slug か slug[bot] のものだけを App の作者とみなす
-# merge-gate.sh も同じ問い合わせで check-runs・statuses・reviews を取る（check_suite.id は --org-workflows の照合用）。
+# merge-gate.sh も同じ問い合わせで check-runs・statuses・reviews を取る（check_suite.id は --org-workflows と --aggregate-checks の照合用）。
 # 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
 # 値はすべて gh api graphql の -F / -f 変数で渡し、クエリへ埋め込まない。読み取りの query だけ。
@@ -20,6 +21,7 @@ SNAPSHOT_QUERY='query PrObserveSnapshot($owner:String!,$name:String!,$number:Int
 #   標準入力: gh api graphql の応答 1 ページ。BRANCH / BASE は bound（想定した PR か）の照合用。WITH_* は 0 か 1。
 #   標準出力: 1 行の JSON {state, head, mergeable, bound, runs, sts, reviews, threads, next:{c, r, t}}。next は次ページのカーソル（無ければ null）。
 #   検証に失敗したら何も出力せず return 1（errors の存在・state の語彙・headRefOid の形式・最新コミットとの一致・要求した接続の形）。
+#   contexts の nodes の null の要素は GitHub がこの接続で返すことがあるので読み飛ばす（null 以外の未知の __typename は取得失敗のまま）。
 snapshot_page() {
   jq -ce --arg br "${1:-}" --arg bs "${2:-}" --argjson wc "${3:-0}" --argjson wr "${4:-0}" --argjson wt "${5:-0}" '
     def low: if type == "string" then ascii_downcase else . end;
@@ -29,7 +31,7 @@ snapshot_page() {
     | .data.repository.pullRequest as $p
     | if (($p | type) == "object" and ($p.state | IN("OPEN", "MERGED", "CLOSED")) and ($p.headRefOid | type) == "string" and ($p.headRefOid | test("^[0-9a-f]{40}$"))
           and ($p.commits.nodes | type) == "array" and ($p.commits.nodes | length) == 1 and $p.commits.nodes[0].commit.oid == $p.headRefOid) then . else error("shape") end
-    | ($p.commits.nodes[0].commit.statusCheckRollup | if $wc == 1 then (if . == null then {nodes: [], pageInfo: {hasNextPage: false}} else (.contexts | conn(true)) end) else null end) as $ctx
+    | ($p.commits.nodes[0].commit.statusCheckRollup | if $wc == 1 then (if . == null then {nodes: [], pageInfo: {hasNextPage: false}} else (.contexts | conn(true) | .nodes |= map(select(. != null))) end) else null end) as $ctx
     | ($p.reviews | conn($wr == 1)) as $rev
     | ($p.reviewThreads | conn($wt == 1)) as $thr
     | {state: $p.state, head: $p.headRefOid,
@@ -48,11 +50,12 @@ snapshot_page() {
 
 # snapshot_statuses_latest
 #   標準入力: commit status の配列（snapshot_page の sts を全ページ連ねたもの）。同じ context は createdAt が最大の 1 件に畳む（rollup は context ごとの最新を返すが、ページをまたぐ重複に備える）。
-#   標準出力: 畳んだ配列を 1 行で。context が文字列でない要素は畳まずそのまま残す。配列でなければ return 1。
+#   畳み方は observe-checks-lib.sh の checks_latest statuses と同じ（先に source しておく）: createdAt が無い・空・文字列でない要素と同時刻の要素は先後が決まらないので畳まず残す（fail-closed）。context が文字列でない要素もそのまま残す。
+#   標準出力: 畳んだ配列を 1 行で。配列でなければ return 1。
 snapshot_statuses_latest() {
-  jq -ce 'if type == "array" and all(type == "object") then
-      ([.[] | select((.context | type) == "string")] | group_by(.context) | map(max_by(.createdAt // ""))) + [.[] | select((.context | type) != "string")]
-    else error("shape") end' 2>/dev/null || return 1
+  local j
+  j=$(cat) || return 1
+  checks_latest statuses "${j}"
 }
 
 # snapshot_reviews_counts SLUG HEAD

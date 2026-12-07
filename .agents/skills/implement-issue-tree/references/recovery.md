@@ -348,7 +348,7 @@ jq '{hw: .perWorktreeByteReserveHighWater, v: .perWorktreeByteReserveHighWaterVe
 
 | `kind` | 状況 | 対処 |
 |--------|------|------|
-| `base-red` | 同じ名前のチェックが 2 件以上の PR で落ちた（同じラン、または前のランで止めた PR との合計。前のランで止めた同じ PR が同じチェックで落ち続けている場合を含む。base 側の失敗とみた）。fix を呼ばずに止め、新規着手も控えた | base の CI を直す（依存の更新など、承認が要る変更を含む）。PR ごとの変更による同名チェックの失敗（誤検知）なら `args.baseRedGate` を `false`（既定）にして再実行する（このゲートは `true` を指定したランだけで働く opt-in） |
+| `base-red` | PR の HEAD で落ちたチェックが、base ブランチの最新コミットでも落ちていた（観測した証拠がある。または控えている名前が base の成功をまだ観測できていない）。fix を呼ばずに止め、新規着手も控えた | base の CI を直す（依存の更新など、承認が要る変更を含む）。直したら同じ args で再実行する（ラン開始時に base で確かめ、成功していれば控えない）。base の失敗とは別の原因だと分かっているなら `args.baseRedGate` を `false`（既定）にして再実行する（このゲートは `true` を指定したランだけで働く opt-in） |
 | `out-of-scope-threads` | 未解決スレッドが、fix が対象外と記録したものだけになった | `threads` の URL と理由を読み、対象外でよければ返信して resolve する。直すなら直して push する（一覧が上限の 20 件で切れていた場合は、一覧の外の未解決スレッドも確かめる） |
 | `fix-budget-exhausted` | fix の回数が上限（`args.maxFixes`）に届いた | 状態で分かれる。`blocked`（未解決スレッドが残っていた `unresolved-comments` 起点）は PR を確かめ、人がスレッドを解決するか、`args.maxFixes` を上げて再実行する（monitoring から再開し、保存済みの `fixCount` は引き継がれる）。`failed`（`needs-fix` = CI の失敗が上限に届いた起点）は monitoring の対象外で、`maxFixes` を上げても監視は再開しない。再実行は Recover から始まり、既存の open PR を再利用して `fixCount` は 0 から数え直す。先に人が PR を直してから再実行する |
 | `observe-failed` | 監視が観測の失敗（gh の取得失敗）で止まり、`args.observeRetryWaitSeconds` 待って 2 回監視し直しても解消しなかった | GitHub の障害・API の残量・認証を確かめ、解消してから再実行する |

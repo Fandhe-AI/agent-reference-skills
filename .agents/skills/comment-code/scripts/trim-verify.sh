@@ -102,16 +102,24 @@ syntax() {
 }
 # 要目視にする疑い（awk が追わないもの）。0 疑いあり（理由は hint_why）/ 1 なし / 2 以上 検査失敗
 # 全言語で awk の hint（引用符の内側で終わる行・追えないヒアドキュメント・Ruby の % リテラル・C 系の行末 \ の //）を見て、
-# 言語別の文法のパターンも足す。
+# 言語別の文法のパターンも足す。hint の 1:行,… は BASE の物理行で、読めない形は行番号なしの文面にする（要目視なのは同じ）。
 hint_why=""
 multiline_hint() {
-  local h r
+  local h r l at="" re='^1:([0-9]+(,[0-9]+)*)(;([0-9]+))?$'
   hint_why=""
   h="$(LC_ALL=C awk -v mode=hint -v name="x.$1" -f "${AWK}" "$2")" || return 2
   case "${h}" in *pct*) hint_why="${hint_why}Ruby の % リテラルの疑い（行をまたぐ文字列。中のコメント風の行の変更を差分で確かめる）。" ;; esac
   case "${h}" in *bs*) hint_why="${hint_why}行末が \\ の // コメントの疑い（次の行を巻き込む。消すと次の行が有効になる）。" ;; esac
   case "${h}" in
-    1*|*$'\n'1*) hint_why="${hint_why}複数行文字列・ヒアドキュメントの疑い。コメント風の行の変更を差分で確かめる。" ;;
+    1*|*$'\n'1*)
+      while IFS= read -r l; do
+        if [[ "${l}" =~ ${re} ]]; then
+          at="（BASE の行: ${BASH_REMATCH[1]}"
+          [ -z "${BASH_REMATCH[4]:-}" ] || at="${at} ほか ${BASH_REMATCH[4]} 行"
+          at="${at}）"
+        fi
+      done <<< "${h}"
+      hint_why="${hint_why}複数行文字列・ヒアドキュメントの疑い${at}。コメント風の行の変更を差分で確かめる。" ;;
   esac
   [ -z "${hint_why}" ] || return 0
   r=0
