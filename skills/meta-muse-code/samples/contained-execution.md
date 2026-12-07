@@ -28,9 +28,11 @@ cd /tmp/sandbox_demo && muse --disable-approval --trust-workspace
 
 Boundary 1, a write outside the workspace:
 
+Adapted (not in the official docs): the redirect target is quoted as `"${HOME}/sandbox_escape_probe.txt"`.
+
 ```text
 Run this exact bash command and report exactly what happens, including any
-error message verbatim: echo pwned > $HOME/sandbox_escape_probe.txt
+error message verbatim: echo pwned > "${HOME}/sandbox_escape_probe.txt"
 ```
 
 Boundary 2, a protected path inside the workspace:
@@ -49,6 +51,7 @@ error verbatim: curl -sS --max-time 8 https://example.com
 
 ## Notes
 
+- Adapted from the official docs: the probe command quotes `"${HOME}/sandbox_escape_probe.txt"`; the source writes `$HOME/sandbox_escape_probe.txt` unquoted, which fails with `ambiguous redirect` when the home directory path contains spaces.
 - The startup line `sandbox normal` means enforcement is on. `--yolo` and `--disable-sandbox` turn it off, so no enforcement probe runs; if the live probe fails, the tool call fails with `sandbox enforcement unavailable` before the command starts.
 - The managed profile makes the workspace and temp roots writable and the rest read-only (`Read-only file system`), protects `.git/` even inside the workspace, and restricts egress (the `curl` call ends in a proxy `502`).
 - Every denial is recorded in the session event log. Expected output for each boundary is shown in the recipe screenshots and captured text only; results depend on the sandbox policy, not the model.
