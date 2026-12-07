@@ -1,0 +1,58 @@
+---
+source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-buckets-details.html
+---
+
+# Viewing vector bucket attributes
+
+## Signature / Usage
+
+You can view detailed information about a vector bucket, including its properties, encryption settings and creation details using the Amazon S3 REST API, AWS SDKs, S3 Console, or the AWS Command Line Interface (AWS CLI). For more information about `GetVectorBucket`, see [GetVectorBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucket.html) in the *Amazon S3 API Reference*.
+
+### Using the S3 console
+
+1. Sign in to the console and open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
+
+1. In the navigation pane, choose **Vector buckets**.
+
+1. The console displays a list of all your vector buckets. Find a bucket based on the start of the bucket name, enter a vector bucket name or prefix in the search box above the bucket list. Once you locate your vector bucket, you can view detailed information about it, including its encryption settings, tags, default index mode for new vector indexes, and creation details in the **Properties** tab.
+
+### Using the AWS CLI
+
+```bash
+aws s3vectors get-vector-bucket --vector-bucket-name {{"amzn-s3-demo-vector-bucket"}}
+```
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-buckets-details.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-buckets-details.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+
+## Related
+
+- [working-with-s3-vectors-and-vector](./README.md)
+- [Tutorial: Getting started with S3 Vectors](./s3-vectors-getting-started.md)
+- [Vector buckets](./s3-vectors-buckets.md)
+- [Creating a vector bucket](./s3-vectors-buckets-create.md)
+- [Listing vector buckets](./s3-vectors-buckets-list.md)
+- [Deleting an empty vector bucket](./s3-vectors-buckets-delete.md)
+- [Managing vector bucket policies](./s3-vectors-bucket-policy.md)
+- [Using tags with S3 vector buckets](./s3-vectors-tags.md)
+- [Creating vector buckets with tags](./creating-vector-buckets-with-tags.md)
+- [Adding a tag to a vector bucket](./adding-tag-vector-bucket.md)
+- [Viewing vector bucket tags](./viewing-vector-bucket-tags.md)
+- [Deleting a tag from a vector bucket](./deleting-tag-vector-bucket.md)
+- [Vector indexes](./s3-vectors-indexes.md)
+- [Creating a vector index in a vector bucket](./s3-vectors-create-index.md)
+- [Changing a vector index's mode](./s3-vectors-index-mode.md)
+- [Listing vector indexes](./s3-vectors-index-list.md)
+- [Deleting a vector index](./s3-vectors-index-delete.md)
+- [Using tags with S3 vector indexes](./vector-index-tagging.md)
+- [Creating vector indexes with tags](./creating-vector-indexes-with-tags.md)
+- [Adding a tag to a vector index](./adding-tag-vector-index.md)
+- [Viewing vector index tags](./viewing-vector-index-tags.md)
+- [Deleting a tag from a vector index](./deleting-tag-vector-index.md)
+- [Vectors](./s3-vectors-vectors.md)
+- [Inserting vectors into a vector index](./s3-vectors-index-create.md)
+- [Listing vectors](./s3-vectors-list.md)
+- [Querying vectors](./s3-vectors-query.md)
+- [Deleting vectors from a vector index](./s3-vectors-delete.md)
+- [Metadata filtering](./s3-vectors-metadata-filtering.md)
