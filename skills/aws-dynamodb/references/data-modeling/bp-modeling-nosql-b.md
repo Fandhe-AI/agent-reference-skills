@@ -110,27 +110,6 @@ The Order table uses vertical partitioning with separate items for order headers
 
 The table includes strategic denormalization of account\_rep\_id (duplicated from Customer table) to enable direct account representative queries without requiring customer lookups. For high-throughput write scenarios, OPEN orders include status and shard attributes to enable write sharding across multiple partitions.
 
-Four GSIs support different query patterns with optimized projections:
-- *OrderByCustomerDate GSI* - Uses INCLUDE projection with order summary and item details to support customer order history with date range filtering
-- *OpenOrdersByDate GSI (Sparse, Sharded)* - Uses multi-attribute partition key (status \+ shard) with 5 shards to distribute 5,000 WPS (writes per second) across partitions (1,000 WPS each, matching DynamoDB's 1,000 WCU per partition limit). Only indexes OPEN orders (20% of total), which can help reduce GSI storage costs. Requires parallel queries across all 5 shards with client-side result merging
-- *OrderByAccountRep GSI* - Uses INCLUDE projection with order summary attributes to support account representative workflows without full order details
-- *ProductInOrders GSI* - Created from OrderItem records (PK=order\_id, SK=product\_id), this GSI (partition key `product_id`, sort key `order_id`, both stored as explicit attributes on each line item so that header items are not indexed) enables queries to find all orders containing a specific product. Uses INCLUDE projection with `quantity` and `price` for product demand analysis; customer and date are not stored on line items, so look them up from the order header by `order_id`
-
-**Order Table - Base Table Structure (Vertical Partitioning)**  
-
-| PK | SK | order\_id | product\_id | customer\_id | order\_date | status | account\_rep\_id | total\_amount | order\_items | quantity | price | shard |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ord\_001 | ord\_001 |  |  | cust\_001 | 2025-11-15 | CLOSED | rep\_001 | 225.00 | [{product\_id: "prod\_100", qty: 5}] |  |  |  |
-| ord\_001 | prod\_100 | ord\_001 | prod\_100 |  |  |  |  |  |  | 5 | 25.00 |  |
-| ord\_002 | ord\_002 |  |  | cust\_001 | 2025-12-20 | OPEN | rep\_001 | 150.00 | [{product\_id: "prod\_101", qty: 10}] |  |  | 0 |
-| ord\_002 | prod\_101 | ord\_002 | prod\_101 |  |  |  |  |  |  | 10 | 15.00 |  |
-| ord\_003 | ord\_003 |  |  | cust\_002 | 2026-01-05 | OPEN | rep\_001 | 175.00 | [{product\_id: "prod\_100", qty: 3}] |  |  | 2 |
-| ord\_003 | prod\_100 | ord\_003 | prod\_100 |  |  |  |  |  |  | 3 | 25.00 |  |
-| ord\_004 | ord\_004 |  |  | cust\_003 | 2025-10-10 | CLOSED | rep\_002 | 250.00 | [{product\_id: "prod\_101", qty: 5}] |  |  |  |
-| ord\_005 | ord\_005 |  |  | cust\_004 | 2026-01-03 | OPEN | rep\_002 | 200.00 | [{product\_id: "prod\_100", qty: 20}] |  |  | 1 |
-
-In the GSI tables below, `order_id` is the base table partition key (PK), which DynamoDB always projects into every index; the header item has no separate `order_id` attribute.
-
 **OrderByCustomerDate GSI - Supporting Customer Order Queries**  
 
 | customer\_id (GSI-PK) | order\_date (GSI-SK) | order\_id | status | total\_amount | order\_items | shard |
@@ -158,14 +137,6 @@ In the GSI tables below, `order_id` is the base table partition key (PK), which 
 | rep\_001 | 2026-01-05 | ord\_003 | cust\_002 | OPEN | 175.00 |
 | rep\_002 | 2025-10-10 | ord\_004 | cust\_003 | CLOSED | 250.00 |
 | rep\_002 | 2026-01-03 | ord\_005 | cust\_004 | OPEN | 200.00 |
-
-**ProductInOrders GSI - Supporting Product Order Queries**  
-
-| product\_id (GSI-PK) | order\_id (GSI-SK) | quantity | price |
-| --- | --- | --- | --- |
-| prod\_100 | ord\_001 | 5 | 25.00 |
-| prod\_100 | ord\_003 | 3 | 25.00 |
-| prod\_101 | ord\_002 | 10 | 15.00 |
 
 ### Product Table Design
 
@@ -205,7 +176,6 @@ Finally, you can revisit the access patterns that were defined earlier. The foll
 | 6 | Show all Open Orders within Date Range | OpenOrdersByDate GSI: Query 5 shards in parallel with multi-attribute PK (status="OPEN" \+ shard=0-4), SK=order\_date BETWEEN "2025-01-01" AND "2025-12-31", merge results |
 | 7 | See all Employees hired recently | EmployeeByHireDate GSI: Query(entity\_type="EMPLOYEE", hire\_date >= "2025-01-01") |
 | 8 | Find all Employees in Warehouse | EmployeeByWarehouse GSI: Query(warehouse\_id="wh\_sea") |
-| 9 | Get all Items on Order for Product | ProductInOrders GSI: Query(product\_id="prod\_100") |
 | 10 | Get Inventories for Product at all Warehouses | Product Table: Query(product\_id="prod\_100") |
 | 11 | Get Customers by Account Rep | CustomerByAccountRep GSI: Query(account\_rep\_id="rep\_001") |
 | 12 | Get Orders by Account Rep | OrderByAccountRep GSI: Query(account\_rep\_id="rep\_001") |
@@ -226,6 +196,9 @@ SELECT * FROM Orders
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql-B.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql-B.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the list that starts "Four GSIs support different query patterns with optimized projections", because its *ProductInOrders GSI* item projects `customer_id` and `order_date` from order item records that do not have these attributes.
+- Omitted: the "Order Table - Base Table Structure (Vertical Partitioning)" table, because its items do not have the attributes (`order_id`, `product_id`, `total_amount`, `order_items`) that the GSI tables of the page show.
+- Omitted: the "ProductInOrders GSI - Supporting Product Order Queries" table and row 9 ("Get all Items on Order for Product") of the access pattern table, because the table shows `customer_id` and `order_date` for order item records that do not have these attributes and row 9 queries that GSI.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-relational-modeling.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed relational `JOIN` query is the order entry read whose access patterns the example on this page models in DynamoDB.
 
 ## Related

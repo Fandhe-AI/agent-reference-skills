@@ -52,7 +52,7 @@ Let’s start implementing the access patterns. Access patterns such as adding p
 
 We address access pattern 1 (`getPlayerFriends`) with this step. In our current design, friendship is simple and the number of friends in the game is small. For simplicity's sake, we use a list data type to store friend lists (1:1 modeling). In this design, we use [`GetItem`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) to satisfy this access pattern. In the `GetItem` operation, we explicitly provide the partition key and sort key value to get a specific item.
 
-However, if a game has a large number of friends, and the relationships between them are complex (such as friendships being bi-directional with both an invite and accept component) it would be necessary to use a many-to-many relationship to store each friend individually, in order to scale to an unlimited friend list size. And if the friendship change involves operating on multiple items at the same time, DynamoDB transactions can be used to group multiple actions together and submit them as a single all-or-nothing [`TransactWriteItems`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html) operation (`TransactGetItems` is read-only and is used only for consistent reads across items).
+However, if a game has a large number of friends, and the relationships between them are complex (such as friendships being bi-directional with both an invite and accept component) it would be necessary to use a many-to-many relationship to store each friend individually, in order to scale to an unlimited friend list size. And if the friendship change involves operating on multiple items at the same time, DynamoDB transactions can be used to group multiple actions together and submit them as a single all-or-nothing [`TransactWriteItems`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html) operation.
 
 **Step 2: Address access patterns 2 (`getPlayerAllProfile`), 3 (`getPlayerAllItems`), and 4 (`getPlayerSpecificItem`)**
 
@@ -72,26 +72,6 @@ expressionAttributeValues: {":itemType": "Weapon"}
 
 If the access pattern is to query a large dataset and filter out a large amount of data to keep only a small subset of data, the appropriate approach is to design DynamoDB Partition Key and Sort Key more effectively. For example, in the above example for obtaining a certain `ItemType`, if there are many items for each player and querying for a certain `ItemType` is a typical access pattern, it would be more efficient to bring `ItemType` into the `SK` as a composite key. The data model would look like this: `ITEMS#ItemType#ItemId`.
 
-**Step 3: Address access patterns 5 (`updateCharacterAttributes`) and 6 (`updateItemCount`)**
-
-We address access patterns 5 (`updateCharacterAttributes`) and 6 (`updateItemCount`) using this step. When the player needs to modify the character, such as reducing the currency, or modifying the quantity of a certain weapon in their items, use [`UpdateItem`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html) to implement these access patterns. To update a player's currency but make sure it never goes below a minimum amount, we can add a [DynamoDB condition expression CLI example](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) to reduce the balance only if it's greater than or equal to the deducted amount plus the minimum amount (`:requiredBalance` = `:amount` + `:minAmount`, computed by the client). Comparing against `:minAmount` alone only checks the balance before the update and would let it fall below the minimum. Here is a pseudocode example:
-
-Adapted (not in the official docs): the condition compares against `:requiredBalance` (`:amount` + `:minAmount`, computed by the client) so the balance after the deduction stays at or above the minimum.
-
-```
-UpdateExpression: "SET currency = currency - :amount"
-ConditionExpression: "currency >= :requiredBalance"
-```
-
-When developing with DynamoDB and using [Atomic Counters](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.AtomicCounters) to decrement inventory, note that an atomic counter decrement is not idempotent: retrying the same request deducts twice. Add optimistic locking (a version attribute checked in a condition expression) or a client-supplied request token to prevent duplicate application. Here is a pseudocode example for Atomic Counters:
-
-```
-UpdateExpression: "SET ItemCount = ItemCount - :incr"
-expression-attribute-values: '{":incr":{"N":"1"}}'
-```
-
-In addition, in a scenario where the player purchases an item with currency, the entire process needs to deduct currency and add an item at the same time. We can use DynamoDB Transactions to group multiple actions together and submit them as a single all-or-nothing `TransactWriteItems` operation. `TransactWriteItems` is a synchronous write operation that groups up to 100 write actions in a single all-or-nothing operation. The actions are completed atomically so that either all of them succeed or none of them succeeds. Transactions help eliminate the risk of duplication or vanishing currency. A transaction is idempotent only if retries reuse the same `ClientRequestToken` (the token is valid for 10 minutes); without it, a retry is applied again. For more information on transactions, see [DynamoDB transactions example](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-example.html) .
-
 All access patterns and how the schema design addresses them are summarized in the table below:
 
 | Access pattern | Base table/GSI/LSI | Operation | Partition key value | Sort key value | Other conditions/filters |
@@ -100,7 +80,6 @@ All access patterns and how the schema design addresses them are summarized in t
 | getPlayerAllProfile | Base table | Query | PK=PlayerID |  |  |
 | getPlayerAllItems | Base table | Query | PK=PlayerID | SK begins\_with “ITEMS\#” |  |
 | getPlayerSpecificItem | Base table | Query | PK=PlayerID | SK begins\_with “ITEMS\#” | filterExpression: "ItemType = :itemType" expressionAttributeValues: { ":itemType": "Weapon" } |
-| updateCharacterAttributes | Base table | UpdateItem | PK=PlayerID | SK=“\#METADATA\#playerID” | UpdateExpression: "SET currency = currency - :amount" ConditionExpression: "currency >= :requiredBalance" (:requiredBalance = :amount + :minAmount) |
 | updateItemCount | Base table | UpdateItem | PK=PlayerID | SK =“ITEMS\#ItemID” | update-expression: "SET ItemCount = ItemCount - :incr" expression-attribute-values: '{":incr":{"N":"1"}}'  |
 
 ### Gaming profile final schema
@@ -124,6 +103,9 @@ You can import this final schema into [NoSQL Workbench](https://docs.aws.amazon.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "[`TransactWriteItems`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html) or [`TransactGetItems`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html) operation."; the DynamoDB API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html, retrieved 2026-12-07) states that "`TransactGetItems` is a synchronous operation that atomically retrieves multiple items".
+- Omitted: "Step 3: Address access patterns 5 (`updateCharacterAttributes`) and 6 (`updateItemCount`)" with its paragraphs and pseudocode examples, because its condition `currency >= :minAmount` checks only the balance before the deduction, and it describes the atomic counter decrement and the transaction as idempotent without the conditions under which they are.
+- Omitted: the `updateCharacterAttributes` row of the access pattern table, because its condition `currency >= :minAmount` checks only the balance before the deduction.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Mechanical change (MD037): the space before the closing `**` of bold step labels was removed; the wording is unchanged.
 

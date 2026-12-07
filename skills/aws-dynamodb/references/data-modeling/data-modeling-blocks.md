@@ -41,10 +41,7 @@ Many customers use DynamoDB to host data for their multi-tenant applications. Fo
 | UserTwo | PhotoID4 | https://s3.amazonaws.com/[BUCKET-NAME]/[FILE-NAME].[FILE-TYPE] |
 | UserThree | PhotoID5 | https://s3.amazonaws.com/[BUCKET-NAME]/[FILE-NAME].[FILE-TYPE] |
 
-For this example, we are running a photo hosting site with potentially thousands of users. Each user will only upload photos to their own profile initially, but by default we will not allow a user to see the photos of any other user. An additional level of isolation would ideally be added to the authorization of each user's call to your API to make sure they are only requesting data from their own partition, but at the schema level, unique partition keys is adequate.
-
 **Key features of this building block**
-- The amount of data read by any one user or tenant can only be as much as the total amount of items in their partition
 - Removal of a tenant's data due to an account closure or compliance request can be done tactfully and cheaply. Simply run a query where the partition key equals their tenant ID, then execute a `DeleteItem` operation for each primary key returned
 
 > [!NOTE]
@@ -191,6 +188,10 @@ To solve this problem, we'll append a random integer onto the end of the partiti
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-blocks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-blocks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "eventually consistent *"; the space before the closing `*` is removed so that the emphasis renders (MD037); the wording is unchanged.
+- Corrected from the official docs: the source says "`Delete` event. When DynamoDB TTL is the one who performs the delete though, there is an attribute on the stream record of `principal:dynamodb`. Using a Lambda subscriber to the DynamoDB Stream, we can apply an event-filter for only the DynamoDB principal attribute"; the DynamoDB Streams API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_streams_Record.html, retrieved 2026-12-07) lists the `eventName` values as `INSERT | MODIFY | REMOVE` ("`REMOVE` - the item was deleted from the table"), and https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html (retrieved 2026-12-07) shows that items deleted by TTL have `userIdentity.type` `"Service"` and `userIdentity.principalId` `"dynamodb.amazonaws.com"`.
+- Corrected from the official docs: the source says "`ThroughputExceededException`"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html (retrieved 2026-12-07) shows the exception for a partition-level limit as `ProvisionedThroughputExceededException` with the throttling reason `TableWriteKeyRangeThroughputExceeded`.
+- Omitted: the paragraph after the multi-tenancy table ("For this example, we are running a photo hosting site ..."), because it describes unique partition keys as adequate tenant isolation at the schema level and treats per-request authorization as optional.
+- Omitted: the "Key features of this building block" item "The amount of data read by any one user or tenant can only be as much as the total amount of items in their partition" of the multi-tenancy building block, because it describes the partition as a limit on what a user or tenant can read.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 

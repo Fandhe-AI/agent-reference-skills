@@ -209,6 +209,8 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. From account A, add a route to send traffic destined for account B's CIDR to the VPC peering connection. Replace each {{user input placeholder}} with the correct values for your accounts.
 
+   Adapted (not in the official docs): `--destination-cidr` is changed to `--destination-cidr-block`.
+
    ```
    aws ec2 create-route \
        --route-table-id {{accountA-route-table-id}} \

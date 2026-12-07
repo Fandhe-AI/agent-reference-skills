@@ -261,9 +261,9 @@ The policy has a statement for DAX access (`DAXAccessStmt`) and another statemen
 
 However, the service role for `DAXCluster01` would also require read-only access to the `Books` table in DynamoDB. The following IAM policy, attached to `DAXServiceRole`, would fulfill this requirement.
 
-Adapted (not in the official docs): added `dynamodb:DescribeTable`, which the service role requires (see the `DAXServiceRole` example above).
-
 *JSON*
+
+Adapted (not in the official docs): added `dynamodb:DescribeTable`, which the service role requires (see the `DAXServiceRole` example above).
 
 ```json
 {
@@ -500,6 +500,7 @@ As this example shows, when you configure access control for the user access pol
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): `dynamodb:DescribeTable` is added to the read-only policy for `DAXServiceRole`, because the same page states that "The `dynamodb:DescribeTable` action is required for DAX to maintain metadata about the table".
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 
 ## Related

@@ -201,6 +201,7 @@ You can import this final schema into [NoSQL Workbench](https://docs.aws.amazon.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-complaint-management.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-complaint-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "`ExportToS3`"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html (retrieved 2026-12-07) names the DynamoDB export operation `ExportTableToPointInTime` (IAM action `dynamodb:ExportTableToPointInTime`).
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Mechanical change (MD037): the space before the closing `**` of bold step labels was removed; the wording is unchanged.
 

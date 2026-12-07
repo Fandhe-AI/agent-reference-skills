@@ -85,8 +85,6 @@ All access patterns and how the schema design addresses them are summarized in t
 | Access pattern | Base table/GSI/LSI | Operation | Partition key value | Sort key value | Other conditions/filters |
 | --- | --- | --- | --- | --- | --- |
 | createLogEntryForSpecificDevice | Base table | PutItem | DeviceID=deviceId | State\#Date=state\#date |  |
-| getLogsForSpecificDevice | Base table | Query | DeviceID=deviceId | (no sort key condition) | ScanIndexForward = False |
-| getLogsWithSpecificStateForSpecificDevice | Base table | Query | DeviceID=deviceId | State\#Date begins\_with "state1\#" |  |
 | getWarningLogsForSpecificDevice | Base table | Query | DeviceID=deviceId | State\#Date begins\_with "WARNING" |  |
 | getLogsForOperatorBetweenTwoDates | GSI-1 | Query | Operator=operatorName | Date between date1 and date2 |  |
 | getEscalatedLogsForSupervisor | GSI-2 | Query | EscalatedTo=supervisorName |  |  |
@@ -127,8 +125,10 @@ aws dynamodb query \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-device-status.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-device-status.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "based on `OperatorID`. We’ll need to create a new [item collection](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItemCollections.html) with a global secondary index on `OperatorID`"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-device-status.html, retrieved 2026-12-02) states that "the `Operator` attribute was added to the `DeviceStateLog` table" and gives the GSI-1 partition key as `Operator=operatorName` in its access pattern table.
+- Corrected from the official docs: the source says "`OperatorID=Liz`"; the same page (retrieved 2026-12-02) gives the GSI-1 partition key of `getLogsForOperatorBetweenTwoDates` as `Operator=operatorName`.
+- Omitted: the `getLogsForSpecificDevice` row of the access pattern table, because its sort key condition `State#Date begins_with "state1#"` returns the logs of one state only, not all logs of the device.
 - Mechanical change (MD046): the 4-space indentation in front of the paragraph that starts with "For access pattern 5" was removed, because an indented line would render as a code block; the wording is unchanged.
-- Adapted from the official docs: the source table restricts `getLogsForSpecificDevice` to `State#Date begins_with "state1#"`, which returns only one state. The row is changed to a Query on the partition key without a sort key condition, and the per-state Query is listed as a separate row. Because the sort key is the composite `State#Date`, results are ordered by state first and then by date, so a date-descending order across all states is not guaranteed; sort on the client or use a different key design if that order is required.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because a `Query` with a key condition on the partition key is the operation the access patterns of this schema use (the `Thread` table in the snippet is the official example table, not part of this schema).
 
