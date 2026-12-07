@@ -148,9 +148,11 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. Find the subnet group of account A's DAX cluster. Replace {{cluster-name}} with the name of the DAX cluster that account B must access.
 
+   Adapted (not in the official docs): `--cluster-names` is the real option name and the missing `\` before `--query` is added.
+
    ```
    aws dax describe-clusters \
-       --cluster-name {{cluster-name}}
+       --cluster-names {{cluster-name}} \
        --query 'Clusters[0].SubnetGroup'
    ```
 
@@ -164,9 +166,11 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. Using that {{vpc-id}}, find the VPC's CIDR.
 
+   Adapted (not in the official docs): `--vpc` is changed to `--vpc-ids`.
+
    ```
    aws ec2 describe-vpcs \
-       --vpc {{vpc-id}} \
+       --vpc-ids {{vpc-id}} \
        --query 'Vpcs[0].CidrBlock'
    ```
 
@@ -184,18 +188,22 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. Add a route to send traffic destined for account A's CIDR to the VPC peering connection. Remember to replace each {{user input placeholder}} with the correct values for your accounts.
 
+   Adapted (not in the official docs): `--destination-cidr` is changed to `--destination-cidr-block` (also in the account A step below).
+
    ```
    aws ec2 create-route \
        --route-table-id {{accountB-route-table-id}} \
-       --destination-cidr {{accountA-vpc-cidr}} \
+       --destination-cidr-block {{accountA-vpc-cidr}} \
        --vpc-peering-connection-id {{peering-connection-id}}
    ```
 
 1. From account A, find the DAX cluster's route table using the {{vpc-id}} you found previously.
 
+   Adapted (not in the official docs): the space after `Name=vpc-id,` is removed.
+
    ```
    aws ec2 describe-route-tables \
-       --filters 'Name=vpc-id, Values={{accountA-vpc-id}}' \
+       --filters 'Name=vpc-id,Values={{accountA-vpc-id}}' \
        --query 'RouteTables[0].RouteTableId'
    ```
 
@@ -204,7 +212,7 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
    ```
    aws ec2 create-route \
        --route-table-id {{accountA-route-table-id}} \
-       --destination-cidr {{accountB-vpc-cidr}} \
+       --destination-cidr-block {{accountB-vpc-cidr}} \
        --vpc-peering-connection-id {{peering-connection-id}}
    ```
 
@@ -212,9 +220,11 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. From account A, find the security group used by the DAX cluster. Remember to replace {{cluster-name}} with the name of your DAX cluster.
 
+   Adapted (not in the official docs): `--cluster-name` is changed to `--cluster-names`.
+
    ```
    aws dax describe-clusters \
-       --cluster-name {{cluster-name}} \
+       --cluster-names {{cluster-name}} \
        --query 'Clusters[0].SecurityGroups[0].SecurityGroupIdentifier'
    ```
 
@@ -248,10 +258,14 @@ This section helps you modify your existing DAX client code to allow cross-accou
 
 1. Get temporary credentials from `sts` and create an `AmazonDaxClient` object. Remember to replace each {{user input placeholder}} with the correct values for your accounts.
 
+   Adapted (not in the official docs): credentials are read from `stsresponse`, and `session` and the `amazondax` import are defined.
+
    ```python
+   import amazondax
+   session = boto3.session.Session()
    sts = boto3.client('sts')
    stsresponse = sts.assume_role(RoleArn='arn:aws:iam::{{accountA}}:role/{{RoleName}}',RoleSessionName='tryDax')
-   credentials = botocore.session.get_session()['Credentials']
+   credentials = stsresponse['Credentials']
 
    dax = amazondax.AmazonDaxClient(session, region_name={{region}}, endpoints=[{{dax_endpoint}}], aws_access_key_id=credentials['AccessKeyId'], aws_secret_access_key=credentials['SecretAccessKey'], aws_session_token=credentials['SessionToken'])
    client = dax
@@ -307,6 +321,7 @@ createDaxClient().then((client) => {
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cross-account-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java, .NET, Go (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values (for example `{{111122223333}}` and `{{accountA}}`) are placeholders of the source page and are kept as written; replace them with your own values.
+- Corrected from the official docs (verified against AWS CLI v2 `help` and `--generate-cli-skeleton`): `--cluster-name` to `--cluster-names`, `--vpc` to `--vpc-ids`, `--destination-cidr` to `--destination-cidr-block`, a missing line continuation, a stray space in a `--filters` value, and the Python credentials lookup (`stsresponse['Credentials']`, with `amazondax` imported and `session` defined).
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 
 ## Related
