@@ -78,6 +78,7 @@ async def run_safely(prompt: str) -> str | None:
 
 ## Notes
 
+- The timeout example uses `asyncio.timeout()`, which was added in Python 3.11; the SDK itself supports Python 3.10+, so on Python 3.10 use `asyncio.wait_for()` around the awaited call instead.
 - Because `AntigravityCancelledError` inherits from `asyncio.CancelledError`, always catch `types.AntigravityCancelledError` before `asyncio.CancelledError`.
 - Normal tool failures inside `agent.chat()` do not abort the turn: the runtime captures them, invokes `@hooks.on_tool_error` hooks as a `ToolExecutionError` (original Python exception subclasses like `ValueError` are not preserved across the runtime boundary), and feeds the message back to the model so it can self-correct.
 - When a session exits due to `asyncio.timeout()`, `asyncio.CancelledError`, or a startup exception, `Agent.__aexit__` terminates and reaps the local runtime subprocess and closes stdio pipes and WebSocket transports deterministically.
