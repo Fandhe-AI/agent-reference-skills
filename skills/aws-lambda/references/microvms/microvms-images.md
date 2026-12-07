@@ -171,7 +171,7 @@ You can either start with the Lambda base container image for Amazon Linux 2023 
 
 #### Requirements
 - The container base image must be built for the same CPU architecture as your MicroVM image. For more information, see [CPU architecture](https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html#microvms-images-cpu-architecture).
-- Container base images from private AWS ECR repositories require the build role to have `ecr:GetAuthorizationToken` and `ecr:BatchGetImage` permissions.
+- Container base images from private AWS ECR repositories require the build role to have `ecr:GetAuthorizationToken`, `ecr:BatchGetImage`, `ecr:BatchCheckLayerAvailability`, and `ecr:GetDownloadUrlForLayer` permissions.
 - The container base image must be based on a Linux operating system.
 - Container base images must be accessible from the Lambda build infrastructure (public internet or an ECR repository in the same AWS account).
 - Base image layers must use gzip compression. Other compression formats, such as zstd, are not supported.

@@ -50,7 +50,7 @@ Attach the following permissions policy to the role. Replace `<your-bucket-name>
 ```
 
 > [!NOTE]
-> If your `Dockerfile` pulls from a private AWS ECR repository, also add `ecr:GetAuthorizationToken` and `ecr:BatchGetImage` to the permissions policy.
+> If your `Dockerfile` pulls from a private AWS ECR repository, also add `ecr:GetAuthorizationToken`, `ecr:BatchGetImage`, `ecr:BatchCheckLayerAvailability`, and `ecr:GetDownloadUrlForLayer` to the permissions policy.
 
 ### Creating your first MicroVM image
 
