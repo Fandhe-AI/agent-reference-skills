@@ -52,80 +52,7 @@ Here is each step in more detail:
 
 ### Registering your extension
 
-Before you can subscribe to telemetry data, you must register your Lambda extension. Registration occurs during the [extension initialization phase](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-reg). The following example shows an HTTP request to register an extension on Lambda (default) functions. On Lambda Managed Instances, extensions cannot register for `INVOKE` (the request returns an error); register only for `SHUTDOWN` there, i.e. `"events": [ "SHUTDOWN"]`.
-
-```
-POST http://${AWS_LAMBDA_RUNTIME_API}/2020-01-01/extension/register
- Lambda-Extension-Name: lambda_extension_name
-{
-    "events": [ "INVOKE", "SHUTDOWN"]
-}
-```
-
-If the request succeeds, the subscriber receives an HTTP 200 success response. The response header contains the `Lambda-Extension-Identifier`. The response body contains other properties of the function.
-
-```
-HTTP/1.1 200 OK
-Lambda-Extension-Identifier: a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
-{
-    "functionName": "lambda_function",
-    "functionVersion": "$LATEST",
-    "handler": "lambda_handler",
-    "accountId": "123456789012"
-}
-```
-
 For more information, see the [Extensions API reference](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-registration-api).
-
-### Creating a telemetry listener
-
-Your Lambda extension must have a listener that handles incoming requests from the Telemetry API. The following code shows an example telemetry listener implementation in Golang.
-
-Adapted (not in the official docs): the final `l.Info` call that logged each received batch is removed from `http_handler`. With the `extension` stream subscribed, that log line is delivered back to the listener as a new event, which logs again and loops without end.
-
-```
-// Starts the server in a goroutine where the log events will be sent
-func (s *TelemetryApiListener) Start() (string, error) {
-	address := listenOnAddress()
-	l.Info("[listener:Start] Starting on address", address)
-	s.httpServer = &http.Server{Addr: address}
-	http.HandleFunc("/", s.http_handler)
-	go func() {
-		err := s.httpServer.ListenAndServe()
-		if err != http.ErrServerClosed {
-			l.Error("[listener:goroutine] Unexpected stop on Http Server:", err)
-			s.Shutdown()
-		} else {
-			l.Info("[listener:goroutine] Http Server closed:", err)
-		}
-	}()
-	return fmt.Sprintf("http://%s/", address), nil
-}
-
-// http_handler handles the requests coming from the Telemetry API.
-// Everytime Telemetry API sends log events, this function will read them from the response body
-// and put into a synchronous queue to be dispatched later.
-// Logging or printing besides the error cases below is not recommended if you have subscribed to
-// receive extension logs. Otherwise, logging here will cause Telemetry API to send new logs for
-// the printed lines which may create an infinite loop.
-func (s *TelemetryApiListener) http_handler(w http.ResponseWriter, r *http.Request) {
-	body, err := ioutil.ReadAll(r.Body)
-	if err != nil {
-		l.Error("[listener:http_handler] Error reading body:", err)
-		return
-	}
-
-	// Parse and put the log messages into the queue
-	var slice []interface{}
-	_ = json.Unmarshal(body, &slice)
-
-	for _, el := range slice {
-		s.LogEventsQueue.Put(el)
-	}
-
-	slice = nil
-}
-```
 
 ### Specifying a destination protocol
 
@@ -158,6 +85,8 @@ Memory usage in an execution environment grows linearly with the number of subsc
 
 When subscribing to receive telemetry through the Telemetry API, you have the option to buffer telemetry data and deliver it to subscribers in batches. To optimize memory usage, you can specify a buffering configuration:
 
+Adapted (not in the official docs): `256*1024` is written as the integer `262144` so that the body is valid JSON.
+
 ```
 {
     "buffering": {
@@ -171,7 +100,6 @@ When subscribing to receive telemetry through the Telemetry API, you have the op
 | Parameter | Description | Defaults and limits |
 | --- | --- | --- |
 | `maxBytes` | The maximum volume of telemetry (in bytes) to buffer in memory. | Default: 262,144<br />Minimum: 262,144<br />Maximum: 1,048,576 |
-| `maxItems` | The maximum number of events to buffer in memory. | Default: unconfirmed (the official pages disagree (1,000 on telemetry-api-reference.html, 10,000 on telemetry-api.html); not confirmed, so set `maxItems` explicitly)<br />Minimum: 1,000<br />Maximum: 10,000 |
 | `timeoutMs` | The maximum time (in milliseconds) to buffer a batch. | Default: 1,000<br />Minimum: 25<br />Maximum: 30,000 |
 
 When setting up buffering, keep these points in mind:
@@ -194,37 +122,6 @@ When setting up buffering, keep these points in mind:
 Lambda extensions can subscribe to receive telemetry data by sending a subscription request to the Telemetry API. The subscription request should contain information about the types of events that you want the extension to subscribe to. In addition, the request can contain [delivery destination information](https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html#telemetry-api-destination) and a [buffering configuration](https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html#telemetry-api-buffering).
 
 Before sending a subscription request, you must have an extension ID (`Lambda-Extension-Identifier`). When you [register your extension with the Extensions API](https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html#telemetry-api-registration), you obtain an extension ID from the API response.
-
-Subscription occurs during the [extension initialization phase](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-reg). The following example shows an HTTP request to subscribe to all three telemetry streams: platform telemetry, function logs, and extension logs.
-
-```
-PUT http://${AWS_LAMBDA_RUNTIME_API}/2022-07-01/telemetry HTTP/1.1
-Lambda-Extension-Identifier: a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
-{
-   "schemaVersion": "2025-01-29",
-   "types": [
-        "platform",
-        "function",
-        "extension"
-   ],
-   "buffering": {
-        "maxItems": 1000,
-        "maxBytes": 262144,
-        "timeoutMs": 100
-   },
-   "destination": {
-        "protocol": "HTTP",
-        "URI": "http://sandbox.localdomain:8080"
-   }
-}
-```
-
-If the request succeeds, then the subscriber receives an HTTP 200 success response.
-
-```
-HTTP/1.1 200 OK
-"OK"
-```
 
 ### Inbound Telemetry API messages
 
@@ -267,11 +164,11 @@ The following table summarizes all types of `Event` objects, and links to the [T
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source shows `"maxBytes": 256*1024` and single-quoted `'events': [ 'INVOKE', 'SHUTDOWN']` in request bodies, which are not valid JSON; the bodies here use the integer `262144` (256 x 1024, the documented default and minimum) and double quotes.
-- Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
-- Adapted from the official docs: the listener example logs from `http_handler` on every received batch even though its own comment warns against it when `extension` logs are subscribed; that call is removed here.
-- Source inconsistency: telemetry-api-reference.html (retrieved 2026-12-07) says `maxItems` "Default: 1,000" while telemetry-api.html says "Default: 10,000" (both Minimum 1,000, Maximum 10,000). The default is not confirmed, so both pages mark it unconfirmed in the body; always set `maxItems` explicitly in the subscription request. The `"maxItems": 1000` in the request examples is an example value, not the default.
-- Adapted from the official docs: the registration example is marked as for Lambda (default) functions; runtimes-extensions-api states that Managed Instances accept only `SHUTDOWN` and return an error for `INVOKE`.
+- Adapted (not in the official docs): the source shows `"maxBytes": 256*1024`, which is not valid JSON; the buffering example uses the integer `262144` (256 x 1024, the default and minimum of `maxBytes` on this page).
+- Omitted: in "Registering your extension", the paragraph, the registration request and the success response. The request registers for `INVOKE`, which https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html (retrieved 2026-12-02) says results in an error for Lambda Managed Instances, which this page also covers.
+- Omitted: the section "Creating a telemetry listener" (its paragraph and the Golang listener example). The example logs every received batch from `http_handler`, which its own comment says may create an infinite loop when extension logs are subscribed.
+- Omitted: the `maxItems` row of the buffering table. This page gives "Default: 10,000" while https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02) gives "Default: 1,000", and no official page states which is correct.
+- Omitted: in "Sending a subscription request to the Telemetry API", the subscription request example, its lead-in paragraph and the success response. The request has no `Lambda-Extension-Identifier` header, which this page says is needed before sending a subscription request.
 
 ## Related
 

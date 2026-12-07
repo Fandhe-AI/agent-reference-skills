@@ -123,29 +123,6 @@ The `PlatformInitRuntimeDone` object has the following attributes:
 - **status** – ``Status`` object
 - **spans?** – List of ``Span`` objects
 
-The following is an example `Event` of type `platform.initRuntimeDone`:
-
-Adapted (not in the official docs): added the missing comma after `"initializationType": "on-demand"` so the example is valid JSON.
-
-```
-{
-    "time": "2022-10-12T00:01:15.000Z",
-    "type": "platform.initRuntimeDone",
-    "record": {
-        "initializationType": "on-demand",
-        "phase": "init",
-        "status": "success",
-        "spans": [
-            {
-                "name": "someTimeSpan",
-                "start": "2022-06-02T12:02:33.913Z",
-                "durationMs": 70.5
-            }
-        ]
-    }
-}
-```
-
 #### `platform.initReport`
 
 A `platform.initReport` event contains an overall report of the Event Function initialization phase. A `platform.initReport` `Event` object has the following shape:
@@ -299,28 +276,6 @@ The `PlatformReport` object has the following attributes:
 - **spans?** – List of ``Span`` objects
 - **status** – ``Status`` object
 - **tracing?** – ``TraceContext`` object
-
-The following is an example `Event` of type `platform.report`:
-
-Adapted (not in the official docs): removed the trailing comma after `"requestId"` so the example is valid JSON.
-
-```
-{
-    "time": "2022-10-12T00:01:15.000Z",
-    "type": "platform.report",
-    "record": {
-        "metrics": {
-            "billedDurationMs": 694,
-            "durationMs": 693.92,
-            "initDurationMs": 397.68,
-            "maxMemoryUsedMB": 84,
-            "memorySizeMB": 128
-        },
-        "requestId": "6d68ca91-49c9-448d-89b8-7ca3e6dc66aa",
-        "status": "success"
-    }
-}
-```
 
 #### `platform.restoreStart`
 
@@ -779,12 +734,12 @@ A string enum that describes the type of tracing in a ``TraceContext`` object.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "samples/events_http_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_http_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/events_tcp_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_tcp_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
-- Adapted (not in the official docs): the source example of `platform.initRuntimeDone` lacks the comma after `"initializationType": "on-demand"` and the `platform.report` example ends `"requestId"` with a trailing comma; both are invalid JSON and are fixed in the fences. The required `phase` (initRuntimeDone) and `status` (report) attributes, absent from the source examples, are also added.
 - Adapted (not in the official docs): the source span start time `2022-08-02T12:01:23:521Z` (in the `platform.runtimeDone`, `platform.restoreRuntimeDone` and `platform.restoreReport` examples) is not a valid timestamp; changed to `2022-08-02T12:01:23.521Z`, the form used in the `responseLatency` span example of this page.
 - Corrected from the official docs: the source says "An `extension` event contains logs from the extension code. An `extension` `Event` object has the following shape:"; the `PlatformExtension` attributes (`events`, `name`, `state`) and the example of this page describe a registration state record of type `platform.extension` (the `extension` log event is defined in its own section below), so the text and shape say `platform.extension` (this page, retrieved 2026-12-07).
 - Corrected from the official docs: the source says "An object that describes the status of an initialization or invocation phase"; the same section lists the valid values `success`\|`failure`\|`error`\|`timeout` as a string and every record shape above carries `status` as a string next to a separate optional `errorType`, so `Status` is a string enum (this page, retrieved 2026-12-07).
 - Corrected from the official docs: the source says "then the `Status` object also contains"; `errorType` is a separate attribute of the record (for example `PlatformRuntimeDone` lists `errorType?` and `status` as sibling attributes), so the text says "the `record` also contains" (this page, retrieved 2026-12-07).
 - Corrected from the official docs: the source says "- **Type** – `Object`" for `Status`; changed to "- **Type** – `String`" (same section, retrieved 2026-12-07).
+- Omitted: the example `Event` of type `platform.initRuntimeDone` and the example `Event` of type `platform.report` (each with its lead-in sentence). The first lacks the required `phase` and a comma, and the second lacks the required `status` and ends `requestId` with a trailing comma, so neither matches the attributes listed on this page or is valid JSON, and they could not be fixed without adding lines that are not in the source.
 
 ## Related
 

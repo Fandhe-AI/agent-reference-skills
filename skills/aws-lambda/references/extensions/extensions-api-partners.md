@@ -36,30 +36,40 @@ AWS provides its own managed extensions, including:
 
 For additional extensions samples and demo projects, see [AWS Lambda Extensions](https://github.com/aws-samples/aws-lambda-extensions).
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/layers-sam.html
 
-Adapted (not in the official docs): `ADD` does not unpack a `.zip` file, and the shell-form `CMD` is not a handler for the Lambda base image. The extension is copied as already extracted files, and the handler is passed as a JSON array with the code placed in `${LAMBDA_TASK_ROOT}`.
+```yaml
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: 'AWS::Serverless-2016-10-31'
+Description: AWS SAM Template for Lambda Event Function with Lambda Layer
 
-```dockerfile
-FROM public.ecr.aws/lambda/python:3.11
+Resources:
+  MyLambdaLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: my-lambda-layer
+      Description: My Lambda Layer
+      ContentUri: s3://amzn-s3-demo-bucket/my-layer.zip
+      CompatibleRuntimes:
+        - python3.9
+        - python3.10
+        - python3.11
 
-# Copy and install the app into the task root
-COPY app.py requirements.txt ${LAMBDA_TASK_ROOT}/
-RUN pip install -r ${LAMBDA_TASK_ROOT}/requirements.txt
-
-# Copy an already extracted extension (unzip my-extension.zip beforehand) into /opt/extensions
-COPY extensions/ /opt/extensions/
-RUN chmod -R +x /opt/extensions
-
-# Handler as module.function in JSON array form
-CMD ["app.handler"]
+  MyLambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: MyLambdaFunction
+      Runtime: python3.9
+      Handler: app.handler
+      CodeUri: s3://amzn-s3-demo-bucket/my-function
+      Layers:
+        - !Ref MyLambdaLayer
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/extensions-api-partners.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/extensions-api-partners.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists partner extensions, and the borrowed Dockerfile shows how an extension is added to a function that is deployed as a container image.
-- Adapted from the official docs: the official example uses `ADD my-extension.zip /opt/extensions` (Docker `ADD` copies a local `.zip` file without extracting it) and the shell-form `CMD python ./my-function.py` (the Lambda Python base image expects a handler such as `module.function`). The example here copies extracted extension files and uses `CMD ["app.handler"]`.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/layers-sam.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists extensions that are added to a function as layers, and the borrowed AWS SAM template attaches a layer to a function. The Dockerfile example of extensions-configuration.html is not borrowed because it is omitted there (see extensions-configuration).
 
 ## Related
 

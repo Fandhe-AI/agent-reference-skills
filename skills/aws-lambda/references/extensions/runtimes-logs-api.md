@@ -76,37 +76,6 @@ During buffering configuration, note the following points:
 
 - If the subscriber cannot process incoming logs quickly enough, Lambda might drop logs to keep memory utilization bounded. To indicate the number of dropped records, Lambda sends a `platform.logsDropped` log. For more information, see [Lambda: Not all of my function's logs appear](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html#troubleshooting-execution-missinglogs).
 
-### Example subscription
-
-The following example shows a request to subscribe to the platform and function logs.
-
-```
-PUT http://${AWS_LAMBDA_RUNTIME_API}/2020-08-15/logs HTTP/1.1
-Lambda-Extension-Identifier: a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
-{ "schemaVersion": "2020-08-15",
-  "types": [
-      "platform",
-      "function"
-    ],
-  "buffering": {
-      "maxItems": 1000,
-      "maxBytes": 262144,
-      "timeoutMs": 100
-    },
-  "destination": {
-    "protocol": "HTTP",
-    "URI": "http://sandbox.localdomain:8080/lambda_logs"
-  }
-}
-```
-
-If the request succeeds, the subscriber receives an HTTP 200 success response.
-
-```
-HTTP/1.1 200 OK
-"OK"
-```
-
 ### Sample code for Logs API
 
 For sample code showing how to send logs to a custom destination, see [Using AWS Lambda extensions to send logs to custom destinations](https://aws.amazon.com/blogs/compute/using-aws-lambda-extensions-to-send-logs-to-custom-destinations/) on the AWS Compute Blog.
@@ -424,9 +393,9 @@ The **platform.restoreRuntimeDone** log message shows whether or not the `Restor
 - Corrected from the official docs: the source says "samples/logs-api-request.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/logs-api-request.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/logs-api-tcp-response.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/logs-api-tcp-response.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/schema-2021-03-18.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/schema-2021-03-18.zip (HTTP 200 on 2026-12-07).
-- Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 - Adapted (not in the official docs): three examples were invalid JSON and are fixed in the fences: the `errorMessage` value of the 400 error response lacked its opening quote, the `platform.logsSubscription` message ended the `types` array with a trailing comma, and the `platform.logsDropped` message lacked the colon after `"droppedBytes"`.
 - Corrected from the official docs: the source says "Type: strings"; `destination` and `buffering` are objects (the destination protocol and buffering configuration sections below define their attributes, and the Telemetry API reference of this skill gives `Type: Object` for the same parameters), so the Type is Object (https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html, retrieved 2026-12-02).
+- Omitted: the section "Example subscription" (the subscription request example and its success response). The request has no `Lambda-Extension-Identifier` header, which this page says is needed to subscribe, and the example could not be fixed without adding a line that is not in the source.
 
 ## Related
 

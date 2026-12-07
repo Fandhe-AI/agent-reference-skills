@@ -208,6 +208,8 @@ Internal extensions are started and stopped by the runtime process, so they are 
 
 **Example request body**
 
+Adapted (not in the official docs): the single quotes of the request body are changed to double quotes so that the body is valid JSON.
+
 ```
 {
     "events": [ "INVOKE", "SHUTDOWN"]
@@ -360,7 +362,7 @@ The following example shows a Lambda function error message in which the functio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "samples/extensions-api.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/extensions-api.zip (HTTP 200 on 2026-12-07).
-- Corrected from the official docs: the source request body uses single quotes (`'events': [ 'INVOKE', 'SHUTDOWN']`), which is not valid JSON; double quotes are used here.
+- Adapted (not in the official docs): the source request body `'events': [ 'INVOKE', 'SHUTDOWN']` uses single quotes, which is not valid JSON; double quotes are used here.
 
 ## Related
 
