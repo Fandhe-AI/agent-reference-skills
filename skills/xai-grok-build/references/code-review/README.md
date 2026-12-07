@@ -9,8 +9,7 @@
 | Bugbot Autofix | Automatically spawning a Cloud Agent to fix bugs found in PR reviews, and its requirements | [bugbot-autofix.md](./bugbot-autofix.md) |
 | Bugbot API | Triggering reviews and retrieving per-review analytics for enterprise teams | [bugbot-api.md](./bugbot-api.md) |
 | Bugbot Admin Configuration API | Managing Bugbot repositories and which users can use Bugbot | [bugbot-admin-api.md](./bugbot-admin-api.md) |
-| Bugbot pricing | Usage-based Bugbot billing | [bugbot-pricing.md](./bugbot-pricing.md) |
-| Bugbot legacy pricing | Bugbot pricing before the May 2026 pricing update | [bugbot-legacy-pricing.md](./bugbot-legacy-pricing.md) |
+| Bugbot pricing | Usage-based Bugbot billing and legacy seat-based pricing before the May 2026 update | [bugbot-pricing.md](./bugbot-pricing.md) |
 | Bugbot troubleshooting and FAQ | Steps for diagnosing Bugbot problems and answers to common questions | [bugbot-troubleshooting-faq.md](./bugbot-troubleshooting-faq.md) |
 | Security review | Checking pull requests for security bugs, risky patterns, and vulnerabilities before merge | [security-review.md](./security-review.md) |
 | Security review custom threat models | Describing trust boundaries and untrusted inputs in `.grok_build/SECURITY_REVIEW.md` files | [security-review-threat-models.md](./security-review-threat-models.md) |

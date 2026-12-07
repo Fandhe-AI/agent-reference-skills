@@ -254,11 +254,70 @@ Create request body fields:
 | `mode` | string (optional, default `agent`) | Initial conversation mode: `plan` or `agent`. |
 | `agentId` | string (optional) | Client-supplied identifier `bc-<uuid>`; re-POSTing returns 409 `agent_id_conflict`. |
 
-List agents query: `limit` (default 20, max 100), `cursor`, `prUrl`, `includeArchived` (default true). Run list query: `limit`, `cursor`. Usage query: `runId` (unknown id returns 404 `run_not_found`). Follow-up body: `prompt` (required), `mcpServers`, `mode`, `delivery` (`steer`).
+List agents query parameters:
 
-Run statuses: `CREATING`, `RUNNING`, `WAITING_FOR_BACKGROUND_WORK` (active); `FINISHED`, `ERROR`, `CANCELLED`, `EXPIRED` (terminal). Agent statuses: `ACTIVE`, `IDLE`, `ARCHIVED`.
+| Name | Type | Description |
+| :-- | :-- | :-- |
+| `limit` | number (optional) | Number of agents to return. Default: 20, Max: 100. |
+| `cursor` | string (optional) | Pagination cursor from nextCursor on the previous response. |
+| `prUrl` | string (optional) | Filter agents by pull request URL, called a merge request URL on GitLab. |
+| `includeArchived` | boolean (optional, default: true) | Whether to include archived agents in the response. |
 
-SSE event types: `status` (`{ runId, status }`, or `{ agentId, status }` on the agent stream), `assistant` (`{ text }`), `thinking` (`{ text }`), `tool_call` (`{ callId, name, status, args?, result?, truncated? }`), `interaction_update`, `heartbeat` (`{}`), `result` (`{ runId, status, text?, durationMs?, git? }`, run stream only), `error` (`{ code, message }`), `done` (`{}`).
+List runs query parameters:
+
+| Name | Type | Description |
+| :-- | :-- | :-- |
+| `limit` | number (optional) | Number of runs to return. Default: 20, Max: 100. |
+| `cursor` | string (optional) | Pagination cursor from nextCursor on the previous response. |
+
+Get agent usage query parameters:
+
+| Name | Type | Description |
+| :-- | :-- | :-- |
+| `runId` | string (optional) | Scope the response to a single run. Omit to return usage for every run on the agent. An unknown runId returns 404 `run_not_found`. |
+
+Follow-up request body fields:
+
+| Field | Type | Description |
+| :-- | :-- | :-- |
+| `prompt` | object (required) | The follow-up prompt, including optional images. |
+| `mcpServers` | array (optional) | Inline MCP server definitions for this follow-up run. When provided, these replace any create-time inline MCP servers for this run. Omit to keep the agent's current MCP configuration. |
+| `mode` | string (optional) | Conversation mode override for this follow-up run: agent or plan. Omit to keep the conversation's current mode from prior runs. |
+| `delivery` | string (optional) | `steer` sends the prompt into the agent's running turn instead of starting a new run. Omit delivery for an ordinary follow-up. |
+
+Run statuses:
+
+| Value | Description |
+| :-- | :-- |
+| `CREATING` | Run is active. |
+| `RUNNING` | Run is active. |
+| `WAITING_FOR_BACKGROUND_WORK` | Run is active. |
+| `FINISHED` | Run has ended (terminal). |
+| `ERROR` | Run has ended (terminal). |
+| `CANCELLED` | Run has ended (terminal). |
+| `EXPIRED` | Run has ended (terminal). |
+
+Agent statuses:
+
+| Value | Description |
+| :-- | :-- |
+| `ACTIVE` | A turn is running, waiting on background work, or about to start. Keep the agent's machine up. |
+| `IDLE` | The last turn finished and follow-ups are accepted. The agent's machine may be hibernated or snapshotted. Runs that ended in a recoverable error also report `IDLE`. |
+| `ARCHIVED` | The agent was archived or expired. Terminal; claims end and workspace state can be deleted. |
+
+SSE event types:
+
+| Event | Payload | Description |
+| :-- | :-- | :-- |
+| `status` | `{ runId, status }` (`{ agentId, status }` on the agent stream) | Run status update. |
+| `assistant` | `{ text }` | Assistant text delta. |
+| `thinking` | `{ text }` | Thinking text delta. |
+| `tool_call` | `{ callId, name, status, args?, result?, truncated? }` | Tool call status update. |
+| `interaction_update` | `InteractionUpdate` shape | Optional richer event emitted alongside the simplified events, with subtypes like `text-delta`, `tool-call-started` / `tool-call-completed`, `step-started` / `step-completed`, and `turn-ended`. |
+| `heartbeat` | `{}` | Keepalive event. |
+| `result` | `{ runId, status, text?, durationMs?, git? }` | Terminal run status (run stream only; the agent stream has no `result` event). |
+| `error` | `{ code, message }` | Stream error. |
+| `done` | `{}` | Stream complete. |
 
 ## Notes
 

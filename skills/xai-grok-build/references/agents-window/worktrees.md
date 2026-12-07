@@ -10,11 +10,13 @@ Worktrees let Agent work in isolated Git checkouts. Each task gets its own files
 
 Setup is customized with `.cursor/worktrees.json`:
 
+Adapted (not in the official docs): the `$ROOT_WORKTREE_PATH` source path is quoted.
+
 ```json
 {
   "setup-worktree": [
     "npm ci",
-    "cp $ROOT_WORKTREE_PATH/.env .env"
+    "cp \"$ROOT_WORKTREE_PATH/.env\" .env"
   ]
 }
 ```
@@ -55,23 +57,27 @@ Each key accepts an array of shell commands (executed sequentially in the worktr
 
 Python project with virtual environment:
 
+Adapted (not in the official docs): the `$ROOT_WORKTREE_PATH` source path is quoted.
+
 ```json
 {
   "setup-worktree": [
     "python -m venv venv",
     "source venv/bin/activate && pip install -r requirements.txt",
-    "cp $ROOT_WORKTREE_PATH/.env .env"
+    "cp \"$ROOT_WORKTREE_PATH/.env\" .env"
   ]
 }
 ```
 
 Project with database migrations:
 
+Adapted (not in the official docs): the `$ROOT_WORKTREE_PATH` source path is quoted.
+
 ```json
 {
   "setup-worktree": [
     "npm ci",
-    "cp $ROOT_WORKTREE_PATH/.env .env",
+    "cp \"$ROOT_WORKTREE_PATH/.env\" .env",
     "npm run db:migrate"
   ]
 }
@@ -79,12 +85,14 @@ Project with database migrations:
 
 Build and link dependencies:
 
+Adapted (not in the official docs): the `$ROOT_WORKTREE_PATH` source path is quoted.
+
 ```json
 {
   "setup-worktree": [
     "pnpm install",
     "pnpm run build",
-    "cp $ROOT_WORKTREE_PATH/.env.local .env.local"
+    "cp \"$ROOT_WORKTREE_PATH/.env.local\" .env.local"
   ]
 }
 ```
@@ -138,16 +146,18 @@ Write-Host "Worktree setup complete!"
 
 OS-specific configurations:
 
+Adapted (not in the official docs): the `$ROOT_WORKTREE_PATH` and `%ROOT_WORKTREE_PATH%` source paths are quoted.
+
 ```json
 {
   "setup-worktree-unix": [
     "npm ci",
-    "cp $ROOT_WORKTREE_PATH/.env .env",
+    "cp \"$ROOT_WORKTREE_PATH/.env\" .env",
     "chmod +x scripts/*.sh"
   ],
   "setup-worktree-windows": [
     "npm ci",
-    "copy %ROOT_WORKTREE_PATH%\\.env .env"
+    "copy \"%ROOT_WORKTREE_PATH%\\.env\" .env"
   ]
 }
 ```
@@ -174,6 +184,7 @@ git worktree list
 - `/best-of-n` runs the same task across multiple models, each in its own worktree; it compares runs only and does not merge changes back.
 - The UI-native worktrees feature is only available in the Agents Window; in the IDE use the worktree skills commands. The source text still contains Cursor names and paths.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode worktree features; this page describes Grok Build only.
+- Adapted from the official docs: the source `worktrees.json` examples run `cp $ROOT_WORKTREE_PATH/.env .env` (and `.env.local`) and `copy %ROOT_WORKTREE_PATH%\\.env .env` with the path unquoted; the path is quoted here (`\"...\"` inside the JSON string) so a root worktree path containing spaces or glob characters is passed as one argument. The script-file examples already quote it in the source and are unchanged.
 - Source: https://docs.grok.com/build/agents-window/configuration/worktrees (retrieved 2026-12-07)
 
 ## Related

@@ -49,7 +49,7 @@ skills/xai-grok-build/
       README.md
     cloud-agents/         # 3 / 42 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
-    code-review/          # 21 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
+    code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md
