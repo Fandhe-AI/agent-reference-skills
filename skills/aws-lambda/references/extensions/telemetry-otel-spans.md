@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-otel-spans.html
 
 The AWS Lambda Telemetry API schema is semantically compatible with OpenTelemetry (OTel). This means that you can convert your AWS Lambda Telemetry API `Event` objects to OpenTelemetry (OTel) Spans. When converting, you shouldn't map a single `Event` object to a single OTel Span.
 
-Instead, you should present all three events related to a lifecycle phase in a single OTel Span. For example, the `start`, `runtimeDone`, and `runtimeReport` events represent a single Event Function invocation. Present all three of these events as a single OTel Span.
+Instead, you should present all three events related to a lifecycle phase in a single OTel Span. For example, the `platform.start`, `platform.runtimeDone`, and `platform.report` events represent a single Event Function invocation. Present all three of these events as a single OTel Span.
 
 You can convert your events using Span Events or Child (nested) Spans. The tables on this page describe the mappings between Telemetry API schema properties and OTel Span properties for both approaches. For more information about OTel Spans, see [Span](https://opentelemetry.io/docs/reference/specification/trace/api/#span) on the **Tracing API** page of the OpenTelemetry Docs website.
 
@@ -88,7 +88,7 @@ The following table describes how to convert Lambda Telemetry API events into OT
 | `Span.Attributes` | Your extension can add any custom values here. |
 | `ChildSpan[i].Name` | Use `e.spans[i].name`. |
 | `ChildSpan[i].StartTime` | Use `e.spans[i].start`. |
-| `ChildSpan[i].EndTime` | Use `e.spans[i].start + e.spans[i].durations`. |
+| `ChildSpan[i].EndTime` | Use `e.spans[i].start + e.spans[i].durationMs` (convert `start` to a timestamp, then add `durationMs` in milliseconds). |
 | `ChildSpan[i].Kind` | Same as parent `Span.Kind`. |
 | `ChildSpan[i].Status` | Same as parent `Span.Status`. |
 | `ChildSpan[i].TraceId` | Same as parent `Span.TraceId`. |
@@ -108,8 +108,9 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-re
 
 ## Notes
 
+- Corrected from the official docs: the source names the third event `runtimeReport` and the span length field `durations`; the Telemetry API schema in this skill ([telemetry-schema-reference](./telemetry-schema-reference.md)) defines `platform.report` and `durationMs` (spans carry `start` and `durationMs`), so those names are used here.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-otel-spans.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-otel-spans.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page converts Telemetry API events to OpenTelemetry spans, and the borrowed request subscribes an extension to the Telemetry API streams that produce those events.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed. The borrowed snippet is only the `destination` object of a Telemetry API subscription (where the events that this page converts are delivered); it is not a conversion example.
 
 ## Related
 

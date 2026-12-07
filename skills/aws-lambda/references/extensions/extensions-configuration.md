@@ -36,21 +36,25 @@ You can run multiple processes within a container. Lambda manages the lifecycle 
 
 #### Example: Adding an external extension
 
-An external extension runs in a separate process from the Lambda Event Function. Lambda starts a process for each extension in the `/opt/extensions/` directory. Lambda uses the Extensions API to manage the extension lifecycle. After the Event Function has run to completion, Lambda sends a `Shutdown` event to each external extension.
+An external extension runs in a separate process from the Lambda Event Function. Lambda starts a process for each extension in the `/opt/extensions/` directory. Lambda uses the Extensions API to manage the extension lifecycle. Lambda sends a `Shutdown` event to each external extension when the execution environment is shut down, not after each invocation completes (an invocation completing sends no `Shutdown`; see the Extensions API lifecycle).
 
 **Example of adding an external extension to a Python base image**
+
+Adapted (not in the official docs): `ADD` does not unpack a `.zip` file, and the shell-form `CMD` is not a handler for the Lambda base image. The extension is copied as already extracted files, and the handler is passed as a JSON array with the code placed in `${LAMBDA_TASK_ROOT}`.
 
 ```dockerfile
 FROM public.ecr.aws/lambda/python:3.11
 
-# Copy and install the app
-COPY /app /app
-WORKDIR /app
-RUN pip install -r requirements.txt
+# Copy and install the app into the task root
+COPY app.py requirements.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install -r ${LAMBDA_TASK_ROOT}/requirements.txt
 
-# Add an extension from the local directory into /opt/extensions
-ADD my-extension.zip /opt/extensions
-CMD python ./my-function.py
+# Copy an already extracted extension (unzip my-extension.zip beforehand) into /opt/extensions
+COPY extensions/ /opt/extensions/
+RUN chmod -R +x /opt/extensions
+
+# Handler as module.function in JSON array form
+CMD ["app.handler"]
 ```
 
 ### Next steps
@@ -64,6 +68,8 @@ To learn more about extensions, we recommend the following resources:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distance: the Dockerfile example builds a Lambda container image; building and running containers with Docker itself is covered by the docker skill.
+- Corrected from the official docs: the source says Lambda sends `Shutdown` after the Event Function has run to completion; per the Extensions API ([runtimes-extensions-api](./runtimes-extensions-api.md)) `Shutdown` is sent when the execution environment ends, while each invocation sends `Invoke`.
+- Adapted from the official docs: the official example uses `ADD my-extension.zip /opt/extensions` (Docker `ADD` copies a local `.zip` file without extracting it) and the shell-form `CMD python ./my-function.py` (the Lambda Python base image expects a handler such as `module.function`). The example here copies extracted extension files and uses `CMD ["app.handler"]`.
 
 ## Related
 

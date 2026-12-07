@@ -207,7 +207,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on alias routing with provisioned concurrency, and the borrowed CloudFormation snippet defines an alias with provisioned concurrency.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on alias routing with provisioned concurrency, and the borrowed snippet is an AWS CLI `update-alias` command that points an alias at a known-good version (the CloudFormation alias snippet is on that page too).
 
 ## Related
 

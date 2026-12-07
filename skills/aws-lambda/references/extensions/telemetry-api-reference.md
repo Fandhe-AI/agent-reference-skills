@@ -23,6 +23,7 @@ To subscribe to a telemetry stream, a Lambda extension can send a Subscribe API 
 - **Method** – `PUT`
 - **Headers**
   - `Content-Type`: `application/json`
+  - `Lambda-Extension-Identifier`: the extension identifier (UUID string) returned when the extension registered with the Extensions API (required)
 - **Request body parameters**
   - **schemaVersion**
     - Required: Yes
@@ -60,7 +61,7 @@ To subscribe to a telemetry stream, a Lambda extension can send a Subscribe API 
       {
          "buffering": {
               "maxItems": 1000,
-              "maxBytes": 256*1024,
+              "maxBytes": 262144,
               "timeoutMs": 100
          }
       }
@@ -90,6 +91,7 @@ To subscribe to a telemetry stream, a Lambda extension can send a Subscribe API 
 
 ```
 PUT http://${AWS_LAMBDA_RUNTIME_API}/2022-07-01/telemetry HTTP/1.1
+Lambda-Extension-Identifier: a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
 {
    "schemaVersion": "2025-01-29",
    "types": [
@@ -99,7 +101,7 @@ PUT http://${AWS_LAMBDA_RUNTIME_API}/2022-07-01/telemetry HTTP/1.1
    ],
    "buffering": {
         "maxItems": 1000,
-        "maxBytes": 256*1024,
+        "maxBytes": 262144,
         "timeoutMs": 100
    },
    "destination": {
@@ -137,6 +139,8 @@ Here are some additional response codes that the extension can receive:
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "samples/events_http_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_http_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/events_tcp_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_tcp_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
+- Corrected from the official docs: the source shows `"maxBytes": 256*1024`, which is not valid JSON; the bodies here use the integer `262144` (256 x 1024, the documented default and minimum).
+- Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 
 ## Related
 

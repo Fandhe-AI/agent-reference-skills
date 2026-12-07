@@ -179,13 +179,13 @@ If using AWS CloudFormation, update stack definition `FunctionVersion:!GetAtt ve
 
 ```
 alias:
- Type: AWS::Lambda::Alias
- Properties:
- FunctionName: !Ref function
-FunctionVersion: !GetAtt version.Version
- Name: BLUE
- ProvisionedConcurrencyConfig:
- ProvisionedConcurrentExecutions: 1
+  Type: AWS::Lambda::Alias
+  Properties:
+    FunctionName: !Ref function
+    FunctionVersion: !GetAtt version.Version
+    Name: BLUE
+    ProvisionedConcurrencyConfig:
+      ProvisionedConcurrentExecutions: 1
 ```
 
 ## Notes
@@ -194,6 +194,7 @@ FunctionVersion: !GetAtt version.Version
 - Corrected from the official docs: the source says "**Error:*** Specified"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
 - Corrected from the official docs: the source says "**Error:*** 'MemorySize'"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
 - Corrected from the official docs: the source says "**Error:*** Invalid"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
+- Corrected from the official docs: the source CloudFormation alias snippet lost its indentation, so `FunctionName`, `FunctionVersion`, `Name` and `ProvisionedConcurrencyConfig` sat outside `Properties` and `ProvisionedConcurrentExecutions` outside `ProvisionedConcurrencyConfig`; the nesting is restored.
 
 ## Related
 

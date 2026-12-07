@@ -53,23 +53,28 @@ For a .zip file archive, you can create an CloudFormation template to simplify t
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html
 
+Adapted (not in the official docs): `ADD` does not unpack a `.zip` file, and the shell-form `CMD` is not a handler for the Lambda base image. The extension is copied as already extracted files, and the handler is passed as a JSON array with the code placed in `${LAMBDA_TASK_ROOT}`.
+
 ```dockerfile
 FROM public.ecr.aws/lambda/python:3.11
 
-# Copy and install the app
-COPY /app /app
-WORKDIR /app
-RUN pip install -r requirements.txt
+# Copy and install the app into the task root
+COPY app.py requirements.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install -r ${LAMBDA_TASK_ROOT}/requirements.txt
 
-# Add an extension from the local directory into /opt/extensions
-ADD my-extension.zip /opt/extensions
-CMD python ./my-function.py
+# Copy an already extracted extension (unzip my-extension.zip beforehand) into /opt/extensions
+COPY extensions/ /opt/extensions/
+RUN chmod -R +x /opt/extensions
+
+# Handler as module.function in JSON array form
+CMD ["app.handler"]
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes extensions and how Lambda loads them from the `/opt/extensions` directory, and the borrowed Dockerfile adds an extension to that directory in a container image.
+- Adapted from the official docs: the official example uses `ADD my-extension.zip /opt/extensions` (Docker `ADD` copies a local `.zip` file without extracting it) and the shell-form `CMD python ./my-function.py` (the Lambda Python base image expects a handler such as `module.function`). The example here copies extracted extension files and uses `CMD ["app.handler"]`.
 
 ## Related
 

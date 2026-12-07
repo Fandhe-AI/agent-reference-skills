@@ -82,6 +82,7 @@ The following example shows a request to subscribe to the platform and function 
 
 ```
 PUT http://${AWS_LAMBDA_RUNTIME_API}/2020-08-15/logs HTTP/1.1
+Lambda-Extension-Identifier: a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
 { "schemaVersion": "2020-08-15",
   "types": [
       "platform",
@@ -417,6 +418,7 @@ The **platform.restoreRuntimeDone** log message shows whether or not the `Restor
 - Corrected from the official docs: the source says "samples/logs-api-request.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/logs-api-request.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/logs-api-tcp-response.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/logs-api-tcp-response.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/schema-2021-03-18.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/schema-2021-03-18.zip (HTTP 200 on 2026-12-07).
+- Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 
 ## Related
 

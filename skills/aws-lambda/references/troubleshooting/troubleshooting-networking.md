@@ -83,7 +83,7 @@ aws lambda create-function --function-name {{my-function}} \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on IPv6 connections from a function, and the borrowed Python code opens an IPv6 socket connection.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on IPv6 connections from a function, and the borrowed AWS CLI command creates a function with `Ipv6AllowedForDualStack=true` in its VPC configuration, which is the setting that enables IPv6 connections from the function.
 
 ## Related
 
