@@ -59,7 +59,7 @@ if __name__ == '__main__':
         print(f"Getting each item from the table {test_iterations} times, "
               f"using the DAX client.")
         # Use a with statement so the DAX client closes the cluster after completion.
-        with amazondax.AmazonDaxClient.resource(endpoint_url=args.endpoint_url, region_name='eu-west-1') as dax:
+        with amazondax.AmazonDaxClient.resource(endpoint_url=args.endpoint_url) as dax:
             test_start, test_end = get_item_test(
                 test_key_count, test_iterations, dyn_resource=dax)
     else:
@@ -73,6 +73,7 @@ if __name__ == '__main__':
 
 ## Notes
 
+- Adapted (not in the official docs): the `region_name='eu-west-1'` argument of `AmazonDaxClient.resource` is removed so that the DAX connection uses the Region of the default AWS configuration, the same as `boto3.resource('dynamodb')`; the source hard-codes eu-west-1, which fails the signature check if the cluster is in another Region (for example us-west-2 in the EC2 setup steps). Set the default Region (for example `AWS_DEFAULT_REGION`) to the Region of the cluster.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

@@ -58,6 +58,8 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 
 1. After you've set up your workspace and installed the `lib-dax` as a dependency, copy [TryDax.js](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.html) into your project.
 
+1. TryDax.js uses `import` statements (ES modules). In a new project directory, run `npm pkg set type=module` so that Node.js treats `.js` files as ES modules (or rename the file to `TryDax.mjs` and use `node TryDax.mjs` in the commands below).
+
 1. Run the program against your DAX cluster. To determine the endpoint for your DAX cluster, choose one of the following:
    - **Using the DynamoDB console** — Choose your DAX cluster. The cluster endpoint is shown on the console, as in the following example.
 
@@ -231,6 +233,7 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 
 ## Notes
 
+- Adapted (not in the official docs): the step that sets `"type": "module"` in `package.json` (or uses a `.mjs` file) is added, because TryDax.js starts with `import` and fails as CommonJS on Node.js 18.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): links to anchors of the source page that are not headings here (`#DAX...`) are written with the absolute URL of the source page; the anchors are unchanged.
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.40.1 URL is unchanged; verify the authenticity and integrity of the script before you run it.

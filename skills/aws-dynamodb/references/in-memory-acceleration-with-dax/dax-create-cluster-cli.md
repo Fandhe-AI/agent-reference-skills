@@ -96,7 +96,7 @@ In this step, you create an IAM policy and then attach that policy to an IAM rol
 
    `arn:aws:iam::123456789012:policy/DAXServicePolicyForDynamoDBAccess`
 
-1. Attach the policy to the service role. Replace {{arn}} in the following code with the actual role ARN from the previous step.
+1. Attach the policy to the service role. Replace {{arn}} in the following code with the actual policy ARN (the ARN of the policy that you created with `aws iam create-policy` in the previous step, not the role ARN).
 
    ```
    aws iam attach-role-policy \
