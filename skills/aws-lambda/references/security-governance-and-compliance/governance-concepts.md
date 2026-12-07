@@ -26,34 +26,14 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-cloud
 
 ```
 let lambda_functions = Resources.*[
-    Type == "AWS::Lambda::Function"
+    Type == "AWS::Serverless::Function"
 ]
-
-rule lambda_already_deprecated_runtime when %lambda_functions !empty {
-    %lambda_functions {
-        Properties {
-            when Runtime exists {
-                Runtime !in ["dotnetcore3.1", "nodejs12.x", "python3.6", "python2.7", "dotnet5.0", "dotnetcore2.1", "ruby2.5", "nodejs10.x", "nodejs8.10", "nodejs4.3", "nodejs6.10", "dotnetcore1.0", "dotnetcore2.0", "nodejs4.3-edge", "nodejs"] <<Lambda function is using a deprecated runtime.>>
-            }
-        }
-    }
-}
-
-rule lambda_soon_to_be_deprecated_runtime when %lambda_functions !empty {
-    %lambda_functions {
-        Properties {
-            when Runtime exists {
-                Runtime !in ["nodejs16.x", "nodejs14.x", "python3.7", "java8", "dotnet7", "go1.x", "ruby2.7", "provided"] <<Lambda function is using a runtime that is targeted for deprecation.>>
-            }
-        }
-    }
-}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-concepts.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-concepts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-cloudformation-guard.html (retrieved 2026-12-02): a CloudFormation Guard rule, a proactive control of the governance strategy.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-cloudformation-guard.html (retrieved 2026-12-02): the CloudFormation Guard query that selects `AWS::Serverless::Function` resources, part of a proactive control of the governance strategy.
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Omitted: the Topics link list (page navigation).
 

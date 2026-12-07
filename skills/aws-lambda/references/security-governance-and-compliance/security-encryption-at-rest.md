@@ -27,7 +27,7 @@ For CloudTrail examples specific to durable execution data, see [Monitoring KMS 
 
 #### Decrypt
 
-If you used a AWS KMS customer managed key to encrypt your [filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filter-criteria-encryption) object, Lambda sends a `Decrypt` request on your behalf when you try to access it in plaintext (for example, from a `ListEventSourceMappings` call). The following example event records the `Decrypt` operation:
+If you used a AWS KMS customer managed key to encrypt your [filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filter-criteria-encryption) object, Lambda sends a `Decrypt` request on your behalf when you try to access it in plaintext (for example, from a `GetEventSourceMapping` call). The following example event records the `Decrypt` operation:
 
 ```
 {
@@ -211,6 +211,7 @@ When you use a AWS KMS customer managed key to encrypt your [filter criteria](ht
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security-encryption-at-rest.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "ListEventSourceMappings"; https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filter-criteria-encryption (retrieved 2026-12-08) states that the plaintext filter criteria can be viewed with a `GetEventSourceMapping` API call with `kms:Decrypt` permissions, and that Lambda redacts the `FilterCriteria` field in the response of `ListEventSourceMappings` calls (it displays as `null`).
 
 ## Related
 

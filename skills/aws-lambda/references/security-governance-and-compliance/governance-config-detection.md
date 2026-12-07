@@ -43,40 +43,6 @@ Let's understand the rule syntax and structure:
 
 AWS Config gathers configuration data and stores that data in Amazon Simple Storage Service (Amazon S3) buckets. You can use [Amazon Athena](https://aws.amazon.com/athena/) to query this data directly from your S3 buckets. With Athena, you can aggregate this data at the organizational level, generating a holistic view of your resource configurations across all your accounts. To set up aggregation of resource configuration data, see [Visualizing AWS Config data using Athena and AWS Quick](https://aws.amazon.com/blogs/mt/visualizing-aws-config-data-using-amazon-athena-and-amazon-quicksight/) on the AWS Cloud Operations and Management blog.
 
-The following is a sample Athena query to identify all Lambda functions using a particular layer ARN:
-
-```
-WITH unnested AS (
-    SELECT
-      item.awsaccountid AS account_id,
-      item.awsregion AS region,
-      item.configuration AS lambda_configuration,
-      item.resourceid AS resourceid,
-      item.resourcename AS resourcename,
-      item.configuration AS configuration,
-      json_parse(item.configuration) AS lambda_json
-    FROM
-      default.aws_config_configuration_snapshot,
-      UNNEST(configurationitems) as t(item)
-    WHERE
-      "dt" = 'latest'
-      AND item.resourcetype = 'AWS::Lambda::Function'
-  )
-  
-  SELECT DISTINCT
-    region as Region,
-    resourcename as FunctionName,
-    json_extract_scalar(lambda_json, '$.memorySize') AS memory_size,
-    json_extract_scalar(lambda_json, '$.timeout') AS timeout,
-    json_extract_scalar(lambda_json, '$.version') AS version
-  FROM
-    unnested
-  WHERE
-    lambda_configuration LIKE '%arn:aws:lambda:us-east-1:111122223333:layer:AnyGovernanceLayer:24%'
-```
-
-Here are results from the query:
-
 With the AWS Config data aggregated across the organization, you can then create a dashboard using [AWS Quick](https://aws.amazon.com/quicksight/). By importing your Athena results into Quick, you can visualize how well your Lambda functions adhere to the layer version rule. This dashboard can highlight compliant and non-compliant resources, which helps you to determine your enforcement policy, as outlined in the [next section](https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html#governance-config-detective-implement). The following image is an example dashboard that reports on the distribution of layer versions applied to functions within the organization.
 
 ### Phase 3: Implement and enforce
@@ -87,6 +53,7 @@ You can now optionally pair your layer version rule that you created in [phase 1
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 3 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Omitted: the sample Athena query that identifies Lambda functions using a particular layer ARN, with its introducing sentence and "Here are results from the query:", because its `LIKE '%...:layer:AnyGovernanceLayer:24%'` condition also matches other layer versions such as `:240`; an exact match would need code that is not in the source.
 - Corrected from the official docs: the source says "`some configuration.layers[*].arn != CONFIG_RULE_PARAMETERS.OldLayerArn` checks if any of the Lambda layer ARNs do not match the `OldLayerArn` value. If they do not match"; https://docs.aws.amazon.com/cfn-guard/latest/ug/query-and-filtering.html (retrieved 2026-12-08) states that "By default, Guard evaluates that all values returned as a result of the query are matched against checks" and that "The `some` keyword tells Guard to ensure that one or more values from the resultant query match the check", so with `some` a function that uses the old layer together with another layer passes. The `some` keyword was removed from the rule (see the Adapted line above it) and the description of the assertion was changed to match.
 - Mechanical change (MD051): the in-page fragment links (`#governance-config-detective-implement`, `#governance-config-detective-identify`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html#<fragment>); the wording is unchanged.
 

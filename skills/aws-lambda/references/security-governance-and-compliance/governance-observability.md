@@ -65,43 +65,19 @@ As the landscape of serverless infrastructure continually evolves, it's essentia
 
 In conclusion, while tools and technologies provide robust capabilities to detect and flag potential issues, the human element—understanding, communication, training, and documentation— remains pivotal. Together, they form a potent combination to ensure that your Lambda functions and broader infrastructure remain compliant, secure, and optimized for your business needs.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html
 
 ```
-WITH unnested AS (
-    SELECT
-      item.awsaccountid AS account_id,
-      item.awsregion AS region,
-      item.configuration AS lambda_configuration,
-      item.resourceid AS resourceid,
-      item.resourcename AS resourcename,
-      item.configuration AS configuration,
-      json_parse(item.configuration) AS lambda_json
-    FROM
-      default.aws_config_configuration_snapshot,
-      UNNEST(configurationitems) as t(item)
-    WHERE
-      "dt" = 'latest'
-      AND item.resourcetype = 'AWS::Lambda::Function'
-  )
-  
-  SELECT DISTINCT
-    region as Region,
-    resourcename as FunctionName,
-    json_extract_scalar(lambda_json, '$.memorySize') AS memory_size,
-    json_extract_scalar(lambda_json, '$.timeout') AS timeout,
-    json_extract_scalar(lambda_json, '$.version') AS version
-  FROM
-    unnested
-  WHERE
-    lambda_configuration LIKE '%arn:aws:lambda:us-east-1:111122223333:layer:AnyGovernanceLayer:24%'
+aws lambda tag-resource \
+--resource arn:aws:lambda:{{us-east-2:123456789012:resource-type:my-resource}} \
+--tags {{Department}}={{Marketing}},{{CostCenter}}={{1234ABCD}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 6 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html (retrieved 2026-12-02): the sample Athena query over the AWS Config configuration snapshot that identifies Lambda functions using a particular layer ARN; this page expands on the AWS Config data queries of that page.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html (retrieved 2026-12-02): the `aws lambda tag-resource` command; it applies tags such as the owner, environment, and application tags of the tagging strategy in "Addressing the observability findings".
 - Omitted: the sample Athena query under "Visibility into Lambda configurations" and the two paragraphs that introduce and describe it, because the source query does not run as written (no commas after the `version` and `vpcConfig` columns, and the `tags` column is selected but not defined in the `unnested` CTE); making it work would need code that is not in the source (decision 2026-12-06).
 - Mechanical change (MD051): the in-page fragment links (`#governance-observability-addressing`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html#<fragment>); the wording is unchanged.
 
