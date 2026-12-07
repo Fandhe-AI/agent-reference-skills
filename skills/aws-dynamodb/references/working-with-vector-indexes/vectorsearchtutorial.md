@@ -211,17 +211,27 @@ Amazon Bedrock applies request rate quotas to `InvokeModel`. If you modify this 
 
    ```
    for f in batch-*.json; do
-       cp "$f" pending.json
+       cp "$f" "pending-$f"
+       left=1
        for attempt in 1 2 3 4 5; do
-           aws dynamodb batch-write-item \
-               --request-items file://pending.json \
-               --output json > resp.json
-           left=$(jq '(.UnprocessedItems.Products // []) | length' resp.json)
+           if ! aws dynamodb batch-write-item \
+               --request-items "file://pending-$f" \
+               --output json > "resp-$f"; then
+               echo "$f attempt $attempt: CLI call failed; keeping pending-$f for resubmission" >&2
+               exit 1
+           fi
+           left=$(jq '(.UnprocessedItems.Products // []) | length' "resp-$f") || exit 1
            echo "$f attempt $attempt: unprocessed=$left"
            [ "$left" -eq 0 ] && break
-           jq '.UnprocessedItems' resp.json > pending.json
+           jq '.UnprocessedItems' "resp-$f" > "pending-$f.next" || exit 1
+           mv "pending-$f.next" "pending-$f"
            sleep 2
        done
+       if [ "$left" -ne 0 ]; then
+           echo "$f: $left items still unprocessed after 5 attempts; stopping. Resubmit pending-$f before continuing." >&2
+           exit 1
+       fi
+   done
    done
    ```
 
