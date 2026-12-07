@@ -52,9 +52,11 @@ rest_catalog = load_catalog(
 
 To use the Amazon S3 Tables Iceberg REST endpoint with Spark, specify the following application configuration properties, replacing the {{placeholder values}} with the information for your Region and table bucket.
 
+Adapted (not in the official docs): `org.apache.iceberg:iceberg-aws-bundle:1.4.1` (same version as `iceberg-spark-runtime`) is added to `--packages`, because it provides `S3FileIO` and the SigV4 signing classes that the AWS SDK `bundle` does not.
+
 ```
 spark-shell \
-  --packages "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.4.1,software.amazon.awssdk:bundle:2.20.160,software.amazon.awssdk:url-connection-client:2.20.160" \
+  --packages "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.4.1,org.apache.iceberg:iceberg-aws-bundle:1.4.1,software.amazon.awssdk:bundle:2.20.160,software.amazon.awssdk:url-connection-client:2.20.160" \
   --master "local[*]" \
   --conf "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions" \
   --conf "spark.sql.defaultCatalog=spark_catalog" \
@@ -130,6 +132,7 @@ The following table contains the supported Iceberg REST APIs and how they corres
 
 ## Notes
 
+- Adapted (not in the official docs): the Spark example adds `org.apache.iceberg:iceberg-aws-bundle:1.4.1` (Maven Central, same version as `iceberg-spark-runtime`) for `S3FileIO` and SigV4 signing; the source lists only the AWS SDK `bundle` and `url-connection-client`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-open-source.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-open-source.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
