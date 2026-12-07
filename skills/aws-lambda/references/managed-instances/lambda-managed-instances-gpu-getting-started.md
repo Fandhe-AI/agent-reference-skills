@@ -106,30 +106,6 @@ When you set these parameters, keep the following in mind:
 - **Ephemeral storage** – Set `--ephemeral-storage` (`/tmp`) large enough for your workload's storage needs. GPU-accelerated functions run on EC2 instances with NVMe-backed storage, included at no additional charge. The default is 512 MB and the maximum is 32,768 MB. For more information, see the [Limits](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu.html#lambda-managed-instances-gpu-limits) section.
 - **Memory size** – Set `--memory-size` to the host memory your function requires. Lambda reserves part of each instance's system memory for management operations. Choose an instance type with enough memory for your function plus this reserved portion.
 
-### Step 4: Publish and invoke
-
-As with other functions on Lambda Managed Instances, publish a version to deploy your GPU-accelerated function to your capacity provider. This example uses `$LATEST.PUBLISHED`, which deploys your latest code without numbered versions. For workloads that require controlled rollouts, or whose invocations run for many minutes, you can use numbered versions with [weighted aliases](https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html) to shift traffic between versions. For more information about deployment best practices, see [Deployment best practices for GPU-accelerated functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-best-practices.html#lambda-managed-instances-gpu-best-practices-deployments).
-
-> [!NOTE]
-> Lambda maintains GPU capacity for each active version. To free capacity for new versions, delete or deactivate versions you no longer use.
-
-```bash
-aws lambda publish-version --function-name my-gpu-function --publish-to LATEST_PUBLISHED
-```
-
-After the publish operation completes and the version is active, invoke your function:
-
-```bash
-aws lambda invoke \
-  --function-name my-gpu-function \
-  --cli-binary-format raw-in-base64-out \
-  --payload '{}' \
-  response.json
-```
-
-> [!NOTE]
-> The command does not specify a version. When you invoke a function on Lambda Managed Instances without a version or alias, Lambda invokes the `$LATEST.PUBLISHED` version.
-
 ### Clean up
 
 To avoid incurring charges, delete the resources you created:
@@ -158,7 +134,7 @@ To avoid incurring charges, delete the resources you created:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
-- Caution: `publish-version` runs after the function is created with `create-function`. https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that "The following operations fail while function creation is pending" and that, while an update is in progress (`"LastUpdateStatus": "InProgress"`), "The following operations fail", listing [PublishVersion](https://docs.aws.amazon.com/lambda/latest/api/API_PublishVersion.html) in both lists. The function must reach the `Active` state (after an update, `LastUpdateStatus` `Successful`) before you run `publish-version`.
+- Omitted: "Step 4: Publish and invoke" (its text, the `aws lambda publish-version` and `aws lambda invoke` examples and the note on unqualified invocation), because a review raised as P0 that it runs `publish-version` right after the function is created in Step 3; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) lists `PublishVersion` among the operations that "fail while function creation is pending". The invoke step depends on the published version, so it is omitted with it.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 

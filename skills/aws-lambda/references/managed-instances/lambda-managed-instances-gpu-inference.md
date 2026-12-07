@@ -93,51 +93,6 @@ aws lambda create-function \
   --capacity-provider-config '{"LambdaManagedInstancesCapacityProviderConfig":{"CapacityProviderArn":"arn:aws:lambda:us-east-2:111122223333:capacity-provider:my-gpu-capacity-provider","ExecutionEnvironmentMemoryGiBPerVCpu":4}}'
 ```
 
-#### Step 3: Publish the function and invoke the function
-
-Publish the function to `$LATEST.PUBLISHED`. Publishing runs the initialization code: Lambda pulls the image, the image starts the vLLM server, and the server loads the model. The version becomes `Active` when the server is ready. Loading the model from Amazon S3 is faster than downloading it from a third-party source during initialization.
-
-Using AWS CLI:
-
-```bash
-aws lambda publish-version --function-name my-gpu-function --publish-to LATEST_PUBLISHED
-
-aws lambda get-function-configuration \
-  --function-name my-gpu-function \
-  --qualifier '$LATEST.PUBLISHED' \
-  --query State
-```
-
-When the state is `Active`, invoke the function. The unqualified function name invokes `$LATEST.PUBLISHED`. The event is an OpenAI chat completion request. The handler forwards a request that contains `messages` to the server's `/v1/chat/completions` endpoint, and a request that contains `prompt` to `/v1/completions`.
-
-```bash
-aws lambda invoke \
-  --function-name my-gpu-function \
-  --cli-binary-format raw-in-base64-out \
-  --payload '{"messages":[{"role":"user","content":"Explain what a GPU does in one sentence."}],"max_tokens":64}' \
-  response.json
-
-cat response.json
-```
-
-The response is the server's OpenAI-compatible response. Its `model` field is the value of `MODEL_ID`, here the `s3://` prefix. To return a stable model name instead, set the `SERVED_MODEL_NAME` environment variable; the handler then uses it as the default and the server reports it.
-
-```json
-{
-  "id": "chatcmpl-...",
-  "model": "s3://amzn-s3-demo-bucket/models/Qwen2.5-1.5B-Instruct/",
-  "choices": [
-    {
-      "message": {"role": "assistant", "content": "A GPU performs many simple calculations in parallel, ..."},
-      "finish_reason": "stop"
-    }
-  ],
-  "usage": {"prompt_tokens": 17, "completion_tokens": 24, "total_tokens": 41}
-}
-```
-
-If your request includes tools, the server needs a tool call parser to choose a tool itself. Set `VLLM_SERVER_ARGS` to `--enable-auto-tool-choice --tool-call-parser <parser>` with the parser for your model, and the server accepts `tool_choice` set to `auto` or omitted. Without these flags, set `tool_choice` to `required` or to the name of a tool; requests with `auto` or no `tool_choice` fail.
-
 ### Configuration
 
 The images expose the server's settings as environment variables prefixed with `VLLM_` for vLLM and `SGLANG_` for SGLang, for example `VLLM_GPU_MEM_UTIL` and `VLLM_MAX_MODEL_LEN`, or `SGLANG_MEM_FRACTION` and `SGLANG_MAX_TOTAL_TOKENS`. The following table lists common variables. For the full list and their defaults, see the vLLM and SGLang sections of [GPU base images](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-base-images.html). For the models tested with each image, see the [vLLM supported models](https://aws.github.io/deep-learning-containers/vllm/models/) and [SGLang supported models](https://aws.github.io/deep-learning-containers/sglang/models/) lists on the GitHub website. Other models supported by vLLM or SGLang, including embedding, audio-language, and vision-language models, should also work.
@@ -177,7 +132,7 @@ aws lambda delete-capacity-provider --capacity-provider-name my-gpu-capacity-pro
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-inference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-inference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the "Customize request handling with your own handler" section (Sample Dockerfile, Sample Handlers and Steps 4 and 5) and the last sentence of the introduction, which announces that section, because a review raised as P0 that the sample handler's `requests` timeout does not keep the request within the invocation deadline, and that Step 5 runs `publish-version` right after `update-function-code`; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that `PublishVersion` fails while `LastUpdateStatus` is `InProgress`. Fixing either would need code or steps that are not in the source.
-- Caution: Step 3 runs `publish-version` after the function is created in Step 2. https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that "The following operations fail while function creation is pending" and that, while an update is in progress (`"LastUpdateStatus": "InProgress"`), "The following operations fail", listing [PublishVersion](https://docs.aws.amazon.com/lambda/latest/api/API_PublishVersion.html) in both lists. The function must reach the `Active` state (after an update, `LastUpdateStatus` `Successful`) before you run `publish-version`.
+- Omitted: "Step 3: Publish the function and invoke the function" (its text, the `publish-version` / `get-function-configuration` / `invoke` examples, the sample response and the paragraphs on the response and on tool call parsers), because a review raised as P0 that it runs `publish-version` right after the function is created in Step 2; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) lists `PublishVersion` among the operations that "fail while function creation is pending". The invoke and response parts depend on the published version, so they are omitted with it.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 

@@ -266,19 +266,6 @@ This command creates a capacity provider with the following configuration:
    - **Ephemeral storage** – 512 MB
    - **Capacity provider** – Links to the capacity provider you created
 
-#### Step 5: Publish a function version
-
-To run your function on Lambda Managed Instances, you must publish a version.
-
-**To publish a function version**
-
-```bash
-aws lambda publish-version \
-  --function-name my-managed-instance-function
-```
-
-This command publishes version 1 of your function and deploys it to the capacity provider.
-
 #### Clean up
 
 To avoid incurring charges, delete the resources you created:
@@ -324,7 +311,7 @@ To avoid incurring charges, delete the resources you created:
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: "Step 6: Invoke your function" (its text and the `aws lambda invoke` example), because a review raised twice as P0 that it invokes version 1 right after `publish-version`; https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html (retrieved 2026-12-02) states that Lambda "starts three execution environments before your function version becomes `Active`", and waiting for that state would need a step that is not in the source.
 - Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
-- Caution: Step 5 runs `publish-version` after the function is created in Step 4. https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that "The following operations fail while function creation is pending" and that, while an update is in progress (`"LastUpdateStatus": "InProgress"`), "The following operations fail", listing [PublishVersion](https://docs.aws.amazon.com/lambda/latest/api/API_PublishVersion.html) in both lists. The function must reach the `Active` state (after an update, `LastUpdateStatus` `Successful`) before you run `publish-version`.
+- Omitted: "Step 5: Publish a function version" (its text and the `aws lambda publish-version` example), because a review raised as P0 that it runs `publish-version` right after the function is created in Step 4; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) lists `PublishVersion` among the operations that "fail while function creation is pending".
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 
 ## Related
