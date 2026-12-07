@@ -10,7 +10,7 @@ The `/rewind` command goes back to a previous state in the conversation and, opt
 
 Type `/rewind` into the input prompt and press Enter (or press `Esc` twice):
 
-```
+```text
 /rewind
 ```
 

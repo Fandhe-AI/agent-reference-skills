@@ -36,5 +36,5 @@ contextManagement.historyWindow.maxTokens
 
 ## Related
 
-- [model](https://geminicli.com/docs/reference/configuration)
+- [model](./settings-model.md)
 - [experimental](./settings-experimental.md)

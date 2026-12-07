@@ -196,8 +196,8 @@ For `apiKey` and `http` auth types, secret values (`key`, `token`, `username`, `
 - Agent card fetching: the card is first fetched without authentication; if the endpoint returns `401` or `403`, the fetch is retried with the configured auth headers.
 - This is Gemini CLI's remote agent authentication; it is distinct from authentication in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/core/remote-agents (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Remote subagents](./remote-agents.md)
+- [Subagents](./subagents.md)

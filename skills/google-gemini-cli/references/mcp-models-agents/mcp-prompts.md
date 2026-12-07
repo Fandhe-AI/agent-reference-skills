@@ -59,13 +59,17 @@ This can be included in `settings.json` under `mcpServers` with:
 
 Once a prompt is discovered, you can invoke it using its name as a slash command. The CLI will automatically handle parsing arguments.
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /poem-writer --title="Gemini CLI" --mood="reverent"
 ```
 
 or, using positional arguments:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /poem-writer "Gemini CLI" reverent
 ```
 
@@ -73,6 +77,7 @@ or, using positional arguments:
 
 - When you run this command, Gemini CLI executes the `prompts/get` method on the MCP server with the provided arguments. The server is responsible for substituting the arguments into the prompt template and returning the final prompt text. The CLI then sends this prompt to the model for execution.
 - MCP prompt slash commands are specific to Gemini CLI; Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage) handle MCP prompts differently.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related

@@ -8,20 +8,6 @@ Uninstall methods depending on how the CLI was run or installed: npx, global npm
 
 ## Signature / Usage
 
-npx cache (macOS / Linux):
-
-```bash
-# The path is typically ~/.npm/_npx
-rm -rf "$(npm config get cache)/_npx"
-```
-
-npx cache (Windows PowerShell):
-
-```powershell
-# The path is typically $env:LocalAppData\npm-cache\_npx
-Remove-Item -Path (Join-Path $env:LocalAppData "npm-cache\_npx") -Recurse -Force
-```
-
 Global npm install:
 
 ```bash
@@ -45,6 +31,7 @@ sudo port uninstall gemini-cli
 - npx runs packages from a temporary cache without a permanent installation. To "uninstall", clear the `_npx` directory inside your npm cache folder (find it with `npm config get cache`); this removes gemini-cli and any other packages previously executed with npx.
 - `npm uninstall -g` completely removes the package from your system.
 - Gemini CLI (`gemini`) is separate from Claude Code, OpenAI Codex, and OpenCode installs (anthropic-claude-code-* / openai-codex / opencode-usage skills).
+- Omitted: the source's npx "uninstall" deletes the whole npx cache (`rm -rf "$(npm config get cache)/_npx"`, or `Remove-Item ... "npm-cache\_npx" -Recurse -Force` on Windows), which removes every package ever run with npx, not only Gemini CLI, so the commands are not shown. A CLI run with npx has no permanent install; nothing needs to be removed to stop using it.
 - Source: https://geminicli.com/docs/resources/uninstall (v0.72.1, retrieved 2026-12-07)
 
 ## Related

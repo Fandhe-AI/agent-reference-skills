@@ -8,13 +8,17 @@ Gemini CLI uses JSON settings files for persistent configuration. There are four
 
 ## Signature / Usage
 
-```text
-https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json
+Each settings file is a JSON object grouped by category. For example, this `settings.json` opts out of usage statistics; snippet taken from https://geminicli.com/docs/reference/configuration (Usage statistics):
+
+```json
+{
+  "privacy": {
+    "usageStatisticsEnabled": false
+  }
+}
 ```
 
-JSON-aware editors can use autocomplete and validation by pointing to the generated schema at `schemas/settings.schema.json` in this repository. When working outside the repo, reference the hosted schema at the URL above.
-
-Snippet taken from https://geminicli.com/docs/reference/configuration (the URL appears in the source as inline code).
+JSON-aware editors can use autocomplete and validation by pointing to the generated schema at `schemas/settings.schema.json` in this repository. When working outside the repo, reference the hosted schema at `https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json`.
 
 ### Locations
 

@@ -159,8 +159,8 @@ Remote subagents are enabled by default. To disable them, set `enableAgents` to 
 - A2A remote agents here are Gemini CLI's own mechanism; they are distinct from subagents in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - The settings tables in the configuration reference (https://geminicli.com/docs/reference/configuration) and the settings page (https://geminicli.com/docs/cli/settings) do not list `general.proxy`; it is reproduced as written on this page.
 - Source: https://geminicli.com/docs/core/remote-agents (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Remote agent authentication](./remote-agents-auth.md)
+- [Subagents](./subagents.md)

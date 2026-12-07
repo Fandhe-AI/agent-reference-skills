@@ -74,10 +74,10 @@ gemini --approval-mode plan -p "Analyze telemetry and suggest improvements"
 - Automatic model routing and customization (policies, skills, hooks, custom plan directory) are covered in the Plan Mode customization page.
 - Gemini CLI's Plan Mode is distinct from plan mode in Claude Code (anthropic-claude-code-*), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/cli/plan-mode (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Plan Mode customization](./plan-mode-customization.md)
 - [Model steering](./model-steering.md)
+- [Subagents](./subagents.md)
 - [MCP resource tools](./mcp-resources.md)

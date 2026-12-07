@@ -10,7 +10,7 @@ The `/model` command opens a dialog to configure the model used by Gemini CLI: P
 
 Use the following command in Gemini CLI:
 
-```
+```text
 /model
 ```
 
@@ -33,9 +33,9 @@ Running this command will open a dialog with your options. You can also use the 
   - Switch to Flash or Flash-Lite if you need faster results (for example, converting a JSON object to a YAML string).
 - The Gemini API itself and the Google GenAI SDK are covered by the google-gemini-api skill; this page covers only the Gemini CLI model selector.
 - Source: https://geminicli.com/docs/cli/model (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Model routing](./model-routing.md)
 - [Model steering](./model-steering.md)
+- [Subagents](./subagents.md)

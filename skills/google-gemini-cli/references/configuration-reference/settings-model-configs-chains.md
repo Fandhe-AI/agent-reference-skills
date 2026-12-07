@@ -213,5 +213,5 @@ Default value of `modelConfigs.modelChains`:
 
 ## Related
 
-- [modelConfigs resolutions](https://geminicli.com/docs/reference/configuration)
-- [model](https://geminicli.com/docs/reference/configuration)
+- [modelConfigs resolutions](./settings-model-configs-resolutions.md)
+- [model](./settings-model.md)

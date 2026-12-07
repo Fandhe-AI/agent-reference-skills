@@ -135,4 +135,7 @@ Container sandboxes (Docker / Podman): Chrome is not available inside the contai
 - macOS seatbelt (`sandbox-exec`): `persistent` and `isolated` session modes are forced to `isolated` with `headless` enabled to avoid permission errors. If `sessionMode` is set to `existing`, no override is applied.
 - This browser agent is a Gemini CLI built-in subagent, distinct from browser tooling in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/core/subagents (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
+
+## Related
+
+- [Subagents](./subagents.md)

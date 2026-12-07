@@ -69,5 +69,5 @@ Reload server tools:
 
 ## Related
 
-- web-tools.md (https://geminicli.com/docs/cli/tutorials/web-tools; added to this skill in a later split PR)
+- [web-tools.md](./web-tools.md)
 - [skills-getting-started.md](./skills-getting-started.md)

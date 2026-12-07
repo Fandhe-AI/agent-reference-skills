@@ -38,7 +38,7 @@ skills/google-gemini-cli/
   references/
     get-started/                  # 6 ページ: overview, quickstart, installation, authentication, gemini-3, cli-cheatsheet
       README.md
-    tutorials/                    # 10 / 11 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    tutorials/                    # 11 ページ: file-management, memory-management, shell-commands, automation, mcp-setup ほか
       README.md
     features/                     # 16 ページ: headless-mode, sandbox, checkpointing, rewind, ACP, IDE 連携, telemetry ほか
       README.md
@@ -58,6 +58,37 @@ skills/google-gemini-cli/
       README.md
     releases/                     # 12 ページ: overview, stable-latest, preview-release, announcements-*
       README.md
+  samples/                        # 14 ファイル
+    README.md
+    headless-piping-and-scripts.md
+    headless-json-output.md
+    smart-commit-shell-function.md
+    github-actions-extension-release.md
+    mcp-github-server-docker.md
+    mcp-transports-and-cli.md
+    custom-command-toml.md
+    agent-skill-creation.md
+    policy-engine-rules.md
+    gemini-md-context.md
+    sandbox-docker.md
+    enterprise-system-settings.md
+    hooks-block-secrets.md
+    extension-creation.md
+  scripts/                        # 13 ファイル
+    README.md
+    install.md
+    authentication.md
+    cli-flags.md
+    headless.md
+    mcp.md
+    extensions.md
+    skills.md
+    hooks.md
+    sandbox.md
+    telemetry-enterprise.md
+    development.md
+    uninstall.md
+    local-model-routing.md
 ```
 
 各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
@@ -69,7 +100,7 @@ skills/google-gemini-cli/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
-4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く
 
 ## タスク → カテゴリ マッピング
 
@@ -77,8 +108,8 @@ skills/google-gemini-cli/
 |--------|---------|------------|
 | 保守モードの告知・ドキュメント全体の構成・Gemini 3 の利用を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | インストール・認証（Google ログイン / API キー / Vertex AI）・CLI チートシートを確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
-| ファイル操作・メモリ・シェル実行・セッション再開・Web ツール・MCP 設定を手順で学びたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
-| タスク計画 (write_todos)・Plan Mode とステアリング・headless 自動化を手順で学びたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
+| ファイル操作・メモリ・シェル実行・セッション再開・Web ツール・MCP 設定を手順で学びたい | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
+| タスク計画 (write_todos)・Plan Mode とステアリング・headless 自動化を手順で学びたい | tutorials | [references/tutorials/README.md](references/tutorials/README.md) |
 | headless mode・ACP mode・sandbox・checkpointing・`/rewind` を使いたい | features | [references/features/README.md](references/features/README.md) |
 | IDE 連携・Git worktrees・通知・トークンキャッシュ・telemetry を設定したい | features | [references/features/README.md](references/features/README.md) |
 | extensions（gemini-extension.json・公開・設定）を作る・管理したい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
@@ -94,7 +125,5 @@ skills/google-gemini-cli/
 | FAQ・クォータと料金・利用規約とプライバシー・トラブルシュート・終了コード・アンインストールを確認したい | resources | [references/resources/README.md](references/resources/README.md) |
 | ソースからのビルド・テスト・リリースプロセス・コントリビュート手順を知りたい | development | [references/development/README.md](references/development/README.md) |
 | 版ごとの変更・破壊的変更・非推奨・stable / preview の状況を確認したい | releases | [references/releases/README.md](references/releases/README.md) |
-
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `tutorials`。
+| 典型的な使い方・設定例（headless・MCP・hooks・policy・extension・sandbox）を知りたい | samples | [samples/README.md](samples/README.md) |
+| インストール・認証・CLI フラグ・各種管理コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

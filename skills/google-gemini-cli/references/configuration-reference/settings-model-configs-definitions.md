@@ -209,4 +209,4 @@ Default value of `modelConfigs.modelDefinitions`:
 ## Related
 
 - [modelConfigs aliases and overrides](./settings-model-configs-aliases.md)
-- [modelConfigs resolutions](https://geminicli.com/docs/reference/configuration)
+- [modelConfigs resolutions](./settings-model-configs-resolutions.md)

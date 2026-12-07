@@ -40,7 +40,9 @@ The CLI will automatically:
 
 Use the `/mcp auth` command to manage OAuth authentication:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 # List servers requiring authentication
 /mcp auth
 
@@ -167,6 +169,7 @@ Setup instructions:
   - When you configure `issuer` explicitly in `settings.json` and Gemini CLI doesn't discover authorization server metadata, the callback redirect must include the `iss` parameter. To accept callbacks without `iss` for such a server, set `authorizationResponseIssParameterSupported` to `false` in the `oauth` configuration.
 - Token management: OAuth tokens are stored securely in `~/.gemini/mcp-oauth-tokens.json`, refreshed when expired (if refresh tokens are available), validated before each connection attempt, and cleaned up when invalid or expired.
 - This is the Gemini CLI MCP client; OAuth handling for MCP in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage) is documented separately.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related

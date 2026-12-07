@@ -48,4 +48,4 @@ my-extension/
 
 - [extension-manifest.md](./extension-manifest.md)
 - [agent-skills-overview.md](./agent-skills-overview.md)
-- [hooks-overview.md](https://geminicli.com/docs/hooks)
+- [hooks-overview.md](./hooks-overview.md)

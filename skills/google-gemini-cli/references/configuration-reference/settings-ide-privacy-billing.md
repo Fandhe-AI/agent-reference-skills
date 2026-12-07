@@ -33,5 +33,5 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (Example `
 
 ## Related
 
-- [usage-statistics](https://geminicli.com/docs/reference/configuration)
-- [telemetry](https://geminicli.com/docs/reference/configuration)
+- [usage-statistics](./usage-statistics.md)
+- [telemetry](./settings-telemetry.md)

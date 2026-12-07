@@ -56,4 +56,4 @@ Gemini CLI loads extensions from `<home>/.gemini/extensions`; each extension mus
 
 - [extension-settings.md](./extension-settings.md)
 - [extension-contents.md](./extension-contents.md)
-- [extension-variables.md](https://geminicli.com/docs/extensions/reference#variables)
+- [extension-variables.md](./extension-variables.md)

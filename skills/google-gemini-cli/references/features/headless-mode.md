@@ -8,10 +8,10 @@ Headless mode provides a programmatic interface to Gemini CLI, returning structu
 
 ## Signature / Usage
 
-Headless mode is triggered when the CLI is run in a non-TTY environment or when providing a query with the `-p` (or `--prompt`) flag. Specify the output format with the `--output-format` flag:
+Headless mode is triggered when the CLI is run in a non-TTY environment or when providing a query with the `-p` (or `--prompt`) flag. Specify the output format with the `--output-format` flag. Snippet taken from https://geminicli.com/docs/cli/tutorials/automation (the "Extract data" step of the structured JSON script):
 
-```
---output-format
+```bash
+gemini --output-format json "Return a raw JSON object with keys 'version' and 'deps' from @package.json" | jq -r '.response' > data.json
 ```
 
 ## Options / Props
@@ -57,7 +57,9 @@ Returns a stream of newline-delimited JSON (JSONL) events.
 
 - The exact `--output-format` values are not listed on this page; see the CLI reference in the official docs.
 - Gemini CLI headless mode is distinct from Claude Code headless (anthropic-claude-code-deploy), OpenAI Codex non-interactive mode (openai-codex) and OpenCode (opencode-usage) CLI modes.
+- The example passes the prompt as a positional argument; the automation tutorial states that positional arguments without `-p` default to interactive mode unless the input or output is piped or redirected, as it is here (`| jq`).
 - Source: https://geminicli.com/docs/cli/headless (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/tutorials/automation (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

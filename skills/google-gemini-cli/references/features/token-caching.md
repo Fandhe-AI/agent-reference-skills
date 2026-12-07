@@ -10,7 +10,7 @@ Gemini CLI optimizes API costs through token caching when using API key authenti
 
 View token usage and cached token savings with the `/stats` command; cached tokens are displayed when available:
 
-```
+```text
 /stats
 ```
 

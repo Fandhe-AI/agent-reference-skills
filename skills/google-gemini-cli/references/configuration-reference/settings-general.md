@@ -58,4 +58,4 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (Example `
 ## Related
 
 - [command-line-arguments](./command-line-arguments.md)
-- [ui](https://geminicli.com/docs/reference/configuration)
+- [ui](./settings-ui.md)

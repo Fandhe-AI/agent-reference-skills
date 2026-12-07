@@ -46,6 +46,6 @@ Building a custom sandbox with `BUILD_SANDBOX` is only supported when running Ge
 
 ## Related
 
-- [tools](https://geminicli.com/docs/reference/configuration)
+- [tools](./settings-tools.md)
 - [environment-variables](./environment-variables.md)
 - [command-line-arguments](./command-line-arguments.md)

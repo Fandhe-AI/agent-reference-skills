@@ -129,7 +129,9 @@ Enable telemetry:
 
 Use hook panel:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /hooks panel
 ```
 
@@ -143,6 +145,7 @@ Use hook panel:
 - Hook execution is logged when `telemetry.logPrompts` is enabled.
 - `/hooks panel` shows execution status and recent output: execution counts, recent successes/failures, error messages, execution timing.
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
 
 ## Related

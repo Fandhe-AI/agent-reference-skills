@@ -340,5 +340,5 @@ Default value of `modelConfigs.aliases`:
 ## Related
 
 - [modelConfigs model definitions](./settings-model-configs-definitions.md)
-- [modelConfigs resolutions and chains](https://geminicli.com/docs/reference/configuration)
-- [model](https://geminicli.com/docs/reference/configuration)
+- [modelConfigs resolutions and chains](./settings-model-configs-resolutions.md)
+- [model](./settings-model.md)

@@ -8,7 +8,9 @@ Agent Skills extend Gemini CLI with on-demand expertise, procedural workflows, a
 
 ## Signature / Usage
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /skills list
 ```
 
@@ -36,6 +38,7 @@ Discovery tiers (lowest to highest precedence):
 - Benefits: shared expertise, repeatable workflows, resource bundling, progressive disclosure (only name and description are loaded initially).
 - `/skills disable` and `/skills enable` default to the `user` scope. Use `--scope workspace` for workspace-specific settings.
 - Gemini CLI's Agent Skills are a separate implementation from Claude Code Agent Skills (anthropic-claude-code-extend), OpenAI Codex skills (openai-codex), OpenCode skills (opencode-usage), and Google Antigravity skills.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/cli/skills (v0.72.1, retrieved 2026-12-07)
 
 ## Related

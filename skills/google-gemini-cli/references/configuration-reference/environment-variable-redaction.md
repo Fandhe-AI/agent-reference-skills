@@ -52,12 +52,12 @@ You can customize this behavior in your `settings.json` file:
 ## Notes
 
 - Source inconsistency: the Environment variable redaction section says Gemini CLI "automatically redacts" potential secrets and configures `security.allowedEnvironmentVariables` / `security.blockedEnvironmentVariables`, while the settings table of the same document lists `security.environmentVariableRedaction.enabled` (default `false`), `.allowed` and `.blocked`, and the hooks best practices page says "Environment redaction is currently **OFF by default**" and enables it with `security.environmentVariableRedaction.enabled: true`. The `security.allowedEnvironmentVariables` / `security.blockedEnvironmentVariables` keys of that section are not in the v0.72.1 settings table, so this page uses the `security.environmentVariableRedaction.*` keys from the table (`enabled`, `allowed`, `blocked`).
-- MCP server processes are sanitized separately: by default the CLI redacts sensitive environment variables from the environment passed to MCP servers unless they are listed in the server's `env` property (see [MCP server configuration](https://geminicli.com/docs/tools/mcp-server)). The docs do not state whether `security.environmentVariableRedaction.enabled` governs that behavior.
+- MCP server processes are sanitized separately: by default the CLI redacts sensitive environment variables from the environment passed to MCP servers unless they are listed in the server's `env` property (see [MCP server configuration](../mcp-models-agents/mcp-server-configuration.md)). The docs do not state whether `security.environmentVariableRedaction.enabled` governs that behavior.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
 - Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 
-- [security](https://geminicli.com/docs/reference/configuration)
+- [security](./settings-security.md)
 - [environment-variables](./environment-variables.md)
-- [MCP server configuration](https://geminicli.com/docs/tools/mcp-server)
+- [MCP server configuration](../mcp-models-agents/mcp-server-configuration.md)

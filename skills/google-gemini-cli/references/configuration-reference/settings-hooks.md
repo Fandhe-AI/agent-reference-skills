@@ -8,10 +8,28 @@ source: https://geminicli.com/docs/reference/configuration
 
 ## Signature / Usage
 
-Snippet taken from https://geminicli.com/docs/reference/configuration (settings key names, inline code).
+Snippet taken from https://geminicli.com/docs/hooks (configuration schema; a `hooks.BeforeTool` entry in `settings.json`).
 
-```text
-hooks.BeforeTool
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
+
+```json
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "security-check",
+            "type": "command",
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/security.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ## Options / Props
@@ -36,9 +54,11 @@ hooks.BeforeTool
 ## Notes
 
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend skill), OpenAI Codex hooks (openai-codex skill) and OpenCode plugin hooks (opencode-build skill); event names and configuration shapes differ.
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/security.sh"`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/hooks (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 
-- [skills](https://geminicli.com/docs/reference/configuration)
-- [tools](https://geminicli.com/docs/reference/configuration)
+- [skills](./settings-skills.md)
+- [tools](./settings-tools.md)

@@ -10,7 +10,7 @@ MCP resource tools let Gemini CLI discover and retrieve data from contextual res
 
 Snippet taken from https://geminicli.com/docs/tools/mcp-server (section "Working with MCP resources"). You can use the same `@` syntax already known for referencing local files:
 
-```
+```text
 @server://resource/path
 ```
 

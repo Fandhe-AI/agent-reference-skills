@@ -20,7 +20,7 @@ Enable it in `~/.gemini/settings.json` (or `.gemini/settings.json` in one projec
 
 Review extracted items with the slash command:
 
-```
+```text
 /memory inbox
 ```
 

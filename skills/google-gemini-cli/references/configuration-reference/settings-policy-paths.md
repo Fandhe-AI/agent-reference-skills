@@ -8,11 +8,15 @@ Top-level settings for loading additional policy files or directories.
 
 ## Signature / Usage
 
-```text
-policyPaths
-```
+`policyPaths` and `adminPolicyPaths` point at additional `.toml` policy files or directories. A policy file contains rules such as the following; snippet taken from https://geminicli.com/docs/reference/policy-engine (Quick start):
 
-The snippet above is the key name from the source (inline code `policyPaths`).
+```toml
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = "rm -rf"
+decision = "deny"
+priority = 100
+```
 
 ## Options / Props
 

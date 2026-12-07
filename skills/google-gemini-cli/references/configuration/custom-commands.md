@@ -73,7 +73,7 @@ New-Item -ItemType File -Force -Path "$env:USERPROFILE\.gemini\commands\refactor
 
 Add the content shown under Signature / Usage, then run the command in the CLI. First add a file to the context, then invoke the command:
 
-```
+```text
 > @my-messy-function.js
 > /refactor:pure
 ```

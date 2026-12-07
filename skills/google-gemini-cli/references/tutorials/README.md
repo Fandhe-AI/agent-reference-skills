@@ -9,6 +9,7 @@
 | Manage sessions and history (tutorial) | Resume, delete, and rewind sessions with /rewind, and fork conversations with checkpoints | [session-management-tutorial.md](./session-management-tutorial.md) |
 | Plan tasks with todos | Review the write_todos list, execute step by step, and monitor progress with Ctrl+T | [task-planning.md](./task-planning.md) |
 | Use Plan Mode with model steering for complex tasks | Combine Plan Mode's research environment with real-time model steering for the implementation plan | [plan-mode-steering.md](./plan-mode-steering.md) |
+| Web search and fetch | Use google_web_search and web_fetch to research technologies, read URLs, and apply findings to code | [web-tools.md](./web-tools.md) |
 | Set up an MCP server | Connect Gemini CLI to external services by adding the GitHub MCP server (via Docker) to settings.json | [mcp-setup.md](./mcp-setup.md) |
 | Automate tasks with headless mode | Use headless mode (-p), pipe data in, script workflows, extract structured JSON with --output-format json | [automation.md](./automation.md) |
 | Session management | Sessions save history automatically; resume, browse, delete, and configure retention and length limits | [session-management.md](./session-management.md) |

@@ -22,19 +22,19 @@ Checkpointing is disabled by default. Add this to `settings.json`:
 
 List checkpoints for the current project:
 
-```
+```text
 /restore
 ```
 
 Restore a specific checkpoint:
 
-```
+```text
 /restore <checkpoint_file>
 ```
 
 For example:
 
-```
+```text
 /restore 2025-06-22T10-00-00_000Z-my-file.txt-write_file
 ```
 

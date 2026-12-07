@@ -44,9 +44,9 @@ Gemini CLI acknowledges your hint with a brief message and injects it directly i
 - Particularly useful during complex Plan Mode workflows or long-running subagent executions.
 - Gemini API / Google GenAI SDK are covered by the google-gemini-api skill; this is a Gemini CLI feature.
 - Source: https://geminicli.com/docs/cli/model-steering (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Plan Mode](./plan-mode.md)
+- [Subagents](./subagents.md)
 - [Model selection](./model-selection.md)
