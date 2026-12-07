@@ -46,6 +46,7 @@ Exit codes of `muse exec`:
 
 - `muse exec` prints the agent's output to stdout. The exit code reflects how the run ended, not whether the work is correct: an agent can finish its turn (exit `0`) and still report failing tests, so gate on your own test command, not on the exit code alone.
 - A non-interactive run has no one to answer an approval prompt, so choose an approval posture in advance.
+- `--yolo` belongs only in an already-isolated container or VM that holds no real credentials; never use it on a workstation with access to real credentials or infrastructure (see [run-without-guardrails.md](../configuration/run-without-guardrails.md)).
 - The sandbox must be able to run on the CI runner: on Linux that needs a working bubblewrap and a non-musl build. Without it, every sandboxed shell command aborts as an environment failure.
 - Headless runs are [sessions](https://dev.meta.ai/docs/muse-code/interactive#session-model) like any other. `muse resume` opens the interactive UI and is not a headless surface.
 - The export document embeds the CLI version that produced it, so pin the version if you gate on its hash.
