@@ -138,7 +138,7 @@ The maximum size of the variables object that is stored in the function's config
 }
 ```
 
-In this example, the object is 39 characters and takes up 39 bytes when it's stored (without white space) as the string `{"BUCKET":"amzn-s3-demo-bucket","KEY":"file.txt"}`. Standard ASCII characters in environment variable values use one byte each. Extended ASCII and Unicode characters can use between 2 bytes and 4 bytes per character.
+In this example, the object is 49 characters and takes up 49 bytes when it's stored (without white space) as the string `{"BUCKET":"amzn-s3-demo-bucket","KEY":"file.txt"}`. Standard ASCII characters in environment variable values use one byte each. Extended ASCII and Unicode characters can use between 2 bytes and 4 bytes per character.
 
 ### Lambda: InvalidParameterValueException
 
@@ -190,7 +190,7 @@ alias:
 
 ## Notes
 
-- Source inconsistency: the source says the example object "is 39 characters and takes up 39 bytes", but the string `{"BUCKET":"amzn-s3-demo-bucket","KEY":"file.txt"}` is 49 ASCII characters (49 bytes); the body is kept as in the source.
+- Source inconsistency: the source says the example object "is 39 characters and takes up 39 bytes", but the string `{"BUCKET":"amzn-s3-demo-bucket","KEY":"file.txt"}` is 49 ASCII characters (49 bytes); the body states 49 characters and 49 bytes.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "**Error:*** Specified"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
 - Corrected from the official docs: the source says "**Error:*** 'MemorySize'"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
