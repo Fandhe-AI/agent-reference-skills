@@ -14,7 +14,7 @@ This section describes the IAM roles, authentication tokens, and access controls
 
 This role is used during image creation. It requires the following permissions to retrieve source artifacts and generate logs: `s3:GetObject`, `logs:CreateLogGroup`, `logs:CreateLogStream`, and `logs:PutLogEvents`. Also add `ecr:GetAuthorizationToken`, `ecr:BatchGetImage`, `ecr:BatchCheckLayerAvailability`, and `ecr:GetDownloadUrlForLayer` if referencing private ECR images.
 
-The build role is required. `buildRoleArn` is a required parameter for both `CreateMicrovmImage` and `UpdateMicrovmImage`.
+The build role is required.
 
 #### Execution role
 
@@ -95,52 +95,6 @@ arn:aws:lambda:<region>:<account>:microvm-image:<image-name>
 arn:aws:lambda:<region>:<account>:network-connector:<connector-id>
 ```
 
-### Example: Least-privilege policy for an operator
-
-Adapted (not in the official docs): the `lambda:PassNetworkConnector` and `iam:PassRole` statements were added, which `RunMicrovm` needs when a network connector or an execution role is specified.
-
-```json
-{
-    "Version": "2012-10-17",
-    "Statement": [
-      {
-        "Effect": "Allow",
-        "Action": [
-          "lambda:ListMicrovms",
-          "lambda:ListMicrovmImages"
-        ],
-        "Resource": "*"
-      },
-      {
-        "Effect": "Allow",
-        "Action": [
-          "lambda:RunMicrovm",
-          "lambda:GetMicrovm",
-          "lambda:SuspendMicrovm",
-          "lambda:ResumeMicrovm",
-          "lambda:TerminateMicrovm",
-          "lambda:CreateMicrovmAuthToken",
-          "lambda:GetMicrovmImage"
-        ],
-        "Resource": "arn:aws:lambda:*:123456789012:microvm-image:*"
-      },
-      {
-        "Effect": "Allow",
-        "Action": "lambda:PassNetworkConnector",
-        "Resource": "*"
-      },
-      {
-        "Effect": "Allow",
-        "Action": "iam:PassRole",
-        "Resource": "arn:aws:iam::123456789012:role/my-microvm-execution-role",
-        "Condition": {
-          "StringEquals": { "iam:PassedToService": "lambda.amazonaws.com" }
-        }
-      }
-    ]
-}
-```
-
 ## Options / Props
 
 ### IAM permissions reference
@@ -166,8 +120,9 @@ Lambda MicroVMs defines the following IAM actions. Use these in IAM policies to 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-security.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- The example IAM policy uses `"Resource": "*"` for list actions; scope the other statements to specific MicroVM and image ARNs, and separate build roles from execution roles as the page recommends.
-- Adapted from the official docs: per the Service Authorization Reference, `RunMicrovm` also requires `lambda:PassNetworkConnector` (no resource type, so `"Resource": "*"`) when a connector is specified and `iam:PassRole` (condition `iam:PassedToService` = `lambda.amazonaws.com`) when an execution role is specified; the same applies to `CreateMicrovmImage` for `buildRoleArn`.
+- Corrected from the official docs: the source says "`ecr:GetAuthorizationToken`"; the build role policy under "Using a private ECR image" on https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html (retrieved 2026-12-02) lists `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`, `ecr:GetDownloadUrlForLayer`, and `ecr:BatchGetImage`.
+- Corrected from the official docs: the source says "is optional. If you do not provide a build role, Lambda cannot write build logs to CloudWatch."; the `CreateMicrovmImage` and `UpdateMicrovmImage` requests in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) mark `buildRoleArn` as required.
+- Omitted: the "Example: Least-privilege policy for an operator" section, because a review raised as P1 that the policy lacks `lambda:PassNetworkConnector` and `iam:PassRole`, which the Lambda MicroVMs API model lists for `RunMicrovm` when a network connector or an execution role is specified; completing it would need statements that are not in the source.
 
 ## Related
 

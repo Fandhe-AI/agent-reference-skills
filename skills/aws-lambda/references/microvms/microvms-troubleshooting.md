@@ -82,6 +82,8 @@ This section provides solutions for common issues when working with Lambda Micro
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "terminationMessage"; the `GetMicrovm` response in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has no such field and returns the reason for the current state in `stateReason`.
+- Corrected from the official docs: the source says "CREATION\_FAILED"; the `MicrovmImageState` enum in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has `CREATE_FAILED`.
 
 ## Related
 

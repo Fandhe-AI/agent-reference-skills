@@ -289,8 +289,6 @@ When you run a MicroVM, you reference a VPC egress connector by ARN in `--egress
 - **Unqualified ARN** – resolves to the latest version of the connector. A MicroVM picks up configuration changes automatically. `arn:aws:lambda:{{us-east-1}}:{{123456789012}}:network-connector:{{nc-id}}`
 - **Qualified ARN** – pins the MicroVM to a specific version. Use this to hold a MicroVM on a known configuration for testing, troubleshooting, or rollback. `arn:aws:lambda:{{us-east-1}}:{{123456789012}}:network-connector:{{nc-id}}:{{version-number}}`
 
-A MicroVM that references a qualified ARN moves to a new version only when you change the ARN it references, so you can adopt new versions on your own schedule. A MicroVM that references the unqualified ARN picks up the latest version automatically.
-
 Example `run-microvm` call pinning a specific connector version:
 
 ```bash
@@ -372,7 +370,7 @@ To learn more about interface endpoint properties, review the [interface endpoin
 
 1. To enable private DNS for the interface endpoint, select the **Enable DNS name** check box (recommended). This ensures that requests using the public MicroVM endpoint hostname automatically resolve to your interface endpoint, with no client-side changes required.
 
-1. For **Security group**, choose one or more security groups. The security group associated with the endpoint network interfaces must allow inbound TCP traffic on port 443 from the clients that connect through the endpoint (limit the source to those clients).
+1. For **Security group**, choose one or more security groups. The security group must allow inbound TCP traffic on port 443 to the endpoint network interfaces.
 
 1. Choose **Create endpoint**.
 
@@ -478,6 +476,8 @@ The following endpoint policy allows connections through the endpoint only to Mi
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The example endpoint policies use `"Resource": "*"`; endpoint policies for the VPC endpoint filter the actions and conditions that are allowed through the endpoint, so scope the actions and conditions to what your workload needs. The page states that `Principal` must be `"*"` for the `lambda:ConnectMicrovm` policy.
+- Omitted: the paragraph after the two ARN forms under "Network connector versioning" ("A MicroVM moves to a new version only when you change the ARN it references, ..."), because a review raised as P1 that it contradicts the unqualified ARN item just above it, which picks up configuration changes automatically; the two items keep the behavior of each form.
+- Corrected from the official docs: the source says "outbound"; the security groups chosen in this step are associated with the endpoint network interfaces, and the AWS PrivateLink Guide (https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html, retrieved 2026-12-08) states that the security group for the endpoint network interface must allow inbound HTTPS traffic from the resources that use it.
 
 ## Related
 

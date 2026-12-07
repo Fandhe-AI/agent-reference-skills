@@ -123,79 +123,6 @@ const ws = new WebSocket('wss://<{{microvm-endpoint}}>/path', protocols);
 
 Lambda removes MicroVM-specific subprotocols from the request before forwarding it to your application.
 
-#### SDK examples
-
-The following examples show how to run a MicroVM and connect to it using the AWS SDKs.
-
-##### Python
-
-**Example – Running a MicroVM and connecting with boto3**  
-
-Adapted (not in the official docs): the connection step retries with a 120-second deadline because RunMicrovm returns while the MicroVM is PENDING.
-
-```python
-import boto3, requests
-client = boto3.client("lambda-microvms")
-run_resp = client.run_microvm(
-    imageIdentifier="arn:aws:lambda:{{us-east-1}}:123456789012:microvm-image:my-microvm-image",
-    idlePolicy={"autoResumeEnabled": True, "maxIdleDurationSeconds": 900, "suspendedDurationSeconds": 300}
-)
-microvm_id = run_resp["microvmId"]
-endpoint = run_resp["endpoint"]
-print(f"MicroVM {microvm_id} running at {endpoint}")
-token_resp = client.create_microvm_auth_token(
-    microvmIdentifier=microvm_id, expirationInMinutes=30, allowedPorts=[{"allPorts": {}}]
-)
-token = token_resp["authToken"]["X-aws-proxy-auth"]
-# RunMicrovm returns while the MicroVM is PENDING, so retry until the endpoint answers (bounded)
-import time
-deadline = time.monotonic() + 120
-while True:
-    try:
-        resp = requests.get(f"https://{endpoint}/health", headers={"X-aws-proxy-auth": token}, timeout=10)
-        if resp.ok:
-            break
-    except requests.RequestException:
-        pass
-    if time.monotonic() > deadline:
-        raise TimeoutError("MicroVM endpoint did not become reachable within 120 seconds")
-    time.sleep(2)
-print(resp.status_code, resp.json())
-```
-
-##### Node.js
-
-**Example – Running a MicroVM and connecting with the AWS SDK for JavaScript**  
-
-Adapted (not in the official docs): the connection step retries with a 120-second deadline because RunMicrovm returns while the MicroVM is PENDING.
-
-```javascript
-import { LambdaMicrovmsClient, RunMicrovmCommand, CreateMicrovmAuthTokenCommand } from "@aws-sdk/client-lambda-microvms";
-const client = new LambdaMicrovmsClient({});
-const { microvmId, endpoint } = await client.send(new RunMicrovmCommand({
-  imageIdentifier: "arn:aws:lambda:{{us-east-1}}:123456789012:microvm-image:my-microvm-image",
-  idlePolicy: { autoResumeEnabled: true, maxIdleDurationSeconds: 900, suspendedDurationSeconds: 300 }
-}));
-const { authToken } = await client.send(new CreateMicrovmAuthTokenCommand({
-  microvmIdentifier: microvmId, expirationInMinutes: 30, allowedPorts: [{ allPorts: {} }]
-}));
-// RunMicrovm returns while the MicroVM is PENDING, so retry until the endpoint answers (bounded)
-const deadline = Date.now() + 120_000;
-let resp;
-while (true) {
-  try {
-    resp = await fetch(`https://${endpoint}/health`, {
-      headers: { "X-aws-proxy-auth": authToken["X-aws-proxy-auth"] },
-      signal: AbortSignal.timeout(10_000)
-    });
-    if (resp.ok) break;
-  } catch (e) { /* not reachable yet */ }
-  if (Date.now() > deadline) throw new Error("MicroVM endpoint did not become reachable within 120 seconds");
-  await new Promise((r) => setTimeout(r, 2000));
-}
-console.log(await resp.json());
-```
-
 #### Sending requests
 
 ##### Bash
@@ -461,6 +388,8 @@ For information about supported service integrations with Lambda MicroVMs, see [
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - `terminate-microvm` ends a MicroVM permanently and stops all charges; use it only on MicroVMs that you no longer need.
 - Every MicroVM endpoint requires an authentication token. Generate short-lived tokens, limit them to specific ports with `allowedPorts`, and keep lifecycle hook ports separate, as the page and the best-practices page describe.
+- Omitted: the "SDK examples" section (its introduction and the boto3 and AWS SDK for JavaScript examples), because a review raised as P1 that the examples send a request to the endpoint right after `RunMicrovm`, which returns while the MicroVM is `PENDING`, without waiting for it to become reachable; correcting them would need code that is not in the source.
+- Corrected from the official docs: the source says "Lambda Managed Instances"; the linked page https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations.html (retrieved 2026-12-02) lists the integrations of AWS Lambda MicroVMs.
 
 ## Related
 

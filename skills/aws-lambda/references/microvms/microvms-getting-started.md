@@ -134,6 +134,8 @@ aws lambda-microvms get-microvm-image \
 
 When the build completes, the `state` field changes to `CREATED`:
 
+Adapted (not in the official docs): the field names `imageName` and `imageVersion` were changed to `name` and `latestActiveImageVersion`, the names in the `GetMicrovmImage` response.
+
 ```json
 {
   "name": "my-first-microvm-image",
@@ -224,6 +226,8 @@ aws lambda-microvms terminate-microvm \
 - `terminate-microvm` ends the MicroVM permanently and stops all charges; the tutorial's last step runs it against the example MicroVM ID.
 - The `Dockerfile` in this tutorial is built by Lambda from the managed MicroVM base image; for Dockerfile syntax in general, see `docker`.
 - The tutorial's bucket and role policies use placeholders such as `<your-bucket-name>`; replace them with your own values and keep the build role limited to the bucket you use.
+- Corrected from the official docs: the source says "`ecr:GetAuthorizationToken` and `ecr:BatchGetImage`"; the build role policy for a private ECR image on https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html (retrieved 2026-12-02) lists `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`, `ecr:GetDownloadUrlForLayer`, and `ecr:BatchGetImage`.
+- Adapted (not in the official docs): the `get-microvm-image` response example uses the field names `imageName` and `imageVersion`; the `GetMicrovmImage` output in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has `name` and `latestActiveImageVersion` instead.
 
 ## Related
 

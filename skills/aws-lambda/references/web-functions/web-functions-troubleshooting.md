@@ -46,26 +46,13 @@ Start with the resource state, the HTTP response, and the logs for the request. 
 
 ### Request header limits
 
-Two limits apply to request headers. Lambda limits the header block to 128 KiB and rejects larger requests before they reach your function. The Node.js HTTP server in your function also limits the size of the header block it parses (`--max-http-header-size`). Both return HTTP 431 Request Header Fields Too Large, as shown in the following table. For the platform limits, see [Header limits](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-http.html#web-functions-http-header-limits).
-
 | Symptom | Cause | Resolution |
 | --- | --- | --- |
 | HTTP 431 with lambda-web-error-type: Platform.HeaderTooLarge. No invocation and no application log entry. | The request head exceeds 131,072 bytes (128 KiB), measured on the full request head as the client sends it. | Reduce the size of the request headers. This limit cannot be raised. |
-| HTTP 431 with lambda-web-request-id and lambda-web-logstream but no lambda-web-error-type. The handler does not run. | The Node.js parser rejected the request because the header block exceeded its size limit (`--max-http-header-size`). | Reduce the size of the request headers. `server.maxHeadersCount` does not cause or prevent this response. |
 
 The size limit counts every byte of the request head as the client sends it. This includes the request line, every header line (including `Host` and any headers the client library adds), and the line terminators. Headers that Lambda adds do not count toward the size limit.
 
 When a request exceeds the size limit, Lambda rejects it before it reaches your function, so the request produces no invocation and no application log entry. The `lambda-web-error-type` response header identifies the cause.
-
-The Node.js HTTP server applies its own header size limit (`--max-http-header-size`) when it parses a request. A request that the Node.js parser rejects for this reason reaches your execution environment, the handler does not run, and the response carries the `lambda-web-request-id` and `lambda-web-logstream` headers but not the `lambda-web-error-type` header.
-
-`server.maxHeadersCount` is a different setting. It caps how many header lines Node.js keeps in the parsed request, and it does not produce HTTP 431. Headers beyond that count are dropped from `request.headers`, not rejected. If your application depends on seeing every header line, raise it in your server code, or set it to `0` for no limit. The 128 KiB platform size limit still applies.
-
-```javascript
-const server = http.createServer(handler);
-server.maxHeadersCount = 2000;
-server.listen(port, host);
-```
 
 You do not need to change the Node.js header size limit. The managed Node.js runtimes set it to match the platform limit, so the platform limit applies to header size. You cannot raise the platform limit from application code.
 
@@ -232,6 +219,7 @@ The following table lists HTTP response codes, their common causes, and how to r
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The commands read and update Web Function, revision, and endpoint resources; run them against the intended account and Region, and redact credentials, secrets, and tokens before sharing diagnostic output with AWS Support.
+- Omitted: under "Request header limits", the introductory paragraph ("Two limits apply to request headers. ..."), the table row for HTTP 431 without `lambda-web-error-type`, the two paragraphs on the Node.js header-line count limit, and the `server.maxHeadersCount` example, because a review raised as P0 that `server.maxHeadersCount` caps how many header lines Node.js keeps in the parsed request rather than producing HTTP 431; no AWS source states the corrected behavior, and rewriting these blocks would need text that is not in the source.
 
 ## Related
 

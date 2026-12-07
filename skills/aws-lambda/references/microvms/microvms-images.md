@@ -147,6 +147,8 @@ To run a MicroVM from a version, the image state must be `CREATED` or `UPDATED`,
 > [!NOTE]
 > These states are independent. An image in the `CREATED` state can contain a version whose state is `FAILED`.
 
+Adapted (not in the official docs): `--state INACTIVE` was changed to `--status INACTIVE`, the request member of `UpdateMicrovmImageVersion`.
+
 ```bash
 # De-activate a version
 aws lambda-microvms update-microvm-image-version \
@@ -226,7 +228,7 @@ aws lambda-microvms create-microvm-image \
 
 Lambda MicroVMs uses a baseline-peak model that removes the need to right-size each compute environment for peak activity. You configure the baseline compute resources for your MicroVM. During peak activity, your MicroVM can automatically scale vertically up to 4x the baseline. You pay the baseline rate while your MicroVM is running and only pay for what you actively use above the baseline, billed per second.
 
-You set the baseline by using `minimumMemoryInMiB` in the `resources` parameter when creating your MicroVM image (for example, `--resources minimumMemoryInMiB=2048` for 2 GB). vCPU scales proportionally with memory (2 GB = 1 vCPU). The default baseline is 2 GB / 1 vCPU.
+You set the baseline by using `minimumMemoryInMiB` in the `resources` parameter when creating your MicroVM image. vCPU scales proportionally with memory (2 GB = 1 vCPU). The default baseline is 2 GB / 1 vCPU.
 
 The following table lists the available sizes:
 
@@ -262,6 +264,11 @@ Lambda provides MicroVM image build hooks that let you verify application correc
 - The example ECR statement uses `"Resource": "*"`, which the source shows for the build role. The example is intentionally broad; in production, restrict the build role to what your build needs.
 - `additionalOsCapabilities` set to `["ALL"]` grants every Linux capability to the MicroVM. Grant only the capabilities that your application needs.
 - The Dockerfile in the examples is built by Lambda from a MicroVM base image; for Dockerfile syntax in general, see `docker`.
+- Corrected from the official docs: the source says "CREATION\_FAILED, UPDATING, UPDATED, UPDATE\_FAILED, DELETING, DELETED, DELETION\_FAILED"; the `MicrovmImageState` enum in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has `CREATE_FAILED` and `DELETE_FAILED`.
+- Corrected from the official docs: the source says "update-microvm-image-version --state"; the `UpdateMicrovmImageVersion` request in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has the required member `status` (`--status`).
+- Adapted (not in the official docs): the version deactivation example uses `--state INACTIVE`; the `UpdateMicrovmImageVersion` request in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has `status`, not `state`.
+- Corrected from the official docs: the source says "the `memory` parameter"; the `CreateMicrovmImage` request in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has no `memory` member and sets memory with `minimumMemoryInMiB` in `resources`.
+- Corrected from the official docs: the source says "`ecr:GetAuthorizationToken` and `ecr:BatchGetImage`"; the build role policy under "Using a private ECR image" on the same page (retrieved 2026-12-02) lists `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`, `ecr:GetDownloadUrlForLayer`, and `ecr:BatchGetImage`.
 
 ## Related
 
