@@ -59,7 +59,9 @@ setTimeout(() => {
 
 Verify the skill is loaded:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /skills
 ```
 
@@ -102,6 +104,7 @@ Creation scripts (found in the core package):
 - Only `SKILL.md` is required. When a skill is activated, the model is granted access to the entire directory.
 - Discovery tiers (ascending precedence): Built-in (pre-approved), Extension, User (`~/.gemini/skills/` or `~/.agents/skills/`), Workspace (`.gemini/skills/` or `.agents/skills/`). `.agents/skills` is an alias compatible with other tools following the Agent Skills standard.
 - Gemini CLI's Agent Skills are a separate implementation from Claude Code Agent Skills (anthropic-claude-code-extend), OpenAI Codex skills (openai-codex), OpenCode skills (opencode-usage), and Google Antigravity skills.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/cli/creating-skills (v0.72.1, retrieved 2026-12-07)
 
 ## Related

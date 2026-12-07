@@ -10,7 +10,9 @@ Use the `/mcp` command to inspect server status, understand connection states, o
 
 The `/mcp` command provides comprehensive information about your MCP server setup:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /mcp
 ```
 
@@ -120,6 +122,7 @@ You can also use `gemini mcp list` from your shell to see connection errors for 
 - The CLI maintains persistent connections to servers that successfully register tools and automatically closes connections to servers providing no tools. MCP servers run as separate processes and consume system resources.
 - The `/mcp` display shows disabled servers as "Disabled" (see the MCP CLI management page).
 - Distinct from MCP status commands in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related

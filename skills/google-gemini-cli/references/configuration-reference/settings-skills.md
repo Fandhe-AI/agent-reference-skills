@@ -8,10 +8,10 @@ The `skills` category toggles Agent Skills in Gemini CLI.
 
 ## Signature / Usage
 
-Snippet taken from https://geminicli.com/docs/reference/configuration (settings key names, inline code).
+List the discovered Agent Skills that these settings enable or disable (`--all` includes built-in skills). Snippet taken from https://geminicli.com/docs/cli/skills:
 
-```text
-skills.enabled
+```bash
+gemini skills list --all
 ```
 
 ## Options / Props

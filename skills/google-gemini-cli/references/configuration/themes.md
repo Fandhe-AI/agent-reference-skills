@@ -8,7 +8,7 @@ Gemini CLI supports pre-defined themes to customize its color scheme and appeara
 
 ## Signature / Usage
 
-```
+```text
 /theme
 ```
 

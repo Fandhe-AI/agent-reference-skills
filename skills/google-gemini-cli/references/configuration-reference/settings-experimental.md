@@ -8,10 +8,14 @@ Settings under the top-level `experimental` category of `settings.json`: Gemma, 
 
 ## Signature / Usage
 
-Snippet taken from https://geminicli.com/docs/reference/configuration (inline code in the `experimental.autoMemory` description).
+Snippet taken from https://geminicli.com/docs/cli/auto-memory (the "How to enable Auto Memory" step that sets `experimental.autoMemory`; Auto Memory is off by default and the flag requires a restart).
 
-```text
-<projectMemoryDir>/.inbox/<kind>/
+```json
+{
+  "experimental": {
+    "autoMemory": true
+  }
+}
 ```
 
 ## Options / Props
@@ -56,6 +60,7 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (inline co
 
 - Gemini CLI subagents and memory are separate from Claude Code subagents / auto memory (anthropic-claude-code-extend skill), OpenAI Codex subagents (openai-codex skill) and OpenCode agents (opencode-usage skill).
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/auto-memory (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

@@ -49,4 +49,4 @@ gemini extensions config <name> [setting] [--scope <scope>]
 ## Related
 
 - [extension-manifest.md](./extension-manifest.md)
-- [writing-extensions.md](https://geminicli.com/docs/extensions/writing-extensions)
+- [writing-extensions.md](./writing-extensions.md)

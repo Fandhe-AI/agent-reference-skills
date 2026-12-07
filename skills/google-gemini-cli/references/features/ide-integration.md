@@ -10,23 +10,23 @@ Gemini CLI can integrate with your IDE for workspace context and native in-edito
 
 Install the companion extension from inside Gemini CLI:
 
-```
+```text
 /ide install
 ```
 
 Enable or disable the connection:
 
-```
+```text
 /ide enable
 ```
 
-```
+```text
 /ide disable
 ```
 
 Check connection status and the context received from the IDE:
 
-```
+```text
 /ide status
 ```
 

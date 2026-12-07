@@ -85,4 +85,4 @@ An example of a `settings.json` file with the nested structure, new as of v0.3.0
 
 - [settings-files](./settings-files.md)
 - [general](./settings-general.md)
-- [tools](https://geminicli.com/docs/reference/configuration)
+- [tools](./settings-tools.md)

@@ -8,10 +8,21 @@ Settings under the top-level `agents` category of `settings.json`: per-agent ove
 
 ## Signature / Usage
 
-Default value of `agents.browser.allowedDomains`:
+Enable the browser agent through `agents.overrides` and set its session mode under `agents.browser`. Snippet taken from https://geminicli.com/docs/core/subagents (browser agent):
 
 ```json
-["github.com", "*.google.com", "localhost"]
+{
+  "agents": {
+    "overrides": {
+      "browser_agent": {
+        "enabled": true
+      }
+    },
+    "browser": {
+      "sessionMode": "persistent"
+    }
+  }
+}
 ```
 
 ## Options / Props
@@ -36,5 +47,5 @@ Default value of `agents.browser.allowedDomains`:
 
 ## Related
 
-- [model](https://geminicli.com/docs/reference/configuration)
-- [security](https://geminicli.com/docs/reference/configuration)
+- [model](./settings-model.md)
+- [security](./settings-security.md)

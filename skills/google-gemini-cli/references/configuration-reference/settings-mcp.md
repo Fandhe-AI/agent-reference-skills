@@ -8,10 +8,15 @@ The `mcp` category controls which MCP servers are started, allowed or excluded; 
 
 ## Signature / Usage
 
-Snippet taken from https://geminicli.com/docs/reference/configuration (inline code in the command-line arguments section).
+Snippet taken from https://geminicli.com/docs/tools/mcp-server (the `mcp.allowed` / `mcp.excluded` example in the global MCP settings section).
 
-```text
---allowed-mcp-server-names
+```json
+{
+  "mcp": {
+    "allowed": ["my-trusted-server"],
+    "excluded": ["experimental-server"]
+  }
+}
 ```
 
 ## Options / Props
@@ -27,6 +32,7 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (inline co
 
 - MCP servers themselves are defined under the `mcpServers` category. Gemini CLI's MCP configuration is separate from Claude Code MCP (anthropic-claude-code-extend skill), OpenAI Codex MCP (openai-codex skill) and OpenCode MCP (opencode-usage skill).
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

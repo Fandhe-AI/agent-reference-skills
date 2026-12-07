@@ -67,4 +67,4 @@ The CLI automatically loads environment variables from an `.env` file. The loadi
 
 - [environment-variable-redaction](./environment-variable-redaction.md)
 - [sandboxing](./sandboxing.md)
-- [telemetry](https://geminicli.com/docs/reference/configuration)
+- [telemetry](./settings-telemetry.md)

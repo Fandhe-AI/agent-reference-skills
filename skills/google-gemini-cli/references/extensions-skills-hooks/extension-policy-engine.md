@@ -33,6 +33,7 @@ required_context = ["environment"]
 - Rules contributed by extensions run in their own tier (tier 2), alongside workspace-defined policies. This tier has higher priority than the default rules but lower priority than user or admin policies.
 - Warning: for security, Gemini CLI ignores any `allow` decisions or `yolo` mode configurations in extension policies, so an extension cannot automatically approve tool calls or bypass security measures without your confirmation.
 - Gemini CLI's policy engine is a Gemini CLI mechanism, distinct from Claude Code permissions (anthropic-claude-code-admin), OpenAI Codex rules/approvals (openai-codex), and OpenCode permissions (opencode-usage).
+- Source inconsistency: the example uses the MCP server name `my_server`, while the policy engine reference (https://geminicli.com/docs/reference/policy-engine) says not to use underscores in MCP server names because the parser splits fully qualified names on the first underscore after `mcp_`; prefer a name such as `my-server`.
 - Source: https://geminicli.com/docs/extensions/reference (v0.72.1, retrieved 2026-12-07)
 
 ## Related

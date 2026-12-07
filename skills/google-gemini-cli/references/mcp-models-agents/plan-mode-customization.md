@@ -179,9 +179,9 @@ If the high-reasoning model is unavailable or you don't have access to it, Gemin
 - Corrected from the official docs: the plan-archiving example creates the script as `.gemini/hooks/archive-plan.sh` in the project but registers `~/.gemini/hooks/archive-plan.sh`; the registration uses `\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/archive-plan.sh`, the project path form of the hooks overview (https://geminicli.com/docs/hooks) and hooks best practices (https://geminicli.com/docs/hooks/best-practices), with `$GEMINI_PROJECT_DIR` quoted because the command string is run by a shell and project paths may contain spaces. If you keep the script in your home directory instead, create it at `~/.gemini/hooks/archive-plan.sh`.
 - Adapted from the official docs: the source joins `tool_input.plan_filename` to `$GEMINI_PLANS_DIR` unchanged, so a value containing `../` could point the upload at a file outside the plans directory; the example applies `basename` first.
 - Source: https://geminicli.com/docs/cli/plan-mode (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Plan Mode](./plan-mode.md)
+- [Subagents](./subagents.md)
 - [Model routing](./model-routing.md)

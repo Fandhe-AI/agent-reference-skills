@@ -84,5 +84,5 @@ gemini extensions install github.com/user/repo --ref dev
 
 ## Related
 
-- [writing-extensions.md](https://geminicli.com/docs/extensions/writing-extensions)
+- [writing-extensions.md](./writing-extensions.md)
 - [extension-releasing.md](./extension-releasing.md)

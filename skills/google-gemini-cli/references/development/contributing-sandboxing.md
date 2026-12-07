@@ -8,25 +8,25 @@ Seatbelt profiles on macOS, container-based sandboxing and proxied networking wh
 
 ## Signature / Usage
 
+Use the stricter macOS Seatbelt profile by setting this in your environment or `.env` file:
+
 ```text
 SEATBELT_PROFILE=strict-open
 ```
 
-```text
-SEATBELT_PROFILE=<profile>
+With `GEMINI_SANDBOX=true` set in your `~/.env`, build both the `gemini` CLI utility and the sandbox container from the root directory. Snippet taken from https://geminicli.com/docs/contributing (Enabling sandboxing):
+
+```bash
+npm run build:all
 ```
 
-```text
-GEMINI_SANDBOX=true|docker|podman|<command>
+Run `gemini` with `BUILD_SANDBOX=1` to build a custom sandbox from `.gemini/sandbox.Dockerfile` and/or `.gemini/sandbox.bashrc`. Snippet taken from https://geminicli.com/docs/reference/configuration (Sandboxing):
+
+```bash
+BUILD_SANDBOX=1 gemini -s
 ```
 
-```text
-BUILD_SANDBOX=1
-```
-
-```text
-GEMINI_SANDBOX_PROXY_COMMAND=<command>
-```
+The other variables (`SEATBELT_PROFILE=<profile>`, `GEMINI_SANDBOX=true|docker|podman|<command>`, `GEMINI_SANDBOX_PROXY_COMMAND=<command>`) are listed in the table below.
 
 ## Options / Props
 

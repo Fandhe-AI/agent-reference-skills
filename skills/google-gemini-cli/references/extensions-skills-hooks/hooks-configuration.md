@@ -32,7 +32,9 @@ Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped 
 
 Managing hooks (interactive):
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /hooks panel
 ```
 
@@ -80,6 +82,7 @@ Management commands:
 - Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - `CLAUDE_PROJECT_DIR` is only a compatibility alias; Gemini CLI hooks are not Claude Code hooks (anthropic-claude-code-extend), and are also distinct from OpenAI Codex (openai-codex) and OpenCode (opencode-usage) hooks.
 - Extensions define hooks in `hooks/hooks.json` rather than `gemini-extension.json`.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/hooks (v0.72.1, retrieved 2026-12-07)
 
 ## Related

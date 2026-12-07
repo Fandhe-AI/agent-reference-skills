@@ -8,16 +8,11 @@ The `/settings` command opens a dialog to view and edit all Gemini CLI settings,
 
 ## Signature / Usage
 
-```
+```text
 /settings
 ```
 
 Besides the dialog, settings can be edited directly in one of these locations:
-
-```
-~/.gemini/settings.json
-your-project/.gemini/settings.json
-```
 
 - **User settings**: `~/.gemini/settings.json`
 - **Workspace settings**: `your-project/.gemini/settings.json`

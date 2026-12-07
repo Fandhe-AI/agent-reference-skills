@@ -55,9 +55,9 @@ When Gemini finds it is reciting text from a source it appends the citation to t
 - The Gemini API and Google GenAI SDK themselves are covered by the google-gemini-api skill; this page describes the Gemini CLI core only.
 - Source inconsistency: this page says citations are "enabled by default but can be disabled with the ui.showCitations setting", while the settings table in the configuration reference (https://geminicli.com/docs/reference/configuration) gives `ui.showCitations` a default of `false`. Both are reproduced as written in the source.
 - Source: https://geminicli.com/docs/core (v0.72.1, retrieved 2026-12-07)
-- See also: Subagents (https://geminicli.com/docs/core/subagents)
 
 ## Related
 
 - [Model routing](./model-routing.md)
+- [Subagents](./subagents.md)
 - [Gemma setup](./gemma-setup.md)
