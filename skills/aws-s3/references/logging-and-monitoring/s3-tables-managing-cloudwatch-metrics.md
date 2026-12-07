@@ -9,7 +9,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-managing
 Storage metrics are enabled by default for all Amazon S3 tables and table buckets. You can enable or disable additional Request metrics through the console, AWS Command Line Interface (AWS CLI), or AWS SDKs.
 
 ### Prerequisites
-- Requires `s3table:PutTableBucketMetricsConfiguration` IAM permission
+- Requires `s3tables:PutTableBucketMetricsConfiguration` IAM permission
 
   > [!NOTE]
   > S3 Tables Request metrics are billed at the same rate as CloudWatch custom metrics.
@@ -52,6 +52,7 @@ aws s3tables delete-table-bucket-metrics-configuration \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-managing-cloudwatch-metrics.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-managing-cloudwatch-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The second example (`delete-table-bucket-metrics-configuration`) disables request metrics by deleting the request metrics configuration of the table bucket; keep `--table-bucket-arn` when adapting it.
+- Corrected from the official docs: the required permission is written as `s3table:PutTableBucketMetricsConfiguration` in the source; the body uses `s3tables:PutTableBucketMetricsConfiguration`, matching the API definition and the IAM action index of this skill.
 - Source inconsistency: the source says "`s3table:PutTableBucketMetricsConfiguration`"; the IAM action names of this skill (`references/iam-actions/`) use the `s3tables:` prefix.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 

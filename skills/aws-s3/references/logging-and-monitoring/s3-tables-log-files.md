@@ -20,7 +20,7 @@ Adapted (not in the official docs): the stray `"` after `user/` in the `arn` val
         "userIdentity": {
           "type": "IAMUser",
           "principalId": "{{123456789012}}",
-          "arn": "arn:aws:iam::{{111122223333}}:user/{{myUserName}},
+          "arn": "arn:aws:iam::{{111122223333}}:user/{{myUserName}}",
           "accountId": "{{111122223333}}",
           "accessKeyId": "{{AKIAIOSFODNN7EXAMPLE}}",
           "userName":"{{myUserName}}"
@@ -126,7 +126,7 @@ Adapted (not in the official docs): the stray `"` after `user/` in the `arn` val
         "userIdentity": {
           "type": "IAMUser",
           "principalId": "{{123456789012}}",
-          "arn":  "arn:aws:iam::{{444455556666}}:user/{{myUserName}},
+          "arn":  "arn:aws:iam::{{444455556666}}:user/{{myUserName}}",
           "accountId": "{{444455556666}}",
           "accessKeyId": "{{AKIAI44QH8DHBEXAMPLE}}",
           "userName":"{{myUserName}}"
@@ -181,7 +181,7 @@ Adapted (not in the official docs): the stray `"` after `user/` in the `arn` val
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-log-files.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-log-files.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the `GetObject` and `PutObject` examples contain `user/"{{myUserName}}"`, whose stray `"` after `user/` makes the JSON invalid; it is removed.
+- Adapted (not in the official docs): the `GetObject` and `PutObject` examples contain `user/"{{myUserName}}"`, whose stray `"` after `user/` makes the JSON invalid; it is removed, and the closing `"` missing after `{{myUserName}}` in the `arn` value is added.
 - Caution: in the source, the `GetObject` example names `amzn-s3-demo-bucket1` for the table bucket and `amzn-s3-demo-bucket` in the table ARN, and the `recipientAccountId` differs from the `accountId` in both data event examples; these are example values and are kept as written.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
