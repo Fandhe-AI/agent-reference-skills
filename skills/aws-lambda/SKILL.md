@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜13 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜13 部と第 14 部の途中まで（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -21,7 +21,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 11 部: `durable-functions`（概要・基本概念・コンソール / CLI / IaC での作成・設定・Step Functions との比較・例・権限・暗号化・SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス）
   - ガイド第 12 部: `snapstart`（概要・有効化と管理・一意性 / CSPRNG・runtime hooks（Python・コンテナイメージ）・監視・セキュリティ（KMS）・ベストプラクティス・トラブルシューティング）
   - ガイド第 13 部: `tenant-isolation`（概要・有効化・tenant ID 付き呼び出し（CLI・API・API Gateway・SDK）・コード内での tenant ID・監視・トラブルシューティング）
-- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
+  - ガイド第 14 部（途中まで）: `managed-instances`（概要・capacity provider・タグ伝播・スケーリング・セキュリティ・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・Trusted Advisor・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・GPU（入門・スケーリング・メトリクス・ベースイメージ・起動時間・推論・メディア・ベストプラクティス・トラブルシューティング））
+- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、第 14 部の残り（メトリクス・システムログ・ログ配信・クォータ・ベストプラクティス・トラブルシューティング）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
@@ -55,6 +56,7 @@ skills/aws-lambda/
     durable-functions/            # 手書きガイド: durable functions の概要・作成・設定・権限・暗号化・SDK・呼び出し・リトライ・一時停止・監視（README + 22）
     snapstart/                    # 手書きガイド: SnapStart の有効化・一意性・runtime hooks・監視・ベストプラクティス（README + 8）
     tenant-isolation/             # 手書きガイド: tenant isolation の有効化・呼び出し・コード内の tenant ID・監視（README + 6）
+    managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・GPU 等）（README + 27）
 ```
 
 ## 探索手順
@@ -91,6 +93,7 @@ skills/aws-lambda/
 | durable functions: 概要・基本概念・作成（コンソール / CLI / IaC）・設定（実行タイムアウト・保持期間）・Step Functions との比較・例・権限（IAM）・暗号化（KMS）・Durable execution SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス | durable-functions | [references/durable-functions/README.md](references/durable-functions/README.md) |
 | SnapStart: 有効化（コンソール / CLI / API）・関数の状態・snapshot の削除・一意性と CSPRNG・runtime hooks（Python・コンテナイメージ）・監視（Restore Duration・X-Ray・Telemetry API）・KMS 暗号化・ベストプラクティス・トラブルシューティング | snapstart | [references/snapstart/README.md](references/snapstart/README.md) |
 | tenant isolation: 有効化（作成時のみ）・`--tenant-id` 付き呼び出し（CLI・API・API Gateway・SDK）・コード内の tenant ID（context）・ログ / 監視・トラブルシューティング | tenant-isolation | [references/tenant-isolation/README.md](references/tenant-isolation/README.md) |
+| Lambda Managed Instances: capacity provider・タグ伝播・スケーリング・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・GPU 関数 | managed-instances | [references/managed-instances/README.md](references/managed-instances/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
