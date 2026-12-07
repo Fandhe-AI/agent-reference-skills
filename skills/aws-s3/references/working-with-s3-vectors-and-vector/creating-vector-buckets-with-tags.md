@@ -60,13 +60,16 @@ The following CLI example shows you how to create a vector bucket with tags by u
 
 When you create a vector bucket you must provide configuration details and use the following naming convention: `example-vector-bucket`
 
+Adapted (not in the official docs): the CLI service name `s3vector` is written `s3vectors`.
+
 ```bash
-aws s3vector create-vector-bucket --vector-bucket-name {{acc-bucket}} \
+aws s3vectors create-vector-bucket --vector-bucket-name {{acc-bucket}} \
   --tags {{Department}}={{Accounting}},{{Stage}}={{Prod}}
 ```
 
 ## Notes
 
+- Adapted (not in the official docs): the source writes `aws s3vector create-vector-bucket`; the AWS CLI service name is `s3vectors`, so the example uses `aws s3vectors`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-vector-buckets-with-tags.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-vector-buckets-with-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-vector-buckets-with-tags.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 

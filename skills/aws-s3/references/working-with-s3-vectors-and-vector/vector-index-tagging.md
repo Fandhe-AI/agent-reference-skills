@@ -33,7 +33,7 @@ Use this key to compare the tag key-value pair that you specify in the policy wi
 Use this key to compare the tag key-value pair that was passed in the request with the tag pair that you specify in the policy. For example, you could check whether the request includes the tag key `Dept` and that it has the value `Accounting`. For more information, see [Controlling access during AWS requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-requests). You can use this condition key to restrict which tag key-value pairs can be passed during the `TagResource` and `CreateIndex` API operations.
 
 `aws:TagKeys`
-Use this key to compare the tag keys in a request with the keys that you specify in the policy. We recommend that when you use policies to control access using tags, use the `aws:TagKeys` condition key to define what tag keys are allowed. For example policies and more information, see [Controlling access based on tag keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-tag-keys). You can create an S3 vector index with tags. To allow tagging during the `CreateVectorBucket` API operation, you must create a policy that includes both the `s3vectors:TagResource` and `s3vectors:CreateVectorBucket` actions. You can then use the `aws:TagKeys` condition key to enforce using specific tags in the `CreateVectorBucket` request.
+Use this key to compare the tag keys in a request with the keys that you specify in the policy. We recommend that when you use policies to control access using tags, use the `aws:TagKeys` condition key to define what tag keys are allowed. For example policies and more information, see [Controlling access based on tag keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-tag-keys). You can create an S3 vector index with tags. To allow tagging during the `CreateIndex` API operation, you must create a policy that includes both the `s3vectors:TagResource` and `s3vectors:CreateIndex` actions. You can then use the `aws:TagKeys` condition key to enforce using specific tags in the `CreateIndex` request.
 
 #### Example ABAC policies for vector indexes
 
@@ -103,6 +103,7 @@ In this IAM policy, IAM principals (users or roles) can modify tags on a vector 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-index-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-index-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source names the `CreateVectorBucket` API and the `s3vectors:CreateVectorBucket` action for tagging a vector index at creation; this page uses `CreateIndex` and `s3vectors:CreateIndex`, which are the index-creation operation and action in the S3 Vectors API reference of this skill (`references/api/s3vectors/`).
 - The policy examples that use `"Resource": "*"` or `"Action": "*"` are intentionally broad examples as in the source and must be narrowed for real use.
 
 ## Related

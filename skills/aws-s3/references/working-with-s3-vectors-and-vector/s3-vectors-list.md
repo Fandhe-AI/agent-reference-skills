@@ -18,12 +18,12 @@ The `segment-count` and `segment-index` parameters allow you to partition your l
 
 Example request:
 
+Adapted (not in the official docs): the source passes only `--segment-index 0`, which lists one segment; the example omits the segment options so that a single sequential request covers the whole index (follow `nextToken` while it is returned).
+
 ```bash
 aws s3vectors list-vectors \
   --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}" \
   --index-name "{{idx}}" \
-  --segment-count 2 \
-  --segment-index 0 \
   --return-data \
   --return-metadata
 ```
@@ -110,44 +110,47 @@ print(vectors)
 
 Example: List all vectors in a vector index in parallel
 
+Adapted (not in the official docs): the source calls both segments with `segmentIndex=1`, overwrites `vectors`, and ignores `nextToken`; the example lists segments 0 and 1, follows `nextToken` per segment, and aggregates every page.
+
 ```python
 import boto3
+from concurrent.futures import ThreadPoolExecutor
 
 # Create a S3 Vectors client in the AWS Region of your choice.
 s3vectors = boto3.client("s3vectors", region_name="us-west-2")
 
-#List vectors in the 1st half of vectors in the index.
-response = s3vectors.list_vectors(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    segmentCount=2,
-    segmentIndex=1,
-    maxResults = 600,
-    returnData = True,
-    returnMetadata = True
-)
+SEGMENT_COUNT = 2
 
-vectors = response["vectors"]
+def list_segment(segment_index):
+    vectors = []
+    kwargs = dict(
+        vectorBucketName="media-embeddings",
+        indexName="movies",
+        segmentCount=SEGMENT_COUNT,
+        segmentIndex=segment_index,
+        maxResults=600,
+        returnData=True,
+        returnMetadata=True,
+    )
+    while True:
+        response = s3vectors.list_vectors(**kwargs)
+        vectors.extend(response["vectors"])
+        if not response.get("nextToken"):
+            return vectors
+        kwargs["nextToken"] = response["nextToken"]
 
-#List vectors starting from the 2nd half of vectors in the index.
-# This can be ran in parallel with the first `list_vectors` call.
-response = s3vectors.list_vectors(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    segmentCount=2,
-    segmentIndex=1,
-    maxResults = 600,
-    returnData = True,
-    returnMetadata = True
-)
+# Segments 0 and 1 run in parallel.
+with ThreadPoolExecutor(max_workers=SEGMENT_COUNT) as pool:
+    results = list(pool.map(list_segment, range(SEGMENT_COUNT)))
 
-vectors = response["vectors"]
+vectors = [v for segment in results for v in segment]
 
 print(vectors)
 ```
 
 ## Notes
 
+- Adapted (not in the official docs): the "list all vectors" CLI example omits `--segment-count` / `--segment-index` (the source lists only segment 0), and the Boto3 parallel example lists both segments (the source used `segmentIndex=1` twice) with per-segment `nextToken` pagination and aggregation.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
