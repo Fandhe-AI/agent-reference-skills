@@ -172,6 +172,8 @@ Consider the following recommended practices when using DynamoDB transactions.
 
 ### Using transactional APIs with global tables
 
+This section applies to global tables configured for multi-Region eventual consistency (MREC). Global tables configured for multi-Region strong consistency (MRSC) do not support transaction operations and return an error if those operations are invoked on an MRSC replica (see working-with-global-tables/globaltables-coreconcepts.md).
+
 Transactional operations provide atomicity, consistency, isolation, and durability (ACID) guarantees only within the AWS Region where the write API was invoked. Transactions aren't supported across Regions in global tables. For example, suppose that you have a global table with replicas in the US East (Ohio) and US West (Oregon) Regions and you perform a `TransactWriteItems` operation in the US East (N. Virginia) Region. You may observe partially completed transactions in the US West (Oregon) Region as changes are replicated. Changes are replicated to other Regions only after they've been committed in the source Region.
 
 ### DynamoDB Transactions vs. the AWSLabs transactions client library
