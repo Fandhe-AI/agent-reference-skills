@@ -314,7 +314,7 @@ If you are replicating to a different AWS account, the destination account must 
 
 1. In the destination account, create a bucket policy for the destination table bucket. Save this as `destination-bucket-policy.json`:
 
-   Adapted (not in the official docs): the Region placeholder of the destination bucket is `{{us-west-2}}` (the source used `{{us-east-2}}`).
+   Adapted (not in the official docs): the destination bucket is `{{us-west-2}}` `{{amzn-s3-demo-table-bucket-destination}}` (the source used `{{us-east-2}}` and `{{amzn-s3-demo-table-bucket-cross-account-destination}}`).
 
    ```json
    {
@@ -331,7 +331,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "s3tables:UpdateTableMetadataLocation",
                    "s3tables:PutTableMaintenanceConfiguration"
                ],
-               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}/table/*"
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}/table/*"
            },
            {
                "Effect": "Allow",
@@ -342,7 +342,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "s3tables:CreateTable",
                    "s3tables:CreateNamespace"
                ],
-               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}"
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}"
            }
        ]
    }
@@ -350,9 +350,11 @@ If you are replicating to a different AWS account, the destination account must 
 
 1. Apply the policy using the S3 Tables API:
 
+   Adapted (not in the official docs): the destination bucket is `{{amzn-s3-demo-table-bucket-destination}}` (the source used `{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}}`).
+
    ```bash
    aws s3tables put-table-bucket-policy \
-       --table-bucket-arn arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}} \
+       --table-bucket-arn arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}} \
        --resource-policy file://{{destination-bucket-policy.json}} \
        --profile {{destination-account}}
    ```
@@ -432,7 +434,7 @@ If you are replicating to a different AWS account, the destination account must 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source writes the Regions of the replication role permissions policy as `{{us-east-2}}` for both the source bucket `amzn-s3-demo-table-bucket-source` and the destination bucket `amzn-s3-demo-table-bucket-destination`, while the KMS statements for the same role on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) use `{{us-east-1}}` for that source bucket and `{{us-west-2}}` for that destination bucket; the role policy uses those Regions.
-- Corrected from the official docs: the source writes the Region of the cross-account destination bucket policy as `{{us-east-2}}`, while the `put-table-bucket-policy` command in the same step and the destination KMS key policy on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) use `us-west-2` for `amzn-s3-demo-table-bucket-cross-account-destination`; the bucket policy uses `{{us-west-2}}`.
+- Corrected from the official docs: the source writes the cross-account destination bucket in the Step 2 bucket policy as `{{us-east-2}}` `{{amzn-s3-demo-table-bucket-cross-account-destination}}` and in the `put-table-bucket-policy` command as `{{us-west-2}}` `{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}}`, while the Step 1 replication role permissions policy and its KMS statement on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) name the destination bucket in account `{{444455556666}}` as `{{us-west-2}}` `{{amzn-s3-demo-table-bucket-destination}}`; Step 2 uses that bucket so that the role policy and the destination bucket policy name the same bucket.
 - Omitted: "Step 3: Create a replication configuration" (the bucket-level and table-level replication configuration examples, the `put-table-bucket-replication` and `put-table-replication` commands, and their expected outputs). The source table buckets, destination table buckets and Regions in those examples do not match the replication role permissions policy (Step 1) or the destination bucket policy (Step 2) on this page.
 - The example policies that use `"Resource": "*"` (the KMS permissions in the replication role policy) are verbatim from the source and are intentionally broad; narrow `Resource` to the specific KMS key ARNs for real use.
 
