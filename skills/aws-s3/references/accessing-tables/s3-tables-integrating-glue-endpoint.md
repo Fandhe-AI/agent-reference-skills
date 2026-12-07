@@ -114,20 +114,6 @@ Next, grant Lake Formation permissions to the IAM role you created for your Iceb
 
 ### Set up your environment to use the endpoint
 
-After you have setup the IAM role with the permissions required for table access you can use it to run Iceberg clients from your local machine by configuring the AWS CLI with your role, using the following command:
-
-```bash
-aws sts assume-role --role-arn "arn:aws:iam::{{<accountid>}}:role/{{<glue-irc-role>}}" --role-session-name {{<glue-irc-role>}}
-```
-
-Adapted (not in the official docs): `assume-role` only prints temporary credentials; it does not change the credentials that PyIceberg uses. Export the returned `AccessKeyId`, `SecretAccessKey`, and `SessionToken` before you start the client, or pass them to the catalog (or use a named profile configured with `role_arn`).
-
-```bash
-export AWS_ACCESS_KEY_ID={{<AccessKeyId>}}
-export AWS_SECRET_ACCESS_KEY={{<SecretAccessKey>}}
-export AWS_SESSION_TOKEN={{<SessionToken>}}
-```
-
 To access tables through the AWS Glue REST endpoint, you need to initialize a catalog in your Iceberg-compatible client. This initialization requires specifying custom properties, including sigv4 properties, the endpoint URI and the warehouse location. Specify these properties as follows:
 - Sigv4 properties - Sigv4 must be enabled, the signing name is `glue`
 - Warehouse location - This is your table bucket, specified in this format: `{{<accountid>}}:s3tablescatalog/{{<table-bucket-name>}}`
@@ -162,10 +148,10 @@ Before a client can use this method, complete the identity-federation setup (IAM
 
 ## Notes
 
-- Adapted from the official docs: a step is added that exports the temporary credentials returned by `assume-role` so that the Iceberg client actually uses the role.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue-endpoint.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue-endpoint.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The IAM policy example allows `lakeformation:GetDataAccess` on `"Resource": "*"`; this is intentionally broad and must be narrowed for real use.
 - The Lake Formation steps enable full table access for external engines and grant Lake Formation permissions to the client role; grant only the permissions that your clients need.
+- Omitted: the paragraph and `aws sts assume-role` example at the start of "Set up your environment to use the endpoint", which say that the command configures the AWS CLI with the role; `aws sts assume-role` returns temporary credentials and does not change the credentials that the Iceberg client uses, and fixing it would need steps that the source does not show.
 
 ## Related
 

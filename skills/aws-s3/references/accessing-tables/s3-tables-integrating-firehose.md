@@ -28,115 +28,6 @@ Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/User
 
 1. Choose **Create a policy**, and choose **JSON** in policy editor.
 
-1. Add the following inline policy that grants permissions to all databases and tables in your data catalog. If you want, you can give permissions only to specific tables and databases. To use this policy, replace the `{{user input placeholders}}` with your own information.
-
-   *JSON*
-
-   Adapted (not in the official docs): the `kms:EncryptionContext:aws:s3:arn` condition uses the bucket ARN (not an object prefix), so it also matches when S3 Bucket Keys are enabled on the error delivery bucket.
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Statement": [
-           {
-               "Sid": "S3TableAccessViaGlueFederation",
-               "Effect": "Allow",
-               "Action": [
-                   "glue:GetTable",
-                   "glue:GetDatabase",
-                   "glue:UpdateTable"
-               ],
-               "Resource": [
-                   "arn:aws:glue:{{us-east-1}}:{{111122223333}}:catalog/s3tablescatalog/*",
-                   "arn:aws:glue:{{us-east-1}}:{{111122223333}}:catalog/s3tablescatalog",
-                   "arn:aws:glue:{{us-east-1}}:{{111122223333}}:catalog",
-                   "arn:aws:glue:{{us-east-1}}:{{111122223333}}:database/*",
-                   "arn:aws:glue:{{us-east-1}}:{{111122223333}}:table/*/*"
-               ]
-           },
-           {
-               "Sid": "S3DeliveryErrorBucketPermission",
-               "Effect": "Allow",
-               "Action": [
-                   "s3:AbortMultipartUpload",
-                   "s3:GetBucketLocation",
-                   "s3:GetObject",
-                   "s3:ListBucket",
-                   "s3:ListBucketMultipartUploads",
-                   "s3:PutObject"
-               ],
-               "Resource": [
-                   "arn:aws:s3:::{{error delivery bucket}}",
-                   "arn:aws:s3:::{{error delivery bucket}}/*"
-               ]
-           },
-           {
-               "Sid": "RequiredWhenUsingKinesisDataStreamsAsSource",
-               "Effect": "Allow",
-               "Action": [
-                   "kinesis:DescribeStream",
-                   "kinesis:GetShardIterator",
-                   "kinesis:GetRecords",
-                   "kinesis:ListShards"
-               ],
-               "Resource": "arn:aws:kinesis:{{us-east-1}}:{{111122223333}}:stream/{{stream-name}}"
-           },
-           {
-               "Sid": "RequiredWhenDoingMetadataReadsANDDataAndMetadataWriteViaLakeformation",
-               "Effect": "Allow",
-               "Action": [
-                   "lakeformation:GetDataAccess"
-               ],
-               "Resource": "*"
-           },
-           {
-               "Sid": "RequiredWhenUsingKMSEncryptionForS3ErrorBucketDelivery",
-               "Effect": "Allow",
-               "Action": [
-                   "kms:Decrypt",
-                   "kms:GenerateDataKey"
-               ],
-               "Resource": [
-                   "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{KMS-key-id}}"
-               ],
-               "Condition": {
-                   "StringEquals": {
-                       "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com"
-                   },
-                   "StringLike": {
-                       "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::{{error delivery bucket}}"
-                   }
-               }
-           },
-           {
-               "Sid": "LoggingInCloudWatch",
-               "Effect": "Allow",
-               "Action": [
-                   "logs:PutLogEvents"
-               ],
-               "Resource": [
-                   "arn:aws:logs:{{us-east-1}}:{{111122223333}}:log-group:{{log-group-name}}:log-stream:{{log-stream-name}}"
-               ]
-           },
-           {
-               "Sid": "RequiredWhenAttachingLambdaToFirehose",
-               "Effect": "Allow",
-               "Action": [
-                   "lambda:InvokeFunction",
-                   "lambda:GetFunctionConfiguration"
-               ],
-               "Resource": [
-                   "arn:aws:lambda:{{us-east-1}}:{{111122223333}}:function:{{function-name}}:{{function-version}}"
-               ]
-           }
-       ]
-   }
-   ```
-
-   This policy has a statements that allow access to Kinesis Data Streams, invoking Lambda functions and access to AWS KMS keys. If you don't use any of these resources, you can remove the respective statements.
-
-   If error logging is enabled, Firehose also sends data delivery errors to your CloudWatch log group and streams. For this, you must configure log group and log stream names. For log group and log stream names, see [Monitor Amazon Data Firehose Using CloudWatch Logs](https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-iceberg).
-
 1. After you create the policy, create an IAM role with **AWS service** as the **Trusted entity type**.
 
 1. For **Service or use case**, choose **Kinesis**. For **Use case** choose **Kinesis Firehose**.
@@ -213,8 +104,7 @@ For more information about the other settings that you can configure for a strea
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- The inline policy example allows `lakeformation:GetDataAccess` on `"Resource": "*"`; this is intentionally broad and must be narrowed for real use.
-- Adapted from the official docs: the KMS encryption context condition uses the bucket ARN. With S3 Bucket Keys enabled the encryption context is the bucket ARN, so the official object-prefix condition (`arn:aws:s3:::<bucket>/prefix*`) is only valid when Bucket Keys are disabled. Restrict the delivery destination with S3 permissions instead.
+- Omitted: step 4 of "Creating a role for Firehose to use S3 tables as a destination" (the example inline permissions policy and the two paragraphs that describe it), because its `kms:EncryptionContext:aws:s3:arn` condition (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) does not match when S3 Bucket Keys are enabled on the error delivery bucket, and making it match both cases would need policy values that the source does not show. For the permissions that the Firehose role needs, see the Amazon Data Firehose Developer Guide (https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-iceberg).
 
 ## Related
 

@@ -67,26 +67,11 @@ The following example queries show some ways you can interact with S3 tables. To
           (2, 'XYZ', 200)
   """)
   ```
-- Load an existing data file into a table
-
-  1. Read the data into Spark.
-
-     ```
-     val data_file_location = "Path such as S3 URI to data file"
-     val data_file = spark.read.parquet({{data_file_location}})
-     ```
-
-  1. Write the data into an Iceberg table.
-
-     Adapted (not in the official docs): `append()` replaces `createOrReplace()`, which would replace the existing table (and its data) instead of adding to it.
-
-     ```
-     data_file.writeTo("{{s3tablesbucket}}.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").append()
-     ```
 
 ## Notes
 
-- Adapted from the official docs: the multi-line `CREATE TABLE` SQL uses triple quotes, and `append()` replaces `createOrReplace()` (which replaces an existing table).
+- Adapted from the official docs: the multi-line SQL string of the "Create a table" example uses triple quotes; a regular double-quoted string literal cannot span lines.
+- Omitted: the "Load an existing data file into a table" example (reading a file with `spark.read.parquet` and writing it with `writeTo(...).createOrReplace()`), because `createOrReplace()` replaces the table that the step says to load data into, and changing it would alter the source example.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-client-catalog.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-client-catalog.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

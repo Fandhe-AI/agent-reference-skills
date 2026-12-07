@@ -12,20 +12,6 @@ You can add, delete, update, and view table policies for tables by using the Ama
 
 To add a table policy to a table, you can use the Amazon S3 REST API, AWS SDK and the AWS CLI. 
 
-#### Using the AWS CLI
-
-This example shows how to add a policy to a table by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
-
-Adapted (not in the official docs): the command is `put-table-policy` with `--resource-policy` (the source shows `get-table-policy`), and `--table-bucket-arn` is the table bucket ARN without the `/table/{{tableID}}` suffix; the table is selected by `--namespace` and `--name`.
-
-```bash
-aws s3tables put-table-policy \
-    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}} \
-    --namespace {{my-namespace}} \
-    --name {{my-table}} \
-    --resource-policy file://{{table-policy.json}}
-```
-
 #### Using the S3 console
 
 1. Open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
@@ -101,9 +87,9 @@ aws s3tables delete-table-policy \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "--table-ARN"; the AWS CLI v2.34.38 help for `aws s3tables delete-table-policy` (`aws s3tables delete-table-policy help`, run locally, retrieved 2026-12-07) and the `tableBucketARN` member of `DeleteTablePolicy` in `references/api/s3tables/operations-1.md` show `--table-bucket-arn`.
+- Corrected from the official docs: the source says "--table-ARN"; the "Viewing a table policy" example on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html, retrieved 2026-12-02) passes the table bucket ARN as `--table-bucket-arn`, and the Amazon S3 Tables API Reference for DeleteTablePolicy (https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_DeleteTablePolicy.html, recorded in `references/api/s3tables/operations-1.md`) names the parameter `tableBucketARN`.
 - The `delete-table-policy` example deletes the policy attached to the table; keep `--table-bucket-arn`, `--namespace` and `--name` when adapting the command.
-- Corrected from the official docs: the "Adding a table policy" example in the source runs `aws s3tables get-table-policy` with a `--table-bucket-arn` that ends in `/table/{{tableID}}`; `aws s3tables put-table-policy` takes `--resource-policy` and `--table-bucket-arn` is the table bucket ARN (AWS CLI v2.34.38 help, run locally, retrieved 2026-12-07).
+- Omitted: the AWS CLI example under "Adding a table policy", because the source example runs `aws s3tables get-table-policy` (which reads a policy) with a `--table-bucket-arn` that ends in `/table/{{tableID}}`; fixing it would need a different command and arguments that the source does not show. The table bucket ARN pattern is in `references/api/s3tables/operations-1.md`.
 
 ## Related
 

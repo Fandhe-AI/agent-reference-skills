@@ -128,7 +128,7 @@ Adapted (not in the official docs): the multi-line SQL string uses triple quotes
 
 ```
 spark.sql(
-""" CREATE TABLE IF NOT EXISTS s3tablesbucket.{{my_namespace}}.`{{my_table}}` (
+""" CREATE TABLE IF NOT EXISTS s3tablesbucket.{{example_namespace}}.`{{example_table}}` (
     id INT,
     name STRING,
     registration_date TIMESTAMP
@@ -141,37 +141,21 @@ PARTITIONED BY (days(registration_date)) """
 After you create the table, you can load data into the table. Choose from the following methods:
 - Add data into the table by using the `INSERT` statement.
 
-  Adapted (not in the official docs): the `registration_date` values are `TIMESTAMP` literals to match the `TIMESTAMP` column, and the CREATE example uses the same `{{my_namespace}}` / `{{my_table}}` placeholders as this example.
-
   ```
   spark.sql(
   """
       INSERT INTO s3tablesbucket.{{my_namespace}}.{{my_table}}
       VALUES
-          (1, 'ABC', TIMESTAMP '2026-01-01 00:00:00'),
-          (2, 'XYZ', TIMESTAMP '2026-01-02 00:00:00')
+          (1, 'ABC', 100),
+          (2, 'XYZ', 200)
   """)
   ```
-- Load an existing data file.
-
-  1. Read the data into Spark:
-
-     ```
-     val data_file_location = "{{Path such as S3 URI to data file}}"
-     val data_file = spark.read.parquet({{data_file_location}})
-     ```
-
-  1. Write the data into an Iceberg table:
-
-     Adapted (not in the official docs): `append()` replaces `createOrReplace()`, which would replace the existing table (and its data) instead of adding to it.
-
-     ```
-     data_file.writeTo("s3tablesbucket.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").append()
-     ```
 
 ## Notes
 
-- Adapted from the official docs: multi-line SQL uses triple quotes, `INSERT` values match the `TIMESTAMP` column, and `append()` replaces `createOrReplace()` (which replaces an existing table).
+- Adapted from the official docs: the multi-line SQL string of the `CREATE` example uses triple quotes; a regular double-quoted string literal cannot span lines.
+- Source inconsistency: the `CREATE` example creates `{{example_namespace}}`.`{{example_table}}` with a `registration_date TIMESTAMP` column, while the `INSERT` example writes to `{{my_namespace}}`.`{{my_table}}` with integer values in the third column; the two examples are kept as the source shows them and do not describe the same table.
+- Omitted: the "Load an existing data file" method (reading a file with `spark.read.parquet` and writing it with `writeTo(...).createOrReplace()`), because `createOrReplace()` replaces the table that the step says to load data into, and changing it would alter the source example.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

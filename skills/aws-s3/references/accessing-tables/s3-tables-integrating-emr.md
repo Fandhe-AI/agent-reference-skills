@@ -35,6 +35,8 @@ For the latest version of the client catalog JAR, see the [s3-tables-catalog Git
 
 1. Create a cluster with the following configuration. To use this example, replace the `{{user input placeholders}}` with your own information.
 
+   Adapted (not in the official docs): the whitespace-only line after `--ec2-attributes \` is removed so that the command does not end before `InstanceProfile=...`.
+
    ```bash
    aws emr create-cluster --release-label emr-7.12.0 \
    --applications Name=Spark \
@@ -91,6 +93,8 @@ The following prerequisites are required to query tables with Spark on Amazon EM
    > [!NOTE]
    > Apache Iceberg V3 requires Amazon EMR release 7.12 or later. The variant data type requires Amazon EMR release 8.0 or later. The geometry, geography, unknown, and nanosecond-precision timestamp data types require Amazon EMR release 8.1 or later.
 
+   Adapted (not in the official docs): the whitespace-only line after `--ec2-attributes \` is removed so that the command does not end before `InstanceProfile=...`.
+
    ```bash
    aws emr create-cluster --release-label emr-7.12.0 \
    --applications Name=Spark \
@@ -140,6 +144,7 @@ The following prerequisites are required to query tables with Spark on Amazon EM
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-emr.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-emr.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: in both `aws emr create-cluster` examples the source has a whitespace-only line between `--ec2-attributes \` and `InstanceProfile=...`, which ends the command early; the line is removed.
 - The steps attach the broad managed policy `AmazonS3TablesFullAccess` to the Amazon EMR roles; use it only as the source shows and narrow the permissions for real use.
 
 ## Related
