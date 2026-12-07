@@ -67,7 +67,7 @@ Follow these steps to use the AWS CLI to restore the `Music` table using the `Mu
 1. Restore the table from the backup with custom table settings. In this case, the `MusicBackup` restores the `Music` table and specifies an encryption mode for the restored table.
 
    > [!NOTE]
-   > The `sse-specification-override` parameter takes the same values as the `sse-specification-override` parameter used in the `CreateTable` command. To learn more, see [Managing encrypted tables in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.tutorial.html).
+   > The `sse-specification-override` parameter takes the same values as the `SSESpecification` parameter (`--sse-specification` in the AWS CLI) used in the `CreateTable` command. To learn more, see [Managing encrypted tables in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.tutorial.html).
 
    ```
    aws dynamodb restore-table-from-backup \
