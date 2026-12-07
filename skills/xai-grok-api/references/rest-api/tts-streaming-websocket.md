@@ -59,6 +59,7 @@ audio.done
 
 ## Notes
 
+- Source inconsistency: the REST API reference (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07) lists `optimize_streaming_latency` values `0` and `1` only (as strings for `POST /v1/tts`, as an integer for the streaming WebSocket), while the text-to-speech guides (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) also describe `2` (lowest time-to-first-audio). Use `0` or `1` if you need a value both sources document.
 - Full schemas and examples are published as a separate document at `https://docs.grok.com/tts-streaming.ws.json` (linked from the official page as `/tts-streaming.ws.json`); it is not reproduced here.
 - In the message-flow block, the first three lines are client messages and the last four are server messages (per the official `(client)` / `(server)` annotations).
 - Base URL `wss://api.x.ai/v1/tts`; this is the xAI Grok API, not the Groq inference service.

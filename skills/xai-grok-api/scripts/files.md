@@ -116,6 +116,7 @@ curl -s "https://api.x.ai/v1/files?filter=public_url%20!%3D%20null" \
 
 ## Notes
 
+- Source inconsistency: the `POST /v1/files` REST reference (https://docs.grok.com/developers/rest-api-reference/files/upload, retrieved 2026-12-07) says "Maximum file size: 50 MB", while the Files guides (https://docs.grok.com/developers/files and https://docs.grok.com/developers/files/managing-files, retrieved 2026-12-07) say 512 MB per file. Keep uploads within 50 MB if you need a size both sources allow.
 - Maximum file size is 512 MB per file; public URLs support files up to 50 MiB of PNG, JPEG, GIF, WebP, MP4, WebM, or PDF, with up to 1,000 active public URLs per team.
 - `file-abc123`, `file_abc123`, and `$FILE_ID` are placeholders from the source.
 - Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.

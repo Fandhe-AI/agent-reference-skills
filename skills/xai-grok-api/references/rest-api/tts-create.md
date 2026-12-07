@@ -145,6 +145,7 @@ Response example:
 
 ## Notes
 
+- Source inconsistency: the REST API reference (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07) lists `optimize_streaming_latency` values `0` and `1` only (as strings for `POST /v1/tts`, as an integer for the streaming WebSocket), while the text-to-speech guides (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) also describe `2` (lowest time-to-first-audio). Use `0` or `1` if you need a value both sources document.
 - Source inconsistency: this reference documents `graph_times` as `array<object>` with `start` / `end` fields, while the text-to-speech guide (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) describes it as `number[][]` (`[start, end]` pairs) and unpacks each entry as a pair in its examples (see [text-to-speech](../media/text-to-speech.md)). Handle both shapes until the docs agree.
 - The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.

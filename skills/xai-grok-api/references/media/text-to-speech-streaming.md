@@ -190,6 +190,7 @@ asyncio.run(tts_with_barge_in())
 
 ## Notes
 
+- Source inconsistency: the REST API reference (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07) lists `optimize_streaming_latency` values `0` and `1` only (as strings for `POST /v1/tts`, as an integer for the streaming WebSocket), while the text-to-speech guides (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) also describe `2` (lowest time-to-first-audio). Use `0` or `1` if you need a value both sources document.
 - Never expose your API key in client-side code; proxy WebSocket connections through your backend.
 - An invalid `voice`, `language`, `codec`, or `sample_rate` is rejected before the WebSocket upgrade with an HTTP 400 or 404.
 - The connection stays open after `audio.done`; send another `text.delta` then `text.done` for the next turn. Each `text.done` flushes accumulated text; audio of each turn is independent.

@@ -52,6 +52,7 @@ Response example:
 
 ## Notes
 
+- Source inconsistency: the `POST /v1/files` REST reference (https://docs.grok.com/developers/rest-api-reference/files/upload, retrieved 2026-12-07) says "Maximum file size: 50 MB", while the Files guides (https://docs.grok.com/developers/files and https://docs.grok.com/developers/files/managing-files, retrieved 2026-12-07) say 512 MB per file. Keep uploads within 50 MB if you need a size both sources allow.
 - The request is a multipart form. The official page provides no curl example for this endpoint.
 - Base URL `https://api.x.ai`; authenticate with `Authorization: Bearer <your xAI API key>`. This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/files/upload (retrieved 2026-12-07)
