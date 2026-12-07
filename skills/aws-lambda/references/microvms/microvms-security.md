@@ -14,7 +14,7 @@ This section describes the IAM roles, authentication tokens, and access controls
 
 This role is used during image creation. It requires the following permissions to retrieve source artifacts and generate logs: `s3:GetObject`, `logs:CreateLogGroup`, `logs:CreateLogStream`, and `logs:PutLogEvents`. Also add `ecr:GetAuthorizationToken` if referencing private ECR images.
 
-The build role is optional. If you do not provide a build role, Lambda cannot write build logs to CloudWatch.
+The build role is required. `buildRoleArn` is a required parameter for both `CreateMicrovmImage` and `UpdateMicrovmImage`.
 
 #### Execution role
 

@@ -46,20 +46,20 @@ Start with the resource state, the HTTP response, and the logs for the request. 
 
 ### Request header limits
 
-Two limits apply to request headers. Lambda limits the header block to 128 KiB and rejects larger requests before they reach your function. The Node.js HTTP server in your function also limits the number of header lines it accepts. Both return HTTP 431 Request Header Fields Too Large, as shown in the following table. For the platform limits, see [Header limits](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-http.html#web-functions-http-header-limits).
+Two limits apply to request headers. Lambda limits the header block to 128 KiB and rejects larger requests before they reach your function. The Node.js HTTP server in your function also limits the size of the header block it parses (`--max-http-header-size`). Both return HTTP 431 Request Header Fields Too Large, as shown in the following table. For the platform limits, see [Header limits](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-http.html#web-functions-http-header-limits).
 
 | Symptom | Cause | Resolution |
 | --- | --- | --- |
 | HTTP 431 with lambda-web-error-type: Platform.HeaderTooLarge. No invocation and no application log entry. | The request head exceeds 131,072 bytes (128 KiB), measured on the full request head as the client sends it. | Reduce the size of the request headers. This limit cannot be raised. |
-| HTTP 431 with lambda-web-request-id and lambda-web-logstream but no lambda-web-error-type. The handler does not run. | The request has more than 1,000 header lines as received by the Node.js server, including the headers that Lambda adds. | Raise server.maxHeadersCount in your server code, or reduce the number of header lines the client sends. |
+| HTTP 431 with lambda-web-request-id and lambda-web-logstream but no lambda-web-error-type. The handler does not run. | The Node.js parser rejected the request because the header block exceeded its size limit (`--max-http-header-size`). | Reduce the size of the request headers. `server.maxHeadersCount` does not cause or prevent this response. |
 
 The size limit counts every byte of the request head as the client sends it. This includes the request line, every header line (including `Host` and any headers the client library adds), and the line terminators. Headers that Lambda adds do not count toward the size limit.
 
 When a request exceeds the size limit, Lambda rejects it before it reaches your function, so the request produces no invocation and no application log entry. The `lambda-web-error-type` response header identifies the cause.
 
-The Node.js count limit counts header lines, not distinct header names. A header that is repeated three times counts three times. As a result, a request that accumulates `x-forwarded-for` or tracing headers through a chain of proxies can reach the limit. No single header needs to look unusual for this to happen. The limit is measured on the request your function receives, which includes the headers Lambda adds. As a result, a client sending slightly fewer than 1,000 header lines can reach it. When that happens, the request reaches your execution environment, and the Node.js server rejects it during parsing. Your handler does not run. The response carries the `lambda-web-request-id` and `lambda-web-logstream` headers, but it does not carry the `lambda-web-error-type` header.
+The Node.js HTTP server applies its own header size limit (`--max-http-header-size`) when it parses a request. A request that the Node.js parser rejects for this reason reaches your execution environment, the handler does not run, and the response carries the `lambda-web-request-id` and `lambda-web-logstream` headers but not the `lambda-web-error-type` header.
 
-If your application must accept more header lines than the Node.js default allows, raise the Node.js limit in your server code. Set `server.maxHeadersCount` to the number of header lines to accept, or set it to `0` to disable the Node.js count check. The 128 KiB size limit still applies.
+`server.maxHeadersCount` is a different setting. It caps how many header lines Node.js keeps in the parsed request, and it does not produce HTTP 431. Headers beyond that count are dropped from `request.headers`, not rejected. If your application depends on seeing every header line, raise it in your server code, or set it to `0` for no limit. The 128 KiB platform size limit still applies.
 
 ```javascript
 const server = http.createServer(handler);

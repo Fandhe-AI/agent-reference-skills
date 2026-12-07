@@ -28,7 +28,7 @@ aws lambda-microvms create-microvm-shell-auth-token \
 The MicroVM must have been run with the `SHELL_INGRESS` network connector (`arn:aws:lambda:{{us-east-1}}:aws:network-connector:aws-network-connector:SHELL_INGRESS`). If the MicroVM was not launched with this connector, `create-microvm-shell-auth-token` returns a `ValidationException`.
 
 For other issues:
-- Check the `terminationMessage` field in the `get-microvm` response for terminated MicroVMs.
+- Check the `stateReason` field in the `get-microvm` response for terminated MicroVMs.
 - Check CloudWatch build logs for image creation issues.
 - Check the `StateReason` field for network connectors in `FAILED` state.
 
@@ -40,7 +40,7 @@ This section provides solutions for common issues when working with Lambda Micro
 
 | Symptom | Possible cause and resolution |
 | --- | --- |
-| Image build fails (CREATION\_FAILED) | Check build logs at /aws/lambda-microvms/<image-name>. Verify Dockerfile syntax, Amazon S3 permissions, and base image availability. Run docker build locally to reproduce. |
+| Image build fails (CREATE\_FAILED) | Check build logs at /aws/lambda-microvms/<image-name>. Verify Dockerfile syntax, Amazon S3 permissions, and base image availability. Run docker build locally to reproduce. |
 | ValidationException | The error message reads `The requested CPU architecture ... is not available for base MicroVM image`. The base image version doesn't support the architecture in `cpuConfigurations`.<br />To choose a base image version that supports your architecture, see [Supported CPU architectures for base image versions](https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html#microvms-images-base-images-architectures). |
 | MicroVM stuck in PENDING | Wait and retry. If persistent, check service health. Verify your concurrency quota is not exhausted. |
 | Application not responding after resume | Implement the /resume lifecycle hook to re-establish connections and validate state. Check that your app binds to port 8080 (or configured port) after resume. |

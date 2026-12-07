@@ -289,7 +289,7 @@ When you run a MicroVM, you reference a VPC egress connector by ARN in `--egress
 - **Unqualified ARN** – resolves to the latest version of the connector. A MicroVM picks up configuration changes automatically. `arn:aws:lambda:{{us-east-1}}:{{123456789012}}:network-connector:{{nc-id}}`
 - **Qualified ARN** – pins the MicroVM to a specific version. Use this to hold a MicroVM on a known configuration for testing, troubleshooting, or rollback. `arn:aws:lambda:{{us-east-1}}:{{123456789012}}:network-connector:{{nc-id}}:{{version-number}}`
 
-A MicroVM moves to a new version only when you change the ARN it references, so you can adopt new versions on your own schedule.
+A MicroVM that references a qualified ARN moves to a new version only when you change the ARN it references, so you can adopt new versions on your own schedule. A MicroVM that references the unqualified ARN picks up the latest version automatically.
 
 Example `run-microvm` call pinning a specific connector version:
 
@@ -372,7 +372,7 @@ To learn more about interface endpoint properties, review the [interface endpoin
 
 1. To enable private DNS for the interface endpoint, select the **Enable DNS name** check box (recommended). This ensures that requests using the public MicroVM endpoint hostname automatically resolve to your interface endpoint, with no client-side changes required.
 
-1. For **Security group**, choose one or more security groups. The security group must allow outbound TCP traffic on port 443 to the endpoint network interfaces.
+1. For **Security group**, choose one or more security groups. The security group associated with the endpoint network interfaces must allow inbound TCP traffic on port 443 from the clients that connect through the endpoint (limit the source to those clients).
 
 1. Choose **Create endpoint**.
 

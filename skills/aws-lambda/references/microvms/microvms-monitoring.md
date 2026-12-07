@@ -109,6 +109,8 @@ aws cloudtrail put-event-selectors \
    }]'
 ```
 
+> `put-event-selectors` replaces the trail's existing event selectors. If the trail already records other events, retrieve the current selectors with `get-event-selectors` and include them in the same call.
+
 #### Understanding CloudTrail log entries
 
 A CloudTrail trail delivers API activity records to an Amazon S3 bucket you specify. Each log entry represents a single API request and includes the caller identity, timestamp, request parameters, and response.

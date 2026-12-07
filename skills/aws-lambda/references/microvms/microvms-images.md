@@ -138,9 +138,9 @@ Three independent states track different aspects of the lifecycle:
 
 | State | Possible values | Transition controlled by |
 | --- | --- | --- |
-| Image state | CREATING, CREATED, CREATION\_FAILED, UPDATING, UPDATED, UPDATE\_FAILED, DELETING, DELETED, DELETION\_FAILED | Lambda (automatic) |
+| Image state | CREATING, CREATED, CREATE\_FAILED, UPDATING, UPDATED, UPDATE\_FAILED, DELETING, DELETED, DELETE\_FAILED | Lambda (automatic) |
 | Version state | PENDING, IN\_PROGRESS, SUCCESSFUL, FAILED | Lambda (automatic) |
-| Version activation | ACTIVE, INACTIVE | You (update-microvm-image-version --state) |
+| Version activation | ACTIVE, INACTIVE | You (update-microvm-image-version --status) |
 
 To run a MicroVM from a version, the image state must be `CREATED` or `UPDATED`, the version state must be `SUCCESSFUL`, and the version must be `ACTIVE`.
 
@@ -152,7 +152,7 @@ To run a MicroVM from a version, the image state must be `CREATED` or `UPDATED`,
 aws lambda-microvms update-microvm-image-version \
   --image-identifier my-image \
   --image-version 1.0 \
-  --state INACTIVE
+  --status INACTIVE
 ```
 
 ### Environment variables
