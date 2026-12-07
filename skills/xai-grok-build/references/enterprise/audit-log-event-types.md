@@ -189,4 +189,4 @@ On the access-change events, the form of `principal_id` depends on `principal_ki
 ## Related
 
 - [Compliance and monitoring](./compliance-and-monitoring.md)
-- OpenTelemetry export (https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export; added to this skill in a later split PR)
+- [OpenTelemetry export](./opentelemetry-export.md)

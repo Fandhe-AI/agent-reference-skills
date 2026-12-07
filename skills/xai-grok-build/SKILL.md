@@ -45,13 +45,15 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 skills/xai-grok-build/
   SKILL.md
   references/
+    account/              # 25 ページ: Admin API・Organization API・Analytics API・members・SSO・SCIM・billing groups・pricing
+      README.md
     agents-window/        # 37 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
       README.md
     cloud-agents/         # 42 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
       README.md
     code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
-    enterprise/           # 4 / 18 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    enterprise/           # 18 ページ: 管理・IAM・compliance・network・OpenTelemetry・MDM 配布
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md
@@ -93,13 +95,12 @@ skills/xai-grok-build/
 | self-hosted worker / pool の構築・Kubernetes・network recipes・secrets を知りたい | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
 | Bugbot のコードレビュー設定・rules・autofix・API・料金を知りたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | security review・vulnerability remediation・approval agents・rollouts・evals を使いたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
-| 企業向けの IAM・network 設定・MDM 配布・OpenTelemetry export・audit log・privacy を設定したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | enterprise | [references/enterprise/README.md](references/enterprise/README.md) |
+| Organization 管理・Admin API・Analytics API・SSO / SCIM・billing groups・pricing を知りたい | account | [references/account/README.md](references/account/README.md) |
+| 企業向けの IAM・network 設定・MDM 配布・OpenTelemetry export・audit log・privacy を設定したい | enterprise | [references/enterprise/README.md](references/enterprise/README.md) |
 | API keys・OAuth applications・workload identity・trusted issuers・sessions のセキュリティを知りたい | security | [references/security/README.md](references/security/README.md) |
 | Origin (Git ホスティング)・`origin` CLI・Origin API・Origin MCP・access policies を使いたい | origin | [references/origin/README.md](references/origin/README.md) |
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `account`・`agent-sdk`・`sdk-api`・`samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `enterprise`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `agent-sdk`・`sdk-api`・`samples`・`scripts`。

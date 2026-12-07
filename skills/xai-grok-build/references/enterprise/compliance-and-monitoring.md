@@ -120,6 +120,6 @@ exit 0
 ## Related
 
 - [Audit log event types](./audit-log-event-types.md)
-- OpenTelemetry export (https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export; added to this skill in a later split PR)
-- Security and privacy hardening (https://docs.grok.com/build/agents-window/enterprise/security-hardening; added to this skill in a later split PR)
-- LLM safety and controls (https://docs.grok.com/build/agents-window/enterprise/llm-safety-and-controls; added to this skill in a later split PR)
+- [OpenTelemetry export](./opentelemetry-export.md)
+- [Security and privacy hardening](./security-hardening.md)
+- [LLM safety and controls](./llm-safety-and-controls.md)

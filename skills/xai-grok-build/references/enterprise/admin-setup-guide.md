@@ -49,7 +49,7 @@ Before anyone can start a Cloud Agent from a repository, a Grok Build account ad
 
 ## Related
 
-- Enterprise overview (https://docs.grok.com/build/agents-window/enterprise; added to this skill in a later split PR)
-- Identity and access management (https://docs.grok.com/build/agents-window/enterprise/identity-and-access-management; added to this skill in a later split PR)
-- Security and privacy hardening (https://docs.grok.com/build/agents-window/enterprise/security-hardening; added to this skill in a later split PR)
-- Organizations (https://docs.grok.com/build/agents-window/enterprise/organizations; added to this skill in a later split PR)
+- [Enterprise overview](./overview.md)
+- [Identity and access management](./identity-and-access-management.md)
+- [Security and privacy hardening](./security-hardening.md)
+- [Organizations](./organizations.md)
