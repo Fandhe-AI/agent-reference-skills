@@ -207,6 +207,8 @@ Amazon Bedrock applies request rate quotas to `InvokeModel`. If you modify this 
 
    The loop reads from a redirect rather than a pipe because a piped `while` loop runs in a subshell in some shells, which discards the `batch` and `count` values and produces malformed batch files.
 
+   Submit each batch. `BatchWriteItem` can partially succeed, so resubmit anything it returns in `UnprocessedItems`.
+
    Confirm that all 50 items are present.
 
    ```
@@ -341,7 +343,7 @@ After you complete this basic vector search, explore these related topics.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The "Clean up" commands delete data: the `update-table` command removes the `DescriptionIndex` vector index and the `delete-table` command deletes the `Products` table together with its vector index and items. Run them only against the tutorial's own `Products` table.
 - The tutorial calls Amazon Bedrock `InvokeModel` and writes 50 items; both incur charges as described on the page.
-- Omitted: the "Submit each batch" paragraph and its `aws dynamodb batch-write-item` retry loop, because the loop does not check the exit status of the CLI call (a failed call leaves `resp.json` empty and `pending.json` is then overwritten with empty output) and the next batch overwrites `pending.json` while items from the previous batch can still be unprocessed after the fifth attempt. Fixing it would need steps that are not in the source.
+- Omitted: the `aws dynamodb batch-write-item` retry loop that follows "Submit each batch", because the loop does not check the exit status of the CLI call (a failed call leaves `resp.json` empty and `pending.json` is then overwritten with empty output) and the next batch overwrites `pending.json` while items from the previous batch can still be unprocessed after the fifth attempt. Fixing it would need steps that are not in the source.
 
 ## Related
 
