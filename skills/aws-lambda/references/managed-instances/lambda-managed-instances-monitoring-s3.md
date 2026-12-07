@@ -27,6 +27,8 @@ For more information about pricing, see [Amazon CloudWatch pricing](https://aws.
 
 To send capacity provider system logs to Amazon S3, create a CloudWatch Logs subscription filter on your capacity provider's log group. The subscription filter routes log events to your Amazon S3 bucket.
 
+Note: the CloudWatch Logs `PutSubscriptionFilter` API does not accept Amazon S3 as a direct destination. Its supported destinations are an Amazon Kinesis stream, a logical destination, an Amazon Data Firehose delivery stream, and a Lambda function, so delivery to S3 needs an intermediary such as Firehose (see the Firehose page under Related).
+
 By default, your capacity provider's log group is named `/aws/lambda/capacity-provider/{{<capacity-provider-name>}}`. Use this log group when creating the subscription filter.
 
 For instructions on setting up a subscription filter for Amazon S3, including IAM role creation and bucket permissions, see [Sending Lambda Event Function logs to Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.html).
@@ -40,6 +42,7 @@ For instructions on setting up cross-account logging, including required IAM rol
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says the subscription filter routes log events to an Amazon S3 bucket; the CloudWatch Logs API Reference for `PutSubscriptionFilter` (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html, retrieved 2026-12-06) lists only a Kinesis stream, a logical destination, a Firehose delivery stream and a Lambda function as supported `destinationArn` values, not Amazon S3. See also `monitoring-and-debugging/logging-with-s3.md` in this skill.
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-cwl-view-logs.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that reads a capacity provider's default log group is shown here, because the CloudWatch Logs subscription filter that this page describes is created on that log group.
 
 ## Related

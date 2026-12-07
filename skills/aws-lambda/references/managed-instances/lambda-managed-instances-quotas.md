@@ -10,11 +10,10 @@ This page describes the service quotas for AWS Lambda Managed Instances. These q
 
 In addition to the quotas listed on this page, Lambda Managed Instances are subject to [Amazon EC2 service quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html) applied to your account. Quotas that commonly affect Lambda Managed Instances customers include [EC2 instance type vCPU limits](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html), [Amazon EBS volume limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-resource-quotas.html), and [available IP addresses in your VPC subnets](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html).
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
 
-```bash
-aws lambda get-capacity-provider \
-  --capacity-provider-name my-capacity-provider
+```
+aws lambda get-account-settings
 ```
 
 ### Requesting a quota increase
@@ -74,7 +73,7 @@ These quotas control the throughput and configuration limits for processing even
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that retrieves a capacity provider is shown here, because the capacity provider is the unit that the quotas on this page apply to.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that shows an account's Lambda quota values is shown here. It reports account-level Lambda limits (such as concurrency), not the Lambda Managed Instances quotas listed on this page; those are viewed and increased in the Service Quotas console as described below.
 
 ## Related
 

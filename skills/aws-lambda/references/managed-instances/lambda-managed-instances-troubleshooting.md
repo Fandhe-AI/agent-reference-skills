@@ -189,7 +189,7 @@ For detailed guidance, see the [Node.js runtime for Lambda Managed Instances](ht
 **Cause:** Multiple processes share the `/tmp` directory. Concurrent writes to the same file can cause data corruption.
 
 **Solution:**
-- Use unique file names with request IDs: `/tmp/request_{context.request_id}.txt`
+- Use unique file names with request IDs: `/tmp/request_{context.aws_request_id}.txt`
 - Use file locking with `fcntl.flock()` for shared files
 - Clean up temporary files with `os.remove()` after use
 
@@ -383,7 +383,7 @@ For detailed guidance on VPC connectivity options, see [VPC connectivity for Lam
 - **Use structured logging with JSON format:** Include request ID in all log statements
 - **Java:** Use Log4j with `ThreadContext` to automatically include request ID
 - **Node.js:** Use `console.log()` with JSON formatting and include `InvokeStore.getRequestId()`
-- **Python:** Use the standard logging module with JSON formatting and include `context.request_id`
+- **Python:** Use the standard logging module with JSON formatting and include `context.aws_request_id`
 
 For detailed guidance, see the runtime-specific documentation pages.
 

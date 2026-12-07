@@ -8,11 +8,13 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 You can monitor Lambda Managed Instances using CloudWatch metrics. Lambda automatically publishes metrics to CloudWatch to help you monitor resource utilization, track costs, and optimize performance.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html
 
 ```bash
-aws lambda get-capacity-provider \
-  --capacity-provider-name my-capacity-provider
+aws cloudwatch list-metrics \
+  --region us-east-1 \
+  --namespace AWS/Lambda \
+  --dimensions Name=Runtime,Value={{companyphp8}}
 ```
 
 ### Available metrics
@@ -90,7 +92,7 @@ Monitor capacity metrics to verify sufficient resources are available for your w
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that retrieves a capacity provider is shown here, because the capacity provider (dimension `CapacityProviderName`) is the unit that the metrics on this page are published for.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-monitoring.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI `list-metrics` command for the `AWS/Lambda` namespace is shown here, because this page's metrics are published to that namespace. The `Runtime` dimension in the snippet belongs to customer-managed runtime metrics; for the metrics on this page, use the `CapacityProviderName`, `InstanceType`, `FunctionName`, or `Resource` dimensions described above.
 
 ## Related
 
