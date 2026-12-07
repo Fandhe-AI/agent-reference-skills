@@ -1,3 +1,5 @@
+Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` do not support rule-level resources, so they are split into a separate statement with `Resource` `*`; `events:DescribeRule` and `events:ListTargetsByRule` keep the rule ARN.
+
 ---
 source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html
 ---
@@ -163,13 +165,20 @@ This IAM role requires the following:
               "Effect": "Allow",
               "Action": [
                   "events:DescribeRule",
-                  "events:ListRuleNamesByTarget",
-                  "events:ListRules",
                   "events:ListTargetsByRule"
               ],
               "Resource": [
                   "arn:aws:events:*:*:rule/*"
               ]
+          },
+          {
+              "Sid": "EventBridgeList",
+              "Effect": "Allow",
+              "Action": [
+                  "events:ListRuleNamesByTarget",
+                  "events:ListRules"
+              ],
+              "Resource": "*"
           }
       ]
   }
@@ -261,6 +270,7 @@ Once your file system and mount targets are created, you must configure the righ
 - Corrected from the official docs: the source tells you to replace `{{bucket}}` with a bucket name and a prefix, which would turn the `s3:ListBucket` `Resource` into an object ARN; `s3:ListBucket` is a bucket-level action and needs the bucket ARN, with the prefix expressed through the `s3:prefix` condition key and the object `Resource` (S3 policy resource and condition key semantics).
 - Added (not in the official docs): if the source bucket uses SSE-KMS, direct S3 reads by the compute resource are decrypted by AWS KMS under the compute role's own credentials, so that role also needs `kms:Decrypt` on the bucket's KMS key and the key policy (or a grant) must allow that role; the `kms:Decrypt` in the file-system access role above is not inherited by the compute role (standard S3 SSE-KMS behavior; see [s3-files-encryption](./s3-files-encryption.md) for the key-policy permissions S3 Files documents). Without this, direct reads of SSE-KMS objects fail while reads through the file system still work.
 - Adapted (not in the official docs): the official `curl ... | sudo sh` one-liner is split into download, inspect and run steps.
+- Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` are moved to their own statement with `"Resource": "*"`, because rule ARNs in `Resource` do not grant these list actions (they would fail with AccessDenied); the source lists them with the rule ARN.
 
 ## Related
 

@@ -52,6 +52,8 @@ If you have long-running workloads that frequently access the same data, conside
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html
 
+Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` do not support rule-level resources, so they are split into a separate statement with `Resource` `*`; `events:DescribeRule` and `events:ListTargetsByRule` keep the rule ARN.
+
 ```JSON
 {
     "Version": "2012-10-17",
@@ -133,13 +135,20 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-file
             "Effect": "Allow",
             "Action": [
                 "events:DescribeRule",
-                "events:ListRuleNamesByTarget",
-                "events:ListRules",
                 "events:ListTargetsByRule"
             ],
             "Resource": [
                 "arn:aws:events:*:*:rule/*"
             ]
+        },
+        {
+            "Sid": "EventBridgeList",
+            "Effect": "Allow",
+            "Action": [
+                "events:ListRuleNamesByTarget",
+                "events:ListRules"
+            ],
+            "Resource": "*"
         }
     ]
 }
@@ -149,6 +158,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-file
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization-customizing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization-customizing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (retrieved 2026-12-02): the inline policy of the IAM role that S3 Files assumes to synchronize changes between the file system and the bucket.
+- Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` are moved to their own statement with `"Resource": "*"`, because rule ARNs in `Resource` do not grant these list actions (they would fail with AccessDenied); the source lists them with the rule ARN.
 
 ## Related
 

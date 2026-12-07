@@ -67,6 +67,8 @@ The default synchronization settings will work for most workloads for low-latenc
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html
 
+Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` do not support rule-level resources, so they are split into a separate statement with `Resource` `*`; `events:DescribeRule` and `events:ListTargetsByRule` keep the rule ARN.
+
 ```JSON
 {
     "Version": "2012-10-17",
@@ -148,13 +150,20 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-file
             "Effect": "Allow",
             "Action": [
                 "events:DescribeRule",
-                "events:ListRuleNamesByTarget",
-                "events:ListRules",
                 "events:ListTargetsByRule"
             ],
             "Resource": [
                 "arn:aws:events:*:*:rule/*"
             ]
+        },
+        {
+            "Sid": "EventBridgeList",
+            "Effect": "Allow",
+            "Action": [
+                "events:ListRuleNamesByTarget",
+                "events:ListRules"
+            ],
+            "Resource": "*"
         }
     ]
 }
@@ -166,6 +175,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-file
 - Corrected from the official docs: the source writes `--AcceptBucketWarning`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--accept-bucket-warning` (the `AcceptBucketWarning` API parameter name maps to it).
 - In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (retrieved 2026-12-02): the inline policy of the IAM role that S3 Files assumes to synchronize changes between the file system and the bucket.
+- Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` are moved to their own statement with `"Resource": "*"`, because rule ARNs in `Resource` do not grant these list actions (they would fail with AccessDenied); the source lists them with the rule ARN.
 
 ## Related
 
