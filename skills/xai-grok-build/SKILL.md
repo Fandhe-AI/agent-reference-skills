@@ -45,7 +45,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 skills/xai-grok-build/
   SKILL.md
   references/
-    agents-window/        # 22 / 41 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    agents-window/        # 20 / 37 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md
@@ -78,7 +78,7 @@ skills/xai-grok-build/
 | `grok` のインストール・サインイン・modes・slash commands・キーバインドを知りたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
 | `config.toml`・環境変数・headless (`grok -p`)・ACP・CLI サブコマンドを引きたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
 | TUI の hooks・MCP・skills・subagents・sandbox・permissions・worktrees・sessions・Remote Control を設定したい | terminal-features | [references/terminal-features/README.md](references/terminal-features/README.md) |
-| Agents Window の使い方・モード・projects・worktrees・モデル・hooks・plugins を知りたい | agents-window | [references/agents-window/README.md](references/agents-window/README.md) |
+| Agents Window の使い方・モード・projects・worktrees・モデル・hooks・plugins を知りたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | agents-window | [references/agents-window/README.md](references/agents-window/README.md) |
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |

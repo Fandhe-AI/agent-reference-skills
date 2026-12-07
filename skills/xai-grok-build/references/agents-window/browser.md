@@ -57,9 +57,9 @@ Agent can control a web browser to test applications, audit accessibility, conve
 - See the Web Development cookbook (https://docs.grok.com/build/agents-window/guides/web-development) for use with design systems and project management tools.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode browser tooling; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/agent/tools/browser (retrieved 2026-12-07)
+- See also: MCP (https://docs.grok.com/build/agents-window/mcp)
 
 ## Related
 
 - [Design mode](./design-mode.md)
 - [Agent security](./agent-security.md)
-- [MCP](https://docs.grok.com/build/agents-window/mcp)

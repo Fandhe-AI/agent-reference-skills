@@ -62,11 +62,11 @@ Agent is Grok Build's assistant that completes complex coding tasks independentl
 - The source text still contains Cursor names and URLs (for example cursor.com/agents).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode agents; this page describes the Grok Build agent only.
 - Source: https://docs.grok.com/build/agents-window/agent/overview (retrieved 2026-12-07)
+- See also: Projects (https://docs.grok.com/build/agents-window/agent/projects)
+- See also: Prompting (https://docs.grok.com/build/agents-window/agent/prompting)
+- See also: Rules (https://docs.grok.com/build/agents-window/rules)
 
 ## Related
 
 - [Agents Window](./agents-window.md)
-- [Projects](https://docs.grok.com/build/agents-window/agent/projects)
-- [Prompting](https://docs.grok.com/build/agents-window/agent/prompting)
 - [Browser](./browser.md)
-- [Rules](https://docs.grok.com/build/agents-window/rules)

@@ -37,8 +37,8 @@ Setup: open **Settings**, go to **Source Control**, find **Agent Review** and co
 - You can set it to run automatically after every agent task, or leave it manual and trigger it yourself.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode review features; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/agent/agent-review (retrieved 2026-12-07)
+- See also: Rules (https://docs.grok.com/build/agents-window/rules)
 
 ## Related
 
 - [Agent overview](./agent-overview.md)
-- [Rules](https://docs.grok.com/build/agents-window/rules)

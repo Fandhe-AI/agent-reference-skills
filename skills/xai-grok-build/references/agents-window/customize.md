@@ -56,12 +56,9 @@ Home paths that hold extension config:
 - The source text still contains Cursor names, URLs and paths (page path `customize-cursor`, `~/.cursor/`, `cursor-agent`, cursor.com/marketplace).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode plugins, skills, MCP, subagents, and hooks; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/customize-cursor (retrieved 2026-12-07)
-
-## Related
-
-- [Plugins](https://docs.grok.com/build/agents-window/plugins)
-- [Rules](https://docs.grok.com/build/agents-window/rules)
-- [Skills](https://docs.grok.com/build/agents-window/skills)
-- [MCP](https://docs.grok.com/build/agents-window/mcp)
-- [Subagents](https://docs.grok.com/build/agents-window/subagents)
-- [Hooks](https://docs.grok.com/build/agents-window/hooks)
+- See also: Plugins (https://docs.grok.com/build/agents-window/plugins)
+- See also: Rules (https://docs.grok.com/build/agents-window/rules)
+- See also: Skills (https://docs.grok.com/build/agents-window/skills)
+- See also: MCP (https://docs.grok.com/build/agents-window/mcp)
+- See also: Subagents (https://docs.grok.com/build/agents-window/subagents)
+- See also: Hooks (https://docs.grok.com/build/agents-window/hooks)

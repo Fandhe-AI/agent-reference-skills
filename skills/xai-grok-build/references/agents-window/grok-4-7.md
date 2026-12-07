@@ -54,5 +54,5 @@ api_backend = "responses"                    # chat_completions | responses | me
 
 ## Related
 
-- [Models and pricing](https://docs.grok.com/build/agents-window/models-and-pricing)
-- [Grok 4.6](./grok-4-6.md)
+- [Models and pricing](./models-and-pricing.md)
+- [Grok 4.6](./models-and-pricing.md#grok-46)

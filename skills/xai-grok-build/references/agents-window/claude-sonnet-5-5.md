@@ -45,5 +45,5 @@ Snippet taken from https://docs.grok.com/build/agents-window/integrations/linear
 
 ## Related
 
-- [Models and pricing](https://docs.grok.com/build/agents-window/models-and-pricing)
+- [Models and pricing](./models-and-pricing.md)
 - [Claude Opus 5.5](./claude-opus-5-5.md)

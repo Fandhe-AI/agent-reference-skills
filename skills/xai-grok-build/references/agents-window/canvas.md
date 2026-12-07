@@ -41,10 +41,10 @@ Snippet taken from https://docs.grok.com/build/agents-window/skills
 - Packaging in skills: a short prompt can regenerate the canvas with fresh data and every teammate gets the same output shape.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode artifacts and canvases; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/agent/tools/canvas (retrieved 2026-12-07)
+- See also: Skills (https://docs.grok.com/build/agents-window/skills)
+- See also: Prompting (https://docs.grok.com/build/agents-window/agent/prompting)
 
 ## Related
 
-- [Skills](https://docs.grok.com/build/agents-window/skills)
 - [Agents Window](./agents-window.md)
-- [Prompting](https://docs.grok.com/build/agents-window/agent/prompting)
 - [Design mode](./design-mode.md)

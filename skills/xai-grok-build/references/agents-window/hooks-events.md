@@ -592,8 +592,8 @@ workspaceOpen:
 - The JSON blocks above reproduce the source's pseudo-JSON (`|` alternatives and `//` comments) and are not valid JSON as written. The source text still contains Cursor names (`cursor_version`).
 - Distinct from Claude Code hooks, OpenAI Codex hooks, and OpenCode plugin hooks; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/hooks (retrieved 2026-12-07)
+- See also: Hooks (https://docs.grok.com/build/agents-window/hooks)
 
 ## Related
 
-- [Hooks](https://docs.grok.com/build/agents-window/hooks)
 - [Hook examples](./hooks-examples.md)

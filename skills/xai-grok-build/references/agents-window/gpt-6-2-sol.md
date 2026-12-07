@@ -55,5 +55,5 @@ gpt-6.2-sol-fast
 
 ## Related
 
-- [Models and pricing](https://docs.grok.com/build/agents-window/models-and-pricing)
+- [Models and pricing](./models-and-pricing.md)
 - [GPT-6.2 Astra](./gpt-6-2-astra.md)

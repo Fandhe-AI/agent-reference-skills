@@ -40,9 +40,9 @@ Put a pull request on autopilot:
 - Availability: every user has the Agents Window by default, including members of Enterprise teams.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode; this page describes the Grok Build Agents Window only.
 - Source: https://docs.grok.com/build/agents-window/agent/agents-window (retrieved 2026-12-07)
+- See also: Subagents (https://docs.grok.com/build/agents-window/subagents)
+- See also: Worktrees (https://docs.grok.com/build/agents-window/configuration/worktrees)
 
 ## Related
 
 - [Agent overview](./agent-overview.md)
-- [Subagents](https://docs.grok.com/build/agents-window/subagents)
-- [Worktrees](https://docs.grok.com/build/agents-window/configuration/worktrees)

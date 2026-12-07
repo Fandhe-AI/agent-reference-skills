@@ -80,5 +80,5 @@ Step 2: attach a policy granting access to the Bedrock models:
 
 ## Related
 
-- [Models and pricing](https://docs.grok.com/build/agents-window/models-and-pricing)
+- [Models and pricing](./models-and-pricing.md)
 - [Grok Build Router](./grok-build-router.md)
