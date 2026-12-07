@@ -112,6 +112,7 @@ def handler(event, context):
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-scaling.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-scaling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Caution: the sample handler calls `urllib.request.urlopen(req)` without a timeout, so it waits as long as the local server does not answer; https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-execution-environment.html (retrieved 2026-12-02) states that "Lambda Managed Instances does not forcibly terminate your code—it continues running in the execution environment. As a function developer, you are responsible for detecting and handling the timeout."
 
 ## Related
 
