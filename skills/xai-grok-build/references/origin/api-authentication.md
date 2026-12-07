@@ -52,14 +52,6 @@ Authorization: Bearer oit_...
 
 Git over HTTPS (HTTP Basic, username `x-access-token`, password the installation token; Bearer is rejected):
 
-```bash
-git clone "https://x-access-token:${INSTALLATION_TOKEN}@origin.cursor.com/OWNER_SLUG/REPO_NAME.git"
-```
-
-```bash
-git remote set-url origin "https://origin.cursor.com/OWNER_SLUG/REPO_NAME.git"
-```
-
 Adapted (not in the official docs): the helper is in single quotes, so the token is read from the exported `INSTALLATION_TOKEN` when Git runs the helper, instead of being expanded into the `git` command line (where it is visible in the process list) and parsed by the shell a second time.
 
 ```bash
@@ -124,6 +116,7 @@ curl https://api.cursor.com/v1/origin/keys
 - JWKS cache: `/keys` sends `Cache-Control: public, max-age=600, stale-if-error=600`; keys rotate weekly. Webhook signatures carry no key ID (try each key); receipts carry `kid`.
 - To act as a namespace member instead of the app, mint an installation user token (see acting-as-users).
 - Adapted from the official docs: the source writes `git -c credential.helper="!f() { echo username=x-access-token; echo password=${INSTALLATION_TOKEN}; }; f"`; the double quotes put the token on the `git` command line and the helper's shell parses it again, so the example single-quotes the helper and reads the exported variable.
+- Omitted: the source also clones with the token in the URL (`git clone "https://x-access-token:${INSTALLATION_TOKEN}@origin.cursor.com/OWNER_SLUG/REPO_NAME.git"`) and then strips it with `git remote set-url origin "https://origin.cursor.com/OWNER_SLUG/REPO_NAME.git"`; the token is visible in the process list during the clone and stays in `.git/config` if the second step does not run, so only the credential helper form is shown.
 - Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)
 
 ## Related
