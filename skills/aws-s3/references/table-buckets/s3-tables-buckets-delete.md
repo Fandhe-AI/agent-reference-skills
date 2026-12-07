@@ -13,21 +13,19 @@ You can use the Amazon S3 APIs, AWS Command Line Interface, or AWS SDKs to delet
 > Bucket deletion is permanent and can't be undone.
 > All data and configurations associated with the bucket are permanently lost.
 
-### Using the AWS CLI
-
-This example shows how to delete a table bucket by using the AWS CLI. To use this example, replace the {{user input placeholders}} with your own information.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html
 
 ```bash
-aws s3tables delete-table-bucket \
-    --region {{us-east-2}} \
-    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}}
+aws s3tables delete-namespace \
+    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}} \
+    --namespace {{example_namespace}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the `delete-table-bucket` example uses `--region {{us-east-2}}` while the ARN in `--table-bucket-arn` names `{{us-east-1}}`; the example is kept as in the source, and the Region of the command and of the ARN should be the same Region.
-- The `delete-table-bucket` example deletes the table bucket given in `--table-bucket-arn`; keep the `--table-bucket-arn` and `--region` targets when adapting it.
+- Omitted: the source's "Using the AWS CLI" section (its introductory sentence and the `delete-table-bucket` example). The example sends the request with `--region {{us-east-2}}` for a table bucket ARN in `{{us-east-1}}`, and the source does not show which of the two Regions is intended (the table bucket creation page of the same guide creates `{{amzn-s3-demo-bucket1}}` with `--region {{us-east-2}}`), so the example is omitted.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html (retrieved 2026-12-02): the source page has no other code, so the `delete-namespace` example is borrowed from the namespace deletion page of this skill; the source says that all namespaces and tables in the table bucket must be deleted before the table bucket is deleted. The example deletes the namespace given in `--namespace` from the table bucket given in `--table-bucket-arn`; keep both targets when adapting it.
 
 ## Related
 

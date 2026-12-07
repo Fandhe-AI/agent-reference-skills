@@ -147,6 +147,7 @@ If you want the AWS managed table bucket and the tables stored in it to use the 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes the source bucket ARN of the first policy as `arn:aws:s3:::bucket/{{amzn-s3-demo-source-bucket}}`; the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) gives the general purpose bucket ARN as `arn:${Partition}:s3:::${BucketName}`, so the example uses that form.
 - Adapted (not in the official docs): the source writes `.show(10, true)`, which raises a `NameError` in PySpark; the example uses `True`.
+- Caution: the first policy example (create an AWS managed table bucket through an S3 Metadata configuration) does not include `s3tables:PutTableBucketPolicy`. The `CreateBucketMetadataConfiguration` operation of the Amazon S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, as recorded in `references/api/s3/operations-1.md`) lists `s3tables:PutTableBucketPolicy` among the permissions that the operation requires. The example is kept as in the source.
 
 ## Related
 
