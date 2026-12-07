@@ -33,6 +33,7 @@ Connect external tools through the Model Context Protocol (MCP). Declare servers
 - A named toolset (`run.toolset`) can select MCP tools by full name, such as `mcp__docs__search`, or with a trailing `*`: `mcp__docs__*` selects every tool from the `docs` server, and `mcp__docs__search*` selects its tools whose names start with `search`. If a selected MCP tool is still missing after the MCP servers start, the run stops before contacting the model and lists every missing name.
 - Warning: MCP tools are not sandboxed. Only connect servers you trust. An MCP server runs as an ordinary child process (stdio) or a direct network connection, outside the filesystem and network [sandbox](https://dev.meta.ai/docs/muse-code/permissions#sandbox). Approval still applies, but containment does not.
 - This is MCP as configured in Muse Code (consumer side); it is separate from MCP in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage), and from the protocol specification (mcp-spec).
+- The `mcp_servers` example is a block to put in an existing `settings.json`, not a complete file: `settings.json` must also set `"schema_version": 1`, and a file without it fails every command at startup with `malformed settings file` (https://dev.meta.ai/docs/muse-code/configuration#settings-file).
 - Source: https://dev.meta.ai/docs/muse-code/extending (retrieved 2026-12-07)
 
 ## Related
