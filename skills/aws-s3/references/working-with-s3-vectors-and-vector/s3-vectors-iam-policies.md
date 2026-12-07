@@ -129,8 +129,6 @@ This policy is designed for applications that need to perform specific operation
 - [Limitations and restrictions](./s3-vectors-limitations.md)
 - [S3 Vectors best practices](./s3-vectors-best-practices.md)
 - [Using S3 Vectors with other AWS services](./s3-vectors-integration.md)
-- [Using S3 Vectors with OpenSearch Service](./s3-vectors-opensearch.md)
-- [Using S3 Vectors with Amazon Bedrock Knowledge Bases](./s3-vectors-bedrock-kb.md)
 - [AWS Regions, endpoints, and quotas for S3 Vectors](./s3-vectors-regions-quotas.md)
 - [Identity and Access management in S3 Vectors](./s3-vectors-access-management.md)
 - [S3 Vectors resource-based policy examples](./s3-vectors-resource-based-policies.md)
