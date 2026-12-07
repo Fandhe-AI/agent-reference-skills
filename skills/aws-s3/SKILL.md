@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。S3 Control (`s3-control`)
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型（`operations-N.md`・`shapes-N.md`）
 - 収録済み: `s3files`・`s3vectors` の各全 22 operation、`s3tables` の全 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件（`s3-1.md`・`s3-2.md`）、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20、`working-with-general-purpose-buckets` 25、`working-with-objects` 118、`working-with-directory-buckets` 75、`table-buckets` 16、`s3-tables-maintenance` 10、`tables` 16、`accessing-tables` 12 ページ
+- 収録済み（ガイド）: Amazon S3 User Guide の `overview` 20、`working-with-general-purpose-buckets` 25、`working-with-objects` 118、`working-with-directory-buckets` 75、`table-buckets` 16、`s3-tables-maintenance` 10、`tables` 16、`accessing-tables` 13 ページ
 - 未収録: `s3-outposts:` の IAM ページ、S3 User Guide の残り
 
 参照本文は英語（生成物と User Guide twin の転記）。
@@ -31,7 +31,7 @@ skills/aws-s3/
     table-buckets/           # table バケット（README + 16）
     s3-tables-maintenance/   # S3 Tables のメンテナンス・名前空間（README + 10）
     tables/                  # テーブル・移行・タグ（README + 16）
-    accessing-tables/        # テーブルへのアクセス・統合（README + 12）
+    accessing-tables/        # テーブルへのアクセス・統合（README + 13）
     api/                     # 機械生成: api-models-aws の Smithy モデル
       README.md
       s3-control/            # operations・shapes

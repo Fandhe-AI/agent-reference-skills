@@ -45,9 +45,11 @@ The following example queries show some ways you can interact with S3 tables. To
   ```
 - Create a table
 
+  Adapted (not in the official docs): the multi-line SQL string uses triple quotes.
+
   ```
-  spark.sql(" CREATE TABLE IF NOT EXISTS {{s3tablesbucket}}.{{my_namespace}}.`{{my_table}}` 
-  ( id INT, name STRING, value INT ) USING iceberg ")
+  spark.sql(""" CREATE TABLE IF NOT EXISTS {{s3tablesbucket}}.{{my_namespace}}.`{{my_table}}` 
+  ( id INT, name STRING, value INT ) USING iceberg """)
   ```
 - Query a table
 
@@ -76,12 +78,15 @@ The following example queries show some ways you can interact with S3 tables. To
 
   1. Write the data into an Iceberg table.
 
+     Adapted (not in the official docs): `append()` replaces `createOrReplace()`, which would replace the existing table (and its data) instead of adding to it.
+
      ```
-     data_file.writeTo("{{s3tablesbucket}}.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").createOrReplace()
+     data_file.writeTo("{{s3tablesbucket}}.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").append()
      ```
 
 ## Notes
 
+- Adapted from the official docs: the multi-line `CREATE TABLE` SQL uses triple quotes, and `append()` replaces `createOrReplace()` (which replaces an existing table).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-client-catalog.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-client-catalog.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

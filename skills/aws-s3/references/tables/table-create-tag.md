@@ -39,11 +39,12 @@ When you create a table you must provide configuration details. For more informa
 
 **Request:**
 
+Adapted (not in the official docs): the development `--endpoint` URL is removed and the missing line-continuation `\` after `--table-bucket-arn` is added.
+
 ```bash
 aws --region {{us-west-2}} \
 s3tables create-table \
---endpoint {{https://ufwae60e2k.execute-api.us-west-2.amazonaws.com/personal/}} \
---table-bucket-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}
+--table-bucket-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} \
 --tags '{"{{Department}}":"{{Engineering}}"}' \
 --name {{my_table_abc}} \
 --namespace {{my_namesapce_123a}} \
@@ -52,6 +53,7 @@ s3tables create-table \
 
 ## Notes
 
+- Adapted from the official docs: removed the non-public `--endpoint` URL and added the missing `\` line continuation.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-create-tag.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-create-tag.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

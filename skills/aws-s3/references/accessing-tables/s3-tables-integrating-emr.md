@@ -46,7 +46,6 @@ For the latest version of the client catalog JAR, see the [s3-tables-catalog Git
    --instance-count 2 \
    --service-role {{EMR_DefaultRole}} \
    --ec2-attributes \
-   
    InstanceProfile={{EMR_EC2_DefaultRole}},SubnetId={{subnet-1234567890abcdef0}},KeyName={{my-key-pair}}
    ```
 
@@ -103,7 +102,6 @@ The following prerequisites are required to query tables with Spark on Amazon EM
    --instance-count 2 \
    --service-role {{EMR_DefaultRole}} \
    --ec2-attributes \
-   
    InstanceProfile={{EMR_EC2_DefaultRole}},SubnetId={{subnet-1234567890abcdef0}},KeyName={{my-key-pair}}
    ```
 

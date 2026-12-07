@@ -63,7 +63,7 @@ The following CLI example shows you how to delete tags from a table by using the
 Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`.
 
 ```bash
-aws --region {{us-west-2}} \ 
+aws --region {{us-west-2}} \
 s3tables untag-resource \
 --resource-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/{{my_example_table}} \
 --tag-keys '["department"]'

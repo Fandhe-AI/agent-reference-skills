@@ -169,6 +169,8 @@ Choose from the following scripts based on your S3 Tables access method.
 
 ##### S3 Tables integration with AWS analytics services
 
+Adapted (not in the official docs): `CREATE NAMESPACE IF NOT EXISTS` is added before `DESCRIBE NAMESPACE` because the namespace does not exist yet.
+
 ```python
 from pyspark.sql import SparkSession
 
@@ -186,6 +188,8 @@ namespace = "{{new_namespace}}"
 table = "{{new_table}}"
 
 spark.sql("SHOW DATABASES").show()
+
+spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {namespace}")
 
 spark.sql(f"DESCRIBE NAMESPACE {namespace}").show()
 
@@ -209,6 +213,8 @@ spark.sql(f"SELECT * FROM {namespace}.{table} LIMIT 10").show()
 
 ##### Amazon S3 Tables Iceberg REST endpoint
 
+Adapted (not in the official docs): `CREATE NAMESPACE IF NOT EXISTS` is added before `DESCRIBE NAMESPACE` because the namespace does not exist yet.
+
 ```python
 from pyspark.sql import SparkSession
 
@@ -231,6 +237,8 @@ namespace = "{{s3_tables_rest_namespace}}"
 table = "{{new_table_s3_rest}}"
 
 spark.sql("SHOW DATABASES").show()
+
+spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {namespace}")
 
 spark.sql(f"DESCRIBE NAMESPACE {namespace}").show()
 
@@ -369,6 +377,7 @@ The following procedure shows how to use the AWS CLI to create an ETL job that q
 
 ## Notes
 
+- Adapted from the official docs: `CREATE NAMESPACE IF NOT EXISTS` is added before `DESCRIBE NAMESPACE` in the integration and REST Spark examples, because the namespace is new and `DESCRIBE` fails when it does not exist.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The steps attach the broad managed policies `AmazonS3TablesFullAccess` and `AmazonS3FullAccess` to the AWS Glue role; use them only as the source shows and narrow the permissions for real use.
 - The `wget` example downloads the client catalog JAR from Maven Central and the following command uploads it to an S3 bucket that the AWS Glue role can access; inspect the downloaded file before you upload it.

@@ -64,7 +64,7 @@ The following CLI example shows you how to add tags to a table by using the AWS 
 Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`.
 
 ```bash
-aws --region {{us-west-2}} \ 
+aws --region {{us-west-2}} \
 s3tables tag-resource \
 --resource-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/{{my_example_table}} \
 --tags '{"Department":"engineering"}'

@@ -28,6 +28,8 @@ The migration role must be able to read your source and write your destination t
 
 The role's trust policy must allow the S3 Tables migration service principal, `migration.s3tables.amazonaws.com`, to assume the role. The following example permissions policy grants the required permissions. The policy includes AWS KMS statements for SSE-KMS source objects, an SSE-KMS destination table, and an SSE-KMS report bucket. To use these examples, remove the statements for keys that you don't use and replace the placeholders with your own information.
 
+Adapted (not in the official docs): the table-level actions use a table ARN resource, and `kms:DescribeKey` is in a separate statement without the encryption-context condition.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -63,13 +65,18 @@ The role's trust policy must allow the S3 Tables migration service principal, `m
     {
       "Sid": "CreateDestinationTable",
       "Effect": "Allow",
+      "Action": "s3tables:CreateTable",
+      "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}"
+    },
+    {
+      "Sid": "ConfigureDestinationTable",
+      "Effect": "Allow",
       "Action": [
-        "s3tables:CreateTable",
         "s3tables:TagResource",
         "s3tables:PutTableEncryption",
         "s3tables:PutTableStorageClass"
       ],
-      "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}"
+      "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
     },
     {
       "Sid": "WriteDestinationTable",
@@ -98,13 +105,19 @@ The role's trust policy must allow the S3 Tables migration service principal, `m
     {
       "Sid": "EncryptDestinationTable",
       "Effect": "Allow",
-      "Action": ["kms:GenerateDataKey", "kms:Decrypt", "kms:DescribeKey"],
+      "Action": ["kms:GenerateDataKey", "kms:Decrypt"],
       "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{destination-key-id}}",
       "Condition": {
         "StringLike": {
           "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
         }
       }
+    },
+    {
+      "Sid": "DescribeDestinationKey",
+      "Effect": "Allow",
+      "Action": "kms:DescribeKey",
+      "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{destination-key-id}}"
     },
     {
       "Sid": "EncryptReports",
@@ -185,6 +198,7 @@ You set these settings and your migration policy when you start a migration, and
 
 ## Notes
 
+- Adapted from the official docs: `PutTableEncryption`, `PutTableStorageClass` and `TagResource` are granted on the table ARN (`table/*`) instead of the table bucket ARN, and `kms:DescribeKey` is split into its own statement without the encryption-context condition.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-migrate-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-migrate-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

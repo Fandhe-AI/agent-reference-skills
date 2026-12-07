@@ -124,28 +124,32 @@ You can create a table in a supported query engine that's connected to your tabl
 
 The following example shows how to create a table with Spark by using `CREATE` statements, and add table data by using `INSERT` statements or by reading data from an existing file. To create a partitioned table, add a `PARTITIONED BY` clause to the `CREATE` statement. You can partition by one or more columns directly (identity partitioning) or by applying a partition transform such as `bucket`, `truncate`, `years`, `months`, `days`, or `hours`. The following example partitions the table by the `registration_date` column using the `days` transform. To use this example, replace the `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): the multi-line SQL string uses triple quotes.
+
 ```
 spark.sql(
-" CREATE TABLE IF NOT EXISTS s3tablesbucket.{{example_namespace}}.`{{example_table}}` (
+""" CREATE TABLE IF NOT EXISTS s3tablesbucket.{{my_namespace}}.`{{my_table}}` (
     id INT,
     name STRING,
     registration_date TIMESTAMP
 )
 USING iceberg
-PARTITIONED BY (days(registration_date)) "
+PARTITIONED BY (days(registration_date)) """
 )
 ```
 
 After you create the table, you can load data into the table. Choose from the following methods:
 - Add data into the table by using the `INSERT` statement.
 
+  Adapted (not in the official docs): the `registration_date` values are `TIMESTAMP` literals to match the `TIMESTAMP` column, and the CREATE example uses the same `{{my_namespace}}` / `{{my_table}}` placeholders as this example.
+
   ```
   spark.sql(
   """
       INSERT INTO s3tablesbucket.{{my_namespace}}.{{my_table}}
       VALUES
-          (1, 'ABC', 100),
-          (2, 'XYZ', 200)
+          (1, 'ABC', TIMESTAMP '2026-01-01 00:00:00'),
+          (2, 'XYZ', TIMESTAMP '2026-01-02 00:00:00')
   """)
   ```
 - Load an existing data file.
@@ -159,12 +163,15 @@ After you create the table, you can load data into the table. Choose from the fo
 
   1. Write the data into an Iceberg table:
 
+     Adapted (not in the official docs): `append()` replaces `createOrReplace()`, which would replace the existing table (and its data) instead of adding to it.
+
      ```
-     data_file.writeTo("s3tablesbucket.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").createOrReplace()
+     data_file.writeTo("s3tablesbucket.{{my_namespace}}.{{my_table}}").using("Iceberg").tableProperty ("format-version", "2").append()
      ```
 
 ## Notes
 
+- Adapted from the official docs: multi-line SQL uses triple quotes, `INSERT` values match the `TIMESTAMP` column, and `append()` replaces `createOrReplace()` (which replaces an existing table).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

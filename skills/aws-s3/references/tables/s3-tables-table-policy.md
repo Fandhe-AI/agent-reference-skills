@@ -14,13 +14,16 @@ To add a table policy to a table, you can use the Amazon S3 REST API, AWS SDK an
 
 #### Using the AWS CLI
 
-This example shows how to view the policy attached to a table by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
+This example shows how to add a policy to a table by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
+
+Adapted (not in the official docs): the command is `put-table-policy` with `--resource-policy` (the source shows `get-table-policy`), and `--table-bucket-arn` is the table bucket ARN without the `/table/{{tableID}}` suffix; the table is selected by `--namespace` and `--name`.
 
 ```bash
-aws s3tables get-table-policy \
-    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}}/table/{{tableID}} \
+aws s3tables put-table-policy \
+    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}} \
     --namespace {{my-namespace}} \
-    --name {{my-table}}
+    --name {{my-table}} \
+    --resource-policy file://{{table-policy.json}}
 ```
 
 #### Using the S3 console
@@ -100,7 +103,7 @@ aws s3tables delete-table-policy \
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "--table-ARN"; the AWS CLI v2.34.38 help for `aws s3tables delete-table-policy` (`aws s3tables delete-table-policy help`, run locally, retrieved 2026-12-07) and the `tableBucketARN` member of `DeleteTablePolicy` in `references/api/s3tables/operations-1.md` show `--table-bucket-arn`.
 - The `delete-table-policy` example deletes the policy attached to the table; keep `--table-bucket-arn`, `--namespace` and `--name` when adapting the command.
-- Source inconsistency: the "Adding a table policy" section of the source shows an example that runs `aws s3tables get-table-policy` (its text reads "This example shows how to view the policy attached to a table"); `aws s3tables put-table-policy` takes `--resource-policy` (AWS CLI v2.34.38 help, run locally, retrieved 2026-12-07). The example is kept verbatim.
+- Corrected from the official docs: the "Adding a table policy" example in the source runs `aws s3tables get-table-policy` with a `--table-bucket-arn` that ends in `/table/{{tableID}}`; `aws s3tables put-table-policy` takes `--resource-policy` and `--table-bucket-arn` is the table bucket ARN (AWS CLI v2.34.38 help, run locally, retrieved 2026-12-07).
 
 ## Related
 
