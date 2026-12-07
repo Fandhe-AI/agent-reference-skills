@@ -298,8 +298,8 @@ The following IAM policy denies permissions for the `RestoreTableFromBackup` act
 - Examples 2 to 5, 9 and 10 contain `Deny` statements; Example 4 and Example 5 deny `dynamodb:DeleteBackup`.
 - The account IDs (`123456789012`, `{{111122223333}}`) and the backup ARNs are the placeholders of the source.
 - Corrected from the official docs: the source says "(encryption.usagenotes.html#dynamodb-kms-authz)"; the page URL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html (retrieved 2026-12-02) resolves that relative link to https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html#dynamodb-kms-authz.
-- Corrected from the official docs: the source text of Example 10 says the policy denies `RestoreTableToPointInTime`, but the heading and the JSON deny `dynamodb:RestoreTableFromBackup`, so the sentence now says `RestoreTableFromBackup`. Caution: this Deny does not restrict `RestoreTableToPointInTime`; Example 9 is the policy for that action (Source: the same page, retrieved 2026-12-02).
 - The `JSON` tab labels of the source are written as `#### JSON` headings.
+- Corrected from the official docs: the source says "`RestoreTableToPointInTime` action for all backups"; the heading and the JSON policy of Example 10 on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html, retrieved 2026-12-02) deny `dynamodb:RestoreTableFromBackup`, so the sentence names `RestoreTableFromBackup`.
 
 ## Related
 

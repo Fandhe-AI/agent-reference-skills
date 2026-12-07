@@ -125,7 +125,7 @@ You can set the recovery period for continuous backups to be any number between 
 
 ### Edit PITR
 
-You can edit the PITR setting on your table and change the recovery period. If you change the recovery period and increase it to a value higher than previously set, your `EarliestRestorePoint` will not change immediately. Since the recovery period is a rolling window, DynamoDB will continue to take automatic backups until the new increased period is reached. If you change the recovery period and decrease it to a value lower than previously set, your `EarliestRestorePoint` will immediately decrease to match your recovery period, and any continuous backups that fall outside of the new set value will not be recoverable.
+You can edit the PITR setting on your table and change the recovery period.
 
 ### Delete a table with PITR enabled
 
@@ -158,6 +158,7 @@ Before you enable point-in-time recovery (PITR) on an Amazon DynamoDB table, con
 - Caution: the merged "Before you begin" list writes `RecoveryPeriodinDays` (lowercase "i"), while the API field shown in "Enable PITR (API)" on this page is `RecoveryPeriodInDays`. The text is kept as in the source.
 - Images and the "Topics" link lists of the source are not reproduced.
 - CloudFormation templates in general are covered by the aws-cloudformation skill (Google Cloud IaC: gcp-iac); this skill covers DynamoDB only.
+- Omitted: the rest of the "Edit PITR" paragraph, because it describes a field `EarliestRestorePoint` that the API does not have (the PointInTimeRecoveryDescription API reference, https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PointInTimeRecoveryDescription.html, retrieved 2026-12-08, names it `EarliestRestorableDateTime`).
 
 ## Related
 

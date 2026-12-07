@@ -30,9 +30,6 @@ After you turn on incremental backups, your existing backups remain full backups
 
 Every backup is independently restorable. You can restore the complete table from any incremental backup, even after earlier backups of the table have expired or been deleted.
 
-**Note**
-Unlike DynamoDB Backups, backups made with AWS Backup are not instantaneous.
-
 While a backup is in progress, you can't do the following:
 - Pause or cancel the backup operation.
 - Delete the source table of the backup.
@@ -94,6 +91,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedBackupsAWS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GettingStartedBackupsAWS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): the IAM permissions that DynamoDB needs for backups and restores managed by AWS Backup.
 - Images and the "Topics" link lists of the source are not reproduced.
+- Omitted: the source's sentence that backups made with AWS Backup, "Unlike DynamoDB backups", are "not instantaneous", because the CreateBackup API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateBackup.html, retrieved 2026-12-08) states that DynamoDB on-demand backups are created asynchronously and "become available for restore within minutes".
 
 ## Related
 

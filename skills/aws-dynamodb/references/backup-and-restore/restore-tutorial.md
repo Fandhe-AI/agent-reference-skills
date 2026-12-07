@@ -67,7 +67,7 @@ Follow these steps to use the AWS CLI to restore the `Music` table using the `Mu
 1. Restore the table from the backup with custom table settings. In this case, the `MusicBackup` restores the `Music` table and specifies an encryption mode for the restored table.
 
    > [!NOTE]
-   > The `sse-specification-override` parameter takes the same values as the `SSESpecification` parameter (`--sse-specification` in the AWS CLI) used in the `CreateTable` command. To learn more, see [Managing encrypted tables in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.tutorial.html).
+   > The `sse-specification-override` parameter takes the same values as the `SSESpecification` parameter used in the `CreateTable` command. To learn more, see [Managing encrypted tables in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.tutorial.html).
 
    ```
    aws dynamodb restore-table-from-backup \
@@ -152,6 +152,7 @@ The table that is being restored from the backup is shown with the status **Crea
 - The console screenshots and the "Topics" list of the source are not reproduced.
 - The account ID `123456789012`, the backup ARNs and the KMS key ID `abcd1234-abcd-1234-a123-ab1234a1b234` in the examples are the placeholders of the source.
 - A restore always creates a new table and does not overwrite an existing one; the table keeps the backup's provisioned capacity unless you override it.
+- Corrected from the official docs: the source says "`sse-specification-override` parameter used in"; the CreateTable API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html, retrieved 2026-12-08) names the parameter `SSESpecification`, and the restore APIs' `SSESpecificationOverride` is of the same `SSESpecification` type.
 
 ## Related
 

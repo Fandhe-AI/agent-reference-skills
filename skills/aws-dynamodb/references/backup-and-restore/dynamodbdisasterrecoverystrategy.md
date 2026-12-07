@@ -40,8 +40,7 @@ DynamoDB offers options for backing up and restoring your table data, providing 
 
 - **Continuous data protection**
   - **Backup option:** PITR
-  - **Feature:** Continuous backups retained for up to 35 days, enabling PITR to any second in the configured backup window, up to LatestRestorableDateTime (typically about 5 minutes before the current time)
-  - **RPO:** Seconds (restore time can be specified per second, but the latest restorable time typically lags the current time by about 5 minutes)
+  - **Feature:** Continuous backups retained for up to 35 days, enabling PITR within seconds of any moment in the configured backup window
   - **RTO:** Minutes
   - **Backup availability:** Single AWS Region only
   - **Monthly backup cost:** $0.20 per GB-month
@@ -71,7 +70,7 @@ Costs shown in the above table are based on N. Virginia Region prices from [Dyna
 
 Imagine an ecommerce retailer that uses DynamoDB for inventory management, product catalogs, and order processing. While preparing for a Black Friday event, the development team accidentally deletes their product catalog. Using PITR, they can restore thousands of records to the exact pre-incident moment in 30 minutes, preventing millions in potential revenue loss.
 
-When you enable PITR, DynamoDB automatically backs up your table data with per-second granularity. You can restore your table to any given second within your configured recovery period, which ranges from 1–35 days. Notably, reducing the retention period does not decrease costs, making extended retention periods cost-neutral. The PITR feature provides granular recovery capabilities with minimal RPO (seconds granularity, bounded by LatestRestorableDateTime, typically about 5 minutes behind the current time) and reasonable RTO (minutes to hours), making it suitable for various DR requirements. Real-world scenarios demonstrate how PITR's minimal RPO and reasonable RTO transform potential business disasters into manageable recovery operations, whether protecting against human error, application failures, or meeting stringent regulatory requirements.
+When you enable PITR, DynamoDB automatically backs up your table data with per-second granularity. You can restore your table to any given second within your configured recovery period, which ranges from 1–35 days. Notably, reducing the retention period does not decrease costs, making extended retention periods cost-neutral.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
 
@@ -89,7 +88,7 @@ Consider a healthcare provider planning a major electronic health record (EHR) s
 
 With the DynamoDB on-demand backup feature, you can create backups and restore tables as needed. On-demand backups operate asynchronously, capturing all changes up to the moment the backup request is made. On-demand backup capabilities give you precise control over your data protection strategy while supporting various operational and compliance requirements.
 
-On-demand backup and restore offers flexible table restoration capabilities across both same-Region and cross-Region scenarios, providing you with versatile recovery options. For enhanced business continuity, DynamoDB processes backup requests instantaneously regardless of table size (the backup itself is created asynchronously, and you confirm the backup status is AVAILABLE before restoring; this can take minutes), while same-region restorations provide optimal performance to minimize recovery time and maximize operational availability.
+On-demand backup and restore offers flexible table restoration capabilities across both same-Region and cross-Region scenarios, providing you with versatile recovery options.
 
 By implementing a daily backup strategy, you can achieve reliable RPO of 24 hours, complemented by predictable RTOs of minutes to hours. By using this structured approach to data protection, you can plan and execute your backup and recovery strategies effectively while maintaining business operations.
 
@@ -155,6 +154,8 @@ For more information about creating MRSC global tables, see [How global tables w
 - Corrected from the official docs: the source says "** Instant recovery for mission-critical workloads **"; the spaces just inside the emphasis markers were removed (MD037).
 - The "Recovery Objectives" figure of the source is not reproduced. The costs in the options list are the source's figures for the N. Virginia Region and on-demand capacity, and may differ from current DynamoDB pricing.
 - Google Cloud NoSQL databases are covered by the gcp-databases-nosql skill and Upstash Redis / key-value by the upstash skill; this skill covers Amazon DynamoDB only.
+- Omitted: the "**RPO:** Seconds" item of "Continuous data protection" and the two sentences on the PITR RPO in "Continuous data protection using PITR", because the PointInTimeRecoveryDescription API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PointInTimeRecoveryDescription.html, retrieved 2026-12-08) states that "`LatestRestorableDateTime` is typically 5 minutes before the current time".
+- Omitted: the source's sentence that "DynamoDB delivers instantaneous backup completion regardless of table size", because the CreateBackup API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateBackup.html, retrieved 2026-12-08) states that "Backup requests are processed instantaneously and become available for restore within minutes".
 
 ## Related
 

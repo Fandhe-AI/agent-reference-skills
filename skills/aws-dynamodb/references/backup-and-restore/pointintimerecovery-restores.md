@@ -10,8 +10,6 @@ You can restore a DynamoDB table from your PITR backup or your on-demand backups
 
 ### Restoring a table using point-in-time recovery
 
-You can restore your table to any point in time within the recovery window, between `EarliestRestorableDateTime` and `LatestRestorableDateTime`.
-
 > [!IMPORTANT]
 > If you disable point-in-time recovery and later enable it on a table, you reset the start time for which you can recover that table. As a result, you can only immediately restore that table using the `LatestRestorableDateTime`.
 
@@ -22,11 +20,6 @@ When you restore using point-in-time recovery, DynamoDB restores your table data
 - Billing mode
 - Provisioned read and write capacity
 - Encryption settings
-
-Adapted (not in the official docs): the source note states that the restored table gets the settings (capacity, indexes, encryption) from the restore point; the `RestoreTableToPointInTime` API definition says the current settings of the source table are used, so the note below is corrected.
-
-> [!IMPORTANT]
-> When you do a full table restore with point-in-time recovery, the restored table uses the source table's current settings at the time you run the restore, not the settings it had at the selected restore point. For example, if the table's provisioned throughput was lowered to 50 read capacity units and 50 write capacity units after the selected time, the restored table is created with 50 and 50, not with the values from that earlier time.
 
 You can also restore your DynamoDB table data across AWS Regions such that the restored table is created in a different Region from where the source table resides. You can do cross-Region restores between AWS commercial Regions, AWS China Regions, and AWS GovCloud (US). You pay only for the data you transfer out of the source Region and for restoring to a new table in the destination Region.
 
@@ -60,9 +53,9 @@ aws dynamodb restore-table-to-point-in-time \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pointintimerecovery_restores.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pointintimerecovery_restores.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html (retrieved 2026-12-02): the `aws dynamodb restore-table-to-point-in-time` command that restores a table using point-in-time recovery.
-- Corrected from the official docs: the source's note about the restored table getting the throughput of the restore point does not match the `RestoreTableToPointInTime` API definition, which uses the source table's current capacity, indexes and encryption unless overridden (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html, retrieved 2026-12-02).
 - Cross-Region restore is not supported if the source or destination Region is Asia Pacific (Hong Kong) or Middle East (Bahrain).
-- Corrected from the official docs: the source says "any point in time up till the `EarliestRestoreableDateTime`", which reads as restoring to times before the oldest restorable time and misspells the field. The API returns `EarliestRestorableDateTime` and `LatestRestorableDateTime`, and only times between them are valid (see pointintimerecovery-howitworks.md of this category and https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html, retrieved 2026-12-02).
+- Omitted: the source's sentence "You can restore your table to any point in time up till the `EarliestRestoreableDateTime`.", because the PointInTimeRecoveryDescription API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PointInTimeRecoveryDescription.html, retrieved 2026-12-08) defines `EarliestRestorableDateTime` as "the earliest point in time you can restore your table to".
+- Omitted: the Important callout on full table restores and provisioned throughput, because the RestoreTableToPointInTime API reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html, retrieved 2026-12-08) states that the indexes, capacity and encryption settings "come from the current settings of the source table at the time of restore".
 
 ## Related
 
