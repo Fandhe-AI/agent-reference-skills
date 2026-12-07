@@ -92,7 +92,7 @@ You can grant a principal Lake Formation permissions on a table or database in a
 
 You can grant permissions to tables by using SQL semantics in table and table bucket policies. Examples of SQL semantics you can use are `CREATE`, `INSERT`, `DELETE`, `UPDATE`, and `ALTER`. The following table provides a list of API actions associated with SQL semantics that you can use to grant permissions to your users.
 
-S3 Tables partially supports permissions using SQL semantics. For example, the `CreateTable` API only creates an empty table in the table bucket. You need additional permissions such as, `UpdateTableMetadata`, `PutTableData`, and `GetTableMetadataLocation` to be able to set the table schema. These additional permissions also mean that you are also granting the user access to insert rows in the table. If you wish to govern access purely based on SQL semantics, then we recommend using [AWS Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) or any third-party solution that is integrated with S3 Tables.
+S3 Tables partially supports permissions using SQL semantics. For example, the `CreateTable` API only creates an empty table in the table bucket. You need additional permissions such as, `UpdateTableMetadataLocation`, `PutTableData`, and `GetTableMetadataLocation` to be able to set the table schema. These additional permissions also mean that you are also granting the user access to insert rows in the table. If you wish to govern access purely based on SQL semantics, then we recommend using [AWS Lake Formation](https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html) or any third-party solution that is integrated with S3 Tables.
 
 | Table-level activity | IAM actions | 
 | --- | --- | 
@@ -110,6 +110,7 @@ S3 Tables partially supports permissions using SQL semantics. For example, the `
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-permissions-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-permissions-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-sql.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-sql.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Granting access with SQL semantics" (decision 2026-12-02).
+- Corrected from the official docs: the source names a nonexistent permission `UpdateTableMetadata` in the prose; the S3 Tables IAM action is `UpdateTableMetadataLocation` (as used in the policy examples in this page and the S3 Tables API reference).
 
 ## Related
 

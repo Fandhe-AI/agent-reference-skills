@@ -17,9 +17,9 @@ The following topic includes examples of table and table bucket policies. To use
 > Every time that you perform a write or delete activity on your table, include permissions to `UpdateTableMetadataLocation` in your access policy.
 > We recommend using a table bucket policy for governing access to bucket-level actions and a table policy for governing access to table-level actions. In cases where you want to define the same set of permissions across multiple tables, then we recommend using a table bucket policy.
 
-### Example 1: Table bucket policy allows access to `PutBucketMaintenanceConfiguration` for buckets in an account
+### Example 1: Table bucket policy allows access to `PutTableBucketMaintenanceConfiguration` for buckets in an account
 
-The following example table bucket policy allows the IAM `data steward` to delete unreferenced objects for all the buckets in an account by allowing access to `PutBucketMaintenanceConfiguration`.
+The following example table bucket policy allows the IAM `data steward` to delete unreferenced objects for all the buckets in an account by allowing access to `PutTableBucketMaintenanceConfiguration`.
 
 #### JSON
 
@@ -103,6 +103,7 @@ The following example table policy that allows the IAM role `data steward` to de
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-resource-based-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-resource-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `DeleteTable` example allows an IAM role to delete a table; grant `s3tables:DeleteTable` only to roles that need it.
+- Corrected from the official docs: the source names a nonexistent permission `PutBucketMaintenanceConfiguration` in the prose; the S3 Tables IAM action is `PutTableBucketMaintenanceConfiguration` (as used in the policy examples in this page and the S3 Tables API reference).
 
 ## Related
 
