@@ -55,8 +55,7 @@ aws s3tables delete-table-bucket-metrics-configuration \
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-managing-cloudwatch-metrics.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-managing-cloudwatch-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The second example (`delete-table-bucket-metrics-configuration`) disables request metrics by deleting the request metrics configuration of the table bucket; keep `--table-bucket-arn` when adapting it.
 - Adapted from the official docs: the source lists only the Put permission, but disabling request metrics with `delete-table-bucket-metrics-configuration` also requires `s3tables:DeleteTableBucketMetricsConfiguration` (enable: `s3tables:PutTableBucketMetricsConfiguration`; disable: `s3tables:DeleteTableBucketMetricsConfiguration`), matching the API definition and the IAM action index of this skill.
-- Corrected from the official docs: the required permission is written as `s3table:PutTableBucketMetricsConfiguration` in the source; the body uses `s3tables:PutTableBucketMetricsConfiguration`, matching the API definition and the IAM action index of this skill.
-- Source inconsistency: the source says "`s3table:PutTableBucketMetricsConfiguration`"; the IAM action names of this skill (`references/iam-actions/`) use the `s3tables:` prefix.
+- Corrected from the official docs: the source says "`s3table:PutTableBucketMetricsConfiguration`"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3tables.html, retrieved 2026-12-07) states that Amazon S3 Tables uses the service prefix `s3tables` and lists the action `s3tables:PutTableBucketMetricsConfiguration`.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
 ## Related
