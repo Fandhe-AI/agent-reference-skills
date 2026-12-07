@@ -48,12 +48,13 @@ aws dynamodb search-vectors \
 ```
 
 **Replication lag affects cross-Region search results**  
-The vector index propagates asynchronously across Regions, even for multi-Region strong consistency (MRSC) global tables. A vector that you write in one Region might not immediately appear in `SearchVectors` results in another Region. Even in the Region where the write was made, index updates are asynchronous, so a search there is not guaranteed to return the most recent writes either. To read an item you just wrote, read it from the base table (for example with `GetItem` and a consistent read) rather than relying on `SearchVectors`.
+The vector index propagates asynchronously across Regions, even for multi-Region strong consistency (MRSC) global tables. A vector that you write in one Region might not immediately appear in `SearchVectors` results in another Region.
 
 ## Notes
 
 - Adapted from the official docs: the replica search example adds the `Category` equality condition required by the vector index partition key (see `vectorsearchworkingwith.md`).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchGlobalTables.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchGlobalTables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the last sentence of "Replication lag affects cross-Region search results" ("To read the most recent writes, send the search to the same Region where the write was made."), because https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html (retrieved 2026-12-02) states that vector indexing "always happens asynchronously after a write is applied to the table, in every Region—including the Region you wrote to" and that "This delay applies locally as well as across Regions."
 
 ## Related
 

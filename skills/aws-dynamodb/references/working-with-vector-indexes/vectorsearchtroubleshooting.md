@@ -31,7 +31,7 @@ To add a partition key or change other `SearchSchema` attributes, complete the f
 
 1. Create a new vector index with the partition key you need. Use the `UpdateTable` API with a `Create` action in the `VectorIndexUpdates` parameter. Give the new index a different name. For instructions, see [Adding a vector index to an existing table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html#VectorSearchWorkingWith.Create.ExistingTable).
 
-1. Wait for the new index to finish backfilling. Call `DescribeTable` and confirm that `IndexStatus` is `ACTIVE` and `Backfilling` is not `true` (the attribute is omitted once the index is `ACTIVE`).
+1. Wait for the new index to finish backfilling. Call `DescribeTable` and confirm that `IndexStatus` is `ACTIVE` and `Backfilling` is not `true`.
 
 1. Update your application to send `SearchVectors` requests to the new index. Include the partition key value in `SearchConditionExpression`. For more information, see [Filtering with SearchConditionExpression](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html#VectorSearchWorkingWith.Search.Filtering).
 
@@ -63,6 +63,7 @@ aws dynamodb update-table \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTroubleshooting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTroubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the section "Adding a partition key to an existing vector index" creates a new vector index with an `UpdateTable` `Create` action, and the borrowed `update-table --vector-index-updates` command is that action.
+- Corrected from the official docs: the source says "`Backfilling` is `false`"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html (retrieved 2026-12-02) states that when the index is ready "`IndexStatus` is `ACTIVE` and `Backfilling` is no longer reported" and to "wait until `IndexStatus` is `ACTIVE` and `Backfilling` is not `true`" (this page's error table says the same).
 
 ## Related
 

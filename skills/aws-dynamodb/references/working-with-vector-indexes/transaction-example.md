@@ -26,12 +26,6 @@ In this example, you set up an order from a customer whose `customerId` is `09e8
 
 1. Make sure that the order does not already exist, and create the order.
 
-### Reading the order details
-
-The following example shows how to read the completed order transactionally across the `Orders` and `ProductCatalog` tables.
-
-The Java code of the source page is omitted (see Notes). The IAM policy below is borrowed from a related page as a permissions example for the `TransactWriteItems` / `TransactGetItems` calls used in this workflow; it is not code that reads the order.
-
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html
 
 ```json
@@ -68,6 +62,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-example.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the example workflow runs `TransactWriteItems` and `TransactGetItems`, and the borrowed IAM policy allows the underlying item actions only when the enclosing operation is one of those two.
+- Omitted: the subsection "Reading the order details", whose only content is the sentence introducing a Java example ("The following example shows how to read the completed order transactionally across the `Orders` and `ProductCatalog` tables."); the Java code is dropped (see Dropped languages), so the sentence would refer to nothing. The borrowed IAM policy above is a permissions example for the transactional operations, not code that reads the order.
 
 ## Related
 

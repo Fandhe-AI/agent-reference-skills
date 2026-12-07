@@ -172,8 +172,6 @@ Consider the following recommended practices when using DynamoDB transactions.
 
 ### Using transactional APIs with global tables
 
-This section applies to global tables configured for multi-Region eventual consistency (MREC). Global tables configured for multi-Region strong consistency (MRSC) do not support transaction operations and return an error if those operations are invoked on an MRSC replica (see [globaltables-coreconcepts](../working-with-global-tables/globaltables-coreconcepts.md)).
-
 Transactional operations provide atomicity, consistency, isolation, and durability (ACID) guarantees only within the AWS Region where the write API was invoked. Transactions aren't supported across Regions in global tables. For example, suppose that you have a global table with replicas in the US East (Ohio) and US West (Oregon) Regions and you perform a `TransactWriteItems` operation in the US East (N. Virginia) Region. You may observe partially completed transactions in the US West (Oregon) Region as changes are replicated. Changes are replicated to other Regions only after they've been committed in the source Region.
 
 ### DynamoDB Transactions vs. the AWSLabs transactions client library
@@ -222,6 +220,8 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Managing complex workflows with DynamoDB transactions" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the page describes the actions that `TransactWriteItems` and `TransactGetItems` run (`Put`, `Update`, `Delete`, `ConditionCheck` and `Get`), and the borrowed IAM policy allows the matching `dynamodb:PutItem`, `UpdateItem`, `DeleteItem`, `ConditionCheckItem` and `GetItem` permissions.
+- Corrected from the official docs: the source says "`ConsistentRead)`"; the request parameter is named `ConsistentRead` (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html, retrieved 2026-12-07), so the closing parenthesis was moved outside the code span.
+- Caution: "Using transactional APIs with global tables" describes multi-Region eventual consistency (MREC) global tables. https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html (retrieved 2026-12-02) states that "Global tables configured for multi-Region strong consistency (MRSC) do not support transaction operations, and will return an error if those operations are invoked on an MRSC replica." See [globaltables-coreconcepts](../working-with-global-tables/globaltables-coreconcepts.md).
 
 ## Related
 
