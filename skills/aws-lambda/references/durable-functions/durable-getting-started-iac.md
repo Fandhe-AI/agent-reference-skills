@@ -225,92 +225,6 @@ sam build
 sam deploy --guided
 ```
 
-#### Terraform
-
-Terraform is a popular open-source IaC tool that supports AWS resources. The following example creates a durable function with Terraform using the AWS provider version 6.25.0 or later.
-
-```hcl
-terraform {
-  required_version = ">= 1.0"
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 6.25.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "us-east-2"
-}
-
-# IAM Role for Lambda Function
-resource "aws_iam_role" "lambda_role" {
-  name = "durable-function-role"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
-      Principal = {
-        Service = "lambda.amazonaws.com"
-      }
-    }]
-  })
-}
-
-# Attach durable execution policy for checkpoint operations
-resource "aws_iam_role_policy_attachment" "lambda_durable" {
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicDurableExecutionRolePolicy"
-  role       = aws_iam_role.lambda_role.name
-}
-
-# Lambda Function with Durable Execution enabled
-resource "aws_lambda_function" "durable_function" {
-  filename      = "function.zip"
-  function_name = "myDurableFunction"
-  role          = aws_iam_role.lambda_role.arn
-  handler       = "index.handler"
-  runtime       = "nodejs22.x"
-  timeout       = 30
-  memory_size   = 512
-
-  durable_config {
-    execution_timeout = 900
-    retention_period  = 7
-  }
-}
-
-# Publish a version
-resource "aws_lambda_alias" "prod" {
-  name             = "prod"
-  function_name    = aws_lambda_function.durable_function.function_name
-  function_version = aws_lambda_function.durable_function.version
-}
-
-output "function_arn" {
-  description = "ARN of the Lambda function"
-  value       = aws_lambda_function.durable_function.arn
-}
-
-output "alias_arn" {
-  description = "ARN of the function alias (use this for invocations)"
-  value       = aws_lambda_alias.prod.arn
-}
-```
-
-**To deploy with Terraform**
-
-```bash
-terraform init
-terraform plan
-terraform apply
-```
-
-> [!NOTE]
-> Terraform support for Lambda durable functions requires AWS provider version 6.25.0 or later. Update your provider version if you're using an older version.
-
 ### Durable functions from an OCI container image
 
 You can also create Durable functions based off of container images. For instructions on how to build a container image, see [Supported runtimes for durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-supported-runtimes.html).
@@ -428,7 +342,7 @@ Include the durable execution SDK in your deployment package. For Node.js, insta
 - Adapted (not in the official docs): in the CloudFormation template the inline handler is `exports.handler` instead of `export const handler`. The CloudFormation template reference for `Code` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html, retrieved 2026-12-07) states that "When you specify source code inline for a Node.js function, the `index` file that CloudFormation creates uses the extension `.js`. This means that Node.js treats the file as a CommonJS module."
 - Adapted (not in the official docs): the TypeScript CDK example imports `aws-cdk-lib` as `cdk` but calls `Duration.hours` / `Duration.days`, so `Duration` is undefined; it is written as `cdk.Duration`, as in the container image example on the same page.
 - Adapted (not in the official docs): the Python CDK example passed `durable_execution={execution_timeout: Duration.hours(1), retention_period: Duration.days(30)}`, which uses undefined names and a keyword that `Function` does not have, and did not import `Duration`. The AWS CDK Python API reference for `aws_cdk.aws_lambda.DurableConfig` (https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_lambda/DurableConfig.html, retrieved 2026-12-07) shows `durable_config=lambda_.DurableConfig(execution_timeout=Duration.hours(1), retention_period=Duration.days(30))`; the `DurableConfig` interface is defined in https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-lambda/lib/durable-config.ts (tag v2.278.0).
-- Caution: the Terraform example's comment says "Publish a version", but its `aws_lambda_function` resource sets no `publish` argument, which the Terraform AWS provider documentation (https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/lambda_function.html.markdown, retrieved 2026-12-07) describes as "Whether to publish creation/change as new Lambda Function Version. Defaults to `false`." Check which version the `prod` alias refers to; https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking.html (retrieved 2026-12-02) says to "Use numbered versions or aliases for production durable functions rather than `$LATEST`".
+- Omitted: the "Terraform" section (the `main.tf` example, the deploy commands and its note on the AWS provider version 6.25.0 or later). Its `aws_lambda_function` resource sets no `publish` argument, which the Terraform AWS provider documentation (https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/lambda_function.html.markdown, retrieved 2026-12-07) describes as "Whether to publish creation/change as new Lambda Function Version. Defaults to `false`.", so the `prod` alias, under the comment "Publish a version", is not created for a published version.
 
 ## Related
 
