@@ -250,7 +250,7 @@ async def on_message(ws, message):
 | Event | Direction | Description |
 |-------|-----------|-------------|
 | `response.function_call_arguments.done` | Server → Client | Function call triggered with complete arguments |
-| `conversation.item.create` (function\_call\_output) | Client → Server | Send function execution result back |
+| `conversation.item.create` (function_call_output) | Client → Server | Send function execution result back |
 | `response.create` | Client → Server | Request agent to continue processing |
 
 ## Notes

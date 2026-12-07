@@ -101,5 +101,5 @@ without_url = client.files.list(filter="public_url = null")
 - [public-url-expiry.md](./public-url-expiry.md)
 - [revoke-public-url.md](./revoke-public-url.md)
 - [get-file-content.md](./get-file-content.md)
-- Files API integration for image & video requests: https://docs.grok.com/developers/model-capabilities/imagine/files
-- Files API Reference: https://docs.grok.com/developers/rest-api-reference/files
+- [Files API integration for image & video requests](../media/imagine-files.md)
+- [Files API Reference](../rest-api/files-overview.md)

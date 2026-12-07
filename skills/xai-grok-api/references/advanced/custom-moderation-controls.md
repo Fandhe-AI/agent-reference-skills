@@ -72,8 +72,6 @@ print(response.output_text)
 
 ## Options / Props
 
-Each entry in `guidelines` has three fields: `type` (always `"policy"`), a `category`, and the `behavior`.
-
 | Category | Behavior | What Grok does |
 |----------|----------|----------------|
 | `nsfw` | `decline` | Avoids sexual innuendo or sexualized conversations. Still answers educational and clinical questions about sexual topics. |
@@ -92,6 +90,7 @@ Each entry in `guidelines` has three fields: `type` (always `"policy"`), a `cate
 
 ## Notes
 
+- Guidelines table: Each entry in `guidelines` has three fields: `type` (always `"policy"`), a `category`, and the `behavior`.
 - Today the only behavior is `decline`. Categories you leave out keep the model's default moderation behavior. The response has the same shape as a response without guidelines.
 - Guidelines apply only to the request that carries them. To apply them to a whole conversation, send them on every request. In the xAI Python SDK, `chat.create` stores them on the chat, so every `sample` call sends them.
 - The OpenAI SDKs do not define `guidelines`. With the OpenAI Python SDK, pass it in `extra_body`; the OpenAI JavaScript SDK sends it with the other request parameters. On Chat Completions, add the same array as a top-level field of the request body, at the same level as `messages`.

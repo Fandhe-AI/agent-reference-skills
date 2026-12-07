@@ -284,8 +284,6 @@ async with websockets.connect(url, additional_headers=headers) as ws:
 
 ### Supported languages
 
-20+ languages; the model detects the input language and responds in the same language with no configuration.
-
 | Language | Code |
 |----------|------|
 | English | `en` |
@@ -319,8 +317,6 @@ async with websockets.connect(url, additional_headers=headers) as ws:
 
 ### OpenAI Realtime API compatibility
 
-Unsupported client events: `conversation.item.retrieve` (not supported); `output_audio_buffer.clear` (WebRTC/SIP only).
-
 | Unsupported server event | Notes |
 |---|---|
 | `conversation.item.done` | Not emitted. |
@@ -332,10 +328,11 @@ Unsupported client events: `conversation.item.retrieve` (not supported); `output
 | `output_audio_buffer.cleared` | WebRTC/SIP only. |
 | `rate_limits.updated` | Not emitted. |
 
-xAI extensions: `force_message` (new `conversation.item.create` item type), `resumption` (field on `session.update`), `replace` (field on `session.update`).
-
 ## Notes
 
+- Supported languages: 20+ languages; the model detects the input language and responds in the same language with no configuration.
+- OpenAI Realtime API compatibility: Unsupported client events: `conversation.item.retrieve` (not supported); `output_audio_buffer.clear` (WebRTC/SIP only).
+- OpenAI Realtime API compatibility: xAI extensions: `force_message` (new `conversation.item.create` item type), `resumption` (field on `session.update`), `replace` (field on `session.update`).
 - Authentication: ephemeral tokens (recommended, short-lived tokens for browsers and mobile apps) or an API key in the `Authorization` header (server-side only). Browsers do not support WebSocket headers; pass an ephemeral token prefixed `xai-client-secret.` in the WebSocket protocol.
 - Events: once the WebSocket is open, client events provide conversation information and user audio; server events include audio and text responses. The full event reference is in the xAI API reference (voice, realtime). Key events used here: `session.update`, `session.updated`, `conversation.item.create`, `response.create`, `response.output_audio.delta`, `response.done`, `input_audio_buffer.append` / `commit` / `clear`, `conversation.created`, `conversation.item.created`.
 - Upgrading from Grok Voice 2.0: `grok-voice-latest` points to `grok-voice-3.0`, so alias users already run 3.0. Grok Voice 2.0 is deprecated; if you pin `grok-voice-2.0`, set `model` to `grok-voice-3.0`. The API is unchanged (same endpoint, session parameters, events, and price). Pin a versioned model in production for stability.

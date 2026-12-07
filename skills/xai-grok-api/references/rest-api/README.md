@@ -16,6 +16,10 @@
 | POST /v1/images/generations | Generate an image from a prompt with an image generation model. | [images-generations-create.md](./images-generations-create.md) |
 | POST /v1/images/edits | Edit an image based on a prompt with an image generation model. | [images-edits-create.md](./images-edits-create.md) |
 | GET /v1/images/{request_id} | Poll a deferred image generation: `202` while pending, `200` with data or error when done. | [images-deferred-get.md](./images-deferred-get.md) |
+| POST /v1/videos/generations | Generate a video from a text prompt and optionally an image; asynchronous, returns a `request_id`. | [videos-generations-create.md](./videos-generations-create.md) |
+| POST /v1/videos/edits | Edit a video based on a prompt; asynchronous, returns a `request_id` for polling. | [videos-edits-create.md](./videos-edits-create.md) |
+| POST /v1/videos/extensions | Extend a video with generated continuation content; asynchronous, returns a `request_id`. | [videos-extensions-create.md](./videos-extensions-create.md) |
+| GET /v1/videos/{request_id} | Get the result of a deferred video generation request. | [videos-get.md](./videos-get.md) |
 | POST /v1/batches | Create a new batch for processing requests. | [batches-create.md](./batches-create.md) |
 | GET /v1/batches | List all batches for the current team. | [batches-list.md](./batches-list.md) |
 | GET /v1/batches/{batch_id} | Get information about a specific batch. | [batches-get.md](./batches-get.md) |
@@ -29,6 +33,8 @@
 | GET /v1/language-models/{model_id} | Get full information about a chat or image understanding model. | [language-models-get.md](./language-models-get.md) |
 | GET /v1/image-generation-models | List image generation models with full information, modalities, fingerprints and aliases. | [image-generation-models-list.md](./image-generation-models-list.md) |
 | GET /v1/image-generation-models/{model_id} | Get full information about an image generation model. | [image-generation-models-get.md](./image-generation-models-get.md) |
+| GET /v1/video-generation-models | List video generation models with full information. | [video-generation-models-list.md](./video-generation-models-list.md) |
+| GET /v1/video-generation-models/{model_id} | Get full information about a video generation model. | [video-generation-models-get.md](./video-generation-models-get.md) |
 | GET /v1/api-key | Get information about an API key: name, status, permissions, and who created or modified it. | [api-key-get.md](./api-key-get.md) |
 | POST /v1/tokenize-text | Tokenize text with the specified model. | [tokenize-text.md](./tokenize-text.md) |
 | POST /v1/completions | (Legacy) Create a text completion for a prompt; replaced by `/v1/chat/completions`. Not supported by reasoning models. | [completions-legacy-create.md](./completions-legacy-create.md) |
@@ -41,6 +47,10 @@
 | Realtime (WebSocket) | Real-time voice conversations over a WebSocket upgraded from an HTTP GET; for SIP calls, connect with a `call_id`. | [realtime-websocket.md](./realtime-websocket.md) |
 | POST /v1/realtime/calls/{call_id}/refer | Transfer an active SIP call to a PSTN or SIP destination. | [realtime-calls-refer.md](./realtime-calls-refer.md) |
 | POST /v1/realtime/calls/{call_id}/hangup | End an active SIP call. | [realtime-calls-hangup.md](./realtime-calls-hangup.md) |
+| POST /v1/tts | Convert text into speech audio. | [tts-create.md](./tts-create.md) |
+| Text to speech - Streaming (WebSocket) | Bidirectional streaming TTS over WebSocket: send text incrementally and receive audio chunks in real time. | [tts-streaming-websocket.md](./tts-streaming-websocket.md) |
+| GET /v1/tts/voices | List all available TTS voices. | [tts-voices-list.md](./tts-voices-list.md) |
+| GET /v1/tts/voices/{voice_id} | Get details for a specific voice. | [tts-voices-get.md](./tts-voices-get.md) |
 | POST /v1/stt | Transcribe an audio file to text. | [stt-create.md](./stt-create.md) |
 | Speech to text - Streaming (WebSocket) | Real-time speech-to-text over WebSocket: stream raw audio frames and receive JSON transcript events; default `grok-voice-transcribe-2.0`. | [stt-streaming-websocket.md](./stt-streaming-websocket.md) |
 | POST /v1/custom-voices | Create a custom voice from a reference audio clip. | [custom-voices-create.md](./custom-voices-create.md) |

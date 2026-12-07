@@ -53,8 +53,8 @@ print("\nCitations:", response.citations)
 ## Related
 
 - [Function calling](./function-calling.md)
-- [Web search](https://docs.grok.com/developers/tools/web-search)
-- [X search](https://docs.grok.com/developers/tools/x-search)
+- [Web search](./web-search.md)
+- [X search](./x-search.md)
 - [Code execution](./code-execution.md)
 - [Image generation](./image-generation.md)
 - [Collections search](./collections-search.md)

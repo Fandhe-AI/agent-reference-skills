@@ -81,6 +81,6 @@ chat.append(
 
 ## Related
 
-- [Web search](https://docs.grok.com/developers/tools/web-search)
-- [X search](https://docs.grok.com/developers/tools/x-search)
+- [Web search](./web-search.md)
+- [X search](./x-search.md)
 - [Code execution](./code-execution.md)

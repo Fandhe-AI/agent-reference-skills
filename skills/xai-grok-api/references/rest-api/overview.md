@@ -30,8 +30,8 @@ Authorization: Bearer <API key>
 | Responses | [responses-create.md](./responses-create.md), [responses-get.md](./responses-get.md), [responses-delete.md](./responses-delete.md), [responses-compact.md](./responses-compact.md) |
 | Chat Completions | [chat-completions-create.md](./chat-completions-create.md), [chat-completions-deferred-get.md](./chat-completions-deferred-get.md) |
 | Images | [images-generations-create.md](./images-generations-create.md), [images-edits-create.md](./images-edits-create.md), [images-deferred-get.md](./images-deferred-get.md) |
-| Videos | [videos-generations-create.md](https://docs.grok.com/developers/rest-api-reference/inference/videos), [videos-edits-create.md](https://docs.grok.com/developers/rest-api-reference/inference/videos), [videos-extensions-create.md](https://docs.grok.com/developers/rest-api-reference/inference/videos), [videos-get.md](https://docs.grok.com/developers/rest-api-reference/inference/videos) |
-| Voice | [realtime-client-secrets-create.md](./realtime-client-secrets-create.md), [tts-create.md](https://docs.grok.com/developers/rest-api-reference/inference/voice), [stt-create.md](./stt-create.md), [custom-voices-create.md](./custom-voices-create.md) |
+| Videos | [videos-generations-create.md](./videos-generations-create.md), [videos-edits-create.md](./videos-edits-create.md), [videos-extensions-create.md](./videos-extensions-create.md), [videos-get.md](./videos-get.md) |
+| Voice | [realtime-client-secrets-create.md](./realtime-client-secrets-create.md), [tts-create.md](./tts-create.md), [stt-create.md](./stt-create.md), [custom-voices-create.md](./custom-voices-create.md) |
 | Files | [files-overview.md](./files-overview.md) |
 | Batches | [batches-create.md](./batches-create.md), [batches-list.md](./batches-list.md) |
 | Models | [models-list.md](./models-list.md), [language-models-list.md](./language-models-list.md) |

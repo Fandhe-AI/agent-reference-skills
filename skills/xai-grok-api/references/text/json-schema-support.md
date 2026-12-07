@@ -18,8 +18,6 @@ The subset of JSON Schema accepted for structured outputs and tool schemas, incl
 
 ### Keywords
 
-Keywords in the last column are accepted, but the output is not guaranteed to satisfy them.
-
 | | Enforced | Accepted but not enforced |
 |---|---|---|
 | Any value | `type`, `enum`, `const` | |
@@ -29,6 +27,16 @@ Keywords in the last column are accepted, but the output is not guaranteed to sa
 | Numbers | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum` | `multipleOf` |
 | Objects | `properties`, `required`, `additionalProperties`, `patternProperties`, `propertyNames`, `unevaluatedProperties`, `minProperties`, `maxProperties` | `dependentRequired`, `dependentSchemas` |
 | Arrays | `items`, `prefixItems`, `unevaluatedItems`, `minItems`, `maxItems` | `uniqueItems`, `contains`, `minContains`, `maxContains` |
+
+## Notes
+
+- Keywords table: Keywords in the last column are accepted, but the output is not guaranteed to satisfy them.
+- Schemas authored against Draft 2020-12 work best; Draft-07 schemas are also accepted.
+- `additionalProperties` defaults to `false` for objects that declare `properties`, and a `prefixItems` tuple takes no extra items unless `items` allows them. For a free-form object, use `{"type": "object"}`.
+- `oneOf` may accept a value that matches more than one of its alternatives.
+- Write each `pattern` to match the entire string, with `^`, `$`, and `.*` for any part left open: `^https://.*$`, not `^https://`.
+- Tool schemas follow the same rules (see Function Calling in the tools documentation).
+- Source: https://docs.grok.com/developers/model-capabilities/text/structured-outputs (retrieved 2026-12-07)
 
 ### String formats
 
@@ -50,15 +58,6 @@ Supported: literals, character classes (`[abc]`, `[a-z]`, `[^abc]`) and `.`; alt
 Rejected with `400`: backreferences (`\1`, `\k<name>`), Unicode property escapes (`\p{L}`, `\P{Letter}`), word boundaries (`\b`, `\B`).
 
 Accepted but not enforced: lookbehind (`(?<=...)`, `(?<!...)`), inline modifiers other than `i` (`(?m)`, `(?s)`), Python-style named groups (`(?P<name>...)`), and some complex patterns such as `^.+@.{1,30}$`.
-
-## Notes
-
-- Schemas authored against Draft 2020-12 work best; Draft-07 schemas are also accepted.
-- `additionalProperties` defaults to `false` for objects that declare `properties`, and a `prefixItems` tuple takes no extra items unless `items` allows them. For a free-form object, use `{"type": "object"}`.
-- `oneOf` may accept a value that matches more than one of its alternatives.
-- Write each `pattern` to match the entire string, with `^`, `$`, and `.*` for any part left open: `^https://.*$`, not `^https://`.
-- Tool schemas follow the same rules (see Function Calling in the tools documentation).
-- Source: https://docs.grok.com/developers/model-capabilities/text/structured-outputs (retrieved 2026-12-07)
 
 ## Related
 

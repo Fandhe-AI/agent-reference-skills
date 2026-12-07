@@ -29,5 +29,5 @@ console.log(voice.voice_id);
 
 ## Related
 
-- [Text to speech](https://docs.grok.com/developers/sdk/typescript/voice)
-- [Realtime client secrets](https://docs.grok.com/developers/sdk/typescript/voice)
+- [Text to speech](./text-to-speech.md)
+- [Realtime client secrets](./realtime-client-secrets.md)

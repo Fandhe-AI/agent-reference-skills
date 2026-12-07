@@ -91,7 +91,7 @@ Response example:
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) lists the ACL types `api-key:model` and `api-key:endpoint`.
+- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](./management-api-guide.md) lists the ACL types `api-key:model` and `api-key:endpoint`.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
 

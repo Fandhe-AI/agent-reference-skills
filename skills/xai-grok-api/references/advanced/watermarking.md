@@ -43,8 +43,10 @@ print(response.output_text)
 
 If your team opted a voice model out, add the `x-watermark: true` header to a single request. If your WebSocket client can't set headers, add `watermark=true` to the URL.
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "x-watermark: true" \
@@ -82,6 +84,7 @@ const ws = new WebSocket(
 - How it works: the technique is SynthID Text (Google DeepMind, Nature 2024); it slightly shapes token choice and adds no visible characters. Detection is statistical and reports watermarked, not watermarked, or uncertain; longer text gives a stronger signal. Access to the detection API is granted by application via a form linked from the official page.
 - Audio: audio from the voice APIs (Text to Speech, Speech to Speech, including custom voices) is watermarked by default using AudioSeal, added before encoding so every output format includes it. Team admins can opt a voice model out in the Console (**Voice models**), but audio is still watermarked when the end user is in the EU, the EEA, or California (by request IP address) or the request asks for a watermark. For audio the header is `x-watermark: true` or `false`; for WebSocket connections the header is on the response that opening the connection. `x-watermark: false` doesn't remove a location-required watermark; any value other than `true` or `false` returns `400`.
 - FAQ: watermarking does not change response quality and its speed effect is negligible; the setting is per model and applies to all team API keys.
+- Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.
 - Source: https://docs.grok.com/developers/advanced-api-usage/watermarking (retrieved 2026-12-07)
 
 ## Related

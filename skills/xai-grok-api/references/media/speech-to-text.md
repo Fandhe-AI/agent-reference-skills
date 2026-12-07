@@ -233,8 +233,6 @@ asyncio.run(transcribe_stream("audio.wav"))
 | `redact` | string | | | Types of sensitive data to replace with tags: `pii`, `pci`, `phi`, or a single type such as `ssn`. Repeat the field for multiple values. |
 | `show_redacted_text` | boolean | `false` | | When `true`, each redacted word in the response includes a `redacted_text` field with the original words. Only applies with `redact`. |
 
-† Either `file` or `url` must be provided.
-
 ### WebSocket query parameters
 
 | Parameter | Type | Default | Description |
@@ -281,15 +279,11 @@ asyncio.run(transcribe_stream("audio.wav"))
 
 ### Supported audio formats
 
-Container formats (auto-detected): WAV (`.wav`), MP3 (`.mp3`), OGG (`.ogg`), Opus (`.opus`), FLAC (`.flac`), AAC (`.aac`), MP4 (`.mp4`), M4A (`.m4a`), MKV (`.mkv`; supports MP3, AAC, and FLAC audio codecs), WebM (`.webm`; typically Opus audio from browsers), AVI (`.avi`), MOV (`.mov`).
-
 | Raw format | `audio_format` value | Description |
 |--------|---------------------|-------------|
 | PCM | `pcm` | Signed 16-bit little-endian (2 bytes/sample) |
 | µ-law | `mulaw` | G.711 µ-law (1 byte/sample) |
 | A-law | `alaw` | G.711 A-law (1 byte/sample) |
-
-Limits: max file size 500 MB; mono, stereo, or up to 8 channels (with `multichannel=true`); sample rates `8000`, `16000`, `22050`, `24000`, `44100`, `48000` Hz.
 
 ### Error handling
 
@@ -305,6 +299,9 @@ Limits: max file size 500 MB; mono, stereo, or up to 8 channels (with `multichan
 
 ## Notes
 
+- REST request body table: † Either `file` or `url` must be provided.
+- Supported audio formats: Container formats (auto-detected): WAV (`.wav`), MP3 (`.mp3`), OGG (`.ogg`), Opus (`.opus`), FLAC (`.flac`), AAC (`.aac`), MP4 (`.mp4`), M4A (`.m4a`), MKV (`.mkv`; supports MP3, AAC, and FLAC audio codecs), WebM (`.webm`; typically Opus audio from browsers), AVI (`.avi`), MOV (`.mov`).
+- Supported audio formats: Limits: max file size 500 MB; mono, stereo, or up to 8 channels (with `multichannel=true`); sample rates `8000`, `16000`, `22050`, `24000`, `44100`, `48000` Hz.
 - Supported languages: `grok-voice-transcribe-2.0` transcribes 38+ languages and detects the spoken language automatically (following mid-recording switches), so `language` is optional; set it when known to lean toward that language. Codes: Arabic `ar`, Bosnian `bs`, Bulgarian `bg`, Cantonese `yue`, Catalan `ca`, Chinese (Mandarin) `zh`, Croatian `hr`, Czech `cs`, Danish `da`, Dutch `nl`, English `en`, Filipino `fil`, Finnish `fi`, French `fr`, German `de`, Greek `el`, Hindi `hi`, Hungarian `hu`, Indonesian `id`, Italian `it`, Japanese `ja`, Korean `ko`, Macedonian `mk`, Malay `ms`, Norwegian (Bokmål) `nb`, Persian `fa`, Polish `pl`, Portuguese `pt`, Romanian `ro`, Russian `ru`, Slovak `sk`, Spanish `es`, Swedish `sv`, Thai `th`, Turkish `tr`, Ukrainian `uk`, Urdu `ur`, Vietnamese `vi`.
 - Regional codes: Spanish `es` (Mexican, `es-MX`) / `es-ES`; Portuguese `pt` (Brazilian, `pt-BR`) / `pt-PT`; Arabic `ar` (Egyptian, `ar-EG`) / `ar-AE`, `ar-SA`.
 - `format=true` (text formatting) works in Arabic, Chinese (Mandarin), English, French, German, Japanese, Portuguese, Russian, Spanish, Swedish, Vietnamese; it follows the `language` code, so pass both. In other languages it has no effect.

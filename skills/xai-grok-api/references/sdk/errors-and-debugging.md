@@ -45,4 +45,4 @@ XAI_DEBUG=1 node app.js
 ## Related
 
 - [Client configuration](./client-configuration.md)
-- [Retries, timeouts, pagination](https://docs.grok.com/developers/sdk/typescript/configuration)
+- [Retries, timeouts, pagination](./retries-timeouts-pagination.md)
