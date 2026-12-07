@@ -87,7 +87,7 @@ aws s3tables create-table-bucket \
 
 ## Notes
 
-- Corrected from the official docs: the source calls `storage-class-configuration` a header; in the `CreateTableBucket` and `CreateTable` API references `storageClassConfiguration` is a JSON request body member, not an HTTP header.
+- Corrected from the official docs: the source says "`storage-class-configuration` header with"; the `CreateTableBucket` and `CreateTable` operations of the Amazon S3 Tables API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json, as recorded in `references/api/s3tables/operations-1.md`) list `storageClassConfiguration` as a request body member (`In`: body), not an HTTP header, so the body says "`storageClassConfiguration` request body member of".
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-intelligent-tiering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-create.html (retrieved 2026-12-02): the source page has no code, so a `create-table-bucket` example is borrowed from the table bucket creation page of this skill, the call that the storage class setting of a new table bucket belongs to.
 

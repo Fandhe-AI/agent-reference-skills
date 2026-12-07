@@ -17,7 +17,7 @@ To create a table bucket with tags, you must have the following permissions:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to create a table bucket with tags, you can do the following:
-- Verify that you have the required [Permissions](#permissions) to create the table bucket and apply a tag to it.
+- Verify that you have the required [Permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-create-tag.html#table-bucket-create-tag-permissions) to create the table bucket and apply a tag to it.
 - Check your IAM user policy for any attribute-based access control (ABAC) conditions. Your policy may require you to tag your table buckets with only specific tag keys and values. For more information about ABAC and example table bucket ABAC policies, see [ABAC for S3 table buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#abac-for-table-buckets).
 
 ### Steps
@@ -72,8 +72,7 @@ s3tables create-table-bucket \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-create-tag.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-create-tag.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `create-table-bucket` example creates a table bucket named in `--name` with the tags given in `--tags`.
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-create-tag.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

@@ -16,7 +16,7 @@ To view tags applied to a table bucket, you must have the following permission:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to list or view the tags of a table bucket, you can do the following:
-- Verify that you have the required [Permissions](#permissions) to view the tags of the table bucket.
+- Verify that you have the required [Permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.html#table-bucket-tag-view-permissions) to view the tags of the table bucket.
 
 ### Steps
 
@@ -51,7 +51,7 @@ The following CLI example shows you how to view tags applied to a table bucket. 
 
 **Request:**
 
-Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`, the table part of the ARN is removed (the page lists the tags of a table bucket), and the no-tags response uses the `tags` map (`ListTagsForResourceResponse`).
+Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is written `arn:aws:s3tables:`, and the table part of the ARN is removed (the page lists the tags of a table bucket).
 
 ```bash
 aws --region {{us-west-2}} \
@@ -70,21 +70,13 @@ s3tables list-tags-for-resource \
 }
 ```
 
-**Response - no tags present:**
-
-```json
-{
-  "tags": {}
-}
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes the ARN as `arn:aws::s3tables:...` (two colons after `aws`); the Service Authorization Reference for Amazon S3 Tables (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, as recorded in `references/iam-actions/s3tables.md`, retrieved 2026-12-01) gives the table bucket ARN as `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}`, so the examples use `arn:aws:s3tables:...`.
-- Adapted (not in the official docs): the source `list-tags-for-resource` example uses a table ARN (`.../table/{{example_table}}`) and writes the no-tags response as `"Tags": []`; the example uses the table bucket ARN, and the response is `"tags": {}` because `ListTagsForResourceResponse` has a lowercase `tags` member of type map of string to string.
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- Adapted (not in the official docs): the source `list-tags-for-resource` example uses a table ARN (`.../bucket/{{amzn-s3-demo-table-bucket}}/table/{{example_table}}`), but the page and the sentence before the example are about the tags of a table bucket; the Service Authorization Reference for Amazon S3 Tables (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, as recorded in `references/iam-actions/s3tables.md`, retrieved 2026-12-01) gives the table bucket ARN as `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}`, so the example uses the table bucket ARN.
+- Omitted: the source's "Response - no tags present" example (`{"Tags": []}`). The `ListTagsForResourceResponse` of the Amazon S3 Tables API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json, as recorded in `references/api/s3tables/operations-1.md`) has a lowercase `tags` member of type `map<string, string>`, not a `Tags` list, and the exact response for a resource without tags is not documented, so the example is omitted.
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-view.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

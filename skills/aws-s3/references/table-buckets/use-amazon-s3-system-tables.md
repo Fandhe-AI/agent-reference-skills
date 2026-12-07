@@ -91,7 +91,7 @@ For the permissions to query the tables, see [Permissions for querying system ta
 
 ### Schema and example queries
 
-For the columns and example queries of the general purpose bucket, S3 Tables, and S3 Vectors tables, see [Amazon S3 system tables schema and example queries](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html). For the S3 Metadata, S3 Storage Lens, and server access log tables, see the page for each feature listed in [Supported system tables](#supported-system-tables).
+For the columns and example queries of the general purpose bucket, S3 Tables, and S3 Vectors tables, see [Amazon S3 system tables schema and example queries](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html). For the S3 Metadata, S3 Storage Lens, and server access log tables, see the page for each feature listed in [Supported system tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/use-amazon-s3-system-tables.html#s3-system-tables-supported).
 
 ### Querying Amazon S3 system tables with AI agents
 
@@ -104,8 +104,7 @@ To use a skill, download it from GitHub and add it to your agent's skills direct
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/use-amazon-s3-system-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/use-amazon-s3-system-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/use-amazon-s3-system-tables.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

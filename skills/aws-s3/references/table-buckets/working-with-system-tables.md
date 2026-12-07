@@ -44,7 +44,7 @@ The following database services also offer resource system tables:
 - Amazon Relational Database Service (Amazon RDS)
 - Amazon Timestream for InfluxDB
 
-AWS Glue Data Catalog writes these tables to the `aws-catalog` table bucket. To turn them on, see [Turning on resource system tables](#turning-on-resource-system-tables).
+AWS Glue Data Catalog writes these tables to the `aws-catalog` table bucket. To turn them on, see [Turning on resource system tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-system-tables.html#system-tables-turning-on-resource-tables).
 
 ### Turning on resource system tables
 
@@ -71,8 +71,7 @@ SELECT * FROM "s3tablescatalog/aws-catalog"."s3"."buckets" LIMIT 10;
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-system-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-system-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/use-amazon-s3-system-tables.html (retrieved 2026-12-02): the source page has no code, so a query of a system table is borrowed from the system tables page of this skill.
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-system-tables.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

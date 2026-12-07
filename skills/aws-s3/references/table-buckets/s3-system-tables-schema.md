@@ -10,13 +10,13 @@ Amazon S3 has the following system tables. This page lists the columns for the t
 
 | Table | Table bucket / namespace | Columns |
 | --- | --- | --- |
-| buckets | aws-catalog / s3 | [s3.buckets](#s3buckets) (below) |
-| buckets | aws-catalog / s3tables | [s3tables.buckets](#s3tablesbuckets) (below) |
-| namespaces | aws-catalog / s3tables | [s3tables.namespaces](#s3tablesnamespaces) (below) |
-| tables | aws-catalog / s3tables | [s3tables.tables](#s3tablestables) (below) |
-| table\_columns | aws-catalog / s3tables | [s3tables.table\_columns](#s3tablestable_columns) (below) |
-| buckets | aws-catalog / s3vectors | [s3vectors.buckets](#s3vectorsbuckets) (below) |
-| indexes | aws-catalog / s3vectors | [s3vectors.indexes](#s3vectorsindexes) (below) |
+| buckets | aws-catalog / s3 | [s3.buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3-buckets) (below) |
+| buckets | aws-catalog / s3tables | [s3tables.buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3tables-buckets) (below) |
+| namespaces | aws-catalog / s3tables | [s3tables.namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3tables-namespaces) (below) |
+| tables | aws-catalog / s3tables | [s3tables.tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3tables-tables) (below) |
+| table\_columns | aws-catalog / s3tables | [s3tables.table\_columns](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3tables-table-columns) (below) |
+| buckets | aws-catalog / s3vectors | [s3vectors.buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3vectors-buckets) (below) |
+| indexes | aws-catalog / s3vectors | [s3vectors.indexes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#s3-system-table-s3vectors-indexes) (below) |
 | journal | aws-s3 / b\_<bucket-name> | [S3 Metadata journal tables schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-schema.html) |
 | inventory | aws-s3 / b\_<bucket-name> | [S3 Metadata live inventory tables schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-inventory-schema.html) |
 | annotation | aws-s3 / b\_<bucket-name> | [S3 Metadata annotation table schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-annotation-schema.html) |
@@ -272,8 +272,7 @@ ORDER BY index_count DESC;
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

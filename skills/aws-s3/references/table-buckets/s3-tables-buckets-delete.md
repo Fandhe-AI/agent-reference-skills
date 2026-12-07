@@ -17,18 +17,16 @@ You can use the Amazon S3 APIs, AWS Command Line Interface, or AWS SDKs to delet
 
 This example shows how to delete a table bucket by using the AWS CLI. To use this example, replace the {{user input placeholders}} with your own information.
 
-Adapted (not in the official docs): `--region` is written `{{us-east-1}}` to match the Region in the ARN (the source has `us-east-2`).
-
 ```bash
 aws s3tables delete-table-bucket \
-    --region {{us-east-1}} \
+    --region {{us-east-2}} \
     --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-bucket1}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the source example uses `--region {{us-east-2}}` while the ARN in `--table-bucket-arn` names `{{us-east-1}}`; the example uses `{{us-east-1}}` for both.
+- Source inconsistency: the `delete-table-bucket` example uses `--region {{us-east-2}}` while the ARN in `--table-bucket-arn` names `{{us-east-1}}`; the example is kept as in the source, and the Region of the command and of the ARN should be the same Region.
 - The `delete-table-bucket` example deletes the table bucket given in `--table-bucket-arn`; keep the `--table-bucket-arn` and `--region` targets when adapting it.
 
 ## Related

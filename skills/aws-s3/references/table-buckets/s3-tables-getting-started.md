@@ -108,8 +108,6 @@ To use the following AWS CLI example commands to create a namespace in your tabl
 
    For the `mytabledefinition.json` file, use the following example table definition:
 
-   Adapted (not in the official docs): the extra braces `{{ }}` wrapping the `fields` entries are removed so the JSON is valid.
-
    ```json
    {
        "tableBucketARN": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}",
@@ -120,9 +118,9 @@ To use the following AWS CLI example commands to create a namespace in your tabl
            "iceberg": {
                "schema": {
                    "fields": [
-                        {"name": "id", "type": "int","required": true},
+                        {{{"name": "id", "type": "int","required": true},
                         {"name": "name", "type": "string"},
-                        {"name": "value", "type": "int"}
+                        {"name": "value", "type": "int"}}}
                    ]
                }
            }
@@ -172,7 +170,7 @@ The following procedure uses the Amazon S3 console to access the Athena query ed
 
 ## Notes
 
-- Adapted from the official docs: in the `create-table` JSON, the `fields` array was wrapped in extra braces (`{{{...}}}`), which is invalid JSON; the extra braces are removed.
+- The `{{ }}` around the entries of the `fields` array in the `mytabledefinition.json` example is the user input placeholder markup of the source, as for the other `{{...}}` placeholders: the HTML page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html, retrieved 2026-12-07) marks the three `fields` entries as one replaceable span (`<code class="replaceable">`). The JSON is valid once the placeholder braces are replaced with your own field definitions.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

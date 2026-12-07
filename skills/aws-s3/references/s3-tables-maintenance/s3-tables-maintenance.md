@@ -159,6 +159,7 @@ To learn more about additional consideration and limits for compaction and snaps
 
 ## Notes
 
+- Corrected from the official docs: the source says "`FAILED`"; the `JobStatus` enum of the Amazon S3 Tables API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json, as recorded in `references/api/s3tables/shapes-1.md`) has the values `Not_Yet_Run`, `Successful`, `Failed`, and `Disabled`, so the body uses `Failed`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snapshot expiration and unreferenced file removal permanently delete the objects they remove and the objects cannot be recovered; review the `put-table-maintenance-configuration` examples and keep their `--table-bucket-arn`, `--namespace` and `--name` targets when adapting them.
 

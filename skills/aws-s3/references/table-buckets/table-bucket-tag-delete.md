@@ -19,7 +19,7 @@ To delete a tag from a table bucket, you must have the following permission:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to delete a tag from a table bucket, you can do the following:
-- Verify that you have the required [Permissions](#permissions) to delete a tag from a table bucket.
+- Verify that you have the required [Permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-delete.html#table-bucket-tag-delete-permissions) to delete a tag from a table bucket.
 
 ### Steps
 
@@ -74,8 +74,7 @@ s3tables untag-resource \
 - Corrected from the official docs: the source says "--tags-keys"; the `untag-resource` example of the table page of the same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-tag-delete.html, retrieved 2026-12-02) uses `--tag-keys`, and the S3 Tables API model input of `UntagResource` is `tagKeys` (`references/api/s3tables/operations-2.md`), so the example uses `--tag-keys`.
 - Corrected from the official docs: the source says "UnTagResource" in the REST API link text; the S3 Tables API model (`references/api/s3tables/operations-2.md`) names the operation `UntagResource`.
 - The `untag-resource` example removes the tags named in `--tag-keys` from the table bucket given in `--resource-arn`; keep the `--resource-arn` and `--tag-keys` targets when adapting it.
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tag-delete.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 

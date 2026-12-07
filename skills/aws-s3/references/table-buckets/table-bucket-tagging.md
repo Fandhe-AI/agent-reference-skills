@@ -29,7 +29,7 @@ Use this condition key to compare the tag key-value pair that you specify in the
 
 This condition key applies to all table bucket actions that are performed using the Amazon S3 Console, the AWS Command Line Interface (CLI), S3 APIs, or the AWS SDKs, except for the `CreateBucket` API request.
 
-For an example policy, see [1.1 - table bucket policy to restrict operations on the tables inside of the table bucket using tags](#11---table-bucket-policy-to-restrict-operations-on-the-tables-inside-of-the-table-bucket-using-tags).
+For an example policy, see [1.1 - table bucket policy to restrict operations on the tables inside of the table bucket using tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#example-policy-table-bucket-resource-tag).
 
 For additional example policies and more information, see [Controlling access to AWS resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-resources) in the *AWS Identity and Access Management User Guide*.
 
@@ -42,7 +42,7 @@ Use this condition key to compare the tag key-value pair that was passed in the 
 
 This condition key applies when tag keys are passed in a `TagResource` or `CreateTableBucket` API operation request, or when tagging or creating a table bucket with tags using the Amazon S3 Console, the AWS Command Line Interface (CLI), or the AWS SDKs.
 
-For an example policy, see [1.2 - IAM policy to create or modify table buckets with specific tags](#12---iam-policy-to-create-or-modify-table-buckets-with-specific-tags).
+For an example policy, see [1.2 - IAM policy to create or modify table buckets with specific tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#example-policy-table-bucket-request-tag).
 
 For additional example policies and more information, see [Controlling access during AWS requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-requests) in the *AWS Identity and Access Management User Guide*.
 
@@ -52,7 +52,7 @@ Use this condition key to compare the tag keys in a request with the keys that y
 
 This condition key applies when tag keys are passed in a `TagResource`, `UntagResource`, or `CreateTableBucket` API operations or when tagging, untagging, or creating a table bucket with tags using the Amazon S3 Console, the AWS Command Line Interface (CLI), or the AWS SDKs.
 
-For an example policy, see [1.3 - IAM policy to control the modification of tags on existing resources maintaining tagging governance](#13---iam-policy-to-control-the-modification-of-tags-on-existing-resources-maintaining-tagging-governance).
+For an example policy, see [1.3 - IAM policy to control the modification of tags on existing resources maintaining tagging governance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#example-policy-table-bucket-tag-keys).
 
 For additional example policies and more information, see [Controlling access based on tag keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html#access_tags_control-tag-keys) in the *AWS Identity and Access Management User Guide*.
 
@@ -61,7 +61,7 @@ For additional example policies and more information, see [Controlling access ba
 Use this condition key to grant permissions to specific data in table buckets using tags. This condition key acts, on the most part, on the tags assigned to the table bucket for all S3 tables actions. Even when you create a table with tags, this condition key acts on the tags applied to the table bucket that contains that table. The exceptions are:
 - When you create a table bucket with tags, this condition key acts on the tags in the request.
 
-For an example policy, see [1.4 - Using the s3tables:TableBucketTag condition key](#14---using-the-s3tablestablebuckettag-condition-key).
+For an example policy, see [1.4 - Using the s3tables:TableBucketTag condition key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#example-policy-table-bucket-tag).
 
 ##### Example ABAC policies for table buckets
 
@@ -199,8 +199,7 @@ You can add or manage tags for S3 table buckets using the Amazon S3 Console, the
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): the source writes the ARN as `arn:aws::s3tables:...` (two colons after `aws`); the Service Authorization Reference for Amazon S3 Tables (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, as recorded in `references/iam-actions/s3tables.md`, retrieved 2026-12-01) gives the table bucket ARN as `arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}`, so the examples use `arn:aws:s3tables:...`.
 - The policy example 1.2 uses `"Resource": "*"` and the example 1.4 uses `"Action": "*"`; they are intentionally broad examples as in the source and must be narrowed for real use.
-- In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
-<!-- markdownlint-disable-file MD051 -->
+- In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 
 ## Related
 
