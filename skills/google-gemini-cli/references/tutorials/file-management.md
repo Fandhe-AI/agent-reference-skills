@@ -82,7 +82,7 @@ private-notes.md
 ## Notes
 
 - Prerequisites: Gemini CLI installed and authenticated; a project directory (for example, a git repository).
-- `@` forces the CLI to read the file immediately and inject its content into the prompt. Including whole directories consumes more tokens.
+- `@` forces the CLI to read the file immediately and inject its content into the prompt. Including whole directories consumes more tokens. Source inconsistency: this tutorial describes a directory reference as reading the whole directory into the prompt, while the `@` command reference ([at-commands.md](../reference/at-commands.md)) says a directory path is passed to the model so it can inspect the directory with its tools without eagerly reading every nested file, and the v0.65.0 announcement records deferred recursive file reads for directory references; for v0.72.1, a file reference injects the file content and a directory reference is read on demand.
 - Without a known path, Gemini uses the `glob` or `list_directory` tools to find files.
 - Before any file is modified, Gemini CLI presents a unified diff: red lines (-) are removed, green lines (+) are added. Press **y** to apply, **n** to cancel and refine the prompt.
 - By default Gemini CLI respects `.gitignore` (for example `node_modules`, build artifacts). Use `.geminiignore` to hide sensitive or large files without ignoring them in Git.
