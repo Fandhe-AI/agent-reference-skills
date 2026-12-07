@@ -130,7 +130,7 @@ try {
 ## Notes
 
 - Pass `--no-auto-update` (or set `auto_update = false` under `[cli]`) when running ACP in scripts or CI to skip background update checks.
-- ACP here is Grok Build's Agent Client Protocol agent (`grok agent stdio`); it is distinct from the agent interfaces of Claude Code, OpenAI Codex and OpenCode (see anthropic-agent-sdk, openai-codex, opencode-build).
+- ACP here is Grok Build's Agent Client Protocol agent (`grok agent stdio`); it is distinct from the agent interfaces of Claude Code, OpenAI Codex and OpenCode (see anthropic-agent-sdk, openai-codex, opencode-usage).
 - Source: https://docs.grok.com/build/cli/headless-scripting (retrieved 2026-12-07)
 
 ## Related

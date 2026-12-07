@@ -8,10 +8,12 @@ Delegate specs, tasks, and comments to Grok Build agents from Notion. Agents run
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/integrations/slack
+Example prompts to leave in a comment that @-mentions the agent:
 
-```bash
-@Cursor with opus, fix the login bug in backend-api
+```text
+"Make a plan for this spec. Wait for approval."
+"Review this doc and flag anything unclear."
+"Turn this into a checklist of concrete tasks and then open PRs for each."
 ```
 
 Install: in Notion go to Agents in the sidebar > New Agent > Grok Build; pick a default template (for example Code Q&A or Bug Triage) or start from scratch; enter a Grok Build API key from the dashboard (https://grok.com/dashboard/api-keys); add the pages, databases, and spaces the agent needs; save.
@@ -23,7 +25,7 @@ Install: in Notion go to Agents in the sidebar > New Agent > Grok Build; pick a 
 - Mention the agent in a comment on a spec or page (comments are most reliable) and approve page access the first time; click View chat to open the conversation. Assign a task on a task database or board: the agent updates task status, posts progress as comments, and links pages or PRs.
 - Troubleshooting: confirm the page or database is listed in Tools & access; for GitHub failures confirm Contents: read/write and Pull requests: read/write scopes, SSO or org approval, the default repository, and token expiry; confirm the agent mentioned trigger is on.
 - Agent runs respect existing privacy settings, including zero data retention (ZDR).
-- The fenced snippet is borrowed from the Slack page for syntax illustration only; Notion itself uses @-mentions of the agent in comments, not `@Cursor` commands.
+- This page has no code. The fenced block lists the page's own example prompts verbatim; they are typed in a Notion comment that @-mentions the agent (not as `@Cursor` commands as in Slack).
 - Source: https://docs.grok.com/build/agents-window/integrations/notion (retrieved 2026-12-07)
 
 ## Related
