@@ -58,6 +58,6 @@ For more information about configuring logging controls, see the following topic
 - [Capacity provider system log event reference](./lambda-managed-instances-monitoring-system-log-events.md)
 - [Using capacity provider system logs](./lambda-managed-instances-monitoring-system-logs-usage.md)
 - [Sending capacity provider system logs to CloudWatch Logs](./lambda-managed-instances-monitoring-cwl.md)
-- [Sending capacity provider system logs to Firehose](./lambda-managed-instances-monitoring-firehose.md)
-- [Sending capacity provider system logs to Amazon S3](./lambda-managed-instances-monitoring-s3.md)
+- [Sending capacity provider system logs to Firehose](./lambda-managed-instances-monitoring-cwl.md)
+- [Sending capacity provider system logs to Amazon S3](./lambda-managed-instances-monitoring-cwl.md)
 - [Lambda operator role for Lambda Managed Instances](./lambda-managed-instances-operator-role.md)

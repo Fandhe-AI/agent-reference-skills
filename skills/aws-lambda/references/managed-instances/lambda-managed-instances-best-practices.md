@@ -102,9 +102,149 @@ aws lambda update-capacity-provider \
 
 **Test for thread safety and concurrency issues.** Before deploying to production, thoroughly test your functions for thread safety issues, race conditions, and proper state isolation under concurrent load.
 
+### CloudWatch metrics for Lambda Managed Instances
+
+You can monitor Lambda Managed Instances using CloudWatch metrics. Lambda automatically publishes metrics to CloudWatch to help you monitor resource utilization, track costs, and optimize performance.
+
+#### Available metrics
+
+Lambda Managed Instances provides metrics at two levels: capacity provider level and execution environment level.
+
+##### Capacity provider level metrics
+
+Capacity provider level metrics provide visibility into overall resource utilization across your instances. These metrics use the following dimensions:
+- **CapacityProviderName** - The name of your capacity provider
+- **InstanceType** - The EC2 instance type
+
+The following resource utilization metrics are available:
+- **CPUUtilization** - The percentage of CPU utilization across instances in the capacity provider
+- **MemoryUtilization** - The percentage of memory utilization across instances in the capacity provider
+
+The following capacity metrics are available:
+- **vCPUAvailable** - The amount of vCPU available on instances for allocation (in count)
+- **MemoryAvailable** - The amount of memory available on instances for allocation (in bytes)
+- **vCPUAllocated** - The amount of vCPU allocated on instances for execution environments (in count)
+- **MemoryAllocated** - The amount of memory allocated on instances for execution environments (in bytes)
+
+##### Execution environment level metrics
+
+Execution environment level metrics provide visibility into resource utilization and concurrency for individual functions. These metrics use the following dimensions:
+- **CapacityProviderName** - The name of your capacity provider
+- **FunctionName** - The name of your Lambda function
+- **Resource** - By resource, view metrics for a specific version of a function.
+
+> [!NOTE]
+> For Lambda Managed Instances (LMI), the `Resource` dimension supports function versions only. The format is `<FunctionName>:<FunctionVersion>`.
+
+**Available execution environment metrics:**
+- **ExecutionEnvironmentConcurrency** - The maximum concurrency over a 1-minute sample period
+- **ExecutionEnvironmentConcurrencyLimit** - The maximum concurrency limit per execution environment
+- **ExecutionEnvironmentCPUUtilization** - The percentage of CPU utilization for the function's execution environments
+- **ExecutionEnvironmentMemoryUtilization** - The percentage of memory utilization for the function's execution environments
+
+#### Throttle reason metrics
+
+Lambda Managed Instances emits granular throttle reason metrics that identify the resource constraint that caused a throttle. For each throttle, Lambda emits exactly one of the following sub-metrics with a value of 1, while the remaining three are emitted with a value of 0:
+- **ConcurrencyThrottles** – The execution environment reached its maximum concurrency limit. This can be addressed by either raising [ExecutionEnvironmentMaxConcurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-maximum-concurrency) or by [scaling execution environments more aggressively](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-target-resource-utilization).
+- **CPUThrottles** – The execution environment exhausted its allocated CPU resources. This can be addressed by increasing your function's [vCPU allocation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-function-memory-vcpus) or by reducing [ExecutionEnvironmentMaxConcurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-maximum-concurrency) to lower per-environment load.
+- **MemoryThrottles** – The execution environment exhausted its allocated memory. This can be addressed by increasing your function's [memory allocation](https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html) or by reducing [ExecutionEnvironmentMaxConcurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-maximum-concurrency) to lower per-environment load.
+- **DiskThrottles** – The execution environment exhausted its allocated disk space. This can be addressed by increasing your function's [ephemeral storage](https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html) or by reducing [ExecutionEnvironmentMaxConcurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html#lambda-managed-instances-maximum-concurrency) to lower per-environment load.
+
+Lambda always emits the standard `Throttles` metric alongside these sub-metrics. Use these metrics to understand why your function is scaling and whether to adjust your maximum concurrency, function memory, vCPU allocation, or disk configuration. For the full list of Lambda metrics, see [Types of metrics for Lambda Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html).
+
+#### Metric frequency and retention
+
+Lambda Managed Instances metrics are published at 1-minute intervals and retained for 15 months.
+
+#### Viewing metrics in CloudWatch
+
+**To view Lambda Managed Instances metrics in the CloudWatch console**
+
+1. Open the CloudWatch console at [console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/).
+
+1. In the navigation pane, choose **Metrics**.
+
+1. In the **All metrics** tab, choose **AWS/Lambda**.
+
+1. Choose the metric dimension you want to view:
+   - For capacity provider level metrics, filter by **CapacityProviderName** and **InstanceType**
+   - For execution environment level metrics, filter by **CapacityProviderName**, **FunctionName**, and **Resource**
+
+1. Select the metrics you want to monitor.
+
+#### Using metrics to optimize performance
+
+Monitor CPU and memory utilization to understand if your functions are properly sized. High utilization might indicate the need for larger instance types or increased function memory allocation. Track concurrency metrics to understand scaling behavior and identify potential throttling.
+
+Monitor capacity metrics to verify sufficient resources are available for your workloads. The **vCPUAvailable** and **MemoryAvailable** metrics help you understand remaining capacity on your instances.
+
+### Lambda Managed Instances quotas
+
+This page describes the service quotas for AWS Lambda Managed Instances. These quotas are separate from AWS Lambda (default) quotas. Some quotas can be increased upon request.
+
+In addition to the quotas listed on this page, Lambda Managed Instances are subject to [Amazon EC2 service quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html) applied to your account. Quotas that commonly affect Lambda Managed Instances customers include [EC2 instance type vCPU limits](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html), [Amazon EBS volume limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-resource-quotas.html), and [available IP addresses in your VPC subnets](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html).
+
+#### Requesting a quota increase
+
+For quotas that can be increased, you can request an increase through the Service Quotas console.
+
+**To request a quota increase**
+
+1. Open the Service Quotas console at [console.aws.amazon.com/servicequotas/](http://console.aws.amazon.com/servicequotas/).
+
+1. In the navigation pane, choose **AWS services**.
+
+1. Choose **AWS Lambda**.
+
+1. Select the quota you want to increase.
+
+1. Choose **Request quota increase**.
+
+1. Enter the new quota value and provide a justification for the increase.
+
+1. Choose **Request**.
+
+## Options / Props
+
+### Lambda Managed Instances quotas
+
+#### Lambda API request quotas
+
+These quotas control the rate at which you can make API calls to manage Lambda Managed Instances capacity providers. The read and write API rate limits apply to all capacity provider operations combined, including creating, updating, describing, and deleting capacity providers.
+
+| Resource | Quota | 
+| --- | --- | 
+| The maximum combined rate (requests per second) for all capacity provider read APIs | 15 requests per second. Cannot be increased. | 
+| The maximum combined rate (requests per second) for all capacity provider write APIs | 1 request per second. Cannot be increased. | 
+
+#### Lambda Managed Instances resource quotas
+
+These quotas define the limits for core Lambda Managed Instances resources within your AWS account. They govern the number of capacity providers you can create and the number of function versions that can be associated with each capacity provider.
+
+| Resource | Quota | 
+| --- | --- | 
+| Capacity providers | 1,000. The maximum number of capacity providers created in an account. | 
+| Function versions per capacity provider | 100. The maximum number of function versions per capacity provider. Cannot be increased. | 
+| vCPUs per capacity provider | 15,000. The maximum number of vCPUs per capacity provider. | 
+
+#### Event source mapping quotas
+
+These quotas control the throughput and configuration limits for processing events from various AWS services on Lambda Managed Instances. The throughput limits ensure predictable performance while the mapping count limits help maintain service stability. Event source mappings on Lambda Managed Instances support Amazon SQS, DynamoDB Streams, Amazon Kinesis Data Streams, Amazon MSK, and self-managed Apache Kafka as event sources.
+
+| Resource | Quota | 
+| --- | --- | 
+| Standard SQS event source mapping throughput on Lambda Managed Instances | 5 MB per second. Cannot be increased. | 
+| Standard Kafka event source mapping throughput on Lambda Managed Instances | 1 MB per second. Cannot be increased. | 
+| Standard Kafka event source mappings on Lambda Managed Instances | 100 event source mappings. Cannot be increased. | 
+| Kinesis event source mapping throughput on Lambda Managed Instances | 25 MB per second. Can be increased. | 
+| DynamoDB event source mapping throughput on Lambda Managed Instances | 10 MB per second. Can be increased. | 
+| Invoke request throughput for asynchronous invocations on Lambda Managed Instances | 5 MB per second. Can be increased. | 
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-best-practices.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-best-practices.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "CloudWatch metrics for Lambda Managed Instances" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-quotas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Lambda Managed Instances quotas" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that updates the scaling configuration of a capacity provider is shown here, because the sections "Capacity provider configuration" and "Scaling configuration" describe the same setting.
 
 ## Related
@@ -114,6 +254,4 @@ aws lambda update-capacity-provider \
 - [Scaling Lambda Managed Instances](./lambda-managed-instances-scaling.md)
 - [Security and permissions](./lambda-managed-instances-security.md)
 - [Networking for Lambda Managed Instances](./lambda-managed-instances-networking.md)
-- [CloudWatch metrics for Lambda Managed Instances](./lambda-managed-instances-monitoring-metrics.md)
-- [Lambda Managed Instances quotas](./lambda-managed-instances-quotas.md)
 - [Troubleshooting Lambda Managed Instances](./lambda-managed-instances-troubleshooting.md)
