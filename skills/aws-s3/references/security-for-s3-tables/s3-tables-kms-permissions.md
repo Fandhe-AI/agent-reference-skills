@@ -32,6 +32,8 @@ This permission is required to create SSE-KMS encrypted tables and to allow auto
 
 To grant maintenance access on SSE-KMS encrypted tables, you can use the following example key policy. In this policy, the `maintenance.s3tables.amazonaws.com` service principal is granted permission to use a specific KMS key for encrypting and decrypting tables in a specific table bucket. To use the policy, replace the {{user input placeholders}} with your own information:
 
+Adapted (not in the official docs): the condition value is the table bucket ARN with a trailing `/*` (covers every table in the bucket); to scope to a single table, replace the value with the table ARN without `/*`.
+
 #### JSON
 
 ```json
@@ -51,7 +53,7 @@ To grant maintenance access on SSE-KMS encrypted tables, you can use the followi
             "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{key-id}}",
             "Condition": {
                 "StringLike": {
-                    "kms:EncryptionContext:aws:s3:arn":"{{<table-or-table-bucket-arn>}}/*"
+                    "kms:EncryptionContext:aws:s3:arn":"{{<table-bucket-arn>}}/*"
                 }
             }
         }
@@ -138,6 +140,8 @@ To allow Amazon S3 to update SSE-KMS encrypted metadata tables, and perform main
 
 #### JSON
 
+Adapted (not in the official docs): the condition value is the table bucket ARN with a trailing `/*` (covers every table in the bucket); to scope to a single table, replace the value with the table ARN without `/*`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -158,7 +162,7 @@ To allow Amazon S3 to update SSE-KMS encrypted metadata tables, and perform main
             "Resource": "{{arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab}}",
             "Condition": {
                 "StringLike": {
-                    "kms:EncryptionContext:aws:s3:arn":"{{<table-or-table-bucket-arn>}}/*"
+                    "kms:EncryptionContext:aws:s3:arn":"{{<table-bucket-arn>}}/*"
                 }
             }
         }
@@ -168,6 +172,7 @@ To allow Amazon S3 to update SSE-KMS encrypted metadata tables, and perform main
 
 ## Notes
 
+- Adapted from the official docs: the source uses `{{<table-or-table-bucket-arn>}}/*` in `kms:EncryptionContext:aws:s3:arn`; a single table ARN with `/*` appended does not match that table's encryption context, so the examples use the table bucket ARN with `/*` and state that a single-table scope uses the table ARN without `/*`.
 - Adapted from the official docs: removed the trailing comma after `"kms:GenerateDataKey"` in the key policy `Action` array (invalid JSON).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The key policy examples that use `"Resource": "*"` are verbatim from the source and are intentionally broad; narrow the principals and actions for real use.

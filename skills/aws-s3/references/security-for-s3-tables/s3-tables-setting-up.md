@@ -69,7 +69,7 @@ Adapted (not in the official docs): `s3tables:ListTableBuckets` does not support
 
 In an identity-based policy or resource-based policy, you define which S3 Tables actions are allowed or denied for specific IAM principals. Tables actions correspond to bucket and table-level API operations. All actions are part of a unique IAM namespace: `s3tables`.
 
-When you use an action in a policy, you usually allow or deny access to the API operation with the same name. However, in some cases, a single action controls access to more than one API operation. For example, the `s3tables:GetTableData` actions includes permissions for the `GetObject`, `ListParts`, and `ListMultiparts` API operations. 
+When you use an action in a policy, you usually allow or deny access to the API operation with the same name. However, in some cases, a single action controls access to more than one API operation. For example, the `s3tables:GetTableData` actions includes permissions for the `GetObject`, `ListParts`, and `ListMultipartUploads` API operations. 
 
 The following are supported actions for table buckets. You can specify the following actions in the `Action` element of an IAM policy or resource policy.
 
@@ -137,6 +137,7 @@ Additionally, S3 Tables defines the following condition keys that you can use in
 
 ## Notes
 
+- Corrected from the official docs: the source names the API operation `ListMultiparts`, which does not exist; the S3 API operation is `ListMultipartUploads` (see the aws-s3 API reference).
 - Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Security for S3 Tables" (decision 2026-12-02).
