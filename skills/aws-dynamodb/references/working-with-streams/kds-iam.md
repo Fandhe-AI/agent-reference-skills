@@ -11,7 +11,7 @@ The first time that you enable Amazon Kinesis Data Streams for Amazon DynamoDB, 
 For more information about service-linked roles, see [Using service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html) in the *IAM User Guide*.
 
 > [!NOTE]
-> Tag-based conditions (`aws:ResourceTag/${TagKey}`) can be used with the Kinesis Data Streams for DynamoDB actions (`EnableKinesisStreamingDestination`, `DisableKinesisStreamingDestination`, `DescribeKinesisStreamingDestination`, `UpdateKinesisStreamingDestination`), see `references/iam-actions/dynamodb.md` of this skill.
+> DynamoDB supports tag-based conditions for IAM policies.
 
 To enable Amazon Kinesis Data Streams for Amazon DynamoDB, you must have the following permissions on the table:
 - `dynamodb:EnableKinesisStreamingDestination`
@@ -181,7 +181,7 @@ Use the IAM console, the AWS CLI, or the AWS API to delete the `AWSServiceRoleFo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_iam.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says that DynamoDB does not support tag-based conditions for IAM policies for this feature; the DynamoDB actions reference (`references/iam-actions/dynamodb.md` of this skill) lists the `aws:ResourceTag/${TagKey}` condition key for `EnableKinesisStreamingDestination`, `DisableKinesisStreamingDestination`, `DescribeKinesisStreamingDestination` and `UpdateKinesisStreamingDestination`, so the note is changed to state that tag-based conditions can be used.
+- Corrected from the official docs: the source says "does not support"; the attribute-based access control page of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html, retrieved 2026-12-02) states that "You can attach tags to DynamoDB tables, which are then evaluated against the tag-based conditions", and the Service Authorization Reference for DynamoDB (`references/iam-actions/dynamodb.md` of this skill) lists the `aws:ResourceTag/${TagKey}` condition key for `EnableKinesisStreamingDestination`, `DisableKinesisStreamingDestination`, `DescribeKinesisStreamingDestination` and `UpdateKinesisStreamingDestination`; so the note says that DynamoDB supports tag-based conditions.
 - Corrected from the official docs: the source says "Yes **in the"; the space of the source sits inside the closing emphasis marker of the bold `Yes`, which Markdown renders as literal asterisks, so the space is moved after the marker.
 
 ## Related
