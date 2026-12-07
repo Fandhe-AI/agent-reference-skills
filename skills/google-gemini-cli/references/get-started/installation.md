@@ -137,7 +137,7 @@ Recommended system specifications:
 - Stable releases are published each week, created from the previous week's preview release along with any bug fixes. Omitting the tag also installs the latest stable release.
 - Preview releases are published each week; they are not fully vetted and may contain regressions or other outstanding issues.
 - Nightly releases are published every day and include all changes from the main branch at time of release; assume there are pending validations and issues.
-- The Docker/Podman sandbox is the default way that the CLI executes tools that might have side effects. This is Gemini CLI's own sandbox, separate from the sandboxes of Claude Code, OpenAI Codex and OpenCode.
+- The installation page says the Docker/Podman sandbox "is the default way that the CLI executes tools that might have side effects". Source inconsistency: the Sandboxing page of the same release states "Sandboxing is disabled by default" and is enabled with `--sandbox` / `-s`, `GEMINI_SANDBOX`, the `tools.sandbox` setting, or `--yolo` / `--approval-mode=yolo`; tools are not isolated unless one of these is used (see [Sandboxing](../configuration-reference/sandboxing.md)). This is Gemini CLI's own sandbox, separate from the sandboxes of Claude Code, OpenAI Codex and OpenCode.
 - Source: https://geminicli.com/docs/get-started/installation (v0.72.1)
 
 ## Related
