@@ -113,7 +113,7 @@ Keep the following considerations in mind when you manage Lambda Managed Instanc
 
 #### Example: CloudFormation template
 
-The following CloudFormation template shows a blue/green deployment. It creates a capacity provider, a Lambda Managed Instances function, a canary version published from the changed function, and an alias named `production` that routes 90 percent of traffic to an existing stable version and 10 percent to the canary version. `PublishVersion` does not create a new version when the code and configuration are unchanged, so the stable version is not published from the same function state: pass the number of the version that is already in service as the `StableVersionNumber` parameter, and update the function code or configuration before you deploy so that `CanaryVersion` publishes a new version. To promote the canary, set the alias `FunctionVersion` to the canary version and remove the `RoutingConfig`. To roll back, remove the `RoutingConfig` so that all traffic returns to the stable version. Replace the subnet, security group, role, and Amazon S3 values with your own.
+The following CloudFormation template shows a blue/green deployment. It creates a capacity provider, a Lambda Managed Instances function, a canary version published from the changed function, and an alias named `production` that routes 90 percent of traffic to an existing stable version and 10 percent to the canary version. `PublishVersion` does not create a new version when the code and configuration are unchanged, so the stable version is not published from the same function state: pass the number of the version that is already in service as the `StableVersionNumber` parameter, and update the function code or configuration before you deploy and change `ReleaseId` on every release: the `Description` of `AWS::Lambda::Version` requires replacement, so a new `ReleaseId` makes CloudFormation publish a new version (with a fixed `Description`, a code-only update would leave the version, and therefore the alias, on the old code). To promote the canary, set the alias `FunctionVersion` to the canary version and remove the `RoutingConfig`. To roll back, remove the `RoutingConfig` so that all traffic returns to the stable version. Replace the subnet, security group, role, and Amazon S3 values with your own.
 
 ```YAML
 AWSTemplateFormatVersion: '2010-09-09'
@@ -123,6 +123,9 @@ Parameters:
   StableVersionNumber:
     Type: String
     Description: Number of the already published version that keeps most of the traffic (for example 1)
+  ReleaseId:
+    Type: String
+    Description: Identifier of this release, for example the code hash or commit ID. Change it on every release so that the canary version is replaced
 
 Resources:
   MyCapacityProvider:
@@ -161,6 +164,7 @@ Resources:
     Type: AWS::Lambda::Version
     Properties:
       FunctionName: !Ref MyFunction
+      Description: !Sub 'release ${ReleaseId}'
       FunctionScalingConfig:
         MinExecutionEnvironments: 3
         MaxExecutionEnvironments: 20
@@ -238,6 +242,8 @@ const importedFn = lambda.Function.fromFunctionArn(this, 'ImportedFunction', fn.
 // Publish the version that CodeDeploy shifts traffic to.
 const canaryVersion = new lambda.CfnVersion(this, 'CanaryVersion', {
   functionName: fn.ref,
+  // Change the description on every release (for example, to the code hash) so that CloudFormation replaces the version.
+  description: `release ${releaseId}`,
 });
 
 // Create the alias that CodeDeploy shifts traffic on.
@@ -272,7 +278,7 @@ new codedeploy.LambdaDeploymentGroup(this, 'CanaryDeployment', {
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
-- Adapted from the official docs: the stable version is referenced by number (`StableVersionNumber`) instead of being published from the same function state as the canary, because `PublishVersion` does not publish a new version when the code and configuration are unchanged.
+- Adapted from the official docs: the stable version is referenced by number (`StableVersionNumber`) instead of being published from the same function state as the canary, because `PublishVersion` does not publish a new version when the code and configuration are unchanged. The canary version carries a per-release `Description` (`ReleaseId` / `releaseId`) so that CloudFormation replaces it on every release; the CDK example assumes a `releaseId` string that your stack derives from the code hash.
 
 ## Related
 

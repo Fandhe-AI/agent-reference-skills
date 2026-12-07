@@ -177,13 +177,11 @@ CMD ["handler.handler"]
 
 #### Sample Handlers
 
-The handler forwards each request to the server that the image started. Before forwarding it caps `max_tokens` and adds a system prompt when the caller did not send one, and it does not start the request when less than one second remains, and it gives the server until an absolute deadline just before the invocation deadline to answer.
+The handler forwards each request to the server that the image started. Before forwarding it caps `max_tokens` and adds a system prompt when the caller did not send one, and it does not start the request when less than one second remains, and it sets the connection and read timeouts to the time remaining before the invocation deadline. The call runs on the handler thread, so no queued request is sent after the deadline; the timeouts bound each socket wait, not the total duration, so a server that keeps sending data can exceed the deadline.
 
 ```python
 import json
 import os
-import time
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 
 import requests
 
@@ -195,15 +193,12 @@ BASE_URL = f"http://127.0.0.1:{PORT}"
 SYSTEM_PROMPT = "You are a helpful customer support assistant. Be concise."
 MAX_TOKENS_LIMIT = 1024
 
-_pool = ThreadPoolExecutor(max_workers=int(os.environ.get("HANDLER_WORKERS", "16")))
-
 
 def handler(event, context):
-    # Absolute deadline: one second before the invocation deadline.
+    # Time left until one second before the invocation deadline.
     budget = context.get_remaining_time_in_millis() / 1000 - 1
     if budget <= 0:
         raise TimeoutError("Not enough time remaining to start the request")
-    deadline = time.monotonic() + budget
     if isinstance(event, (bytes, bytearray, str)):
         event = json.loads(event or "{}")
     body = dict(event)
@@ -215,12 +210,10 @@ def handler(event, context):
     body.setdefault("model", SERVED_MODEL_NAME or MODEL_ID)
     path = "/v1/chat/completions" if "messages" in body else "/v1/completions"
     try:
-        # The requests timeout bounds the worker thread; the future enforces the total deadline.
-        future = _pool.submit(requests.post, f"{BASE_URL}{path}", json=body, timeout=budget)
-        response = future.result(timeout=max(0, deadline - time.monotonic()))
+        response = requests.post(f"{BASE_URL}{path}", json=body, timeout=(budget, budget))
     except requests.ConnectionError as e:
         raise RuntimeError(f"vLLM server is not reachable at {BASE_URL}: {e}") from e
-    except (requests.Timeout, FutureTimeout) as e:
+    except requests.Timeout as e:
         raise RuntimeError("vLLM server did not answer before the invocation deadline") from e
     if response.status_code >= 400:
         # Surface vLLM's error body instead of a bare HTTPError.
