@@ -120,7 +120,7 @@ npx firebase-tools@latest studio:export <path>
 - `GEMINI.md`, `AGENTS.md`, and `~/.gemini/GEMINI.md` context files need no changes.
 - `studio:export` is optimized for Next.js, Flutter, and Angular workspaces; other types may not migrate fully.
 - The Cursor and Codex migration guides in the source use the App-side `/migrate-agent-settings` flow and contain no separate shell commands.
-- `AUTH_TOKEN` above is a source placeholder; do not commit real tokens.
+- `YOUR_API_TOKEN` above is a placeholder; do not commit real tokens.
 - Source: https://antigravity.google/docs/cli/gcli-migration (retrieved 2026-12-07); https://antigravity.google/docs/migration/claude-code, https://antigravity.google/docs/plugins, https://antigravity.google/docs/migration/workflows-to-skills, https://antigravity.google/docs/firebase-studio-migration (retrieved 2026-12-07)
 
 ## Related
