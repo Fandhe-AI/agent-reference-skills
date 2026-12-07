@@ -54,7 +54,6 @@ echo "Summarize this" | gemini
 - CUJ checklist: setup (uninstall any existing global version, optionally clear npx cache, install preview, verify version); authentication (`/auth` in interactive mode: Sign in with Google, API Key, Vertex AI); basic prompting (`gemini "Tell me a joke"` and an interactive follow-up); piped input; context management (`@file`); settings (`/settings`); function calling (ask gemini to create a file named hello.md with the content 'hello world'). If any CUJ fails, the release is a no-go until a patch is applied to the `preview` channel.
 - Bug bash tiers: Tier 1 Industry-Moving News; Tier 2 Important News for Our Users; Tier 3 Relevant, but Not Life-Changing; Tier 4 Bug Fixes. Consider a bug bash for any release with a blog post, coordinated social media announcements, press outreach or a "Turbo" launch event.
 - Go/no-go before triggering the `Release: Promote` workflow: Level 1 green for the commit of the current `preview` tag; Level 2 preview out for one week with CUJ checklist complete and no blocking issues; Level 3 dashboard and model evaluation show no regressions.
-- The `go/...` dashboards are Google-internal links referenced as-is by the source.
 - Source: https://geminicli.com/docs/release-confidence (v0.72.1, retrieved 2026-12-07)
 
 ## Related

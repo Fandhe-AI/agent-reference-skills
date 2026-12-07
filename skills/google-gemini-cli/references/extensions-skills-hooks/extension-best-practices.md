@@ -35,9 +35,13 @@ Restrict powerful tools:
 
 Validate inputs:
 
+Adapted (not in the official docs): the check compares real paths (`fs.realpathSync`), so a symbolic link inside the allowed directory cannot point outside it; for a file that does not exist yet, check the real path of its parent directory.
+
 ```typescript
 // Example: Validating paths
-if (!path.resolve(inputPath).startsWith(path.resolve(allowedDir) + path.sep)) {
+const root = fs.realpathSync(allowedDir);
+const target = fs.realpathSync(path.resolve(inputPath));
+if (!target.startsWith(root + path.sep)) {
   throw new Error('Access denied');
 }
 ```
@@ -66,6 +70,7 @@ gemini extensions install github.com/user/repo --ref dev
 
 ## Notes
 
+- Adapted from the official docs: the source checks `path.resolve(inputPath)`, which does not resolve symbolic links, so a link inside the allowed directory that points elsewhere passes the check; the example compares `fs.realpathSync` results instead. `fs.realpathSync` throws for a path that does not exist, so validate a new file by the real path of its parent directory.
 - Development: use TypeScript; keep source in `src/` and build artifacts in `dist/`; bundle dependencies with a tool like `esbuild` to reduce installation time and avoid conflicts. Changes are available after you rebuild and restart the session.
 - `GEMINI.md`: focus on goals, be concise, provide brief examples of how the model should use specific tools or commands.
 - Security: request only the permissions your MCP server needs; your MCP server runs on the user's machine, so always validate tool inputs; use `sensitive: true` so keys are stored in the system keychain and obfuscated in CLI output.
