@@ -37,7 +37,7 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 - `opencode-usage` — OpenCode は別製品
 - `hermes-agent` — Hermes Agent は別製品
 - `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Antigravity から MCP サーバーへ接続する設定・運用と SDK 側の MCP 設定のみ
-- 配布先パスの重なり: Antigravity のワークスペーススキルの置き場所 `<workspace-root>/.agents/skills/` は、`npx skills add -a codex` / `-a opencode` が本リポジトリのスキルを導入するパスと同じ（出典 `references/customize/skill-locations.md`）。そこに導入されたスキルは Antigravity からも見える、と同ページに記載がある
+- 配布先パスの重なり: Antigravity のワークスペーススキルの置き場所 `<workspace-root>/.agents/skills/` は、`npx skills add -a codex` / `-a opencode` がスキルを導入するパスと同じ（出典 `references/customize/skill-locations.md`）。そこに導入されたスキルは Antigravity からも見える、と同ページに記載がある
 
 ## ディレクトリ構成
 
