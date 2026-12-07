@@ -125,6 +125,16 @@ Enable via `experimental.taskTracker`.
 - The `activate_skill` tool (Gemini CLI Agent Skills) and MCP tools are Gemini CLI features, distinct from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage) features of the same names.
 - Source: https://geminicli.com/docs/reference/tools (v0.72.1, retrieved 2026-12-07)
 
+### Internal documentation tool (`get_internal_docs`)
+
+- The `get_internal_docs` tool lets Gemini CLI access its own technical documentation to provide more accurate answers about its capabilities and usage.
+- `path` (string, optional): the relative path to a specific documentation file (for example, `reference/commands.md`). If omitted, the tool returns a list of all available documentation paths.
+- Used when Gemini CLI needs to verify specific details about its internal features, built-in commands, or configuration options. It provides direct access to the Markdown files in the `docs/` directory.
+- The tool is used exclusively by Gemini CLI. You cannot invoke this tool manually.
+- Behavior: capability discovery (look up how a feature works), reference lookup (verify slash command sub-commands or specific setting names), and self-correction (correct its understanding of Gemini CLI's system logic).
+- The official page has no code example and the tool cannot be invoked manually, so it is documented here rather than on its own page.
+- Source: https://geminicli.com/docs/tools/internal-docs (v0.72.1, retrieved 2026-12-07)
+
 ## Related
 
 - [tool-argument-keys.md](./tool-argument-keys.md)

@@ -19,7 +19,6 @@
 | Tool argument keys | JSON argument keys of each built-in tool, needed for argsPattern rules | [tool-argument-keys.md](./tool-argument-keys.md) |
 | Ask User tool (`ask_user`) | Asks one or more questions with multiple-choice, free-form, or Yes/No answers | [ask-user.md](./ask-user.md) |
 | File system tools | list_directory, read_file, write_file, glob, grep_search, and replace, scoped to the root directory | [file-system-tools.md](./file-system-tools.md) |
-| Internal documentation tool (`get_internal_docs`) | Lets the CLI access its own technical documentation | [get-internal-docs.md](./get-internal-docs.md) |
 | Memory files | Persisting durable facts and project details by editing Markdown memory files | [memory-files.md](./memory-files.md) |
 | Planning tools (`enter_plan_mode`, `exit_plan_mode`) | Switching into a read-only Plan Mode and signaling plan finalization | [planning-tools.md](./planning-tools.md) |
 | Shell tool (`run_shell_command`) | Lets the model execute commands on the system shell | [run-shell-command.md](./run-shell-command.md) |
