@@ -68,6 +68,8 @@ The `tags.json` file contains the tags that you want to apply to your Amazon S3 
 **Example `permissions.json`**  
 This example policy shows an Amazon S3 Storage Lens for Tables IAM `permissions.json` file that grants full management of configurations. Replace `{{us-east-1}}` and `{{your-account-id}}` with your own values. For the full permissions reference, see [Setting Amazon S3 Storage Lens for Tables permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html).  
 
+Adapted (not in the official docs): `s3tables:ListStorageLensConfigurations` is moved to its own statement with `"Resource": "*"`, because it has no resource-level permission support and would be denied under the configuration ARN.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -79,12 +81,17 @@ This example policy shows an Amazon S3 Storage Lens for Tables IAM `permissions.
         "s3tables:PutStorageLensConfiguration",
         "s3tables:GetStorageLensConfiguration",
         "s3tables:DeleteStorageLensConfiguration",
-        "s3tables:ListStorageLensConfigurations",
         "s3tables:TagResource",
         "s3tables:UntagResource",
         "s3tables:ListTagsForResource"
       ],
       "Resource": "arn:aws:s3tables:{{us-east-1}}:{{your-account-id}}:storage-lens/*"
+    },
+    {
+      "Sid": "ListStorageLensForTablesConfigurations",
+      "Effect": "Allow",
+      "Action": "s3tables:ListStorageLensConfigurations",
+      "Resource": "*"
     }
   ]
 }
@@ -94,6 +101,7 @@ This example policy shows an Amazon S3 Storage Lens for Tables IAM `permissions.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-helper-files.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-helper-files.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
+- Adapted from the official docs: `s3tables:ListStorageLensConfigurations` is split into a separate statement with `"Resource": "*"` because the Service Authorization Reference lists no resource type for it (account/Region-level list action).
 
 ## Related
 

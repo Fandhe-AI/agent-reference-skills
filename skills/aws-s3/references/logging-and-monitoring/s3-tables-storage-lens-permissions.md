@@ -21,6 +21,8 @@ The IAM user or role must belong to the account that created or owns the configu
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-helper-files.html
 
+Adapted (not in the official docs): `s3tables:ListStorageLensConfigurations` is moved to its own statement with `"Resource": "*"`, because it has no resource-level permission support and would be denied under the configuration ARN.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -32,12 +34,17 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tabl
         "s3tables:PutStorageLensConfiguration",
         "s3tables:GetStorageLensConfiguration",
         "s3tables:DeleteStorageLensConfiguration",
-        "s3tables:ListStorageLensConfigurations",
         "s3tables:TagResource",
         "s3tables:UntagResource",
         "s3tables:ListTagsForResource"
       ],
       "Resource": "arn:aws:s3tables:{{us-east-1}}:{{your-account-id}}:storage-lens/*"
+    },
+    {
+      "Sid": "ListStorageLensForTablesConfigurations",
+      "Effect": "Allow",
+      "Action": "s3tables:ListStorageLensConfigurations",
+      "Resource": "*"
     }
   ]
 }
@@ -87,6 +94,7 @@ You can use Amazon S3 Storage Lens for Tables to collect metrics for all account
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-helper-files.html (retrieved 2026-12-02): it is an IAM policy for the Amazon S3 Storage Lens for Tables actions that this page lists.
 - Source inconsistency: the source says "`s3tables:GetStorageLensDashboard`" and lists `s3tables:` actions for the Storage Lens configuration operations; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/, retrieved 2026-12-01) as recorded in this skill's `references/iam-actions/` lists `s3:GetStorageLensDashboard` and no `s3tables:` Storage Lens actions, and `references/api/s3tables/operations-1.md` marks these operations "IAM actions: not listed in the Service Authorization Reference".
 - Adapted from the official docs: the conditional permissions in the "Create or update a configuration" rows (console and AWS CLI / AWS SDK) are taken from the `PutStorageLensConfiguration` operation description in `references/api/s3tables/operations-1.md`.
+- Adapted from the official docs: `s3tables:ListStorageLensConfigurations` is split into a separate statement with `"Resource": "*"` because the Service Authorization Reference lists no resource type for it (account/Region-level list action).
 
 ## Related
 
