@@ -23,12 +23,6 @@ You can calculate the number of shards (`number_of_shards`) that your Kinesis da
 number_of_shards = ceiling( max( ((write_throughput * (4+percentage_of_updates) * average_record_size_in_bytes) / 1024 / 1024), (write_throughput/1000), 1) )
 ```
 
-For example, you might have a maximum throughput of 1040 write operations per second (`write_throughput`) with an average record size of 800 bytes (`average_record_size_in_bytes)`. If 25 percent of those write operations are update operations (`percentage_of_updates`), then you will need two shards (`number_of_shards`) to accommodate your DynamoDB streaming throughput:
-
-```
-ceiling( max( ((1040 * (4+25/100) * 800)/ 1024 / 1024), (1040/1000), 1) ).
-```
-
 Consider the following before using the formula to calculate the number of shards required with provisioned mode for Kinesis data streams:
 - This formula helps estimate the number of shards that will be required to accommodate your DynamoDB change data records. It doesn't represent the total number of shards needed in your Kinesis data stream, such as the number of shards required to support additional Kinesis data stream consumers.
 - You might still experience read and write throughput exceptions in the provisioned mode if you don't configure your data stream to handle your peak throughput. In this case, you must manually scale your data stream to accommodate your data traffic.
@@ -57,7 +51,7 @@ You can create Amazon CloudWatch alarms that send an Amazon Simple Notification 
 
 ## Notes
 
-- Source inconsistency: the source says that the example needs "two shards", but substituting 1040, 800 and 25/100 into the formula of the same page gives `1040 * 4.25 * 800 / 1024 / 1024` = about 3.37 for the first term, whose ceiling is 4. The page does not say whether the formula or the example result is the one to follow; check the shard count against the formula and [Choosing the Data Stream Capacity Mode](https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html) before you provision the stream.
+- Omitted: the worked example of the source (1040 write operations per second, 800 bytes, 25 percent updates) and its calculation block, because the source says that it needs "two shards" while the formula of the same page gives about 3.37 for the first term, whose ceiling is 4, and the page does not say which one is correct.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_using-shards-and-metrics.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_using-shards-and-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
