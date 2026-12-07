@@ -75,7 +75,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vp
 
 ```
 aws lambda create-function --function-name {{my-function}} \
---runtime {{nodejs24.x}} --handler {{index.js}} --zip-file {{fileb://function.zip}} \
+--runtime {{nodejs24.x}} --handler {{index.handler}} --zip-file {{fileb://function.zip}} \
 --role {{arn:aws:iam::123456789012:role/lambda-role}} \
 --vpc-config Ipv6AllowedForDualStack={{true}},SubnetIds={{subnet-071f712345678e7c8}},{{subnet-07fd123456788a036}},SecurityGroupIds={{sg-085912345678492fb}}
 ```
@@ -84,6 +84,7 @@ aws lambda create-function --function-name {{my-function}} \
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page has a section on IPv6 connections from a function, and the borrowed AWS CLI command creates a function with `Ipv6AllowedForDualStack=true` in its VPC configuration, which is the setting that enables IPv6 connections from the function.
+- Corrected from the official docs: the source `create-function` example uses `index.js` as the handler; the handler is `<file>.<exported function>`, so `index.handler` is used, matching the corrected example in configuration-vpc.
 
 ## Related
 

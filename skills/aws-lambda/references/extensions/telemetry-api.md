@@ -52,7 +52,7 @@ Here is each step in more detail:
 
 ### Registering your extension
 
-Before you can subscribe to telemetry data, you must register your Lambda extension. Registration occurs during the [extension initialization phase](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-reg). The following example shows an HTTP request to register an extension.
+Before you can subscribe to telemetry data, you must register your Lambda extension. Registration occurs during the [extension initialization phase](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-reg). The following example shows an HTTP request to register an extension on Lambda (default) functions. On Lambda Managed Instances, extensions cannot register for `INVOKE` (the request returns an error); register only for `SHUTDOWN` there, i.e. `"events": [ "SHUTDOWN"]`.
 
 ```
 POST http://${AWS_LAMBDA_RUNTIME_API}/2020-01-01/extension/register
@@ -271,6 +271,7 @@ The following table summarizes all types of `Event` objects, and links to the [T
 - Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 - Adapted from the official docs: the listener example logs from `http_handler` on every received batch even though its own comment warns against it when `extension` logs are subscribed; that call is removed here.
 - Source inconsistency: telemetry-api-reference.html (retrieved 2026-12-07) says `maxItems` "Default: 1,000" while telemetry-api.html says "Default: 10,000" (both Minimum 1,000, Maximum 10,000). The default is not confirmed, so both pages mark it unconfirmed in the body; always set `maxItems` explicitly in the subscription request. The `"maxItems": 1000` in the request examples is an example value, not the default.
+- Adapted from the official docs: the registration example is marked as for Lambda (default) functions; runtimes-extensions-api states that Managed Instances accept only `SHUTDOWN` and return an error for `INVOKE`.
 
 ## Related
 
