@@ -1,0 +1,71 @@
+---
+source: https://antigravity.google/docs/plans
+---
+
+# Plans
+
+Baseline quota, overages (AI credits), and bring-your-own-key options for personal Google Accounts.
+
+## Signature / Usage
+
+Antigravity is available to individual accounts under terms derived from Google's Terms of Service, and to teams under Google Cloud terms in Gemini Enterprise. The plans on this page apply to personal Google Accounts. Google Workspace plans don't include Antigravity plans or higher rate limits (see the Workspace accounts page). Rate limits and model availability differ based on your Google AI plan.
+
+CLI bring-your-own-key form (separate inline settings from the source page):
+
+```text
+modelProvider: "gemini"
+```
+
+### Baseline quota
+
+All plans receive: use of Gemini models, including Gemini 4 Hydrogen, as the core agent model; unlimited Tab completions; access to all product features, such as scheduled tasks and the CLI.
+
+**Google AI Ultra** subscribers receive: the highest, most generous quota, refreshed every five hours; the highest weekly rate limits; full access to frontier Gemini models and third-party partner models.
+
+**Paid Google AI Pro** subscribers (and trials bundled with eligible premium devices) receive: a high, generous quota, refreshed every five hours until the weekly limit is reached; a higher weekly rate limit; access to frontier Gemini models (including Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Hydrogen) within your shared Gemini quota, plus paid-tier third-party models.
+
+**Google AI Pro trial** subscribers (standard free and promotional trials) receive different entitlements from paid Google AI Pro plans: a lower quota entitlement and a more limited set of models (including Gemini 4 Hydrogen) than paid Google AI Pro subscriptions, subject to available capacity; trial and promotional benefits and usage limits may differ from paid subscriptions under the Google One Terms of Service; to get paid Google AI Pro quotas and full model availability right away, submit a request to cancel your trial and switch to a paid plan.
+
+**Free and Google AI Plus** users (not on Google AI Pro or Ultra plans) receive: a meaningful quota, refreshed weekly; a weekly rate limit; access to Gemini 4 Hydrogen.
+
+The baseline rate limits are primarily determined by available capacity and exist to prevent abuse. Under the hood, the rate limits correlate with the amount of work done by the agent, which can differ from prompt to prompt. As a result, you receive more prompts when your tasks are straightforward and the agent can complete the work quickly, while more complex tasks consume more quota. Usage limits for this service are subject to modification.
+
+### Overages
+
+Users on Google AI Pro or Ultra plans can use purchased AI credits (or any one-time promotional credits) for additional overage usage above the baseline quota. AI credits are consumed at standard Gemini Enterprise consumption pricing.
+
+Once you exhaust the baseline quota for a particular model, credit usage is controlled by the **AI Credit Overages** user setting, which you can set to one of the following options:
+
+- **Never**: Never use AI credits automatically; wait until the baseline quota refreshes before using this model further.
+- **Always**: Always use AI credits when the baseline quota is exhausted (automatically switches back to using the baseline quota once it refreshes).
+
+You can view baseline quota usage across models on the **Settings** page.
+
+### Bring your own Gemini API key
+
+If you have a personal Google Account, you can use your own Gemini API key from Google AI Studio to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:
+
+- **Antigravity App (desktop, `v2.38.0+`)**: Add your key in **Settings** > **Models** > **API Keys** and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan.
+- **Antigravity CLI**: Configure `modelProvider: "gemini"` and `GEMINI_API_KEY`.
+
+Personal Gemini API keys aren't supported for Google Workspace, Gemini Enterprise, or managed enterprise accounts.
+
+### Other
+
+There is currently no support for the following options:
+
+- Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations
+- Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in Antigravity CLI only)
+- Organizational tiers through a custom contract
+
+## Notes
+
+- "AI credits" here are Google One AI credits for Antigravity; they are unrelated to API credits of Claude Code, OpenAI Codex or OpenCode.
+- Source: https://antigravity.google/docs/plans (retrieved 2026-12-07)
+
+## Related
+
+- [Choose a model](./models.md)
+- [Bring your own Gemini API key](./bring-your-own-gemini-api-key.md)
+- [Workspace accounts](./workspace-accounts.md)
+- [Pay as you go](./pay-as-you-go.md)
