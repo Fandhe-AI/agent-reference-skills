@@ -37,7 +37,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - `anthropic-agent-sdk` / `openai-agents` — 別ベンダーの Agent SDK。`@grok/agent-sdk` とは別物
 - `mcp-spec` — MCP プロトコル仕様本体。本スキルは Grok Build 側の MCP 設定のみ
 - `github-docs` — GitHub 連携一般。Grok Build の GitHub / GitLab 連携は `references/integrations/`
-- Grok Build は skills を `~/.agents/skills/` から読む（`references/terminal-features/skills.md`、`references/agents-window/skills.md`）。Claude Code・Codex・OpenCode の skills とは別機能（`references/agents-window/skills.md` は後続 PR で投入）
+- Grok Build は skills を `~/.agents/skills/` から読む（`references/terminal-features/skills.md`、`references/agents-window/skills.md`）。Claude Code・Codex・OpenCode の skills とは別機能
 
 ## ディレクトリ構成
 
@@ -45,7 +45,11 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 skills/xai-grok-build/
   SKILL.md
   references/
-    agents-window/        # 20 / 37 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    agents-window/        # 37 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
+      README.md
+    cloud-agents/         # 3 / 42 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
+    code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md
@@ -69,7 +73,7 @@ skills/xai-grok-build/
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
 4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
-5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ（`agents-window` は一部のページだけを投入済み。索引に無いページは後続 PR で投入するまで公式 docs を引く）
+5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ
 
 ## タスク → カテゴリ マッピング
 
@@ -78,11 +82,15 @@ skills/xai-grok-build/
 | `grok` のインストール・サインイン・modes・slash commands・キーバインドを知りたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
 | `config.toml`・環境変数・headless (`grok -p`)・ACP・CLI サブコマンドを引きたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
 | TUI の hooks・MCP・skills・subagents・sandbox・permissions・worktrees・sessions・Remote Control を設定したい | terminal-features | [references/terminal-features/README.md](references/terminal-features/README.md) |
-| Agents Window の使い方・モード・projects・worktrees・モデル・hooks・plugins を知りたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | agents-window | [references/agents-window/README.md](references/agents-window/README.md) |
+| Agents Window の使い方・モード・projects・worktrees・モデル・hooks・plugins を知りたい | agents-window | [references/agents-window/README.md](references/agents-window/README.md) |
+| Cloud Agents の setup・API endpoints・webhooks・automations を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
+| self-hosted worker / pool の構築・Kubernetes・network recipes・secrets を知りたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
+| Bugbot のコードレビュー設定・rules・autofix・API・料金を知りたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
+| security review・vulnerability remediation・approval agents・rollouts・evals を使いたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `account`・`agent-sdk`・`cloud-agents`・`code-review`・`enterprise`・`origin`・`sdk-api`・`security`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `account`・`agent-sdk`・`enterprise`・`origin`・`sdk-api`・`security`・`samples`・`scripts`。
 
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `agents-window`。
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `cloud-agents`。
