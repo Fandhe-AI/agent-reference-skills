@@ -195,7 +195,7 @@ To run a `Delete GSI` operation, do the following.
 
 1. Select **Delete**.
 
-For more information about this operation, see [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
+For more information about this operation, see [Update table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
 
 #### Create table
 
@@ -238,7 +238,7 @@ To run a `Create GSI` operation, do the following.
 
 1. Select **Create GSI**.
 
-For more information about this operation, see [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
+For more information about this operation, see [Update table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
 
 #### Update table
 
@@ -261,7 +261,7 @@ For more information about this operation, see [Update table](https://docs.aws.a
 To update capacity settings for a GSI with an `Update Table` operation, do the following.
 
    > [!NOTE]
-   > By default, global secondary indexes inherit the capacity mode of the base table. When the base table is in provisioned capacity mode, you specify read and write capacity units for the expected workload on that index; the index cannot use a different capacity mode from its base table. For more information, see [Provisioned throughput considerations for Global Secondary Indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations).
+   > By default, global secondary indexes inherit the capacity settings of the base table. When you create a global secondary index on a provisioned mode table, you must specify read and write capacity units for the expected workload on that index. For more information, see [Provisioned throughput considerations for Global Secondary Indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations).
 
 1. Find the GSI you want to update capacity settings for.
 
@@ -561,9 +561,14 @@ You can export the results of a query from Operation Builder to a CSV file. This
 - Corrected from the official docs: the source says "#workbench.querybuilder.operationbuilder.Put"; the heading "Put item" of this merged page (anchor `#put-item`) replaces the anchor of the source page, which no longer exists after merging, retrieved 2026-12-07.
 - Corrected from the official docs: the source says "#workbench.querybuilder.operationbuilder.update"; the heading "Update item" of this merged page (anchor `#update-item`) replaces the anchor of the source page, which no longer exists after merging, retrieved 2026-12-07.
 - Corrected from the official docs: the source says "\+ **"; the unbalanced space inside the bold markers is removed (`**\+**`) so that the markers render, retrieved 2026-12-07.
-- Corrected from the official docs: the source says "Global secondary indexes can have a different capacity mode only when the base table is in provisioned capacity mode" and offers **Provisioned** or **On-demand capacity** for a GSI; a GSI inherits the capacity mode of its base table (see `working-with-bulk-put-items/gsi.md`, which states that global secondary indexes inherit the read/write capacity mode from the base table), and only the provisioned throughput settings of a GSI on a provisioned table can be set separately, retrieved 2026-12-07.
-- Corrected from the official docs: the "Delete GSI" and "Create GSI" sections link to the DeleteTable and CreateTable API references; adding or deleting a GSI is an UpdateTable operation, so both now link to UpdateTable. The "Duplicate item" section linked to DeleteItem; duplicating an item writes a new item with PutItem, so it now links to PutItem, retrieved 2026-12-07.
-- Corrected from the official docs: the "Query" and "Scan" sections say that a condition expression must be satisfied for the operation to succeed and link to the condition expression page; `Query` and `Scan` have no `ConditionExpression` parameter (it exists only on write operations such as PutItem, UpdateItem, and DeleteItem), and their `FilterExpression` only narrows results after items are read, so both steps now describe a filter expression; the Query step links to the Query filter expression page (`query-filterexpression.md`) and the Scan step links to the Scan filter expression section (`Scan.html#Scan.FilterExpression`, since key attributes are disallowed in Query filters but allowed in Scan filters), retrieved 2026-12-07.
+- Corrected from the official docs: the source says "Global secondary indexes can have a different capacity mode only when the base table is in provisioned capacity mode. "; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states "Global secondary indexes inherit the read/write capacity mode from the base table." (`working-with-bulk-put-items/gsi.md`), so the sentence is removed from the "Update GSI" note.
+- Corrected from the official docs: the source says "You can now select either **Provisioned** or **On-demand capacity.**"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states "Global secondary indexes inherit the read/write capacity mode from the base table." and "When you create a global secondary index on a provisioned mode table, you must specify read and write capacity units", so step 3 of "Update GSI" states that the capacity mode is that of the base table.
+- Corrected from the official docs: the source says "[Delete table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html)"; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (retrieved 2026-12-07) states for `GlobalSecondaryIndexUpdates` "Delete - remove a global secondary index from the table.", so the "Delete GSI" section links to UpdateTable.
+- Corrected from the official docs: the source says "[Create table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html)"; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (retrieved 2026-12-07) states for `GlobalSecondaryIndexUpdates` "Create - add a new global secondary index to the table.", so the "Create GSI" section links to UpdateTable.
+- Corrected from the official docs: the source says "[DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html)"; the "Duplicate item" section of the source states "You can duplicate an item by creating a new item with the same attributes.", which is the PutItem operation (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html, retrieved 2026-12-07), so the section links to PutItem.
+- Corrected from the official docs: the source says "a condition expression must be satisfied for the `Query` operation to succeed"; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html (retrieved 2026-12-07) has no `ConditionExpression` parameter and states that `FilterExpression` is "A string that contains conditions that DynamoDB applies after the Query operation, but before the data is returned to you. Items that do not satisfy the FilterExpression criteria are not returned.", so the step describes a filter expression.
+- Corrected from the official docs: the source says "a condition expression must be satisfied for the scan operation to succeed"; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html (retrieved 2026-12-07) has no `ConditionExpression` parameter and states that `FilterExpression` is "A string that contains conditions that DynamoDB applies after the Scan operation, but before the data is returned to you. Items that do not satisfy the FilterExpression criteria are not returned.", so the step describes a filter expression.
+- Corrected from the official docs: the source says "[DynamoDB condition expression CLI example](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html)"; the Query and Scan steps now link to the filter expression pages https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html (`working-with-items/query-filterexpression.md`) and https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.FilterExpression (key attributes are not allowed in a Query filter expression but are allowed in a Scan filter expression), retrieved 2026-12-07.
 - Omitted: the "Topics" link lists, and the in-page link list with its lead-in sentence at the top of "Building API operations" (the section headings below replace them).
 
 ## Related
