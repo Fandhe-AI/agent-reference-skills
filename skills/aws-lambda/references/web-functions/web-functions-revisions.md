@@ -10,7 +10,7 @@ A revision is an immutable snapshot of your Web Function application code and co
 
 ### Creating a revision
 
-Lambda creates a revision when you call `CreateWebFunctionRevision`. You provide the code location and configuration in the request. A new revision doesn't copy settings from an existing revision. Specify every setting that you want to keep, including environment variables. Settings that you omit use their defaults. To start from the current values, run `get-web-function-revision` and reuse its `buildConfig` and `serviceConfig` with your changes. The new revision starts in the **Pending** state while Lambda downloads your code and prepares a code artifact from it. When preparation completes, the revision transitions to **Active**. If an error occurs during preparation, the revision transitions to **Failed** and cannot serve traffic. For details about each state, see [Revision states](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-how-it-works.html#web-functions-revision-states).
+Lambda creates a revision when you call `CreateWebFunctionRevision`. You provide the code location and configuration in the request. A new revision doesn't copy settings from an existing revision. Specify every setting that you want to keep, including environment variables. Settings that you omit use their defaults. To start from the current values, run `get-web-function-revision` and reuse its `buildConfig` and `serviceConfig` with your changes. Also carry over the top-level `kmsKeyArn` (pass it as `--kms-key-arn`); if you omit it, Lambda encrypts the new revision with the AWS owned key instead of your customer managed key. The new revision starts in the **Pending** state while Lambda downloads your code and prepares a code artifact from it. When preparation completes, the revision transitions to **Active**. If an error occurs during preparation, the revision transitions to **Failed** and cannot serve traffic. For details about each state, see [Revision states](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-how-it-works.html#web-functions-revision-states).
 
 Before you create a revision, upload your .zip deployment package to a versioned Amazon S3 bucket, and get the ARN of an execution role that Lambda can assume. For details, see [Deploying Web Function code from Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-code-s3.html) and [Execution role](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-permissions.html#web-functions-permissions-execution-role).
 
@@ -57,11 +57,12 @@ Before you create a revision, upload your .zip deployment package to a versioned
 
 1. To change configuration without changing code, specify the same code location with the new settings. The following example changes the timeout to 60 seconds and adds an environment variable.
 
-   Adapted (not in the official docs): the example adds `versionId` so that the new revision stays pinned to the S3 object version of the existing revision. Set `runtime` to the existing revision's runtime as well.
+   Adapted (not in the official docs): the example adds `versionId` so that the new revision stays pinned to the S3 object version of the existing revision. Set `runtime` to the existing revision's runtime as well. If the existing revision uses a customer managed key, keep `--kms-key-arn` with the same key ARN (read `kmsKeyArn` with `get-web-function-revision`); otherwise omit that line, because omitting it switches the revision to the AWS owned key.
 
    ```bash
    aws lambda-web create-web-function-revision \
        --function-name {{my-web-app}} \
+       --kms-key-arn arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{key-id}} \
        --build-config '{
          "codeConfig": {
            "s3Object": {
@@ -188,6 +189,7 @@ All revision properties are immutable after creation. To change any configuratio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: for a configuration-only change, set `versionId` to the S3 object version of the existing revision (read it with `get-web-function-revision`) and keep the same `runtime`. If you omit `versionId`, Lambda uses the latest version of the object, which can include code changes that you did not intend.
+- Adapted from the official docs: a new revision does not inherit `kmsKeyArn`. When you re-create a revision from an existing one, pass the existing `kmsKeyArn` again with `--kms-key-arn`, or Lambda uses the AWS owned key and the key-based access control is lost (see `web-functions-encryption.md`).
 - `delete-web-function-revision` deletes the revision permanently; keep the `--function-name` and `--revision-id` flags so that the command targets only the revision you intend to remove.
 
 ## Related

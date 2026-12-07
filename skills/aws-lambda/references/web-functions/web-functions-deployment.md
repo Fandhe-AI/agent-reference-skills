@@ -108,7 +108,7 @@ A canary deployment sends a small percentage of traffic to the new revision so y
 
    Note the revision identifier in the response.
 
-   A new revision doesn't copy settings from the current revision. Any `serviceConfig` setting that you omit takes its default value, for example a `timeoutSeconds` of 30 and no environment variables. Include every setting that the current revision uses, such as `environmentVariables`, `timeoutSeconds`, `maxConcurrencyPerEnvironment`, and `telemetryConfig`. To see the current revision's configuration, run `aws lambda-web get-web-function-revision`.
+   A new revision doesn't copy settings from the current revision. Any `serviceConfig` setting that you omit takes its default value, for example a `timeoutSeconds` of 30 and no environment variables. Include every setting that the current revision uses, such as `environmentVariables`, `timeoutSeconds`, `maxConcurrencyPerEnvironment`, and `telemetryConfig`. Also pass the current revision's `kmsKeyArn` with `--kms-key-arn` if it uses a customer managed key; otherwise the new revision uses the AWS owned key. To see the current revision's configuration, run `aws lambda-web get-web-function-revision`.
 
 1. Wait until the new revision is **Active**. The API rejects revision weights that reference a revision that is not **Active**.
 
