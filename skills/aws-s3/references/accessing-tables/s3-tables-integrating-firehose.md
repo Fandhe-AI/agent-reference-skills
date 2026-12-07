@@ -22,12 +22,6 @@ Complete these steps to set up Firehose streaming to tables in S3 table buckets:
 
 Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) with specific permissions to access AWS Glue tables and write data to S3 tables. You need this provide this IAM role when you create a Firehose stream.
 
-1. Open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/).
-
-1. In the left navigation pane, choose **Policies**
-
-1. Choose **Create a policy**, and choose **JSON** in policy editor.
-
 1. After you create the policy, create an IAM role with **AWS service** as the **Trusted entity type**.
 
 1. For **Service or use case**, choose **Kinesis**. For **Use case** choose **Kinesis Firehose**.
@@ -104,7 +98,7 @@ For more information about the other settings that you can configure for a strea
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Omitted: step 4 of "Creating a role for Firehose to use S3 tables as a destination" (the example inline permissions policy and the two paragraphs that describe it), because its `kms:EncryptionContext:aws:s3:arn` condition (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) does not match when S3 Bucket Keys are enabled on the error delivery bucket, and making it match both cases would need policy values that the source does not show. For the permissions that the Firehose role needs, see the Amazon Data Firehose Developer Guide (https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-iceberg).
+- Omitted: steps 1 to 4 of "Creating a role for Firehose to use S3 tables as a destination" (opening the IAM console, creating a policy in the JSON editor, and the example inline permissions policy with the two paragraphs that describe it), because the example policy uses a `kms:EncryptionContext:aws:s3:arn` condition (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) that does not match when S3 Bucket Keys are enabled on the error delivery bucket, and making it match both cases would need policy values that the source does not show. The remaining steps start with "After you create the policy"; for the permissions that the policy needs, see the Amazon Data Firehose Developer Guide (https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-iceberg) and the "Grant necessary permissions" link in the procedure above.
 
 ## Related
 

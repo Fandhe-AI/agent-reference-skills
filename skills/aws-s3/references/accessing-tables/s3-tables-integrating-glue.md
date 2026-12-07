@@ -169,6 +169,7 @@ The following procedure shows how to use the AWS CLI to create an ETL job that q
 - The `wget` example downloads the client catalog JAR from Maven Central and the following command uploads it to an S3 bucket that the AWS Glue role can access; inspect the downloaded file before you upload it.
 - Omitted: the "Using a PySpark script" snippets of Step 2 (all three access methods) and the "Sample scripts" section, because the source scripts load the Spark 3.4 runtime `org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2` through `spark.jars.packages` on AWS Glue 5.0 or higher, and making them work would need job settings that the source does not show. The "Using an interactive AWS Glue session" paragraphs that remain say "the same configurations"; they refer to those omitted snippets.
 - Omitted: step 1 of "Using the AWS CLI" (the `aws glue create-job` example and its `--extra-jars` note), because the source job sets no argument that enables Iceberg for AWS Glue, and making it work would need job arguments that the source does not show. The remaining steps start and check a job that you create yourself.
+- Caution: the three `%%configure` examples set no option that enables the Iceberg libraries of AWS Glue (the AWS Glue Developer Guide describes the `--datalake-formats` job parameter for Iceberg at https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html, retrieved 2026-12-07). Check that guide before you use them.
 
 ## Related
 
