@@ -17,6 +17,7 @@
 | Plan Mode | Read-only Plan Mode for researching, designing, and planning before any code is modified | [plan-mode.md](./plan-mode.md) |
 | Plan Mode customization | Customizing Plan Mode with skills, policy rules, a plans directory, hooks, and automatic model routing | [plan-mode-customization.md](./plan-mode-customization.md) |
 | Gemini CLI core | The packages/core backend that talks to the Gemini API, manages tools, and processes requests | [core-overview.md](./core-overview.md) |
+| Subagents | Specialized agents within the session that handle complex tasks without cluttering the main context | [subagents.md](./subagents.md) |
 | Browser agent | The browser_agent subagent that automates web browser tasks using the accessibility tree | [browser-agent.md](./browser-agent.md) |
 | Remote subagents (A2A) | Delegating tasks to remote subagents over the Agent-to-Agent protocol, defined as Markdown with YAML frontmatter | [remote-agents.md](./remote-agents.md) |
 | Remote agent authentication | The auth block for remote subagents: API key, HTTP, Google credentials, or OAuth 2.0 | [remote-agents-auth.md](./remote-agents-auth.md) |
