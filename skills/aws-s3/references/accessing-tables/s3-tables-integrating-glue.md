@@ -76,41 +76,9 @@ Choose from the following access methods to view setup instructions and configur
 
 As a prerequisites to query tables with Spark on AWS Glue using the AWS analytics services integration, you must [Integrate your table buckets with AWS analytics services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html)
 
-You can configure the connection to your table bucket through a Spark session in a job or with AWS Glue Studio magics in an interactive session. To use the following examples, replace the {{placeholder values}} with the information for your own table bucket.
-
-**Using an interactive AWS Glue session**  
-If you are using an interactive notebook session with AWS Glue 5.0, specify the same configurations using the `%%configure` magic in a cell prior to code execution.  
-
-```
-%%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tables --conf spark.sql.catalog.s3tables=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tables.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog --conf spark.sql.catalog.s3tables.glue.id={{111122223333}}:s3tablescatalog/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3tables.warehouse=s3://{{amzn-s3-demo-table-bucket}}/warehouse/"}
-```
-
-#### Amazon S3 Tables Iceberg REST endpoint
-
-You can configure the connection to your table bucket through a Spark session in a job or with AWS Glue Studio magics in an interactive session. To use the following examples, replace the {{placeholder values}} with the information for your own table bucket.
-
-**Using an interactive AWS Glue session**  
-If you are using an interactive notebook session with AWS Glue 5.0, specify the same configurations using the `%%configure` magic in a cell prior to code execution. Replace the placeholder values with the information for your own table bucket.  
-
-```
-%%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3_rest_catalog --conf spark.sql.catalog.s3_rest_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3_rest_catalog.type=rest --conf spark.sql.catalog.s3_rest_catalog.uri=https://s3tables.{{Region}}.amazonaws.com/iceberg --conf spark.sql.catalog.s3_rest_catalog.warehouse=arn:aws:s3tables:{{Region}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3_rest_catalog.rest.sigv4-enabled=true --conf spark.sql.catalog.s3_rest_catalog.rest.signing-name=s3tables --conf spark.sql.catalog.s3_rest_catalog.rest.signing-region={{Region}} --conf spark.sql.catalog.s3_rest_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO --conf spark.sql.catalog.s3_rest_catalog.rest-metrics-reporting-enabled=false"}
-```
-
 #### Amazon S3 Tables Catalog for Apache Iceberg
 
 As a prerequisite to connecting to tables using the Amazon S3 Tables Catalog for Apache Iceberg you must first download the latest catalog jar and upload it to an S3 bucket. Then, when you create your job, you add the the path to the client catalog JAR as a special parameter. For more information on job parameters in AWS Glue, see [Special parameters used in AWS Glue jobs](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html) in the *AWS Glue Developer Guide*.
-
-You can configure the connection to your table bucket through a Spark session in a job or with AWS Glue Studio magics in an interactive session. To use the following examples, replace the {{placeholder values}} with the information for your own table bucket.
-
-**Using an interactive AWS Glue session**  
-If you are using an interactive notebook session with AWS Glue 5.0, specify the same configurations using the `%%configure` magic in a cell prior to code execution. Replace the placeholder values with the information for your own table bucket.  
-
-```
-%%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tablesbucket --conf spark.sql.catalog.s3tablesbucket=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tablesbucket.catalog-impl=software.amazon.s3tables.iceberg.S3TablesCatalog --conf spark.sql.catalog.s3tablesbucket.warehouse=arn:aws:s3tables:{{Region}}:111122223333:bucket/{{amzn-s3-demo-table-bucket}}", "extra-jars": "s3://{{amzn-s3-demo-bucket}}/jars/s3-tables-catalog-for-iceberg-runtime-{{0.1.5}}.jar"}
-```
 
 ### Step 3 – Create a AWS Glue job that queries tables
 
@@ -140,36 +108,13 @@ The following procedure shows how to use the AWS Glue Studio script editor to cr
 
 1. Choose **Run** start the job, and review the job status under the **Runs** tab.
 
-#### Using the AWS CLI
-
-The following procedure shows how to use the AWS CLI to create an ETL job that queries your S3 tables. To use the commands replace the {{placeholder values}} with your own.
-
-**Prerequisites**
-- [Step 1 – Prerequisites](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.html#glue-etl-prereqs)
-- [Step 2 – Create a script to connect to table buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.html#glue-etl-script) and upload it to an S3 bucket.
-
-1. Start your job.
-
-   ```bash
-   aws glue start-job-run \
-   --job-name {{etl-tables-job}}
-   ```
-
-1. To review you job status, copy the run ID from the previous command and enter it into the following command.
-
-   ```bash
-   aws glue get-job-run --job-name {{etl-tables-job}} \
-   --run-id {{jr_ec9a8a302e71f8483060f87b6c309601ea9ee9c1ffc2db56706dfcceb3d0e1ad}}
-   ```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The steps attach the broad managed policies `AmazonS3TablesFullAccess` and `AmazonS3FullAccess` to the AWS Glue role; use them only as the source shows and narrow the permissions for real use.
 - The `wget` example downloads the client catalog JAR from Maven Central and the following command uploads it to an S3 bucket that the AWS Glue role can access; inspect the downloaded file before you upload it.
-- Omitted: the "Using a PySpark script" snippets of Step 2 (all three access methods) and the "Sample scripts" section, because the source scripts load the Spark 3.4 runtime `org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2` through `spark.jars.packages` on AWS Glue 5.0 or higher, and making them work would need job settings that the source does not show. The "Using an interactive AWS Glue session" paragraphs that remain say "the same configurations"; they refer to those omitted snippets.
-- Omitted: step 1 of "Using the AWS CLI" (the `aws glue create-job` example and its `--extra-jars` note), because the source job sets no argument that enables Iceberg for AWS Glue, and making it work would need job arguments that the source does not show. The remaining steps start and check a job that you create yourself.
-- Caution: the three `%%configure` examples set no option that enables the Iceberg libraries of AWS Glue (the AWS Glue Developer Guide describes the `--datalake-formats` job parameter for Iceberg at https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-format-iceberg.html, retrieved 2026-12-07). Check that guide before you use them.
+- Omitted: in Step 2, for each access method, the paragraph about configuring the connection, the "Using a PySpark script" snippet, and the "Using an interactive AWS Glue session" paragraph with its `%%configure` example, and the whole "Sample scripts" section; the "Amazon S3 Tables Iceberg REST endpoint" heading of Step 2 is dropped because nothing is left under it. Review found that the source scripts load the Spark 3.4 runtime `org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2` through `spark.jars.packages` on AWS Glue 5.0 or higher and that the `%%configure` examples set no option that enables Iceberg, making them work would need settings that the source does not show, and the interactive-session paragraphs say "the same configurations" as the omitted snippets.
+- Omitted: the "Using the AWS CLI" procedure of Step 3, because review found that its `aws glue create-job` example sets no argument that enables Iceberg for AWS Glue, making it work would need job arguments that the source does not show, and the other steps start and check that job.
 
 ## Related
 

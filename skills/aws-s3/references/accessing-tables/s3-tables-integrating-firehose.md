@@ -18,38 +18,15 @@ Complete these steps to set up Firehose streaming to tables in S3 table buckets:
 
 1. [Create a Firehose stream that routes data to your table.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html#firehose-stream-tables)
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html
+
+```bash
+aws glue get-catalog --catalog-id s3tablescatalog
+```
+
 ### Creating a role for Firehose to use S3 tables as a destination
 
 Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) with specific permissions to access AWS Glue tables and write data to S3 tables. You need this provide this IAM role when you create a Firehose stream.
-
-1. After you create the policy, create an IAM role with **AWS service** as the **Trusted entity type**.
-
-1. For **Service or use case**, choose **Kinesis**. For **Use case** choose **Kinesis Firehose**.
-
-1. Choose **Next**, and then select the policy you created earlier.
-
-1. Give your role a name. Review your role details, and choose **Create role**. The role will have the following trust policy.
-
-   *JSON*
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Statement": [
-           {
-               "Effect": "Allow",
-               "Action": [
-                   "sts:AssumeRole"
-               ],
-               "Principal": {
-                   "Service": [
-                       "firehose.amazonaws.com"
-                   ]
-               }
-           }
-       ]
-   }
-   ```
 
 ### Creating a Firehose stream to S3 tables
 
@@ -98,7 +75,8 @@ For more information about the other settings that you can configure for a strea
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Omitted: steps 1 to 4 of "Creating a role for Firehose to use S3 tables as a destination" (opening the IAM console, creating a policy in the JSON editor, and the example inline permissions policy with the two paragraphs that describe it), because the example policy uses a `kms:EncryptionContext:aws:s3:arn` condition (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) that does not match when S3 Bucket Keys are enabled on the error delivery bucket, and making it match both cases would need policy values that the source does not show. The remaining steps start with "After you create the policy"; for the permissions that the policy needs, see the Amazon Data Firehose Developer Guide (https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html#using-iam-iceberg) and the "Grant necessary permissions" link in the procedure above.
+- Omitted: the console procedure of "Creating a role for Firehose to use S3 tables as a destination" (creating the permissions policy, the example inline permissions policy with the two paragraphs that describe it, creating the role, and the role's trust policy example), because review found that the `kms:EncryptionContext:aws:s3:arn` condition of the example policy (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) does not match when S3 Bucket Keys are enabled on the error delivery bucket, making it match both cases would need policy values that the source does not show, and the other steps depend on that policy. The procedure at the top of the page links "Grant necessary permissions" in the Amazon Data Firehose Developer Guide for the role's permissions.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html (retrieved 2026-12-02): after the omission the page has no code, so the `aws glue get-catalog` check of the `s3tablescatalog` catalog (step 1 of the procedure at the top of the page, "Integrate your table buckets with AWS analytics services") is borrowed from the page "Integrating S3 Tables with AWS analytics services" of this skill.
 
 ## Related
 
