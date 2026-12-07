@@ -77,42 +77,10 @@ async def infer(r: Request):
 uvicorn.run(app, host="127.0.0.1", port=8000)
 ```
 
-An `app.py` file defines the handler code and starts the model server only once.
-
-```python
-import os, sys, time, socket, subprocess, fcntl, json, urllib.request
-PORT, LOCK = 8000, "/tmp/model_server.lock"
-
-def _up():
-    with socket.socket() as s:
-        s.settimeout(0.2); return s.connect_ex(("127.0.0.1", PORT)) == 0
-
-# Runs once per worker at init. The /tmp lock elects a single worker to start the
-# server; the others wait for it to be healthy, then share it.
-fd = os.open(LOCK, os.O_CREAT | os.O_RDWR)
-fcntl.flock(fd, fcntl.LOCK_EX)
-try:
-    if not _up():
-        subprocess.Popen([sys.executable, "model_server.py"])
-        end = time.time() + 600
-        while not _up():
-            if time.time() > end:
-                raise RuntimeError("model server did not start")
-            time.sleep(1)
-finally:
-    fcntl.flock(fd, fcntl.LOCK_UN); os.close(fd)
-
-def handler(event, context):
-    req = urllib.request.Request(f"http://127.0.0.1:{PORT}/infer",
-        data=json.dumps(event).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as r:
-        return json.load(r)
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-scaling.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-scaling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the sample handler calls `urllib.request.urlopen(req)` without a timeout, so it waits as long as the local server does not answer; https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-execution-environment.html (retrieved 2026-12-02) states that "Lambda Managed Instances does not forcibly terminate your code—it continues running in the execution environment. As a function developer, you are responsible for detecting and handling the timeout."
+- Omitted: the `app.py` example (its introduction "An `app.py` file defines the handler code and starts the model server only once." and its code), because a review raised twice as P0 that its handler calls `urllib.request.urlopen(req)` without a timeout; https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-execution-environment.html (retrieved 2026-12-02) states that "Lambda Managed Instances does not forcibly terminate your code—it continues running in the execution environment." Bounding the call would need code that is not in the source.
 
 ## Related
 

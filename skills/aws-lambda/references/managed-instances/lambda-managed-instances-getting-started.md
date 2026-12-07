@@ -279,27 +279,6 @@ aws lambda publish-version \
 
 This command publishes version 1 of your function and deploys it to the capacity provider.
 
-#### Step 6: Invoke your function
-
-After publishing, you can invoke your function.
-
-**To invoke your function**
-
-Adapted (not in the official docs): `--cli-binary-format raw-in-base64-out` is added, because the option is required with AWS CLI version 2.
-
-```bash
-aws lambda invoke \
-  --function-name my-managed-instance-function:1 \
-  --cli-binary-format raw-in-base64-out \
-  --payload '{"name": "World"}' \
-  response.json
-
-# View the response
-cat response.json
-```
-
-The function runs on the EC2 instances managed by your capacity provider and returns a response.
-
 #### Clean up
 
 To avoid incurring charges, delete the resources you created:
@@ -343,8 +322,7 @@ To avoid incurring charges, delete the resources you created:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: Step 6 invokes version 1 right after `publish-version`. https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html (retrieved 2026-12-02) states that Lambda "starts three execution environments before your function version becomes `Active`", so check that the `State` of version 1 (`GetFunctionConfiguration`) is `Active` before you invoke it, and stop if it is `Failed`.
-- Corrected from the official docs: the source's `aws lambda invoke` example has no `--cli-binary-format` option; https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html (retrieved 2026-12-02) states "The **cli-binary-format** option is required if you're using AWS CLI version 2.", so `--cli-binary-format raw-in-base64-out` is added.
+- Omitted: "Step 6: Invoke your function" (its text and the `aws lambda invoke` example), because a review raised twice as P0 that it invokes version 1 right after `publish-version`; https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html (retrieved 2026-12-02) states that Lambda "starts three execution environments before your function version becomes `Active`", and waiting for that state would need a step that is not in the source.
 - Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
 - Caution: Step 5 runs `publish-version` after the function is created in Step 4. https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that "The following operations fail while function creation is pending" and that, while an update is in progress (`"LastUpdateStatus": "InProgress"`), "The following operations fail", listing [PublishVersion](https://docs.aws.amazon.com/lambda/latest/api/API_PublishVersion.html) in both lists. The function must reach the `Active` state (after an update, `LastUpdateStatus` `Successful`) before you run `publish-version`.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
