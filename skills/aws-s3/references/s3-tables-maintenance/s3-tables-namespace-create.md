@@ -56,7 +56,7 @@ aws s3tables create-namespace \
 
 You can create a namespace in an Apache Spark session connected to your Amazon S3 table buckets.
 
-This example shows you how to create a table by using `CREATE` statements in a query engine integrated with S3 Tables. To use this example, replace the {{user input placeholders}} with your own information.
+This example shows you how to create a namespace by using `CREATE` statements in a query engine integrated with S3 Tables. To use this example, replace the {{user input placeholders}} with your own information.
 
 ```
 spark.sql("CREATE NAMESPACE IF NOT EXISTS s3tablesbucket.{{my_namespace}}")
@@ -64,7 +64,7 @@ spark.sql("CREATE NAMESPACE IF NOT EXISTS s3tablesbucket.{{my_namespace}}")
 
 ## Notes
 
-- Source inconsistency: the source says "This example shows you how to create a table by using `CREATE` statements", but the example runs `CREATE NAMESPACE`, which creates a namespace.
+- Corrected from the source: the source says "create a table" in the query engine example description, but the example runs `CREATE NAMESPACE`, which creates a namespace; the body text now says "namespace".
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
