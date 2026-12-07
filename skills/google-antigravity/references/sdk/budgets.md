@@ -75,6 +75,6 @@ resumed_config = LocalAgentConfig(
 
 ## Related
 
-- [session-persistence.md](https://antigravity.google/docs/sdk/sessions)
-- [token-usage.md](https://antigravity.google/docs/sdk/observability)
-- [error-handling.md](https://antigravity.google/docs/sdk/observability)
+- [session-persistence.md](./session-persistence.md)
+- [token-usage.md](./token-usage.md)
+- [error-handling.md](./error-handling.md)

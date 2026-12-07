@@ -53,7 +53,7 @@ skills/google-antigravity/
       README.md
     cli/                    # 45 ページ: headless*, acp, reference-*, command-*, conversations, modes, statusline
       README.md
-    sdk/                    # 63 / 64 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    sdk/                    # 64 ページ: quickstart, builtin-tools, custom-tools, hook*, policy-*, workflow*, *subagent*, reference-*
       README.md
     ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
       README.md
@@ -61,6 +61,39 @@ skills/google-antigravity/
       README.md
     migration/              # 9 ページ: import-from-claude-code / codex / cursor, gemini-cli-migration, workflows-to-skills
       README.md
+  samples/                  # 16 ファイル
+    README.md
+    sdk-quickstart-agent.md
+    sdk-custom-tools.md
+    sdk-structured-output.md
+    sdk-policies-human-in-the-loop.md
+    sdk-lifecycle-hooks.md
+    sdk-static-subagents.md
+    sdk-workflows.md
+    sdk-mcp-servers.md
+    sdk-session-persistence-budgets.md
+    rules-file-with-includes.md
+    agent-skill-creation.md
+    hooks-json-config.md
+    mcp-config-json.md
+    plugin-manifest-and-validate.md
+    cli-headless-agy.md
+    gemini-cli-migration.md
+  scripts/                  # 13 ファイル
+    README.md
+    install-update.md
+    authentication.md
+    cli-launch-and-flags.md
+    cli-headless.md
+    cli-conversations.md
+    cli-remote-and-voice.md
+    cli-mcp.md
+    cli-plugins.md
+    ide-acp.md
+    enterprise-network.md
+    migration.md
+    troubleshooting.md
+    sdk-setup-and-run.md
 ```
 
 各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
@@ -72,7 +105,7 @@ skills/google-antigravity/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
-4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く
 
 ## タスク → カテゴリ マッピング
 
@@ -91,15 +124,13 @@ skills/google-antigravity/
 | `agy` のフラグ・サブコマンド・スラッシュコマンド・keybindings・settings を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
 | headless mode・ACP・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
 | `/goal` `/schedule` `/compact` `/btw` 等の CLI コマンドを知りたい | cli | [references/cli/README.md](references/cli/README.md) |
-| Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK のモデル設定・ローカルモデル (LiteRT / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK のモジュール・型・設定クラスの API を引きたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK のモデル設定・ローカルモデル (LiteRT / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK のモジュール・型・設定クラスの API を引きたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse / Android Studio の拡張を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
 | IDE 側の agent side panel・Tab (Supercomplete / Tab-to-Jump)・browser・ACP・allowlist / denylist を設定したい | ide | [references/ide/README.md](references/ide/README.md) |
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 | Gemini CLI・Claude Code・Codex・Cursor の設定を Antigravity へ移行したい | migration | [references/migration/README.md](references/migration/README.md) |
-
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `sdk`。
+| 典型的な使い方（SDK エージェント・rules・Agent Skill・hook・MCP・plugin・headless）を知りたい | samples | [samples/README.md](samples/README.md) |
+| インストール・認証・CLI 起動・headless・plugin・ACP・企業ネットワークのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

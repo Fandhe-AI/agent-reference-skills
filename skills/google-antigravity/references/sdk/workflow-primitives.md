@@ -91,6 +91,6 @@ async def read_configs() -> None:
 
 ## Related
 
-- [workflows-authoring.md](https://antigravity.google/docs/sdk/workflows)
+- [workflows-authoring.md](./workflows-authoring.md)
 - [workflow-validation-and-results.md](./workflow-validation-and-results.md)
 - [reference-tools-beta-utils.md](./reference-tools-beta-utils.md)

@@ -37,6 +37,7 @@
 | Static specialist subagents (SubagentConfig) | Purpose-built subagents with their own instructions, capabilities, tools, model, and skill visibility | [static-subagents.md](./static-subagents.md) |
 | Subagent skill isolation (skills_config) | Control which skills each subagent inherits via three `skills_config` modes | [subagent-skills.md](./subagent-skills.md) |
 | Multi-level subagent hierarchies, policies, and multi-agent patterns | Multi-tier delegation trees with bounded recursion depth and policy inheritance | [subagent-hierarchies.md](./subagent-hierarchies.md) |
+| Workflows: authoring (beta) | Orchestrate multi-agent fan-out, pipelines, and tool calls in Python with `beta.workflows` and `run_workflow` | [workflows-authoring.md](./workflows-authoring.md) |
 | Workflow primitives (phase, agent, call_tool, parallel, pipeline) | Primitives used inside `@workflows.define` functions and standalone workflow scripts | [workflow-primitives.md](./workflow-primitives.md) |
 | Workflow validation, run_workflow, and results | Workflow source validation against AST rules, and the `beta.WorkflowResult` returned by `run_workflow` | [workflow-validation-and-results.md](./workflow-validation-and-results.md) |
 | Lifecycle hooks model and reference | Ten lifecycle hooks for turns, tool calls, errors, compactions, interactive prompts, and stop transitions | [hooks.md](./hooks.md) |

@@ -79,7 +79,7 @@ Common mistakes:
 
 ## Related
 
-- [subagents-cli.md](https://antigravity.google/docs/subagents)
-- [plugins.md](https://antigravity.google/docs/plugins)
-- [sandbox-cli.md](https://antigravity.google/docs/sandbox)
+- [subagents-cli.md](../customize/subagents-cli.md)
+- [plugins.md](../customize/plugins.md)
+- [sandbox-cli.md](../customize/sandbox-cli.md)
 - [reference-slash-commands.md](./reference-slash-commands.md)

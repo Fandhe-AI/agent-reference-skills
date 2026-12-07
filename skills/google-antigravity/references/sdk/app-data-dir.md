@@ -48,6 +48,6 @@ async with Agent(config) as agent:
 
 ## Related
 
-- [session-persistence.md](https://antigravity.google/docs/sdk/sessions)
+- [session-persistence.md](./session-persistence.md)
 - [agent-behavior.md](./agent-behavior.md)
-- [local-agent-config-fields.md](https://antigravity.google/docs/sdk/models)
+- [local-agent-config-fields.md](./local-agent-config-fields.md)

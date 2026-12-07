@@ -10,8 +10,10 @@ Diagnose installation PATH issues, self-updater locks, keyring access, and SSH c
 
 PATH (macOS / Linux): add the binary directory to `~/.bashrc` or `~/.zshrc`, then reload.
 
+Adapted (not in the official docs): `$HOME` replaces the quoted `~`, which the shell does not expand inside double quotes.
+
 ```bash
-export PATH="~/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ```bash
@@ -72,6 +74,7 @@ export AGY_CLI_DISABLE_AUTO_UPDATE=true
 
 ## Notes
 
+- Adapted from the official docs: the source writes `export PATH="~/.local/bin:$PATH"`; bash and zsh do not expand `~` inside double quotes, so the example uses `$HOME/.local/bin`.
 - PATH: the installer downloads the binary to `~/.local/bin` (or `C:\Users\<username>\AppData\Local\agy\bin`). On Windows restart the terminal after changing the registry PATH. The source's `export PATH="~/.local/bin:$PATH"` keeps `~` inside double quotes, which most shells do not expand; use `$HOME/.local/bin` if `agy` is still not found (shell behavior, not stated in the source).
 - Keyring: the CLI uses Apple Keychain, Linux secret-service through D-Bus, or Windows Credential Manager. Symptom: `Error: failed to retrieve token: secret keyring is locked`. On macOS open **Keychain Access**, find the `Antigravity CLI` item, **Get Info** > **Access Control**, and verify `agy` is allowed. On Linux ensure GNOME Keyring or KWallet is unlocked and a D-Bus session and keyring daemon are running.
 - SSH clipboard: symptom `Error: local pasteboard is empty or unreachable over SSH connection`. Use iTerm2 or Ghostty; in iTerm2 Preferences (Cmd + ,) > **General** > **Selection** select **Applications in terminal may access clipboard** (OSC 52). Under `tmux`, set `set-clipboard on`.

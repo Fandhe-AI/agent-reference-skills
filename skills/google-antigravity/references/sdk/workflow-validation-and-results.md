@@ -73,6 +73,6 @@ result: beta.WorkflowResult = await agent.beta.run_workflow(
 
 ## Related
 
-- [workflows-authoring.md](https://antigravity.google/docs/sdk/workflows)
+- [workflows-authoring.md](./workflows-authoring.md)
 - [workflow-primitives.md](./workflow-primitives.md)
 - [error-handling.md](./error-handling.md)
