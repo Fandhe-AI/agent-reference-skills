@@ -162,12 +162,14 @@ DAX does not refresh result sets in the query cache with the most current data f
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.html
 
+Adapted (not in the official docs): the `region_name='eu-west-1'` argument of `AmazonDaxClient.resource` is removed so that the DAX connection uses the Region of the default AWS configuration, the same as the plain DynamoDB client.
+
 ```python
     if args.endpoint_url:
         print(f"Getting each item from the table {test_iterations} times, "
               f"using the DAX client.")
         # Use a with statement so the DAX client closes the cluster after completion.
-        with amazondax.AmazonDaxClient.resource(endpoint_url=args.endpoint_url, region_name='eu-west-1') as dax:
+        with amazondax.AmazonDaxClient.resource(endpoint_url=args.endpoint_url) as dax:
             test_start, test_end = get_item_test(
                 test_key_count, test_iterations, dyn_resource=dax)
     else:
@@ -183,6 +185,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Mechanical change (MD051): links to anchors of the source page that are not headings here (`#DAX...`) are written with the absolute URL of the source page; the anchors are unchanged.
 - Omitted: the "Topics" link list (the category README lists the pages); the image of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed lines read the same items through the DAX client or the plain DynamoDB client, which is the behavior that this page describes.
+- Adapted (not in the official docs): the borrowed snippet's `region_name='eu-west-1'` is removed so the DAX connection uses the default AWS configuration Region, the same as the plain DynamoDB client; set the default Region (for example `AWS_DEFAULT_REGION`) to the Region of the cluster.
 
 ## Related
 

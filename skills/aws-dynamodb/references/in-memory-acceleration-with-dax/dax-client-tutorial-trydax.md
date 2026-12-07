@@ -6,14 +6,14 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cli
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `createTable()` returns a success flag and the main sequence aborts on failure, deleting the table only when this run created it.
+Adapted (not in the official docs): `createTable()` returns a success flag and the main sequence aborts on failure, deleting the table only when this run created it; the Region is read from the `AWS_REGION` environment variable instead of the source's fixed `us-east-1`.
 
 ```javascript
 import { DynamoDB, waitUntilTableExists, waitUntilTableNotExists } from "@aws-sdk/client-dynamodb";
 import { DaxDocument, daxPaginateScan, daxPaginateQuery } from "@amazon-dax-sdk/lib-dax";
 import { DynamoDBDocument, paginateQuery, paginateScan } from "@aws-sdk/lib-dynamodb";
 
-const region = "us-east-1";
+const region = process.env.AWS_REGION;
 const tableName = "TryDaxTable";
 
 // Determine the client (DynamoDB or DAX)
@@ -188,6 +188,7 @@ async function deleteTable() {
 ## Notes
 
 - Adapted from the official docs: `createTable()` now returns whether this run created the table, and the main sequence stops when it fails (for example when a `TryDaxTable` already exists) so that existing data is not overwritten and the table is deleted only when this run created it.
+- Adapted from the official docs: `const region = "us-east-1"` is replaced by `process.env.AWS_REGION` so that the table and the DAX signature use the Region of the cluster (the EC2 setup steps use us-west-2). Set `AWS_REGION` to the Region of the cluster before running the program.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

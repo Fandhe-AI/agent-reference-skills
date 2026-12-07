@@ -6,7 +6,9 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cli
 
 ## Signature / Usage
 
-The `03-getitem-test.py` program performs `GetItem` operations on `TryDaxTable`. This example is given for the Region eu-west-1.
+The `03-getitem-test.py` program performs `GetItem` operations on `TryDaxTable`. This example is given for the Region of the default AWS configuration.
+
+Adapted (not in the official docs): the `region_name='eu-west-1'` argument of `AmazonDaxClient.resource` is removed so that the DAX connection uses the Region of the default AWS configuration.
 
 ```python
 import argparse
@@ -74,6 +76,7 @@ if __name__ == '__main__':
 ## Notes
 
 - Adapted (not in the official docs): the `region_name='eu-west-1'` argument of `AmazonDaxClient.resource` is removed so that the DAX connection uses the Region of the default AWS configuration, the same as `boto3.resource('dynamodb')`; the source hard-codes eu-west-1, which fails the signature check if the cluster is in another Region (for example us-west-2 in the EC2 setup steps). Set the default Region (for example `AWS_DEFAULT_REGION`) to the Region of the cluster.
+- Adapted (not in the official docs): the source says "This example is given for the Region eu-west-1."; changed to "This example is given for the Region of the default AWS configuration." to match the Adapted fence, which no longer hard-codes eu-west-1.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.03-getitem-test.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related
