@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 ## Signature / Usage
 
-To help you monitor and troubleshoot your Lambda Managed Instances environment, Lambda automatically generates system logs for your capacity providers. You can view logs for capacity providers using the Lambda console, the CloudWatch console, the AWS Command Line Interface (AWS CLI), or the CloudWatch API. You can also route logs to Amazon S3 and Firehose using CloudWatch Logs subscription filters.
+To help you monitor and troubleshoot your Lambda Managed Instances environment, Lambda automatically generates system logs for your capacity providers. You can view logs for capacity providers using the Lambda console, the CloudWatch console, the AWS Command Line Interface (AWS CLI), or the CloudWatch API. You can also route logs to Firehose using CloudWatch Logs subscription filters.
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-log-levels.html
 
@@ -49,6 +49,7 @@ For more information about configuring logging controls, see the following topic
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-system-logs.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-system-logs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "route logs to Amazon S3 and Firehose using CloudWatch Logs subscription filters"; the CloudWatch Logs API Reference for `PutSubscriptionFilter` (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html, retrieved 2026-12-07) states for `destinationArn` that "Currently, the supported destinations are:" and lists an Amazon Kinesis stream, a logical destination, a Kinesis Data Firehose delivery stream and a Lambda function, not Amazon S3, so the sentence names only Firehose. The Amazon S3 setup steps are also omitted from `lambda-managed-instances-monitoring-cwl.md`.
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-log-levels.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that sets the system log level of a capacity provider is shown here, because it is one of the logging controls that the section "Configuring logging controls for capacity providers" describes.
 
 ## Related
