@@ -365,22 +365,6 @@ The following table lists common errors returned by the `run-microvm` API:
 | ValidationException | One or more request parameters are invalid. | Check idle policy values, image identifier format, and connector ARNs. |
 | ThrottlingException | The API rate limit for this operation has been exceeded. | Implement exponential backoff with jitter. |
 
-#### Retry strategy
-
-For transient errors (`ThrottlingException`, `InternalServerException`), use exponential backoff:
-
-```python
-import time, random
-def run_with_retry(client, params, max_retries=5):
-    for attempt in range(max_retries):
-        try:
-            return client.run_microvm(**params)
-        except client.exceptions.ThrottlingException:
-            delay = (2 ** attempt) + random.uniform(0, 1)
-            time.sleep(delay)
-    raise Exception("Max retries exceeded")
-```
-
 For information about supported service integrations with Lambda MicroVMs, see [Integrations](https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations.html).
 
 ## Notes
@@ -390,6 +374,7 @@ For information about supported service integrations with Lambda MicroVMs, see [
 - Every MicroVM endpoint requires an authentication token. Generate short-lived tokens, limit them to specific ports with `allowedPorts`, and keep lifecycle hook ports separate, as the page and the best-practices page describe.
 - Omitted: the "SDK examples" section (its introduction and the boto3 and AWS SDK for JavaScript examples), because a review raised as P1 that the examples send a request to the endpoint right after `RunMicrovm`, which returns while the MicroVM is `PENDING`, without waiting for it to become reachable; correcting them would need code that is not in the source.
 - Corrected from the official docs: the source says "Lambda Managed Instances"; the linked page https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations.html (retrieved 2026-12-02) lists the integrations of AWS Lambda MicroVMs.
+- Omitted: the "Retry strategy" section (its introduction and the `run_with_retry` Python example), because a review raised as P1 that the introduction names `ThrottlingException` and `InternalServerException` as transient errors while the example catches only `ThrottlingException` and exits on an internal error; correcting it would need code that is not in the source.
 
 ## Related
 
