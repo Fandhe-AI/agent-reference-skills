@@ -44,10 +44,20 @@ aws lambda add-permission --function-name my-function \
   --function-url-auth-type AWS_IAM
 ```
 
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html
+
+```
+aws lambda add-permission --function-name my-function \
+  --statement-id UrlPolicyInvokeFunction \
+  --action {{lambda:InvokeFunction}} \
+  --principal 444455556666 \
+  --invoked-via-function-url
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/security-public-endpoints.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security-public-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html (retrieved 2026-12-02): an `aws lambda add-permission` command for a function URL with the `AWS_IAM` auth type (an authenticated, non-public example).
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html (retrieved 2026-12-02): the two `aws lambda add-permission` commands for a function URL with the `AWS_IAM` auth type (an authenticated, non-public example). That page states that "When you use the AWS CLI, you must add the `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction` statements separately", and that a principal in a different account "must have **both** an identity-based policy that gives them `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction` permissions **and** permissions granted to them in a resource-based policy on the function".
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 
 ## Related
