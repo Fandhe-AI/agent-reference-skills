@@ -25,8 +25,10 @@ The `mcp` object in your `settings.json` lets you define global rules for all MC
 
 The `mcpServers` object is where you define each individual MCP server you want the CLI to connect to.
 
+Adapted (not in the official docs): the source opens this block with `{ ...file contains other config objects`, which is not valid JSON; the note moved out of the block, and the example shows only the `mcpServers` object (a `settings.json` normally contains other top-level objects as well).
+
 ```json
-{ ...file contains other config objects
+{
   "mcpServers": {
     "serverName": {
       "command": "path/to/server",
@@ -189,7 +191,9 @@ Example: passing a GitHub token to the official GitHub MCP server (https://githu
 
 #### MCP server with tool filtering
 
-```json
+Adapted (not in the official docs): the fence is labelled `jsonc` instead of `json` because the block keeps the source's `//` comment; Gemini CLI reads `settings.json` with comments stripped, so the block is valid as written.
+
+```jsonc
 {
   "mcpServers": {
     "filteredServer": {
@@ -240,10 +244,11 @@ Example: passing a GitHub token to the official GitHub MCP server (https://githu
 
 - Even when explicitly defined, you should avoid hardcoding secrets. Instead, use environment variable expansion (for example, `"MY_KEY": "$MY_KEY"`) to securely pull the value from your host environment at runtime.
 - The `trust` option bypasses all confirmation dialogs. Use cautiously and only for servers you completely control.
-- The `//` comment line in the tool filtering example is reproduced from the official page; `settings.json` is not documented there as accepting comments, so remove it in practice if your file fails to parse.
+- Adapted from the official docs: the tool filtering block is labelled `jsonc` because it keeps the source's `//` comment line; Gemini CLI v0.72.1 loads `settings.json` with `JSON.parse(stripJsonComments(content))` (`packages/cli/src/config/settings.ts`), so comments are accepted in that file. Remove the comment if another tool reads the file as strict JSON.
 - OAuth and authentication properties are documented in the MCP OAuth page of this category.
 - This is the Gemini CLI `settings.json` format; it is distinct from MCP configuration in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - This page says the CLI redacts sensitive variables from the MCP server environment "by default". The general environment variable redaction setting `security.environmentVariableRedaction.enabled` defaults to `false` in the configuration reference (https://geminicli.com/docs/reference/configuration); the docs do not state whether that setting governs MCP server sanitization (see [Environment variable redaction](../configuration-reference/environment-variable-redaction.md)).
+- Adapted from the official docs: the source's `mcpServers` example starts with `{ ...file contains other config objects`, which is not valid JSON; the remark is moved out of the block into the Adapted line, and the block contains only the `mcpServers` object.
 - Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related

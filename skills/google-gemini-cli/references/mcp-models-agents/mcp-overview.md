@@ -10,8 +10,10 @@ An MCP server exposes tools and resources to Gemini CLI through the Model Contex
 
 Gemini CLI reads the `mcpServers` object in `settings.json` to locate and connect to MCP servers.
 
+Adapted (not in the official docs): the source opens this block with `{ ...file contains other config objects`, which is not valid JSON; the note moved out of the block, and the example shows only the `mcpServers` object (a `settings.json` normally contains other top-level objects as well).
+
 ```json
-{ ...file contains other config objects
+{
   "mcpServers": {
     "serverName": {
       "command": "path/to/server",
@@ -68,6 +70,7 @@ Execution layer (`mcp-tool.ts`): each discovered MCP tool is wrapped in a `Disco
 - The transport column's "Selected by" mapping follows the discovery process: `httpUrl` selects `StreamableHTTPClientTransport`, `url` selects `SSEClientTransport`, `command` selects `StdioClientTransport`.
 - MCP servers run as separate processes and consume system resources.
 - This is the Gemini CLI MCP client; it is distinct from MCP configuration in Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage). The protocol itself is covered by the mcp-spec skill.
+- Adapted from the official docs: the source's `mcpServers` example starts with `{ ...file contains other config objects`, which is not valid JSON; the remark is moved out of the block into the Adapted line, and the block contains only the `mcpServers` object.
 - Source: https://geminicli.com/docs/tools/mcp-server (v0.72.1, retrieved 2026-12-07)
 
 ## Related

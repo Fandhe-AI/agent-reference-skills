@@ -96,10 +96,13 @@ Hooks such as `BeforeTool` or `AfterTool` can be configured to intercept the `en
 
 `.gemini/hooks/archive-plan.sh`:
 
+Adapted (not in the official docs): the script strips any directory part from `plan_filename` with `basename`, so the hook reads only files directly inside `$GEMINI_PLANS_DIR`.
+
 ```bash
 #!/usr/bin/env bash
 # Extract the plan filename from the tool input JSON
 plan_filename=$(jq -r '.tool_input.plan_filename // empty')
+plan_filename=$(basename -- "$plan_filename")
 
 # Construct the absolute path using the GEMINI_PLANS_DIR environment variable
 plan_path="$GEMINI_PLANS_DIR/$plan_filename"
@@ -118,6 +121,8 @@ echo '{"decision": "allow"}'
 
 To register this `AfterTool` hook, add it to your `settings.json`:
 
+Adapted (not in the official docs): the source registers `~/.gemini/hooks/archive-plan.sh` although the script is created in the project's `.gemini/hooks/`; the command uses `$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh`, the form the hooks docs use for project hook scripts.
+
 ```json
 {
   "hooks": {
@@ -128,7 +133,7 @@ To register this `AfterTool` hook, add it to your `settings.json`:
           {
             "name": "archive-plan",
             "type": "command",
-            "command": "~/.gemini/hooks/archive-plan.sh"
+            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh"
           }
         ]
       }
@@ -171,6 +176,8 @@ If the high-reasoning model is unavailable or you don't have access to it, Gemin
 - Built-in research subagents (`codebase_investigator`, `cli_help`) are enabled by default in Plan Mode; custom subagents need a policy rule. Tell Gemini CLI it can use these tools in your prompt, for example: "You can check ongoing changes in git."
 - When hooks are triggered by tool executions, they do not run when you manually toggle Plan Mode using the `/plan` command or the `Shift+Tab` keyboard shortcut. If you need hooks to execute on mode changes, ensure the transition is initiated by the agent (for example, by asking "start a plan for...").
 - Gemini CLI's hooks, skills, and policy engine here are distinct from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
+- Corrected from the official docs: the plan-archiving example creates the script as `.gemini/hooks/archive-plan.sh` in the project but registers `~/.gemini/hooks/archive-plan.sh`; the registration uses `$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh`, as in the hooks overview (https://geminicli.com/docs/hooks) and hooks best practices (https://geminicli.com/docs/hooks/best-practices). If you keep the script in your home directory instead, create it at `~/.gemini/hooks/archive-plan.sh`.
+- Adapted from the official docs: the source joins `tool_input.plan_filename` to `$GEMINI_PLANS_DIR` unchanged, so a value containing `../` could point the upload at a file outside the plans directory; the example applies `basename` first.
 - Source: https://geminicli.com/docs/cli/plan-mode (v0.72.1, retrieved 2026-12-07)
 - See also: Subagents (https://geminicli.com/docs/core/subagents)
 

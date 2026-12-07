@@ -88,11 +88,16 @@ git add .gemini/settings.json
 
 `.gitignore` considerations:
 
+Adapted (not in the official docs): added the files the hook examples in this skill actually write (`.gemini/memory/session.jsonl` from the complete example's `record.js`, `.gemini/hook-inputs.log` from "Start simple", `.gemini/hook-env.log` from troubleshooting); the source's `session-*.jsonl` pattern does not match `session.jsonl`.
+
 ```gitignore
 # Ignore hook cache and logs
 .gemini/hook-cache.json
 .gemini/hook-debug.log
 .gemini/memory/session-*.jsonl
+.gemini/memory/session.jsonl
+.gemini/hook-inputs.log
+.gemini/hook-env.log
 
 # Keep hook scripts
 !.gemini/hooks/*.sh
@@ -102,12 +107,13 @@ git add .gemini/settings.json
 
 ## Notes
 
-- The "Start simple" hook appends the raw hook input to `.gemini/hook-inputs.log`; the input can contain prompts, file contents, and secrets passed to tools. Use it only while exploring, delete the log afterwards, and do not commit it (the `.gitignore` example above does not list it).
+- The "Start simple" hook appends the raw hook input to `.gemini/hook-inputs.log`; the input can contain prompts, file contents, and secrets passed to tools. Use it only while exploring, delete the log afterwards, and do not commit it (the `.gitignore` example above lists it).
 - Begin with basic logging hooks before implementing complex logic.
 - The `description` field is displayed in the `/hooks panel` UI and helps diagnose issues. Add comments in hook scripts explaining performance expectations and dependencies.
 - Windows note: PowerShell scripts (`.ps1`) don't use `chmod`, but you may need an execution policy that allows them to run (for example, `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`).
 - Commit hooks to share with your team.
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
+- Adapted from the official docs: the source's `.gitignore` lists `.gemini/memory/session-*.jsonl`, which does not match `.gemini/memory/session.jsonl` written by `record.js` in the writing-hooks complete example (https://geminicli.com/docs/hooks/writing-hooks); the example adds that file and the debug logs `.gemini/hook-inputs.log` and `.gemini/hook-env.log`, which can contain prompts, tool inputs, and environment details.
 - Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
 
 ## Related
