@@ -29,3 +29,10 @@
 | Using the EXISTS function with PartiQL for DynamoDB | Learn about the EXISTS function when using the PartiQL query language for DynamoDB. | [ql-functions-exists.md](./ql-functions-exists.md) |
 | Using the BEGINS\_WITH function with PartiQL for DynamoDB | Learn about the BEGINS_WITH function when using the PartiQL query language for DynamoDB. | [ql-functions-beginswith.md](./ql-functions-beginswith.md) |
 | Using the MISSING function with PartiQL for DynamoDB | Learn about the MISSING function when using the PartiQL query language for DynamoDB. | [ql-functions-missing.md](./ql-functions-missing.md) |
+| Using the ATTRIBUTE\_TYPE function with PartiQL for DynamoDB | Learn about the ATTRIBUTE_TYPE function when using the PartiQL query language for DynamoDB. | [ql-functions-attribute-type.md](./ql-functions-attribute-type.md) |
+| Using the CONTAINS function with PartiQL for DynamoDB | Learn about the CONTAINS function when using the PartiQL query language for DynamoDB. | [ql-functions-contains.md](./ql-functions-contains.md) |
+| Using the SIZE function with PartiQL for Amazon DynamoDB | Learn about the SIZE function when using the PartiQL query language for DynamoDB. | [ql-functions-size.md](./ql-functions-size.md) |
+| PartiQL arithmetic, comparison, and logical operators for DynamoDB | Learn about the supported operators and what you can accomplish with them using PartiQL for Amazon DynamoDB. | [ql-operators.md](./ql-operators.md) |
+| Performing transactions with PartiQL for DynamoDB | Explore how to use transactions when using the PartiQL query language with Amazon DynamoDB. | [ql-reference-multiplestatements-transactions.md](./ql-reference-multiplestatements-transactions.md) |
+| Running batch operations with PartiQL for DynamoDB | Explore how to use batch operations when using the PartiQL query language with Amazon DynamoDB. | [ql-reference-multiplestatements-batching.md](./ql-reference-multiplestatements-batching.md) |
+| IAM security policies with PartiQL for DynamoDB | Use IAM policies to configure PartiQL for DynamoDB. | [ql-iam.md](./ql-iam.md) |
