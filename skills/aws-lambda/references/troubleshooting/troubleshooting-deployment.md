@@ -190,6 +190,7 @@ alias:
 
 ## Notes
 
+- Source inconsistency: the source says the example object "is 39 characters and takes up 39 bytes", but the string `{"BUCKET":"amzn-s3-demo-bucket","KEY":"file.txt"}` is 49 ASCII characters (49 bytes); the body is kept as in the source.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "**Error:*** Specified"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).
 - Corrected from the official docs: the source says "**Error:*** 'MemorySize'"; the emphasis markers were unbalanced in the source, so the label and the message are written as `**Error:** *message*` (MD037).

@@ -616,7 +616,7 @@ This section details the types of shared objects that the Lambda Telemetry API s
 
 A string enum that describes the phase when the initialization step occurs. In most cases, Lambda runs the Event Function initialization code during the `init` phase. However, in some error cases, Lambda may re-run the Event Function initialization code during the `invoke` phase. (This is called a *suppressed init*.)
 - **Type** – `String`
-- **Valid values** – `init`\|`invoke`\|`snap-start`
+- **Valid values** – `init`\|`invoke`
 
 #### `InitReportMetrics`
 
@@ -773,7 +773,7 @@ A string enum that describes the type of tracing in a ``TraceContext`` object.
 ## Notes
 
 - Corrected from the official docs: the source lists `instanceMaxMemory?` of `PlatformRestoreStart` as `String`; the example event in the same section uses the integer `256` and the same attribute is `Integer` in `PlatformInitStart`, so it is `Integer` here.
-- Corrected from the official docs: the source lists `InitType` valid values as `on-demand`\|`provisioned-concurrency` only, but `InitPhase` includes `snap-start` and the Logs API guide (https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html, retrieved 2026-12-07) shows `"initializationType":"snap-start"`; `snap-start` is added to `InitType`.
+- Corrected from the official docs: the source lists `InitType` valid values as `on-demand`\|`provisioned-concurrency` only, and `snap-start` is an initialization type rather than a phase (`InitPhase` is `init` or `invoke` only); the Logs API guide (https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html, retrieved 2026-12-07) shows `"initializationType":"snap-start"`; `snap-start` is added to `InitType`.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "samples/events_http_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_http_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/events_tcp_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_tcp_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
