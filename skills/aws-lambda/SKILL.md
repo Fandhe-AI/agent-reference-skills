@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜20 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions` / `web-functions` / `microvms`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜21 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions` / `web-functions` / `microvms` / `security-governance-and-compliance`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -27,7 +27,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 17 部: `development-tools`（開発ツールの概要・VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions・Powertools・ワークフローとイベント・テスト）
   - ガイド第 18 部: `permissions`（実行ロール・マネージドポリシー・source function ARN・identity-based / resource-based ポリシー・サービス / Organizations / クロスアカウントへのアクセス許可・ABAC・リソースと条件キー）
   - ガイド第 19 部: `web-functions`（仕組み・revision・endpoint・作成・S3 のコード・デプロイ・マルチリージョン・HTTP・ネットワーク・スケーリング・実行環境・ランタイム（Node.js / Python）・設定・権限・アクセス制御・暗号化・監視（メトリクス・ログ・システムログスキーマ・EMF）・CloudTrail・サンプル・ベストプラクティス・テスト・トラブルシューティング）
-  - ガイド第 20 部: `microvms`（仕組み・状態遷移・image・snapshot・base image・起動・接続・lifecycle hooks・ネットワーク（connector）・セキュリティ・KMS 暗号化・監視・トラブルシューティング・ベストプラクティス・連携（Claude Managed Agents / Cursor / OpenAI Agents API / GitHub））
+  - ガイド第 20〜21 部: `microvms`（仕組み・状態遷移・image・snapshot・base image・起動・接続・lifecycle hooks・ネットワーク（connector）・セキュリティ・KMS 暗号化・監視・トラブルシューティング・ベストプラクティス・連携（Claude Managed Agents / Cursor / OpenAI Agents API / GitHub））、`security-governance-and-compliance`（データ保護・保存時の暗号化（KMS の CloudTrail 監視）・service-linked role・IAM（identity-based ポリシー例・マネージドポリシー・トラブルシューティング）・ガバナンス（CloudFormation Guard・AWS Config の proactive / detective control・Amazon Inspector・可観測性）・コード署名（AWS Signer・code signing configuration・IAM・タグ）・公開エンドポイント・コンプライアンス・レジリエンス・インフラセキュリティ）
 - 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -69,6 +69,7 @@ skills/aws-lambda/
     permissions/                  # 手書きガイド: 実行ロール・identity-based / resource-based ポリシー・クロスアカウント・ABAC・リソースと条件キー（README + 14）
     web-functions/                # 手書きガイド: Web Functions の仕組み・revision・endpoint・作成・デプロイ・ネットワーク・スケーリング・権限・暗号化・監視・CloudTrail・サンプル・テスト・トラブルシューティング（README + 28）
     microvms/                     # 手書きガイド: MicroVMs の仕組み・image・起動・ネットワーク・セキュリティ・暗号化・監視・連携（README + 16）
+    security-governance-and-compliance/  # 手書きガイド: データ保護・暗号化・IAM・ガバナンス・コード署名・公開エンドポイント（README + 20）
 ```
 
 ## 探索手順
@@ -112,6 +113,7 @@ skills/aws-lambda/
 | 権限: 実行ロール（作成・更新・マネージドポリシー）・source function ARN・identity-based ポリシー（関数・layer）・resource-based ポリシー・サービス / Organizations / 他アカウントへのアクセス許可・ABAC（タグ）・API 権限のリソースと条件 | permissions | [references/permissions/README.md](references/permissions/README.md) |
 | Web Functions: 仕組み（resource model・状態）・revision・endpoint（認証タイプ・ドメイン）・作成（console / CLI）・S3 のコード・デプロイパターン・マルチリージョン・HTTP の動作・ネットワーク（VPC・egress connector）・スケーリング・実行環境ライフサイクル・ランタイム（Node.js / Python）・設定・権限・アクセス制御・暗号化（KMS）・監視（メトリクス・ログ・システムログスキーマ・EMF）・CloudTrail・サンプル・ベストプラクティス・テスト・トラブルシューティング | web-functions | [references/web-functions/README.md](references/web-functions/README.md) |
 | MicroVMs: 仕組み（resource・snapshot・状態遷移）・image（build・version・base image・snapshot）・起動（run-microvm・接続・認証トークン・lifecycle hooks・suspend / resume）・ネットワーク（connector・endpoint policy）・セキュリティ（IAM・トークン）・KMS 暗号化・監視（CloudWatch・CloudTrail）・トラブルシューティング・ベストプラクティス・連携（Claude Managed Agents・Cursor・OpenAI Agents API・GitHub） | microvms | [references/microvms/README.md](references/microvms/README.md) |
+| セキュリティ・ガバナンス: データ保護・保存時の暗号化・service-linked role・IAM ポリシー例・マネージドポリシー・ガバナンス（Guard / AWS Config / Inspector / 可観測性）・コード署名（Signer・設定・IAM・タグ）・公開エンドポイント・コンプライアンス / レジリエンス / インフラ | security-governance-and-compliance | [references/security-governance-and-compliance/README.md](references/security-governance-and-compliance/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
