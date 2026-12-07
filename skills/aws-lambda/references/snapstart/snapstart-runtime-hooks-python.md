@@ -31,19 +31,24 @@ Make sure that all registered hooks are properly imported and included in your f
 
 The following example handler shows how to run code before checkpointing (`@register_before_snapshot`) and after restoring (`@register_after_restore`).
 
+Adapted (not in the official docs): added `pass` so the empty function bodies are valid Python.
+
 ```python
 from snapshot_restore_py import register_before_snapshot, register_after_restore
 
 def lambda_handler(event, context):
     # Handler code
+    pass
 
 @register_before_snapshot
 def before_checkpoint():
     # Logic to be executed before taking snapshots
+    pass
 
 @register_after_restore
 def after_restore():
     # Logic to be executed after restore
+    pass
 ```
 
 For more examples, see [Snapshot Restore for Python](https://github.com/aws/snapshot-restore-py/tree/main/examples) in the AWS GitHub repository.
@@ -59,6 +64,7 @@ You can use runtime hooks to implement code before Lambda creates a snapshot or 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks-python.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the example's function bodies were comment-only (a Python syntax error), so `pass` was added to each.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Implement code before or after Lambda Event Function snapshots" (decision 2026-12-02).
 
 ## Related
