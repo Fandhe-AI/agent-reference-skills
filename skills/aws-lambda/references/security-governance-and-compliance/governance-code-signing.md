@@ -71,12 +71,14 @@ Lambda cannot deploy the function. The function or layer might be signed using a
 
 If you are building and deploying your functions using the AWS Serverless Application Model (AWS SAM), the package command handles uploading the zip artifact to S3 and also starts the signing job and gets the signed artifact. You can do this with the following command and parameters:
 
+Adapted (not in the official docs): `--signing-profiles` takes `<function or layer logical name>=<signing profile>` pairs, so the value was changed from `{{your-signer-id}}` to `Fn={{your-signer-id}}` (`Fn` is the function in the template above).
+
 ```
 sam package -t your-template.yaml \
 --output-template-file {{your-output.yaml}} \
 --s3-bucket {{your-versioned-bucket}} \
 --s3-prefix {{your-prefix}} \
---signing-profiles {{your-signer-id}}
+--signing-profiles Fn={{your-signer-id}}
 ```
 
 AWS Signer helps you verify that zip artifacts that are deployed into your accounts are trusted for deployment. You can include the process above in your CI/CD pipelines and require that all functions have a code signing configuration attached using the techniques outlined in previous topics. By using code signing with your Lambda function deployments, you prevent malicious actors who might have gotten credentials to create or update functions from injecting malicious code in your functions.
@@ -84,6 +86,7 @@ AWS Signer helps you verify that zip artifacts that are deployed into your accou
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-code-signing.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-code-signing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): `--signing-profiles {{your-signer-id}}` changed to `--signing-profiles Fn={{your-signer-id}}`; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-package.html (retrieved 2026-12-08) states that the option takes key-value pairs where the key is the name of the function or layer to sign and the value is the signing profile, with an optional owner delimited with `:`.
 - Distance: the CloudFormation templates and AWS SAM templates here are covered by the aws-cloudformation skill; for Google Cloud infrastructure as code see gcp-iac.
 
 ## Related

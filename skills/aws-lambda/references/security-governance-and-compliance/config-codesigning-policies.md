@@ -59,7 +59,7 @@ The following example policy statement grants permission to create a function. T
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/config-codesigning-policies.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/config-codesigning-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- The `"Resource": "*"` in both example policies is intentionally broad; it must be narrowed to specific resources for real use.
+- The `"Resource": "*"` in both example policies is intentionally broad. For real use, narrow it to specific code signing configuration ARNs only for the actions that support resource-level permissions (for example `lambda:UpdateCodeSigningConfig`, `lambda:GetCodeSigningConfig`, and `lambda:CreateFunction`). `lambda:CreateCodeSigningConfig` does not support resource-level permissions (Resource types: not listed in the Lambda IAM actions reference of this skill), so it requires `"Resource": "*"`; put it in a separate statement and constrain it with its listed condition keys (`aws:RequestTag/${TagKey}`, `aws:TagKeys`).
 
 ## Related
 
