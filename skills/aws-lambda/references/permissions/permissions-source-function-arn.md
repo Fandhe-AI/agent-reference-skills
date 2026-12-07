@@ -63,6 +63,8 @@ This policy allows only `s3:PutObject` access if the source is the Lambda functi
 
 You can also use `lambda:SourceFunctionArn` in SCPs. For example, suppose you want to restrict access to your bucket to either a single Lambda function's code or to calls from a specific Amazon Virtual Private Cloud (VPC). The following SCP illustrates this.
 
+Adapted (not in the official docs): the official example uses two separate Deny statements, which deny the request if either condition holds (an AND of the allowances). The example below uses a single Deny statement with both conditions, so access is denied only when the request is outside the VPC and does not come from the function (an OR of the allowances).
+
 **Example policy denying access to Amazon S3 under specific conditions**
 
 ```json
@@ -80,16 +82,7 @@ You can also use `lambda:SourceFunctionArn` in SCPs. For example, suppose you wa
                     "aws:SourceVpc": [
                         "vpc-12345678"
                     ]
-                }
-            }
-        },
-        {
-            "Action": [
-                "s3:*"
-            ],
-            "Resource": "arn:aws:s3:::lambda_bucket/*",
-            "Effect": "Deny",
-            "Condition": {
+                },
                 "ArnNotEqualsIfExists": {
                     "lambda:SourceFunctionArn": "arn:aws:lambda:us-east-1:123456789012:function:source_lambda"
                 }
@@ -103,6 +96,7 @@ This policy denies all S3 actions unless they come from a specific Lambda functi
 
 ## Notes
 
+- Adapted from the official docs: the two independent Deny statements of the SCP example are merged into one Deny statement with both conditions. Independent Deny statements are evaluated separately, and the `IfExists` operators evaluate to true when the key is missing, so the official form denies requests that satisfy only one of the two allowances.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-source-function-arn.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-source-function-arn.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

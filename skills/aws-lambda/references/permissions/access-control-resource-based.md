@@ -345,7 +345,7 @@ The following Lambda API actions support resource-based policies:
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - The example uses `"Principal": "*"` as in the source; it is intentionally broad / public and must be narrowed to the principals you intend for real use.
-- Caution: `aws lambda delete-resource-policy` deletes the resource-based policy of the function given by `--function-name` (and `--qualifier`, if given); check both before you run the command.
+- Caution: `aws lambda delete-resource-policy` deletes the resource-based policy of the function, version, or alias given by `--resource-arn` (the ARN, including any version or alias suffix); check that ARN before you run the command.
 
 ## Related
 

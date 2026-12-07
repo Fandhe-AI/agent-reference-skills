@@ -77,11 +77,11 @@ For example, the `lambda:Principal` condition lets you restrict the service or a
                 "lambda:RemovePermission"
             ],
             "Resource": "arn:aws:lambda:us-west-2:123456789012:function:test:*",
-            {{"Condition": {
+            "Condition": {
                 "StringEquals": {
                     "lambda:Principal": "sns.amazonaws.com"
                 }
-            }}}
+            }
         }
     ]
 }
@@ -111,7 +111,7 @@ Whether you are allowing or denying an action on your function, you must use the
         {
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            {{"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction"}}
+            "Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction"
         }
     ]
 }
@@ -128,7 +128,7 @@ If your policy references a specific qualified ARN, Lambda accepts requests that
         {
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            {{"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction:1"}}
+            "Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction:1"
         }
     ]
 }
@@ -145,13 +145,15 @@ If your policy references any qualified ARN using `:*`, Lambda accepts any quali
         {
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            {{"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction:*"}}
+            "Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction:*"
         }
     ]
 }
 ```
 
 If your policy references any ARN using `*`, Lambda accepts any qualified or unqualified ARN.
+
+Adapted (not in the official docs): the official example uses the pattern `myFunction*`, which also matches other functions such as `myFunctionAdmin`; the example below lists the unqualified ARN and the `:*` qualified ARN explicitly.
 
 **Example allowing invocation of any qualified or unqualified ARN**
 
@@ -162,7 +164,10 @@ If your policy references any ARN using `*`, Lambda accepts any qualified or unq
         {
             "Effect": "Allow",
             "Action": "lambda:InvokeFunction",
-            {{"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction*"}}
+            "Resource": [
+                "arn:aws:lambda:us-west-2:123456789012:function:myFunction",
+                "arn:aws:lambda:us-west-2:123456789012:function:myFunction:*"
+            ]
         }
     ]
 }
@@ -274,6 +279,7 @@ In addition to the resources and conditions defined in the [Service Authorizatio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: the emphasis braces `{{...}}` around JSON elements in the policy examples are removed so the policies are valid JSON, and the `myFunction*` pattern is replaced by the explicit unqualified and `:*` ARNs because `myFunction*` also matches functions such as `myFunctionAdmin`.
 
 ## Related
 

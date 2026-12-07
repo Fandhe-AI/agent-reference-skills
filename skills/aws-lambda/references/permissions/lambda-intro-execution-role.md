@@ -76,7 +76,7 @@ aws iam create-role \
   --assume-role-policy-document file://trust-policy.json
 ```
 
-To add permissions to the role, use the **attach-policy-to-role** command. The following command adds the `AWSLambdaBasicExecutionRole` managed policy to the `lambda-ex` execution role.
+To add permissions to the role, use the **attach-role-policy** command. The following command adds the `AWSLambdaBasicExecutionRole` managed policy to the `lambda-ex` execution role.
 
 ```
 aws iam attach-role-policy --role-name lambda-ex --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole

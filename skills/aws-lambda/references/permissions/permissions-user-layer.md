@@ -69,7 +69,7 @@ To ensure that the condition applies, verify that no other statements grant the 
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-layer.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-layer.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- The policy example uses `"Resource": "*"` (for the layer list actions) as in the source; it is intentionally broad and must be narrowed to your own function or layer ARNs for real use.
+- The policy example uses `"Resource": "*"` (for the `lambda:CreateFunction` and `lambda:UpdateFunctionConfiguration` actions, which are restricted by the `lambda:Layer` condition) as in the source; it is intentionally broad and must be narrowed to your own function or layer ARNs for real use.
 
 ## Related
 

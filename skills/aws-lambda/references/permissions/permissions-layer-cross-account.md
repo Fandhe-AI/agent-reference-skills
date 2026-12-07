@@ -13,7 +13,7 @@ The following example grants account 111122223333 access to version 2 of the `ba
 ```
 aws lambda add-layer-version-permission \
   --layer-name bash-runtime \
-  --version-number 2 \  
+  --version-number 2 \
   --statement-id xaccount \
   --action lambda:GetLayerVersion \
   --principal 111122223333 \
