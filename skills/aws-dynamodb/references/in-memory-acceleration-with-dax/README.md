@@ -29,3 +29,10 @@
 | Managing DAX clusters | Discover the common management tasks necessary to operate and maintain a high-performance and scalable caching tier for Amazon DynamoDB with DynamoDB Accelerator (DAX) | [dax-cluster-management.md](./dax-cluster-management.md) |
 | Monitoring tools for DynamoDB Accelerator | Learn how to monitor DAX using automated CloudWatch metrics, alarms, logs, and events. | [dax-monitoring-automated-manual.md](./dax-monitoring-automated-manual.md) |
 | Viewing DAX metrics and dimensions | View DAX metrics and dimensions for CloudWatch. | [dax-metrics-dimensions-dax.md](./dax-metrics-dimensions-dax.md) |
+| Creating CloudWatch alarms to monitor DAX | You can create alarms that respond to observed metrics over time. | [dax-creating-alarms.md](./dax-creating-alarms.md) |
+| DAX T3/T2 burstable instances | DAX allows you to choose between fixed performance instances (such as R4 and R5) and burstable performance instances (such as T2 and T3). | [dax-burstable.md](./dax-burstable.md) |
+| DAX access control | Amazon DynamoDB and DAX are separate AWS services and have different security models implementation of AWS Identity and Access Management (IAM) security roles and policies. | [dax-access-control.md](./dax-access-control.md) |
+| DAX encryption at rest | DAX encryption at rest secures your data with AES-256 and integrates with AWS KMS, providing an additional layer of protection for your cloud applications. | [daxencryptionatrest.md](./daxencryptionatrest.md) |
+| Using service-linked IAM roles for DAX | Fine-grained security is crucial to a well-architected caching system. | [using-service-linked-roles.md](./using-service-linked-roles.md) |
+| Accessing DAX across AWS accounts | Learn how to access a DAX cluster in a different AWS account using IAM roles and VPC peering to enable cross-account application access. | [dax-cross-account-access.md](./dax-cross-account-access.md) |
+| DAX cluster sizing guide | Advice for choosing an appropriate DAX cluster size and node type. | [dax-sizing-guide.md](./dax-sizing-guide.md) |
