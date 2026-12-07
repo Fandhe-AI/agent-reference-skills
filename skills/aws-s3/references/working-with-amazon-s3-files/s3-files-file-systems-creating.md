@@ -70,7 +70,7 @@ After successfully creating the file system, S3 Files returns the file system de
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes `--AcceptBucketWarning`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--accept-bucket-warning` (the `AcceptBucketWarning` API parameter name maps to it).
+- Corrected from the official docs: the source says "--AcceptBucketWarning"; the AWS CLI 2.43.4 Command Reference for `aws s3files create-file-system` (https://docs.aws.amazon.com/cli/latest/reference/s3files/create-file-system.html, retrieved 2026-12-08) shows the option as `--accept-bucket-warning`.
 
 ## Related
 

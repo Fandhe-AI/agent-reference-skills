@@ -203,8 +203,6 @@ Attach an IAM role to the EC2 instance in Account B. The role must include the f
 
 Replace {{BUCKET\_NAME\_ACCOUNT\_A}} with the name of the S3 bucket in Account A.
 
-This role policy alone is not enough for cross-account access: the bucket policy of the S3 bucket in Account A must also allow this role (or Account B) the same `s3:GetObject`, `s3:GetObjectVersion` and `s3:ListBucket` actions. The file system policy from Step 5 does not grant access to the S3 bucket.
-
 > [!NOTE]
 > For the complete list of required base policies for your compute resource, see [IAM role for attaching your file system to AWS compute resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html#s3-files-prereq-iam-compute-role).
 
@@ -247,7 +245,7 @@ Verify that the EC2 instance IAM role has both the `AmazonS3FilesClientFullAcces
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-cross-account.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-cross-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Added to the official steps: the Account A bucket policy prerequisite in Step 7. A cross-account principal needs both an identity policy in its own account and a resource-based (bucket) policy in the bucket owner's account (IAM cross-account policy evaluation logic).
+- Caution: the source does not show a bucket policy for the S3 bucket in Account A. The IAM User Guide (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html, retrieved 2026-12-08) states that for a cross-account request "The request is allowed only if both evaluations return a decision of `Allow`."
 
 ## Related
 

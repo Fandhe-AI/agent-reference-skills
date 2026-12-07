@@ -140,7 +140,7 @@ Security groups act as a network-level firewall that controls traffic between yo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source labels the link to `s3-files-security-iam-awsmanpol.html` "AWS managed policies for S3 Tables"; the target page covers S3 Files, so the link text names S3 Files.
+- Corrected from the official docs: the source says "AWS managed policies for S3 Tables"; the link target https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam-awsmanpol.html (retrieved 2026-12-02) is titled "AWS managed policies for Amazon S3 Files", so the link text uses that title.
 - Caution: the `DenyEndpointAccess` example uses `"Effect": "Deny"` with `"Principal": "*"`; it is a deny statement that blocks S3 Files Endpoints access for every principal, not a public grant.
 
 ## Related

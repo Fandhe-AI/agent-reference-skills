@@ -172,7 +172,7 @@ Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNames
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes `--AcceptBucketWarning`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--accept-bucket-warning` (the `AcceptBucketWarning` API parameter name maps to it).
+- Corrected from the official docs: the source says "--AcceptBucketWarning"; the AWS CLI 2.43.4 Command Reference for `aws s3files create-file-system` (https://docs.aws.amazon.com/cli/latest/reference/s3files/create-file-system.html, retrieved 2026-12-08) shows the option as `--accept-bucket-warning`.
 - In-page links of the source are written as absolute URLs of this page's source (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-synchronization.html#<anchor>`); the anchors are the section IDs of the original HTML page, which this page's headings do not have.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (retrieved 2026-12-02): the inline policy of the IAM role that S3 Files assumes to synchronize changes between the file system and the bucket.
 - Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` are moved to their own statement with `"Resource": "*"`, because rule ARNs in `Resource` do not grant these list actions (they would fail with AccessDenied); the source lists them with the rule ARN.

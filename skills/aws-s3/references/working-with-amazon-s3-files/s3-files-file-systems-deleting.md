@@ -32,7 +32,7 @@ aws s3files delete-file-system --file-system-id {{file-system-id}}
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-deleting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-deleting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes `--ForceDelete`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--force-delete` (the `ForceDelete` API parameter name maps to it).
+- Corrected from the official docs: the source says "--ForceDelete"; the AWS CLI 2.43.4 Command Reference for `aws s3files delete-file-system` (https://docs.aws.amazon.com/cli/latest/reference/s3files/delete-file-system.html, retrieved 2026-12-08) shows the option as `--force-delete`.
 - Caution: `aws s3files delete-file-system` permanently removes the file system, its data and its configuration; confirm the target file system ID before running it. Adding the force option accepts that unsynchronized changes are lost.
 
 ## Related

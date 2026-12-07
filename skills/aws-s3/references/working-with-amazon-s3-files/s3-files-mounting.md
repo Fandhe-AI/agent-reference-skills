@@ -232,6 +232,7 @@ We recommend that you do not specify any other `umount` options. Avoid setting a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the mount command quotes `$FS:/` as `"${FS}:/"` so that the shell does not word-split or glob-expand the file system ID.
 - Caution: the source's example security group rule `Source: Anywhere 0.0.0.0/0` for SSH opens port 22 to every address; narrow the source to your own address range for real use.
 
 ## Related
