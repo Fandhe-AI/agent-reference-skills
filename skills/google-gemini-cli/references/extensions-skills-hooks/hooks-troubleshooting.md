@@ -1,0 +1,100 @@
+---
+source: https://geminicli.com/docs/hooks/best-practices#troubleshooting
+---
+
+# Hooks troubleshooting
+
+Diagnose hooks that do not execute, time out, emit invalid JSON, or miss environment variables.
+
+## Signature / Usage
+
+Verify matcher pattern:
+
+```bash
+# Test regex pattern
+echo "write_file|replace" | grep -E "write_.*|replace"
+
+```
+
+Check the disabled list in `settings.json`:
+
+```json
+{
+  "hooks": {
+    "disabled": ["my-hook-name"]
+  }
+}
+```
+
+Ensure script is executable:
+
+```bash
+ls -la .gemini/hooks/my-hook.sh
+chmod +x .gemini/hooks/my-hook.sh
+```
+
+Verify script path:
+
+```bash
+# Check path expansion
+echo "$GEMINI_PROJECT_DIR/.gemini/hooks/my-hook.sh"
+
+# Verify file exists
+test -f "$GEMINI_PROJECT_DIR/.gemini/hooks/my-hook.sh" && echo "File exists"
+```
+
+Increase timeout:
+
+```json
+{
+  "name": "slow-hook",
+  "timeout": 120000
+}
+```
+
+Validate JSON before outputting:
+
+```bash
+#!/usr/bin/env bash
+output='{"decision": "allow"}'
+
+# Validate JSON
+if echo "$output" | jq empty 2>/dev/null; then
+  echo "$output"
+else
+  echo "Invalid JSON generated" >&2
+  exit 1
+fi
+
+```
+
+Check if a variable is set:
+
+```bash
+#!/usr/bin/env bash
+if [ -z "$GEMINI_PROJECT_DIR" ]; then
+  echo "GEMINI_PROJECT_DIR not set" >&2
+  exit 1
+fi
+
+```
+
+Debug available variables:
+
+```bash
+env > .gemini/hook-env.log
+```
+
+## Notes
+
+- Hook not executing: check the hook name in `/hooks panel` and that it is enabled; verify the matcher pattern; check the disabled list; ensure the script is executable (on Windows, ensure the execution policy allows running scripts, for example `Get-ExecutionPolicy`); verify the script path in `settings.json` resolves correctly.
+- Hook timing out: the default is 60000ms (1 minute); increase it in `settings.json`; move heavy processing to background tasks or use caching.
+- Environment variables not available: check the variable is set and debug the available variables.
+- Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
+- Source inconsistency: the disabled-list example uses `hooks.disabled`, while the configuration reference (https://geminicli.com/docs/reference/configuration) defines the list of disabled hooks as `hooksConfig.disabled` and uses `hooks` for the per-event hook arrays. The example is reproduced as written in the source.
+- Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
+
+## Related
+
+- [hooks-debugging.md](./hooks-debugging.md)
+- [hooks-security.md](./hooks-security.md)
