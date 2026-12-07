@@ -78,8 +78,6 @@ The following resource-based policy attached to a DynamoDB stream named `2024-02
 
 To allow a user to perform all actions on a table and all associated indexes with a table, you can use a wildcard (\*) to represent the actions and the resources associated with the table. Using a wild card character for the resources, will allow the user access to the DynamoDB table and all its associated indexes, including the ones that haven’t yet been created. For example, the following policy will give the user {{John}} permission to perform any actions on the {{MusicCollection}} table and all of its indexes, including any indexes that will be created in the future.
 
-Adapted (not in the official docs): the second resource ends in `/index/*` (all indexes, including future ones) instead of a single `{{index-name}}`, to match the description above.
-
 #### JSON
 
 ```json
@@ -95,7 +93,7 @@ Adapted (not in the official docs): the second resource ends in `/index/*` (all 
       "Action": "dynamodb:*",
       "Resource": [
         "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}",
-        "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}/index/*"
+        "arn:aws:dynamodb:{{us-east-1}}:{{123456789012}}:table/{{MusicCollection}}/index/{{index-name}}"
       ]
     }
   ]
@@ -108,8 +106,6 @@ You can specify permissions for a cross-account IAM identity to access DynamoDB 
 
 > [!IMPORTANT]
 > If you do not specify the `SPECIFIC_ATTRIBUTES` condition, you'll see all attributes for the items returned.
-
-Adapted (not in the official docs): the table ARN Region is `us-east-1` (source: `us-west-2`) to match the identity-based policy below.
 
 #### JSON
 
@@ -125,7 +121,7 @@ Adapted (not in the official docs): the table ARN Region is `us-east-1` (source:
             },
             "Action": "dynamodb:GetItem",
             "Resource": [
-                "arn:aws:dynamodb:us-east-1:123456789012:table/MusicCollection"
+                "arn:aws:dynamodb:us-west-2:123456789012:table/MusicCollection"
             ],
             "Condition": {
                 "ForAllValues:StringEquals": {
@@ -180,11 +176,11 @@ In addition to the preceding resource-based policy, the identity-based policy at
 
 The user John can make a `GetItem` request by specifying the table ARN in the `table-name` parameter for accessing the table {{MusicCollection}} in the account {{123456789012}}.
 
-Adapted (not in the official docs): added the missing closing brace to the `--key` JSON, and changed the table ARN Region from `us-west-2` to `us-east-1` to match the resource-based and identity-based policies above.
+Adapted (not in the official docs): added the missing closing brace to the `--key` JSON so it is valid JSON.
 
 ```
 aws dynamodb get-item \
-    --table-name arn:aws:dynamodb:us-east-1:{{123456789012}}:table/{{MusicCollection}} \
+    --table-name arn:aws:dynamodb:us-west-2:{{123456789012}}:table/{{MusicCollection}} \
     --key '{"Artist": {"S": "{{Jane}}"}}' \
     --projection-expression 'Artist, SongTitle' \
     --return-consumed-capacity TOTAL
@@ -300,7 +296,9 @@ If the IAM principal is from the same account as the resource owner, a resource-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: the all-indexes policy uses `/index/*` rather than a single `{{index-name}}`, the cross-account `get-item --key` JSON gets its missing closing brace, and the cross-account resource-based policy and `get-item` table ARN use `us-east-1` (the source mixes `us-west-2` and `us-east-1`).
+- Adapted from the official docs: the cross-account `get-item --key` JSON gets its missing closing brace (the source has `'{"Artist": {"S": "{{Jane}}"}'`).
+- Source inconsistency: the text before the all-indexes policy says it covers the table "and all of its indexes, including any indexes that will be created in the future", but the policy names a single index (`/index/{{index-name}}`). The policy is kept as written in the source.
+- Source inconsistency: in the cross-account example, the resource-based policy and the `get-item` command use a `us-west-2` table ARN, while the identity-based policy uses `us-east-1`. The ARNs are kept as written in the source; use the same Region in all of them.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-auth-iam-id-based-policies-DDB.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-auth-iam-id-based-policies-DDB.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Authorization with IAM identity-based policies and DynamoDB resource-based policies" (decision 2026-12-02).
 - Caution: the policies in this page are examples of access control, not recommendations. Statements that use `"Principal": "*"`, `"Action": "dynamodb:*"` or `"Resource": "*"` are intentionally broad (or public) in the source; narrow the principals, actions and resources before you use them.
 - The account IDs `111111111111` and `123456789012` are the source's own placeholders.

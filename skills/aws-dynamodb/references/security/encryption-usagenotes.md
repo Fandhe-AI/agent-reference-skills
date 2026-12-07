@@ -430,7 +430,8 @@ The event that records the `CreateGrant` operation is similar to the following e
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: `aws/dynamodb` is the AWS managed key, not a customer managed key (see "Notes on using AWS managed keys" and the key policy section on this page); the `encryptionContextSubset` excerpt gets its missing comma.
+- Corrected from the official docs: the source says "a [customer managed key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) for DynamoDB (`aws/dynamodb`)"; the same page states that `aws/dynamodb` is the "AWS managed key for DynamoDB" and that DynamoDB uses "a customer managed key or the AWS managed key for DynamoDB (`aws/dynamodb`)".
+- Adapted from the official docs: the `encryptionContextSubset` excerpt gets the missing comma between its two key-value pairs.
 - Corrected from the official docs: the source says "/kms/latest/developerguide/enabling-keys.html) and [ deleting keys.]( /kms/latest/developerguide/deleting-keys.html"; both links are relative to the site root, so they are written as absolute https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html and https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html URLs (same paths).
 - The first key policy is the policy that AWS creates for the AWS managed key; its `"AWS": "*"` principal is limited by the `kms:CallerAccount` and `kms:ViaService` conditions in the same statement (as written in the source).
 

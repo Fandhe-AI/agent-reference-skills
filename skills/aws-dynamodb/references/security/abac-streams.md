@@ -48,7 +48,7 @@ When you use ABAC with DynamoDB Streams, the following considerations apply:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-streams.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source labels the link to the attribute-based-access-control page "Using resource-based policies for DynamoDB"; the link text here is the target page title.
+- Corrected from the official docs: the source says "Using resource-based policies for DynamoDB"; the linked page https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html (retrieved 2026-12-02) is titled "Using attribute-based access control with DynamoDB".
 
 ## Related
 

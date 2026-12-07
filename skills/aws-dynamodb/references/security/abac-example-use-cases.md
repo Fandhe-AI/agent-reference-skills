@@ -168,6 +168,8 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
 
 1. Scan the table to verify if the item was added to the table.
 
+   Adapted (not in the official docs): uses `ddb_client`, the client the earlier Boto3 steps on this page use, instead of the undefined `client`.
+
    ```python
    scan_response = ddb_client.scan(
        TableName='myMusicTable'
@@ -186,11 +188,11 @@ If ABAC is enabled for your AWS account, the `put-item` action completes success
 
 ### Example 2: Allow an action using aws:RequestTag
 
-Using the [aws:RequestTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag) condition key, you can compare the tag key-value pair that's passed in your request with the tag pair that's specified in the IAM policy. For example, you can allow a specific action, such as `CreateTable`, using the `aws:RequestTag` if the tag conditions don't match. To do this, perform the following steps:
+Using the [aws:RequestTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag) condition key, you can compare the tag key-value pair that's passed in your request with the tag pair that's specified in the IAM policy. For example, you can allow a specific action, such as `CreateTable`, using the `aws:RequestTag` if the tag conditions match. To do this, perform the following steps:
 
 #### Using the AWS CLI
 
-1. Create an [inline policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#inline-policies) and add it to a role which has the [AmazonDynamoDBReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html) AWS managed policy attached to it, as shown in the following example.
+1. Create an [inline policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#inline-policies) and add it to a role which has the [AmazonDynamoDBReadOnlyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBReadOnlyAccess.html) AWS managed policy attached to it, as shown in the following example.
 
    *JSON*
 
@@ -306,8 +308,6 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 
    *JSON*
 
-   Adapted (not in the official docs): a second `Deny` statement rejects `CreateTable` requests that carry no tag keys at all, because the first statement's `Null` condition is `false` for an untagged request and would let it through.
-
    ```json
    {
        "Version":"2012-10-17",
@@ -325,16 +325,6 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
                    },
                    "ForAllValues:StringNotEquals": {
                        "aws:TagKeys": "CostCenter"
-                   }
-               }
-           },
-           {
-               "Effect": "Deny",
-               "Action": "dynamodb:CreateTable",
-               "Resource": "arn:aws:dynamodb:*:*:table/*",
-               "Condition": {
-                   "Null": {
-                       "aws:TagKeys": "true"
                    }
                }
            }
@@ -360,8 +350,6 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 
    *JSON*
 
-   Adapted (not in the official docs): a second `Deny` statement rejects `CreateTable` requests that carry no tag keys at all, because the first statement's `Null` condition is `false` for an untagged request and would let it through.
-
    ```json
    {
        "Version":"2012-10-17",
@@ -379,16 +367,6 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
                    },
                    "ForAllValues:StringNotEquals": {
                        "aws:TagKeys": "CostCenter"
-                   }
-               }
-           },
-           {
-               "Effect": "Deny",
-               "Action": "dynamodb:CreateTable",
-               "Resource": "arn:aws:dynamodb:*:*:table/*",
-               "Condition": {
-                   "Null": {
-                       "aws:TagKeys": "true"
                    }
                }
            }
@@ -440,8 +418,10 @@ An error occurred (AccessDeniedException) when calling the CreateTable operation
 
 ## Notes
 
-- Adapted from the official docs: the `put_item` / `scan` example in the PutItem step is corrected (missing comma, `client` renamed to `ddb_client`, typed attribute values for the low-level boto3 client).
-- Adapted from the official docs: both `aws:TagKeys` Deny policies gain a second statement denying `CreateTable` when no tag key is present (`Null` = `true`). With it, an untagged `create-table` is denied even when ABAC is not enabled, which differs from the "Without ABAC" description below the examples (written for the original single-statement policy).
+- Adapted from the official docs: the `put_item` / `scan` example in the PutItem step is corrected (missing comma after `TableName`, the undefined `client` renamed to `ddb_client`, and `Item` written as typed attribute values, which the low-level client's `put_item` requires; see https://docs.aws.amazon.com/boto3/latest/reference/services/dynamodb/client/put_item.html, retrieved 2026-12-08).
+- Corrected from the official docs: the source says "if the tag conditions don't match"; the Example 2 policy on this page allows `CreateTable` with `StringEquals` on `aws:RequestTag/Owner`, and the "With ABAC" text of the same example states that the request succeeds because the tag key-value pair `"Owner": "John"` is present in the request, so the action is allowed when the tag conditions match.
+- Corrected from the official docs: the source says "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html"; the same sentence elsewhere on this page links `AmazonDynamoDBReadOnlyAccess` to https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBReadOnlyAccess.html (the `ReadOnlyAccess` page is a different managed policy).
+- Caution: in Example 3, the `Deny` statement applies only when the request carries tag keys (`"Null": {"aws:TagKeys": "false"}`), so a `CreateTable` request with no tags at all is not denied by this policy (as the "Without ABAC" text on this page also describes). The policy is kept as written in the source; it does not by itself require the `CostCenter` tag on every new table.
 - `AmazonDynamoDBFullAccess` (attached to roles in two examples) is deprecated; `AmazonDynamoDBFullAccess_v2` replaces it. The source names the original policy and it is kept verbatim.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).

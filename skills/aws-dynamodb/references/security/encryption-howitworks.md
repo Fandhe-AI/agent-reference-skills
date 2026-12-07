@@ -95,16 +95,14 @@ For more information, see [enabling keys](https://docs.aws.amazon.com/kms/latest
 
 Amazon DynamoDB can't read your table data unless it has access to the KMS key stored in your AWS KMS account. DynamoDB uses envelope encryption and key hierarchy to encrypt data. Your AWS KMS encryption key is used to encrypt the root key of this key hierarchy. For more information, see [Envelope encryption](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#enveloping) in the *AWS Key Management Service Developer Guide*.
 
- DynamoDB doesn't call AWS KMS for every DynamoDB operation. DynamoDB caches the plaintext table key per caller and, when it gets a request for the cached key after five minutes of inactivity, sends a new request to AWS KMS to decrypt it.
-
-Adapted (not in the official docs): the sentence above follows `encryption-usagenotes.md` (inactivity-based refresh); the source text of this page says "The key is refreshed once every 5 minutes per caller with active traffic."
+ DynamoDB doesn't call AWS KMS for every DynamoDB operation. The key is refreshed once every 5 minutes per caller with active traffic.
 
 Make sure that you have configured the SDK to reuse connections. Otherwise, you will experience latencies from DynamoDB having to reestablish new AWS KMS cache entries for each DynamoDB operation. In addition, you might potentially have to face higher AWS KMS and CloudTrail costs. For example, to do this using the Node.js SDK, you can create a new HTTPS agent with `keepAlive` turned on. For more information, see [Configuring keepAlive in Node.js](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/node-reusing-connections.html) in the *AWS SDK for JavaScript Developer Guide*.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.howitworks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Source inconsistency: the source of this page says the key is "refreshed once every 5 minutes per caller with active traffic", while `encryption-usagenotes.md` (same guide) says DynamoDB sends a new request to AWS KMS when it gets a request for the cached table key "after five minutes of inactivity". The body above follows the inactivity-based wording of `encryption-usagenotes.md`; check the AWS KMS documentation for the exact refresh behavior.
+- Source inconsistency: the source of this page says the key is "refreshed once every 5 minutes per caller with active traffic", while `encryption-usagenotes.md` (same guide) says DynamoDB sends a new request to AWS KMS when it gets a request for the cached table key "after five minutes of inactivity". The body above keeps the wording of the source of this page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/encryption.usagenotes.html (retrieved 2026-12-02): a key policy for a customer managed key, the key type whose use by DynamoDB this page explains.
 - Corrected from the official docs: the source says "/kms/latest/developerguide/enabling-keys.html) and [ deleting keys.]( /kms/latest/developerguide/deleting-keys.html"; both links are relative to the site root, so they are written as absolute https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html and https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html URLs (same paths).
 

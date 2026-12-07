@@ -86,7 +86,7 @@ If Streams ABAC is enabled for your AWS account, the `DescribeStream` action com
 
 ## Notes
 
-- Adapted from the official docs: `aws dynamodb describe-stream` does not exist; `aws dynamodbstreams describe-stream` is used (see `references/api/dynamodb-streams/operations-1.md`). `$STREAM_ARN` is quoted as `"${STREAM_ARN}"`.
+- Adapted from the official docs: `aws dynamodb describe-stream` does not exist; `aws dynamodbstreams describe-stream` is used (`describe-stream` is a command of `aws dynamodbstreams`: https://docs.aws.amazon.com/cli/latest/reference/dynamodbstreams/describe-stream.html, retrieved 2026-12-08; see also `references/api/dynamodb-streams/operations-1.md`). `$STREAM_ARN` is quoted as `"${STREAM_ARN}"`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streams-abac-example-1.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/streams-abac-example-1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

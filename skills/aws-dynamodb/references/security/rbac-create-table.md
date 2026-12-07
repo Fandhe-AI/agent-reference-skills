@@ -14,8 +14,6 @@ The following example creates a table named {{MusicCollection}} using the `creat
 
 Remember to replace the {{italicized}} text with your resource-specific information.
 
-Adapted (not in the official docs): the policy `Action` list names `dynamodb:PutItem` (source: `dynamodb:DescribeTable`) to match the description above.
-
 ```
 aws dynamodb create-table \
     --table-name {{MusicCollection}} \
@@ -34,7 +32,7 @@ aws dynamodb create-table \
                     \"Action\": [
                         \"dynamodb:RestoreTableToPointInTime\",
                         \"dynamodb:GetItem\",
-                        \"dynamodb:PutItem\"
+                        \"dynamodb:DescribeTable\"
                     ],
                     \"Resource\": \"arn:aws:dynamodb:us-west-2:{{123456789012}}:table/{{MusicCollection}}\"
                 }
@@ -245,7 +243,7 @@ The following CloudFormation template creates a table with the [AWS::DynamoDB::G
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-create-table.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-create-table.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The policies on this page grant access to the placeholder principals (`{{John}}`, `{{username}}`) shown in the source; the CloudFormation example uses `"Resource": "*"` as written in the source. Narrow principals, actions and resources before you use them.
-- Adapted from the official docs: the CLI example's policy `Action` list uses `dynamodb:PutItem` instead of `dynamodb:DescribeTable` so it matches the description (RestoreTableToPointInTime, GetItem, PutItem).
+- Source inconsistency: the text before the CLI example says the policy allows `RestoreTableToPointInTime`, `GetItem`, and `PutItem`, but the policy in the command lists `dynamodb:RestoreTableToPointInTime`, `dynamodb:GetItem`, and `dynamodb:DescribeTable`. The command is kept as written in the source.
 - The templates and policies on this page are for AWS CloudFormation (see the aws-cloudformation skill); Google Cloud's IaC (gcp-iac) is a different product.
 
 ## Related
