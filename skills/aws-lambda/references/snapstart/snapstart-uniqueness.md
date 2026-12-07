@@ -21,21 +21,17 @@ The following examples demonstrate how to generate a UUID in the Event Function 
 **Example – Generating a unique ID in Event Function handler**  
 
 ```python
-import json
-import random
-import time
+import uuid
 
-unique_number = None
+unique_id = None
 
 def lambda_handler(event, context):
-    seed = int(time.time() * 1000) 
-    random.seed(seed)
-    global unique_number
-    if not unique_number:
-        unique_number = random.randint(1, 10000)
-        
-    print("Unique number: ", unique_number)
-    
+    global unique_id
+    if not unique_id:
+        unique_id = str(uuid.uuid4())
+
+    print("Unique ID: ", unique_id)
+
     return "Hello, World!"
 ```
 
@@ -106,6 +102,7 @@ To learn more about handling uniqueness with SnapStart, see [Starting up faster 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the Python example of generating a unique value in the handler used a millisecond timestamp as a random seed (two environments resumed from one snapshot can produce the same value, and the range is only 10,000 values); it now generates a UUID with `uuid.uuid4()` in the handler.
 - Dropped languages: Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.
 
