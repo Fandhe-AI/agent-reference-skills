@@ -113,11 +113,16 @@ Keep the following considerations in mind when you manage Lambda Managed Instanc
 
 #### Example: CloudFormation template
 
-The following CloudFormation template shows a blue/green deployment. It creates a capacity provider, a Lambda Managed Instances function, two published versions (each with its own function scaling configuration), and an alias named `production` that routes 90 percent of traffic to the stable version and 10 percent to the canary version. To promote the canary, set the alias `FunctionVersion` to the canary version and remove the `RoutingConfig`. To roll back, remove the `RoutingConfig` so that all traffic returns to the stable version. Replace the subnet, security group, role, and Amazon S3 values with your own.
+The following CloudFormation template shows a blue/green deployment. It creates a capacity provider, a Lambda Managed Instances function, a canary version published from the changed function, and an alias named `production` that routes 90 percent of traffic to an existing stable version and 10 percent to the canary version. `PublishVersion` does not create a new version when the code and configuration are unchanged, so the stable version is not published from the same function state: pass the number of the version that is already in service as the `StableVersionNumber` parameter, and update the function code or configuration before you deploy so that `CanaryVersion` publishes a new version. To promote the canary, set the alias `FunctionVersion` to the canary version and remove the `RoutingConfig`. To roll back, remove the `RoutingConfig` so that all traffic returns to the stable version. Replace the subnet, security group, role, and Amazon S3 values with your own.
 
 ```YAML
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Lambda Managed Instances blue/green deployment with a weighted alias
+
+Parameters:
+  StableVersionNumber:
+    Type: String
+    Description: Number of the already published version that keeps most of the traffic (for example 1)
 
 Resources:
   MyCapacityProvider:
@@ -151,16 +156,7 @@ Resources:
         LambdaManagedInstancesCapacityProviderConfig:
           CapacityProviderArn: !GetAtt MyCapacityProvider.Arn
 
-  # Stable version - receives the majority of traffic
-  StableVersion:
-    Type: AWS::Lambda::Version
-    Properties:
-      FunctionName: !Ref MyFunction
-      FunctionScalingConfig:
-        MinExecutionEnvironments: 10
-        MaxExecutionEnvironments: 50
-
-  # Canary version - receives a small percentage of traffic
+  # Canary version - published from the changed function, receives a small percentage of traffic
   CanaryVersion:
     Type: AWS::Lambda::Version
     Properties:
@@ -174,7 +170,7 @@ Resources:
     Properties:
       FunctionName: !Ref MyFunction
       Name: production
-      FunctionVersion: !GetAtt StableVersion.Version
+      FunctionVersion: !Ref StableVersionNumber
       RoutingConfig:
         AdditionalVersionWeights:
           - FunctionVersion: !GetAtt CanaryVersion.Version
@@ -276,6 +272,7 @@ new codedeploy.LambdaDeploymentGroup(this, 'CanaryDeployment', {
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
+- Adapted from the official docs: the stable version is referenced by number (`StableVersionNumber`) instead of being published from the same function state as the canary, because `PublishVersion` does not publish a new version when the code and configuration are unchanged.
 
 ## Related
 
