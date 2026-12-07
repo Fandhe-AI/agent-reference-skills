@@ -79,26 +79,6 @@ Lambda deletes an execution asynchronously:
 
 To find out who deleted an execution, turn on data event logging before the deletion happens. CloudTrail doesn't record calls made while logging is off.
 
-To log only deletions, and not every invoke and checkpoint, use an advanced event selector that filters on the event name. The following AWS CLI command logs only `DeleteDurableExecution` calls. Replace {{my-trail}} with the name of your trail.
-
-```bash
-aws cloudtrail put-event-selectors \
-   --trail-name {{my-trail}} \
-   --advanced-event-selectors '[{
-     "Name": "Log durable execution deletions",
-     "FieldSelectors": [
-       { "Field": "eventCategory", "Equals": ["Data"] },
-       { "Field": "resources.type", "Equals": ["AWS::Lambda::Function"] },
-       { "Field": "eventName", "Equals": ["DeleteDurableExecution"] }
-     ]
-   }]'
-```
-
-The selector has the following fields:
-- `eventCategory` – `Data` selects data events. Lambda logs durable execution operations as data events.
-- `resources.type` – `AWS::Lambda::Function`. CloudTrail lists the function that owns the execution as the resource.
-- `eventName` – The operations to log.
-
 For more information about advanced event selectors, see [Log data events for trails by using advanced event selectors](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html#creating-data-event-selectors-advanced) in the CloudTrail User Guide.
 
 The following example shows a CloudTrail log entry for a `DeleteDurableExecution` call. `userIdentity` shows who made the call, and `requestParameters` contains the ARN of the deleted execution.
@@ -158,7 +138,7 @@ To get notified when someone deletes an execution, create an Amazon EventBridge 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the `aws cloudtrail put-event-selectors` example is kept as in the source. The CloudTrail API Reference for PutEventSelectors (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html, retrieved 2026-12-07) states "If you apply AdvancedEventSelectors to a trail, any existing EventSelectors are overwritten." Check the trail's current event selector configuration before running the command on a trail that already logs management or other data events.
+- Omitted: the paragraph that starts "To log only deletions", its `aws cloudtrail put-event-selectors` example, and the list of the selector's fields. Running the example on an existing trail changes the trail's event selectors: the CloudTrail API Reference for PutEventSelectors (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html, retrieved 2026-12-07) states "If you apply AdvancedEventSelectors to a trail, any existing EventSelectors are overwritten." Keeping the existing selectors would need steps that are not in the source.
 - Caution: `aws lambda delete-durable-execution` permanently deletes the execution's data (history, checkpoint data, and input and output payloads), and the data cannot be retrieved afterward (as the page states). Check the execution ARN before running it, and grant `lambda:DeleteDurableExecution` only to principals that may remove execution data permanently.
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.
 
