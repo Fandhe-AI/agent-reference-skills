@@ -48,6 +48,10 @@ skills/google-antigravity/
   references/
     get-started/            # 34 ページ: overview, install-*, authenticate-*, models, plans, enterprise-*, cheatsheet-*, changelog-*
       README.md
+    app-agent/              # 33 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows ほか
+      README.md
+    ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
+      README.md
     learn/                  # 6 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, build-3d-browser-world
       README.md
 ```
@@ -70,6 +74,11 @@ skills/google-antigravity/
 | 4 サーフェス（App / CLI / IDE 拡張 / SDK）の全体像・Gemini 4 系モデル・料金プラン・FAQ を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | インストール・認証（Google ログイン / Gemini API キー / 企業 SSO）・チートシート・changelog を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | 企業向けのサインイン・モデル・ネットワーク・管理設定を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| App の artifacts・implementation plan・walkthrough・review changes・browser 操作を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| swarm / teamwork・fork・boost・sidecars・projects・dynamic workflows を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| remote agents・remote control・SSH・voice mode・Jupyter notebooks を設定したい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse / Android Studio の拡張を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
+| IDE 側の agent side panel・Tab (Supercomplete / Tab-to-Jump)・browser・ACP・allowlist / denylist を設定したい | ide | [references/ide/README.md](references/ide/README.md) |
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `app-agent`・`cli`・`customize`・`ide`・`migration`・`sdk`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://antigravity.google/docs を引く）: `cli`・`customize`・`migration`・`sdk`・`samples`・`scripts`。
