@@ -175,6 +175,7 @@ Powertools for AWS Lambda (TypeScript) is compatible with Lambda Managed Instanc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Caution: the comments "queries will collide" and "= BAD" in the shared `pg` `Client` example are the source's own; the page itself qualifies them with "Depending on the connection library used, this might not be concurrency safe." How a single shared connection handles concurrent queries (for example, whether it serializes them) is defined by the connection library, not by Lambda; check that library's documentation.
 - Omitted: the "Example: Propagating deadlines to downstream calls" paragraph and code, because a review raised as P0 that the example sets a timeout that does not keep the downstream call within the invocation deadline (Lambda Managed Instances does not stop the code at the deadline); making it do so would need code that is not in the source.
 
 ## Related
