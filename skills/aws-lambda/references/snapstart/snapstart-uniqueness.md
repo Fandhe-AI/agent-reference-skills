@@ -14,27 +14,6 @@ We recommend the following best practices to help you maintain uniqueness in you
 
 During the [initialization phase](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html#runtimes-lifecycle-ib) of your Event Function, avoid caching data that's intended to be unique, such as generating a unique ID for logging or setting seeds for random functions. Instead, we recommend that you generate unique data or set seeds for random functions inside your function handler—or use a [runtime hook](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks.html).
 
-The following examples demonstrate how to generate a UUID in the Event Function handler.
-
-#### Python
-
-**Example – Generating a unique ID in Event Function handler**  
-
-```python
-import uuid
-
-unique_id = None
-
-def lambda_handler(event, context):
-    global unique_id
-    if not unique_id:
-        unique_id = str(uuid.uuid4())
-
-    print("Unique ID: ", unique_id)
-
-    return "Hello, World!"
-```
-
 ### Use cryptographically secure pseudorandom number generators (CSPRNGs)
 
 When SnapStart is enabled, Lambda takes a snapshot of your function's execution environment including all application and system memory. This means the internal state of every random number generator (RNG) is preserved exactly as it was at snapshot time, along with any random bytes that your application or its dependencies have already generated and stored in memory buffers.
@@ -102,7 +81,7 @@ To learn more about handling uniqueness with SnapStart, see [Starting up faster 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the Python example of generating a unique value in the handler used a millisecond timestamp as a random seed (two environments resumed from one snapshot can produce the same value, and the range is only 10,000 values); it now generates a UUID with `uuid.uuid4()` in the handler.
+- Omitted: the example "Generating a unique ID in Event Function handler" (with its lead-in sentence) under "Avoid saving state that depends on uniqueness during initialization". The Python example seeds `random` with a millisecond timestamp and picks a number from 1 to 10,000, so execution environments can produce the same value, and it could not be fixed without writing code that is not in the source. The Java and .NET examples are dropped by the language decision below.
 - Dropped languages: Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.
 

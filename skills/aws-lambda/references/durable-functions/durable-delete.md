@@ -79,9 +79,7 @@ Lambda deletes an execution asynchronously:
 
 To find out who deleted an execution, turn on data event logging before the deletion happens. CloudTrail doesn't record calls made while logging is off.
 
-To log only deletions, and not every invoke and checkpoint, use an advanced event selector that filters on the event name. The following AWS CLI command logs only `DeleteDurableExecution` calls. Replace {{my-trail}} with the name of a dedicated trail.
-
-Adapted (not in the official docs): `put-event-selectors` replaces all existing event selectors on the trail, so use a dedicated trail, or first retrieve the current selectors with `aws cloudtrail get-event-selectors --trail-name {{my-trail}}` and include them in the new `--advanced-event-selectors` value.
+To log only deletions, and not every invoke and checkpoint, use an advanced event selector that filters on the event name. The following AWS CLI command logs only `DeleteDurableExecution` calls. Replace {{my-trail}} with the name of your trail.
 
 ```bash
 aws cloudtrail put-event-selectors \
@@ -160,7 +158,7 @@ To get notified when someone deletes an execution, create an Amazon EventBridge 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): `aws cloudtrail put-event-selectors` replaces the trail's existing selectors, so the audit example is described as being for a dedicated trail (or for merging with the selectors returned by `get-event-selectors`) to avoid dropping management or other data event logging.
+- Caution: the `aws cloudtrail put-event-selectors` example is kept as in the source. The CloudTrail API Reference for PutEventSelectors (https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html, retrieved 2026-12-07) states "If you apply AdvancedEventSelectors to a trail, any existing EventSelectors are overwritten." Check the trail's current event selector configuration before running the command on a trail that already logs management or other data events.
 - Caution: `aws lambda delete-durable-execution` permanently deletes the execution's data (history, checkpoint data, and input and output payloads), and the data cannot be retrieved afterward (as the page states). Check the execution ARN before running it, and grant `lambda:DeleteDurableExecution` only to principals that may remove execution data permanently.
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.
 

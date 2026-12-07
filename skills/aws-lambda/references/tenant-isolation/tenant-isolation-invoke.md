@@ -115,35 +115,10 @@ response = lambda_client.invoke(
 result = json.loads(response['Payload'].read())
 ```
 
-#### Node.js
-
-```javascript
-import { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';
-
-const client = new LambdaClient({});
-
-const command = new InvokeCommand({
-    FunctionName: '{{image-analysis}}',
-    TenantId: '{{blue}}',
-    Payload: JSON.stringify({
-        key1: 'value1',
-        key2: 'value2'
-    })
-});
-
-try {
-    const data = await client.send(command);
-    const result = JSON.parse(new TextDecoder().decode(data.Payload));
-    console.log(result);
-} catch (err) {
-    console.error(err);
-}
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/tenant-isolation-invoke.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/tenant-isolation-invoke.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the Node.js example used `require('aws-sdk')` (AWS SDK for JavaScript v2, end of support), whose Invoke does not accept `TenantId`; it now uses `LambdaClient` and `InvokeCommand` from `@aws-sdk/client-lambda` (SDK v3).
+- Omitted: the Node.js SDK example. It uses `require('aws-sdk')` (AWS SDK for JavaScript v2), whose Lambda API model (https://github.com/aws/aws-sdk-js/blob/master/apis/lambda-2015-03-31.min.json, retrieved 2026-12-07) has no `TenantId` member, so the `TenantId` parameter of the example is not accepted as written.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Corrected from the official docs: the source says "using the `X-Amzn-Tenant-Id` parameter"; the example request on the same page, the API Gateway section and the Smithy model (aws/api-models-aws commit 5f67801665323ce243c208079783ed895324e99a, Invoke `TenantId`, retrieved 2026-12-01) use the header `X-Amz-Tenant-Id`, so the header name was changed.
 - Caution: in the API Gateway examples the tenant ID is copied from a client request header or query parameter into `X-Amz-Tenant-Id`; Lambda uses the tenant identifier to serve invocations only from the specified end-user or tenant (see the tenant isolation page), so map only a value that your own API has authenticated, not a value a client can choose freely.
