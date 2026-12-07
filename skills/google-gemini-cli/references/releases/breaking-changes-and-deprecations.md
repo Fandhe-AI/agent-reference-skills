@@ -8,14 +8,15 @@ Cross-version collection of removed flags, deprecations, and changed defaults ta
 
 ## Signature / Usage
 
-Flags and settings named in removals, deprecations, and default changes:
+`--allowed-tools` is deprecated in favor of the policy engine (v0.30.0). A policy rule that allows a tool without confirmation looks like this; snippet taken from https://geminicli.com/docs/reference/policy-engine (Special syntax for MCP tools):
 
-```text
---all-files
---telemetry-*
---allowed-tools
-"skipNextSpeakerCheck": false
-/settings
+```toml
+# Allows the `search` tool on the `my-jira-server` MCP
+[[rule]]
+mcpName = "my-jira-server"
+toolName = "search"
+decision = "allow"
+priority = 200
 ```
 
 ## Notes

@@ -8,20 +8,17 @@ Release announcements for v0.4.0 (2025-09-01), v0.5.0 (2025-09-08), v0.6.0 (2025
 
 ## Signature / Usage
 
-Commands, flags, and settings introduced in these announcements:
+Run a custom slash command from the command line in non-interactive mode, as cited in these announcements:
+
+```bash
+gemini "/joke Chuck Norris"
+```
+
+Extension slash commands cited in these announcements, typed in the interactive session:
 
 ```text
 /deploy
 /security:analyze
-"useSmartEdit": true
-"skipNextSpeakerCheck": false
-"general": { "enablePromptCompletion": true }
---session-summary <path>
-"enableToolOutputTruncation": true
-"enforcedAuthType": "oauth-personal|gemini-api-key|…"
---output-format json
-"useWriteTodos": true
-gemini "/joke Chuck Norris"
 ```
 
 ## Notes

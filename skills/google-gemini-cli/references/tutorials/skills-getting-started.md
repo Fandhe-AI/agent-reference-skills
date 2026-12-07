@@ -62,7 +62,9 @@ fetch(url, { method: 'HEAD' })
 
 Verify discovery in an interactive session:
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 /skills list
 ```
 
@@ -88,6 +90,7 @@ Verify discovery in an interactive session:
   4. Frontmatter must include both `name:` and `description:` and must be the first thing in the file; a `SKILL.md` is silently skipped if either field is missing, the `---` delimiters are absent, or any text (an H1 title, a comment, even a blank line) precedes the opening `---`.
   5. The skill name comes from the `name:` field, not the directory name. The characters `: \ / < > * ? " |` in the name are replaced with `-`.
 - Gemini CLI Agent Skills are a separate system from Claude Code Agent Skills (anthropic-claude-code-extend), OpenAI Codex skills (openai-codex) and OpenCode skills (opencode-usage), although the `.agents/skills` alias path is shared by several tools.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/cli/tutorials/skills-getting-started (v0.72.1)
 
 ## Related

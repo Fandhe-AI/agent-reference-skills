@@ -8,11 +8,18 @@ Release announcements for v0.31.0 - v0.37.0: Gemini 3.1 Pro Preview, browser age
 
 ## Signature / Usage
 
-Command and tool names cited in these announcements:
+Example for Git worktree support (v0.36.0): enable the experimental feature in `settings.json`, then start a session in an isolated worktree. Snippets taken from https://geminicli.com/docs/cli/git-worktrees:
 
-```text
-copy
-SandboxManager
+```json
+{
+  "experimental": {
+    "worktrees": true
+  }
+}
+```
+
+```bash
+gemini --worktree feature-search
 ```
 
 ## Notes

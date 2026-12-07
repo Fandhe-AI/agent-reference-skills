@@ -8,15 +8,11 @@ Release announcements for v0.38.0 - v0.45.0: Chapters, context compression, pers
 
 ## Signature / Usage
 
-Commands and tool names cited in these announcements:
+Example for the streamlined Gemma local model setup with `gemini gemma` (v0.40.0). Snippet taken from https://geminicli.com/docs/core/gemma-setup (Quick start):
 
-```text
-/memory
-gemini gemma
-edit
-agent-tui
-tui-tester
-ContextManager
+```bash
+# One command does everything: downloads runtime, pulls model, configures settings, starts server
+gemini gemma setup
 ```
 
 ## Notes

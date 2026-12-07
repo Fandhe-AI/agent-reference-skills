@@ -8,20 +8,21 @@ Release announcements for v0.23.0 - v0.30.0: Agent Skills, hooks indicators, def
 
 ## Signature / Usage
 
-Commands and flags introduced in these announcements:
+Shell commands cited in these announcements:
 
-```text
+```bash
 npm install -g @google/gemini-cli@preview
 npx gemini-wrapped
+```
+
+Slash commands introduced in these announcements, typed in the interactive session:
+
+```text
 /logout
 /agents refresh
 /skills reload
-/skills install/uninstall
 /plan
-enter_plan_mode
 /rewind
---policy
---allowed-tools
 ```
 
 ## Notes

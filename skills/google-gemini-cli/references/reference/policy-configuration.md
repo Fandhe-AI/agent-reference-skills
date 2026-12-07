@@ -8,12 +8,18 @@ Policies are defined in `.toml` files. The CLI loads these files from Default, U
 
 ## Signature / Usage
 
-```text
-~/.gemini/policies/*.toml
-$WORKSPACE_ROOT/.gemini/policies/*.toml
-/etc/gemini-cli/policies
-/Library/Application Support/GeminiCli/policies
-C:\ProgramData\gemini-cli\policies
+Create the user policy directory if it doesn't exist; every `.toml` file in it is loaded. Snippet taken from https://geminicli.com/docs/reference/policy-engine (Quick start):
+
+macOS/Linux:
+
+```bash
+mkdir -p ~/.gemini/policies
+```
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\policies"
 ```
 
 ## Options / Props

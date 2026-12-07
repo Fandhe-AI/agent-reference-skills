@@ -8,11 +8,13 @@ Experimental feature currently under active development. The `tracker_*` tools a
 
 ## Signature / Usage
 
-Task state is stored in this directory:
+The agent calls these tools itself for multi-step requests; the source points to the Task planning tutorial for usage. That tutorial starts by asking for a plan; snippet taken from https://geminicli.com/docs/cli/tutorials/task-planning (How to ask for a plan):
 
 ```text
-.gemini/tmp/tracker/<session-id>
+I want to migrate this project from JavaScript to TypeScript. Please make a plan first.
 ```
+
+Task state is stored in the `.gemini/tmp/tracker/<session-id>` directory.
 
 ## Options / Props
 
@@ -33,7 +35,7 @@ Task state is stored in this directory:
 - **Dependencies:** Tasks can depend on other tasks, forming a directed acyclic graph (DAG). The agent must resolve dependencies before starting blocked tasks.
 - **Interaction:** Users can view the current state of the tracker by asking the agent to visualize it, or by running `gemini-cli` commands if implemented.
 - Use cases: coordinating multi-file refactoring projects; breaking down a mission into a hierarchy of epics and tasks; tracking bugs and feature requests within an active codebase; providing visibility into the agent's current focus and remaining work.
-- See the Task planning tutorial for usage details and migration from the legacy todo list.
+- See the Task planning tutorial for usage details and migration from the legacy todo list. The tutorial's walkthrough itself shows the legacy `write_todos` list; the source has no tracker-specific prompt example.
 - Gemini CLI's tracker is distinct from task tools of Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/tools/tracker (v0.72.1, retrieved 2026-12-07)
 

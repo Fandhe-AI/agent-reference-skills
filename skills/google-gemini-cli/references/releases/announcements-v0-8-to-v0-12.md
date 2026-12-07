@@ -8,15 +8,15 @@ Release announcements for v0.8.0 (2025-09-29), v0.9.0 (2025-10-06), v0.10.0 (202
 
 ## Signature / Usage
 
-Commands and flags introduced in these announcements:
+Install an extension from the shell, as cited in these announcements (replace the placeholder with a GitHub URL or a folder path):
 
 ```text
 gemini extensions install <github url|folder path>
-gemini extensions install|uninstall|link
-gemini extensions enable|disable
-gemini extensions list|update|new
-/extensions list|update
---output-format stream-json
+```
+
+Slash commands cited in these announcements, typed in the interactive session:
+
+```text
 /memory list
 /model
 ```

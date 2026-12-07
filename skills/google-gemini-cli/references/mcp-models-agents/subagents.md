@@ -14,7 +14,9 @@ Subagents are exposed to the main agent as a tool of the same name. When the mai
 
 Use the `@` symbol followed by the subagent's name at the beginning of your prompt to bypass the main agent's decision-making and go straight to a specialist. The CLI injects a system note that nudges the primary model to use that specific subagent tool immediately.
 
-```bash
+Adapted (not in the official docs): the fence language is changed from bash to text because these lines are typed into the interactive Gemini CLI session, not a shell.
+
+```text
 @codebase_investigator Map out the relationship between the AgentRegistry and the LocalAgentExecutor.
 ```
 
@@ -206,6 +208,7 @@ Subagents are enabled by default. To disable them, set `enableAgents` to `false`
 - Gemini CLI subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), and OpenCode agents (opencode-usage); formats, directories, and frontmatter differ.
 - Adapted from the official docs: the subagent policy example in the source uses `[[rules]]`, `name`, `description` and `action = "allow"`, and both policy examples omit `priority`. The policy engine reference (https://geminicli.com/docs/reference/policy-engine) documents `[[rule]]` tables with `decision` and a `priority` of 0 to 999. In v0.72.1 the TOML loader (`packages/core/src/policy/toml-loader.ts`, `PolicyFileSchema` / `PolicyRuleSchema`) reads only `rule` and `safety_checker` tables, requires `toolName`, `decision` and `priority` (a file that fails schema validation is skipped with a "Schema validation failed" error and the suggestion "Ensure all required fields (decision, priority) are present with correct types"), and silently drops unknown keys, so a `[[rules]]` table would load no rules.
 - Corrected from the official docs: `deny_message` is accepted by the v0.72.1 loader only as a deprecated snake_case alias of `denyMessage` (`toml-loader.ts`: `deny_message: z.string().optional(), // deprecated snake_case for backward compatibility`); the examples use the documented `denyMessage`.
+- Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/core/subagents (v0.72.1, retrieved 2026-12-07)
 
 ## Related

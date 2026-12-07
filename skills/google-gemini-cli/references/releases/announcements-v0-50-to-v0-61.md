@@ -8,12 +8,16 @@ Release announcements for v0.50.0, v0.52.0, v0.53.0, v0.54.0, v0.58.0, v0.59.0, 
 
 ## Signature / Usage
 
-Tool names cited in these announcements:
+Example of a trust setting: the Trusted Folders feature, which runs untrusted folders in a restricted "safe mode", is enabled in your user `settings.json`. Snippet taken from https://geminicli.com/docs/cli/trusted-folders:
 
-```text
-write_file
-replace
-mcpServers
+```json
+{
+  "security": {
+    "folderTrust": {
+      "enabled": true
+    }
+  }
+}
 ```
 
 ## Notes
@@ -64,6 +68,7 @@ PR/author citations from the source are omitted below; bullet text is taken from
 - **Core Security Hardening:** Prevented indirect prompt injection vulnerabilities via build file modifications and untrusted flags, while hardening filesystem boundaries and isolating runtime state.
 - **Agent Loop and Model Stability:** Ensured AgentLoopContext state preservation across spread operations and preserved explicit versioned Flash model IDs.
 - The Antigravity agent runner in v0.54.0 is part of the Gemini CLI repository's PR automation; the Antigravity product is covered by the google-antigravity skill.
+- The v0.59.0 announcement (fail-closed workspace trust, `mcpServers` filtered in restricted mode) does not name a setting; the source does not state that it is controlled by `security.folderTrust.enabled`, shown above.
 - Sandbox, workspace trust, and MCP here are Gemini CLI's own and are distinct from Claude Code, OpenAI Codex, and OpenCode equivalents.
 - Source: https://geminicli.com/docs/changelogs/ (v0.72.1, retrieved 2026-12-07)
 

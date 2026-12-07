@@ -8,13 +8,18 @@ Release announcements for v0.15.0, v0.16.0, v0.18.0, v0.19.0, v0.20.0, v0.21.0, 
 
 ## Signature / Usage
 
-Commands introduced or cited in these announcements:
+Extensions cited in these announcements, installed from the shell:
+
+```bash
+gemini extensions install https://github.com/gemini-cli-extensions/conductor
+gemini extensions install https://github.com/endorlabs/gemini-extension
+```
+
+Slash commands cited in these announcements, typed in the interactive session:
 
 ```text
 /extensions restart
 /stats
-gemini extensions install https://github.com/gemini-cli-extensions/conductor
-gemini extensions install https://github.com/endorlabs/gemini-extension
 /settings
 ```
 

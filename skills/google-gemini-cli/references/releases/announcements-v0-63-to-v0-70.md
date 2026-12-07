@@ -8,15 +8,22 @@ Release announcements for v0.63.0 - v0.70.0 (the latest announcement in the v0.7
 
 ## Signature / Usage
 
-Commands and flags introduced in these announcements:
+Example for standalone `theme.json` configurations (v0.69.0): `~/.gemini/theme.json` can define a single theme object or a map of named themes. Snippet taken from https://geminicli.com/docs/cli/themes (Standalone `theme.json` file):
 
-```text
-models
---list-models
-/stats heatmap
-theme.json
---userns=keep-id
-@file:line
+```json
+{
+  "custom-wallust": {
+    "name": "custom-wallust",
+    "type": "custom",
+    "background": {
+      "primary": "#181818"
+    },
+    "text": {
+      "primary": "#f0f0f0",
+      "secondary": "#a0a0a0"
+    }
+  }
+}
 ```
 
 ## Notes
