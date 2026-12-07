@@ -14,6 +14,8 @@ You can use Amazon Athena and AWS Quick to make dashboards and see AWS Config da
 
 You can use queries to pull important configurations like AWS account ID, Region, AWS X-Ray tracing configuration, VPC configuration, memory size, runtime, and tags. Here is a sample query you can use to pull this information from Athena:
 
+Adapted (not in the official docs): added the missing commas after the `version` and `vpcConfig` columns and added `item.tags AS tags` to the `unnested` CTE so that the `tags` column used in the final SELECT is defined.
+
 ```
 WITH unnested AS (
     SELECT
@@ -23,6 +25,7 @@ WITH unnested AS (
       item.resourceid AS resourceid,
       item.resourcename AS resourcename,
       item.configuration AS configuration,
+      item.tags AS tags,
       json_parse(item.configuration) AS lambda_json
     FROM
       default.aws_config_configuration_snapshot,
@@ -39,8 +42,8 @@ WITH unnested AS (
     resourcename as FunctionName,
     json_extract_scalar(lambda_json, '$.memorySize') AS memory_size,
     json_extract_scalar(lambda_json, '$.timeout') AS timeout,
-    json_extract_scalar(lambda_json, '$.runtime') AS version
-    json_extract_scalar(lambda_json, '$.vpcConfig.SubnetIds') AS vpcConfig
+    json_extract_scalar(lambda_json, '$.runtime') AS version,
+    json_extract_scalar(lambda_json, '$.vpcConfig.SubnetIds') AS vpcConfig,
     json_extract_scalar(lambda_json, '$.tracingConfig.mode') AS tracingConfig
   FROM
     unnested
@@ -105,6 +108,7 @@ In conclusion, while tools and technologies provide robust capabilities to detec
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 6 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Corrected from the official docs: the source query lacks commas after the `version` and `vpcConfig` columns and does not project `tags` in the CTE; both were fixed (see the Adapted line above the query).
 - Mechanical change (MD051): the in-page fragment links (`#governance-observability-addressing`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html#<fragment>); the wording is unchanged.
 
 ## Related

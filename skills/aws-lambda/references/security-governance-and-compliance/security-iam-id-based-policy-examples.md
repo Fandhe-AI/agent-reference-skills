@@ -74,7 +74,7 @@ This example shows how you might create a policy that allows IAM users to view t
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the Topics link list (page navigation).
-- The `"Resource": "*"` in the `NavigateInConsole` statement is intentionally broad; it must be narrowed to specific resources for real use.
+- The `"Resource": "*"` in the `NavigateInConsole` statement is intentionally broad because actions such as `iam:ListUsers` and `iam:ListPolicies` do not support resource-level permissions; restrict only the actions that do.
 
 ## Related
 

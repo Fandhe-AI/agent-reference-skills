@@ -123,7 +123,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/security_iam_id-
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/security-iam.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/security_iam_id-based-policy-examples.html (retrieved 2026-12-02): an identity-based IAM policy example (identity-based policies are the subject of this page).
-- The `"Resource": "*"` in the borrowed policy (the `NavigateInConsole` statement) is intentionally broad; it must be narrowed to specific resources for real use.
+- The `"Resource": "*"` in the borrowed policy (the `NavigateInConsole` statement) is intentionally broad because actions such as `iam:ListUsers` and `iam:ListPolicies` do not support resource-level permissions; restrict only the actions that do.
 - Distance: IAM Identity Center and federation as described here concern AWS only; for GitHub OIDC see the github-docs skill, and for identity-provider setup of other platforms see anthropic-admin-platform and openai-platform-ops.
 
 ## Related

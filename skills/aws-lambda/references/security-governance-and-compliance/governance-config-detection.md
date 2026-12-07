@@ -24,16 +24,18 @@ rule name when condition { assertion }
 
 Below is a sample rule that checks to ensure that a layer is not set to an old layer version:
 
+Adapted (not in the official docs): removed `some` from the assertion so that every layer ARN is checked; with `some`, a function that uses both the old layer and another layer passes.
+
 ```
 rule desiredlayer when configuration.layers !empty {
-    some configuration.layers[*].arn != CONFIG_RULE_PARAMETERS.OldLayerArn
+    configuration.layers[*].arn != CONFIG_RULE_PARAMETERS.OldLayerArn
 }
 ```
 
 Let's understand the rule syntax and structure:
 - **Rule name:** The name of the rule in the provided example is `desiredlayer`.
 - **Condition:** This clause specifies the condition under which the rule should be checked. In the provided example, the condition is `configuration.layers !empty`. This means the resource should be evaluated only when the `layers` property in the configuration isn't empty.
-- **Assertion:** After the `when` clause, an assertion determines what the rule checks. The assertion `some configuration.layers[*].arn != CONFIG_RULE_PARAMETERS.OldLayerArn` checks if any of the Lambda layer ARNs do not match the `OldLayerArn` value. If they do not match, the assertion is true and the rule passes; otherwise, it fails.
+- **Assertion:** After the `when` clause, an assertion determines what the rule checks. The assertion `configuration.layers[*].arn != CONFIG_RULE_PARAMETERS.OldLayerArn` checks that none of the Lambda layer ARNs matches the `OldLayerArn` value. If none matches, the assertion is true and the rule passes; otherwise, it fails.
 
 `CONFIG_RULE_PARAMETERS` is a special set of parameters that is configured with the AWS Config rule. In this case, `OldLayerArn` is a parameter inside `CONFIG_RULE_PARAMETERS`. This allows users to provide a specific ARN value that they consider old or deprecated, and then the rule checks if any Lambda functions are using this old ARN.
 
@@ -85,6 +87,7 @@ You can now optionally pair your layer version rule that you created in [phase 1
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 3 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Corrected from the official docs: the source sample uses `some configuration.layers[*].arn != ...`, which passes when at least one layer differs from `OldLayerArn`, so a function that mixes the old layer with another layer is not flagged; the `some` keyword was removed here and the description of the assertion was changed to match.
 - Mechanical change (MD051): the in-page fragment links (`#governance-config-detective-implement`, `#governance-config-detective-identify`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html#<fragment>); the wording is unchanged.
 
 ## Related

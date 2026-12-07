@@ -32,7 +32,7 @@ To exclude a Lambda function from standard scanning, tag the function with the f
 
 To exclude a Lambda function from code scans, tag the function with the following key-value pair:
 - `Key:InspectorCodeExclusion`
-- `Value:``LambdaCodeScanning`
+- `Value:LambdaCodeScanning`
 
 For example, as shown in following image, Amazon Inspector automatically detects vulnerabilities and categorizes the findings of type **Code Vulnerability**, which indicates that the vulnerability is in the code of the function, and not in one of the code-dependent libraries. You can check these details for a specific function or multiple functions at once.
 
