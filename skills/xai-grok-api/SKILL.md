@@ -55,7 +55,7 @@ skills/xai-grok-api/
       README.md
     media/                        # 25 ページ: image 理解 / 生成 / 編集、video 生成 / 編集 / 延長、Files 連携、Voice (Speech to Speech / TTS / STT / Custom voices)
       README.md
-    rest-api/                     # 32 / 99 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    rest-api/                     # 89 / 99 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
 ```
 
