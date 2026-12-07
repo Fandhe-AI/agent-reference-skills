@@ -40,6 +40,8 @@ exit 0
 
 Dynamic context injection (`.gemini/hooks/inject-context.sh`):
 
+Adapted (not in the official docs): the JSON is built with `jq -n --arg` instead of a heredoc that expands `$context` unescaped, so quotes, backslashes, and newlines in commit subjects cannot produce invalid JSON.
+
 ```bash
 #!/usr/bin/env bash
 
@@ -47,14 +49,12 @@ Dynamic context injection (`.gemini/hooks/inject-context.sh`):
 context=$(git log -5 --oneline 2>/dev/null || echo "No git history")
 
 # Return as JSON
-cat <<EOF
-{
-  "hookSpecificOutput": {
-    "hookEventName": "BeforeAgent",
-    "additionalContext": "Recent commits:\n$context"
+jq -n --arg context "$context" '{
+  hookSpecificOutput: {
+    hookEventName: "BeforeAgent",
+    additionalContext: ("Recent commits:\n" + $context)
   }
-}
-EOF
+}'
 ```
 
 RAG-based tool filtering (`.gemini/hooks/filter-tools.js`):
@@ -137,8 +137,10 @@ main().catch((err) => {
 
 ## Notes
 
+- In `filter-tools.js`, `process.exit(1)` on an unexpected error is a non-fatal warning (exit codes other than `0` and `2`), so the CLI continues; it does not block the request.
 - The secret-blocking example uses Exit Code 0 to provide a structured denial message to the agent.
 - Union Aggregation Strategy: `BeforeToolSelection` combines the results of all matching hooks. With multiple filtering hooks, the agent receives the union of all whitelisted tools. Only `mode: "NONE"` overrides other hooks to disable all tools.
+- Adapted from the official docs: the context-injection example expands the `git log` output into a heredoc JSON string without escaping, so a commit subject containing `"` or `\` (and the line breaks of the multi-line output) makes the hook print invalid JSON; the example builds the JSON with `jq -n --arg` (requires `jq`).
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
 - Source: https://geminicli.com/docs/hooks/writing-hooks (v0.72.1, retrieved 2026-12-07)
 

@@ -163,6 +163,8 @@ console.log(JSON.stringify({ decision: 'allow' }));
 
 `record.js`:
 
+Adapted (not in the official docs): creates `.gemini/memory/` with `fs.mkdirSync(..., { recursive: true })` before appending, so the first write does not fail with `ENOENT`.
+
 ```javascript
 #!/usr/bin/env node
 const fs = require('fs');
@@ -175,6 +177,7 @@ const logFile = path.join(
   '.gemini/memory/session.jsonl',
 );
 
+fs.mkdirSync(path.dirname(logFile), { recursive: true });
 fs.appendFileSync(
   logFile,
   JSON.stringify({
@@ -221,6 +224,7 @@ console.error('Consolidating memories for session end...');
 ## Notes
 
 - Architecture: (1) SessionStart: load project memories. (2) BeforeAgent: inject memories into context. (3) BeforeToolSelection: filter tools based on intent. (4) BeforeTool: scan for secrets. (5) AfterModel: record interactions. (6) AfterAgent: validate final response quality (retry). (7) SessionEnd: consolidate memories.
+- Adapted from the official docs: `record.js` appends to `.gemini/memory/session.jsonl` without creating `.gemini/memory/`, which throws `ENOENT` on the first run; the example creates the directory first. The log stores full model requests and responses, so keep it out of version control.
 - For brevity, the scripts use `console.error` for logging and standard `console.log` for JSON output. The official page does not show a `rag-filter.js` script; the tool-filtering pattern is in [hooks-examples.md](./hooks-examples.md).
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
 - Source: https://geminicli.com/docs/hooks/writing-hooks (v0.72.1, retrieved 2026-12-07)

@@ -10,6 +10,8 @@ Hooks around the agent turn: prompt validation/context injection before planning
 
 Snippet taken from https://geminicli.com/docs/hooks/writing-hooks
 
+Adapted (not in the official docs): the JSON is built with `jq -n --arg` instead of a heredoc that expands `$context` unescaped, so quotes, backslashes, and newlines in commit subjects cannot produce invalid JSON.
+
 ```bash
 #!/usr/bin/env bash
 
@@ -17,14 +19,12 @@ Snippet taken from https://geminicli.com/docs/hooks/writing-hooks
 context=$(git log -5 --oneline 2>/dev/null || echo "No git history")
 
 # Return as JSON
-cat <<EOF
-{
-  "hookSpecificOutput": {
-    "hookEventName": "BeforeAgent",
-    "additionalContext": "Recent commits:\n$context"
+jq -n --arg context "$context" '{
+  hookSpecificOutput: {
+    hookEventName: "BeforeAgent",
+    additionalContext: ("Recent commits:\n" + $context)
   }
-}
-EOF
+}'
 ```
 
 ## Options / Props
@@ -57,6 +57,7 @@ Exit Code 2 (Retry): rejects the response and triggers an automatic retry turn u
 
 ## Notes
 
+- Adapted from the official docs: the context-injection example expands the `git log` output into a heredoc JSON string without escaping, so a commit subject containing `"` or `\` (and the line breaks of the multi-line output) makes the hook print invalid JSON; the example builds the JSON with `jq -n --arg` (requires `jq`).
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
 - Source: https://geminicli.com/docs/hooks/reference (v0.72.1, retrieved 2026-12-07)
 

@@ -102,6 +102,7 @@ git add .gemini/settings.json
 
 ## Notes
 
+- The "Start simple" hook appends the raw hook input to `.gemini/hook-inputs.log`; the input can contain prompts, file contents, and secrets passed to tools. Use it only while exploring, delete the log afterwards, and do not commit it (the `.gitignore` example above does not list it).
 - Begin with basic logging hooks before implementing complex logic.
 - The `description` field is displayed in the `/hooks panel` UI and helps diagnose issues. Add comments in hook scripts explaining performance expectations and dependencies.
 - Windows note: PowerShell scripts (`.ps1`) don't use `chmod`, but you may need an execution policy that allows them to run (for example, `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`).

@@ -81,8 +81,10 @@ fi
 
 Debug available variables:
 
+Adapted (not in the official docs): the source writes the full `env` output (names and values, including API keys and tokens) to `.gemini/hook-env.log`; the example writes only the names of the exported variables (bash builtin `compgen -e`), never their values.
+
 ```bash
-env > .gemini/hook-env.log
+compgen -e | sort > .gemini/hook-env.log
 ```
 
 ## Notes
@@ -91,6 +93,8 @@ env > .gemini/hook-env.log
 - Hook timing out: the default is 60000ms (1 minute); increase it in `settings.json`; move heavy processing to background tasks or use caching.
 - Environment variables not available: check the variable is set and debug the available variables.
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage).
+- Adapted from the official docs: the source debugs environment variables with `env > .gemini/hook-env.log`, which stores every variable value (including `GEMINI_API_KEY` and other tokens) in plain text; the example lists variable names only. Delete `.gemini/hook-env.log` after debugging and do not commit it.
+- In the validation examples above, `exit 1` is a non-blocking warning (the CLI continues); a hook that must block the action exits `2` with the reason on `stderr`, or exits `0` with `{"decision": "deny", "reason": "..."}`.
 - Source inconsistency: the disabled-list example uses `hooks.disabled`, while the configuration reference (https://geminicli.com/docs/reference/configuration) defines the list of disabled hooks as `hooksConfig.disabled` and uses `hooks` for the per-event hook arrays. The example is reproduced as written in the source.
 - Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
 

@@ -8,11 +8,15 @@ Keep hooks fast, cache expensive work, choose the right event, and filter with m
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the source shows the sequential and the parallel form in one block, which declares `data1` and `data2` twice (a `SyntaxError`); the two forms are split into separate blocks.
+
 ```javascript
 // Sequential operations are slower
 const data1 = await fetch(url1).then((r) => r.json());
 const data2 = await fetch(url2).then((r) => r.json());
+```
 
+```javascript
 // Prefer parallel operations for better performance
 // Start requests concurrently
 const p1 = fetch(url1).then((r) => r.json());
@@ -79,6 +83,7 @@ Matcher filtering:
 ## Notes
 
 - Hooks run synchronously, so slow hooks delay the agent loop.
+- Adapted from the official docs: the sequential and parallel `fetch` examples are one block in the source and redeclare `data1` / `data2`; they are shown as two blocks, each a fragment inside an `async` function (or an ES module, for top-level `await`).
 - Cache especially for hooks that run frequently (like `BeforeTool` or `AfterModel`).
 - `AfterAgent` fires once per turn after the model finishes its final response (quality validation, retries, final logging). `AfterModel` fires after every chunk of LLM output (real-time redaction, PII filtering, monitoring). If you only need the final completion, use `AfterAgent`.
 - Instead of matching all tools with `*`, specify only the tools you need; this saves the overhead of spawning a process for irrelevant events.
