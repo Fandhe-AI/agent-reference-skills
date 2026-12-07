@@ -94,6 +94,7 @@ You mount your file system using the mount helper, which always encrypts data in
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: `kms:ReEncrypt` in the permission list is not an IAM action name; the actual KMS actions are `kms:ReEncryptFrom` and `kms:ReEncryptTo` (or `kms:ReEncrypt*`), as written in `s3-files-prereq-policies.md`. The source text is kept as published.
 
 ## Related
 

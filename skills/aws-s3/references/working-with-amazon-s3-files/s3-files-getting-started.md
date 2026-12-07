@@ -151,6 +151,7 @@ You can then go to your S3 bucket and check that the directory `test-directory` 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-getting-started.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `aws s3files get-file-system` command shown under "If you don't have your file system ID" requires `--file-system-id`, so it cannot be used to look the ID up. Use `aws s3files list-file-systems --region {{aws-region}}` to list file systems and read their IDs; the source text is kept as published.
 
 ## Related
 
