@@ -21,7 +21,8 @@ AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。DynamoDB 本体（`
 - 収録済み（ガイド第 7 部）: PartiQL のトランザクション・バッチ・IAM ポリシー・関数（attribute_type / contains / size）・演算子、bulk put items（performance tier・入力形式・実行・出力と reconciliation・考慮事項とクォータ・ベストプラクティス）、secondary indexes（GSI・multi-attribute keys・オンライン操作と index key violation の検出・LSI）
 - 収録済み（ガイド第 8 部）: ベクトルインデックス（概要・要件・セキュリティ・作成 / 検索・SearchConditionExpression・チュートリアル・同期・ベストプラクティス・ストレージ・容量監視・トラブルシューティング・グローバルテーブル）、トランザクション（TransactWriteItems / TransactGetItems・分離レベル・IAM・例）
 - 収録済み（ガイド第 9 部）: CDC の概要（Kinesis Data Streams と DynamoDB Streams の比較）、Kinesis Data Streams（入門・shard と metrics・IAM）、DynamoDB Streams（endpoint・有効化・TTL・タグ付け）、Kinesis adapter と KCL 1.x → 3.5.x+ の移行（rollback / rollforward・single table format・timestamp）、Lambda トリガー（チュートリアル 2 件・ベストプラクティス）、Apache Flink
-- 未収録: Developer Guide の残り（DAX・データモデリング・NoSQL Workbench・バックアップ・セキュリティ・監視・ベストプラクティス等）
+- 収録済み（ガイド第 10 部）: DAX の仕組み（How it works・item cache / query cache・write-through）・cluster の構成要素・作成（console / AWS CLI / IPv6）・整合性モデル・DAX client（EC2 の準備・IAM ユーザーとポリシー・Node.js / Go / Python のサンプルと client 設定・既存アプリの改修）・cluster 管理・監視ツールと CloudWatch メトリクス
+- 未収録: Developer Guide の残り（DAX のアクセス制御・暗号化・アラーム・CloudTrail・サイジング等の後続分、データモデリング・NoSQL Workbench・バックアップ・セキュリティ・監視・ベストプラクティス等）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 `dynamodb:` プレフィックスの IAM ページは、`dynamodb`（本体）と `dynamodbstreams`（Streams）の両 SDK クライアントの operation を対応表に載せる（末尾の表の「SDK client」列）。
@@ -45,6 +46,7 @@ skills/aws-dynamodb/
     working-with-bulk-put-items/  # 手書きガイド: bulk put items・secondary indexes（GSI・multi-attribute keys・オンライン操作・LSI）（README + 14 ページ）
     working-with-vector-indexes/  # 手書きガイド: ベクトルインデックス（SearchVectors・SearchConditionExpression・容量監視）・トランザクション（README + 12 ページ）
     working-with-streams/         # 手書きガイド: CDC・Kinesis Data Streams・DynamoDB Streams・Kinesis adapter と KCL 移行・Lambda トリガー・Flink（README + 17 ページ）
+    in-memory-acceleration-with-dax/ # 手書きガイド: DAX の仕組み・cluster の作成と管理・整合性・DAX client（Node.js / Go / Python）・監視とメトリクス（README + 27 ページ）
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       dax/                        # README（operation 一覧）・operations-1.md・shapes-1.md
@@ -70,7 +72,7 @@ skills/aws-dynamodb/
 - DAX の operation（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）→ `references/api/dax/README.md` から `operations-1.md` のアンカーへ。型は `dax/shapes-1.md`。CLI 名は `aws dax ...`、boto3 の client は `dax`。各 operation の `IAM actions` 行に `dax:` アクションが載る（CreateCluster には `iam:PassRole` も付く）。`dax:` のアクション・リソース型・condition key は `references/iam-actions/dax.md`
 - DynamoDB 本体のデータ型（`AttributeValue`・`KeySchemaElement`・`TableDescription`・`GlobalSecondaryIndex` 等）→ `references/api/dynamodb/README.md` から `shapes-1.md` / `shapes-2.md` へ。本体 operation の入力・出力・エラーは同 README から `operations-1.md` / `operations-2.md` のアンカーへ（CLI は `aws dynamodb ...`、boto3 client は `dynamodb`、HTTP は `awsJson1_0` の `X-Amz-Target`）。一部 operation の `IAM actions` 行には `dax:` アクションも併記される
 - IAM ポリシーに書くアクション名（`dynamodb:GetItem`・`dynamodb:GetRecords` 等）・リソース ARN（table / index / stream）・condition key → `references/iam-actions/dynamodb.md`
-- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータの account ID はプレースホルダーに置換）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
+- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`・`in-memory-acceleration-with-dax/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータの account ID はプレースホルダーに置換）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
 - `Generated example (not in the official docs)` は、モデルから組み立てた要求行（値を含まない）の注記。`dax/operations-1.md` のみにある（本体 operation の JSON 例はモデルの `smithy.api#examples` を verbatim）
 - `not listed` は operation に対応する IAM アクションがドキュメントに無いことを示す
 
@@ -88,6 +90,7 @@ skills/aws-dynamodb/
 | bulk put items（S3 から既存テーブルへの一括書き込み・performance tier・入力形式・実行・出力・クォータ・ベストプラクティス）、secondary indexes（GSI・multi-attribute keys・オンライン操作・index key violation・LSI）を知りたい | working-with-bulk-put-items | [references/working-with-bulk-put-items/README.md](references/working-with-bulk-put-items/README.md) |
 | ベクトルインデックス（SearchVectors・vector index の作成 / 削除・SearchConditionExpression・容量監視・トラブルシューティング）、トランザクション（TransactWriteItems / TransactGetItems・ClientRequestToken・分離レベル・`dynamodb:EnclosingOperation`）を知りたい | working-with-vector-indexes | [references/working-with-vector-indexes/README.md](references/working-with-vector-indexes/README.md) |
 | Streams による変更データキャプチャ（Kinesis Data Streams と DynamoDB Streams の比較・Kinesis への streaming・shard と metrics・IAM）、DynamoDB Streams（endpoint・有効化・TTL・タグ付け）、Kinesis adapter と KCL 1.x → 3.5.x+ の移行（rollback / rollforward・single table format・timestamp）、Lambda トリガー（フィルタ・チュートリアル）、Apache Flink を知りたい | working-with-streams | [references/working-with-streams/README.md](references/working-with-streams/README.md) |
+| DAX（DynamoDB Accelerator）の仕組み（item cache / query cache・write-through）・cluster の構成要素と作成（console / AWS CLI / IPv6）・整合性モデル・DAX client（EC2 準備・IAM・Node.js / Go / Python のサンプルと client 設定）・cluster 管理・監視メトリクスを知りたい | in-memory-acceleration-with-dax | [references/in-memory-acceleration-with-dax/README.md](references/in-memory-acceleration-with-dax/README.md) |
 | API 一覧から operation（DescribeStream・GetRecords・CreateCluster・GetItem 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | Streams の GetRecords / GetShardIterator / DescribeStream / ListStreams の入力・出力・エラー・boto3 / CLI 名、StreamRecord・StreamViewType 等の型を知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
 | DAX の operation（CreateCluster・DescribeClusters・UpdateCluster 等）の入力・出力・エラー・boto3 / CLI 名・IAM アクション、Cluster・ParameterGroup 等の型を知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
@@ -112,8 +115,8 @@ skills/aws-dynamodb/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（手書きガイドの `references/overview/`・`references/getting-started-with-dynamodb/`・`references/how-it-works/`・`references/dynamodb-throughput-capacity/`・`references/working-with-tables/`・`references/working-with-global-tables/`・`references/working-with-items/`・`references/working-with-bulk-put-items/`・`references/working-with-vector-indexes/`・`references/working-with-streams/`、`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（手書きガイド 10 カテゴリのコードと `references/iam-actions/` のポリシー例）は MIT-0
+- AWS ドキュメントの本文由来の内容（手書きガイドの `references/overview/`・`references/getting-started-with-dynamodb/`・`references/how-it-works/`・`references/dynamodb-throughput-capacity/`・`references/working-with-tables/`・`references/working-with-global-tables/`・`references/working-with-items/`・`references/working-with-bulk-put-items/`・`references/working-with-vector-indexes/`・`references/working-with-streams/`・`references/in-memory-acceleration-with-dax/`、`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（手書きガイド 11 カテゴリのコードと `references/iam-actions/` のポリシー例）は MIT-0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
