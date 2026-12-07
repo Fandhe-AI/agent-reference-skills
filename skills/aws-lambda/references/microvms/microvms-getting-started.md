@@ -196,7 +196,7 @@ aws lambda-microvms create-microvm-auth-token \
   --allowed-ports '[{"allPorts":{}}]'
 ```
 
-The response includes a token in the `authToken` field. Use it to send a request to your running application:
+The response includes the token at the key `X-aws-proxy-auth` of the `authToken` map. Use it to send a request to your running application:
 
 ```bash
 curl https://mvm-01234567-abcd-ef01-2345-6789abcdef01.lambda-microvm.{{us-east-1}}.on.aws/ \
@@ -228,6 +228,7 @@ aws lambda-microvms terminate-microvm \
 - The tutorial's bucket and role policies use placeholders such as `<your-bucket-name>`; replace them with your own values and keep the build role limited to the bucket you use.
 - Corrected from the official docs: the source says "`ecr:GetAuthorizationToken` and `ecr:BatchGetImage`"; the build role policy for a private ECR image on https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html (retrieved 2026-12-02) lists `ecr:GetAuthorizationToken`, `ecr:BatchCheckLayerAvailability`, `ecr:GetDownloadUrlForLayer`, and `ecr:BatchGetImage`.
 - Adapted (not in the official docs): the `get-microvm-image` response example uses the field names `imageName` and `imageVersion`; the `GetMicrovmImage` output in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) has `name` and `latestActiveImageVersion` instead.
+- Corrected from the official docs: the source says "a token in the `authToken` field"; the `CreateMicrovmAuthToken` response in the Lambda MicroVMs API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json, retrieved 2026-12-08) defines `authToken` as a map and says to use the value at the key "X-aws-proxy-auth" as the header value.
 
 ## Related
 
