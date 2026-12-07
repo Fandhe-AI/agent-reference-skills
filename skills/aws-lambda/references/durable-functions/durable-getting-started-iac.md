@@ -47,7 +47,7 @@ Resources:
       Code:
         ZipFile: |
           // Your durable function code here
-          export const handler = async (event, context) => {
+          exports.handler = async (event, context) => {
             return { statusCode: 200 };
           };
       DurableConfig:
@@ -107,7 +107,7 @@ export class DurableFunctionStack extends cdk.Stack {
       handler: 'index.handler',
       code: lambda.Code.fromAsset('lambda'),
       functionName: 'myDurableFunction',
-      durableConfig: { executionTimeout: Duration.hours(1), retentionPeriod: Duration.days(30) },
+      durableConfig: { executionTimeout: cdk.Duration.hours(1), retentionPeriod: cdk.Duration.days(30) },
     });
 
     // Create version and alias
@@ -130,6 +130,7 @@ export class DurableFunctionStack extends cdk.Stack {
 
 ```python
 from aws_cdk import (
+    Duration,
     Stack,
     aws_lambda as lambda_,
     aws_iam as iam,
@@ -148,7 +149,10 @@ class DurableFunctionStack(Stack):
             handler='index.handler',
             code=lambda_.Code.from_asset('lambda'),
             function_name='myDurableFunction',
-            durable_execution={execution_timeout: Duration.hours(1), retention_period: Duration.days(30)}
+            durable_config=lambda_.DurableConfig(
+                execution_timeout=Duration.hours(1),
+                retention_period=Duration.days(30)
+            )
         )
 
         # Add durable execution managed policy for checkpoint permissions
@@ -268,6 +272,7 @@ resource "aws_lambda_function" "durable_function" {
   runtime       = "nodejs22.x"
   timeout       = 30
   memory_size   = 512
+  publish       = true
 
   durable_config {
     execution_timeout = 900
@@ -275,7 +280,7 @@ resource "aws_lambda_function" "durable_function" {
   }
 }
 
-# Publish a version
+# Alias pointing at the published version
 resource "aws_lambda_alias" "prod" {
   name             = "prod"
   function_name    = aws_lambda_function.durable_function.function_name
@@ -418,6 +423,7 @@ Include the durable execution SDK in your deployment package. For Node.js, insta
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-iac.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-iac.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distance: CloudFormation and AWS SAM templates are also covered by the aws-cloudformation skill and CDK constructs by the aws-cdk skill; Google Cloud infrastructure as code is in gcp-iac. CDK for Terraform is out of scope.
+- Corrected from the official docs: the CloudFormation inline `Code.ZipFile` used ES module `export const handler`, which fails as `index.js` (CommonJS); `exports.handler` is used. The TypeScript CDK example used `Duration` without importing it; `cdk.Duration` is used. The Python CDK example used the invalid `durable_execution={execution_timeout: ...}` with undefined names; it now passes `durable_config=lambda_.DurableConfig(...)` and imports `Duration` from `aws_cdk`. The Terraform example lacked `publish = true`, so `version` resolved to `$LATEST`, which an alias cannot reference.
 
 ## Related
 

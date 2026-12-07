@@ -75,6 +75,8 @@ The intermediary function pattern uses three components:
 
 The intermediary function receives the entire event from the event source mapping and invokes the durable function asynchronously. Use the execution name parameter to ensure idempotent execution starts, preventing duplicate processing if the event source mapping retries:
 
+Adapted (not in the official docs): the execution name is derived from the stable `messageId` values of the batch and passed as `DurableExecutionName`; the whole event is forwarded as the payload.
+
 ##### TypeScript
 
 ```typescript
@@ -85,16 +87,19 @@ import { createHash } from 'crypto';
 const lambda = new LambdaClient({});
 
 export const handler = async (event: SQSEvent) => {
+  // Stable key: the same batch always yields the same execution name
+  const executionName = createHash('sha256')
+    .update(event.Records.map((r) => r.messageId).sort().join(','))
+    .digest('hex');
+
   // Invoke durable function asynchronously with execution name
   await lambda.send(new InvokeCommand({
     FunctionName: 'arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
     InvocationType: 'Event',
-    Payload: JSON.stringify({
-      executionName: event.Name,
-      event: event
-    })
+    DurableExecutionName: executionName,
+    Payload: JSON.stringify({ event })
   }));
-  
+
   return { statusCode: 200 };
 };
 ```
@@ -108,17 +113,19 @@ import hashlib
 
 lambda_client = boto3.client('lambda')
 
-def handler(event, context):  
+def handler(event, context):
+    # Stable key: the same batch always yields the same execution name
+    ids = ','.join(sorted(r['messageId'] for r in event['Records']))
+    execution_name = hashlib.sha256(ids.encode()).hexdigest()
+
     # Invoke durable function asynchronously with execution name
     lambda_client.invoke(
         FunctionName='arn:aws:lambda:us-east-1:123456789012:function:my-durable-function:1',
         InvocationType='Event',
-        Payload=json.dumps({
-            'executionName': execution_name,
-            'event': event["name"]
-        })
+        DurableExecutionName=execution_name,
+        Payload=json.dumps({'event': event})
     )
-    
+
     return {'statusCode': 200}
 ```
 
@@ -249,7 +256,7 @@ All event source types are subject to the durable execution limit described earl
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: both intermediary-function examples pass `executionName` inside `Payload`. The TypeScript example reads `event.Name`, which an `SQSEvent` does not have, and the Python example uses `execution_name`, which is never defined; neither uses the imported `crypto` / `hashlib`. In the Invoke operation of the Lambda API (`references/api/lambda/operations-2.md` in this skill), the execution name is the `DurableExecutionName` request parameter (header `X-Amz-Durable-Execution-Name`), not a payload field. Treat the examples as sketches and pass the name as `DurableExecutionName`; the fences are kept verbatim.
+- Corrected from the official docs: the official intermediary-function examples put `executionName` inside `Payload`, read `event.Name` (not a field of `SQSEvent`), used an undefined `execution_name` and read `event["name"]` (a `KeyError` for SQS events). In the Invoke operation of the Lambda API (`references/api/lambda/operations-2.md` in this skill), the execution name is the `DurableExecutionName` request parameter (header `X-Amz-Durable-Execution-Name`), not a payload field. The examples above derive the name from the batch's `messageId` values and forward the whole event.
 - Caution: the durable-function example calls `validateOrder`, `requestApproval` and `completeOrder`, which the page does not define.
 
 ## Related

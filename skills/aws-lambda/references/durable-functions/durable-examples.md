@@ -19,7 +19,7 @@ Common scenarios include hotel booking systems, restaurant reservation platforms
 
 #### Distributed transactions across microservices
 
-Coordinate payments, inventory, and shipping across multiple services with automatic rollback on failures. Each service operation is wrapped in a step, ensuring the transaction can recover from any point if a service fails.
+Coordinate payments, inventory, and shipping across multiple services with automatic retry on failures. Each service operation is wrapped in a step, ensuring the workflow can recover from any point if a service fails. Checkpoints do not undo completed side effects; implement compensating actions (for example, releasing a reservation or refunding a charge) yourself.
 
 ##### TypeScript
 
@@ -403,8 +403,11 @@ export const handler = withDurableExecution(
 
 ##### Python
 
+Adapted (not in the official docs): the `Duration` import is added.
+
 ```python
 from aws_durable_execution_sdk_python import DurableContext, durable_execution
+from aws_durable_execution_sdk_python.config import Duration
 from datetime import datetime
 
 @durable_execution
@@ -971,6 +974,8 @@ Records are split into manageable batches to avoid overwhelming memory or downst
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says the distributed-transaction example has "automatic rollback on failures". Checkpoints and retries do not roll back completed side effects, and the example has no compensating action (e.g. releasing the inventory reservation if payment fails); implement compensation yourself.
+- Corrected from the official docs: the Python data-pipeline example uses `Duration` without importing it; the import `from aws_durable_execution_sdk_python.config import Duration` is added (marked as an adaptation).
 
 ## Related
 
