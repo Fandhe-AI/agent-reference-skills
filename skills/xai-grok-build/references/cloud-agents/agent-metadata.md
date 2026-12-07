@@ -108,11 +108,11 @@ Errors:
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/metadata (retrieved 2026-12-07)
 - Request: `GET /v1/meta-data[/<path>]`; no body or extra headers; trailing slashes are allowed. A missing key returns `404`. Successful reads are `text/plain; charset=utf-8`: a key response is the value as text (several values: one entry per line); a prefix response lists one child per line, sorted, nested prefixes ending with `/`.
 - This API is local to the agent VM; it is not the caller-owned `metadata` tags set when creating an agent with the SDK or Cloud Agents API. Managed Cloud Agent VMs serve metadata on the same socket as OIDC tokens; self-hosted workers do not serve this API yet.
-- Any process that can reach the socket can read every key. Metadata is not signed and not a credential; to prove identity, mint an OIDC token (see [identity-oidc.md](https://docs.grok.com/build/agents-window/cloud-agent/identity)).
+- Any process that can reach the socket can read every key. Metadata is not signed and not a credential; to prove identity, mint an OIDC token (see [identity-oidc.md](./identity-oidc.md)).
 - Rate limit: 120 requests per minute per agent VM, bursts up to 20; at most 8 connections at once, shared with OIDC minting. Retry `429`, `503`, `500`, `502`, `504` with backoff; `403` is fatal. If the socket is missing right after boot, retry.
 - This is Grok Build agent metadata, not Claude Code or Codex session metadata (skills `anthropic-claude-code-*`, `openai-codex`).
 
 ## Related
 
-- identity-oidc.md (https://docs.grok.com/build/agents-window/cloud-agent/identity; added to this skill in a later split PR)
-- setup.md (https://docs.grok.com/build/agents-window/cloud-agent/setup; added to this skill in a later split PR)
+- [identity-oidc.md](./identity-oidc.md)
+- [setup.md](./setup.md)
