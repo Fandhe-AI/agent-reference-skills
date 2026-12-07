@@ -321,6 +321,7 @@ The Lambda function will be stored in the folder `lambda` under the file `app.py
 
 At the end of the file in the `__init__` method, you will call the respective constructs to initialize them in the stack. For bigger projects that require additional components and services, it might be best to define these constructs outside the base stack.
 
+Adapted (not in the official docs): `_lambda.Runtime.PYTHON_3_9` is changed to `_lambda.Runtime.PYTHON_3_12` because Python 3.9 reached its Lambda deprecation date (2025-12-15) per the aws-lambda skill, `runtime-support-policy.md`.
 ```
 import os
 import json
@@ -357,7 +358,7 @@ class DdbFiltersStack(Stack):
         events_lambda = _lambda.Function(
             self,
             "LambdaHandler",
-            runtime=_lambda.Runtime.PYTHON_3_9,
+            runtime=_lambda.Runtime.PYTHON_3_12,
             code=_lambda.Code.from_asset("lambda"),
             handler="app.handler",
             environment={
@@ -557,7 +558,7 @@ Are you sure you want to delete: DdbFiltersStack (y/n)? y
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the CDK example creates the table with `removal_policy=cdk.RemovalPolicy.DESTROY` and the cleanup step runs `cdk destroy`, which deletes the stack and its resources, including the table; use them only for a disposable test stack. In the source, the `add_property_override` examples of the "start with some values" and "Either start with" filters wrap the pattern in `json.dumps({ { ... } })`, a set literal that contains a dictionary, which Python rejects as an unhashable type; the first filter example passes a dictionary. The two examples are adapted to pass the dictionary directly, and the closing parenthesis that the first of them lacks is added.
-- Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed; the `Description` of the template continues on an unindented second line, which is invalid YAML, so it is joined into one line; the source specifies `Runtime: python3.7`, which Lambda no longer allows for new functions (see the aws-lambda skill, `runtime-support-policy.md`), so `python3.12` is used; the Null filter row of the source, `{ "product_type": { "S": null } }`, is invalid because the leaf of a filter rule must be an array, so it is changed to `{ "product_type": { "NULL": [true] } }`. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command and the following text use `lambda/app.py`.
+- Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed; the `Description` of the template continues on an unindented second line, which is invalid YAML, so it is joined into one line; the source specifies `Runtime: python3.7`, which Lambda no longer allows for new functions (see the aws-lambda skill, `runtime-support-policy.md`), so `python3.12` is used; likewise the CDK example specifies `_lambda.Runtime.PYTHON_3_9` (deprecated by Lambda on 2025-12-15), which is changed to `_lambda.Runtime.PYTHON_3_12`; the Null filter row of the source, `{ "product_type": { "S": null } }`, is invalid because the leaf of a filter rule must be an array, so it is changed to `{ "product_type": { "NULL": [true] } }`. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command and the following text use `lambda/app.py`.
 - AWS CDK is covered by the aws-cdk skill, AWS CloudFormation by the aws-cloudformation skill and other infrastructure-as-code tools by gcp-iac; this skill covers DynamoDB only.
 - Lambda itself is covered by the aws-lambda skill, not by cloudflare-workers, vercel or gcp-run; this skill covers DynamoDB only.
 - Omitted: the "Topics" link list of the source page; the category README lists the pages.
