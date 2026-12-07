@@ -21,7 +21,7 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 - 出典: `docs.grok.com` の `.md` twin（`/developers/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
 - 現行のフラッグシップモデルは `grok-4.7`（`references/getting-started/models.md`・`grok-4-7.md` による。同ページに `grok-4.6` / `grok-4.5` / `grok-4.3` / `grok-4.20-*` の価格行もある）
 - テキスト生成は Responses API（`POST /v1/responses`）が推奨で、Chat Completions は legacy（`references/text/chat-completions-legacy.md`）
-- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う（`sdk` は後続 PR で投入）
+- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う（`references/sdk/overview.md`・`scripts/install-and-auth.md` は後続 PR で投入）
 - モデル退役の移行: `references/getting-started/migration-may-15-retirement.md`、`migration-imagine-image-quality-nov-2.md`。リリースノートは `release-notes.md`（2024-11 から 2026-11 まで）
 - 対象外: cookbook（`docs.grok.com/cookbook/**`、examples 11 件と索引）はエンドツーエンドのアプリ例のため収録しない。API の使い方は `samples/` に API ドキュメント側の例から収録した
 
@@ -32,9 +32,8 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 - `anthropic-api-core` — Anthropic の Messages API。Grok API にも Anthropic 互換エンドポイント（`POST /v1/messages`）があり `references/rest-api/` に収録するが、Claude 側の仕様は別スキル（`rest-api` は後続 PR で投入）
 - `google-gemini-api` — Gemini Developer API と Google GenAI SDK。別プロバイダーの API
 - `vercel-ai-sdk` — `@ai-sdk/xai` アダプターを含む AI SDK 本体。本スキルは Grok API 自体を扱い、AI SDK 経由の呼び出しは `references/getting-started/community-integrations.md` の紹介にとどまる
-- `openai-realtime-audio` — OpenAI の Realtime API・STT / TTS。Grok の音声 API（`wss://api.x.ai/v1/realtime`、`/v1/tts`、`/v1/stt`）は別のサービスで、本スキルの `references/media/` と `references/rest-api/` が担当（`media` は後続 PR で投入）
+- `openai-realtime-audio` — OpenAI の Realtime API・STT / TTS。Grok の音声 API（`wss://api.x.ai/v1/realtime`、`/v1/tts`、`/v1/stt`）は別のサービスで、本スキルの `references/media/` と `references/rest-api/` が担当（`rest-api` は後続 PR で投入）
 - `mcp-spec` — MCP プロトコル仕様そのもの。本スキルは Grok API の remote MCP ツールと docs MCP サーバー（`docs.x.ai/api/mcp`）の使い方のみ
-- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `xai-grok-build`（https://docs.grok.com/build）
 
 ## ディレクトリ構成
 
@@ -50,7 +49,11 @@ skills/xai-grok-api/
       README.md
     files-collections/            # 18 ページ: Files API (upload / list / content / public URLs) と Collections (管理 / documents / 検索 / metadata filters)
       README.md
+    sdk/                          # 6 / 28 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
     advanced/                     # 20 ページ: Batch API, context compaction, deferred completions, mTLS, priority processing, prompt caching, regional endpoints, WebSocket mode ほか
+      README.md
+    media/                        # 25 ページ: image 理解 / 生成 / 編集、video 生成 / 編集 / 延長、Files 連携、Voice (Speech to Speech / TTS / STT / Custom voices)
       README.md
 ```
 
@@ -77,7 +80,13 @@ skills/xai-grok-api/
 | web search / X search / code execution / collections search / remote MCP / image generation ツールと citations を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
 | ファイルのアップロード・一覧・取得・削除・public URL・TTL を扱いたい | files-collections | [references/files-collections/README.md](references/files-collections/README.md) |
 | Collections の作成・ドキュメント追加・検索・metadata filters (AIP-160) を使いたい | files-collections | [references/files-collections/README.md](references/files-collections/README.md) |
+| `@grok/sdk` のクライアント設定・streaming・tools・structured outputs・batch・voice を TypeScript で書きたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | Batch API・prompt caching・context compaction・deferred completions・priority processing を使いたい | advanced | [references/advanced/README.md](references/advanced/README.md) |
 | mTLS・regional endpoints・WebSocket mode・watermarking・reasoning / tool call ID のトラブルシュートを確認したい | advanced | [references/advanced/README.md](references/advanced/README.md) |
+| 画像の理解・生成・編集 (Imagine) を行いたい | media | [references/media/README.md](references/media/README.md) |
+| 動画の生成・image-to-video・編集・延長を行いたい | media | [references/media/README.md](references/media/README.md) |
+| 音声 (Speech to Speech・TTS・STT・Custom voices・ephemeral tokens・SIP) を扱いたい | media | [references/media/README.md](references/media/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `media`・`rest-api`・`sdk`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `rest-api`・`samples`・`scripts`。
+
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `sdk`。
