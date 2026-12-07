@@ -1,14 +1,22 @@
 {
-  "_comment": "implement-issue-tree workflow の args 例。parallel は 1〜8（省略時 3）。externalChecks は外部チェック宣言の配列（未指定 = 構成未確定、[] = 外部チェックなしを確定、[{\"app\": \"cursor\", \"context\": \"Cursor Bugbot\"}] 等 = 指定 App + 信頼済み required check context を正とする）。autoMerge: true + externalChecks 明示（全 App の context 宣言込み）の opt-in ランに限りクライアント側 squash merge を実行する（SKILL.md および references/automerge-design.md「クライアント側自動マージの設計」節参照）。サーバー側 workflow（upstream の docs/implement-issue-tree/auto-merge-sample.yml）+ branch protection への委譲も引き続き利用できる",
+  "_comment": "implement-issue-tree workflow の args 例。parallel は 1〜8（省略時 3）。externalChecks は外部チェック宣言の配列（未指定 = 構成未確定、[] = 外部チェックなしを確定、[{\"app\": \"sonarcloud\", \"context\": \"SonarCloud Code Analysis\"}] 等 = 指定 App + 信頼済み required check context を正とする）。autoMerge: true + externalChecks 明示（全 App の context 宣言込み）の opt-in ランに限りクライアント側 squash merge を実行する（SKILL.md および references/automerge-design.md「クライアント側自動マージの設計」節参照）。サーバー側 workflow（upstream の docs/implement-issue-tree/auto-merge-sample.yml）+ branch protection への委譲も引き続き利用できる",
   "_externalChecks": {
     "未指定": "構成が未確定。観測結果にかかわらず自動マージを停止し blocked で終端する",
     "[]": "「外部チェックを使用しない」と人間が確定。外部レビュー待機をスキップする",
-    "[{\"app\": \"cursor\", \"context\": \"Cursor Bugbot\"}]": "Cursor Bugbot 導入済み。HEAD sha に対する cursor[bot] レビュー到着をマージの必須条件とし、opt-in マージでは G0 が宣言 context + App ID の組（ruleset は context + integration_id、classic は context + app_id）の完全一致で required 化を照合する。複数 context は {\"app\": ..., \"contexts\": [...]} で宣言する",
+    "[{\"app\": \"cursor\", \"context\": \"<cursor の context>\"}]": "cursor[bot] のレビュー型 App を使う場合（Cursor Bugbot は 2026-12-07 に契約終了したため標準は []。cursor の slug の扱いは機能として残す）。HEAD sha に対する cursor[bot] レビュー到着をマージの必須条件とし、opt-in マージでは G0 が宣言 context + App ID の組（ruleset は context + integration_id、classic は context + app_id）の完全一致で required 化を照合する。複数 context は {\"app\": ..., \"contexts\": [...]} で宣言する",
     "[\"cursor\"]（slug のみの旧形式）": "App は確定し監視・外部レビュー待機は動作するが、信頼済み context が未宣言のためクライアント側自動マージは fail-closed で停止する（autoMerge: true でもマージせず blocked 終端。下流 sync PR codex P0 変種 1）"
   },
   "_orgWorkflows": {
     "未指定 / []": "宣言なし。組織（Organization）の ruleset が掛かる base は G0 で server-enforcement-missing として辞退する",
     "[{\"path\": \".github/workflows/validate.yml\", \"sha\": \"<40 桁の小文字 16 進>\"}]": "組織の ruleset が workflows 規則だけを掛け、その path と sha が宣言と完全一致し、active・bypass_actors 空のときだけ G0 を通す（Issue #1015）。宣言 workflow の成功 check-run は client-only に数えない。形式不正は起動時エラー"
+  },
+  "_aggregateChecks": {
+    "未指定 / []": "宣言なし。HEAD に required でない check-run があれば G0 は client-only で辞退する",
+    "[{\"name\": \"ci-complete\", \"path\": \".github/workflows/ci.yml\", \"sha\": \"<workflow ファイルの git blob sha>\"}]": "全 PR で起動する workflow の集約ジョブ（if: always()）の名前と、その workflow の path・blob sha（git rev-parse origin/main:.github/workflows/ci.yml の値）。人が needs の網羅と if: always() を読んで確かめた版を宣言する。集約が Actions 発行の success で required に Actions 束縛で登録され、HEAD と base の .github/workflows の tree oid が一致し（PR が workflow を変えていない）、blob sha が宣言と一致し、suite の workflow run の path が宣言と一致するときだけ、同じ check suite の check-run を client-only から除く（Issue #1120）。形式不正は起動時エラー"
+  },
+  "_coveredChecks": {
+    "未指定 / []": "宣言なし。required でない check-run が 1 件でもあれば G0 は client-only で辞退する（従来どおり）",
+    "[{\"gate\": {\"app\": \"github-actions\", \"context\": \"ai-review / ai-review-gate\"}, \"covers\": [\"ai-review / codex / *\", \"ai-review / antigravity / *\", \"ai-review / local-llm / *\"]}]": "required の集約 gate（呼び出し先の reusable workflow の中のジョブなど）と、gate が代表する同じ名前空間の context。gate が gate.app の App ID で required に登録され、HEAD で success のときだけ、covers に一致する同じ App・同じ suite の required でない check-run を client-only と checks 段の判定から除く（Issue #1126）。monitor の CI 完了待ちと failed-checks の観測でも同じ check-run を数えない（助言的）。最大 5 件・covers は 1〜20 件・covers の名前は gate と同じ呼び出し（同じ suite）で出す。aggregateChecks の name と同じ gate・形式不正は起動時エラー"
   },
   "_autoMerge": {
     "未指定 / false": "自動マージは行われない（既定）。実装・push 前 Review・PR 作成・CI 監視・fix ループまでは自動で進み、PR はマージ可能状態の blocked で停止する（マージは GitHub 上で人間が行う）",
@@ -28,7 +36,7 @@
   "_maxBaseMerges": "PR が base とコンフリクト（mergeable: CONFLICTING）した際に自動起動する base 取り込み専用エージェントの回数上限（0〜10 の整数。省略時 3）。fixCount（レビュー指摘対応）とは独立の予算軸で、品質問題ではないため fixCount を消費しない（Issue #441）。0 は自動 base 取り込みを無効化し、コンフリクト検出時点で即 blocked にする。ただし repo が未指定のランでは maxBaseMerges の値によらず起動しない（repo の形式不正は起動時エラーで停止しラン自体が始まらない。PR #443 codex P0）",
   "_maxFixes": "Review と Merge の fix の合計回数の上限（1〜20 の整数。省略時 6）。上限に届いた PR は返却値 strandedPrs で分類 fix-budget-exhausted として返す",
   "_baseRedGate": {
-    "true": "base 側の失敗のゲートを有効にする（opt-in。名前の一致だけで判定する限界があり、#1113 で設計し直す予定）。同じランで同じ名前のチェックが 2 件以上の PR で落ちたら、fix を呼ばずに blocked（base-red）で止め、新規着手を控える",
+    "true": "base 側の失敗のゲートを有効にする（opt-in）。PR の HEAD で落ちたチェックが base の最新コミットでも落ちているときだけ、fix を呼ばずに blocked（base-red）で止め、新規着手を控える。解除は base の成功の観測だけ。push で CI が起動しないリポジトリではほぼ働かない",
     "未指定 / false": "ゲートを無効にする（既定）。観測も集計も新規着手の控えも状態ファイルの読み戻しも行わず、従来どおり fix へ進む",
     "boolean 以外": "エラーで停止する（誤記を黙って読み替えない）"
   },
@@ -62,8 +70,8 @@
   "_repo": "base 取り込み（maxBaseMerges > 0）の worktree routing ガードが期待する owner/repo（例: \"Fandhe-AI/agent-cli-skills\"）。人間が明示するホスト側入力のみを使い、エージェントの自己申告値は使わない（PR #443 codex P0）。未指定は base 取り込みを起動せず conflicting を即 blocked+quality にする。形式不正（owner/repo でない）は起動時にエラーで停止する（誤記の黙読み替え禁止）",
   "examples": [
     {
-      "description": "親イシュー #42 の配下を main へ、並列度 3（既定）で実行（Cursor Bugbot 導入済みリポ。マージ可能状態まで自動で進み、マージは人間が行う）",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "description": "親イシュー #42 の配下を main へ、並列度 3（既定）で実行（外部チェック App なしのリポ。マージ可能状態まで自動で進み、マージは人間が行う）",
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [] }
     },
     {
       "description": "外部チェックを使用しないリポジトリ（GitHub Actions のみ）。[] を明示して外部レビュー待機をスキップする",
@@ -71,23 +79,23 @@
     },
     {
       "description": "親イシュー #42 の配下を main へ、並列度を明示して 4 で実行",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "parallel": 4, "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "parallel": 4, "externalChecks": [] }
     },
     {
       "description": "親イシュー #100 の配下を develop ブランチへ、並列度 2 で実行",
-      "args": { "parent": 100, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "develop", "parallel": 2, "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 100, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "develop", "parallel": 2, "externalChecks": [] }
     },
     {
       "description": "並列度 1 を指定して従来どおりの直列実行（依存順に 1 件ずつ）",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "main", "parallel": 1, "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "main", "parallel": 1, "externalChecks": [] }
     },
     {
       "description": "サブ親イシュー #200 だけを対象に部分実行（大規模ツリーの分割実行。外部チェック App が複数ある場合はそれぞれ context と組で宣言する）",
-      "args": { "parent": 200, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "main", "parallel": 3, "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }, { "app": "sonarcloud", "context": "SonarCloud Code Analysis" }] }
+      "args": { "parent": 200, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "branch": "main", "parallel": 3, "externalChecks": [{ "app": "sonarcloud", "context": "SonarCloud Code Analysis" }] }
     },
     {
       "description": "マージ条件を満たしたイシューは新規マージを実行せず、PR はマージ可能状態の blocked + pr 保持で停止する（再実行すると monitoring から再開してマージ条件を再判定する。マージ自体は GitHub 上で人間が行う。Issue #165）",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [] }
     },
     {
       "description": "externalChecks を省略した場合。観測結果にかかわらずマージ直前に blocked で停止する（実装・PR 作成・CI までは進む）",
@@ -95,11 +103,11 @@
     },
     {
       "description": "並列度を上げて base コンフリクトが起きやすい構成のため base 取り込み予算を既定の 3 から 5 へ引き上げ、対象リポジトリを repo で明示して base 取り込みの自動起動を有効化する（PR #443 codex P0: repo を明示しない限り base 取り込みは起動せず conflicting は即 blocked+quality）",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "parallel": 5, "maxBaseMerges": 5, "repo": "Fandhe-AI/agent-cli-skills", "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "parallel": 5, "maxBaseMerges": 5, "repo": "Fandhe-AI/agent-cli-skills", "externalChecks": [] }
     },
     {
       "description": "Phase 分割されたツリー（ルート #860 直下に Phase 0 / Phase 1 / Phase 2 の Phase 親）で、Phase 0 を全件 merged/closed にしてから Phase 1 に着手する厳密な直列化を有効化する（phaseGate: true。Issue #494。並列度は Phase 内では従来どおり有効）",
-      "args": { "parent": 860, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "phaseGate": true, "autoMerge": true, "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }] }
+      "args": { "parent": 860, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "phaseGate": true, "autoMerge": true, "externalChecks": [] }
     },
     {
       "description": "大規模ツリー（数百件）を通常ランの前に見積もる。何も書かずに、着手できる件数・blocked になる件数（ツリー外の前提待ち・phaseGate・下流の内訳）・ツリー外の open な前提 issue を返す（dryRun: true。Issue #585）。結果を見て前提 issue の close や phaseGate の要否を判断してから、dryRun を外して同じ args で実行する",
@@ -107,7 +115,7 @@
     },
     {
       "description": "配下イシューが #[ignore] 付き e2e テストを受入条件に含むため opt-in テストを有効化する。optinTestCommands に承認済みコマンドを列挙しておくと、イシュー本文の <!-- optin-tests: make e2e-three-client --> 宣言のうち一覧と完全一致するものだけがマージ前ゲートの対象になる（PR #503 codex P0）",
-      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [{ "app": "cursor", "context": "Cursor Bugbot" }], "optinTestCommands": ["make e2e-three-client", "cargo test -- --ignored"] }
+      "args": { "parent": 42, "skillDir": "/Users/me/repo/.claude/skills/implement-issue-tree", "externalChecks": [], "optinTestCommands": ["make e2e-three-client", "cargo test -- --ignored"] }
     },
     {
       "description": "品質を優先して計画を fable、実装と fix を opus に上げる（models。指定しない段階と機械的な agent は既定のモデルのまま）",

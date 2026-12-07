@@ -121,6 +121,105 @@ mg_cr_names_kept() {
         and (.check_suite.id as $s | $ok | index($s) != null)) | not) | .name]'
 }
 
+# 宣言した集約チェック（--aggregate-checks）のうち、check-run の条件を満たしたものを、宣言の path・sha と成立した check_suite の id の組にした配列（重複排除）。
+# $1 = rsc、$2 = check-run の平坦な配列（id・name・status・conclusion・app・check_suite.id）、$3 = 宣言 [{name, path, sha}]。
+# 宣言ごとに、App を問わず同名の check-run を全部見る。同じ (check_suite.id, app.id) の中では id 最大の 1 件（最新の attempt）だけを残し、残った全件が
+# GitHub Actions（app.id 15368・slug github-actions）の completed / success で、required に同じ名前が integration_id 15368 で登録されているときだけ成立。skipped・neutral は成立させない。
+# suite を宣言に束縛して返すのは、後段が suite の workflow の path をその宣言の path と照合するため。
+# 同名の check-run の id が数値でない、または成立した check-run の suite id が数値でなければ判定不能（非ゼロ。形の崩れも同じ）
+mg_agg_cands() {
+  jq -nc --argjson rsc "$1" --argjson runs "$2" --argjson decl "$3" '
+    if (($rsc | type) == "array" and ($runs | type) == "array" and all($runs[]; type == "object") and ($decl | type) == "array"
+        and all($decl[]; type == "object" and (.name | type) == "string" and (.path | type) == "string" and (.sha | type) == "string")) then . else error("shape") end
+    | [ $decl[] as $d
+        | [$runs[] | select(.name == $d.name)] as $named
+        | (if all($named[]; (.id | type) == "number") then . else error("id") end)
+        | ($named | group_by([.check_suite.id, .app.id]) | map(max_by(.id))) as $latest
+        | select(($latest | length) >= 1
+            and all($latest[]; .app.id == 15368 and .app.slug == "github-actions" and .status == "completed" and .conclusion == "success")
+            and any($rsc[]; .context == $d.name and .integration_id == 15368))
+        | {path: $d.path, sha: $d.sha, suites: ([$latest[] | .check_suite.id | if type == "number" then floor else error("suite") end] | unique)} ]
+    | unique'
+}
+
+# AggWorkflowTrees の応答の共通定義（mg_agg_pinned と mg_cov_pinned が共有する）。wf_repo は errors・形の崩れを error にして .data.repository を返し、
+# wf_same($r) は HEAD と base の .github/workflows の tree oid が 40 桁 16 進で一致するか（取れない null は不一致）
+# shellcheck disable=SC2016  # jq の変数（$t・$r 等）はシェルで展開しない
+MG_WF_TREE_DEFS='
+    def treeoid($t):
+      if $t == null then null
+      elif ($t | type) != "object" then error("shape")
+      elif ($t | has("entries")) and ($t.entries | type) != "array" then error("shape")
+      elif ($t.oid // null) == null then null
+      elif ($t.oid | type) != "string" then error("shape")
+      else $t.oid end;
+    def wf_repo:
+      if ((.errors // null) != null or (.data.repository | type) != "object" or (.data.repository | has("head") and has("base") | not)) then error("shape") else .data.repository end;
+    def wf_same($r):
+      treeoid($r.head) as $ho | treeoid($r.base) as $bo
+      | if ($ho != null and $ho == $bo and ($ho | test("\\A[0-9a-f]{40}\\z"))) then true else false end;
+'
+
+# $1 = mg_agg_cands の結果、$2 = GraphQL（AggWorkflowTrees）の応答。次の全部を満たす組だけの配列。
+#   (d) HEAD と base 先端の .github/workflows ディレクトリの tree oid が 40 桁 16 進で一致する（PR が .github/workflows 配下を 1 つも変えていない。reusable workflow の呼び出し先も含めて固定する）。取れない・一致しないなら全組を落とす
+#   (b)(c) HEAD と base の直下の宣言 path のファイルが blob で、blob sha が宣言の sha と一致する（(d) が成り立てば (b) と (c) は同値だが、述語ごとに検査できるよう残す）
+# 直下のファイル（サブディレクトリの下は Actions が読まない）で type が blob のものだけを見る。ディレクトリ・ファイルが無い（null）、blob でない、oid が無い（null）ものは一致しない（空として扱う）。
+# errors・応答の形の崩れ・想定外の型（entries が配列でない・oid が文字列でない等）は非ゼロ（判定不能）
+mg_agg_pinned() {
+  printf '%s' "$2" | jq -ce --argjson c "$1" "${MG_WF_TREE_DEFS}"'
+    def oids($t; $n):
+      if $t == null then []
+      else [($t.entries // [])[] | select(type == "object" and .type == "blob" and .name == $n) | .oid] end;
+    if ($c | type) != "array" then error("shape") else . end
+    | wf_repo as $r
+    | if wf_same($r) then
+        [ $c[] | . as $e | ($e.path | ltrimstr(".github/workflows/")) as $n
+          | select(($n | contains("/") | not)
+              and (oids($r.head; $n) | index($e.sha) != null)
+              and (oids($r.base; $n) | index($e.sha) != null)) ]
+      else [] end'
+}
+
+# $1 = GraphQL（AggWorkflowTrees）の応答、$2 = pinPaths の件数 N。--covered-checks の除外の前提（gate の判定が依存するファイルを PR が変えていない）を見る。
+# HEAD と base の .github（別名 gh・gb）と pinPaths の各パス（p<i>h・p<i>b）の oid が全組 40 桁 16 進で一致すれば 1、
+# どれか取れない（null = パスが無い）・一致しないなら 0。別名の欠落・errors・形の崩れは非ゼロ（判定不能）
+mg_cov_pinned() {
+  printf '%s' "$1" | jq -er --argjson n "$2" "${MG_WF_TREE_DEFS}"'
+    def pairs: [["gh", "gb"]] + [range(0; $n) | ["p\(.)h", "p\(.)b"]];
+    def same($a; $b): treeoid($a) as $x | treeoid($b) as $y | ($x != null and $x == $y and ($x | test("\\A[0-9a-f]{40}\\z")));
+    wf_repo as $r
+    | if all(pairs[]; . as $k | ($r | has($k[0]) and has($k[1]))) then . else error("shape") end
+    | if all(pairs[]; same($r[.[0]]; $r[.[1]])) then "1" else "0" end' 2>/dev/null
+}
+
+# $1 = actions/runs?check_suite_id= の応答。判定に要る項目だけの行 {n: total_count, r: [{p: path, e: event, h: head_sha}]} へ畳む。形の崩れは非ゼロ（判定不能）
+mg_agg_run_row() {
+  printf '%s' "$1" | jq -ce 'if (type == "object" and (.total_count | type) == "number" and (.workflow_runs | type) == "array" and all(.workflow_runs[]; type == "object"))
+    then {n: .total_count, r: [.workflow_runs[] | {p: .path, e: .event, h: .head_sha}]} else error("runs") end'
+}
+
+# 検証済みの集約の suite の id（昇順の compact 配列）。$1 = mg_agg_pinned の結果（{path, sha, suites} の配列）、$2 = suite id（文字列）→ mg_agg_run_row の行の連想配列、$3 = HEAD sha。
+# 宣言の suites の全件について、その suite の workflow run が 1 件だけで、path が宣言の path・event が pull_request / pull_request_target / merge_group・head_sha が HEAD のときだけ、
+# その宣言の suites を返す（1 件でも欠けたら宣言ごと返さない）。run の status・conclusion は問わない（失敗・未完了の兄弟は checks 段が止める）。
+# 示せるのは「宣言した path の workflow の、HEAD に対する PR 系の実行である」ことまでで、run が使った workflow ファイルの版は run から読めない（版は mg_agg_pinned の HEAD と base の blob sha が根拠）
+mg_agg_verified() {
+  jq -nc --argjson c "$1" --argjson rows "$2" --arg head "$3" '
+    def run_ok($s; $path):
+      ($rows[($s | tostring)]) as $w
+      | ($w | type) == "object" and $w.n == 1 and ($w.r | length) == 1
+        and ($w.r[0] | .p == $path and (.e == "pull_request" or .e == "pull_request_target" or .e == "merge_group") and .h == $head);
+    if (($c | type) == "array" and ($rows | type) == "object") then . else error("shape") end
+    | [ $c[] | . as $e | select(all($e.suites[]; run_ok(.; $e.path))) | $e.suites[] ] | unique'
+}
+
+# 検証済みの集約の suite（$2 = mg_agg_verified の id の配列）に属する GitHub Actions の check-run を、check-run 単位で外した配列。$1 = check-run の平坦な配列。
+# 兄弟の status・conclusion は問わない（失敗・未完了の兄弟は checks 段が止める）。別 App・別 suite・suite id が数値でない check-run は残る
+mg_agg_drop() {
+  jq -nc --argjson runs "$1" --argjson ok "$2" '
+    [$runs[] | select((.app.id == 15368 and .app.slug == "github-actions" and (.check_suite.id | type) == "number"
+        and (.check_suite.id as $s | $ok | index($s) != null)) | not)]'
+}
+
 # レビュースレッド解消の必須化（pull_request ルールのどれかが required_review_thread_resolution == true）。1 = 強制、0 = なし
 mg_thread_enforced() {
   printf '%s' "$1" | jq -er '[.[] | select(.type == "pull_request")] | any(.parameters.required_review_thread_resolution == true) | if . then 1 else 0 end'

@@ -93,7 +93,7 @@ CI 完了待ちは 1 起動で最大 4 観測・最大 30 起動なので、1 PR
 
 - **重複排除**: rollup の `contexts` は REST と同じく再実行の古い分も返す（`actions#340` は rollup 8 件で、REST の 8 件と id の集合が一致）。最新だけを返す機構ではないので、写像のあとに従来の規則（同じ `(app.id, name)` は id 最大の 1 件）で畳む。畳んだ結果は REST 経路と一致（settled の total 6・非 settled の total 8）。
 - **件数**: rollup の `totalCount` は REST の `total_count` + commit status の件数と同じ。non-settled の `total` は重複込みで REST と同じ数値になる。
-- **`checkSuite.app`**: GitHub Actions・Cursor Bugbot の check-run で null にならず、`databaseId`・`slug` が REST の `app.id`・`app.slug` と一致する。null の場合（外部の check-run など）は app 不明のキーとして畳まず数える。
+- **`checkSuite.app`**: GitHub Actions・Cursor Bugbot（2026-12-07 に契約終了。実測当時の事実）の check-run で null にならず、`databaseId`・`slug` が REST の `app.id`・`app.slug` と一致する。null の場合（外部の check-run など）は app 不明のキーとして畳まず数える。
 - **レビューの作者**: REST は `cursor[bot]`、GraphQL は `__typename: "Bot"` で login が `cursor`（`[bot]` なし）。`__typename` が `Bot` で login が slug か `slug[bot]` のものだけを App の作者とみなし、同名の User は数えない。
 - **StatusContext**: 測定した 4 リポジトリ（`agent-cli-skills`・`actions`・`fandhe-backend`・`fandhe-frontend`）の直近 PR に commit status を持つものが無く、**実データでは未測定**。次は設計上の扱いで、単体表（`observe-snapshot-unit.test.mjs`）で固定している。`state` は小文字化して REST と同じ語彙にする。`EXPECTED`（未報告の必須 context）は REST の `status`・`statuses` に現れないので外す。同じ context が複数あれば `createdAt` が最新の 1 件に畳む（rollup が最新だけを返す保証に頼らない）。
 
@@ -107,8 +107,8 @@ GraphQL の `errors`・`pullRequest` の欠落・最新コミットの oid が `
 
 `merge-gate.sh` は、`commits/<HEAD>/check-runs`・`commits/<HEAD>/statuses`・`pulls/<n>/reviews` の REST を、observe-pr.sh と同じ `PrObserveSnapshot`（`lib/observe-snapshot-lib.sh`）に置き換えた。ruleset（`rules/branches`・`rulesets/<id>`）・`apps/<slug>`・`actions/workflows`・`actions/runs`・`git/trees` は REST のまま。`gh pr view`・`gh pr checks`・スレッドの GraphQL は元から GraphQL なので触らない（`gh pr checks` は件数 `checks` の源）。判定語・段階・payload のキーは変えない。
 
-- g0 の client-only の位置で 1 回（`withChecks`）。external の段階に入るところで、外部 App が 1 件以上あるときだけ 1 回（`withReviews`。cursor 以外の App があれば `withChecks` も）取り、App ごとのループで使い回す。100 件を超える接続だけ追いページ（上限 50 ページ）。
-- スナップショットの `head` が view の HEAD と違えば `head-moved`（g0 は `g0/head-changed`、external は `external/head-changed`）で止める。REST は `commits/<HEAD>` で HEAD に固定していたので、その固定を保つための検査。
+- g0 の client-only の位置で 1 回（`withChecks`）。external の段階に入るところで、外部 App が 1 件以上あるときだけ 1 回（`withReviews`。cursor 以外の App があれば `withChecks` も）取り、App ごとのループで使い回す。`args.coveredChecks` の宣言で checks 段から外す名前があるときだけ、`gh pr checks` の後に 1 回（`withChecks`）取り直す（Issue #1126）。100 件を超える接続だけ追いページ（上限 50 ページ）。
+- スナップショットの `head` が view の HEAD と違えば `head-moved`（g0 は `g0/head-changed`、checks 段の取り直しは `checks/head-changed`、external は `external/head-changed`）で止める。REST は `commits/<HEAD>` で HEAD に固定していたので、その固定を保つための検査。
 - 既知の差: `checkSuite.app` が null の check-run は発行元を確認できず、`unissued`（`checks-not-green`）か external の not-green / missing に倒れる（合格には倒れない）。実行の途中で head が動いたとき、旧経路は古い HEAD のデータで先へ進み後段の `--match-head-commit` で落ちたが、新経路はゲートの中で止まる（どちらも辞退。早く止まるだけ）。
 
 | 1 回のゲート（k = 適用 ruleset 数・n = 宣言した外部 App 数・m = そのうち cursor 以外） | 変更前 | 変更後 |
@@ -130,6 +130,15 @@ GraphQL の `errors`・`pullRequest` の欠落・最新コミットの oid が `
 ### 複数 PR のエイリアス一括化は採らない
 
 観測とゲートは PR ごとに別の monitor / merge-exec エージェントが別のプロセスで起動し、封筒の nonce と `inputSha256` も PR ごとに束縛される。複数 PR を 1 回の問い合わせにまとめるには、ホスト側でまとめて観測する担い手と PR ごとの封筒への分配、プロンプトと照合、生成物の予算をまとめて作り直す必要がある。#1083 の「統合モードは見送り」と同じ判断で、REST の削減は上の変更で十分と見て採らない。
+
+## base 側の失敗のゲートの読み取り（Issue #1113）
+
+`args.baseRedGate: true` のときだけ、`observe-pr.sh` の `failed-checks`（`names` が空でないとき）と `base-checks` が、base ブランチの最新コミットのチェックを GraphQL の 1 クエリ（`BaseChecks`。`ref.target.statusCheckRollup.contexts` を 100 件ずつ。読み取りだけ）で読む。1 ページに収まれば 1 リクエストで、100 件を超えるときだけ追いページ（50 ページが上限で、超えると取得失敗）。
+
+- **回数**: 止める判定の観測は fix 前の `failed-checks` の 1 回に便乗する（追加のリクエストはその 1 クエリだけ）。再観測は、控えている間のマージ成功・CI の通過の合図で最大 6 回（ラン開始時の観測を含む）と、実行中が 0 になる直前の 1 回で、ラン全体で最大 7 回。並行する合図は 1 回に共有する。1 回の再観測は名前を渡さず（`--all-names`）、base の最新コミットのチェックを全ページ読んで、控えている名前を全部判定する（控えの件数に依らず 1 観測。100 件以内なら 1 クエリで、追いページは別）ので、観測はラン全体で最大 7 回（取り直しを足すと最大 14 回）。重複なしの名前が 1000 件を超える base は取得失敗にする。`baseRedGate` が false なら 0 回。
+- **実測（2026-12-07・`refs/heads/main`）**: `BASE_CHECKS_QUERY` は実 API でそのまま通った（target は `Commit`・contexts は 10 件・`pageInfo` あり・CheckRun の `checkSuite.databaseId` と `app.slug` も取れた）。末尾に `rateLimit { cost }` を足した実測で cost は 1。測ったのは contexts が 1 ページに収まる場合だけで、追いページのコストは測っていない。
+- **失敗の扱い**: GraphQL の `errors`・`ref` の欠落・Commit でない target・oid の形の崩れ・ページをまたいだ oid の変化・未知の node 型・カーソルの形の崩れは取得失敗で、「チェック 0 件」に畳まない（`statusCheckRollup` が null で oid が取れた場合だけ 0 件）。取得失敗はゲートを新しく止めない向きに倒し、控えも変えない。
+
 
 ## 制約と非目標
 
