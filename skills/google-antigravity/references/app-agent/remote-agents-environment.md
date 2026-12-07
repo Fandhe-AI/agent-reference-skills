@@ -16,9 +16,10 @@ Run `/env-setup` in any remote chat to have the agent inspect your attached repo
 
 Define repository setup in `<repo>/.agents/environment.json` with an `install` command and an optional `terminals` array:
 
-```text
-{"install": "<command>"}
-[{"name": "<tab>", "command": "<command>"}]
+Adapted (not in the official docs): the source gives `{"install": "<command>"}` and the `terminals` array as two separate inline fragments; they are combined here into the single JSON object the file holds.
+
+```json
+{"install": "<command>", "terminals": [{"name": "<tab>", "command": "<command>"}]}
 ```
 
 ## Options / Props
@@ -42,6 +43,7 @@ Define repository setup in `<repo>/.agents/environment.json` with an `install` c
 - Browser use: Remote Agents include a built-in browser agent that runs inside the cloud environment. On desktop browsers at antigravity.google.com you can watch the remote browser live. Source control UI, interactive terminal tabs, previews, and live browser view aren't displayed in the Antigravity CLI.
 - Plugins (separate from project Resources, which attach repositories and files): in the App or on antigravity.google.com, open **Customizations** > **Marketplace** tab, browse plugins (**GitHub**, **Google Workspace** apps such as Drive, Docs, and Gmail, and partner integrations), and click **+** (**Add**); OAuth plugins open sign-in automatically; skills, keyless, and API-key plugins install directly. In a `--remote-agent` CLI session, run `/plugin` to add plugins from the **Discover** tab and manage them in the **Installed** tab. Newly added plugins take effect in new conversations; OAuth credentials are encrypted at rest.
 - Automations and Swarm: scheduled automations run recurring prompts in a remote environment even when your local machine is asleep or offline (manage from **Automations**, or run `/automation` in chat). Run `/swarm` in a remote conversation to split a task across a team of parallel agents inside your cloud environment.
+- Adapted from the official docs: the source shows `{"install": "<command>"}` and `[{"name": "<tab>", "command": "<command>"}]` as separate inline fragments of `.agents/environment.json`; the example merges them into one object with the `terminals` key so that it parses as JSON.
 - Source: https://antigravity.google/docs/remote-agents (retrieved 2026-12-07)
 
 ## Related
