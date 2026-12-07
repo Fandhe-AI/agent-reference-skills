@@ -12,45 +12,6 @@ You can use Amazon Athena and AWS Quick to make dashboards and see AWS Config da
 
 ### Visibility into Lambda configurations
 
-You can use queries to pull important configurations like AWS account ID, Region, AWS X-Ray tracing configuration, VPC configuration, memory size, runtime, and tags. Here is a sample query you can use to pull this information from Athena:
-
-Adapted (not in the official docs): added the missing commas after the `version` and `vpcConfig` columns and added `item.tags AS tags` to the `unnested` CTE so that the `tags` column used in the final SELECT is defined; changed `json_extract_scalar` to `json_extract` for the `vpcConfig` column because `SubnetIds` is an array, which `json_extract_scalar` cannot return.
-
-```
-WITH unnested AS (
-    SELECT
-      item.awsaccountid AS account_id,
-      item.awsregion AS region,
-      item.configuration AS lambda_configuration,
-      item.resourceid AS resourceid,
-      item.resourcename AS resourcename,
-      item.configuration AS configuration,
-      item.tags AS tags,
-      json_parse(item.configuration) AS lambda_json
-    FROM
-      default.aws_config_configuration_snapshot,
-      UNNEST(configurationitems) as t(item)
-    WHERE
-      "dt" = 'latest'
-      AND item.resourcetype = 'AWS::Lambda::Function'
-  )
-  
-  SELECT DISTINCT
-    account_id,
-    tags,
-    region as Region,
-    resourcename as FunctionName,
-    json_extract_scalar(lambda_json, '$.memorySize') AS memory_size,
-    json_extract_scalar(lambda_json, '$.timeout') AS timeout,
-    json_extract_scalar(lambda_json, '$.runtime') AS version,
-    json_extract(lambda_json, '$.vpcConfig.SubnetIds') AS vpcConfig,
-    json_extract_scalar(lambda_json, '$.tracingConfig.mode') AS tracingConfig
-  FROM
-    unnested
-```
-
-You can use the query to build an Quick dashboard and visualize the data. To aggregate AWS resource configuration data, create tables in Athena, and build Quick dashboards on the data from Athena, see [Visualizing AWS Config data using Athena and AWS Quick](https://aws.amazon.com/blogs/mt/visualizing-aws-config-data-using-amazon-athena-and-amazon-quicksight/) on the AWS Cloud Operations and Management blog. Notably, this query also retrieves tag information for the functions. This allows for deeper insights into your workloads and environments, especially if you employ custom tags.
-
 For more information on actions that you can take, see the [Addressing the observability findings](https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html#governance-observability-addressing) section later in this topic.
 
 ### Visibility into Lambda compliance
@@ -104,12 +65,44 @@ As the landscape of serverless infrastructure continually evolves, it's essentia
 
 In conclusion, while tools and technologies provide robust capabilities to detect and flag potential issues, the human element—understanding, communication, training, and documentation— remains pivotal. Together, they form a potent combination to ensure that your Lambda functions and broader infrastructure remain compliant, secure, and optimized for your business needs.
 
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html
+
+```
+WITH unnested AS (
+    SELECT
+      item.awsaccountid AS account_id,
+      item.awsregion AS region,
+      item.configuration AS lambda_configuration,
+      item.resourceid AS resourceid,
+      item.resourcename AS resourcename,
+      item.configuration AS configuration,
+      json_parse(item.configuration) AS lambda_json
+    FROM
+      default.aws_config_configuration_snapshot,
+      UNNEST(configurationitems) as t(item)
+    WHERE
+      "dt" = 'latest'
+      AND item.resourcetype = 'AWS::Lambda::Function'
+  )
+  
+  SELECT DISTINCT
+    region as Region,
+    resourcename as FunctionName,
+    json_extract_scalar(lambda_json, '$.memorySize') AS memory_size,
+    json_extract_scalar(lambda_json, '$.timeout') AS timeout,
+    json_extract_scalar(lambda_json, '$.version') AS version
+  FROM
+    unnested
+  WHERE
+    lambda_configuration LIKE '%arn:aws:lambda:us-east-1:111122223333:layer:AnyGovernanceLayer:24%'
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 6 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
-- Corrected from the official docs: the source query lacks commas after the `version` and `vpcConfig` columns and does not project `tags` in the CTE; both were fixed (see the Adapted line above the query).
-- Adapted (not in the official docs): the `vpcConfig` column uses `json_extract` instead of `json_extract_scalar` because `$.vpcConfig.SubnetIds` is an array. The JSON field names in the source query are kept as is and were not verified against an AWS Config snapshot.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/governance-config-detection.html (retrieved 2026-12-02): the sample Athena query over the AWS Config configuration snapshot that identifies Lambda functions using a particular layer ARN; this page expands on the AWS Config data queries of that page.
+- Omitted: the sample Athena query under "Visibility into Lambda configurations" and the two paragraphs that introduce and describe it, because the source query does not run as written (no commas after the `version` and `vpcConfig` columns, and the `tags` column is selected but not defined in the `unnested` CTE); making it work would need code that is not in the source (decision 2026-12-06).
 - Mechanical change (MD051): the in-page fragment links (`#governance-observability-addressing`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/governance-observability.html#<fragment>); the wording is unchanged.
 
 ## Related

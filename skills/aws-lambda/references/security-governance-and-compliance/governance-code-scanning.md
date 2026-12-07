@@ -55,6 +55,7 @@ aws lambda tag-resource \
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-code-scanning.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-code-scanning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html (retrieved 2026-12-02): the `aws lambda tag-resource` command; the page excludes a function from Amazon Inspector scanning by tagging the function.
 - Omitted: 2 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
+- Corrected from the official docs: the source says "`Value:``LambdaCodeScanning`"; https://docs.aws.amazon.com/inspector/latest/user/scanning_resources_lambda_code_exclude_functions.html (retrieved 2026-12-08) gives the tag key `InspectorCodeExclusion` with the value `LambdaCodeScanning`.
 
 ## Related
 

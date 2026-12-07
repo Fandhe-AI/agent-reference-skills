@@ -16,17 +16,6 @@ Consider a requirement that all Lambda functions must have tracing enabled. In r
 rule name when condition { assertion }
 ```
 
-The following is a sample Guard rule that checks to ensure Lambda functions has tracing enabled:
-
-Adapted (not in the official docs): replaced the `when ... exists` condition with an assertion so that a function without `tracingConfig` fails the rule instead of being skipped.
-
-```
-rule lambda_tracing_check {
-  configuration.tracingConfig exists
-  configuration.tracingConfig.mode == "Active"
-}
-```
-
  The platform team takes further action by mandating that every AWS CloudFormation deployment invokes a pre-create/update [hook](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/hooks-structure.html). They assume full responsibility for developing this hook and configuring the pipeline, strengthening the centralized control of compliance rules and sustaining their consistent application across all deployments. To develop, package, and register a hook, see [Developing AWS CloudFormation Hooks](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-develop.html) in the CloudFormation Command Line Interface (CFN-CLI) documentation. You can use the [CloudFormation CLI](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/initiating-hooks-project-python.html) to create the hook project:
 
 ```
@@ -141,8 +130,9 @@ In this way, you can implement preventative controls with AWS Config in proactiv
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/governance-config.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/governance-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: 4 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Adapted (not in the official docs): the `Resource: "*` line of the `hook-role.yaml` policy was closed as `Resource: "*"`, and the `MyLambdaFunction` template was re-indented so that `Type` and `Properties` are children of the resource.
-- The `"Resource": "*"` in the `hook-role.yaml` policy (`config:Describe*`, `config:Get*`, `config:List*`, `config:SelectResourceConfig` and the added `config:StartResourceEvaluation`) is intentionally broad because these actions are not documented as supporting resource-level restrictions; restrict only the actions that support resource-level permissions.
-- Adapted (not in the official docs): the trust policy gained `Action: sts:AssumeRole`, the permissions policy gained `config:StartResourceEvaluation`, and the sample Guard rule now fails when `tracingConfig` is absent (the source rule skipped such functions).
+- The `Resource: "*"` in the `hook-role.yaml` policy is the wildcard of the source example; the resource types of each AWS Config action are listed in https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsconfig.html.
+- Adapted (not in the official docs): the trust policy gained `Action: sts:AssumeRole` because https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html (retrieved 2026-12-08) states that "Statements must include either an `Action` or `NotAction` element"; the permissions policy gained `config:StartResourceEvaluation` because the page has the hook call the AWS Config `StartResourceEvaluation` API, and https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsconfig.html (retrieved 2026-12-08) lists `config:StartResourceEvaluation` as the permission for that API.
+- Omitted: the sample Guard rule (`lambda_tracing_check`) and the sentence that introduces it, because the rule checks `tracingConfig.mode` only `when configuration.tracingConfig exists`, so a function without `tracingConfig` is skipped instead of being flagged, which does not meet the stated requirement that all Lambda functions have tracing enabled.
 - Omitted: the two Python code blocks (`validate_lambda_tracing_config` and `pre_create_handler`) and the sentence that introduces the second one, because they read the Boto3 responses (dictionaries) as attributes (`eval_response.ResourceEvaluationId`, `compliance_response.EvaluationResults[0].ComplianceType`) and pass arguments to `LOG.info` without format specifiers; making them work would need steps that are not in the source (decision 2026-12-06).
 - Distance: the CloudFormation templates and AWS SAM templates here are covered by the aws-cloudformation skill; for Google Cloud infrastructure as code see gcp-iac.
 
