@@ -91,10 +91,10 @@ skills/google-antigravity/
 | `agy` のフラグ・サブコマンド・スラッシュコマンド・keybindings・settings を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
 | headless mode・ACP・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
 | `/goal` `/schedule` `/compact` `/btw` 等の CLI コマンドを知りたい | cli | [references/cli/README.md](references/cli/README.md) |
-| Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK のモデル設定・ローカルモデル (LiteRT / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK のモジュール・型・設定クラスの API を引きたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK のモデル設定・ローカルモデル (LiteRT / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK のモジュール・型・設定クラスの API を引きたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://antigravity.google/docs を引く） | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse / Android Studio の拡張を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
 | IDE 側の agent side panel・Tab (Supercomplete / Tab-to-Jump)・browser・ACP・allowlist / denylist を設定したい | ide | [references/ide/README.md](references/ide/README.md) |
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
