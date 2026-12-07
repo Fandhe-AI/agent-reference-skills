@@ -45,7 +45,8 @@ history.
 
 - `/btw` is an alias of `/side`; both open the same side chat. The side chat reads the main thread as reference but never writes back, and the main run keeps going; Ctrl+C returns to the unchanged main transcript.
 - Side chats are scoped to investigation: subagents and workflows are denied (`side chat cannot start subagents or workflows`) and mutation happens only when you ask.
-- `/side` right after a new session can fail with `source session log is unavailable` until the main thread has a committed turn. `--yolo` disables approval and the sandbox for the run.
+- `/side` right after a new session can fail with `source session log is unavailable` until the main thread has a committed turn. 
+- `--yolo` disables approval and the sandbox and trusts the workspace for the run; run it only inside an already-isolated container or VM that holds no real credentials, never on a workstation; limiting the run to a demo folder does not keep the agent away from other files or credentials on the host (see [Run without guardrails](../references/configuration/run-without-guardrails.md)).
 - Source: https://dev.meta.ai/docs/cookbook/side-chats (retrieved 2026-12-07)
 
 ## Related

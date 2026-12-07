@@ -46,19 +46,27 @@ Rejecting stage 3 denies the whole action:
 
 Read the review from the session log:
 
-```bash
-F=~/.local/share/muse/sessions/$(date +%Y/%m/%d)/*/session.jsonl
-jq -c 'select(.payload.event.kind=="requested"
-    and (.payload.event.approval_subject.kind=="shell_command"))
-    | .payload.event.approval_subject
-    | {raw:.raw_command,
-       stages:[.stages[] | {pos:.source_position, argv:.argv,
-                            complete:.argv_complete, res:.resolution.kind}]}' $F
-```
+Adapted (not in the official docs): the recipe stores the glob in `F` and expands it unquoted (`$F`); here the quoted directory and the glob are separated and each log is passed to `jq` as `"${file}"`.
 
 ```bash
-jq -c 'select(.payload.event.kind=="decision_applied")
-    | {decision:.payload.event.decision, policy_result:.payload.event.policy_result}' $F
+dir="$HOME/.local/share/muse/sessions/$(date +%Y/%m/%d)"
+for file in "${dir}"/*/session.jsonl; do
+  jq -c 'select(.payload.event.kind=="requested"
+      and (.payload.event.approval_subject.kind=="shell_command"))
+      | .payload.event.approval_subject
+      | {raw:.raw_command,
+         stages:[.stages[] | {pos:.source_position, argv:.argv,
+                              complete:.argv_complete, res:.resolution.kind}]}' "${file}"
+done
+```
+
+Adapted (not in the official docs): the same loop replaces the unquoted `$F`.
+
+```bash
+for file in "${dir}"/*/session.jsonl; do
+  jq -c 'select(.payload.event.kind=="decision_applied")
+      | {decision:.payload.event.decision, policy_result:.payload.event.policy_result}' "${file}"
+done
 # {"decision":"abort","policy_result":"deny"}
 ```
 
@@ -75,6 +83,7 @@ jq -c 'select(.payload.event.kind=="decision_applied")
 - `wc -l report.log` and `echo cleaning` resolve to `known_safe`; `rm -rf report.log` is `unresolved` and holds at `Stage 3/3`. The command runs as one unit only after every stage clears, so a rejected stage leaves `report.log` untouched.
 - `muse --approval-mode untrusted` holds every stage with no matching allow rule; this recipe uses the default on-request mode. Launching with `--yolo` disables approval and the sandbox, so no `shell_command` review records appear.
 - The mode and trust-scope basics are in the existing approval sample; this page adds the walkthrough and the event-log read-back. Muse Code approvals are separate from Claude Code permissions (anthropic-claude-code-admin), Codex approvals (openai-codex) and OpenCode permissions (opencode-usage).
+- Adapted from the official docs: the recipe assigns `F=~/.local/share/muse/sessions/$(date +%Y/%m/%d)/*/session.jsonl` and passes `$F` unquoted, which breaks on a home path with spaces and does not glob in zsh; the examples loop over the glob and quote each path.
 - Source: https://dev.meta.ai/docs/cookbook/staged-approvals (retrieved 2026-12-07)
 
 ## Related

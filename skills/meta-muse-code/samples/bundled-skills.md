@@ -61,7 +61,7 @@ good design taste.
 
 - All four are explicit-invocation only and load their full `SKILL.md` through `read_skill` for the invoked turn; the TUI shows `Loaded skill <name> · built-in`. This recipe names `/grilling` and `/grill-with-docs`, while the existing skills sample lists `/grill`; names are given as each page states them.
 - `/grill-with-docs` needs a named destination for decisions (for example `docs/DECISIONS.md`); `/taste` defers to an explicit brand or style in the prompt or `AGENTS.md`.
-- `--yolo` disables approval and the sandbox for the run; use disposable directories. These are Muse Code's built-in skills, separate from Claude Code skills (anthropic-claude-code-extend), Codex skills (openai-codex) and OpenCode skills (opencode-usage).
+- `--yolo` disables approval and the sandbox and trusts the workspace for the run; run it only inside an already-isolated container or VM that holds no real credentials, never on a workstation; limiting the run to a demo folder does not keep the agent away from other files or credentials on the host (see [Run without guardrails](../references/configuration/run-without-guardrails.md)). These are Muse Code's built-in skills, separate from Claude Code skills (anthropic-claude-code-extend), Codex skills (openai-codex) and OpenCode skills (opencode-usage).
 - Source: https://dev.meta.ai/docs/cookbook/bundled-skills (retrieved 2026-12-07)
 
 ## Related

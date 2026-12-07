@@ -41,7 +41,7 @@ provider_retry.*
 ## Notes
 
 - The recipe's `run.sh` and the photo download scripts are in the cookbook repository and are not in the source text, so no launch command is reproduced; the Meta Model API calls (`$MODEL_API_BASE`, `$MODEL_API_KEY`, the Muse Ember requests in the pipeline) are out of scope for this skill.
-- `--yolo` disables approval and the sandbox, and the agents can read `MODEL_API_KEY`; use a shareable key and run only in the recipe's folder. These are Muse Code subagents, separate from Claude Code subagents (anthropic-claude-code-extend), Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
+- `--yolo` disables approval and the sandbox and trusts the workspace, and the agents can read `MODEL_API_KEY`. Use a key you can share with the agents, and run the recipe only inside an already-isolated container or VM that holds no other real credentials, never on a workstation; running it only in the recipe's folder, as the recipe says, does not keep the agents away from other files or credentials on the host (see [Run without guardrails](../references/configuration/run-without-guardrails.md)). These are Muse Code subagents, separate from Claude Code subagents (anthropic-claude-code-extend), Codex subagents (openai-codex) and OpenCode agents (opencode-usage).
 - Troubleshooting from the recipe: start Muse Code from the workspace folder, keep the prompt as written, and check that `EMBER_MODEL` names a model your Muse Code offers.
 - Source: https://dev.meta.ai/docs/cookbook/organize-photos-with-subagents (retrieved 2026-12-07)
 
@@ -50,3 +50,4 @@ provider_retry.*
 - [Custom agents with --agents](./custom-agents-json.md)
 - [Replace the default subagent](./replace-default-subagent.md)
 - [Subagents](../references/extending/subagents.md)
+- [Run without guardrails](../references/configuration/run-without-guardrails.md)
