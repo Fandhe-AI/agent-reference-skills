@@ -147,6 +147,9 @@ export const EXEC_RULES = Object.freeze([
   rule('merge:policy-paths(?::#\\d+)?', 'observe-pr.sh', ['policy-paths'], 'envelope', null),
   rule('merge:fix-overlap(?::#\\d+)?', 'observe-pr.sh', ['fix-overlap'], 'envelope', null),
   rule('merge:failed-checks(?::#\\d+)?', 'observe-pr.sh', ['failed-checks'], 'envelope', null),
+  // 控えの解除の再観測とラン開始時の確認（src の observeBaseChecks。observeGate の extra.label でこの名前になり、取り直しも同じ label）。
+  // 引数は --mode base-checks --all-names だけで名前を渡さない。許可は mode 単位で、引数の形（--all-names 必須・--check の拒否）は observe-pr.sh が exit 2 で強制する
+  rule('base-red:recheck:#\\d+', 'observe-pr.sh', ['base-checks'], 'envelope', null),
   // opt-in テスト記録ゲートは observeGate の extra.label でこの名前になる（src の observeOptinRecord）。observeGate の
   // 既定の label（merge:optin-record:#N）は使われないため表に置かない（runner-exec-rules.test.mjs が全行の到達を縛る）
   rule('optin-record-(?:verify|reverify):#\\d+', 'observe-pr.sh', ['optin-record'], 'envelope', null),

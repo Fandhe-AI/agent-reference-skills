@@ -6,7 +6,8 @@
 # - check-run: (.conclusion // .status) が success / neutral / skipped なら合格、queued / in_progress / waiting / pending / requested なら未完了、
 #   それ以外（failure / cancelled / timed_out / action_required / stale / startup_failure・未知の語彙）は不合格。未知を合格にも未完了にも倒さない（merge-gate.sh と同じ側）
 # - 重複: 同じ (app.id, name) の check-run は id が最大の 1 件だけを数える（REST は古い check suite の cancelled を新しい success と並べて返し、
-#   gh pr checks と merge-gate.sh は最新だけを見るため）。commit status は同じ context の id 最大の 1 件。id か名前を持たない要素は畳まずそのまま数える
+#   gh pr checks と merge-gate.sh は最新だけを見るため）。commit status は同じ context の id 最大の 1 件。id か名前を持たない要素、app.id が数値でない（null・欠落）check-run は発行元を確かめられないので畳まずそのまま数える（新しい success が古い failure を消さない）。
+#   GraphQL の rollup 由来の commit status は id が null なので、同じ context は createdAt（ISO 8601 の文字列比較）が最大の 1 件へ畳む。createdAt が無い・空・文字列でない要素と、同時刻で並ぶ要素は先後が決まらないので畳まずそのまま数える（fail-closed）
 # - 進行中: status が未完了の語彙の check-run は conclusion を持っていても未完了
 # - 入力の形: GraphQL の rollup の応答は lib/observe-snapshot-lib.sh が REST 形（小文字の語彙）へ写してから渡す。重複の畳み込みはこの規則のまま
 # - commit status: state が success なら合格、pending なら未完了、それ以外は不合格。combined status の最上位の state は使わない（status が 0 件でも pending を返す）
@@ -18,11 +19,16 @@
 
 # jq の共通定義（重複排除）。引数ではなく標準入力で JSON を渡す（Linux は 1 引数 128 KiB が上限で、大きな配列を --argjson で渡すと E2BIG になる）
 CHECKS_JQ_DEFS='
-  def rkey: if (.name | type) == "string" then [(.app.id? // null), .name] else null end;
+  def rkey: if (.name | type) == "string" and ((.app.id? // null) | type) == "number" then [.app.id, .name] else null end;
   def skey: if (.context | type) == "string" then .context else null end;
   def dedup(kf):
     ([.[] | select((.id | type) == "number" and (kf != null))] | group_by(kf) | map(max_by(.id)))
     + [.[] | select(((.id | type) == "number" and (kf != null)) | not)];
+  def sfold:
+    def foldable: (.id | type) != "number" and (.context | type) == "string" and (.createdAt | type) == "string" and (.createdAt | length) > 0;
+    ([.[] | select(foldable)] | group_by(.context) | map((map(.createdAt) | max) as $m | .[] | select(.createdAt == $m)))
+    + [.[] | select(foldable | not)];
+  def sdedup: dedup(skey) | sfold;
 '
 
 # checks_latest KIND JSON
@@ -31,7 +37,7 @@ CHECKS_JQ_DEFS='
 checks_latest() {
   case "${1:-}" in
     runs) printf '%s' "${2:-null}" | jq -ce "${CHECKS_JQ_DEFS}"' if type == "array" and all(type == "object") then dedup(rkey) else error("shape") end' 2>/dev/null || return 1 ;;
-    statuses) printf '%s' "${2:-null}" | jq -ce "${CHECKS_JQ_DEFS}"' if type == "array" and all(type == "object") then dedup(skey) else error("shape") end' 2>/dev/null || return 1 ;;
+    statuses) printf '%s' "${2:-null}" | jq -ce "${CHECKS_JQ_DEFS}"' if type == "array" and all(type == "object") then sdedup else error("shape") end' 2>/dev/null || return 1 ;;
     *) return 1 ;;
   esac
 }
@@ -54,8 +60,8 @@ CHECKS_CLASSIFY_DEFS='
       | if (($runs | type) == "array" and ($sts | type) == "array"
           and ($runs | all(type == "object" and (.status | type) == "string" and ((.conclusion | type) == "null" or (.conclusion | type) == "string")))
           and ($sts | all(type == "object" and (.state | type) == "string"))) then
-        {b: ([($runs | dedup(rkey))[] | run_bucket] + [($sts | dedup(skey))[] | st_bucket]),
-        n: ([($runs | dedup(rkey))[] | .name] + [($sts | dedup(skey))[] | .context])}
+        {b: ([($runs | dedup(rkey))[] | run_bucket] + [($sts | sdedup)[] | st_bucket]),
+        n: ([($runs | dedup(rkey))[] | .name] + [($sts | sdedup)[] | .context])}
       else error("shape") end;
 '
 
@@ -69,8 +75,8 @@ checks_classify() {
     | "\($b | map(select(. == "p")) | length) \($b | map(select(. == "w")) | length) \($b | map(select(. == "f")) | length)"' 2>/dev/null || return 1
 }
 
-# 不合格の名前に許す形（jq の test に渡す正規表現）
-CHECKS_SAFE_NAME_RE='^[A-Za-z0-9][A-Za-z0-9 ._:/()+,=@#\[\]-]{0,99}$'
+# 不合格の名前に許す形（jq の test に渡す正規表現）。両端は \A / \z で固定する（Oniguruma の $ は末尾の改行の前でも一致し、末尾に改行を足した名前が通る）
+CHECKS_SAFE_NAME_RE='\A[A-Za-z0-9][A-Za-z0-9 ._:/()+,=@#\[\]-]{0,99}\z'
 
 # checks_failed_names RUNS_JSON STATUSES_JSON
 #   checks_classify と同じ入力と分類で、不合格の check-run の name と commit status の context を集める。

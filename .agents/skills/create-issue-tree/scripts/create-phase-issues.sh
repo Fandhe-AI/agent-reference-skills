@@ -165,7 +165,7 @@
 #     別の要素の番号・無関係な issue の番号を書くと、再実行が上の照合で止まる）。
 # 応答の喪失と rate limit: バッチを送る直前に、送るキーを <状態ファイル>.inflight（JSON 1 個。状態ファイルの形式は変えない）へ
 #   書く。応答を得られなかった（lost）・rate limit を受けた・番号は分かったが追記できなかった要素のキーだけを残し、全件を
-#   記録したら消す。再実行は送り直す前に、送ってから 30 秒の猶予を置いて、記録の floor（送る前に読んだ最新の issue 番号）より
+#   記録したら消す。再実行は送り直す前に、送ってから 30 秒の猶予を置いて、記録の floor（送る前に読んだ最新の issue 番号。全件を記録したバッチの最大の番号まで進める）より
 #   新しい issue を新しい順に 50 件ずつ最大 10 ページ走査し、本文 1 行目の起票マーカーと題名が一致する issue を探す。候補 0 件は
 #   未作成として送る・1 件は作成済みとして記録する・それ以外（複数・別のキーで記録済み・走査が上限・取得の失敗・応答の崩れ）は
 #   送らずに exit 3 で止まる（記録は残す）。照合の対象は応答の無いバッチと rate limit の要素だけで、alias の errors と
@@ -741,9 +741,15 @@ state_add() {
 
 # 番号が分からない失敗（作成の失敗・作成の応答から番号を取り出せない・作成中の中断）の報告。作られていることがあるので、
 # 実物を確かめて記録する手順と、記録する行（番号は 0）を stderr に出す。$2 は 1 行目（エラー・中断の内容）。
-# $3 が lost（応答を得られなかった）のときは、再実行が照合することも案内する
+# $3 が lost（応答を得られなかった）のときは、再実行が照合することも案内する。
+# $3 が stale（送信時と今の spec が違う）のときは 1 行目だけを出す。この経路は走査も再送もしないので、再実行が照合・送り直すという案内や、
+# 何も足さずに再実行する案内は当てはまらない（同じ失敗を繰り返すか、送信中の記録を消して二重に作る）
 report_unknown_number() {
   local key="$1" why="$2" kind="${3:-}" line
+  if [[ "${kind}" == stale ]]; then
+    printf '%s\n' "${why}" >&2
+    return 0
+  fi
   line=$(state_line "${key}" 0 true) || line=''
   {
     echo "${why}"
@@ -997,7 +1003,7 @@ reconcile_keys() {
     saved=$(jq -c --arg k "${k}" '.elems[$k] // empty' "${INFLIGHT}" 2>/dev/null) || saved=''
     if [[ -z "${cur}" || -z "${saved}" || "${cur}" != "${saved}" ]]; then
       unknown=1
-      report_unknown_number "${k}" "照合: 送信時の ${k} の要素（題名・本文・sub の件数）が今の spec と違う（送ってから spec を変えた）。送った issue を今の spec で作成済みと記録できず、題名の変更で候補から外れて二重に作りかねないので、この要素は走査も再送もしません。spec を送信時のものに戻してから再実行する（同じバッチの他の要素は、送信時と同じなら照合して記録する）。" lost
+      report_unknown_number "${k}" "照合: 送信時の ${k} の要素（題名・本文・sub の件数）が今の spec と違う（送ってから spec を変えた）。送った issue を今の spec で作成済みと記録できず、題名の変更で候補から外れて二重に作りかねないので、この要素は走査も再送もしません。spec を送信時のものに戻してから再実行する（同じバッチの他の要素は、送信時と同じなら照合して記録する）。" stale
     else
       okk="${okk} ${k}"
     fi
@@ -1526,17 +1532,31 @@ send_once() {
   [[ "${rc}" == 0 ]] || die 3 "gh が終了コード ${rc} で終わりました（${cnt} 件の番号は全件記録済み）。同じ spec と状態ファイルで再実行する。"
 }
 
+# 全件を記録し終えたバッチ（引数のキー）の最大の番号まで、照合の下限（INFLIGHT_FLOOR）を進める。これから作る issue の番号は
+# 記録済みのどの番号よりも大きいので、次のバッチの照合は今回作った分の全件ではなく直近の分だけを走査すればよい
+# （進めないと、後ろのバッチで応答を失った再実行の走査が走査の上限〔SCAN_PAGES_MAX〕に届いて止まる）。
+# 全件を記録できていないバッチでは進めない（記録した番号より小さい番号で作られた要素が残り得る）。
+# 読めない・数でない場合は進めない（下限が低いのは安全側）
+advance_floor() {
+  local keys_json top
+  keys_json=$(printf '%s\n' "$@" | jq -R . | jq -sc .) || return 0
+  top=$(jq -rs --argjson keys "${keys_json}" '[.[1:][] | select(.key as $k | $keys | index($k)) | .number] | max // 0' "${STATE}" 2>/dev/null) || return 0
+  [[ "${top}" =~ ^(0|[1-9][0-9]*)$ ]] || return 0
+  [[ "${top}" -le "${INFLIGHT_FLOOR}" ]] || INFLIGHT_FLOOR="${top}"
+}
+
 # バッチを送る。rate limit の要素が残ったら、応答の待ち時間（retry-after・reset・無ければ 60 秒から倍々）だけ待ってから、
 # それらが作られているかを照合し（作られていれば記録し）、未作成のものだけを送り直す。1 バッチあたり RATE_RETRY_MAX 回・
 # 合計 RATE_WAIT_TOTAL_MAX 秒まで。超えるなら待たずに exit 3（要素は ${INFLIGHT} に残してあり、時間をおいた再実行が照合する）
 send_batch() {
   local attempt=0 waited=0 w rc k
-  local -a keys
+  local -a keys all
+  all=("$@")
   keys=("$@")
   while :; do
     rc=0
     send_once "${keys[@]}" || rc=$?
-    [[ "${rc}" == 2 ]] || return 0
+    [[ "${rc}" == 2 ]] || { advance_floor "${all[@]}"; return 0; }
     WAIT_KEYS="${SETTLE_RL_KEYS}"
     attempt=$((attempt + 1))
     w=$(rl_wait_seconds "${attempt}")
@@ -1557,6 +1577,7 @@ send_batch() {
     reconcile_keys ${SETTLE_RL_KEYS} || exit 3
     if [[ -z "${RECON_PENDING}" ]]; then
       rm -f "${INFLIGHT}"
+      advance_floor "${all[@]}"
       return 0
     fi
     read -r -a keys <<<"${RECON_PENDING}"
@@ -1630,7 +1651,7 @@ read_nodes() {
           else {n: $e.n, id: $x.id, subs: (if $e.subs | not then "none"
             elif ($x.subIssues | type) != "object" or ($x.subIssues.nodes | type) != "array" or ($x.subIssues.pageInfo.hasNextPage | type) != "boolean" then error("subs \($e.n)")
             elif $x.subIssues.pageInfo.hasNextPage then null
-            else [$x.subIssues.nodes[] | if (.number | type) != "number" or (.repository.nameWithOwner | type) != "string" then error("sub of \($e.n)") else . end
+            else [$x.subIssues.nodes[] | select(. != null) | if (.number | type) != "number" or (.repository.nameWithOwner | type) != "string" then error("sub of \($e.n)") else . end
               | select(.repository.nameWithOwner | same) | .number] end)} end]
       | {ids: (map({(.n | tostring): .id}) | add), subs: (map(select(.subs != "none") | {(.n | tostring): .subs}) | add // {})}' "${OUT_FILE}" 2>/dev/null) \
       || die 3 "node id・sub-issues の応答が対象リポジトリ・依頼の番号と一致しません（応答の形の崩れ・PR・存在しない番号）。${LINK_NOTE}"
@@ -1639,7 +1660,7 @@ read_nodes() {
   done <<<"${chunks}"
   rest_parents=$(jq -r 'to_entries[] | select(.value == null) | .key' <<<"${SUBS_MAP}") || die 3 "sub-issues を集計できません。"
   for p in ${rest_parents}; do
-    s=$(list_subs "${p}" "${REPO_HOST}" "${REPO_SLUG}") || die 3 "#${p} の sub-issues を取得できません。${LINK_NOTE}"
+    s=$(list_subs "${p}" "${REPO_HOST}" "${REPO_SLUG}" </dev/null) || die 3 "#${p} の sub-issues を取得できません。${LINK_NOTE}"
     SUBS_MAP=$(printf '%s' "${s}" | jq -c --argjson a "${SUBS_MAP}" --arg p "${p}" '$a + {($p): map(.number)}') || die 3 "sub-issues を集計できません。"
   done
 }
