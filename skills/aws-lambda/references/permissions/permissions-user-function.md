@@ -15,7 +15,7 @@ The following shows an example of a permissions policy with limited scope. It al
 
 **Example Function development policy**
 
-Adapted (not in the official docs): `ViewLogs` is limited to read-only CloudWatch Logs actions and `ReadOnlyPermissions` is split into account/list-level and per-function statements (see Notes).
+Adapted (not in the official docs): `ViewLogs` is limited to read-only CloudWatch Logs actions and `ReadOnlyPermissions` is split into account/list-level and per-function statements; per-function reads are restricted to `intern-*` (see Notes).
 
 ```json
 {
@@ -43,7 +43,7 @@ Adapted (not in the official docs): `ViewLogs` is limited to read-only CloudWatc
                 "lambda:GetFunctionConcurrency",
                 "lambda:ListTags"
             ],
-            "Resource": "arn:aws:lambda:*:*:function:*"
+            "Resource": "arn:aws:lambda:*:*:function:intern-*"
         },
         {
             "Sid": "DevelopFunctions",
@@ -119,7 +119,7 @@ The permissions in the policy are organized into statements based on the [resour
                   "lambda:GetFunctionConcurrency",
                   "lambda:ListTags"
               ],
-              "Resource": "arn:aws:lambda:*:*:function:*"
+              "Resource": "arn:aws:lambda:*:*:function:intern-*"
   ```
 - `DevelopFunctions` – Use any Lambda action that operates on functions prefixed with `intern-`, except `AddPermission` and `PutFunctionConcurrency`. `AddPermission` modifies the [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) on the function and can have security implications. `PutFunctionConcurrency` reserves scaling capacity for a function and can take capacity away from other functions.
 
@@ -202,7 +202,7 @@ AWS managed policies grant permission to API actions without restricting the Lam
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-function.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-function.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-granting-access.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-granting-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Granting other AWS entities access to your Event Functions" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/access-control-identity-based.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/access-control-identity-based.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Identity-based IAM policies for Lambda" (decision 2026-12-02).
-- Adapted from the official docs: `ViewLogs` lists only read actions (`logs:DescribeLogStreams`, `logs:GetLogEvents`, `logs:FilterLogEvents`) instead of `logs:*`, which would also allow deleting log groups and changing retention. The official `ReadOnlyPermissions` statement is split into list/account-level actions (`"Resource": "*"`) and per-function read actions (function ARN), because `GetFunction`, `GetFunctionConfiguration`, `GetFunctionCodeSigningConfig`, `GetFunctionConcurrency` and `ListTags` support function-level resources.
+- Adapted from the official docs: `ViewLogs` lists only read actions (`logs:DescribeLogStreams`, `logs:GetLogEvents`, `logs:FilterLogEvents`) instead of `logs:*`, which would also allow deleting log groups and changing retention. The official `ReadOnlyPermissions` statement is split into list/account-level actions (`"Resource": "*"`) and per-function read actions (restricted to `arn:aws:lambda:*:*:function:intern-*`, so code of other functions cannot be downloaded via `GetFunction`), because `GetFunction`, `GetFunctionConfiguration`, `GetFunctionCodeSigningConfig`, `GetFunctionConcurrency` and `ListTags` support function-level resources.
 - The policy example uses `"Resource": "*"` as in the source; it is intentionally broad and must be narrowed to your own function or layer ARNs for real use.
 
 ## Related
