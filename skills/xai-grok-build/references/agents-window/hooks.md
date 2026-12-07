@@ -208,7 +208,22 @@ User-level layout:
 
 ### Cloud agent support
 
-Supported in cloud agents: `beforeShellExecution`, `afterShellExecution`, `beforeReadFile`, `afterFileEdit`, `preToolUse`, `postToolUse`, `postToolUseFailure`, `subagentStart`, `subagentStop`, `beforeSubmitPrompt`, `preCompact`, `afterAgentResponse`, `afterAgentThought`, `stop`.
+| Hook supported in cloud agents |
+| --- |
+| `beforeShellExecution` |
+| `afterShellExecution` |
+| `beforeReadFile` |
+| `afterFileEdit` |
+| `preToolUse` |
+| `postToolUse` |
+| `postToolUseFailure` |
+| `subagentStart` |
+| `subagentStop` |
+| `beforeSubmitPrompt` |
+| `preCompact` |
+| `afterAgentResponse` |
+| `afterAgentThought` |
+| `stop` |
 
 | Hook not available | Reason |
 |------|--------|
