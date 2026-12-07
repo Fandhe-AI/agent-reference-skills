@@ -59,5 +59,5 @@ for await (const { batch_request_id, batch_result } of client.batches.results(ba
 
 ## Related
 
-- [Files](https://docs.grok.com/developers/sdk/typescript/files-and-batch)
-- [Retries, timeouts, pagination](https://docs.grok.com/developers/sdk/typescript/configuration)
+- [Files](./files.md)
+- [Retries, timeouts, pagination](./retries-timeouts-pagination.md)

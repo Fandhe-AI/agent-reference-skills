@@ -8,8 +8,10 @@ Download the raw bytes of an uploaded file.
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl https://api.x.ai/v1/files/file-abc123/content \
+curl -f https://api.x.ai/v1/files/file-abc123/content \
   -H "Authorization: Bearer $XAI_API_KEY" \
   --output downloaded.pdf
 ```
@@ -69,6 +71,7 @@ with requests.get(url, headers=headers, stream=True) as response:
 
 - The endpoint streams the response, so it works for files of any supported size without buffering the whole payload in memory at the API layer.
 - This authenticated `GET /v1/files/{file_id}/content` endpoint is the recommended way to gate access (for example, only logged-in users) by serving a private file through your own backend, instead of a public URL.
+- Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.
 - Source: https://docs.grok.com/developers/files/managing-files (retrieved 2026-12-07)
 
 ## Related

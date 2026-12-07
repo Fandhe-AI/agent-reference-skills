@@ -12,6 +12,8 @@ Upload documents to a collection (optionally with metadata fields) and delete do
 
 Uploading a document to a collection is a two-step process: upload the file to the Grok API, then add the uploaded file to your collection.
 
+Adapted (not in the official docs): The URL is double-quoted and the variable written as `${...}`, so a value taken from an API response is not word-split or glob-expanded.
+
 ```bash
 # Step 1: Upload file
 curl https://api.x.ai/v1/files \
@@ -19,7 +21,7 @@ curl https://api.x.ai/v1/files \
   -F file=@tesla-20241231.html
 
 # Step 2: Add file to collection (use file_id from step 1)
-curl -X POST https://management-api.x.ai/v1/collections/$COLLECTION_ID/documents/$FILE_ID \
+curl -X POST "https://management-api.x.ai/v1/collections/${COLLECTION_ID}/documents/${FILE_ID}" \
   -H "Authorization: Bearer $XAI_MANAGEMENT_API_KEY"
 ```
 
@@ -96,6 +98,7 @@ client.collections.remove_document(
 ## Notes
 
 - Maximum file size is 100MB and credits are required in the account (see `collections-overview.md`).
+- Adapted from the official docs: the `curl` URL that expands a shell variable holding an ID is double-quoted (`"https://.../${COLLECTION_ID}/documents/${FILE_ID}"` form), so a value taken from an API response is not word-split or glob-expanded.
 - Source: https://docs.grok.com/developers/files/collections/api (retrieved 2026-12-07)
 
 ## Related

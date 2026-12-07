@@ -76,4 +76,4 @@ chat.append(user("Calculate the compound interest for $10,000 at 5% annually for
 
 - [Tool combinations](./tool-combinations.md)
 - [Multi-turn agentic state](./multi-turn-agentic-state.md)
-- [Tool usage details](https://docs.grok.com/developers/tools/tool-usage-details)
+- [Tool usage details](./tool-usage-details.md)

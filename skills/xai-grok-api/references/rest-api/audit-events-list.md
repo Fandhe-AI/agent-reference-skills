@@ -80,12 +80,12 @@ Response example:
 
 ## Notes
 
-- Audit events track changes to team settings, API keys, team membership, and other administrative actions ([management-api-guide.md](https://docs.grok.com/developers/management-api-guide)).
+- Audit events track changes to team settings, API keys, team membership, and other administrative actions ([management-api-guide.md](./management-api-guide.md)).
 - Uses `https://management-api.x.ai` with a Management API key.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/audit (retrieved 2026-12-07)
-- See also: management-api-guide.md (https://docs.grok.com/developers/management-api-guide)
 
 ## Related
 
 - [audit-model-events-list.md](./audit-model-events-list.md)
+- [management-api-guide.md](./management-api-guide.md)

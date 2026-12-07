@@ -39,7 +39,7 @@ Response example:
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) explains the delay between creating a key and it being usable across all clusters.
+- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](./management-api-guide.md) explains the delay between creating a key and it being usable across all clusters.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
 

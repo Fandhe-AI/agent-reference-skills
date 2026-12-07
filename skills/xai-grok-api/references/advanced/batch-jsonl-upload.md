@@ -80,6 +80,13 @@ print(f"Created batch: {batch.batch_id}")
 | `/v1/videos/edits` | Video editing |
 | `/v1/videos/extensions` | Video extension |
 
+## Notes
+
+- The file is processed asynchronously. If any line is invalid, the batch is cancelled with an error message. Monitor and retrieve results the same way as inline batches.
+- Only batch-enabled models are accepted; others are rejected with `not supported for batch processing`.
+- This is the xAI Batch API; OpenAI / Anthropic batch features are covered by the openai-api-core / anthropic-api-core skills and are different products.
+- Source: https://docs.grok.com/developers/advanced-api-usage/batch-api (retrieved 2026-12-07)
+
 ### File-based batch limits
 
 - The batch is sealed after creation. You cannot add more requests via `AddBatchRequests`.
@@ -95,13 +102,6 @@ print(f"Created batch: {batch.batch_id}")
 - Each individual request that can be added to a batch has a maximum payload size of 25MB.
 - A team can send up to 1000 add-batch-requests API calls every 30 seconds (rolling limit shared across all batches in the team).
 - Image and video results contain signed URLs that expire after 1 hour.
-
-## Notes
-
-- The file is processed asynchronously. If any line is invalid, the batch is cancelled with an error message. Monitor and retrieve results the same way as inline batches.
-- Only batch-enabled models are accepted; others are rejected with `not supported for batch processing`.
-- This is the xAI Batch API; OpenAI / Anthropic batch features are covered by the openai-api-core / anthropic-api-core skills and are different products.
-- Source: https://docs.grok.com/developers/advanced-api-usage/batch-api (retrieved 2026-12-07)
 
 ## Related
 

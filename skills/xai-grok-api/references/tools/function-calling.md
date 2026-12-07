@@ -180,4 +180,4 @@ chat = client.chat.create(
 
 - [Function tool schema, tool choice, parallel calls](./function-tool-schema.md)
 - [Mixing client-side and server-side tools](./mixing-client-and-server-tools.md)
-- [Tool usage details](https://docs.grok.com/developers/tools/tool-usage-details)
+- [Tool usage details](./tool-usage-details.md)

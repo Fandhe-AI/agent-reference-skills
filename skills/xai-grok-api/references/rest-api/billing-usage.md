@@ -174,8 +174,8 @@ Response example (excerpt of the official example: the first element of the `tim
 ```json
 "groupBy": ["unit_type", "description", "unit_price"]
 ```
-- See also: management-api-guide.md (https://docs.grok.com/developers/management-api-guide)
 
 ## Related
 
 - [billing-invoices-list.md](./billing-invoices-list.md)
+- [management-api-guide.md](./management-api-guide.md)

@@ -155,9 +155,7 @@ for turn in range(1, 100):
         )
 ```
 
-## Options / Props
-
-### Response shape (`POST /v1/responses/compact`)
+### Response example (`POST /v1/responses/compact`)
 
 ```json
 {
@@ -182,6 +180,10 @@ for turn in range(1, 100):
   }
 }
 ```
+
+## Options / Props
+
+### Response shape (`POST /v1/responses/compact`)
 
 | Field | Description |
 |---|---|

@@ -170,13 +170,13 @@ Response example:
 ## Notes
 
 - Request Body table: nested fields are written as dotted paths.
-- Chat Completions is the stateless, OpenAI-compatible predecessor of the Responses API. New integrations should use Responses (see [responses-create.md](https://docs.grok.com/developers/rest-api-reference/inference/responses)).
+- Chat Completions is the stateless, OpenAI-compatible predecessor of the Responses API. New integrations should use Responses (see [responses-create.md](./responses-create.md)).
 - Sampling uses at most `temperature` 1 and at most the model's default `top_p`. Requests may send `temperature` from 0 to 2 and `top_p` up to 1; a value above a cap is sampled as that cap.
 - The base URL is `https://api.x.ai`; authenticate with `Authorization: Bearer <API key>`. This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/chat-completions (retrieved 2026-12-07)
-- See also: responses-create.md (https://docs.grok.com/developers/rest-api-reference/inference/responses)
-- See also: overview.md (https://docs.grok.com/developers/rest-api-reference/inference)
 
 ## Related
 
 - [chat-completions-deferred-get.md](./chat-completions-deferred-get.md)
+- [responses-create.md](./responses-create.md)
+- [overview.md](./overview.md)

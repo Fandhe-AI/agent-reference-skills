@@ -104,10 +104,10 @@ Response example:
 - The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service. Model IDs and prices in the examples are reproduced as published and are not normalized.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/models (retrieved 2026-12-07)
-- See also: video-generation-models-list.md (https://docs.grok.com/developers/rest-api-reference/inference/models)
 
 ## Related
 
 - [models-get.md](./models-get.md)
 - [language-models-list.md](./language-models-list.md)
 - [image-generation-models-list.md](./image-generation-models-list.md)
+- [video-generation-models-list.md](./video-generation-models-list.md)

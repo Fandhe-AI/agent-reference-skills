@@ -77,7 +77,6 @@ Response example:
 - The request is a multipart form. The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/voice (retrieved 2026-12-07)
-- See also: tts-create.md (https://docs.grok.com/developers/rest-api-reference/inference/voice)
 
 ## Related
 
@@ -86,3 +85,4 @@ Response example:
 - [custom-voices-update.md](./custom-voices-update.md)
 - [custom-voices-delete.md](./custom-voices-delete.md)
 - [custom-voices-audio-get.md](./custom-voices-audio-get.md)
+- [tts-create.md](./tts-create.md)

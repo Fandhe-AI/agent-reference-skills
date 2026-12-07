@@ -41,8 +41,6 @@ curl https://api.x.ai/v1/responses \
 | grok-4.20-multi-agent-0309 (< 200k prompt tokens) | 1M | $1.25 | $0.20 | $2.50 |
 | grok-4.20-multi-agent-0309 (≥ 200k prompt tokens) | 1M | $2.50 | $0.40 | $5.00 |
 
-*Prices shown per million tokens. Models listed with two rows use long context pricing: requests whose prompt reaches the listed token threshold are billed at the higher rate for all tokens in the request.*
-
 ### Image & Video Pricing
 
 | Model | Cost |
@@ -63,6 +61,8 @@ curl https://api.x.ai/v1/responses \
 | Text to Speech | $15.00 / 1M chars |
 
 ## Notes
+
+- Text API Pricing table: Prices shown per million tokens. Models listed with two rows use long context pricing: requests whose prompt reaches the listed token threshold are billed at the higher rate for all tokens in the request.
 
 ### Which model should I choose?
 

@@ -21,7 +21,7 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 - 出典: `docs.grok.com` の `.md` twin（`/developers/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
 - 現行のフラッグシップモデルは `grok-4.7`（`references/getting-started/models.md`・`grok-4-7.md` による。同ページに `grok-4.6` / `grok-4.5` / `grok-4.3` / `grok-4.20-*` の価格行もある）
 - テキスト生成は Responses API（`POST /v1/responses`）が推奨で、Chat Completions は legacy（`references/text/chat-completions-legacy.md`）
-- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う（`scripts/install-and-auth.md` は後続 PR で投入）
+- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う
 - モデル退役の移行: `references/getting-started/migration-may-15-retirement.md`、`migration-imagine-image-quality-nov-2.md`。リリースノートは `release-notes.md`（2024-11 から 2026-11 まで）
 - 対象外: cookbook（`docs.grok.com/cookbook/**`、examples 11 件と索引）はエンドツーエンドのアプリ例のため収録しない。API の使い方は `samples/` に API ドキュメント側の例から収録した
 
@@ -55,8 +55,38 @@ skills/xai-grok-api/
       README.md
     media/                        # 25 ページ: image 理解 / 生成 / 編集、video 生成 / 編集 / 延長、Files 連携、Voice (Speech to Speech / TTS / STT / Custom voices)
       README.md
-    rest-api/                     # 89 / 99 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    rest-api/                     # 99 ページ: Responses / Chat Completions / images / videos / batches / models / realtime / tts / stt / files / collections / Management API (auth / billing / audit)
       README.md
+  samples/                        # 17 ファイル
+    README.md
+    prompt-caching.md
+    reasoning-effort-evals.md
+    refund-agent-human-approval.md
+    prompt-injection-defenses.md
+    database-over-mcp.md
+    reviews-to-themes.md
+    docs-to-cited-answers.md
+    csv-to-answers.md
+    x-post-fact-check.md
+    receipts-to-spreadsheet.md
+    live-interpreter.md
+    photo-to-time-lapse.md
+    topics-to-morning-briefing.md
+    bug-report-to-fix.md
+    product-video-ad.md
+    voice-agent-web.md
+    voice-agent-phone.md
+  scripts/                        # 9 ファイル
+    README.md
+    install-and-auth.md
+    curl-quickstart.md
+    endpoints.md
+    models-and-usage.md
+    files.md
+    collections.md
+    batch.md
+    management-api.md
+    docs-mcp.md
 ```
 
 各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
@@ -68,7 +98,7 @@ skills/xai-grok-api/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
-4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く
 
 ## タスク → カテゴリ マッピング
 
@@ -88,9 +118,7 @@ skills/xai-grok-api/
 | 画像の理解・生成・編集 (Imagine) を行いたい | media | [references/media/README.md](references/media/README.md) |
 | 動画の生成・image-to-video・編集・延長を行いたい | media | [references/media/README.md](references/media/README.md) |
 | 音声 (Speech to Speech・TTS・STT・Custom voices・ephemeral tokens・SIP) を扱いたい | media | [references/media/README.md](references/media/README.md) |
-| エンドポイントのパス・パラメータ・レスポンスを引きたい (`/v1/responses` ほか)（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/developers を引く） | rest-api | [references/rest-api/README.md](references/rest-api/README.md) |
-| Management API (API keys・ACL・usage・billing・audit logs) を呼びたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/developers を引く） | rest-api | [references/rest-api/README.md](references/rest-api/README.md) |
-
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `rest-api`。
+| エンドポイントのパス・パラメータ・レスポンスを引きたい (`/v1/responses` ほか) | rest-api | [references/rest-api/README.md](references/rest-api/README.md) |
+| Management API (API keys・ACL・usage・billing・audit logs) を呼びたい | rest-api | [references/rest-api/README.md](references/rest-api/README.md) |
+| 典型的な使い方 (cached answers・fact-check・voice agent・batch・MCP 連携など) を知りたい | samples | [samples/README.md](samples/README.md) |
+| インストール・認証・curl・Files / Collections / Batch / Management API のコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

@@ -40,10 +40,9 @@ curl -X POST https://api.x.ai/v1/videos/generations \
 | Image-to-video aspect ratio | Yes: Automatic: matches the input image | Yes: Automatic: matches the input image | Yes: Automatic: matches the input image |
 | Audio | Yes: Native audio with lip-synced speech | Yes: Native audio with lip-synced speech | Yes: Generated audio |
 
-Per-second prices by resolution are listed on the Models page.
-
 ## Notes
 
+- Capabilities and specifications: Per-second prices by resolution are listed on the Models page.
 - `grok-imagine-video-1.5` generates lip-synced speech, renders text-to-video and image-to-video at native 1080p, takes up to 14 reference images and 3 voice references, and pins first, last, and mid-video frames, in clips up to 15 seconds. `grok-imagine-video-1.5-lite` does text-to-video and image-to-video with lip-synced speech at the lowest price per second, reaching 1080p by upscaling 720p. Recommended: `-lite` for simple videos, `grok-imagine-video-1.5` when you need references, voices, pinned frames, or native 1080p.
 - Reference-to-video: reference images supply characters, products, and locations without fixing the first frame (up to 14 on `grok-imagine-video-1.5`, 7 on `grok-imagine-video`). `reference_audios` gives up to three characters a preset voice; voice references from your own audio files are available to trusted partners on request.
 - First, key, last frames (`grok-imagine-video-1.5`): `image` sets the first frame, `last_frame` the last, up to four `keyframes` pin frames at timestamps. Pass the same image as `image` and `last_frame` to make a loop.

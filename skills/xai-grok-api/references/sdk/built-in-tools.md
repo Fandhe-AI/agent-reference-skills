@@ -83,6 +83,6 @@ const response = await client.responses.create({
 
 ## Related
 
-- [Remote MCP tool](https://docs.grok.com/developers/sdk/typescript/tools)
-- [Image generation tool](https://docs.grok.com/developers/sdk/typescript/tools)
-- [Function calling](https://docs.grok.com/developers/sdk/typescript/tools)
+- [Remote MCP tool](./remote-mcp-tool.md)
+- [Image generation tool](./image-generation-tool.md)
+- [Function calling](./function-calling.md)

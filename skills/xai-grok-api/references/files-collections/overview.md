@@ -75,5 +75,5 @@ client.files.delete(uploaded_file.id)
 - [upload-files.md](./upload-files.md)
 - [public-urls.md](./public-urls.md)
 - [collections-overview.md](./collections-overview.md)
-- Chat with files: https://docs.grok.com/developers/model-capabilities/files/chat-with-files
-- Files API Reference: https://docs.grok.com/developers/rest-api-reference/files
+- [Chat with files](../text/chat-with-files.md)
+- [Files API Reference](../rest-api/files-overview.md)

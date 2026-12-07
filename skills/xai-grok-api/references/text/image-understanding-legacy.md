@@ -48,6 +48,13 @@ print(completion.choices[0].message.content)
 | `detail` | `"low"` | Low-resolution version; faster, fewer tokens, may miss finer details |
 | `detail` | `"high"` | High-resolution version; slower and more expensive, attends to nuanced details |
 
+## Notes
+
+- `image_url.url` can also be the image's URL on the Internet. Some models allow images in the input; the model considers the image context when generating the response.
+- xAI SDK: `user("What's in this image?", image(image_url=image_url, detail="high"))` via `from xai_sdk.chat import user, image`.
+- This is the xAI Grok API, which is OpenAI-compatible; the OpenAI API itself is covered by the openai-api-core skill.
+- Source: https://docs.grok.com/developers/model-capabilities/legacy/chat-completions (retrieved 2026-12-07)
+
 ### Image input general limits
 
 - Maximum image size: 25 MiB per image
@@ -56,13 +63,6 @@ print(completion.choices[0].message.content)
 - Minimum size: width and height at least 8 pixels, and at least 512 pixels in total (for example, 16×32 or 23×23)
 - Image URLs must use `https://`, be publicly reachable, and download within 5 seconds
 - Any image/text input order is accepted
-
-## Notes
-
-- `image_url.url` can also be the image's URL on the Internet. Some models allow images in the input; the model considers the image context when generating the response.
-- xAI SDK: `user("What's in this image?", image(image_url=image_url, detail="high"))` via `from xai_sdk.chat import user, image`.
-- This is the xAI Grok API, which is OpenAI-compatible; the OpenAI API itself is covered by the openai-api-core skill.
-- Source: https://docs.grok.com/developers/model-capabilities/legacy/chat-completions (retrieved 2026-12-07)
 
 ## Related
 

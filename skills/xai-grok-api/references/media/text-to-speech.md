@@ -257,8 +257,6 @@ def generate_speech(text, language="en", voice_id="eve", max_retries=3):
 
 ### Supported languages
 
-20 languages via BCP-47 codes; `auto` for detection. Case-insensitive.
-
 | Language | Language Code |
 |----------|---------------|
 | Auto-detect | `auto` |
@@ -321,8 +319,8 @@ def generate_speech(text, language="en", voice_id="eve", max_retries=3):
 | `audio` | string | Base64-encoded audio in the requested codec. Decode and play like a normal response. |
 | `content_type` | string | MIME type of the decoded audio (e.g. `audio/mpeg`, `audio/wav`). |
 | `duration` | number | Total audio duration in seconds. |
-| `audio_timestamps.graph_chars` | string\[] | Each input character, in order, including spaces, punctuation, and speech tags. |
-| `audio_timestamps.graph_times` | number\[]\[] | Parallel array of `[start, end]` pairs in seconds. |
+| `audio_timestamps.graph_chars` | string[] | Each input character, in order, including spaces, punctuation, and speech tags. |
+| `audio_timestamps.graph_times` | number[][] | Parallel array of `[start, end]` pairs in seconds. |
 
 ### `replace` map limits
 
@@ -360,6 +358,7 @@ def generate_speech(text, language="en", voice_id="eve", max_retries=3):
 
 ## Notes
 
+- Supported languages: 20 languages via BCP-47 codes; `auto` for detection. Case-insensitive.
 - Voices: each voice has a distinct personality and all can speak every supported language; `eve` is the default; voice IDs are case-insensitive. The built-in voice roster is rendered dynamically on the official page and is not in the source text; list it with `GET /v1/tts/voices`. Voices seen in the official examples include `eve`, `ara`, `rex`, and `leo`. Custom voices can be created in the console (three-dot menu on the voice card, then "Copy Voice ID") or via the Custom Voices API.
 - Speech tags: inline tags `[tag]` (e.g. `[pause]`, `[laugh]`, `[long-pause]`) produce a vocal expression at a point; wrapping tags `<tag>text</tag>` (e.g. `<whisper>`, `<slow>`, `<soft>`) change delivery of a section. The full tag catalog is interactive on the official page and is not in the source text. Tips: place inline tags where the expression would naturally occur; combine with punctuation (`"Really? [laugh] That's incredible!"`) rather than stacking tags; use `[pause]` or `[long-pause]` for timing; wrap complete phrases; styles can combine, e.g. `<slow><soft>Goodnight, sleep well.</soft></slow>`.
 - Defaults for `output_format`: MP3 at 24 kHz / 128 kbps. Use `mulaw`/`alaw` at 8 kHz for telephony, `mp3` at 24 kHz for web, `wav` at 44.1+ kHz for post-production.

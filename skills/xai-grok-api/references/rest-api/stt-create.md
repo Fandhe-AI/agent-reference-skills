@@ -114,8 +114,8 @@ Response example:
 - The request is a multipart form (`file` must be the last field). The official page provides no curl example for this endpoint.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/voice (retrieved 2026-12-07)
-- See also: tts-create.md (https://docs.grok.com/developers/rest-api-reference/inference/voice)
 
 ## Related
 
 - [stt-streaming-websocket.md](./stt-streaming-websocket.md)
+- [tts-create.md](./tts-create.md)

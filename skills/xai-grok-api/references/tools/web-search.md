@@ -110,7 +110,7 @@ print(response.content)
 - In the Responses API, domain filters go under `"filters"` (`{"allowed_domains": [...]}` or `{"excluded_domains": [...]}`); in the xAI SDK they are keyword arguments (`allowed_domains=[...]`, `excluded_domains=[...]`).
 - `allowed_domains` cannot be set together with `excluded_domains` in the same request.
 - `enable_image_understanding` gives the agent the `view_image` tool; `SERVER_SIDE_TOOL_VIEW_IMAGE` then appears in `response.server_side_tool_usage` with its call count. Enabling it for Web Search also enables image understanding for X Search if that tool is in the request.
-- `enable_image_search` lets Grok include images as Markdown embeds such as `![alt](https://docs.grok.com/developers)`; returned images are added to the model context. It is separate from `enable_image_understanding`. In the xAI SDK, successful executions appear as `SERVER_SIDE_TOOL_IMAGE_SEARCH`.
+- `enable_image_search` lets Grok include images as Markdown embeds such as `![alt](url)`; returned images are added to the model context. It is separate from `enable_image_understanding`. In the xAI SDK, successful executions appear as `SERVER_SIDE_TOOL_IMAGE_SEARCH`.
 - `user_location`: the Responses API takes an object with `"type": "approximate"`; the xAI SDK takes separate keyword arguments. All fields are optional. The Vercel AI SDK (`@ai-sdk/xai` 5.0.49) has no option for this field.
 - This tool is also supported in all Responses API compatible SDKs.
 - Source: https://docs.grok.com/developers/tools/web-search (retrieved 2026-12-07)

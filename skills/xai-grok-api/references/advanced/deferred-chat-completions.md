@@ -8,6 +8,8 @@ Create a chat completion, get a `request_id`, and retrieve the result later (exa
 
 ## Signature / Usage
 
+Adapted (not in the official docs): The URL is double-quoted and the variable written as `${...}`, so a value taken from an API response is not word-split or glob-expanded.
+
 ```bash
 RESPONSE=$(curl -s https://api.x.ai/v1/chat/completions \
 -H "Content-Type: application/json" \
@@ -26,7 +28,7 @@ echo "Request ID: $REQUEST_ID"
 
 sleep 10
 
-curl -s https://api.x.ai/v1/chat/deferred-completion/$REQUEST_ID \
+curl -s "https://api.x.ai/v1/chat/deferred-completion/${REQUEST_ID}" \
 -H "Authorization: Bearer $XAI_API_KEY"
 ```
 
@@ -166,6 +168,7 @@ The response body is the same as a non-deferred chat completion:
 - Reasoning models return a summary of their thinking in `message.reasoning_content`; it is a short summary, not the raw thinking trace.
 - The official page's examples use third-party packages: `requests` and `tenacity` for Python, `axios` and `retry` for JavaScript, and `jq` for the shell example.
 - Guidelines (custom moderation controls) are not supported with deferred completions.
+- Adapted from the official docs: the `curl` URL that expands a shell variable holding an ID is double-quoted (`"https://...${REQUEST_ID}"` form), so a value taken from an API response is not word-split or glob-expanded.
 - Source: https://docs.grok.com/developers/advanced-api-usage/deferred-chat-completions (retrieved 2026-12-07)
 
 ## Related
