@@ -32,6 +32,8 @@ Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/User
 
    *JSON*
 
+   Adapted (not in the official docs): the `kms:EncryptionContext:aws:s3:arn` condition uses the bucket ARN (not an object prefix), so it also matches when S3 Bucket Keys are enabled on the error delivery bucket.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -102,7 +104,7 @@ Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/User
                        "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com"
                    },
                    "StringLike": {
-                       "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::{{error delivery bucket}}/prefix*"
+                       "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::{{error delivery bucket}}"
                    }
                }
            },
@@ -212,6 +214,7 @@ For more information about the other settings that you can configure for a strea
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The inline policy example allows `lakeformation:GetDataAccess` on `"Resource": "*"`; this is intentionally broad and must be narrowed for real use.
+- Adapted from the official docs: the KMS encryption context condition uses the bucket ARN. With S3 Bucket Keys enabled the encryption context is the bucket ARN, so the official object-prefix condition (`arn:aws:s3:::<bucket>/prefix*`) is only valid when Bucket Keys are disabled. Restrict the delivery destination with S3 permissions instead.
 
 ## Related
 
