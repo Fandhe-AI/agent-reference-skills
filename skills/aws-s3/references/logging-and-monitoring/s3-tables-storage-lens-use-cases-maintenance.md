@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-
 
 ## Signature / Usage
 
-Amazon Athena performs managed maintenance on your tables, including compaction, snapshot management, and unreferenced (orphan) file removal. You can use Amazon S3 Storage Lens for Tables to confirm that maintenance is configured, running, and succeeding.
+Amazon S3 Tables performs managed maintenance on your tables, including compaction, snapshot management, and unreferenced (orphan) file removal. You can use Amazon S3 Storage Lens for Tables to confirm that maintenance is configured, running, and succeeding.
 
 Check maintenance settings (free tier)  
 The **Summary** tab shows whether compaction, snapshot management, unreferenced file removal, and trim are enabled, along with their retention settings.
@@ -74,7 +74,7 @@ The dashboard also shows recommendations next to the relevant metrics. For examp
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-use-cases-maintenance.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-use-cases-maintenance.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-use-cases-small-files.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-use-cases-small-files.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Optimizing query performance" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-querying.html (retrieved 2026-12-02): neither source page has code of its own, so this is the "Find tables with small-file fragmentation" query that finds compaction candidates from the exported `table_health_metrics` table.
-- Source inconsistency: the source says "Amazon Athena performs managed maintenance on your tables, including compaction, snapshot management, and unreferenced (orphan) file removal"; the S3 Tables maintenance documentation (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html, retrieved 2026-12-02) states that "S3 Tables offers maintenance operations to enhance the management and performance of your individual tables. The following options are enabled by default for all tables in table buckets." The two pages name different actors; the text above is kept verbatim.
+- Corrected from the official docs: the source says "Amazon Athena performs"; the S3 Tables maintenance documentation (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html, retrieved 2026-12-02) states that "S3 Tables offers maintenance operations to enhance the management and performance of your individual tables.", so maintenance is an S3 Tables feature and the text reads "Amazon S3 Tables performs".
 
 ## Related
 

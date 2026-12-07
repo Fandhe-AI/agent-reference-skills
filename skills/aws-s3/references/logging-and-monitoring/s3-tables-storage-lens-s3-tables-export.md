@@ -95,6 +95,7 @@ For more information about using the AWS SDKs, see [AWS SDKs and tools](https://
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-export.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-export.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Caution: the source note says to omit `advancedMetricsCategories` to export free tier metrics only, while the CLI example above lists the field; if the API rejects a configuration without it, submit it with an empty list instead of omitting it. This has not been confirmed against the API reference, so the source text is kept verbatim.
 - The AWS CLI example replaces the whole configuration, as the source's note says. Fetch the current configuration with `get-storage-lens-configuration` first and keep its existing settings in the file you submit.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 

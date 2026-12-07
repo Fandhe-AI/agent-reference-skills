@@ -73,8 +73,8 @@ For a Storage Lens configuration with ID `production_metrics`:
 For a Storage Lens configuration with ID `prod.us.east.metrics`: 
 - **Table Bucket:** `aws-s3` 
 - **Catalog:** `s3tablescatalog/aws-s3` 
-- **Namespace:** `s3tables_lens_prod_us_east_metrics_exp_f8e9a1b` (with hash)
-- **Full Path:** `s3tablescatalog/aws-s3/s3tables_lens_prod_us_east_metrics_exp_f8e9a1b/<table-name>` 
+- **Namespace:** `s3tables_lens_prod_us_east_metrics_exp_1f30e7e` (with hash)
+- **Full Path:** `s3tablescatalog/aws-s3/s3tables_lens_prod_us_east_metrics_exp_1f30e7e/<table-name>` 
 
 ### Table types
 
@@ -91,7 +91,7 @@ The following table shows the system tables created for S3 Storage Lens for Tabl
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-naming.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-naming.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the `prod.us.east.metrics` example (`..._exp_f8e9a1b`) has not been checked against the page's own rule that the hash suffix is the first 7 characters of the SHA-1 hash of the original configuration ID, while the `testConfigId` example (`..._exp_3321378`) is repeated in the other Storage Lens pages. Treat the `prod.us.east.metrics` suffix as illustrative and take the real namespace from the exported tables.
+- Corrected from the official docs: the source says "f8e9a1b"; it appears twice, in the Namespace and Full Path of the `prod.us.east.metrics` example, and the page's own rule (the hash suffix is the first 7 characters of the SHA-1 hash of the original configuration ID) applied to `prod.us.east.metrics` gives 1f30e7e (computed with `shasum`, 2026-12-07), so the example uses `1f30e7e`.
 
 ## Related
 

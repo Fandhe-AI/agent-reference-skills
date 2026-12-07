@@ -59,6 +59,7 @@ The following `config.json` file enables the CloudWatch publishing option. For t
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-cloudwatch-enable-publish-option.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-cloudwatch-enable-publish-option.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Caution: `put-storage-lens-configuration` replaces the entire configuration (see the export page of this skill). The `config.json` below is minimal: run `get-storage-lens-configuration` first, keep the dashboard's existing settings (such as its scope and export destinations) in the file, and change only `cloudWatchMetrics`.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
 ## Related
