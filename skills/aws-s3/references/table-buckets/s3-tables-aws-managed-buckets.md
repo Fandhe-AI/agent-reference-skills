@@ -28,38 +28,6 @@ The following table compares AWS managed table buckets with customer-managed tab
 
 To work with AWS managed table buckets, you need permissions to create AWS managed table buckets and tables and to specify encryption settings for AWS managed tables. You also need permissions to query the tables in your AWS managed table buckets.
 
-The following example policy allows you to create an AWS managed table bucket through an S3 Metadata configuration:
-
-Adapted (not in the official docs): the S3 bucket ARN `arn:aws:s3:::bucket/{{amzn-s3-demo-source-bucket}}` is written `arn:aws:s3:::{{amzn-s3-demo-source-bucket}}`.
-
-```json
-{
-   "Version":"2012-10-17",
-   "Statement":[
-      {
-         "Sid":"PermissionsToWorkWithMetadataTables",
-         "Effect":"Allow",
-         "Action":[
-             "s3:CreateBucketMetadataTableConfiguration",
-             "s3tables:CreateTableBucket",
-             "s3tables:CreateNamespace",
-             "s3tables:CreateTable",
-             "s3tables:GetTable",
-             "s3tables:PutTablePolicy",
-             "s3tables:PutTableEncryption",
-             "kms:DescribeKey"
-         ],
-         "Resource":[
-            "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}",
-            "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/aws-s3",
-            "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/aws-s3/table/*",
-            "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{01234567-89ab-cdef-0123-456789abcdef}}"
-         ]
-       }
-    ]
-}
-```
-
 The following example policy allows you to query tables in AWS managed table buckets:
 
 ```json
@@ -145,9 +113,8 @@ If you want the AWS managed table bucket and the tables stored in it to use the 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-aws-managed-buckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the source writes the source bucket ARN of the first policy as `arn:aws:s3:::bucket/{{amzn-s3-demo-source-bucket}}`; the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) gives the general purpose bucket ARN as `arn:${Partition}:s3:::${BucketName}`, so the example uses that form.
 - Adapted (not in the official docs): the source writes `.show(10, true)`, which raises a `NameError` in PySpark; the example uses `True`.
-- Caution: the first policy example (create an AWS managed table bucket through an S3 Metadata configuration) does not include `s3tables:PutTableBucketPolicy`. The `CreateBucketMetadataConfiguration` operation of the Amazon S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, as recorded in `references/api/s3/operations-1.md`) lists `s3tables:PutTableBucketPolicy` among the permissions that the operation requires. The example is kept as in the source.
+- Omitted: the source's first policy example and its introductory sentence ("The following example policy allows you to create an AWS managed table bucket through an S3 Metadata configuration"). The policy does not include `s3tables:PutTableBucketPolicy`, which the `CreateBucketMetadataConfiguration` operation of the Amazon S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, as recorded in `references/api/s3/operations-1.md`) lists among the permissions that the operation requires, so the example is omitted.
 
 ## Related
 
