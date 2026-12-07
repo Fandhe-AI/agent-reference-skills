@@ -8,38 +8,6 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-cr
 
 You can add a resource-based policy while you create a table by using the DynamoDB console, [CreateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) API, AWS CLI, [AWS SDK](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-attach-resource-based-policy.html#rbac-attach-policy-java-sdk), or an CloudFormation template.
 
-### AWS CLI
-
-The following example creates a table named {{MusicCollection}} using the `create-table` AWS CLI command. This command also includes the `resource-policy` parameter that adds a resource-based policy to the table. This policy allows the user {{John}} to perform the [RestoreTableToPointInTime](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html), [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html), and [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) API actions on the table.
-
-Remember to replace the {{italicized}} text with your resource-specific information.
-
-```
-aws dynamodb create-table \
-    --table-name {{MusicCollection}} \
-    --attribute-definitions AttributeName=Artist,AttributeType=S AttributeName=SongTitle,AttributeType=S \
-    --key-schema AttributeName=Artist,KeyType=HASH AttributeName=SongTitle,KeyType=RANGE \
-    --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5 \
-    --resource-policy \
-        "{
-            \"Version\": \"2012-10-17\",
-            \"Statement\": [
-              {
-                    \"Effect\": \"Allow\",
-                    \"Principal\": {
-                        \"AWS\": \"arn:aws:iam::{{123456789012}}:user/{{John}}\"
-                    },
-                    \"Action\": [
-                        \"dynamodb:RestoreTableToPointInTime\",
-                        \"dynamodb:GetItem\",
-                        \"dynamodb:DescribeTable\"
-                    ],
-                    \"Resource\": \"arn:aws:dynamodb:us-west-2:{{123456789012}}:table/{{MusicCollection}}\"
-                }
-            ]
-        }"
-```
-
 ### AWS Management Console
 
 1. Sign in to the AWS Management Console and open the DynamoDB console at [https://console.aws.amazon.com/dynamodb/](https://console.aws.amazon.com/dynamodb/).
@@ -243,7 +211,7 @@ The following CloudFormation template creates a table with the [AWS::DynamoDB::G
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-create-table.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-create-table.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The policies on this page grant access to the placeholder principals (`{{John}}`, `{{username}}`) shown in the source; the CloudFormation example uses `"Resource": "*"` as written in the source. Narrow principals, actions and resources before you use them.
-- Source inconsistency: the text before the CLI example says the policy allows `RestoreTableToPointInTime`, `GetItem`, and `PutItem`, but the policy in the command lists `dynamodb:RestoreTableToPointInTime`, `dynamodb:GetItem`, and `dynamodb:DescribeTable`. The command is kept as written in the source.
+- Omitted: the source's "AWS CLI" section (`create-table` with `--resource-policy`). Its text says the policy allows `RestoreTableToPointInTime`, `GetItem`, and `PutItem`, but the policy in the command lists `dynamodb:DescribeTable` instead of `dynamodb:PutItem`, and the source does not say which of the two is intended.
 - The templates and policies on this page are for AWS CloudFormation (see the aws-cloudformation skill); Google Cloud's IaC (gcp-iac) is a different product.
 
 ## Related
