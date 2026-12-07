@@ -37,12 +37,12 @@ When updating database models, check @src/db/schema.ts first.
 
 | Limit | Value |
 | --- | --- |
-| Per-file limit | 24 KB (`24,000` bytes); Antigravity truncates any single rule file that exceeds 24,000 bytes (after expanding `@[label](https://antigravity.google/docs)` includes). |
+| Per-file limit | 24 KB (`24,000` bytes); Antigravity truncates any single rule file that exceeds 24,000 bytes (after expanding `@[label](path)` includes). |
 | Aggregate rules budget | 20,000 tokens, shared by all active global and `always_on` rules, separate from the customization budget (plugins such as skills and MCP). If exceeded, Antigravity demotes the largest rule files from inline text to lightweight pointers (`- <path>: <description>`), allowing the agent to read them on demand. |
 
 | Include syntax | Behavior |
 | --- | --- |
-| `@[label](https://antigravity.google/docs)` | Inlines the target file's contents into the rule before prompt evaluation and size-limit checks. Relative paths resolve from the directory containing the rule file; paths starting with `~/` expand to your home directory. If the included file has YAML frontmatter, only the Markdown body is spliced in. |
+| `@[label](path)` | Inlines the target file's contents into the rule before prompt evaluation and size-limit checks. Relative paths resolve from the directory containing the rule file; paths starting with `~/` expand to your home directory. If the included file has YAML frontmatter, only the Markdown body is spliced in. |
 | `@filename` | Does not inline contents. Resolves the path (relative to the rule file, or workspace-relative/absolute) and rewrites it to a canonical absolute workspace path (`@/workspace/path`) so the agent has an unambiguous file reference. |
 
 ## Notes
