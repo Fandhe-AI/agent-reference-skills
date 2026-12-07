@@ -10,62 +10,25 @@ You insert full-text searchable content by writing it as metadata associated wit
 
 Before you write data, configure which fields are full-text searchable as described in [Configuring full-text search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html). After you write your data, run queries as described in [Querying with full-text and vector search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-querying-full-text-and-vector-search.html). For an overview, see [Hybrid search with Amazon S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html).
 
-Writes are strongly consistent, so a query reflects the most recently written data. To optimize cost and throughput, write vectors in large batches, up to the per-request maximum. For the maximum number of vectors and request size, see [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html).
-
-### Write vectors with searchable text
-
-The following examples write a document chunk for a Retrieval Augmented Generation (RAG) index: an embedding plus two metadata fields. The `title` field is both filterable and full-text searchable, so you can filter on it and run full-text search over it. The `passage_body` field holds the larger passage text and is full-text searchable only; because it was declared in `nonFilterableMetadataKeys` at index creation, it isn't filterable.
-
-#### Using the AWS CLI
-
-**Example: Write a vector with searchable text**
-
-Adapted (not in the official docs): the ` ...` after the last element of the example vector is removed so that the JSON is valid.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html
 
 ```bash
-aws s3vectors put-vectors \
+aws s3vectors create-index \
     --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}" \
     --index-name "{{documents}}" \
-    --vectors '[
-        {
-            "key": "doc-42-chunk-3",
-            "data": { "float32": [0.013, -0.21, 0.04] },
-            "metadata": {
-                "title": "Quarterly maintenance guide",
-                "passage_body": "Reset the controller after error code E1234 ..."
-            }
-        }
-    ]'
+    --data-type "float32" \
+    --dimension {{1024}} \
+    --distance-metric "{{cosine}}" \
+    --metadata-configuration '{
+        "nonFilterableMetadataKeys": ["passage_body"],
+        "textSearchConfigurations": [
+            { "metadataKey": "title" },
+            { "metadataKey": "passage_body", "language": "en" }
+        ]
+    }'
 ```
 
-#### Using the AWS SDKs
-
-##### SDK for Python (Boto3)
-
-Adapted (not in the official docs): the ` ...` after the last element of the example vector is removed so that the Python is valid.
-
-```python
-import boto3
-
-client = boto3.client("s3vectors")
-
-embedding = [0.013, -0.21, 0.04]  # embedding from your model
-
-client.put_vectors(
-    vectorBucketName="my-vector-bucket",
-    indexName="documents",
-    vectors=[
-        {
-            "key": "doc-42-chunk-3",
-            "data": {"float32": embedding},
-            "metadata": {
-                "title": "Quarterly maintenance guide",
-                "passage_body": "Reset the controller after error code E1234 ...",
-            },
-        },
-    ],
-)
-```
+Writes are strongly consistent, so a query reflects the most recently written data. To optimize cost and throughput, write vectors in large batches, up to the per-request maximum. For the maximum number of vectors and request size, see [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html).
 
 ### Considerations
 - S3 Vectors indexes string and list of string values for full-text search. Any non-string value written to a full-text searchable field is stored (and can be retrieved) but is excluded from search.
@@ -75,7 +38,8 @@ client.put_vectors(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the source writes the example vector as `[0.013, -0.21, 0.04 ...]` in both examples, which is not valid JSON or Python; the trailing ` ...` is removed. The dimension of a vector index is the number of values in each vector (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-create-index.html, retrieved 2026-12-02).
+- Omitted: the source section "Write vectors with searchable text" (its AWS CLI and SDK for Python (Boto3) `put-vectors` examples), because their example vector `[0.013, -0.21, 0.04 ...]` is not valid JSON or Python and has fewer values than the 1024-dimension `documents` index that the configuring page creates.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html (retrieved 2026-12-02): creating the index with the full-text searchable fields that this page writes to.
 
 ## Related
 

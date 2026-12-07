@@ -35,7 +35,7 @@ skills/aws-s3/
     directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・PutRows（README + 16）
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
-    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 47）
+    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
