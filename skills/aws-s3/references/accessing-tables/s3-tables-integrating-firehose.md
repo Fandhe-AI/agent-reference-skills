@@ -1,0 +1,95 @@
+---
+source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html
+---
+
+# Streaming data to tables with Amazon Data Firehose
+
+## Signature / Usage
+
+Amazon Data Firehose is a fully managed service for delivering real-time [streaming data](https://aws.amazon.com/streaming-data/) to destinations such as Amazon S3, Amazon Redshift, Amazon OpenSearch Service, Splunk, Apache Iceberg tables, and custom HTTP endpoints or HTTP endpoints owned by supported third-party service providers. With Amazon Data Firehose, you don't need to write applications or manage resources. You configure your data producers to send data to Firehose, and it automatically delivers the data to the destination that you specified. You can also configure Firehose to transform your data before delivering it. To learn more about Amazon Data Firehose, see [What is Amazon Data Firehose?](https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html)
+
+Complete these steps to set up Firehose streaming to tables in S3 table buckets:
+
+1. [Integrate your table buckets with AWS analytics services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html). 
+
+1. Configure Firehose to deliver data into your S3 tables. To do so, you [create an AWS Identity and Access Management (IAM) service role that allows Firehose to access your tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html#firehose-role-s3tables).
+
+1. Grant the Firehose service role explicit permissions to your table or table's namespace. For more information, see [Grant necessary permissions](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-prereq.html#s3-tables-prerequisites).
+
+1. [Create a Firehose stream that routes data to your table.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html#firehose-stream-tables)
+
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html
+
+```bash
+aws glue get-catalog --catalog-id s3tablescatalog
+```
+
+### Creating a role for Firehose to use S3 tables as a destination
+
+Firehose needs an IAM [service role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) with specific permissions to access AWS Glue tables and write data to S3 tables. You need this provide this IAM role when you create a Firehose stream.
+
+### Creating a Firehose stream to S3 tables
+
+The following procedure shows how to create a Firehose stream to deliver data to S3 tables using the console. The following prerequisites are required to set up a Firehose stream to S3 tables.
+
+**Prerequisites**
+- [Integrate your table buckets with AWS analytics services](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html).
+  - [Create a namespace](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html).
+  - [Create a table](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-create.html).
+- Create the [Role for Firehose to access S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html#firehose-role-s3tables).
+- [Grant necessary permissions](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-prereq.html#s3-tables-prerequisites) to the Firehose service role you created to access tables.
+
+To provide routing information to Firehose when you configure a stream, you use your namespace as the database name and the name of a table in that namespace. You can use these values in the Unique key section of a Firehose stream configuration to route data to a single table. You can also use this values to route to a table using JSON Query expressions. For more information, see [Route incoming records to a single Iceberg table](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-format-input-record.html). 
+
+**To set up a Firehose stream to S3 tables (Console)**
+
+1. Open the Firehose console at [https://console.aws.amazon.com/firehose/](https://console.aws.amazon.com/firehose/).
+
+1. Choose **Create Firehose stream**.
+
+1. For **Source**, choose one of the following sources:
+   - Amazon Kinesis Data Streams
+   - Amazon MSK
+   - Direct PUT
+
+1. For **Destination**, choose **Apache Iceberg Tables**.
+
+1. Enter a **Firehose stream name**.
+
+1. Configure your **Source settings**.
+
+1. For **Destination settings**, choose **Current account** to stream to tables in your account or **Cross-account** for tables in another account.
+   - For tables in the **Current account**, select your S3 Tables catalog from the **Catalog** dropdown.
+   - For tables in a **Cross-account**, enter the **Catalog ARN** of the catalog you want to stream to in another account.
+
+1. Configure database and table names using **Unique Key configuration**, JSONQuery expressions, or in a Lambda function. For more information, refer to [Route incoming records to a single Iceberg table](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-format-input-record.html) and [Route incoming records to different Iceberg tables](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-format-input-record-different.html) in the *Amazon Data Firehose Developer Guide*.
+
+1. Under **Backup settings**, specify a **S3 backup bucket**.
+
+1. For **Existing IAM roles** under **Advanced settings**, select the IAM role you created for Firehose.
+
+1. Choose **Create Firehose stream**.
+
+For more information about the other settings that you can configure for a stream, see [Set up the Firehose stream](https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-stream.html) in the *Amazon Data Firehose Developer Guide*.
+
+## Notes
+
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the console procedure of "Creating a role for Firehose to use S3 tables as a destination" (creating the permissions policy, the example inline permissions policy with the two paragraphs that describe it, creating the role, and the role's trust policy example), because review found that the `kms:EncryptionContext:aws:s3:arn` condition of the example policy (`arn:aws:s3:::{{error delivery bucket}}/prefix*`) does not match when S3 Bucket Keys are enabled on the error delivery bucket, making it match both cases would need policy values that the source does not show, and the other steps depend on that policy. The procedure at the top of the page links "Grant necessary permissions" in the Amazon Data Firehose Developer Guide for the role's permissions.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-aws.html (retrieved 2026-12-02): after the omission the page has no code, so the `aws glue get-catalog` check of the `s3tablescatalog` catalog (step 1 of the procedure at the top of the page, "Integrate your table buckets with AWS analytics services") is borrowed from the page "Integrating S3 Tables with AWS analytics services" of this skill.
+
+## Related
+
+- [accessing-tables](./README.md)
+- [Accessing table data](./s3-tables-access.md)
+- [Amazon S3 Tables integration with AWS analytics services overview](./s3-tables-integration-overview.md)
+- [Integrating Amazon S3 Tables with AWS analytics services](./s3-tables-integrating-aws.md)
+- [Accessing Amazon S3 tables using the AWS Glue Iceberg REST endpoint](./s3-tables-integrating-glue-endpoint.md)
+- [Accessing tables using the Amazon S3 Tables Iceberg REST endpoint](./s3-tables-integrating-open-source.md)
+- [Accessing Amazon S3 tables with the Amazon S3 Tables Catalog for Apache Iceberg](./s3-tables-client-catalog.md)
+- [Querying Amazon S3 tables with Athena](./s3-tables-integrating-athena.md)
+- [Accessing Amazon S3 tables with Amazon EMR](./s3-tables-integrating-emr.md)
+- [Visualizing table data with Quick](./s3-tables-integrating-quicksight.md)
+- [Running ETL jobs on Amazon S3 tables with AWS Glue](./s3-tables-integrating-glue.md)
+- [Getting started querying S3 Tables with Amazon SageMaker Unified Studio](./s3-tables-integrating-sagemaker.md)
+- [Streaming tables with Amazon MSK](./s3-tables-streaming-msk.md)
