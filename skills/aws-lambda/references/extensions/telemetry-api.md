@@ -171,7 +171,7 @@ When subscribing to receive telemetry through the Telemetry API, you have the op
 | Parameter | Description | Defaults and limits |
 | --- | --- | --- |
 | `maxBytes` | The maximum volume of telemetry (in bytes) to buffer in memory. | Default: 262,144<br />Minimum: 262,144<br />Maximum: 1,048,576 |
-| `maxItems` | The maximum number of events to buffer in memory. | Default: 10,000<br />Minimum: 1,000<br />Maximum: 10,000 |
+| `maxItems` | The maximum number of events to buffer in memory. | Default: unconfirmed (the official pages disagree (1,000 on telemetry-api-reference.html, 10,000 on telemetry-api.html); not confirmed, so set `maxItems` explicitly)<br />Minimum: 1,000<br />Maximum: 10,000 |
 | `timeoutMs` | The maximum time (in milliseconds) to buffer a batch. | Default: 1,000<br />Minimum: 25<br />Maximum: 30,000 |
 
 When setting up buffering, keep these points in mind:
@@ -270,7 +270,7 @@ The following table summarizes all types of `Event` objects, and links to the [T
 - Corrected from the official docs: the source shows `"maxBytes": 256*1024` and single-quoted `'events': [ 'INVOKE', 'SHUTDOWN']` in request bodies, which are not valid JSON; the bodies here use the integer `262144` (256 x 1024, the documented default and minimum) and double quotes.
 - Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
 - Adapted from the official docs: the listener example logs from `http_handler` on every received batch even though its own comment warns against it when `extension` logs are subscribed; that call is removed here.
-- Source inconsistency: the source says "Default: 10,000" for `maxItems`; https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api-reference.html (retrieved 2026-12-02) states "Default: 1,000" for the same parameter. The `"maxItems": 1000` in the request examples is an example value, not the default; both pages keep the source text verbatim.
+- Source inconsistency: telemetry-api-reference.html (retrieved 2026-12-07) says `maxItems` "Default: 1,000" while telemetry-api.html says "Default: 10,000" (both Minimum 1,000, Maximum 10,000). The default is not confirmed, so both pages mark it unconfirmed in the body; always set `maxItems` explicitly in the subscription request. The `"maxItems": 1000` in the request examples is an example value, not the default.
 
 ## Related
 

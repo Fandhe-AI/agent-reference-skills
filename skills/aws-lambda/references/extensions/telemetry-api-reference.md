@@ -70,7 +70,7 @@ To subscribe to a telemetry stream, a Lambda extension can send a Subscribe API 
     - **maxItems** – The maximum number of events to buffer in memory.
       - Required: No
       - Type: Integer
-      - Default: 1,000
+      - Default: unconfirmed (the official pages disagree (1,000 on telemetry-api-reference.html, 10,000 on telemetry-api.html); not confirmed, so set `maxItems` explicitly)
       - Minimum: 1,000
       - Maximum: 10,000
     - **maxBytes** – The maximum volume of telemetry (in bytes) to buffer in memory.
@@ -141,7 +141,7 @@ Here are some additional response codes that the extension can receive:
 - Corrected from the official docs: the source says "samples/events_tcp_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_tcp_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source shows `"maxBytes": 256*1024`, which is not valid JSON; the bodies here use the integer `262144` (256 x 1024, the documented default and minimum).
 - Corrected from the official docs: the source subscription request example omits the `Lambda-Extension-Identifier` header, but the request needs the identifier obtained at registration; the header is added to the Headers list and the example.
-- Source inconsistency: the source says "Default: 1,000" for `maxItems`; https://docs.aws.amazon.com/lambda/latest/dg/telemetry-api.html (retrieved 2026-12-02) states "Default: 10,000" in its buffering table. The `"maxItems": 1000` in the request examples is an example value, not the default; both pages keep the source text verbatim.
+- Source inconsistency: telemetry-api-reference.html (retrieved 2026-12-07) says `maxItems` "Default: 1,000" while telemetry-api.html says "Default: 10,000" (both Minimum 1,000, Maximum 10,000). The default is not confirmed, so both pages mark it unconfirmed in the body; always set `maxItems` explicitly in the subscription request. The `"maxItems": 1000` in the request examples is an example value, not the default.
 
 ## Related
 

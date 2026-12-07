@@ -335,7 +335,7 @@ The `PlatformRestoreStart` object has the following attributes:
 - **functionName** – `String`
 - **functionVersion** – `String`
 - **instanceId?** – `String`
-- **instanceMaxMemory?** – `String`
+- **instanceMaxMemory?** – `Integer`
 - **runtimeVersion?** – `String`
 - **runtimeVersionArn?** – `String`
 
@@ -642,7 +642,7 @@ The following is an example `InitReportMetrics` object:
 
 A string enum that describes how Lambda initialized the environment.
 - **Type** – `String`
-- **Valid values** – `on-demand`\|`provisioned-concurrency`
+- **Valid values** – `on-demand`\|`provisioned-concurrency`\|`snap-start`
 
 #### `ReportMetrics`
 
@@ -772,6 +772,8 @@ A string enum that describes the type of tracing in a ``TraceContext`` object.
 
 ## Notes
 
+- Corrected from the official docs: the source lists `instanceMaxMemory?` of `PlatformRestoreStart` as `String`; the example event in the same section uses the integer `256` and the same attribute is `Integer` in `PlatformInitStart`, so it is `Integer` here.
+- Corrected from the official docs: the source lists `InitType` valid values as `on-demand`\|`provisioned-concurrency` only, but `InitPhase` includes `snap-start` and the Logs API guide (https://docs.aws.amazon.com/lambda/latest/dg/runtimes-logs-api.html, retrieved 2026-12-07) shows `"initializationType":"snap-start"`; `snap-start` is added to `InitType`.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/telemetry-schema-reference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "samples/events_http_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_http_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
 - Corrected from the official docs: the source says "samples/events_tcp_schema_v2025_01_29.zip"; the link is relative to the guide directory and does not resolve inside this skill, so it is expanded to https://docs.aws.amazon.com/lambda/latest/dg/samples/events_tcp_schema_v2025_01_29.zip (HTTP 200 on 2026-12-07).
