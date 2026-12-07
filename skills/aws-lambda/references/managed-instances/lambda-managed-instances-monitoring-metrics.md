@@ -8,14 +8,10 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-mo
 
 You can monitor Lambda Managed Instances using CloudWatch metrics. Lambda automatically publishes metrics to CloudWatch to help you monitor resource utilization, track costs, and optimize performance.
 
-Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html
+The following is the format of the `Resource` dimension value used by the execution environment level metrics on this page, as stated in the source note below.
 
-```bash
-aws lambda put-function-scaling-config \
-  --function-name {{my-lmi-function}} \
-  --qualifier '$LATEST.PUBLISHED' \
-  --function-scaling-config MinExecutionEnvironments={{5}},MaxExecutionEnvironments={{20}} \
-  --region {{us-east-1}}
+```
+<FunctionName>:<FunctionVersion>
 ```
 
 ### Available metrics
@@ -93,7 +89,7 @@ Monitor capacity metrics to verify sufficient resources are available for your w
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-scaling.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that sets the minimum and maximum number of execution environments is shown here. This is one of the scaling adjustments that the throttle reason metrics on this page point to (for example `ConcurrencyThrottles`); it does not read or list metrics. Replace `{{my-lmi-function}}`, `{{5}}`, `{{20}}`, and `{{us-east-1}}` with your own values.
+- The fenced block under Signature / Usage reproduces, verbatim, the `Resource` dimension format that the source page states in its note. The source page has no code, and no related page in this skill has an example that reads Lambda Managed Instances metrics, so no command is shown; use the CloudWatch console procedure in "Viewing metrics in CloudWatch" on this page.
 
 ## Related
 
