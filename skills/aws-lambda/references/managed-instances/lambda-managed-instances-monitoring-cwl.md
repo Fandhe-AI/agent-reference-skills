@@ -70,26 +70,12 @@ You can send capacity provider system logs to Amazon Simple Storage Service. Wit
 
 For more information about pricing, see [Amazon CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/#Vended_Logs).
 
-#### Setting up Amazon S3 log delivery
-
-To send capacity provider system logs to Amazon S3, create a CloudWatch Logs subscription filter on your capacity provider's log group. The subscription filter routes log events to your Amazon S3 bucket.
-
-By default, your capacity provider's log group is named `/aws/lambda/capacity-provider/{{<capacity-provider-name>}}`. Use this log group when creating the subscription filter.
-
-For instructions on setting up a subscription filter for Amazon S3, including IAM role creation and bucket permissions, see [Sending Lambda Event Function logs to Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/logging-with-s3.html).
-
-#### Cross-account logging
-
-You can configure your capacity provider to send logs to an Amazon S3 bucket in a different AWS account. This requires setting up a destination and configuring appropriate permissions in both accounts.
-
-For instructions on setting up cross-account logging, including required IAM roles and policies, see [Setting up a new cross-account subscription](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.html) in the *Amazon CloudWatch User Guide*.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-cwl.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-firehose.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-firehose.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Sending capacity provider system logs to Firehose" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Sending capacity provider system logs to Amazon S3" (decision 2026-12-02).
-- Source inconsistency: the source says the subscription filter routes log events to an Amazon S3 bucket; the CloudWatch Logs API Reference for `PutSubscriptionFilter` (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html, retrieved 2026-12-06) lists only a Kinesis stream, a logical destination, a Firehose delivery stream and a Lambda function as supported `destinationArn` values, not Amazon S3. See also `monitoring-and-debugging/logging-with-s3.md` in this skill.
+- Omitted: the "Setting up Amazon S3 log delivery" section (the subscription filter steps that route log events to an Amazon S3 bucket) and the following "Cross-account logging" section (sending logs to an Amazon S3 bucket in a different account through a cross-account subscription destination), because a review raised as P0 that a subscription filter cannot deliver directly to Amazon S3: the CloudWatch Logs API Reference for `PutSubscriptionFilter` (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html, retrieved 2026-12-06) lists only a Kinesis stream, a logical destination, a Firehose delivery stream and a Lambda function as supported `destinationArn` values, not Amazon S3. Describing a working path would need steps that are not in the source. See also `monitoring-and-debugging/logging-with-s3.md` in this skill.
 
 ## Related
 

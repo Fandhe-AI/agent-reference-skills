@@ -56,7 +56,7 @@ skills/aws-lambda/
     durable-functions/            # 手書きガイド: durable functions の概要・作成・設定・権限・暗号化・SDK・呼び出し・リトライ・一時停止・監視（README + 22）
     snapstart/                    # 手書きガイド: SnapStart の有効化・一意性・runtime hooks・監視・ベストプラクティス（README + 8）
     tenant-isolation/             # 手書きガイド: tenant isolation の有効化・呼び出し・コード内の tenant ID・監視（README + 6）
-    managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 40）
+    managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 36）
 ```
 
 ## 探索手順

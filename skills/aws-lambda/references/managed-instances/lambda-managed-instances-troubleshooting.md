@@ -16,7 +16,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-tr
 
 **Solution:**
 - **Monitor scaling metrics:** Examine the Throttle Reasons graph to understand the reason for throttles and capacity scaling issues. In the following example, high CPU is causing throttles.
-- **Review function configuration:** Ensure your function memory and vCPU settings support multi-concurrent executions. Increase function memory or vCPU allocation if needed. If `ExecutionEnvironmentVCPUUtilization` is high, try adding more vCPU per function.
+- **Review function configuration:** Ensure your function memory and vCPU settings support multi-concurrent executions. Increase function memory or vCPU allocation if needed. If `ExecutionEnvironmentCPUUtilization` is high, try adding more vCPU per function.
 
   Adapted (not in the official docs): `update-function` changed to `update-function-configuration`, the Lambda CLI command that updates function settings; the `...` line is kept from the source.
 
@@ -205,7 +205,7 @@ For detailed guidance, see the [Python runtime for Lambda Managed Instances](htt
 
 **Solution:**
 - Monitor the `MemoryUtilization` metric in CloudWatch
-- Reduce the `MaxConcurrency` setting if memory usage approaches the function's memory limit
+- Reduce the `PerExecutionEnvironmentMaxConcurrency` setting if memory usage approaches the function's memory limit
 - Increase function memory allocation to support higher concurrency
 - Optimize memory usage by loading data on-demand instead of during initialization
 
@@ -325,8 +325,6 @@ Wait at least 5-10 minutes after publishing a function version before expecting 
 
 **Solution:**
 
-Configure VPC connectivity to enable your functions to send logs to CloudWatch Logs. You have three options:
-
 **Option 1: VPC endpoint for CloudWatch Logs (recommended for production)**
 
 1. Open the Amazon VPC console at [console.aws.amazon.com/vpc/](http://console.aws.amazon.com/vpc/).
@@ -348,16 +346,6 @@ Configure VPC connectivity to enable your functions to send logs to CloudWatch L
 1. Enable **Private DNS** for the endpoint.
 
 1. Choose **Create endpoint**.
-
-**Option 2: Public subnet with internet gateway**
-
-If your capacity provider uses public subnets, ensure:
-
-1. An internet gateway is attached to your VPC
-
-1. The route table routes `0.0.0.0/0` traffic to the internet gateway
-
-1. Security groups allow outbound HTTPS traffic on port 443
 
 **Option 3: Private subnet with NAT gateway**
 
@@ -404,6 +392,10 @@ If you continue to experience issues after trying these solutions:
 - Corrected from the official docs: the source's two `--capacity-provider-config` examples give `LambdaManagedInstancesCapacityProviderConfig` without `CapacityProviderArn`; the Lambda API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a; checked 2026-12-07) marks `CapacityProviderArn` of that shape as required, and the GPU troubleshooting page of the same guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-troubleshooting.html) includes it in the same form, so both examples add it.
 - Corrected from the official docs: the source says "--name my-capacity-provider"; the Lambda API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a; checked 2026-12-07) names the `CreateCapacityProvider` input member `CapacityProviderName`, and the other pages of this guide use `--capacity-provider-name`, so the example uses that option.
 - The `...` lines in two examples are the source's own marks for omitted options. `create-capacity-provider` also requires `--vpc-config` and `--permissions-config` (the API model marks `VpcConfig` and `PermissionsConfig` as required), so that example is not runnable as written.
+- Corrected from the official docs: the source says "If `ExecutionEnvironmentVCPUUtilization` is high"; the CloudWatch metrics page of the same guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-monitoring-metrics.html, retrieved 2026-12-07) lists the execution environment metric as `ExecutionEnvironmentCPUUtilization`, so the metric name was changed.
+- Corrected from the official docs: the source says "Reduce the `MaxConcurrency` setting"; the Python runtime page of the same guide (https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-python-runtime.html, retrieved 2026-12-07) states that the maximum number of concurrent requests per execution environment "is controlled by the `PerExecutionEnvironmentMaxConcurrency` setting in the function configuration", and the Lambda API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a; checked 2026-12-07) names the `LambdaManagedInstancesCapacityProviderConfig` member `PerExecutionEnvironmentMaxConcurrency`, so the setting name was changed.
+- Omitted: under "Cannot find CloudWatch logs", the introductory sentence "Configure VPC connectivity to enable your functions to send logs to CloudWatch Logs. You have three options:" and the whole "Option 2: Public subnet with internet gateway" block (its introduction and three items), because a review raised as P1 that the block lists the internet gateway, route and security group without the condition that the instances have public IPv4 or Elastic IP addresses (which https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-networking.html, retrieved 2026-12-07, lists as a separate step); adding that step is not allowed, and the "three options" sentence would no longer match the options shown. Options 1 and 3 keep their source labels.
+- Corrected from the official docs: the source says "context.request_id"; the Python context object page of the same guide (https://docs.aws.amazon.com/lambda/latest/dg/python-context.html, retrieved 2026-12-07) lists the request identifier property as `aws_request_id` (`context.aws_request_id`), so both Python mentions use that name.
 - The figure that the sentence "In the following example, high CPU is causing throttles." refers to is not reproduced.
 - The commands on this page change function and capacity provider settings; run them only against resources that you intend to change.
 - Mechanical change (MD051): the in-page fragment links (`#lambda-managed-instances-ts-scaling-limits`, `#lambda-managed-instances-ts-ee-failures`, `#lambda-managed-instances-ts-instance-launch-failures`, `#lambda-managed-instances-ts-function-not-active`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-troubleshooting.html#<fragment>); the wording is unchanged.
