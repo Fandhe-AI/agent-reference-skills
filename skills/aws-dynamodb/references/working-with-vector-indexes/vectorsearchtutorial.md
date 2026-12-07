@@ -232,7 +232,6 @@ Amazon Bedrock applies request rate quotas to `InvokeModel`. If you modify this 
            exit 1
        fi
    done
-   done
    ```
 
    Confirm that all 50 items are present.
