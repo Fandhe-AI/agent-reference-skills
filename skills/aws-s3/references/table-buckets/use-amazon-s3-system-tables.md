@@ -91,7 +91,7 @@ For the permissions to query the tables, see [Permissions for querying system ta
 
 ### Schema and example queries
 
-For the columns and example queries of the general purpose bucket, S3 Tables, and S3 Vectors tables, see [Amazon S3 system tables schema and example queries](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html). For the S3 Metadata, S3 Storage Lens, and server access log tables, see the page for each feature listed in [Supported system tables](#s3-system-tables-supported).
+For the columns and example queries of the general purpose bucket, S3 Tables, and S3 Vectors tables, see [Amazon S3 system tables schema and example queries](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-system-tables-schema.html). For the S3 Metadata, S3 Storage Lens, and server access log tables, see the page for each feature listed in [Supported system tables](#supported-system-tables).
 
 ### Querying Amazon S3 system tables with AI agents
 

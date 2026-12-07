@@ -16,7 +16,7 @@ To add a tag to a table bucket, you must have the following permission:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to add a tag to a table bucket, you can do the following:
-- Verify that you have the required [Permissions](#table-bucket-tag-add-permissions) to add a tag to a table bucket.
+- Verify that you have the required [Permissions](#permissions) to add a tag to a table bucket.
 - If you attempted to add a tag key that starts with the AWS reserved prefix `aws:`, change the tag key and try again.
 - The tag key is required. Also, make sure that the tag key and the tag value do not exceed the maximum character length and do not contain restricted characters. For more information, see [Tagging for cost allocation or attribute-based access control (ABAC)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html).
 

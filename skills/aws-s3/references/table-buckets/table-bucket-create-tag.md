@@ -17,7 +17,7 @@ To create a table bucket with tags, you must have the following permissions:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to create a table bucket with tags, you can do the following:
-- Verify that you have the required [Permissions](#table-bucket-create-tag-permissions) to create the table bucket and apply a tag to it.
+- Verify that you have the required [Permissions](#permissions) to create the table bucket and apply a tag to it.
 - Check your IAM user policy for any attribute-based access control (ABAC) conditions. Your policy may require you to tag your table buckets with only specific tag keys and values. For more information about ABAC and example table bucket ABAC policies, see [ABAC for S3 table buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/table-bucket-tagging.html#abac-for-table-buckets).
 
 ### Steps

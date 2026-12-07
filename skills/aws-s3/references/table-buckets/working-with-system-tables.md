@@ -44,7 +44,7 @@ The following database services also offer resource system tables:
 - Amazon Relational Database Service (Amazon RDS)
 - Amazon Timestream for InfluxDB
 
-AWS Glue Data Catalog writes these tables to the `aws-catalog` table bucket. To turn them on, see [Turning on resource system tables](#system-tables-turning-on-resource-tables).
+AWS Glue Data Catalog writes these tables to the `aws-catalog` table bucket. To turn them on, see [Turning on resource system tables](#turning-on-resource-system-tables).
 
 ### Turning on resource system tables
 

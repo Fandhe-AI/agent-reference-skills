@@ -10,13 +10,13 @@ Amazon S3 has the following system tables. This page lists the columns for the t
 
 | Table | Table bucket / namespace | Columns |
 | --- | --- | --- |
-| buckets | aws-catalog / s3 | [s3.buckets](#s3-system-table-s3-buckets) (below) |
-| buckets | aws-catalog / s3tables | [s3tables.buckets](#s3-system-table-s3tables-buckets) (below) |
-| namespaces | aws-catalog / s3tables | [s3tables.namespaces](#s3-system-table-s3tables-namespaces) (below) |
-| tables | aws-catalog / s3tables | [s3tables.tables](#s3-system-table-s3tables-tables) (below) |
-| table\_columns | aws-catalog / s3tables | [s3tables.table\_columns](#s3-system-table-s3tables-table-columns) (below) |
-| buckets | aws-catalog / s3vectors | [s3vectors.buckets](#s3-system-table-s3vectors-buckets) (below) |
-| indexes | aws-catalog / s3vectors | [s3vectors.indexes](#s3-system-table-s3vectors-indexes) (below) |
+| buckets | aws-catalog / s3 | [s3.buckets](#s3buckets) (below) |
+| buckets | aws-catalog / s3tables | [s3tables.buckets](#s3tablesbuckets) (below) |
+| namespaces | aws-catalog / s3tables | [s3tables.namespaces](#s3tablesnamespaces) (below) |
+| tables | aws-catalog / s3tables | [s3tables.tables](#s3tablestables) (below) |
+| table\_columns | aws-catalog / s3tables | [s3tables.table\_columns](#s3tablestable_columns) (below) |
+| buckets | aws-catalog / s3vectors | [s3vectors.buckets](#s3vectorsbuckets) (below) |
+| indexes | aws-catalog / s3vectors | [s3vectors.indexes](#s3vectorsindexes) (below) |
 | journal | aws-s3 / b\_<bucket-name> | [S3 Metadata journal tables schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-schema.html) |
 | inventory | aws-s3 / b\_<bucket-name> | [S3 Metadata live inventory tables schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-inventory-schema.html) |
 | annotation | aws-s3 / b\_<bucket-name> | [S3 Metadata annotation table schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-annotation-schema.html) |

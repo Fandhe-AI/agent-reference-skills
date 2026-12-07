@@ -64,6 +64,7 @@ spark.sql("CREATE NAMESPACE IF NOT EXISTS s3tablesbucket.{{my_namespace}}")
 
 ## Notes
 
+- Source inconsistency: the source says "This example shows you how to create a table by using `CREATE` statements", but the example runs `CREATE NAMESPACE`, which creates a namespace.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

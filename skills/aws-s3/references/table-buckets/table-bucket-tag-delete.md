@@ -19,7 +19,7 @@ To delete a tag from a table bucket, you must have the following permission:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to delete a tag from a table bucket, you can do the following:
-- Verify that you have the required [Permissions](#table-bucket-tag-delete-permissions) to delete a tag from a table bucket.
+- Verify that you have the required [Permissions](#permissions) to delete a tag from a table bucket.
 
 ### Steps
 

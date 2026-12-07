@@ -16,7 +16,7 @@ To view tags applied to a table bucket, you must have the following permission:
 ### Troubleshooting errors
 
 If you encounter an error when attempting to list or view the tags of a table bucket, you can do the following:
-- Verify that you have the required [Permissions](#table-bucket-tag-view-permissions) to view the tags of the table bucket.
+- Verify that you have the required [Permissions](#permissions) to view the tags of the table bucket.
 
 ### Steps
 
@@ -56,7 +56,7 @@ Adapted (not in the official docs): the ARN prefix `arn:aws::s3tables:` is writt
 ```bash
 aws --region {{us-west-2}} \
 s3tables list-tags-for-resource \
---resource-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/{{example_table}}
+--resource-arn arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}
 ```
 
 **Response - tags present:**
