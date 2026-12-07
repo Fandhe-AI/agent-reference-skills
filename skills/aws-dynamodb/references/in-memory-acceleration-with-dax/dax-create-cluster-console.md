@@ -144,6 +144,7 @@ aws dax describe-clusters
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.console.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says "A cluster consists of one primary node and up to nine read replicas"; the clusters page of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html, retrieved 2026-12-02; dax-concepts-cluster.md) states that "A DAX cluster can support up to 11 nodes per cluster (the primary node plus a maximum of 10 read replicas)". Both statements are kept as written; check the limit that your account and the console offer before planning a cluster with more than 10 nodes.
 - Mechanical change (MD051): links to anchors of the source page that are not headings here (`#DAX...`) are written with the absolute URL of the source page; the anchors are unchanged.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.cli.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed `aws dax describe-clusters` command shows the status of the cluster that the console procedure creates.

@@ -144,6 +144,7 @@ If you don't specify a preferred maintenance window when you create or modify a 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says "A DAX cluster can support up to 11 nodes per cluster (the primary node plus a maximum of 10 read replicas)"; the console procedure of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.console.html, retrieved 2026-12-02; dax-create-cluster-console.md) states that "A cluster consists of one primary node and up to nine read replicas" and offers cluster sizes up to **10**, while "Managing DAX clusters" (dax-cluster-management.md) says "A single DAX cluster supports up to 10 read replicas". Both statements are kept as written; check the limit that your account and the console offer before planning a cluster with more than 10 nodes.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 
 ## Related

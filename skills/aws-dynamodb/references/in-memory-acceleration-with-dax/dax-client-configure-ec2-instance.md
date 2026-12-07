@@ -41,6 +41,7 @@ After launching and configuring your Amazon EC2 instance, you can test the funct
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.configure-ec2-instance.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.configure-ec2-instance.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Caution: Step 6 of the procedure selects the **default** security group, and the `ssh` login of "Step 3: Configure an Amazon EC2 instance" comes from your computer. The Amazon VPC User Guide (https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html, retrieved 2026-12-07) says that the default inbound rule of a default security group "Allows inbound traffic from all resources that are assigned to this security group", and the Amazon EC2 User Guide (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html, retrieved 2026-12-07) says "To connect to your instance, your security group must have inbound rules that allow SSH access" from "The public IPv4 address of your computer". The source procedure has no such rule, so the `ssh` command fails with only the default rules; see the Amazon EC2 User Guide for the rule.
 - The access key ID and secret access key in the `aws configure` example are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`); enter your own credentials only on the instance and never store them in a repository.
 
 ## Related
