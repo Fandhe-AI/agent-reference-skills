@@ -23,10 +23,10 @@ You can calculate the number of shards (`number_of_shards`) that your Kinesis da
 number_of_shards = ceiling( max( ((write_throughput * (4+percentage_of_updates) * average_record_size_in_bytes) / 1024 / 1024), (write_throughput/1000), 1) )
 ```
 
-For example, you might have a maximum throughput of 1040 write operations per second (`write_throughput`) with an average record size of 800 bytes (`average_record_size_in_bytes)`. If 25 percent of those write operations are update operations (`percentage_of_updates`), then you will need two shards (`number_of_shards`) to accommodate your DynamoDB streaming throughput:
+For example, you might have a maximum throughput of 1040 write operations per second (`write_throughput`) with an average record size of 800 bytes (`average_record_size_in_bytes)`. If 25 percent of those write operations are update operations (`percentage_of_updates`), then you will need four shards (`number_of_shards`) to accommodate your DynamoDB streaming throughput:
 
 ```
-ceiling( max( ((1040 * (4+25/100) * 800)/ 1024 / 1024), (1040/1000), 1) ).
+ceiling( max( ((1040 * (4+25/100) * 800)/ 1024 / 1024), (1040/1000), 1) ) = ceiling( max( 3.37, 1.04, 1 ) ) = 4
 ```
 
 Consider the following before using the formula to calculate the number of shards required with provisioned mode for Kinesis data streams:
@@ -57,6 +57,7 @@ You can create Amazon CloudWatch alarms that send an Amazon Simple Notification 
 
 ## Notes
 
+- Corrected from the official docs: the source says that the example needs two shards; substituting 1040, 800 and 25/100 into the formula gives `1040 * 4.25 * 800 / 1024 / 1024` = about 3.37, whose ceiling is 4, so the example is changed to four shards.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_using-shards-and-metrics.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/kds_using-shards-and-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

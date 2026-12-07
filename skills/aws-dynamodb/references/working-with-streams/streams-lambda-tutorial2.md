@@ -62,13 +62,12 @@ You can specify up to 5 event filtering patterns for a Lambda function. Notice t
 
 To show event filtering functionality in practice, here is a sample CloudFormation template. This template will generate a Simple DynamoDB table with a Partition Key PK and a Sort Key SK with Amazon DynamoDB Streams enabled. It will create a lambda function and a simple Lambda Execution role that will allow write logs to Amazon CloudWatch, and read the events from the Amazon DynamoDB Stream. It will also add the event source mapping between the DynamoDB Streams and the Lambda function, so the function can be executed every time there is an event in the Amazon DynamoDB Stream.
 
-Adapted (not in the official docs): the trailing commas after the two `Version: "2012-10-17"` values are removed because they are invalid in YAML.
+Adapted (not in the official docs): the trailing commas after the two `Version: "2012-10-17"` values are removed because they are invalid in YAML, the two-line `Description` is joined into one line, and `Runtime: python3.7` is changed to `python3.12`.
 
 ```
 AWSTemplateFormatVersion: "2010-09-09"
 
-Description: Sample application that presents AWS Lambda event source filtering 
-with Amazon DynamoDB Streams.
+Description: Sample application that presents AWS Lambda event source filtering with Amazon DynamoDB Streams.
 
 Resources:
   StreamsSampleDDBTable:
@@ -134,7 +133,7 @@ Resources:
   ProcessEventLambda:
     Type: AWS::Lambda::Function
     Properties:
-      Runtime: python3.7
+      Runtime: python3.12
       Timeout: 300
       Handler: index.handler
       Role: !GetAtt LambdaExecutionRole.Arn
@@ -544,7 +543,7 @@ Are you sure you want to delete: DdbFiltersStack (y/n)? y
 
 | Comparison operator | Example | Rule syntax (Partial) |
 | --- | --- | --- |
-| Null | Product Type is null | `{ "product_type": { "S": null } } ` |
+| Null | Product Type is null | `{ "product_type": { "NULL": [true] } } ` |
 | Empty | Product name is empty | `{ "product_name": { "S": [""] } } ` |
 | Equals | State equals Florida | `{ "state": { "S": ["FL"] } } ` |
 | And | Product state equals Florida and product category Chocolate | `{ "state": { "S": ["FL"] } , "category": { "S": ["CHOCOLATE"] } } ` |
@@ -558,7 +557,7 @@ Are you sure you want to delete: DdbFiltersStack (y/n)? y
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the CDK example creates the table with `removal_policy=cdk.RemovalPolicy.DESTROY` and the cleanup step runs `cdk destroy`, which deletes the stack and its resources, including the table; use them only for a disposable test stack. In the source, the `add_property_override` examples of the "start with some values" and "Either start with" filters wrap the pattern in `json.dumps({ { ... } })`, a set literal that contains a dictionary, which Python rejects as an unhashable type; the first filter example passes a dictionary. The two examples are adapted to pass the dictionary directly, and the closing parenthesis that the first of them lacks is added.
-- Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command and the following text use `lambda/app.py`.
+- Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed; the `Description` of the template continues on an unindented second line, which is invalid YAML, so it is joined into one line; the source specifies `Runtime: python3.7`, which Lambda no longer allows for new functions (see the aws-lambda skill, `runtime-support-policy.md`), so `python3.12` is used; the Null filter row of the source, `{ "product_type": { "S": null } }`, is invalid because the leaf of a filter rule must be an array, so it is changed to `{ "product_type": { "NULL": [true] } }`. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command and the following text use `lambda/app.py`.
 - AWS CDK is covered by the aws-cdk skill, AWS CloudFormation by the aws-cloudformation skill and other infrastructure-as-code tools by gcp-iac; this skill covers DynamoDB only.
 - Lambda itself is covered by the aws-lambda skill, not by cloudflare-workers, vercel or gcp-run; this skill covers DynamoDB only.
 - Omitted: the "Topics" link list of the source page; the category README lists the pages.
