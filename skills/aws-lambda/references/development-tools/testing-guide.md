@@ -146,7 +146,7 @@ Then, it sends a request to the API endpoint. The response contains a list of Am
 
  Testing with mocks is a technique where you create replacement objects in your code to simulate the behavior of a cloud service.
 
- For example, you could write a test that uses a mock of the Amazon S3 service. The mock returns a set response whenever the **CreateObject** method is called. It does not call Amazon S3 or any other service endpoints.
+ For example, you could write a test that uses a mock of the Amazon S3 service. The mock returns a set response whenever the **PutObject** method is called. It does not call Amazon S3 or any other service endpoints.
 
  Mock frameworks often generate mock objects for you. Some frameworks are generic. Others target AWS SDKs, such as [Moto](https://pypi.org/project/moto/), a Python library for mocking AWS services.
 
@@ -326,6 +326,7 @@ A mock testing approach would involve mocking the queue with an in-process mock 
 
 ## Notes
 
+- Corrected from the official docs: the source says the mock responds to the Amazon S3 "CreateObject" method; Amazon S3 has no such API operation, and the object-upload operation is `PutObject` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

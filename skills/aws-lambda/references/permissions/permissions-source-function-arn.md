@@ -92,7 +92,7 @@ Adapted (not in the official docs): the official example uses two separate Deny 
 }
 ```
 
-This policy denies all S3 actions unless they come from a specific Lambda function with ARN `arn:aws:lambda:*:123456789012:function:source_lambda`, or unless they come from the specified VPC. The `StringNotEqualsIfExists` operator tells IAM to process this condition only if the `aws:SourceVpc` key is present in the request. Similarly, IAM considers the `ArnNotEqualsIfExists` operator only if the `lambda:SourceFunctionArn` exists.
+This policy denies all S3 actions unless they come from a specific Lambda function with ARN `arn:aws:lambda:*:123456789012:function:source_lambda`, or unless they come from the specified VPC. The `StringNotEqualsIfExists` and `ArnNotEqualsIfExists` operators evaluate to true when the condition key is missing from the request, so a missing key does not by itself exempt the request. If both `aws:SourceVpc` and `lambda:SourceFunctionArn` are missing, both conditions are true and the Deny applies.
 
 ## Notes
 
