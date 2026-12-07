@@ -77,4 +77,4 @@ curl --request DELETE \
 ## Related
 
 - [api-endpoints-agents-runs.md](./api-endpoints-agents-runs.md)
-- security.md (https://docs.grok.com/build/agents-window/cloud-agent/security; added to this skill in a later split PR)
+- [security.md](./security.md)
