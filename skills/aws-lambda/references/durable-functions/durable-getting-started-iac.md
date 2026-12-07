@@ -19,6 +19,8 @@ All three tools require you to:
 
 Use CloudFormation to define your durable function in a template. The following example creates a durable function with the required permissions.
 
+Adapted (not in the official docs): the inline `ZipFile` handler uses `exports.handler` instead of `export const handler`.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Lambda durable function example
@@ -91,6 +93,8 @@ With AWS CDK, you can define infrastructure using programming languages. The fol
 
 ##### TypeScript
 
+Adapted (not in the official docs): `Duration` is written as `cdk.Duration`.
+
 ```typescript
 import * as cdk from 'aws-cdk-lib';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -128,6 +132,8 @@ export class DurableFunctionStack extends cdk.Stack {
 
 ##### Python
 
+Adapted (not in the official docs): `durable_execution={...}` is replaced by `durable_config=lambda_.DurableConfig(...)`, and `Duration` is imported from `aws_cdk`.
+
 ```python
 from aws_cdk import (
     Duration,
@@ -149,10 +155,7 @@ class DurableFunctionStack(Stack):
             handler='index.handler',
             code=lambda_.Code.from_asset('lambda'),
             function_name='myDurableFunction',
-            durable_config=lambda_.DurableConfig(
-                execution_timeout=Duration.hours(1),
-                retention_period=Duration.days(30)
-            )
+            durable_config=lambda_.DurableConfig(execution_timeout=Duration.hours(1), retention_period=Duration.days(30))
         )
 
         # Add durable execution managed policy for checkpoint permissions
@@ -272,7 +275,6 @@ resource "aws_lambda_function" "durable_function" {
   runtime       = "nodejs22.x"
   timeout       = 30
   memory_size   = 512
-  publish       = true
 
   durable_config {
     execution_timeout = 900
@@ -280,7 +282,7 @@ resource "aws_lambda_function" "durable_function" {
   }
 }
 
-# Alias pointing at the published version
+# Publish a version
 resource "aws_lambda_alias" "prod" {
   name             = "prod"
   function_name    = aws_lambda_function.durable_function.function_name
@@ -423,7 +425,10 @@ Include the durable execution SDK in your deployment package. For Node.js, insta
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-iac.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-iac.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Distance: CloudFormation and AWS SAM templates are also covered by the aws-cloudformation skill and CDK constructs by the aws-cdk skill; Google Cloud infrastructure as code is in gcp-iac. CDK for Terraform is out of scope.
-- Corrected from the official docs: the CloudFormation inline `Code.ZipFile` used ES module `export const handler`, which fails as `index.js` (CommonJS); `exports.handler` is used. The TypeScript CDK example used `Duration` without importing it; `cdk.Duration` is used. The Python CDK example used the invalid `durable_execution={execution_timeout: ...}` with undefined names; it now passes `durable_config=lambda_.DurableConfig(...)` and imports `Duration` from `aws_cdk`. The Terraform example lacked `publish = true`, so `version` resolved to `$LATEST`, which an alias cannot reference.
+- Adapted (not in the official docs): in the CloudFormation template the inline handler is `exports.handler` instead of `export const handler`. The CloudFormation template reference for `Code` (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-function-code.html, retrieved 2026-12-07) states that "When you specify source code inline for a Node.js function, the `index` file that CloudFormation creates uses the extension `.js`. This means that Node.js treats the file as a CommonJS module."
+- Adapted (not in the official docs): the TypeScript CDK example imports `aws-cdk-lib` as `cdk` but calls `Duration.hours` / `Duration.days`, so `Duration` is undefined; it is written as `cdk.Duration`, as in the container image example on the same page.
+- Adapted (not in the official docs): the Python CDK example passed `durable_execution={execution_timeout: Duration.hours(1), retention_period: Duration.days(30)}`, which uses undefined names and a keyword that `Function` does not have, and did not import `Duration`. The AWS CDK Python API reference for `aws_cdk.aws_lambda.DurableConfig` (https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_lambda/DurableConfig.html, retrieved 2026-12-07) shows `durable_config=lambda_.DurableConfig(execution_timeout=Duration.hours(1), retention_period=Duration.days(30))`; the `DurableConfig` interface is defined in https://github.com/aws/aws-cdk/blob/v2.278.0/packages/aws-cdk-lib/aws-lambda/lib/durable-config.ts (tag v2.278.0).
+- Caution: the Terraform example's comment says "Publish a version", but its `aws_lambda_function` resource sets no `publish` argument, which the Terraform AWS provider documentation (https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/lambda_function.html.markdown, retrieved 2026-12-07) describes as "Whether to publish creation/change as new Lambda Function Version. Defaults to `false`." Check which version the `prod` alias refers to; https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking.html (retrieved 2026-12-02) says to "Use numbered versions or aliases for production durable functions rather than `$LATEST`".
 
 ## Related
 

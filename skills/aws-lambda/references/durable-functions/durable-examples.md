@@ -19,7 +19,7 @@ Common scenarios include hotel booking systems, restaurant reservation platforms
 
 #### Distributed transactions across microservices
 
-Coordinate payments, inventory, and shipping across multiple services with automatic retry on failures. Each service operation is wrapped in a step, ensuring the workflow can recover from any point if a service fails. Checkpoints do not undo completed side effects; implement compensating actions (for example, releasing a reservation or refunding a charge) yourself.
+Coordinate payments, inventory, and shipping across multiple services with automatic rollback on failures. Each service operation is wrapped in a step, ensuring the transaction can recover from any point if a service fails.
 
 ##### TypeScript
 
@@ -82,7 +82,7 @@ def lambda_handler(event, context: DurableContext):
     return {'orderId': order_id, 'status': 'completed', 'shipment': shipment}
 ```
 
-If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing. Completed steps are not re-run on replay, but a step that succeeded just before the checkpoint was saved (for example, a reservation made and then an interruption before the result was stored) runs again, so make `reserve` and payment calls idempotent (for example, with an idempotency key) and implement compensation yourself.
+If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing. This eliminates duplicate reservations and ensures consistent state across your distributed system.
 
 #### Order processing with multiple steps
 
@@ -193,7 +193,7 @@ def lambda_handler(event, context: DurableContext):
     }
 ```
 
-This pattern reduces the chance that orders get stuck in intermediate states, but it does not guarantee it: when retries are exhausted or the execution times out, an order can stop part-way, so add compensating actions and your own idempotency. If validation fails, the order is rejected before payment authorization. If payment authorization fails, inventory isn't allocated. Each step builds on the previous one with automatic retry and recovery.
+This pattern ensures orders never get stuck in intermediate states. If validation fails, the order is rejected before payment authorization. If payment authorization fails, inventory isn't allocated. Each step builds on the previous one with automatic retry and recovery.
 
 > [!NOTE]
 > The conditional check `if (!validation.itemsValid)` is outside a step and re-executes during replay. This is safe because it's deterministic—it always produces the same result given the same validation object.
@@ -271,8 +271,11 @@ export const handler = withDurableExecution(
 
 ##### Python
 
+Adapted (not in the official docs): `WaitConfig` (not in the SDK) is replaced by `WaitForCallbackConfig` with a `Duration` timeout, imported as in the Event source mappings page, and the submitter takes `(callback_id, wait_ctx)`.
+
 ```python
-from aws_durable_execution_sdk_python import DurableContext, durable_execution, WaitConfig
+from aws_durable_execution_sdk_python import DurableContext, durable_execution
+from aws_durable_execution_sdk_python.config import Duration, WaitForCallbackConfig
 
 @durable_execution
 def lambda_handler(event, context: DurableContext):
@@ -286,7 +289,7 @@ def lambda_handler(event, context: DurableContext):
     )
     
     # Step 2: Request approval with callback
-    def send_approval_request(callback_id):
+    def send_approval_request(callback_id, wait_ctx):
         notification_service.send_approval_request({
             'documentId': document_id,
             'reviewers': reviewers,
@@ -297,7 +300,7 @@ def lambda_handler(event, context: DurableContext):
     approval = context.wait_for_callback(
         send_approval_request,
         name='approval-callback',
-        config=WaitConfig(timeout=86400)
+        config=WaitForCallbackConfig(timeout=Duration.from_seconds(86400))
     )
     
     # Function resumes here when approval is received
@@ -403,7 +406,7 @@ export const handler = withDurableExecution(
 
 ##### Python
 
-Adapted (not in the official docs): the `Duration` import is added.
+Adapted (not in the official docs): the `Duration` import is added and the second `context.wait` wraps its argument in `Duration.from_seconds`.
 
 ```python
 from aws_durable_execution_sdk_python import DurableContext, durable_execution
@@ -577,8 +580,11 @@ export const handler = withDurableExecution(
 
 ##### Python
 
+Adapted (not in the official docs): `WaitConfig` (not in the SDK) is replaced by `WaitForCallbackConfig` with a `Duration` timeout, imported as in the Event source mappings page, and the submitter takes `(callback_id, wait_ctx)`.
+
 ```python
-from aws_durable_execution_sdk_python import DurableContext, durable_execution, WaitConfig
+from aws_durable_execution_sdk_python import DurableContext, durable_execution
+from aws_durable_execution_sdk_python.config import Duration, WaitForCallbackConfig
 from datetime import datetime
 
 @durable_execution
@@ -599,7 +605,7 @@ def lambda_handler(event, context: DurableContext):
     )
     
     # Step 3: Wait for email verification (up to 48 hours)
-    def send_verification_link(callback_id):
+    def send_verification_link(callback_id, wait_ctx):
         notification_service.send_verification_link({
             'email': email,
             'callbackId': callback_id,
@@ -609,7 +615,7 @@ def lambda_handler(event, context: DurableContext):
     verified = context.wait_for_callback(
         send_verification_link,
         name='email-verification',
-        config=WaitConfig(timeout=172800)
+        config=WaitForCallbackConfig(timeout=Duration.from_seconds(172800))
     )
     
     if not verified:
@@ -801,7 +807,7 @@ def lambda_handler(event, context: DurableContext):
     }
 ```
 
-Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation. This avoids re-invoking a completed downstream call on replay; an invocation interrupted before its result was checkpointed can still run again, so keep downstream functions idempotent.
+Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation. This prevents duplicate calls to downstream services and ensures consistent execution across interruptions.
 
 The invoked function can be any Lambda function, including a durable function with its own multi-step workflow, waits, and checkpoints. The calling function waits for the durable execution to finish and then receives the final result.
 
@@ -974,9 +980,10 @@ Records are split into manageable batches to avoid overwhelming memory or downst
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says the distributed-transaction example has "automatic rollback on failures". Checkpoints and retries do not roll back completed side effects, and the example has no compensating action (e.g. releasing the inventory reservation if payment fails); implement compensation yourself.
-- Corrected from the official docs: the checkpoint-replay model does not give exactly-once side effects. A step interrupted after its side effect but before its checkpoint is saved re-runs, and a step whose retries are exhausted or an execution that times out leaves earlier side effects in place. The wording about eliminating duplicate reservations, orders never getting stuck, and preventing duplicate downstream calls is qualified accordingly; idempotency keys and compensating actions are the application's responsibility.
-- Corrected from the official docs: the Python data-pipeline example uses `Duration` without importing it; the import `from aws_durable_execution_sdk_python.config import Duration` is added (marked as an adaptation).
+- Adapted (not in the official docs): the Python human-in-the-loop and user onboarding examples import `WaitConfig`, which the AWS Durable Execution SDK for Python v1.5.0 (https://github.com/aws/aws-durable-execution-sdk-python, tag v1.5.0, commit 168cee97aa01f9986d90a23a2e99e7e42bd9242b, retrieved 2026-12-07) does not define; its `DurableContext.wait_for_callback(submitter, name=None, config=None)` takes a `WaitForCallbackConfig` whose `timeout` is a `Duration`, and calls the submitter with `(callback_id, WaitForCallbackContext)`. The examples use `WaitForCallbackConfig(timeout=Duration.from_seconds(...))`, the import line and the two-argument submitter of the Python example on https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.html (retrieved 2026-12-02); the timeout values are unchanged.
+- Adapted (not in the official docs): the Python data-pipeline example uses `Duration` without importing it and passes an integer to the second `context.wait`; in the AWS Durable Execution SDK for Python v1.5.0 (https://github.com/aws/aws-durable-execution-sdk-python, tag v1.5.0, commit 168cee97aa01f9986d90a23a2e99e7e42bd9242b, retrieved 2026-12-07), `DurableContext.wait(duration: Duration, name=None)` takes a `Duration`. The import from `aws_durable_execution_sdk_python.config` is added and the argument is wrapped in `Duration.from_seconds`, as in the first `context.wait` of the same example.
+- Caution: the source says the distributed transaction example coordinates services "with automatic rollback on failures", and that the order processing pattern "ensures orders never get stuck in intermediate states". The examples contain no step that undoes a completed step (for example, releasing the inventory reservation when payment fails); a rollback of completed side effects has to be written as steps of your own.
+- Source inconsistency: the source says "This eliminates duplicate reservations and ensures consistent state across your distributed system." and "This prevents duplicate calls to downstream services and ensures consistent execution across interruptions."; https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html (retrieved 2026-12-02) states that "Steps have at-least-once execution semantics by default" and "if a step fails or the function is interrupted before the step completes, the step might execute multiple times", and that "The business logic inside your steps must be idempotent to handle potential retries."
 
 ## Related
 
