@@ -10,22 +10,58 @@ You insert full-text searchable content by writing it as metadata associated wit
 
 Before you write data, configure which fields are full-text searchable as described in [Configuring full-text search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html). After you write your data, run queries as described in [Querying with full-text and vector search](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-querying-full-text-and-vector-search.html). For an overview, see [Hybrid search with Amazon S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html).
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-create.html
 
-```bash
-aws s3vectors create-index \
-    --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}" \
-    --index-name "{{documents}}" \
-    --data-type "float32" \
-    --dimension {{1024}} \
-    --distance-metric "{{cosine}}" \
-    --metadata-configuration '{
-        "nonFilterableMetadataKeys": ["passage_body"],
-        "textSearchConfigurations": [
-            { "metadataKey": "title" },
-            { "metadataKey": "passage_body", "language": "en" }
-        ]
-    }'
+```Python
+# Populate a vector index with embeddings from Amazon Titan Text Embeddings V2.
+import boto3
+import json
+
+# Create Bedrock Runtime and S3 Vectors clients in the AWS Region of your choice. 
+bedrock = boto3.client("bedrock-runtime", region_name="us-west-2")
+s3vectors = boto3.client("s3vectors", region_name="us-west-2")
+
+# Texts to convert to embeddings.
+texts = [
+    "Star Wars: A farm boy joins rebels to fight an evil empire in space", 
+    "Jurassic Park: Scientists create dinosaurs in a theme park that goes wrong",
+    "Finding Nemo: A father fish searches the ocean to find his lost son"
+]
+
+# Generate vector embeddings.
+embeddings = []
+for text in texts:
+    response = bedrock.invoke_model(
+        modelId="amazon.titan-embed-text-v2:0",
+        body=json.dumps({"inputText": text})
+    )
+
+    # Extract embedding from response.
+    response_body = json.loads(response["body"].read())
+    embeddings.append(response_body["embedding"])
+
+# Write embeddings into vector index with metadata.
+s3vectors.put_vectors(
+    vectorBucketName="media-embeddings",   
+    indexName="movies",   
+    vectors=[
+        {
+            "key": "Star Wars",
+            "data": {"float32": embeddings[0]},
+            "metadata": {"source_text": texts[0], "genre":"scifi"}
+        },
+        {
+            "key": "Jurassic Park",
+            "data": {"float32": embeddings[1]},
+            "metadata": {"source_text": texts[1], "genre":"scifi"}
+        },
+        {
+            "key": "Finding Nemo",
+            "data": {"float32": embeddings[2]},
+            "metadata": {"source_text": texts[2], "genre":"family"}
+        }
+    ]
+)
 ```
 
 Writes are strongly consistent, so a query reflects the most recently written data. To optimize cost and throughput, write vectors in large batches, up to the per-request maximum. For the maximum number of vectors and request size, see [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html).
@@ -39,7 +75,7 @@ Writes are strongly consistent, so a query reflects the most recently written da
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source section "Write vectors with searchable text" (its AWS CLI and SDK for Python (Boto3) `put-vectors` examples), because their example vector `[0.013, -0.21, 0.04 ...]` is not valid JSON or Python and has fewer values than the 1024-dimension `documents` index that the configuring page creates.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-configuring-full-text-search.html (retrieved 2026-12-02): creating the index with the full-text searchable fields that this page writes to.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-create.html (retrieved 2026-12-02): a `PutVectors` write of vectors with metadata, the operation that this page uses to write full-text searchable content.
 
 ## Related
 
