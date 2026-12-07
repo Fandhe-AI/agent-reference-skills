@@ -46,7 +46,11 @@ skills/xai-grok-api/
       README.md
     text/                         # 16 ページ: generate-text, conversation-state, reasoning, streaming, structured-outputs, multi-agent, comparison, chat-completions-legacy, chat-with-files ほか
       README.md
-    tools/                        # 12 / 15 ページを投入済み（残りは分割 PR で順次追加中）: function-calling, web-search, x-search, code-execution, collections-search, remote-mcp, image-generation, citations ほか
+    tools/                        # 15 ページ: function-calling, web-search, x-search, code-execution, collections-search, remote-mcp, image-generation, citations ほか
+      README.md
+    files-collections/            # 18 ページ: Files API (upload / list / content / public URLs) と Collections (管理 / documents / 検索 / metadata filters)
+      README.md
+    advanced/                     # 20 ページ: Batch API, context compaction, deferred completions, mTLS, priority processing, prompt caching, regional endpoints, WebSocket mode ほか
       README.md
 ```
 
@@ -71,7 +75,9 @@ skills/xai-grok-api/
 | structured outputs (JSON Schema)・multi agent・Chat Completions からの移行・ファイル付きチャットを使いたい | text | [references/text/README.md](references/text/README.md) |
 | function calling のスキーマ・tool_choice・並列呼び出しを書きたい | tools | [references/tools/README.md](references/tools/README.md) |
 | web search / X search / code execution / collections search / remote MCP / image generation ツールと citations を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
+| ファイルのアップロード・一覧・取得・削除・public URL・TTL を扱いたい | files-collections | [references/files-collections/README.md](references/files-collections/README.md) |
+| Collections の作成・ドキュメント追加・検索・metadata filters (AIP-160) を使いたい | files-collections | [references/files-collections/README.md](references/files-collections/README.md) |
+| Batch API・prompt caching・context compaction・deferred completions・priority processing を使いたい | advanced | [references/advanced/README.md](references/advanced/README.md) |
+| mTLS・regional endpoints・WebSocket mode・watermarking・reasoning / tool call ID のトラブルシュートを確認したい | advanced | [references/advanced/README.md](references/advanced/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `advanced`・`files-collections`・`media`・`rest-api`・`sdk`・`samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `tools`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `media`・`rest-api`・`sdk`・`samples`・`scripts`。
