@@ -44,8 +44,10 @@ In the following examples, replace the {{user input placeholders}} with your own
 
 **Example 1: Use an endpoint URL to list table buckets in your account**
 
+Adapted (not in the official docs): `—region` (em dash) corrected to `--region`.
+
 ```bash
-aws s3tables list-table-buckets --endpoint https://{{vpce-0123456afghjipljb-aac}}.s3tables.{{us-east-1}}.vpce.amazonaws.com —region {{us-east-1}}
+aws s3tables list-table-buckets --endpoint https://{{vpce-0123456afghjipljb-aac}}.s3tables.{{us-east-1}}.vpce.amazonaws.com --region {{us-east-1}}
 ```
 
 **Example 2: Use an endpoint URL to list tables in your bucket**
@@ -225,6 +227,7 @@ The following list describes which security and access control features and func
 
 ## Notes
 
+- Adapted from the official docs: `—region` (em dash) in Example 1 is corrected to `--region`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-VPC.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-VPC.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-restrictions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-restrictions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Security considerations and limitations for S3 Tables" (decision 2026-12-02).
 - The endpoint policy examples that allow `"Principal": "*"` (including `"Action": "s3tables:*"`) are verbatim from the source and are intentionally broad; they are scoped by `Resource` to a specific table bucket, and you should narrow the actions for real use. The example with `"Effect": "Deny"` and `"Principal": "*"` restricts access to the VPC endpoint.

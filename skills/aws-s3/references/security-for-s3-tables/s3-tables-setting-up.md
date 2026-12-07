@@ -36,6 +36,8 @@ You can use Amazon S3 Tables in Service Control Policies (SCPs) to manage permis
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html
 
+Adapted (not in the official docs): `s3tables:ListTableBuckets` does not support resource-level permissions, so it is moved to a separate statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -47,10 +49,15 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tabl
                 "s3tables:CreateTableBucket",
                 "s3tables:PutTableBucketPolicy",
                 "s3tables:GetTableBucketPolicy",
-                "s3tables:ListTableBuckets",
                 "s3tables:GetTableBucket"
             ],
             "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/*"
+        },
+        {
+            "Sid": "AllowListTableBuckets",
+            "Effect": "Allow",
+            "Action": "s3tables:ListTableBuckets",
+            "Resource": "*"
         }
     ]
 }
@@ -130,6 +137,7 @@ Additionally, S3 Tables defines the following condition keys that you can use in
 
 ## Notes
 
+- Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Security for S3 Tables" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (retrieved 2026-12-02): the source page has no code, so an identity-based policy is borrowed from the page "IAM identity-based policies" of this skill, because it shows how the resources and actions listed on this page are used in a policy.

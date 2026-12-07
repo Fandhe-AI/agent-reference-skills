@@ -16,6 +16,8 @@ The following topic includes examples of IAM identity-based policies. To use the
 
 #### JSON
 
+Adapted (not in the official docs): `s3tables:ListTableBuckets` does not support resource-level permissions, so it is moved to a separate statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -27,10 +29,15 @@ The following topic includes examples of IAM identity-based policies. To use the
                 "s3tables:CreateTableBucket",
                 "s3tables:PutTableBucketPolicy",
                 "s3tables:GetTableBucketPolicy",
-                "s3tables:ListTableBuckets",
                 "s3tables:GetTableBucket"
             ],
             "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/*"
+        },
+        {
+            "Sid": "AllowListTableBuckets",
+            "Effect": "Allow",
+            "Action": "s3tables:ListTableBuckets",
+            "Resource": "*"
         }
     ]
 }
@@ -71,6 +78,7 @@ The following topic includes examples of IAM identity-based policies. To use the
 
 ## Notes
 
+- Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

@@ -28,6 +28,8 @@ You can attach the `AmazonS3TablesLakeFormationServiceRole` policy to your IAM i
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html
 
+Adapted (not in the official docs): `s3tables:ListTableBuckets` does not support resource-level permissions, so it is moved to a separate statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -39,10 +41,15 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tabl
                 "s3tables:CreateTableBucket",
                 "s3tables:PutTableBucketPolicy",
                 "s3tables:GetTableBucketPolicy",
-                "s3tables:ListTableBuckets",
                 "s3tables:GetTableBucket"
             ],
             "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/*"
+        },
+        {
+            "Sid": "AllowListTableBuckets",
+            "Effect": "Allow",
+            "Action": "s3tables:ListTableBuckets",
+            "Resource": "*"
         }
     ]
 }
@@ -64,6 +71,7 @@ View details about updates to AWS managed policies for Amazon S3 Tables since S3
 
 ## Notes
 
+- Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (retrieved 2026-12-02): the source page has no code, so an identity-based policy is borrowed from the page "IAM identity-based policies" of this skill, because it shows the kind of S3 Tables policy that the AWS managed policies on this page provide.
 

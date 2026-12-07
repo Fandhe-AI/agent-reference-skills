@@ -24,7 +24,7 @@ The example uses a table with the columns `event_id string`, `event_type string`
    ```
    aws s3tables put-rows \
      --region {{us-east-1}} \
-     --table-arn $TABLE_ARN \
+     --table-arn "${TABLE_ARN}" \
      --payload-format JSON \
      --payload fileb://rows.ndjson
    ```
@@ -42,7 +42,7 @@ The example uses a table with the columns `event_id string`, `event_type string`
    ```
    aws s3tables get-channel \
      --region {{us-east-1}} \
-     --table-arn $TABLE_ARN
+     --table-arn "${TABLE_ARN}"
    ```
 
    ```json

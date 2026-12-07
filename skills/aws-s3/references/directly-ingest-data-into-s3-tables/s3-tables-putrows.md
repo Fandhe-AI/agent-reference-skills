@@ -36,7 +36,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tabl
 ```
 aws s3tables put-rows \
   --region {{us-east-1}} \
-  --table-arn $TABLE_ARN \
+  --table-arn "${TABLE_ARN}" \
   --payload-format JSON \
   --payload fileb://rows.ndjson
 ```

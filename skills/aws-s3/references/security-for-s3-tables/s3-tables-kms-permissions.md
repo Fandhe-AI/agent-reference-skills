@@ -92,6 +92,8 @@ Attach this inline policy to the IAM role you use for querying to allow KMS key 
 
 Alternatively, attach this statement to your KMS key policy to allow the specified IAM role to use the key. Replace the role ARN with the IAM role you use for querying.
 
+Adapted (not in the official docs): removed the trailing comma after the last `Action` element, which is invalid JSON.
+
 ```json
 {
     "Sid": "Allow use of the key",
@@ -103,7 +105,7 @@ Alternatively, attach this statement to your KMS key policy to allow the specifi
     },
     "Action": [
         "kms:Decrypt",
-        "kms:GenerateDataKey",
+        "kms:GenerateDataKey"
     ],
     "Resource": "*"
 }
@@ -166,6 +168,7 @@ To allow Amazon S3 to update SSE-KMS encrypted metadata tables, and perform main
 
 ## Notes
 
+- Adapted from the official docs: removed the trailing comma after `"kms:GenerateDataKey"` in the key policy `Action` array (invalid JSON).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The key policy examples that use `"Resource": "*"` are verbatim from the source and are intentionally broad; narrow the principals and actions for real use.
 

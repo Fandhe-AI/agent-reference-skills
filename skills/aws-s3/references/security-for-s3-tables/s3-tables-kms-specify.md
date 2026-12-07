@@ -24,9 +24,11 @@ You can specify SSE-KMS as the default encryption type when you create a new tab
 
 To use the following example AWS CLI command, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): removed the stray `;` after the table bucket ARN, which ended the command before `--encryption-configuration`.
+
 ```bash
 aws s3tables put-table-bucket-encryption \
-    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}; \
+    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} \
     --encryption-configuration '{
         "sseAlgorithm": "aws:kms",
         "kmsKeyArn": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
@@ -53,6 +55,8 @@ The following permissions are required to create encrypted tables
 
 The following AWS CLI example creates a new table with a basic schema, and encrypts it with a customer managed AWS KMS key. To use the command, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): removed the stray `{{` and `}}` around the `--metadata` argument, which would have been passed to the CLI literally.
+
 ```bash
 aws s3tables create-table \
   --table-bucket-arn "arn:aws:s3tables:{{Region}}:{{ownerAccountId}}:bucket/{{amzn-s3-demo-table-bucket}}" \
@@ -62,7 +66,7 @@ aws s3tables create-table \
   --encryption-configuration '{
     "sseAlgorithm": "aws:kms",
     "kmsKeyArn": "arn:aws:kms:{{Region}}:{{111122223333}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
-  }' {{\
+  }' \
   --metadata '{
     "iceberg": {
       "schema": {
@@ -85,11 +89,12 @@ aws s3tables create-table \
         ]
       }
     }
-  }'}}
+  }'
 ```
 
 ## Notes
 
+- Adapted from the official docs: removed the stray `;` after the table bucket ARN in the `put-table-bucket-encryption` example and the stray `{{` / `}}` around `--metadata` in the `create-table` example.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

@@ -61,9 +61,11 @@ S3 Tables supports using customer managed keys in SSE-KMS to encrypt tables. AWS
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.html
 
+Adapted (not in the official docs): removed the stray `;` after the table bucket ARN, which ended the command before `--encryption-configuration`.
+
 ```bash
 aws s3tables put-table-bucket-encryption \
-    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}; \
+    --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} \
     --encryption-configuration '{
         "sseAlgorithm": "aws:kms",
         "kmsKeyArn": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{1234abcd-12ab-34cd-56ef-1234567890ab}}"
@@ -73,6 +75,7 @@ aws s3tables put-table-bucket-encryption \
 
 ## Notes
 
+- Adapted from the official docs: removed the stray `;` after the table bucket ARN in the `put-table-bucket-encryption` example.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Protecting S3 table data with encryption" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.html (retrieved 2026-12-02): the source page has no code, so the `put-table-bucket-encryption` command is borrowed from the page "Specifying SSE-KMS" of this skill, because it sets the SSE-KMS encryption that this page describes.

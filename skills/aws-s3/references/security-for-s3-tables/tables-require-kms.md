@@ -14,6 +14,8 @@ This is an example of table bucket policy that prevents users from creating tabl
 
 #### JSON
 
+Adapted (not in the official docs): the `Resource` of the two `CreateTable` Deny statements is the table bucket ARN itself (the official example appends `/*`, which does not match the `CreateTable` authorization target).
+
 ```json
 {
   "Version":"2012-10-17",
@@ -26,7 +28,7 @@ This is an example of table bucket policy that prevents users from creating tabl
         "s3tables:CreateTable"
       ],
       "Resource": [
-        "{{arn:aws:s3tables:us-west-2:111122223333:bucket/example-table-bucket}}/*"
+        "{{arn:aws:s3tables:us-west-2:111122223333:bucket/example-table-bucket}}"
       ],
       "Condition": {
         "StringNotEquals": {
@@ -42,7 +44,7 @@ This is an example of table bucket policy that prevents users from creating tabl
         "s3tables:CreateTable"
       ],
       "Resource": [
-        "{{arn:aws:s3tables:us-west-2:111122223333:bucket/example-table-bucket}}/*"
+        "{{arn:aws:s3tables:us-west-2:111122223333:bucket/example-table-bucket}}"
       ],
       "Condition": {
         "StringNotEquals": {
@@ -130,6 +132,7 @@ This example KMS key policy allows the key to be used by a specific user only fo
 
 ## Notes
 
+- Adapted from the official docs: in the table bucket policy example, the `Resource` of both `s3tables:CreateTable` Deny statements is the table bucket ARN without the trailing `/*`, because `CreateTable` is authorized against the table bucket.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-require-kms.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-require-kms.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The key policy example that uses `"Resource": "*"` is verbatim from the source and is intentionally broad; the example restricts it with a `Condition` on `kms:EncryptionContext:aws:s3:arn`, and you should narrow it for real use. The examples with `"Principal": "*"` use `"Effect": "Deny"`.
 

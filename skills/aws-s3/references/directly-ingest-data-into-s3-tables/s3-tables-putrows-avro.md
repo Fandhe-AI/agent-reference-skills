@@ -40,7 +40,7 @@ with open("rows.avro", "wb") as f:
 To send the file, run the following command.
 
 ```
-aws s3tables put-rows --table-arn $TABLE_ARN --payload-format AVRO --payload fileb://rows.avro
+aws s3tables put-rows --table-arn "${TABLE_ARN}" --payload-format AVRO --payload fileb://rows.avro
 ```
 
 ### Mapping Avro fields to columns
