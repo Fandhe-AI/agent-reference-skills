@@ -23,6 +23,7 @@ Slash commands cited in these announcements, typed in the interactive session:
 
 ## Notes
 
+- Version note: the non-interactive MCP command example uses a positional prompt (`gemini "/some-mcp-prompt"`); in v0.72.1 a positional prompt on a TTY starts an interactive session, so pass it with `-p` for non-interactive runs (see the CLI cheatsheet and the automation tutorial).
 PR/author citations from the source are omitted below; bullet text is taken from the source.
 
 ### v0.8.0 - 2025-09-29

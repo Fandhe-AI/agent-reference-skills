@@ -10,8 +10,10 @@ Release announcements for v0.4.0 (2025-09-01), v0.5.0 (2025-09-08), v0.6.0 (2025
 
 Run a custom slash command from the command line in non-interactive mode, as cited in these announcements:
 
+Adapted (not in the official docs): `-p` is added because in v0.72.1 a positional prompt on a TTY starts an interactive session.
+
 ```bash
-gemini "/joke Chuck Norris"
+gemini -p "/joke Chuck Norris"
 ```
 
 Extension slash commands cited in these announcements, typed in the interactive session:
@@ -23,6 +25,7 @@ Extension slash commands cited in these announcements, typed in the interactive 
 
 ## Notes
 
+- Adapted from the official docs: these v0.4–v0.7 announcements describe a positional prompt (`gemini "/joke Chuck Norris"`, `gemini "Hello"`) as non-interactive and synonymous with `-p`; in v0.72.1 a positional prompt on a TTY starts an interactive session (see the CLI cheatsheet and the automation tutorial), so the example passes `-p`. Use `-p` for non-interactive runs.
 PR/author citations from the source are omitted below; bullet text is taken from the source.
 
 ### v0.4.0 - 2025-09-01
