@@ -207,24 +207,6 @@ Amazon Bedrock applies request rate quotas to `InvokeModel`. If you modify this 
 
    The loop reads from a redirect rather than a pipe because a piped `while` loop runs in a subshell in some shells, which discards the `batch` and `count` values and produces malformed batch files.
 
-   Submit each batch. `BatchWriteItem` can partially succeed, so resubmit anything it returns in `UnprocessedItems`.
-
-   ```
-   for f in batch-*.json; do
-       cp "$f" pending.json
-       for attempt in 1 2 3 4 5; do
-           aws dynamodb batch-write-item \
-               --request-items file://pending.json \
-               --output json > resp.json
-           left=$(jq '(.UnprocessedItems.Products // []) | length' resp.json)
-           echo "$f attempt $attempt: unprocessed=$left"
-           [ "$left" -eq 0 ] && break
-           jq '.UnprocessedItems' resp.json > pending.json
-           sleep 2
-       done
-   done
-   ```
-
    Confirm that all 50 items are present.
 
    ```
@@ -359,7 +341,7 @@ After you complete this basic vector search, explore these related topics.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The "Clean up" commands delete data: the `update-table` command removes the `DescriptionIndex` vector index and the `delete-table` command deletes the `Products` table together with its vector index and items. Run them only against the tutorial's own `Products` table.
 - The tutorial calls Amazon Bedrock `InvokeModel` and writes 50 items; both incur charges as described on the page.
-- Caution: the "Submit each batch" loop does not check the exit status of `aws dynamodb batch-write-item`; if a call fails, the redirect leaves `resp.json` empty and the next `jq` step overwrites `pending.json` with empty output. Items still in `UnprocessedItems` after the fifth attempt are not resubmitted, and the next batch overwrites `pending.json`. Check the output for a nonzero `unprocessed` count and confirm the final `Scan` count before you continue.
+- Omitted: the "Submit each batch" paragraph and its `aws dynamodb batch-write-item` retry loop, because the loop does not check the exit status of the CLI call (a failed call leaves `resp.json` empty and `pending.json` is then overwritten with empty output) and the next batch overwrites `pending.json` while items from the previous batch can still be unprocessed after the fifth attempt. Fixing it would need steps that are not in the source.
 
 ## Related
 
