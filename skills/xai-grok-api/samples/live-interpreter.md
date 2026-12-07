@@ -31,6 +31,7 @@ new WebSocket("wss://api.x.ai/v1/realtime", ["xai-client-secret." + token])
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/live-interpreter/typescript` assumes you start there.
 - The server mints the token with `client.voice.clientSecrets.create()`. The token sets the model (`grok-voice-think-fast-2.0`) and turns reasoning off, opens only one session, and expires after 60 seconds; the session keeps going afterwards.
 - Browsers cannot set WebSocket headers, hence the subprotocol. The SDK has no realtime client and refuses to run in a browser without `dangerouslyAllowBrowser`, which would expose the API key.
 - The SDK's types let the token carry only the model and the reasoning setting; the prompt, voice, server-side turn detection, 24 kHz PCM audio, and the `grok-transcribe` model go in `session.update` after `session.created`.

@@ -24,6 +24,7 @@ npm start -- ./your-product.jpg "What the product is and who it's for"
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/product-video-ad/typescript` assumes you start there.
 - `writeBrief()` sends the photo to `grok-4.7` for a brief as structured output; `placeProduct()` edits the photo per scene with `client.images.edit()` in a 9:16 frame; `pickBest()` compares the original and the three scenes in one request.
 - `animate()` starts an eight-second video with `client.videos.generate()` and waits with `client.videos.wait()`; the API cannot cancel a started video, so it keeps rendering after the page closes.
 - A run makes three images and one video and cost about $1.35.

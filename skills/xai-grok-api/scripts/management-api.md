@@ -125,6 +125,7 @@ curl "https://management-api.x.ai/audit/teams/{teamId}/events?pageSize=50&eventT
 
 - The management key is separate from the API key and is obtained in the Grok Console under Settings, Management Keys.
 - `{teamId}`, `{apiKeyId}`, `{paginationToken}`, and `<Your Management API Key>` are the source's placeholders; never write a real key into scripts.
+- The usage report keeps its source's spelling (`{team_id}`, `$XAI_MANAGEMENT_KEY`): `{team_id}` and `{teamId}` are both the team ID, and `$XAI_MANAGEMENT_KEY`, `<Your Management API Key>`, and the `$XAI_MANAGEMENT_API_KEY` used in `collections.md` all stand for the same Management API key for `https://management-api.x.ai`. The variable names are each source page's own choice; use one name consistently in your shell.
 - Omit `paginationToken` on the first page; an empty value is rejected.
 - Source: https://docs.grok.com/developers/management-api-guide (retrieved 2026-12-07)
 - Source: https://docs.grok.com/developers/rest-api-reference/management/billing (retrieved 2026-12-07)

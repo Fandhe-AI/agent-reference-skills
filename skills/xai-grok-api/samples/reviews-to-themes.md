@@ -24,6 +24,7 @@ npm start -- reviews.csv
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/reviews-to-themes/typescript` assumes you start there.
 - `submitBatch()` writes requests to a JSONL file (one per line with a `custom_id` and the `/v1/responses` body), uploads it with `client.files.upload()`, and starts a batch with `client.batches.create({ input_file_id })`. The file goes to the API as is, so each body sets `store: false` itself.
 - `waitForBatch()` polls `client.batches.get()` every three seconds and reads new results with `client.batches.results()`; each result has a cost in `cost_in_usd_ticks`. `client.batches.cancel()` cancels a batch, and a saved batch ID is enough to resume.
 - The labeling schema has one required property per review with an `enum` of theme IDs; sharing parts through `$defs` and `$ref` cut each request from about 3,900 to 1,600 input tokens.

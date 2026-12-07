@@ -55,6 +55,7 @@ npm start -- --batch
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/reasoning-effort-evals/typescript` assumes you start there.
 - `prompt` is the system prompt (one string or an array of lines). A field with `options` is a choice; any other field is free text, and `max_words` caps its length. `expected` is checked by code; `rubric` and `notes` are for the LLM judge. Leave out the rubric to grade with code checks only.
 - Code checks run first; only answers that pass go to the judge, which returns structured verdicts and never sees which effort wrote an answer.
 - One Zod schema per task is used twice: `z.toJSONSchema()` builds the JSON Schema for `text.format`, and `response.toJson(schema)` validates the answer.

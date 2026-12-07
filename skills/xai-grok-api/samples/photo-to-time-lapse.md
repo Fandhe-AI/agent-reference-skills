@@ -25,6 +25,7 @@ npm start -- ./your-photo.jpg "A field of tulips, from closed buds to full bloom
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/photo-to-time-lapse/typescript` assumes you start there.
 - Presets are `seasons`, `day-to-night`, `sketch-to-painting`, and `construction`.
 - Each stage is made with `client.images.edit()` always from the original photo, which keeps the camera and framing identical across stills.
 - `client.videos.generate()` starts one `grok-imagine-video-1.5` job: the first still as `image`, middle stills as `keyframes`, and the last as `last_frame`. The API takes at most four keyframes, strictly inside the clip, on a grid of thirds of a second, with no two in the same slot.

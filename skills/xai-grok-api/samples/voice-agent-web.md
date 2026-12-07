@@ -62,6 +62,7 @@ INSTRUCTIONS="You are a helpful voice assistant. You are speaking to a user in r
 
 ## Notes
 
+- The `cd` paths (`xai/backend-python`, `xai/backend-nodejs`, `client`) are relative to this example's directory in the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); the source does not give the full path from the repository root.
 - The frontend is backend-agnostic: stop one backend, start the other, refresh the browser, and click START.
 - The WebSocket endpoint is `WS /ws/:session_id`. Audio is PCM16, mono, base64 in JSON messages, in chunks of about 100 ms, at the browser's native sample rate, which the frontend detects and sets on the session. Server-side VAD is used.
 - The source says these are example implementations for learning and development, not production-ready without additional hardening. Mobile browsers are not officially supported.

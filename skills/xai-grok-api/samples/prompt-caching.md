@@ -24,7 +24,7 @@ npm start
 
 ## Notes
 
-- Paths are relative to the root of the xai-cookbook repository (`examples/prompt-caching/typescript`).
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/prompt-caching/typescript` assumes you start there.
 - Caching needs a prompt that starts the way the previous one did. Putting the current time at the top of the system prompt made the same chat cost 2.2 to 2.9 times as much in the source's runs; put it at the top of the latest message instead.
 - `sendMessage()` streams from `grok-4.7`, sets `prompt_cache_key` to `chat:` plus the chat ID, uses a low reasoning effort, and adds `response.toInput()` to the chat so Grok's encrypted reasoning items carry over between turns.
 - Cached tokens are reported in `usage.input_tokens_details.cached_tokens`; `usage.cost_usd` reports the billed total. `client.models.language.get()` returns the per-token rates used to price each part.

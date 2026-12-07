@@ -36,6 +36,7 @@ mcp({
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/database-over-mcp/typescript` assumes you start there.
 - SpaceXSI connects to the MCP server and calls its tools itself, so there is no tool loop to write; the server must be publicly reachable, hence the tunnel.
 - `authorization` reaches the server as `Authorization: Bearer <token>`; the app mints a random token per answer and forgets it afterwards. `allowed_tools` limits what Grok may call, shown to Grok as `store___run_query` and so on.
 - Read-only is enforced by the server, not the model: a read-only connection, only SELECT or WITH, one statement, at most 100 rows, and a child process killed after 5 seconds. Refused queries return a tool result with `isError: true` so Grok can fix its SQL.

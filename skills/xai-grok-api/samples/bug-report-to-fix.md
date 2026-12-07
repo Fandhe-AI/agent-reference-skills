@@ -25,6 +25,7 @@ npm start -- "A sticker priced at \$0.29 shows up in the cart as \$0.28"
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/bug-report-to-fix/typescript` assumes you start there.
 - Each turn streams a `grok-4.7` request with two tools: the built-in `shell` tool and the function tool `write_file`. The stream's `client_tool_call` event delivers each call; the loop sends outputs back, stops on a turn without calls, and caps at 25 turns.
 - A `shell_call` holds commands in `action.commands`; the reply is one `shell_call_output` per call with one entry per command. Commands run in a scratch copy of the repo against an allowlist, without a shell, with a 20-second timeout; anything else waits for approval.
 - The repo's skill is listed in the shell tool's `environment.skills`; Grok only sees its name and description until it reads the file. This is the Grok API shell tool, not Claude Code Agent Skills (anthropic-claude-code-extend) or OpenAI Codex skills (openai-codex).

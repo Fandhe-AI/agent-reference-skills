@@ -155,6 +155,7 @@ curl https://management-api.x.ai/v1/collections/collection_dbc087b1-6c99-493d-86
 - The Management API key is separate from the API key; copy it at creation because it cannot be viewed again.
 - Metadata filter wildcards are not supported; string comparisons are exact.
 - `$COLLECTION_ID`, `$FILE_ID`, and `collection_xxx` are placeholders from the source.
+- `$XAI_MANAGEMENT_API_KEY` is the source's name for the Management API key; `management-api.md` writes the same key as `<Your Management API Key>` or `$XAI_MANAGEMENT_KEY`, following its own sources.
 - Adapted from the official docs: the `curl` URL that expands a shell variable holding an ID is double-quoted (`"https://.../${COLLECTION_ID}/documents/${FILE_ID}"` form), so a value taken from an API response is not word-split or glob-expanded.
 - Source: https://docs.grok.com/developers/files/collections/api (retrieved 2026-12-07)
 - Source: https://docs.grok.com/developers/files/collections/metadata (retrieved 2026-12-07)

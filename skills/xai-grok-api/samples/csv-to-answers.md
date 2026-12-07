@@ -24,6 +24,7 @@ npm start -- ./your-data.csv "Which month had the most refunds?"
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/csv-to-answers/typescript` assumes you start there.
 - `uploadCsv()` uploads with `client.files.upload()` (the upload deletes itself after an hour) and `ask()` attaches it as `{ type: "input_file", file_id }` with `codeExecution()`. The API copies the file into the sandbox working directory under its uploaded name; the sandbox has no network.
 - The request sets `tool_choice: "required"` so Grok runs code at least once before answering; without it Grok sometimes answered from the file text in its context and was off by more than three times.
 - Code interpreter stream events arrive as `unknown` events in the SDK; `response.code_interpreter_call_code.done` carries the program, and the finished `code_interpreter_call` arrives in `server_tool_call`. Its output is only included when the request sets `include: ["code_interpreter_call.outputs"]`.

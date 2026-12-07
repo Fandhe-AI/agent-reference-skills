@@ -44,8 +44,10 @@ curl https://mtls.api.x.ai/v1/chat/completions \
 
 ### Test an mTLS setup
 
+Adapted (not in the official docs): dropped `-v` so the `Authorization` header (the API key) is not echoed to stderr, and added `--write-out '%{http_code}\n'` to print the status code (`403` = certificate not accepted).
+
 ```bash
-curl -v https://mtls.api.x.ai/v1/api-key \
+curl --write-out '%{http_code}\n' https://mtls.api.x.ai/v1/api-key \
   --cert /path/to/client-cert.pem \
   --key /path/to/client-key.pem \
   -H "Authorization: Bearer $XAI_API_KEY"
@@ -56,6 +58,7 @@ curl -v https://mtls.api.x.ai/v1/api-key \
 - mTLS is an additional layer on top of API key authentication; a valid API key is still required on every request.
 - mTLS is available on the global `mtls.api.x.ai` endpoint; for mTLS with regional endpoints the source says to contact support.
 - A `403 Forbidden` on the test request means the certificate is not signed by the CA registered for the team.
+- Adapted from the official docs: the mTLS test drops `curl -v`, which prints the request headers including `Authorization: Bearer $XAI_API_KEY` to stderr, and prints only the HTTP status code with `--write-out`.
 - Source: https://docs.grok.com/developers/advanced-api-usage/regions (retrieved 2026-12-07)
 - Source: https://docs.grok.com/developers/advanced-api-usage/mtls (retrieved 2026-12-07)
 

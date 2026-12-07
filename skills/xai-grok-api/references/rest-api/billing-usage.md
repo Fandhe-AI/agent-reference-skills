@@ -166,6 +166,7 @@ Response example (excerpt of the official example: the first element of the `tim
 - An unknown value or field name returns HTTP 400.
 - To split long- vs short-context tokens, add `unit_price` to `groupBy`. `unit_price` is measured in 1e-10 USD per unit, so dividing it by 10,000 gives USD per million tokens; `"25000"` is $2.50 per million tokens. Other series can appear from regional endpoint rates, custom pricing, or a price change during the range. To return only some prices, filter on `unit_price`, e.g., `"filters": ["unit_price:>12500"]`.
 - Uses `https://management-api.x.ai` with a Management API key.
+- `$XAI_MANAGEMENT_KEY` and `{team_id}` are this source page's placeholders for the Management API key and the team ID; other pages write the same values as `<Your Management API Key>` or `$XAI_MANAGEMENT_API_KEY`, and `{teamId}`.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/billing (retrieved 2026-12-07)
 

@@ -39,6 +39,7 @@ The pending approval holds everything needed to continue (shown as in the source
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/refund-agent-human-approval/typescript` assumes you start there.
 - The model gets four function tools: `lookup_order`, `check_refund_policy`, `issue_refund`, `send_customer_message`. When it calls `issue_refund`, the app does not run it: it saves a pending approval to `output/state.json` and the run stops.
 - Each turn is a streamed `client.responses.create()` with `store: true` (the API keeps the response for 30 days; the SDK does not store unless asked). Later turns send only the function-call outputs with `previous_response_id` set to the response that made the calls.
 - The API rejects `instructions` together with `previous_response_id`, so the system prompt goes in the first turn's input. `parallel_tool_calls: false` keeps each turn to one call. Every turn of a run shares one `prompt_cache_key`.

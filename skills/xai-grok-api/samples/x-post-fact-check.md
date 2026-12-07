@@ -24,6 +24,7 @@ npm start -- https://x.com/unusual_whales/status/2106776609457844610
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/x-post-fact-check/typescript` assumes you start there.
 - `readPost()` streams a `grok-4.7` request with `xSearch()` and uses `enable_image_understanding` and `enable_video_understanding` to read a post's media; it returns the post and up to four claims as JSON.
 - `checkClaim()` researches each claim in its own request with `webSearch()` and `xSearch()`, all at once. The request sets `include: ["web_search_call.action.sources"]`, and the `citation` event lists the pages and posts returned. Sources not among the citations are dropped, and a verdict without a kept source becomes "not enough evidence".
 - `writeNote()` uses an `enum` of the kept source numbers and `minItems: 1` so every sentence can only cite returned sources.

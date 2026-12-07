@@ -36,6 +36,7 @@ npm start -- --every 1d
 
 ## Notes
 
+- Paths are relative to the root of the official cookbook repository, xai-cookbook (https://github.com/xai-org/xai-cookbook); `cd examples/topics-to-morning-briefing/typescript` assumes you start there.
 - `researchTopic()` streams a `grok-4.7` request with `xSearch({ from_date, to_date })` and `webSearch()` and a JSON schema in `text.format`. X Search takes whole days in UTC and the source found `to_date` effectively exclusive despite the docs, so the window ends tomorrow to include today.
 - `usage.cost_usd` (converted from `usage.cost_in_usd_ticks`) arrives only when a request is done; a topic starts only if it fits under the cost cap (default $1, `--max-cost`) at the cost of the priciest topic so far.
 - `client.voice.speak()` voices each script; `stripInvalidSpeechTags()` removes unknown tags and `stripCitations()` removes leftover citation markup. `client.voice.list()` lists the built-in voices.

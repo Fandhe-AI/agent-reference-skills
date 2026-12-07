@@ -18,12 +18,12 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 
 ## 対象バージョン
 
-- 出典: `docs.grok.com` の `.md` twin（`/developers/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
+- 出典: `docs.grok.com` の `.md` twin（references / scripts は `/developers/**`、samples は `/cookbook/examples/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
 - 現行のフラッグシップモデルは `grok-4.7`（`references/getting-started/models.md`・`grok-4-7.md` による。同ページに `grok-4.6` / `grok-4.5` / `grok-4.3` / `grok-4.20-*` の価格行もある）
 - テキスト生成は Responses API（`POST /v1/responses`）が推奨で、Chat Completions は legacy（`references/text/chat-completions-legacy.md`）
 - `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う
 - モデル退役の移行: `references/getting-started/migration-may-15-retirement.md`、`migration-imagine-image-quality-nov-2.md`。リリースノートは `release-notes.md`（2024-11 から 2026-11 まで）
-- 対象外: cookbook（`docs.grok.com/cookbook/**`、examples 11 件と索引）はエンドツーエンドのアプリ例のため収録しない。API の使い方は `samples/` に API ドキュメント側の例から収録した
+- cookbook（`docs.grok.com/cookbook/**`）: examples 28 件のうち 17 件を `samples/` に収録（コマンドは公式 cookbook リポジトリ xai-cookbook のパスが前提）。未収録は索引ページと examples 11 件（`article-to-read-along` / `company-to-call-brief` / `meeting-to-action-items` / `photo-to-talking-character` / `podcast-from-a-link` / `screenshot-to-component` / `storyboard-to-film` / `video-dubbing` / `voice-agent-mobile` / `voice-agent-webrtc` / `x-sentiment-tracker`）。`voice-agent-mobile` は本文にコードが無い（iOS / Android アプリのフォルダーへのリンクのみ）、他の 10 件は samples の選定で外した
 
 ## 他スキルとの使い分け
 
