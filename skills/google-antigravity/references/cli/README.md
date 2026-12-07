@@ -24,7 +24,7 @@
 | Vim editor mode | Edit prompts with modal Vim keybindings instead of the default text editor | [vim-editor-mode.md](./vim-editor-mode.md) |
 | /agy-customizations | Load the customization reference before creating or changing rules, skills, plugins, hooks, or MCP configs | [command-agy-customizations.md](./command-agy-customizations.md) |
 | /antigravity-guide | Ask how to use Antigravity; answers come from the official product documentation | [command-antigravity-guide.md](./command-antigravity-guide.md) |
-| /automation | Set up a scheduled background automation by describing it to the agent | [command-automation.md](./command-automation.md) |
+| /automation | Set up a scheduled background automation by describing it to the agent (Antigravity App only, not in the CLI) | [command-automation.md](./command-automation.md) |
 | /browser | Hand a web task to the browser subagent to open pages, inspect activity, and verify visual fixes | [command-browser.md](./command-browser.md) |
 | /btw | Ask a quick side question while the agent keeps working; it does not join the main conversation | [command-btw.md](./command-btw.md) |
 | /changelog | Browse versioned Antigravity CLI release notes in a scrollable viewer, or print them headlessly | [command-changelog.md](./command-changelog.md) |
@@ -36,11 +36,11 @@
 | /statusline | Toggle the TUI status line or configure a custom rendering command | [command-statusline.md](./command-statusline.md) |
 | /title | Toggle the dynamic terminal window title on or off | [command-title.md](./command-title.md) |
 | /usage | View model quota usage (alias /quota) in the Models & Quota panel, or via `agy usage` | [command-usage.md](./command-usage.md) |
-| /generative_ui | Show an answer as an interactive widget (diagram, chart, explainer) built as an HTML artifact | [command-generative-ui.md](./command-generative-ui.md) |
+| /generative_ui | Show an answer as an interactive widget (diagram, chart, explainer) built as an HTML artifact (Antigravity App only, not in the CLI) | [command-generative-ui.md](./command-generative-ui.md) |
 | /goal | Run a long objective autonomously until the agent is confident the goal is fulfilled | [command-goal.md](./command-goal.md) |
 | /grill-me | The agent interviews you one question at a time, with a recommended answer each, before starting work | [command-grill-me.md](./command-grill-me.md) |
 | /learn | Capture a session's learnings as a rule or skill through a reviewable proposal | [command-learn.md](./command-learn.md) |
-| /mcp-app-development | Load the MCP Apps development guide before building, theming, packaging, or debugging an MCP App plugin | [command-mcp-app-development.md](./command-mcp-app-development.md) |
+| /mcp-app-development | Load the MCP Apps development guide before building, theming, packaging, or debugging an MCP App plugin (Antigravity App only, not in the CLI) | [command-mcp-app-development.md](./command-mcp-app-development.md) |
 | /schedule | Set a one-time timer or recurring cron schedule that wakes the agent with an instruction | [command-schedule.md](./command-schedule.md) |
 | /agents | Open the Agent Manager panel to switch custom agents and monitor, inspect, or terminate background subagents | [command-agents.md](./command-agents.md) |
 | /codesearch | Search the workspace in a full-screen panel (aliases /cs, /search) and send line comments to the agent | [command-codesearch.md](./command-codesearch.md) |
