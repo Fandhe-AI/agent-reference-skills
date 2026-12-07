@@ -76,13 +76,13 @@ config = LocalAgentConfig(
 
 - `BuiltinTools.RUN_COMMAND` is in `BuiltinTools.default()`, but `LocalAgentConfig` defaults to `policies=policy.confirm_run_command()`, which rejects shell commands until you explicitly allow or confirm them.
 - `ToolOutputTruncationConfig(max_tokens=...)` (or a non-negative `int` passed directly to `tool_output_truncation_config`) caps the estimated token size of individual tool responses: the runtime preserves the leading prefix, drops the tail, and appends a truncation notice. `max_tokens=0` disables truncation.
-- Large MCP tool responses spill to disk under `mcp_max_output_bytes` (see [mcp-servers.md](https://antigravity.google/docs/sdk/mcp)).
+- Large MCP tool responses spill to disk under `mcp_max_output_bytes` (see [mcp-servers.md](./mcp-servers.md)).
 - `ASK_QUESTION` is excluded from `BuiltinTools.default()` so headless agents do not pause for input. Enable it by including it in `enabled_tools`, setting `agent_behavior=AgentBehavior.INTERACTIVE` (without `INTERACTIVE` it logs a warning), and registering `interactive.AskQuestionHook()` or a custom `@hooks.on_interaction` handler.
 - Sample: `autonomous_shell.py` in the SDK repository.
 - Source: https://antigravity.google/docs/sdk/tools (retrieved 2026-12-07)
 
 ## Related
 
-- [command-sandboxing.md](https://antigravity.google/docs/sdk/policies)
-- [human-in-the-loop.md](https://antigravity.google/docs/sdk/personas)
-- [reference-types.md](https://antigravity.google/docs/sdk/reference)
+- [command-sandboxing.md](./command-sandboxing.md)
+- [human-in-the-loop.md](./human-in-the-loop.md)
+- [reference-types.md](./reference-types.md)

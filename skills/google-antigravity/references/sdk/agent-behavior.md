@@ -66,6 +66,6 @@ with tempfile.TemporaryDirectory() as tmpdir:
 
 ## Related
 
-- [system-instructions.md](https://antigravity.google/docs/sdk/personas)
-- [human-in-the-loop.md](https://antigravity.google/docs/sdk/personas)
+- [system-instructions.md](./system-instructions.md)
+- [human-in-the-loop.md](./human-in-the-loop.md)
 - [app-data-dir.md](./app-data-dir.md)

@@ -82,5 +82,5 @@ config = LocalAgentConfig(
 ## Related
 
 - [static-subagents.md](./static-subagents.md)
-- [workflows-authoring.md](https://antigravity.google/docs/sdk/workflows)
+- [workflows-authoring.md](./workflows-authoring.md)
 - [token-usage.md](./token-usage.md)

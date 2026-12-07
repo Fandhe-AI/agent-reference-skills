@@ -49,4 +49,4 @@ workflows_only = LocalAgentConfig(
 
 - [static-subagents.md](./static-subagents.md)
 - [subagent-hierarchies.md](./subagent-hierarchies.md)
-- [workflows-authoring.md](https://antigravity.google/docs/sdk/workflows)
+- [workflows-authoring.md](./workflows-authoring.md)

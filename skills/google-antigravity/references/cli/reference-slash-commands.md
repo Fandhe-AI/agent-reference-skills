@@ -70,7 +70,7 @@ Snippet taken from https://antigravity.google/docs/cli/conversations
 ## Notes
 
 - These slash commands, `/hooks`, `/mcp`, `/skills`, `/plugin`, `/agents`, `/permissions`, and `/model` belong to Antigravity CLI; they are separate from the same-named commands in Claude Code (anthropic-claude-code*), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
-- Antigravity loads Agent Skills from `.agents/skills/`, the same directory name this repository's distribution tooling uses for Codex and OpenCode installs; treat them as separate concerns.
+- Antigravity loads Agent Skills from `.agents/skills/`, the same directory name that the `npx skills add` CLI uses for Codex and OpenCode installs; treat them as separate concerns.
 - Individual command pages: command-*.md in this directory (`/agy-customizations`, `/antigravity-guide`, `/browser`, `/btw`, `/compact`, `/goal`, `/grill-me`, `/learn`, `/schedule`, `/automation`, `/generative_ui`, `/mcp-app-development`).
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-07)

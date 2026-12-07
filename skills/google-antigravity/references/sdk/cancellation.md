@@ -48,6 +48,6 @@ async with Agent(LocalAgentConfig()) as agent:
 
 ## Related
 
-- [chat-response.md](https://antigravity.google/docs/sdk/streaming)
-- [error-handling.md](https://antigravity.google/docs/sdk/observability)
-- [conversation.md](https://antigravity.google/docs/sdk/sessions)
+- [chat-response.md](./chat-response.md)
+- [error-handling.md](./error-handling.md)
+- [conversation.md](./conversation.md)

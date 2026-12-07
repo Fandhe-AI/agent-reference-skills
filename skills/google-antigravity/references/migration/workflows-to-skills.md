@@ -152,7 +152,7 @@ Execute the project verification pipeline:
 - In May 2026, Antigravity adopted the open industry standard for Agent Skills (agentskills.io). Benefits listed by the docs: progressive context loading (only name and description loaded upfront), multi-file directory bundling, an open ecosystem standard, and subagent integration (skills can define specialized system prompts, specify tool requirements, and delegate subtasks to custom subagents).
 - Skills take precedence over legacy workflows: if both `.agents/skills/deploy/` and `.agents/workflows/deploy.md` exist, Antigravity executes the skill.
 - Your current workflows keep working for now; a new workflows system is on the way, along with instructions for moving to it. Any skill in `.agents/skills/<name>/` or `~/.gemini/config/skills/<name>/` can be invoked with `/<name>`. Global skills belong in `~/.gemini/config/skills/<skill-name>/SKILL.md` to be available across all workspaces.
-- Antigravity's workspace skill path `.agents/skills/` is the same directory name that `npx skills add` uses for Codex / OpenCode installs in this repository's distribution; Antigravity's skills are its own feature and unrelated to Claude Code's Agent Skills (anthropic-claude-code-extend skill) or OpenAI Codex's skills (openai-codex skill) beyond sharing the SKILL.md standard.
+- Antigravity's workspace skill path `.agents/skills/` is the same directory name that `npx skills add` uses for Codex / OpenCode installs; Antigravity's skills are its own feature and unrelated to Claude Code's Agent Skills (anthropic-claude-code-extend skill) or OpenAI Codex's skills (openai-codex skill) beyond sharing the SKILL.md standard.
 
 ## Related
 

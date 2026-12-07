@@ -87,7 +87,7 @@ litert_config = LiteRTAgentConfig(
 
 ## Notes
 
-- In all cloud modes, explicit Python keyword arguments take precedence over environment variables. Environment variables are listed in [environment-variables.md](https://antigravity.google/docs/sdk/authentication).
+- In all cloud modes, explicit Python keyword arguments take precedence over environment variables. Environment variables are listed in [environment-variables.md](./environment-variables.md).
 - If neither `api_key` nor `GEMINI_API_KEY` is set, starting the agent fails with `AntigravityValidationError` (or `RuntimeError` during runtime initialization if `GeminiAPIEndpoint(base_url=...)` bypassed client-side validation).
 - `GOOGLE_GEMINI_BASE_URL` precedence: explicit `GeminiAPIEndpoint(base_url=...)` > `config.env["GOOGLE_GEMINI_BASE_URL"]` > `os.environ["GOOGLE_GEMINI_BASE_URL"]`. An explicit `base_url` skips Python's preflight key validator, but `localharness` still requires a non-empty `api_key` or `GEMINI_API_KEY` at session start (pass your gateway key or a placeholder if your proxy authenticates with `http_headers`, or use `VertexEndpoint(base_url=...)` for gateways without an API key). `GOOGLE_GEMINI_BASE_URL` does not affect `VertexEndpoint`.
 - Express Mode: the SDK does not read `VERTEX_API_KEY` from `os.environ` automatically; pass the key explicitly to `api_key`.
@@ -100,6 +100,6 @@ litert_config = LiteRTAgentConfig(
 
 ## Related
 
-- [environment-variables.md](https://antigravity.google/docs/sdk/authentication)
-- [models-and-targets.md](https://antigravity.google/docs/sdk/models)
-- [local-models-litert.md](https://antigravity.google/docs/sdk/local-models)
+- [environment-variables.md](./environment-variables.md)
+- [models-and-targets.md](./models-and-targets.md)
+- [local-models-litert.md](./local-models-litert.md)

@@ -82,12 +82,12 @@ config = LocalAgentConfig(inline_skills=[sql_skill])
 
 - Each filesystem skill is a directory with a `SKILL.md` (YAML frontmatter `name` and `description`, Markdown body) and optional helper scripts or reference docs. Each `skills_paths` entry can be an individual skill directory or a parent directory containing multiple skill subdirectories.
 - `skills_paths` and `inline_skills` are mutually exclusive on `LocalAgentConfig`, `LiteRTAgentConfig`, and `LocalOpenAIAgentConfig`; setting both non-empty raises `ValueError`.
-- To filter inherited skills, add extra directories, or disable skills per child agent, use `SubagentConfig.skills_config` (see [subagent-skills.md](https://antigravity.google/docs/sdk/subagents)).
+- To filter inherited skills, add extra directories, or disable skills per child agent, use `SubagentConfig.skills_config` (see [subagent-skills.md](./subagent-skills.md)).
 - These are Antigravity SDK Agent Skills (SKILL.md) loaded by `skills_paths`; they follow the shared Agent Skills format but are distinct from Claude Code skills (anthropic-claude-code-extend) and Codex skills (openai-codex). The SDK's `skills_paths` is a runtime config key, not an installation location.
 - Sample: `agent_skills.py` in the SDK repository.
 - Source: https://antigravity.google/docs/sdk/tools (retrieved 2026-12-07)
 
 ## Related
 
-- [subagent-skills.md](https://antigravity.google/docs/sdk/subagents)
-- [custom-tools.md](https://antigravity.google/docs/sdk/tools)
+- [subagent-skills.md](./subagent-skills.md)
+- [custom-tools.md](./custom-tools.md)

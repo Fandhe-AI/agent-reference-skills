@@ -95,5 +95,5 @@ config = LocalAgentConfig(
 ## Related
 
 - [capabilities-config.md](./capabilities-config.md)
-- [custom-tools.md](https://antigravity.google/docs/sdk/tools)
-- [policy-builders.md](https://antigravity.google/docs/sdk/policies)
+- [custom-tools.md](./custom-tools.md)
+- [policy-builders.md](./policy-builders.md)

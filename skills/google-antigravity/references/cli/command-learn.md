@@ -36,7 +36,7 @@ Where `/learn` saves knowledge:
 - Mandatory proposal workflow: schema check of existing rules and skills (or the built-in customizations guide); a `learning_proposal.md` artifact stating classification, rationale, and exact additions or diffs; your review (inline comments); apply only after explicit approval. The agent chooses workspace or global scope and confirms the location in the proposal.
 - Files inside a `rules/` directory require YAML frontmatter with a valid `trigger`; `AGENTS.md` and `GEMINI.md` don't use frontmatter and are always active (see https://antigravity.google/docs/rules).
 - Skills are procedures loaded on demand that can run as `/<skill-name>` slash commands.
-- These are Antigravity rules and skills; they are separate from Claude Code Agent Skills (SKILL.md, anthropic-claude-code-extend), OpenAI Codex skills (openai-codex), and OpenCode skills (opencode-usage). The workspace path `.agents/skills/` is also the directory this repository's distribution tooling installs skills into for Codex and OpenCode.
+- These are Antigravity rules and skills; they are separate from Claude Code Agent Skills (SKILL.md, anthropic-claude-code-extend), OpenAI Codex skills (openai-codex), and OpenCode skills (opencode-usage). The workspace path `.agents/skills/` is also the directory the `npx skills add` CLI installs skills into for Codex and OpenCode.
 - Source: https://antigravity.google/docs/commands/learn (retrieved 2026-12-07)
 
 ## Related
