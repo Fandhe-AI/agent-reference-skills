@@ -195,7 +195,7 @@ To run a `Delete GSI` operation, do the following.
 
 1. Select **Delete**.
 
-For more information about this operation, see [Delete table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteTable.html) in the *Amazon DynamoDB API Reference*.
+For more information about this operation, see [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
 
 #### Create table
 
@@ -238,7 +238,7 @@ To run a `Create GSI` operation, do the following.
 
 1. Select **Create GSI**.
 
-For more information about this operation, see [Create table](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) in the *Amazon DynamoDB API Reference*.
+For more information about this operation, see [UpdateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html) in the *Amazon DynamoDB API Reference*.
 
 #### Update table
 
@@ -261,13 +261,13 @@ For more information about this operation, see [Update table](https://docs.aws.a
 To update capacity settings for a GSI with an `Update Table` operation, do the following.
 
    > [!NOTE]
-   > By default, global secondary indexes inherit the capacity settings of the base table. Global secondary indexes can have a different capacity mode only when the base table is in provisioned capacity mode. When you create a global secondary index on a provisioned mode table, you must specify read and write capacity units for the expected workload on that index. For more information, see [Provisioned throughput considerations for Global Secondary Indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations).
+   > By default, global secondary indexes inherit the capacity mode of the base table. When the base table is in provisioned capacity mode, you specify read and write capacity units for the expected workload on that index; the index cannot use a different capacity mode from its base table. For more information, see [Provisioned throughput considerations for Global Secondary Indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html#GSI.ThroughputConsiderations).
 
 1. Find the GSI you want to update capacity settings for.
 
 1. From the horizontal ellipsis menu, select **Update capacity settings**.
 
-1. You can now select either **Provisioned** or **On-demand capacity.**
+1. The capacity mode is that of the base table. If the base table is in provisioned capacity mode, you can set the GSI's read and write capacity units.
 
    With **Provisioned** selected, you can set minimum and maximum read and write capacity units. You can also enable or disable auto scaling.
 
@@ -375,7 +375,7 @@ You can duplicate an item by creating a new item with the same attributes. To du
 
 1. Select **Run**.
 
-For more information about this operation, see [DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) in the *Amazon DynamoDB API Reference*.
+For more information about this operation, see [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) in the *Amazon DynamoDB API Reference*.
 
 #### Query
 
@@ -561,6 +561,8 @@ You can export the results of a query from Operation Builder to a CSV file. This
 - Corrected from the official docs: the source says "#workbench.querybuilder.operationbuilder.Put"; the heading "Put item" of this merged page (anchor `#put-item`) replaces the anchor of the source page, which no longer exists after merging, retrieved 2026-12-07.
 - Corrected from the official docs: the source says "#workbench.querybuilder.operationbuilder.update"; the heading "Update item" of this merged page (anchor `#update-item`) replaces the anchor of the source page, which no longer exists after merging, retrieved 2026-12-07.
 - Corrected from the official docs: the source says "\+ **"; the unbalanced space inside the bold markers is removed (`**\+**`) so that the markers render, retrieved 2026-12-07.
+- Corrected from the official docs: the source says "Global secondary indexes can have a different capacity mode only when the base table is in provisioned capacity mode" and offers **Provisioned** or **On-demand capacity** for a GSI; a GSI inherits the capacity mode of its base table (see `working-with-bulk-put-items/gsi.md`, which states that global secondary indexes inherit the read/write capacity mode from the base table), and only the provisioned throughput settings of a GSI on a provisioned table can be set separately, retrieved 2026-12-07.
+- Corrected from the official docs: the "Delete GSI" and "Create GSI" sections link to the DeleteTable and CreateTable API references; adding or deleting a GSI is an UpdateTable operation, so both now link to UpdateTable. The "Duplicate item" section linked to DeleteItem; duplicating an item writes a new item with PutItem, so it now links to PutItem, retrieved 2026-12-07.
 - Omitted: the "Topics" link lists, and the in-page link list with its lead-in sentence at the top of "Building API operations" (the section headings below replace them).
 
 ## Related
