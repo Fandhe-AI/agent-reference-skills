@@ -61,42 +61,9 @@ This policy allows only `s3:PutObject` access if the source is the Lambda functi
 > [!NOTE]
 > The `lambda:SourceFunctionARN` condition key doesn't support Lambda function versions or function aliases. If you use the ARN for a particular function version or alias, your function won't have permission to take the action you specify. Be sure to use the unqualified ARN for your function without a version or alias suffix.
 
-You can also use `lambda:SourceFunctionArn` in SCPs. For example, suppose you want to restrict access to your bucket to either a single Lambda function's code or to calls from a specific Amazon Virtual Private Cloud (VPC). The following SCP illustrates this.
-
-Adapted (not in the official docs): the official example uses two separate Deny statements, which deny the request if either condition holds (an AND of the allowances). The example below uses a single Deny statement with both conditions, so access is denied only when the request is outside the VPC and does not come from the function (an OR of the allowances).
-
-**Example policy denying access to Amazon S3 under specific conditions**
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Action": [
-                "s3:*"
-            ],
-            "Resource": "arn:aws:s3:::lambda_bucket/*",
-            "Effect": "Deny",
-            "Condition": {
-                "StringNotEqualsIfExists": {
-                    "aws:SourceVpc": [
-                        "vpc-12345678"
-                    ]
-                },
-                "ArnNotEqualsIfExists": {
-                    "lambda:SourceFunctionArn": "arn:aws:lambda:us-east-1:123456789012:function:source_lambda"
-                }
-            }
-        }
-    ]
-}
-```
-
-This policy denies all S3 actions unless they come from a specific Lambda function with ARN `arn:aws:lambda:*:123456789012:function:source_lambda`, or unless they come from the specified VPC. The `StringNotEqualsIfExists` and `ArnNotEqualsIfExists` operators evaluate to true when the condition key is missing from the request, so a missing key does not by itself exempt the request. If both `aws:SourceVpc` and `lambda:SourceFunctionArn` are missing, both conditions are true and the Deny applies.
-
 ## Notes
 
-- Adapted from the official docs: the two independent Deny statements of the SCP example are merged into one Deny statement with both conditions. Independent Deny statements are evaluated separately, and the `IfExists` operators evaluate to true when the key is missing, so the official form denies requests that satisfy only one of the two allowances.
+- Omitted: the SCP example "Example policy denying access to Amazon S3 under specific conditions", the paragraph that introduces it, and the paragraph that explains it. The official example uses two separate Deny statements with `IfExists` operators, so it denies requests that satisfy only one of the two allowances, and its `Resource` covers only object ARNs (`arn:aws:s3:::lambda_bucket/*`), so it does not deny actions on the bucket ARN although the explanation says it denies all S3 actions. Fixing it would require a policy that is not in the source.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-source-function-arn.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-source-function-arn.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

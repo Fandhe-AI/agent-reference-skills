@@ -29,9 +29,6 @@ You also need the following:
 - **AWS SAM CLI**: For installation instructions, see [Installing the AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html).
 - **Docker installed (optional, but required for local testing)**: For installation instructions, see [Get Docker](https://docs.docker.com/get-docker/).
 
-> [!NOTE]
-> If you already have an AWS account and profile configured locally, ensure that the AdministratorAccess managed policy is added to your configured AWS profile.
-
 ### Authentication and access control
 
 To develop Lambda functions locally, you need AWS credentials to securely access and manage AWS resources on your behalf, just like they would in the cloud.
@@ -41,83 +38,6 @@ The AWS Toolkit for Visual Studio Code supports the following authentication met
 - Temporary credentials from assumed roles
 - Identity federation
 - AWS account root user credentials (not recommended)
-
-This section guides you through obtaining and configuring these credentials using IAM user long-term credentials.
-
-#### Get IAM Credentials
-
-If you already have an IAM user with access keys, have both the access key ID and secret access key ready for the next section. If you don't have these keys, follow these steps to create them:
-
-> [!NOTE]
-> You must use both the access key ID and secret access key together to authenticate your requests.
-
-To create an IAM user and access keys:
-
-1. Open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/)
-
-1. In the navigation pane, choose **Users**.
-
-1. Choose **Create user**.
-
-1. For **User name**, enter a name and choose **Next**.
-
-1. Under **Set permissions**, choose **Attach policies directly**.
-
-1. Select **AdministratorAccess** and choose **Next**.
-
-1. Choose **Create user**.
-
-1. In the success banner, choose **View user**.
-
-1. Choose **Create access key**.
-
-1. For **Use case**, select **Local code**.
-
-1. Select the confirmation check box and choose **Next**.
-
-1. (Optional) Enter a description tag value.
-
-1. Choose **Create access key**.
-
-1. Copy your access key and secret access key immediately. **You won't be able to access the secret access key again after you leave this page.**
-
-> [!IMPORTANT]
-> Never share your secret key or commit it to source control. Store these keys securely and delete them when no longer needed.
-
-> [!NOTE]
-> For more information, see [Create an IAM user in your AWS account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html) and [Manage access keys for IAM users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) in the *IAM User Guide*.
-
-#### Configure AWS credentials using the AWS Toolkit
-
-The following table summarizes the credential setup process you complete in the following procedure.
-
-| What to do | Why? |
-| --- | --- |
-| Open Sign In panel | Start authentication |
-| Use Command Palette, search for AWS Add a New Connection | Access the sign-in UI |
-| Choose IAM Credential | Use your access keys for programmatic access |
-| Enter profile name, access key, secret key | Provide credentials for connection |
-| See AWS Explorer update | Confirm you're connected |
-
-Complete the following steps to authenticate to your AWS account:
-
-> [!NOTE]
-> The following steps apply to Visual Studio Code, Kiro, and Cursor. Because Kiro and Cursor are built on Visual Studio Code, the authentication flow is the same across all three IDEs.
-
-1. Open the Sign In panel in your IDE:
-
-   To start the authentication process, select the AWS icon in the left navigation pane or open the Command Palette (Cmd\+Shift\+P on Mac or Ctrl\+Shift\+P on Windows/Linux) and search for and select **AWS Add a New Connection**.
-
-1. In the sign in panel, choose **IAM Credentials** and select **Continue**.
-
-> [!NOTE]
-> To proceed, you need to allow AWS IDE Extensions to access your data.
-
-1. Enter your profile name, access key ID, and secret access key, then select **Continue**.
-
-1. Verify the connection by checking the AWS Explorer in your IDE for your AWS services and resources.
-
-For information on setting up authentication with long-term credentials, see [Using long-term credentials to authenticate AWS SDKs and tools](https://docs.aws.amazon.com/sdkref/latest/guide/access-iam-users.html).
 
 For information about configuring authentication, see [AWS IAM credentials](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/iam-credentials.html) in the AWS Toolkit for Visual Studio Code User Guide.
 
@@ -245,7 +165,8 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-local-development.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-local-development.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-getting-started.html (retrieved 2026-12-02): the AWS SAM template that the Lambda console generates for a function, the template the "Convert your function to an AWS SAM template" section of this page leads to.
-- The prerequisites note asks that the `AdministratorAccess` managed policy is added to the configured AWS profile, as in the source; it is intentionally broad and should be replaced by a narrower policy where possible.
+- Omitted: the prerequisites note that asks you to add the `AdministratorAccess` managed policy to your configured AWS profile, because it grants account-wide administrator permissions that local Lambda development does not need.
+- Omitted: the paragraph "This section guides you through obtaining and configuring these credentials using IAM user long-term credentials.", the "Get IAM Credentials" subsection (creating an IAM user with the `AdministratorAccess` policy and a long-term access key), the "Configure AWS credentials using the AWS Toolkit" subsection that uses those access keys, and the link to using long-term credentials, because they distribute long-term administrator credentials to a developer machine.
 - The source illustrates the AWS Toolkit steps with screenshots; the images are not reproduced here.
 - Docker is covered by the `docker` skill; this page only lists it as an optional prerequisite for local testing.
 
