@@ -71,6 +71,7 @@ Response example:
 
 ## Notes
 
+- Source inconsistency: the REST reference (https://docs.grok.com/developers/rest-api-reference/inference/videos, retrieved 2026-12-07) says `prompt` is required for text-to-video and reference-to-video, while the video generation guide (https://docs.grok.com/developers/model-capabilities/video/generation, retrieved 2026-12-07) says that for `grok-imagine-video-1.5` `prompt` is optional for any request that includes `image`, `reference_images`, `last_frame`, or `keyframes` and required only for text-to-video. Send a `prompt` with reference-to-video requests to satisfy both.
 - Asynchronous: poll the returned `request_id` with [videos-get.md](./videos-get.md).
 - The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.

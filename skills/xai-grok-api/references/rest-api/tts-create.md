@@ -35,7 +35,7 @@ else
 fi
 ```
 
-Response example:
+By default the response body is the raw audio bytes (the request above writes them to a file). When the request sets `with_timestamps` to `true`, the response is `application/json`, as in this example:
 
 ```json
 {
@@ -132,6 +132,8 @@ Response example:
 
 ### Response Body
 
+The JSON body below is returned only when `with_timestamps` is `true`; otherwise the body is the raw audio bytes.
+
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `audio` | string | required | Base64-encoded audio bytes in the requested codec. |
@@ -145,6 +147,7 @@ Response example:
 
 ## Notes
 
+- The official reference shows the JSON response without stating its condition; per the `with_timestamps` field description here and the text-to-speech guide (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07), the default response is raw audio bytes and the JSON envelope is returned only with `with_timestamps: true`.
 - Source inconsistency: the REST API reference (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07) lists `optimize_streaming_latency` values `0` and `1` only (as strings for `POST /v1/tts`, as an integer for the streaming WebSocket), while the text-to-speech guides (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) also describe `2` (lowest time-to-first-audio). Use `0` or `1` if you need a value both sources document.
 - Source inconsistency: this reference documents `graph_times` as `array<object>` with `start` / `end` fields, while the text-to-speech guide (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) describes it as `number[][]` (`[start, end]` pairs) and unpacks each entry as a pair in its examples (see [text-to-speech](../media/text-to-speech.md)). Handle both shapes until the docs agree.
 - The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.

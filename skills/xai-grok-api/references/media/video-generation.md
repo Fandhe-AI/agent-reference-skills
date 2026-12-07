@@ -267,6 +267,7 @@ asyncio.run(generate_concurrently())
 
 ## Notes
 
+- Source inconsistency: the REST reference (https://docs.grok.com/developers/rest-api-reference/inference/videos, retrieved 2026-12-07) says `prompt` is required for text-to-video and reference-to-video, while the video generation guide (https://docs.grok.com/developers/model-capabilities/video/generation, retrieved 2026-12-07) says that for `grok-imagine-video-1.5` `prompt` is optional for any request that includes `image`, `reference_images`, `last_frame`, or `keyframes` and required only for text-to-video. Send a `prompt` with reference-to-video requests to satisfy both.
 - Request modes: Edit and extend use dedicated endpoints; generation modes share `/v1/videos/generations`:
 - Source inconsistency: the overview table says the last frame and keyframes have "no dedicated AI SDK field", but the reference-to-video page lists `frameImages` (with `frameType: "first_frame"` / `"last_frame"`) and `providerOptions.xai.keyframes`, which need `@ai-sdk/xai` 5.0.8 or later. On older `@ai-sdk/xai` versions, send `last_frame` / `keyframes` through the REST API.
 - On `grok-imagine-video-1.5` and `-lite`, text-to-video uses text-to-image then image-to-video under the hood: a first frame is generated from the prompt, then animated. You still make one request; the intermediate image is not returned.
