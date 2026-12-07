@@ -83,7 +83,7 @@ Lambda sets a dynamic concurrency limit for each execution environment. This lim
 
 ### Request handling
 
-Your Web Function code runs as a standard HTTP server that listens on a port. Lambda sends incoming HTTP requests to your server and returns the responses to clients. You can use any Node.js web framework, middleware, or router.
+For Node.js runtimes, your Web Function code runs as a standard HTTP server that listens on a port. Lambda sends incoming HTTP requests to your server and returns the responses to clients. You can use any Node.js web framework, middleware, or router.
 
 The request lifecycle works as follows:
 
@@ -114,6 +114,7 @@ aws lambda-web list-web-function-endpoints \
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/web-functions-endpoints.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it lists the endpoints of a Web Function, which are one of the resources that the page describes.
 - Distance: this page describes AWS Lambda only; for other serverless platforms see `cloudflare-workers`, `vercel` (Functions) and `gcp-run` (Cloud Run functions).
 - Omitted: the figure of a Web Function with its endpoints and revisions is not reproduced.
+- Corrected from the official docs: the source says "Your Web Function code runs as"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda manages the Python HTTP server and passes each request to your application through ASGI or WSGI. Your application doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`.", so this requirement applies to Node.js runtimes only.
 
 ## Related
 

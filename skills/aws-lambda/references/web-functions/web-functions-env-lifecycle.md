@@ -14,7 +14,7 @@ Each execution environment moves through the following phases:
 
 | Phase | What happens | Request handling |
 | --- | --- | --- |
-| Initialization | Lambda loads your code, prepares the runtime, and starts your HTTP server process. Your server must begin listening on the address in AWS\_LAMBDA\_HTTP\_ENDPOINT within 10 seconds. | The environment cannot serve requests during initialization. |
+| Initialization | Lambda loads your code, prepares the runtime, and starts your HTTP server process. For Node.js runtimes, your server must begin listening on the address in AWS\_LAMBDA\_HTTP\_ENDPOINT within 10 seconds. | The environment cannot serve requests during initialization. |
 | Ready | Your HTTP server is listening and the environment is available to receive requests. Lambda routes incoming requests to this environment. | The environment accepts requests up to the maxConcurrencyPerEnvironment limit. |
 | Shutdown | Lambda stops routing new requests to the environment, lets in-flight requests finish on a best-effort basis, sends SIGTERM, and then terminates the environment. | No new requests are routed to the environment. In-flight requests can continue, but completion is not guaranteed. After SIGTERM, the process has up to 1 second to finish cleanup. Process state is lost. |
 
@@ -24,11 +24,11 @@ When Lambda creates a new execution environment, the initialization phase includ
 
 1. Lambda loads the code from your .zip deployment package.
 
-1. Lambda sets up the runtime environment (including Node.js and your environment variables).
+1. Lambda sets up the runtime environment (including Node.js or Python and your environment variables).
 
 1. Lambda starts your application process.
 
-1. Your HTTP server begins listening at the host and port specified by the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. It must begin listening within 10 seconds.
+1. For Node.js runtimes, your HTTP server begins listening at the host and port specified by the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. It must begin listening within 10 seconds.
 
 1. Lambda detects that your server is listening and marks the environment as ready.
 
@@ -84,6 +84,9 @@ For more information about concurrency settings and optimization, see [Scaling b
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-env-lifecycle.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-env-lifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the figure of the three execution environment phases is not reproduced.
+- Corrected from the official docs: the source says "Your server must begin listening"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda manages the Python HTTP server and passes each request to your application through ASGI or WSGI. Your application doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`.", so this requirement applies to Node.js runtimes only.
+- Corrected from the official docs: the source says "Your HTTP server begins listening"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda manages the Python HTTP server and passes each request to your application through ASGI or WSGI. Your application doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`.", so this requirement applies to Node.js runtimes only.
+- Corrected from the official docs: the source says "(including Node.js and"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html (retrieved 2026-12-02) lists the `python3.15` runtime (preview) in addition to the Node.js runtimes, so the runtime environment is Node.js or Python.
 
 ## Related
 

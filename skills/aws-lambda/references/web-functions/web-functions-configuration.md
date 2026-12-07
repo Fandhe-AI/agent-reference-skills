@@ -104,7 +104,7 @@ The Lambda metadata endpoint is a local HTTP API within the execution environmen
 
 Powertools for AWS Lambda provides a utility for accessing the Lambda metadata endpoint. The utility caches the response after the first call. For more information, see [Metadata](https://docs.aws.amazon.com/powertools/typescript/latest/features/metadata/) in the *Powertools for AWS Lambda (TypeScript)* documentation.
 
-Because Web Functions run on Node.js, the following example uses the Powertools for AWS Lambda metadata utility to read the AZ ID once at server startup and cache it for the life of the process. Run the following npm command to install the Powertools package and Express:
+For Web Functions that run on Node.js, the following example uses the Powertools for AWS Lambda metadata utility to read the AZ ID once at server startup and cache it for the life of the process. Run the following npm command to install the Powertools package and Express:
 
 ```bash
 npm install @aws-lambda-powertools/commons express
@@ -154,6 +154,7 @@ The endpoint returns `application/json`. For example: `{"AvailabilityZoneID": "u
 - Corrected from the official docs: the source says "By default, Lambda loads"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 - Corrected from the official docs: the source says "Web Functions. It contains"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 - Corrected from the official docs: the source says "By default, the runtime loads `index.js` at the root of your deployment package"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
+- Corrected from the official docs: the source says "Because Web Functions run on Node.js,"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html (retrieved 2026-12-02) lists the `python3.15` runtime (preview) in addition to the Node.js runtimes, so the runtime environment is Node.js or Python.
 
 ## Related
 
