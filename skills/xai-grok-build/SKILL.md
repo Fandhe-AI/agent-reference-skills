@@ -47,7 +47,7 @@ skills/xai-grok-build/
   references/
     agents-window/        # 37 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
       README.md
-    cloud-agents/         # 3 / 42 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    cloud-agents/         # 42 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
       README.md
     code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
@@ -83,8 +83,8 @@ skills/xai-grok-build/
 | `config.toml`・環境変数・headless (`grok -p`)・ACP・CLI サブコマンドを引きたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
 | TUI の hooks・MCP・skills・subagents・sandbox・permissions・worktrees・sessions・Remote Control を設定したい | terminal-features | [references/terminal-features/README.md](references/terminal-features/README.md) |
 | Agents Window の使い方・モード・projects・worktrees・モデル・hooks・plugins を知りたい | agents-window | [references/agents-window/README.md](references/agents-window/README.md) |
-| Cloud Agents の setup・API endpoints・webhooks・automations を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
-| self-hosted worker / pool の構築・Kubernetes・network recipes・secrets を知りたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
+| Cloud Agents の setup・API endpoints・webhooks・automations を使いたい | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
+| self-hosted worker / pool の構築・Kubernetes・network recipes・secrets を知りたい | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
 | Bugbot のコードレビュー設定・rules・autofix・API・料金を知りたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | security review・vulnerability remediation・approval agents・rollouts・evals を使いたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
@@ -92,5 +92,3 @@ skills/xai-grok-build/
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 
 分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `account`・`agent-sdk`・`enterprise`・`origin`・`sdk-api`・`security`・`samples`・`scripts`。
-
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `cloud-agents`。
