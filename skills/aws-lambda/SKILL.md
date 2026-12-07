@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜14 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜16 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -22,6 +22,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 12 部: `snapstart`（概要・有効化と管理・一意性 / CSPRNG・runtime hooks（Python・コンテナイメージ）・監視・セキュリティ（KMS）・ベストプラクティス・トラブルシューティング）
   - ガイド第 13 部: `tenant-isolation`（概要・有効化・tenant ID 付き呼び出し（CLI・API・API Gateway・SDK）・コード内での tenant ID・監視・トラブルシューティング）
   - ガイド第 14 部: `managed-instances`（概要・capacity provider・タグ伝播・スケーリング・セキュリティ・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・Trusted Advisor・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ（ログレベル・イベント・使い方）・CloudWatch Logs / Firehose / S3 へのログ配信・クォータ・ベストプラクティス・トラブルシューティング・GPU（入門・スケーリング・メトリクス・ベースイメージ・起動時間・推論・メディア・ベストプラクティス・トラブルシューティング））
+  - ガイド第 15 部: `extensions`（Layers（パッケージング・作成と削除・追加・CloudFormation / SAM）・Lambda Extensions（設定・パートナー・Extensions API）・Telemetry API（Subscribe API・スキーマ・OTel span への変換）・Logs API）
+  - ガイド第 16 部: `troubleshooting`（設定・デプロイ・呼び出し・実行・event source mapping・ネットワークのトラブルシューティング・ベストプラクティス・サンプルアプリケーション）
 - 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -57,6 +59,8 @@ skills/aws-lambda/
     snapstart/                    # 手書きガイド: SnapStart の有効化・一意性・runtime hooks・監視・ベストプラクティス（README + 8）
     tenant-isolation/             # 手書きガイド: tenant isolation の有効化・呼び出し・コード内の tenant ID・監視（README + 6）
     managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 36）
+    extensions/                   # 手書きガイド: Layers・Lambda Extensions・Extensions API・Telemetry API・Logs API（README + 15）
+    troubleshooting/              # 手書きガイド: 設定・デプロイ・呼び出し・実行・ESM・ネットワークのトラブルシューティング・ベストプラクティス・サンプル（README + 8）
 ```
 
 ## 探索手順
@@ -94,6 +98,8 @@ skills/aws-lambda/
 | SnapStart: 有効化（コンソール / CLI / API）・関数の状態・snapshot の削除・一意性と CSPRNG・runtime hooks（Python・コンテナイメージ）・監視（Restore Duration・X-Ray・Telemetry API）・KMS 暗号化・ベストプラクティス・トラブルシューティング | snapstart | [references/snapstart/README.md](references/snapstart/README.md) |
 | tenant isolation: 有効化（作成時のみ）・`--tenant-id` 付き呼び出し（CLI・API・API Gateway・SDK）・コード内の tenant ID（context）・ログ / 監視・トラブルシューティング | tenant-isolation | [references/tenant-isolation/README.md](references/tenant-isolation/README.md) |
 | Lambda Managed Instances: capacity provider・タグ伝播・スケーリング・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ・ログ配信（CloudWatch Logs / Firehose / S3）・クォータ・ベストプラクティス・トラブルシューティング・GPU 関数 | managed-instances | [references/managed-instances/README.md](references/managed-instances/README.md) |
+| Layers: パッケージング（/opt のパス）・作成と削除・Event Function への追加・CloudFormation / SAM・Lambda Extensions: 設定・パートナー・Extensions API・Telemetry API（Subscribe・イベントスキーマ・OTel span）・Logs API | extensions | [references/extensions/README.md](references/extensions/README.md) |
+| トラブルシューティング: 設定・デプロイ・呼び出し・実行・event source mapping・ネットワークの問題と対処、ベストプラクティス、サンプルアプリケーション | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
