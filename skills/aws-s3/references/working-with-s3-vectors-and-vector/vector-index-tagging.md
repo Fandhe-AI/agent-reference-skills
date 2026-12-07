@@ -103,7 +103,7 @@ In this IAM policy, IAM principals (users or roles) can modify tags on a vector 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-index-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/vector-index-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the source names the `CreateVectorBucket` API and the `s3vectors:CreateVectorBucket` action for tagging a vector index at creation; this page uses `CreateIndex` and `s3vectors:CreateIndex`, which are the index-creation operation and action in the S3 Vectors API reference of this skill (`references/api/s3vectors/`).
+- Corrected from the official docs: the source says "To allow tagging during the `CreateVectorBucket` API operation, you must create a policy that includes both the `s3vectors:TagResource` and `s3vectors:CreateVectorBucket` actions. You can then use the `aws:TagKeys` condition key to enforce using specific tags in the `CreateVectorBucket` request."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-vector-indexes-with-tags.html (retrieved 2026-12-02) states that "To create a vector index with tags, you must have the following permissions" `s3vectors:CreateIndex` and `s3vectors:TagResource`, and this page's own policy example and `aws:RequestTag` text use `CreateIndex`, so this page uses `CreateIndex` and `s3vectors:CreateIndex`.
 - The policy examples that use `"Resource": "*"` or `"Action": "*"` are intentionally broad examples as in the source and must be narrowed for real use.
 
 ## Related
