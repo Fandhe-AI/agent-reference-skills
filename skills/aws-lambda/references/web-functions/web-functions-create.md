@@ -130,7 +130,7 @@ aws lambda-web deploy \
 
 Running this command uploads your updated package, creates a revision, and waits for the revision to become `Active`. The `dev` endpoint has `autoDeploymentMode` set to `LatestRevision` and serves the revision automatically. Its URL remains the same.
 
-To deploy your own app instead of the starter, pass its directory to `--code`. For a Node.js app, your server must listen on the host and port in the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. By default, the Node.js runtime loads `index.js` at the root of the deployment package. To use a different entry file, set the `AWS_LAMBDA_NODEJS_ENTRYPOINT` environment variable. A Python app does not start a server; Lambda loads `main:app` and manages the server. Lambda does not verify that your server starts listening when it creates the revision. As a result, the revision and endpoint can show `Active` even if requests fail. For more information, see [Lambda Web Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html).
+To deploy your own app instead of the starter, pass its directory to `--code`. For a Node.js app, your server must listen on the host and port in the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. By default, the Node.js runtime loads `index.js` at the root of the deployment package. To use a different entry file, set the `AWS_LAMBDA_NODEJS_ENTRYPOINT` environment variable. Lambda does not verify that your server starts listening when it creates the revision. As a result, the revision and endpoint can show `Active` even if requests fail. For more information, see [Lambda Web Function runtimes](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.html).
 
 #### Use existing AWS resources
 
@@ -254,6 +254,7 @@ This command also deletes the Web Function's endpoints and revisions. It does no
 - Distance: this page describes AWS Lambda only; for other serverless platforms see `cloudflare-workers`, `vercel` (Functions) and `gcp-run` (Cloud Run functions).
 - The console steps and the `create-web-function` examples choose application-managed authentication (`ApplicationManaged`), and the starter endpoint accepts requests without authentication by default, as the page states; these examples are intentionally public, so use `--auth-type IamAuth` or restrict access for real use.
 - `delete-web-function` in the clean-up section deletes the Web Function; keep `--function-name` so that the command targets only the function you created for this walkthrough.
+- Corrected from the official docs: the source says "Your server must listen on the host and port in the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. By default, the runtime loads"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 
 ## Related
 

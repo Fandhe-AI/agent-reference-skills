@@ -293,15 +293,13 @@ If you disable the AWS KMS key or revoke the Lambda service principal's access a
 
 #### Encryption with MultiRegion and PerRegion endpoints
 
-For Web Functions with MultiRegion or PerRegion endpoints, Lambda checks key availability in each Region during replication. If the multi-Region key replica is missing or inaccessible in a target Region, replication fails in that Region. The effect depends on whether you are creating or updating the endpoint (see below).
+For Web Functions with MultiRegion or PerRegion endpoints, Lambda checks key availability in each Region during replication. If the multi-Region key replica is missing or inaccessible in a target Region, replication fails in that Region. The effect of a replication failure depends on whether you are creating or updating the endpoint. If replication fails in any Region while Lambda creates the endpoint, the endpoint moves to the **Failed** state and is not invokable in any Region. To retry, delete the endpoint and create it again. If replication fails in a Region during an endpoint update, the failure is limited to that Region. The endpoint stays invokable, and the other Regions continue to operate normally.
 
 You can view each Region's state and update status by calling `GetWebFunctionEndpoint`. Each Region's entry in `regionalEndpoints` contains `state` and `stateReason` (the Region's deployment state) and `updateStatus` and `updateStatusReason` (the result of the most recent update). The behavior differs depending on whether the endpoint is being created or updated:
 - **During endpoint creation** – The Region's entry in `regionalEndpoints` shows a `state` of `Failed` with a `stateReason` that describes the key issue. The overall endpoint `state` also shows `Failed`, and its `stateReason` directs you to the Regional entries.
 - **During an endpoint update** – The Region's `updateStatus` shows `Failed` with an `updateStatusReason` that describes the key issue. The overall endpoint `updateStatus` also shows `Failed`, and its `updateStatusReason` directs you to the Regional entries.
 
-To resolve a failed Region, first create a key replica in that Region or restore access to the existing replica. Then recover as follows:
-- **Endpoint creation failed** – The endpoint is not invokable in any Region. Delete the endpoint and create it again.
-- **Endpoint update failed** – The failure is limited to that Region and the other Regions continue to operate normally. Call `UpdateWebFunctionEndpoint` again to retry replication; this works only while the endpoint is `Active`.
+To resolve a failed Region, create a key replica in that Region or restore access to the existing replica. To retry a failed endpoint update after you address the root cause, call `UpdateWebFunctionEndpoint` again. This works only while the endpoint is **Active**. If endpoint creation failed, delete the endpoint and create it again.
 
 ### Monitoring Web Functions interaction with AWS KMS
 
@@ -320,7 +318,8 @@ The `GenerateDataKey` and `Decrypt` events include the encryption context `aws:l
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-encryption.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says that replication fails only for the affected Region and that you update the endpoint to retry, without distinguishing creation from update. The Web Function endpoint replication page of the same guide (https://docs.aws.amazon.com/lambda/latest/dg/web-functions-endpoint-replication.html, retrieved 2026-12-02) states that a replication failure during endpoint creation leaves the endpoint `Failed` and not invokable in any Region (delete and recreate), while only an update failure is limited to one Region. The recovery text above follows that statement.
+- Corrected from the official docs: the source says "fails only for that Region. Other Regions continue to operate normally."; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-endpoint-replication.html (retrieved 2026-12-02) states that "The effect of a replication failure depends on whether you are creating or updating the endpoint." A failure during endpoint creation leaves the endpoint **Failed** and not invokable in any Region, and only a failure during an endpoint update is limited to one Region.
+- Corrected from the official docs: the source says ", and then update the endpoint to retry replication."; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-endpoint-replication.html (retrieved 2026-12-02) states that you call `UpdateWebFunctionEndpoint` again to retry a failed endpoint update, that "This works only while the endpoint is **Active**.", and that "If endpoint creation failed, delete the endpoint and create it again."
 - The example key policy statements use `"Resource": "*"` and the `create-web-function` example uses `"authType": "ApplicationManaged"`, as published; the policy is intentionally broad, so review the principals and the encryption context conditions for real use, and use `IamAuth` or restrict access for a non-public endpoint.
 
 ## Related

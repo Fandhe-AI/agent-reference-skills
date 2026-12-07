@@ -108,7 +108,7 @@ A canary deployment sends a small percentage of traffic to the new revision so y
 
    Note the revision identifier in the response.
 
-   A new revision doesn't copy settings from the current revision. Any `serviceConfig` setting that you omit takes its default value, for example a `timeoutSeconds` of 30 and no environment variables. Include every setting that the current revision uses, such as `environmentVariables`, `timeoutSeconds`, `maxConcurrencyPerEnvironment`, and `telemetryConfig`. Also pass the current revision's `kmsKeyArn` with `--kms-key-arn` if it uses a customer managed key; otherwise the new revision uses the AWS owned key. To see the current revision's configuration, run `aws lambda-web get-web-function-revision`.
+   A new revision doesn't copy settings from the current revision. Any `serviceConfig` setting that you omit takes its default value, for example a `timeoutSeconds` of 30 and no environment variables. Include every setting that the current revision uses, such as `environmentVariables`, `timeoutSeconds`, `maxConcurrencyPerEnvironment`, `telemetryConfig`, and `kmsKeyArn`. To see the current revision's configuration, run `aws lambda-web get-web-function-revision`.
 
 1. Wait until the new revision is **Active**. The API rejects revision weights that reference a revision that is not **Active**.
 
@@ -269,6 +269,7 @@ No. If any endpoint routes traffic to the revision, including when the `regional
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-deployment.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-deployment.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the figure of a canary deployment is not reproduced.
+- Corrected from the official docs: the source says "`maxConcurrencyPerEnvironment`, and `telemetryConfig`."; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-encryption.html (retrieved 2026-12-02) states that "If you omit `kmsKeyArn`, Lambda encrypts the revision with the AWS owned key.", so a revision that is created from the current one must also carry over `kmsKeyArn`.
 
 ## Related
 

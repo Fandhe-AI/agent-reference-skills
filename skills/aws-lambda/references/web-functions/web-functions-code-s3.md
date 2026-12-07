@@ -22,7 +22,7 @@ Maximum deployment package size
 512 MB (unzipped).
 
 Entry file
-The deployment package must contain your application's entry file. For Node.js runtimes, by default, the runtime loads `index.js` at the root of the package. To use a different entry file, set the `AWS_LAMBDA_NODEJS_ENTRYPOINT` environment variable on the revision to the file's path relative to the package root. (Python runtimes load `main:app` by default and manage the HTTP server themselves, so this does not apply to them.) After loading the entry file, the Node.js runtime waits for your HTTP server to start listening at the host and port from the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. If the runtime cannot resolve the entry file, or the server never starts listening, initialization fails and requests to the endpoint fail.
+The deployment package must contain your application's entry file. For Node.js runtimes, by default, the runtime loads `index.js` at the root of the package. To use a different entry file, set the `AWS_LAMBDA_NODEJS_ENTRYPOINT` environment variable on the revision to the file's path relative to the package root. After loading the entry file, the runtime waits for your HTTP server to start listening at the host and port from the `AWS_LAMBDA_HTTP_ENDPOINT` environment variable. If the runtime cannot resolve the entry file, or the server never starts listening, initialization fails and requests to the endpoint fail.
 Lambda does not verify that your server starts listening when it creates or updates an endpoint to use the revision. The revision and endpoint can still show `Active` in these cases. After each deployment, send a test request and check your application logs.
 
 Bucket location
@@ -147,6 +147,7 @@ For Web Functions with `MultiRegion` or `PerRegion` endpoints, Lambda reads your
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/web-functions-code-s3.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/web-functions-code-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `create-web-function` example uses `"authType": "ApplicationManaged"`, which is intentionally public; use `IamAuth` or restrict access for real use.
+- Corrected from the official docs: the source says "By default, the runtime loads"; https://docs.aws.amazon.com/lambda/latest/dg/web-functions-python.html (retrieved 2026-12-02) states that "Lambda loads `main:app` by default and manages the HTTP server for your application" and that the application "doesn't start an HTTP server or read `AWS_LAMBDA_HTTP_ENDPOINT`", so the `index.js` entry file and the self-started HTTP server apply to Node.js runtimes only.
 
 ## Related
 
