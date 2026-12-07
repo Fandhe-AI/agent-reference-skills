@@ -10,12 +10,12 @@ Rollouts monitors each pull request from review to production. It writes a rollo
 
 Rollouts is configured in Automations; there is no command. Snippet taken from https://docs.grok.com/build/agents-window/rollouts (Send deployment events, exchange the API key for a token)
 
-Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
+Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, `set -o pipefail` and `jq -e` (inside the command substitution) make a failed call or a missing field fail the assignment, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
 
 ```bash
-TOKEN=$(curl -sf -X POST https://api2.cursor.sh/auth/exchange_user_api_key \
+TOKEN=$(set -o pipefail; curl -sf -X POST https://api2.cursor.sh/auth/exchange_user_api_key \
   -H "Authorization: Bearer $CURSOR_API_KEY" -H "Content-Type: application/json" -d '{}' \
-  | jq -r .accessToken) || echo "warning: Rollouts token exchange failed; continuing the deploy" >&2
+  | jq -er .accessToken) || echo "warning: Rollouts token exchange failed; continuing the deploy" >&2
 ```
 
 ## Options / Props
@@ -38,7 +38,7 @@ TOKEN=$(curl -sf -X POST https://api2.cursor.sh/auth/exchange_user_api_key \
 - Track changes: the Rollouts page lists merged pull requests. **Mine** lists the changes you're subscribed to, and **Team** lists every change on the team. Team admins land on **Team**, and everyone else lands on **Mine**. Each environment a change deploys to shows its own status, such as **Deploying**, **Monitoring**, **Verified**, **Deploy failed**, or **Issues found**.
 - Services: select **Services** at the top of the Rollouts page to see each service your deployment pipeline reports. To hide a service, open it and select **Archive**; its deployments stay in history. The service moves under **Archived**, where **Restore** brings it back.
 - Grok Build Rollouts is unrelated to Codex or Claude Code features and to Kubernetes/Argo "rollouts".
-- Adapted from the official docs: the source says "A failed report must never fail the deploy", but its command uses `curl -s` with no failure handling, so in a CI shell that stops on errors a network or HTTP error from the report would stop the deploy job; the example uses `curl -sf` and `|| echo "warning: ..." >&2` so the deploy continues.
+- Adapted from the official docs: the source says "A failed report must never fail the deploy", but its command uses `curl -s` with no failure handling, so in a CI shell that stops on errors a network or HTTP error from the report would stop the deploy job; the example uses `curl -sf`, `set -o pipefail` with `jq -er` and `|| echo "warning: ..." >&2` so the deploy continues.
 - Source: https://docs.grok.com/build/agents-window/rollouts (retrieved 2026-12-07)
 
 ## Related

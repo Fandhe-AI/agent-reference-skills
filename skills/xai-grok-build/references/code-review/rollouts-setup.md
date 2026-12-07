@@ -10,12 +10,12 @@ Enable Rollouts in Automations and send deployment events from CI.
 
 1. Exchange the API key for a token
 
-Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
+Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, `set -o pipefail` and `jq -e` (inside the command substitution) make a failed call or a missing field fail the assignment, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
 
 ```bash
-TOKEN=$(curl -sf -X POST https://api2.cursor.sh/auth/exchange_user_api_key \
+TOKEN=$(set -o pipefail; curl -sf -X POST https://api2.cursor.sh/auth/exchange_user_api_key \
   -H "Authorization: Bearer $CURSOR_API_KEY" -H "Content-Type: application/json" -d '{}' \
-  | jq -r .accessToken) || echo "warning: Rollouts token exchange failed; continuing the deploy" >&2
+  | jq -er .accessToken) || echo "warning: Rollouts token exchange failed; continuing the deploy" >&2
 ```
 
 2. Create each environment and service once
@@ -29,12 +29,12 @@ curl -s -X POST https://api.cursor.com/factory.v1.DeploymentsService/CreateServi
 
 3. Create the deployment
 
-Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
+Adapted (not in the official docs): `curl -sf` makes HTTP errors fail the call, `set -o pipefail` and `jq -e` (inside the command substitution) make a failed call or a missing field fail the assignment, and `|| echo ... >&2` turns a failed report into a warning so it cannot stop a deploy job that exits on errors.
 
 ```bash
-DEPLOYMENT=$(curl -sf -X POST https://api.cursor.com/factory.v1.DeploymentsService/CreateDeployment -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Connect-Protocol-Version: 1" \
+DEPLOYMENT=$(set -o pipefail; curl -sf -X POST https://api.cursor.com/factory.v1.DeploymentsService/CreateDeployment -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -H "Connect-Protocol-Version: 1" \
   -d '{"deployment":{"deploySourceUri":"https://github.com/{owner}/{repo}","environment":"environments/{env}","service":"services/{service}","deployVersion":"'"$GIT_SHA"'"},"event":{"started":{},"actor":"'"$CI_JOB_URL"'"}}' \
-  | jq -r .deployment.name) || echo "warning: Rollouts CreateDeployment failed; continuing the deploy" >&2
+  | jq -er .deployment.name) || echo "warning: Rollouts CreateDeployment failed; continuing the deploy" >&2
 ```
 
 4. Append the finished event
@@ -57,7 +57,7 @@ curl -sf -X POST https://api.cursor.com/factory.v1.DeploymentsService/AppendDepl
 - Step 3, telemetry: connect your observability tools, such as Datadog, so each change is verified against what production is doing. Rollouts needs at least one connected tool; without one, changes stay pending and Rollouts can't detect issues.
 - Step 4, notifications: choose how pull request authors get notified about their rollouts.
 - Manual steps: at the top of the deploy job, exchange the `CURSOR_API_KEY` secret for a token (every call sends it). Run the environment/service creation by hand or as a bootstrap step before the deploy job; it creates the rows the later calls name, so run it before the first report. Create the deployment right before you ship; `deployVersion` is the commit SHA being shipped. Append the finished event right after the outcome is known. A failed report must never fail the deploy.
-- Adapted from the official docs: the source says "A failed report must never fail the deploy", but its token exchange, CreateDeployment and AppendDeploymentEvent commands use `curl -s` with no failure handling, so in a CI shell that stops on errors (for example `set -eo pipefail`) a network or HTTP error from the report would stop the deploy job; the examples use `curl -sf` and `|| echo "warning: ..." >&2` so the deploy continues.
+- Adapted from the official docs: the source says "A failed report must never fail the deploy", but its token exchange, CreateDeployment and AppendDeploymentEvent commands use `curl -s` with no failure handling, so in a CI shell that stops on errors (for example `set -eo pipefail`) a network or HTTP error from the report would stop the deploy job; the examples use `curl -sf`, `set -o pipefail` with `jq -er` for the values they capture (so a failed call or a missing field is not taken as success), and `|| echo "warning: ..." >&2` so the deploy continues.
 - `{env}`, `{service}`, `{owner}`, `{repo}` in the commands are placeholders as in the source.
 - Source: https://docs.grok.com/build/agents-window/rollouts (retrieved 2026-12-07)
 

@@ -27,7 +27,13 @@ bugbot run
 
 ### CI check statuses
 
-Bugbot publishes a status for each review run. On GitHub, this appears as a check named `Cursor Bugbot`. On Bitbucket, this appears as a build status with the key `cursor-bugbot`. On Azure DevOps, this appears as a status with the context `cursor-bugbot/review`.
+Bugbot publishes a status for each review run.
+
+| Provider | Appears as | Name |
+| --- | --- | --- |
+| GitHub | Check | `Cursor Bugbot` |
+| Bitbucket | Build status (key) | `cursor-bugbot` |
+| Azure DevOps | Status (context) | `cursor-bugbot/review` |
 
 | Conclusion | Meaning |
 | :--------- | :------ |
