@@ -52,7 +52,7 @@ skills/xai-grok-build/
       README.md
     learn/                # 14 ページ: AI モデルの仕組み・context・tool calling・エージェントとの協働
       README.md
-    terminal-ui/          # 10 / 24 ページを投入済み（残りは分割 PR で順次追加中）: grok CLI・modes・slash commands・config.toml・環境変数・headless・ACP・enterprise 設定
+    terminal-ui/          # 10 / 24 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
 ```
 

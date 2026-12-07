@@ -47,6 +47,7 @@ grok -p "Explain the architecture" --output-format streaming-json
 - Headless runs are saved as sessions (see the official Sessions page, `/build/features/sessions`).
 - Suppressing updates in xai-grok-shell: when using headless mode (`-p`) or ACP (`grok agent stdio`) in scripts, CI, or other automated environments, pass `--no-auto-update` (e.g. `grok --no-auto-update -p "..."`) to skip background update checks. You can also persistently disable them by setting `auto_update = false` under the `[cli]` section in `~/.grok/config.toml`.
 - Streaming JSON emits incremental events as they arrive.
+- `xai-grok-shell` is quoted as written in the source, not a skill or a separate product: the Modes and commands page says the TUI has a smaller set of slash commands "provided by `xai-grok-shell`" and does not describe it further. The settings in that line are `grok` options (`grok --no-auto-update`, `[cli] auto_update` in `~/.grok/config.toml`).
 - Source: https://docs.grok.com/build/cli/headless-scripting (retrieved 2026-12-07)
 
 ## Related
