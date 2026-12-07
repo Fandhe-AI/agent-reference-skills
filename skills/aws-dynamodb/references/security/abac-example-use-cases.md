@@ -306,6 +306,8 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 
    *JSON*
 
+   Adapted (not in the official docs): a second `Deny` statement rejects `CreateTable` requests that carry no tag keys at all, because the first statement's `Null` condition is `false` for an untagged request and would let it through.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -323,6 +325,16 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
                    },
                    "ForAllValues:StringNotEquals": {
                        "aws:TagKeys": "CostCenter"
+                   }
+               }
+           },
+           {
+               "Effect": "Deny",
+               "Action": "dynamodb:CreateTable",
+               "Resource": "arn:aws:dynamodb:*:*:table/*",
+               "Condition": {
+                   "Null": {
+                       "aws:TagKeys": "true"
                    }
                }
            }
@@ -348,6 +360,8 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
 
    *JSON*
 
+   Adapted (not in the official docs): a second `Deny` statement rejects `CreateTable` requests that carry no tag keys at all, because the first statement's `Null` condition is `false` for an untagged request and would let it through.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -365,6 +379,16 @@ Using the [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/referen
                    },
                    "ForAllValues:StringNotEquals": {
                        "aws:TagKeys": "CostCenter"
+                   }
+               }
+           },
+           {
+               "Effect": "Deny",
+               "Action": "dynamodb:CreateTable",
+               "Resource": "arn:aws:dynamodb:*:*:table/*",
+               "Condition": {
+                   "Null": {
+                       "aws:TagKeys": "true"
                    }
                }
            }
@@ -417,6 +441,7 @@ An error occurred (AccessDeniedException) when calling the CreateTable operation
 ## Notes
 
 - Adapted from the official docs: the `put_item` / `scan` example in the PutItem step is corrected (missing comma, `client` renamed to `ddb_client`, typed attribute values for the low-level boto3 client).
+- Adapted from the official docs: both `aws:TagKeys` Deny policies gain a second statement denying `CreateTable` when no tag key is present (`Null` = `true`). With it, an untagged `create-table` is denied even when ABAC is not enabled, which differs from the "Without ABAC" description below the examples (written for the original single-statement policy).
 - `AmazonDynamoDBFullAccess` (attached to roles in two examples) is deprecated; `AmazonDynamoDBFullAccess_v2` replaces it. The source names the original policy and it is kept verbatim.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-example-use-cases.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).

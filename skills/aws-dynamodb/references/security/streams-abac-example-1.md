@@ -24,6 +24,8 @@ Using the `aws:ResourceTag/tag-key` condition key, you can compare the tag key-v
 
 1. Add a tag to the stream. First, get the stream ARN from the table description.
 
+   Adapted (not in the official docs): the stream ARN is read from `describe-table` into `STREAM_ARN` and passed to `tag-resource` as a quoted `"${STREAM_ARN}"`.
+
    ```bash
    STREAM_ARN=$(aws dynamodb describe-table \
      --table-name myMusicTable \
