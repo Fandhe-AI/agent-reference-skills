@@ -105,7 +105,7 @@ Since the deletes done by TTL are free, it is strongly recommended to use this f
 
 While TTL is an effective tool for deleting older data from DynamoDB, many use cases require an archive of the data be kept for a longer period of time than the primary datastore. In this instance, we can leverage TTL's timed deletion of records to push expired records into a long-term datastore.
 
-When a TTL delete is done by DynamoDB, it is still pushed into the DynamoDB Stream as a `Delete` event. When DynamoDB TTL is the one who performs the delete though, there is an attribute on the stream record of `principal:dynamodb`. Using a Lambda subscriber to the DynamoDB Stream, we can apply an event-filter for only the DynamoDB principal attribute and know that any records that match that filter are to be pushed to an archival store like Amazon Glacier.
+When a TTL delete is done by DynamoDB, it is still pushed into the DynamoDB Stream as a `REMOVE` event. When DynamoDB TTL is the one who performs the delete though, the stream record carries `userIdentity.type` = `Service` and `userIdentity.principalId` = `dynamodb.amazonaws.com`. Using a Lambda subscriber to the DynamoDB Stream, we can apply an event-filter for only those `userIdentity` values and know that any records that match that filter are to be pushed to an archival store like Amazon Glacier.
 
 **Key features of this building block**
 - Once the low-latency reads of DynamoDB are no longer needed for the historical items, migrating them to a colder storage service like Amazon Glacier can reduce storage costs significantly while meeting the data compliance needs of your use case
@@ -172,7 +172,7 @@ One of the very few hard limits DynamoDB has in place is the restriction of how 
 - 1000 WCU (or 1000 <=1KB items written per second) and 3000 RCU (or 3000 <=4KB reads per second) *strongly consistent* or
 - 6000 <=4KB reads per second *eventually consistent*
 
-In the event requests against the table exceed either of these limits, an error is sent back to the client SDK of `ThroughputExceededException`, more commonly referred to as throttling. Use cases that require read operations beyond that limit will mostly be served best by placing a read cache in front of DynamoDB, but write operations require a schema level design known as **write sharding**.
+In the event requests against the table exceed either of these limits, an error is sent back to the client SDK of `ProvisionedThroughputExceededException`, more commonly referred to as throttling. Use cases that require read operations beyond that limit will mostly be served best by placing a read cache in front of DynamoDB, but write operations require a schema level design known as **write sharding**.
 
 | Partition key: Candidate | Vote-Counter | Last-Update |
 | --- | --- | --- |

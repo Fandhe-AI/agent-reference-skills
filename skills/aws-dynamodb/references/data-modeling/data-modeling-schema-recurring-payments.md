@@ -96,9 +96,11 @@ You can import this final schema into [NoSQL Workbench](https://docs.aws.amazon.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.html
 
+Adapted (not in the official docs): the condition compares against `:requiredBalance` (`:amount` + `:minAmount`, computed by the client) so the balance after the deduction stays at or above the minimum.
+
 ```
 UpdateExpression: "SET currency = currency - :amount"
-ConditionExpression: "currency >= :minAmount"
+ConditionExpression: "currency >= :requiredBalance"
 ```
 
 ## Notes

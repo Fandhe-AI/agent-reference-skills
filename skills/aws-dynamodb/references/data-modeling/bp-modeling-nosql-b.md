@@ -114,18 +114,18 @@ Four GSIs support different query patterns with optimized projections:
 - *OrderByCustomerDate GSI* - Uses INCLUDE projection with order summary and item details to support customer order history with date range filtering
 - *OpenOrdersByDate GSI (Sparse, Sharded)* - Uses multi-attribute partition key (status \+ shard) with 5 shards to distribute 5,000 WPS (writes per second) across partitions (1,000 WPS each, matching DynamoDB's 1,000 WCU per partition limit). Only indexes OPEN orders (20% of total), which can help reduce GSI storage costs. Requires parallel queries across all 5 shards with client-side result merging
 - *OrderByAccountRep GSI* - Uses INCLUDE projection with order summary attributes to support account representative workflows without full order details
-- *ProductInOrders GSI* - Created from OrderItem records (PK=order\_id, SK=product\_id), this GSI enables queries to find all orders containing a specific product. Uses INCLUDE projection with order context (customer\_id, order\_date, quantity) for product demand analysis
+- *ProductInOrders GSI* - Created from OrderItem records (PK=order\_id, SK=product\_id), this GSI (partition key `product_id`, sort key `order_id`, both stored as explicit attributes on each line item so that header items are not indexed) enables queries to find all orders containing a specific product. Uses INCLUDE projection with `quantity` and `price` for product demand analysis; customer and date are not stored on line items, so look them up from the order header by `order_id`
 
 **Order Table - Base Table Structure (Vertical Partitioning)**  
 
-| PK | SK | customer\_id | order\_date | status | account\_rep\_id | quantity | price | shard |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ord\_001 | ord\_001 | cust\_001 | 2025-11-15 | CLOSED | rep\_001 |  |  |  |
-| ord\_001 | prod\_100 |  |  |  |  | 5 | 25.00 |  |
-| ord\_002 | ord\_002 | cust\_001 | 2025-12-20 | OPEN | rep\_001 |  |  | 0 |
-| ord\_002 | prod\_101 |  |  |  |  | 10 | 15.00 |  |
-| ord\_003 | ord\_003 | cust\_002 | 2026-01-05 | OPEN | rep\_001 |  |  | 2 |
-| ord\_003 | prod\_100 |  |  |  |  | 3 | 25.00 |  |
+| PK | SK | order\_id | product\_id | customer\_id | order\_date | status | account\_rep\_id | quantity | price | shard |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ord\_001 | ord\_001 |  |  | cust\_001 | 2025-11-15 | CLOSED | rep\_001 |  |  |  |
+| ord\_001 | prod\_100 | ord\_001 | prod\_100 |  |  |  |  | 5 | 25.00 |  |
+| ord\_002 | ord\_002 |  |  | cust\_001 | 2025-12-20 | OPEN | rep\_001 |  |  | 0 |
+| ord\_002 | prod\_101 | ord\_002 | prod\_101 |  |  |  |  | 10 | 15.00 |  |
+| ord\_003 | ord\_003 |  |  | cust\_002 | 2026-01-05 | OPEN | rep\_001 |  |  | 2 |
+| ord\_003 | prod\_100 | ord\_003 | prod\_100 |  |  |  |  | 3 | 25.00 |  |
 
 **OrderByCustomerDate GSI - Supporting Customer Order Queries**  
 
@@ -157,11 +157,11 @@ Four GSIs support different query patterns with optimized projections:
 
 **ProductInOrders GSI - Supporting Product Order Queries**  
 
-| product\_id (GSI-PK) | order\_id (GSI-SK) | customer\_id | order\_date | quantity |
-| --- | --- | --- | --- | --- |
-| prod\_100 | ord\_001 | cust\_001 | 2025-11-15 | 5 |
-| prod\_100 | ord\_003 | cust\_002 | 2026-01-05 | 3 |
-| prod\_101 | ord\_002 | cust\_001 | 2025-12-20 | 10 |
+| product\_id (GSI-PK) | order\_id (GSI-SK) | quantity | price |
+| --- | --- | --- | --- |
+| prod\_100 | ord\_001 | 5 | 25.00 |
+| prod\_100 | ord\_003 | 3 | 25.00 |
+| prod\_101 | ord\_002 | 10 | 15.00 |
 
 ### Product Table Design
 
