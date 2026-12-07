@@ -80,6 +80,7 @@ aws dynamodb tag-resource \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.Operations.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes tags and the borrowed `tag-resource` command adds a tag to a table.
+- Source inconsistency: the source says "Currently, DynamoDB Streams usage cannot be tagged."; the page tagging-streams.md of this skill (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.Streams.html, retrieved 2026-12-02) states that "You can use the Amazon DynamoDB console, AWS Command Line Interface (AWS CLI), or AWS SDK to manage tags on existing DynamoDB Streams" and that tagging on creation is not supported. Read this as: a stream cannot be tagged when it is created, while the page of the stream tagging describes tags on an existing stream; check the current DynamoDB documentation before relying on either statement.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
