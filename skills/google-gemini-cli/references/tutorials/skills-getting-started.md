@@ -79,6 +79,7 @@ Adapted (not in the official docs): the fence language is changed from bash to t
 
 ## Notes
 
+- Source inconsistency: this tutorial says to run `/trust`, while the commands reference ([slash-commands-management.md](../reference/slash-commands-management.md)) and the trusted folders page change folder trust with `/permissions trust [<directory-path>]` and do not list `/trust`. Use `/permissions trust` if `/trust` is not available.
 - A skill is a directory containing a `SKILL.md` file plus subdirectories with reference materials or scripts.
 - Gemini CLI discovers skills in the `.gemini/skills` directory (as well as the `.agents/skills` alias).
 - Activation: the user asks a matching question (for example "Can you audit https://google.com"); Gemini matches the `description`, calls the `activate_skill` tool, shows a confirmation prompt (type **y**), then uses `run_shell_command` to run `node .gemini/skills/api-auditor/scripts/audit.js https://google.com`.
