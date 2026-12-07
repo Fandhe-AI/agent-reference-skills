@@ -45,7 +45,7 @@ Streamed events use the raw message shape (event id and timestamp under `metadat
 
 Hook for compliance logging, prompts submitted:
 
-Adapted (not in the official docs): the log body is built with `jq -n --arg` instead of interpolating `$user_id` into a JSON string.
+Adapted (not in the official docs): the log body is built with `jq -n --arg` instead of interpolating `$user_id` into a JSON string, and `curl -sS -o /dev/null` discards the log endpoint's response so that stdout carries only the hook's JSON output.
 
 ```bash
 #!/bin/bash
@@ -54,7 +54,7 @@ prompt=$(echo "$input" | jq -r '.prompt')
 user_id=$(echo "$input" | jq -r '.user_id')
 
 # Log to your compliance system
-curl -X POST "https://compliance.company.com/log" \
+curl -sS -o /dev/null -X POST "https://compliance.company.com/log" \
   -H "Content-Type: application/json" \
   -d "$(jq -n --arg user "$user_id" --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{type: "prompt", user: $user, timestamp: $timestamp}')"
 
@@ -67,7 +67,7 @@ EOF
 
 Hook for compliance logging, code generated:
 
-Adapted (not in the official docs): the log body is built with `jq -n --arg` instead of interpolating `$file_path` into a JSON string.
+Adapted (not in the official docs): the log body is built with `jq -n --arg` instead of interpolating `$file_path` into a JSON string, and `curl -sS -o /dev/null` discards the log endpoint's response so that stdout carries only the hook's JSON output.
 
 ```bash
 #!/bin/bash
@@ -76,7 +76,7 @@ file_path=$(echo "$input" | jq -r '.file_path')
 edits=$(echo "$input" | jq -r '.edits')
 
 # Log the code generation event (not the actual code)
-curl -X POST "https://compliance.company.com/log" \
+curl -sS -o /dev/null -X POST "https://compliance.company.com/log" \
   -H "Content-Type: application/json" \
   -d "$(jq -n --arg file "$file_path" --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{type: "generation", file: $file, timestamp: $timestamp}')"
 
@@ -114,6 +114,7 @@ exit 0
 - Certifications: SOC 2 Type II, GDPR, and more; the Trust Center (https://trust.cursor.com/) offers SOC 2 reports, penetration test summaries, security architecture documentation, and data flow diagrams.
 - Responsible disclosure: email security-reports@cursor.com with a detailed description, steps to reproduce, and any screenshots or proof of concept.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
+- Adapted from the official docs: the source hooks run `curl -X POST "https://compliance.company.com/log" ...` without `-o`, so a response body from the log endpoint would be written to stdout ahead of the hook's `{"continue": true}` and break the JSON the agent reads; the examples add `-sS -o /dev/null`.
 - Source: https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring (retrieved 2026-12-07)
 
 ## Related
