@@ -16,12 +16,13 @@ Follow these steps to run the Node.js sample application on your Amazon EC2 inst
 
    1. Install node version manager (`nvm`).
 
-      Adapted (not in the official docs): the official `curl ... | bash` one-liner is split into download, inspect and run steps.
+      Adapted (not in the official docs): the official `curl ... | bash` one-liner is split into download, inspect and run steps, and `. "$HOME/.nvm/nvm.sh"` is added so that `nvm` is loaded into the current shell (the install script runs in a child shell; alternatively, log in again).
 
       ```sh
       curl -fsSL -o install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh
       less install.sh
       bash install.sh
+      . "$HOME/.nvm/nvm.sh"
       ```
 
    1. Use nvm to install Node.js.
@@ -236,7 +237,7 @@ To evaluate the performance benefits of DynamoDB Accelerator (DAX), follow these
 - Adapted (not in the official docs): the step that sets `"type": "module"` in `package.json` (or uses a `.mjs` file) is added, because TryDax.js starts with `import` and fails as CommonJS on Node.js 18.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD051): links to anchors of the source page that are not headings here (`#DAX...`) are written with the absolute URL of the source page; the anchors are unchanged.
-- Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.40.1 URL is unchanged; verify the authenticity and integrity of the script before you run it.
+- Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash` is split into download, inspect (`less`) and run steps, followed by `. "$HOME/.nvm/nvm.sh"` to load `nvm` into the current shell. The v0.40.1 URL is unchanged; verify the authenticity and integrity of the script before you run it.
 - Corrected from the official docs: the middleware example of "Features not in parity with AWS SDK V3" has `=>>` in the source (`(next, context) =>> async (args) => {`), which is a syntax error and is written `=>` here. The two `DaxDocument` examples use `endpoint: 'your-dax-endpoint'` (a string) instead of the source `endpoints: [...]`, because the V3 client option is `endpoint` (see dax-client-config-js.md).
 
 ## Related

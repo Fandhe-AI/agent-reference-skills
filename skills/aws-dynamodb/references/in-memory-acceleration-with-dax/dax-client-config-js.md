@@ -12,12 +12,14 @@ For usage of pagination, see [TryDax.js](https://docs.aws.amazon.com/amazondynam
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.html
 
+Adapted (not in the official docs): `const region = "us-east-1"` is replaced by `process.env.AWS_REGION` so that the signing Region matches the Region of the cluster.
+
 ```javascript
 import { DynamoDB, waitUntilTableExists, waitUntilTableNotExists } from "@aws-sdk/client-dynamodb";
 import { DaxDocument, daxPaginateScan, daxPaginateQuery } from "@amazon-dax-sdk/lib-dax";
 import { DynamoDBDocument, paginateQuery, paginateScan } from "@aws-sdk/lib-dynamodb";
 
-const region = "us-east-1";
+const region = process.env.AWS_REGION;
 const tableName = "TryDaxTable";
 
 // Determine the client (DynamoDB or DAX)
@@ -63,6 +65,7 @@ if (process.argv.length > 2) {
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX-client-config-JS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX-client-config-JS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.tutorial-TryDax.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed lines show how the sample creates a `DaxDocument` client with `region` and `endpoint`, which are the options that this page configures.
+- Adapted from the official docs: `const region = "us-east-1"` is replaced by `process.env.AWS_REGION`; set `AWS_REGION` to the Region of the cluster before running.
 
 ## Related
 
