@@ -97,30 +97,6 @@ Adapted (not in the official docs): `ViewLogs` is limited to read-only CloudWatc
 ```
 
 The permissions in the policy are organized into statements based on the [resources and conditions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html) that they support.
-- `ReadOnlyPermissions` – The Lambda console uses these permissions when you browse and view functions. List and account-level operations such as `ListFunctions` and `GetAccountSettings` don't support resource patterns, so they require `"Resource": "*"`.
-
-  ```
-              "Action": [
-                  "lambda:GetAccountSettings",
-                  "lambda:GetEventSourceMapping",
-                  "lambda:ListEventSourceMappings",
-                  "lambda:ListFunctions",
-                  "iam:ListRoles"
-              ],
-              "Resource": "*"
-  ```
-- `ReadFunctionPermissions` – Read the configuration, concurrency, code signing configuration, and tags of functions. These operations act on a single function, so you can restrict them with a function ARN pattern (or a tag condition).
-
-  ```
-              "Action": [
-                  "lambda:GetFunction",
-                  "lambda:GetFunctionConfiguration",
-                  "lambda:GetFunctionCodeSigningConfig",
-                  "lambda:GetFunctionConcurrency",
-                  "lambda:ListTags"
-              ],
-              "Resource": "arn:aws:lambda:*:*:function:intern-*"
-  ```
 - `DevelopFunctions` – Use any Lambda action that operates on functions prefixed with `intern-`, except `AddPermission` and `PutFunctionConcurrency`. `AddPermission` modifies the [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) on the function and can have security implications. `PutFunctionConcurrency` reserves scaling capacity for a function and can take capacity away from other functions.
 
   ```
@@ -158,16 +134,6 @@ The permissions in the policy are organized into statements based on the [resour
               ],
               "Resource": "arn:aws:iam::*:role/intern-lambda-execution-role"
   ```
-- `ViewLogs` – Use CloudWatch Logs to view logs for functions that are prefixed with `intern-`.
-
-  ```
-              "Action": [
-                  "logs:DescribeLogStreams",
-                  "logs:GetLogEvents",
-                  "logs:FilterLogEvents"
-              ],
-              "Resource": "arn:aws:logs:*:*:log-group:/aws/lambda/intern-*"
-  ```
 
 This policy allows a user to get started with Lambda, without putting other users' resources at risk. It doesn't allow a user to configure a function to be triggered by or call other AWS services, which requires broader IAM permissions. It also doesn't include permission to services that don't support limited-scope policies, like CloudWatch and X-Ray. Use the read-only policies for these services to give the user access to metrics and trace data.
 
@@ -202,6 +168,7 @@ AWS managed policies grant permission to API actions without restricting the Lam
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-function.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-user-function.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-granting-access.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-granting-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Granting other AWS entities access to your Event Functions" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/access-control-identity-based.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/access-control-identity-based.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Identity-based IAM policies for Lambda" (decision 2026-12-02).
+- Omitted: the `ReadOnlyPermissions` and `ViewLogs` items (each with its policy excerpt) of the list that explains the statements, because they describe the official statements (`ReadOnlyPermissions` with function-level read actions on `"Resource": "*"`, `ViewLogs` with `logs:*`) that are adapted in the example policy above.
 - Adapted from the official docs: `ViewLogs` lists only read actions (`logs:DescribeLogStreams`, `logs:GetLogEvents`, `logs:FilterLogEvents`) instead of `logs:*`, which would also allow deleting log groups and changing retention. The official `ReadOnlyPermissions` statement is split into list/account-level actions (`"Resource": "*"`) and per-function read actions (restricted to `arn:aws:lambda:*:*:function:intern-*`, so code of other functions cannot be downloaded via `GetFunction`), because `GetFunction`, `GetFunctionConfiguration`, `GetFunctionCodeSigningConfig`, `GetFunctionConcurrency` and `ListTags` support function-level resources.
 - The policy example uses `"Resource": "*"` as in the source; it is intentionally broad and must be narrowed to your own function or layer ARNs for real use.
 

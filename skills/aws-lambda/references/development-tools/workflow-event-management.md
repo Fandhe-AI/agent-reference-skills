@@ -9,9 +9,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/workflow-event-management.h
 When building serverless applications with Lambda, you often need ways to orchestrate function execution and handle events. AWS provides several approaches for coordinating Lambda Event Functions:
 - [Lambda durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html) for code-first workflow orchestration within Lambda
 - AWS Step Functions for visual workflow orchestration across multiple services
-- Amazon EventBridge for event-driven architectures and Amazon EventBridge Scheduler for time-based scheduling
-
-You can also integrate these approaches together. For example, you might use EventBridge to trigger durable functions or Step Functions workflows when specific events occur, use EventBridge Scheduler to start them at a set time or on a cron or rate schedule, or configure workflows to publish events to EventBridge at defined execution points. The following topics in this section provide more information on how you can use these orchestration options.
+- Amazon EventBridge Scheduler and Amazon EventBridge for event-driven architectures and scheduling
 
 ### Code-first orchestration with durable functions
 
@@ -90,7 +88,7 @@ export const handler = withDurableExecution(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/workflow-event-management.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/workflow-event-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source describes EventBridge Scheduler as a destination for events; EventBridge Scheduler starts targets at a time or on a cron or rate schedule, while events are routed and published through EventBridge. The sentences in the overview are reworded accordingly.
+- Omitted: the paragraph "You can also integrate these approaches together. ..." of the overview, because it describes using EventBridge Scheduler to trigger workflows "when specific events occur" and workflows publishing events to EventBridge Scheduler, which could not be confirmed in the EventBridge Scheduler documentation.
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/durable-basic-concepts.html (retrieved 2026-12-02): an example of a Lambda durable function, the code-first orchestration option this page describes.
 
 ## Related

@@ -56,7 +56,7 @@ When using ABAC with Lambda, it's a best practice to require that all functions 
 
 ### Step 2: Allow actions based on tags attached to an Event Function and IAM principal
 
-Create a second IAM policy using the [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag) condition key to require the principal's tag to match the tag that's attached to the function. The following example policy allows principals with the `project` tag to invoke functions with the `project` tag. The condition compares only the value of the `project` tag; additional tags on the function do not by themselves cause a denial.
+Create a second IAM policy using the [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag) condition key to require the principal's tag to match the tag that's attached to the function. The following example policy allows principals with the `project` tag to invoke functions with the `project` tag.
 
 **Example – Require matching tags on function and IAM principal**
 
@@ -214,7 +214,7 @@ With this authorization strategy, you can control access without creating new po
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control-example.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Corrected from the official docs: the Step 2 sentence "If a function has any other tags, the action is denied" is replaced, because the policy compares only the `project` tag value and additional tags are not a deny condition.
+- Omitted: the last sentence of the Step 2 introduction, "If a function has any other tags, the action is denied.", because the Step 2 policy has no condition on tags other than `project`, so the sentence could not be confirmed against the policy.
 - Only the Step 3 policy (`AllResourcesLambdaNoTags`: `lambda:GetAccountSettings`, `lambda:ListFunctions`, `iam:ListRoles`, no tag condition) uses `"Resource": "*"`, as in the source; the Step 1 and Step 2 policies use `arn:aws:lambda:*:*:function:*` with tag conditions. Narrow these to your own ARNs for real use.
 
 ## Related

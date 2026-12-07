@@ -217,6 +217,8 @@ Your AWS SAM template should now contain the following additional resources and 
   To learn more about these properties and other properties you can add to your AWS SAM template, see [AWS::DynamoDB::Table](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-dynamodb-table.html) in the *CloudFormation User Guide*.
 - A new IAM policy that gives your function permission to perform CRUD operations on the DynamoDB table you added.
 
+  Adapted (not in the official docs): `TableName` is indented under `DynamoDBCrudPolicy`, as in the complete final template below.
+
   ```YAML
   Policies:
   ...
@@ -419,6 +421,7 @@ In the [Using Event Functions in AWS SAM and Infrastructure Composer](https://do
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using Lambda with infrastructure as code (IaC)" (decision 2026-12-02).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Adapted from the official docs: in the complete final template, the source's inline `logs:` statements (hard-coded account ID and log group `/aws/lambda/LambdaIaCDemo`) would not match the log group of the SAM-generated function name (`sam-app-LambdaIaCDemo-...`), so log writes would be denied and the template would not be portable across accounts; the `AWSLambdaBasicExecutionRole` managed policy is used instead.
+- Adapted from the official docs: in the `DynamoDBCrudPolicy` excerpt, the source indents `TableName` at the same level as `DynamoDBCrudPolicy`, which makes it a separate key; it is indented under `DynamoDBCrudPolicy` as in the complete final template of the same page.
 - The source illustrates the console and Infrastructure Composer steps with screenshots; the images are not reproduced here.
 - AWS SAM and CloudFormation are covered by the `aws-cloudformation` skill (and `gcp-iac` for the Google Cloud counterpart); this page only covers the Lambda side of the templates.
 

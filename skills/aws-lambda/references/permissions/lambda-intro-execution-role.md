@@ -35,7 +35,7 @@ You can choose an existing role by selecting **Use another role** in the **Permi
 
 1. In the **Policy** section, select **Use existing policy**.
 
-1. Select the AWS managed policies that you want to attach to your role. For example, if your function processes records from a DynamoDB stream, select the **AWSLambdaDynamoDBExecutionRole** managed policy. This policy allows reading from DynamoDB Streams and writing to CloudWatch Logs; it does not allow table operations such as `GetItem` or `PutItem`, which need separate permissions.
+1. Select the AWS managed policies that you want to attach to your role. For example, if your function needs to read from DynamoDB streams, select the **AWSLambdaDynamoDBExecutionRole** managed policy.
 
 1. Choose **Create role**.
 
@@ -115,6 +115,8 @@ For more information about IAM, see the *[IAM User Guide](https://docs.aws.amazo
 
 ## Notes
 
+- Corrected from the official docs: the source says "access DynamoDB"; the AWS Managed Policy Reference for AWSLambdaDynamoDBExecutionRole (https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaDynamoDBExecutionRole.html, retrieved 2026-12-07) describes the policy as "Provides list and read access to DynamoDB streams and write permissions to CloudWatch logs." and its actions are `dynamodb:DescribeStream`, `dynamodb:GetRecords`, `dynamodb:GetShardIterator`, `dynamodb:ListStreams` and CloudWatch Logs writes only.
+- Corrected from the official docs: the source says "attach-policy-to-role"; the command shown on the same page is `aws iam attach-role-policy`, and the AWS CLI Command Reference (https://docs.aws.amazon.com/cli/latest/reference/iam/attach-role-policy.html, retrieved 2026-12-07) documents the command as `attach-role-policy`.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Managing permissions in AWS Lambda" (decision 2026-12-02).
 

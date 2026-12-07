@@ -65,6 +65,8 @@ For example, the `lambda:Principal` condition lets you restrict the service or a
 
 **Example manage function policy permissions**
 
+Adapted (not in the official docs): the emphasis braces `{{...}}` around JSON elements of the source example are removed so that the policy is valid JSON.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -104,6 +106,8 @@ Whether you are allowing or denying an action on your function, you must use the
 
 **Example allowing invocation of an unqualified ARN**
 
+Adapted (not in the official docs): the emphasis braces `{{...}}` around JSON elements of the source example are removed so that the policy is valid JSON.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -120,6 +124,8 @@ Whether you are allowing or denying an action on your function, you must use the
 If your policy references a specific qualified ARN, Lambda accepts requests that reference that ARN but denies requests that reference the unqualified ARN or a different qualified ARN, for example, `myFunction:2`.
 
 **Example allowing invocation of a specific qualified ARN**
+
+Adapted (not in the official docs): the emphasis braces `{{...}}` around JSON elements of the source example are removed so that the policy is valid JSON.
 
 ```json
 {
@@ -138,6 +144,8 @@ If your policy references any qualified ARN using `:*`, Lambda accepts any quali
 
 **Example allowing invocation of any qualified ARN**
 
+Adapted (not in the official docs): the emphasis braces `{{...}}` around JSON elements of the source example are removed so that the policy is valid JSON.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -152,26 +160,6 @@ If your policy references any qualified ARN using `:*`, Lambda accepts any quali
 ```
 
 If your policy references any ARN using `*`, Lambda accepts any qualified or unqualified ARN.
-
-Adapted (not in the official docs): the official example uses the pattern `myFunction*`, which also matches other functions such as `myFunctionAdmin`; the example below lists the unqualified ARN and the `:*` qualified ARN explicitly.
-
-**Example allowing invocation of any qualified or unqualified ARN**
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": "lambda:InvokeFunction",
-            "Resource": [
-                "arn:aws:lambda:us-west-2:123456789012:function:myFunction",
-                "arn:aws:lambda:us-west-2:123456789012:function:myFunction:*"
-            ]
-        }
-    ]
-}
-```
 
 ### Referencing durable executions in the Resource section of policies
 
@@ -279,7 +267,8 @@ In addition to the resources and conditions defined in the [Service Authorizatio
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Adapted from the official docs: the emphasis braces `{{...}}` around JSON elements in the policy examples are removed so the policies are valid JSON, and the `myFunction*` pattern is replaced by the explicit unqualified and `:*` ARNs because `myFunction*` also matches functions such as `myFunctionAdmin`.
+- Adapted from the official docs: the emphasis braces `{{...}}` around JSON elements in the policy examples are removed so the policies are valid JSON.
+- Omitted: the policy example "Example allowing invocation of any qualified or unqualified ARN" (`"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction*"`), because the pattern `myFunction*` also matches other functions whose names start with `myFunction`, such as `myFunctionAdmin`.
 
 ## Related
 

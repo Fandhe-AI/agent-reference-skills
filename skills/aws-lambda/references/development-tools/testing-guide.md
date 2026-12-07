@@ -326,7 +326,7 @@ A mock testing approach would involve mocking the queue with an in-process mock 
 
 ## Notes
 
-- Corrected from the official docs: the source says the mock responds to the Amazon S3 "CreateObject" method; Amazon S3 has no such API operation, and the object-upload operation is `PutObject` (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html).
+- Corrected from the official docs: the source says "CreateObject"; the Amazon S3 API Reference (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html, retrieved 2026-12-07) documents `PutObject` as the operation that "Adds an object to a bucket.", and its list of Amazon S3 actions (https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations_Amazon_Simple_Storage_Service.html) has no `CreateObject` operation.
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

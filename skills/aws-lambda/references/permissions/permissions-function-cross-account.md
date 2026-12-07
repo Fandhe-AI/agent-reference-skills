@@ -89,12 +89,6 @@ aws lambda add-permission \
   --output text
 ```
 
-You should see the following output:
-
-```
-{"Sid":"xaccount","Effect":"Allow","Principal":{"AWS":"arn:aws:iam::111122223333:root"},"Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-1:123456789012:function:my-function:prod"}
-```
-
 > [!NOTE]
 > If you call `add-permission` after `put-resource-policy`, the new statement appends to the existing JSON policy.
 
@@ -103,6 +97,7 @@ To limit access to a user or role in another account, specify the full ARN of th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-cross-account.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-cross-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the sentence "You should see the following output:" and the output of the `add-permission` example, because the output shows the unqualified function ARN as the `Resource` although the command adds the permission to the `prod` alias (`--function-name my-function:{{prod}}`).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related
