@@ -87,8 +87,8 @@ Adapted (not in the official docs): the sample `apiKey` value in this response i
 ## Notes
 
 - Response Body (API key object): this object is shared by the create, update and rotate responses and by `apiKeys[]` in the list response.
-- Uses `https://management-api.x.ai` with a Management API key (see [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) for a curl example). This is a different key from the inference API key returned by [api-key-get.md](./api-key-get.md).
-- The page [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) shows the same call with `qps`, `qpm` and `tpm` set.
+- Uses `https://management-api.x.ai` with a Management API key (see [management-api-guide.md](./management-api-guide.md) for a curl example). This is a different key from the inference API key returned by [api-key-get.md](./api-key-get.md).
+- The page [management-api-guide.md](./management-api-guide.md) shows the same call with `qps`, `qpm` and `tpm` set.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
 - Adapted from the official docs: the realistic-looking sample `apiKey` value in the response example is replaced with `xai-<API_KEY>`.

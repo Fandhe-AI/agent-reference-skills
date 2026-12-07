@@ -108,5 +108,5 @@ print(f"Final response: {response.content}")
 ## Related
 
 - [Function calling](./function-calling.md)
-- [Tool usage details](https://docs.grok.com/developers/tools/tool-usage-details)
+- [Tool usage details](./tool-usage-details.md)
 - [Multi-turn agentic state](./multi-turn-agentic-state.md)

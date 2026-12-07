@@ -39,5 +39,5 @@ const client = new Grok({
 
 ## Related
 
-- [Retries, timeouts, pagination](https://docs.grok.com/developers/sdk/typescript/configuration)
+- [Retries, timeouts, pagination](./retries-timeouts-pagination.md)
 - [Errors and debugging](./errors-and-debugging.md)

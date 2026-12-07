@@ -59,5 +59,8 @@ Response example:
 - This endpoint uses an inference API key (`https://api.x.ai`); managing keys uses the Management API with a management key (see [auth-api-keys-create.md](./auth-api-keys-create.md)).
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/other (retrieved 2026-12-07)
-- See also: tokenize-text.md (https://docs.grok.com/developers/rest-api-reference/inference/other)
-- See also: overview.md (https://docs.grok.com/developers/rest-api-reference/inference)
+
+## Related
+
+- [tokenize-text.md](./tokenize-text.md)
+- [overview.md](./overview.md)

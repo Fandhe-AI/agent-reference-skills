@@ -68,7 +68,7 @@ Adapted (not in the official docs): the sample `apiKey` value in this response i
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) shows curl examples updating `qpm` and `name`.
+- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](./management-api-guide.md) shows curl examples updating `qpm` and `name`.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
 - Adapted from the official docs: the realistic-looking sample `apiKey` value in the response example is replaced with `xai-<API_KEY>`.

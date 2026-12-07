@@ -253,13 +253,7 @@ asyncio.run(generate_concurrently())
 | resolution | string | `1080p` (Full HD), `720p` (HD), `480p` (standard definition, faster processing, default). Not supported for editing (matches input, capped at 720p) |
 | generate_audio | boolean | `false` requests a silent video; audio track is on by default |
 
-### Resolution by model
-
-`grok-imagine-video-1.5` renders `1080p` natively for text-to-video and image-to-video; reference-to-video goes up to `720p`. `grok-imagine-video-1.5-lite` reaches 1080p for text-to-video and image-to-video by upscaling 720p. `grok-imagine-video` supports up to 720p.
-
 ### Request modes
-
-Edit and extend use dedicated endpoints; generation modes share `/v1/videos/generations`:
 
 | Mode | REST API fields | AI SDK shape | Description |
 |------|-----------------|--------------|-------------|
@@ -273,6 +267,9 @@ Edit and extend use dedicated endpoints; generation modes share `/v1/videos/gene
 
 ## Notes
 
+- Source inconsistency: the REST reference (https://docs.grok.com/developers/rest-api-reference/inference/videos, retrieved 2026-12-07) says `prompt` is required for text-to-video and reference-to-video, while the video generation guide (https://docs.grok.com/developers/model-capabilities/video/generation, retrieved 2026-12-07) says that for `grok-imagine-video-1.5` `prompt` is optional for any request that includes `image`, `reference_images`, `last_frame`, or `keyframes` and required only for text-to-video. Send a `prompt` with reference-to-video requests to satisfy both.
+- Request modes: Edit and extend use dedicated endpoints; generation modes share `/v1/videos/generations`:
+- Source inconsistency: the overview table says the last frame and keyframes have "no dedicated AI SDK field", but the reference-to-video page lists `frameImages` (with `frameType: "first_frame"` / `"last_frame"`) and `providerOptions.xai.keyframes`, which need `@ai-sdk/xai` 5.0.8 or later. On older `@ai-sdk/xai` versions, send `last_frame` / `keyframes` through the REST API.
 - On `grok-imagine-video-1.5` and `-lite`, text-to-video uses text-to-image then image-to-video under the hood: a first frame is generated from the prompt, then animated. You still make one request; the intermediate image is not returned.
 - Generation is asynchronous and typically takes up to several minutes; time varies with prompt complexity, duration, resolution (1080p vs 480p), and editing (adds overhead).
 - Videos are returned as temporary URLs; download or process promptly if you need a copy. In the AI SDK the URL is `providerMetadata.xai.videoUrl`.
@@ -281,6 +278,10 @@ Edit and extend use dedicated endpoints; generation modes share `/v1/videos/gene
 - Authentication errors, missing models, and rate limits are returned synchronously as standard API errors before a video job is created, so they do not appear in `error.code` of a failed video result.
 - xAI Grok API; unrelated to OpenAI Sora (openai-images-video) and Google Veo (google-gemini-api).
 - Source: https://docs.grok.com/developers/model-capabilities/video/generation (retrieved 2026-12-07)
+
+### Resolution by model
+
+`grok-imagine-video-1.5` renders `1080p` natively for text-to-video and image-to-video; reference-to-video goes up to `720p`. `grok-imagine-video-1.5-lite` reaches 1080p for text-to-video and image-to-video by upscaling 720p. `grok-imagine-video` supports up to 720p.
 
 ## Related
 

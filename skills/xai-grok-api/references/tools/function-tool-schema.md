@@ -100,4 +100,4 @@ response = client.responses.create(
 ## Related
 
 - [Function calling](./function-calling.md)
-- [Tool usage details](https://docs.grok.com/developers/tools/tool-usage-details)
+- [Tool usage details](./tool-usage-details.md)

@@ -83,8 +83,10 @@ console.log(completion.choices[0].message.content);
 
 ### Testing the setup
 
+Adapted (not in the official docs): dropped `-v` so the `Authorization` header (the API key) is not echoed to stderr, and added `--write-out '%{http_code}\n'` to print the status code (`403` = certificate not accepted).
+
 ```bash
-curl -v https://mtls.api.x.ai/v1/api-key \
+curl --write-out '%{http_code}\n' https://mtls.api.x.ai/v1/api-key \
   --cert /path/to/client-cert.pem \
   --key /path/to/client-key.pem \
   -H "Authorization: Bearer $XAI_API_KEY"
@@ -110,6 +112,7 @@ curl -v https://mtls.api.x.ai/v1/api-key \
 - X.509 certificates in PEM format are required for both the CA certificate and client certificates.
 - mTLS is configured at the team level; all API keys in the team share it.
 - A successful test response confirms both certificate and API key; on `403 Forbidden`, check that your certificate is signed by the CA you provided.
+- Adapted from the official docs: the mTLS test drops `curl -v`, which prints the request headers including `Authorization: Bearer $XAI_API_KEY` to stderr, and prints only the HTTP status code with `--write-out`.
 - Source: https://docs.grok.com/developers/advanced-api-usage/mtls (retrieved 2026-12-07)
 
 ## Related

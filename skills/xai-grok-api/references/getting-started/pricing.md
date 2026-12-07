@@ -35,8 +35,6 @@ cost_usd = cost_in_usd_ticks / 10,000,000,000
 | grok-4.20-multi-agent-0309 (< 200k prompt tokens) | 1M | $1.25 | $0.20 | $2.50 |
 | grok-4.20-multi-agent-0309 (≥ 200k prompt tokens) | 1M | $2.50 | $0.40 | $5.00 |
 
-*Prices shown per million tokens. Models listed with two rows use long context pricing: requests whose prompt reaches the listed token threshold are billed at the higher rate for all tokens in the request.*
-
 ### Image & Video Pricing
 
 | Model | Cost |
@@ -70,9 +68,6 @@ cost_usd = cost_in_usd_ticks / 10,000,000,000
 | X Video Understanding | `view_x_video` | Analyze videos found during X Search\* | Token-based |
 | Remote MCP Tools | Set by MCP server | Connect and use custom MCP tool servers | Token-based |
 
-† All tool names work in the Responses API. In the gRPC API (Python xAI SDK), `code_interpreter` and `file_search` are not supported.
-\* Only applies to images and videos found by search tools — not to images passed directly in messages.
-
 ### Priority processing
 
 | | Standard | Priority |
@@ -84,7 +79,7 @@ cost_usd = cost_in_usd_ticks / 10,000,000,000
 
 | Prompt tokens | Input | Cached input | Output |
 | --- | --- | --- | --- |
-| \< 200k | $4.00 / 1M | $1.00 / 1M | $12.00 / 1M |
+| < 200k | $4.00 / 1M | $1.00 / 1M | $12.00 / 1M |
 | ≥ 200k | $6.00 / 1M | $1.50 / 1M | $18.00 / 1M |
 
 ### US regional endpoint pricing
@@ -113,6 +108,10 @@ cost_usd = cost_in_usd_ticks / 10,000,000,000
 | Collection downloads | $0.20 / GiB downloaded |
 
 ## Notes
+
+- Tool invocation costs table: † All tool names work in the Responses API. In the gRPC API (Python xAI SDK), `code_interpreter` and `file_search` are not supported.
+- Tool invocation costs table: \* Only applies to images and videos found by search tools — not to images passed directly in messages.
+- Text API Pricing table: Prices shown per million tokens. Models listed with two rows use long context pricing: requests whose prompt reaches the listed token threshold are billed at the higher rate for all tokens in the request.
 
 ### Tools pricing
 

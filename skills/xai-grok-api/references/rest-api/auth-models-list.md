@@ -169,8 +169,8 @@ Response example (excerpt of the official example: the second element of the `cl
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. Model names returned here are used in ACL strings of the form `api-key:model:<model-name>` ([management-api-guide.md](https://docs.grok.com/developers/management-api-guide)).
-- This differs from the inference-side listing in [models-list.md](https://docs.grok.com/developers/rest-api-reference/inference/models), which uses an inference API key.
+- Uses `https://management-api.x.ai` with a Management API key. Model names returned here are used in ACL strings of the form `api-key:model:<model-name>` ([management-api-guide.md](./management-api-guide.md)).
+- This differs from the inference-side listing in [models-list.md](./models-list.md), which uses an inference API key.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
 

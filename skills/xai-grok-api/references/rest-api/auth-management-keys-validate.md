@@ -55,12 +55,12 @@ Response example:
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. This endpoint does not require any ACL permissions ([management-api-guide.md](https://docs.grok.com/developers/management-api-guide)).
+- Uses `https://management-api.x.ai` with a Management API key. This endpoint does not require any ACL permissions ([management-api-guide.md](./management-api-guide.md)).
 - The example response spells the redacted key field `reactedApiKey` while the schema lists `redactedApiKey`; reproduced as published.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)
-- See also: management-overview.md (https://docs.grok.com/developers/rest-api-reference/management)
 
 ## Related
 
 - [auth-api-keys-create.md](./auth-api-keys-create.md)
+- [management-overview.md](./management-overview.md)

@@ -64,7 +64,7 @@ for citation in response.inline_citations:
 
 | | Responses API (cURL, Python/JS OpenAI SDK, JS AI SDK) | xAI Python SDK |
 | --- | --- | --- |
-| **Default** | Enabled; response text may include `[[N]](https://docs.grok.com/developers)` links without extra configuration | Disabled; omit `include`, or do not pass `"inline_citations"` |
+| **Default** | Enabled; response text may include `[[N]](url)` links without extra configuration | Disabled; omit `include`, or do not pass `"inline_citations"` |
 | **Enable** | Enabled by default, no additional action needed. | Pass `include=["inline_citations"]` to the `chat.create()` method |
 | **Disable** | Pass `include=["no_inline_citations"]` | Disabled by default |
 
@@ -81,9 +81,9 @@ for citation in response.inline_citations:
 ## Notes
 
 - `response.citations` is always returned by default and lists URLs for all sources the agent encountered; not every URL is necessarily referenced in the final answer.
-- Inline citation format is `[[N]](https://docs.grok.com/developers)`; `N` starts from 1 and increments, and a repeated source reuses its original number. Enabling inline citations does not guarantee the model cites on every answer.
-- With inline citations disabled, the response text has no `[[N]](https://docs.grok.com/developers)` links; `annotations` on `output_text` blocks may still be present but only list sources encountered, without positional references.
-- When `enable_image_search` is on for `web_search`, Grok may embed images as `![alt](https://docs.grok.com/developers)` instead of numbered citations; image embeds can also produce annotation metadata, and the annotation `title` is not shown in the Markdown image.
+- Inline citation format is `[[N]](url)`; `N` starts from 1 and increments, and a repeated source reuses its original number. Enabling inline citations does not guarantee the model cites on every answer.
+- With inline citations disabled, the response text has no `[[N]](url)` links; `annotations` on `output_text` blocks may still be present but only list sources encountered, without positional references.
+- When `enable_image_search` is on for `web_search`, Grok may embed images as `![alt](url)` instead of numbered citations; image embeds can also produce annotation metadata, and the annotation `title` is not shown in the Markdown image.
 - `start_index` / `end_index` follow Python slice convention: `start_index` is the first `[`, `end_index` is immediately after the closing `)` (exclusive).
 - Streaming: markdown links appear in `chunk.content` in real time; in the xAI SDK `chunk.inline_citations` is available per chunk and `response.inline_citations` accumulates on the final response. Each xAI SDK citation has `id`, `start_index`, `end_index`, and `web_citation` or `x_citation` (check with `HasField`) carrying `url`.
 - Collections search citations use `collections://collection_id/files/file_id` URIs.
@@ -91,6 +91,6 @@ for citation in response.inline_citations:
 
 ## Related
 
-- [Web search](https://docs.grok.com/developers/tools/web-search)
+- [Web search](./web-search.md)
 - [Collections search](./collections-search.md)
 - [Streaming and sync](./streaming-and-sync.md)

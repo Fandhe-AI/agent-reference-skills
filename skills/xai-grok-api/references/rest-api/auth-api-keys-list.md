@@ -59,7 +59,7 @@ Response example:
 
 ## Notes
 
-- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](https://docs.grok.com/developers/management-api-guide) shows paginated curl examples.
+- Uses `https://management-api.x.ai` with a Management API key. [management-api-guide.md](./management-api-guide.md) shows paginated curl examples.
 - The example response uses `acl_strings` while the schema lists `aclStrings`; reproduced as published.
 - This is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/management/auth (retrieved 2026-12-07)

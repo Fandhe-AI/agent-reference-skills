@@ -76,8 +76,8 @@ transcript.done
 - In the message-flow block, `Binary frame (audio)` and `audio.done` are client messages; `transcript.*` are server messages (per the official `(client)` / `(server)` annotations).
 - Base URL `wss://api.x.ai/v1/stt`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/voice (retrieved 2026-12-07)
-- See also: tts-streaming-websocket.md (https://docs.grok.com/developers/rest-api-reference/inference/voice)
 
 ## Related
 
 - [stt-create.md](./stt-create.md)
+- [tts-streaming-websocket.md](./tts-streaming-websocket.md)

@@ -86,4 +86,4 @@ mcp(
 ## Related
 
 - [Streaming and sync](./streaming-and-sync.md)
-- [Tool usage details](https://docs.grok.com/developers/tools/tool-usage-details)
+- [Tool usage details](./tool-usage-details.md)

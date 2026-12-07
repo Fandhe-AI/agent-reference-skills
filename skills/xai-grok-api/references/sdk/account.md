@@ -19,5 +19,5 @@ console.log(apiKeyInfo.name, apiKeyInfo.acls, apiKeyInfo.api_key_disabled);
 
 ## Related
 
-- [Models](https://docs.grok.com/developers/sdk/typescript/models-and-account)
+- [Models](./models.md)
 - [Client configuration](./client-configuration.md)
