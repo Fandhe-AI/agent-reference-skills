@@ -209,6 +209,7 @@ server.tool("generate_image", async (params) => {
 - Real-world examples: Xcode integration (Xcode 26.3+) and the Web Development guide (Linear, Figma, browser tools).
 - The source text still contains Cursor names, URLs and paths (`.cursor/mcp.json`, cursor.com, `vscode.cursor.mcp.registerServer()`).
 - Distinct from Claude Code MCP, OpenAI Codex MCP, and OpenCode MCP configuration; this page describes Grok Build only. The protocol itself is covered by the mcp-spec skill.
+- Source inconsistency: the STDIO server configuration table marks `type` (`"stdio"`) as required, while the source's STDIO examples (Node.js, Python, and config interpolation) omit `type`. The source does not say when `type` may be omitted; both are reproduced as written, and adding `"type": "stdio"` matches the table.
 - Source: https://docs.grok.com/build/agents-window/mcp (retrieved 2026-12-07)
 
 ## Related
