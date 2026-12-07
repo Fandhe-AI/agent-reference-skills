@@ -43,7 +43,7 @@ The following example enables S3 Tables export for an Amazon S3 Storage Lens for
 > The `put-storage-lens-configuration` operation replaces the entire configuration. Include all of the dashboard's existing settings, such as its scope and CloudWatch publishing, along with the export destination. To get the current configuration, use `get-storage-lens-configuration`.
 
 > [!NOTE]
-> The `advancedMetricsCategories` are optional. The free tier can also export to AWS-managed S3 Tables; omit `advancedMetricsCategories` to export free tier metrics only.
+> Adapted (not in the official docs): `advancedMetricsCategories` is a required field of `StorageLensConfiguration`. The free tier can also export to AWS-managed S3 Tables; to export free tier (basic) metrics only, specify an empty array (`"advancedMetricsCategories":[]`) instead of omitting the field.
 
 ```
 aws s3tables put-storage-lens-configuration --storage-lens-id={{your-configuration-id}} --storage-lens-configuration '{
@@ -95,7 +95,7 @@ For more information about using the AWS SDKs, see [AWS SDKs and tools](https://
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-export.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-s3-tables-export.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the source note says to omit `advancedMetricsCategories` to export free tier metrics only, while the CLI example above lists the field; if the API rejects a configuration without it, submit it with an empty list instead of omitting it. This has not been confirmed against the API reference, so the source text is kept verbatim.
+- Adapted from the official docs: the source note says to omit `advancedMetricsCategories` to export free tier metrics only. The API reference (`StorageLensConfiguration` in this skill's `references/api/s3tables/shapes-1.md`) marks `advancedMetricsCategories` as required and says to specify an empty list to collect only the basic storage metrics, so the body above specifies an empty array.
 - The AWS CLI example replaces the whole configuration, as the source's note says. Fetch the current configuration with `get-storage-lens-configuration` first and keep its existing settings in the file you submit.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
