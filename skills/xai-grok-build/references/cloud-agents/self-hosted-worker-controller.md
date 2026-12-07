@@ -52,7 +52,7 @@ Session tokens:
 cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --session-token
 ```
 
-Adapted (not in the official docs): the worker is started in the background with `nohup ... &`, so the hook exits right away (the controller requires the spawn hook to exit 0 within 60 seconds, and `worker start` keeps running); `umask 077` keeps the token file readable only by its owner; and each claim gets its own token file and `--data-dir` named after its worker id, so a later claim does not overwrite the token an earlier worker re-reads on reconnect, and workers do not share one data directory.
+Adapted (not in the official docs): the worker is started in the background with `nohup ... &`, so the hook exits right away (the controller requires the spawn hook to exit 0 within 60 seconds, and `worker start` keeps running); `umask 077` and `install -m 600` keep the token file readable only by its owner, even when the file already exists; and each claim gets its own token file and `--data-dir` named after its worker id, so a later claim does not overwrite the token an earlier worker re-reads on reconnect, and workers do not share one data directory.
 
 ```bash
 #!/usr/bin/env bash
@@ -61,6 +61,7 @@ umask 077
 token_file="/run/cursor/$CURSOR_AGENT_WORKER_ID.token"
 data_dir="/var/lib/cursor-workers/$CURSOR_AGENT_WORKER_ID"
 mkdir -p "$data_dir"
+install -m 600 /dev/null "$token_file"
 printf '%s' "$CURSOR_AUTH_TOKEN" > "$token_file"
 nohup cursor-agent worker --pool "$CURSOR_POOL" --auth-token-file "$token_file" --data-dir "$data_dir" start >/dev/null 2>&1 &
 ```
@@ -209,7 +210,7 @@ List workers query parameters:
 
 ## Notes
 
-- Adapted from the official docs: the source spawn hooks run `cursor-agent worker ... start` in the foreground, but the controller option table says the hook "must exit 0 within 60 seconds, so start the worker in the background"; a foreground `worker start` keeps running, so the hook is killed and the claim goes back. The examples start the worker with `nohup ... &` (the session-token hook also sets `umask 077` before writing the token file). The source hooks also start every worker with the default data directory and write every session token to `/run/cursor/token`; the worker reference says `--wait` waits "for another worker using the same data directory to stop", and a session token serves one claim and is re-read from its file on reconnect, so with several claims or `--warm-idle` the examples give each worker its own `--data-dir` (`/var/lib/cursor-workers/<worker id>`) and token file (`/run/cursor/<worker id>.token`). Remove both when the worker exits. Run workers under a supervisor in production, since every release exits the worker.
+- Adapted from the official docs: the source spawn hooks run `cursor-agent worker ... start` in the foreground, but the controller option table says the hook "must exit 0 within 60 seconds, so start the worker in the background"; a foreground `worker start` keeps running, so the hook is killed and the claim goes back. The examples start the worker with `nohup ... &` (the session-token hook also sets `umask 077` and creates the token file with `install -m 600 /dev/null`, which also resets the mode of an existing file, before writing the token). The source hooks also start every worker with the default data directory and write every session token to `/run/cursor/token`; the worker reference says `--wait` waits "for another worker using the same data directory to stop", and a session token serves one claim and is re-read from its file on reconnect, so with several claims or `--warm-idle` the examples give each worker its own `--data-dir` (`/var/lib/cursor-workers/<worker id>`) and token file (`/run/cursor/<worker id>.token`). Remove both when the worker exits. Run workers under a supervisor in production, since every release exits the worker.
 - `--api-key` on the command line is visible to other local users in the process list (and in shell history); prefer the `CURSOR_API_KEY` environment variable, which the worker and controller read instead of `--api-key`.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
 - This controller is the Grok Build worker controller, unrelated to Claude Code or Codex orchestration (skills `anthropic-claude-code-deploy`, `openai-codex`).
