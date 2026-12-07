@@ -226,6 +226,8 @@ Your AWS SAM template should now contain the following additional resources and 
 
 The complete final AWS SAM template should look like the following.
 
+Adapted (not in the official docs): the fixed-account and fixed-log-group `logs:*` statements are replaced with the `AWSLambdaBasicExecutionRole` managed policy, because SAM generates a function name such as `sam-app-LambdaIaCDemo-...` that those statements do not match.
+
 ```YAML
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
@@ -253,17 +255,7 @@ Resources:
         ApplyOn: None
       PackageType: Zip
       Policies:
-        - Statement:
-            - Effect: Allow
-              Action:
-                - logs:CreateLogGroup
-              Resource: arn:aws:logs:us-east-1:594035263019:*
-            - Effect: Allow
-              Action:
-                - logs:CreateLogStream
-                - logs:PutLogEvents
-              Resource:
-                - arn:aws:logs:us-east-1:594035263019:log-group:/aws/lambda/LambdaIaCDemo:*
+        - AWSLambdaBasicExecutionRole
         - DynamoDBCrudPolicy:
             TableName: !Ref LambdaIaCTable
       Events:
@@ -426,6 +418,7 @@ In the [Using Event Functions in AWS SAM and Infrastructure Composer](https://do
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using Lambda with infrastructure as code (IaC)" (decision 2026-12-02).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Adapted from the official docs: in the complete final template, the source's inline `logs:` statements (hard-coded account ID and log group `/aws/lambda/LambdaIaCDemo`) would not match the log group of the SAM-generated function name (`sam-app-LambdaIaCDemo-...`), so log writes would be denied and the template would not be portable across accounts; the `AWSLambdaBasicExecutionRole` managed policy is used instead.
 - The source illustrates the console and Infrastructure Composer steps with screenshots; the images are not reproduced here.
 - AWS SAM and CloudFormation are covered by the `aws-cloudformation` skill (and `gcp-iac` for the Google Cloud counterpart); this page only covers the Lambda side of the templates.
 
