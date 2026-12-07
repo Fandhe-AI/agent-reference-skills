@@ -1,6 +1,6 @@
 ---
 name: skill-update-pitfalls
-description: スキル更新（/update-skill apply）で AI レビュー（Codex / Cursor Bugbot）に繰り返し指摘された型と、取得・委譲・PR 運用の落とし穴。Adapted 表記・出典の置き場所・H2 構成・verbatim の例外・サブエージェントの Bash 制約・レビュースレッド解決を規定する。
+description: スキル更新（/update-skill apply）で AI レビュー（Codex と、契約を終えた Cursor Bugbot）に繰り返し指摘された型と、取得・委譲・PR 運用の落とし穴。Adapted 表記・出典の置き場所・H2 構成・verbatim の例外・サブエージェントの Bash 制約・レビュースレッド解決を規定する。
 applies_to:
   - reference-updater
   - reference-researcher
