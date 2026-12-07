@@ -141,6 +141,8 @@ The following example VPC endpoint policy restricts access to a specific vector 
 
 The following example VPC endpoint policy allows access only during business hours using the `aws:CurrentTime` condition key:
 
+Adapted (not in the official docs): the official example used time-of-day values (`08:00Z` / `18:00Z`), which are not valid date/time values for `aws:CurrentTime`; replaced with full date-time values. This restricts access to one specific window, not a daily recurring one.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -152,10 +154,10 @@ The following example VPC endpoint policy allows access only during business hou
       "Resource": "*",
       "Condition": {
         "DateGreaterThan": {
-          "aws:CurrentTime": "08:00Z"
+          "aws:CurrentTime": "2026-01-01T08:00:00Z"
         },
         "DateLessThan": {
-          "aws:CurrentTime": "18:00Z"
+          "aws:CurrentTime": "2026-01-01T18:00:00Z"
         }
       }
     }
@@ -209,6 +211,7 @@ For more information about S3 Vectors logging, see [Logging with AWS CloudTrail 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-privatelink.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-privatelink.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: `DateGreaterThan` / `DateLessThan` on `aws:CurrentTime` compare full date-time values, so the official time-of-day example cannot express a recurring daily business-hours limit; the example now shows a single specific window.
 - The endpoint policy examples use `"Principal": "*"`, and the first and the business-hours examples use `"Resource": "*"` (the first also uses `s3vectors:*`); they are intentionally broad as in the source and must be narrowed for real use.
 
 ## Related

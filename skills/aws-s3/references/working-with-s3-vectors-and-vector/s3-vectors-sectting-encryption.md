@@ -151,33 +151,49 @@ aws s3vectors create-vector-bucket \
 
 The following example shows how to create a vector index with the SSE-S3 encryption configuration by using the AWS CLI. To use this example, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): added the required `--data-type`, `--dimension` and `--distance-metric` arguments (required per `api/s3vectors/operations-1.md`).
+
 ```
 aws s3vectors create-index \
         --vector-bucket-name {{"amzn-s3-demo-vector-bucket"}} \
         --index-name {{"amzn-s3-demo-vector-index"}} \
+        --data-type "float32" \
+        --dimension {{1024}} \
+        --distance-metric "{{cosine}}" \
         --encryption-configuration '{"sseType": "AES256"}'
 ```
 
 The following examples shows how to create a vector index that uses the SSE-KMS encryption configuration with a customer managed key. To use this example, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): added the required `--data-type`, `--dimension` and `--distance-metric` arguments (required per `api/s3vectors/operations-1.md`).
+
 ```
 aws s3vectors create-index \
         --vector-bucket-name {{"amzn-s3-demo-vector-bucket"}} \
         --index-name {{"amzn-s3-demo-vector-index"}} \
+        --data-type "float32" \
+        --dimension {{1024}} \
+        --distance-metric "{{cosine}}" \
         --encryption-configuration '{"sseType": "aws:kms", "kmsKeyArn": {{"arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890abc"}}}'
 ```
 
 The following examples shows will create a vector index using the encryption settings of the vector bucket. To use this example, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): added the required `--data-type`, `--dimension` and `--distance-metric` arguments (required per `api/s3vectors/operations-1.md`).
+
 ```
 aws s3vectors create-index \
         --vector-bucket-name {{"amzn-s3-demo-vector-bucket"}} \
         --index-name {{"amzn-s3-demo-vector-index"}} \
+        --data-type "float32" \
+        --dimension {{1024}} \
+        --distance-metric "{{cosine}}"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-sectting-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-sectting-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the three `create-index` examples omit the required `--data-type`, `--dimension` and `--distance-metric`; they were added (`float32` / `1024` / `cosine` are placeholder values).
 
 ## Related
 
