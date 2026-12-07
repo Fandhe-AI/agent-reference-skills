@@ -28,6 +28,8 @@ After that, run your usual `tailscale up ...` flow.
 
 Recommended Dockerfile for complex Docker setups:
 
+Adapted (not in the official docs): the user check uses `>/dev/null 2>&1` instead of `&>/dev/null`, because `RUN` runs under `/bin/sh`, where `&>` is not a redirection.
+
 ```text
 ########################################################
 # DOCKER INSTALLATION
@@ -65,7 +67,7 @@ RUN update-alternatives --set iptables /usr/sbin/iptables-legacy && \
 RUN echo 'PasswordAuthentication no\nChallengeResponseAuthentication no\nUsePAM no' > /etc/ssh/sshd_config.d/disable_password_auth.conf
 
 # Create non-root user (only if it doesn't exist)
-RUN id -u ubuntu &>/dev/null || useradd -m -s /bin/bash ubuntu
+RUN id -u ubuntu >/dev/null 2>&1 || useradd -m -s /bin/bash ubuntu
 # Create docker group if it doesn't exist and add ubuntu user to it
 RUN groupadd -f docker && usermod -aG docker ubuntu
 RUN usermod -aG sudo ubuntu
@@ -77,6 +79,7 @@ RUN echo "ubuntu:ubuntu" | chpasswd
 
 ## Notes
 
+- Adapted from the official docs: the source Dockerfile runs `RUN id -u ubuntu &>/dev/null || useradd -m -s /bin/bash ubuntu`; `RUN` uses `/bin/sh -c` on Linux, where `&>` is not a redirection (`id` runs in the background and `useradd` is skipped), so the example uses the POSIX form `>/dev/null 2>&1`.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/setup (retrieved 2026-12-07)
 - The Dockerfile above is verbatim from the official page. It grants passwordless sudo and sets a known password (`ubuntu:ubuntu`) for the `ubuntu` user, intended for the isolated Cloud Agent VM; do not reuse it on shared or internet-facing hosts.
 
