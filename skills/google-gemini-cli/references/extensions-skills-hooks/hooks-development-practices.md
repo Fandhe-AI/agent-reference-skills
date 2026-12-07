@@ -22,6 +22,8 @@ echo "{}"
 
 Use the `description` field:
 
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
+
 ```json
 {
   "hooks": {
@@ -32,7 +34,7 @@ Use the `description` field:
           {
             "name": "secret-scanner",
             "type": "command",
-            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/block-secrets.sh",
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/block-secrets.sh",
             "description": "Scans code changes for API keys and secrets before writing"
           }
         ]
@@ -107,6 +109,7 @@ Adapted (not in the official docs): added the files the hook examples in this sk
 
 ## Notes
 
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - The "Start simple" hook appends the raw hook input to `.gemini/hook-inputs.log`; the input can contain prompts, file contents, and secrets passed to tools. Use it only while exploring, delete the log afterwards, and do not commit it (the `.gitignore` example above lists it).
 - Begin with basic logging hooks before implementing complex logic.
 - The `description` field is displayed in the `/hooks panel` UI and helps diagnose issues. Add comments in hook scripts explaining performance expectations and dependencies.

@@ -8,6 +8,8 @@ Hooks are configured in `settings.json`; Gemini CLI merges configuration from mu
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
+
 ```json
 {
   "hooks": {
@@ -18,7 +20,7 @@ Hooks are configured in `settings.json`; Gemini CLI merges configuration from mu
           {
             "name": "security-check",
             "type": "command",
-            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/security.sh",
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/security.sh",
             "timeout": 5000
           }
         ]
@@ -75,6 +77,7 @@ Management commands:
 
 ## Notes
 
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - `CLAUDE_PROJECT_DIR` is only a compatibility alias; Gemini CLI hooks are not Claude Code hooks (anthropic-claude-code-extend), and are also distinct from OpenAI Codex (openai-codex) and OpenCode (opencode-usage) hooks.
 - Extensions define hooks in `hooks/hooks.json` rather than `gemini-extension.json`.
 - Source: https://geminicli.com/docs/hooks (v0.72.1, retrieved 2026-12-07)

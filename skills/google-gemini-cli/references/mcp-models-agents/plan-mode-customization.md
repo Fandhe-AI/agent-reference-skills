@@ -121,7 +121,7 @@ echo '{"decision": "allow"}'
 
 To register this `AfterTool` hook, add it to your `settings.json`:
 
-Adapted (not in the official docs): the source registers `~/.gemini/hooks/archive-plan.sh` although the script is created in the project's `.gemini/hooks/`; the command uses `$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh`, the form the hooks docs use for project hook scripts.
+Adapted (not in the official docs): the source registers `~/.gemini/hooks/archive-plan.sh` although the script is created in the project's `.gemini/hooks/`; the command uses `$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh`, the form the hooks docs use for project hook scripts, and `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
 
 ```json
 {
@@ -133,7 +133,7 @@ Adapted (not in the official docs): the source registers `~/.gemini/hooks/archiv
           {
             "name": "archive-plan",
             "type": "command",
-            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/archive-plan.sh"
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/archive-plan.sh"
           }
         ]
       }
@@ -170,6 +170,7 @@ If the high-reasoning model is unavailable or you don't have access to it, Gemin
 
 ## Notes
 
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - Any rule that does not explicitly specify `modes` is considered "always active" and applies to Plan Mode as well.
 - Persistent tool approvals are context-aware: approvals granted in modes like Default or Auto-Edit do not apply to Plan Mode. Approvals granted while in Plan Mode are treated as intentional choices for global trust and apply to all modes.
 - User-configured plans directory paths are restricted to the project root so a project's workspace cannot be used to escape and overwrite sensitive files elsewhere.

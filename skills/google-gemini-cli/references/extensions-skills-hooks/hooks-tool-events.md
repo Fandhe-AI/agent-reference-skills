@@ -10,6 +10,8 @@ Hooks that fire before and after a tool executes; the `matcher` is compared agai
 
 Snippet taken from https://geminicli.com/docs/hooks (configuration schema)
 
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
+
 ```json
 {
   "hooks": {
@@ -20,7 +22,7 @@ Snippet taken from https://geminicli.com/docs/hooks (configuration schema)
           {
             "name": "security-check",
             "type": "command",
-            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/security.sh",
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/security.sh",
             "timeout": 5000
           }
         ]
@@ -66,6 +68,7 @@ Exit Code 2 (Block Result): hides the tool result; uses `stderr` as the replacem
 
 ## Notes
 
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - Built-in tools can be matched by name (for example, `read_file`, `run_shell_command`). MCP tools follow the naming pattern `mcp_<server_name>_<tool_name>`. Matchers support regular expressions (for example, `matcher: "read_.*"` matches all file reading tools).
 - Gemini CLI hooks are a separate system from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), and OpenCode plugin hooks (opencode-usage); event names and JSON schemas differ.
 - Source: https://geminicli.com/docs/hooks/reference (v0.72.1, retrieved 2026-12-07)

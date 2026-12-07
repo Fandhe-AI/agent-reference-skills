@@ -8,6 +8,8 @@ Hooks are scripts or programs that Gemini CLI executes at specific points in the
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
+
 ```json
 {
   "hooks": {
@@ -18,7 +20,7 @@ Hooks are scripts or programs that Gemini CLI executes at specific points in the
           {
             "name": "security-check",
             "type": "command",
-            "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/security.sh",
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/security.sh",
             "timeout": 5000
           }
         ]
@@ -64,6 +66,7 @@ Exit codes:
 
 ## Notes
 
+- Adapted from the official docs: the source writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/..."`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` (`\"$GEMINI_PROJECT_DIR\"/...`) to keep project paths with spaces as one argument.
 - Hooks run synchronously as part of the agent loop: when a hook event fires, Gemini CLI waits for all matching hooks to complete before continuing.
 - Uses: add context (e.g., git history), validate actions, enforce policies, log interactions, optimize behavior (filter tools or adjust model parameters).
 - Strict JSON ("Golden Rule"): hooks communicate via `stdin` (input) and `stdout` (output). (1) Silence is mandatory: the script must not print any plain text to `stdout` other than the final JSON object; even a single `echo` or `print` before the JSON breaks parsing. (2) Pollution = failure: if `stdout` contains non-JSON text, parsing fails; the CLI defaults to "Allow" and treats the entire output as a `systemMessage`. (3) Debug via stderr: use `stderr` for all logging; Gemini CLI captures it but never parses it as JSON.
