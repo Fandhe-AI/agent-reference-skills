@@ -41,6 +41,7 @@ curl https://api.x.ai/v1/responses \
 - Reasoning workloads (`grok-4-1-fast-reasoning`, `grok-4-fast-reasoning`, `grok-4-0709`): migrate to `grok-4.3`. Grok 4.3 includes a 1 million token context window, 4 reasoning effort levels (none, low, medium, and high), priced at $1.25 / 1M input and $2.50 / 1M output. If your workload benefits from deeper reasoning, set `medium` or `high` reasoning effort explicitly.
 - Non-reasoning workloads (`grok-4-1-fast-non-reasoning`, `grok-4-fast-non-reasoning`): migrate to `grok-4.3` with `none` reasoning effort. For less latency-sensitive workloads, consider `grok-4.3` with `low` reasoning effort.
 - Code workloads: `grok-code-fast-1` is routed to `grok-build-0.1`, which delivers significantly improved agentic coding and web dev capabilities. Release notes record that `grok-build-0.1` reached end of life on November 19, 2026.
+- Source inconsistency: this guide says Grok 4.3 has "4 reasoning effort levels (none, low, medium, and high)" and suggests setting `high` explicitly, while the Reasoning page (https://docs.grok.com/developers/model-capabilities/text/reasoning, retrieved 2026-12-07) lists `"none"` / `"low"` (default) / `"medium"` for `grok-4.3` and says `"high"` is available on `grok-4.5` and later and on `grok-4.20-multi-agent`. Check the Reasoning page before sending `high` to `grok-4.3`.
 - Need help? Reach out to support@x.ai.
 - Source: https://docs.grok.com/developers/migration/may-15-retirement (retrieved 2026-12-07)
 

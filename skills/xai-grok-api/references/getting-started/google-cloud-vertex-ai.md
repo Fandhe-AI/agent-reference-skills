@@ -25,10 +25,17 @@ pip install -U openai google-cloud-aiplatform
 export OPENAI_BASE_URL="https://YOUR_VERTEX_ENDPOINT"
 ```
 
+Adapted (not in the official docs): the client gets an access token from Application Default Credentials and passes it as `api_key`, because `OpenAI()` does not read ADC.
+
 ```python
+import google.auth
+import google.auth.transport.requests
 from openai import OpenAI
 
-client = OpenAI()  # Uses ADC / env vars automatically
+credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+credentials.refresh(google.auth.transport.requests.Request())
+
+client = OpenAI(api_key=credentials.token)
 
 response = client.responses.create(
     model="xai/grok-4.7",
@@ -39,10 +46,17 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+Adapted (not in the official docs): the client gets an access token from Application Default Credentials and passes it as `api_key`, because `OpenAI()` does not read ADC.
+
 ```python
+import google.auth
+import google.auth.transport.requests
 from openai import OpenAI
 
-client = OpenAI()
+credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+credentials.refresh(google.auth.transport.requests.Request())
+
+client = OpenAI(api_key=credentials.token)
 
 response = client.chat.completions.create(
     model="xai/grok-4.7",
@@ -132,6 +146,7 @@ Responses API and Chat Completions; function calling and tool use, including par
 - Monitor usage in Google Cloud Billing and Quotas pages. Enable request logging and integrate with Google Cloud Monitoring / Logging.
 - When migrating from the direct Grok API, update the base URL, client configuration, and model prefix. Most prompts and tool definitions transfer with minimal changes.
 
+- Adapted from the official docs: the source creates the client with `OpenAI()` and the comment "Uses ADC / env vars automatically", but the OpenAI Python SDK does not read Application Default Credentials, so both examples fetch an ADC access token with `google.auth.default()` + `credentials.refresh()` and pass `credentials.token` as `api_key` (the base URL still comes from `OPENAI_BASE_URL` as in the source). The token is short-lived; refresh it and recreate the client in long-running processes.
 - This page covers Grok served through Google Cloud; Google's own Gemini models are covered by gcp-agent-platform and google-gemini-api.
 - Source: https://docs.grok.com/developers/community/google-cloud-vertex-ai (retrieved 2026-12-07)
 

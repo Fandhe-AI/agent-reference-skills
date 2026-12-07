@@ -8,7 +8,19 @@ Combine structured outputs with server-side agentic tools or client-side functio
 
 ## Signature / Usage
 
-Agentic tool (web search) with a Pydantic schema, OpenAI SDK:
+Agentic tool (web search) with a Pydantic schema:
+
+```python
+from pydantic import BaseModel, Field
+
+class ProofInfo(BaseModel):
+    name: str = Field(description="Name of the proof or paper")
+    authors: str = Field(description="Authors of the proof")
+    year: str = Field(description="Year published")
+    summary: str = Field(description="Brief summary of the approach")
+```
+
+OpenAI SDK:
 
 ```python
 response = client.responses.parse(
@@ -23,7 +35,7 @@ response = client.responses.parse(
 proof = response.output_parsed
 ```
 
-xAI SDK:
+xAI SDK (`web_search` from `xai_sdk.tools`, `user` from `xai_sdk.chat`):
 
 ```python
 chat = client.chat.create(
@@ -39,6 +51,52 @@ response, proof = chat.parse(ProofInfo)
 Client-side function tool loop (xAI SDK), then parse:
 
 ```python
+from pydantic import BaseModel, Field
+
+class CollatzResult(BaseModel):
+    starting_number: int = Field(description="The input number")
+    steps: int = Field(description="Number of steps to reach 1")
+```
+
+```python
+import os
+import json
+from pydantic import BaseModel, Field
+
+from xai_sdk import Client
+from xai_sdk.chat import tool, tool_result, user
+
+# CollatzResult schema defined above
+
+def collatz_steps(n: int) -> int:
+    """Returns the number of steps for n to reach 1 in the Collatz sequence."""
+    steps = 0
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        steps += 1
+    return steps
+
+collatz_tool = tool(
+    name="collatz_steps",
+    description="Compute the number of steps for a number to reach 1 in the Collatz sequence",
+    parameters={
+        "type": "object",
+        "properties": {
+            "n": {"type": "integer", "description": "The starting number"},
+        },
+        "required": ["n"],
+    },
+)
+
+client = Client(api_key=os.getenv("XAI_API_KEY"))
+chat = client.chat.create(
+    model="grok-4.7",
+    tools=[collatz_tool],
+)
+
+chat.append(user("Use the collatz_steps tool to find how many steps it takes for 20250709 to reach 1."))
+
+# Handle tool calls until we get a final response
 while True:
     response = chat.sample()
     
@@ -53,6 +111,9 @@ while True:
 
 # Parse the final response into structured output
 response, result = chat.parse(CollatzResult)
+
+print(f"Starting number: {result.starting_number}")
+print(f"Steps to reach 1: {result.steps}")
 ```
 
 ## Notes

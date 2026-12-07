@@ -68,6 +68,7 @@ for event in stream:
 - Usage metrics expose `reasoning_tokens`; reasoning tokens are billed as part of total consumption.
 - For `grok-4.7`, summarizations of the model's internal reasoning are exposed (Responses API events `response.reasoning_summary_text.delta`; xAI SDK `chunk.reasoning_content`; Vercel AI SDK `reasoning-delta` parts).
 - This is the xAI Grok API, which is OpenAI-compatible; the OpenAI API itself is covered by the openai-api-core skill.
+- Source inconsistency: the May 15 retirement guide (https://docs.grok.com/developers/migration/may-15-retirement, retrieved 2026-12-07) says Grok 4.3 has "4 reasoning effort levels (none, low, medium, and high)" and suggests setting `high` explicitly, while this page lists `"none"` / `"low"` / `"medium"` for `grok-4.3` and says `"high"` is available on `grok-4.5` and later and on `grok-4.20-multi-agent`.
 - Source: https://docs.grok.com/developers/model-capabilities/text/reasoning (retrieved 2026-12-07)
 
 ## Related

@@ -58,6 +58,8 @@ client = OpenAI(
 
 Streaming:
 
+Adapted (not in the official docs): the loop reads `response.output_text.delta` events instead of Chat Completions `choices[0].delta`.
+
 ```python
 stream = client.responses.create(
     model="grok-4.3",
@@ -66,11 +68,11 @@ stream = client.responses.create(
     stream=True,
 )
 
-for chunk in stream:
-    if hasattr(chunk, "choices") and chunk.choices:
-        delta = chunk.choices[0].delta
-        if hasattr(delta, "content") and delta.content:
-            print(delta.content, end="", flush=True)
+for event in stream:
+    if event.type == "response.output_text.delta":
+        print(event.delta, end="", flush=True)
+    elif event.type == "response.completed":
+        print()
 ```
 
 ## Options / Props
@@ -108,6 +110,7 @@ for chunk in stream:
 - Correlation IDs: Foundry includes standard Azure request identifiers in response headers, such as `request-id`, `apim-request-id`, and `x-ms-request-id`. Include these with your deployment name and approximate timestamp when contacting support.
 - Limitations: feature parity with the direct Grok API at `api.x.ai` may differ slightly, especially for the latest experimental features; validate vision/multimodal support and parameter availability for your model/deployment; rate limits and quotas are managed at the Azure resource level.
 - The source also gives a tool-calling example and production best practices (model selection, prompting, cost management with Azure Cost Management + Billing, security with Entra ID + RBAC and private endpoints, observability with Azure Monitor / Application Insights / Log Analytics); see the source page.
+- Adapted from the official docs: the source's streaming loop reads `chunk.choices[0].delta.content`, which is the Chat Completions chunk shape; a `client.responses.create(..., stream=True)` stream yields Responses API events, so the loop prints `event.delta` for `response.output_text.delta` events (as in the Streaming page).
 - This page covers Grok served through Azure; Azure itself is outside the scope of this skill.
 - Source: https://docs.grok.com/developers/community/microsoft-foundry (retrieved 2026-12-07)
 
