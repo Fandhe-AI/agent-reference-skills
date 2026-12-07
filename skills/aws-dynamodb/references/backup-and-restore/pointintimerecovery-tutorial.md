@@ -10,7 +10,7 @@ Amazon DynamoDB point-in-time recovery (PITR) provides continuous backups of you
 
 Because a restore always creates a new table, your source table stays fully available for reads and writes while the restore runs. The restore duration depends on the amount of data and the number of secondary indexes that DynamoDB rebuilds on the new table—larger tables and more indexes take longer, and no fixed completion time is guaranteed. To make a restore faster, you can exclude some or all secondary indexes from the new table.
 
-A restore recreates the following on the new table from the source table's current settings at the time you run the restore (not the settings at the restore point): the table data, global secondary indexes, local secondary indexes, provisioned read and write capacity, and encryption settings. After the restore completes, you must set up the following on the new table yourself, because a restore does not carry them over: auto scaling policies, AWS Identity and Access Management policies, CloudWatch metrics and alarms, tags, DynamoDB Streams settings, Time to Live settings, and point-in-time recovery settings.
+A restore recreates the following on the new table from the source table's current settings at the time you run the restore (not the settings at the restore point): global secondary indexes, local secondary indexes, provisioned read and write capacity, and encryption settings. The table data is the data as of the restore time you specify. After the restore completes, you must set up the following on the new table yourself, because a restore does not carry them over: auto scaling policies, AWS Identity and Access Management policies, CloudWatch metrics and alarms, tags, DynamoDB Streams settings, Time to Live settings, and point-in-time recovery settings.
 
 If you want to use the AWS CLI, you must configure it first. For more information, see [Accessing DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AccessingDynamoDB.html).
 
@@ -185,6 +185,7 @@ The table that is being restored is shown with the status **Creating** and resto
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The "Topics" link list of the source is not reproduced.
 - The account ID `123456789012` and the KMS key ID `abcd1234-abcd-1234-a123-ab1234a1b234` in the examples are the placeholders of the source.
+- Corrected from the official docs: the intro paragraph listed the table data among the settings taken from the source table's current settings at restore time. Per the `RestoreTableToPointInTime` API definition, the data is as of the specified restore time; only the global secondary indexes, local secondary indexes, provisioned capacity, and encryption settings come from the current settings.
 - Caution: the source verifies the restore with `describe-table` on `MusicEarliestRestorableDateTime`, a table that is created only by the optional `--restore-date-time` example inside the note of the second step; the other examples in the procedure create `MusicMinutesAgo`. Use the name of the table that you restored.
 
 ## Related

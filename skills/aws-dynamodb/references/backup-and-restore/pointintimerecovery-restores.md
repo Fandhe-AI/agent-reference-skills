@@ -23,7 +23,7 @@ When you restore using point-in-time recovery, DynamoDB restores your table data
 - Provisioned read and write capacity
 - Encryption settings
 
-Adapted (not in the official docs): the note below states that the restored table gets the settings (capacity, indexes, encryption) from the restore point; the `RestoreTableToPointInTime` API definition says the current settings of the source table are used, so the note is corrected.
+Adapted (not in the official docs): the source note states that the restored table gets the settings (capacity, indexes, encryption) from the restore point; the `RestoreTableToPointInTime` API definition says the current settings of the source table are used, so the note below is corrected.
 
 > [!IMPORTANT]
 > When you do a full table restore with point-in-time recovery, the restored table uses the source table's current settings at the time you run the restore, not the settings it had at the selected restore point. For example, if the table's provisioned throughput was lowered to 50 read capacity units and 50 write capacity units after the selected time, the restored table is created with 50 and 50, not with the values from that earlier time.
