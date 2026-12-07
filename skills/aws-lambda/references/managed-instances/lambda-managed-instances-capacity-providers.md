@@ -71,7 +71,7 @@ By default, Lambda chooses optimal instance types for your workload. We recommen
 Configure how Lambda scales your instances:
 - **ScalingMode**: Set to `Auto` for automatic scaling or `Manual` for manual control. Default is `Auto`
 - **MaxVCpuCount**: Maximum number of vCPUs for the capacity provider. Default is 400.
-- **ScalingPolicies**: Define target tracking scaling policies for CPU and memory utilization
+- **ScalingPolicies**: Define target tracking scaling policies for CPU and GPU utilization
 
 **KmsKeyArn**
 
@@ -145,6 +145,7 @@ A capacity provider can be in one of the following states:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-capacity-providers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "Define target tracking scaling policies for CPU and memory utilization"; the Lambda API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a; checked 2026-12-07) defines `TargetTrackingScalingPolicy.PredefinedMetricType` as the enum `CapacityProviderPredefinedMetricType` with only `LambdaCapacityProviderAverageCPUUtilization` and `LambdaCapacityProviderAverageGPUUtilization`, so it is shown as CPU and GPU utilization.
 - Corrected from the official docs: the source says "**SecurityGroupIds** (optional)"; the Lambda API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a, shape `CapacityProviderVpcConfig`; checked 2026-12-07) marks `SecurityGroupIds` as required (list length 0..5), so it is shown as required.
 - Source inconsistency: the source continues "Defaults to the VPC default security group if not specified"; the API model requires the field, so this page keeps that sentence verbatim but does not confirm the default.
 - Cleanup: the `delete-capacity-provider` command deletes a capacity provider; the source states that a capacity provider with function versions attached cannot be deleted.

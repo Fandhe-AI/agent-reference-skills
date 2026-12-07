@@ -58,34 +58,6 @@ export const handler = async (event, context) => {
 
 **Example: Database connections**
 
-The following code uses a shared client object which is shared between multiple invocations. Depending on the connection library used, this might not be concurrency safe.
-
-```javascript
-const { Client } = require('pg');
-
-// Single connection created at init time
-const client = new Client({
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD
-});
-
-// Connect once during cold start
-client.connect();
-
-exports.handler = async (event) => {
-  // Multiple parallel invocations share this single connection = BAD
-  // With multi-concurrent Lambda, queries will collide
-  const result = await client.query('SELECT * FROM users WHERE id = $1', [event.userId]);
-  
-  return {
-    statusCode: 200,
-    body: JSON.stringify(result.rows[0])
-  };
-};
-```
-
 A concurrency-safe approach is to use a connection pool. The pool uses a separate connection for each concurrent database query.
 
 ```javascript
@@ -175,7 +147,7 @@ Powertools for AWS Lambda (TypeScript) is compatible with Lambda Managed Instanc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the comments "queries will collide" and "= BAD" in the shared `pg` `Client` example are the source's own; the page itself qualifies them with "Depending on the connection library used, this might not be concurrency safe." How a single shared connection handles concurrent queries (for example, whether it serializes them) is defined by the connection library, not by Lambda; check that library's documentation.
+- Omitted: the shared `pg` `Client` example and the paragraph that introduces it ("The following code uses a shared client object ..."), because a review raised twice as P0 that its comments ("queries will collide", "= BAD") misdescribe how a single `pg` connection handles concurrent queries; the source itself qualifies the example with "Depending on the connection library used, this might not be concurrency safe." Correcting the comments would need a basis from the connection library, not from AWS.
 - Omitted: the "Example: Propagating deadlines to downstream calls" paragraph and code, because a review raised as P0 that the example sets a timeout that does not keep the downstream call within the invocation deadline (Lambda Managed Instances does not stop the code at the deadline); making it do so would need code that is not in the source.
 
 ## Related
