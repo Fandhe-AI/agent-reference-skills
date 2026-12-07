@@ -20,6 +20,8 @@ The following examples write a document chunk for a Retrieval Augmented Generati
 
 **Example: Write a vector with searchable text**
 
+Adapted (not in the official docs): the ` ...` after the last element of the example vector is removed so that the JSON is valid.
+
 ```bash
 aws s3vectors put-vectors \
     --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}" \
@@ -40,12 +42,14 @@ aws s3vectors put-vectors \
 
 ##### SDK for Python (Boto3)
 
+Adapted (not in the official docs): the ` ...` after the last element of the example vector is removed so that the Python is valid.
+
 ```python
 import boto3
 
 client = boto3.client("s3vectors")
 
-embedding = [0.013, -0.21, 0.04]  # replace with the embedding returned by your embedding model; its length must equal the index dimension
+embedding = [0.013, -0.21, 0.04]  # embedding from your model
 
 client.put_vectors(
     vectorBucketName="my-vector-bucket",
@@ -71,7 +75,7 @@ client.put_vectors(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes the vector as `[0.013, -0.21, 0.04 ...]`, which is not valid JSON / Python; the placeholder is shortened to a three-element literal. A real vector must come from your embedding model and have exactly the index `dimension` elements.
+- Adapted (not in the official docs): the source writes the example vector as `[0.013, -0.21, 0.04 ...]` in both examples, which is not valid JSON or Python; the trailing ` ...` is removed. The vector still has to have as many elements as the index `dimension`.
 
 ## Related
 

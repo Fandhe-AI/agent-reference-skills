@@ -120,7 +120,7 @@ PUT my-first-s3vector-index
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html (retrieved 2026-12-07): creating an OpenSearch k-NN index with the `s3vector` engine. The console export flow (Export to OpenSearch Serverless) has no code in the source. The earlier borrowed Bedrock embedding snippet was removed because it did not show this page's integration.
-- Corrected from the official docs: the source guide text says to set the engine to `S3_Vectors`, but its own example (and the Amazon OpenSearch Service Developer Guide page https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html) uses `"engine": "s3vector"`; this page uses `s3vector`.
+- Corrected from the official docs: the source says "S3_Vectors"; https://docs.aws.amazon.com/opensearch-service/latest/developerguide/s3-vector-opensearch-integration-engine.html (retrieved 2026-12-08) shows that the engine name in the index mapping is `s3vector`.
 
 ## Related
 

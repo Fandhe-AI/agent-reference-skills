@@ -82,8 +82,6 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 
 ### Policy actions for vector buckets
 
-Adapted (not in the official docs): in the `QueryVectors` row, "associated data" is removed because `QueryVectors` does not return vector values.
-
 | Resource type | API operations | Policy actions | Description of policy actions | Access level | Condition keys |
 | --- | --- | --- | --- | --- | --- |
 | Account | [ListVectorBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_ListVectorBuckets.html) | s3vectors:ListVectorBuckets | Grants permission to list all vector buckets in the account and region | List |  |
@@ -100,7 +98,7 @@ Adapted (not in the official docs): in the `QueryVectors` row, "associated data"
 | Index | [UpdateIndexMode](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_UpdateIndexMode.html) | s3vectors:UpdateIndexMode | Grants permission to change the index mode of a vector index | Write |  |
 | Index | [DeleteIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteIndex.html) | s3vectors:DeleteIndex | Grants permission to delete a vector index and all its contents | Write |  |
 | Index | [QueryVectors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html) | (Required) s3vectors:QueryVectors | Grants permission to perform similarity queries against vectors in an index.<br /> **With `s3vectors:QueryVectors` only**, you can retrieve vector keys of approximate nearest neighbors and their computed distances from the query vector. This permission is sufficient only when you don't set any metadata filters and don't request metadata (by keeping the `returnMetadata` parameter set to false or not specified). | Read |  |
-|  |  | (Conditionally required): s3vectors:GetVectors | Required if you set `queryTexts` (full-text or hybrid search), set metadata filters, or set `returnMetadata` to true in your request.<br /> **With both `s3vectors:QueryVectors` and `s3vectors:GetVectors`**, you can filter results by using metadata criteria and retrieve vector keys along with their metadata and computed distances from the query vector. The vector values themselves are not returned by `QueryVectors`; retrieve them with a separate `GetVectors` call. | Read |  |
+|  |  | (Conditionally required): s3vectors:GetVectors | Required if you set `queryTexts`, set metadata filters, or set `returnMetadata` to true in your request.<br /> **With both `s3vectors:QueryVectors` and `s3vectors:GetVectors`**, you can filter results by using metadata criteria and retrieve vector keys along with their metadata and computed distances from the query vector. | Read |  |
 | Index | [PutVectors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectors.html) | s3vectors:PutVectors | Grants permission to add or update vectors in an index | Write |  |
 | Index | [GetVectors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectors.html) | s3vectors:GetVectors | Grants permission to retrieve specific vectors and their metadata by vector key | Read |  |
 | Index | [ListVectors](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_ListVectors.html) | (Required) s3vectors:ListVectors | Grants permission to list vector keys in an index. <br />**With `s3vectors:ListVectors` only**, you can list vector keys when both `returnData` and `returnMetadata` parameters are false or not specified. | Read |  |
@@ -117,7 +115,7 @@ Adapted (not in the official docs): in the `QueryVectors` row, "associated data"
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the `QueryVectors` row said it retrieves keys "along with their associated data"; the QueryVectors output (QueryOutputVector) contains only key, distance and metadata, so the vector values require a separate `GetVectors` call (https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html). The `ListVectors` row is unchanged because `returnData` does return vector data.
+- Corrected from the official docs: the source says "you set metadata filters, set `returnMetadata` to true in your request.<br /> **With both `s3vectors:QueryVectors` and `s3vectors:GetVectors`**, you can filter results by using metadata criteria and retrieve vector keys along with their associated data, metadata, and"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html (retrieved 2026-12-08) shows that `queryTexts`, a metadata filter, or `returnMetadata` set to `true` each require both `s3vectors:QueryVectors` and `s3vectors:GetVectors`, and that each returned vector has only `distance`, `key`, `metadata` and `scores`, so `QueryVectors` does not return vector data.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.html (retrieved 2026-12-02): a policy that uses the `s3vectors:` actions in the table.
 
 ## Related

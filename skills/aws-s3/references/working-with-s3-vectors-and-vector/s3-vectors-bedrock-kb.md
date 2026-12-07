@@ -93,32 +93,17 @@ When using S3 Vectors with Amazon Bedrock Knowledge Bases, you should know the f
 
 For comprehensive guidance on working with Amazon Bedrock Knowledge Bases, see [Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) in the *Amazon Bedrock User Guide*.
 
-Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html
 
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "S3VectorBucketReadAndWritePermission",
-            "Effect": "Allow",
-            "Action": [
-                "s3vectors:PutVectors",
-                "s3vectors:GetVectors",
-                "s3vectors:DeleteVectors",
-                "s3vectors:QueryVectors",
-                "s3vectors:GetIndex"
-            ],
-            "Resource": "arn:aws:s3vectors:{{us-east-1}}:{{123456789012}}:bucket/{{${BucketName}}}/index/{{${IndexName}}}"
-        }
-    ]
-}
+```bash
+aws s3vectors get-vector-bucket-policy \
+  --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (retrieved 2026-12-08): the service role policy that lets an Amazon Bedrock Knowledge Bases service role access an S3 Vectors index. The earlier borrowed snippet (Bedrock embedding plus `query_vectors`) was removed because it did not show the Knowledge Bases integration.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html (retrieved 2026-12-02): viewing the vector bucket policy that this page says to configure when you use a custom role for the knowledge base.
 
 ## Related
 

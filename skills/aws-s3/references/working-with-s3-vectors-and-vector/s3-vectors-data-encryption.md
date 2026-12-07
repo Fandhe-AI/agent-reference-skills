@@ -110,7 +110,7 @@ To use a customer managed KMS key with S3 Vectors, you must update your key poli
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-data-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-data-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- In a KMS key policy, `"Resource": "*"` means the KMS key the policy is attached to, not all keys, so it does not need narrowing. Restrict access through `Principal` and `Condition` instead.
+- In a key policy, the value of the `Resource` element is `"*"`, which means the KMS key to which the key policy is attached, not all keys (https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html, retrieved 2026-12-08).
 
 ## Related
 

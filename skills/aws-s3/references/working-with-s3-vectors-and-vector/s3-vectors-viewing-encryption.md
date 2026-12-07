@@ -19,6 +19,8 @@ aws s3vectors get-vector-bucket \
 
 Use the `get-index` command to retrieve detailed vector index information, including encryption configuration. To use this example, replace the {{user input placeholders}} with your own information.
 
+Adapted (not in the official docs): a `\` line continuation is added after `--vector-bucket-name`.
+
 ```bash
 aws s3vectors get-index \
   --vector-bucket-name {{amzn-s3-demo-vector-bucket}} \
@@ -28,6 +30,7 @@ aws s3vectors get-index \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-viewing-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-viewing-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source's `get-index` example has no `\` after the `--vector-bucket-name` line, so the shell would run `--index-name` as a separate command; the line continuation is added.
 
 ## Related
 
