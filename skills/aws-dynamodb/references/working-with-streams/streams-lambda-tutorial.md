@@ -167,13 +167,16 @@ The `publishNewBark` function processes only the stream events that correspond t
 
 1. Create a file named `publishNewBark.js` with the following contents. Replace `{{region}}` and `{{accountID}}` with your AWS Region and account ID.
 
+   Adapted (not in the official docs): the handler awaits every `sns.publish` call and returns a rejection to Lambda, so a failed publish fails the invocation and the batch is retried instead of being reported as a success.
+
    ```javascript
    'use strict';
    var AWS = require("aws-sdk");
    var sns = new AWS.SNS();
    
-   exports.handler = (event, context, callback) => {
+   exports.handler = async (event) => {
    
+       const sends = [];
        event.Records.forEach((record) => {
            console.log('Stream record: ', JSON.stringify(record, null, 2));
    
@@ -186,16 +189,14 @@ The `publishNewBark` function processes only the stream events that correspond t
                    Message: 'Woofer user ' + who + ' barked the following at ' + when + ':\n\n ' + what,
                    TopicArn: 'arn:aws:sns:{{region}}:{{accountID}}:wooferTopic'
                };
-               sns.publish(params, function(err, data) {
-                   if (err) {
-                       console.error("Unable to send message. Error JSON:", JSON.stringify(err, null, 2));
-                   } else {
-                       console.log("Results from sending message: ", JSON.stringify(data, null, 2));
-                   }
-               });
+               sends.push(sns.publish(params).promise().then((data) => {
+                   console.log("Results from sending message: ", JSON.stringify(data, null, 2));
+               }));
            }
        });
-       callback(null, `Successfully processed ${event.Records.length} records.`);
+       // Wait for every publish; a rejection fails the invocation so that Lambda retries the batch.
+       await Promise.all(sends);
+       return `Successfully processed ${event.Records.length} records.`;
    };
    ```
 
@@ -370,6 +371,7 @@ In [Step 4: Create and test a Lambda function](https://docs.aws.amazon.com/amazo
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "--event-source {{streamARN}}"; the page time-to-live-ttl-streams.md of this skill (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html, retrieved 2026-12-02) and the AWS Lambda Developer Guide (https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html, retrieved 2026-12-02) pass the stream ARN to `aws lambda create-event-source-mapping` with `--event-source-arn`, so the command of Step 5 uses `--event-source-arn` (marked `Adapted (not in the official docs)` before the command).
+- Adapted from the official docs: the callback-style `sns.publish` of the source only logs a failure and the handler always returns success; the example awaits all publishes and lets a failure fail the invocation (the handler is `async`; the `callback` argument is no longer used). Retries may publish duplicate messages, so a production function should be idempotent.
 - Source inconsistency: the source says "The policy has four statements"; the example `role-policy.json` of Step 2 has three statements (CloudWatch Logs, the DynamoDB stream and Amazon SNS).
 - Caution: the policy of Step 2 allows `sns:Publish` on `"Resource": ["*"]`, which is an intentionally broad tutorial policy; restrict the resource to the topic ARN of `wooferTopic` in a real deployment. The example function also uses `require("aws-sdk")` (AWS SDK for JavaScript v2) and the `nodejs16.x` runtime; check the Lambda runtimes that are currently supported (aws-lambda skill) before you use them.
 - Lambda itself is covered by the aws-lambda skill, not by cloudflare-workers, vercel or gcp-run; this skill covers DynamoDB only.

@@ -51,11 +51,13 @@ Event filtering is applied to the [Lambda event source mapping](https://docs.aws
 
 Adding the following JSON to your event source mapping [filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/API_FilterCriteria.html) allows invocation of your Lambda function only for TTL deleted items:
 
+Adapted (not in the official docs): `Pattern` is a JSON string (a string-valued field of `FilterCriteria`), so the pattern object is serialized into an escaped string.
+
 ```
 {
     "Filters": [
         {
-            "Pattern": { "userIdentity": { "type": ["Service"], "principalId": ["dynamodb.amazonaws.com"] } }
+            "Pattern": "{\"userIdentity\":{\"type\":[\"Service\"],\"principalId\":[\"dynamodb.amazonaws.com\"]}}"
         }
     ]
 }
@@ -141,6 +143,7 @@ except Exception as e:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the source passes `Pattern` as a JSON object; `FilterCriteria.Filters[].Pattern` is a string in the Lambda API (https://docs.aws.amazon.com/lambda/latest/api/API_Filter.html), as the other examples of this page already show.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only). The Java tab of the event source mapping examples was removed.
 - Omitted: the images and the videos (image links) of the source page; the text that introduces them is kept.
 

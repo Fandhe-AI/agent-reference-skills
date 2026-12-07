@@ -62,6 +62,8 @@ You can specify up to 5 event filtering patterns for a Lambda function. Notice t
 
 To show event filtering functionality in practice, here is a sample CloudFormation template. This template will generate a Simple DynamoDB table with a Partition Key PK and a Sort Key SK with Amazon DynamoDB Streams enabled. It will create a lambda function and a simple Lambda Execution role that will allow write logs to Amazon CloudWatch, and read the events from the Amazon DynamoDB Stream. It will also add the event source mapping between the DynamoDB Streams and the Lambda function, so the function can be executed every time there is an event in the Amazon DynamoDB Stream.
 
+Adapted (not in the official docs): the trailing commas after the two `Version: "2012-10-17"` values are removed because they are invalid in YAML.
+
 ```
 AWSTemplateFormatVersion: "2010-09-09"
 
@@ -92,7 +94,7 @@ Resources:
     Type: AWS::IAM::Role
     Properties:
       AssumeRolePolicyDocument:
-        Version: "2012-10-17",
+        Version: "2012-10-17"
         Statement:
           - Effect: Allow
             Principal:
@@ -104,7 +106,7 @@ Resources:
       Policies:
         - PolicyName: root
           PolicyDocument:
-            Version: "2012-10-17",
+            Version: "2012-10-17"
             Statement:
               - Effect: Allow
                 Action:
@@ -387,10 +389,10 @@ Now create a simple Lambda function that prints the logs to Amazon CloudWatch. T
 
 ```
 mkdir lambda
-touch app.py
+touch lambda/app.py
 ```
 
-Using your favorite text editor, add the following content to the `app.py` file:
+Using your favorite text editor, add the following content to the `lambda/app.py` file:
 
 ```
 import logging
@@ -471,6 +473,8 @@ event_subscription.add_property_override(
 
 Modify the python script to include the following condition:
 
+Adapted (not in the official docs): the pattern dictionary is no longer wrapped in a second pair of braces (a set literal), and the closing parenthesis of `add_property_override` is added.
+
 ```
 event_subscription.add_property_override(
     property_path="FilterCriteria",
@@ -479,12 +483,10 @@ event_subscription.add_property_override(
             {
                 "Pattern": json.dumps(
                     {
-                        {
-                            "dynamodb": {
-                                "Keys": {
-                                    "PK": {"S": [{"prefix": "COMPANY"}]},
-                                    "SK": {"S": [{"prefix": "PRODUCT"}]},
-                                }
+                        "dynamodb": {
+                            "Keys": {
+                                "PK": {"S": [{"prefix": "COMPANY"}]},
+                                "SK": {"S": [{"prefix": "PRODUCT"}]},
                             }
                         }
                     }
@@ -492,10 +494,13 @@ event_subscription.add_property_override(
             },
         ]
     },
+)
 ```
 - **Either start with some values on PK and SK or is from certain state.**
 
 Modify the python script to include the following conditions:
+
+Adapted (not in the official docs): the pattern dictionary is no longer wrapped in a second pair of braces (a set literal).
 
 ```
 event_subscription.add_property_override(
@@ -505,12 +510,10 @@ event_subscription.add_property_override(
             {
                 "Pattern": json.dumps(
                     {
-                        {
-                            "dynamodb": {
-                                "Keys": {
-                                    "PK": {"S": [{"prefix": "COMPANY"}]},
-                                    "SK": {"S": [{"prefix": "PRODUCT"}]},
-                                }
+                        "dynamodb": {
+                            "Keys": {
+                                "PK": {"S": [{"prefix": "COMPANY"}]},
+                                "SK": {"S": [{"prefix": "PRODUCT"}]},
                             }
                         }
                     }
@@ -554,7 +557,8 @@ Are you sure you want to delete: DdbFiltersStack (y/n)? y
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the CDK example creates the table with `removal_policy=cdk.RemovalPolicy.DESTROY` and the cleanup step runs `cdk destroy`, which deletes the stack and its resources, including the table; use them only for a disposable test stack. In the source, the `add_property_override` examples of the "start with some values" and "Either start with" filters wrap the pattern in `json.dumps({ { ... } })`, a set literal that contains a dictionary, which Python rejects as an unhashable type; the first filter example passes a dictionary.
+- Caution: the CDK example creates the table with `removal_policy=cdk.RemovalPolicy.DESTROY` and the cleanup step runs `cdk destroy`, which deletes the stack and its resources, including the table; use them only for a disposable test stack. In the source, the `add_property_override` examples of the "start with some values" and "Either start with" filters wrap the pattern in `json.dumps({ { ... } })`, a set literal that contains a dictionary, which Python rejects as an unhashable type; the first filter example passes a dictionary. The two examples are adapted to pass the dictionary directly, and the closing parenthesis that the first of them lacks is added.
+- Adapted from the official docs: the CloudFormation template of the source has a trailing comma after `Version: "2012-10-17"` in two places, which is invalid YAML; the commas are removed. The source runs `touch app.py` right after `mkdir lambda`, which creates the file outside the `lambda` folder; the command and the following text use `lambda/app.py`.
 - AWS CDK is covered by the aws-cdk skill, AWS CloudFormation by the aws-cloudformation skill and other infrastructure-as-code tools by gcp-iac; this skill covers DynamoDB only.
 - Lambda itself is covered by the aws-lambda skill, not by cloudflare-workers, vercel or gcp-run; this skill covers DynamoDB only.
 - Omitted: the "Topics" link list of the source page; the category README lists the pages.
