@@ -11,7 +11,7 @@
 | Custom Commands (TOML) | Save reusable prompts as `/commands` with shell, file and argument injection. | [custom-command-toml.md](./custom-command-toml.md) |
 | Build an Extension (MCP Server, Command, Context, Skill) | Scaffold an extension from the `mcp-server` template, link it locally, and add a custom command, `GEMINI.md` and an Agent Skill. | [extension-creation.md](./extension-creation.md) |
 | Create an Agent Skill | Create a workspace Agent Skill with a bundled script and verify that Gemini CLI discovers it. | [agent-skill-creation.md](./agent-skill-creation.md) |
-| Hooks: Block Secrets and Filter Tools | Register command hooks in `.gemini/settings.json` that deny writes containing secrets and narrow tool selection by intent. | [hooks-block-secrets.md](./hooks-block-secrets.md) |
+| Hooks: Block Secrets | Register a command hook in `.gemini/settings.json` that denies `write_file` / `replace` calls whose content looks like a secret. | [hooks-block-secrets.md](./hooks-block-secrets.md) |
 | Policy Engine Rules (TOML) | Allow, ask or deny tool calls (shell commands, MCP servers, subagents) with TOML rules in `~/.gemini/policies/`. | [policy-engine-rules.md](./policy-engine-rules.md) |
 | GEMINI.md Context Files | Give Gemini CLI persistent project instructions, split them with imports, and rename the context file. | [gemini-md-context.md](./gemini-md-context.md) |
 | Sandbox with Docker | Run Gemini CLI tool execution inside a Docker (or Podman) container, with a custom image and extra mounts. | [sandbox-docker.md](./sandbox-docker.md) |

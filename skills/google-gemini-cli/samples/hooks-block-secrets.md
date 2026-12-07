@@ -2,9 +2,9 @@
 source: https://geminicli.com/docs/hooks/writing-hooks
 ---
 
-# Hooks: Block Secrets and Filter Tools
+# Hooks: Block Secrets
 
-Register command hooks in `.gemini/settings.json` that deny writes containing secrets and narrow tool selection by intent.
+Register a command hook in `.gemini/settings.json` that denies `write_file` / `replace` calls whose content looks like a secret.
 
 ## Signature / Usage
 
@@ -38,19 +38,28 @@ echo '{"decision": "allow"}'
 exit 0
 ```
 
-`.gemini/settings.json` registration for a `BeforeToolSelection` hook:
+Make the script executable (snippet taken from https://geminicli.com/docs/hooks/best-practices):
+
+```bash
+chmod +x .gemini/hooks/*.sh
+```
+
+`.gemini/settings.json` registration as a `BeforeTool` hook for `write_file` and `replace` (snippet taken from https://geminicli.com/docs/hooks/best-practices):
+
+Adapted (not in the official docs): `$GEMINI_PROJECT_DIR` is wrapped in escaped double quotes so the command still runs when the project path contains spaces.
 
 ```json
 {
   "hooks": {
-    "BeforeToolSelection": [
+    "BeforeTool": [
       {
-        "matcher": "*",
+        "matcher": "write_file|replace",
         "hooks": [
           {
-            "name": "intent-filter",
+            "name": "secret-scanner",
             "type": "command",
-            "command": "node .gemini/hooks/filter-tools.js"
+            "command": "\"$GEMINI_PROJECT_DIR\"/.gemini/hooks/block-secrets.sh",
+            "description": "Scans code changes for API keys and secrets before writing"
           }
         ]
       }
@@ -63,11 +72,12 @@ exit 0
 
 - Write logs to `stderr` and only the final JSON to `stdout`.
 - Two control strategies: exit `0` with `{"decision": "deny", "reason": "..."}` (structured, recommended), or exit `2` with the message on `stderr` (emergency brake).
-- `BeforeToolSelection` combines matching hooks by union; only `mode: "NONE"` overrides others.
 - The `grep` pattern is a naive example and will miss many secrets; the script requires `jq`.
-- The `filter-tools.js` script and the `BeforeTool` / `write_file` registration with `security.js` are in the official guide.
+- The writing-hooks guide registers its `BeforeToolSelection` intent filter (`filter-tools.js`) in this place; this sample registers `block-secrets.sh` instead, with the `BeforeTool` entry for `write_file|replace` from the hooks best-practices page, so the script above actually runs. The intent filter and its `filter-tools.js` are in the official guide.
+- Adapted from the official docs: the best-practices page writes `"command": "$GEMINI_PROJECT_DIR/.gemini/hooks/block-secrets.sh"`; the command string is run by a shell, so the example quotes `$GEMINI_PROJECT_DIR` to keep project paths with spaces as one argument.
 - Gemini CLI hooks (events like `BeforeTool`, `AfterAgent`) are a different system from Claude Code hooks, Codex hooks and git hooks.
 - Source: https://geminicli.com/docs/hooks/writing-hooks (v0.72.1)
+- Source: https://geminicli.com/docs/hooks/best-practices (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 
