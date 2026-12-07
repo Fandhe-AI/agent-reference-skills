@@ -221,7 +221,7 @@ Your AWS SAM template should now contain the following additional resources and 
   Policies:
   ...
     - DynamoDBCrudPolicy:
-      TableName: !Ref LambdaIaCTable
+        TableName: !Ref LambdaIaCTable
   ```
 
 The complete final AWS SAM template should look like the following.

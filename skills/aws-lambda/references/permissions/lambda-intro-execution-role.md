@@ -35,7 +35,7 @@ You can choose an existing role by selecting **Use another role** in the **Permi
 
 1. In the **Policy** section, select **Use existing policy**.
 
-1. Select the AWS managed policies that you want to attach to your role. For example, if your function needs to access DynamoDB, select the **AWSLambdaDynamoDBExecutionRole** managed policy.
+1. Select the AWS managed policies that you want to attach to your role. For example, if your function processes records from a DynamoDB stream, select the **AWSLambdaDynamoDBExecutionRole** managed policy. This policy allows reading from DynamoDB Streams and writing to CloudWatch Logs; it does not allow table operations such as `GetItem` or `PutItem`, which need separate permissions.
 
 1. Choose **Create role**.
 
