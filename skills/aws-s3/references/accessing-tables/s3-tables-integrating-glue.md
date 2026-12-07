@@ -81,9 +81,11 @@ You can configure the connection to your table bucket through a Spark session in
 **Using a PySpark script**  
 Use the following code snippet in a PySpark script to configure a AWS Glue job to connect to your table bucket using the integration.  
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```
 spark = SparkSession.builder.appName("SparkIcebergSQL") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog","s3tables") \
     .config("spark.sql.catalog.s3tables", "org.apache.iceberg.spark.SparkCatalog") \
@@ -108,9 +110,11 @@ You can configure the connection to your table bucket through a Spark session in
 **Using a PySpark script**  
 Use the following code snippet in a PySpark script to configure a AWS Glue job to connect to your table bucket using the endpoint.   
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```
 spark = SparkSession.builder.appName("glue-s3-tables-rest") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog", "s3_rest_catalog") \
     .config("spark.sql.catalog.s3_rest_catalog", "org.apache.iceberg.spark.SparkCatalog") \
@@ -142,9 +146,11 @@ You can configure the connection to your table bucket through a Spark session in
 **Using a PySpark script**  
 Use the following code snippet in a PySpark script to configure a AWS Glue job to connect to your table bucket using the JAR. Replace the placeholder values with the information for your own table bucket.  
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```
 spark = SparkSession.builder.appName("glue-s3-tables") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog", "s3tablesbucket") \
     .config("spark.sql.catalog.s3tablesbucket", "org.apache.iceberg.spark.SparkCatalog") \
@@ -171,11 +177,13 @@ Choose from the following scripts based on your S3 Tables access method.
 
 Adapted (not in the official docs): `CREATE NAMESPACE IF NOT EXISTS` is added before `DESCRIBE NAMESPACE` because the namespace does not exist yet.
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```python
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.appName("SparkIcebergSQL") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog","s3tables") \
     .config("spark.sql.catalog.s3tables", "org.apache.iceberg.spark.SparkCatalog") \
@@ -215,11 +223,13 @@ spark.sql(f"SELECT * FROM {namespace}.{table} LIMIT 10").show()
 
 Adapted (not in the official docs): `CREATE NAMESPACE IF NOT EXISTS` is added before `DESCRIBE NAMESPACE` because the namespace does not exist yet.
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```python
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.appName("glue-s3-tables-rest") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog", "s3_rest_catalog") \
     .config("spark.sql.catalog.s3_rest_catalog", "org.apache.iceberg.spark.SparkCatalog") \
@@ -262,12 +272,14 @@ spark.sql(f"SELECT * FROM {namespace}.{table} LIMIT 10").show()
 
 ##### Amazon S3 Tables Catalog for Apache Iceberg
 
+Adapted (not in the official docs): `spark.jars.packages` uses `iceberg-spark-runtime-3.5_2.12:1.7.1` instead of the source's Spark 3.4 runtime, because AWS Glue 5.0 runs Spark 3.5.
+
 ```python
 from pyspark.sql import SparkSession
 
 #Spark session configurations
 spark = SparkSession.builder.appName("glue-s3-tables") \
-    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.4_2.12:1.4.2") \
+    .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.7.1") \
     .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions") \
     .config("spark.sql.defaultCatalog", "s3tablesbucket") \
     .config("spark.sql.catalog.s3tablesbucket", "org.apache.iceberg.spark.SparkCatalog") \
@@ -381,6 +393,7 @@ The following procedure shows how to use the AWS CLI to create an ETL job that q
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-glue.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The steps attach the broad managed policies `AmazonS3TablesFullAccess` and `AmazonS3FullAccess` to the AWS Glue role; use them only as the source shows and narrow the permissions for real use.
 - The `wget` example downloads the client catalog JAR from Maven Central and the following command uploads it to an S3 bucket that the AWS Glue role can access; inspect the downloaded file before you upload it.
+- Adapted from the official docs: the source examples load `iceberg-spark-runtime-3.4_2.12:1.4.2` (Spark 3.4), but the page requires AWS Glue 5.0 or higher, and Glue 5.0 runs Spark 3.5 (Iceberg 1.7.1 built in). The `spark.jars.packages` value is changed to `iceberg-spark-runtime-3.5_2.12:1.7.1` in all 6 examples to avoid mixing binary-incompatible Spark 3.4 classes. For Glue 6.0 (Spark 4.x), use the Iceberg runtime matching that Spark version.
 
 ## Related
 

@@ -32,15 +32,18 @@ You can delete a table in an Apache Spark session connected to your Amazon S3 ta
 
 This example shows how to delete a table by using the `DROP TABLE PURGE` command. To use the command, replace the `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): the syntax-notation brackets around `IF EXISTS` are removed because Spark SQL rejects literal `[` `]`; `IF EXISTS` is optional.
+
 ```
 spark.sql( 
-" DROP TABLE [IF EXISTS] s3tablesbucket.{{example_namespace}}.{{example_table}} PURGE")
+" DROP TABLE IF EXISTS s3tablesbucket.{{example_namespace}}.{{example_table}} PURGE")
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `delete-table` example and the Spark `DROP TABLE PURGE` example delete the table and its data permanently (the source says that deleting a table is permanent and cannot be undone); keep `--table-bucket-arn`, `--namespace` and `--name` when adapting the command.
+- Adapted from the official docs: the source writes `DROP TABLE [IF EXISTS]`, where the brackets mark `IF EXISTS` as optional syntax. The example uses `DROP TABLE IF EXISTS`; omit `IF EXISTS` if the table must exist.
 
 ## Related
 
