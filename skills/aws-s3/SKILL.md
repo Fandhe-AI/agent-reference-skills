@@ -7,12 +7,12 @@ user-invocable: false
 
 # aws-s3
 
-AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control`・`s3`・`s3files`・`s3tables`・`s3vectors` の全 operation・データ型と IAM アクションを収録する。
+AWS (Amazon Web Services) の Amazon S3 系スキル。
 
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型
 - 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の 12 カテゴリ
+- 収録済み（ガイド）: Amazon S3 User Guide の 13 カテゴリ
 - 未収録: `s3-outposts:` の IAM、S3 User Guide の残り
 
 参照本文は英語。
@@ -24,26 +24,21 @@ skills/aws-s3/
   SKILL.md
   LICENSE.md
   references/
-    overview/                # 概要・入門（README + 20）
+    overview/  # 概要・入門（README + 20）
     working-with-general-purpose-buckets/  # 汎用バケット（README + 25）
-    working-with-objects/    # オブジェクト操作（README + 118）
+    working-with-objects/  # オブジェクト操作（README + 118）
     working-with-directory-buckets/  # ディレクトリバケット（README + 75）
-    table-buckets/           # table バケット（README + 16）
-    s3-tables-maintenance/   # S3 Tables のメンテナンス・名前空間（README + 10）
-    tables/                  # テーブル・移行・タグ（README + 16）
-    accessing-tables/        # テーブルへのアクセス・統合（README + 13）
+    table-buckets/  # table バケット（README + 16）
+    s3-tables-maintenance/  # S3 Tables のメンテナンス・名前空間（README + 10）
+    tables/  # テーブル・移行・タグ（README + 16）
+    accessing-tables/  # テーブルへのアクセス・統合（README + 13）
     directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・PutRows（README + 16）
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
-    api/                     # 機械生成: Smithy モデル
-      README.md
-      s3-control/
-      s3/
-      s3files/
-      s3tables/
-      s3vectors/
-    iam-actions/             # 機械生成: Service Authorization Reference
+    working-with-amazon-s3-files/  # S3 Files（README + 29）
+    api/  # 機械生成: Smithy モデル（README + s3-control / s3 / s3files / s3tables / s3vectors）
+    iam-actions/  # 機械生成: Service Authorization Reference
       README.md
 ```
 
@@ -65,25 +60,26 @@ skills/aws-s3/
 
 | タスク | カテゴリ | 参照 README |
 |---|---|---|
-| S3 の概要・入門、バケット種別、S3 Files、アクセス制御、セキュリティ、コスト、監視、性能、静的サイト、タグ | overview | [overview](references/overview/README.md) |
-| 汎用バケットの命名・名前空間・作成・一覧 / 空 / 削除、Mountpoint（mount-s3）、Storage Browser、Transfer Acceleration、Requester Pays | working-with-general-purpose-buckets | [working-with-general-purpose-buckets](references/working-with-general-purpose-buckets/README.md) |
-| オブジェクトのキー・メタデータ・タグ、S3 Metadata tables、アップロード・マルチパート、条件付き読み書き / 削除、コピー・ダウンロード、チェックサム、キー一覧、presigned URL、S3 Object Lambda、Batch Operations、S3 Select | working-with-objects | [working-with-objects](references/working-with-objects/README.md) |
-| ディレクトリバケット（S3 Express One Zone）の作成・命名・endpoint・Local Zones・ポリシー・削除・import・Lifecycle、オブジェクト操作（append / rename）、SSE-KMS・CreateSession、アクセスポイント、タグ | working-with-directory-buckets | [working-with-directory-buckets](references/working-with-directory-buckets/README.md) |
-| table バケットの作成・命名・削除・詳細・ポリシー・AWS managed バケット、system tables（スキーマ・クエリ）、タグ | table-buckets | [table-buckets](references/table-buckets/README.md) |
-| S3 Tables のメンテナンス（compaction・snapshot 管理・未参照ファイル削除・record expiration）・ジョブ状態・名前空間・制限 | s3-tables-maintenance | [s3-tables-maintenance](references/s3-tables-maintenance/README.md) |
-| テーブルの作成・削除・詳細・ポリシー・タグ、Glue テーブルからの移行（migration・型対応・レポート） | tables | [tables](references/tables/README.md) |
-| テーブルへのアクセス: Glue Data Catalog 統合・Iceberg REST endpoint・クライアントカタログ、Athena / Redshift / EMR / Quick / Firehose / Glue ETL / SageMaker Unified Studio / MSK | accessing-tables | [accessing-tables](references/accessing-tables/README.md) |
-| Iceberg V3、S3 Tables のレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [directly-ingest-data-into-s3-tables](references/directly-ingest-data-into-s3-tables/README.md) |
-| S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [security-for-s3-tables](references/security-for-s3-tables/README.md) |
-| S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
-| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
-| S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
-| CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
-| CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |
-| CreateFileSystem / CreateMountTarget / CreateAccessPoint / PutFileSystemPolicy（S3 Files）の入出力・エラー・型 | api (s3files) | [s3files](references/api/s3files/README.md) |
-| CreateTableBucket / CreateNamespace / CreateTable / PutTableMaintenanceConfiguration / StartTableMigration（Iceberg テーブル）の入出力・エラー、データ型（`IcebergSchema`） | api (s3tables) | [s3tables](references/api/s3tables/README.md) |
-| CreateVectorBucket / CreateIndex / PutVectors / QueryVectors / GetVectors（S3 Vectors）の入力・出力・エラー、データ型（`DistanceMetric` 等） | api (s3vectors) | [s3vectors](references/api/s3vectors/README.md) |
-| S3 系 IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| S3 の概要・入門、バケット種別、S3 Files、アクセス制御、セキュリティ、コスト、監視、性能、静的サイト、タグ | overview | [README](references/overview/README.md) |
+| 汎用バケットの命名・名前空間・作成・一覧 / 空 / 削除、Mountpoint（mount-s3）、Storage Browser、Transfer Acceleration、Requester Pays | working-with-general-purpose-buckets | [README](references/working-with-general-purpose-buckets/README.md) |
+| オブジェクトのキー・メタデータ・タグ、S3 Metadata tables、アップロード・マルチパート、条件付き読み書き / 削除、コピー・ダウンロード、チェックサム、キー一覧、presigned URL、S3 Object Lambda、Batch Operations、S3 Select | working-with-objects | [README](references/working-with-objects/README.md) |
+| ディレクトリバケット（S3 Express One Zone）の作成・命名・endpoint・Local Zones・ポリシー・削除・import・Lifecycle、オブジェクト操作（append / rename）、SSE-KMS・CreateSession、アクセスポイント、タグ | working-with-directory-buckets | [README](references/working-with-directory-buckets/README.md) |
+| table バケットの作成・命名・削除・詳細・ポリシー・AWS managed バケット、system tables（スキーマ・クエリ）、タグ | table-buckets | [README](references/table-buckets/README.md) |
+| S3 Tables のメンテナンス（compaction・snapshot 管理・未参照ファイル削除・record expiration）・ジョブ状態・名前空間・制限 | s3-tables-maintenance | [README](references/s3-tables-maintenance/README.md) |
+| テーブルの作成・削除・詳細・ポリシー・タグ、Glue テーブルからの移行（migration・型対応・レポート） | tables | [README](references/tables/README.md) |
+| テーブルへのアクセス: Glue Data Catalog 統合・Iceberg REST endpoint・クライアントカタログ、Athena / Redshift / EMR / Quick / Firehose / Glue ETL / SageMaker Unified Studio / MSK | accessing-tables | [README](references/accessing-tables/README.md) |
+| Iceberg V3、S3 Tables のレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [README](references/directly-ingest-data-into-s3-tables/README.md) |
+| S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [README](references/security-for-s3-tables/README.md) |
+| S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [README](references/logging-and-monitoring/README.md) |
+| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [README](references/working-with-s3-vectors-and-vector/README.md) |
+| S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限 | working-with-amazon-s3-files | [README](references/working-with-amazon-s3-files/README.md) |
+| S3 系 API の収録モデルの索引 | api | [README](references/api/README.md) |
+| CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [README](references/api/s3-control/README.md) |
+| CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [README](references/api/s3/README.md) |
+| CreateFileSystem / CreateMountTarget / CreateAccessPoint / PutFileSystemPolicy（S3 Files）の入出力・エラー・型 | api (s3files) | [README](references/api/s3files/README.md) |
+| CreateTableBucket / CreateNamespace / CreateTable / PutTableMaintenanceConfiguration / StartTableMigration（Iceberg テーブル）の入出力・エラー、データ型（`IcebergSchema`） | api (s3tables) | [README](references/api/s3tables/README.md) |
+| CreateVectorBucket / CreateIndex / PutVectors / QueryVectors / GetVectors（S3 Vectors）の入力・出力・エラー、データ型（`DistanceMetric` 等） | api (s3vectors) | [README](references/api/s3vectors/README.md) |
+| S3 系 IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [README](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -102,8 +98,8 @@ skills/aws-s3/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 12 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 12 カテゴリ）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 13 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 13 カテゴリ）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
