@@ -62,9 +62,9 @@ To fetch only warning logs for a device, the query becomes more targeted with th
 
 You can import [DeviceStateLog\_4.json](https://github.com/aws-samples/amazon-dynamodb-design-patterns/blob/master/examples/device-state-log/json/DeviceStateLog_4.json)D where the `Operator` attribute was added to the `DeviceStateLog` table with example data.
 
-Since `Operator` is not currently a partition key, there is no way to perform a direct key-value lookup on this table based on `OperatorID`. We’ll need to create a new [item collection](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItemCollections.html) with a global secondary index on `OperatorID`. The access pattern requires a lookup based on dates so Date is the sort key attribute for the [global secondary index (GSI)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). This is what the GSI now looks like:
+Since `Operator` is not currently a partition key, there is no way to perform a direct key-value lookup on this table based on `Operator`. We’ll need to create a new [item collection](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItemCollections.html) with a global secondary index on `Operator`. The access pattern requires a lookup based on dates so Date is the sort key attribute for the [global secondary index (GSI)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html). This is what the GSI now looks like:
 
-For access pattern 4 (`getLogsForOperatorBetweenTwoDates`), you can query this GSI with partition key `OperatorID=Liz` and sort key `Date` between `2020-04-11T05:58:00` and `2020-04-24T14:50:00`.
+For access pattern 4 (`getLogsForOperatorBetweenTwoDates`), you can query this GSI with partition key `Operator=Liz` and sort key `Date` between `2020-04-11T05:58:00` and `2020-04-24T14:50:00`.
 
 **Step 4: Address access patterns 5 (`getEscalatedLogsForSupervisor`) 6 (`getEscalatedLogsWithSpecificStatusForSupervisor`), and 7 (`getEscalatedLogsWithSpecificStatusForSupervisorForDate`)**
 

@@ -230,6 +230,8 @@ Imagine that you have a DynamoDB Accelerator (DAX) cluster running in one AWS ac
 
 1. Update the DAX cluster's security group to allow inbound traffic from the security group of the EC2 instance you created in account B. Remember to replace the {{user input placeholders}} with the correct values for your accounts.
 
+   Adapted (not in the official docs): the example uses the default unencrypted DAX port 8111; for a cluster with encryption in transit use port 9111.
+
    ```
    aws ec2 authorize-security-group-ingress \
        --group-id {{accountA-security-group-id}} \

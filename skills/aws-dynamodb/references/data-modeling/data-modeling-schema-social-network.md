@@ -54,7 +54,7 @@ To get a list of users who are following a given user, we'll need to `Query` the
 
 To get a list of users a given user is following, we'll need to `Query` the base table with a key condition of `PK=<userID>#following`. You can then use a [`TransactWriteItems`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html) operation to group up several requests together and do the following:
 - Add User A to User B's follower list, and then increment User B's follower count by one.
-- Add User B to User A's follower list, and then increment User A's follower count by one.
+- Add User B to User A's following list, and then increment User A's following count by one.
 
 **Step 4: Address access pattern 4 (`getPostListByUserID`)**
 
@@ -66,7 +66,7 @@ To get a list of users who liked a given user's post, we'll need to `Query` the 
 
 **Step 6: Address access pattern 6 (`getLikeCountByPostID`)**
 
-To get a count of likes for a given post, we'll need to perform a [`GetItem`](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) operation on the base table with a key condition of `PK=<postID>#likecount`. This access pattern can cause throttling issues whenever a user with many followers (such as a celebrity) creates a post since throttling occurs when a partition's throughput exceeds 1000 WCU per second. This problem is not a result of DynamoDB, it just appears in DynamoDB since it's at the end of the software stack.
+To get a count of likes for a given post, we'll need to perform a `Query` operation on the base table with a key condition of `PK=<postID>#likecount` (a `GetItem` would also need the sort key value, which this page does not specify). This access pattern can cause throttling issues whenever a user with many followers (such as a celebrity) creates a post since throttling occurs when a partition's throughput exceeds 1000 WCU per second. This problem is not a result of DynamoDB, it just appears in DynamoDB since it's at the end of the software stack.
 
 You should evaluate whether it's really essential for all users to view the like count simultaneously or if it can happen gradually over time. In general, a post's like count doesn't need to be immediately 100% accurate. You can implement this strategy by putting a queue between your application and DynamoDB to have the updates happen periodically.
 
@@ -85,7 +85,7 @@ All access patterns and how the schema design addresses them are summarized in t
 | getFollowingListByUserID | Base table | Query | PK=<userID>\#following |  |  |
 | getPostListByUserID | Base table | Query | PK=<userID>\#post |  |  |
 | getUserLikesByPostID | Base table | Query | PK=<postID>\#likelist |  |  |
-| getLikeCountByPostID | Base table | GetItem | PK=<postID>\#likecount |  |  |
+| getLikeCountByPostID | Base table | Query | PK=<postID>\#likecount |  |  |
 | getTimelineByUserID | Base table | Query | PK=<userID>\#timeline |  |  |
 
 ### Social network final schema
@@ -116,6 +116,7 @@ expressionAttributeValues: {":itemType": "Weapon"}
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-social-network.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-social-network.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the follow operation updates User A's following list and count (the source lists User A's follower list), and `getLikeCountByPostID` uses `Query` on the partition key because the source gives no sort key value for `GetItem`.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because a `Query` with a filter expression is the kind of access pattern implementation that the schema design packages, including this one, use.
 

@@ -18,6 +18,8 @@ You can create an Amazon CloudWatch alarm that sends an Amazon Simple Notificati
 
    Adapted (not in the official docs): the dimension name is `ClusterId` (the source example writes `ClusterID`) and the account ID in the SNS topic ARN is the placeholder `123456789012` (the source example uses a different account ID; see Notes).
 
+   Adapted (not in the official docs): the `--alarm-actions` Region is `us-west-2` to match the SNS topic created above.
+
    ```
    aws cloudwatch put-metric-alarm \
        --alarm-name QueryCacheMissesAlarm  \
@@ -69,7 +71,7 @@ You can create an Amazon CloudWatch alarm that sends an Amazon Simple Notificati
        --period 60 \
        --unit Count \
        --evaluation-periods 1 \
-       --alarm-actions arn:aws:sns:us-east-1:123456789012:notify-on-system-errors
+       --alarm-actions arn:aws:sns:us-west-2:123456789012:notify-on-system-errors
    ```
 
 1. Test the alarm.
@@ -115,7 +117,7 @@ To learn more about DAX and CloudTrail, see the DynamoDB Accelerator (DAX) secti
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Logging DAX operations using AWS CloudTrail" (decision 2026-12-02).
 - Adapted (not in the official docs): the source examples use `--dimensions Name=ClusterID`; the DAX dimensions table of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-metrics-dimensions-dax.html, retrieved 2026-12-02; dax-metrics-dimensions-dax.md) names the dimension `ClusterId`, so the examples use `ClusterId`.
 - Adapted (not in the official docs): the source says "522194210714"; the account ID in the SNS topic ARN of the first example (prose and `put-metric-alarm` example) is replaced with the placeholder account ID `123456789012`, which the second example of the page already uses, so that no account ID that looks real is reproduced.
-- Source inconsistency: in the second example the SNS topic ARN is `arn:aws:sns:us-west-2:123456789012:notify-on-system-errors`, while the `--alarm-actions` ARN of the `put-metric-alarm` example names `us-east-1`; both are kept as in the source.
+- Source inconsistency: in the second example the SNS topic ARN is `arn:aws:sns:us-west-2:123456789012:notify-on-system-errors`, while the `--alarm-actions` ARN of the `put-metric-alarm` example names `us-east-1`; the ARN in the command is adapted to `us-west-2` to match the topic.
 
 ## Related
 

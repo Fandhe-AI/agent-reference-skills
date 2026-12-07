@@ -118,14 +118,18 @@ Four GSIs support different query patterns with optimized projections:
 
 **Order Table - Base Table Structure (Vertical Partitioning)**  
 
-| PK | SK | order\_id | product\_id | customer\_id | order\_date | status | account\_rep\_id | quantity | price | shard |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ord\_001 | ord\_001 |  |  | cust\_001 | 2025-11-15 | CLOSED | rep\_001 |  |  |  |
-| ord\_001 | prod\_100 | ord\_001 | prod\_100 |  |  |  |  | 5 | 25.00 |  |
-| ord\_002 | ord\_002 |  |  | cust\_001 | 2025-12-20 | OPEN | rep\_001 |  |  | 0 |
-| ord\_002 | prod\_101 | ord\_002 | prod\_101 |  |  |  |  | 10 | 15.00 |  |
-| ord\_003 | ord\_003 |  |  | cust\_002 | 2026-01-05 | OPEN | rep\_001 |  |  | 2 |
-| ord\_003 | prod\_100 | ord\_003 | prod\_100 |  |  |  |  | 3 | 25.00 |  |
+| PK | SK | order\_id | product\_id | customer\_id | order\_date | status | account\_rep\_id | total\_amount | order\_items | quantity | price | shard |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ord\_001 | ord\_001 |  |  | cust\_001 | 2025-11-15 | CLOSED | rep\_001 | 225.00 | [{product\_id: "prod\_100", qty: 5}] |  |  |  |
+| ord\_001 | prod\_100 | ord\_001 | prod\_100 |  |  |  |  |  |  | 5 | 25.00 |  |
+| ord\_002 | ord\_002 |  |  | cust\_001 | 2025-12-20 | OPEN | rep\_001 | 150.00 | [{product\_id: "prod\_101", qty: 10}] |  |  | 0 |
+| ord\_002 | prod\_101 | ord\_002 | prod\_101 |  |  |  |  |  |  | 10 | 15.00 |  |
+| ord\_003 | ord\_003 |  |  | cust\_002 | 2026-01-05 | OPEN | rep\_001 | 175.00 | [{product\_id: "prod\_100", qty: 3}] |  |  | 2 |
+| ord\_003 | prod\_100 | ord\_003 | prod\_100 |  |  |  |  |  |  | 3 | 25.00 |  |
+| ord\_004 | ord\_004 |  |  | cust\_003 | 2025-10-10 | CLOSED | rep\_002 | 250.00 | [{product\_id: "prod\_101", qty: 5}] |  |  |  |
+| ord\_005 | ord\_005 |  |  | cust\_004 | 2026-01-03 | OPEN | rep\_002 | 200.00 | [{product\_id: "prod\_100", qty: 20}] |  |  | 1 |
+
+In the GSI tables below, `order_id` is the base table partition key (PK), which DynamoDB always projects into every index; the header item has no separate `order_id` attribute.
 
 **OrderByCustomerDate GSI - Supporting Customer Order Queries**  
 
