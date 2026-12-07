@@ -98,7 +98,7 @@ For more information about these programs, see the following sections:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-python.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the official `wget http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/samples/TryDax.zip` downloads code that you then run over plain HTTP; the URL is changed to `https`. Inspect the unzipped programs before you run them.
+- Adapted (not in the official docs): the official `wget http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/samples/TryDax.zip` downloads code that you then run over plain HTTP; the URL is changed to `https`. The `https` URL returns HTTP 200 (checked 2026-12-07). Inspect the unzipped programs before you run them.
 - Caution: the last step runs `python 06-delete-table.py`, which deletes `TryDaxTable`. Run it only against the sample table that you created for this tutorial.
 
 ## Related

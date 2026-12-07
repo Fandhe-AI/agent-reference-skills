@@ -111,7 +111,7 @@ arn:aws:dax:{{region}}:{{accountID}}:cache/{{clusterName}}
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
 - Omitted: the "Topics" link list (the category README lists the pages); the image of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.cluster.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed Amazon Resource Name pattern identifies a DAX cluster, the unit that the DAX client talks to.
-- Corrected from the official docs: the source says "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-write"; the link points to an anchor of this page that does not exist after conversion (the section is the heading "Write operations"), so the link is changed to the in-page anchor `#write-operations`.
+- Corrected from the official docs: the source says "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html#DAX.concepts.request-processing-write"; the source link is an absolute link to this same page whose anchor is not a heading of the converted page, so it is replaced by the in-page anchor of the heading "Write operations" (`#write-operations`).
 - Distance: DAX is a write-through cache for DynamoDB that is reached with the DAX client. For Redis-compatible caches, see the `upstash` skill; for Google Cloud Memorystore, see the `gcp-databases-nosql` skill.
 
 ## Related

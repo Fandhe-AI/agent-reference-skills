@@ -25,7 +25,7 @@ In this step, you create an IAM policy and then attach that policy to an IAM rol
 
 1. Create a file named `service-trust-relationship.json` with the following contents.
 
-*JSON*
+   *JSON*
 
    ```json
    {
@@ -52,7 +52,7 @@ In this step, you create an IAM policy and then attach that policy to an IAM rol
 
 1. Create a file named `service-role-policy.json` with the following contents.
 
-*JSON*
+   *JSON*
 
    ```json
    {
