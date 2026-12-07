@@ -1,0 +1,87 @@
+---
+source: https://antigravity.google/docs/cli/reference#default-keybindings
+---
+
+# Default keybindings
+
+Keyboard shortcut commands mapping global, prompt, navigation, and approval operations.
+
+## Signature / Usage
+
+Snippet taken from https://antigravity.google/docs/cli/vim-editor-mode (remappable actions in `~/.gemini/antigravity-cli/keybindings.json`)
+
+```json
+{
+    "vim.insert.insert_newline": ["alt+enter", "ctrl+j", "enter", "shift+enter"],
+    "vim.insert.submit": ["ctrl+enter", "ctrl+s"],
+    "vim.normal.submit": ["ctrl+enter", "ctrl+s"]
+}
+```
+
+## Options / Props
+
+### Global controls
+
+Always active regardless of which panel, overlay, or prompt is focused.
+
+| Key | TUI Command | Action Behavior |
+| --- | --- | --- |
+| Esc | `cli.escape` | Closes active panels, halts active streams, or clears empty prompts. |
+| Esc twice | `cli.escape` | On an empty prompt while the agent is idle, opens [transcript mode](https://antigravity.google/docs/cli/conversations#browsing-and-rewinding-with-transcript-mode) in full-screen mode, or the chat-only rewind picker in inline mode (`v1.5.19+`). |
+| Ctrl + C | `cli.escape` | Interrupts the agent’s current turn. When nothing is running, press it twice to exit the CLI. |
+| Ctrl + D | `cli.exit` | Exits the CLI session (only when the prompt box is empty). |
+| Ctrl + L | `cli.clear_screen` | Refreshes and clears the visual terminal buffer. |
+
+### Prompt focus keys
+
+| Key | TUI Command | Action Behavior |
+| --- | --- | --- |
+| Enter | `cli.enter` | Submits your prompt or active menu selection to the agent. |
+| Shift + Enter / Ctrl + J | `prompt.insert_newline` | Inserts a clean newline without submitting. |
+| Shift + Tab | `cli.cycle_mode` | Cycles between execution modes (`default` > `accept-edits` > `auto` > `plan`; `auto` only where available). |
+| Ctrl + V | `edit.paste` | Pastes graphic media files or clipboard blocks into the prompt. |
+| Ctrl + O | `view.toggle_trajectory` | Expands or collapses detailed tool reasoning outputs. |
+| Ctrl + R | `view.review_artifact` | Opens the Artifact Review panel. |
+| Ctrl + G | `edit.open_editor` | Opens your prompt in your external editor (the `editor` setting; defaults to `$EDITOR`). |
+| Alt + J | `subagent.jump_to_waiting` | Instantly switches focus to the next subagent awaiting confirmation. |
+| Ctrl + K | `subagent.approve_fast` | Instantly approves the pending subagent action listed in the status alert. |
+| Alt + S | `swarm.board` | Opens the [live swarm board](https://antigravity.google/docs/swarm#live-board) full screen. |
+| Alt + X | `swarm.dismiss` | Dismisses a finished swarm’s [status row](https://antigravity.google/docs/swarm#live-status-line). |
+| Ctrl + A | `—` | Moves the prompt insertion cursor to the beginning of the line. |
+| Ctrl + E | `—` | Moves the prompt insertion cursor to the end of the line. |
+| Ctrl + \_ / Ctrl + Shift + \- | `edit.undo` | Reverts the last edit. |
+| Ctrl + Shift + Z | `edit.redo` | Redoes the last undone text operation. |
+| Ctrl + D | `—` | Forward delete (only when the prompt box is non-empty). |
+| F5 | `voice.start_dictation` | Starts or stops [voice dictation](https://antigravity.google/docs/cli/commands/voice). |
+| F6 | `live.toggle` | Starts a live voice call, or toggles mute during an active call. |
+| Shift + F6 | `live.mute` | Mutes or unmutes an active live voice call. |
+| F7 | `live.stop` | Ends an active live voice call. |
+
+### Navigation and scrolling
+
+| Key | TUI Command | Action Behavior |
+| --- | --- | --- |
+| ↑ / ↓ | `navigation.up` / `navigation.down` | Scrolls highlighted selections up or down by one item. |
+| PgUp / Shift + ↑ | `navigation.page_up` / `navigation.half_page_up` | PgUp scrolls the active text viewport up one page; Shift + ↑ scrolls up half a page. |
+| PgDn / Shift + ↓ | `navigation.page_down` / `navigation.half_page_down` | PgDn scrolls the active text viewport down one page; Shift + ↓ scrolls down half a page. |
+| ← / → | `navigation.left` / `navigation.right` | Swaps pages inside multipage structures (like the Session Picker). |
+| Tab | `navigation.tab` | Confirms the highlighted slash-command autofill option. |
+
+### Tool confirmations
+
+| Key | TUI Command | Action Behavior |
+| --- | --- | --- |
+| y | `confirm.yes` | Authorizes the proposed tool, command, or active artifact. |
+| n | `confirm.no` | Rejects the proposed tool, command, or active artifact. |
+| Shift + A | `—` | (Inside Review panel) Approves all generated artifacts in one action (built-in shortcut). |
+
+## Notes
+
+- Available on: Antigravity CLI. A fuller table of defaults is in settings-and-tips.md.
+- Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-07)
+
+## Related
+
+- [settings-and-tips.md](./settings-and-tips.md)
+- [vim-editor-mode.md](./vim-editor-mode.md)
+- [reference-slash-commands.md](./reference-slash-commands.md)
