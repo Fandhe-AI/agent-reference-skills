@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜18 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜19 部（第 10 部は API Gateway のチュートリアルを除く、第 19 部は途中まで）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions` / `web-functions`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -26,7 +26,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 16 部: `troubleshooting`（設定・デプロイ・呼び出し・実行・event source mapping・ネットワークのトラブルシューティング・ベストプラクティス・サンプルアプリケーション）
   - ガイド第 17 部: `development-tools`（開発ツールの概要・VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions・Powertools・ワークフローとイベント・テスト）
   - ガイド第 18 部: `permissions`（実行ロール・マネージドポリシー・source function ARN・identity-based / resource-based ポリシー・サービス / Organizations / クロスアカウントへのアクセス許可・ABAC・リソースと条件キー）
-- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
+  - ガイド第 19 部（途中まで）: `web-functions`（仕組み・revision・endpoint・作成・S3 のコード・デプロイ・マルチリージョン・HTTP・ネットワーク・スケーリング・実行環境・ランタイム（Node.js / Python）・設定・権限・アクセス制御・暗号化・監視（メトリクス・ログ・システムログスキーマ・EMF））
+- 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、第 19 部の残り（Web Functions の CloudTrail・サンプル・ベストプラクティス・テスト・トラブルシューティング）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物と、Developer Guide の Markdown twin の転記）。
@@ -65,6 +66,7 @@ skills/aws-lambda/
     troubleshooting/              # 手書きガイド: 設定・デプロイ・呼び出し・実行・ESM・ネットワークのトラブルシューティング・ベストプラクティス・サンプル（README + 8）
     development-tools/            # 手書きガイド: ローカル開発・IaC・CDK・GitHub Actions・Powertools・ワークフロー・テスト（README + 8）
     permissions/                  # 手書きガイド: 実行ロール・identity-based / resource-based ポリシー・クロスアカウント・ABAC・リソースと条件キー（README + 14）
+    web-functions/                # 手書きガイド: Web Functions の仕組み・revision・endpoint・作成・デプロイ・ネットワーク・スケーリング・権限・暗号化・監視（README + 23）
 ```
 
 ## 探索手順
@@ -106,6 +108,7 @@ skills/aws-lambda/
 | トラブルシューティング: 設定・デプロイ・呼び出し・実行・event source mapping・ネットワークの問題と対処、ベストプラクティス、サンプルアプリケーション | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
 | 開発ツール: VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions によるデプロイ・Powertools・ワークフローとイベント（durable functions / Step Functions / EventBridge）・サーバーレスのテスト | development-tools | [references/development-tools/README.md](references/development-tools/README.md) |
 | 権限: 実行ロール（作成・更新・マネージドポリシー）・source function ARN・identity-based ポリシー（関数・layer）・resource-based ポリシー・サービス / Organizations / 他アカウントへのアクセス許可・ABAC（タグ）・API 権限のリソースと条件 | permissions | [references/permissions/README.md](references/permissions/README.md) |
+| Web Functions: 仕組み（resource model・状態）・revision・endpoint（認証タイプ・ドメイン）・作成（console / CLI）・S3 のコード・デプロイパターン・マルチリージョン・HTTP の動作・ネットワーク（VPC・egress connector）・スケーリング・実行環境ライフサイクル・ランタイム（Node.js / Python）・設定・権限・アクセス制御・暗号化（KMS）・監視（メトリクス・ログ・システムログスキーマ・EMF） | web-functions | [references/web-functions/README.md](references/web-functions/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
