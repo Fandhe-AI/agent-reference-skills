@@ -83,9 +83,12 @@ it yourself; just report it.
 
 Tool isolation moves Gemini CLI away from a single global tool registry. You can specify tool access with a `tools` list, define inline MCP servers in the subagent's frontmatter, maintain state isolation, and apply subagent-specific policies. Add an `mcpServers` object to define inline MCP servers that are unique to the agent:
 
+Adapted (not in the official docs): the required `description` field (see Agent definition frontmatter below) is added so the definition can be used as an agent file as written.
+
 ```yaml
 ---
 name: my-isolated-agent
+description: Searches and reads project files with an isolated MCP server.
 tools:
   - grep_search
   - read_file
@@ -207,6 +210,7 @@ Subagents are enabled by default. To disable them, set `enableAgents` to `false`
 - The `/model` command (and `--model` flag) does not override the model used by sub-agents.
 - Gemini CLI subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), and OpenCode agents (opencode-usage); formats, directories, and frontmatter differ.
 - Adapted from the official docs: the subagent policy example in the source uses `[[rules]]`, `name`, `description` and `action = "allow"`, and both policy examples omit `priority`. The policy engine reference (https://geminicli.com/docs/reference/policy-engine) documents `[[rule]]` tables with `decision` and a `priority` of 0 to 999. In v0.72.1 the TOML loader (`packages/core/src/policy/toml-loader.ts`, `PolicyFileSchema` / `PolicyRuleSchema`) reads only `rule` and `safety_checker` tables, requires `toolName`, `decision` and `priority` (a file that fails schema validation is skipped with a "Schema validation failed" error and the suggestion "Ensure all required fields (decision, priority) are present with correct types"), and silently drops unknown keys, so a `[[rules]]` table would load no rules.
+- Adapted from the official docs: the tool isolation example in the source has no `description`, which the frontmatter table marks as required; the example adds one.
 - Corrected from the official docs: `deny_message` is accepted by the v0.72.1 loader only as a deprecated snake_case alias of `denyMessage` (`toml-loader.ts`: `deny_message: z.string().optional(), // deprecated snake_case for backward compatibility`); the examples use the documented `denyMessage`.
 - Adapted from the official docs: the fence language of the in-session slash command / `@` prompt examples on this page is changed from `bash` to `text` because they are typed into the interactive Gemini CLI session, not a shell.
 - Source: https://geminicli.com/docs/core/subagents (v0.72.1, retrieved 2026-12-07)
