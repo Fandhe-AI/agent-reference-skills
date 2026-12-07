@@ -32,9 +32,9 @@ This permission is required to create SSE-KMS encrypted tables and to allow auto
 
 To grant maintenance access on SSE-KMS encrypted tables, you can use the following example key policy. In this policy, the `maintenance.s3tables.amazonaws.com` service principal is granted permission to use a specific KMS key for encrypting and decrypting tables in a specific table bucket. To use the policy, replace the {{user input placeholders}} with your own information:
 
-Adapted (not in the official docs): the condition value is the table bucket ARN with a trailing `/*` (covers every table in the bucket); to scope to a single table, replace the value with the table ARN without `/*`.
-
 #### JSON
+
+Adapted (not in the official docs): the placeholder `{{<table-or-table-bucket-arn>}}/*` in the condition is changed to `{{<table-bucket-arn>}}/*`.
 
 ```json
 {
@@ -140,7 +140,7 @@ To allow Amazon S3 to update SSE-KMS encrypted metadata tables, and perform main
 
 #### JSON
 
-Adapted (not in the official docs): the condition value is the table bucket ARN with a trailing `/*` (covers every table in the bucket); to scope to a single table, replace the value with the table ARN without `/*`.
+Adapted (not in the official docs): the placeholder `{{<table-or-table-bucket-arn>}}/*` in the condition is changed to `{{<table-bucket-arn>}}/*`.
 
 ```json
 {
@@ -172,8 +172,8 @@ Adapted (not in the official docs): the condition value is the table bucket ARN 
 
 ## Notes
 
-- Adapted from the official docs: the source uses `{{<table-or-table-bucket-arn>}}/*` in `kms:EncryptionContext:aws:s3:arn`; a single table ARN with `/*` appended does not match that table's encryption context, so the examples use the table bucket ARN with `/*` and state that a single-table scope uses the table ARN without `/*`.
-- Adapted from the official docs: removed the trailing comma after `"kms:GenerateDataKey"` in the key policy `Action` array (invalid JSON).
+- Corrected from the official docs: the source sets `kms:EncryptionContext:aws:s3:arn` to `{{<table-or-table-bucket-arn>}}/*` in both key policies; the same guide uses `{{<table-bucket-arn>}}/*` for this condition (https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-require-kms.html, retrieved 2026-12-02) and shows that the encryption context of a single table is the table ARN itself, `arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/{{table-id}}` with no `/*` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html, retrieved 2026-12-02), so a table ARN followed by `/*` would not match. The examples use `{{<table-bucket-arn>}}/*`.
+- Adapted (not in the official docs): removed the trailing comma after `"kms:GenerateDataKey"` in the key policy `Action` array (invalid JSON).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The key policy examples that use `"Resource": "*"` are verbatim from the source and are intentionally broad; narrow the principals and actions for real use.
 

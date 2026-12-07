@@ -132,7 +132,7 @@ This example KMS key policy allows the key to be used by a specific user only fo
 
 ## Notes
 
-- Adapted from the official docs: in the table bucket policy example, the `Resource` of both `s3tables:CreateTable` Deny statements is the table bucket ARN without the trailing `/*`, because `CreateTable` is authorized against the table bucket.
+- Adapted (not in the official docs): the source sets the `Resource` of both `s3tables:CreateTable` Deny statements to the table bucket ARN followed by `/*`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) lists `TableBucket` as the resource type of `s3tables:CreateTable`, so the example uses the table bucket ARN without `/*`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-require-kms.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/tables-require-kms.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The key policy example that uses `"Resource": "*"` is verbatim from the source and is intentionally broad; the example restricts it with a `Condition` on `kms:EncryptionContext:aws:s3:arn`, and you should narrow it for real use. The examples with `"Principal": "*"` use `"Effect": "Deny"`.
 

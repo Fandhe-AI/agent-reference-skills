@@ -39,6 +39,8 @@ with open("rows.avro", "wb") as f:
 
 To send the file, run the following command.
 
+Adapted (not in the official docs): `$TABLE_ARN` is quoted as `"${TABLE_ARN}"` (AGENTS.md: shell examples quote expanded values).
+
 ```
 aws s3tables put-rows --table-arn "${TABLE_ARN}" --payload-format AVRO --payload fileb://rows.avro
 ```
@@ -136,6 +138,7 @@ PutRows uses the logical type to tell an instant, which is a point in time relat
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-avro.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-avro.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source passes `--table-arn $TABLE_ARN` unquoted; the example quotes it as `"${TABLE_ARN}"`, as the repository rules require for expanded shell values.
 
 ## Related
 

@@ -78,7 +78,7 @@ Adapted (not in the official docs): `s3tables:ListTableBuckets` does not support
 
 ## Notes
 
-- Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
+- Adapted (not in the official docs): `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) lists no resource type for `s3tables:ListTableBuckets`, so a statement whose `Resource` is a table bucket ARN does not allow it.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

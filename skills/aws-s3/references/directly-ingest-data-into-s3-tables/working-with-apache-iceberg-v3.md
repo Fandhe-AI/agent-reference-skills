@@ -133,20 +133,6 @@ These settings ensure that update, delete, and merge operations create Deletion 
 
 V3 automatically adds row-lineage metadata fields to track changes.
 
-**Using Spark SQL:**
-
-Adapted (not in the official docs): replaced the Python-style assignment and `#` comment with a literal value and a `--` comment, and removed the `id` and `data` columns that do not exist in `myns.orders_v3`; `order_id` is used instead.
-
-```sql
--- Query with a literal value for the last processed sequence number
-SELECT
-    order_id,
-    _row_id,
-    _last_updated_sequence_number
-FROM myns.orders_v3
-WHERE _last_updated_sequence_number > 47
-```
-
 The \_row\_id field uniquely identifies each row, while \_last\_updated\_sequence\_number tracks when the row was last modified. Use these fields to:
 - Identify changed rows for incremental processing
 - Track data lineage for compliance
@@ -302,30 +288,6 @@ Consider upgrading to or starting with V3 when:
 - You want to reduce storage costs from small files
 - You need better change tracking capabilities
 
-#### Optimizing Write Performance
-- Enable Deletion Vectors for update-heavy workloads:
-
-  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target.
-
-  ```sql
-  ALTER TABLE myns.orders_v3
-  SET TBLPROPERTIES (  
-  'write.delete.mode' = 'merge-on-read',  
-  'write.update.mode' = 'merge-on-read',  
-  'write.merge.mode' = 'merge-on-read'  
-  )
-  ```
-- Configure appropriate file sizes:
-
-  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target and replaced the em dash comment with `--`.
-
-  ```sql
-  ALTER TABLE myns.orders_v3
-  SET TBLPROPERTIES (  
-  'write.target-file-size-bytes' = '536870912'  -- 512 MB  
-  )
-  ```
-
 #### Optimizing Read Performance
 - Leverage row-lineage for incremental processing
 - Use time travel to access historical data without copying
@@ -388,18 +350,6 @@ Error: "format-version 3 is not supported"
 
 Performance degradation after upgrade  
 - Verify there are no compaction failures. See [Logging and monitoring for S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.html) for more details.
-- Check if Deletion Vectors are enabled. Ensure the following properties are set:
-
-  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target.
-
-  ```sql
-  ALTER TABLE myns.orders_v3
-  SET TBLPROPERTIES (  
-  'write.delete.mode' = 'merge-on-read',  
-  'write.update.mode' = 'merge-on-read',  
-  'write.merge.mode' = 'merge-on-read'  
-  )
-  ```
 - You can verify table properties with the following code:
 
   ```sql
@@ -443,7 +393,9 @@ The variant data type in S3 Tables is available in the following AWS Regions: US
 
 ## Notes
 
-- Adapted from the official docs: added `ALTER TABLE myns.orders_v3` before each `SET TBLPROPERTIES` example, replaced the em dash comment with `--`, and rewrote the row-lineage query as executable Spark SQL (`order_id` instead of the nonexistent `id` / `data` columns).
+- Omitted: the "Using Spark SQL:" row-lineage query under "Leveraging Row-lineage for Change Tracking". The official block mixes a Python-style assignment and a `#` comment into Spark SQL and selects `id` and `data` columns that the page's `myns.orders_v3` table does not have, so it does not run as written; fixing it would need code that is not in the source.
+- Omitted: the "Optimizing Write Performance" section ("Enable Deletion Vectors for update-heavy workloads" and "Configure appropriate file sizes"). Both official blocks are bare `SET TBLPROPERTIES (...)` fragments with no `ALTER TABLE` target (one also uses an em dash as a comment), so they do not run as written; completing them would need a statement that is not in the source. The full `ALTER TABLE myns.orders_v3 SET TBLPROPERTIES (...)` statement for Deletion Vectors is kept above.
+- Omitted: the troubleshooting item "Check if Deletion Vectors are enabled. Ensure the following properties are set:" under "Performance degradation after upgrade", whose official block is the same bare `SET TBLPROPERTIES (...)` fragment.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-apache-iceberg-v3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-apache-iceberg-v3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

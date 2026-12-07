@@ -49,8 +49,7 @@ You can apply SSE-KMS encryption to a new table when you create it using query e
 
 The following permissions are required to create encrypted tables
 - `s3tables:CreateTable`
-- `s3tables:PutTableEncryption`
-- `s3tables:PutTableData` (required when you specify `--metadata`, as in the example below)
+- `s3tables:PutTableEncryption`, and `s3tables:PutTableData` when you specify `--metadata`
 
 ### Using the AWS CLI
 
@@ -95,7 +94,8 @@ aws s3tables create-table \
 
 ## Notes
 
-- Adapted from the official docs: removed the stray `;` after the table bucket ARN in the `put-table-bucket-encryption` example and the stray `{{` / `}}` around `--metadata` in the `create-table` example.
+- Corrected from the official docs: the source says "`s3tables:PutTableEncryption`"; this is the last permission that the source lists as required to create encrypted tables, but the CreateTable API reference in the Amazon S3 Tables API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json, commit `5f67801`, 2026-11-30) states "If you use this operation with the optional `metadata` request parameter you must have the `s3tables:PutTableData` permission", and the `create-table` example below passes `--metadata`.
+- Adapted (not in the official docs): removed the stray `;` after the table bucket ARN in the `put-table-bucket-encryption` example and the stray `{{` / `}}` around `--metadata` in the `create-table` example.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-specify.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

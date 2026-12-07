@@ -103,7 +103,7 @@ The following example table policy that allows the IAM role `data steward` to de
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-resource-based-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-resource-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The `DeleteTable` example allows an IAM role to delete a table; grant `s3tables:DeleteTable` only to roles that need it.
-- Corrected from the official docs: the source names a nonexistent permission `PutBucketMaintenanceConfiguration` in the prose; the S3 Tables IAM action is `PutTableBucketMaintenanceConfiguration` (as used in the policy examples in this page and the S3 Tables API reference).
+- Corrected from the official docs: the source says "`PutBucketMaintenanceConfiguration`"; the Example 1 policy on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-resource-based-policies.html, retrieved 2026-12-02) and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) name the action `s3tables:PutTableBucketMaintenanceConfiguration`. The heading of Example 1 is corrected the same way.
 
 ## Related
 

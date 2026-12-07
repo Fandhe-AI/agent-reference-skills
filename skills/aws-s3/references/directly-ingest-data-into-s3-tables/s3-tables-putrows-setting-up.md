@@ -20,8 +20,7 @@ The IAM identity that calls PutRows needs the following permissions on the table
 - `s3tables:GetTableMetadataLocation` and `s3tables:UpdateTableMetadataLocation` – Commit the rows to the table.
 - `s3tables:GetChannel` – Check the state of the table's channel. This permission is required only to call `GetChannel`.
 
-The following example policy grants these permissions on every table in a table bucket. To limit access to a single table, replace only the `*` after `table/` with the table ID, keeping the `table/` prefix (the resource is `.../table/{{table-id}}`).
-Corrected from the official docs: the source says to replace `table/*` with the table ID, which drops the `table/` segment and no longer matches a table ARN. To use this example, replace the placeholders with your own information.
+The following example policy grants these permissions on every table in a table bucket. To limit access to a single table, replace `*` in `table/*` with the table ID. To use this example, replace the placeholders with your own information.
 
 ```json
 {
@@ -93,7 +92,7 @@ For more information about key policies for S3 Tables, see [Permission requireme
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the single-table scoping instruction now replaces only the `*` after `table/`, so the Resource keeps the `/table/` segment, matching the table ARN form used in the KMS key policy example on this page.
+- Corrected from the official docs: the source says "replace `table/*` with"; the KMS key policy example on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-setting-up.html, retrieved 2026-12-02) shows that a single table's ARN is `arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/{{table-id}}`, so only the `*` is replaced and the `table/` segment is kept.
 
 ## Related
 

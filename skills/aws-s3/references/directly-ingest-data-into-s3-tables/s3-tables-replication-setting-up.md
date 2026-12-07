@@ -213,7 +213,7 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
 
 1. Create a permissions policy that grants replication permissions. Save this as `replication-permissions.json`:
 
-   Adapted (not in the official docs): the `Resource` ARNs list the source bucket used by the configuration examples below (`amzn-s3-demo-table-bucket`, `us-east-1`) and every destination bucket those examples and the cross-account bucket policy use (`dr`, `eu`, `apac`, `analytics-bucket`, `partner`, `cross-account-destination`, `destination`), so the role is allowed on each destination; the source used `us-east-2` and only one source and one destination bucket.
+   Adapted (not in the official docs): the Region placeholders are `{{us-east-1}}` for the source bucket and `{{us-west-2}}` for the destination bucket (the source used `{{us-east-2}}`).
 
    ```json
    {
@@ -227,14 +227,14 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
                    "s3tables:GetTableMaintenanceConfiguration",
                    "s3tables:GetTableData"
                ],
-               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
+               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-source}}/table/*"
            },
            {
                "Effect": "Allow",
                "Action": [
                    "s3tables:ListTables"
                ],
-               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}"
+               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-source}}"
            },
            {
                "Effect": "Allow",
@@ -242,15 +242,7 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
                    "s3tables:CreateTable",
                    "s3tables:CreateNamespace"
                ],
-               "Resource": [
-                   "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-dr}}",
-                   "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-eu}}",
-                   "arn:aws:s3tables:{{ap-south-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-apac}}",
-                   "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-analytics-bucket}}",
-                   "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}}",
-                   "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}",
-                   "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}"
-               ]
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}"
            },
            {
                "Effect": "Allow",
@@ -260,15 +252,7 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
                    "s3tables:UpdateTableMetadataLocation",
                    "s3tables:PutTableMaintenanceConfiguration"
                ],
-               "Resource": [
-                   "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-dr}}/table/*",
-                   "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-eu}}/table/*",
-                   "arn:aws:s3tables:{{ap-south-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-apac}}/table/*",
-                   "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-analytics-bucket}}/table/*",
-                   "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}}/table/*",
-                   "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}/table/*",
-                   "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}/table/*"
-               ]
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}/table/*"
            }
        ]
    }
@@ -300,7 +284,7 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
          "kms:ViaService": [ "s3.{{us-east-1}}.amazonaws.com" ]
        },
        "ArnLike": {
-         "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
+         "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-source}}/table/*"
        }
      },
      "Resource": "*"
@@ -314,18 +298,10 @@ First, create an IAM role that Amazon S3 can assume to replicate your tables.
      ],
      "Condition": {
        "StringLike": {
-         "kms:ViaService": [ "s3.{{us-west-2}}.amazonaws.com", "s3.{{eu-west-1}}.amazonaws.com", "s3.{{ap-south-1}}.amazonaws.com", "s3.{{us-east-1}}.amazonaws.com" ]
+         "kms:ViaService": [ "s3.{{us-west-2}}.amazonaws.com" ]
        },
        "ArnLike": {
-         "kms:EncryptionContext:aws:s3:arn": [
-         "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-dr}}/table/*",
-         "arn:aws:s3tables:{{eu-west-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-eu}}/table/*",
-         "arn:aws:s3tables:{{ap-south-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-apac}}/table/*",
-         "arn:aws:s3tables:{{us-west-2}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket-analytics-bucket}}/table/*",
-         "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}}/table/*",
-         "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}/table/*",
-         "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}/table/*"
-       ]
+         "kms:EncryptionContext:aws:s3:arn": [ "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-destination}}/table/*" ]
        }
      },
      "Resource": "*"
@@ -338,7 +314,7 @@ If you are replicating to a different AWS account, the destination account must 
 
 1. In the destination account, create a bucket policy for the destination table bucket. Save this as `destination-bucket-policy.json`:
 
-   Adapted (not in the official docs): the destination bucket in the `Resource` ARNs and the `put-table-bucket-policy` command is set to `partner` in `us-east-1`, matching the cross-account replication configuration example in Step 3, and the destination KMS key ARN uses the same Region (the source used `us-east-2`).
+   Adapted (not in the official docs): the Region placeholder of the destination bucket is `{{us-west-2}}` (the source used `{{us-east-2}}`).
 
    ```json
    {
@@ -355,7 +331,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "s3tables:UpdateTableMetadataLocation",
                    "s3tables:PutTableMaintenanceConfiguration"
                ],
-               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}}/table/*"
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}/table/*"
            },
            {
                "Effect": "Allow",
@@ -366,7 +342,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "s3tables:CreateTable",
                    "s3tables:CreateNamespace"
                ],
-               "Resource": "arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}}"
+               "Resource": "arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-cross-account-destination}}"
            }
        ]
    }
@@ -376,7 +352,7 @@ If you are replicating to a different AWS account, the destination account must 
 
    ```bash
    aws s3tables put-table-bucket-policy \
-       --table-bucket-arn arn:aws:s3tables:{{us-east-1}}:{{444455556666}}:bucket/{{amzn-s3-demo-table-bucket-partner}} \
+       --table-bucket-arn arn:aws:s3tables:{{us-west-2}}:{{444455556666}}:bucket/{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}} \
        --resource-policy file://{{destination-bucket-policy.json}} \
        --profile {{destination-account}}
    ```
@@ -433,7 +409,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "kms:Decrypt",
                    "kms:GenerateDataKey"
                ],
-               "Resource": "arn:aws:kms:us-east-1:{{444455556666}}:key/DESTINATION-KEY-ID-1"
+               "Resource": "arn:aws:kms:us-west-2:{{444455556666}}:key/DESTINATION-KEY-ID-1"
            },
            {
                "Sid": "allow replication to encrypt/decrypt",
@@ -446,7 +422,7 @@ If you are replicating to a different AWS account, the destination account must 
                    "kms:Decrypt",
                    "kms:GenerateDataKey"
                ],
-               "Resource": "arn:aws:kms:us-east-1:{{444455556666}}:key/DESTINATION-KEY-ID-1"
+               "Resource": "arn:aws:kms:us-west-2:{{444455556666}}:key/DESTINATION-KEY-ID-1"
            }
        ]
    }
@@ -594,7 +570,9 @@ Use this approach to replicate specific tables or to override bucket-level repli
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: Regions in the replication role policy were aligned to us-east-1 (source); the cross-account destination bucket policy and destination KMS key policy were aligned to the `partner` bucket in us-east-1 used by the cross-account configuration example; the source mixed us-east-2, us-east-1 and us-west-2. The role policy covers only the `destination` bucket; the policy now also lists every destination used by the later configuration examples, including `cross-account-destination`.
+- Corrected from the official docs: the source writes the Regions of the replication role permissions policy as `{{us-east-2}}` for both the source bucket `amzn-s3-demo-table-bucket-source` and the destination bucket `amzn-s3-demo-table-bucket-destination`, while the KMS statements for the same role on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) use `{{us-east-1}}` for that source bucket and `{{us-west-2}}` for that destination bucket; the role policy uses those Regions.
+- Corrected from the official docs: the source writes the Region of the cross-account destination bucket policy as `{{us-east-2}}`, while the `put-table-bucket-policy` command in the same step and the destination KMS key policy on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) use `us-west-2` for `amzn-s3-demo-table-bucket-cross-account-destination`; the bucket policy uses `{{us-west-2}}`.
+- Caution: the replication role permissions policy and the destination bucket policy are single-destination templates. The Step 3 configuration examples use other placeholder buckets (`-dr`, `-eu`, `-apac`, `-partner`, `analytics-bucket`); the role, the destination bucket policy and the KMS key policies must name each destination bucket and Region that a replication configuration uses.
 - The example policies that use `"Resource": "*"` (the KMS permissions in the replication role policy) are verbatim from the source and are intentionally broad; narrow `Resource` to the specific KMS key ARNs for real use.
 
 ## Related

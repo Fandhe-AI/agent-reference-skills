@@ -71,7 +71,7 @@ View details about updates to AWS managed policies for Amazon S3 Tables since S3
 
 ## Notes
 
-- Adapted from the official docs: `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"` because it does not support resource-level permissions.
+- Adapted (not in the official docs): `s3tables:ListTableBuckets` is split into its own statement with `"Resource": "*"`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) lists no resource type for `s3tables:ListTableBuckets`, so a statement whose `Resource` is a table bucket ARN does not allow it.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-identity-based-policies.html (retrieved 2026-12-02): the source page has no code, so an identity-based policy is borrowed from the page "IAM identity-based policies" of this skill, because it shows the kind of S3 Tables policy that the AWS managed policies on this page provide.
 

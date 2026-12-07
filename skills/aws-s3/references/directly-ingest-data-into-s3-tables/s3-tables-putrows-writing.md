@@ -21,6 +21,8 @@ The example uses a table with the columns `event_id string`, `event_type string`
 
 1. Then write the rows.
 
+   Adapted (not in the official docs): `$TABLE_ARN` is quoted as `"${TABLE_ARN}"` (AGENTS.md: shell examples quote expanded values).
+
    ```
    aws s3tables put-rows \
      --region {{us-east-1}} \
@@ -38,6 +40,8 @@ The example uses a table with the columns `event_id string`, `event_type string`
    ```
 
 1. Check the table's channel. The default channel is created by the first PutRows request.
+
+   Adapted (not in the official docs): `$TABLE_ARN` is quoted as `"${TABLE_ARN}"` (AGENTS.md: shell examples quote expanded values).
 
    ```
    aws s3tables get-channel \
@@ -99,6 +103,7 @@ The SDK computes the payload checksum, signs the request, and retries 429, 500, 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-writing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-writing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source passes `--table-arn $TABLE_ARN` unquoted; the example quotes it as `"${TABLE_ARN}"`, as the repository rules require for expanded shell values.
 
 ## Related
 

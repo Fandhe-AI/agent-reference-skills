@@ -33,6 +33,8 @@ For more information about PutRows, see the following topics.
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-writing.html
 
+Adapted (not in the official docs): `$TABLE_ARN` is quoted as `"${TABLE_ARN}"` (AGENTS.md: shell examples quote expanded values).
+
 ```
 aws s3tables put-rows \
   --region {{us-east-1}} \
@@ -45,6 +47,7 @@ aws s3tables put-rows \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-writing.html (retrieved 2026-12-02): the source page has no code, so the `put-rows` command is borrowed from the page "Writing rows with PutRows" of this skill, because it shows the PutRows call that this page introduces.
+- Adapted (not in the official docs): the source passes `--table-arn $TABLE_ARN` unquoted; the example quotes it as `"${TABLE_ARN}"`, as the repository rules require for expanded shell values.
 
 ## Related
 

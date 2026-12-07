@@ -110,7 +110,7 @@ S3 Tables partially supports permissions using SQL semantics. For example, the `
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-permissions-tables.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-permissions-tables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-sql.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-sql.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Granting access with SQL semantics" (decision 2026-12-02).
-- Corrected from the official docs: the source names a nonexistent permission `UpdateTableMetadata` in the prose; the S3 Tables IAM action is `UpdateTableMetadataLocation` (as used in the policy examples in this page and the S3 Tables API reference).
+- Corrected from the official docs: the source says "`UpdateTableMetadata`,"; the `CREATE` row of the SQL semantics table on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-sql.html, retrieved 2026-12-02) and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html, retrieved 2026-12-01) name the action `s3tables:UpdateTableMetadataLocation`; no `UpdateTableMetadata` action exists.
 
 ## Related
 
