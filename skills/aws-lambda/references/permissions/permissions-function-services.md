@@ -98,25 +98,7 @@ For Amazon S3, the source is a bucket whose ARN doesn't include an account ID. I
 
 For simple use cases, you can use `add-permission` to add individual statements. The following command grants Amazon Simple Notification Service permission to invoke a function named `my-function`:
 
-```
-aws lambda add-permission \
-  --function-name my-function \
-  --action lambda:InvokeFunction \
-  --statement-id sns \
-  --principal sns.amazonaws.com \
-  --output text
-```
-
-You should see the following output:
-
-```
-{"Sid":"sns","Effect":"Allow","Principal":{"Service":"sns.amazonaws.com"},"Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-2:123456789012:function:my-function"}
-```
-
-> [!NOTE]
-> If you call `add-permission` after `put-resource-policy`, the new statement appends to the existing JSON policy.
-
-To restrict invocations to a specific resource, use the `source-arn` option:
+Adapted (not in the official docs): the `--source-arn` option is added to the first command so that only the named topic can invoke the function; a statement without it allows any SNS topic, and a later statement with a different `--statement-id` would not remove it.
 
 ```
 aws lambda add-permission \
@@ -124,8 +106,18 @@ aws lambda add-permission \
   --action lambda:InvokeFunction \
   --statement-id sns-my-topic \
   --principal sns.amazonaws.com \
-  --source-arn arn:aws:sns:{{us-east-2:123456789012:my-topic}}
+  --source-arn arn:aws:sns:{{us-east-2:123456789012:my-topic}} \
+  --output text
 ```
+
+You should see output like the following (the `Condition` restricts invocations to the topic):
+
+```
+{"Sid":"sns-my-topic","Effect":"Allow","Principal":{"Service":"sns.amazonaws.com"},"Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-2:123456789012:function:my-function","Condition":{"ArnLike":{"AWS:SourceArn":"arn:aws:sns:us-east-2:123456789012:my-topic"}}}
+```
+
+> [!NOTE]
+> If you call `add-permission` after `put-resource-policy`, the new statement appends to the existing JSON policy.
 
 For Amazon S3, use the `source-account` option with your account ID:
 
@@ -141,6 +133,7 @@ aws lambda add-permission \
 
 ## Notes
 
+- Adapted from the official docs: the first `add-permission` example now includes `--source-arn`; the official page showed an unrestricted `sns` statement followed by a separate `sns-my-topic` statement, which leaves the broad permission in place (use `remove-permission --statement-id sns` if one already exists).
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-services.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-function-services.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
