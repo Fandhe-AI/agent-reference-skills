@@ -40,7 +40,9 @@ skills/google-gemini-cli/
       README.md
     features/                     # 16 ページ: headless-mode, sandbox, checkpointing, rewind, ACP, IDE 連携, telemetry ほか
       README.md
-    extensions-skills-hooks/      # 14 / 34 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+    extensions-skills-hooks/      # 34 ページ: extensions-*, agent-skills-*, hooks-*
+      README.md
+    mcp-models-agents/            # 20 / 21 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
     configuration/                # 16 ページ: settings-command, custom-commands*, gemini-md, themes, enterprise-*
       README.md
@@ -69,14 +71,16 @@ skills/google-gemini-cli/
 | インストール・認証（Google ログイン / API キー / Vertex AI）・CLI チートシートを確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | headless mode・ACP mode・sandbox・checkpointing・`/rewind` を使いたい | features | [references/features/README.md](references/features/README.md) |
 | IDE 連携・Git worktrees・通知・トークンキャッシュ・telemetry を設定したい | features | [references/features/README.md](references/features/README.md) |
-| extensions（gemini-extension.json・公開・設定）を作る・管理したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
-| Agent Skills (Gemini CLI) の作成・管理・`activate_skill` を知りたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
-| hooks（イベント・設定・exit code・セキュリティ・デバッグ）を書きたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| extensions（gemini-extension.json・公開・設定）を作る・管理したい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| Agent Skills (Gemini CLI) の作成・管理・`activate_skill` を知りたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| hooks（イベント・設定・exit code・セキュリティ・デバッグ）を書きたい | extensions-skills-hooks | [references/extensions-skills-hooks/README.md](references/extensions-skills-hooks/README.md) |
+| MCP サーバー連携（設定・OAuth・`gemini mcp`・プロンプト・リソース）を設定したい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
+| モデル選択・ルーティング・Plan Mode・subagents・Remote subagents・ローカル Gemma を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://geminicli.com/docs/ を引く） | mcp-models-agents | [references/mcp-models-agents/README.md](references/mcp-models-agents/README.md) |
 | `/settings`・カスタムコマンド (TOML)・GEMINI.md・`.geminiignore`・テーマ・trusted folders を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | エンタープライズ設定（セキュリティ制御・ネットワーク / 認証・管理コンソール）を知りたい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | settings.json のキー・優先順位・環境変数・CLI 引数・設定カテゴリ別の既定値を引きたい | configuration-reference | [references/configuration-reference/README.md](references/configuration-reference/README.md) |
 | ソースからのビルド・テスト・リリースプロセス・コントリビュート手順を知りたい | development | [references/development/README.md](references/development/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `mcp-models-agents`・`reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://geminicli.com/docs/ を引く）: `reference`・`releases`・`resources`・`tutorials`・`samples`・`scripts`。
 
-次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `extensions-skills-hooks`。
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `mcp-models-agents`。
