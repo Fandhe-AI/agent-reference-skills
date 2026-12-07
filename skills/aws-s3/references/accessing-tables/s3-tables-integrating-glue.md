@@ -99,7 +99,7 @@ If you are using an interactive notebook session with AWS Glue 5.0, specify the 
 
 ```
 %%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tables --conf spark.sql.catalog.s3tables=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tables.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog --conf spark.sql.catalog.s3tables.glue.id={{111122223333}}:s3tablescatalog/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3tables.warehouse=s3://{{amzn-s3-demo-table-bucket}}/warehouse/"}
+{"--datalake-formats": "iceberg", "conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tables --conf spark.sql.catalog.s3tables=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tables.catalog-impl=org.apache.iceberg.aws.glue.GlueCatalog --conf spark.sql.catalog.s3tables.glue.id={{111122223333}}:s3tablescatalog/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3tables.warehouse=s3://{{amzn-s3-demo-table-bucket}}/warehouse/"}
 ```
 
 #### Amazon S3 Tables Iceberg REST endpoint
@@ -132,7 +132,7 @@ If you are using an interactive notebook session with AWS Glue 5.0, specify the 
 
 ```
 %%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3_rest_catalog --conf spark.sql.catalog.s3_rest_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3_rest_catalog.type=rest --conf spark.sql.catalog.s3_rest_catalog.uri=https://s3tables.{{Region}}.amazonaws.com/iceberg --conf spark.sql.catalog.s3_rest_catalog.warehouse=arn:aws:s3tables:{{Region}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3_rest_catalog.rest.sigv4-enabled=true --conf spark.sql.catalog.s3_rest_catalog.rest.signing-name=s3tables --conf spark.sql.catalog.s3_rest_catalog.rest.signing-region={{Region}} --conf spark.sql.catalog.s3_rest_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO --conf spark.sql.catalog.s3_rest_catalog.rest-metrics-reporting-enabled=false"}
+{"--datalake-formats": "iceberg", "conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3_rest_catalog --conf spark.sql.catalog.s3_rest_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3_rest_catalog.type=rest --conf spark.sql.catalog.s3_rest_catalog.uri=https://s3tables.{{Region}}.amazonaws.com/iceberg --conf spark.sql.catalog.s3_rest_catalog.warehouse=arn:aws:s3tables:{{Region}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}} --conf spark.sql.catalog.s3_rest_catalog.rest.sigv4-enabled=true --conf spark.sql.catalog.s3_rest_catalog.rest.signing-name=s3tables --conf spark.sql.catalog.s3_rest_catalog.rest.signing-region={{Region}} --conf spark.sql.catalog.s3_rest_catalog.io-impl=org.apache.iceberg.aws.s3.S3FileIO --conf spark.sql.catalog.s3_rest_catalog.rest-metrics-reporting-enabled=false"}
 ```
 
 #### Amazon S3 Tables Catalog for Apache Iceberg
@@ -161,7 +161,7 @@ If you are using an interactive notebook session with AWS Glue 5.0, specify the 
 
 ```
 %%configure
-{"conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tablesbucket --conf spark.sql.catalog.s3tablesbucket=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tablesbucket.catalog-impl=software.amazon.s3tables.iceberg.S3TablesCatalog --conf spark.sql.catalog.s3tablesbucket.warehouse=arn:aws:s3tables:{{Region}}:111122223333:bucket/{{amzn-s3-demo-table-bucket}}", "extra-jars": "s3://{{amzn-s3-demo-bucket}}/jars/s3-tables-catalog-for-iceberg-runtime-{{0.1.5}}.jar"}
+{"--datalake-formats": "iceberg", "conf": "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.defaultCatalog=s3tablesbucket --conf spark.sql.catalog.s3tablesbucket=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.s3tablesbucket.catalog-impl=software.amazon.s3tables.iceberg.S3TablesCatalog --conf spark.sql.catalog.s3tablesbucket.warehouse=arn:aws:s3tables:{{Region}}:111122223333:bucket/{{amzn-s3-demo-table-bucket}}", "extra-jars": "s3://{{amzn-s3-demo-bucket}}/jars/s3-tables-catalog-for-iceberg-runtime-{{0.1.5}}.jar"}
 ```
 
 #### Sample scripts

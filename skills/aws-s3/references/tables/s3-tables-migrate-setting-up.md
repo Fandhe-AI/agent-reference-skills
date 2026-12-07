@@ -28,7 +28,7 @@ The migration role must be able to read your source and write your destination t
 
 The role's trust policy must allow the S3 Tables migration service principal, `migration.s3tables.amazonaws.com`, to assume the role. The following example permissions policy grants the required permissions. The policy includes AWS KMS statements for SSE-KMS source objects, an SSE-KMS destination table, and an SSE-KMS report bucket. To use these examples, remove the statements for keys that you don't use and replace the placeholders with your own information.
 
-Adapted (not in the official docs): the table-level actions use a table ARN resource, and `kms:DescribeKey` is in a separate statement without the encryption-context condition.
+Adapted (not in the official docs): the table-level actions use a table ARN resource, and `kms:DescribeKey` is in a separate statement without the encryption-context condition. The encryption-context conditions also allow the bucket ARN, because with S3 Bucket Keys the encryption context is the bucket ARN instead of the object ARN; object-level restriction is kept by the S3 permissions.
 
 ```json
 {
@@ -98,7 +98,10 @@ Adapted (not in the official docs): the table-level actions use a table ARN reso
       "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{source-key-id}}",
       "Condition": {
         "StringLike": {
-          "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}/{{example-table-location}}/*"
+          "kms:EncryptionContext:aws:s3:arn": [
+            "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}/{{example-table-location}}/*",
+            "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}"
+          ]
         }
       }
     },
@@ -109,7 +112,10 @@ Adapted (not in the official docs): the table-level actions use a table ARN reso
       "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{destination-key-id}}",
       "Condition": {
         "StringLike": {
-          "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*"
+          "kms:EncryptionContext:aws:s3:arn": [
+            "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}/table/*",
+            "arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}"
+          ]
         }
       }
     },
@@ -126,7 +132,10 @@ Adapted (not in the official docs): the table-level actions use a table ARN reso
       "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{report-bucket-key-id}}",
       "Condition": {
         "StringLike": {
-          "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/{{migration-reports}}/*"
+          "kms:EncryptionContext:aws:s3:arn": [
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/{{migration-reports}}/*",
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+          ]
         }
       }
     }
@@ -198,7 +207,7 @@ You set these settings and your migration policy when you start a migration, and
 
 ## Notes
 
-- Adapted from the official docs: `PutTableEncryption`, `PutTableStorageClass` and `TagResource` are granted on the table ARN (`table/*`) instead of the table bucket ARN, and `kms:DescribeKey` is split into its own statement without the encryption-context condition.
+- Adapted from the official docs: `PutTableEncryption`, `PutTableStorageClass` and `TagResource` are granted on the table ARN (`table/*`) instead of the table bucket ARN, and `kms:DescribeKey` is split into its own statement without the encryption-context condition, and the encryption-context conditions list the bucket ARN in addition to the object or table prefix (S3 Bucket Keys use the bucket ARN as the encryption context).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-migrate-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-migrate-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
