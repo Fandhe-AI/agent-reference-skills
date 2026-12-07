@@ -1,6 +1,6 @@
 ---
 name: skill-update-pitfalls
-description: スキル更新（/update-skill apply）で AI レビュー（Codex と、契約を終えた Cursor Bugbot）に繰り返し指摘された型と、取得・委譲・PR 運用の落とし穴。Adapted 表記・出典の置き場所・H2 構成・verbatim の例外・サブエージェントの Bash 制約・レビュースレッド解決を規定する。
+description: スキル更新（/update-skill apply）で AI レビュー（Codex）に繰り返し指摘された型と、取得・委譲・PR 運用の落とし穴。Adapted 表記・出典の置き場所・H2 構成・verbatim の例外・サブエージェントの Bash 制約・レビュースレッド解決を規定する。
 applies_to:
   - reference-updater
   - reference-researcher
@@ -15,7 +15,7 @@ applies_to:
 2026-11 の 6 スキル一括更新（flutter / anthropic-api-core / anthropic-models-sdks / biome / electron / supabase）で、
 AI レビューが 1 PR あたり 2〜4 ラウンド指摘した型の集約。最初から満たせば再レビューの往復が減る。
 
-## 書式（Cursor Bugbot が指摘した型）
+## 書式（AI レビューが指摘した型）
 
 - **H2 はテンプレート固定**: `## Signature / Usage` → `## Options / Props` → `## Notes` → `## Related` のみ。
   追加の節（`## Latest versions`、`## 2.6.x での変更`、`## Notes (CLI v3 での変更)` 等）は `### ` で Notes / Options の配下に入れる。
@@ -75,7 +75,7 @@ AI レビューが 1 PR あたり 2〜4 ラウンド指摘した型の集約。�
 
 - main のルールセットは**レビュースレッド全解決が必須**。修正を push したら、対応済みスレッドを GraphQL
   `resolveReviewThread` で解決してからマージする。誤検出は根拠を PR コメントに書いてから解決する。
-- push のたびに CI（ai-review ほか）が再実行され、新しい指摘が出る（Cursor Bugbot は 2026-12-07 に契約を終了し、必須チェックから外した）。`gh pr checks` の `pending` が無くなり、
+- push のたびに CI（ai-review ほか）が再実行され、新しい指摘が出る。`gh pr checks` の `pending` が無くなり、
   かつ一覧が出揃ってから判定する（開始前は空表示になる）。
 - 1 PR は差分 ~4〜5k 行以内。CLAUDE.md の当該スキル節（pin の行）は他 PR と衝突するため、全スキルの更新後に 1 本の PR でまとめて直す。
 - **有効な指摘は直さずに解決しない**: スレッド解決前に push 済みコミットへ修正が入ったことを `git diff` / API で確認する。未解決スレッドは日付で絞らず全件列挙し、指摘のファイルパスを見てから公式ページを取りに行く。

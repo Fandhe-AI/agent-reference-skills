@@ -94,7 +94,7 @@ pub(crate) fn record_full_rebuild_copy(&self);
 /// `read_txn` は呼び出し元がこのクエリ全体で使う単一の read トランザクション
 /// そのものを渡す契約とする（新規トランザクションを開かない）。
 ///
-/// 世代不一致時の破棄条件（Issue #363 レビュー指摘対応・Cursor Bugbot 指摘。
+/// 世代不一致時の破棄条件（Issue #363 レビュー指摘対応。
 /// Issue #357・`sql::sparse_cache::SparseIndexCache::lookup` と同じ契約）:
 /// `read_txn` は呼び出し元ごとに異なるスナップショット（古い可能性がある）で
 /// あり、`current_generation`（`read_txn` から読んだ世代）より新しいエントリが

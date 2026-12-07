@@ -56,7 +56,7 @@ fn caption(text_content: &str) -> Node {
 /// パネル外枠。`narrow` が `true` のパネルは
 /// `data-blocks-media-object-narrow`（[`LAYOUT_CSS`] の `max-width: 20rem`
 /// 規則）を追加で持つ。`stack`/`stack-full` は `@container` 分岐の実測幅
-/// 確保用、`stretch`（Bugbot 指摘、イシュー #3228 PR #3402）は説明文を
+/// 確保用、`stretch`（レビュー指摘、イシュー #3228 PR #3402）は説明文を
 /// 折り返させて行高を media の既定 6rem 角より高くし、`align-items:
 /// stretch` が実際に media を伸長させる様子を可視化する用途で使う
 /// （デモ幅が広いままだと 1 行に収まり `top` と見分けがつかない）。
