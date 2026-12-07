@@ -56,7 +56,7 @@ The following table shows Amazon S3 Storage Lens for Tables related IAM permissi
 | Create or update a configuration in the Amazon S3 console. | `s3tables:ListStorageLensConfigurations`<br />`s3tables:GetStorageLensConfiguration`<br />`s3tables:PutStorageLensConfiguration` | 
 | View a configuration in the Amazon S3 console. | `s3tables:ListStorageLensConfigurations`<br />`s3tables:GetStorageLensConfiguration`<br />`s3tables:GetStorageLensDashboard` | 
 | Delete a configuration in the Amazon S3 console. | `s3tables:ListStorageLensConfigurations`<br />`s3tables:GetStorageLensConfiguration`<br />`s3tables:DeleteStorageLensConfiguration` | 
-| Create or update a configuration by using the AWS CLI or an AWS SDK. | `s3tables:PutStorageLensConfiguration` | 
+| Create or update a configuration by using the AWS CLI or an AWS SDK. | `s3tables:PutStorageLensConfiguration`<br />`s3tables:TagResource` (required if you specify `tags`)<br />`s3tables:UntagResource` (required if the request removes tags from an existing configuration)<br />`s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy` (required if you enable `storageLensTableDestination`) | 
 | View a configuration by using the AWS CLI or an AWS SDK. | `s3tables:GetStorageLensConfiguration` | 
 | List configurations by using the AWS CLI or an AWS SDK. | `s3tables:ListStorageLensConfigurations` | 
 | Delete a configuration by using the AWS CLI or an AWS SDK. | `s3tables:DeleteStorageLensConfiguration` | 
@@ -86,6 +86,7 @@ You can use Amazon S3 Storage Lens for Tables to collect metrics for all account
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-helper-files.html (retrieved 2026-12-02): it is an IAM policy for the Amazon S3 Storage Lens for Tables actions that this page lists.
 - Source inconsistency: the source says "`s3tables:GetStorageLensDashboard`" and lists `s3tables:` actions for the Storage Lens configuration operations; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/, retrieved 2026-12-01) as recorded in this skill's `references/iam-actions/` lists `s3:GetStorageLensDashboard` and no `s3tables:` Storage Lens actions, and `references/api/s3tables/operations-1.md` marks these operations "IAM actions: not listed in the Service Authorization Reference".
+- Adapted from the official docs: the conditional permissions in the "Create or update a configuration by using the AWS CLI or an AWS SDK" row are taken from the `PutStorageLensConfiguration` operation description in `references/api/s3tables/operations-1.md`.
 
 ## Related
 

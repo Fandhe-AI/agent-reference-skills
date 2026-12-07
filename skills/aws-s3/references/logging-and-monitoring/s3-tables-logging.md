@@ -35,7 +35,7 @@ By default, CloudTrail logs management events for S3 Tables. The `eventsource` f
 - [`ListTables`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_ListTables.html)
 - [`PutTableBucketMaintenanceConfiguration`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutTableBucketMaintenanceConfiguration.html)
 - [`PutTableMaintenanceConfiguration`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutTableMaintenanceConfiguration.html)
-- [`PutBucketPolicy`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutBucketPolicy.html)
+- [`PutTableBucketPolicy`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutTableBucketPolicy.html)
 - [`PutTablePolicy`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutTablePolicy.html)
 - [`RenameTable`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_RenameTable.html)
 - [`UpdateTableMetadataLocation`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_UpdateTableMetadataLocation.html)
@@ -139,6 +139,7 @@ Using Amazon CloudWatch alarms, you watch a single metric over a time period tha
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Logging and monitoring for S3 Tables" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-log-files.html (retrieved 2026-12-02): it is the CloudTrail log file example for a table maintenance management event, which this page's `TablesMaintenanceEvent` section refers to.
+- Corrected from the official docs: the CloudTrail management events list names `PutBucketPolicy` (link `API_s3TableBuckets_PutBucketPolicy.html`), but the S3 Tables API operation is `PutTableBucketPolicy` (see `references/api/s3tables/operations-1.md`); the operation name and link were corrected.
 
 ## Related
 
