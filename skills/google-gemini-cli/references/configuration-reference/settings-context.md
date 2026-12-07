@@ -42,6 +42,7 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (Example `
 ## Notes
 
 - Gemini CLI's `GEMINI.md` context files are separate from Claude Code `CLAUDE.md` memory (anthropic-claude-code skill) and OpenAI Codex `AGENTS.md` (openai-codex skill).
+- Source inconsistency: the Example `settings.json` uses `context.loadFromIncludeDirectories`, but the settings table defines the key as `context.loadMemoryFromIncludeDirectories` (default `false`). The example is reproduced as written in the source.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
 
 ## Related

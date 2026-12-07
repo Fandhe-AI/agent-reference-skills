@@ -105,7 +105,9 @@ You can check your current token usage and quota information using the `/stats m
 
 - Gemini CLI is a separate product from Claude Code, OpenAI Codex (openai-codex skill) and OpenCode (opencode-usage skill).
 - Next steps listed by the source: the File management guide and the Shell commands guide.
+- Account status: the repository README at v0.72.1 states that free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI (`agy`) on June 18, 2026, and that Gemini CLI is designed for Gemini Code Assist Standard / Enterprise licenses and Code Assist for GitHub on Google Cloud. The sign-in guidance on this page is reproduced from the v0.72.1 docs as written; for Antigravity CLI see the google-antigravity skill.
 - Source: https://geminicli.com/docs/get-started (v0.72.1)
+- Source: https://github.com/google-gemini/gemini-cli/blob/v0.72.1/README.md (v0.72.1)
 
 ## Related
 

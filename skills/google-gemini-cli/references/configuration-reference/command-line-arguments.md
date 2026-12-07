@@ -43,7 +43,8 @@ gemini --approval-mode auto_edit
 
 - Command-line arguments have the highest precedence in the configuration layers.
 - `--yolo` / `--approval-mode=yolo` auto-approves every tool call (including shell commands and file writes); use it only in a disposable or otherwise isolated environment, ideally together with `--sandbox`.
-- Gemini CLI flags are separate from Claude Code CLI flags (anthropic-claude-code skill), OpenAI Codex CLI flags (openai-codex skill) and OpenCode CLI subcommands (opencode-usage skill); `--acp` refers to the Agent Communication Protocol of Gemini CLI.
+- Gemini CLI flags are separate from Claude Code CLI flags (anthropic-claude-code skill), OpenAI Codex CLI flags (openai-codex skill) and OpenCode CLI subcommands (opencode-usage skill).
+- Source inconsistency: ACP is expanded three ways in the v0.72.1 docs: "Agent Code Pilot" for `--experimental-acp` in the CLI cheatsheet (https://geminicli.com/docs/cli/cli-reference), "Agent Communication Protocol" for `--acp` in the configuration reference (https://geminicli.com/docs/reference/configuration), and "Agent Client Protocol" on the ACP mode page (https://geminicli.com/docs/cli/acp-mode), which starts ACP mode with `--acp`. Each is reproduced as written in the source.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
 
 ## Related

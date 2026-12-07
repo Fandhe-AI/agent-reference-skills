@@ -52,6 +52,7 @@ Snippet taken from https://geminicli.com/docs/reference/configuration (Example `
 ## Notes
 
 - Gemini CLI's approval modes and Plan Mode are separate from Claude Code permission modes (anthropic-claude-code-admin skill), OpenAI Codex approvals (openai-codex skill) and OpenCode permissions (opencode-usage skill).
+- Source inconsistency: the Example `settings.json` sets `"preferredEditor": "code"`, but the settings table lists the allowed values of `general.preferredEditor` as `"vscode"`, `"vscodium"`, `"windsurf"`, `"cursor"`, `"zed"`, `"antigravity"`, `"sublimetext"`, `"lapce"`, `"nova"`, `"bbedit"`, `"vim"`, `"neovim"`, `"emacs"`, `"hx"`, `"emacsclient"` and `"micro"`. The example is reproduced as written in the source.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
 
 ## Related

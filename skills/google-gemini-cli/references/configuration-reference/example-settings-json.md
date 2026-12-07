@@ -77,6 +77,8 @@ An example of a `settings.json` file with the nested structure, new as of v0.3.0
 
 ## Notes
 
+- Source inconsistency: the Example `settings.json` sets `"preferredEditor": "code"`, but the settings table lists the allowed values of `general.preferredEditor` as `"vscode"`, `"vscodium"`, `"windsurf"`, `"cursor"`, `"zed"`, `"antigravity"`, `"sublimetext"`, `"lapce"`, `"nova"`, `"bbedit"`, `"vim"`, `"neovim"`, `"emacs"`, `"hx"`, `"emacsclient"` and `"micro"`. The example is reproduced as written in the source.
+- Source inconsistency: the Example `settings.json` uses `context.loadFromIncludeDirectories`, but the settings table defines the key as `context.loadMemoryFromIncludeDirectories` (default `false`). The example is reproduced as written in the source.
 - Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
 
 ## Related

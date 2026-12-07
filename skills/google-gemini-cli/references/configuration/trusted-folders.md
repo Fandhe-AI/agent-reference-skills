@@ -61,6 +61,7 @@ The feature is disabled by default. Enable it in your user `settings.json`:
 - Managing trust: run `/permissions` within the CLI to change the trust level for the current folder; inspect `~/.gemini/trustedFolders.json` to see all trusted and untrusted rules.
 - Trust check order: (1) IDE trust signal, if using IDE integration, takes highest priority; (2) if the IDE is not connected, the central `~/.gemini/trustedFolders.json` file is checked.
 - Gemini CLI's folder trust is separate from Claude Code, OpenAI Codex and OpenCode permission and trust models (anthropic-claude-code-admin, openai-codex, opencode-usage skills).
+- Source inconsistency: this page says the Trusted Folders feature is "**disabled by default**" and must be enabled with `security.folderTrust.enabled`, while the settings reference tables (https://geminicli.com/docs/cli/settings) and the configuration reference (https://geminicli.com/docs/reference/configuration) give `security.folderTrust.enabled` a default of `true`. Both are reproduced as written in the source.
 - Source: https://geminicli.com/docs/cli/trusted-folders (v0.72.1)
 
 ## Related

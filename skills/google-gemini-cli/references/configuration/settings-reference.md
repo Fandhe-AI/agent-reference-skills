@@ -199,6 +199,9 @@ Snippet taken from https://geminicli.com/docs/cli/trusted-folders
 
 - Workspace settings override user settings.
 - Gemini CLI's Agent Skills and hooks settings configure its own features and are not shared with Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex skill) or OpenCode (opencode-usage skill).
+- Source inconsistency: the table gives `security.folderTrust.enabled` a default of `true`, while the Trusted Folders page (https://geminicli.com/docs/cli/trusted-folders) says the feature is "**disabled by default**". Both are reproduced as written in the source.
+- Source inconsistency: the table gives `security.environmentVariableRedaction.enabled` a default of `false`, while the Environment variable redaction section of https://geminicli.com/docs/reference/configuration says the CLI "automatically redacts" potential secrets. Both are reproduced as written in the source (see [Environment variable redaction](../configuration-reference/environment-variable-redaction.md)).
+- Source inconsistency: the table gives `ui.showCitations` a default of `false`, while the core overview page (https://geminicli.com/docs/core) says citations are "enabled by default but can be disabled with the ui.showCitations setting". Both are reproduced as written in the source.
 - Source: https://geminicli.com/docs/cli/settings (v0.72.1)
 
 ## Related

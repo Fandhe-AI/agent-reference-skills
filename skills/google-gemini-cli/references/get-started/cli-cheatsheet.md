@@ -138,6 +138,7 @@ The `--model` (or `-m`) flag accepts model aliases (user-friendly names) or conc
 - Gemini CLI's extensions, MCP management, agent skills and `--experimental-acp` mode are Gemini CLI features, separate from Claude Code, OpenAI Codex (openai-codex skill) and OpenCode (opencode-usage skill). Its skills are not the same as this repository's Claude Code Agent Skills (SKILL.md).
 - `--yolo` / `-y` and `--allowed-tools` are deprecated per the source; use `--approval-mode=yolo` and the Policy Engine respectively.
 - `yolo` auto-approves every tool call (including shell commands and file writes); use it only in a disposable or otherwise isolated environment, ideally together with `--sandbox`.
+- Source inconsistency: ACP is expanded three ways in the v0.72.1 docs: "Agent Code Pilot" for `--experimental-acp` in the CLI cheatsheet (https://geminicli.com/docs/cli/cli-reference), "Agent Communication Protocol" for `--acp` in the configuration reference (https://geminicli.com/docs/reference/configuration), and "Agent Client Protocol" on the ACP mode page (https://geminicli.com/docs/cli/acp-mode), which starts ACP mode with `--acp`. Each is reproduced as written in the source.
 - Source: https://geminicli.com/docs/cli/cli-reference (v0.72.1)
 
 ## Related
