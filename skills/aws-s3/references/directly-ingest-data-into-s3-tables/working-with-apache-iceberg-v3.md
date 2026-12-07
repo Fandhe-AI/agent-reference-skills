@@ -135,17 +135,16 @@ V3 automatically adds row-lineage metadata fields to track changes.
 
 **Using Spark SQL:**
 
+Adapted (not in the official docs): replaced the Python-style assignment and `#` comment with a literal value and a `--` comment, and removed the `id` and `data` columns that do not exist in `myns.orders_v3`; `order_id` is used instead.
+
 ```sql
-# Query with parameter value provided  
-last_processed_sequence = 47  
-  
-SELECT   
-    id,  
-    data,  
-    _row_id,  
-    _last_updated_sequence_number  
-FROM myns.orders_v3  
-WHERE _last_updated_sequence_number > :last_processed_sequence
+-- Query with a literal value for the last processed sequence number
+SELECT
+    order_id,
+    _row_id,
+    _last_updated_sequence_number
+FROM myns.orders_v3
+WHERE _last_updated_sequence_number > 47
 ```
 
 The \_row\_id field uniquely identifies each row, while \_last\_updated\_sequence\_number tracks when the row was last modified. Use these fields to:
@@ -306,7 +305,10 @@ Consider upgrading to or starting with V3 when:
 #### Optimizing Write Performance
 - Enable Deletion Vectors for update-heavy workloads:
 
+  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target.
+
   ```sql
+  ALTER TABLE myns.orders_v3
   SET TBLPROPERTIES (  
   'write.delete.mode' = 'merge-on-read',  
   'write.update.mode' = 'merge-on-read',  
@@ -315,9 +317,12 @@ Consider upgrading to or starting with V3 when:
   ```
 - Configure appropriate file sizes:
 
+  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target and replaced the em dash comment with `--`.
+
   ```sql
+  ALTER TABLE myns.orders_v3
   SET TBLPROPERTIES (  
-  'write.target-file-size-bytes' = '536870912'  — 512 MB  
+  'write.target-file-size-bytes' = '536870912'  -- 512 MB  
   )
   ```
 
@@ -385,7 +390,10 @@ Performance degradation after upgrade
 - Verify there are no compaction failures. See [Logging and monitoring for S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.html) for more details.
 - Check if Deletion Vectors are enabled. Ensure the following properties are set:
 
+  Adapted (not in the official docs): added the `ALTER TABLE myns.orders_v3` target.
+
   ```sql
+  ALTER TABLE myns.orders_v3
   SET TBLPROPERTIES (  
   'write.delete.mode' = 'merge-on-read',  
   'write.update.mode' = 'merge-on-read',  
@@ -435,6 +443,7 @@ The variant data type in S3 Tables is available in the following AWS Regions: US
 
 ## Notes
 
+- Adapted from the official docs: added `ALTER TABLE myns.orders_v3` before each `SET TBLPROPERTIES` example, replaced the em dash comment with `--`, and rewrote the row-lineage query as executable Spark SQL (`order_id` instead of the nonexistent `id` / `data` columns).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-apache-iceberg-v3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/working-with-apache-iceberg-v3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

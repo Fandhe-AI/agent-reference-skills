@@ -50,6 +50,7 @@ You can apply SSE-KMS encryption to a new table when you create it using query e
 The following permissions are required to create encrypted tables
 - `s3tables:CreateTable`
 - `s3tables:PutTableEncryption`
+- `s3tables:PutTableData` (required when you specify `--metadata`, as in the example below)
 
 ### Using the AWS CLI
 
