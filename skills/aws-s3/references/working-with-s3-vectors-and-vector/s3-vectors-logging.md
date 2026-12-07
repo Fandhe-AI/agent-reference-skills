@@ -134,7 +134,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-cloudtrail-log-example.html (retrieved 2026-12-02): a log entry of the events this page describes.
-- Omitted: the source's steps to enable data event logging for all S3 Vectors resources, because their Resource ARN is rendered as `arn:aws:s3vectors:_:_:bucket/*` in both the HTML page and the Markdown twin (retrieved 2026-12-08), which is not a valid wildcard ARN, and no official page shows the intended value.
+- Omitted: the source's steps to enable data event logging for all S3 Vectors resources, because their Resource ARN is rendered as `arn:aws:s3vectors:_:_:bucket/*` in both the HTML page and the Markdown twin (retrieved 2026-12-08), and no official page confirms the intended value.
 
 ## Related
 

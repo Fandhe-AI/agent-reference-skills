@@ -75,7 +75,7 @@ client.put_vectors(
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): the source writes the example vector as `[0.013, -0.21, 0.04 ...]` in both examples, which is not valid JSON or Python; the trailing ` ...` is removed. The vector still has to have as many elements as the index `dimension`.
+- Adapted (not in the official docs): the source writes the example vector as `[0.013, -0.21, 0.04 ...]` in both examples, which is not valid JSON or Python; the trailing ` ...` is removed. The dimension of a vector index is the number of values in each vector (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-create-index.html, retrieved 2026-12-02).
 
 ## Related
 
