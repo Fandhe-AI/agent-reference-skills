@@ -88,7 +88,7 @@ This policy is designed for applications that need to perform specific operation
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- The Administrative access policy grants all `s3vectors:` management and data actions on `"Resource": "*"`; it is intentionally broad as in the source and must be narrowed for real use.
+- The Administrative access policy grants only the 16 `s3vectors:` actions listed in it (bucket, bucket-policy, index and vector actions) on `"Resource": "*"`; it does not include actions such as `UpdateIndexMode`, `PutVectorBucketDefaultIndexMode`, `UpdateMetadataConfiguration` or the tagging actions. It is intentionally broad as in the source and must be narrowed for real use.
 
 ## Related
 

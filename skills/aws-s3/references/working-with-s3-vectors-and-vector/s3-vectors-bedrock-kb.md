@@ -93,58 +93,32 @@ When using S3 Vectors with Amazon Bedrock Knowledge Bases, you should know the f
 
 For comprehensive guidance on working with Amazon Bedrock Knowledge Bases, see [Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) in the *Amazon Bedrock User Guide*.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html
+Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html
 
-```Python
-# Query a vector index with an embedding from Amazon Titan Text Embeddings V2.
-import boto3 
-import json 
-
-# Create Bedrock Runtime and S3 Vectors clients in the AWS Region of your choice. 
-bedrock = boto3.client("bedrock-runtime", region_name="us-west-2")
-s3vectors = boto3.client("s3vectors", region_name="us-west-2") 
-
-# Query text to convert to an embedding. 
-input_text = "adventures in space"
-
-# Generate the vector embedding.
-response = bedrock.invoke_model(
-    modelId="amazon.titan-embed-text-v2:0",
-    body=json.dumps({"inputText": input_text})
-) 
-
-# Extract embedding from response.
-model_response = json.loads(response["body"].read())
-embedding = model_response["embedding"]
-
-# Query vector index.
-response = s3vectors.query_vectors(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    queryVector={"float32": embedding}, 
-    topK=3, 
-    returnDistance=True,
-    returnMetadata=True
-)
-print(json.dumps(response["vectors"], indent=2))
-
-# Query vector index with a metadata filter.
-response = s3vectors.query_vectors(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    queryVector={"float32": embedding}, 
-    topK=3, 
-    filter={"genre": "scifi"},
-    returnDistance=True,
-    returnMetadata=True
-)
-print(json.dumps(response["vectors"], indent=2))
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "S3VectorBucketReadAndWritePermission",
+            "Effect": "Allow",
+            "Action": [
+                "s3vectors:PutVectors",
+                "s3vectors:GetVectors",
+                "s3vectors:DeleteVectors",
+                "s3vectors:QueryVectors",
+                "s3vectors:GetIndex"
+            ],
+            "Resource": "arn:aws:s3vectors:{{us-east-1}}:{{123456789012}}:bucket/{{${BucketName}}}/index/{{${IndexName}}}"
+        }
+    ]
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-getting-started.html (retrieved 2026-12-02): querying an S3 Vectors store with Bedrock embeddings.
+- Snippet taken from https://docs.aws.amazon.com/bedrock/latest/userguide/kb-permissions.html (retrieved 2026-12-08): the service role policy that lets an Amazon Bedrock Knowledge Bases service role access an S3 Vectors index. The earlier borrowed snippet (Bedrock embedding plus `query_vectors`) was removed because it did not show the Knowledge Bases integration.
 
 ## Related
 
