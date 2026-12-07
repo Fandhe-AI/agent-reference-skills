@@ -51,12 +51,12 @@ Example response:
 
 Example request:
 
+Adapted (not in the official docs): the source repeats `--segment-count 2 --segment-index 0` here; the example omits them so that the request continues the sequential listing with the `nextToken` returned by the previous response.
+
 ```bash
 aws s3vectors list-vectors \
   --vector-bucket-name "{{amzn-s3-demo-vector-bucket}}" \
   --index-name "{{idx}}" \
-  --segment-count 2 \
-  --segment-index 0 \
   --return-data \
   --return-metadata \
   --next-token "zWfh7e57H2jBfBtRRmC7OfMwl209G9dg3j2qM6kM4t0rps6ClYzJykgMOil9eGqU5nhf_gTq53IfoUdTnsg"
@@ -150,7 +150,7 @@ print(vectors)
 
 ## Notes
 
-- Adapted (not in the official docs): the "list all vectors" CLI example omits `--segment-count` / `--segment-index` (the source lists only segment 0), and the Boto3 parallel example lists both segments (the source used `segmentIndex=1` twice) with per-segment `nextToken` pagination and aggregation.
+- Adapted (not in the official docs): the "list all vectors" and pagination CLI examples omit `--segment-count` / `--segment-index` (the source lists only segment 0), and the Boto3 parallel example lists both segments (the source used `segmentIndex=1` twice) with per-segment `nextToken` pagination and aggregation.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
