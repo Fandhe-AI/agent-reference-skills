@@ -12,9 +12,9 @@ Snippet taken from https://docs.grok.com/build/agents-window/subagents
 
 ```text
 ---
-name: planner
-description: Plans complex changes before implementation.
-model: claude-opus-5[effort=high]
+name: code-reviewer
+description: Reviews code for correctness and style.
+model: inherit
 ---
 ```
 
@@ -43,7 +43,8 @@ model: claude-opus-5[effort=high]
 - Effort levels: high, medium (the default), and low.
 - Tools: all agent tools in the Agents Window.
 - Pricing: third-party model, billed from prepaid credit on The X Subscription; on legacy plans it draws from the Other Models pool.
-- The snippet above is the subagent `model` field format and not specific to this model. This is a model offered in Grok Build, distinct from the Gemini API (google-gemini-api skill) and Gemini CLI.
+- The snippet shows the custom subagent `model` field. The subagents page accepts `inherit` (the default, which uses the parent agent's model) or a specific model ID, so to run a custom subagent on this model set `model` to the Model ID in the table below; Grok Build falls back to a compatible model when a team admin blocks the model or it is not on your plan.
+- This is a model offered in Grok Build, distinct from the Gemini API (google-gemini-api skill) and Gemini CLI.
 - Source: https://docs.grok.com/build/agents-window/models/gemini-4-carbon (retrieved 2026-12-07)
 
 ## Related

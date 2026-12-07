@@ -10,10 +10,16 @@ The Agents Window is Grok Build's agent-first interface: one workspace to build 
 
 Open it from the editor with `Cmd+Shift+P` / `Ctrl+Shift+P` and run **Open Agents Window**. To return to the editor, run **Open IDE** from the same palette.
 
-Snippet taken from https://docs.grok.com/build/agents-window/agent/overview
+Hand a task to a cloud subagent:
 
 ```text
-/goal fix all flaky tests and make CI green
+/in-cloud
+```
+
+Put a pull request on autopilot:
+
+```text
+/autopilot
 ```
 
 ## Options / Props

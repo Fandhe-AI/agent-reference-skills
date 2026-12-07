@@ -8,14 +8,16 @@ Grok 4.7 is a frontier model from SpaceXSI for coding and knowledge work. It bui
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/subagents
+Snippet taken from https://docs.grok.com/build/settings
 
-```text
----
-name: planner
-description: Plans complex changes before implementation.
-model: claude-opus-5[effort=high]
----
+```toml
+[model."grok-4.7"]
+model = "grok-4.7"                           # id sent to the API
+base_url = "https://api.x.ai/v1"             # provider endpoint
+name = "Grok 4.7"                            # shown in model picker
+description = "Grok 4.7 from SpaceXSI"
+env_key = "XAI_API_KEY"                      # env var holding the API key
+api_backend = "responses"                    # chat_completions | responses | messages
 ```
 
 ## Options / Props
@@ -46,7 +48,8 @@ model: claude-opus-5[effort=high]
 - Effort levels: xhigh, high (default), medium, and low; levels are more separated than in Grok 4.6. Fast is the default speed tier on Premium and higher and on the legacy Pro, Pro+, and Ultra plans. On Plus and on the legacy Start plan (India only), Grok 4.7 is fixed at medium effort at standard speed.
 - Tools: all agent tools in the Agents Window (search files and folders, web, read files, edit files, run shell commands, browser, image generation, ask questions, fetch rules).
 - Pricing: draws from the weekly pool of included models alongside Grok 4.6, Grok 4.5, and Composer 2.5; on legacy plans from the monthly included models pool. Standard: $2/M input, $0.50/M cached input, $6/M output; Fast: $4/M input, $1/M cached, $12/M output. Long-context billing: standard requests bill at 2x and Fast requests at 3x the standard rates, up to a 500k context window, based on input length only. The source text has the token threshold blank ("When input exceeds  tokens"), so the threshold is not reproduced here. The Grok API bills long context from 200k tokens instead.
-- The snippet above is the subagent `model` field format and not specific to this model. Distinct from Claude Code, OpenAI Codex, and OpenCode models; this page describes a Grok Build model entry.
+- The snippet is the start of the `[model."grok-4.7"]` entry in the Grok Build TUI `config.toml` example (`$GROK_HOME/config.toml`, or `~/.grok/config.toml` when `GROK_HOME` is unset); the full example continues with sampling, context-window, and header settings (see the settings page).
+- Distinct from Claude Code, OpenAI Codex, and OpenCode models; this page describes a Grok Build model entry.
 - Source: https://docs.grok.com/build/agents-window/models/grok-4-7 (retrieved 2026-12-07)
 
 ## Related

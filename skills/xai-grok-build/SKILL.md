@@ -37,7 +37,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - `anthropic-agent-sdk` / `openai-agents` — 別ベンダーの Agent SDK。`@grok/agent-sdk` とは別物
 - `mcp-spec` — MCP プロトコル仕様本体。本スキルは Grok Build 側の MCP 設定のみ
 - `github-docs` — GitHub 連携一般。Grok Build の GitHub / GitLab 連携は `references/integrations/`
-- Grok Build は skills を `~/.agents/skills/` から読む（`references/terminal-features/skills.md`、`references/agents-window/skills.md`）。Claude Code・Codex・OpenCode の skills とは別機能
+- Grok Build は skills を `~/.agents/skills/` から読む（`references/terminal-features/skills.md`、`references/agents-window/skills.md`）。Claude Code・Codex・OpenCode の skills とは別機能（`references/agents-window/skills.md` は後続 PR で投入）
 
 ## ディレクトリ構成
 

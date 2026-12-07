@@ -107,6 +107,8 @@ exit 0
 
 `block-git.sh`:
 
+Adapted (not in the official docs): the deny and ask responses are built with `jq -n --arg command "$command"` and a quoted heredoc (`\($command)` inside the strings) instead of interpolating `$command` into JSON, so quotes in the command cannot break the JSON or override `permission`.
+
 ```bash
 #!/bin/bash
 
@@ -128,23 +130,23 @@ echo "Parsed command: '$command'" >> /tmp/hooks.log
 if [[ "$command" =~ git[[:space:]] ]] || [[ "$command" == "git" ]]; then
     echo "Git command detected - blocking: '$command'" >> /tmp/hooks.log
     # Block the git command and provide guidance to use gh tool instead
-    cat << EOF
+    jq -n --arg command "$command" -f /dev/stdin << 'EOF'
 {
   "continue": true,
   "permission": "deny",
   "user_message": "Git command blocked. Please use the GitHub CLI (gh) tool instead.",
-  "agent_message": "The git command '$command' has been blocked by a hook. Instead of using raw git commands, please use the 'gh' tool which provides better integration with GitHub and follows best practices. For example:\n- Instead of 'git clone', use 'gh repo clone'\n- Instead of 'git push', use 'gh repo sync' or the appropriate gh command\n- For other git operations, check if there's an equivalent gh command or use the GitHub web interface\n\nThis helps maintain consistency and leverages GitHub's enhanced tooling."
+  "agent_message": "The git command '\($command)' has been blocked by a hook. Instead of using raw git commands, please use the 'gh' tool which provides better integration with GitHub and follows best practices. For example:\n- Instead of 'git clone', use 'gh repo clone'\n- Instead of 'git push', use 'gh repo sync' or the appropriate gh command\n- For other git operations, check if there's an equivalent gh command or use the GitHub web interface\n\nThis helps maintain consistency and leverages GitHub's enhanced tooling."
 }
 EOF
 elif [[ "$command" =~ gh[[:space:]] ]] || [[ "$command" == "gh" ]]; then
     echo "GitHub CLI command detected - asking for permission: '$command'" >> /tmp/hooks.log
     # Ask for permission for gh commands
-    cat << EOF
+    jq -n --arg command "$command" -f /dev/stdin << 'EOF'
 {
   "continue": true,
   "permission": "ask",
-  "user_message": "GitHub CLI command requires permission: $command",
-  "agent_message": "The command '$command' uses the GitHub CLI (gh) which can interact with your GitHub repositories and account. Please review and approve this command if you want to proceed."
+  "user_message": "GitHub CLI command requires permission: \($command)",
+  "agent_message": "The command '\($command)' uses the GitHub CLI (gh) which can interact with your GitHub repositories and account. Please review and approve this command if you want to proceed."
 }
 EOF
 else
@@ -293,6 +295,8 @@ Python manifest guard hook, `hooks.json`:
 
 `.cursor/hooks/kube_guard.py`:
 
+Adapted (not in the official docs): the guard starts from `ask` for any command that mentions `kubectl` and `apply`, and returns `allow` only when the command is a plain `kubectl apply` with exactly one `-f <existing file>`, no other flags besides `-n` / `--namespace`, no shell operators, a parseable manifest, and no protected namespace (the source allows `kubectl -n prod apply`, `--filename`, `-k`, directories, stdin, URLs, and parse errors).
+
 ```python
 #!/usr/bin/env python3
 import json
@@ -309,49 +313,81 @@ def main() -> None:
     command = payload.get("command", "")
     cwd = Path(payload.get("cwd") or ".")
     response = {"continue": True, "permission": "allow"}
+    ask = {
+        "continue": True,
+        "permission": "ask",
+        "user_message": "kubectl apply to prod requires manual approval.",
+        "agent_message": "Could not verify the target namespace of this kubectl apply; confirm with your team before continuing.",
+    }
+
+    if "kubectl" not in command or "apply" not in command:
+        print(json.dumps(response))
+        return
+
+    if any(c in command for c in ";&|<>`$\n"):
+        print(json.dumps(ask))
+        return
 
     try:
         args = shlex.split(command)
     except ValueError:
-        print(json.dumps(response))
+        print(json.dumps(ask))
         return
 
-    if len(args) < 2 or args[0] != "kubectl" or args[1] != "apply" or "-f" not in args:
-        print(json.dumps(response))
-        return
-
-    f_index = args.index("-f")
-    if f_index + 1 >= len(args):
-        print(json.dumps(response))
-        return
-
-    manifest_arg = args[f_index + 1]
-    manifest_path = (cwd / manifest_arg).resolve()
-
-    if not manifest_path.exists():
-        print(json.dumps(response))
+    if not args or args[0] != "kubectl":
+        print(json.dumps(ask))
         return
 
     cli_namespace = None
-    for i, arg in enumerate(args):
-        if arg in ("-n", "--namespace") and i + 1 < len(args):
-            cli_namespace = args[i + 1]
-        elif arg.startswith("--namespace="):
+    manifest_args = []
+    positionals = []
+    i = 1
+    while i < len(args):
+        arg = args[i]
+        if arg in ("-f", "-n", "--namespace") and i + 1 < len(args):
+            if arg == "-f":
+                manifest_args.append(args[i + 1])
+            else:
+                cli_namespace = args[i + 1]
+            i += 2
+            continue
+        if arg.startswith("--namespace=") or arg.startswith("-n="):
             cli_namespace = arg.split("=", 1)[1]
-        elif arg.startswith("-n="):
-            cli_namespace = arg.split("=", 1)[1]
+        elif arg.startswith("-"):
+            print(json.dumps(ask))
+            return
+        else:
+            positionals.append(arg)
+        i += 1
+
+    if positionals != ["apply"] or len(manifest_args) != 1:
+        print(json.dumps(ask))
+        return
+
+    manifest_arg = manifest_args[0]
+    manifest_path = (cwd / manifest_arg).resolve()
+
+    if not manifest_path.is_file():
+        print(json.dumps(ask))
+        return
 
     try:
         documents = list(yaml.safe_load_all(manifest_path.read_text()))
     except (OSError, yaml.YAMLError) as exc:
         sys.stderr.write(f"Failed to read/parse {manifest_path}: {exc}\n")
-        print(json.dumps(response))
+        print(json.dumps(ask))
         return
 
-    if cli_namespace in SENSITIVE_NAMESPACES or any(
-        (doc or {}).get("metadata", {}).get("namespace") in SENSITIVE_NAMESPACES
-        for doc in documents
-    ):
+    namespaces = set()
+    for doc in documents:
+        if doc is None:
+            continue
+        if not isinstance(doc, dict) or "items" in doc or not isinstance(doc.get("metadata") or {}, dict):
+            print(json.dumps(ask))
+            return
+        namespaces.add((doc.get("metadata") or {}).get("namespace"))
+
+    if cli_namespace in SENSITIVE_NAMESPACES or namespaces & SENSITIVE_NAMESPACES:
         response.update(
             {
                 "permission": "ask",
@@ -370,8 +406,9 @@ if __name__ == "__main__":
 
 - The examples use `./hooks/...` paths, which work for user hooks (`~/.cursor/hooks.json`) where scripts run from `~/.cursor/`. For project hooks (`<project>/.cursor/hooks.json`) use `.cursor/hooks/...` paths since scripts run from the project root.
 - The TypeScript hook is Bun-powered: it tracks per-conversation failure counts on disk, forwards structured telemetry to an internal API, and can schedule a retry when the agent fails twice in a row. Set `AGENT_TELEMETRY_URL` to the internal endpoint that should receive run summaries.
+- Adapted from the official docs: the source `kube_guard.py` returns `allow` unless the command is exactly `kubectl apply ... -f <file>` with a readable manifest, so `kubectl -n prod apply -f ...`, `--filename`, `-f=`, `-k`, directories, stdin (`-f -`), URLs, and YAML parse errors all bypass the prod check; the version here falls back to `ask` whenever it cannot verify the target. It is still not a security boundary: aliases or wrappers that do not contain the literal `kubectl` / `apply`, and a protected namespace coming from the kubeconfig context default, are not detected.
 - The Python hook uses `pyyaml` to inspect Kubernetes manifests before `kubectl apply` runs. Install PyYAML (for example, `pip install pyyaml`) wherever your hook scripts run.
-- Examples are reproduced as in the source (including `block-git.sh` interpolating `$command` into JSON without escaping); they are illustrative, not hardened.
+- Adapted from the official docs: `block-git.sh` in the source interpolates `$command` directly into the JSON response (`cat << EOF`), so a command containing `"` produces invalid JSON or can inject a different `permission`; the deny and ask branches here build the JSON with `jq -n --arg` instead.
 - The source text still contains Cursor names and paths (`.cursor/hooks/`).
 - Distinct from Claude Code hooks, OpenAI Codex hooks, and OpenCode plugin hooks; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/hooks (retrieved 2026-12-07)
