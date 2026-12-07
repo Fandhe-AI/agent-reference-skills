@@ -1,0 +1,77 @@
+---
+name: xai-grok-api
+description: >
+  xAI Grok API (api.x.ai、grok-4.7、xai-sdk / OpenAI 互換) のリファレンス。
+  Responses API / Chat Completions, function calling, web search / X search, code execution,
+  structured outputs, reasoning_effort, Files / Collections, Batch API, prompt caching,
+  Imagine (画像・動画生成), 音声 (TTS / STT / speech-to-speech), Management API, @grok/sdk (TypeScript)。
+  Groq とは別。
+user-invocable: false
+---
+
+# xai-grok-api
+
+xAI の Grok API（API ホスト `api.x.ai`、ドキュメント `docs.grok.com`）のリファレンス。
+Responses API によるテキスト生成・reasoning・streaming・structured outputs、function calling と組み込みサーバーサイドツール（web search・X search・code execution・collections search・remote MCP・image generation）、Files / Collections、Batch API・prompt caching・mTLS・regional endpoints などの高度な利用、Imagine（画像・動画の生成と編集）と音声（Speech to Speech・TTS・STT・Custom Voices）、`@grok/sdk`（TypeScript SDK）、REST API リファレンス（Management API を含む）、料金・レート制限・リリースノートを収録する。
+
+注意: Groq（別社の推論サービス）とは綴りが似ているが別物。本スキルは xAI の Grok API のみを扱う。
+
+## 対象バージョン
+
+- 出典: `docs.grok.com` の `.md` twin（`/developers/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
+- 現行のフラッグシップモデルは `grok-4.7`（`references/getting-started/models.md`・`grok-4-7.md` による。同ページに `grok-4.6` / `grok-4.5` / `grok-4.3` / `grok-4.20-*` の価格行もある）
+- テキスト生成は Responses API（`POST /v1/responses`）が推奨で、Chat Completions は legacy（`references/text/chat-completions-legacy.md`）
+- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う（`sdk` は後続 PR で投入）
+- モデル退役の移行: `references/getting-started/migration-may-15-retirement.md`、`migration-imagine-image-quality-nov-2.md`。リリースノートは `release-notes.md`（2024-11 から 2026-11 まで）
+- 対象外: cookbook（`docs.grok.com/cookbook/**`、examples 11 件と索引）はエンドツーエンドのアプリ例のため収録しない。API の使い方は `samples/` に API ドキュメント側の例から収録した
+
+## 他スキルとの使い分け
+
+- `xai-grok-build` — Grok Build（コーディングエージェント、`grok` CLI、Agents Window）。Grok Build CLI のインストーラーと `grok mcp add` はこちら。本スキルは API を直接呼ぶ側のみを扱う
+- `openai-api-core` — OpenAI の生の API（Responses API / structured outputs / streaming / 公式 SDK）。Grok API は OpenAI 互換のため `base_url` を `https://api.x.ai/v1` にして OpenAI SDK から呼べるが、パラメータの対応・差分は本スキルの `references/text/comparison.md` と該当ページに従う
+- `anthropic-api-core` — Anthropic の Messages API。Grok API にも Anthropic 互換エンドポイント（`POST /v1/messages`）があり `references/rest-api/` に収録するが、Claude 側の仕様は別スキル（`rest-api` は後続 PR で投入）
+- `google-gemini-api` — Gemini Developer API と Google GenAI SDK。別プロバイダーの API
+- `vercel-ai-sdk` — `@ai-sdk/xai` アダプターを含む AI SDK 本体。本スキルは Grok API 自体を扱い、AI SDK 経由の呼び出しは `references/getting-started/community-integrations.md` の紹介にとどまる
+- `openai-realtime-audio` — OpenAI の Realtime API・STT / TTS。Grok の音声 API（`wss://api.x.ai/v1/realtime`、`/v1/tts`、`/v1/stt`）は別のサービスで、本スキルの `references/media/` と `references/rest-api/` が担当（`media` は後続 PR で投入）
+- `mcp-spec` — MCP プロトコル仕様そのもの。本スキルは Grok API の remote MCP ツールと docs MCP サーバー（`docs.x.ai/api/mcp`）の使い方のみ
+- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `xai-grok-build`（https://docs.grok.com/build）
+
+## ディレクトリ構成
+
+```text
+skills/xai-grok-api/
+  SKILL.md
+  references/
+    getting-started/              # 17 ページ: overview, quickstart, models, grok-4-7, pricing, rate-limits, cost-tracking, debugging, docs-mcp, Vertex AI / Foundry, FAQ, release-notes, 退役移行
+      README.md
+    text/                         # 16 ページ: generate-text, conversation-state, reasoning, streaming, structured-outputs, multi-agent, comparison, chat-completions-legacy, chat-with-files ほか
+      README.md
+    tools/                        # 12 / 15 ページを投入済み（残りは分割 PR で順次追加中）: function-calling, web-search, x-search, code-execution, collections-search, remote-mcp, image-generation, citations ほか
+      README.md
+```
+
+各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| 最初のリクエスト・モデル一覧と ID・料金・レート制限・コスト追跡を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| エラーコードの原因・リリースノート・モデル退役の移行・Vertex AI / Microsoft Foundry 経由の利用・セキュリティ FAQ を確認したい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| Responses API でテキストを生成したい・会話状態・reasoning_effort・streaming を使いたい | text | [references/text/README.md](references/text/README.md) |
+| structured outputs (JSON Schema)・multi agent・Chat Completions からの移行・ファイル付きチャットを使いたい | text | [references/text/README.md](references/text/README.md) |
+| function calling のスキーマ・tool_choice・並列呼び出しを書きたい | tools | [references/tools/README.md](references/tools/README.md) |
+| web search / X search / code execution / collections search / remote MCP / image generation ツールと citations を使いたい | tools | [references/tools/README.md](references/tools/README.md) |
+
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/developers を引く）: `advanced`・`files-collections`・`media`・`rest-api`・`sdk`・`samples`・`scripts`。
+
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `tools`。
