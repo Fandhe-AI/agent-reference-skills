@@ -153,7 +153,7 @@ Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `refer
 | `debugging.md` | implementation work | Root-cause-first debugging; escalate after 3 failed fixes |
 | `code-comment-style.md` | implementation work / author agents | Code comment & documentation comment conventions |
 | `github-actions.md` | `.github/workflows/**`, lockfiles under `skills/**` | GitHub Actions キャッシュ方針: 10GB limit & $0 budget, measure before adding, save on main push only, hash the root lockfile only, PR checklist, impact of distributed sample lockfiles on consumers' cache keys |
-| `skill-update-pitfalls.md` | `/update-skill` work, skill update PRs | スキル更新で Codex / Cursor Bugbot が繰り返し指摘する型の集約（書式 / 内容 / 取得と委譲 / PR 運用） |
+| `skill-update-pitfalls.md` | `/update-skill` work, skill update PRs | スキル更新で Codex / Cursor Bugbot が繰り返し指摘した型の集約（書式 / 内容 / 取得と委譲 / PR 運用） |
 
 ## Current Skills (200)
 
