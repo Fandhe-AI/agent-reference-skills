@@ -60,9 +60,11 @@ In addition, the mount helper automatically uses `tls` and `iam` mount options w
   ```
 - Mount your S3 file system:
 
+  Adapted (not in the official docs): `$FS:/` is quoted as `"${FS}:/"`.
+
   ```bash
   FS="{{{YOUR_FILE_SYSTEM_ID}}}"
-  sudo mount -t s3files $FS:/ /mnt/s3files
+  sudo mount -t s3files "${FS}:/" /mnt/s3files
   ```
 - Confirm the file system is mounted.
 
@@ -122,7 +124,7 @@ Perform the following steps to update the `/etc/fstab` on an EC2 Linux instance 
 - [Connect to your EC2 instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html).
 - Open the `/etc/fstab` file in an editor and add the following line to the file:
 
-  ```xml
+  ```text
   {{file-system-id}}:/ {{mount-directory}} s3files _netdev 0 0
   ```
 
@@ -146,7 +148,7 @@ Perform the following steps to update the `/etc/fstab` on an EC2 Linux instance 
 
 We recommend adding the `nofail` option to your fstab entry in production environments. This option allows the instance to boot even if the file system fails to mount:
 
-```xml
+```text
 {{file-system-id}}:/ {{mount-directory}} s3files _netdev,nofail 0 0
 ```
 
@@ -154,7 +156,7 @@ We recommend adding the `nofail` option to your fstab entry in production enviro
 
 To automatically mount using an S3 Files access point, include the `accesspoint` option:
 
-```xml
+```text
 {{file-system-id}}:/ {{mount-directory}} s3files _netdev,accesspoint={{access-point-id}} 0 0
 ```
 
@@ -162,7 +164,7 @@ To automatically mount using an S3 Files access point, include the `accesspoint`
 
 To automatically mount a specific subdirectory of your file system, specify the path:
 
-```xml
+```text
 {{file-system-id}}:/path/to/directory {{mount-directory}} s3files _netdev 0 0
 ```
 

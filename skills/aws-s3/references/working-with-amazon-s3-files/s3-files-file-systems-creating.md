@@ -28,7 +28,7 @@ A file system can have one of the status values described in the following table
 | MISCONFIGURED | A permissions issue prevents S3 Files from synchronizing changes between the file system and its S3 bucket. For more information, see [File system status is MISCONFIGURED](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-troubleshooting.html#s3-files-troubleshooting-misconfigured). |
 
 > [!NOTE]
-> S3 Files returns an error when you attempt to create a file system scoped to a prefix with a large number of objects. This error alerts you that large recursive rename or move operations may impact file system performance and increase S3 request costs, as every file requires separate copy and delete requests to your S3 bucket. If you still want to create a file system scoped to that prefix, you can add the `--AcceptBucketWarning` parameter.
+> S3 Files returns an error when you attempt to create a file system scoped to a prefix with a large number of objects. This error alerts you that large recursive rename or move operations may impact file system performance and increase S3 request costs, as every file requires separate copy and delete requests to your S3 bucket. If you still want to create a file system scoped to that prefix, you can add the `--accept-bucket-warning` parameter.
 
 ### Using the S3 console
 
@@ -70,6 +70,7 @@ After successfully creating the file system, S3 Files returns the file system de
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-creating.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes `--AcceptBucketWarning`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--accept-bucket-warning` (the `AcceptBucketWarning` API parameter name maps to it).
 
 ## Related
 

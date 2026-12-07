@@ -18,7 +18,7 @@ Your S3 bucket policies on your linked S3 bucket also govern access from your co
 
 ### Identity-based policies
 
-Identity-based policies are JSON policies that you attach to IAM users, groups, or roles. You can provide these permissions by writing custom policies or by attaching an AWS managed policy. For more information about available managed policies for both API access and client access, see [AWS managed policies for S3 Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam-awsmanpol.html).
+Identity-based policies are JSON policies that you attach to IAM users, groups, or roles. You can provide these permissions by writing custom policies or by attaching an AWS managed policy. For more information about available managed policies for both API access and client access, see [AWS managed policies for Amazon S3 Files](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam-awsmanpol.html).
 
 S3 Files also optimizes read performance by allowing clients to read file data directly from the source S3 bucket. When you mount an S3 file system on your compute resource, you must add an inline policy to the IAM role of your compute resource which grants permissions to read objects from the specified S3 bucket. The mount helper uses these permissions to read the S3 data. For more details on this policy, see [IAM role for attaching your file system to AWS compute resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html#s3-files-prereq-iam-compute-role).
 
@@ -140,6 +140,7 @@ Security groups act as a network-level firewall that controls traffic between yo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source labels the link to `s3-files-security-iam-awsmanpol.html` "AWS managed policies for S3 Tables"; the target page covers S3 Files, so the link text names S3 Files.
 - Caution: the `DenyEndpointAccess` example uses `"Effect": "Deny"` with `"Principal": "*"`; it is a deny statement that blocks S3 Files Endpoints access for every principal, not a public grant.
 
 ## Related

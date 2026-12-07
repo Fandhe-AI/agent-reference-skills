@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-syst
 
 When you delete a file system, the file system, its data, and its configuration are permanently removed. Make sure no applications are actively using the file system before deletion to avoid service disruption. Before deletion, you must delete all mount targets and access points associated with the file system first. For more information, see [Deleting mount targets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mount-targets-deleting.html) and [Deleting access points for an S3 file system](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-access-points-deleting.html).
 
-When you delete a file system, S3 Files checks whether all changes in your file system have been synchronized with your linked S3 bucket. If there are changes that have not yet been synchronized, S3 Files returns an error and the deletion does not proceed. This ensures that all your data is safely stored in your S3 bucket before the file system is deleted. If you want to proceed with deletion and accept that any unsynchronized changes will be lost, you can retry the delete request with the 'force delete' option. In the AWS CLI, add the `--ForceDelete` flag to your delete API call. On the AWS Console, choose **Force** button in the error message that appears when you delete a file system while unsynced changes are present.
+When you delete a file system, S3 Files checks whether all changes in your file system have been synchronized with your linked S3 bucket. If there are changes that have not yet been synchronized, S3 Files returns an error and the deletion does not proceed. This ensures that all your data is safely stored in your S3 bucket before the file system is deleted. If you want to proceed with deletion and accept that any unsynchronized changes will be lost, you can retry the delete request with the 'force delete' option. In the AWS CLI, add the `--force-delete` flag to your delete API call. On the AWS Console, choose **Force** button in the error message that appears when you delete a file system while unsynced changes are present.
 
 ### Using the S3 console
 
@@ -32,6 +32,7 @@ aws s3files delete-file-system --file-system-id {{file-system-id}}
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-deleting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-file-systems-deleting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes `--ForceDelete`; AWS CLI v2 options are lowercase and hyphenated, so the flag is `--force-delete` (the `ForceDelete` API parameter name maps to it).
 - Caution: `aws s3files delete-file-system` permanently removes the file system, its data and its configuration; confirm the target file system ID before running it. Adding the force option accepts that unsynchronized changes are lost.
 
 ## Related

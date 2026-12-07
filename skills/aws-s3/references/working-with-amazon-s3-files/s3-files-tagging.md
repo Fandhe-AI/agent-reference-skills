@@ -45,16 +45,19 @@ The AWS CLI commands for managing tags, and the equivalent S3 Files API actions,
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-access-points-creating.html
 
+Adapted (not in the official docs): structure member names are lowercase-initial as in the S3 Files API (`path`, `creationInfo`, `ownerUid`, `ownerGid`, `permissions`, `uid`, `gid`; tags use `key` / `value`).
+
 ```bash
 aws s3files create-access-point --file-system-id fs-abcdef0123456789a --client-token 010102020-3 \
-  --root-directory "Path=/s3files/mobileapp/east,CreationInfo={OwnerUid=0,OwnerGid=11,Permissions=775}" \
-  --posix-user "Uid=22,Gid=4" \
-  --tags Key=Name,Value=east-users
+  --root-directory "path=/s3files/mobileapp/east,creationInfo={ownerUid=0,ownerGid=11,permissions=775}" \
+  --posix-user "uid=22,gid=4" \
+  --tags key=Name,value=east-users
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the source example uses capitalized member names (`Path`, `CreationInfo`, `OwnerUid`, `Key`, `Value`, ...); the S3 Files API defines them with lowercase initials, so the example uses those.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-access-points-creating.html (retrieved 2026-12-02): an example that attaches tags to an S3 Files resource when it is created.
 
 ## Related

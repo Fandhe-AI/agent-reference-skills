@@ -219,7 +219,7 @@ Add the following two policies to the IAM role attached to your compute resource
   The IAM role must include permissions for the mount helper to connect to and interact with S3 file systems. You can attach an AWS managed policy such as `AmazonS3FilesClientFullAccess` managed policy if you want to grant the compute resource full read and write access to your S3 file system or the `AmazonS3FilesClientReadOnlyAccess` for read-only access. You can also attach the `AmazonElasticFileSystemsUtils` managed policy if you want to enable Amazon CloudWatch monitoring. For more information and a complete list of available managed policies for S3 Files, see [AWS managed policies for Amazon S3 Files](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-security-iam-awsmanpol.html). You can also provide these permissions by adding individual IAM permissions such as `s3files:ClientMount` or `s3files:ClientWrite` (not required for read-only connections) to the IAM role of your compute resource.
 - **An inline policy that grants the compute resource read access to S3 objects**
 
-  Add the following inline policy to the IAM role. This policy lets the compute resource read objects directly from the linked S3 bucket in the same account. This improves read performance for large I/O operations. Replace {{bucket}} with your S3 bucket name, or with your bucket name and a prefix to scope access only to the objects that the compute resource needs.
+  Add the following inline policy to the IAM role. This policy lets the compute resource read objects directly from the linked S3 bucket in the same account. This improves read performance for large I/O operations. Replace {{bucket}} with your S3 bucket name. To scope access to a prefix, keep the bucket ARN in the `s3:ListBucket` statement and instead append the prefix only to the object `Resource` (for example, `arn:aws:s3:::{{bucket}}/{{prefix}}/*`), and add an `s3:prefix` condition to the `s3:ListBucket` statement.
 
   ```JSON
   {
@@ -258,6 +258,7 @@ Once your file system and mount targets are created, you must configure the righ
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source tells you to replace `{{bucket}}` with a bucket name and a prefix, which would turn the `s3:ListBucket` `Resource` into an object ARN; `s3:ListBucket` is a bucket-level action and needs the bucket ARN, with the prefix expressed through the `s3:prefix` condition key and the object `Resource` (S3 policy resource and condition key semantics).
 - Adapted (not in the official docs): the official `curl ... | sudo sh` one-liner is split into download, inspect and run steps.
 
 ## Related
