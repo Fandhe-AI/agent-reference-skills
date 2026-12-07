@@ -8,10 +8,12 @@ Cloud Agents make network connections from specific IP address ranges when acces
 
 ## Signature / Usage
 
-The IP ranges are available via a JSON API endpoint (the path below is a relative docs path in the source):
+The IP ranges are available via a JSON API endpoint:
+
+Adapted (not in the official docs): the source writes the relative docs path `/build/agents-window/ips.json`, which `curl` cannot resolve; the command uses the full URL on the docs host.
 
 ```bash
-curl /build/agents-window/ips.json
+curl https://docs.grok.com/build/agents-window/ips.json
 ```
 
 Response format:
@@ -81,6 +83,7 @@ Origin IPs (additional, when used alongside Origin):
 
 ## Notes
 
+- Adapted from the official docs: the source links the JSON endpoint as `/build/agents-window/ips.json` and runs `curl /build/agents-window/ips.json`; the example uses `https://docs.grok.com/build/agents-window/ips.json` (returns `application/json` with `version`, `modified`, and `cloudAgents` ranges, checked 2026-12-08).
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/security-network (retrieved 2026-12-07)
 - Ranges are in CIDR notation. They may be used to clone and push to remote repositories (unless using the git egress proxy), download packages, call external APIs, and access web resources.
 - These addresses change from time to time; don't use an IP allowlist as your primary security mechanism; monitor the JSON endpoint regularly if you must use them.

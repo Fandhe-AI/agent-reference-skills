@@ -38,8 +38,10 @@ Authenticate with a service account API key:
 export CURSOR_API_KEY="your-service-account-api-key"
 ```
 
+Adapted (not in the official docs): `--pool` is added, because a service account key only starts pool workers; without `--pool` the command starts a personal (My Machines) worker.
+
 ```bash
-cursor-agent worker --api-key "your-service-account-api-key" start
+cursor-agent worker --pool --api-key "your-service-account-api-key" start
 ```
 
 Start a pool worker from the workspace it should serve:
@@ -224,6 +226,7 @@ cursor-agent worker --pool my-pool start
 
 ## Notes
 
+- Adapted from the official docs: the source shows `cursor-agent worker --api-key "your-service-account-api-key" start` under the service-account authentication step without `--pool`, while the same page says service account keys are for pool workers and user / personal keys run personal workers on My Machines; the example adds `--pool`.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
 - These pools are Grok Build self-hosted worker pools, not Claude Code, Codex, or OpenCode features (skills `anthropic-claude-code-deploy`, `openai-codex`, `opencode-usage`).
 - Managed Cloud Agents are the recommended path for most teams. Use a pool for centrally managed workers, service account authentication, Kubernetes or autoscaling, labels routing, and company-owned hosts. Workers only need outbound access; hosts are listed in [self-hosted-pool-ops.md](./self-hosted-pool-ops.md).

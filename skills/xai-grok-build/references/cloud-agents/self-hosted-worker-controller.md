@@ -10,10 +10,12 @@ source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool
 
 Spawn hook that starts a worker with the same worker id:
 
+Adapted (not in the official docs): the worker is started in the background with `nohup ... &`, so the hook exits right away; the controller requires the spawn hook to exit 0 within 60 seconds, and `worker start` keeps running.
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
-cursor-agent worker --pool "$CURSOR_POOL" --worker-id "$CURSOR_AGENT_WORKER_ID" start
+nohup cursor-agent worker --pool "$CURSOR_POOL" --worker-id "$CURSOR_AGENT_WORKER_ID" start >/dev/null 2>&1 &
 ```
 
 Container variant:
@@ -48,11 +50,14 @@ Session tokens:
 cursor-agent worker controller --spawn ./spawn.sh --api-key "$CURSOR_API_KEY" --pool my-pool --session-token
 ```
 
+Adapted (not in the official docs): the worker is started in the background with `nohup ... &`, so the hook exits right away, and `umask 077` keeps the token file readable only by its owner; the controller requires the spawn hook to exit 0 within 60 seconds, and `worker start` keeps running.
+
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 printf '%s' "$CURSOR_AUTH_TOKEN" > /run/cursor/token
-cursor-agent worker --pool "$CURSOR_POOL" --auth-token-file /run/cursor/token start
+nohup cursor-agent worker --pool "$CURSOR_POOL" --auth-token-file /run/cursor/token start >/dev/null 2>&1 &
 ```
 
 Identity tokens:
@@ -199,6 +204,8 @@ List workers query parameters:
 
 ## Notes
 
+- Adapted from the official docs: the source spawn hooks run `cursor-agent worker ... start` in the foreground, but the controller option table says the hook "must exit 0 within 60 seconds, so start the worker in the background"; a foreground `worker start` keeps running, so the hook is killed and the claim goes back. The examples start the worker with `nohup ... &` (the session-token hook also sets `umask 077` before writing the token file). Run workers under a supervisor in production, since every release exits the worker.
+- `--api-key` on the command line is visible to other local users in the process list (and in shell history); prefer the `CURSOR_API_KEY` environment variable, which the worker and controller read instead of `--api-key`.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
 - This controller is the Grok Build worker controller, unrelated to Claude Code or Codex orchestration (skills `anthropic-claude-code-deploy`, `openai-codex`).
 - `--spawn <path>` is required. The hook runs once after a successful claim, or once per missing warm worker. Hook environment includes `CURSOR_API_KEY` (`CURSOR_AUTH_TOKEN` with `--session-token`), `CURSOR_API_URL`, `CURSOR_API_ENDPOINT`, `CURSOR_AGENT_WORKER_ID`, and request fields. Authenticate with a service account key via `--api-key` or `CURSOR_API_KEY`; the key binds the team; session login is not used. It must exit 0 within 60 seconds (see [self-hosted-worker-reference.md](./self-hosted-worker-reference.md)). The k8s-workers template (https://github.com/anysphere/k8s-workers) uses this mechanism; the chart value `identity.audience` (chart 0.2.4 or later) gives the spawn hook an identity token (the chart then runs the controller with `--identity-audience`; it fails to render with `controller.warmIdle` above `0`, `hibernation.enabled`, or `controller.enabled=false`; its hook exits `3` on a wake and `1` on a claim without a token, unsets the three identity variables before it runs `kubectl`, and doesn't verify the token). Set the chart value instead of passing the flag in `controller.extraArgs`, which skips these checks.
