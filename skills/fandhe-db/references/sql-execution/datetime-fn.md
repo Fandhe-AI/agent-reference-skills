@@ -58,7 +58,7 @@ pub(crate) fn date_to_timestamp(days: i32) -> i64;
 ## Notes
 
 - 出典は `fandhe-db-engine` 0.2.0（git SHA `dc888f6ea146d3078153d64a6848f5c8cf044431`）の `src/sql/datetime_fn.rs`（全520行、テスト除く先頭 357 行）。`date_part` / `date_trunc` の本体と ISO 週計算の private ヘルパーは掲載していない
-- `date_add_or_sub_days` は加減算を `i64` で行い、「`DATE` として有効か」の単一判定（`crate::datetime::validate_date_days`）で結果の可否を決める。これにより `n == i32::MIN` の符号反転オーバーフローを回避し、「`n` 自体が無効なら `22003`、結果が無効なら `22008`」の 2 分類を保つ（PR #1120 codex / Cursor Bugbot 指摘対応）
+- `date_add_or_sub_days` は加減算を `i64` で行い、「`DATE` として有効か」の単一判定（`crate::datetime::validate_date_days`）で結果の可否を決める。これにより `n == i32::MIN` の符号反転オーバーフローを回避し、「`n` 自体が無効なら `22003`、結果が無効なら `22008`」の 2 分類を保つ（PR #1120 codex 指摘対応）
 - 1970-01-01 は木曜（曜日 4）を基準に曜日を求める
 - 関連 ADR（commit `dc888f6`、`docs/design/datetime-scalar-functions.md`）。`TIMESTAMPTZ` 非対応・`DATE` 入力の暗黙昇格・`EXTRACT` の既定列名差分が既知の差分
 - distinct from `mssql` / `drizzle` / `supabase`: fandhe-db 内部の日時関数実装であり、SQL Server の `DATEPART` / `DATETRUNC` や PostgreSQL 本体とは一部挙動が異なる
