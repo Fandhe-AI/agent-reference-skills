@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型
 - 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の 12 カテゴリ（ページ数は下記ツリー）
+- 収録済み（ガイド）: Amazon S3 User Guide の 12 カテゴリ
 - 未収録: `s3-outposts:` の IAM、S3 User Guide の残り
 
 参照本文は英語。
@@ -22,7 +22,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control
 ```text
 skills/aws-s3/
   SKILL.md
-  LICENSE.md                 # ライセンス
+  LICENSE.md
   references/
     overview/                # 概要・入門（README + 20）
     working-with-general-purpose-buckets/  # 汎用バケット（README + 25）
@@ -35,7 +35,7 @@ skills/aws-s3/
     directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・PutRows（README + 16）
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
-    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 28）
+    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
@@ -76,8 +76,8 @@ skills/aws-s3/
 | Iceberg V3、S3 Tables のレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [directly-ingest-data-into-s3-tables](references/directly-ingest-data-into-s3-tables/README.md) |
 | S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [security-for-s3-tables](references/security-for-s3-tables/README.md) |
 | S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
-| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
-| S3 系 API の収録モデル（s3 / s3-control / s3files / s3tables / s3vectors）の索引 | api | [api](references/api/README.md) |
+| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
+| S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |
 | CreateFileSystem / CreateMountTarget / CreateAccessPoint / PutFileSystemPolicy（S3 Files）の入出力・エラー・型 | api (s3files) | [s3files](references/api/s3files/README.md) |
