@@ -13,7 +13,7 @@
 #   - リポジトリ設定変更も無条件 deny（読み取りは許可）: gh api による rulesets・branches/<b>/protection への書き込み（明示の PUT/PATCH/POST/DELETE、またはフィールド指定による暗黙の POST）/ repos/<o>/<r> 本体への明示の書き込み / GraphQL の ruleset・branch protection・updateRepository・deleteRepository・(un)archiveRepository mutation / gh repo edit・rename・archive・unarchive・delete。
 #     機械的に deny するのはここまで。variables・secrets・actions permissions・collaborators・hooks・environments 等の設定変更はプロンプト（REPO_SETTINGS_POLICY）上の禁止のみ
 #   - jq 不在・stdin パース失敗等の異常時は deny（fail-closed）。ただし stdin に文字列 "agent_id" が現れない入力（main スレッド）は jq 不在でも許可する（jq 不在環境で main スレッドをロックアウトしないための入口判定）
-#   - 上記以外（gh pr comment "@cursor review"・読み取り系等）は許可（出力なし exit 0）
+#   - 上記以外（gh pr comment <番号> --body "<定型の報告>"・読み取り系等）は許可（出力なし exit 0）
 # サブコマンド判定の設計（トークン化 + 語順部分列一致）:
 #   1. 正規化済みコマンド全体（norm）から、`-` で始まるトークン（フラグ。値の有無を問わず）をすべて除去したトークン列（all_nf）を作る。フラグ名を列挙する方式は gh が新設するグローバルオプションに追従できず、「フラグと次の値トークン」を削る方式は `gh --version pr merge` の本物のサブコマンド語を値と誤認して見逃す（fail-open）ため採らない。孤立して残る値トークンは、順序判定では over-deny 側にしか働かない
 #   2. all_nf に「gh」→「pr」→「merge」（または「gh」→「api」等）がこの順序で（連続でなくてよい）現れるかを判定する。`gh -R o/r pr merge` のようにグローバルオプションを挟む迂回を防ぐ。`--approve` はフラグなので all_nf に残らず、「gh」→「pr」→「review」の順序判定は all_nf、`--approve` の有無はフラグ除去前の norm で行う
@@ -571,5 +571,5 @@ if contains_subsequence "$all_nf" gh extension \
   deny "subagent からの gh extension は禁止（拡張経由のマージ迂回を防ぐ）"
 fi
 
-# マージ系以外のコマンド（gh pr comment による催促・読み取り系等）は許可
+# マージ系以外のコマンド（gh pr comment・読み取り系等）は許可
 allow_exit

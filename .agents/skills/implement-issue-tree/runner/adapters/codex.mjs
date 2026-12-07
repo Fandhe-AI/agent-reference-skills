@@ -173,7 +173,7 @@ const COMMON_WRITE = ['objects', 'refs', 'logs', 'packed-refs', 'packed-refs.loc
 export function worktreeGit(mainRoot, worktreeGitdir) {
   if (worktreeGitdir === null || worktreeGitdir === undefined) return null
   // メイン worktree の realpath を基準にする（agent-host の verifyWorktreeGitdir が返す realpath の gitdir と同じ基準。
-  // mainRoot の途中の symlink で正しい gitdir を拒まないように。PR #851 の Bugbot）。.git/worktrees 自体は解決しない
+  // mainRoot の途中の symlink で正しい gitdir を拒まないように。PR #851 のレビュー指摘）。.git/worktrees 自体は解決しない
   // （外を指す symlink なら直下と見なさない）
   let root
   try { root = realpathSync(mainRoot) } catch { root = mainRoot }

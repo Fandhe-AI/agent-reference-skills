@@ -228,7 +228,7 @@ extract_parent_url() {
   local out rc=0
   # 空応答（空白のみ含む）は jq に渡す前に拒否する。jq -e の「入力なし → exit 4」は版に依存し、
   # jq 1.6（Ubuntu 22.04 既定）では exit 0 で空出力になり、親なし（孤児）と区別できなくなる
-  # （cursor[bot] Medium 指摘 PR #488）。
+  # （レビュー指摘（Medium） PR #488）。
   if [[ -z "${json//[[:space:]]/}" ]]; then
     echo "エラー: ${label}の応答が空（gh api は成功終了したが本文なし）。親なし（孤児）とは区別し、状態不明として扱う" >&2
     return 1
@@ -253,12 +253,12 @@ extract_parent_url() {
 # （補償 POST 前の孤児観測の安定確認 / 補償 POST 失敗直後の確認 / 実測で既に旧親配下だった
 # 場合の確認 / 新親への偽陰性確認）で同一ロジックが必要になるため共通化した。孤児観測の
 # 安定確認は expected="" を渡すことで「2 回連続で親なしが観測できるか」を同じ関数で判定
-# する（cursor[bot] Medium 指摘「Orphan restore skips stability check」）。期待どおりで
+# する（レビュー指摘（Medium）「Orphan restore skips stability check」）。期待どおりで
 # 安定確認できれば戻り値 0（stdout 出力なし）。
 # 期待値とは異なるが実測が本来の新親 #NEW_PARENT だった場合は、新親を期待値として同じ
 # 手順をもう 1 回通し、2 回連続で新親配下が観測できたときにだけ戻り値 2 とし、情報行のみ
 # stderr へ出す（呼び出し元はこれを「元の POST が偽陰性で実際には成功していた」ことを
-# 意味する成功終端として扱う。cursor[bot] Medium 指摘 PR #391 — 旧親への復旧確認・偽陰性
+# 意味する成功終端として扱う。レビュー指摘（Medium） PR #391 — 旧親への復旧確認・偽陰性
 # 確認のいずれでも、実測が新親であることを第三者による割り込みと誤ラベルしていた）。
 # 新親側の再確認が一致しない・再取得に失敗した場合は成功へ倒さず戻り値 1（状態不明）とする
 # （Issue #482。新親の初観測 1 回だけで reassigned を確定していた非対称の是正）。
@@ -295,7 +295,7 @@ confirm_stable_parent() {
     cat "${GH_ERR_FILE}" >&2
     return 1
   fi
-  # 同一リポジトリ判定は「親の存在判定」から分離する（cursor[bot] Medium 指摘 PR #391。
+  # 同一リポジトリ判定は「親の存在判定」から分離する（レビュー指摘（Medium） PR #391。
   # cross-repo 判定時のみ recheck_parent を空にすると、実際には別リポジトリの
   # 第三者親配下にあるのに「実測 parent=なし」＝孤児と誤報する）
   local recheck_parent_url recheck_parent recheck_same_repo=1
@@ -609,14 +609,14 @@ recover_after_post_failure() {
     # 1 回の読み取りだけでは DELETE/POST の反映遅延による過渡状態を見ている可能性を
     # 排除できず、他の分岐（新親偽陰性確認・旧親配下の再確認）は書き込み前に必ず
     # confirm_stable_parent で安定確認しているのに対し、ここだけは単発の観測を信頼して
-    # 即座に補償 POST という書き込みを実行していた（cursor[bot] Medium 指摘「Orphan
+    # 即座に補償 POST という書き込みを実行していた（レビュー指摘（Medium）「Orphan
     # restore skips stability check」）。expected="" は「親なし（孤児）」を表し、
     # confirm_stable_parent は 2 回連続で親なしが観測できて初めて 0 を返す
     local orc_rc=0
     confirm_stable_parent "孤児観測の安定確認（補償 POST 前）" "" || orc_rc=$?
     if [[ "${orc_rc}" -eq 2 ]]; then
       # 安定確認中に本来の新親 #NEW_PARENT への遅延反映が見えた（元の POST の偽陰性が
-      # ここで確定した。cursor[bot] Medium 指摘 PR #391 と同種の経路）
+      # ここで確定した。レビュー指摘（Medium） PR #391 と同種の経路）
       emit_result "reassigned" "${CURRENT_PARENT}"
       exit 0
     elif [[ "${orc_rc}" -ne 0 ]]; then
@@ -637,7 +637,7 @@ recover_after_post_failure() {
       echo "${COMP_POST_OUT}" >&2
       # 補償 POST が失敗したことだけを根拠に「孤児のまま」と断定しない。失敗している間に
       # 第三者が別の親を設定した可能性があるため、実状態を再取得してから正確な内容を
-      # 報告する（cursor[bot] Medium 指摘 PR #391。再取得自体が失敗した場合は状態不明の
+      # 報告する（レビュー指摘（Medium） PR #391。再取得自体が失敗した場合は状態不明の
       # まま孤児と断定せず reason=compensation-post-failed のみで終端する）
       if COMP_FAIL_JSON=$(gh api "repos/${REPO_PATH}/issues/${ISSUE}" 2>"${GH_ERR_FILE}"); then
         # リポジトリ一致は「同一リポジトリの親か」の判定にのみ使い、「親が存在するか」の
@@ -670,7 +670,7 @@ recover_after_post_failure() {
           # 補償 POST はエラー応答だったが、実測では本来の新親 #NEW_PARENT に既に付いている。
           # これは元の POST（新親への付け替え）が偽陰性で実際には成功していたことを意味し、
           # 第三者の割り込みではない。下の third-party-parent 分岐で誤ラベルしないよう、
-          # 先にこの成功ケースを判定する（cursor[bot] Medium 指摘 PR #391 「New parent
+          # 先にこの成功ケースを判定する（レビュー指摘（Medium） PR #391 「New parent
           # misread as failure」）。1 回の読み取りだけでは過渡状態の可能性を排除できないため
           # 共通関数で再確認してから確定する
           echo "情報: 旧親 #${CURRENT_PARENT} への補償復旧 POST はエラー応答だったが、実測では本来の新親 #${NEW_PARENT} に既に付いていた（元の POST が偽陰性だった可能性。反映遅延を考慮し再確認する）" >&2
@@ -687,7 +687,7 @@ recover_after_post_failure() {
           # 補償 POST はエラー応答だったが、実測では既に旧親 #CURRENT_PARENT 配下にある
           # （応答が偽陰性だった、または反映が追いついた）。この場合を third-party-parent
           # として報告すると、実際には承認済みの復旧が成立しているのに誤って部分変更・
-          # 要確認扱いにしてしまう（cursor[bot] Medium 指摘 PR #391 の逆方向ケース）。
+          # 要確認扱いにしてしまう（レビュー指摘（Medium） PR #391 の逆方向ケース）。
           # ただしこの 1 回の読み取りだけでは、DELETE の反映が遅延しているだけの過渡状態を
           # 見ている可能性を排除できない。その場合、少し後には実際に孤児化するにも
           # かかわらずここで「復旧済み」と確定させると誤報になる（codex-review P1 指摘
@@ -701,7 +701,7 @@ recover_after_post_failure() {
             exit 10
           elif [[ "${cfp_rc}" -eq 2 ]]; then
             # 反映遅延の再確認で、実は本来の新親 #NEW_PARENT に付いていたことが判明した
-            # （元の POST の偽陰性がここで初めて見える経路。cursor[bot] Medium 指摘 PR #391）
+            # （元の POST の偽陰性がここで初めて見える経路。レビュー指摘（Medium） PR #391）
             emit_result "reassigned" "${CURRENT_PARENT}"
             exit 0
           fi
@@ -725,7 +725,7 @@ recover_after_post_failure() {
       fi
       # 再取得自体が失敗した場合、孤児か否かを一切測定できていない。この分岐を
       # reason=compensation-post-failed で終端すると、呼び出し元が「親子関係を
-      # 確認済みの孤児」と誤認しうる（cursor[bot] Medium 指摘 PR #391）。
+      # 確認済みの孤児」と誤認しうる（レビュー指摘（Medium） PR #391）。
       # 上の JSON 解析失敗パスと同じ reason=recovery-state-unknown に統一する
       echo "エラー: 補償復旧 POST 失敗後の実状態再取得にも失敗した。#${ISSUE} が孤児のままかは未確認" >&2
       cat "${GH_ERR_FILE}" >&2
@@ -741,7 +741,7 @@ recover_after_post_failure() {
       echo "reason=recovery-state-unknown" >&2
       exit 8
     fi
-    # 同一リポジトリ判定は「親の存在判定」から分離する（cursor[bot] Medium 指摘 PR #391。
+    # 同一リポジトリ判定は「親の存在判定」から分離する（レビュー指摘（Medium） PR #391。
     # comp_fail_parent と同じ欠陥がここにもあった: cross-repo 判定時のみ rv_parent を
     # 空にすると、実際には別リポジトリの第三者親配下にあるのに「実測 parent=なし」と
     # 誤報し、孤児と紐付いていない状態を「孤児」として報告してしまう）
@@ -770,7 +770,7 @@ recover_after_post_failure() {
       # 補償 POST は成功応答だったが、事後確認では旧親ではなく本来の新親 #NEW_PARENT に
       # 付いていた。旧親への補償 POST と競合するタイミングで、元の POST の偽陰性が遅れて
       # 反映された可能性がある。第三者の割り込みではなく本来の目的が達成された状態のため、
-      # third-party 誤ラベルを避けて成功終端する（cursor[bot] Medium 指摘 PR #391）。
+      # third-party 誤ラベルを避けて成功終端する（レビュー指摘（Medium） PR #391）。
       # ただしこの 1 回の読み取りだけでは反映遅延による過渡状態を排除できないため、他の
       # 成功判定経路と同様に共通関数で安定確認してから確定する（codex-review P1 指摘
       # PR #391。CI 失敗の直接原因）
@@ -831,7 +831,7 @@ recover_after_post_failure() {
     confirm_stable_parent "反映遅延を考慮した再確認" "${CURRENT_PARENT}" || sop_rc=$?
     if [[ "${sop_rc}" -eq 2 ]]; then
       # 再確認で、実は本来の新親 #NEW_PARENT に付いていたことが判明した（元の POST の
-      # 偽陰性がここで初めて見える経路。cursor[bot] Medium 指摘 PR #391）
+      # 偽陰性がここで初めて見える経路。レビュー指摘（Medium） PR #391）
       emit_result "reassigned" "${CURRENT_PARENT}"
       exit 0
     elif [[ "${sop_rc}" -ne 0 ]]; then

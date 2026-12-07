@@ -3,7 +3,7 @@
 # （起票は GraphQL の createIssue を alias で並べたバッチ。REST の issue 作成へは切り替えない）
 #
 # 呼び出し元: skills/create-issue-tree/SKILL.md Step 5（入力の spec は Step 4 でエージェントがファイル作成で書く）。
-# 紐付けは GraphQL の addSubIssue を alias で並べたバッチ。node id は番号から GraphQL で引く（database id の取得は不要）。
+# 紐付けは GraphQL の addSubIssue を 1 リクエストに 1 組ずつ spec の順に送る。node id は番号から GraphQL で引く（database id の取得は不要）。
 # 役割: 題名・本文を JSON から読み、シェルで再評価せず（`$(...)` や heredoc の終端を踏ませず）、jq が組み立てた GraphQL の
 #       variables（一時ファイル）で渡す。依存は複数書け、番号やフラグはスクリプト内で完結する。
 #
@@ -63,13 +63,11 @@
 #         同じバッチにある・10 件に達するたびに区切って、1 リクエストの mutation（alias i<添字>）で作る。応答は alias ごとに記録する。
 #         紐付け: 全件を作ってから、番号 → node id と親の sub-issues を GraphQL で 25 件ずつまとめて読み、3 段を下から順に送る。
 #         段 A: sub → child、段 B: child → Phase 親、段 C: Phase 親 → ルート（新設した Phase 親が子の無いまま実装候補に
-#         ならないように）。各段は spec の順に 10 件ずつ 1 リクエストへまとめ、段をまたいで 1 リクエストに混ぜない
-#         （alias が失敗の後ろも続いても、sub の揃わない child が Phase 親へ紐付かない）。紐付け済みの組は送らず、
-#         確認できない組が 1 つでもあれば後続のリクエストも次の段も送らずに exit 3 で止まる。
-#         順序: 1 リクエスト内の alias は GraphQL 仕様の serial execution に従い spec の順に実行される前提（実物は未検証）。
-#         部分失敗で親の sub-issues が spec の順の先頭からの並びでなくなったら、自動の並べ替え（reprioritizeSubIssue）は
-#         使わず、親の番号と並びを出して exit 3 で止める（外してから再実行する）。紐付けは状態ファイルに記録しない
-#         （再実行は親の sub-issues の読み取りで判断する）。
+#         ならないように）。各段は spec の順に 1 組ずつ 1 リクエストで送り、段をまたいで混ぜない。
+#         紐付け済みの組は送らず、確認できない組が出たら後続の組も次の段も送らずに exit 3 で止まる（紐付く組は常に
+#         spec の順の先頭からの並びで、再実行は失敗した組から続ける）。親の sub-issues が spec の順の先頭からの並びでない
+#         （人の手で崩れた等）ときは、自動の並べ替え（reprioritizeSubIssue）は使わず、親の番号と並びを出して exit 3 で止める
+#         （外してから再実行する）。紐付けは状態ファイルに記録しない（再実行は親の sub-issues の読み取りで判断する）。
 #
 # 状態ファイル（JSON Lines。1 行目はヘッダ
 #   {"v":3,"root":n,"phase":"N","milestone":"<確定した milestone。無ければ空>","repo":"<host>/<owner>/<repo>"}、
@@ -94,7 +92,7 @@
 #   - 題名・本文はシェルで再評価しない（jq が GraphQL の variables として一時ファイルへ直接書き、gh へは --input で渡す。
 #     query は整数の添字と固定の文字列だけ）。node id はリポジトリ・ラベルの照合に通ったものだけを使う（実物は未検証の
 #     限界: Repository.label(name:) の大小の扱い・部分的な errors での gh の終了コードと出力・1 リクエスト内の mutation が
-#     失敗の後ろも続くこと・alias の実行順。どれも外れれば exit 3 で止まる）。milestone の node id は存在確認の REST 一覧の node_id を使う。
+#     失敗の後ろも続くこと（作成の alias の実行順を含む）。どれも外れれば exit 3 で止まる）。milestone の node id は存在確認の REST 一覧の node_id を使う。
 #   - 依存は `## 前提` 節を本文の末尾に足して行頭 `- #N` で全件書く。番号は状態ファイルに記録した検証済みの番号
 #     （depends_on のパスで引く）と depends_on_issues だけから組み立てる。本文のコードフェンス・HTML コメントが閉じていない spec と、implement-issue-tree が本文から
 #     依存として拾う表現（依存の見出し・`Depends on #N`・兄弟のタスク ID の完了後・前の工程 等）を持つ spec は拒否する。
@@ -160,16 +158,16 @@
 # ときは、番号のある要素をすぐ記録し、記録できなかった要素の分だけ出す）:
 #   - 番号が分かる追記の失敗: 作った issue の番号入りの行を（残りの要素の分も）出す。書けない原因を直し、状態ファイルの
 #     末尾の書きかけの行（最後の改行より後ろ）を消してからその行を足し、再実行する。
-#   - 番号が分からない失敗（alias の errors・応答の喪失・番号の抽出の失敗。応答の喪失は何も足さずの再実行でも照合される）: "number":0 の行を出す。実物を確かめ、作られていれば 0 を
+#   - 番号が分からない失敗（alias の errors・応答の喪失・番号の抽出の失敗。errors 以外は何も足さずの再実行でも照合される）: "number":0 の行を出す。実物を確かめ、作られていれば 0 を
 #     その番号に置き換えて足し、作られていなければ何も足さずに再実行する（0 のまま足すと解析できない行として止まる。
 #     別の要素の番号・無関係な issue の番号を書くと、再実行が上の照合で止まる）。
 # 応答の喪失と rate limit: バッチを送る直前に、送るキーを <状態ファイル>.inflight（JSON 1 個。状態ファイルの形式は変えない）へ
-#   書く。応答を得られなかった（lost）・rate limit を受けた・番号は分かったが追記できなかった要素のキーだけを残し、全件を
+#   書く。応答を得られなかった（lost）・alias が null で errors が無い（unknown）・rate limit を受けた・番号は分かったが追記できなかった要素のキーだけを残し、全件を
 #   記録したら消す。再実行は送り直す前に、送ってから 30 秒の猶予を置いて、記録の floor（送る前に読んだ最新の issue 番号。全件を記録したバッチの最大の番号まで進める）より
 #   新しい issue を新しい順に 50 件ずつ最大 10 ページ走査し、本文 1 行目の起票マーカーと題名が一致する issue を探す。候補 0 件は
 #   未作成として送る・1 件は作成済みとして記録する・それ以外（複数・別のキーで記録済み・走査が上限・取得の失敗・応答の崩れ）は
-#   送らずに exit 3 で止まる（記録は残す）。照合の対象は応答の無いバッチと rate limit の要素だけで、alias の errors と
-#   issue:null は照合しない（再実行で作り直す。下の限界）。rate limit（429、403 の retry-after・x-ratelimit-remaining: 0・
+#   送らずに exit 3 で止まる（記録は残す）。照合の対象は応答の無いバッチ・alias が null で errors が無い要素・rate limit の要素で、alias の errors
+#   は照合しない（再実行で作り直す。下の限界）。rate limit（429、403 の retry-after・x-ratelimit-remaining: 0・
 #   message、alias の type RATE_LIMITED）は retry-after → reset → 60 秒から倍々の秒数を、1 バッチ 5 回・合計 900 秒まで中断できる
 #   sleep で待ち、照合してから未作成の要素だけを送り直す。超えるなら待たずに exit 3。
 #   .inflight は送った要素ごとの spec（elems）も持つ。照合で 1 件だけ見つかった候補は、elems と今の spec が同じで、状態ファイルの
@@ -181,7 +179,7 @@
 #   出していれば alias ごとに番号を取り出して状態ファイルへ記録し、記録したことを stderr に書いて終える（記録できなければ
 #   番号入りの行を出す）。gh も止められて応答が無ければ、バッチの全要素について上と同じ "number":0 の行と案内を出し、
 #   .inflight を残す（再実行が照合する）。rate limit の待ちの最中なら、待っている要素の行を出して終える。
-# 既知の限界: alias の errors・issue:null の要素を記録せずに再実行すると、同じ要素をもう一度作り、先に作られた issue はどこにも紐付かないまま残る
+# 既知の限界: alias の errors の要素を記録せずに再実行すると、同じ要素をもう一度作り、先に作られた issue はどこにも紐付かないまま残る
 #   （ルートから辿れないので implement-issue-tree の対象にはならない。見つけたら閉じる）。issue の作成が成功してから
 #   追記するまでの間にプロセスが trap を通らずに落ちた場合（SIGKILL 等）は stderr の行が出ないが、.inflight が残れば再実行が照合する。
 #   SIGKILL 等で trap が動かずに終わるとロックが残る（次の実行が exit 1 で知らせるので、実行中でないことを確かめて消す）。
@@ -808,7 +806,7 @@ def rlreq: (.body | fromjson? // null) as $b
 
 # バッチの応答（OUT_FILE）を alias ごとに解釈し、CUR_KEYS の並びに 1 行ずつ出す:
 #   ok <番号> / rl（rate limit。alias の type RATE_LIMITED は path の無いものを番号の無い全 alias に適用）/ err <文言> /
-#   unknown（data はあるが issue も errors も無い）/ lost（data のオブジェクトが無い・JSON でない・行数が合わない = 応答を得られていない）
+#   unknown（data はあるが issue も errors も無い。settle_batch は lost と同じく照合へ回す）/ lost（data のオブジェクトが無い・JSON でない・行数が合わない = 応答を得られていない）
 # 終了コードでは捨てない（部分的な errors でも gh は data を出したまま非ゼロで終わる想定。実物は未検証）
 batch_results() {
   local cnt="$1" res i
@@ -883,7 +881,7 @@ wait_for_grace() {
 
 # 送信したバッチ（CUR_KEYS）の応答を alias ごとに状態ファイルへ記録する（番号のある要素はすぐ記録し、無い要素は報告だけ）。
 # 全件を記録できたら 0。rate limit の要素は SETTLE_RL_KEYS に集め（報告せず、待って照合する）、それ以外の未確定があれば SETTLE_BAD=1。
-# lost・rate limit・追記に失敗した要素は ${INFLIGHT} に残し（無ければ消す）、再実行が照合する。errors と issue:null は残さない。
+# lost・unknown（alias が null で errors が無い）・rate limit・追記に失敗した要素は ${INFLIGHT} に残し（無ければ消す）、再実行が照合する。alias の errors は残さない。
 # $1 は報告の接頭辞。die は使わない（on_signal からも呼ぶので終了コードを置き換えない）
 settle_batch() {
   local why="$1" cnt i key res kind rest line append_ok=1 bad=0 res_line keep=''
@@ -926,14 +924,10 @@ settle_batch() {
         printf 'GitHub の応答（%s）: %s\n' "${key}" "${rest}" >&2
         report_unknown_number "${key}" "${why}${key} の issue 作成が失敗しました（GitHub の応答の errors）。失敗の応答でも作られていることがある。"
         ;;
-      lost)
+      *)
         bad=1
         keep="${keep} ${key}"
         report_unknown_number "${key}" "${why}${key} の issue 番号を作成の応答から取り出せません。作られたかは分からない。" lost
-        ;;
-      *)
-        bad=1
-        report_unknown_number "${key}" "${why}${key} の issue 番号を作成の応答から取り出せません。作られたかは分からない。"
         ;;
     esac
   done
@@ -1083,7 +1077,7 @@ reconcile_keys() {
         report_unknown_number "${k}" "照合: ${k} の候補 #${a} を作成済みと記録できません（${adopt_why}）。送らずに止めます。候補が実際に ${k} の issue なら、実物を spec に合わせる（開き直す・ラベル・前提を戻す）か spec を送信時のものに戻してから再実行する。"
       elif [[ "${taken}" == 0 && -n "${line}" ]] && printf '%s\n' "${line}" >>"${STATE}"; then
         STATE_EXISTS=1
-        echo "照合: ${k} → #${a}（応答を得られなかったバッチで作成済みと確認し、記録した）"
+        echo "照合: ${k} → #${a}（前回の送信で作成済みと確認し、記録した）"
       else
         unknown=1
         report_unknown_number "${k}" "照合: ${k} の候補 #${a} を記録できません（別の要素に記録済みの番号・状態ファイルへ追記できない等）。送らずに止めます。"
@@ -1452,7 +1446,8 @@ BATCH_MAX=10
 # 照合し、食い違えば issue を作らずに止める（Repository.label(name:) が大小を区別せず引けるかは実物で未確認。引けなければ
 # null で止まる）。latest は照合の下限（floor）: これから作る issue の番号は必ずこれより大きい（issue が無ければ 0）。
 # 削除・アクセス不可の issue は nodes に null で現れ得るので、null は飛ばして最新の実在の番号を floor にする（先頭が null でも
-# 5 件先まで見るので floor が 0 へ落ちにくい。5 件とも null なら 0）
+# 5 件先まで見るので floor が 0 へ落ちにくい）。nodes が空でなく全要素が null なら下限を決められないので、issue を作らずに
+# exit 3 で止める（空配列＝issue が 1 件も無いときだけ 0）
 ID_QUERY='query($login:String!,$name:String!,$phase:String!,$human:String!){repository(owner:$login,name:$name){id nameWithOwner phase:label(name:$phase){id name} human:label(name:$human){id name} latest:issues(first:5,states:[OPEN,CLOSED],orderBy:{field:CREATED_AT,direction:DESC}){nodes{number}}}}'
 REPO_ID=''
 PHASE_LABEL_ID=''
@@ -1470,8 +1465,11 @@ load_ids() {
       elif $needhuman > 0 and (($r.human | type) != "object" or (($r.human.name // "" | ascii_downcase) != $human) or ($r.human.id | type) != "string") then error("human")
       elif ($r.latest | type) != "object" or ($r.latest.nodes | type) != "array" or ($r.latest.nodes | length) > 5
         or ($r.latest.nodes | any(.[]; (. != null) and ((type != "object") or ((.number | type) != "number") or ((.number | tostring | test("^[1-9][0-9]*$")) | not)))) then error("latest")
+      elif ($r.latest.nodes | length) > 0 and ($r.latest.nodes | all(.[]; . == null)) then "null-only"
       else [$r.id, $r.phase.id, (if $needhuman > 0 then $r.human.id else "" end), (([$r.latest.nodes[] | select(. != null)][0].number // 0) | tostring)] | join("|") end') \
     || die 3 "node id の応答が対象リポジトリ ${REPO_SLUG}・ラベルと一致しません（応答の形の崩れ）。issue は作っていません。"
+  [[ "${parsed}" != null-only ]] \
+    || die 3 "対象リポジトリ ${REPO_SLUG} の直近の issue（最大 5 件）がすべて null（削除・アクセス不可）で、照合の下限を決められません。issue は作っていません。gh issue list --repo ${REPO_HOST}/${REPO_SLUG} --state all --limit 5 で直近の issue が読めるか（認証・権限）を確かめ、読める issue が最新になってから同じ spec と状態ファイルで再実行してください。そのまま再実行しても同じく止まります。"
   IFS='|' read -r REPO_ID PHASE_LABEL_ID HUMAN_LABEL_ID INFLIGHT_FLOOR <<<"${parsed}"
   [[ "${REPO_ID}" =~ ^[A-Za-z0-9_=+/-]+$ && "${PHASE_LABEL_ID}" =~ ^[A-Za-z0-9_=+/-]+$ ]] \
     || die 3 "node id の形が不正です。issue は作っていません。"
@@ -1614,8 +1612,9 @@ create_all() {
   if [[ ${#BATCH_KEYS[@]} -gt 0 ]]; then send_batch "${BATCH_KEYS[@]}"; fi
 }
 
-# ---- 紐付け（GraphQL の addSubIssue のバッチ）----
-LINK_BATCH_MAX=10
+# ---- 紐付け（GraphQL の addSubIssue。1 リクエスト 1 組）----
+# 同じ親への組が 1 リクエストに並ぶと、途中の組の失敗の後ろの組が先に紐付き並びが崩れるので 1 組ずつ送る
+LINK_BATCH_MAX=1
 LOOKUP_MAX=25
 # 番号 → node id と、親の番号 → その sub-issues の番号（対象リポジトリのものだけ・並び順どおり）。どちらも JSON の連想配列
 NODE_IDS='{}'
@@ -1679,7 +1678,7 @@ check_link_order() {
     || die 3 "sub-issues の並びを検査できません。"
   if [[ -n "${bad}" ]]; then
     printf '%s\n' "${bad}" >&2
-    die 3 "親の sub-issues が spec の順の先頭からの並びになっていません（途中の紐付けの失敗の後で後ろの組だけが紐付いた等）。自動では並べ替えません。spec で後ろにある紐付け済みの要素を GitHub の画面で親から外してから、同じ spec と状態ファイルで再実行する。"
+    die 3 "親の sub-issues が spec の順の先頭からの並びになっていません（旧版で止まったツリー・人の手による並びの崩れ等）。自動では並べ替えません。spec で後ろにある紐付け済みの要素を GitHub の画面で親から外してから、同じ spec と状態ファイルで再実行する。"
   fi
 }
 

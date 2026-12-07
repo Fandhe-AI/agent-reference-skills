@@ -49,6 +49,10 @@ trim_awk_selftest() {
     out="$(printf '%s' "$2" | LC_ALL=C awk -v mode=strip -v name="$1" -f "${awkf}")" || return 1
     [[ "${out}" == "$3" ]]
   }
+  _rt() {
+    out="$(printf '%s' "$2" | LC_ALL=C awk -v mode=rtdoc -v name="$1" -f "${awkf}")" || return 1
+    [[ "${out}" == "$3" ]]
+  }
   _st t.js $'// c\nx\n' 'x' &&
   _st t.js $'/* a\n b */\nx\n/* y */ z();\n' $'x\n/* y */ z();' &&
   _st t.py $'# c\nx = 1\n' 'x = 1' &&
@@ -56,5 +60,7 @@ trim_awk_selftest() {
   _st t.sh $'cat <<EOF\n# in\nEOF\n# c\nx\n' $'cat <<EOF\n# in\nEOF\nx' &&
   _st t.js $'a = `\n// in\n`\n// c\nb\n' $'a = `\n// in\n`\nb' &&
   _st t.rs $'/// a\n/// ```\n/// x\n/// ```\nfn f() {}\n' $'/// ```\n/// x\n/// ```\nfn f() {}' &&
-  _st t.js $'// eslint-disable-next-line\n// c\nx\n' $'// eslint-disable-next-line\nx'
+  _st t.js $'// eslint-disable-next-line\n// c\nx\n' $'// eslint-disable-next-line\nx' &&
+  _rt t.py $'import typer\ndef f():\n    """d"""\n    return 1\n' '    """d"""' &&
+  _rt t.py $'def f():\n    """d"""\n    return 1\n' ''
 }

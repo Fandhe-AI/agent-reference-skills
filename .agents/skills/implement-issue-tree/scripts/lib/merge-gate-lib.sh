@@ -260,16 +260,15 @@ mg_checks_counts() {
     else error("states") end'
 }
 
-# 外部チェック App 1 件の判定。$1 = cursor（レビュー到着 + 否定的 state なし）か other（check-run が合格、0 件ならレビューで代替）、
-# $2 = その App の check-run の結論（無ければ状態）の配列、$3 = その App の [bot] が HEAD sha に付けたレビュー state の配列。
-# 結果: ok / not-green（check-run が不合格・未完了）/ missing（合格の根拠が無い）
+# 外部チェック App 1 件の判定（check-run が全件合格、0 件ならレビューで代替。どちらでも HEAD への CHANGES_REQUESTED は止める）。
+# $1 = その App の check-run の結論（無ければ状態）の配列、$2 = その App の [bot] が HEAD sha に付けたレビュー state の配列。
+# 結果: ok / not-green（check-run が不合格・未完了）/ missing（合格の根拠が無い、または HEAD への CHANGES_REQUESTED がある）
 mg_external_verdict() {
-  jq -nr --arg kind "$1" --argjson cr "$2" --argjson rv "$3" '
+  jq -nr --argjson cr "$1" --argjson rv "$2" '
     def n(x): [$rv[] | select(. == x)] | length;
-    if $kind == "cursor" then
-      (if ($rv | length) == 0 or n("CHANGES_REQUESTED") > 0 then "missing" else "ok" end)
-    elif ($cr | length) >= 1 then
-      (if ([$cr[] | select(. != "success" and . != "neutral" and . != "skipped")] | length) > 0 then "not-green" else "ok" end)
+    if ($cr | length) >= 1 then
+      (if ([$cr[] | select(. != "success" and . != "neutral" and . != "skipped")] | length) > 0 then "not-green"
+        elif n("CHANGES_REQUESTED") >= 1 then "missing" else "ok" end)
     else
       (if n("APPROVED") >= 1 and n("CHANGES_REQUESTED") == 0 and n("COMMENTED") == 0 and n("PENDING") == 0 then "ok" else "missing" end)
     end'

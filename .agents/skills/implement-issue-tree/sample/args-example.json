@@ -3,8 +3,8 @@
   "_externalChecks": {
     "未指定": "構成が未確定。観測結果にかかわらず自動マージを停止し blocked で終端する",
     "[]": "「外部チェックを使用しない」と人間が確定。外部レビュー待機をスキップする",
-    "[{\"app\": \"cursor\", \"context\": \"<cursor の context>\"}]": "cursor[bot] のレビュー型 App を使う場合（Cursor Bugbot は 2026-12-07 に契約終了したため標準は []。cursor の slug の扱いは機能として残す）。HEAD sha に対する cursor[bot] レビュー到着をマージの必須条件とし、opt-in マージでは G0 が宣言 context + App ID の組（ruleset は context + integration_id、classic は context + app_id）の完全一致で required 化を照合する。複数 context は {\"app\": ..., \"contexts\": [...]} で宣言する",
-    "[\"cursor\"]（slug のみの旧形式）": "App は確定し監視・外部レビュー待機は動作するが、信頼済み context が未宣言のためクライアント側自動マージは fail-closed で停止する（autoMerge: true でもマージせず blocked 終端。下流 sync PR codex P0 変種 1）"
+    "[{\"app\": \"sonarcloud\", \"context\": \"SonarCloud Code Analysis\"}]": "外部チェック App を使う場合（使わない標準は []）。HEAD sha に対する check-run の合格をマージの必須条件とし（check-run が 0 件のときだけ APPROVED レビューで代替）、opt-in マージでは G0 が宣言 context + App ID の組（ruleset は context + integration_id、classic は context + app_id）の完全一致で required 化を照合する。複数 context は {\"app\": ..., \"contexts\": [...]} で宣言する",
+    "[\"sonarcloud\"]（slug のみの旧形式）": "App は確定し監視・外部レビュー待機は動作するが、信頼済み context が未宣言のためクライアント側自動マージは fail-closed で停止する（autoMerge: true でもマージせず blocked 終端。下流 sync PR codex P0 変種 1）"
   },
   "_orgWorkflows": {
     "未指定 / []": "宣言なし。組織（Organization）の ruleset が掛かる base は G0 で server-enforcement-missing として辞退する",

@@ -6,7 +6,8 @@
 #   変更ファイルの構文（py・sh・bash・js・mjs・cjs・rb・php）、削除行のディレクティブ・doctest・保護語
 # - 要目視に数えるもの: ソース以外の変更・構文検査の未実行・全行コメントのファイル・複数行文字列の疑い・削除行のセキュリティ語
 #   （行は `ファイル:行: 検出語` で列挙し、本文は出さない）・Ruby の % リテラル・
-#   .jsx/.tsx で JSX らしい行があるファイルの // 行の変更・C 系の行末 \ の // 行
+#   .jsx/.tsx で JSX らしい行があるファイルの // 行の変更・C 系の行末 \ の // 行・
+#   __doc__・typer・click・clap の印があるファイルの doc の変更
 # - 終了コード: 0 OK / 1 NG / 2 使い方の誤り・検査失敗 / 3 NG なし・要目視あり（OK とは言わない）。優先は 2 > 1 > 3 > 0
 # 限界: 照合は行頭記法による近似で、構文解析ではない。OK でも全差分を目視する。保証しないこと: references/trim-mode.md の一覧
 set -u
@@ -163,6 +164,11 @@ for f in "${mods[@]}"; do
     note_rev "${f}（構文検査が変更前でも失敗。検査不能）"; continue
   elif [ "${rn}" -eq 9 ]; then note_rev "${f}（構文検査を未実行。検査器が無い）"; continue
   fi
+  LC_ALL=C awk -v mode=rtdoc -v name="${f}" -f "${AWK}" "${base}" > "${tmp}/rb" || { note_fail "awk（rtdoc）が失敗: ${f}"; continue; }
+  LC_ALL=C awk -v mode=rtdoc -v name="${f}" -f "${AWK}" -- "${wf}" > "${tmp}/rn" || { note_fail "awk（rtdoc）が失敗: ${f}"; continue; }
+  cmp -s "${tmp}/rb" "${tmp}/rn"; rc=$?
+  if [ "${rc}" -gt 1 ]; then note_fail "cmp が失敗（rtdoc）: ${f}"; continue; fi
+  if [ "${rc}" -eq 1 ]; then note_rev "${f}（実行時に読まれる doc の変更。__doc__・typer・click・clap の印があるファイル。help・usage の出力が変わらないか確かめる）"; continue; fi
   multiline_hint "${ext}" "${base}"; rc=$?
   if [ "${rc}" -eq 0 ]; then note_rev "${f}（${hint_why}）"; continue
   elif [ "${rc}" -gt 1 ]; then note_fail "grep か awk が失敗: ${f}"; continue

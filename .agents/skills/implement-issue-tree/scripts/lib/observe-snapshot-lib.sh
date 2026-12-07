@@ -8,7 +8,7 @@
 #   GraphQL の列挙値（COMPLETED・SUCCESS など）は小文字へ直す。rollup の CheckRun は REST と同様に再実行の古い分も返すので、重複は写像の後で畳む
 # - 最新コミットの oid が headRefOid と一致しない応答は取得失敗（古い head のチェックを今の head のものとして数えない）。statusCheckRollup が null で oid が一致する場合だけチェック 0 件
 # - StatusContext の EXPECTED（未報告の必須 context）は REST の status / statuses に現れないので、写像から外す（REST と同じ件数・判定にそろえる）
-# - レビューの作者は GraphQL では Bot の login が `cursor` のように [bot] なしで返る。__typename が Bot で login が slug か slug[bot] のものだけを App の作者とみなす
+# - レビューの作者は GraphQL では Bot の login が `sonarcloud` のように [bot] なしで返る。__typename が Bot で login が slug か slug[bot] のものだけを App の作者とみなす
 # merge-gate.sh も同じ問い合わせで check-runs・statuses・reviews を取る（check_suite.id は --org-workflows と --aggregate-checks の照合用）。
 # 単体実行しない。run-verified.sh のハッシュ照合は scripts/lib/*.sh も対象。読み込み済み変数でのガードは置かない（環境から継承した変数で偽の関数が使われるのを防ぐ）。
 
