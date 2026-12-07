@@ -8,6 +8,8 @@ Clone a voice from a short reference clip (up to 120 seconds) and use it anywher
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
 # 1. Create the voice from a reference clip (max 120s).
 CREATE_RESPONSE=$(curl -s -X POST https://api.x.ai/v1/custom-voices \
@@ -26,7 +28,7 @@ echo "$CREATE_RESPONSE"
 VOICE_ID=$(echo "$CREATE_RESPONSE" | jq -r '.voice_id')
 
 # 2. Use the new voice for TTS.
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d "{
@@ -99,8 +101,10 @@ curl -X DELETE "https://api.x.ai/v1/custom-voices/nlbqfwie" \
 
 Using a custom voice (REST TTS):
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -201,6 +205,7 @@ asyncio.run(realtime_with_custom_voice("nlbqfwie"))
 - No minimum length, 120 s maximum; longer clips are rejected with `400`.
 - PATCH rules: field omitted = no change; `null` = clears the value; non-empty string = updates; `""` = rejected with `400`. To re-record, delete and create a new voice.
 - After deletion, requests for the same `voice_id` return `404` and TTS / Speech to Speech calls referencing it fail with an unknown-voice error.
+- Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.
 - Source: https://docs.grok.com/developers/model-capabilities/audio/custom-voices (retrieved 2026-12-07)
 
 ## Related

@@ -21,7 +21,7 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 - 出典: `docs.grok.com` の `.md` twin（`/developers/**`）。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/<path>` 形式
 - 現行のフラッグシップモデルは `grok-4.7`（`references/getting-started/models.md`・`grok-4-7.md` による。同ページに `grok-4.6` / `grok-4.5` / `grok-4.3` / `grok-4.20-*` の価格行もある）
 - テキスト生成は Responses API（`POST /v1/responses`）が推奨で、Chat Completions は legacy（`references/text/chat-completions-legacy.md`）
-- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う
+- `@grok/sdk` は pre-1.0 の experimental で、リファレンス側に具体的なバージョン番号の記載は無い（`references/sdk/overview.md` は exact version の pin を推奨）。Python の `xai-sdk` も同様に版数の記載は無い（`scripts/install-and-auth.md` にインストールコマンドのみ）。`references/sdk/` は `@grok/sdk` のみを扱う（`references/sdk/overview.md`・`scripts/install-and-auth.md` は後続 PR で投入）
 - モデル退役の移行: `references/getting-started/migration-may-15-retirement.md`、`migration-imagine-image-quality-nov-2.md`。リリースノートは `release-notes.md`（2024-11 から 2026-11 まで）
 - 対象外: cookbook（`docs.grok.com/cookbook/**`、examples 11 件と索引）はエンドツーエンドのアプリ例のため収録しない。API の使い方は `samples/` に API ドキュメント側の例から収録した
 

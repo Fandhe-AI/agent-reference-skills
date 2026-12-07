@@ -8,8 +8,10 @@ Convert text into spoken audio with a single API call (`POST https://api.x.ai/v1
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -69,10 +71,12 @@ curl -s https://api.x.ai/v1/tts/voices \
 
 ### Custom voices
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
 # Replace YOUR_VOICE_ID with your custom voice ID from the console
 # or the GET /v1/custom-voices endpoint.
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -87,9 +91,11 @@ curl -X POST https://api.x.ai/v1/tts \
 
 Example text: `So I walked in and [pause] there it was. [laugh] I honestly could not believe it! <whisper>It was a secret the whole time.</whisper> Pretty cool, right?`
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
 # Inline tags
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -100,7 +106,7 @@ curl -X POST https://api.x.ai/v1/tts \
   --output expressive.mp3
 
 # Wrapping tags
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -127,8 +133,10 @@ curl -X POST https://api.x.ai/v1/tts \
 
 ### Character-level timestamps
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -362,6 +370,7 @@ def generate_speech(text, language="en", voice_id="eve", max_retries=3):
 - Browser playback: proxy through your backend and play via `<audio>` or Web Audio; never call the TTS API directly from the browser. Gotchas: Safari returns `Infinity` for `audio.duration` on blob URLs (use `AudioContext.decodeAudioData()`); an `AudioContext` must be created or resumed in a user-gesture click handler on Safari; raw codecs (`pcm`, `mulaw`, `alaw`) are not playable in the browser (use `mp3` or `wav`; estimate duration from byte count); revoke blob URLs (`URL.revokeObjectURL`) to avoid leaks, delaying revocation for downloads.
 - Streaming TTS over WebSocket is documented in the streaming TTS page.
 - xAI Grok TTS API (`api.x.ai/v1/tts`); distinct from OpenAI `audio/speech` (openai-realtime-audio) and Gemini TTS (google-gemini-api).
+- Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.
 - Source: https://docs.grok.com/developers/model-capabilities/audio/text-to-speech (retrieved 2026-12-07)
 
 ## Related

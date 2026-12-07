@@ -48,8 +48,10 @@ asyncio.run(voice_agent())
 
 Convert text to spoken audio with a large roster of expressive voices, inline speech tags (laughter, whispers, pauses), and output formats from high-fidelity MP3 to telephony μ-law. Unary requests or WebSocket streaming.
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -75,6 +77,8 @@ curl -X POST https://api.x.ai/v1/stt \
 
 Clone a voice from a short reference clip, then use the resulting `voice_id` anywhere a built-in voice works:
 
+Adapted (not in the official docs): `curl` gets `-f` so an HTTP error body is not saved as the output file.
+
 ```bash
 # 1. Create a custom voice from a reference audio clip (max 120s).
 curl -X POST https://api.x.ai/v1/custom-voices \
@@ -86,7 +90,7 @@ curl -X POST https://api.x.ai/v1/custom-voices \
 # Response: { "voice_id": "nlbqfwie", ... }
 
 # 2. Use the custom voice for TTS.
-curl -X POST https://api.x.ai/v1/tts \
+curl -f -X POST https://api.x.ai/v1/tts \
   -H "Authorization: Bearer $XAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -99,11 +103,12 @@ curl -X POST https://api.x.ai/v1/tts \
 
 ## Notes
 
-- Voices: the Speech to Speech API and Text to Speech share the full set of built-in voices; each has its own personality and tone and all can speak every supported language. `eve` is the default. The voice roster itself is rendered dynamically on the official page and is listed in the Text to Speech page.
+- Voices: the Speech to Speech API and Text to Speech share the full set of built-in voices; each has its own personality and tone and all can speak every supported language. `eve` is the default. The voice roster itself is rendered dynamically on the official page and is not in the source text; list it with `GET /v1/tts/voices`.
 - The custom `voice_id` also works with the streaming TTS WebSocket and the Speech to Speech realtime API.
 - Demo apps: xai-cookbook examples (Web Agent, Twilio Phone Agent, WebRTC Agent, iOS Tester App) under https://github.com/xai-org/xai-cookbook/tree/main/examples; integrations: LiveKit, Pipecat, Voximplant.
 - Enterprise compliance & security (Zero Data Retention: audio processed in real time and never stored or used for training): SOC 2 Type II; HIPAA Eligible (BAA available); GDPR Compliant (data processing agreements and EU data residency options); data residency (regional processing); high availability (multi-region, custom SLAs for enterprise); SAML SSO, role-based access, and audit logging.
 - xAI Grok Voice API (`api.x.ai`); distinct from the OpenAI Realtime API (openai-realtime-audio) and Gemini Live API (google-gemini-api).
+- Adapted from the official docs: `-f` is added to the `curl` commands that write the response to a file with `--output`, so an HTTP error (for example `401` or `429`) makes `curl` fail instead of saving the JSON error body under an audio or document file name.
 - Source: https://docs.grok.com/developers/model-capabilities/audio/voice (retrieved 2026-12-07)
 
 ## Related

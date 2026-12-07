@@ -316,6 +316,7 @@ Limits: max file size 500 MB; mono, stereo, or up to 8 channels (with `multichan
 - Streaming tips: use 16 kHz PCM; enable `interim_results`; add `format=true` with `language`; send 100 ms chunks (3,200 bytes at 16 kHz PCM16); `encoding=opus` for bandwidth-constrained clients; wait for `transcript.created` before sending audio.
 - Use cases: live captions, voice assistants, call centers, accessibility, voice commands.
 - xAI Grok STT API (`api.x.ai/v1/stt`); distinct from OpenAI Whisper/transcription (openai-realtime-audio) and Gemini audio understanding (google-gemini-api).
+- Source inconsistency: the source page writes the finalize message type as `finalize` in the client message list and as `Finalize` in its examples and multichannel notes; the API reference (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07) states that the server "Accepts `finalize` or `Finalize` as the type value", so both forms work.
 - Source: https://docs.grok.com/developers/model-capabilities/audio/speech-to-text (retrieved 2026-12-07)
 
 ## Related

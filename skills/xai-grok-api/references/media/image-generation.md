@@ -149,6 +149,8 @@ The poll response carries a `status`:
 - `done` (HTTP `200`): `data` and `usage` are populated, in the same shape as a synchronous response
 - `failed` (HTTP `200`): `error` holds a `code` and `message`
 
+Adapted (not in the official docs): the polling URL is double-quoted so the shell does not parse `<` and `>` in `<request_id>` as redirections.
+
 ```bash
 # Step 1: Start generation
 curl -X POST https://api.x.ai/v1/images/generations \
@@ -162,7 +164,7 @@ curl -X POST https://api.x.ai/v1/images/generations \
 # => {"request_id": "..."}
 
 # Step 2: Poll for the result
-curl https://api.x.ai/v1/images/<request_id> \
+curl "https://api.x.ai/v1/images/<request_id>" \
   -H "Authorization: Bearer $XAI_API_KEY"
 # => 202 {"request_id": "...", "status": "pending"}
 # => 200 {"request_id": "...", "status": "done", "data": [{"url": "...", "mime_type": "image/jpeg"}], "usage": {...}}
@@ -239,6 +241,7 @@ asyncio.run(generate_concurrently())
 - Also available through the OpenAI SDK (`client.images.generate`, extra parameters via `extra_body` in Python) and the AI SDK (`xai.image(...)`, `aspectRatio`, `providerOptions.xai.resolution`); see the official page.
 - Generated URLs are temporary; download promptly or use `b64_json`.
 - xAI Grok API (`api.x.ai`), not Groq, and separate from the OpenAI Images API (openai-images-video) and Gemini image generation (google-gemini-api).
+- Adapted from the official docs: the polling `curl` URL containing the `<request_id>` placeholder is double-quoted; unquoted, the shell parses `<` and `>` as redirections (input from a file named `request_id`, output to the next word).
 - Source: https://docs.grok.com/developers/model-capabilities/images/generation (retrieved 2026-12-07)
 
 ## Related

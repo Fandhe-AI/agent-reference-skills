@@ -128,6 +128,8 @@ session_config = {
 
 Handling function call responses:
 
+Adapted (not in the official docs): `handle_function_call` no longer sends `response.create` after each output; it answers unknown function names with an error `function_call_output`, and `on_message` sends a single `response.create` on `response.done` once every call of that response has an output.
+
 ```python
 import json
 import websockets
@@ -174,31 +176,37 @@ async def handle_function_call(ws, event):
     # Execute the function
     if function_name in FUNCTION_HANDLERS:
         result = FUNCTION_HANDLERS[function_name](**arguments)
-
-        # Send result back to agent
-        await ws.send(json.dumps({
-            "type": "conversation.item.create",
-            "item": {
-                "type": "function_call_output",
-                "call_id": call_id,
-                "output": json.dumps(result)
-            }
-        }))
-
-        # Request agent to continue with the result
-        await ws.send(json.dumps({
-            "type": "response.create"
-        }))
     else:
         print(f"Unknown function: {function_name}")
+        result = {"error": f"Unknown function: {function_name}"}
+
+    # Send result back to agent
+    await ws.send(json.dumps({
+        "type": "conversation.item.create",
+        "item": {
+            "type": "function_call_output",
+            "call_id": call_id,
+            "output": json.dumps(result)
+        }
+    }))
+
+outputs_sent = False
 
 # In your WebSocket message handler
 async def on_message(ws, message):
+    global outputs_sent
     event = json.loads(message)
 
     # Listen for function calls
     if event["type"] == "response.function_call_arguments.done":
         await handle_function_call(ws, event)
+        outputs_sent = True
+    elif event["type"] == "response.done" and outputs_sent:
+        # Request agent to continue with the result
+        outputs_sent = False
+        await ws.send(json.dumps({
+            "type": "response.create"
+        }))
     elif event["type"] == "response.output_audio.delta":
         # Handle audio response
         pass
@@ -253,6 +261,7 @@ async def on_message(ws, message):
 - Server-side tools (web search, X search, collections, MCP) are executed automatically; only custom `function` tools require client-side handling.
 - Function call flow: the agent emits `response.function_call_arguments.done`; your code executes the function; send `conversation.item.create` with `function_call_output`; then `response.create` to continue.
 - Parallel tool calling: the model may emit multiple `response.function_call_arguments.done` events before any audio. Resolve all calls and send a `function_call_output` for each, and only then send a single `response.create`; sending it early makes the model respond without the full tool context.
+- Adapted from the official docs: the source's handler sends `response.create` right after each `function_call_output`, which contradicts the same page's parallel tool calling rule (send a single `response.create` only after all outputs); the example above sends one `response.create` on `response.done`, which the API reference describes as sent after all audio and transcript deltas and ready for the client to add a new conversation item (https://docs.grok.com/developers/rest-api-reference/inference/voice, retrieved 2026-12-07), and the guide's "Avoid audio overlap during tool calls" section says the function call events arrive alongside `response.done`. Unknown function names get an error output so no call is left unanswered.
 - Source: https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech (retrieved 2026-12-07)
 
 ## Related
