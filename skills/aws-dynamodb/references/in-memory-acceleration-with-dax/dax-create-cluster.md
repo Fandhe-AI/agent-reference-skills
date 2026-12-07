@@ -67,7 +67,7 @@ aws dax create-cluster \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.cli.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because the borrowed `aws dax create-cluster` command is how the cluster described on this page is created from the AWS CLI.
-- Corrected from the official docs: the Troubleshooting paragraph of the source names `iam:AttachPolicy`, which is not an IAM action; the same page lists `iam:AttachRolePolicy`, which is used here.
+- Corrected from the official docs: the source says "`iam:AttachPolicy`"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.html, retrieved 2026-12-02) lists `iam:AttachRolePolicy` in "Permissions required to create a service role" and in the Troubleshooting table, so the Troubleshooting paragraph uses `iam:AttachRolePolicy`.
 - Caution: the source says that the AWS managed `AdministratorAccess` policy provides all the permissions needed. That policy is far broader than creating a DAX cluster and a service role; in production, grant only the `iam:CreateRole`, `iam:CreatePolicy`, `iam:AttachRolePolicy` and `iam:PassRole` permissions that the page lists, because those permissions can allow privilege escalation.
 
 ## Related

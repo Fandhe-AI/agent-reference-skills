@@ -19,48 +19,15 @@ The following discussion focuses on access control for the DAX management APIs. 
 > IAM and creating DAX clusters: [Creating a DAX cluster](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.html).
 > IAM and DAX data plane operations: [DAX access control](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.access-control.html).
 
-Adapted (not in the official docs): the source says that for the DAX management APIs you can't scope API actions to a specific resource and that `Resource` must be `"*"`. Per the Service Authorization Reference, most cluster-level management actions (for example `dax:DeleteCluster`, `dax:UpdateCluster`, `dax:RebootNode`) can be scoped to the cluster ARN, while the parameter-group, subnet-group, `DescribeDefaultParameters`, `DescribeEvents` and `DescribeParameters` actions need `"*"`. `dax:DescribeClusters` accepts the cluster ARN as an optional resource, but `aws dax describe-clusters` without a cluster name lists all clusters and needs `"*"`. This differs from DAX data plane API operations, such as `GetItem`, `Query`, and `Scan`. Data plane operations are exposed through the DAX client, and those operations *can* be scoped to specific resources.
-
-Source inconsistency: the statement above does not match the Service Authorization Reference. Per [iam-actions/dax.md](../iam-actions/dax.md) (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html), `dax:CreateCluster`, `dax:DeleteCluster`, `dax:UpdateCluster`, `dax:IncreaseReplicationFactor`, `dax:DecreaseReplicationFactor`, `dax:RebootNode`, `dax:ListTags`, `dax:TagResource` and `dax:UntagResource` require the `application` resource type (`arn:${Partition}:dax:${Region}:${Account}:cache/${ClusterName}`), and `dax:DescribeClusters` accepts it as optional. Only the parameter-group, subnet-group, `DescribeDefaultParameters`, `DescribeEvents` and `DescribeParameters` actions list no resource type, so those need `"*"`. The second example policy below is split by resource type (Adapted).
-
-To illustrate, consider the following IAM policy document.
-
-*JSON*
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Action": [
-                "dax:*"
-            ],
-            "Effect": "Allow",
-            "Resource": [
-                "arn:aws:dax:us-west-2:123456789012:cache/DAXCluster01"
-            ]
-        }
-    ]
-}
-```
-
-Suppose that the intent of this policy is to allow DAX management API calls for the cluster `DAXCluster01`— and only that cluster.
-
-Now suppose that a user issues the following AWS CLI command.
-
-```
-aws dax describe-clusters
-```
-
-This command can fail with a `Not Authorized` exception because the `DescribeClusters` call without a cluster name lists all clusters, which a policy scoped to one cluster does not allow. Grant `dax:DescribeClusters` on `"*"` for this call. However, if the user runs a program that sends DAX data plane calls (such as `GetItem` or `Query`) to `DAXCluster01`, those calls *do* succeed. This is because DAX data plane APIs can be scoped to specific resources (in this case, `DAXCluster01`).
+For the DAX management APIs that list no resource type in the Service Authorization Reference (the parameter group and subnet group APIs, `DescribeDefaultParameters`, `DescribeEvents`, and `DescribeParameters`), you can't scope API actions to a specific resource. The `Resource` element must be set to `"*"`. This is different from DAX data plane API operations, such as `GetItem`, `Query`, and `Scan`. Data plane operations are exposed through the DAX client, and those operations *can* be scoped to specific resources.
 
 If you want to write a single comprehensive IAM policy to encompass both DAX management APIs and DAX data plane APIs, we suggest that you include two distinct statements in the policy document. One of these statements should address the DAX data plane APIs, while the other statement addresses the DAX management APIs.
 
-The following example policy shows this approach. Note how the `DAXDataAPIs` and `DAXClusterManagementAPIs` statements are scoped to the `DAXCluster01` resource, while `DAXManagementAPIsAnyResource` uses `"*"` for the actions that list no resource type (and for listing all clusters). The actions shown in each statement are for illustration only. You can customize them as needed for your application.
-
-Adapted (not in the official docs): the management statement is split into a cluster-ARN statement and an any-resource statement.
+The following example policy shows this approach. Note how the `DAXDataAPIs` statement is scoped to the `DAXCluster01` resource, but the resource for `DAXManagementAPIs` must be `"*"`. The actions shown in each statement are for illustration only. You can customize them as needed for your application.
 
 *JSON*
+
+Adapted (not in the official docs): the actions of `DAXManagementAPIs` that the Service Authorization Reference scopes to a cluster are moved to a `DAXClusterManagementAPIs` statement on the cluster ARN.
 
 ```json
 {
@@ -101,7 +68,7 @@ Adapted (not in the official docs): the management statement is split into a clu
             ]
         },
         {
-            "Sid": "DAXManagementAPIsAnyResource",
+            "Sid": "DAXManagementAPIs",
             "Action": [
                 "dax:CreateParameterGroup",
                 "dax:CreateSubnetGroup",
@@ -310,8 +277,9 @@ aws dax delete-cluster --cluster-name mydaxcluster
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the `DAXManagementAPIs` statement of the second example policy is split into a cluster-ARN statement and an any-resource statement.
-- Source inconsistency: the source says the management APIs cannot be scoped to a resource and that `Resource` must be `"*"`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html, retrieved 2026-12-02) lists the `application` resource type for the cluster-level actions. Scope cluster-level management actions to the cluster ARN and use `"*"` only for actions with no listed resource type. See [iam-actions/dax.md](../iam-actions/dax.md).
+- Corrected from the official docs: the source says "For the DAX management APIs,"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dax.html, retrieved 2026-12-01; see [iam-actions/dax.md](../iam-actions/dax.md)) lists the `application` resource type (`arn:${Partition}:dax:${Region}:${Account}:cache/${ClusterName}`) for `dax:DeleteCluster`, `dax:UpdateCluster`, `dax:RebootNode`, `dax:IncreaseReplicationFactor`, `dax:DecreaseReplicationFactor`, `dax:ListTags`, `dax:TagResource`, `dax:UntagResource` and `dax:CreateCluster` (and as optional for `dax:DescribeClusters`), and no resource type only for the parameter group and subnet group actions, `dax:DescribeDefaultParameters`, `dax:DescribeEvents` and `dax:DescribeParameters`. The sentence therefore names the APIs that can't be scoped.
+- Adapted (not in the official docs): in the second example policy, `dax:DecreaseReplicationFactor`, `dax:DeleteCluster`, `dax:IncreaseReplicationFactor`, `dax:ListTags`, `dax:RebootNode`, `dax:TagResource`, `dax:UntagResource` and `dax:UpdateCluster` are moved from `DAXManagementAPIs` (`"*"`) to a `DAXClusterManagementAPIs` statement on the `DAXCluster01` ARN, because the Service Authorization Reference lists the `application` resource type for them; the other actions stay in `DAXManagementAPIs` on `"*"`.
+- Omitted: the illustration that follows the paragraph (the IAM policy that allows `dax:*` on `arn:aws:dax:us-west-2:123456789012:cache/DAXCluster01`, the `aws dax describe-clusters` command, and the paragraph that says the command fails with a `Not Authorized` exception because the `DescribeClusters` API call can't be scoped to a specific cluster), because the Service Authorization Reference lists the `application` resource type for `dax:DescribeClusters`, and whether the command fails under that policy is not stated by a primary source.
 - Omitted: the "Topics" link list (the category README lists the pages); the tab markers (`------`, `#### [ ... ]`, `****`; the content of every tab is kept, and a tab name is kept as an italic label) of the source page.
 - Caution: `aws dax delete-cluster --cluster-name mydaxcluster` deletes the cluster that is named by `--cluster-name`. Check the name and the Region of the cluster before you run it.
 

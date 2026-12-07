@@ -96,7 +96,7 @@ In this step, you create an IAM policy and then attach that policy to an IAM rol
 
    `arn:aws:iam::123456789012:policy/DAXServicePolicyForDynamoDBAccess`
 
-1. Attach the policy to the service role. Replace {{arn}} in the following code with the actual policy ARN (the ARN of the policy that you created with `aws iam create-policy` in the previous step, not the role ARN).
+1. Attach the policy to the service role. Replace {{arn}} in the following code with the actual policy ARN from the previous step.
 
    ```
    aws iam attach-role-policy \
@@ -210,9 +210,9 @@ The nodes in your Amazon DynamoDB Accelerator (DAX) cluster use the default secu
 
    In the output, note the security group identifier—for example, `sg-01234567`.
 
-Adapted (not in the official docs): `--source-group` is added so the rule allows only members of the security group (as in the console procedure); the source example has no source.
-
 1. Then enter the following. Replace `{{sgID}}` with your actual security group identifier. Use port `8111` for unencrypted clusters and `9111` for encrypted clusters.
+
+   Adapted (not in the official docs): `--source-group {{sgID}}` is added as the source of the rule, as in the console procedure; the source example names no source.
 
    ```
    aws ec2 authorize-security-group-ingress \
@@ -227,7 +227,8 @@ Adapted (not in the official docs): `--source-group` is added so the rule allows
 - Omitted: the "Topics" link list (the category README lists the pages); the tab markers (`------`, `#### [ ... ]`, `****`; the content of every tab is kept, and a tab name is kept as an italic label) of the source page.
 - Caution: the service role policy example allows the listed DynamoDB actions on `arn:aws:dynamodb:{{us-west-2}}:{{111122223333}}:*`, which is every table of the account in that Region. It is intentionally broad for the tutorial; restrict `Resource` to the tables that the cluster needs in production.
 - Source inconsistency: the text after the policy example says "Replace {{accountID}} with your AWS account ID", while the example ARN shows the placeholder `{{111122223333}}`. Replace the account ID placeholder of the ARN with your own 12-digit account ID.
-- Corrected from the official docs: the source `aws ec2 authorize-security-group-ingress` example has no source (`--cidr` / `--source-group`). `--source-group {{sgID}}` is added, matching the console procedure that chooses the default security group as the source. If your clients use another security group, give its ID instead.
+- Corrected from the official docs: the source says "actual role ARN"; the previous step of the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.cli.html, retrieved 2026-12-02) says "note the ARN for the policy that you created", and the command takes `--policy-arn`, so the text says "actual policy ARN".
+- Adapted (not in the official docs): the source `aws ec2 authorize-security-group-ingress` example names no source (`--cidr` / `--source-group`). `--source-group {{sgID}}` is added because the console procedure of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.console.html, retrieved 2026-12-02) sets **Source** to "the identifier for your default security group". If your clients use another security group, give its ID instead.
 
 ## Related
 
