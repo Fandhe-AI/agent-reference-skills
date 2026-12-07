@@ -241,24 +241,6 @@ Both APIs accept an `IncludeExecutionData` request parameter. When `IncludeExecu
 
 When `IncludeExecutionData` is `false`, Lambda does not call AWS KMS or decrypt execution data, and the response sets `ExecutionDataIncluded` to `false`. The response still includes `DurableConfig`, which echoes the customer managed key ARN that the execution used. `IncludeExecutionData` defaults to `true`, so callers that only need metadata must set it to `false` to avoid needing AWS KMS permissions.
 
-**Example: `GetDurableExecution` response with `IncludeExecutionData=false`**
-
-```json
-{
-    "DurableExecutionArn": "arn:aws:lambda:us-east-1:111122223333:function:myDurableFunction:execution:exec-abc123",
-    "DurableExecutionName": "exec-abc123",
-    "FunctionArn": "arn:aws:lambda:us-east-1:111122223333:function:myDurableFunction",
-    "StartTimestamp": 1733256000,
-    "Status": "RUNNING",
-    "ExecutionDataIncluded": false,
-    "DurableConfig": {
-        "ExecutionTimeout": 3600,
-        "KMSKeyArn": "arn:aws:kms:us-east-1:111122223333:key/key-id",
-        "RetentionPeriodInDays": 30
-    }
-}
-```
-
 ### Chained invokes
 
 When a durable function uses chained invoke to call another durable function, Lambda treats the child execution as an independent durable execution: it has its own execution ID, its own checkpoint stream, and its own customer managed key. The parent's customer managed key configuration has no effect on the child's data, and the child's customer managed key configuration has no effect on the parent's data.
@@ -505,7 +487,8 @@ When you set or change the `KMSKeyArn` in `DurableConfig`, Lambda calls `Describ
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.
 - Caution: the example key policy uses `"Resource": "*"` in every statement. As the page states, in a key policy `Resource: "*"` refers only to the KMS key that the policy is attached to; review the principals and the encryption-context conditions of each statement before applying it to a real key.
 - Corrected from the official docs: the source says "defaults to `false`, so callers that only need metadata don't need AWS KMS permissions"; the Lambda API Reference (https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecution.html and https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecutionHistory.html, retrieved 2026-12-07) states "The default value is set to `true`" and "The default is `true`" for `IncludeExecutionData` (also `references/api/lambda/operations-1.md` in this skill). The rest of the sentence follows from this page: with `true` the caller needs `kms:Decrypt`, with `false` Lambda does not call AWS KMS.
-- Source inconsistency: the `GetDurableExecution` response example shows `"DurableExecutionArn": "arn:aws:lambda:us-east-1:111122223333:function:myDurableFunction:execution:exec-abc123"`; the Lambda API Reference (https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecution.html, retrieved 2026-12-07; `references/api/lambda/operations-1.md` in this skill) gives the pattern `arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\d{12}):function:([a-zA-Z0-9_-]+):(\$LATEST(?:\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)`, and https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html (retrieved 2026-12-02) shows an execution ARN of the form `arn:aws:lambda:{{us-east-1}}:111122223333:function:my-function:$LATEST/durable-execution/my-execution/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. Use the ARN returned by Lambda, not the one in the example.
+- Omitted: the example `GetDurableExecution` response with `IncludeExecutionData=false`. Its `"DurableExecutionArn"` value (`arn:aws:lambda:us-east-1:111122223333:function:myDurableFunction:execution:exec-abc123`) does not match the pattern that the Lambda API Reference (https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecution.html, retrieved 2026-12-07; `references/api/lambda/operations-1.md` in this skill) gives for `DurableExecutionArn` (`<function ARN>:<$LATEST or version>/durable-execution/<name>/<id>`).
+- Source inconsistency: the source says "`GetDurableExecution` returns the current state of a single execution, including its input payload, latest checkpoint data, and result or error information."; in the Lambda API Reference (https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecution.html, retrieved 2026-12-07; `references/api/lambda/operations-1.md` in this skill) the `GetDurableExecution` response has `InputPayload`, `Result` and `Error` but no checkpoint field, while the `GetDurableExecutionState` response has `Operations`, "An array of operations that represent the current state of the durable execution".
 
 ## Related
 

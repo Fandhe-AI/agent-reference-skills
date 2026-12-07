@@ -24,25 +24,6 @@ aws lambda create-function \
   --durable-config '{"ExecutionTimeout": 3600, "RetentionPeriodInDays": 30, "KMSKeyArn": "arn:aws:kms:us-east-1:111122223333:key/key-id"}'
 ```
 
-#### CloudFormation
-
-```yaml
-Resources:
-  MyDurableFunction:
-    Type: AWS::Lambda::Function
-    Properties:
-      FunctionName: my-durable-function
-      Runtime: nodejs24.x
-      Handler: index.handler
-      Code:
-        ZipFile: |
-          // Your durable function code
-      DurableConfig:
-        ExecutionTimeout: 3600
-        RetentionPeriodInDays: 30
-        KMSKeyArn: "arn:aws:kms:us-east-1:111122223333:key/key-id"
-```
-
 **Configuration parameters:**
 - `ExecutionTimeout` – Required. The maximum time in seconds that a durable execution can run before Lambda stops the execution. This timeout applies to the entire durable execution, not individual function invocations. You must specify `ExecutionTimeout` whenever you provide `DurableConfig`. Creating a function with a durable configuration but no execution timeout fails with an `InvalidParameterValueException`. Valid range: 1–31622400. To invoke the function synchronously or through a function URL, set the execution timeout to 1,800 seconds (30 minutes) or less.
 - `RetentionPeriodInDays` – Optional. The number of days to retain execution history after a durable execution completes. After this period, execution history is no longer available through the `GetDurableExecutionHistory` API. Valid range: 1–90. Default: 14.
@@ -74,6 +55,7 @@ This example sets a 24-hour (86,400 seconds) execution timeout, a 7-day retentio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-configuration.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-configuration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the CloudFormation template under "CloudFormation". Its `AWS::Lambda::Function` resource has no `Role` property, which the CloudFormation template reference (https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-function.html, retrieved 2026-12-07) marks as required, so the template does not create the function as written.
 
 ## Related
 

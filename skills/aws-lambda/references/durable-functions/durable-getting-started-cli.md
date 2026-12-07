@@ -112,27 +112,6 @@ Invoke your durable function using the qualified ARN (version or alias).
 > [!NOTE]
 > **Idempotent invocations:** To prevent duplicate executions when retrying failed invocations, you can provide an execution name that ensures at-most-once execution semantics. See [Idempotency](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html) for details.
 
-**Synchronous invocation**  
-For executions that complete within 30 minutes, use synchronous invocation:
-
-```bash
-aws lambda invoke \
-  --function-name {{myDurableFunction:1}} \
-  --payload '{"orderId": "order-12345"}' \
-  --cli-binary-format raw-in-base64-out \
-  response.json
-```
-
-Or using an alias:
-
-```bash
-aws lambda invoke \
-  --function-name {{myDurableFunction:prod}} \
-  --payload '{"orderId": "order-12345"}' \
-  --cli-binary-format raw-in-base64-out \
-  response.json
-```
-
 **Asynchronous invocation**  
 For long-running executions, use asynchronous invocation:
 
@@ -301,7 +280,7 @@ aws iam delete-role --role-name {{durable-function-role}}
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-cli.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-getting-started-cli.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Destructive: `aws lambda delete-durable-execution` permanently removes a finished execution and its data, and `aws lambda delete-function` and `aws iam delete-role` in the clean-up commands remove the function and the role; check the execution ARN, function name and role name before running them. Every command keeps its target flag.
-- Caution: the function on this page is created with `--durable-config '{"ExecutionTimeout": 3600, "RetentionPeriodInDays": 7}'`, and the page then shows synchronous invocations of it. https://docs.aws.amazon.com/lambda/latest/dg/durable-configuration.html (retrieved 2026-12-02) states that "To invoke the function synchronously or through a function URL, set the execution timeout to 1,800 seconds (30 minutes) or less."
+- Omitted: the "Synchronous invocation" commands (by version and by alias). The function on this page is created with `--durable-config '{"ExecutionTimeout": 3600, "RetentionPeriodInDays": 7}'`, and https://docs.aws.amazon.com/lambda/latest/dg/durable-configuration.html (retrieved 2026-12-02) states that "To invoke the function synchronously or through a function URL, set the execution timeout to 1,800 seconds (30 minutes) or less."
 
 ## Related
 

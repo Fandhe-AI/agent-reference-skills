@@ -23,8 +23,6 @@ Within each function, you use durable operations as fundamental building blocks.
 
 ### When to use durable functions
 
-**Short-lived coordination:** Coordinate payments, inventory, and shipping across multiple services with automatic rollback on failures. Process orders through validation, payment authorization, inventory allocation, and fulfillment with guaranteed completion.
-
 **Process payments with confidence:** Build resilient payment flows that maintain transaction state through failures and handle retries automatically. Coordinate multi-step authorization, fraud checks, and settlement across payment providers with full auditability across steps.
 
 **Build reliable AI workflows:** Create multi-step AI workflows that chain model calls, incorporate human feedback, and handle long-running tasks deterministically during failures. Automatically resume after suspension, and only pay for active execution time.
@@ -75,7 +73,7 @@ export const handler = withDurableExecution(
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/durable-basic-concepts.html (retrieved 2026-12-02): the minimal example of the DurableContext and a step that the overview describes.
-- Caution: the source says "Coordinate payments, inventory, and shipping across multiple services with automatic rollback on failures" and "with guaranteed completion". https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html (retrieved 2026-12-02) states that "Steps have at-least-once execution semantics by default" and "if a step fails or the function is interrupted before the step completes, the step might execute multiple times"; a rollback of completed side effects (for example, releasing an inventory reservation when payment fails) has to be written as steps of your own.
+- Omitted: the "Short-lived coordination" paragraph of "When to use durable functions", which says the functions coordinate services "with automatic rollback on failures" and process orders "with guaranteed completion". This is not supported by https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html (retrieved 2026-12-02), which states that "Steps have at-least-once execution semantics by default" and "if a step fails or the function is interrupted before the step completes, the step might execute multiple times"; no page of the guide describes a rollback of completed side effects.
 - Distance: Lambda durable functions are an AWS Lambda feature; Cloudflare Workers (cloudflare-workers), Vercel (vercel) and Google Cloud Run (gcp-run) are separate skills with their own execution models.
 
 ## Related

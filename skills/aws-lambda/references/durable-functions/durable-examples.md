@@ -19,8 +19,6 @@ Common scenarios include hotel booking systems, restaurant reservation platforms
 
 #### Distributed transactions across microservices
 
-Coordinate payments, inventory, and shipping across multiple services with automatic rollback on failures. Each service operation is wrapped in a step, ensuring the transaction can recover from any point if a service fails.
-
 ##### TypeScript
 
 ```typescript
@@ -82,7 +80,7 @@ def lambda_handler(event, context: DurableContext):
     return {'orderId': order_id, 'status': 'completed', 'shipment': shipment}
 ```
 
-If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing. This eliminates duplicate reservations and ensures consistent state across your distributed system.
+If any step fails, the function automatically retries from the last successful checkpoint. The inventory reservation persists even if payment processing fails temporarily. When the function retries, it skips the completed inventory step and proceeds directly to payment processing.
 
 #### Order processing with multiple steps
 
@@ -192,8 +190,6 @@ def lambda_handler(event, context: DurableContext):
         'trackingNumber': fulfillment['trackingNumber']
     }
 ```
-
-This pattern ensures orders never get stuck in intermediate states. If validation fails, the order is rejected before payment authorization. If payment authorization fails, inventory isn't allocated. Each step builds on the previous one with automatic retry and recovery.
 
 > [!NOTE]
 > The conditional check `if (!validation.itemsValid)` is outside a step and re-executes during replay. This is safe because it's deterministic—it always produces the same result given the same validation object.
@@ -807,7 +803,7 @@ def lambda_handler(event, context: DurableContext):
     }
 ```
 
-Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation. This prevents duplicate calls to downstream services and ensures consistent execution across interruptions.
+Each invocation creates a checkpoint in the orchestrator function. If the orchestrator is interrupted after the customer validation completes, it resumes from that checkpoint with the stored customer data, skipping the validation invocation.
 
 The invoked function can be any Lambda function, including a durable function with its own multi-step workflow, waits, and checkpoints. The calling function waits for the durable execution to finish and then receives the final result.
 
@@ -899,8 +895,11 @@ export const handler = withDurableExecution(
 
 ##### Python
 
+Adapted (not in the official docs): `MapConfig` is imported from `aws_durable_execution_sdk_python.config`, the `context.map` arguments are passed as `inputs=` / `func=`, and the callback takes a fourth `items` argument.
+
 ```python
-from aws_durable_execution_sdk_python import DurableContext, durable_execution, MapConfig
+from aws_durable_execution_sdk_python import DurableContext, durable_execution
+from aws_durable_execution_sdk_python.config import MapConfig
 from datetime import datetime
 from typing import List, Dict
 
@@ -924,7 +923,7 @@ def lambda_handler(event, context: DurableContext):
         })
     
     # Step 3: Process batches with controlled concurrency
-    def process_batch(ctx: DurableContext, batch: Dict, index: int):
+    def process_batch(ctx: DurableContext, batch: Dict, index: int, items: List[Dict]):
         batch_index = batch['batchIndex']
         
         def process_records(_):
@@ -949,8 +948,8 @@ def lambda_handler(event, context: DurableContext):
         }
     
     batch_results = context.map(
-        process_batch,
-        batches,
+        inputs=batches,
+        func=process_batch,
         name='process-batches',
         config=MapConfig(max_concurrency=5)
     )
@@ -982,8 +981,9 @@ Records are split into manageable batches to avoid overwhelming memory or downst
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the Python human-in-the-loop and user onboarding examples import `WaitConfig`, which the AWS Durable Execution SDK for Python v1.5.0 (https://github.com/aws/aws-durable-execution-sdk-python, tag v1.5.0, commit 168cee97aa01f9986d90a23a2e99e7e42bd9242b, retrieved 2026-12-07) does not define; its `DurableContext.wait_for_callback(submitter, name=None, config=None)` takes a `WaitForCallbackConfig` whose `timeout` is a `Duration`, and calls the submitter with `(callback_id, WaitForCallbackContext)`. The examples use `WaitForCallbackConfig(timeout=Duration.from_seconds(...))`, the import line and the two-argument submitter of the Python example on https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.html (retrieved 2026-12-02); the timeout values are unchanged.
 - Adapted (not in the official docs): the Python data-pipeline example uses `Duration` without importing it and passes an integer to the second `context.wait`; in the AWS Durable Execution SDK for Python v1.5.0 (https://github.com/aws/aws-durable-execution-sdk-python, tag v1.5.0, commit 168cee97aa01f9986d90a23a2e99e7e42bd9242b, retrieved 2026-12-07), `DurableContext.wait(duration: Duration, name=None)` takes a `Duration`. The import from `aws_durable_execution_sdk_python.config` is added and the argument is wrapped in `Duration.from_seconds`, as in the first `context.wait` of the same example.
-- Caution: the source says the distributed transaction example coordinates services "with automatic rollback on failures", and that the order processing pattern "ensures orders never get stuck in intermediate states". The examples contain no step that undoes a completed step (for example, releasing the inventory reservation when payment fails); a rollback of completed side effects has to be written as steps of your own.
-- Source inconsistency: the source says "This eliminates duplicate reservations and ensures consistent state across your distributed system." and "This prevents duplicate calls to downstream services and ensures consistent execution across interruptions."; https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html (retrieved 2026-12-02) states that "Steps have at-least-once execution semantics by default" and "if a step fails or the function is interrupted before the step completes, the step might execute multiple times", and that "The business logic inside your steps must be idempotent to handle potential retries."
+- Adapted (not in the official docs): the Python batch processing example imports `MapConfig` from `aws_durable_execution_sdk_python`, which does not export it in the AWS Durable Execution SDK for Python v1.5.0 (https://github.com/aws/aws-durable-execution-sdk-python, tag v1.5.0, commit 168cee97aa01f9986d90a23a2e99e7e42bd9242b, retrieved 2026-12-07) (it is defined in `aws_durable_execution_sdk_python.config`); it calls `context.map(process_batch, batches, ...)`, while the SDK signature is `DurableContext.map(inputs, func, name=None, config=None)`; and its callback takes three arguments, while the SDK calls it as `func(child_context, item, index, items)`. The import, the keyword arguments `inputs=` / `func=` and the four-argument callback follow the Python example on https://docs.aws.amazon.com/lambda/latest/dg/durable-invoking-esm.html (retrieved 2026-12-02).
+- Omitted: the paragraph under "Distributed transactions across microservices" that says the services are coordinated "with automatic rollback on failures", and the paragraph after the order processing example that begins "This pattern ensures orders never get stuck in intermediate states." The examples contain no step that undoes a completed step, and no page of the guide describes such a rollback.
+- Omitted: the last sentence of the paragraph after the distributed transaction example ("This eliminates duplicate reservations and ensures consistent state across your distributed system.") and of the paragraph after the chained invocation example ("This prevents duplicate calls to downstream services and ensures consistent execution across interruptions."). They contradict https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.html (retrieved 2026-12-02), which states that "Steps have at-least-once execution semantics by default" and "if a step fails or the function is interrupted before the step completes, the step might execute multiple times", and that "The business logic inside your steps must be idempotent to handle potential retries."
 
 ## Related
 
