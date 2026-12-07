@@ -132,5 +132,5 @@ curl "https://management-api.x.ai/audit/teams/{teamId}/events?pageSize=50&eventT
 
 ## Related
 
-- `collections.md`
-- `models-and-usage.md`
+- [collections](./collections.md)
+- [models-and-usage](./models-and-usage.md)

@@ -162,5 +162,5 @@ curl https://management-api.x.ai/v1/collections/collection_dbc087b1-6c99-493d-86
 
 ## Related
 
-- `files.md`
-- `management-api.md`
+- [files](./files.md)
+- [management-api](./management-api.md)

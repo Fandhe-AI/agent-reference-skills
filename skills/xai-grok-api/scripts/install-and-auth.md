@@ -89,5 +89,5 @@ XAI_DEBUG=1 node app.js
 
 ## Related
 
-- `curl-quickstart.md`
-- `endpoints.md`
+- [curl-quickstart](./curl-quickstart.md)
+- [endpoints](./endpoints.md)

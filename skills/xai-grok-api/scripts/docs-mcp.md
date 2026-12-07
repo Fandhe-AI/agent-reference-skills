@@ -65,4 +65,4 @@ curl -X POST https://docs.x.ai/api/mcp \
 
 ## Related
 
-- `install-and-auth.md`
+- [install-and-auth](./install-and-auth.md)

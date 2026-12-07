@@ -124,5 +124,5 @@ curl -s "https://api.x.ai/v1/files?filter=public_url%20!%3D%20null" \
 
 ## Related
 
-- `collections.md`
-- `batch.md`
+- [collections](./collections.md)
+- [batch](./batch.md)

@@ -99,5 +99,5 @@ curl https://api.x.ai/v1/images/generations \
 
 ## Related
 
-- `management-api.md`
-- `batch.md`
+- [management-api](./management-api.md)
+- [batch](./batch.md)

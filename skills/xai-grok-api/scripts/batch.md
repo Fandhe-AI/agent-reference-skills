@@ -146,5 +146,5 @@ curl -X POST https://api.x.ai/v1/batches \
 
 ## Related
 
-- `files.md`
-- `models-and-usage.md`
+- [files](./files.md)
+- [models-and-usage](./models-and-usage.md)

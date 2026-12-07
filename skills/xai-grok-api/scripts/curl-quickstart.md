@@ -41,5 +41,5 @@ curl -X POST https://api.x.ai/v1/images/generations \
 
 ## Related
 
-- `install-and-auth.md`
-- `endpoints.md`
+- [install-and-auth](./install-and-auth.md)
+- [endpoints](./endpoints.md)

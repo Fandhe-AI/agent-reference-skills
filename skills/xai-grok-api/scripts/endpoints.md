@@ -64,5 +64,5 @@ curl --write-out '%{http_code}\n' https://mtls.api.x.ai/v1/api-key \
 
 ## Related
 
-- `curl-quickstart.md`
-- `install-and-auth.md`
+- [curl-quickstart](./curl-quickstart.md)
+- [install-and-auth](./install-and-auth.md)

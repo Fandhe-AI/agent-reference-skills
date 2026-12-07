@@ -145,6 +145,7 @@ Response example:
 
 ## Notes
 
+- Source inconsistency: this reference documents `graph_times` as `array<object>` with `start` / `end` fields, while the text-to-speech guide (https://docs.grok.com/developers/model-capabilities/audio/text-to-speech, retrieved 2026-12-07) describes it as `number[][]` (`[start, end]` pairs) and unpacks each entry as a pair in its examples (see [text-to-speech](../media/text-to-speech.md)). Handle both shapes until the docs agree.
 - The official page also shows JavaScript and Python (without SDK) examples; only the curl example is kept here.
 - Base URL `https://api.x.ai`; this is the xAI Grok API, not the Groq inference service.
 - Source: https://docs.grok.com/developers/rest-api-reference/inference/voice (retrieved 2026-12-07)
