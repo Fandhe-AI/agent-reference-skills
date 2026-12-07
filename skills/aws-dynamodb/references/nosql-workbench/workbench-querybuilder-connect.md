@@ -441,7 +441,7 @@ To run or generate code for a `Scan` operation, do the following.
 
    1. If other conditions are needed, choose **Condition** again.
 
-   For more information, see [Filter expressions for the Query operation in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html).
+   For more information, see [Filter expressions for scan](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.FilterExpression).
 
 1. If you want to generate code, choose **Generate code**.
 
@@ -563,7 +563,7 @@ You can export the results of a query from Operation Builder to a CSV file. This
 - Corrected from the official docs: the source says "\+ **"; the unbalanced space inside the bold markers is removed (`**\+**`) so that the markers render, retrieved 2026-12-07.
 - Corrected from the official docs: the source says "Global secondary indexes can have a different capacity mode only when the base table is in provisioned capacity mode" and offers **Provisioned** or **On-demand capacity** for a GSI; a GSI inherits the capacity mode of its base table (see `working-with-bulk-put-items/gsi.md`, which states that global secondary indexes inherit the read/write capacity mode from the base table), and only the provisioned throughput settings of a GSI on a provisioned table can be set separately, retrieved 2026-12-07.
 - Corrected from the official docs: the "Delete GSI" and "Create GSI" sections link to the DeleteTable and CreateTable API references; adding or deleting a GSI is an UpdateTable operation, so both now link to UpdateTable. The "Duplicate item" section linked to DeleteItem; duplicating an item writes a new item with PutItem, so it now links to PutItem, retrieved 2026-12-07.
-- Corrected from the official docs: the "Query" and "Scan" sections say that a condition expression must be satisfied for the operation to succeed and link to the condition expression page; `Query` and `Scan` have no `ConditionExpression` parameter (it exists only on write operations such as PutItem, UpdateItem, and DeleteItem), and their `FilterExpression` only narrows results after items are read, so both steps now describe a filter expression and link to the filter expression page (`query-filterexpression.md`), retrieved 2026-12-07.
+- Corrected from the official docs: the "Query" and "Scan" sections say that a condition expression must be satisfied for the operation to succeed and link to the condition expression page; `Query` and `Scan` have no `ConditionExpression` parameter (it exists only on write operations such as PutItem, UpdateItem, and DeleteItem), and their `FilterExpression` only narrows results after items are read, so both steps now describe a filter expression; the Query step links to the Query filter expression page (`query-filterexpression.md`) and the Scan step links to the Scan filter expression section (`Scan.html#Scan.FilterExpression`, since key attributes are disallowed in Query filters but allowed in Scan filters), retrieved 2026-12-07.
 - Omitted: the "Topics" link lists, and the in-page link list with its lead-in sentence at the top of "Building API operations" (the section headings below replace them).
 
 ## Related
