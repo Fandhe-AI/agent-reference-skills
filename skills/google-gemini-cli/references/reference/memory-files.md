@@ -8,10 +8,14 @@ Gemini CLI persists durable facts, user preferences, and project details by edit
 
 ## Signature / Usage
 
-Memory locations the agent routes to:
+Tell the agent to remember a fact. Snippet taken from https://geminicli.com/docs/cli/tutorials/memory-management (the "Saving a memory" prompts; the agent edits the appropriate memory Markdown file so the fact is loaded in future sessions):
 
 ```text
-~/.gemini/GEMINI.md
+Remember that I prefer using 'const' over 'let' wherever possible.
+```
+
+```text
+Save the fact that the staging server IP is 10.0.0.5.
 ```
 
 The agent routes memories to the appropriate Markdown file: shared project instructions go in repository `GEMINI.md` files, private project notes go in the per-project private memory folder, and cross-project personal preferences go in the global `~/.gemini/GEMINI.md` file.
@@ -25,6 +29,7 @@ The agent routes memories to the appropriate Markdown file: shared project instr
 - See the Memory management guide and the Project context (GEMINI.md) documentation for how this information is loaded.
 - Gemini CLI memory (`GEMINI.md`) is distinct from Claude Code (anthropic-claude-code-* skills) CLAUDE.md memory, OpenAI Codex (openai-codex) AGENTS.md and OpenCode (opencode-usage) instructions.
 - Source: https://geminicli.com/docs/tools/memory (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/tutorials/memory-management (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

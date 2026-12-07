@@ -94,16 +94,17 @@ mcpServers:
 ---
 ```
 
-To restrict a policy rule to a specific subagent, add the `subagent` property to the `[[rules]]` block in your `policy.toml` file:
+To restrict a policy rule to a specific subagent, add the `subagent` property to the `[[rule]]` block in your `policy.toml` file:
+
+Adapted (not in the official docs): the table is renamed from `[[rules]]` to `[[rule]]` and `action = "allow"` to `decision = "allow"`, the `name` and `description` keys (not policy rule fields) are removed, and the required `priority = 100` is added.
 
 ```toml
-[[rules]]
-name = "Allow pr-creator to push code"
+[[rule]]
 subagent = "pr-creator"
-description = "Permit pr-creator to push branches automatically."
-action = "allow"
+decision = "allow"
 toolName = "run_shell_command"
 commandPrefix = "git push"
+priority = 100
 ```
 
 In this configuration, the policy rule only triggers if the executing subagent's name matches `pr-creator`. Rules without the `subagent` property apply universally to all agents.
@@ -151,11 +152,14 @@ In an interactive session, the `/agents` command lets you enable, disable, or re
 
 Subagents are treated as virtual tool names for policy matching purposes. To deny a subagent, create a `.toml` file in your policy directory (e.g., `~/.gemini/policies/`):
 
+Adapted (not in the official docs): the deprecated `deny_message` key is replaced with `denyMessage`, and the required `priority = 500` is added (the value used by the same example in the policy engine reference).
+
 ```toml
 [[rule]]
 toolName = "codebase_investigator"
 decision = "deny"
-deny_message = "Deep codebase analysis is restricted for this session."
+priority = 500
+denyMessage = "Deep codebase analysis is restricted for this session."
 ```
 
 ### Disabling subagents
@@ -200,6 +204,8 @@ Subagents are enabled by default. To disable them, set `enableAgents` to `false`
 - Remote subagents (Agent2Agent) are covered by the remote subagents page. Extensions can bundle and distribute subagents (see the Extensions documentation).
 - The `/model` command (and `--model` flag) does not override the model used by sub-agents.
 - Gemini CLI subagents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), and OpenCode agents (opencode-usage); formats, directories, and frontmatter differ.
+- Adapted from the official docs: the subagent policy example in the source uses `[[rules]]`, `name`, `description` and `action = "allow"`, and both policy examples omit `priority`. The policy engine reference (https://geminicli.com/docs/reference/policy-engine) documents `[[rule]]` tables with `decision` and a `priority` of 0 to 999. In v0.72.1 the TOML loader (`packages/core/src/policy/toml-loader.ts`, `PolicyFileSchema` / `PolicyRuleSchema`) reads only `rule` and `safety_checker` tables, requires `toolName`, `decision` and `priority` (a file that fails schema validation is skipped with a "Schema validation failed" error and the suggestion "Ensure all required fields (decision, priority) are present with correct types"), and silently drops unknown keys, so a `[[rules]]` table would load no rules.
+- Corrected from the official docs: `deny_message` is accepted by the v0.72.1 loader only as a deprecated snake_case alias of `denyMessage` (`toml-loader.ts`: `deny_message: z.string().optional(), // deprecated snake_case for backward compatibility`); the examples use the documented `denyMessage`.
 - Source: https://geminicli.com/docs/core/subagents (v0.72.1, retrieved 2026-12-07)
 
 ## Related

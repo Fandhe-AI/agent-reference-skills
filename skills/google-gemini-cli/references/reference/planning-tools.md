@@ -8,10 +8,10 @@ Planning tools let Gemini CLI switch into a safe, read-only "Plan Mode" for rese
 
 ## Signature / Usage
 
-Plan files must be located within the project's temporary plans directory:
+Plan files must be located within the project's temporary plans directory (for example, `~/.gemini/tmp/<project>/plans/`). Snippet taken from https://geminicli.com/docs/cli/plan-mode (the `/plan` command switches to Plan Mode and immediately submits the optional goal to the model; asking to "start a plan for..." makes the agent call `enter_plan_mode`):
 
 ```text
-~/.gemini/tmp/<project>/plans/
+/plan implement authentication
 ```
 
 ## Options / Props
@@ -42,7 +42,9 @@ Output (`llmContent`): on approval, a message indicating the plan was approved a
 
 - `enter_plan_mode` is not available when the CLI is in YOLO mode.
 - Gemini CLI Plan Mode is distinct from Plan modes of Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
+- Source inconsistency: this page gives the plans directory as `~/.gemini/tmp/<project>/plans/`, while the Plan Mode page (https://geminicli.com/docs/cli/plan-mode) gives the default as `~/.gemini/tmp/<project>/<session-id>/plans/` and allows a custom `general.plan.directory` inside the project root.
 - Source: https://geminicli.com/docs/tools/planning (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/plan-mode (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

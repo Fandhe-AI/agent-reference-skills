@@ -8,10 +8,20 @@ Gemini CLI software is licensed under the Apache 2.0 license; the Terms of Servi
 
 ## Signature / Usage
 
-The page has no code. Snippet taken from https://geminicli.com/docs/resources/faq (setting the Google Cloud project ID used with Google account / Code Assist sign-in):
+The page has no code. Snippet taken from https://geminicli.com/docs/reference/configuration#usage-statistics (the "Usage statistics" section this page links to for opting out; set `usageStatisticsEnabled` to `false` under `privacy` in `settings.json`):
 
-```bash
-export GOOGLE_CLOUD_PROJECT="your-project-id"
+```json
+{
+  "privacy": {
+    "usageStatisticsEnabled": false
+  }
+}
+```
+
+Snippet taken from https://geminicli.com/docs/reference/commands (the `/privacy` command displays the Privacy Notice and lets you choose whether to consent to data collection for service improvement):
+
+```text
+/privacy
 ```
 
 ## Options / Props
@@ -48,6 +58,8 @@ export GOOGLE_CLOUD_PROJECT="your-project-id"
 - Account status: the repository README at v0.72.1 states that free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI (`agy`) on June 18, 2026, and that Gemini CLI is designed for Gemini Code Assist Standard / Enterprise licenses and Code Assist for GitHub on Google Cloud. The guidance for individual Google accounts on this page is reproduced from the v0.72.1 docs as written; for Antigravity CLI see the google-antigravity skill.
 - Source: https://geminicli.com/docs/resources/tos-privacy (v0.72.1, retrieved 2026-12-07)
 - Source: https://github.com/google-gemini/gemini-cli/blob/v0.72.1/README.md (v0.72.1)
+- Source: https://geminicli.com/docs/reference/configuration (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/reference/commands (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

@@ -8,10 +8,10 @@ The `write_todos` tool allows the Gemini agent to maintain an internal list of s
 
 ## Signature / Usage
 
-Key to toggle the full list view:
+Ask for a plan to trigger the tool. Snippet taken from https://geminicli.com/docs/cli/tutorials/task-planning (the "How to ask for a plan" prompt; Gemini uses `write_todos` to generate a structured list). Press **Ctrl+T** to toggle the full list view.
 
 ```text
-Ctrl+T
+I want to migrate this project from JavaScript to TypeScript. Please make a plan first.
 ```
 
 ## Options / Props
@@ -32,6 +32,7 @@ Ctrl+T
 - Use cases: breaking down a complex feature implementation into manageable steps; coordinating multi-file refactoring tasks; providing visibility into the agent's current focus during long-running tasks.
 - Gemini CLI's `write_todos` is distinct from the todo tools of Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/tools/todos (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/tutorials/task-planning (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 

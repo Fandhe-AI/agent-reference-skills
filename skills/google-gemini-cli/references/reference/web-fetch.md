@@ -8,11 +8,14 @@ The `web_fetch` tool allows the Gemini agent to retrieve and process content fro
 
 ## Signature / Usage
 
-Include URLs (starting with `http://` or `https://`) in the prompt together with instructions:
+Include URLs (starting with `http://` or `https://`) in the prompt together with instructions. Snippet taken from https://geminicli.com/docs/cli/tutorials/web-tools (the "Reading a blog post" and "Comparing sources" prompts; the tool page points to this guide for usage examples):
 
 ```text
-http://
-https://
+Read https://example.com/fixing-memory-leaks and explain how to apply it to my code.
+```
+
+```text
+Compare the pagination patterns in https://api.example.com/v1/docs and https://api.example.com/v2/docs.
 ```
 
 ## Options / Props
@@ -32,6 +35,7 @@ https://
 - Use cases: summarizing technical articles or blog posts; comparing data between two or more web pages; extracting specific information from a documentation site.
 - Uses the Gemini API; for the Gemini API itself, see the google-gemini-api skill. Distinct from the fetch tools of Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
 - Source: https://geminicli.com/docs/tools/web-fetch (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/tutorials/web-tools (v0.72.1, retrieved 2026-12-07)
 
 ## Related
 
