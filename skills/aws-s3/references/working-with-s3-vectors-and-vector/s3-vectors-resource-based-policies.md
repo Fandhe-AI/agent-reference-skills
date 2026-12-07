@@ -10,7 +10,11 @@ Resource-based policies are attached to a resource. You can create resource-base
 
 Unlike identity-based policies that are attached to users, groups, or roles, resource-based policies are attached to the resource itself (the vector bucket) and can grant permissions to principals from other AWS accounts. This makes them ideal for scenarios where you need to share vector data across organizational boundaries or implement fine-grained access controls based on the specific resource being accessed.
 
-Resource-based policies are evaluated in combination with identity-based policies, and the effective permissions are determined by the union of all applicable policies. This means that a principal needs permission from both the identity-based policy (attached to their user/role) and the resource-based policy (attached to the bucket) to perform an action, unless the resource-based policy explicitly grants the permission.
+Resource-based policies are evaluated in combination with identity-based policies, and the evaluation differs for same-account and cross-account requests:
+
+- Same account: a request is allowed if either the identity-based policy or the resource-based policy allows it (and no policy explicitly denies it).
+- Cross-account: both accounts must allow the request. The requesting principal's identity-based policy in its own account and the resource-based policy on the vector bucket must each contain an Allow. The resource-based policy alone is not sufficient.
+- An explicit Deny in any applicable policy always overrides an Allow.
 
 ### Example 1: Cross-account access policy
 
@@ -108,6 +112,7 @@ This policy demonstrates how to deny modification requests for both vector index
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-resource-based-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-resource-based-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source states that effective permissions are the union of all policies and that a resource-based policy can grant a permission without the identity-based policy. That does not hold for cross-account requests, so the paragraph above separates same-account and cross-account evaluation (AWS IAM policy evaluation logic). In Example 1, the principal in account 123456789012 also needs an identity-based policy in its own account that allows these actions.
 
 ## Related
 

@@ -14,7 +14,7 @@ When designing identity-based policies for S3 Vectors, consider the different ty
 
 #### Administrative access policy
 
-This policy provides full administrative access to S3 Vectors resources, suitable for platform administrators or DevOps teams:
+This policy allows the 16 bucket, bucket-policy, index and vector actions listed below on all S3 Vectors resources, suitable for platform administrators or DevOps teams (see Notes for the actions it does not include):
 
 ```json
 {
@@ -89,6 +89,7 @@ This policy is designed for applications that need to perform specific operation
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The Administrative access policy grants only the 16 `s3vectors:` actions listed in it (bucket, bucket-policy, index and vector actions) on `"Resource": "*"`; it does not include actions such as `UpdateIndexMode`, `PutVectorBucketDefaultIndexMode`, `UpdateMetadataConfiguration` or the tagging actions. It is intentionally broad as in the source and must be narrowed for real use.
+- Corrected from the official docs: the source describes this policy as granting complete administrative permissions; that wording is replaced above because the listed actions do not cover every S3 Vectors administrative action.
 
 ## Related
 
