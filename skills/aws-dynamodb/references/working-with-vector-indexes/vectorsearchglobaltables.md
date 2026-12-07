@@ -34,13 +34,17 @@ aws dynamodb describe-table \
 
 After the replica is active, you can run `SearchVectors` against the replica Region over the same set of vectors as the source Region. Before you search in the replica Region, use `DescribeTable` in that Region and confirm the vector index has finished backfilling, its `IndexStatus` is `ACTIVE` and `Backfilling` is not `true`. The replica's vector index backfills independently, so it can still be backfilling for a short time after the replica itself becomes active. Because vector search uses approximate nearest neighbor (ANN), the ranking might differ slightly between Regions for the same query, even over identical data.
 
+Adapted (not in the official docs): added the required partition key condition (`Category`) via `--search-condition-expression` and `--expression-attribute-values`, because `ProductEmbeddingIndex` defines `Category` as its partition key.
+
 ```
 aws dynamodb search-vectors \
     --table-name Products \
     --region us-west-2 \
     --index-name ProductEmbeddingIndex \
     --search-vector '[{"N": "0.1234"}, {"N": "-0.5678"}, {"N": "0.9012"}, ...]' \
-    --top-k 10
+    --top-k 10 \
+    --search-condition-expression "Category = :cat" \
+    --expression-attribute-values '{":cat": {"S": "Electronics"}}'
 ```
 
 **Replication lag affects cross-Region search results**  
@@ -48,6 +52,7 @@ The vector index propagates asynchronously across Regions, even for multi-Region
 
 ## Notes
 
+- Adapted from the official docs: the replica search example adds the `Category` equality condition required by the vector index partition key (see `vectorsearchworkingwith.md`).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchGlobalTables.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchGlobalTables.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
 ## Related

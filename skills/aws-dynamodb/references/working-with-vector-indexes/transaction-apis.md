@@ -103,7 +103,7 @@ Once the transaction is successfully completed and a response is received, subse
 
 *Read-committed* isolation ensures that read operations always return committed values for an item - the read will never present a view to the item representing a state from a transactional write which did not ultimately succeed. Read-committed isolation does not prevent modifications of the item immediately after the read operation.
 
-The isolation level is read-committed between any transactional operation and any read operation that involves multiple standard reads (`BatchGetItem`, `Query`, or `Scan`). If a transactional write updates an item in the middle of a `BatchGetItem`, `Query`, or `Scan` operation, the subsequent part of the read operation returns the newly committed value (with `ConsistentRead)` or possibly a prior committed value (eventually consistent reads).
+The isolation level is read-committed between any transactional operation and any read operation that involves multiple standard reads (`BatchGetItem`, `Query`, or `Scan`). If a transactional write updates an item in the middle of a `BatchGetItem`, `Query`, or `Scan` operation, the subsequent part of the read operation returns the newly committed value (with `ConsistentRead`) or possibly a prior committed value (eventually consistent reads).
 
 #### Operation summary
 
@@ -172,7 +172,7 @@ Consider the following recommended practices when using DynamoDB transactions.
 
 ### Using transactional APIs with global tables
 
-This section applies to global tables configured for multi-Region eventual consistency (MREC). Global tables configured for multi-Region strong consistency (MRSC) do not support transaction operations and return an error if those operations are invoked on an MRSC replica (see working-with-global-tables/globaltables-coreconcepts.md).
+This section applies to global tables configured for multi-Region eventual consistency (MREC). Global tables configured for multi-Region strong consistency (MRSC) do not support transaction operations and return an error if those operations are invoked on an MRSC replica (see [globaltables-coreconcepts](../working-with-global-tables/globaltables-coreconcepts.md)).
 
 Transactional operations provide atomicity, consistency, isolation, and durability (ACID) guarantees only within the AWS Region where the write API was invoked. Transactions aren't supported across Regions in global tables. For example, suppose that you have a global table with replicas in the US East (Ohio) and US West (Oregon) Regions and you perform a `TransactWriteItems` operation in the US East (N. Virginia) Region. You may observe partially completed transactions in the US West (Oregon) Region as changes are replicated. Changes are replicated to other Regions only after they've been committed in the source Region.
 

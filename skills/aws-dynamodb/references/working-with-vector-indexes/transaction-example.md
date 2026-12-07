@@ -30,6 +30,8 @@ In this example, you set up an order from a customer whose `customerId` is `09e8
 
 The following example shows how to read the completed order transactionally across the `Orders` and `ProductCatalog` tables.
 
+The Java code of the source page is omitted (see Notes). The IAM policy below is borrowed from a related page as a permissions example for the `TransactWriteItems` / `TransactGetItems` calls used in this workflow; it is not code that reads the order.
+
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html
 
 ```json
