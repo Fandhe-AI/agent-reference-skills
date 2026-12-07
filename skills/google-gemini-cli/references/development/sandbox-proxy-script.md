@@ -8,6 +8,8 @@ Example Node.js proxy for the `GEMINI_SANDBOX_PROXY_COMMAND` environment variabl
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the CONNECT target is parsed inside `try` / `catch`, and an unparsable target gets `400 Bad Request` instead of an uncaught exception that would stop the proxy.
+
 ```javascript
 #!/usr/bin/env node
 
@@ -41,7 +43,13 @@ const server = http.createServer((req, res) => {
 
 server.on('connect', (req, clientSocket, head) => {
   // req.url will be in the format "hostname:port" for a CONNECT request.
-  const { port, hostname } = new URL(`http://${req.url}`);
+  let port, hostname;
+  try {
+    ({ port, hostname } = new URL(`http://${req.url}`));
+  } catch {
+    clientSocket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+    return;
+  }
 
   console.log(`[PROXY] Intercepted CONNECT request for: ${hostname}:${port}`);
 
@@ -88,6 +96,7 @@ server.listen(PROXY_PORT, () => {
 
 ## Notes
 
+- Adapted from the official docs: the source passes `req.url` to `new URL()` without error handling, so a malformed `CONNECT` target throws an uncaught exception and ends the proxy process; the example rejects only that connection.
 - The script only allows `HTTPS` connections to `example.com:443` (the `ALLOWED_DOMAINS` list in the code also contains `googleapis.com`) and declines all other requests.
 - This is the sandbox proxy of the Google Gemini CLI (`gemini`); it is unrelated to the sandboxing of Claude Code, OpenAI Codex or OpenCode.
 - Source: https://geminicli.com/docs/examples/proxy-script (v0.72.1, retrieved 2026-12-07)

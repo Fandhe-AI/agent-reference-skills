@@ -44,11 +44,12 @@ echo "Summarize this" | gemini
 | 2 | Dogfooding via `preview` | Maintainers use the `preview` release for at least one week before promotion to `stable`. |
 | 2 | CUJ checklist | Manual run by a release manager before promoting preview to stable. |
 | 2 | Pre-launch bug bash | Required for Tier 1 and 2 launches; scheduled at least 72 hours in advance. |
-| 3 | Dashboard health | `go/gemini-cli-dash`, "Tool Call" tab: no spikes in errors. |
-| 3 | Model evaluation | `go/gemini-cli-offline-evals-dash`: the release's recurring run is within average eval runs. |
+| 3 | Dashboard health | The team's internal monitoring dashboard, "Tool Call" tab: no spikes in errors. |
+| 3 | Model evaluation | The team's internal offline evals dashboard: the release's recurring run is within average eval runs. |
 
 ## Notes
 
+- The source names the two Level 3 dashboards by Google-internal short links; they are not reachable outside Google and are omitted here.
 - Level 1 failures mean the release is a no-go.
 - CUJ checklist: setup (uninstall any existing global version, optionally clear npx cache, install preview, verify version); authentication (`/auth` in interactive mode: Sign in with Google, API Key, Vertex AI); basic prompting (`gemini "Tell me a joke"` and an interactive follow-up); piped input; context management (`@file`); settings (`/settings`); function calling (ask gemini to create a file named hello.md with the content 'hello world'). If any CUJ fails, the release is a no-go until a patch is applied to the `preview` channel.
 - Bug bash tiers: Tier 1 Industry-Moving News; Tier 2 Important News for Our Users; Tier 3 Relevant, but Not Life-Changing; Tier 4 Bug Fixes. Consider a bug bash for any release with a blog post, coordinated social media announcements, press outreach or a "Turbo" launch event.

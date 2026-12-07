@@ -27,11 +27,12 @@ Package scopes:
 | Package | `prod` (Wombat Dressing Room) | `dev` (GitHub Private NPM Repo) |
 | --- | --- | --- |
 | CLI | @google/gemini-cli | @google-gemini/gemini-cli |
-| Core | @google/gemini-cli-core | @google-gemini/gemini-cli-core A2A Server |
+| Core | @google/gemini-cli-core | @google-gemini/gemini-cli-core |
 | A2A Server | @google/gemini-cli-a2a-server | @google-gemini/gemini-cli-a2a-server |
 
 ## Notes
 
+- Corrected from the official docs: the source table reads `@google-gemini/gemini-cli-core A2A Server` in the `dev` column of the Core row, where `A2A Server` is the label of the next row.
 - Coordinate with the Release Manager, who is responsible for coordinating patches and releases, before performing any release actions.
 - `dev` pushes to a private GitHub-hosted NPM repository with names beginning `@google-gemini/**`; `prod` pushes to the public global NPM registry via Wombat Dressing Room (Google's system for managing NPM packages in the `@google/**` namespace).
 - Versioning follows semver as closely as possible. Weekly releases are minor increments; bug or hotfixes go out as patch versions on the most recent release.
