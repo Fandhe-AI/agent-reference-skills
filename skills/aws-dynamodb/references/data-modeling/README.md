@@ -1,0 +1,17 @@
+# data-modeling
+
+| Name | Description | Path |
+| --- | --- | --- |
+| Item collections - how to model one-to-many relationships in DynamoDB | Learn how to work with item collections in your DynamoDB tables and secondary indexes. | [workingwithitemcollections.md](./workingwithitemcollections.md) |
+| Data Modeling foundations in DynamoDB | Explore the foundations of data modeling in DynamoDB, examining the advantages and disadvantages of single table and multiple table design patterns to optimize data access, performance, and cost. | [data-modeling-foundations.md](./data-modeling-foundations.md) |
+| Data modeling building blocks in DynamoDB | Explore the key building blocks for effective data modeling in DynamoDB, including composite sort keys, multi-tenancy, sparse indexes, time to live, vertical partitioning, and write sharding strategies. | [data-modeling-blocks.md](./data-modeling-blocks.md) |
+| Data modeling schema design packages in DynamoDB | Learn about data modeling schema design packages for DynamoDB, including use cases, access patterns, and final schema designs for social networks, gaming profiles, complaint management, recurring payments, device status, and online shops. | [data-modeling-schemas.md](./data-modeling-schemas.md) |
+| Social network schema design in DynamoDB | Learn how to design a social network system using DynamoDB. | [data-modeling-schema-social-network.md](./data-modeling-schema-social-network.md) |
+| Gaming profile schema design in DynamoDB | Learn how to design a gaming profile system using DynamoDB. | [data-modeling-schema-gaming-profile.md](./data-modeling-schema-gaming-profile.md) |
+| Complaint management system schema design in DynamoDB | Learn how to design a complaint management system using DynamoDB. | [data-modeling-complaint-management.md](./data-modeling-complaint-management.md) |
+| Recurring payments schema design in DynamoDB | Learn how to design a recurring payments system using DynamoDB. | [data-modeling-schema-recurring-payments.md](./data-modeling-schema-recurring-payments.md) |
+| Monitoring device status updates in DynamoDB | Learn how to design a schema to monitor device status updates using DynamoDB. | [data-modeling-device-status.md](./data-modeling-device-status.md) |
+| Using DynamoDB as a data store for an online shop | Learn how to design a DynamoDB schema for an online shop, including use cases, access patterns, and a step-by-step approach to achieve the required access patterns using a single table design and global secondary indexes. | [data-modeling-online-shop.md](./data-modeling-online-shop.md) |
+| Best practices for modeling relational data in DynamoDB | This section provides best practices for modeling relational data in Amazon DynamoDB. | [bp-relational-modeling.md](./bp-relational-modeling.md) |
+| First steps for modeling relational data in DynamoDB | Learn about the steps for modeling relational data in DynamoDB, including the importance of understanding access patterns and using de-normalization and composite keys to design an efficient schema. | [bp-modeling-nosql.md](./bp-modeling-nosql.md) |
+| Example of modeling relational data in DynamoDB | This example demonstrates how to model relational data in Amazon DynamoDB using entity types, compound primary keys, and global secondary indexes to support various access patterns efficiently. | [bp-modeling-nosql-b.md](./bp-modeling-nosql-b.md) |
