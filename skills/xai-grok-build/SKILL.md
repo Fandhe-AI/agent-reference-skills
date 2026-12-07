@@ -69,7 +69,7 @@ skills/xai-grok-build/
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
 4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
-5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ
+5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ（`agents-window` は一部のページだけを投入済み。索引に無いページは後続 PR で投入するまで公式 docs を引く）
 
 ## タスク → カテゴリ マッピング
 

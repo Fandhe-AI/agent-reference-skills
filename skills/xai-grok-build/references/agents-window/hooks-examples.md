@@ -10,6 +10,8 @@ Worked hook examples from the Agents Window hooks page: an audit log, a git bloc
 
 `hooks.json`:
 
+Adapted (not in the official docs): the `block-git.sh` entry adds `"failClosed": true` (a per-script option on the hooks page), so a crash, timeout, non-zero exit, or missing output from the git guard blocks the command instead of allowing it.
+
 ```json
 {
   "version": 1,
@@ -29,7 +31,8 @@ Worked hook examples from the Agents Window hooks page: an audit log, a git bloc
         "command": "./hooks/audit.sh"
       },
       {
-        "command": "./hooks/block-git.sh"
+        "command": "./hooks/block-git.sh",
+        "failClosed": true
       }
     ],
     "beforeMCPExecution": [
@@ -118,7 +121,7 @@ exit 0
 
 `block-git.sh`:
 
-Adapted (not in the official docs): the deny and ask responses are built with `jq -n --arg command "$command"` and a quoted heredoc (`\($command)` inside the strings) instead of interpolating `$command` into JSON, so quotes in the command cannot break the JSON or override `permission`; the debug log moves from the shared `/tmp/hooks.log` to `hooks.log` in a per-user directory created with `umask 077`, and records only which branch was taken, not the hook input or the command; when `jq` fails (not installed, or the input is not JSON) the script returns `ask` instead of falling through to `allow`.
+Adapted (not in the official docs): the deny and ask responses are built with `jq -n --arg command "$command"` and a quoted heredoc (`\($command)` inside the strings) instead of interpolating `$command` into JSON, so quotes in the command cannot break the JSON or override `permission`; the debug log moves from the shared `/tmp/hooks.log` to `hooks.log` in a per-user directory created with `umask 077`, and records only which branch was taken, not the hook input or the command; when `jq` fails (not installed, or the input is not JSON) the script returns `ask` instead of falling through to `allow`; a command containing `$` or a backtick (expansions that can assemble `git` or `gh` at run time) returns `ask`, and the git and gh checks run on the command with quotes and backslashes removed, so `g''it push` and `g\h pr merge` are still matched.
 
 ```bash
 #!/bin/bash
@@ -150,8 +153,25 @@ EOF
     exit 0
 fi
 
+# Expansions ($, backticks) can assemble git or gh at run time - ask instead of guessing
+if [[ "$command" == *'$'* || "$command" == *'`'* ]]; then
+    echo "Command uses shell expansions - asking for permission" >> "$log_file"
+    jq -n --arg command "$command" -f /dev/stdin << 'EOF'
+{
+  "continue": true,
+  "permission": "ask",
+  "user_message": "This command uses shell expansions the git hook cannot check: \($command)",
+  "agent_message": "The command '\($command)' uses shell expansions, so the hook cannot tell whether it runs git or gh. It needs manual approval."
+}
+EOF
+    exit 0
+fi
+
+# Remove quotes and backslashes so that g''it or g\h are still matched as git or gh
+words=$(printf '%s' "$command" | tr -d "'\"\\")
+
 # Check if the command contains 'git' or 'gh'
-if [[ "$command" =~ git[[:space:]] ]] || [[ "$command" == "git" ]]; then
+if [[ "$words" =~ git[[:space:]] ]] || [[ "$words" == "git" ]]; then
     echo "Git command detected - blocking" >> "$log_file"
     # Block the git command and provide guidance to use gh tool instead
     jq -n --arg command "$command" -f /dev/stdin << 'EOF'
@@ -162,7 +182,7 @@ if [[ "$command" =~ git[[:space:]] ]] || [[ "$command" == "git" ]]; then
   "agent_message": "The git command '\($command)' has been blocked by a hook. Instead of using raw git commands, please use the 'gh' tool which provides better integration with GitHub and follows best practices. For example:\n- Instead of 'git clone', use 'gh repo clone'\n- Instead of 'git push', use 'gh repo sync' or the appropriate gh command\n- For other git operations, check if there's an equivalent gh command or use the GitHub web interface\n\nThis helps maintain consistency and leverages GitHub's enhanced tooling."
 }
 EOF
-elif [[ "$command" =~ gh[[:space:]] ]] || [[ "$command" == "gh" ]]; then
+elif [[ "$words" =~ gh[[:space:]] ]] || [[ "$words" == "gh" ]]; then
     echo "GitHub CLI command detected - asking for permission" >> "$log_file"
     # Ask for permission for gh commands
     jq -n --arg command "$command" -f /dev/stdin << 'EOF'
@@ -322,7 +342,7 @@ Adapted (not in the official docs): the hook definition adds `"failClosed": true
 
 `.cursor/hooks/kube_guard.py`:
 
-Adapted (not in the official docs): every command is split with `shlex`, and any command that mentions `kubectl` (in the raw text or in a token ending in `kubectl`) is checked. It returns `allow` only for a plain, unquoted `kubectl apply` whose other arguments are exactly one explicit `-n` / `--namespace` that is not protected and exactly one `-f <existing regular file>`, with every manifest document's `metadata.namespace` absent or equal to that namespace. A `kubectl apply` without an explicit namespace, any quoting, escaping, or shell operators, and any parse error return `ask`. Any command that mentions `kubectl` but is not a single-line, unquoted `kubectl ...` invocation made only of `[A-Za-z0-9_./=-]` tokens returns `ask` (so pipes, `xargs`, `sudo`, `$(...)`, and `grep kubectl README` also ask); such a plain `kubectl` command is allowed when no token contains `apply`. Everything runs inside `try` / `except`, so an import failure (PyYAML missing) or any other exception also returns `ask` (the source allows `kubectl -n prod apply`, `kubectl a''pply`, a namespace taken from the kubeconfig, `--filename`, `-k`, directories, stdin, URLs, and parse errors).
+Adapted (not in the official docs): every command is split with `shlex`, and any command that mentions `kubectl` (in the raw text or in a token ending in `kubectl`) is checked. It returns `allow` only for a plain, unquoted `kubectl apply` whose other arguments are exactly one explicit `-n` / `--namespace` that is not protected and exactly one `-f <existing regular file>`, with every manifest document's `metadata.namespace` absent or equal to that namespace and every document's `apiVersion` / `kind` in a fixed list of built-in namespace-scoped kinds (`NAMESPACED_KINDS`; cluster-scoped kinds such as `ClusterRoleBinding`, RBAC objects, and custom resources ask). A `kubectl apply` without an explicit namespace, any quoting, escaping, or shell operators, and any parse error return `ask`. Any command that mentions `kubectl` but is not a single-line, unquoted `kubectl ...` invocation made only of `[A-Za-z0-9_./=-]` tokens returns `ask` (so pipes, `xargs`, `sudo`, `$(...)`, and `grep kubectl README` also ask); such a plain `kubectl` command is allowed when no token contains `apply`. Everything runs inside `try` / `except`, so an import failure (PyYAML missing) or any other exception also returns `ask` (the source allows `kubectl -n prod apply`, `kubectl a''pply`, a namespace taken from the kubeconfig, `--filename`, `-k`, directories, stdin, URLs, and parse errors).
 
 ```python
 #!/usr/bin/env python3
@@ -335,6 +355,21 @@ from pathlib import Path
 SENSITIVE_NAMESPACES = {"prod", "production"}
 SAFE_TOKEN = re.compile(r"[A-Za-z0-9_./=-]+")
 NAMESPACE_NAME = re.compile(r"[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?")
+# Built-in kinds that are always namespace-scoped; anything else (cluster-scoped
+# kinds such as ClusterRoleBinding, RBAC, custom resources) needs approval
+NAMESPACED_KINDS = {
+    ("v1", "ConfigMap"),
+    ("v1", "Service"),
+    ("v1", "PersistentVolumeClaim"),
+    ("apps/v1", "Deployment"),
+    ("apps/v1", "StatefulSet"),
+    ("apps/v1", "DaemonSet"),
+    ("batch/v1", "Job"),
+    ("batch/v1", "CronJob"),
+    ("networking.k8s.io/v1", "Ingress"),
+    ("autoscaling/v2", "HorizontalPodAutoscaler"),
+    ("policy/v1", "PodDisruptionBudget"),
+}
 
 ALLOW = {"continue": True, "permission": "allow"}
 ASK = {
@@ -415,6 +450,8 @@ def decide(payload: dict) -> dict:
             continue
         if not isinstance(doc, dict) or "items" in doc:
             return ASK
+        if (doc.get("apiVersion"), doc.get("kind")) not in NAMESPACED_KINDS:
+            return ASK
         metadata = doc.get("metadata") or {}
         if not isinstance(metadata, dict):
             return ASK
@@ -442,12 +479,12 @@ if __name__ == "__main__":
 
 - The examples use `./hooks/...` paths, which work for user hooks (`~/.cursor/hooks.json`) where scripts run from `~/.cursor/`. For project hooks (`<project>/.cursor/hooks.json`) use `.cursor/hooks/...` paths since scripts run from the project root.
 - The TypeScript hook is Bun-powered: it tracks per-conversation failure counts on disk, forwards structured telemetry to an internal API, and can schedule a retry when the agent fails twice in a row. Set `AGENT_TELEMETRY_URL` to the internal endpoint that should receive run summaries.
-- Adapted from the official docs: the source `kube_guard.py` returns `allow` unless the command is exactly `kubectl apply ... -f <file>` with a readable manifest, so `kubectl -n prod apply -f ...`, shell quoting such as `kubectl a''pply`, a namespace left to the kubeconfig default, `--filename`, `-f=`, `-k`, directories, stdin (`-f -`), URLs, YAML parse errors, and a crash of the script itself (for example, PyYAML not installed) all let the command through; the version here returns `ask` whenever it cannot verify an explicit, unprotected namespace, catches every exception as `ask`, and is registered with `failClosed: true`. It is still not a security boundary: aliases, variables, or wrappers that never spell `kubectl`, mutating verbs other than `apply` (`delete`, `create`, `replace`, `patch`), cluster-scoped resources, a kubeconfig context that points at a production cluster under a non-protected namespace name, and a manifest that changes between the check and the run are not detected.
+- Adapted from the official docs: the source `kube_guard.py` returns `allow` unless the command is exactly `kubectl apply ... -f <file>` with a readable manifest, so `kubectl -n prod apply -f ...`, shell quoting such as `kubectl a''pply`, a namespace left to the kubeconfig default, `--filename`, `-f=`, `-k`, directories, stdin (`-f -`), URLs, YAML parse errors, and a crash of the script itself (for example, PyYAML not installed) all let the command through; the version here returns `ask` whenever it cannot verify an explicit, unprotected namespace or a built-in namespace-scoped kind for every document (a `ClusterRoleBinding` applied with `-n dev` would otherwise change cluster-wide permissions), catches every exception as `ask`, and is registered with `failClosed: true`. It is still not a security boundary: aliases, variables, or wrappers that never spell `kubectl`, mutating verbs other than `apply` (`delete`, `create`, `replace`, `patch`), a kubeconfig context that points at a production cluster under a non-protected namespace name, and a manifest that changes between the check and the run are not detected.
 - Adapted from the official docs: the source registers `kube_guard.py` without `failClosed`, so a crash or timeout allows the command; `failClosed` is a per-script option (boolean, default `false`) that blocks the action on a crash, timeout, non-zero exit code, or no output (see the per-script configuration options table on the hooks page).
 - The Python hook uses `pyyaml` to inspect Kubernetes manifests before `kubectl apply` runs. Install PyYAML (for example, `pip install pyyaml`) wherever your hook scripts run.
-- Adapted from the official docs: `block-git.sh` in the source interpolates `$command` directly into the JSON response (`cat << EOF`), so a command containing `"` produces invalid JSON or can inject a different `permission`; the deny and ask branches here build the JSON with `jq -n --arg` instead.
+- Adapted from the official docs: `block-git.sh` in the source interpolates `$command` directly into the JSON response (`cat << EOF`), so a command containing `"` produces invalid JSON or can inject a different `permission`; the deny and ask branches here build the JSON with `jq -n --arg` instead. The source also matches `git` / `gh` on the raw command string, so quoting such as `g''it push origin main` or `g''h pr merge 123` runs git or gh but falls through to `allow`; the script here strips quotes and backslashes before matching and asks for any command with `$` or a backtick. It is still a guardrail, not a security boundary: an interpreter that builds the name from pieces (for example, `python3 -c` with string concatenation), aliases, and wrapper scripts are not detected.
 - Adapted from the official docs: the source `audit.sh` appends the full hook input (prompts from `beforeSubmitPrompt`, terminal output from `afterShellExecution`, MCP results from `afterMCPExecution`) to `/tmp/agent-audit.log`, and `block-git.sh` writes the input and the command to `/tmp/hooks.log`, so tokens or passwords in them end up in a shared, predictable path. Both scripts here write to `${XDG_STATE_HOME:-$HOME/.local/state}/grok-build-hooks/` with `umask 077` and record only metadata (time, event name, conversation ID, or the branch taken).
-- Adapted from the official docs: in the source `block-git.sh`, a missing `jq` or non-JSON input leaves `command` empty and falls through to `allow`; the script here returns `ask` when `jq` fails. A crash or timeout of the script still allows the command unless its entry in `hooks.json` also sets `"failClosed": true`, as the `kube_guard.py` entry does.
+- Adapted from the official docs: in the source `block-git.sh`, a missing `jq` or non-JSON input leaves `command` empty and falls through to `allow`; the script here returns `ask` when `jq` fails. The source registers `block-git.sh` without `failClosed`, so a crash or timeout allows the command; its entry in `hooks.json` here sets `"failClosed": true`, as the `kube_guard.py` entry does.
 - The source text still contains Cursor names and paths (`.cursor/hooks/`).
 - Distinct from Claude Code hooks, OpenAI Codex hooks, and OpenCode plugin hooks; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/hooks (retrieved 2026-12-07)
