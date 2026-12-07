@@ -31,6 +31,7 @@ Allowlisting tools with `tools.core` (the recommended approach). Example: allow 
 
 ## Notes
 
+- `security.disableYoloMode` only disables YOLO mode (including when it is requested by a flag). It does not by itself make every tool call ask for confirmation: other auto-approval paths such as `general.defaultApprovalMode` set to `auto_edit`, MCP servers with `trust: true`, and tool names listed in `tools.allowed` (which bypass the confirmation dialog) still run without a prompt, so restrict those settings too when confirmations are required.
 ### Blocklisting with `excludeTools` (Deprecated)
 
 Deprecated: use the Policy Engine for more robust control. Example: prevent the use of the shell tool for removing files.

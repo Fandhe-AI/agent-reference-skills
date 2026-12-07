@@ -41,7 +41,7 @@ skills/google-gemini-cli/
       README.md
     configuration/                # 16 ページ: settings-command, custom-commands*, gemini-md, themes, enterprise-*
       README.md
-    configuration-reference/      # 22 / 33 ページを投入済み（残りは分割 PR で順次追加中）: settings-*, environment-variables, command-line-arguments ほか
+    configuration-reference/      # 22 / 33 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
       README.md
 ```
 
