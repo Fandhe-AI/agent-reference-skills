@@ -111,79 +111,7 @@ Keep the following considerations in mind when you manage Lambda Managed Instanc
 - **Scaling configuration is per version.** Apply the minimum and maximum execution environment settings to each version or to `$LATEST.PUBLISHED`. If your IaC tool does not model scaling configuration directly, set it with the `put-function-scaling-config` AWS CLI command after deployment.
 - **Deployment packages must come from Amazon S3 when you use the AWS Cloud Control API.** The AWS Cloud Control API accepts a function's code only as an Amazon S3 location or a container image URI, not as a locally uploaded .zip file. If your IaC tool uses this API, upload your deployment package to an S3 bucket first and reference it by bucket and key. Use a versioned bucket so that updates to the object are detected.
 
-#### Example: CloudFormation template
-
-The following CloudFormation template shows a blue/green deployment. It creates a capacity provider, a Lambda Managed Instances function, a canary version published from the changed function, and an alias named `production` that routes 90 percent of traffic to an existing stable version and 10 percent to the canary version. `PublishVersion` does not create a new version when the code and configuration are unchanged, so the stable version is not published from the same function state: pass the number of the version that is already in service as the `StableVersionNumber` parameter, and update the function code or configuration before you deploy and change `ReleaseId` on every release: the `Description` of `AWS::Lambda::Version` requires replacement, so a new `ReleaseId` makes CloudFormation publish a new version (with a fixed `Description`, a code-only update would leave the version, and therefore the alias, on the old code). To promote the canary, set the alias `FunctionVersion` to the canary version and remove the `RoutingConfig`. To roll back, remove the `RoutingConfig` so that all traffic returns to the stable version. Replace the subnet, security group, role, and Amazon S3 values with your own.
-
-```YAML
-AWSTemplateFormatVersion: '2010-09-09'
-Description: Lambda Managed Instances blue/green deployment with a weighted alias
-
-Parameters:
-  StableVersionNumber:
-    Type: String
-    Description: Number of the already published version that keeps most of the traffic (for example 1)
-  ReleaseId:
-    Type: String
-    Description: Identifier of this release, for example the code hash or commit ID. Change it on every release so that the canary version is replaced
-
-Resources:
-  MyCapacityProvider:
-    Type: AWS::Lambda::CapacityProvider
-    Properties:
-      CapacityProviderName: my-capacity-provider
-      VpcConfig:
-        SubnetIds:
-          - subnet-0123456789abcdef0
-        SecurityGroupIds:
-          - sg-0123456789abcdef0
-      PermissionsConfig:
-        CapacityProviderOperatorRoleArn: arn:aws:iam::111122223333:role/my-capacity-provider-operator-role
-      InstanceRequirements:
-        Architectures:
-          - arm64
-
-  MyFunction:
-    Type: AWS::Lambda::Function
-    Properties:
-      FunctionName: my-managed-instance-function
-      Role: arn:aws:iam::111122223333:role/my-function-execution-role
-      Runtime: python3.13
-      Handler: index.lambda_handler
-      Architectures:
-        - arm64
-      Code:
-        S3Bucket: my-deployment-bucket
-        S3Key: function.zip
-      CapacityProviderConfig:
-        LambdaManagedInstancesCapacityProviderConfig:
-          CapacityProviderArn: !GetAtt MyCapacityProvider.Arn
-
-  # Canary version - published from the changed function, receives a small percentage of traffic
-  CanaryVersion:
-    Type: AWS::Lambda::Version
-    Properties:
-      FunctionName: !Ref MyFunction
-      Description: !Sub 'release ${ReleaseId}'
-      FunctionScalingConfig:
-        MinExecutionEnvironments: 3
-        MaxExecutionEnvironments: 20
-
-  ProductionAlias:
-    Type: AWS::Lambda::Alias
-    Properties:
-      FunctionName: !Ref MyFunction
-      Name: production
-      FunctionVersion: !Ref StableVersionNumber
-      RoutingConfig:
-        AdditionalVersionWeights:
-          - FunctionVersion: !GetAtt CanaryVersion.Version
-            FunctionWeight: 0.1
-```
-
 #### Example: CDK
-
-The following CDK example (TypeScript) defines the same capacity provider and function using the level 1 (L1) constructs from the `aws-cdk-lib/aws-lambda` module. `operatorRole` and `executionRole` are IAM roles defined elsewhere in your stack.
 
 ```typescript
 import * as cdk from 'aws-cdk-lib';
@@ -224,61 +152,11 @@ const fn = new lambda.CfnFunction(this, 'MyFunction', {
 fn.addDependency(capacityProvider);
 ```
 
-#### Example: canary deployment with AWS CodeDeploy
-
-The following CDK example (TypeScript) uses AWS CodeDeploy to shift traffic to a new function version automatically. The `LambdaDeploymentGroup` sends 10 percent of traffic to the new version for five minutes and then shifts the rest. If the CloudWatch alarm enters an alarm state during the deployment, CodeDeploy rolls back to the previous version.
-
-`fn` is the L1 `CfnFunction` from the previous example. Because CodeDeploy's `LambdaDeploymentGroup` works with the level 2 (L2) alias and function constructs, import the L1 function by ARN and build the version and alias from it.
-
-```typescript
-import * as cdk from 'aws-cdk-lib';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
-import * as codedeploy from 'aws-cdk-lib/aws-codedeploy';
-import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
-
-// Import the L1 function so that L2 constructs can reference it.
-const importedFn = lambda.Function.fromFunctionArn(this, 'ImportedFunction', fn.attrArn);
-
-// Publish the version that CodeDeploy shifts traffic to.
-const canaryVersion = new lambda.CfnVersion(this, 'CanaryVersion', {
-  functionName: fn.ref,
-  // Change the description on every release (for example, to the code hash) so that CloudFormation replaces the version.
-  description: `release ${releaseId}`,
-});
-
-// Create the alias that CodeDeploy shifts traffic on.
-const alias = new lambda.Alias(this, 'ProductionAlias', {
-  aliasName: 'production',
-  version: lambda.Version.fromVersionAttributes(this, 'CanaryVersionRef', {
-    lambda: importedFn,
-    version: canaryVersion.attrVersion,
-  }),
-});
-
-// Roll back automatically if this alarm fires during the deployment.
-const errorAlarm = new cloudwatch.Alarm(this, 'ErrorAlarm', {
-  metric: importedFn.metricErrors({ period: cdk.Duration.minutes(1) }),
-  threshold: 5,
-  evaluationPeriods: 1,
-  comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
-});
-
-new codedeploy.LambdaDeploymentGroup(this, 'CanaryDeployment', {
-  alias,
-  deploymentConfig: codedeploy.LambdaDeploymentConfig.CANARY_10PERCENT_5MINUTES,
-  alarms: [errorAlarm],
-  autoRollback: {
-    failedDeployment: true,
-    deploymentInAlarm: true,
-  },
-});
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-deployments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the "Example: CloudFormation template" section (its introduction and the blue/green template) and the "Example: canary deployment with AWS CodeDeploy" section (its introduction and the CDK example), because a review raised as P0 that the template's `StableVersion` and `CanaryVersion` publish versions from the same function code and configuration (`PublishVersion` does not publish a new version when nothing changed) and that the fixed `AWS::Lambda::Version` / `CfnVersion` resources are not replaced when only the function code changes; correcting them would need template content that is not in the source. The introduction of the "Example: CDK" section, which describes that example as defining "the same capacity provider and function" as the omitted template, is omitted with it; the source says that `operatorRole` and `executionRole` are IAM roles defined elsewhere in your stack.
 - Distinct from: the `aws-cdk` skill (CDK constructs) and the `aws-cloudformation` skill (CloudFormation / AWS SAM templates); this page shows only the Lambda-specific usage. Google Cloud IaC is covered by `gcp-iac`.
-- Adapted from the official docs: the stable version is referenced by number (`StableVersionNumber`) instead of being published from the same function state as the canary, because `PublishVersion` does not publish a new version when the code and configuration are unchanged. The canary version carries a per-release `Description` (`ReleaseId` / `releaseId`) so that CloudFormation replaces it on every release; the CDK example assumes a `releaseId` string that your stack derives from the code hash.
 
 ## Related
 

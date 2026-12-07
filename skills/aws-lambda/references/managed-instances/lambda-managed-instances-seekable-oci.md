@@ -25,6 +25,8 @@ SOCI is an [open source technology](https://github.com/awslabs/soci-snapshotter)
 
 The following example runs on Amazon Linux 2023. It installs the SOCI snapshotter, containerd, and nerdctl, then creates a SOCI index for an existing image in Amazon ECR and pushes the result. Replace the placeholder values with your own. For other ways to create and push a SOCI index, see [Getting started with the SOCI snapshotter](https://github.com/awslabs/soci-snapshotter/blob/main/docs/getting-started.md) on GitHub.
 
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
 ```bash
 sudo yum install -y soci-snapshotter containerd nerdctl
 sudo systemctl start soci-snapshotter
@@ -66,6 +68,7 @@ SOCI is available only for container image functions running on Lambda Managed I
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-seekable-oci.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-seekable-oci.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
 - The `sudo` installation commands run on an EC2 instance that you prepare for building SOCI indexes; run them only in a disposable build environment.
 
 ## Related

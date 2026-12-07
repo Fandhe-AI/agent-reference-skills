@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gp
 
 ## Signature / Usage
 
-This page shows how to run model inference on GPU-accelerated functions with the vLLM or SGLang base image. You first deploy a model with the default handler and invoke it through the server's OpenAI-compatible API. The quickest way to try an image is to point it at a model on a third-party source (such as the Hugging Face Hub). The examples then switch to loading the model from Amazon S3, which is the configuration to use for production functions. You then replace the default handler with your own on the same function to add request validation and prompt templating while keeping one inference server per execution environment.
+This page shows how to run model inference on GPU-accelerated functions with the vLLM or SGLang base image. You first deploy a model with the default handler and invoke it through the server's OpenAI-compatible API. The quickest way to try an image is to point it at a model on a third-party source (such as the Hugging Face Hub). The examples then switch to loading the model from Amazon S3, which is the configuration to use for production functions.
 
 ### Prerequisites
 
@@ -162,123 +162,6 @@ The images expose the server's settings as environment variables prefixed with `
 | ENGINE\_HEALTH\_TIMEOUT | 10 (vLLM), 30 (SGLang) | Seconds to wait for each health check | 
 | ENGINE\_HEALTH\_FAILURES | 3 | Consecutive failed health checks before Lambda replaces the execution environment | 
 
-### Customize request handling with your own handler
-
-The default handler of the vLLM and SGLang images forwards each event to the inference server as it arrives. To process requests before forwarding them for inference (for example, to inject a system prompt, perform validation, or cap `max_tokens`), replace the default handler with your own `handler.py`, while keeping the server setup unchanged. The image still starts the inference server during initialization; your handler only forwards requests to it over local HTTP, so one copy of the model serves all concurrent invocations in the execution environment. Do not start a server from the handler: it competes with the one the image started for the port and the GPU memory. If your handler must start its own server, set the `ENGINE_EXTENSION` environment variable to `off`. The following steps replace the handler on `my-gpu-function` from the previous section.
-
-#### Sample Dockerfile
-
-```dockerfile
-FROM public.ecr.aws/lambda/deep-learning-containers/vllm:cuda-v1
-
-COPY handler.py /var/task/
-CMD ["handler.handler"]
-```
-
-#### Sample Handlers
-
-The handler forwards each request to the server that the image started. Before forwarding it caps `max_tokens` and adds a system prompt when the caller did not send one, and it does not start the request when less than one second remains, and it sets the connection and read timeouts to the time remaining before the invocation deadline. The call runs on the handler thread, so no queued request is sent after the deadline; the timeouts bound each socket wait, not the total duration, so a server that keeps sending data can exceed the deadline.
-
-```python
-import json
-import os
-
-import requests
-
-MODEL_ID = os.environ["MODEL_ID"]
-SERVED_MODEL_NAME = os.environ.get("SERVED_MODEL_NAME")
-PORT = os.environ.get("VLLM_SERVER_PORT", "8000")
-BASE_URL = f"http://127.0.0.1:{PORT}"
-
-SYSTEM_PROMPT = "You are a helpful customer support assistant. Be concise."
-MAX_TOKENS_LIMIT = 1024
-
-
-def handler(event, context):
-    # Time left until one second before the invocation deadline.
-    budget = context.get_remaining_time_in_millis() / 1000 - 1
-    if budget <= 0:
-        raise TimeoutError("Not enough time remaining to start the request")
-    if isinstance(event, (bytes, bytearray, str)):
-        event = json.loads(event or "{}")
-    body = dict(event)
-    body["max_tokens"] = min(body.get("max_tokens", 256), MAX_TOKENS_LIMIT)
-    if "messages" in body:
-        messages = body["messages"]
-        if not any(m.get("role") == "system" for m in messages):
-            messages.insert(0, {"role": "system", "content": SYSTEM_PROMPT})
-    body.setdefault("model", SERVED_MODEL_NAME or MODEL_ID)
-    path = "/v1/chat/completions" if "messages" in body else "/v1/completions"
-    try:
-        response = requests.post(f"{BASE_URL}{path}", json=body, timeout=(budget, budget))
-    except requests.ConnectionError as e:
-        raise RuntimeError(f"vLLM server is not reachable at {BASE_URL}: {e}") from e
-    except requests.Timeout as e:
-        raise RuntimeError("vLLM server did not answer before the invocation deadline") from e
-    if response.status_code >= 400:
-        # Surface vLLM's error body instead of a bare HTTPError.
-        raise RuntimeError(f"vLLM returned {response.status_code}: {response.text}")
-    return response.json()
-```
-
-Each worker process imports `handler.py` during initialization and forwards its invocations to the server over local HTTP, so one copy of the model serves every concurrent invocation. The image starts the server before the first invocation and the version does not reach `Active` until the server is ready, so the handler does not wait for it. If the server exits or stops answering health checks while the execution environment runs, Lambda replaces the execution environment; invocations in flight on it fail with the connection error the handler raises. For more information about concurrency, see [Concurrency for Lambda Managed Instances runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-scaling.html#lambda-managed-instances-gpu-scaling-concurrency).
-
-For the SGLang image, the same handler applies with `SGLANG_SERVER_PORT` in place of `VLLM_SERVER_PORT`. For the variables each image defines, see [GPU base images](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-base-images.html).
-
-#### Step 4: Build and push the image containing your custom handler
-
-Package the handler shown earlier in your container image and push it to Amazon ECR with a new tag.
-
-Using AWS CLI:
-
-```bash
-docker build -t my-gpu-function .
-docker tag my-gpu-function:latest 111122223333.dkr.ecr.us-east-2.amazonaws.com/my-gpu-function:v2
-docker push 111122223333.dkr.ecr.us-east-2.amazonaws.com/my-gpu-function:v2
-```
-
-#### Step 5: Update the function and invoke the new handler
-
-Point the function at the new image and republish `$LATEST.PUBLISHED`. The function configuration, including the capacity provider, accelerator memory, and concurrency, is unchanged. Lambda rolls out the new image in steps: it starts execution environments with the new handler, waits for each to become ready, and then removes the execution environments that run the previous image. The function keeps serving invocations during the rollout.
-
-Using AWS CLI:
-
-```bash
-aws lambda update-function-code \
-  --function-name my-gpu-function \
-  --image-uri 111122223333.dkr.ecr.us-east-2.amazonaws.com/my-gpu-function:v2
-
-aws lambda publish-version --function-name my-gpu-function --publish-to LATEST_PUBLISHED
-
-aws lambda get-function-configuration \
-  --function-name my-gpu-function \
-  --qualifier '$LATEST.PUBLISHED' \
-  --query State
-```
-
-When the state is `Active`, send a request with `max_tokens` set to 4096. The handler lowers it to `MAX_TOKENS_LIMIT` (1,024) before forwarding the request, so the server stops after 1,024 tokens:
-
-```bash
-aws lambda invoke \
-  --function-name my-gpu-function \
-  --cli-binary-format raw-in-base64-out \
-  --payload '{"messages":[{"role":"user","content":"Write a detailed essay of at least 3000 words on the history of GPU computing, with sections and headings."}],"max_tokens":4096}' \
-  response.json
-
-cat response.json
-```
-
-In the response, `finish_reason` is `length` and `usage.completion_tokens` is 1,024, which confirms the cap. The system prompt from `SYSTEM_PROMPT` was added to the request as well, because the request had no system message.
-
-```json
-{
-  "choices": [{"message": {"role": "assistant", "content": "..."}, "finish_reason": "length"}],
-  "usage": {"prompt_tokens": 38, "completion_tokens": 1024, "total_tokens": 1062}
-}
-```
-
-The custom handler changes how requests are processed, not how the model is loaded, so `ExecutionEnvironmentGPUMemoryUsed` stays in the same range as before the republish.
-
 ### Clean up
 
 Delete the function, then delete the capacity provider if you no longer need it.
@@ -293,6 +176,7 @@ aws lambda delete-capacity-provider --capacity-provider-name my-gpu-capacity-pro
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-inference.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-inference.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the "Customize request handling with your own handler" section (Sample Dockerfile, Sample Handlers and Steps 4 and 5) and the last sentence of the introduction, which announces that section, because a review raised as P0 that the sample handler's `requests` timeout does not keep the request within the invocation deadline, and that Step 5 runs `publish-version` right after `update-function-code`; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that `PublishVersion` fails while `LastUpdateStatus` is `InProgress`. Fixing either would need code or steps that are not in the source.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 

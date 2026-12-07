@@ -160,16 +160,6 @@ The transcoded file is at output/sample.mp4.
 
 Raise `PerExecutionEnvironmentMaxConcurrency` to 4 and republish `$LATEST.PUBLISHED` so that one execution environment processes four files at a time. The encoder and decoder engines take work from concurrent sessions through hardware queues, so concurrency does not multiply encoding throughput linearly. How much it adds depends on the number of encoder engines on the GPU: the T4 (G4dn) and A10G (G5) have one, the L4 (G6, Gr6, G6f, and Gr6f) has two, and the L40S (G6e) has three. Concurrency also overlaps the download, upload, and CPU work of some invocations with the encoding of others. This raises engine utilization and shortens the total time for a batch.
 
-Using AWS CLI:
-
-```bash
-aws lambda update-function-configuration \
-  --function-name my-transcode-function \
-  --capacity-provider-config '{"LambdaManagedInstancesCapacityProviderConfig":{"CapacityProviderArn":"arn:aws:lambda:us-east-2:111122223333:capacity-provider:my-gpu-capacity-provider","PerExecutionEnvironmentMaxConcurrency":4,"ExecutionEnvironmentMemoryGiBPerVCpu":4}}'
-
-aws lambda publish-version --function-name my-transcode-function --publish-to LATEST_PUBLISHED
-```
-
 Each concurrent invocation runs its own FFmpeg process, so size MemorySize and ephemeral storage for the number of files processed at once. Every worker also initializes the handler module, including the AWS SDK client, before the version becomes Active. A higher concurrency setting therefore needs more memory for initialization even when the invocations themselves are small.
 
 The GPUs in the supported instance families are data center GPUs, which do not limit the number of concurrent encoder sessions. The ceiling on how many files one execution environment transcodes at a time is the throughput of its encoder and decoder engines and the CPU work around them. The ceiling is not a session count.
@@ -371,6 +361,7 @@ aws lambda delete-capacity-provider --capacity-provider-name my-gpu-capacity-pro
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-media.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-media.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the AWS CLI block of "Step 4: Transcode files in parallel", because a review raised as P0 that it runs `publish-version` right after `update-function-configuration`; https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html (retrieved 2026-12-02) states that `PublishVersion` fails while `LastUpdateStatus` is `InProgress`, and waiting for the update would need a step that is not in the source.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 

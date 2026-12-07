@@ -15,6 +15,8 @@ To run GPU-accelerated Event Functions on AWS Lambda Managed Instances, you crea
 
 Create a capacity provider for your GPU-accelerated functions by listing at least one [supported GPU instance type](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu.html#lambda-managed-instances-gpu-supported-instances) in `AllowedInstanceTypes`. A capacity provider cannot mix GPU and non-GPU instance types, so use a dedicated capacity provider for GPU-accelerated functions. To maximize availability, specify multiple GPU instance types across generations. Lambda attempts to use newer generations and falls back to older generations if capacity for newer generations is unavailable.
 
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
 ```bash
 aws lambda create-capacity-provider \
   --capacity-provider-name my-gpu-capacity-provider \
@@ -66,6 +68,8 @@ def handler(event, context):
 
 Then, follow the instructions below to create an Amazon Elastic Container Registry (Amazon ECR) repository, build the image, and push it to the repository.
 
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
 ```bash
 aws ecr create-repository --repository-name my-gpu-image --region "${REGION}"
 
@@ -80,6 +84,8 @@ docker push "${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/my-gpu-image:latest"
 ### Step 3: Create your GPU-accelerated Lambda event function
 
 When creating a GPU-accelerated function, specify the accelerator memory (GPU VRAM) your workload needs using the `AcceleratorConfig` field:
+
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
 
 ```bash
 aws lambda create-function \
@@ -142,6 +148,8 @@ To avoid incurring charges, delete the resources you created:
 
 1. Delete the Amazon ECR repository:
 
+   Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
    ```bash
    aws ecr delete-repository --repository-name my-gpu-image --force --region "${REGION}"
    ```
@@ -149,6 +157,7 @@ To avoid incurring charges, delete the resources you created:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 - Distinct from: Docker itself (Dockerfile, Buildx) is covered by the `docker` skill; this page covers only Lambda container images built from AWS base images.
 

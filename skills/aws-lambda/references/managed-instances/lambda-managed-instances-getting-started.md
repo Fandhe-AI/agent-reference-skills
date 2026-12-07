@@ -158,6 +158,8 @@ Lambda Managed Instances run in your VPC and require a subnet and security group
 
 1. Create a subnet:
 
+   Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
    ```bash
    SUBNET_ID=$(aws ec2 create-subnet \
      --vpc-id "${VPC_ID}" \
@@ -167,6 +169,8 @@ Lambda Managed Instances run in your VPC and require a subnet and security group
    ```
 
 1. Create a security group:
+
+   Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
 
    ```bash
    SECURITY_GROUP_ID=$(aws ec2 create-security-group \
@@ -185,6 +189,8 @@ Lambda Managed Instances run in your VPC and require a subnet and security group
 A capacity provider manages the EC2 instances that run your Lambda functions.
 
 **To create a capacity provider**
+
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
 
 ```bash
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -234,6 +240,8 @@ This command creates a capacity provider with the following configuration:
 
 1. Create the Lambda function using the inline ZIP file:
 
+   Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
    ```bash
    ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
    REGION=$(aws configure get region)
@@ -277,6 +285,8 @@ After publishing, you can invoke your function.
 
 **To invoke your function**
 
+Adapted (not in the official docs): `--cli-binary-format raw-in-base64-out` is added, because the option is required with AWS CLI version 2.
+
 ```bash
 aws lambda invoke \
   --function-name my-managed-instance-function:1 \
@@ -308,6 +318,8 @@ To avoid incurring charges, delete the resources you created:
 
 1. Delete the VPC resources:
 
+   Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
    ```bash
    aws ec2 delete-security-group --group-id "${SECURITY_GROUP_ID}"
    aws ec2 delete-subnet --subnet-id "${SUBNET_ID}"
@@ -331,6 +343,8 @@ To avoid incurring charges, delete the resources you created:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-getting-started.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source's `aws lambda invoke` example has no `--cli-binary-format` option; https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html (retrieved 2026-12-02) states "The **cli-binary-format** option is required if you're using AWS CLI version 2.", so `--cli-binary-format raw-in-base64-out` is added.
+- Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
 - Cleanup: these commands delete resources (`--function-name` / `--capacity-provider-name` / resource IDs scope each deletion); run them only against the resources created in this walkthrough.
 
 ## Related

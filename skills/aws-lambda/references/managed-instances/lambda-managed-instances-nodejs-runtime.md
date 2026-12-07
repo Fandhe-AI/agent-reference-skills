@@ -154,29 +154,6 @@ exports.handler = async (event, context) => {
 };
 ```
 
-**Example: Propagating deadlines to downstream calls**
-
-When making calls to downstream services, propagate the remaining time as a timeout to avoid hanging on network calls that would outlive your invocation:
-
-Adapted (not in the official docs): the request is not started when the remaining time minus the buffer is zero or negative, because Lambda Managed Instances does not stop your code after the deadline.
-
-```javascript
-const { S3Client, GetObjectCommand } = require("@aws-sdk/client-s3");
-const client = new S3Client({});
-
-exports.handler = async (event, context) => {
-    const timeout = context.getRemainingTimeInMillis() - 500;
-    if (timeout <= 0) {
-        throw new Error("Not enough time remaining to start the request");
-    }
-    const response = await client.send(
-        new GetObjectCommand({ Bucket: "my-bucket", Key: "my-key" }),
-        { abortSignal: AbortSignal.timeout(timeout) }
-    );
-    return { statusCode: 200, body: "Done" };
-};
-```
-
 ### Initialization and shutdown
 
 Function initialization occurs once per worker thread. You might see repeat log entries if your function emits logs during initialization.
@@ -198,7 +175,7 @@ Powertools for AWS Lambda (TypeScript) is compatible with Lambda Managed Instanc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-nodejs-runtime.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: the example no longer clamps the timeout to a minimum of 1000 ms; when the remaining time minus the buffer is zero or negative it throws instead of starting a request that outlives the invocation.
+- Omitted: the "Example: Propagating deadlines to downstream calls" paragraph and code, because a review raised as P0 that the example sets a timeout that does not keep the downstream call within the invocation deadline (Lambda Managed Instances does not stop the code at the deadline); making it do so would need code that is not in the source.
 
 ## Related
 

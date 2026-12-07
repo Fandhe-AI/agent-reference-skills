@@ -10,6 +10,8 @@ With AWS Lambda Managed Instances, you can run Event Functions on GPU-based Amaz
 
 Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.html
 
+Adapted (not in the official docs): the shell variable expansions are double-quoted in `"${var}"` form.
+
 ```bash
 aws lambda create-capacity-provider \
   --capacity-provider-name my-gpu-capacity-provider \
@@ -125,6 +127,7 @@ The following table compares the function limits for GPU-accelerated functions w
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the shell variable expansions in the AWS CLI examples are double-quoted in `"${var}"` form, so that the values are not subject to word splitting or pathname expansion.
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-gpu-getting-started.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command that creates a GPU capacity provider is shown here, because the page covers GPU instance types for Managed Instances.
 
 ## Related

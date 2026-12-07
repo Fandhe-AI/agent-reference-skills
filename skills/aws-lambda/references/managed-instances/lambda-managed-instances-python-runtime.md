@@ -52,30 +52,6 @@ def handler(event, context):
     return {"statusCode": 200, "body": "Done"}
 ```
 
-**Example: Propagating deadlines to downstream calls**
-
-When making calls to downstream services, derive the client timeouts from the remaining time to avoid hanging on network calls that would outlive your invocation. `connect_timeout` and `read_timeout` apply per connection stage, not to the whole call, and SDK retries add further attempts, so they cannot guarantee a total deadline. The example disables retries, does not start the request when no time remains, and sets both timeouts to the remaining time. The boto3 SDK does not support per-request timeouts on an existing client, so you must create a client with the desired timeout. For high-throughput functions, evaluate whether a fixed timeout configured at initialization is more appropriate than per-request client creation.
-
-Adapted (not in the official docs): the request is not started when the remaining time minus the buffer is zero or negative, SDK retries are disabled, and the client timeouts are derived from the remaining time. No worker thread is used, so no call is left running after the handler returns.
-
-```python
-import boto3
-from botocore.config import Config
-
-def handler(event, context):
-    budget = context.get_remaining_time_in_millis() / 1000 - 0.5
-    if budget <= 0:
-        raise TimeoutError("Not enough time remaining to start the request")
-    # total_max_attempts=1 disables SDK retries. Each stage is limited to the remaining time.
-    s3 = boto3.client("s3", config=Config(
-        connect_timeout=budget,
-        read_timeout=budget,
-        retries={"total_max_attempts": 1},
-    ))
-    s3.get_object(Bucket="my-bucket", Key="my-key")
-    return {"statusCode": 200, "body": "Done"}
-```
-
 ### Initialization and shutdown
 
 Function initialization occurs once per process. You might see repeat log entries if your function emits logs during initialization.
@@ -94,7 +70,7 @@ Powertools for AWS Lambda (Python) is compatible with Lambda Managed Instances a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-python-runtime.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-python-runtime.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted from the official docs: `connect_timeout` / `read_timeout` bound each connection stage, not the whole call, so they do not guarantee that the call finishes before the invocation deadline (a response that keeps sending data can exceed it). The example disables SDK retries (`total_max_attempts=1`), skips the request when no time remains, and sets the timeouts from the remaining time. It runs the call on the handler thread instead of a worker thread, because a thread cannot be killed and a cancelled future does not stop a running call; a hard total deadline is not guaranteed.
+- Omitted: the "Example: Propagating deadlines to downstream calls" paragraph and code, because a review raised as P0 that the example sets a timeout that does not keep the downstream call within the invocation deadline (Lambda Managed Instances does not stop the code at the deadline); making it do so would need code that is not in the source.
 
 ## Related
 
