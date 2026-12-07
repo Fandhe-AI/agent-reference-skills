@@ -1,0 +1,83 @@
+---
+name: xai-grok-build
+description: >
+  xAI Grok Build (grok コマンドのターミナル TUI / Agents Window / Cloud Agents の AI コーディングエージェント) の利用・拡張リファレンス。
+  grok CLI, headless (grok -p), ACP, config.toml, sandbox, self-hosted worker, Cloud Agents API,
+  Bugbot (code review), Origin (Git ホスティング / origin CLI), Agent SDK (@grok/agent-sdk),
+  Grok Build SDK (@cursor/sdk), Admin API, MDM。
+  Grok API (モデル推論) は xai-grok-api、Claude Code・Codex・OpenCode とは別。
+user-invocable: false
+---
+
+# xai-grok-build
+
+xAI の AI コーディングエージェント Grok Build のリファレンス（ドキュメント `docs.grok.com/build`）。
+ターミナル TUI（`grok` コマンド・slash commands・modes・`config.toml`・headless・ACP）、ターミナル機能（hooks・MCP・skills・subagents・sandbox・worktrees・sessions・Remote Control）、Agents Window（デスクトップアプリ）、Cloud Agents（API・self-hosted worker・automations）、Bugbot（コードレビュー）、Origin（Git ホスティングと `origin` CLI）、Agent SDK（`@grok/agent-sdk`）、Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）、アカウント管理（Admin API・SCIM・SSO）、エンタープライズ・セキュリティ、ユースケース別ガイドを収録する。
+
+## 対象バージョン
+
+- 出典: `docs.grok.com/build` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/build/<path>` 形式
+- `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
+- Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.4.1（Nov 17, 2026）の記載がある（`sdk-api` は後続 PR で投入）
+- Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（`agent-sdk` は後続 PR で投入）
+
+## 収録範囲と対象外
+
+- Grok Build Help（`/build/agents-window/help/**`、75 ページのサポート FAQ）は対象外
+- Origin API はエンドポイント別の本文と webhook ペイロードを収録しない。`references/origin/api-endpoints.md` に一覧のみを置く（`origin` は後続 PR で投入）
+- `references/sdk-api/` は Grok Build SDK（`@cursor/sdk` / `cursor-sdk`、`Agent.create` で動かすコーディングエージェントの SDK）、`references/agent-sdk/` は Agent SDK（`@grok/agent-sdk`、`defineAgent`・channels・deploy・evals）で、別物（`agent-sdk` は後続 PR で投入）
+- パッケージ名・環境変数・設定パス（`@cursor/sdk`、`CURSOR_API_KEY`、`cursor-agent`、`.cursor/` 等）は公式どおり Cursor の名前のまま収録している。Grok Build と Cursor の関係は本スキルでは扱わない
+
+## 他スキルとの使い分け
+
+- `xai-grok-api` — Grok API（`api.x.ai`）・xAI SDK・REST。モデル推論はこちら。本スキルはコーディングエージェント製品のみ
+- `anthropic-claude-code` / `anthropic-claude-code-extend` — Claude Code 本体と拡張（Agent Skills・hooks・subagents・MCP）。Grok Build の同名機能は別製品の別仕様
+- `openai-codex` — OpenAI Codex（CLI / IDE / cloud）
+- `opencode-usage` — OpenCode v2 の利用
+- `anthropic-agent-sdk` / `openai-agents` — 別ベンダーの Agent SDK。`@grok/agent-sdk` とは別物
+- `mcp-spec` — MCP プロトコル仕様本体。本スキルは Grok Build 側の MCP 設定のみ
+- `github-docs` — GitHub 連携一般。Grok Build の GitHub / GitLab 連携は `references/integrations/`
+- Grok Build は skills を `~/.agents/skills/` から読む（`references/terminal-features/skills.md`、`references/agents-window/skills.md`）。Claude Code・Codex・OpenCode の skills とは別機能（`agents-window` は後続 PR で投入）
+- 分割 PR で順次追加中のスキル（main に未収録の間は公式 docs を引く）: `xai-grok-api`（https://docs.grok.com/developers）
+
+## ディレクトリ構成
+
+```text
+skills/xai-grok-build/
+  SKILL.md
+  references/
+    guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
+      README.md
+    integrations/         # 13 ページ: GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode ほか
+      README.md
+    learn/                # 14 ページ: AI モデルの仕組み・context・tool calling・エージェントとの協働
+      README.md
+    terminal-ui/          # 10 / 24 ページを投入済み（残りは分割 PR で順次追加中）: grok CLI・modes・slash commands・config.toml・環境変数・headless・ACP・enterprise 設定
+      README.md
+```
+
+各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。ページ数は README を除く。
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ（`agents-window` は後続 PR で投入）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| `grok` のインストール・サインイン・modes・slash commands・キーバインドを知りたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
+| `config.toml`・環境変数・headless (`grok -p`)・ACP・CLI サブコマンドを引きたい | terminal-ui | [references/terminal-ui/README.md](references/terminal-ui/README.md) |
+| GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
+| 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
+| AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
+
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `account`・`agent-sdk`・`agents-window`・`cloud-agents`・`code-review`・`enterprise`・`origin`・`sdk-api`・`security`・`terminal-features`・`samples`・`scripts`。
+
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `terminal-ui`。
