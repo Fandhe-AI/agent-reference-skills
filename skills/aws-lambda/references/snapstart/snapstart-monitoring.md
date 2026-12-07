@@ -26,6 +26,8 @@ The cold start duration is the sum of `Restore Duration` \+ `Duration`.
 
 The following example is a Lambda Insights query that returns the latency percentiles for SnapStart functions. For more information about Lambda Insights queries, see [Example workflow using queries to troubleshoot an Event Function](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-insights.html#monitoring-insights-queries).
 
+Adapted (not in the official docs): `group by` replaced with `by` and `sort by` with `sort`, per Logs Insights query syntax.
+
 ```
 filter @type = "REPORT"
   | parse @log /\d+:\/aws\/lambda\/(?<function>.*)/
@@ -36,8 +38,8 @@ pct(@duration+coalesce(@initDuration,0)+coalesce(restoreDuration,0), 50) as p50,
 pct(@duration+coalesce(@initDuration,0)+coalesce(restoreDuration,0), 90) as p90,
 pct(@duration+coalesce(@initDuration,0)+coalesce(restoreDuration,0), 99) as p99,
 pct(@duration+coalesce(@initDuration,0)+coalesce(restoreDuration,0), 99.9) as p99.9
-group by function, (ispresent(@initDuration) or ispresent(restoreDuration)) as coldstart
-  | sort by coldstart desc
+by function, (ispresent(@initDuration) or ispresent(restoreDuration)) as coldstart
+  | sort coldstart desc
 ```
 
 ### X-Ray active tracing for SnapStart
@@ -63,6 +65,7 @@ If you're using a [Lambda function URL](https://docs.aws.amazon.com/lambda/lates
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-monitoring.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-monitoring.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "[ runtime hooks]"; the space just inside the link text was removed (MD039).
+- Corrected from the official docs: the source query uses `group by ...` and `sort by coldstart desc`, which are not CloudWatch Logs Insights QL syntax; changed to `stats ... by function, ... as coldstart` and `sort coldstart desc` (see https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html).
 
 ## Related
 
