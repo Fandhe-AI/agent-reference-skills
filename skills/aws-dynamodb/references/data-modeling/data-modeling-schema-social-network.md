@@ -106,11 +106,13 @@ You can import this final schema into [NoSQL Workbench](https://docs.aws.amazon.
 
 1. Once you've imported into NOSQL Workbench, you can edit the data model. For more information, see [Editing an existing data model](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/workbench.Modeler.Edit.html).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html
 
 ```
-filterExpression: "ItemType = :itemType"
-expressionAttributeValues: {":itemType": "Weapon"}
+aws dynamodb query \
+    --table-name Thread \
+    --key-condition-expression "ForumName = :name" \
+    --expression-attribute-values  '{":name":{"S":"Amazon DynamoDB"}}'
 ```
 
 ## Notes
@@ -118,7 +120,7 @@ expressionAttributeValues: {":itemType": "Weapon"}
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-social-network.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-social-network.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted from the official docs: the follow operation updates User A's following list and count (the source lists User A's follower list), and `getLikeCountByPostID` uses `Query` on the partition key because the source gives no sort key value for `GetItem`.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling-schema-gaming-profile.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because a `Query` with a filter expression is the kind of access pattern implementation that the schema design packages, including this one, use.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; relevant because a `Query` with a key condition on the partition key (for example `PK=<userID>#follower`) is the operation every access pattern of this schema uses (the `Thread` table in the snippet is the official example table, not part of this schema).
 
 ## Related
 
