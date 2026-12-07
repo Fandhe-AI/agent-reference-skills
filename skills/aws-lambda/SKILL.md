@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-lambda
 
-AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜16 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting`）のみ**。
+AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜18 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions`）のみ**。
 
 - 収録済み:
   - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
@@ -24,6 +24,8 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 14 部: `managed-instances`（概要・capacity provider・タグ伝播・スケーリング・セキュリティ・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・Trusted Advisor・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ（ログレベル・イベント・使い方）・CloudWatch Logs / Firehose / S3 へのログ配信・クォータ・ベストプラクティス・トラブルシューティング・GPU（入門・スケーリング・メトリクス・ベースイメージ・起動時間・推論・メディア・ベストプラクティス・トラブルシューティング））
   - ガイド第 15 部: `extensions`（Layers（パッケージング・作成と削除・追加・CloudFormation / SAM）・Lambda Extensions（設定・パートナー・Extensions API）・Telemetry API（Subscribe API・スキーマ・OTel span への変換）・Logs API）
   - ガイド第 16 部: `troubleshooting`（設定・デプロイ・呼び出し・実行・event source mapping・ネットワークのトラブルシューティング・ベストプラクティス・サンプルアプリケーション）
+  - ガイド第 17 部: `development-tools`（開発ツールの概要・VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions・Powertools・ワークフローとイベント・テスト）
+  - ガイド第 18 部: `permissions`（実行ロール・マネージドポリシー・source function ARN・identity-based / resource-based ポリシー・サービス / Organizations / クロスアカウントへのアクセス許可・ABAC・リソースと条件キー）
 - 未収録（今後追加）: 第 6 部のレスポンスストリーミングのチュートリアル、第 10 部の残り（API Gateway のチュートリアル）、ガイドの残りの部（Lambda@Edge を含む）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -61,6 +63,8 @@ skills/aws-lambda/
     managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 36）
     extensions/                   # 手書きガイド: Layers・Lambda Extensions・Extensions API・Telemetry API・Logs API（README + 15）
     troubleshooting/              # 手書きガイド: 設定・デプロイ・呼び出し・実行・ESM・ネットワークのトラブルシューティング・ベストプラクティス・サンプル（README + 8）
+    development-tools/            # 手書きガイド: ローカル開発・IaC・CDK・GitHub Actions・Powertools・ワークフロー・テスト（README + 8）
+    permissions/                  # 手書きガイド: 実行ロール・identity-based / resource-based ポリシー・クロスアカウント・ABAC・リソースと条件キー（README + 14）
 ```
 
 ## 探索手順
@@ -100,6 +104,8 @@ skills/aws-lambda/
 | Lambda Managed Instances: capacity provider・タグ伝播・スケーリング・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ・ログ配信（CloudWatch Logs / Firehose / S3）・クォータ・ベストプラクティス・トラブルシューティング・GPU 関数 | managed-instances | [references/managed-instances/README.md](references/managed-instances/README.md) |
 | Layers: パッケージング（/opt のパス）・作成と削除・Event Function への追加・CloudFormation / SAM・Lambda Extensions: 設定・パートナー・Extensions API・Telemetry API（Subscribe・イベントスキーマ・OTel span）・Logs API | extensions | [references/extensions/README.md](references/extensions/README.md) |
 | トラブルシューティング: 設定・デプロイ・呼び出し・実行・event source mapping・ネットワークの問題と対処、ベストプラクティス、サンプルアプリケーション | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
+| 開発ツール: VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions によるデプロイ・Powertools・ワークフローとイベント（durable functions / Step Functions / EventBridge）・サーバーレスのテスト | development-tools | [references/development-tools/README.md](references/development-tools/README.md) |
+| 権限: 実行ロール（作成・更新・マネージドポリシー）・source function ARN・identity-based ポリシー（関数・layer）・resource-based ポリシー・サービス / Organizations / 他アカウントへのアクセス許可・ABAC（タグ）・API 権限のリソースと条件 | permissions | [references/permissions/README.md](references/permissions/README.md) |
 | operation（Invoke・CreateFunction 等）・入力・出力・エラー・データ型・boto3 / CLI 名を知りたい | api | [references/api/README.md](references/api/README.md)（モデル別: `lambda`・`lambda-web`・`lambda-core`・`lambda-microvms` の各 README） |
 | ポリシーに書く `lambda:*` アクションのアクセスレベル・リソース型・ARN・condition key・operation と IAM アクションの対応 | iam-actions | [references/iam-actions/README.md](references/iam-actions/README.md) |
 
@@ -110,6 +116,7 @@ skills/aws-lambda/
 - 他社の FaaS は `cloudflare-workers`・`vercel`、Google Cloud Run は `gcp-run`
 - SAM / CloudFormation テンプレートは `aws-cloudformation`、Google Cloud の IaC は `gcp-iac`
 - AWS SDK for JavaScript は `aws-sdk-js`、AWS SDK for Python (Boto3) は `aws-sdk-python`、AWS CDK は `aws-cdk`、Dockerfile・Buildx は `docker`、TypeScript の言語・tsc は `typescript`
+- GitHub Actions・OIDC は `github-docs`
 - S3 は `aws-s3`、DynamoDB は `aws-dynamodb`、IAM は `aws-iam`、AWS CLI 全般は `aws-cli`
 
 ## 出典・ライセンス・改変
