@@ -19,3 +19,8 @@
 | Retries for Lambda durable functions | Configure retry strategies for durable functions to handle transient failures and build resilient applications with automatic recovery. | [durable-execution-sdk-retries.md](./durable-execution-sdk-retries.md) |
 | Idempotency | Understand how durable functions handle idempotent execution starts through execution names and how to implement idempotency in your business logic. | [durable-execution-idempotency.md](./durable-execution-idempotency.md) |
 | Managing durable executions | After a durable execution starts, you can change what happens to it without changing your function code. | [durable-managing-executions.md](./durable-managing-executions.md) |
+| Pausing and resuming durable executions | Pause a running durable execution to stop Lambda from continuing it, and resume it later from its last checkpoint. | [durable-pause-resume.md](./durable-pause-resume.md) |
+| Deleting durable executions | Delete a finished durable execution to remove its history, checkpoint data, and payloads before the retention period expires. | [durable-delete.md](./durable-delete.md) |
+| Testing Lambda durable functions | Lambda-specific guidance for testing durable functions, including the IAM permissions your test caller needs and how to debug failed executions. | [durable-testing.md](./durable-testing.md) |
+| Monitoring durable functions | Monitor durable functions using CloudWatch metrics, CloudWatch Logs, and tracing to track execution progress, state transitions, and performance. | [durable-monitoring.md](./durable-monitoring.md) |
+| Best practices for Lambda durable functions | Recommendations for deploying, invoking, and monitoring Lambda durable functions. | [durable-best-practices.md](./durable-best-practices.md) |
