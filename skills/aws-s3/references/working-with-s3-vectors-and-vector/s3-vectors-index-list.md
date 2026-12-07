@@ -94,25 +94,10 @@ Example response:
 }
 ```
 
-#### Using the AWS SDKs
-
-#### SDK for Python (Boto3)
-
-```python
-import boto3
-
-# Create a S3 Vectors client in the AWS Region of your choice.
-s3vectors = boto3.client("s3vectors", region_name="us-west-2")
-
-#List vector indexes in your vector bucket
-response = s3vectors.list_indexes(vectorBucketName="media-embeddings")
-indexes = response["indexes"]
-print(indexes)
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-index-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the source's "Using the AWS SDKs" section has a SDK for Python (Boto3) example that calls `list_indexes(vectorBucketName="media-embeddings")` once and prints `response["indexes"]`; it ignores `nextToken`, so it returns only the first page when the vector bucket has more indexes than fit in one response. Fixing it would need pagination code that is not in the source.
 
 ## Related
 

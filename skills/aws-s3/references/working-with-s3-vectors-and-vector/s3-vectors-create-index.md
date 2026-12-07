@@ -151,40 +151,10 @@ Example response:
 
 The response will include all metadata associated with the vector, regardless of whether it was specified as filterable or non-filterable during index creation.
 
-### Using the AWS SDKs
-
-#### SDK for Python (Boto3)
-
-```python
-import boto3
-
-# Create a S3 Vectors client in the AWS Region of your choice.
-s3vectors = boto3.client("s3vectors", region_name="us-west-2")
-
-#Create a vector index "movies" in the vector bucket "media-embeddings" without non-filterable metadata keys
-s3vectors.create_index(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    dimension=3,
-    distanceMetric="cosine",
-    dataType = "float32"
-)
-
-
-#Create a vector index "movies" in the vector bucket "media-embeddings" with non-filterable metadata keys
-s3vectors.create_index(
-    vectorBucketName="media-embeddings",
-    indexName="movies",
-    dimension=3,
-    distanceMetric="cosine",
-    dataType = "float32",
-    metadataConfiguration= {"nonFilterableMetadataKeys": ["nonFilterableMetadataKey1"]}
-)
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-create-index.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-create-index.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the source's "Using the AWS SDKs" section has a SDK for Python (Boto3) example that calls `create_index` twice in one snippet with the same `vectorBucketName="media-embeddings"` and `indexName="movies"` (first without, then with `nonFilterableMetadataKeys`); run as written, the second call fails because an index with that name already exists. Fixing it would need an index name or a split that is not in the source.
 
 ## Related
 
