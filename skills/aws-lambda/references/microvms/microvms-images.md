@@ -226,7 +226,7 @@ aws lambda-microvms create-microvm-image \
 
 Lambda MicroVMs uses a baseline-peak model that removes the need to right-size each compute environment for peak activity. You configure the baseline compute resources for your MicroVM. During peak activity, your MicroVM can automatically scale vertically up to 4x the baseline. You pay the baseline rate while your MicroVM is running and only pay for what you actively use above the baseline, billed per second.
 
-You set the baseline by using the `memory` parameter when creating your MicroVM image. vCPU scales proportionally with memory (2 GB = 1 vCPU). The default baseline is 2 GB / 1 vCPU.
+You set the baseline by using `minimumMemoryInMiB` in the `resources` parameter when creating your MicroVM image (for example, `--resources minimumMemoryInMiB=2048` for 2 GB). vCPU scales proportionally with memory (2 GB = 1 vCPU). The default baseline is 2 GB / 1 vCPU.
 
 The following table lists the available sizes:
 

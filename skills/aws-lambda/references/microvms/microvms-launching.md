@@ -131,6 +131,8 @@ The following examples show how to run a MicroVM and connect to it using the AWS
 
 **Example – Running a MicroVM and connecting with boto3**  
 
+Adapted (not in the official docs): the connection step retries with a 120-second deadline because RunMicrovm returns while the MicroVM is PENDING.
+
 ```python
 import boto3, requests
 client = boto3.client("lambda-microvms")
@@ -145,13 +147,27 @@ token_resp = client.create_microvm_auth_token(
     microvmIdentifier=microvm_id, expirationInMinutes=30, allowedPorts=[{"allPorts": {}}]
 )
 token = token_resp["authToken"]["X-aws-proxy-auth"]
-resp = requests.get(f"https://{endpoint}/health", headers={"X-aws-proxy-auth": token})
+# RunMicrovm returns while the MicroVM is PENDING, so retry until the endpoint answers (bounded)
+import time
+deadline = time.monotonic() + 120
+while True:
+    try:
+        resp = requests.get(f"https://{endpoint}/health", headers={"X-aws-proxy-auth": token}, timeout=10)
+        if resp.ok:
+            break
+    except requests.RequestException:
+        pass
+    if time.monotonic() > deadline:
+        raise TimeoutError("MicroVM endpoint did not become reachable within 120 seconds")
+    time.sleep(2)
 print(resp.status_code, resp.json())
 ```
 
 ##### Node.js
 
 **Example – Running a MicroVM and connecting with the AWS SDK for JavaScript**  
+
+Adapted (not in the official docs): the connection step retries with a 120-second deadline because RunMicrovm returns while the MicroVM is PENDING.
 
 ```javascript
 import { LambdaMicrovmsClient, RunMicrovmCommand, CreateMicrovmAuthTokenCommand } from "@aws-sdk/client-lambda-microvms";
@@ -163,9 +179,20 @@ const { microvmId, endpoint } = await client.send(new RunMicrovmCommand({
 const { authToken } = await client.send(new CreateMicrovmAuthTokenCommand({
   microvmIdentifier: microvmId, expirationInMinutes: 30, allowedPorts: [{ allPorts: {} }]
 }));
-const resp = await fetch(`https://${endpoint}/health`, {
-  headers: { "X-aws-proxy-auth": authToken["X-aws-proxy-auth"] }
-});
+// RunMicrovm returns while the MicroVM is PENDING, so retry until the endpoint answers (bounded)
+const deadline = Date.now() + 120_000;
+let resp;
+while (true) {
+  try {
+    resp = await fetch(`https://${endpoint}/health`, {
+      headers: { "X-aws-proxy-auth": authToken["X-aws-proxy-auth"] },
+      signal: AbortSignal.timeout(10_000)
+    });
+    if (resp.ok) break;
+  } catch (e) { /* not reachable yet */ }
+  if (Date.now() > deadline) throw new Error("MicroVM endpoint did not become reachable within 120 seconds");
+  await new Promise((r) => setTimeout(r, 2000));
+}
 console.log(await resp.json());
 ```
 
@@ -427,7 +454,7 @@ def run_with_retry(client, params, max_retries=5):
     raise Exception("Max retries exceeded")
 ```
 
-For information about supported service integrations with Lambda Managed Instances, see [Integrations](https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations.html).
+For information about supported service integrations with Lambda MicroVMs, see [Integrations](https://docs.aws.amazon.com/lambda/latest/dg/microvms-integrations.html).
 
 ## Notes
 

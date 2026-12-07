@@ -136,10 +136,10 @@ When the build completes, the `state` field changes to `CREATED`:
 
 ```json
 {
-  "imageName": "my-first-microvm-image",
+  "name": "my-first-microvm-image",
   "imageArn": "arn:aws:lambda:{{us-east-1}}:123456789012:microvm-image:my-first-microvm-image",
   "state": "CREATED",
-  "imageVersion": "1.0",
+  "latestActiveImageVersion": "1.0",
   ...
 }
 ```
