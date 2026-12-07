@@ -1,5 +1,3 @@
-Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` do not support rule-level resources, so they are split into a separate statement with `Resource` `*`; `events:DescribeRule` and `events:ListTargetsByRule` keep the rule ARN.
-
 ---
 source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html
 ---
@@ -83,6 +81,8 @@ S3 Files requires S3 Versioning on your bucket. It uses version-specific API ope
 
 This IAM role requires the following:
 - An inline policy as follows:
+
+  Adapted (not in the official docs): `events:ListRules` and `events:ListRuleNamesByTarget` do not support rule-level resources, so they are split into a separate statement with `Resource` `*`; `events:DescribeRule` and `events:ListTargetsByRule` keep the rule ARN.
 
   ```JSON
   {
