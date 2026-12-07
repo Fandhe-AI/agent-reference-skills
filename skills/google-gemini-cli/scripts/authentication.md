@@ -63,37 +63,37 @@ gcloud auth application-default login
 ### Vertex AI with a service account key
 
 ```bash
-  # Replace /path/to/your/keyfile.json with the actual path
-  export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/keyfile.json"
+# Replace /path/to/your/keyfile.json with the actual path
+export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/keyfile.json"
 ```
 
 ```powershell
-  # Replace C:\path\to\your\keyfile.json with the actual path
-  $env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\your\keyfile.json"
+# Replace C:\path\to\your\keyfile.json with the actual path
+$env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\your\keyfile.json"
 ```
 
 ### Vertex AI with a Google Cloud API key
 
 ```bash
-  # Replace YOUR_GOOGLE_API_KEY with your Vertex AI API key
-  export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
+# Replace YOUR_GOOGLE_API_KEY with your Vertex AI API key
+export GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
 ```
 
 ```powershell
-  # Replace YOUR_GOOGLE_API_KEY with your Vertex AI API key
-  $env:GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
+# Replace YOUR_GOOGLE_API_KEY with your Vertex AI API key
+$env:GOOGLE_API_KEY="YOUR_GOOGLE_API_KEY"
 ```
 
 ### Set the Google Cloud project for Google account sign-in
 
 ```bash
-  # Replace YOUR_PROJECT_ID with your actual Google Cloud project ID
-  export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
+# Replace YOUR_PROJECT_ID with your actual Google Cloud project ID
+export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
 ```
 
 ```powershell
-  # Replace YOUR_PROJECT_ID with your actual Google Cloud project ID
-  $env:GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
+# Replace YOUR_PROJECT_ID with your actual Google Cloud project ID
+$env:GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
 ```
 
 ### Persist variables in a shell startup file
@@ -101,31 +101,31 @@ gcloud auth application-default login
 > **Warning**: Any process launched from that shell can read API keys or service account paths exported in your shell configuration file.
 
 ```bash
-  echo 'export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"' >> ~/.bashrc
-  source ~/.bashrc
+echo 'export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 ```powershell
-  Add-Content -Path $PROFILE -Value '$env:GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"'
-  . $PROFILE
+Add-Content -Path $PROFILE -Value '$env:GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"'
+. $PROFILE
 ```
 
 ### Persist variables in a user-wide `.gemini/.env` file
 
 ```bash
-  mkdir -p ~/.gemini
-  cat >> ~/.gemini/.env <<'EOF'
-  GOOGLE_CLOUD_PROJECT="your-project-id"
-  # Add other variables like GEMINI_API_KEY as needed
-  EOF
+mkdir -p ~/.gemini
+cat >> ~/.gemini/.env <<'EOF'
+GOOGLE_CLOUD_PROJECT="your-project-id"
+# Add other variables like GEMINI_API_KEY as needed
+EOF
 ```
 
 ```powershell
-  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini"
-  @"
-  GOOGLE_CLOUD_PROJECT="your-project-id"
-  # Add other variables like GEMINI_API_KEY as needed
-  "@ | Out-File -FilePath "$env:USERPROFILE\.gemini\.env" -Encoding utf8 -Append
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini"
+@"
+GOOGLE_CLOUD_PROJECT="your-project-id"
+# Add other variables like GEMINI_API_KEY as needed
+"@ | Out-File -FilePath "$env:USERPROFILE\.gemini\.env" -Encoding utf8 -Append
 ```
 
 ## Notes
