@@ -175,8 +175,8 @@ CloudFront supports using service-linked roles for Lambda@Edge in the following 
 - Omitted: the **Topics** link list (page navigation).
 - Mechanical change (MD051): the in-page fragment links (`#lambda-edge-permissions-required`, `#lambda-edge-permissions-function-execution`, `#using-service-linked-roles-lambda-edge`) were made absolute URLs of this page (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html#<fragment>); the wording is unchanged.
 - Mechanical change (MD030): list items written with two spaces after the list marker use one space; the wording is unchanged.
-- Mechanical change (MD039): the spaces just inside the brackets of link text (for example `[ Invoke a Lambda function using the console](...)`) were removed; the wording is unchanged.
 - Caution: the trust policy of the execution role lists `lambda.amazonaws.com` and `edgelambda.amazonaws.com` as service principals and is added under the **Trust Relationship** tab; the page says not to add it under the **Permissions** tab.
+- Caution: the empty code span after `logs:CreateLogGroup` in the permissions list of the CloudFront logger role is in the source page.
 
 ## Related
 

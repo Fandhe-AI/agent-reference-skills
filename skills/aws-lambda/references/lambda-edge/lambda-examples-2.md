@@ -38,6 +38,8 @@ This function demonstrates how you can update the response status to 200 and gen
 
 ##### Node.js
 
+Adapted (not in the official docs): `status` is the string `'200'` instead of the number `200`; the Lambda@Edge event structure uses a string for `status`.
+
 ```javascript
 'use strict';
 
@@ -52,7 +54,7 @@ exports.handler = (event, context, callback) => {
      */
 
     if (response.status >= 400 && response.status <= 599) {
-        response.status = 200;
+        response.status = '200';
         response.statusDescription = 'OK';
         response.body = 'Body generation example';
     }
@@ -62,6 +64,8 @@ exports.handler = (event, context, callback) => {
 ```
 
 ##### Python
+
+Adapted (not in the official docs): `status` is the string `'200'` instead of the number `200`; the Lambda@Edge event structure uses a string for `status`.
 
 ```python
 def lambda_handler(event, context):
@@ -75,7 +79,7 @@ def lambda_handler(event, context):
     '''
 
     if int(response['status']) >= 400 and int(response['status']) <= 599:
-        response['status'] = 200
+        response['status'] = '200'
         response['statusDescription'] = 'OK'
         response['body'] = 'Body generation example'
     return response
@@ -88,6 +92,8 @@ This function demonstrates how you can update the HTTP status code to 302 to red
 - The response status from the origin server is an error status code (4xx or 5xx).
 
 ##### Node.js
+
+Adapted (not in the official docs): `status` is the string `'302'` instead of the number `302`; the Lambda@Edge event structure uses a string for `status`.
 
 ```javascript
 'use strict';
@@ -106,7 +112,7 @@ exports.handler = (event, context, callback) => {
     if (response.status >= 400 && response.status <= 599) {
         const redirect_path = `/plan-b/path?${request.querystring}`;
 
-        response.status = 302;
+        response.status = '302';
         response.statusDescription = 'Found';
 
         /* Drop the body, as it is not required for redirects */
@@ -119,6 +125,8 @@ exports.handler = (event, context, callback) => {
 ```
 
 ##### Python
+
+Adapted (not in the official docs): `status` is the string `'302'` instead of the number `302`; the Lambda@Edge event structure uses a string for `status`.
 
 ```python
 def lambda_handler(event, context):
@@ -135,7 +143,7 @@ def lambda_handler(event, context):
     if int(response['status']) >= 400 and int(response['status']) <= 599:
         redirect_path = '/plan-b/path?%s' % request['querystring']
 
-        response['status'] = 302
+        response['status'] = '302'
         response['statusDescription'] = 'Found'
 
         # Drop the body as it is not required for redirects
@@ -352,6 +360,7 @@ def getUpdatedBody(request):
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-19)
+- Adapted from the official docs: in the four "update the error status code" examples (200 and 302, Node.js and Python) `status` is a string (`'200'`, `'302'`) instead of a number, as in the Lambda@Edge event structure.
 - Omitted: the **Topics** link list (page navigation).
 - Caution: the "Use a request trigger to read an HTML form" examples write the submitted form values to the function log (`console.log` / `print`), which the source labels as demonstration only; real form fields can contain personal data, so do not log them as is.
 - The example code is split in two pages for size: this page starts with the Python version of "Use an origin request trigger to change the origin domain name based on the country header" (the Node.js version and the earlier examples are on the previous page).

@@ -205,7 +205,6 @@ Now that you have a basic idea of how Lambda@Edge functions work, learn more by 
 - Source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-how-it-works-tutorial.html (Markdown twin https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-how-it-works-tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-19)
 - Omitted: the **Topics** link list (page navigation).
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
-- Omitted: the "Related information" section (links to other pages and blog posts, not part of the procedure).
 - Caution: Step 2 sets public read access on the objects of an example S3 bucket so that CloudFront can serve them; this is for the tutorial only. Grant the least access that your content needs for real distributions, and delete the example resources as described in Step 7.
 - Caution: Step 7 deletes the S3 bucket, the Lambda function association and the CloudFront distribution that were created for the tutorial; do not run it against resources that you use for other purposes.
 

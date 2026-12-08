@@ -1,7 +1,7 @@
 ---
 name: aws-lambda
 description: >
-  AWS (Amazon Web Services) の AWS Lambda。Web Functions (webFunction・endpoint・revision)・MicroVMs・ライフサイクル・クォータ。lambda・lambda-web・lambda-core・lambda-microvms API operation 表 (Invoke・CreateFunction・AddPermission・CreateWebFunction・CreateWebFunctionEndpoint・UpdateWebFunctionEndpoint・PutResourcePolicy・CreateRuntime・RunMicrovm)、lambda: IAM アクション 156 件・リソース型・condition key・アクセスレベル・ARN 形式、データ型、boto3・AWS CLI 名。
+  AWS (Amazon Web Services) の AWS Lambda@Edge。Web Functions(webFunction・endpoint・revision)・MicroVMs・ライフサイクル・クォータ。lambda・lambda-web・lambda-core・lambda-microvms API operation表(Invoke・CreateFunction・AddPermission・CreateWebFunction・CreateWebFunctionEndpoint・UpdateWebFunctionEndpoint・PutResourcePolicy・CreateRuntime・RunMicrovm)、lambda: IAMアクション156件・リソース型・condition key・アクセスレベル・ARN形式、データ型、boto3・AWS CLI名。
 user-invocable: false
 ---
 

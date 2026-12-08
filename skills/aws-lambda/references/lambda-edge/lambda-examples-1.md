@@ -161,8 +161,10 @@ The following example shows how to change the value of a response header based o
 
 ##### Node.js
 
+Adapted (not in the official docs): `exports.handler = async (event) => {` replaces `export const handler = async (event) => {` so that the function uses the same CommonJS module format as the other examples of this page (the note at the top of the page says to rename `index.mjs` to `index.js`).
+
 ```javascript
-export const handler = async (event) => {
+exports.handler = async (event) => {
     const response = event.Records[0].cf.response;
     const headers = response.headers;
 
@@ -219,11 +221,13 @@ The following example shows how to use a Lambda function to serve static website
 
 ##### Node.js
 
+Adapted (not in the official docs): `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (a backslash escape left by the Markdown twin).
+
 ```javascript
 'use strict';
 
 const content = `
-<\!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -260,11 +264,13 @@ exports.handler = (event, context, callback) => {
 
 ##### Python
 
+Adapted (not in the official docs): `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (a backslash escape left by the Markdown twin).
+
 ```python
 import json
 
 CONTENT = """
-<\!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -361,6 +367,8 @@ The following example shows how to get the key-value pair of a query string para
 
 ##### Node.js
 
+Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty (a single string); otherwise the function returns a `400` response instead of adding an `undefined` or array value as the header value.
+
 ```javascript
 'use strict';
 
@@ -378,9 +386,15 @@ exports.handler = (event, context, callback) => {
     /* Parse request querystring to get javascript object */
     const params = querystring.parse(request.querystring);
 
+    const authValue = params.auth;
+    if (typeof authValue !== 'string' || authValue === '') {
+        callback(null, { status: '400', statusDescription: 'Bad Request' });
+        return;
+    }
+
     /* Move auth param from querystring to headers */
     const headerName = 'Auth-Header';
-    request.headers[headerName.toLowerCase()] = [{ key: headerName, value: params.auth }];
+    request.headers[headerName.toLowerCase()] = [{ key: headerName, value: authValue }];
     delete params.auth;
 
     /* Update request querystring */
@@ -391,6 +405,8 @@ exports.handler = (event, context, callback) => {
 ```
 
 ##### Python
+
+Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty; otherwise the function returns a `400` response instead of raising `KeyError` or silently using only the first of several values.
 
 ```python
 from urllib.parse import parse_qs, urlencode
@@ -409,9 +425,13 @@ def lambda_handler(event, context):
     # Parse request querystring to get dictionary/json
     params = {k : v[0] for k, v in parse_qs(request['querystring']).items()}
 
+    authValues = parse_qs(request['querystring']).get('auth', [])
+    if len(authValues) != 1 or authValues[0] == '':
+        return {'status': '400', 'statusDescription': 'Bad Request'}
+
     # Move auth param from querystring to headers
     headerName = 'Auth-Header'
-    request['headers'][headerName.lower()] = [{'key': headerName, 'value': params['auth']}]
+    request['headers'][headerName.lower()] = [{'key': headerName, 'value': authValues[0]}]
     del params['auth']
 
     # Update request querystring
@@ -508,6 +528,8 @@ The following example shows how to redirect users to a sign-in page if they have
 
 ##### Node.js
 
+Adapted (not in the official docs): the cookie parser splits each cookie at the first `=` only and skips cookies without `=`; the session check calls `validateSession(...)`, which returns `false` for every value until you replace it with a check against your own session store, so a request is passed through only after the session value has been validated.
+
 ```javascript
 'use strict';
 
@@ -515,13 +537,17 @@ function parseCookies(headers) {
     const parsedCookie = {};
     if (headers.cookie) {
         headers.cookie[0].value.split(';').forEach((cookie) => {
-            if (cookie) {
-                const parts = cookie.split('=');
-                parsedCookie[parts[0].trim()] = parts[1].trim();
+            const index = cookie.indexOf('=');
+            if (index > 0) {
+                parsedCookie[cookie.slice(0, index).trim()] = cookie.slice(index + 1).trim();
             }
         });
     }
     return parsedCookie;
+}
+
+function validateSession(sessionId) {
+    return false;
 }
 
 exports.handler = (event, context, callback) => {
@@ -535,7 +561,7 @@ exports.handler = (event, context, callback) => {
 
     /* Check for session-id in cookie, if present then proceed with request */
     const parsedCookies = parseCookies(headers);
-    if (parsedCookies && parsedCookies['session-id']) {
+    if (parsedCookies && validateSession(parsedCookies['session-id'])) {
         callback(null, request);
         return;
     }
@@ -558,7 +584,7 @@ exports.handler = (event, context, callback) => {
 
 ##### Python
 
-Adapted (not in the official docs): `parsedCookies.get('session-id')` replaces `parsedCookies['session-id']`, which raised `KeyError` when the viewer sent cookies but no `session-id` cookie.
+Adapted (not in the official docs): the cookie parser splits each cookie at the first `=` only and skips cookies without `=`; the session check calls `validateSession(parsedCookies.get('session-id'))`, which returns `False` for every value until you replace it with a check against your own session store, so a request is passed through only after the session value has been validated (and a missing `session-id` cookie no longer raises `KeyError`).
 
 ```python
 import urllib
@@ -567,10 +593,13 @@ def parseCookies(headers):
     parsedCookie = {}
     if headers.get('cookie'):
         for cookie in headers['cookie'][0]['value'].split(';'):
-            if cookie:
-                parts = cookie.split('=')
-                parsedCookie[parts[0].strip()] = parts[1].strip()
+            name, separator, value = cookie.partition('=')
+            if separator and name.strip():
+                parsedCookie[name.strip()] = value.strip()
     return parsedCookie
+
+def validateSession(sessionId):
+    return False
 
 def lambda_handler(event, context):
     request = event['Records'][0]['cf']['request']
@@ -585,7 +614,7 @@ def lambda_handler(event, context):
     # Check for session-id in cookie, if present, then proceed with request
     parsedCookies = parseCookies(headers)
 
-    if parsedCookies and parsedCookies.get('session-id'):
+    if parsedCookies and validateSession(parsedCookies.get('session-id')):
         return request
 
     # URI encode the original request to be sent as redirect_url in query params
@@ -810,6 +839,8 @@ This function demonstrates how an origin-request trigger can be used to change f
 
 ##### Node.js
 
+Adapted (not in the official docs): `authMethod` is `'none'` instead of `'origin-access-identity'`; the Lambda@Edge event structure page requires `region` to be set when `authMethod` is `origin-access-identity`, and this example sets `region` to an empty string.
+
 ```javascript
 'use strict';
 
@@ -834,7 +865,7 @@ This function demonstrates how an origin-request trigger can be used to change f
                  s3: {
                      domainName: s3DomainName,
                      region: '',
-                     authMethod: 'origin-access-identity',
+                     authMethod: 'none',
                      path: '',
                      customHeaders: {}
                  }
@@ -848,6 +879,8 @@ This function demonstrates how an origin-request trigger can be used to change f
 ```
 
 ##### Python
+
+Adapted (not in the official docs): `authMethod` is `'none'` instead of `'origin-access-identity'`; the Lambda@Edge event structure page requires `region` to be set when `authMethod` is `origin-access-identity`, and this example sets `region` to an empty string.
 
 ```python
 from urllib.parse import parse_qs
@@ -867,7 +900,7 @@ def lambda_handler(event, context):
             's3': {
                 'domainName': s3DomainName,
                 'region': '',
-                'authMethod': 'origin-access-identity',
+                'authMethod': 'none',
                 'path': '',
                 'customHeaders': {}
             }
@@ -1202,8 +1235,11 @@ exports.handler = (event, context, callback) => {
 - Source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-19)
 - Omitted: the **Topics** link list (page navigation).
 - Adapted from the official docs: `sslProtocols` in the two "from an Amazon S3 origin to a custom origin" examples (Node.js and Python) was `['TLSv1', 'TLSv1.1']`; it is `['TLSv1.2']` (the event structure page of this category lists `TLSv1.2`, `TLSv1.1`, `TLSv1` and `SSLv3` as the possible values).
-- Adapted from the official docs: in the Python "Redirect unauthenticated users to a sign-in page" example, `parsedCookies['session-id']` was changed to `parsedCookies.get('session-id')` so that a request with cookies but no `session-id` cookie is redirected instead of raising `KeyError`.
-- Caution: the "Redirect unauthenticated users to a sign-in page" examples (Node.js and Python) only check that a `session-id` cookie exists; they do not validate the session. A cookie without `=` makes `parts[1]` fail in the cookie parser of both examples.
+- Adapted from the official docs: the "Redirect unauthenticated users to a sign-in page" examples (Node.js and Python) split each cookie at the first `=`, skip cookies without `=`, and pass the request through only when `validateSession(...)` accepts the `session-id` value; `validateSession` returns `false` for every value (fail closed) and must be replaced with a check against your own session store. The source only checked that a `session-id` cookie exists.
+- Adapted from the official docs: in the "Add a header based on a query string parameter" examples, a request without exactly one non-empty `auth` parameter gets a `400` response (the source added `undefined` or an array as the header value in Node.js, and raised `KeyError` in Python).
+- Adapted from the official docs: in the "change from a custom origin to an Amazon S3 origin" examples, `authMethod` is `'none'` instead of `'origin-access-identity'`, because the event structure page requires a `region` for `origin-access-identity` and the examples set `region` to an empty string.
+- Adapted from the official docs: the Node.js "Override a response header" example uses `exports.handler` instead of `export const handler`, to match the CommonJS format of the other examples and the `index.js` instruction at the top of the page.
+- Adapted from the official docs: `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (backslash escape left by the Markdown twin) in the two "Serve static content" examples.
 - The example code is split in two pages for size: this page covers the examples up to the Node.js version of "Use an origin request trigger to change the origin domain name based on the country header"; the rest is on the next page.
 
 ## Related

@@ -33,16 +33,16 @@ After you delete a Lambda@Edge function association from a CloudFront distributi
 
 You can also delete a specific *version* of a Lambda function if the version doesn't have any CloudFront distributions associated with it. After removing all the associations for a Lambda function version, wait a few hours. Then you can delete the function version.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html
+Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-tutorial.html
 
-```
-aws iam create-service-linked-role --aws-service-name replicator.lambda.amazonaws.com
+```bash
+aws lambda delete-function --function-name my-cmr-function
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-delete-replicas.html (Markdown twin https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-delete-replicas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-19)
-- Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html (retrieved 2026-12-02): the source page has no code; the replicas it deletes are created by Lambda@Edge using the `AWSServiceRoleForLambdaReplicator` role (its permissions include `lambda:DeleteFunction` and `lambda:DisableReplication`), and this is the AWS CLI command of the permissions page that creates that role.
+- Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/cmr-tutorial.html (retrieved 2026-12-02): the source page has no code; this is the AWS CLI command of that tutorial that deletes a Lambda function, as the last paragraph of this page says that the function can be deleted by using the AWS CLI. Destructive: it deletes the function; check the function name before running it.
 
 ## Related
 
