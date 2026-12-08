@@ -29,12 +29,6 @@ This section explains how to upload an object through an access point for a gene
    > [!NOTE]
    > The maximum size of a file that you can upload by using the Amazon S3 console is 160 GB. To upload a file larger than 160 GB, use the AWS Command Line Interface (AWS CLI), AWS SDKs, or Amazon S3 REST API.
 
-1. To change access control list permissions, choose **Permissions**.
-
-1. Under **Access control list (ACL)**, edit the permissions.
-
-   For information about object access permissions, see [Using the S3 console to set ACL permissions for an object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html#set-object-permissions). You can grant read access to your objects to the public (everyone in the world) for all of the files that you're uploading. However, we recommend not changing the default setting for public read access. Granting public read access is applicable to a small subset of use cases, such as when buckets are used for websites. You can always change the object permissions after you upload the object. 
-
 1. To configure other additional properties, choose **Properties**.
 
 1. Under **Storage class**, choose the storage class for the files that you're uploading.
@@ -121,6 +115,7 @@ s3.upload_file('{{/tmp/hello.txt}}', 'arn:aws:s3:{{us-east-1}}:{{111122223333}}:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-object-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-object-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the optional steps "To change access control list permissions, choose **Permissions**." and "Under **Access control list (ACL)**, edit the permissions." with its paragraph on object access permissions and public read access. These steps assume that ACLs are enabled; https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default Object Ownership is set to the Bucket owner enforced setting and all ACLs are disabled, and the `PutObject` `ACL` parameter in this skill's `references/api/s3/` pages states that buckets that use this setting fail PUT requests that contain other ACLs with the error code `AccessControlListNotSupported`.
 
 ## Related
 
