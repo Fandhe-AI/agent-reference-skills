@@ -454,7 +454,7 @@ User Alice can now list the root-level content in the `companybucket` bucket. Sh
 
 You can add the following statement to the user Alice policy that requires all requests that Alice sends to Amazon S3 to include the `prefix` parameter, whose value can be either `Development/*` or an empty string. 
 
-Adapted (not in the official docs): the source's single `Null: false` Deny does nothing when `prefix` is omitted and only covers `s3:ListBucket`. The statements below deny a list request that omits `prefix`, require a `delimiter` when `prefix` is empty, and deny object operations outside the `Development` folder. Add them to the Alice policy's `Statement` array.
+Adapted (not in the official docs): the source's single `Null: false` Deny does nothing when `prefix` is omitted and only covers `s3:ListBucket`. The statements below deny a list request that omits `prefix`, require `delimiter` to be `/` when `prefix` is empty (an omitted `delimiter` or any other value is denied), and deny object operations (including the version-specific `GetObjectVersion` and `DeleteObjectVersion`) outside the `Development` folder. Because the last statement uses `NotResource`, it also denies these actions on objects in every other bucket; add it only for a user whose object access is limited to `companybucket`. Add them to the Alice policy's `Statement` array.
 
 ```json
 {
@@ -480,18 +480,18 @@ Adapted (not in the official docs): the source's single `Null: false` Deny does 
    "Resource": ["arn:aws:s3:::companybucket"],
    "Condition": {
       "StringEquals": {"s3:prefix": ""},
-      "Null": {"s3:delimiter": true}
+      "StringNotEqualsIfExists": {"s3:delimiter": "/"}
    }
 },
 {
    "Sid": "DenyObjectOperationsOutsideDevelopment",
-   "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+   "Action": ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
    "Effect": "Deny",
    "NotResource": ["arn:aws:s3:::companybucket/Development/*"]
 }
 ```
 
-There are two conditional expressions in the `Condition` block. The result of these conditional expressions is combined by using the logical `AND`. If both conditions are true, the result of the combined condition is true. Because the `Effect` in this policy is `Deny`, when the `Condition` evaluates to true, users can't perform the specified `Action`.
+The first two statements each use a `Condition` block whose expressions are combined by using the logical `AND`. Because the `Effect` is `Deny`, when the `Condition` evaluates to true, users can't perform the specified `Action`. The third statement denies an empty `prefix` unless `delimiter` is `/`, and the fourth denies object operations outside `Development/*`.
 - The `Null` conditional expression ensures that requests from Alice include the `prefix` parameter. 
 
   The `prefix` parameter requires folder-like access. If you send a request without the `prefix` parameter, Amazon S3 returns all the object keys. 
@@ -546,12 +546,12 @@ Copy the following policy and paste it into the policy text field, replacing the
          "Resource": ["arn:aws:s3:::{{companybucket}}"],
          "Condition": {
             "StringEquals": {"s3:prefix": ""},
-            "Null": {"s3:delimiter": true}
+            "StringNotEqualsIfExists": {"s3:delimiter": "/"}
          }
       },
       {
          "Sid": "DenyObjectOperationsOutsideDevelopment",
-         "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+         "Action": ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
          "Effect": "Deny",
          "NotResource": ["arn:aws:s3:::{{companybucket}}/Development/*"]
       }
@@ -660,7 +660,7 @@ To ensure that you aren't charged further for storage, you should also delete th
 
 ## Notes
 
-- Adapted: Step 5.3 (and the combined policy that follows it) replaces the source's single `s3:ListBucket` Deny with four Deny statements: omitted `prefix`, `prefix` outside `Development/*`, empty `prefix` without `delimiter`, and object operations outside `Development/*`.
+- Adapted: Step 5.3 (and the combined policy that follows it) replaces the source's single `s3:ListBucket` Deny with four Deny statements: omitted `prefix`, `prefix` outside `Development/*`, empty `prefix` without `delimiter` of `/`, and object operations (including version-specific actions) outside `Development/*`. The `NotResource` statement also applies to objects in other buckets.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**IAM Dashboard **."; the stray space next to the emphasis markers was removed or moved outside them (MD037).

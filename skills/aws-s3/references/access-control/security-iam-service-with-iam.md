@@ -370,7 +370,7 @@ The following access point policy grants the user `{{Akua}}` with account `{{123
 > Not all object operations are supported by access points. For more information, see [Access points compatibility with S3 operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html#access-points-operations-support).
 
 **Object operations in policies for access points for directory buckets**  
-When you use access points for directory buckets to control access to object operations, you can use access point policies. When you use access point policies, S3 policy actions for object operations require you to use the access point ARN for the `Resource` element in the following format: `arn:aws:s3:{{region}}:{{account-id}}:accesspoint/{{access-point-name}}/object/{{resource}}`. For object operations that use access points, you must include the `/object/` value after the whole access point ARN in the `Resource` element. Here are some examples.
+When you use access points for directory buckets to control access to object operations, you can use access point policies. When you use access point policies, S3 policy actions for object operations require you to use the access point ARN for the `Resource` element in the following format: `arn:aws:s3express:{{region}}:{{account-id}}:accesspoint/{{access-point-name}}/object/{{resource}}`. For object operations that use access points, you must include the `/object/` value after the whole access point ARN in the `Resource` element. Here are some examples.
 
 ```
 "Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}/object/*"
@@ -590,12 +590,13 @@ The `Resource` JSON policy element specifies the object or objects to which the 
 "Resource": "*"
 ```
 
-Some Amazon S3 API actions support multiple resources. For example, `s3:GetObject` accesses `{{example-resource-1}}` and `{{example-resource-2}}`, so a principal must have permissions to access both resources. To specify multiple resources in a single statement, separate the ARNs with commas, as shown in the following example. 
+Some Amazon S3 API actions support multiple resources. For example, `s3:GetObject` can be allowed on `{{example-resource-1}}` and `{{example-resource-2}}`. The `Resource` array lists the resources the statement applies to; each request is authorized against the single resource it names, not against all listed resources. To specify multiple resources in a single statement, separate the ARNs with commas, as shown in the following example. 
 
 ```JSON
 "Resource": [
       "{{example-resource-1}}",
       "{{example-resource-2}}"
+]
 ```
 
 Resources in Amazon S3 are buckets, objects, access points, or jobs. In a policy, use the Amazon Resource Name (ARN) of the bucket, object, access point, or job to identify the resource.
@@ -766,6 +767,7 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted: the HTTPS-only Deny example lists the object ARN as well as the bucket ARN; the directory-bucket access point examples use the `s3express` ARN service (and `CreateSession` is a separate statement on the access point ARN); `"Principal": "*"` was removed from the two identity-based `s3express` examples.
+- Corrected from the official docs: the source says a principal needs permissions on both listed resources, omits the closing `]` of the `Resource` array example, and writes the directory-bucket access point ARN format with `s3` instead of `s3express`. The `Resource` array only lists the resources a statement applies to, and the other directory-bucket examples use `s3express`.
 - Safety: the two `s3express` Allow statements that grant `s3express:CreateAccessPoint` and `s3express:PutAccessPointScope` use `"Resource": "*"`, as in the source. They are intentionally broad examples; narrow the resource to your own access points before real use.
 
 ## Related
