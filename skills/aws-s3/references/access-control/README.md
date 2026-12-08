@@ -45,3 +45,31 @@
 | Upload an object through an access point for a general purpose bucket | This section explains how to upload an object through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [put-object-ap.md](./put-object-ap.md) |
 | Add a tag-set through an access point for a general purpose bucket | This section explains how to add a tag-set through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [add-tag-set-ap.md](./add-tag-set-ap.md) |
 | Delete an object through an access point for a general purpose bucket | This section explains how to delete an object through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [delete-object-ap.md](./delete-object-ap.md) |
+| Using tags with S3 Access Points for general purpose buckets |  | [access-points-tagging.md](./access-points-tagging.md) |
+| Creating access points with tags | Learn how to create an access point with tags. | [access-points-create-tag.md](./access-points-create-tag.md) |
+| Adding a tag to an access point | Learn how to add a tag to an existing access point. | [access-points-tag-add.md](./access-points-tag-add.md) |
+| Viewing access point tags | Learn how to view the tags of an existing access point. | [access-points-tag-view.md](./access-points-tag-view.md) |
+| Deleting a tag from an access point | Learn how to delete a tag from an existing access point. | [access-points-tag-delete.md](./access-points-tag-delete.md) |
+| Managing access with S3 Access Grants |  | [access-grants.md](./access-grants.md) |
+| S3 Access Grants concepts | Learn about Amazon S3 Access Grants concepts and how S3 Access Grants works. | [access-grants-concepts.md](./access-grants-concepts.md) |
+| S3 Access Grants and corporate directory identities | Learn how Amazon S3 Access Grants supports using corporate directory identities to grant access to your S3 data. | [access-grants-directory-ids.md](./access-grants-directory-ids.md) |
+| Getting started with S3 Access Grants | Learn how to get started with Amazon S3 Access Grants. | [access-grants-get-started.md](./access-grants-get-started.md) |
+| Create an S3 Access Grants instance | Learn how to create an Amazon S3 Access Grants instance to manage access to your S3 data. | [access-grants-instance-create.md](./access-grants-instance-create.md) |
+| Get the details of an S3 Access Grants instance | Learn how to get the details of an Amazon S3 Access Grants instance. | [access-grants-instance-view.md](./access-grants-instance-view.md) |
+| List your S3 Access Grants instances | Learn how to list your S3 Access Grants instances. | [access-grants-instance-list.md](./access-grants-instance-list.md) |
+| Associate or disassociate your IAM Identity Center instance | Learn how to associate your Amazon S3 Access Grants instance with or dissociate it from an AWS IAM Identity Center instance. | [access-grants-instance-idc.md](./access-grants-instance-idc.md) |
+| Delete an S3 Access Grants instance | Learn how to delete an Amazon S3 Access Grants instance. | [access-grants-instance-delete.md](./access-grants-instance-delete.md) |
+| Register a location | Learn how to register an Amazon S3 location path with an associated AWS Identity and Access Management (IAM) role, so that S3 Access Grants can assume this role to manage access to this location. | [access-grants-location-register.md](./access-grants-location-register.md) |
+| View the details of a registered location | Learn how to view the details of a location that's registered in your Amazon S3 Access Grants instance. | [access-grants-location-view.md](./access-grants-location-view.md) |
+| Update a registered location | Learn how to update the AWS Identity and Access Management (IAM) role of a location that's registered in your Amazon S3 Access Grants instance. | [access-grants-location-edit.md](./access-grants-location-edit.md) |
+| Delete a registered location | Learn how to remove a registered location from your Amazon S3 Access Grants instance. | [access-grants-location-delete.md](./access-grants-location-delete.md) |
+| Create grants | Learn how to create an access grant in your Amazon S3 Access Grants instance. | [access-grants-grant-create.md](./access-grants-grant-create.md) |
+| View a grant | Learn how to get the details of a grant from your Amazon S3 Access Grants instance. | [access-grants-grant-view.md](./access-grants-grant-view.md) |
+| Delete a grant | Learn how to delete a grant from your Amazon S3 Access Grants instance. | [access-grants-grant-delete.md](./access-grants-grant-delete.md) |
+| Request access to Amazon S3 data through S3 Access Grants | Learn how to get temporary access credentials from Amazon S3 Access Grants to access the Amazon S3 data that you have been granted access to. | [access-grants-credentials.md](./access-grants-credentials.md) |
+| Accessing S3 data using credentials vended by S3 Access Grants | Learn how to use the temporary credentials that you received from Amazon S3 Access Grants to get S3 data. | [access-grants-get-data.md](./access-grants-get-data.md) |
+| List the caller's access grants | Learn how to find the access grants granted to you by a particular AWS account. | [access-grants-list-grants.md](./access-grants-list-grants.md) |
+| S3 Access Grants cross-account access | Learn about how to use Amazon S3 Access Grants to grant users in other AWS accounts access to your S3 Access Grants instance and S3 data. | [access-grants-cross-accounts.md](./access-grants-cross-accounts.md) |
+| Managing tags for S3 Access Grants | Learn how to add tags to or remove tags from Amazon S3 Access Grants resources, which include instances, locations, and grants. | [access-grants-tagging.md](./access-grants-tagging.md) |
+| S3 Access Grants limitations | Learn about the quotas and limitations of Amazon S3 Access Grants. | [access-grants-limitations.md](./access-grants-limitations.md) |
+| S3 Access Grants integrations | Learn about Amazon S3 Access Grants integrations available with other AWS services and from third parties. | [access-grants-integrations.md](./access-grants-integrations.md) |
