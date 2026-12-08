@@ -53,6 +53,12 @@ You can use Amazon S3 Block Public Access through the AWS CLI. For more informat
 
 For additional information and examples, see [put-public-access-block](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-public-access-block.html) in the *AWS CLI Reference*.
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html.
+
+```bash
+aws s3api get-public-access-block --bucket {{amzn-s3-demo-bucket}}
+```
+
 ### Using the AWS SDKs
 
 #### Other SDKs
@@ -68,12 +74,6 @@ For information about using Amazon S3 Block Public Access through the REST APIs,
   - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html) - Fails when account is managed by organization policies.
 
 You'll see following error message for restricted operations: "This account does not allow changes to its account-level S3 Block Public Access settings due to an organizational S3 Block Public Access policy in effect."
-
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html.
-
-```bash
-aws s3api get-public-access-block --bucket {{amzn-s3-demo-bucket}}
-```
 
 ## Notes
 

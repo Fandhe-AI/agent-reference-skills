@@ -85,7 +85,7 @@ To make an object public with an ACL, turn off Block Public Access for the bucke
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: both bucket policy examples use `"Principal": "*"`, and the ACL section describes the `public-read` ACL; they intentionally make objects readable by anyone on the internet. Use them only for data meant to be public, keep the public content in a separate bucket, and keep Block Public Access turned on for every other bucket and for the account.
+- Caution: both bucket policy examples use `"Principal": "*"`, and the ACL section describes the `public-read` ACL; they intentionally make objects readable by anyone on the internet. Use them only for data meant to be public, and keep Block Public Access turned on for every bucket that does not need to be public.
 
 ## Related
 

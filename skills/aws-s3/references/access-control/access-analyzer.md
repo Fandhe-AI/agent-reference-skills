@@ -115,6 +115,12 @@ In rare cases, IAM Access Analyzer for S3 and Amazon S3 block public access eval
 
    Amazon S3 blocks all public access to your bucket. The status of the bucket finding updates to **resolved**, and the bucket disappears from the IAM Access Analyzer for S3 listing. If you want to review resolved buckets, open IAM Access Analyzer on the [IAM Console](https://console.aws.amazon.com/iam/).
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html.
+
+```bash
+aws s3api put-public-access-block --bucket {{amzn-s3-demo-bucket}} --public-access-block-configuration "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
+```
+
 ### Reviewing and changing bucket access
 
 If you did not intend to grant access to the public or other AWS accounts, including accounts outside of your organization, you can modify the bucket ACL, bucket policy, the Multi-Region Access Point policy, or the access point policy to remove the access to the bucket. The **Shared through** column shows all sources of bucket access: bucket policy, bucket ACL, and/or access point policy. Multi-Region Access Points and cross-account access points are reflected under access points.
@@ -235,17 +241,11 @@ You can download your bucket findings as a CSV report that you can use for audit
 
    A CSV report is generated and saved to your computer.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html.
-
-```bash
-aws s3api put-public-access-block --bucket {{amzn-s3-demo-bucket}} --public-access-block-configuration "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-analyzer.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code block of its own; this command applies the same result as the "Block all public access" button described in the page's "Blocking all public access" section, by turning on all four Block Public Access settings for a bucket.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code block of its own; this `PutPublicAccessBlock` command turns on all four Block Public Access settings for a bucket, which relates to the "Blocking all public access" section of the page.
 - IAM Access Analyzer itself (analyzers, findings, permissions) is covered by the `aws-iam` skill; this page covers only the S3 console view of its findings.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Active **‐"; the space inside the closing emphasis marker was moved outside it (MD037).
