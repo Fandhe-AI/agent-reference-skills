@@ -84,21 +84,22 @@ The following procedure describes how you're notified if you have requests that 
 
 1. Create the alarm.
 
-   Adapted (not in the official docs): the escaped option prefixes `-\-` are written as `--`, and the trailing spaces after the line-continuation backslash are removed.
+   Adapted (not in the official docs): the escaped option prefixes `-\-` are written as `--`, and the trailing spaces after the line-continuation backslash are removed. The example metric, alarm name and notification target are changed to match the stated purpose (throttled requests): the alarm is named `RequestsExceedingThroughputAlarm` (the name tested in the next step), watches `ThrottledRequests`, treats missing data as `notBreaching`, and notifies the SNS topic created in step 1.
 
    ```
    aws cloudwatch put-metric-alarm \
-           --alarm-name ReadCapacityUnitsLimitAlarm \
-           --alarm-description "Alarm when read capacity reaches 80% of my provisioned read capacity" \
+           --alarm-name RequestsExceedingThroughputAlarm \
+           --alarm-description "Alarm when requests are throttled because they exceed the provisioned throughput of my table" \
            --namespace AWS/DynamoDB \
-           --metric-name ConsumedReadCapacityUnits \
-           --dimensions Name=TableName,Value=myTable \
+           --metric-name ThrottledRequests \
+           --dimensions Name=TableName,Value=myTable Name=Operation,Value=PutItem \
            --statistic Sum \
-           --threshold 240 \
-           --comparison-operator GreaterThanOrEqualToThreshold \
+           --threshold 0 \
+           --comparison-operator GreaterThanThreshold \
            --period 60 \
            --evaluation-periods 1 \
-           --alarm-actions arn:aws:sns:us-east-1:123456789012:capacity-alarm
+           --treat-missing-data notBreaching \
+           --alarm-actions arn:aws:sns:us-east-1:123456789012:requests-exceeding-throughput
    ```
 
 1. Test the alarm.
@@ -117,6 +118,8 @@ The following procedure describes how you're notified if you get system errors.
 
 1. Create the alarm.
 
+   Adapted (not in the official docs): `--treat-missing-data` is `notBreaching` instead of `breaching`, so that periods without requests for the operation do not put the alarm in `ALARM` and send an error notification. Monitoring for missing data, if needed, is a separate alarm.
+
    ```
    aws cloudwatch put-metric-alarm \
        --alarm-name SystemErrorsAlarm \
@@ -130,7 +133,7 @@ The following procedure describes how you're notified if you get system errors.
        --period 60 \
        --unit Count \
        --evaluation-periods 1 \
-       --treat-missing-data breaching \
+       --treat-missing-data notBreaching \
        --alarm-actions arn:aws:sns:us-east-1:123456789012:notify-on-system-errors
    ```
 
@@ -149,7 +152,8 @@ The following procedure describes how you're notified if you get system errors.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "**`ConsumeReadCapacityUnits`**"; the metric is `ConsumedReadCapacityUnits` (step 6 of the same procedure and the DynamoDB metrics page https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html, retrieved 2026-12-02, name it `ConsumedReadCapacityUnits`).
 - Adapted (not in the official docs): the source writes the option names of the AWS CLI examples in the "Creating an alarm in the AWS CLI" section and in the first `put-metric-alarm` example of "More AWS CLI examples" with a Markdown escape (`-\-alarm-name`); they are written as `--` so that the AWS CLI accepts them. The trailing spaces after the line-continuation backslash of `--period 60 \` are removed because a backslash followed by spaces does not continue the command. Names and values are unchanged.
-- Source inconsistency: in the first example of "More AWS CLI examples", the SNS topic created is `requests-exceeding-throughput`, the alarm created is `ReadCapacityUnitsLimitAlarm` (with `--alarm-actions` set to the `capacity-alarm` topic), and the alarm tested afterwards is `RequestsExceedingThroughputAlarm`; the commands are kept as in the source.
+- Corrected from the official docs: the first example of "More AWS CLI examples" (notification when requests exceed the provisioned throughput) creates `ReadCapacityUnitsLimitAlarm` on `ConsumedReadCapacityUnits` with the undefined topic `capacity-alarm`, while the next step tests `RequestsExceedingThroughputAlarm`; it is adapted to a `ThrottledRequests` alarm named `RequestsExceedingThroughputAlarm` notifying the topic `requests-exceeding-throughput` created in step 1.
+- Adapted (not in the official docs): `--treat-missing-data` of the `SystemErrorsAlarm` example is `notBreaching` instead of `breaching`, because `breaching` puts the alarm in `ALARM` and sends an error notification during periods with no requests; an alarm for missing data, if needed, is a separate alarm.
 - Caution: `set-alarm-state --state-value ALARM` moves the alarm to the `ALARM` state and runs its alarm actions, such as sending a notification to the SNS topic; use it only with an alarm created for testing.
 - The ARNs use the placeholder account ID `123456789012` from the source.
 

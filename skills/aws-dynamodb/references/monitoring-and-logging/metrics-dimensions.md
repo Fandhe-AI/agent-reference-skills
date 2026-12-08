@@ -860,6 +860,8 @@ This dimension limits the data to a specific table. This value can be any table 
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html
 
+Adapted (not in the official docs): `--treat-missing-data` is `notBreaching` instead of `breaching`, so that periods without requests do not put the alarm in `ALARM` and send an error notification.
+
 ```
 aws cloudwatch put-metric-alarm \
     --alarm-name SystemErrorsAlarm \
@@ -873,14 +875,14 @@ aws cloudwatch put-metric-alarm \
     --period 60 \
     --unit Count \
     --evaluation-periods 1 \
-    --treat-missing-data breaching \
+    --treat-missing-data notBreaching \
     --alarm-actions arn:aws:sns:us-east-1:123456789012:notify-on-system-errors
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `aws cloudwatch put-metric-alarm` command that specifies the `SystemErrors` metric with the `TableName` and `Operation` dimensions.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `aws cloudwatch put-metric-alarm` command that specifies the `SystemErrors` metric with the `TableName` and `Operation` dimensions. Adapted (not in the official docs): `--treat-missing-data` is `notBreaching` instead of `breaching` (`breaching` would send an error notification during periods with no requests).
 - The in-page `Topics` lists (usage metrics and dimensions) are not reproduced; the metric and dimension sections follow the source order, one `####` section per metric.
 
 ## Related
