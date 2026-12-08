@@ -83,24 +83,37 @@ You can create a bucket policy that restricts access to a specific VPC by using 
 
 The following example policy denies all Amazon S3 (`s3:`) actions on the {{amzn-s3-demo-bucket}} bucket and its objects, unless the request originates from the specified VPC endpoint (`vpce-0a1b2c3d4e5f6g`) and the source IP address matches the provided IPv6 CIDR block.
 
+Adapted (not in the official docs): the source puts `StringNotEquals` on `aws:SourceVpce` and `NotIpAddress` on `aws:VpcSourceIp` in one Deny statement, so both must be true (AND) for the Deny to apply and a request from the right endpoint with a wrong IP, or the reverse, is not denied. The example below splits them into two Deny statements, and adds `"Principal": "*"` to each statement as bucket policies require.
+
 ```json
 {
    "Version": "2012-10-17",
    "Id": "Policy1415115909154",
    "Statement": [
      {
-       "Sid": "AccessSpecificIPv6VPCEOnly",
+       "Sid": "AccessSpecificVPCEOnly",
+       "Principal": "*",
        "Action": "s3:*",
        "Effect": "Deny",
-       "Resource": ["arn:aws:s3:::{{{{amzn-s3-demo-bucket}}}}",
-                    "arn:aws:s3:::{{{{amzn-s3-demo-bucket}}}}/*"],
+       "Resource": ["arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+                    "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"],
        "Condition": {
          "StringNotEquals": {
            "aws:SourceVpce": "{{vpce-0a1b2c3d4e5f6g}}"
-         },
-        "NotIpAddress": {
-          "aws:VpcSourceIp": "2001:db8::/32"
-        }
+         }
+       }
+     },
+     {
+       "Sid": "AccessSpecificIPv6Only",
+       "Principal": "*",
+       "Action": "s3:*",
+       "Effect": "Deny",
+       "Resource": ["arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+                    "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"],
+       "Condition": {
+         "NotIpAddress": {
+           "aws:VpcSourceIp": "2001:db8::/32"
+         }
        }
      }
    ]
@@ -111,6 +124,7 @@ For information on how to restrict access to your bucket based on specific IPs o
 
 ## Notes
 
+- Adapted: the IPv6 VPC endpoint example was changed from the source (one Deny with an AND of two conditions and no `Principal`) to two separate Deny statements with `Principal` `*`, so that each restriction is enforced independently.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

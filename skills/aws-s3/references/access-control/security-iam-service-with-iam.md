@@ -123,6 +123,8 @@ You can also use resource policy to restrict access to resources that would othe
 
 The following example blocks access if a secure transport protocol isn’t used:
 
+Adapted (not in the official docs): the source lists only the bucket ARN in `Resource`, so the Deny does not cover object operations such as `GetObject`. The example below lists both the bucket ARN and the object ARN (`/*`).
+
 ```json
 {
   "Version":"2012-10-17",
@@ -132,7 +134,10 @@ The following example blocks access if a secure transport protocol isn’t used:
       "Effect": "Deny",
       "Principal": "*",
       "Action": "s3:*",
-      "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+      "Resource": [
+        "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+        "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
+      ],
       "Condition": {
         "Bool": {
           "aws:SecureTransport": "false"
@@ -261,11 +266,12 @@ The following access point policy grants the user `{{Akua}}` with account `{{123
 
 > [!NOTE]
 > Not all bucket operations are supported by access points for general purpose buckets. For more information, see [Access points compatibility with S3 operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html#access-points-operations-support).
-> **Bucket operations in policies for access points for directory buckets**  
-> Permissions granted in an access points for directory buckets policy are effective only if the underlying bucket allows the same permissions. When you use S3 Access Points, you must delegate access control from the bucket to the access point or add the same permissions in the access point policies to the underlying bucket's policy. For more information, see [Configuring IAM policies for using access points for directory buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html). In access point policies, S3 policy actions for bucket operations require you to use the access point ARN for the `Resource` element in the following format. 
+
+**Bucket operations in policies for access points for directory buckets**  
+Permissions granted in an access points for directory buckets policy are effective only if the underlying bucket allows the same permissions. When you use S3 Access Points, you must delegate access control from the bucket to the access point or add the same permissions in the access point policies to the underlying bucket's policy. For more information, see [Configuring IAM policies for using access points for directory buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html). In access point policies, S3 policy actions for bucket operations require you to use the access point ARN for the `Resource` element in the following format. 
 
 ```
-"Resource": "arn:aws:s3:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
+"Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
 ```
 
 The following access point policy grants the user `{{Akua}}` with account `{{12345678901}}` the `s3:ListBucket` permission to perform the [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) API operation through the access point named `{{example-access-point--usw2-az1--xa-s3}}`. This permission allows `{{Akua}}` to list the objects in the bucket that's associated with `{{example-access-point--usw2-az1--xa-s3}}`. 
@@ -283,7 +289,7 @@ The following access point policy grants the user `{{Akua}}` with account `{{123
             "Action": [
             "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3express:us-east-1:111122223333:accesspoint/example-access-point-usw2-az1-xa-s3"
+            "Resource": "arn:aws:s3express:us-east-1:111122223333:accesspoint/example-access-point--usw2-az1--xa-s3"
         }
     ]
 }
@@ -362,8 +368,9 @@ The following access point policy grants the user `{{Akua}}` with account `{{123
 
 > [!NOTE]
 > Not all object operations are supported by access points. For more information, see [Access points compatibility with S3 operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html#access-points-operations-support).
-> **Object operations in policies for access points for directory buckets**  
-> When you use access points for directory buckets to control access to object operations, you can use access point policies. When you use access point policies, S3 policy actions for object operations require you to use the access point ARN for the `Resource` element in the following format: `arn:aws:s3:{{region}}:{{account-id}}:accesspoint/{{access-point-name}}/object/{{resource}}`. For object operations that use access points, you must include the `/object/` value after the whole access point ARN in the `Resource` element. Here are some examples.
+
+**Object operations in policies for access points for directory buckets**  
+When you use access points for directory buckets to control access to object operations, you can use access point policies. When you use access point policies, S3 policy actions for object operations require you to use the access point ARN for the `Resource` element in the following format: `arn:aws:s3:{{region}}:{{account-id}}:accesspoint/{{access-point-name}}/object/{{resource}}`. For object operations that use access points, you must include the `/object/` value after the whole access point ARN in the `Resource` element. Here are some examples.
 
 ```
 "Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}/object/*"
@@ -385,8 +392,17 @@ The following access point policy grants the user `{{Akua}}` with account `{{123
             "Principal": {
                 "AWS": "arn:aws:iam::{{12345678901}}:user/{{Akua}}"
             },
-            "Action": ["s3express:CreateSession", "s3:GetObject"],
-            "Resource": "arn:aws:s3:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}/object/*"
+            "Action": ["s3:GetObject"],
+            "Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}/object/*"
+        },
+        {
+            "Sid": "Allow {{Akua}} to create a session through access point",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{{12345678901}}:user/{{Akua}}"
+            },
+            "Action": ["s3express:CreateSession"],
+            "Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
         }
     ]
 }
@@ -428,7 +444,7 @@ When you use Access Points, to control access to bucket operations, see [Bucket 
 Access point for directory buckets operations are S3 API operations that operate on the `accesspoint` resource type. For example, `CreateAccessPoint`, `DeleteAccessPoint`, and `GetAccessPointPolicy`. S3 policy actions for access point operations can only be used in IAM identity-based policies, not in bucket policies or access point policies. Access points for directory buckets operations require the `Resource` element to be the access point ARN in the following example format. 
 
 ```
-"Resource": "arn:aws:s3:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
+"Resource": "arn:aws:s3express:{{us-west-2}}:{{123456789012}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
 ```
 
 The following IAM identity-based policy grants the `s3express:GetAccessPointPolicy` permission to perform the [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html) API operation on the access point named `{{example-access-point--usw2-az1--xa-s3}}`.
@@ -443,11 +459,13 @@ The following IAM identity-based policy grants the `s3express:GetAccessPointPoli
             "Action": [
             "s3express:CreateSession","s3express:GetAccessPointPolicy"
             ],
-            "Resource": "arn:aws:s3:*:{{111122223333}}:accesspoint/{{example-access-point}}"
+            "Resource": "arn:aws:s3express:*:{{111122223333}}:accesspoint/{{example-access-point--usw2-az1--xa-s3}}"
         }
     ]
 }
 ```
+
+Adapted (not in the official docs): the source includes `"Principal": "*"` in the two identity-based examples below, which IAM identity-based policies do not allow; it is removed.
 
 The following IAM identity-based policy grants the `s3express:CreateAccessPoint` permission to create an access points for directory buckets.
 
@@ -457,7 +475,6 @@ The following IAM identity-based policy grants the `s3express:CreateAccessPoint`
     "Statement": [
         {
             "Sid": "Grant CreateAccessPoint.",
-            "Principal": "*",
             "Action": [
                 "s3express:CreateSession",
                 "s3express:CreateAccessPoint"
@@ -477,7 +494,6 @@ The following IAM identity-based policy grants the `s3express:PutAccessPointScop
     "Statement": [
         {
             "Sid": "Grant PutAccessPointScope",
-            "Principal": "*",
             "Action": [
                 "s3express:CreateSession",
                 "s3express:CreateAccessPoint",
@@ -594,7 +610,7 @@ You can use wildcard characters as part of the resource ARN. You can use the wil
 - The following ARN uses the `*` wildcard character in the `relative-ID` part of the ARN to identify all objects in the `{{amzn-s3-demo-bucket}}` bucket.
 
   ```
-  1. arn:aws:s3:::{{amzn-s3-demo-bucket}}/*
+  arn:aws:s3:::{{amzn-s3-demo-bucket}}/*
   ```
 - The following ARN uses `*` to indicate all S3 buckets and objects.
 
@@ -604,7 +620,7 @@ You can use wildcard characters as part of the resource ARN. You can use the wil
 - The following ARN uses both of the wildcard characters, `*` and `?`, in the `relative-ID` part. This ARN identifies all objects in buckets such as {{`amzn-s3-demo-example1bucket`}}, `{{amzn-s3-demo-example2bucket}}`, `{{amzn-s3-demo-example3bucket}}`, and so on.
 
   ```
-  1. arn:aws:s3:::{{amzn-s3-demo-example}}?{{bucket}}/*
+  arn:aws:s3:::{{amzn-s3-demo-example}}?{{bucket}}/*
   ```
 
 #### Policy variables for resource ARNs
@@ -749,7 +765,8 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Safety: the two `s3express` Allow statements that grant `s3express:CreateAccessPoint` and `s3express:PutAccessPointScope` use `"Principal": "*"` and `"Resource": "*"`, as in the source. They are intentionally broad examples; narrow the resource (and the principal) to your own access points before real use.
+- Adapted: the HTTPS-only Deny example lists the object ARN as well as the bucket ARN; the directory-bucket access point examples use the `s3express` ARN service (and `CreateSession` is a separate statement on the access point ARN); `"Principal": "*"` was removed from the two identity-based `s3express` examples.
+- Safety: the two `s3express` Allow statements that grant `s3express:CreateAccessPoint` and `s3express:PutAccessPointScope` use `"Resource": "*"`, as in the source. They are intentionally broad examples; narrow the resource to your own access points before real use.
 
 ## Related
 

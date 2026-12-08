@@ -29,32 +29,24 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/securit
 
 ```json
 {
-                 "Version":"2012-10-17",
-                 "Statement": [
-                   {
-                     "Sid": "statement1",
-                     "Effect": "Allow",
-                     "Principal": {
-                       "AWS": "arn:aws:iam::{{123456789012}}:user/{{Dave}}"
-                     },
-                     "Action": "s3:PutObject",
-                     "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*",
-                     "Condition": {
-                       "StringEquals": {
-                         "s3:x-amz-storage-class": [
-                           "STANDARD_IA"
-                         ]
-                       }
-                     }
-                   }
-                 ]
-            }
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowDescribingBatchOperationJob",
+            "Effect": "Allow",
+            "Action": [
+            "s3:DescribeJob"
+            ],
+            "Resource": "arn:aws:s3:*:{{111122223333}}:job/{{example-job}}"
+        }
+    ]
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own; it is a policy statement for S3 actions on a specific resource.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own; it is an identity-based policy statement (no `Principal`) granting `s3:DescribeJob` on a specific S3 Batch Operations job resource.
 
 ## Related
 

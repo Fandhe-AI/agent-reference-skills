@@ -83,6 +83,7 @@ The following is the mapping of bucket operations and required policy actions.
 | [ListBucketIntelligentTieringConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketIntelligentTieringConfigurations.html) | (Required) `s3:GetIntelligentTieringConfiguration` | Required to list the S3 Intelligent-Tiering configurations of an S3 bucket. | 
 | [ListBucketInventoryConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketInventoryConfigurations.html) | (Required) `s3:GetInventoryConfiguration` | Required to return a list of inventory configurations for an S3 bucket. | 
 | [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html) | (Required) `s3:GetMetricsConfiguration` | Required to list the metrics configurations for an S3 bucket. | 
+| [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html) | (Required) `s3:ListBucketMultipartUploads` | Required to list in-progress multipart uploads in a bucket. | 
 | [ListObjects](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjects.html) | (Required) `s3:ListBucket` | Required to list some or all (up to 1,000) of the objects in an S3 bucket. | 
 |  | (Conditionally required) `s3:GetObjectAcl` | Required if you want to display object owner information. | 
 | [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) | (Required) `s3:ListBucket` | Required to list some or all (up to 1,000) of the objects in an S3 bucket. | 
@@ -159,7 +160,7 @@ The following is the mapping of object operations and required policy actions.
 |  | (Conditionally required) `s3:GetObjectLegalHold` | Required if you want to get an object's current Object Lock legal hold status. | 
 |  | (Conditionally required) `s3:GetObjectRetention` | Required if you want to retrieve the Object Lock retention settings for an object. | 
 | [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html) | (Required) Either `s3:GetObjectAcl` or `s3:GetObjectVersionAcl` |  + `s3:GetObjectAcl` – Required if you want to get the access control list (ACL) of an object without specifying `versionId` in the request.<br />+ `s3:GetObjectVersionAcl` – Required if you want to get the access control list (ACL) of an object by specifying `versionId` in the request.  | 
-| [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html) | (Required) Either `s3:GetObject` or `s3:GetObjectVersion` |  + `s3:GetObject` – Required if you want to retrieve attributes related to an object without specifying `versionId` in the request.<br />+ `s3:GetObjectVersion` – Required if you want to retrieve attributes related to a specific object version by specifying `versionId` in the request.  | 
+| [GetObjectAttributes](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAttributes.html) | (Required) `s3:GetObject` and `s3:GetObjectAttributes` without `versionId`; `s3:GetObjectVersion` and `s3:GetObjectVersionAttributes` with `versionId` |  + `s3:GetObject` and `s3:GetObjectAttributes` – Required if you want to retrieve attributes related to an object without specifying `versionId` in the request.<br />+ `s3:GetObjectVersion` and `s3:GetObjectVersionAttributes` – Required if you want to retrieve attributes related to a specific object version by specifying `versionId` in the request.  | 
 |  | (Conditionally required) `kms:Decrypt` | Required if you want to retrieve attributes related to an AWS KMS customer managed key encrypted object.  | 
 | [GetObjectLegalHold](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectLegalHold.html) | (Required) `s3:GetObjectLegalHold` | Required to get an object's current Object Lock legal hold status. | 
 | [GetObjectRetention](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html) | (Required) `s3:GetObjectRetention` | Required to retrieve the Object Lock retention settings for an object. | 
@@ -169,7 +170,6 @@ The following is the mapping of object operations and required policy actions.
 | [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html) | (Required) `s3:GetObject` | Required to retrieve metadata from an object without returning the object itself. | 
 |  | (Conditionally required) `s3:GetObjectLegalHold` | Required if you want to get an object's current Object Lock legal hold status. | 
 |  | (Conditionally required) `s3:GetObjectRetention` | Required if you want to retrieve the Object Lock retention settings for an object. | 
-| [ListMultipartUploads](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html) | (Required) `s3:ListBucketMultipartUploads` | Required to list in-progress multipart uploads in a bucket. | 
 | [ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html) | (Required) `s3:ListMultipartUploadParts` | Required to list the parts that have been uploaded for a specific multipart upload. | 
 |  | (Conditionally required) `kms:Decrypt` | Required if you want to list parts of an AWS KMS customer managed key encrypted multipart upload.  | 
 | [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) | (Required) `s3:PutObject` | Required to put an object. | 
@@ -367,7 +367,7 @@ The following is the mapping of account operations and required policy actions.
 |  | (Conditionally required) `s3:TagResource` | Required if you want to create an S3 Storage Lens group with AWS resource tags. | 
 | [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html) (Account-level) | (Required) `s3:PutAccountPublicAccessBlock` | Required to remove the block public access configuration from an AWS account. | 
 | [GetAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html) | (Required) `s3:GetAccessPoint` | Required to retrieve configuration information about the specified access point. | 
-| [GetAccessPointPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html) (Account-level) | (Required) `s3:GetAccountPublicAccessBlock` | Required to retrieve the block public access configuration for an AWS account. | 
+| [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html) (Account-level) | (Required) `s3:GetAccountPublicAccessBlock` | Required to retrieve the block public access configuration for an AWS account. | 
 | [ListAccessPoints](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html) | (Required) `s3:ListAccessPoints` | Required to list access points of an S3 bucket that are owned by an AWS account. | 
 | [ListAccessPointsForObjectLambda](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html) | (Required) `s3:ListAccessPointsForObjectLambda` | Required to list the Object Lambda Access Points. | 
 | [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html) | (Required) `s3:ListAllMyBuckets` | Required to return a list of all buckets that are owned by the authenticated sender of the request. | 
@@ -390,6 +390,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/securit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted: `GetObjectAttributes` lists both the object and attributes permissions; `ListMultipartUploads` (`s3:ListBucketMultipartUploads`) is a bucket-level operation and is listed in the bucket operations table; the account-level `s3:GetAccountPublicAccessBlock` row is `GetPublicAccessBlock` (the source row named `GetAccessPointPolicy`, which is a different operation).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own; it shows the form in which S3 actions are listed in a policy Action element, which is how the operations on this page are granted.
 
 ## Related

@@ -193,7 +193,9 @@ The following permissions policy limits a user to only reading objects that have
 
 The following example policy grants a user permission to perform the `s3:PutObjectTagging` action, which allows a user to add tags to an existing object. The condition uses the `s3:RequestObjectTagKeys` condition key to specify the allowed tag keys, such as `Owner` or `CreationDate`. For more information, see [Creating a condition that tests multiple key values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_multi-value-conditions.html) in the *IAM User Guide*.
 
-The policy ensures that every tag key specified in the request is an authorized tag key. The `ForAnyValue` qualifier in the condition ensures that at least one of the specified keys must be present in the request.
+The policy ensures that every tag key specified in the request is an authorized tag key. The `ForAnyValue` qualifier in the source's condition ensures that at least one of the specified keys must be present in the request.
+
+Adapted (not in the official docs): `ForAnyValue:StringEquals` also allows a request that carries an unauthorized tag key alongside an authorized one, so the condition below uses `ForAllValues:StringEquals` (every request tag key must be in the list) plus a `Null` check that the key is present.
 
 ```json
 {
@@ -210,11 +212,13 @@ The policy ensures that every tag key specified in the request is an authorized 
       "Resource": [
         "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
       ],
-      "Condition": {"ForAnyValue:StringEquals": {"s3:RequestObjectTagKeys": [
+      "Condition": {
+        "ForAllValues:StringEquals": {"s3:RequestObjectTagKeys": [
             "Owner",
             "CreationDate"
           ]
-        }
+        },
+        "Null": {"s3:RequestObjectTagKeys": "false"}
       }
     }
   ]
@@ -603,7 +607,7 @@ The following example bucket policy grants Amazon S3 permission to write objects
 When you're setting up an S3 Storage Lens organization-level metrics export, use the following modification to the previous bucket policy's `Resource` statement.
 
 ```json
-1. "Resource": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}/{{destination-prefix}}/StorageLens/{{your-organization-id}}/*",
+"Resource": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}/{{destination-prefix}}/StorageLens/{{your-organization-id}}/*",
 ```
 
 ### Managing permissions for S3 Inventory, S3 analytics, and S3 Inventory reports
@@ -687,40 +691,40 @@ The following example policy grants a user (`{{Ana}}`) permission to create an i
 To restrict a user from configuring an S3 Inventory report that includes specific optional metadata fields, add an explicit `Deny` statement to the bucket policy for the source bucket. The following example bucket policy denies the user `{{Ana}}` from creating an inventory configuration in the source bucket `{{{{amzn-s3-demo-source-bucket}}}}` that includes the optional `ObjectAccessControlList` or `ObjectOwner` metadata fields. The user `{{Ana}}` can still create an inventory configuration with other optional metadata fields.
 
 ```json
- 1. {
- 2. 	"Id": "InventoryConfigSomeFields",
- 3. 	"Version": "2012-10-17",
- 4. 	"Statement": [{
- 5. 			"Sid": "AllowInventoryCreation",
- 6. 			"Effect": "Allow",
- 7. 			"Principal": {
- 8. 				"AWS": "arn:aws:iam::{{111122223333}}:user/{{Ana}}"
- 9. 			},
-10. 			"Action": "s3:PutInventoryConfiguration",			
-11. 			"Resource": 
-12. 				"arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}"
-13. 
-14. 		},
-15. 		{
-16. 			"Sid": "DenyCertainInventoryFieldCreation",
-17. 			"Effect": "Deny",
-18. 			"Principal": {
-19. 				"AWS": "arn:aws:iam::{{111122223333}}:user/{{Ana}}"
-20. 			},
-21. 			"Action": "s3:PutInventoryConfiguration",	
-22. 			"Resource": 
-23. 			  "arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}",			
-24. 			"Condition": {
-25. 				"ForAnyValue:StringEquals": {
-26. 					"s3:InventoryAccessibleOptionalFields": [
-27. 					   "ObjectOwner",
-28. 					   "ObjectAccessControlList"
-29. 					   ]
-30. 				  }
-31. 				}
-32. 			}
-33. 	]
-34. }
+ {
+ 	"Id": "InventoryConfigSomeFields",
+ 	"Version": "2012-10-17",
+ 	"Statement": [{
+ 			"Sid": "AllowInventoryCreation",
+ 			"Effect": "Allow",
+ 			"Principal": {
+ 				"AWS": "arn:aws:iam::{{111122223333}}:user/{{Ana}}"
+ 			},
+			"Action": "s3:PutInventoryConfiguration",			
+			"Resource": 
+				"arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}"
+
+		},
+		{
+			"Sid": "DenyCertainInventoryFieldCreation",
+			"Effect": "Deny",
+			"Principal": {
+				"AWS": "arn:aws:iam::{{111122223333}}:user/{{Ana}}"
+			},
+			"Action": "s3:PutInventoryConfiguration",	
+			"Resource": 
+			  "arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}",			
+			"Condition": {
+				"ForAnyValue:StringEquals": {
+					"s3:InventoryAccessibleOptionalFields": [
+					   "ObjectOwner",
+					   "ObjectAccessControlList"
+					   ]
+				  }
+				}
+			}
+	]
+}
 ```
 
 > [!NOTE]
@@ -736,23 +740,23 @@ To restrict a user from configuring an S3 Inventory report that includes specifi
 For directory buckets, you use the `s3express:InventoryAccessibleOptionalFields` condition key in an IAM identity-based policy instead of a bucket policy. The following example IAM policy grants a user permission to create an inventory configuration for a directory bucket. The `ForAllValues:StringEquals` condition uses the `s3express:InventoryAccessibleOptionalFields` condition key to specify the allowed optional metadata fields.
 
 ```json
- 1. {
- 2. 	"Version": "2012-10-17",
- 3. 	"Statement": [{
- 4. 		"Sid": "AllowInventoryCreationForDirectoryBucket",
- 5. 		"Effect": "Allow",
- 6. 		"Action": "s3express:PutInventoryConfiguration",
- 7. 		"Resource": "arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{bucket-base-name}}--{{zone-id}}--x-s3",
- 8. 		"Condition": {
- 9. 			"ForAllValues:StringEquals": {
-10. 				"s3express:InventoryAccessibleOptionalFields": [
-11. 					"Size",
-12. 					"StorageClass"
-13. 				]
-14. 			}
-15. 		}
-16. 	}]
-17. }
+ {
+ 	"Version": "2012-10-17",
+ 	"Statement": [{
+ 		"Sid": "AllowInventoryCreationForDirectoryBucket",
+ 		"Effect": "Allow",
+ 		"Action": "s3express:PutInventoryConfiguration",
+ 		"Resource": "arn:aws:s3express:{{region}}:{{account-id}}:bucket/{{bucket-base-name}}--{{zone-id}}--x-s3",
+ 		"Condition": {
+ 			"ForAllValues:StringEquals": {
+				"s3express:InventoryAccessibleOptionalFields": [
+					"Size",
+					"StorageClass"
+				]
+			}
+		}
+	}]
+}
 ```
 
 ### Requiring MFA
@@ -901,6 +905,8 @@ In the following policy example, you explicitly deny `DELETE Object` permissions
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source page includes figures (The Amazon S3 console, showing the block public access bucket settings.) that are not reproduced here.
+- Adapted: in "Restrict which object tag keys that users can add", the source's `ForAnyValue:StringEquals` was replaced with `ForAllValues:StringEquals` plus `Null: false`, because `ForAnyValue` permits a request that also includes unauthorized tag keys.
+- Safety: the MFA examples that use `"Principal": "*"` with an Allow statement (the `aws:MultiFactorAuthAge` examples) are reproduced from the source. An Allow for `*` grants access to anyone unless other controls apply; narrow the principal and keep S3 Block Public Access enabled before real use.
 - Safety: the `aws:PrincipalOrgID` example is an Allow statement with `"AWS": "*"` as the principal, as in the source. The condition limits it to principals in the listed organization, and the source warns that ACLs or other policies can still grant access. Narrow the principal and keep S3 Block Public Access enabled before real use.
 
 ## Related

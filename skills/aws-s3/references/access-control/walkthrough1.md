@@ -454,7 +454,16 @@ User Alice can now list the root-level content in the `companybucket` bucket. Sh
 
 You can add the following statement to the user Alice policy that requires all requests that Alice sends to Amazon S3 to include the `prefix` parameter, whose value can be either `Development/*` or an empty string. 
 
+Adapted (not in the official docs): the source's single `Null: false` Deny does nothing when `prefix` is omitted and only covers `s3:ListBucket`. The statements below deny a list request that omits `prefix`, require a `delimiter` when `prefix` is empty, and deny object operations outside the `Development` folder. Add them to the Alice policy's `Statement` array.
+
 ```json
+{
+   "Sid": "DenyListWhenPrefixIsOmitted",
+   "Action": ["s3:ListBucket"],
+   "Effect": "Deny",
+   "Resource": ["arn:aws:s3:::companybucket"],
+   "Condition": {"Null": {"s3:prefix": true}}
+},
 {
    "Sid": "ExplicitlyDenyAnyRequestsForAllOtherFoldersExceptDevelopment",
    "Action": ["s3:ListBucket"],
@@ -463,6 +472,22 @@ You can add the following statement to the user Alice policy that requires all r
    "Condition":{  "StringNotLike": {"s3:prefix":["Development/*",""] },
                   "Null"         : {"s3:prefix":false }
     }
+},
+{
+   "Sid": "DenyEmptyPrefixListWithoutDelimiter",
+   "Action": ["s3:ListBucket"],
+   "Effect": "Deny",
+   "Resource": ["arn:aws:s3:::companybucket"],
+   "Condition": {
+      "StringEquals": {"s3:prefix": ""},
+      "Null": {"s3:delimiter": true}
+   }
+},
+{
+   "Sid": "DenyObjectOperationsOutsideDevelopment",
+   "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+   "Effect": "Deny",
+   "NotResource": ["arn:aws:s3:::companybucket/Development/*"]
 }
 ```
 
@@ -499,6 +524,13 @@ Copy the following policy and paste it into the policy text field, replacing the
         "Resource":["arn:aws:s3:::{{companybucket}}/Development/*"]
       },
       {
+         "Sid": "DenyListWhenPrefixIsOmitted",
+         "Action": ["s3:ListBucket"],
+         "Effect": "Deny",
+         "Resource": ["arn:aws:s3:::{{companybucket}}"],
+         "Condition": {"Null": {"s3:prefix": true}}
+      },
+      {
          "Sid": "ExplicitlyDenyAnyRequestsForAllOtherFoldersExceptDevelopment",
          "Action": ["s3:ListBucket"],
          "Effect": "Deny",
@@ -506,6 +538,22 @@ Copy the following policy and paste it into the policy text field, replacing the
          "Condition":{  "StringNotLike": {"s3:prefix":["Development/*",""] },
                         "Null"         : {"s3:prefix":false }
           }
+      },
+      {
+         "Sid": "DenyEmptyPrefixListWithoutDelimiter",
+         "Action": ["s3:ListBucket"],
+         "Effect": "Deny",
+         "Resource": ["arn:aws:s3:::{{companybucket}}"],
+         "Condition": {
+            "StringEquals": {"s3:prefix": ""},
+            "Null": {"s3:delimiter": true}
+         }
+      },
+      {
+         "Sid": "DenyObjectOperationsOutsideDevelopment",
+         "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+         "Effect": "Deny",
+         "NotResource": ["arn:aws:s3:::{{companybucket}}/Development/*"]
       }
    ]
 }
@@ -612,6 +660,7 @@ To ensure that you aren't charged further for storage, you should also delete th
 
 ## Notes
 
+- Adapted: Step 5.3 (and the combined policy that follows it) replaces the source's single `s3:ListBucket` Deny with four Deny statements: omitted `prefix`, `prefix` outside `Development/*`, empty `prefix` without `delimiter`, and object operations outside `Development/*`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**IAM Dashboard **."; the stray space next to the emphasis markers was removed or moved outside them (MD037).

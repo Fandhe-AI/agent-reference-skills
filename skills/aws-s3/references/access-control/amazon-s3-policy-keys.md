@@ -80,8 +80,10 @@ The following bucket policy grants a user (`{{Dave}}`) the `s3:PutObject` permis
 **Test the policy with the AWS CLI**  
 You can test the permission using the AWS CLI `copy-object` command. You specify the source by adding the `--copy-source` parameter; the key name prefix must match the prefix allowed in the policy. You need to provide the user Dave credentials using the `--profile` parameter. For more information about setting up the AWS CLI, see [Developing with Amazon S3 using the AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/API/setup-aws-cli.html) in the *Amazon S3 API Reference*.
 
+Adapted (not in the official docs): a backslash line continuation is added so the command runs as one command.
+
 ```bash
-aws s3api copy-object --bucket {{{{amzn-s3-demo-source-bucket}}}} --key {{HappyFace.jpg}} 
+aws s3api copy-object --bucket {{{{amzn-s3-demo-source-bucket}}}} --key {{HappyFace.jpg}} \
 --copy-source {{{{amzn-s3-demo-source-bucket}}}}{{/public/PublicHappyFace1.jpg}} --profile {{AccountADave}}
 ```
 
@@ -395,7 +397,7 @@ The Amazon S3 console uses key name prefixes to show a folder concept. Only the 
 In the following scenario, the bucket owner and the parent account to which the user belongs are the same. So the bucket owner can use either a bucket policy or a user policy to grant access. For more information about other condition keys that you can use with the `ListObjectsV2` API operation, see [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html).
 
 > [!NOTE]
-> If the bucket is versioning-enabled, to list the objects in the bucket, you must grant the `s3:ListBucketVersions` permission in the following policies, instead of the `s3:ListBucket` permission. The `s3:ListBucketVersions` permission also supports the `s3:prefix` condition key. 
+> If the bucket is versioning-enabled, `ListObjectsV2` still requires the `s3:ListBucket` permission used in the following policies. The `ListObjectVersions` API operation (which returns all versions) requires the separate `s3:ListBucketVersions` permission, which also supports the `s3:prefix` condition key. 
 
 **User policy**  
 The following user policy grants the `s3:ListBucket` permission (see [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html)) with a `Condition` statement that requires the user to specify a prefix in the request with a value of `{{projects}}`. To use this example policy, replace the `{{user input placeholders}}` with your own information.
@@ -485,6 +487,7 @@ You can use the `s3:max-keys` condition key to set the maximum number of keys th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted: the versioning note after the `ListObjectsV2` example now says `s3:ListBucket` still applies to `ListObjectsV2` and `s3:ListBucketVersions` is only for `ListObjectVersions`; the `copy-object` command has a line continuation.
 - Safety: the TLS-version Allow example (`s3:PutObject`) and the IP-address Allow example (`s3:GetObject`) use `"Principal": "*"`, as in the source. They are intentionally broad examples whose access is limited only by the condition; narrow the principal and resource to your own needs before real use.
 
 ## Related
