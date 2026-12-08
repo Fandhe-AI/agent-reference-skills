@@ -62,10 +62,17 @@ Grok Build native equivalent (`.cursor/hooks.json`):
 
 Exit-code blocking:
 
+Adapted (not in the official docs): the hook reads the command from the stdin JSON (`tool_input.command`) instead of an unset `$COMMAND` variable, and blocks with exit `2` when the input cannot be parsed.
+
 ```bash
 #!/bin/bash
 # Block dangerous commands
-if [[ "$COMMAND" == *"rm -rf"* ]]; then
+input=$(cat)
+if ! command=$(printf '%s' "$input" | jq -er '.tool_input.command'); then
+  echo '{"permission": "deny", "user_message": "Hook input could not be parsed"}'
+  exit 2
+fi
+if [[ "$command" == *"rm -rf"* ]]; then
   echo '{"permission": "deny", "user_message": "Destructive command blocked"}'
   exit 2
 fi
@@ -178,6 +185,7 @@ exit 0
 - Limitations: only the native format supports the `subagentStart` hook, loop limit configuration (`loop_limit`), and team/enterprise hook distribution via the dashboard.
 - Troubleshooting: if hooks do not load, verify the setting, that `.claude/settings.json` is valid JSON (config files are watched and reloaded; otherwise restart Grok Build); if they run but do not block, ensure exit code `2`, check the JSON schema, and view the Hooks output channel; some behavior may differ between the tools, so test in both.
 - These are Grok Build's own hooks and its Claude Code import layer; they are distinct from Claude Code hooks themselves (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex) and OpenCode plugins (opencode-usage).
+- Adapted from the official docs: the exit-code example tests `$COMMAND`, which Grok Build does not set; hooks receive their input as JSON on stdin (the hooks page shows `preToolUse` input with `tool_input.command` for `Shell`, https://docs.grok.com/build/agents-window/hooks), so the source script allows every command. The example reads `tool_input.command` with `jq -e` and denies with exit `2` when the field is missing or the input is not JSON.
 - Source: https://docs.grok.com/build/agents-window/reference/third-party-hooks (retrieved 2026-12-07)
 
 ## Related

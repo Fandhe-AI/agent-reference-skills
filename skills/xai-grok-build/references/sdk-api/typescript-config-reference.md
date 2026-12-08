@@ -119,7 +119,7 @@ interface ListResult<T> {
 - `SDKUserMessage` is the structured form of `agent.send()`'s message argument, for sending images alongside text. For `SDKImage` pass either a remote `url` or base64 `data` with a `mimeType`.
 - `SettingSource` controls which on-disk settings layers a local agent loads. Cloud agents always load `project` / `team` / `plugins` and ignore this field.
 - `ListResult` is returned by `Agent.list()` and `Agent.listRuns()`; `nextCursor` is absent when there are no more pages.
-- Anchor links inside the option tables (for example `#modelselection`) are carried over from the official page and point to sections of other pages in this category.
+- Type references inside the option tables (for example "See ModelSelection.") are plain text; the types are described on other pages in this category.
 - Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-07)
 
 ## Related

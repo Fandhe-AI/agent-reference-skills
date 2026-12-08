@@ -98,6 +98,7 @@ skills/xai-grok-build/
 | Bugbot のコードレビュー設定・rules・autofix・API・料金を知りたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | security review・vulnerability remediation・approval agents・rollouts・evals を使いたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | Grok Build SDK (`@cursor/sdk` / `cursor-sdk`) の create agent・runs・stream events・tools を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | sdk-api | [references/sdk-api/README.md](references/sdk-api/README.md) |
+| API 概要・レート制限、Extension API (`vscode.cursor`)、`permissions.json`・`sandbox.json`・plugins・third-party hooks・deeplinks・`.cursorignore`・keyboard shortcuts の reference を引きたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | sdk-api | [references/sdk-api/README.md](references/sdk-api/README.md) |
 | Organization 管理・Admin API・Analytics API・SSO / SCIM・billing groups・pricing を知りたい | account | [references/account/README.md](references/account/README.md) |
 | 企業向けの IAM・network 設定・MDM 配布・OpenTelemetry export・audit log・privacy を設定したい | enterprise | [references/enterprise/README.md](references/enterprise/README.md) |
 | API keys・OAuth applications・workload identity・trusted issuers・sessions のセキュリティを知りたい | security | [references/security/README.md](references/security/README.md) |

@@ -98,7 +98,8 @@ class UnsupportedRunOperationError extends ConfigurationError {
 ## Notes
 
 - Some errors carry a one-click resolution link (`error.helpUrl`), most commonly `IntegrationNotConnectedError`. The default error message doesn't include `helpUrl`, so log it explicitly.
-- `isRetryable` is `false` for `agent_busy`: retrying immediately keeps failing until the active run reaches a terminal status or you cancel it. Other `409` responses, such as `agent_archived`, throw `ConfigurationError`. Local agents do not return `agent_busy`; use `send({ local: { force: true } })` to expire a stuck local run.
+- `isRetryable` is `false` for `agent_busy`: retrying immediately keeps failing until the active run reaches a terminal status or you cancel it. Other `409` responses, such as `agent_archived`, throw `ConfigurationError`. Local agents do not return `agent_busy`; use `send(message, { local: { force: true } })` to expire a stuck local run.
+- Corrected from the official docs: the source writes `send({ local: { force: true } })`, but `SDKAgent.send(message: string | SDKUserMessage, options?: SendOptions)` takes the message first, and `local.force` is a `SendOptions` field (see [Creating agents](./typescript-create-agent.md)); the call is written as `send(message, { local: { force: true } })`.
 - Known limitations:
   - Inline `mcpServers` are not persisted across `Agent.resume()`.
   - Custom tools (`local.customTools`), Auto-review (`local.autoReview`), custom stores (`local.store`), toolset restrictions (`tools`, `disallowedTools`), and `systemPrompt` are local agents only. Cloud agents reject `local.customTools` on `send()` and persist server-side.
