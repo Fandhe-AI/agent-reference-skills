@@ -27,7 +27,7 @@ A `UsageType` is a string with a value such as `ReadCapacityUnit-Hrs`, `USW2-Rea
 
 For example, the usage named `USW2-ReadRequestUnits` indicates read request units consumed in us-west-2. 
 
-The following sections use the `REG-UsageType` pattern when going through the charges for DynamoDB, where REG specifies the region where usage occurred and usageType is the code for the type of charge. For example if you see a line item for `USW1- ReadCapacityUnit-Hrs` in your CSV file, that means the usage was incurred in US-West-1 for provisioned read capacity. In that case the listing would say `REG-ReadCapacityUnit-Hrs`.
+The following sections use the `REG-UsageType` pattern when going through the charges for DynamoDB, where REG specifies the region where usage occurred and usageType is the code for the type of charge. For example if you see a line item for `USW1-ReadCapacityUnit-Hrs` in your CSV file, that means the usage was incurred in US-West-1 for provisioned read capacity. In that case the listing would say `REG-ReadCapacityUnit-Hrs`.
 
 ### Throughput Capacity
 
@@ -113,7 +113,7 @@ The instance type will be one of the values from the following list. For details
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html
 
-Adapted (not in the official docs): the stray trailing quote after `"<table-name>"` is removed.
+Adapted (not in the official docs): the stray trailing quote after `"<table-name>"` is removed, and `<ent-time>` is written `<end-time>`.
 
 ```json
 {
@@ -170,7 +170,7 @@ Adapted (not in the official docs): the stray trailing quote after `"<table-name
     }
   ],
   "StartTime": "<start-time>",
-  "EndTime": "<ent-time>",
+  "EndTime": "<end-time>",
   "ScanBy": "TimestampDescending",
   "MaxDatapoints": 24
 }
@@ -203,7 +203,7 @@ Adapted (not in the official docs): the stray trailing quote after `"<table-name
 | EUW1 | eu-west-1 | Europe (Ireland) | 
 | EUW2 | eu-west-2 | Europe (London) | 
 | EUW3 | eu-west-3 | Europe (Paris) | 
-| ILC1 | Il-central-1 | Israel (Tel Aviv) | 
+| ILC1 | il-central-1 | Israel (Tel Aviv) | 
 | MEC1 | me-central-1 | Middle East (UAE) | 
 | MES1 | me-south-1 | Middle East (Bahrain) | 
 | SAE1 | sa-east-1 | South America (São Paulo) | 
@@ -265,7 +265,7 @@ Adapted (not in the official docs): the stray trailing quote after `"<table-name
 | UsageType | Units | Granularity | Description | 
 | --- | --- | --- | --- | 
 | REG-TimedStorage-ByteHrs | GB | Month | Amount of storage used by your DynamoDB tables and indexes, for tables with the Standard table class. | 
-| REG-IA-TimedStorage- ByteHrs | GB | Month | Amount of storage used by your DynamoDB tables and indexes, for tables with the Standard-IA table class. | 
+| REG-IA-TimedStorage-ByteHrs | GB | Month | Amount of storage used by your DynamoDB tables and indexes, for tables with the Standard-IA table class. | 
 
 ### Backup and Restore
 
@@ -279,7 +279,7 @@ Adapted (not in the official docs): the stray trailing quote after `"<table-name
 
 | UsageType | Units | Granularity | Description | 
 | --- | --- | --- | --- | 
-| REG-WarmStorage- ByteHrs-DynamoDB | GB | Month | The storage used by DynamoDB backups managed by AWS Backup throughout the month, measured in GB-Month. | 
+| REG-WarmStorage-ByteHrs-DynamoDB | GB | Month | The storage used by DynamoDB backups managed by AWS Backup throughout the month, measured in GB-Month. | 
 | REG-CrossRegion-WarmBytes-DynamoDB | GB | Size | The data transferred to a different AWS Region either within the same account or to a different AWS account. Cross-Region transfers charges occur when copying backups from one Region to another Region. The charge is always billed to the account where the data is transferred from. | 
 | REG-Restore-WarmBytes-DynamoDB | GB | Size | The total size of the data restored from warm storage, measured in GB. | 
 | REG-ColdStorage-ByteHrs-DynamoDB | GB | Month | The cold storage used by DynamoDB backups managed by AWS Backup throughout the month, measured in GB-Month. | 
@@ -320,6 +320,11 @@ Adapted (not in the official docs): the stray trailing quote after `"<table-name
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Corrected from the official docs: the source says ": **"; the space inside the emphasis marker was moved outside it (MD037).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html (retrieved 2026-12-02): the page explains the usage types that are billed for DynamoDB capacity, and the donor snippet queries the CloudWatch capacity metrics that those charges are based on.
+- Adapted (not in the official docs): the donor JSON writes `"EndTime": "<ent-time>"`; the parameter table of the same donor page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html, retrieved 2026-12-02) names the parameter `<end-time>`.
+- Corrected from the official docs: the source says "USW1- ReadCapacityUnit-Hrs"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-understanding-billing.html, retrieved 2026-12-02) writes usage types without a space, for example "ReadCapacityUnit-Hrs" and "USE1-TimedPITRStorage-ByteHrs".
+- Corrected from the official docs: the source says "REG-IA-TimedStorage- ByteHrs"; the same page writes "REG-TimedStorage-ByteHrs" and "USE1-TimedPITRStorage-ByteHrs" without a space.
+- Corrected from the official docs: the source says "REG-WarmStorage- ByteHrs-DynamoDB"; the same page writes "ByteHrs" usage types without a space ("REG-TimedStorage-ByteHrs").
+- Corrected from the official docs: the source says "Il-central-1"; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/resource-type-schemas.html (retrieved 2026-12-02) lists Israel (Tel Aviv) as `il-central-1`.
 
 ## Related
 

@@ -15,8 +15,6 @@ There are two primary strategies for handling concurrent updates:
 - **Optimistic locking** – Assumes conflicts are rare. It allows concurrent access and detects conflicts at write time using conditional writes. If a conflict is detected, the write fails and the application can retry.
 - **Pessimistic locking** – Assumes conflicts are likely. It prevents concurrent access by acquiring exclusive access to a resource before modifying it. Other processes must wait until the lock is released.
 
-The following table summarizes the approaches available in DynamoDB:
-
 ### Choosing a concurrency control strategy
 
 Use the following guidelines to choose the right approach for your workload:
@@ -77,6 +75,7 @@ def update_item(item_id, qty_bought, current_version):
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html (retrieved 2026-12-02): the page introduces optimistic locking with a version attribute, and the donor snippet is the conditional update that checks the version.
 - Corrected from the official docs: the source says "global tables use a "last writer wins" reconciliation strategy for concurrent updates. Optimistic locking with version numbers does not work as expected across Regions because a write in one Region might overwrite a concurrent write in another Region without a version check. Design your application to handle conflicts at the application level when using global tables"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html (retrieved 2026-12-02) shows that "last writer wins" conflict resolution is described for multi-Region eventual consistency (MREC), and that for multi-Region strong consistency (MRSC) "Conditional writes always evaluate the condition expression against the latest version of an item."
+- Omitted: the sentence "The following table summarizes the approaches available in DynamoDB:"; the table it introduces is under Options / Props.
 
 ## Related
 

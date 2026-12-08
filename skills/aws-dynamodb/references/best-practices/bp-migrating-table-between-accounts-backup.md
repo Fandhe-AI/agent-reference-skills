@@ -89,6 +89,8 @@ DynamoDB offers two options for migrating tables from one AWS account to another
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html
 
+Adapted (not in the official docs): the account ID `{{111122223333}}` in the table ARN is written as `111122223333`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -102,7 +104,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
                 "dynamodb:Query",
                 "dynamodb:Scan"
             ],
-            "Resource": "arn:aws:dynamodb:us-west-2:{{111122223333}}:table/Books"
+            "Resource": "arn:aws:dynamodb:us-west-2:111122223333:table/Books"
         },
         {
             "Sid": "AllowRestoreFromAwsBackup",
@@ -122,6 +124,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Migrating a DynamoDB table from one account to another" (decision 2026-12-02).
 - Omitted: the "Topics" link list (the category README lists the pages) of the merged page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html (retrieved 2026-12-02): Example 8 "Allow access to AWS Backup features", the IAM policy for backups and restores with AWS Backup, which this page uses to migrate a table.
+- Corrected from the official docs: the source says "arn:aws:dynamodb:us-west-2:{{111122223333}}:table/Books"; Example 5 of the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html, retrieved 2026-12-02) writes the account ID in a table ARN as a bare 12-digit number ("arn:aws:dynamodb:us-east-1:123456789012:table/Music/backup/01489173575360-b308cd7d").
 
 ## Related
 

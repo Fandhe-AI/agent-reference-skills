@@ -14,7 +14,7 @@ When more items are involved, and a major chunk of data needs to be changed, you
 - DynamoDB-shell is not a supported for production use case.
 - `TransactWriteItems` – up to 100 individual updates with or without conditions, executing as an all or nothing ACID bundle. `TransactWriteItems` calls can also be supplied with a `ClientRequestToken` if your application requires idempotency, meaning multiple identical calls have the same effect as one single call. This ensures you don't execute the same transaction multiple times and end up with an incorrect state of data.
 
-  Trade-off – Additional throughput is consumed. 2 WCUs per 1KB write instead of the standard 1 WGU per 1 KB write.
+  Trade-off – Additional throughput is consumed. 2 WCUs per 1KB write instead of the standard 1 WCU per 1 KB write.
 - PartiQL `BatchExecuteStatement` – up to 25 updates with or without conditions. `BatchExecuteStatement` always returns a success response to the overall request, and also returns a list of individual operation responses that preserves order.
 
   Trade-off – For larger batches, additional client-side logic is required to distribute requests in batches of 25. Individual error responses need to be considered to determine retry strategy.
@@ -105,6 +105,7 @@ There are multiple approaches to perform batch updates in DynamoDB. The suitable
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ConditionalBatchUpdate.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ConditionalBatchUpdate.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says "1 WGU"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html (retrieved 2026-12-02) shows "A *write capacity unit* (WCU) represents one write per second for an item up to 1 KB."
 
 ## Related
 

@@ -73,8 +73,6 @@ DAX is a Region-based service, so a cluster is only aware of the traffic within 
 
 A longer TTL duration can cause stale data to remain in your secondary Region for longer than in the primary Region. This can result in cache misses in the local cache of the secondary Region.
 
-The following diagram shows data replication occurring at the global table level in the source Region A. The DAX cluster in Region B isn't immediately aware of the newly replicated data from the source Region A.
-
 ### DAX Region availability
 
 Not all Regions that support DynamoDB tables support deploying DAX clusters. If your application requires low read latency through DAX, first review the list of [Regions that support DAX](https://docs.aws.amazon.com/general/latest/gr/ddb.html#ddb_region). Then, select a Region for your DynamoDB table.
@@ -105,7 +103,7 @@ aws dax update-parameter-group \
 | --- | --- | --- | 
 | Purpose | Stores the results of [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) and [BatchGetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) API operations. | Stores the results of [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) and [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) API operations. These operations can return multiple items based on query conditions instead of specific item keys. | 
 | Access Type | Uses key-based access.<br />When an application requests data using `GetItem` or `BatchGetItem`, DAX first checks the item cache using the primary key of the requested items. If the item is cached and unexpired, DAX returns it immediately without accessing the DynamoDB table. | Uses parameter-based access.<br />DAX caches the result set of `Query` and `Scan` API operations. DAX serves subsequent requests with the same parameters that include the same query conditions, table, index, from the cache. This significantly reduces response times and DynamoDB read throughput consumption. | 
-| Cache Invalidation | DAX automatically replicates updated items into the item cache of the nodes in the DAX cluster in the following scenarios:+  You write an item update through the cache. <br />+  Read an updated item version from the table.  | The query cache is more challenging to invalidate than the item cache. Item updates might not directly map to cached queries or scans. You must carefully tune the query cache TTL to maintain data consistency. Writes through DAX or base table aren't reflected in query cache until the TTL expires the previously cached response and DAX performs a new query against DynamoDB. | 
+| Cache Invalidation | DAX automatically replicates updated items into the item cache of the nodes in the DAX cluster in the following scenarios:<br />- You write an item update through the cache. <br />- Read an updated item version from the table.  | The query cache is more challenging to invalidate than the item cache. Item updates might not directly map to cached queries or scans. You must carefully tune the query cache TTL to maintain data consistency. Writes through DAX or base table aren't reflected in query cache until the TTL expires the previously cached response and DAX performs a new query against DynamoDB. | 
 | Global secondary index | Because the GetItem API operation isn't supported on local secondary indexes or global secondary indexes, the item cache only caches reads from the base table. | Query cache caches queries against both tables and indexes. | 
 
 ## Notes
@@ -115,6 +113,8 @@ aws dax update-parameter-group \
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (retrieved 2026-12-02): the page covers the TTL settings of the item cache and the query cache, and the donor snippet sets the item cache TTL in a DAX parameter group.
 - Corrected from the official docs: the source says "This entry remains until the cache TTL duration expires or a write-through occurs."; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html (retrieved 2026-12-02) shows "A negative cache entry remains in the DAX item cache until its item TTL has expired, its LRU is invoked, or the item is modified using `PutItem`, `UpdateItem`, or `DeleteItem`. Subsequent `Query` or `Scan` requests yield the same (empty) result set, until the TTL for that result set has expired."
+- Corrected from the official docs: the source says "scenarios:+  You write an item update through the cache. <br />+  Read"; the list markers inside the Cache Invalidation cell were moved after `<br />` so that the two scenarios render as separate items (layout only, no wording change).
+- Omitted: the paragraph "The following diagram shows data replication occurring at the global table level in the source Region A. ..." that describes the omitted diagram.
 
 ## Related
 
