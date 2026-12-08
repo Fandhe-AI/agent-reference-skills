@@ -8,15 +8,22 @@ Control which directories and files Grok Build can access using a `.cursorignore
 
 ## Signature / Usage
 
-```bash
-config.json      # Specific file
-dist/           # Directory
-*.log           # File extension
-**/logs         # Nested directories
-!app/           # Exclude from ignore (negate)
+Adapted (not in the official docs): the descriptions are on their own comment lines; in `.gitignore`-style files a `#` after a pattern is part of the pattern, not a comment.
+
+```gitignore
+# Specific file
+config.json
+# Directory
+dist/
+# File extension
+*.log
+# Nested directories
+**/logs
+# Exclude from ignore (negate)
+!app/
 ```
 
-```bash
+```gitignore
 # Ignore all files in public folder
 public/*
 
@@ -27,9 +34,12 @@ public/*
 !public/assets/style.css
 ```
 
-```bash
+Adapted (not in the official docs): the trailing comment is moved to its own line, for the same reason.
+
+```gitignore
 public/assets/*
-!public/assets/style.css # This file is now accessible
+# This file is now accessible
+!public/assets/style.css
 ```
 
 ## Options / Props
@@ -52,6 +62,7 @@ public/assets/*
 - Ignored by default: everything in `.gitignore` plus a default list (lockfiles such as `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `*.lock`; `.env*`; VCS folders `.git/`, `.svn/`, `.hg/`; binaries, archives, office documents, images, audio/video, fonts such as `*.png`, `*.pdf`, `*.zip`, `*.woff2`; `*.csv`, `*.parquet`, `*.svg`; dependency and cache folders such as `node_modules/`, `.venv/`, `__pycache__/`, `.next/`, `.cache/`). Override with a `!` prefix in `.cursorignore`. The full list is on the official page.
 - Negation limitation: you cannot re-include a file if a parent directory is excluded via `*`; excluded directories are not traversed, so patterns on contained files have no effect. This matches `.gitignore` negation behavior in nested directories.
 - Troubleshooting: test patterns with `git check-ignore -v [file]`.
+- Adapted from the official docs: the source writes descriptions after the patterns on the same line (`config.json      # Specific file`, `!public/assets/style.css # This file is now accessible`). In `.gitignore` syntax, which this page follows, only a `#` at the start of a line begins a comment, so a copied line would match `config.json      # Specific file` literally. The examples put each description on its own comment line.
 - Source: https://docs.grok.com/build/agents-window/reference/ignore-file (retrieved 2026-12-07)
 
 ## Related

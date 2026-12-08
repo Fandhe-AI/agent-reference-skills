@@ -138,7 +138,7 @@ const result = await Agent.prompt("What does the auth middleware do?", {
 | Member | Description |
 | :--- | :--- |
 | `agentId` | Stable agent identifier. `agent-<uuid>` for local, `bc-<uuid>` for cloud. |
-| `model` | Current model selection. Updates after every successful `send({ model })`. `undefined` until something sets it (including resumed agents whose caller did not pass `model`). |
+| `model` | Current model selection. Updates after every successful `send(message, { model })`. `undefined` until something sets it (including resumed agents whose caller did not pass `model`). |
 | `send` | Start a new run with the given prompt. Returns a `Run` handle. |
 | `close` | Begin disposal without awaiting. Fire-and-forget. |
 | `reload` | Re-read filesystem config (hooks, project MCP, subagents) without disposing. |
@@ -157,6 +157,7 @@ const result = await Agent.prompt("What does the auth middleware do?", {
 - `model.params` carries per-model options such as reasoning effort. Parameter ids and values vary by model; use `Cursor.models.list()` to discover them. On legacy request-based plans, Grok Build enables Max Mode automatically when the selected model requires it.
 - Composer 2 is retired. SDK requests that still pass `composer-2` or `composer-2-fast` are rerouted to Composer 2.5 at auth time. If you relied on the `composer-2-fast` variant, confirm the fast behavior still matches what you expect.
 - `systemPrompt` replaces Grok Build's built-in system prompt for the main agent loop. The model loses the coding-assistant identity, tool-use protocol, and communication guidance, so restate whatever the agent still needs. Tool schemas, rules, and skills still load, and subagents keep their own prompts. Local agents only (combining with `cloud` throws a `ConfigurationError`); must be non-empty; not persisted, so pass it again on `Agent.resume()`; access is enabled per account, otherwise the first `send()` fails with an error naming `--system-prompt`.
+- Corrected from the official docs: the `SDKAgent.model` row says the value updates after `send({ model })`, but `send(message: string | SDKUserMessage, options?: SendOptions)` takes the message first and `model` is a `SendOptions` field; the row is written as `send(message, { model })`.
 - Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-07)
 
 ## Related

@@ -10,12 +10,14 @@ Grok Build loads hooks configured for Claude Code, so the same hook scripts work
 
 Claude Code `settings.json`:
 
+Adapted (not in the official docs): the Claude Code `PreToolUse` matcher is `Bash` (Claude Code's shell tool name, which Grok Build maps to `Shell`) instead of `Shell`, so the hook also runs in Claude Code.
+
 ```json
 {
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Shell",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
@@ -186,6 +188,7 @@ exit 0
 - Troubleshooting: if hooks do not load, verify the setting, that `.claude/settings.json` is valid JSON (config files are watched and reloaded; otherwise restart Grok Build); if they run but do not block, ensure exit code `2`, check the JSON schema, and view the Hooks output channel; some behavior may differ between the tools, so test in both.
 - These are Grok Build's own hooks and its Claude Code import layer; they are distinct from Claude Code hooks themselves (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex) and OpenCode plugins (opencode-usage).
 - Adapted from the official docs: the exit-code example tests `$COMMAND`, which Grok Build does not set; hooks receive their input as JSON on stdin (the hooks page shows `preToolUse` input with `tool_input.command` for `Shell`, https://docs.grok.com/build/agents-window/hooks), so the source script allows every command. The example reads `tool_input.command` with `jq -e` and denies with exit `2` when the field is missing or the input is not JSON.
+- Adapted from the official docs: the source's Claude Code `settings.json` uses `"matcher": "Shell"`. Claude Code names its shell tool `Bash`, and the tool name mapping table on the same page maps Claude Code `Bash` to Grok Build `Shell`, so a `Shell` matcher in Claude Code never matches and the validation hook does not run there. The Claude Code example uses `Bash`; the native `.cursor/hooks.json` example keeps `Shell`.
 - Source: https://docs.grok.com/build/agents-window/reference/third-party-hooks (retrieved 2026-12-07)
 
 ## Related

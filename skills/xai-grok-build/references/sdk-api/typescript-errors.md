@@ -29,6 +29,8 @@ class IntegrationNotConnectedError extends ConfigurationError {
 }
 ```
 
+Adapted (not in the official docs): errors other than `IntegrationNotConnectedError` are rethrown instead of being caught silently.
+
 ```typescript
 import { Agent, IntegrationNotConnectedError } from "@cursor/sdk";
 
@@ -43,6 +45,7 @@ try {
   if (err instanceof IntegrationNotConnectedError) {
     console.error(err.provider, err.helpUrl);
   }
+  throw err;
 }
 ```
 
@@ -99,6 +102,7 @@ class UnsupportedRunOperationError extends ConfigurationError {
 
 - Some errors carry a one-click resolution link (`error.helpUrl`), most commonly `IntegrationNotConnectedError`. The default error message doesn't include `helpUrl`, so log it explicitly.
 - `isRetryable` is `false` for `agent_busy`: retrying immediately keeps failing until the active run reaches a terminal status or you cancel it. Other `409` responses, such as `agent_archived`, throw `ConfigurationError`. Local agents do not return `agent_busy`; use `send(message, { local: { force: true } })` to expire a stuck local run.
+- Adapted from the official docs: the `IntegrationNotConnectedError` example catches every error and only logs the integration case, so authentication, configuration, and network errors end silently; the example rethrows after logging, as the `AgentBusyError` example on the same page does for other errors.
 - Corrected from the official docs: the source writes `send({ local: { force: true } })`, but `SDKAgent.send(message: string | SDKUserMessage, options?: SendOptions)` takes the message first, and `local.force` is a `SendOptions` field (see [Creating agents](./typescript-create-agent.md)); the call is written as `send(message, { local: { force: true } })`.
 - Known limitations:
   - Inline `mcpServers` are not persisted across `Agent.resume()`.

@@ -24,17 +24,19 @@ curl https://api.cursor.com/v1/me \
 
 ### Caching with ETags
 
+Adapted (not in the official docs): the Analytics API requests use Basic authentication (`-u YOUR_API_KEY:`) instead of a Bearer header, matching the authentication this page and the Analytics API page give for that API.
+
 ```bash
 # Initial request
 curl -X GET "https://api.cursor.com/analytics/team/dau" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+  -u YOUR_API_KEY: \
   -D headers.txt
 
 # Response includes: ETag: "abc123xyz"
 
 # Subsequent request with ETag
 curl -X GET "https://api.cursor.com/analytics/team/dau" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+  -u YOUR_API_KEY: \
   -H "If-None-Match: \"abc123xyz\""
 
 # Returns 304 Not Modified if data hasn't changed
@@ -170,6 +172,7 @@ async function fetchAnalytics(endpoint) {
 - Caching: Analytics API (all endpoints) and AI Code Tracking API endpoints support HTTP caching with ETags. Cache duration is 15 minutes (`Cache-Control: public, max-age=900`); responses include an `ETag` header; send it back in `If-None-Match` to receive `304 Not Modified` with no body. 304 responses don't count against rate limits.
 - Best practices: implement exponential backoff on 429; distribute requests over time (stagger batch jobs, add delays, use queues); use caching and date shortcuts (`7d`, `30d`) for the Analytics API; monitor usage (log timestamps and codes, alert on 429); batch wisely (appropriate page sizes, `users` filter on Analytics by-user endpoints, CSV endpoints for large extractions); poll at appropriate intervals (Admin API `/teams/daily-usage-data`, `/teams/filtered-usage-events`, `/organizations/pooled-usage` and `/organizations/filtered-usage-events` at most once per hour; AI Code Tracking data is near real-time but polling every few minutes is sufficient); handle errors gracefully.
 - Rate limits are documented on a separate page. Source includes `hi@cursor.com` as a contact in the v0 rate-limit message.
+- Adapted from the official docs: the ETag example sends `Authorization: Bearer YOUR_API_KEY` to the Analytics API, while the same page lists the Analytics API under Basic Authentication (API key as username, empty password) and only the Cloud Agents API as accepting Bearer; the example uses `-u YOUR_API_KEY:`.
 - Source: https://docs.grok.com/build/agents-window/api (retrieved 2026-12-07)
 
 ## Related
