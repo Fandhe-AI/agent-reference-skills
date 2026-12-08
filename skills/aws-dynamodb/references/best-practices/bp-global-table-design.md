@@ -48,11 +48,6 @@ If you don't specify a consistency mode when you create a global table, the glob
 - A MRSC global table must be deployed in exactly three Regions. You can configure a MRSC global table with three replicas, or with two replicas and one witness. A witness is a component of an MRSC global table that contains recent data written to global table replicas. A witness provides an optional alternative to a full replica while supporting MRSC's availability architecture. You can't perform read or write operations on a witness. A witness doesn't incur storage or write costs. A witness is located within a different Region from the two replicas.
 - To create an MRSC global table, you add one replica and a witness, or add two replicas to an existing DynamoDB table that contains no data. You cannot add additional replicas to an existing MRSC global table. You can't delete a single replica or a witness from an MRSC global table. You can delete two replicas, or delete one replica and a witness, from an MRSC global table. The second scenario converts the remaining replica to a single-Region DynamoDB table.
 - You can determine whether an MRSC global table has a witness configured, and which Region in which it's configured, from the output of the DescribeTable API. The witness is owned and managed by DynamoDB and doesn't appear in your AWS account in the Region where it's configured.
-- MRSC global tables are available in the following Region sets:
-  - US Region set: US East (N. Virginia), US East (Ohio), US West (Oregon)
-  - EU Region set: Europe (Ireland), Europe (London), Europe (Paris), Europe (Frankfurt)
-  - AP Region set: Asia Pacific (Tokyo), Asia Pacific (Seoul), and Asia Pacific (Osaka)
-- MRSC global tables can't span Region sets. For example, an MRSC global table can't contain replicas from both US and EU Region sets.
 - Time to Live (TTL) isn't supported for MRSC global tables.
 - Local secondary indexes (LSIs) aren't supported for MRSC global tables. Global secondary indexes (GSIs) are supported, and reads from a GSI are eventually consistent.
 - CloudWatch Contributor Insights information is only reported for the Region in which an operation occurred.
@@ -127,6 +122,7 @@ aws dynamodb describe-table \
 - Corrected from the official docs: the source says "only that account's replica of the data is affected"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.html, retrieved 2026-12-02) states that "malicious writes or deletes replicate to other accounts", so the isolation applies to administrative operations on the other accounts' replicas, not to data changes.
 - Caution: in the source the sentences "You can use the DynamoDB console, the , an AWS SDK, or an infrastructure-as-code tool." and "Use the or an AWS SDK if you need to create a replica with a customer managed key." lost the words "AWS CLI" in the Markdown twin (a link text was dropped); read them as "the AWS CLI".
 - Corrected from the official docs: the source says "wins *mechanism"; the space inside the emphasis marker was moved outside it (MD037).
+- Omitted: the two "Key facts about MRSC" list items on Region sets ("MRSC global tables are available in the following Region sets" with its US / EU / AP sub-list, and "MRSC global tables can't span Region sets"), because https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html (retrieved 2026-12-08) lists 15 Regions and states that "An MRSC global table can include replicas from any combination of three of these Regions, including Regions on different continents."
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the page is about global tables design, and the donor snippet lists the replicas of a global table with `describe-table`.
 
 ## Related
