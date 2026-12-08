@@ -87,11 +87,11 @@ DynamoDB offers two options for migrating tables from one AWS account to another
 > [!NOTE]
 > Import from Amazon S3 does not support tables with Local Secondary Indexes (LSIs), but it does support Global Secondary Indexes (GSIs). For more information on LSIs and GSIs, see [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup.Tutorial.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html
 
 ```
-aws dynamodb create-backup --table-name Music \
- --backup-name MusicBackup
+1. "dynamodb:StartAwsBackupJob", 
+2. "dynamodb:RestoreTableFromAwsBackup"
 ```
 
 ## Notes
@@ -99,7 +99,7 @@ aws dynamodb create-backup --table-name Music \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Migrating a DynamoDB table from one account to another" (decision 2026-12-02).
 - Omitted: the "Topics" link list (the category README lists the pages) of the merged page.
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Backup.Tutorial.html (retrieved 2026-12-02): the page migrates a table by creating and copying a backup, and the donor snippet creates an on-demand backup of a table.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): the IAM permissions for DynamoDB backups managed by AWS Backup, which the vault backup, copy and restore steps of this page rely on. The earlier native `aws dynamodb create-backup` snippet was removed because it creates a DynamoDB native backup, not an AWS Backup vault recovery point that can be copied across accounts.
 
 ## Related
 

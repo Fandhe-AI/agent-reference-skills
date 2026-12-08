@@ -34,7 +34,7 @@ DAX applies a set of configurations on every node in a cluster called a [paramet
 
 The DAX parameter group holds TTL settings for item cache and query cache. By default, the TTL duration is 5 minutes. You can override the TTL duration to any integer value greater than or equal to 1 millisecond.
 
-You can't modify parameter groups when a running DAX instance is using them. You can change the parameter group values during the downtime of a DAX cluster.
+You can modify a parameter group that is attached to a running DAX cluster (except the default parameter group `default.dax.1.0`), so no downtime is needed. Parameter changes apply only to items cached after the modification; existing cached items keep the TTL and settings from when they were cached.
 
 ### Maintenance window
 
@@ -51,6 +51,7 @@ aws dax create-subnet-group \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-deploy-cluster.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-deploy-cluster.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source says parameter groups can't be modified while a running cluster uses them. dax-cluster-management states that a parameter group attached to a running cluster can be modified (default parameter group `default.dax.1.0` excepted) and that changes apply only to items written afterwards. The text follows dax-cluster-management.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.create-cluster.cli.html (retrieved 2026-12-02): the page covers the network configuration of a DAX cluster, and the donor snippet creates the subnet group that the cluster uses.
 

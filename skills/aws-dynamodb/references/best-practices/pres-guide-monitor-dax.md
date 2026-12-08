@@ -34,6 +34,26 @@ The following list presents some of the key metrics you should monitor:
 
   You can monitor the `ThrottledRequestCount` metric that DAX publishes to CloudWatch. If you see these exceptions regularly, you should consider scaling up your cluster.
 
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-creating-alarms.html
+
+Adapted (not in the official docs): the dimension name is `ClusterId` (the source example writes `ClusterID`).
+
+```
+aws cloudwatch put-metric-alarm \
+    --alarm-name FaultRequestCountAlarm \
+    --alarm-description "Alarm when a request causes an internal error" \
+    --namespace AWS/DAX \
+    --metric-name FaultRequestCount \
+    --dimensions Name=ClusterId,Value=myCluster \
+    --statistic Sum \
+    --threshold 0 \
+    --comparison-operator GreaterThanThreshold \
+    --period 60 \
+    --unit Count \
+    --evaluation-periods 1 \
+    --alarm-actions arn:aws:sns:us-east-1:123456789012:notify-on-system-errors
+```
+
 ### Scaling your DAX cluster using monitoring data
 
 You can determine if you need to scale up or down your DAX cluster by monitoring its performance metrics.
@@ -43,6 +63,7 @@ You can determine if you need to scale up or down your DAX cluster by monitoring
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pres-guide-monitor-dax.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pres-guide-monitor-dax.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-creating-alarms.html (retrieved 2026-12-02): the page lists the DAX CloudWatch metrics to monitor, and the donor snippet creates a CloudWatch alarm on a DAX metric. Adapted: dimension name `ClusterId` instead of the source's `ClusterID`.
 
 ## Related
 

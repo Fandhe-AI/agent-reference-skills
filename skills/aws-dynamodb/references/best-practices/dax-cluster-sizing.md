@@ -120,9 +120,11 @@ The following example calculates the hash of an input string. It then calculates
 Adapted (not in the official docs): the Python module guard is written `__name__ == "__main__"` (the source writes `_name_` and `_main_`, which raises a NameError).
 
 ```
+import zlib
+
 def hash_modulo(input_string):
     # Compute the hash of the input string
-    hash_value = hash(input_string)
+    hash_value = zlib.crc32(input_string.encode('utf-8'))
 
     # Compute the modulus of the hash value with 10
     bucket_number = hash_value % 10
@@ -154,6 +156,7 @@ if __name__ == "__main__":
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the source calls Python's built-in `hash()`, which is randomized per process for strings, so the same key can map to different buckets (DAX clusters) across processes. The example uses `zlib.crc32` on the UTF-8 bytes, which is stable across processes and hosts.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Adapted (not in the official docs): the source writes `_name_` and `_main_` in the module guard; the example uses `__name__ == "__main__"`, the form Python defines, because `_name_` is not defined and raises a NameError.
 

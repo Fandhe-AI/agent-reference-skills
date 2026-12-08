@@ -47,13 +47,13 @@ If your application acquires locks on multiple resources, you must acquire them 
 You can also implement a simple locking mechanism without the lock client library by using conditional writes directly. The following example uses `UpdateItem` with a condition expression to acquire a lock, and `DeleteItem` to release it:
 
 ```
-from datetime import datetime, timedelta
+import time
 from boto3.dynamodb.conditions import Attr
 
 def acquire_lock(table, resource_name, owner_id, ttl_seconds):
     """Attempt to acquire a lock. Returns True if successful."""
-    expiry = (datetime.now() + timedelta(seconds=ttl_seconds)).isoformat()
-    now = datetime.now().isoformat()
+    now = int(time.time())
+    expiry = now + ttl_seconds
     try:
         table.update_item(
             Key={'LockID': resource_name},
@@ -84,6 +84,7 @@ This approach uses a condition expression to make sure that a lock can only be a
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_DistributedLocking.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_DistributedLocking.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Adapted (not in the official docs): the source stores `ExpiresAt` as a local-time ISO string (`datetime.now().isoformat()`), which depends on each client's timezone and is ignored by DynamoDB TTL, which reads only a Number attribute holding Unix epoch seconds (see time-to-live-ttl-how-to). The example stores and compares UTC epoch seconds from `time.time()`, so `ExpiresAt` works both for the lock-expiry condition and as the TTL attribute. Expired items can linger after the TTL time, so the condition expression still checks `ExpiresAt` against the current time. If you enable TTL, set `ExpiresAt` as the TTL attribute name.
 - Omitted: the Java example of the DynamoDB Lock Client and the sentence that introduces it; the Python example that follows is kept.
 
 ## Related
