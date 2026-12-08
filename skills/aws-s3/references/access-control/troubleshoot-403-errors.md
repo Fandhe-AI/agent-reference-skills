@@ -20,7 +20,7 @@ The following topics cover the most common causes of access denied errors in Ama
 > For access denied (HTTP `403 Forbidden`) errors, Amazon S3 doesn't charge the bucket owner when the request is initiated outside of the bucket owner's individual AWS account or the bucket owner's AWS organization.
 
 > [!NOTE]
-> If you're trying to troubleshoot a permissions issue, start with the [Access denied message examples and how to troubleshoot them](#access-denied-message-examples) section, then go to the [Bucket policies and IAM policies](#bucket-iam-policies) section. Also be sure to follow the guidance in [Tips for checking permissions](#troubleshoot-403-tips).
+> If you're trying to troubleshoot a permissions issue, start with the [Access denied message examples and how to troubleshoot them](#access-denied-message-examples-and-how-to-troubleshoot-them) section, then go to the [Bucket policies and IAM policies](#bucket-policies-and-iam-policies) section. Also be sure to follow the guidance in [Tips for checking permissions](#tips-for-checking-permissions).
 
 ### Access denied message examples and how to troubleshoot them
 
@@ -185,7 +185,7 @@ arn:aws:iam::{{123456789012}}:policy/{{ExampleSessionPolicy}}
 
 1. Update your policy by adding the `Allow` statement. For more information, see [Resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_resource-based) and [Editing IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html) in the *IAM User Guide*.
 
-   You might also need to adjust your `IgnorePublicAcls` block public access setting for the bucket, access point, or account. For more information, see [Access denied due to Block Public Access settings](#access-denied-bpa-examples) and [Configuring block public access settings for your S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-bucket.html).
+   You might also need to adjust your `IgnorePublicAcls` block public access setting for the bucket, access point, or account. For more information, see [Access denied due to Block Public Access settings](#access-denied-due-to-block-public-access-settings) and [Configuring block public access settings for your S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-bucket.html).
 
 ```
 User: arn:aws:iam::{{123456789012}}:user/{{MaryMajor}} is not authorized to perform: 
@@ -201,7 +201,7 @@ s3:GetObject because no resource-based policy allows the s3:GetObject action
 
 1. Update your policy by changing the `Deny` statement to allow the user the necessary access. For example, you can update your `Deny` statement to use the `aws:PrincipalAccount` condition key with the `StringNotEquals` condition operator to allow the specific principal access, as shown in [Example 7: Excluding certain principals from a `Deny` statement](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html#example-exclude-principal-from-deny-statement). For more information about updating your resource-based policy, see [Resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_resource-based) and [Editing IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html) in the *IAM User Guide*.
 
-   You might also need to adjust your `RestrictPublicBuckets` block public access setting for the bucket, access point, or account. For more information, see [Access denied due to Block Public Access settings](#access-denied-bpa-examples) and [Configuring block public access settings for your S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-bucket.html).
+   You might also need to adjust your `RestrictPublicBuckets` block public access setting for the bucket, access point, or account. For more information, see [Access denied due to Block Public Access settings](#access-denied-due-to-block-public-access-settings) and [Configuring block public access settings for your S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-bucket.html).
 
 ```
 User: arn:aws:iam::{{123456789012}}:user/{{MaryMajor}} is not authorized to perform: 
@@ -416,7 +416,7 @@ After you've confirmed that the object owner is different from the bucket owner,
 
 ### S3 Block Public Access settings
 
-If the failed request involves public access or public policies, then check the S3 Block Public Access settings on your account, bucket, or access point. For more information about troubleshooting access denied errors related to S3 Block Public Access settings, see [Access denied due to Block Public Access settings](#access-denied-bpa-examples).
+If the failed request involves public access or public policies, then check the S3 Block Public Access settings on your account, bucket, or access point. For more information about troubleshooting access denied errors related to S3 Block Public Access settings, see [Access denied due to Block Public Access settings](#access-denied-due-to-block-public-access-settings).
 
 ### Amazon S3 encryption settings
 
@@ -497,16 +497,16 @@ If the object is protected by a retention period or legal hold, check the follow
 ### VPC endpoint policies
 
 If you're accessing Amazon S3 by using a virtual private cloud (VPC) endpoint, make sure that the VPC endpoint policy isn't blocking you from accessing your Amazon S3 resources. By default, the VPC endpoint policy allows all requests to Amazon S3. You can also configure the VPC endpoint policy to restrict certain requests. For information about how to check your VPC endpoint policy, see the following resources: 
-- [Access denied due to a VPC endpoint policy – implicit denial](#access-denied-vpc-endpoint-examples-implicit)
-- [Access denied due to a VPC endpoint policy – explicit denial](#access-denied-vpc-endpoint-examples-explicit)
+- [Access denied due to a VPC endpoint policy – implicit denial](#access-denied-due-to-a-vpc-endpoint-policy--implicit-denial)
+- [Access denied due to a VPC endpoint policy – explicit denial](#access-denied-due-to-a-vpc-endpoint-policy--explicit-denial)
 - [Control access to VPC endpoints by using endpoint policies](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html) in the *AWS PrivateLink Guide*
 
 ### AWS Organizations policies
 
 If your AWS account belongs to an organization, AWS Organizations policies can block you from accessing Amazon S3 resources. By default, AWS Organizations policies don't block any requests to Amazon S3. However, make sure that your AWS Organizations policies haven't been configured to block access to S3 buckets. For instructions on how to check your AWS Organizations policies, see the following resources: 
-- [Access denied due to a Service Control Policy – implicit denial](#access-denied-scp-examples-implicit)
-- [Access denied due to a Service Control Policy – explicit denial](#access-denied-scp-examples-explicit)
-- [Access denied due to a resource control policy – explicit denial](#access-denied-rcp-examples-explicit)
+- [Access denied due to a Service Control Policy – implicit denial](#access-denied-due-to-a-service-control-policy--implicit-denial)
+- [Access denied due to a Service Control Policy – explicit denial](#access-denied-due-to-a-service-control-policy--explicit-denial)
+- [Access denied due to a resource control policy – explicit denial](#access-denied-due-to-a-resource-control-policy--explicit-denial)
 - [Listing all policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_info-operations.html#list-all-pols-in-org) in the *AWS Organizations User Guide*
 
 Additionally, if you incorrectly configured your bucket policy for a member account to deny all users access to your S3 bucket, you can unlock the bucket by launching a privileged session for the member account in IAM. After you launch a privileged session, you can delete the misconfigured bucket policy to regain access to the bucket. For more information, see [Perform a privileged task on an AWS Organizations member account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html) in the *AWS Identity and Access Management User Guide*. 
@@ -518,7 +518,7 @@ If you receive a Access Denied (403 Forbidden) error when trying to access your 
   - Make sure you're using the S3 website endpoint format (bucket-name.s3-website-region.amazonaws.com) rather than the REST API endpoint
   - Verify that static website hosting is enabled on your bucket
 - **Does your bucket policy allow CloudFront access?**
-  - Ensure your bucket policy includes permissions for your CloudFront distribution's Origin Access Identity (OAI) or Origin Access Control (OAC)
+  - If the origin is a regular S3 bucket (REST API endpoint), ensure your bucket policy includes permissions for your CloudFront distribution's Origin Access Identity (OAI) or Origin Access Control (OAC). If the origin is a website endpoint, it is a custom origin that can't use OAI or OAC
   - Verify the policy includes the required s3:GetObject permissions
 
 For additional troubleshooting steps and configurations, including error page setups and protocol settings, see [Why do I get a "403 access denied" error when I use an Amazon S3 website endpoint as the origin of my CloudFront distribution?](https://repost.aws/knowledge-center/s3-website-cloudfront-error-403) in the AWS re:Post Knowledge Center.
@@ -543,10 +543,18 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 
 ## Notes
 
-<!-- markdownlint-disable-file MD051 -->
-
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "Ensure your bucket policy includes permissions for your CloudFront distribution's Origin Access Identity (OAI) or Origin Access Control (OAC)"; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) shows that an S3 bucket configured as a website endpoint must be set up as a custom origin and that an origin access control origin must be a regular S3 bucket, not a website endpoint.
 - Source inconsistency: in "CloudFront distribution access" the source tells you to use the S3 website endpoint format as the origin domain name and also to check the bucket policy for the distribution's OAI or OAC; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) states that "If your origin is an Amazon S3 bucket configured as a website endpoint, you must set it up with CloudFront as a custom origin. That means you can't use OAC (or OAI)." Treat the two cases separately: with a website endpoint (custom origin) the objects must be readable by the website endpoint's public access settings and the bucket policy cannot name an OAI or OAC; with the REST API endpoint (S3 origin) the bucket policy can grant `s3:GetObject` to the distribution's OAC or OAI.
+- Adapted (not in the official docs): the source says "(#access-denied-message-examples)"; changed to "(#access-denied-message-examples-and-how-to-troubleshoot-them)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#bucket-iam-policies)"; changed to "(#bucket-policies-and-iam-policies)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#troubleshoot-403-tips)"; changed to "(#tips-for-checking-permissions)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-bpa-examples)"; changed to "(#access-denied-due-to-block-public-access-settings)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-vpc-endpoint-examples-implicit)"; changed to "(#access-denied-due-to-a-vpc-endpoint-policy--implicit-denial)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-vpc-endpoint-examples-explicit)"; changed to "(#access-denied-due-to-a-vpc-endpoint-policy--explicit-denial)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-scp-examples-implicit)"; changed to "(#access-denied-due-to-a-service-control-policy--implicit-denial)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-scp-examples-explicit)"; changed to "(#access-denied-due-to-a-service-control-policy--explicit-denial)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+- Adapted (not in the official docs): the source says "(#access-denied-rcp-examples-explicit)"; changed to "(#access-denied-due-to-a-resource-control-policy--explicit-denial)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
 
 ## Related
 

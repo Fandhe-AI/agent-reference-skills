@@ -40,8 +40,10 @@ The following `put-object-tagging` example command shows how you can use the AWS
 
 The following command adds a tag-set for existing object `puppy.jpg` using access point {{my-access-point}}.
 
+Adapted (not in the official docs): the `--tagging` value is enclosed in single quotes so that the shell does not apply brace expansion to the TagSet shorthand.
+
 ```bash
-aws s3api put-object-tagging --bucket arn:aws:s3:{{AWS Region}}:111122223333:accesspoint/{{my-access-point}} --key {{puppy.jpg}} --tagging TagSet=[{Key="{{animal}}",Value="{{true}}"}]     
+aws s3api put-object-tagging --bucket arn:aws:s3:{{AWS Region}}:111122223333:accesspoint/{{my-access-point}} --key {{puppy.jpg}} --tagging 'TagSet=[{Key="{{animal}}",Value="{{true}}"}]'     
 ```
 
 > [!NOTE]
@@ -56,6 +58,7 @@ You can use the REST API to add a tag-set to an object through an access point. 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-tag-set-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-tag-set-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the `--tagging` shorthand value is quoted with single quotes so that Bash brace expansion does not split it into several arguments.
 
 ## Related
 

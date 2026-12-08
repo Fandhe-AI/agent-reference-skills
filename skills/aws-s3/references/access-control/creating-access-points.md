@@ -36,7 +36,7 @@ You can also create a cross-account access point that's associated with a bucket
 
    To use a bucket in a different AWS account, choose **Specify a bucket in another account**, and enter the AWS account ID and name of the bucket. If you're using a bucket in a different AWS account, the bucket owner must update the bucket policy to authorize requests from the access point. For an example bucket policy, see [Granting permissions for cross-account access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-cross-account).
 > [!NOTE]
-> For information about using an FSx for OpenZFS volume as a data source, see [Creating access points with Amazon FSx](#create-access-points-with-fsx).
+> For information about using an FSx for OpenZFS volume as a data source, see [Creating access points with Amazon FSx](#creating-access-points-with-amazon-fsx).
 
 1. Choose a **Network origin**, either **Internet** or **virtual private cloud (VPC)**. If you choose **virtual private cloud (VPC)**, enter the **VPC ID** that you want to use with the access point.
 
@@ -88,9 +88,8 @@ For instructions on creating a backup access point, see [Backup access points](h
 
 ## Notes
 
-<!-- markdownlint-disable-file MD051 -->
-
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the source says "(#create-access-points-with-fsx)"; changed to "(#creating-access-points-with-amazon-fsx)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
 
 ## Related
 

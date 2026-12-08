@@ -21,7 +21,7 @@ The following examples demonstrate how to create IAM policies to control request
 
 > [!NOTE]
 > Permissions granted in an access point policy are effective only if the underlying bucket also allows the same access. You can accomplish this in two ways:
-> **(Recommended)** Delegate access control from the bucket to the access point, as described in [Delegating access control to access points](#access-points-delegating-control).
+> **(Recommended)** Delegate access control from the bucket to the access point, as described in [Delegating access control to access points](#delegating-access-control-to-access-points).
 > Add the same permissions contained in the access point policy to the underlying bucket's policy. The Example 1 access point policy example demonstrates how to modify the underlying bucket policy to allow the necessary access.
 
 **Example 1 – Access point policy grant**  
@@ -43,7 +43,7 @@ The following access point policy grants IAM user `{{Jane}}` in account `{{12345
 ```
 
 > [!NOTE]
-> For the access point policy to effectively grant access to {{`Jane`}}, the underlying bucket must also allow the same access to {{`Jane`}}. You can delegate access control from the bucket to the access point as described in [Delegating access control to access points](#access-points-delegating-control). Or, you can add the following policy to the underlying bucket to grant the necessary permissions to Jane. Note that the `Resource` entry differs between the access point and bucket policies.
+> For the access point policy to effectively grant access to {{`Jane`}}, the underlying bucket must also allow the same access to {{`Jane`}}. You can delegate access control from the bucket to the access point as described in [Delegating access control to access points](#delegating-access-control-to-access-points). Or, you can add the following policy to the underlying bucket to grant the necessary permissions to Jane. Note that the `Resource` entry differs between the access point and bucket policies.
 
 ```json
 {
@@ -170,7 +170,7 @@ Before using a statement like the one shown in this example, make sure that you 
 
 ### Condition keys
 
-S3 access points have condition keys that you can use in IAM policies to control access to your resources. The following condition keys represent only part of an IAM policy. For full policy examples, see [Policy examples for access points](#access-points-policy-examples), [Delegating access control to access points](#access-points-delegating-control), and [Granting permissions for cross-account access points](#access-points-cross-account).
+S3 access points have condition keys that you can use in IAM policies to control access to your resources. The following condition keys represent only part of an IAM policy. For full policy examples, see [Policy examples for access points](#policy-examples-for-access-points), [Delegating access control to access points](#delegating-access-control-to-access-points), and [Granting permissions for cross-account access points](#granting-permissions-for-cross-account-access-points).
 
 **`s3:DataAccessPointArn`**  
 This example shows a string that you can use to match on an access point ARN. The following example matches all access points for AWS account {{`123456789012`}} in Region {{`us-west-2`}}:  
@@ -258,10 +258,11 @@ Cross-account access points are only available for access points attached to S3 
 
 ## Notes
 
-<!-- markdownlint-disable-file MD051 -->
-
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: some examples use `"Resource": "*"`, `"Principal": "*"` or `"Principal": {"AWS": "*"}` (with `"Action": "*"` in one example). They are intentionally broad examples that are narrowed by `Deny` statements or by conditions such as `s3:DataAccessPointAccount`; for real use, restrict the principals, actions and resources.
+- Adapted (not in the official docs): the source says "(#access-points-delegating-control)"; changed to "(#delegating-access-control-to-access-points)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
+<!-- markdownlint-disable-next-line MD051 -->
+- Adapted (not in the official docs): the source says "#access-points-policy-examples), [Delegating access control to access points](#access-points-delegating-control), and [Granting permissions for cross-account access points](#access-points-cross-account"; changed to "#policy-examples-for-access-points), [Delegating access control to access points](#delegating-access-control-to-access-points), and [Granting permissions for cross-account access points](#granting-permissions-for-cross-account-access-points" so that the in-page links of the condition keys introduction match the heading anchors generated from the heading text in this Markdown page.
 
 ## Related
 
