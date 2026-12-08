@@ -271,8 +271,8 @@ When performing `UpdateKinesisStreamingDestination` operations, you can set `App
 **`UpdateTableReplicaAutoScaling`**  
 `UpdateTableReplicaAutoScaling` method supports only ten requests per second.
 
-**`UpdateTableTimeToLive`**  
-The `UpdateTableTimeToLive` method supports only one request to enable or disable `Time to Live (TTL)` per specified table per hour. This change can take up to one hour to fully process. Any additional `UpdateTimeToLive` calls for the same table during this one hour duration result in a ValidationException.
+**`UpdateTimeToLive`**  
+The `UpdateTimeToLive` method supports only one request to enable or disable `Time to Live (TTL)` per specified table per hour. This change can take up to one hour to fully process. Any additional `UpdateTimeToLive` calls for the same table during this one hour duration result in a ValidationException.
 
 ### DynamoDB encryption at rest
 
@@ -318,6 +318,7 @@ $ aws service-quotas list-aws-default-service-quotas \
 
 ## Notes
 
+- Corrected from the official docs: the source names the method `UpdateTableTimeToLive`, which does not exist; the DynamoDB API operation is `UpdateTimeToLive`.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotasRevised.html (retrieved 2026-12-02): the source page has no code; that page covers quotas and constraints together, and the command shows how to retrieve the current quota values that accompany these constraints.
 - Caution: the sample output of the borrowed command is truncated in the source (it ends with `}......`) and is not valid JSON.

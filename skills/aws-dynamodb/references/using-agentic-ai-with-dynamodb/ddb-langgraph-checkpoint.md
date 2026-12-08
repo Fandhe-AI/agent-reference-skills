@@ -189,6 +189,8 @@ The following IAM policy provides the minimum permissions required for the Dynam
 
 If you enable Amazon S3 offloading, add the following statement to the policy:
 
+Adapted (not in the official docs): the lifecycle statement uses the IAM actions `s3:GetLifecycleConfiguration` / `s3:PutLifecycleConfiguration` instead of API operation names.
+
 ```json
 {
   "Effect": "Allow",
