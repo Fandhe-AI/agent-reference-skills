@@ -50,14 +50,14 @@ aws cloudwatch list-metrics --namespace "AWS/DynamoDB"
 
 To obtain metric statistics, use the command `get-metric-statistics`. The following command gets `ConsumedReadCapacityUnits` statistics for the table `ProductCatalog` over the specific 24-hour period, with a 5-minute granularity.
 
-Adapted (not in the official docs): the em dashes (`—`) before the option names are written as `--`.
+Adapted (not in the official docs): the em dashes (`—`) before the option names are written as `--`, and `--period 360` (6 minutes) is changed to `--period 300` to match the 5-minute granularity described above.
 
 ```
 aws cloudwatch get-metric-statistics --namespace AWS/DynamoDB \
      --metric-name ConsumedReadCapacityUnits \
      --start-time 2023-11-01T00:00:00Z \
      --end-time 2023-11-02T00:00:00Z \
-     --period 360 \
+     --period 300 \
      --statistics Average \
      --dimensions Name=TableName,Value=ProductCatalog
 ```
@@ -97,7 +97,7 @@ Sample output appears as follows:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-with-Amazon-CloudWatch.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-with-Amazon-CloudWatch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the source writes the first command as `1.                 aws cloudwatch list-metrics ...`; the display line number `1.` is removed so that the command can be run as shown.
 - Adapted (not in the official docs): the source writes the option names of `get-metric-statistics` with em dashes (`—namespace`, `—metric-name`, `—start-time`, `—end-time`, `—period`, `—statistics`, `—dimensions`); they are written as `--` so that the AWS CLI accepts them. Values are unchanged.
-- Source inconsistency: the source describes the `get-metric-statistics` example as having "a 5-minute granularity" while the example sets `--period 360` (seconds, that is 6 minutes); the text and the value are kept as in the source.
+- Corrected from the official docs: the source describes the `get-metric-statistics` example as having "a 5-minute granularity" while its example sets `--period 360` (seconds, that is 6 minutes); the example uses `--period 300` to match the text.
 - The sample output is an excerpt of the source (it ends with `...`), and its timestamps are reproduced as in the source.
 
 ## Related
