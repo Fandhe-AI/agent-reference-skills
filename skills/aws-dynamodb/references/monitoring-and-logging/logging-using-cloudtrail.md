@@ -113,9 +113,7 @@ Data plane events can be filtered by resource type, for granular control over wh
 
   > [!IMPORTANT]
   > When you log `GetRecords` data events, you might see `GetRecords` calls from DynamoDB internal operations, such as global tables replication. Although you are not charged by DynamoDB for these `GetRecords` calls, you are charged by CloudTrail for the data event logs. This might result in unexpected CloudTrail charges.  
-  > To avoid unexpected CloudTrail charges, do one of the following:  
-  > Use the **Exclude AWS service-initiated events** log selector template.  
-  > Add an advanced event selector filter with `userIdentity.arn` set to `NotStartsWith` `AWSServiceRoleFor`.  
+  > To avoid unexpected CloudTrail charges, use the **Exclude AWS service-initiated events** log selector template.  
   > For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) in the AWS CloudTrail User Guide.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/understanding-ddb-log-entries.html
@@ -182,6 +180,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/understanding-ddb-log-entries.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): a CloudTrail log entry of a DynamoDB `DeleteTable` operation (a control plane event).
 - The `Topics` list is not reproduced.
+- Corrected from the official docs: the official note also suggests an advanced event selector filter with `userIdentity.arn` `NotStartsWith` `AWSServiceRoleFor`. `userIdentity.arn` begins with `arn:`, so that condition cannot exclude service-initiated events; only the **Exclude AWS service-initiated events** template is kept.
 
 ## Related
 

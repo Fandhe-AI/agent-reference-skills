@@ -212,7 +212,7 @@ For example, assume that your application performs the following DynamoDB operat
 
 #### Common billing factors
 
-A`Query` operation always results in 1 event, regardless of the mode or number of items returned.
+A `Query` operation results in 1 event regardless of the number of items returned, in the mode and situations where events are generated: in accessed and throttled keys mode, on success or when throttled; in throttled keys mode, only when the `Query` is throttled (a successful `Query` generates no event).
 
 Unlike other DynamoDB features, CloudWatch Contributor Insights for DynamoDB billing *does not* vary based on the following:
 - The [capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html) (provisioned vs. on-demand)
@@ -234,6 +234,7 @@ aws dynamodb update-contributor-insights \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Analyzing data access using CloudWatch contributor insights for DynamoDB" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights_tutorial.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an `aws dynamodb update-contributor-insights` command that enables throttled keys mode.
 - The `Topics` lists are not reproduced. The figure of the report examples is not reproduced.
+- Corrected from the official docs: the official text says a `Query` "always results in 1 event, regardless of the mode". That contradicts the throttled keys mode billing above (only throttled requests generate events), so the sentence is restated per mode.
 
 ## Related
 
