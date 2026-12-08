@@ -45,7 +45,7 @@ For more information about the permissions to S3 API operations by S3 resource t
 1. For **Bucket name**, enter a name for your bucket.
 
    The bucket name must:
-   - Be unique within a partition. A partition is a grouping of Regions. AWS currently has three partitions: `aws` (commercial Regions), `aws-cn` (China Regions), and `aws-us-gov` (AWS GovCloud (US) Regions).
+   - Be unique within a partition. A partition is a grouping of Regions. AWS currently has four partitions: `aws` (commercial Regions), `aws-cn` (China Regions), `aws-us-gov` (AWS GovCloud (US) Regions), and `aws-eusc` (European Sovereign Cloud).
    - Be between 3 and 63 characters long.
    - Consist only of lowercase letters, numbers, periods (`.`), and hyphens (`-`). For best compatibility, we recommend that you avoid using periods (`.`) in bucket names, except for buckets that are used only for static website hosting.
    - Begin and end with a letter or number. 
@@ -173,6 +173,7 @@ To apply the Bucket owner enforced setting for S3 Object Ownership, use the `Cre
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says the AWS CLI default is `ObjectWriter` (ACLs enabled) and that `s3:PutBucketOwnershipControls` is needed for Bucket owner enforced. Both contradict the page's own statements (default is Bucket owner enforced with ACLs disabled; only `s3:CreateBucket` is needed for the default; see the intro and the console NOTE) and the S3 Object Ownership documentation (`about-object-ownership.md`). The page text above is corrected accordingly.
+- Source inconsistency: this page's source says AWS has three partitions (`aws`, `aws-cn`, `aws-us-gov`); the CreateBucket API reference (`references/api/s3/operations-1.md`) and the general purpose bucket naming rules (`references/working-with-general-purpose-buckets/bucketnamingrules.md`) list four partitions including `aws-eusc` (European Sovereign Cloud). The page text above lists four.
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
