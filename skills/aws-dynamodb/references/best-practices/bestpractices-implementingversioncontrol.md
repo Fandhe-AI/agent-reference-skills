@@ -37,7 +37,7 @@ Use the following guidelines to choose the right approach for your workload:
 - You need automatic lock expiry to handle process failures.
 
 > [!NOTE]
-> If you use [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html), be aware that global tables use a "last writer wins" reconciliation strategy for concurrent updates. Optimistic locking with version numbers does not work as expected across Regions because a write in one Region might overwrite a concurrent write in another Region without a version check. Design your application to handle conflicts at the application level when using global tables.
+> If you use [DynamoDB global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html), be aware that multi-Region eventual consistency (MREC) global tables use a "last writer wins" reconciliation strategy for concurrent updates. Optimistic locking with version numbers does not work as expected across Regions in an MREC table because a write in one Region might overwrite a concurrent write in another Region without a version check. Design your application to handle conflicts at the application level when using MREC global tables. Multi-Region strong consistency (MRSC) global tables do not use last writer wins: conditional writes always evaluate against the latest version of the item.
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html
 
@@ -76,6 +76,7 @@ def update_item(item_id, qty_bought, current_version):
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html (retrieved 2026-12-02): the page introduces optimistic locking with a version attribute, and the donor snippet is the conditional update that checks the version.
+- Corrected from the official docs: the source applies "last writer wins" to global tables in general. [v2globaltables-howitworks](../working-with-global-tables/v2globaltables-howitworks.md) states that last writer wins is specific to MREC and that MRSC conditional writes always evaluate the latest version, so the note is limited to MREC.
 
 ## Related
 

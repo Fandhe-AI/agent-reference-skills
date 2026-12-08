@@ -75,14 +75,16 @@ Using DynamoDB Streams with Lambda offers a streamlined approach for synchronizi
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html
 
+Adapted (not in the official docs): `--s3-bucket-owner` takes a 12-digit account ID, so the 10-digit placeholder `9012345678` is replaced with the 12-digit dummy value `111122223333`.
+
 ```
 aws dynamodb export-table-to-point-in-time \
   --table-arn arn:aws:dynamodb:us-west-2:111122223333:table/MusicCollection \
-  --s3-bucket ddb-export-musiccollection-9012345678 \
+  --s3-bucket ddb-export-musiccollection-111122223333 \
   --s3-prefix 2020-Nov \
   --export-format DYNAMODB_JSON \
   --export-time 1604632434 \
-  --s3-bucket-owner 9012345678 \
+  --s3-bucket-owner 111122223333 \
   --s3-sse-algorithm AES256
 ```
 
@@ -90,6 +92,7 @@ aws dynamodb export-table-to-point-in-time \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-s3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html (retrieved 2026-12-02): the page migrates a table with an export to Amazon S3, and the donor snippet requests that export with the AWS CLI.
+- Corrected from the official docs: the source example passes `--s3-bucket-owner 9012345678` (10 digits); S3BucketOwner must be a 12-digit AWS account ID, so the example uses the dummy value `111122223333` (also in the bucket name suffix).
 
 ## Related
 

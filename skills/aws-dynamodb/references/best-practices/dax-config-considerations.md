@@ -85,7 +85,7 @@ DAX performs metadata and negative caching. Understanding these caching behavior
 - **Metadata caching** – DAX clusters indefinitely maintain metadata about the attribute names of cached items. This metadata persists even after the item expires or is evicted from the cache.
 
   Over time, applications that use unbounded number of attribute names can cause memory exhaustion in the DAX cluster. This limitation applies only to top-level attribute names, but not to the nested attribute names. Examples of unbounded attribute names include timestamps, UUIDs, and session IDs. Although you can use timestamps and session IDs as attribute values, we recommend to use shorter and more predictable attribute names.
-- **Negative caching** – If a cache miss occurs and the read from a DynamoDB table yields no matching items, DAX adds a negative cache entry in the respective item or query cache. This entry remains until the cache TTL duration expires or a write-through occurs. DAX continues to return this negative cache entry for future requests.
+- **Negative caching** – If a cache miss occurs and the read from a DynamoDB table yields no matching items, DAX adds a negative cache entry in the respective item or query cache. In the item cache, the entry remains until the cache TTL duration expires or a write-through of that item occurs. In the query cache, a write-through does not invalidate the entry: it remains until the cache TTL duration expires. DAX continues to return this negative cache entry for future requests.
 
   If the negative caching behavior doesn't fit your application pattern, read the DynamoDB table directly when DAX returns an empty result. We also recommend that you set a lower TTL cache duration to avoid long-lasting empty results in the cache and improve consistency with the table.
 
@@ -114,6 +114,7 @@ aws dax update-parameter-group \
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (retrieved 2026-12-02): the page covers the TTL settings of the item cache and the query cache, and the donor snippet sets the item cache TTL in a DAX parameter group.
+- Corrected from the official docs: the source says a negative cache entry remains until the TTL expires or a write-through occurs, for both caches. The Cache Invalidation row of the table on the same page (and [dax-consistency](../in-memory-acceleration-with-dax/dax-consistency.md)) states that writes aren't reflected in the query cache until the TTL expires, so the item cache and query cache conditions are separated.
 
 ## Related
 
