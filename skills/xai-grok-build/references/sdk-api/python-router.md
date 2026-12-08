@@ -104,5 +104,5 @@ run = agent.send(
 
 ## Related
 
-- TypeScript SDK: Grok Build Router (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [TypeScript SDK: Grok Build Router](./typescript-router.md)
 - [Python SDK](./python-sdk.md)

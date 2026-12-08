@@ -155,6 +155,6 @@ interface SDKRepository {
 
 ## Related
 
-- Grok Build Router (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Grok Build Router](./typescript-router.md)
 - [Creating agents](./typescript-create-agent.md)
 - [Resuming and managing agents](./typescript-agent-management.md)

@@ -325,4 +325,4 @@ const store = composeLocalAgentStore({
 
 - [Cursor namespace](./typescript-cursor-namespace.md)
 - [Configuration reference](./typescript-config-reference.md)
-- Runs and sending messages (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Runs and sending messages](./typescript-runs.md)

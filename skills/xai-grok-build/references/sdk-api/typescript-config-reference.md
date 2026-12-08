@@ -125,7 +125,7 @@ interface ListResult<T> {
 ## Related
 
 - [Creating agents](./typescript-create-agent.md)
-- MCP servers and subagents (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
-- Tools: restricting and custom (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
-- Sandbox, auto-review and hooks (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [MCP servers and subagents](./typescript-mcp-subagents.md)
+- [Tools: restricting and custom](./typescript-tools.md)
+- [Sandbox, auto-review and hooks](./typescript-safety.md)
 - [Resuming and managing agents](./typescript-agent-management.md)
