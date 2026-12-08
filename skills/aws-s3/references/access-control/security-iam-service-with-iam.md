@@ -447,14 +447,14 @@ Adapted (not in the official docs): the `Resource` uses the `s3express` service 
 
 The following IAM identity-based policy grants the `s3express:CreateAccessPoint` permission to create an access points for directory buckets.
 
-Adapted (not in the official docs): the source's `"Principal": "*"` line is removed, because the `Principal` element cannot be used in an identity-based policy.
+Adapted (not in the official docs): the source's `"Principal": "*"` line is removed, because the `Principal` element cannot be used in an identity-based policy; the `Sid` value `GrantCreateAccessPoint` replaces the source's `Grant CreateAccessPoint.`, because the `Sid` element supports only ASCII letters and numbers.
 
 ```json
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "Grant CreateAccessPoint.",
+            "Sid": "GrantCreateAccessPoint",
             "Action": [
                 "s3express:CreateSession",
                 "s3express:CreateAccessPoint"
@@ -468,14 +468,14 @@ Adapted (not in the official docs): the source's `"Principal": "*"` line is remo
 
 The following IAM identity-based policy grants the `s3express:PutAccessPointScope` permission to create access point scope for access points for directory buckets.
 
-Adapted (not in the official docs): the source's `"Principal": "*"` line is removed, because the `Principal` element cannot be used in an identity-based policy.
+Adapted (not in the official docs): the source's `"Principal": "*"` line is removed, because the `Principal` element cannot be used in an identity-based policy; the `Sid` value `GrantPutAccessPointScope` replaces the source's `Grant PutAccessPointScope`, because the `Sid` element supports only ASCII letters and numbers.
 
 ```json
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "Grant PutAccessPointScope",
+            "Sid": "GrantPutAccessPointScope",
             "Action": [
                 "s3express:CreateSession",
                 "s3express:CreateAccessPoint",
@@ -739,6 +739,7 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): in the two identity-based `s3express` examples that grant `s3express:CreateAccessPoint` and `s3express:PutAccessPointScope`, the `Sid` values `Grant CreateAccessPoint.` and `Grant PutAccessPointScope` are replaced with `GrantCreateAccessPoint` and `GrantPutAccessPointScope`; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html (retrieved 2026-12-08) states that the `Sid` element supports ASCII uppercase letters (A-Z), lowercase letters (a-z), and numbers (0-9).
 - Corrected from the official docs: the source says "[DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DescribeJob.html)"; the S3 Control API reference page for `DescribeJob` is https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html (retrieved 2026-12-08).
 - Adapted (not in the official docs): in the `s3:ListBucket` access point for directory buckets example, the Region is `us-west-2`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html (retrieved 2026-12-08) lists `usw2-az1` as an Availability Zone ID of US West (Oregon) `us-west-2`.
 - Corrected from the official docs: the source says "`DescribeJob` and `CreateJob`"; of these examples of job operations that require the `job` ARN, the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08) lists no resource type for `CreateJob`, so only `DescribeJob` is given.
