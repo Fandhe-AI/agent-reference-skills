@@ -14,15 +14,6 @@ You cannot change the permissions defined in AWS managed policies. If AWS update
 
 For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#aws-managed-policies) in the *IAM User Guide*.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html.
-
-```json
-"Action": [
-      "s3:{{action1}}",
-      "s3:{{action2}}"
-         ]
-```
-
 ### AWS managed policy: AmazonS3FullAccess
 
 You can attach the `AmazonS3FullAccess` policy to your IAM identities. This policy grants permissions that allow full access to Amazon S3.
@@ -34,6 +25,27 @@ To view the permissions for this policy, see [AmazonS3FullAccess](https://consol
 You can attach the `AmazonS3ReadOnlyAccess` policy to your IAM identities. This policy grants permissions that allow read-only access to Amazon S3.
 
 To view the permissions for this policy, see [AmazonS3ReadOnlyAccess](https://console.aws.amazon.com/iam/home?#/policies/arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess$jsonEditor) in the AWS Management Console.
+
+Snippet taken from https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonS3ReadOnlyAccess.html.
+
+```json
+{
+  "Version" : "2012-10-17",
+  "Statement" : [
+    {
+      "Effect" : "Allow",
+      "Action" : [
+        "s3:Get*",
+        "s3:List*",
+        "s3:Describe*",
+        "s3-object-lambda:Get*",
+        "s3-object-lambda:List*"
+      ],
+      "Resource" : "*"
+    }
+  ]
+}
+```
 
 ### AWS managed policy: AmazonS3ObjectLambdaExecutionRolePolicy
 
@@ -62,7 +74,7 @@ View details about updates to AWS managed policies for Amazon S3 since this serv
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own. It describes each managed policy by the Amazon S3 actions it grants (for example, the update table says `s3:Describe*` was added to `AmazonS3ReadOnlyAccess`), and the borrowed snippet is that page's example of the `Action` element that lists S3 actions in a policy. The full permissions of each managed policy are shown through the console links on this page.
+- Snippet taken from https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonS3ReadOnlyAccess.html (retrieved 2026-12-08; policy version v3 (default), edited August 10, 2023, 21:31 UTC): the source page has no code block of its own, and this is the JSON policy document of `AmazonS3ReadOnlyAccess` itself, one of the AWS managed policies that this page describes (AWS Managed Policy Reference Guide).
 
 ## Related
 
