@@ -84,5 +84,5 @@ Response:
 
 - [Trusted issuers](./trusted-issuers.md)
 - [API keys and service tokens](./api-keys.md)
-- Service accounts (https://docs.grok.com/build/agents-window/account/enterprise/service-accounts; added to this skill in a later split PR)
+- [Service accounts](../account/service-accounts.md)
 - [Security overview](./overview.md)

@@ -166,4 +166,4 @@ Error format:
 - [CLI sign-in](./trusted-issuers-cli.md)
 - [OAuth applications](./oauth-applications.md)
 - [Network controls](./network-controls.md)
-- Tenancy restriction (https://docs.grok.com/build/agents-window/enterprise/tenancy-restriction; added to this skill in a later split PR)
+- [Tenancy restriction](../enterprise/tenancy-restriction.md)

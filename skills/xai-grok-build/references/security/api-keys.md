@@ -80,9 +80,9 @@ A missing, expired, or revoked key returns `401`. A valid key without the permis
 ## Related
 
 - [Security overview](./overview.md)
-- Service accounts (https://docs.grok.com/build/agents-window/account/enterprise/service-accounts; added to this skill in a later split PR)
+- [Service accounts](../account/service-accounts.md)
 - [Session management](./sessions.md)
 - [OAuth applications](./oauth-applications.md)
 - [Trusted issuers](./trusted-issuers.md)
-- Team Admin API (https://docs.grok.com/build/agents-window/account/teams/admin-api; added to this skill in a later split PR)
-- Organization API overview (https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api; added to this skill in a later split PR)
+- [Team Admin API](../account/admin-api.md)
+- [Organization API overview](../account/organization-api-overview.md)

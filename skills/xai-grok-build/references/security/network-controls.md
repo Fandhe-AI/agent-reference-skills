@@ -67,6 +67,6 @@ Up to 50,000 domains, up to 8 MB. Each domain also blocks its subdomains (a lead
 
 ## Related
 
-- Network configuration (https://docs.grok.com/build/agents-window/enterprise/network-configuration; added to this skill in a later split PR)
+- [Network configuration](../enterprise/network-configuration.md)
 - [Security overview](./overview.md)
 - [Trusted issuers](./trusted-issuers.md)

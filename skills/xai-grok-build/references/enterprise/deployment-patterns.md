@@ -8,7 +8,7 @@ How to deploy Grok Build to developer machines in your organization. Most organi
 
 ## Signature / Usage
 
-On the other surface: Grok Build TUI deployment, sign-in, and managed policy are in Enterprise Deployments (https://docs.grok.com/build/enterprise). For SCM integrations such as Bugbot and Cloud Agents, see their own pages. To deploy the Grok Bot desktop app, see Deploy Grok Bot to your organization (https://docs.grok.com/grok-bot/deployment). Editor (Agents Window) deployment with MDM is covered in [Editor deployment with MDM](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns).
+On the other surface: Grok Build TUI deployment, sign-in, and managed policy are in Enterprise Deployments (https://docs.grok.com/build/enterprise). For SCM integrations such as Bugbot and Cloud Agents, see their own pages. To deploy the Grok Bot desktop app, see Deploy Grok Bot to your organization (https://docs.grok.com/grok-bot/deployment). Editor (Agents Window) deployment with MDM is covered in [Editor deployment with MDM](./mdm-deployment.md).
 
 ### Grok Build TUI deployment
 
@@ -51,7 +51,7 @@ The Grok Build TUI has its own sign-in, managed policy file (`/etc/grok/requirem
 
 User machines need the Agents Window hosts in the combined network allowlist (https://docs.grok.com/build/agents-window/enterprise#network-allowlist), and the Grok Build TUI hosts too if you deploy `grok`. When the `UpdateMode` policy is `none`, you can block the update hosts and keep the rest.
 
-The Agents Window inherits the machine's network configuration, including VPN access, internal service endpoints, and private package registries, so agents running in it can reach whatever the user can reach. See [Network configuration](https://docs.grok.com/build/agents-window/enterprise/network-configuration) for proxy and firewall requirements.
+The Agents Window inherits the machine's network configuration, including VPN access, internal service endpoints, and private package registries, so agents running in it can reach whatever the user can reach. See [Network configuration](./network-configuration.md) for proxy and firewall requirements.
 
 ### Minimum versions
 
@@ -66,8 +66,8 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ### Troubleshooting
 
-- Proxy configuration problems (see [Network configuration](https://docs.grok.com/build/agents-window/enterprise/network-configuration))
-- Model access issues (check [Model and integration management](https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management) or your team dashboard)
+- Proxy configuration problems (see [Network configuration](./network-configuration.md))
+- Model access issues (check [Model and integration management](./model-and-integration-management.md) or your team dashboard)
 - Spending limit reached (see Spend Limits, https://docs.grok.com/x-subscription/spending-caps)
 
 ## Options / Props
@@ -79,7 +79,7 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ## Notes
 
-- Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](https://docs.grok.com/build/agents-window/enterprise/deployment-patterns), which this skill split out of the same official page (its MDM sections), so both pages carry the same `source:` URL.
+- Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](./mdm-deployment.md), which this skill split out of the same official page (its MDM sections), so both pages carry the same `source:` URL.
 - The `cursor-agent` command and `cursor.com` URLs are kept verbatim from the source.
 - Grok Build deployment is separate from Claude Code deployment (anthropic-claude-code-deploy), OpenAI Codex (openai-codex), and OpenCode (opencode-usage); the `grok` TUI is a different product from those CLIs.
 - Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-07)
@@ -87,7 +87,7 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ## Related
 
-- Editor deployment with MDM (https://docs.grok.com/build/agents-window/enterprise/deployment-patterns; added to this skill in a later split PR)
-- Network configuration (https://docs.grok.com/build/agents-window/enterprise/network-configuration; added to this skill in a later split PR)
-- Identity and access management (https://docs.grok.com/build/agents-window/enterprise/identity-and-access-management; added to this skill in a later split PR)
-- Model and integration management (https://docs.grok.com/build/agents-window/enterprise/model-and-integration-management; added to this skill in a later split PR)
+- [Editor deployment with MDM](./mdm-deployment.md)
+- [Network configuration](./network-configuration.md)
+- [Identity and access management](./identity-and-access-management.md)
+- [Model and integration management](./model-and-integration-management.md)
