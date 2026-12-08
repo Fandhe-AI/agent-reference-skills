@@ -60,19 +60,6 @@ For example, to configure your JavaScript files to use an Amazon Cognito unauthe
    --assume-role-policy-document file://PathToFile/myCognitoPolicy.json --output json
    ```
 
-1. Grant the `Cognito_DynamoPoolUnauth` role read-only access to DynamoDB by attaching a managed policy (`AmazonDynamoDBReadOnlyAccess`). Because this role is assumed by unauthenticated users, follow the principle of least privilege and grant only the permissions the role actually needs.
-
-   Adapted (not in the official docs): the source attaches the broad managed policy `AmazonDynamoDBReadOnlyAccess`, which lets unauthenticated users read every table in the account; this example uses an inline policy scoped to one table and read actions instead.
-
-   ```
-   aws iam put-role-policy --role-name Cognito_DynamoPoolUnauth \
-   --policy-name DynamoPoolUnauthReadOneTable \
-   --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["dynamodb:GetItem","dynamodb:BatchGetItem","dynamodb:Query"],"Resource":"arn:aws:dynamodb:us-west-2:123456789012:table/MyTable"}]}'
-   ```
-
-   > [!NOTE]
-   > Alternatively, you can grant fine-grained access to DynamoDB. For more information, see [Using IAM policy conditions for fine-grained access control](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html).
-
 1. Obtain and copy the IAM role Amazon Resource Name (ARN).
 
    ```
@@ -96,13 +83,11 @@ For example, to configure your JavaScript files to use an Amazon Cognito unauthe
    });
    ```
 
-You can now run your JavaScript programs against the DynamoDB web service using Amazon Cognito credentials. For more information, see [Setting credentials in a web browser](https://docs.aws.amazon.com/sdk-for-javascript/latest/developer-guide/setting-credentials-browser.html) in the *AWS SDK for JavaScript Getting Started Guide*.
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Cognito.Credentials.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Cognito.Credentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` value in step 2 is a placeholder of the source page and is kept as written; replace it with your own identity pool ID. The account ID `123456789012` and the identity pool ID are the page's own example values.
-- Adapted from the official docs: the source attaches `AmazonDynamoDBReadOnlyAccess` to the unauthenticated role, which allows reading every table (including Scan); this page uses an inline policy limited to `GetItem` / `BatchGetItem` / `Query` on a single table. Further narrowing is possible through IAM policy conditions. The step text above it is the source's own; replace `us-west-2`, `123456789012` and `MyTable` in the policy with your own Region, account ID and table name.
+- Omitted: the source's step "Grant the `Cognito_DynamoPoolUnauth` role read-only access to DynamoDB by attaching a managed policy (`AmazonDynamoDBReadOnlyAccess`). ...", with its `aws iam attach-role-policy` command and its note on fine-grained access, because https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonDynamoDBReadOnlyAccess.html (policy version v15, retrieved 2026-12-09) allows `dynamodb:GetItem`, `dynamodb:Query` and `dynamodb:Scan` on `"Resource" : "*"`, which gives unauthenticated users read access to every table, while the step itself says "follow the principle of least privilege and grant only the permissions the role actually needs". The closing sentence "You can now run your JavaScript programs against the DynamoDB web service using Amazon Cognito credentials. ..." is omitted with it, because without that step the role has no DynamoDB permissions.
 - The JavaScript snippet uses `AWS.config.credentials` and `AWS.CognitoIdentityCredentials`, the global-configuration style of the page. For the current AWS SDK for JavaScript, see the `aws-sdk-js` skill.
 - Distance line: IAM roles, trust policies and managed policies in general are covered by the `aws-iam` skill.
 
