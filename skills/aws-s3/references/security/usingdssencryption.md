@@ -31,7 +31,7 @@ To require dual-layer server-side encryption of all objects in a particular Amaz
 
 ### JSON
 
-Adapted (not in the official docs): `Principal` を特定アカウントの root から `"*"` に変更（本文の「everyone」に合わせ、他アカウントの PutObject も拒否するため）。
+Adapted (not in the official docs): `Principal` changed from one account's root to `"*"`, to match the text ("everyone") and also deny `PutObject` requests from other accounts.
 
 ```json
 {

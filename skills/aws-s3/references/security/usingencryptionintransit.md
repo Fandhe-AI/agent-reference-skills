@@ -31,7 +31,7 @@ You can use the [S3 condition key](https://docs.aws.amazon.com/service-authoriza
 
 **Example bucket policy enforcing TLS 1.3 using the `S3:TlsVersion` condition key**  
 
-Adapted (not in the official docs): `aws:SecureTransport` が false の要求を拒否する `DenyNonHttpsConnections` 文を追加（`s3:TlsVersion` は HTTP 要求では評価されず、条件が成立しないため HTTP が拒否されない）。
+Adapted (not in the official docs): added a `DenyNonHttpsConnections` statement that denies requests when `aws:SecureTransport` is false, because `s3:TlsVersion` is not evaluated for plain HTTP requests, so the condition does not match and HTTP is not denied.
 
 ```json
 {

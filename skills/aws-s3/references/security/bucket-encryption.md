@@ -41,7 +41,7 @@ When using encryption for cross-account operations, be aware of the following:
 - If you're uploading or accessing S3 objects by using AWS Identity and Access Management (IAM) principals that are in the same AWS account as your KMS key, you can use the AWS managed key (`aws/s3`).
 - If you want to grant cross-account access to your S3 objects, use a customer managed key. You can configure the policy of a customer managed key to allow access from another account.
 - If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, AWS KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.
-- You must specify a key that you (the requester) have been granted `Encrypt` permission to. For more information, see [Allow key users to use a KMS key for cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-users-crypto) in the *AWS Key Management Service Developer Guide*.
+- You must specify a key that you (the requester) have been granted the permissions needed for the operation: `kms:GenerateDataKey` to upload an object with `PutObject` (`kms:GenerateDataKey` and `kms:Decrypt` for multipart uploads), and `kms:Decrypt` to download it. For more information, see [Allow key users to use a KMS key for cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-users-crypto) in the *AWS Key Management Service Developer Guide*.
 
 For more information about when to use customer managed keys and AWS managed KMS keys, see [Should I use an AWS managed key or a customer managed key to encrypt my objects in Amazon S3?](https://aws.amazon.com/premiumsupport/knowledge-center/s3-object-encryption-keys/)
 
@@ -77,6 +77,7 @@ aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-e
 
 ## Notes
 
+- Corrected from the official docs: the source says the requester needs `Encrypt` permission on the key; SSE-KMS `PutObject` requires `kms:GenerateDataKey` and download requires `kms:Decrypt`, so the permissions per operation are stated instead.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02): the page describes how to set default server-side encryption behavior for a bucket, and the `put-bucket-encryption` example is borrowed from the page "Configuring default encryption" of this skill.
 

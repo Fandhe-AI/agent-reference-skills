@@ -84,7 +84,7 @@ The following API operations also return the `x-amz-server-side-encryption-bucke
 
 ## Notes
 
-- Corrected from the official docs: the source names only `s3:GetEncryptionConfiguration` for viewing the settings of an object; `HeadObject` requires `s3:GetObject` (see `references/api/s3/operations-1.md` of this skill), so bucket-level and object-level permissions are described separately.
+- Corrected from the official docs: the source names only `s3:GetEncryptionConfiguration` for viewing the settings of an object; `HeadObject` requires `s3:GetObject` (see `references/api/s3/operations-2.md` of this skill), so bucket-level and object-level permissions are described separately.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

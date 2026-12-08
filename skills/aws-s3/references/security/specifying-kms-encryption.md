@@ -99,7 +99,7 @@ The response headers of the following REST API operations return the `x-amz-serv
 - [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
 
 > [!IMPORTANT]
-> All `GET` and `PUT` requests for an object protected by AWS KMS fail if you don't make these requests by using Secure Sockets Layer (SSL), Transport Layer Security (TLS), or Signature Version 4.
+> All `GET` and `PUT` requests for an object protected by AWS KMS must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS), and must also be signed using AWS Signature Version 4.
 > If your object uses SSE-KMS, don't send encryption request headers for `GET` requests and `HEAD` requests, or you’ll get an `HTTP 400 BadRequest` error.
 
 #### Encryption context (`x-amz-server-side-encryption-context`)
@@ -143,7 +143,8 @@ aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{example-object-key
 
 ## Notes
 
-- Corrected from the official docs: the source names the Bucket Key request header `x-amz-server-side-encryption-aws-bucket-key-enabled`; the `CopyObject` and `PutObject` definitions in `references/api/s3/operations-1.md` of this skill use `x-amz-server-side-encryption-bucket-key-enabled`, which is used here.
+- Corrected from the official docs: the source lists "SSL, TLS, or Signature Version 4" as alternatives; requests for SSE-KMS objects must use both TLS and AWS Signature Version 4, as stated in the page "Using server-side encryption with AWS KMS keys (SSE-KMS)" of this skill.
+- Corrected from the official docs: the source names the Bucket Key request header `x-amz-server-side-encryption-aws-bucket-key-enabled`; the `CopyObject` definition in `references/api/s3/operations-1.md` and the `PutObject` definition in `references/api/s3/operations-3.md` of this skill use `x-amz-server-side-encryption-bucket-key-enabled`, which is used here.
 - Corrected from the official docs: the source says that a copied object is not encrypted unless server-side encryption is requested; the `CopyObject` definition in `references/api/s3/operations-1.md` of this skill states that the destination bucket's default encryption configuration applies.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).

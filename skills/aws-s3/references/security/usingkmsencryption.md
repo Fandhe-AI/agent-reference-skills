@@ -58,7 +58,7 @@ When using encryption for cross-account operations, be aware of the following:
 - AWS managed key (`aws/s3`) can be used as your KMS key for cross-account operations when the uploading and accessing AWS Identity and Access Management (IAM) principals are from the same AWS account.
 - If you want to grant cross-account access to your S3 objects, use a customer managed key. You can configure the policy of a customer managed key to allow access from another account.
 - If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, AWS KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner.
-- You must specify a key that you (the requester) have been granted `Encrypt` permission to. For more information, see [Allow key users to use a KMS key for cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-users-crypto) in the *AWS Key Management Service Developer Guide*.
+- You must specify a key that you (the requester) have been granted the permissions needed for the operation: `kms:GenerateDataKey` to upload an object with `PutObject` (`kms:GenerateDataKey` and `kms:Decrypt` for multipart uploads), and `kms:Decrypt` to download it. For more information, see [Allow key users to use a KMS key for cryptographic operations](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-users-crypto) in the *AWS Key Management Service Developer Guide*.
 
 For more information about when to use customer managed keys and AWS managed KMS keys, see [Should I use an AWS managed key or a customer managed key to encrypt my objects in Amazon S3?](https://aws.amazon.com/premiumsupport/knowledge-center/s3-object-encryption-keys/)
 
@@ -178,6 +178,7 @@ AWS Signature Version 4 is the process of adding authentication information to A
 
 ## Notes
 
+- Corrected from the official docs: the source says the requester needs `Encrypt` permission on the key; `PutObject` with SSE-KMS requires `kms:GenerateDataKey` (see the Permissions section of this page), so the permissions per operation are stated instead.
 - Corrected from the official docs: the source allows "AWS Signature Version 4 (or AWS Signature Version 2)" for requests to SSE-KMS objects; requests must use both TLS and AWS Signature Version 4, so the Signature Version 2 mention was removed.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.

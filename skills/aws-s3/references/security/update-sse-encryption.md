@@ -50,6 +50,8 @@ If you're using AWS Organizations, to use this operation with customer-managed K
 
 To perform the `UpdateObjectEncryption` operation, add the following AWS Identity and Access Management (IAM) policy to your IAM role. To use this policy, replace `{{amzn-s3-demo-bucket}}` with the name of your general purpose bucket, and replace the other `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): `organizations:DescribeAccount` moved into its own statement with an Organizations account ARN, because it does not apply to the S3 and KMS resources in the first statement.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -61,14 +63,19 @@ To perform the `UpdateObjectEncryption` operation, add the following AWS Identit
                 "kms:Encrypt",
                 "kms:Decrypt",
                 "kms:GenerateDataKey",
-                "kms:ReEncrypt*",
-                "organizations:DescribeAccount"
+                "kms:ReEncrypt*"
             ],
             "Resource": [
                 "arn:aws:s3:::{{{{amzn-s3-demo-bucket}}}}",
                 "arn:aws:s3:::{{{{amzn-s3-demo-bucket}}}}/*",
                 "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{01234567-89ab-cdef-0123-456789abcdef}}"
             ]
+        },
+        {
+            "Sid": "AllowDescribeKeyOwnerAccount",
+            "Effect": "Allow",
+            "Action": "organizations:DescribeAccount",
+            "Resource": "arn:aws:organizations::{{management-account-id}}:account/o-{{exampleorgid}}/{{111122223333}}"
         }
     ]
 }
@@ -142,6 +149,7 @@ response = client.update_object_encryption(
 
 ## Notes
 
+- Adapted from the official docs: the source lists `organizations:DescribeAccount` in a statement whose `Resource` contains only S3 and KMS ARNs, so the permission would never apply; it is split into a separate statement with an Organizations account ARN.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/update-sse-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/update-sse-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
