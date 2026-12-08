@@ -28,7 +28,8 @@ AWS (Amazon Web Services) の Amazon DynamoDB 系スキル。DynamoDB 本体（`
 - 収録済み（ガイド第 14 部）: セキュリティ（AWS managed policies・resource-based policies〔テーブル作成 / アタッチ / Streams / 削除・cross-account・Block Public Access・IAM アクション・例・考慮事項・ベストプラクティス〕・ABAC〔テーブル・Streams の有効化・使い方・例・トラブルシューティング〕・data protection・保存時暗号化〔仕組み・usage notes〕）
 - 収録済み（ガイド第 15 部）: セキュリティの続き（暗号化テーブルの管理・ネットワーク間トラフィックのプライバシー・IAM〔概要・DynamoDB と IAM の連携・identity-based policy とポリシー例・トラブルシューティング〕・IAM 条件による fine-grained access control・web identity federation・compliance / resilience・インフラストラクチャセキュリティと VPC endpoint・PrivateLink〔DynamoDB / Streams / DAX〕・予防的ベストプラクティス）
 - 収録済み（ガイド第 16 部）: 検知的セキュリティのベストプラクティス（CloudTrail・DynamoDB Streams・AWS Config・Security Hub CSPM）、監視（CloudWatch メトリクスの見方〔console / CLI〕・メトリクスとディメンション・CloudWatch アラームの作成・CloudTrail によるロギングとログエントリの例・Contributor Insights〔モード・ルール・グラフ・課金・入門・IAM と service-linked role〕）
-- 未収録: Developer Guide の残り（ベストプラクティス・他の AWS サービスとの連携・エージェント型 AI・トラブルシューティング・付録・レガシー機能）
+- 収録済み（ガイド第 17 部）: ベストプラクティス（NoSQL 設計・Well-Architected Lens・コスト最適化 8 ページ・partition key / sort key・secondary index / GSI・大きな item と S3・時系列・多対多・Query / Scan・テーブル設計・グローバルテーブルの設計〔write mode・request routing〕）
+- 未収録: Developer Guide の残り（ベストプラクティスの残り〔control plane・ロック・課金の理解・グローバルテーブルの容量計画とチェックリスト等〕・他の AWS サービスとの連携・エージェント型 AI・トラブルシューティング・付録・レガシー機能）
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
 `dynamodb:` プレフィックスの IAM ページは、`dynamodb`（本体）と `dynamodbstreams`（Streams）の両 SDK クライアントの operation を対応表に載せる（末尾の表の「SDK client」列）。
@@ -58,6 +59,7 @@ skills/aws-dynamodb/
     backup-and-restore/           # 手書きガイド: PITR・オンデマンドバックアップ・IAM・課金・AWS Backup 連携・DR 戦略（README + 16 ページ）
     security/                     # 手書きガイド: AWS managed policies・resource-based policies・BPA・cross-account・ABAC（テーブル / Streams）・data protection・保存時暗号化・暗号化テーブルの管理・identity-based policy 例・IAM 条件・web identity federation・VPC endpoint / PrivateLink・検知的ベストプラクティス（README + 56 ページ）
     monitoring-and-logging/       # 手書きガイド: CloudWatch メトリクス・ディメンション・アラーム・CloudTrail ログ・Contributor Insights（README + 8 ページ）
+    best-practices/               # 手書きガイド: NoSQL 設計・Well-Architected Lens・コスト最適化・partition key / sort key・GSI・大きな item・時系列・多対多・Query / Scan・グローバルテーブルの設計（README + 26 ページ）
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       dax/                        # README（operation 一覧）・operations-1.md・shapes-1.md
@@ -83,7 +85,7 @@ skills/aws-dynamodb/
 - DAX の operation（CreateCluster・DescribeClusters・UpdateCluster・IncreaseReplicationFactor 等）→ `references/api/dax/README.md` から `operations-1.md` のアンカーへ。型は `dax/shapes-1.md`。CLI 名は `aws dax ...`、boto3 の client は `dax`。各 operation の `IAM actions` 行に `dax:` アクションが載る（CreateCluster には `iam:PassRole` も付く）。`dax:` のアクション・リソース型・condition key は `references/iam-actions/dax.md`
 - DynamoDB 本体のデータ型（`AttributeValue`・`KeySchemaElement`・`TableDescription`・`GlobalSecondaryIndex` 等）→ `references/api/dynamodb/README.md` から `shapes-1.md` / `shapes-2.md` へ。本体 operation の入力・出力・エラーは同 README から `operations-1.md` / `operations-2.md` のアンカーへ（CLI は `aws dynamodb ...`、boto3 client は `dynamodb`、HTTP は `awsJson1_0` の `X-Amz-Target`）。一部 operation の `IAM actions` 行には `dax:` アクションも併記される
 - IAM ポリシーに書くアクション名（`dynamodb:GetItem`・`dynamodb:GetRecords` 等）・リソース ARN（table / index / stream）・condition key → `references/iam-actions/dynamodb.md`
-- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`・`in-memory-acceleration-with-dax/`・`data-modeling/`・`nosql-workbench/`・`backup-and-restore/`・`security/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータと `dax-creating-alarms` の account ID はプレースホルダーに置換、アラームの dimension 名は同ガイドの表に合わせて `ClusterId`）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
+- 手書きガイド（`overview/`・`getting-started-with-dynamodb/`・`how-it-works/`・`dynamodb-throughput-capacity/`・`working-with-tables/`・`working-with-global-tables/`・`working-with-items/`・`working-with-bulk-put-items/`・`working-with-vector-indexes/`・`working-with-streams/`・`in-memory-acceleration-with-dax/`・`data-modeling/`・`nosql-workbench/`・`backup-and-restore/`・`security/`・`monitoring-and-logging/`・`best-practices/`）のコードの無いページは、`Snippet taken from <URL>` の行の後に同スキルの関連ページの fence を借りている（verbatim）。DAX・クォータは入力の fence を verbatim で収録（クォータと `dax-creating-alarms` の account ID はプレースホルダーに置換、アラームの dimension 名は同ガイドの表に合わせて `ClusterId`）。`iam-actions/dynamodb.md` のポリシー例は IAM ユーザーガイドから（`dax.md` にポリシー例は無い）、`shapes-1.md` の JSON はモデルファイルの該当行から借りている
 - `Generated example (not in the official docs)` は、モデルから組み立てた要求行（値を含まない）の注記。`dax/operations-1.md` のみにある（本体 operation の JSON 例はモデルの `smithy.api#examples` を verbatim）
 - `not listed` は operation に対応する IAM アクションがドキュメントに無いことを示す
 
@@ -107,6 +109,7 @@ skills/aws-dynamodb/
 | PITR（有効化・recovery period・復元）、オンデマンドバックアップ（作成 / 復元 / 削除）、バックアップの IAM ポリシー例、バックアップ課金、AWS Backup 連携（作成・コピー・復元・usage notes）、DR 戦略の選び方を知りたい | backup-and-restore | [references/backup-and-restore/README.md](references/backup-and-restore/README.md) |
 | AWS managed policies（`AmazonDynamoDBFullAccess_v2`・`AmazonDynamoDBReadOnlyAccess`）、resource-based policies（テーブル作成 / アタッチ / Streams / 削除・cross-account・Block Public Access・対応 API・例・考慮事項）、ABAC（テーブル・Streams の有効化・タグ条件の例・トラブルシューティング）、保存時暗号化（AWS owned / managed / customer managed key・key policy・grants）、identity-based policy とポリシー例・IAM 条件（fine-grained access control）・web identity federation・VPC endpoint / PrivateLink・予防的ベストプラクティス・検知的ベストプラクティス（CloudTrail・AWS Config・Security Hub CSPM）を知りたい | security | [references/security/README.md](references/security/README.md) |
 | CloudWatch メトリクスとディメンション（`ConsumedReadCapacityUnits`・`ThrottledRequests`・`SystemErrors` 等）、CloudWatch アラーム（console / CLI）、CloudTrail の control plane / data plane イベントとログエントリの例、Contributor Insights（accessed and throttled keys / throttled keys モード・ルール・IAM・service-linked role）を知りたい | monitoring-and-logging | [references/monitoring-and-logging/README.md](references/monitoring-and-logging/README.md) |
+| NoSQL 設計の原則・Well-Architected Lens・コスト最適化（テーブル単位のコスト分析・容量モード・auto scaling 設定・テーブルクラス・未使用リソース・利用パターン・Streams・right-sizing）・partition key の設計と write sharding・データ投入・sort key・GSI（sparse index・集計・オーバーロード・sharding・レプリカ）・大きな item と S3・時系列・多対多（adjacency list）・Query / Scan・テーブル設計・グローバルテーブルの設計（write mode・request routing）を知りたい | best-practices | [references/best-practices/README.md](references/best-practices/README.md) |
 | API 一覧から operation（DescribeStream・GetRecords・CreateCluster・GetItem 等）を探したい | api | [references/api/README.md](references/api/README.md) |
 | Streams の GetRecords / GetShardIterator / DescribeStream / ListStreams の入力・出力・エラー・boto3 / CLI 名、StreamRecord・StreamViewType 等の型を知りたい | api (dynamodb-streams) | [references/api/dynamodb-streams/README.md](references/api/dynamodb-streams/README.md) |
 | DAX の operation（CreateCluster・DescribeClusters・UpdateCluster 等）の入力・出力・エラー・boto3 / CLI 名・IAM アクション、Cluster・ParameterGroup 等の型を知りたい | api (dax) | [references/api/dax/README.md](references/api/dax/README.md) |
@@ -131,8 +134,8 @@ skills/aws-dynamodb/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（手書きガイドの `references/overview/`・`references/getting-started-with-dynamodb/`・`references/how-it-works/`・`references/dynamodb-throughput-capacity/`・`references/working-with-tables/`・`references/working-with-global-tables/`・`references/working-with-items/`・`references/working-with-bulk-put-items/`・`references/working-with-vector-indexes/`・`references/working-with-streams/`・`references/in-memory-acceleration-with-dax/`・`references/data-modeling/`・`references/nosql-workbench/`・`references/backup-and-restore/`・`references/security/`・`references/monitoring-and-logging/`、`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（手書きガイド 16 カテゴリのコードと `references/iam-actions/` のポリシー例）は MIT-0
+- AWS ドキュメントの本文由来の内容（手書きガイドの `references/overview/`・`references/getting-started-with-dynamodb/`・`references/how-it-works/`・`references/dynamodb-throughput-capacity/`・`references/working-with-tables/`・`references/working-with-global-tables/`・`references/working-with-items/`・`references/working-with-bulk-put-items/`・`references/working-with-vector-indexes/`・`references/working-with-streams/`・`references/in-memory-acceleration-with-dax/`・`references/data-modeling/`・`references/nosql-workbench/`・`references/backup-and-restore/`・`references/security/`・`references/monitoring-and-logging/`、`references/best-practices/`、`references/iam-actions/` と、`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（手書きガイド 17 カテゴリのコードと `references/iam-actions/` のポリシー例）は MIT-0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
