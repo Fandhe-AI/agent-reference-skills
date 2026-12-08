@@ -59,7 +59,7 @@ AWS addresses some common use cases by providing standalone IAM policies that ar
 
 The following AWS managed policies, which you can attach to users in your account, are specific to DynamoDB and are grouped by use-case scenario:
 - **AmazonDynamoDBReadOnlyAccess** – Grants read-only access to DynamoDB resources through the AWS Management Console.
-- **AmazonDynamoDBFullAccess** – Grants full access to DynamoDB resources through the AWS Management Console.
+- **AmazonDynamoDBFullAccess** – Grants full access to DynamoDB resources through the AWS Management Console. Deprecated on April 28, 2025 (see Notes).
 
 You can review these AWS managed permissions policies by signing in to the IAM console and searching for specific policies there.
 
@@ -105,6 +105,7 @@ In addition to the AWS-wide condition keys, DynamoDB has its own specific keys t
 - The account IDs in the examples (`111122223333`, `123456789012`) are the source's own placeholders.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
 - Mechanical change (MD051): links to anchors of the source page that are not headings here are written with the absolute URL of the source page; the anchors are unchanged.
+- `AmazonDynamoDBFullAccess` is deprecated (April 28, 2025) and replaced by the scoped-down `AmazonDynamoDBFullAccess_v2`; use `AmazonDynamoDBFullAccess_v2` for new grants. See ./ddb-security-iam-awsmanpol.md.
 
 ## Related
 

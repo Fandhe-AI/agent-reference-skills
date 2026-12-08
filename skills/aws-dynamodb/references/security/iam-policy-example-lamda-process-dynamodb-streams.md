@@ -14,6 +14,8 @@ For example, you can associate the following permissions policy with an executio
 
 ### JSON
 
+Adapted (not in the official docs): `dynamodb:ListStreams` does not support resource-level permissions, so it is in a separate statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -24,10 +26,15 @@ For example, you can associate the following permissions policy with an executio
             "Action": [
                 "dynamodb:GetRecords",
                 "dynamodb:GetShardIterator",
-                "dynamodb:DescribeStream",
-                "dynamodb:ListStreams"
+                "dynamodb:DescribeStream"
             ],
             "Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/GameScores/stream/*"
+        },
+        {
+            "Sid": "ListStreamsWithoutResourceTypes",
+            "Effect": "Allow",
+            "Action": "dynamodb:ListStreams",
+            "Resource": "*"
         }
     ]
 }
@@ -39,6 +46,7 @@ For more information, see [AWS Lambda permissions](https://docs.aws.amazon.com/l
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-example-lamda-process-dynamodb-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-example-lamda-process-dynamodb-streams.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
+- Adapted from the official docs: `dynamodb:ListStreams` was in the stream-ARN statement in the source; it supports no resource types (see ../iam-actions/dynamodb.md), so it is moved to a separate `"Resource": "*"` statement.
 
 ## Related
 

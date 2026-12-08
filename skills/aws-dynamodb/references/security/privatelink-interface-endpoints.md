@@ -86,13 +86,16 @@ aws ec2 create-vpc-endpoint \
 
 **Example: Modify a VPC endpoint**
 
+Adapted (not in the official docs): the `#` comments that followed the `\` line continuations were moved to their own lines, because a comment after a line-continuation backslash splits the command.
+
 ```
+# --policy-document and --add-security-group-ids are example optional parameters
+# any additional parameters needed, see Privatelink documentation for more details
 aws ec2 modify-vpc-endpoint \
 --region us-east-1 \
 --vpc-endpoint-id client-vpc-endpoint-id \
---policy-document policy-document \ #example optional parameter
---add-security-group-ids security-group-ids \ #example optional parameter 
-# any additional parameters needed, see Privatelink documentation for more details
+--policy-document policy-document \
+--add-security-group-ids security-group-ids
 ```
 
 **Example: List tables using an endpoint URL**
@@ -197,6 +200,7 @@ Create the following two alias records in the private hosted zone:
 - The figures that the text refers to ("the following diagram") are not reproduced. The following table is kept as the HTML table of the source.
 - Caution: the policy in this page uses `"Principal": "*"` in the endpoint policy example (limited to `dynamodb:GetItem` and `dynamodb:PutItem` on one table); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
+- Adapted from the official docs: in the "Modify a VPC endpoint" example the source puts `#` comments after the `\` line continuations, which splits the command in a shell; the comments are on their own lines before the command.
 
 ## Related
 

@@ -20,6 +20,8 @@ The following example policy grants users permissions to access the streams of a
 
 ### JSON
 
+Adapted (not in the official docs): `dynamodb:ListStreams` does not support resource-level permissions, so it is in a separate statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -30,10 +32,15 @@ The following example policy grants users permissions to access the streams of a
             "Action": [
                 "dynamodb:DescribeStream",
                 "dynamodb:GetRecords",
-                "dynamodb:GetShardIterator",
-                "dynamodb:ListStreams"
+                "dynamodb:GetShardIterator"
             ],
             "Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/GameScores/stream/*"
+        },
+        {
+            "Sid": "ListStreamsWithoutResourceTypes",
+            "Effect": "Allow",
+            "Action": "dynamodb:ListStreams",
+            "Resource": "*"
         }
     ]
 }
@@ -44,6 +51,7 @@ Note that this policy grants access to the `GameScores` table's streams, but not
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-read-stream-only.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-read-stream-only.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: `dynamodb:ListStreams` was in the stream-ARN statement in the source; it supports no resource types (see ../iam-actions/dynamodb.md), so it is moved to a separate `"Resource": "*"` statement.
 
 ## Related
 

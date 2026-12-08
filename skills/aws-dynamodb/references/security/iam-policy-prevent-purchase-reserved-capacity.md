@@ -19,6 +19,8 @@ The following policy allows users to view reserved capacity purchases and offeri
 
 ### JSON
 
+Adapted (not in the official docs): `Resource` is `"*"` and the Region restriction is expressed with the `aws:RequestedRegion` condition key, because the reserved capacity actions do not support resource-level permissions.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -30,13 +32,23 @@ The following policy allows users to view reserved capacity purchases and offeri
                 "dynamodb:DescribeReservedCapacity",
                 "dynamodb:DescribeReservedCapacityOfferings"
             ],
-            "Resource": "arn:aws:dynamodb:us-west-2:123456789012:*"
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
         },
         {
             "Sid": "DenyReservedCapacityPurchases",
             "Effect": "Deny",
             "Action": "dynamodb:PurchaseReservedCapacityOfferings",
-            "Resource": "arn:aws:dynamodb:us-west-2:123456789012:*"
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:RequestedRegion": "us-west-2"
+                }
+            }
         }
     ]
 }
@@ -48,7 +60,7 @@ Note that this policy uses the wildcard character (\*) to allow describe permiss
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-prevent-purchase-reserved-capacity.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-prevent-purchase-reserved-capacity.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The same content is published as https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-prevent-purchase-reserved-capacity.html; see ./iam-prevent-purchase-reserved-capacity.md.
-- Caution: the policy in this page uses `"Resource": "arn:aws:dynamodb:us-west-2:123456789012:*"` (all DynamoDB resources of the account in the Region); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
+- Adapted from the official docs: the source writes `"Resource": "arn:aws:dynamodb:us-west-2:123456789012:*"` in both statements; the reserved capacity actions (`DescribeReservedCapacity`, `DescribeReservedCapacityOfferings`, `PurchaseReservedCapacityOfferings`) support no resource types (see ../iam-actions/dynamodb.md), so an ARN `Resource` never matches and the Deny would not take effect. The example uses `"Resource": "*"` with an `aws:RequestedRegion` condition. Narrow the `Principal` and `Action` values before you use it.
 
 ## Related
 

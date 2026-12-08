@@ -10,6 +10,8 @@ Use this policy if you need to allow your application to create, read, update, a
 
 ### JSON
 
+Adapted (not in the official docs): `dynamodb:DescribeLimits` and `dynamodb:ListStreams` do not support resource-level permissions, so they are in one statement with `"Resource": "*"`.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -22,8 +24,7 @@ Use this policy if you need to allow your application to create, read, update, a
                 "dynamodb:Scan",
                 "dynamodb:Query",
                 "dynamodb:DescribeStream",
-                "dynamodb:GetRecords",
-                "dynamodb:ListStreams"
+                "dynamodb:GetRecords"
             ],
             "Resource": [
                 "arn:aws:dynamodb:us-west-2:123456789012:table/Books/index/*",
@@ -48,13 +49,13 @@ Use this policy if you need to allow your application to create, read, update, a
             "Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/Books"
         },
         {
-            "Sid": "DynamoDBDescribeLimitsAccess",
+            "Sid": "DynamoDBAccountLevelActionsAccess",
             "Effect": "Allow",
-            "Action": "dynamodb:DescribeLimits",
-            "Resource": [
-                "arn:aws:dynamodb:us-west-2:123456789012:table/Books",
-                "arn:aws:dynamodb:us-west-2:123456789012:table/Books/index/*"
-            ]
+            "Action": [
+                "dynamodb:DescribeLimits",
+                "dynamodb:ListStreams"
+            ],
+            "Resource": "*"
         }
     ]
 }
@@ -73,6 +74,7 @@ To expand this policy to cover all DynamoDB tables in all AWS Regions for this a
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-example-data-crud.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-example-data-crud.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the policy in this page uses a wildcard Region and `table/*` in the second `Resource` example; the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
+- Adapted from the official docs: the source lists `dynamodb:ListStreams` in the index/stream statement and scopes `dynamodb:DescribeLimits` to the table and index ARNs; neither action supports resource types (see ../iam-actions/dynamodb.md), so a resource-scoped statement never matches them. Both are in a separate `"Resource": "*"` statement.
 
 ## Related
 

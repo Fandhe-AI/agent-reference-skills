@@ -62,13 +62,16 @@ aws ec2 create-vpc-endpoint \
 
 **Example: Modify a VPC endpoint**
 
+Adapted (not in the official docs): the `#` comments that followed the `\` line continuations were moved to their own lines, because a comment after a line-continuation backslash splits the command.
+
 ```
+# --policy-document and --add-security-group-ids are example optional parameters
+# any additional parameters needed, see Privatelink documentation for more details
 aws ec2 modify-vpc-endpoint \
 --region us-east-1 \
 --vpc-endpoint-id client-vpc-endpoint-id \
---policy-document policy-document \ #example optional parameter
---add-security-group-ids security-group-ids \ #example optional parameter 
-# any additional parameters needed, see Privatelink documentation for more details
+--policy-document policy-document \
+--add-security-group-ids security-group-ids
 ```
 
 **Example: List streams using an endpoint URL**
@@ -76,7 +79,7 @@ aws ec2 modify-vpc-endpoint \
 In the following example, replace the Region `us-east-1` and the DNS name of the VPC endpoint ID `vpce-1a2b3c4d-5e6f.streams.dynamodb.us-east-1.vpce.amazonaws.com` with your own information.
 
 ```
-aws dynamodbstreams --region us-east-1 —endpoint https://vpce-1a2b3c4d-5e6f.streams.dynamodb.us-east-1.vpce.amazonaws.com list-streams
+aws dynamodbstreams --region us-east-1 --endpoint-url https://vpce-1a2b3c4d-5e6f.streams.dynamodb.us-east-1.vpce.amazonaws.com list-streams
 ```
 
 ### AWS SDK examples
@@ -150,8 +153,9 @@ Create the following two alias records in the private hosted zone:
 - Dropped languages: SDK for Java 1.x, SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The figures that the text refers to are not reproduced.
 - Caution: the policy in this page uses `"Principal": "*"` in the endpoint policy example (limited to `dynamodb:DescribeStream` and `dynamodb:GetRecords` on one stream); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
-- Caution: the AWS CLI example "List streams using an endpoint URL" is written with `—endpoint` (an em dash) in the source; the text of the same section says to use the `--region` and `--endpoint-url` parameters. The example is kept verbatim.
+- Corrected from the official docs: the source writes `—endpoint` (an em dash) in the "List streams using an endpoint URL" example; the AWS CLI option is `--endpoint-url` (as the text of the same section says), so the example uses `--endpoint-url`.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
+- Adapted from the official docs: in the "Modify a VPC endpoint" example the source puts `#` comments after the `\` line continuations, which splits the command in a shell; the comments are on their own lines before the command.
 
 ## Related
 
