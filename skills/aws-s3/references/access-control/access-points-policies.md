@@ -122,7 +122,6 @@ The following service control policy requires all new access points to be create
 ```
 
 **Example 5 – Bucket policy to limit S3 operations to VPC network origins**  
-The following bucket policy limits access to all S3 object operations for the bucket `{{amzn-s3-demo-bucket}}` to access points with a VPC network origin.  
 Before using a statement like the one shown in this example, make sure that you don't need to use features that aren't supported by access points, such as Cross-Region Replication.  
 
 ```json
@@ -257,6 +256,7 @@ Cross-account access points are only available for access points attached to S3 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the sentence under "Example 5 – Bucket policy to limit S3 operations to VPC network origins" that says the bucket policy "limits access to all S3 object operations for the bucket" to access points with a VPC network origin. The policy's `Deny` statement does not list every S3 object action; for example, `s3:GetObjectAnnotation`, `s3:PutObjectAnnotation` and `s3:UpdateObjectEncryption` are object actions in https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html (this skill's `references/iam-actions/` pages) that the list does not include, so the sentence is not guaranteed by the policy.
 - Omitted: the introductory paragraph of "Delegating access control to access points" (it says that, with the example bucket policy, all access to the bucket is controlled by the policies attached to its access points). The example policy only adds an `Allow`, and https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html (retrieved 2026-12-08) states that for a request within the same account "If an action is allowed by an identity-based policy, a resource-based policy, or both, then AWS allows the action", so the paragraph's claim could not be kept as written.
 - Caution: some examples use `"Resource": "*"`, `"Principal": "*"` or `"Principal": {"AWS": "*"}` (with `"Action": "*"` in one example). They are intentionally broad examples that are narrowed by `Deny` statements or by conditions such as `s3:DataAccessPointAccount`; for real use, restrict the principals, actions and resources.
 - Adapted (not in the official docs): the source says "(#access-points-delegating-control)"; changed to "(#delegating-access-control-to-access-points)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
