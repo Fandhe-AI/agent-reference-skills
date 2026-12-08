@@ -278,7 +278,7 @@ To implement read-only access, you can remove any actions that can modify the da
 
 ##### Example 3: Grant permissions that limit access to specific attributes in a table
 
-The following permissions policy allows access to only three specific attributes in a table (`UserId`, `GameTitle` and `TopScore`; see the Adapted line below) by adding the `dynamodb:Attributes` condition key. These attributes can be read, written, or evaluated in a conditional write or scan filter.
+The following permissions policy allows access to only three specific attributes in a table by adding the `dynamodb:Attributes` condition key. These attributes can be read, written, or evaluated in a conditional write or scan filter.
 
 ###### JSON
 
@@ -505,7 +505,7 @@ Adapted (not in the official docs): `UserId`, `GameTitle` and the index key `Top
 ```
 
 Note the following:
-- Write actions allowed by the policy (`UpdateItem`) can only modify the attributes listed in `dynamodb:Attributes`: `UserId`, `GameTitle`, `TopScoreDateTime`, attribute-A, and attribute-B. `UserId` and `GameTitle` are the table primary key and cannot be modified by `UpdateItem`; they are listed only because the condition key must name them. `TopScoreDateTime` (an index key attribute) and attribute-A and attribute-B are non-primary-key attributes, so `UpdateItem` can modify them under this policy.
+- Write actions allowed by the policy (`UpdateItem`) can only modify attribute-A or attribute-B.
 - Because the policy allows `UpdateItem`, an application can insert new items, and the hidden attributes will be null in the new items. If these attributes are projected into `TopScoreDateTimeIndex`, the policy has the added benefit of preventing queries that cause fetches from the table.
 - Applications cannot read any attributes other than those listed in `dynamodb:Attributes`. With this policy in place, an application must set the `Select` parameter to `SPECIFIC_ATTRIBUTES` in read requests, and only attributes in the allow list can be requested. For write requests, the application cannot set `ReturnValues` to `ALL_OLD` or `ALL_NEW` and it cannot perform conditional write operations based on any other attributes.
 
@@ -643,7 +643,9 @@ Note the following:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The embedded video and images of the source are not reproduced. The source's final "Related topics" link list is omitted.
 - Mechanical change (MD051): links to anchors of the source page that are not headings here are written with the absolute URL of the source page; the anchors are unchanged.
-- Adapted from the official docs: three policy examples listed `dynamodb:Attributes` without all primary key (and index key) attributes, which this page itself says is required; the missing key attributes were added.
+- Adapted from the official docs: three policy examples listed `dynamodb:Attributes` without all primary key (and index key) attributes, which this page itself says is required ("If you use `dynamodb:Attributes`, you must specify the names of all of the primary key and index key attributes"); the missing key attributes were added.
+- Adapted (not in the official docs): the source says "only two specific attributes"; the Example 3 policy is adapted to also list `GameTitle`, the sort key of `GameScores` (this page says that `dynamodb:Attributes` must name all primary key attributes), so the text says three (`UserId`, `GameTitle` and `TopScore`).
+- Caution: the text after the `TopScoreDateTimeIndex` policy is kept verbatim and says that `UpdateItem` "can only modify attribute-A or attribute-B"; the adapted policy also lists `UserId`, `GameTitle` and `TopScoreDateTime`. `UserId` and `GameTitle` are the primary key of `GameScores`, which `UpdateItem` cannot change; `TopScoreDateTime` is a non-key attribute of the table, so the adapted policy also lets `UpdateItem` modify it.
 
 ## Related
 

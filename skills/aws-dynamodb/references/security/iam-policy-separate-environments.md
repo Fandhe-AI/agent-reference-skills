@@ -18,9 +18,9 @@ Suppose further that you have two developers, Amit and Alice, who are testing th
 To grant these IAM user permissions, you can do either of the following:
 - Create a separate policy for each user, and then attach each policy to its user separately. For example, you can attach the following policy to user Alice to allow her access to DynamoDB actions on the `Alice_ProductCatalog` table:
 
-  Adapted (not in the official docs): the table ARN and the `table/Alice_ProductCatalog/*` index, stream and backup ARNs are listed separately (`dynamodb:RestoreTableFromBackup` requires both the table and the backup resource), and `DescribeLimits` / `ListStreams` / `ListTables` (no resource-level permissions) are moved into `"Resource": "*"` statements.
-
   *JSON*
+
+  Adapted (not in the official docs): the table ARN and the `table/Alice_ProductCatalog/*` index, stream and backup ARNs are listed separately (`dynamodb:RestoreTableFromBackup` requires both the table and the backup resource), and `DescribeLimits` / `ListStreams` (no resource types) are moved into a `"Resource": "*"` statement.
 
   ```json
   {
@@ -85,6 +85,8 @@ To grant these IAM user permissions, you can do either of the following:
 - Instead of attaching policies to individual users, you can use IAM policy variables to write a single policy and attach it to a group. You need to create a group and, for this example, add both users Alice and Amit to the group. The following example grants permissions to perform all DynamoDB actions on the `${aws:username}_ProductCatalog` table. The policy variable `${aws:username}` is replaced by the requester's user name when the policy is evaluated. For example, if Alice sends a request to add an item, the action is allowed only if Alice is adding items to the `Alice_ProductCatalog` table.
 
   *JSON*
+
+  Adapted (not in the official docs): `dynamodb:ListTables` (no resource types) is moved from the `AdditionalPrivileges` statement to a separate `"Resource": "*"` statement.
 
   ```json
   {

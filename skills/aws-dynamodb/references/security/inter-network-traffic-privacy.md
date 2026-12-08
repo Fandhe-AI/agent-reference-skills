@@ -47,14 +47,14 @@ Access to DynamoDB over the network is through AWS published APIs. Clients must 
 An Amazon Virtual Private Cloud (Amazon VPC) endpoint for DynamoDB is a logical entity within a VPC that allows connectivity only to DynamoDB. The Amazon VPC routes requests to DynamoDB and routes responses back to the VPC. For more information, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html) in the *Amazon VPC User Guide*. For example policies that you can use to control access from VPC endpoints, see [Using IAM policies to control access to DynamoDB](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-ddb.html).
 
 > [!NOTE]
-> Amazon VPC gateway endpoints are not accessible through AWS Site-to-Site VPN or Direct Connect. For access from on-premises networks, use an interface endpoint; see [AWS PrivateLink for DynamoDB](./privatelink-interface-endpoints.md).
+> Amazon VPC gateway endpoints are not accessible through AWS Site-to-Site VPN or Direct Connect.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/inter-network-traffic-privacy.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/inter-network-traffic-privacy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The page title is copied from the source, including its trailing double quote.
 - Caution: the policy in this page uses `"Resource": "*"` (limited to the `dynamodb:DescribeEndpoints` action); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
-- Corrected from the official docs: the source says "Amazon VPC endpoints are not accessible through AWS Site-to-Site VPN or Direct Connect"; this restriction applies to gateway endpoints. Interface endpoints (AWS PrivateLink) can be reached over VPN or Direct Connect (see ./privatelink-interface-endpoints.md).
+- Corrected from the official docs: the source says "Amazon VPC endpoints"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html (retrieved 2026-12-02) states that gateway endpoints for DynamoDB "Do not allow access from on premises" while interface endpoints "are directly accessible from applications that are on premises over VPN and Direct Connect", so the sentence names gateway endpoints.
 
 ## Related
 

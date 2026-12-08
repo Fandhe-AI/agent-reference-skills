@@ -78,6 +78,8 @@ aws ec2 modify-vpc-endpoint \
 
 In the following example, replace the Region `us-east-1` and the DNS name of the VPC endpoint ID `vpce-1a2b3c4d-5e6f.streams.dynamodb.us-east-1.vpce.amazonaws.com` with your own information.
 
+Adapted (not in the official docs): the source writes `—endpoint`; the example uses `--endpoint-url`, the parameter that the text of the same section names (see Notes).
+
 ```
 aws dynamodbstreams --region us-east-1 --endpoint-url https://vpce-1a2b3c4d-5e6f.streams.dynamodb.us-east-1.vpce.amazonaws.com list-streams
 ```
@@ -153,7 +155,7 @@ Create the following two alias records in the private hosted zone:
 - Dropped languages: SDK for Java 1.x, SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The figures that the text refers to are not reproduced.
 - Caution: the policy in this page uses `"Principal": "*"` in the endpoint policy example (limited to `dynamodb:DescribeStream` and `dynamodb:GetRecords` on one stream); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
-- Corrected from the official docs: the source writes `—endpoint` (an em dash) in the "List streams using an endpoint URL" example; the AWS CLI option is `--endpoint-url` (as the text of the same section says), so the example uses `--endpoint-url`.
+- Corrected from the official docs: the source writes `—endpoint` (an em dash) in the "List streams using an endpoint URL" example; the text of the same section (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-streams.html, retrieved 2026-12-02) says "use the `--region` and `--endpoint-url` parameters", so the example uses `--endpoint-url`.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
 - Adapted from the official docs: in the "Modify a VPC endpoint" example the source puts `#` comments after the `\` line continuations, which splits the command in a shell; the comments are on their own lines before the command.
 - The Console Private Access steps use one private hosted zone for `dynamodb.<region>.amazonaws.com`; `streams.dynamodb.<region>.amazonaws.com` is a subdomain of that name, so both alias records can be created in that single zone. This is a configuration the source requires only for AWS Management Console Private Access, so associate the zone only with the VPCs used for it.

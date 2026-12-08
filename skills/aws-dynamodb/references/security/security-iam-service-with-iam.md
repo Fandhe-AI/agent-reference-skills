@@ -56,11 +56,15 @@ To see a list of DynamoDB actions, see [Actions defined by Amazon DynamoDB](http
 
 Policy actions in DynamoDB use the following prefix before the action:
 
+Adapted (not in the official docs): the source gives the prefix as `aws`; the DynamoDB action prefix is `dynamodb` (see Notes).
+
 ```
 dynamodb
 ```
 
 To specify multiple actions in a single statement, separate them with commas.
+
+Adapted (not in the official docs): the source writes `aws:` before each action; the DynamoDB action prefix is `dynamodb:` (see Notes).
 
 ```
 "Action": [
@@ -158,7 +162,7 @@ In addition to these DynamoDB service-linked roles, DynamoDB uses the Applicatio
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the policy in this page uses `"Resource": "*"` (an illustrative fragment that shows the wildcard syntax); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
-- Corrected from the official docs: the source gives `aws` as the action prefix and `"aws:{{action1}}"` in the example; the DynamoDB action prefix is `dynamodb` (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/using-identity-based-policies.html, retrieved 2026-12-02, shows `dynamodb:Query` etc.), so the prefix and the example use `dynamodb`.
+- Corrected from the official docs: the source gives `aws` as the action prefix and `"aws:{{action1}}"` in the example; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html, retrieved 2026-12-01) gives the DynamoDB service prefix as `dynamodb`, and https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/using-identity-based-policies.html (retrieved 2026-12-02) shows actions such as `dynamodb:Query`, so the prefix and the example use `dynamodb`.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "service-linked role** AWSServiceRoleForDAX**"; the space inside the emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "service-linked role** AWSServiceRoleForApplicationAutoScaling\_DynamoDBTable**"; the space inside the emphasis marker was moved outside it (MD037).
