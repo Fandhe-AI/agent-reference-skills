@@ -44,8 +44,6 @@ For more information about the permissions to S3 API operations by S3 resource t
 
    **ACLs enabled**
    - **Bucket owner preferred** – The bucket owner owns and has full control over new objects that other accounts write to the bucket with the `bucket-owner-full-control` canned ACL. 
-
-     If you apply the bucket owner preferred setting, to require all Amazon S3 uploads to include the `bucket-owner-full-control` canned ACL, you can [add a bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html#ensure-object-ownership-bucket-policy) that only allows object uploads that use this ACL.
    - **Object writer** – The AWS account that uploads an object owns the object, has full control over it, and can grant other users access to it through ACLs.
 
 1. Choose **Save**.
@@ -72,7 +70,6 @@ To use the REST API to apply an Object Ownership setting to an existing S3 bucke
 
 **Next steps**: After you apply the Bucket owner enforced or bucket owner preferred settings for Object Ownership, you can further take the following steps:
 - [Bucket owner enforced](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html#object-ownership-requiring-bucket-owner-enforced) – Require that all new buckets are created with ACLs disabled by using an IAM or Organizations policy. 
-- [Bucket owner preferred](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html#ensure-object-ownership-bucket-policy) – Add an S3 bucket policy to require the `bucket-owner-full-control` canned ACL for all object uploads to your bucket.
 
 ## Notes
 
@@ -80,6 +77,7 @@ To use the REST API to apply an Object Ownership setting to an existing S3 bucke
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Caution: the Bucket owner enforced setting disables ACLs; before applying it, migrate ACL permissions to bucket policies and reset the bucket ACL, as the "Prerequisites" paragraph in the source states (see `object-ownership-migrating-acls-prerequisites`).
+- Omitted: the paragraph under **Bucket owner preferred** in the console steps and the **Bucket owner preferred** item of **Next steps**, which say that a bucket policy that only allows uploads with the `bucket-owner-full-control` canned ACL requires that ACL for all uploads, because a bucket policy that only allows uploads with the canned ACL does not by itself require it: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.html (retrieved 2026-12-02) shows that the same permission can be granted "through some other policy" and that "To avoid such permission loopholes, you can write a stricter access policy by adding explicit deny".
 
 ## Related
 

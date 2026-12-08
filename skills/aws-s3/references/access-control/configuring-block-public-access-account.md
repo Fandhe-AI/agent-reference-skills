@@ -53,10 +53,12 @@ You can use Amazon S3 Block Public Access through the AWS CLI. For more informat
 
 For additional information and examples, see [put-public-access-block](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-public-access-block.html) in the *AWS CLI Reference*.
 
-Adapted (not in the official docs): account-level read-only command using the `s3control` service named above, per https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/get-public-access-block.html. The source page has no code block left after the Java example was dropped.
+Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli_s3-control_code_examples.html.
 
 ```bash
-aws s3control get-public-access-block --account-id {{111122223333}}
+aws s3control put-public-access-block \
+    --account-id {{123456789012}} \
+    --public-access-block-configuration '{{{"BlockPublicAcls": true, "IgnorePublicAcls": true, "BlockPublicPolicy": true, "RestrictPublicBuckets": true}}}'
 ```
 
 ### Using the AWS SDKs
@@ -83,7 +85,7 @@ You'll see following error message for restricted operations: "This account does
 - Corrected from the official docs: the source says "API/API_PutPublicAccessBlock.html"; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30) defines the account-level `PutPublicAccessBlock` ("Creates or modifies the `PublicAccessBlock` configuration for an Amazon Web Services account") in S3 Control, whose API Reference page is `API_control_PutPublicAccessBlock.html`, so the link now points there.
 - Corrected from the official docs: the source says "API/API_GetPublicAccessBlock.html"; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30) defines the account-level `GetPublicAccessBlock` ("Retrieves the `PublicAccessBlock` configuration for an Amazon Web Services account") in S3 Control, whose API Reference page is `API_control_GetPublicAccessBlock.html`, so the link now points there.
 - Corrected from the official docs: the source says "API/API_DeletePublicAccessBlock.html"; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30) defines the account-level `DeletePublicAccessBlock` ("Removes the `PublicAccessBlock` configuration for an Amazon Web Services account") in S3 Control, whose API Reference page is `API_control_DeletePublicAccessBlock.html`, so the link now points there.
-- Adapted (not in the official docs): the source page has no code block left after the Java example was dropped; the account-level read-only command uses the `s3control` service and the `get-public-access-block` operation named in the "Using the AWS CLI" section, per https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/get-public-access-block.html.
+- Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/cli_s3-control_code_examples.html (AWS CLI User Guide, Markdown twin retrieved 2026-12-08): the source page has no code block left after the Java example was dropped. This official `put-public-access-block` example "toggles all block public access settings to `true` for the specified account" and links back to this page; it is the account-level command of the AWS CLI section above.
 
 ## Related
 
