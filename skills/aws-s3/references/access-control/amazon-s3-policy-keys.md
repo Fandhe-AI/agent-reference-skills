@@ -37,67 +37,6 @@ When testing this permission by using the AWS CLI, you must add the required enc
 aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{HappyFace.jpg}} --body {{c:\HappyFace.jpg}} --server-side-encryption "{{AES256}}" --profile {{AccountAadmin}}
 ```
 
-#### Example 2: Granting `s3:PutObject` permission to copy objects with a restriction on the copy source
-
-In a `PUT` object request, when you specify a source object, the request is a copy operation (see [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectCOPY.html)). Accordingly, the bucket owner can grant a user permission to copy objects with restrictions on the source, for example:
-- Allow copying objects only from the specified source bucket (for example, `{{amzn-s3-demo-source-bucket}}`).
-- Allow copying objects from the specified source bucket and only the objects whose key name prefix starts with as specific prefix, such as {{`public/`}} (for example, `{{amzn-s3-demo-source-bucket}}{{/public/*}}`).
-- Allow copying only a specific object from the source bucket (for example, `{{amzn-s3-demo-source-bucket}}{{/example.jpg}}`).
-
-The following bucket policy grants a user (`{{Dave}}`) the `s3:PutObject` permission. This policy allows him to copy objects only with a condition that the request include the `s3:x-amz-copy-source` header and that the header value specify the `/{{amzn-s3-demo-source-bucket}}{{/public/*}}` key name prefix. To use this example policy, replace the `{{user input placeholders}}` with your own information.
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-       {
-            "Sid": "cross-account permission to user in your own account",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::{{123456789012}}:user/{{Dave}}"
-            },
-            "Action": "s3:PutObject",
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}/*"
-        },
-        {
-            "Sid": "Deny your user permission to upload object if copy source is not /bucket/prefix",
-            "Effect": "Deny",
-            "Principal": {
-                "AWS": "arn:aws:iam::{{123456789012}}:user/{{Dave}}"
-            },
-            "Action": "s3:PutObject",
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}/*",
-            "Condition": {
-                "StringNotLike": {
-                    "s3:x-amz-copy-source": "{{amzn-s3-demo-source-bucket}}{{/public/*}}"
-                }
-            }
-        }
-    ]
-}
-```
-
-**Test the policy with the AWS CLI**  
-You can test the permission using the AWS CLI `copy-object` command. You specify the source by adding the `--copy-source` parameter; the key name prefix must match the prefix allowed in the policy. You need to provide the user Dave credentials using the `--profile` parameter. For more information about setting up the AWS CLI, see [Developing with Amazon S3 using the AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/API/setup-aws-cli.html) in the *Amazon S3 API Reference*.
-
-Adapted (not in the official docs): a backslash line continuation is added so the command runs as one command.
-
-```bash
-aws s3api copy-object --bucket {{{{amzn-s3-demo-source-bucket}}}} --key {{HappyFace.jpg}} \
---copy-source {{{{amzn-s3-demo-source-bucket}}}}{{/public/PublicHappyFace1.jpg}} --profile {{AccountADave}}
-```
-
-**Give permission to copy only a specific object**  
-The preceding policy uses the `StringNotLike` condition. To grant permission to copy only a specific object, you must change the condition from `StringNotLike` to `StringNotEquals` and then specify the exact object key, as shown in the following example. To use this example command, replace the `{{user input placeholders}}` with your own information.
-
-```
-"Condition": {
-       "StringNotEquals": {
-           "s3:x-amz-copy-source": "{{{{amzn-s3-demo-source-bucket}}}}{{/public/PublicHappyFace1.jpg}}"
-       }
-}
-```
-
 #### Example 3: Granting access to a specific version of an object
 
 Suppose that Account A owns a versioning-enabled bucket. The bucket has several versions of the `{{HappyFace.jpg}}` object. The Account A administrator now wants to grant the user `{{Dave}}` permission to get only a specific version of the object. The account administrator can accomplish this by granting the user `{{Dave}}` the `s3:GetObjectVersion` permission conditionally, as shown in the following example. The key-value pair in the `Condition` block specifies the `s3:VersionId` condition key. In this case, to retrieve the object from the specified versioning-enabled bucket, `{{Dave}}` needs to know the exact object version ID. To use this example policy, replace the `{{user input placeholders}}` with your own information.
@@ -487,7 +426,7 @@ You can use the `s3:max-keys` condition key to set the maximum number of keys th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted (not in the official docs): a backslash line continuation is added to the first line of the `copy-object` command, so that the two lines run as one command.
+- Omitted: "Example 2: Granting `s3:PutObject` permission to copy objects with a restriction on the copy source" (the section, its bucket policy, the `copy-object` test command and the `StringNotEquals` variant), because review found that the policy grants only `s3:PutObject` while a copy also needs read permission on the source object (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html, retrieved 2026-12-08), so the test command fails unless that permission is granted elsewhere; fixing it would need a statement that the source does not show.
 - Corrected from the official docs: the source says "to list the objects in the bucket, you must grant the `s3:ListBucketVersions` permission in the following policies, instead of the `s3:ListBucket` permission. The `s3:ListBucketVersions` permission"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html (retrieved 2026-12-08) states that `ListObjectsV2` requires the `s3:ListBucket` action, and https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html (retrieved 2026-12-08) states that `ListObjectVersions` requires the `s3:ListBucketVersions` action.
 - Safety: the TLS-version Allow example (`s3:PutObject`) and the IP-address Allow example (`s3:GetObject`) use `"Principal": "*"`, as in the source. They are intentionally broad examples whose access is limited only by the condition; narrow the principal and resource to your own needs before real use.
 

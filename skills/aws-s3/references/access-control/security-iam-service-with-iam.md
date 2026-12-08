@@ -510,7 +510,7 @@ For more information about how to configure policies for Multi-Region Access Poi
 "Resource": "arn:aws:s3:*:{{123456789012}}:job/*"
 ```
 
-The following IAM identity-based policy grants the `s3:DescribeJob` permission to perform the [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DescribeJob.html) API operation on the S3 Batch Operations job named `{{example-job}}`.
+The following IAM identity-based policy grants the `s3:DescribeJob` permission to perform the [DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html) API operation on the S3 Batch Operations job named `{{example-job}}`.
 
 ```json
 {
@@ -739,6 +739,7 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "[DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DescribeJob.html)"; the S3 Control API reference page for `DescribeJob` is https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html (retrieved 2026-12-08).
 - Adapted (not in the official docs): in the `s3:ListBucket` access point for directory buckets example, the Region is `us-west-2`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html (retrieved 2026-12-08) lists `usw2-az1` as an Availability Zone ID of US West (Oregon) `us-west-2`.
 - Corrected from the official docs: the source says "`DescribeJob` and `CreateJob`"; of these examples of job operations that require the `job` ARN, the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08) lists no resource type for `CreateJob`, so only `DescribeJob` is given.
 - Adapted (not in the official docs): the HTTPS-only Deny example lists the object ARN (`/*`) as well as the bucket ARN, as the "Restrict access to only HTTPS requests" example of https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (retrieved 2026-12-02) does, so that the Deny also covers object operations.

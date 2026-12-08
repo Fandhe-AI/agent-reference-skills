@@ -54,26 +54,29 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example
 
 ```json
 {
-   "Version":"2012-10-17",
-   "Statement":[
-     {
-       "Sid":"PolicyForAllowUploadWithACL",
-       "Effect":"Allow",
-       "Principal":{"AWS":"{{111122223333}}"},
-       "Action":"s3:PutObject",
-       "Resource":"arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-       "Condition": {
-         "StringEquals": {"s3:x-amz-acl":"bucket-owner-full-control"}
-       }
-     }
-   ]
+    "Version":"2012-10-17",
+    "Statement": [{
+        "Sid": "RestrictToTLSRequestsOnly",
+        "Action": "s3:*",
+        "Effect": "Deny",
+        "Resource": [
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
+        ],
+        "Condition": {
+            "Bool": {
+                "aws:SecureTransport": "false"
+            }
+        },
+        "Principal": "*"
+    }]
 }
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (retrieved 2026-12-02): the source page has no code block of its own; it is a bucket policy statement of the kind that is added to a bucket by following this page.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (retrieved 2026-12-02): the source page has no code block of its own; it is the "Restrict access to only HTTPS requests" bucket policy, a bucket policy of the kind that is added to a bucket by following this page.
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "**Bucket ARN **("; the stray space next to the emphasis markers was removed or moved outside them (MD037).
 <!-- markdownlint-enable MD037 -->

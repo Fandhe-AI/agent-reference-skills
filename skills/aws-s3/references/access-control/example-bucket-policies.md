@@ -141,6 +141,8 @@ The following example policy grants the `s3:PutObject` and `s3:PutObjectAcl` per
 
 The following example shows how to allow another AWS account to upload objects to your bucket while ensuring that you have full control of the uploaded objects. This policy grants a specific AWS account ({{`111122223333`}}) the ability to upload objects only if that account includes the `bucket-owner-full-control` canned ACL on upload. The `StringEquals` condition in the policy specifies the `s3:x-amz-acl` condition key to express the canned ACL requirement. For more information, see [Policy condition keys for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys). 
 
+Adapted (not in the official docs): `s3:PutObjectAcl` is added to `Action`, because the upload sets the `bucket-owner-full-control` canned ACL.
+
 ```json
 {
    "Version":"2012-10-17",
@@ -149,7 +151,7 @@ The following example shows how to allow another AWS account to upload objects t
        "Sid":"PolicyForAllowUploadWithACL",
        "Effect":"Allow",
        "Principal":{"AWS":"{{111122223333}}"},
-       "Action":"s3:PutObject",
+       "Action":["s3:PutObject", "s3:PutObjectAcl"],
        "Resource":"arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
        "Condition": {
          "StringEquals": {"s3:x-amz-acl":"bucket-owner-full-control"}
@@ -467,13 +469,15 @@ When you enable access logs for Application Load Balancer, you must specify the 
 
 In the following example, the bucket policy grants Elastic Load Balancing (ELB) permission to write the access logs to the bucket:
 
+Adapted (not in the official docs): the account in `Principal` is `{{elb-account-id}}`, the Elastic Load Balancing account that the note below says to replace, instead of the source's `111122223333`; the account ID in the `AWSLogs` path stays the account of the load balancer.
+
 ```json
 {
     "Version":"2012-10-17",
     "Statement": [
         {
             "Principal": {
-                "AWS": "arn:aws:iam::{{111122223333}}:root"
+                "AWS": "arn:aws:iam::{{elb-account-id}}:root"
             },
             "Effect": "Allow",
             "Action": "s3:PutObject",
@@ -845,6 +849,8 @@ In the following policy example, you explicitly deny `DELETE Object` permissions
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): in "Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control", `s3:PutObjectAcl` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html (retrieved 2026-12-02) lists `s3:PutObjectAcl` as required for `PutObject` if you want to put the object access control list (ACL) when you make a `PutObject` request.
+- Adapted (not in the official docs): in "Grant access to Application Load Balancer for enabling access logs", the `Principal` account is `{{elb-account-id}}`; https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html (retrieved 2026-12-08) lists the IDs of the Elastic Load Balancing accounts to specify in `Principal` and says to include the account ID of the account with the load balancer in the resource path.
 - Adapted (not in the official docs): in "Allow a user to only add objects with a specific object tag key and value", `s3:PutObjectTagging` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states "To successfully set the tag-set with your `PutObject` request, you must have the `s3:PutObjectTagging`."
 - Omitted: in "Requiring MFA", the paragraph "The following bucket policy is an extension of the preceding bucket policy. ..." and its policy, because review found that the paragraph says the policy allows `s3:GetObject` to everyone while both statements of the policy name only the `111122223333` account root as the principal.
 - The source page includes figures (The Amazon S3 console, showing the block public access bucket settings.) that are not reproduced here.
