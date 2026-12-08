@@ -28,8 +28,6 @@ The *write to one Region* mode, illustrated in the following diagram, is active-
 
 When you use an MRSC table, you might choose to generally write to one Region for convenience. For example, this can help minimize your infrastructure build-out beyond DynamoDB. The write mode would still be write to any Region because with MRSC you could safely write to any Region at any time without concern of conflict resolution that would cause MREC tables to choose to *write to one Region*.
 
-Eventually consistent reads can go to any replica Regions to achieve lower latencies. Strongly consistent reads must go to the single primary Region.
-
 It’s sometimes necessary to change the active Region in response to a Regional failure. Some users change the currently active Region on a regular schedule, such as implementing a follow-the-sun deployment. This places the active Region near the geography that has the most activity (usually where it’s daytime, thus the name), which results in the lowest latency read and write operations. It also has the side benefit of calling the Region-changing code daily and making sure that it’s well tested before any disaster recovery.
 
 The passive Region(s) might keep a downscaled set of infrastructure surrounding DynamoDB that gets built up only if it becomes the active Region. This guide doesn’t cover pilot light and warm standby designs. For a more information, see [Disaster Recovery (DR) Architecture on AWS, Part III: Pilot Light and Warm Standby](https://aws.amazon.com/blogs/architecture/disaster-recovery-dr-architecture-on-aws-part-iii-pilot-light-and-warm-standby/).
@@ -74,6 +72,7 @@ aws dynamodb put-item \
 - Corrected from the official docs: the source says "Region * mode"; the space inside the emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "Region *mode"; the space inside the emphasis marker was moved outside it (MD037).
 - Corrected from the official docs: the source says "with MRSC tables, any recent writes can be replayed"; https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-global-tables/write-to-any-region.html (AWS Prescriptive Guidance, retrieved 2026-12-08) shows "with MREC tables any recent write operations can be replayed any number of times to any secondary Region".
+- Omitted: the paragraph "Eventually consistent reads can go to any replica Regions to achieve lower latencies. Strongly consistent reads must go to the single primary Region." in the *write to one Region* section, because it directly follows the paragraph on MRSC tables and can be read as applying to them, while https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html (retrieved 2026-12-08) states that "Strongly consistent read operations on any MRSC replica always return the latest version of an item."
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the page describes where applications write in a global table, and the donor snippet writes an item to the table in one Region.
 

@@ -42,17 +42,29 @@ When implementing this strategy, keep the following in mind:
 
 For more information about how to use Amazon S3, see the [Amazon Simple Storage Service User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AccessingDynamoDB.html
 
 ```
-dGhpcyB0ZXh0IGlzIGJhc2U2NC1lbmNvZGVk
+aws dynamodb put-item \
+    --table-name Music \
+    --item \
+        '{"Artist": {"S": "No One You Know"}, "SongTitle": {"S": "Call Me Today"}, "AlbumTitle": {"S": "Somewhat Famous"}}' \
+    --return-consumed-capacity TOTAL
+
+aws dynamodb put-item \
+    --table-name Music \
+    --item '{
+        "Artist": {"S": "Acme Band"},
+        "SongTitle": {"S": "Happy Day"},
+        "AlbumTitle": {"S": "Songs About Life"} }' \
+    --return-consumed-capacity TOTAL
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - S3 itself is covered by the aws-s3 skill; this page covers only how DynamoDB items refer to large objects stored there.
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html (retrieved 2026-12-02): the page covers storing large attribute values, including compressing them into a `Binary` attribute, and the donor snippet is an example of a binary attribute value (base64-encoded text).
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AccessingDynamoDB.html (retrieved 2026-12-02): the page recommends the `ReturnConsumedCapacity` parameter when writing items to monitor item sizes, and the donor snippet writes items with `put-item` and `--return-consumed-capacity TOTAL`.
 
 ## Related
 
