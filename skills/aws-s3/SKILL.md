@@ -36,7 +36,7 @@ skills/aws-s3/
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
-    working-with-amazon-s3-files/  # S3 Files（README + 29）
+    working-with-amazon-s3-files/  # S3 Files（README + 36）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
@@ -78,7 +78,7 @@ skills/aws-s3/
 | S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [security-for-s3-tables](references/security-for-s3-tables/README.md) |
 | S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
 | S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
-| S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限 | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
+| S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限、S3 Files Endpoints・ネットワーク経路、課金、ベストプラクティス、クォータ、トラブルシューティング | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
 | S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |

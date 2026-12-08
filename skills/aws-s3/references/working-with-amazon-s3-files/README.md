@@ -31,3 +31,10 @@
 | AWS managed policies for Amazon S3 Files | Learn about AWS managed policies for S3 Files and recent changes to those policies. | [s3-files-security-iam-awsmanpol.md](./s3-files-security-iam-awsmanpol.md) |
 | Control client access to an S3 Files file system | Learn how to use file system policies, IAM identity policies, and network controls to control which clients can access your S3 Files file system and through which access points. | [s3-files-access-point-policy-examples.md](./s3-files-access-point-policy-examples.md) |
 | POSIX permissions in S3 Files | Learn how S3 Files maps POSIX ownership and permissions to S3 object metadata and how to apply metadata to objects uploaded directly to your bucket. | [s3-files-posix-permissions.md](./s3-files-posix-permissions.md) |
+| Connecting to your file system over VPC mount targets and S3 Files Endpoints | Amazon S3 Files provides two network paths to your file system: mount targets and S3 Files Endpoints. | [s3-files-networking.md](./s3-files-networking.md) |
+| Permissions for S3 Files Endpoints | Learn how Amazon S3 Files uses IAM actions and network-path condition keys to authorize access to a file system through S3 Files Endpoints. | [s3-files-networking-endpoint-permissions.md](./s3-files-networking-endpoint-permissions.md) |
+| Policy examples for network access | Review example identity and file system policies that allow or deny access to S3 file systems by network path. | [s3-files-networking-policy-examples.md](./s3-files-networking-policy-examples.md) |
+| How S3 Files is metered | Learn how S3 Files is metered. | [s3-files-metering.md](./s3-files-metering.md) |
+| S3 Files best practices | Learn about best practices for S3 Files. | [s3-files-best-practices.md](./s3-files-best-practices.md) |
+| Unsupported features, limits, and quotas | Learn about unsupported features, limits, and quotas for S3 Files. | [s3-files-quotas.md](./s3-files-quotas.md) |
+| Troubleshooting S3 Files | Learn how to troubleshoot common issues with S3 Files. | [s3-files-troubleshooting.md](./s3-files-troubleshooting.md) |
