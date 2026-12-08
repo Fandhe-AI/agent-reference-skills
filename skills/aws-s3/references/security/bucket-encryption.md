@@ -63,7 +63,7 @@ For more information about using S3 Bucket Keys, see [Using Amazon S3 Bucket Key
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html
 
-```JSON
+```bash
 aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-encryption-configuration '{
     "Rules": [
         {

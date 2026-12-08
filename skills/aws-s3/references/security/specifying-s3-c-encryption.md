@@ -94,7 +94,7 @@ For more information about presigned URLs, see [Download and upload objects with
 
 ### Making requests with SSE-C
 
- At the time of object creation with the REST API, you can specify server-side encryption with customer-provided keys (SSE-C). When you use SSE-C, you must provide encryption key information using the [S3 API headers required for requests to copy source objects encrypted with SSE-C](#s3-api-headers-required-for-requests-to-copy-source-objects-encrypted-with-sse-c). You can use AWS SDK wrapper libraries to add these headers to your request. If you need to, you can make the Amazon S3 REST API calls directly in your application.
+ At the time of object creation with the REST API, you can specify server-side encryption with customer-provided keys (SSE-C). When you use SSE-C, you must provide encryption key information using the [S3 API headers required for SSE-C object encryption and decryption requests](#s3-api-headers-required-for-sse-c-object-encryption-and-decryption-requests). You can use AWS SDK wrapper libraries to add these headers to your request. If you need to, you can make the Amazon S3 REST API calls directly in your application.
 
 > [!IMPORTANT]
 > SSE-C is disabled by default for all new buckets. Before uploading objects with SSE-C, you must enable it by updating your bucket's default encryption configuration. For more information, see [Blocking or unblocking SSE-C for a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html).
@@ -119,6 +119,7 @@ The following Amazon S3 APIs support server-side encryption with customer-provid
 
 ## Notes
 
+- Corrected from the official docs: in "Making requests with SSE-C" the source links to the section for copy-source (`x-amz-copy-source-*`) headers; the link now points to the section for the headers of SSE-C object encryption and decryption requests.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the sections "Using the AWS SDKs to specify SSE-C for PUT, GET, Head, and Copy operations" and "Using the AWS SDKs to specify SSE-C for multipart uploads" (their introductions and the Java and .NET tabs), because every example in them is in a language that this skill does not keep.

@@ -31,6 +31,8 @@ To require dual-layer server-side encryption of all objects in a particular Amaz
 
 ### JSON
 
+Adapted (not in the official docs): `Principal` を特定アカウントの root から `"*"` に変更（本文の「everyone」に合わせ、他アカウントの PutObject も拒否するため）。
+
 ```json
 {
              "Version":"2012-10-17",
@@ -38,9 +40,7 @@ To require dual-layer server-side encryption of all objects in a particular Amaz
              "Statement": [{
                    "Sid": "DenyUnEncryptedObjectUploads",
                    "Effect": "Deny",
-                   "Principal": {
-                       "AWS": "arn:aws:iam::{{111122223333}}:root"
-                   },
+                   "Principal": "*",
                    "Action": "s3:PutObject",
                    "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
                    "Condition": {
@@ -55,6 +55,7 @@ To require dual-layer server-side encryption of all objects in a particular Amaz
 
 ## Notes
 
+- Adapted from the official docs: the source example sets `Principal` to `arn:aws:iam::{{111122223333}}:root`, which limits the Deny to one account although the text says "everyone"; changed to `"*"`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

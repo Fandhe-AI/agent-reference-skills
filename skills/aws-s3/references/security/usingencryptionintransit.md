@@ -31,6 +31,8 @@ You can use the [S3 condition key](https://docs.aws.amazon.com/service-authoriza
 
 **Example bucket policy enforcing TLS 1.3 using the `S3:TlsVersion` condition key**  
 
+Adapted (not in the official docs): `aws:SecureTransport` が false の要求を拒否する `DenyNonHttpsConnections` 文を追加（`s3:TlsVersion` は HTTP 要求では評価されず、条件が成立しないため HTTP が拒否されない）。
+
 ```json
 {
   "Version": "2012-10-17",
@@ -47,6 +49,21 @@ You can use the [S3 condition key](https://docs.aws.amazon.com/service-authoriza
       "Condition": {
         "NumericLessThan": {
           "s3:TlsVersion": "1.3"
+        }
+      }
+    },
+    {
+      "Sid": "DenyNonHttpsConnections",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::{{{{amzn-s3-demo-bucket1}}}}",
+        "arn:aws:s3:::{{{{amzn-s3-demo-bucket1}}}}/*"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
         }
       }
     }
@@ -102,6 +119,7 @@ A virtual private cloud (VPC) endpoint for Amazon S3 is a logical entity within 
 
 ## Notes
 
+- Adapted from the official docs: the TLS 1.3 example only denies when `s3:TlsVersion` is below 1.3, which does not match plain HTTP requests (no TLS version); a `DenyNonHttpsConnections` statement using `aws:SecureTransport` = `false` was added.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/inter-network-traffic-privacy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/inter-network-traffic-privacy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Internetwork traffic privacy" (decision 2026-12-02).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.

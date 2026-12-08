@@ -24,7 +24,7 @@ If your AWS account did not have any SSE-C encrypted objects, then AWS disabled 
 
  **3. Can I disable SSE-C encryption for my buckets?**
 
-Yes. You can disable SSE-C encryption for any bucket by calling the [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html) API operation and specifying the new `BlockedEncryptionTypes` header.
+Yes. You can disable SSE-C encryption for any bucket by calling the [PutBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html) API operation and specifying the new `BlockedEncryptionTypes` parameter.
 
 **4. Can I use SSE-C to encrypt data in my new buckets?**
 
@@ -53,6 +53,7 @@ aws s3api put-bucket-encryption \
 
 ## Notes
 
+- Corrected from the official docs: the source calls `BlockedEncryptionTypes` a header; it is a request body parameter under `ServerSideEncryptionRule` of the `PutBucketEncryption` request, as the example below shows.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-s3-c-encryption-setting-faq.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the `**Example**` label and the `aws s3api create-bucket` / `put-bucket-encryption` example after Question 4, because the commands are not valid (`bucket` and `region` without `--`, `-- bucket` with a space, `\Rules\` and similar without quotes, and JSON that does not parse); the page "Blocking or unblocking SSE-C" shows the working `put-bucket-encryption` form that sets `BlockedEncryptionTypes` to `NONE` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html, retrieved 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/blocking-unblocking-s3-c-encryption-gpb.html (retrieved 2026-12-02): the FAQ explains how to enable SSE-C on a new bucket, and the `put-bucket-encryption` example that sets `BlockedEncryptionTypes` to `NONE` is borrowed from the page "Blocking or unblocking SSE-C" of this skill.

@@ -60,7 +60,7 @@ The following REST upload API operations accept the `x-amz-server-side-encryptio
 - [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html)
 - [Initiate Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadInitiate.html)
 
-When uploading large objects by using the multipart upload API operation, you can specify server-side encryption by adding the `x-amz-server-side-encryption` header to the Initiate Multipart Upload request. When you're copying an existing object, regardless of whether the source object is encrypted or not, the destination object is not encrypted unless you explicitly request server-side encryption.
+When uploading large objects by using the multipart upload API operation, you can specify server-side encryption by adding the `x-amz-server-side-encryption` header to the Initiate Multipart Upload request. When you're copying an existing object, regardless of whether the source object is encrypted or not, the destination object is encrypted with the default encryption configuration of the destination bucket unless you explicitly request server-side encryption.
 
 The response headers of the following REST API operations return the `x-amz-server-side-encryption` header when an object is stored using SSE-S3.
 - [PUT Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.html)
@@ -92,6 +92,7 @@ For examples of setting up encryption using CloudFormation, see [Create a bucket
 
 ## Notes
 
+- Corrected from the official docs: the source says that a copied object is not encrypted unless server-side encryption is requested; the `CopyObject` definition in `references/api/s3/operations-1.md` of this skill states that the destination bucket's default encryption configuration applies.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the section "Using the AWS SDKs" (its introduction and the Java, .NET, PHP and Ruby tabs), because every example in it is in a language that this skill does not keep.

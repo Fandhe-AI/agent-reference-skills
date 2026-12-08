@@ -13,7 +13,7 @@ Amazon S3 Bucket Keys reduce the cost of Amazon S3 server-side encryption with A
 
 ### S3 Bucket Keys for SSE-KMS
 
-Workloads that access millions or billions of objects encrypted with SSE-KMS can generate large volumes of requests to AWS KMS. When you use SSE-KMS to protect your data without an S3 Bucket Key, Amazon S3 uses an individual AWS KMS [data key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys) for every object. In this case, Amazon S3 makes a call to AWS KMS every time a request is made against a KMS-encrypted object. For information about how SSE-KMS works, see [Using server-side encryption with AWS KMS keys (SSE-KMS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
+Workloads that access millions or billions of objects encrypted with SSE-KMS can generate large volumes of requests to AWS KMS. When you use SSE-KMS to protect your data without an S3 Bucket Key, Amazon S3 uses an individual AWS KMS [data key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#data-keys) for every object. In this case, Amazon S3 makes a call to AWS KMS every time a request is made against a KMS-encrypted object. For information about how SSE-KMS works, see [Using server-side encryption with AWS KMS keys (SSE-KMS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
 
 When you configure your bucket to use an S3 Bucket Key for SSE-KMS, AWS generates a short-lived bucket-level key from AWS KMS, then temporarily keeps it in S3. This bucket-level key will create data keys for new objects during its lifecycle. S3 Bucket Keys are used for a limited time period within Amazon S3, reducing the need for S3 to make requests to AWS KMS to complete encryption operations. This reduces traffic from S3 to AWS KMS, allowing you to access AWS KMS-encrypted objects in Amazon S3 at a fraction of the previous cost.
 
@@ -26,17 +26,15 @@ When you configure an S3 Bucket Key, objects that are already in the bucket do n
 
 Amazon S3 will only share an S3 Bucket Key for objects encrypted by the same AWS KMS key. S3 Bucket Keys are compatible with KMS keys created by AWS KMS, [imported key material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html), and [key material backed by custom key stores](https://docs.aws.amazon.com/kms/latest/developerguide/custom-key-store-overview.html).
 
-![AWS KMS generating a bucket key that creates data keys for objects in a bucket.](https://docs.aws.amazon.com/AmazonS3/latest/userguide/images/S3-Bucket-Keys.png)
-
 ### Configuring S3 Bucket Keys
 
 You can configure your bucket to use an S3 Bucket Key for SSE-KMS on new objects through the Amazon S3 console, AWS SDKs, AWS CLI, or REST API. With S3 Bucket Keys enabled on your bucket, objects uploaded with a different specified SSE-KMS key will use their own S3 Bucket Keys. Regardless of your S3 Bucket Key setting, you can include the `x-amz-server-side-encryption-bucket-key-enabled` header with a `true` or `false` value in your request, to override the bucket setting.
 
-Before you configure your bucket to use an S3 Bucket Key, review [Changes to note before enabling an S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-changes).
+Before you configure your bucket to use an S3 Bucket Key, review [Changes to note before enabling an S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html#bucket-key-changes).
 
 #### Configuring an S3 Bucket Key using the Amazon S3 console
 
-When you create a new bucket, you can configure your bucket to use an S3 Bucket Key for SSE-KMS on new objects. You can also configure an existing bucket to use an S3 Bucket Key for SSE-KMS on new objects by updating your bucket properties.
+When you create a new bucket, you can configure your bucket to use an S3 Bucket Key for SSE-KMS on new objects. You can also configure an existing bucket to use an S3 Bucket Key for SSE-KMS on new objects by updating your bucket properties.
 
 For more information, see [Configuring your bucket to use an S3 Bucket Key with SSE-KMS for new objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html).
 
@@ -60,9 +58,9 @@ The following API operations support S3 Bucket Keys for SSE-KMS:
 
 #### Working with CloudFormation
 
-In CloudFormation, the `AWS::S3::Bucket` resource includes an encryption property called `BucketKeyEnabled` that you can use to enable or disable an S3 Bucket Key.
+In CloudFormation, the `AWS::S3::Bucket` resource includes an encryption property called `BucketKeyEnabled` that you can use to enable or disable an S3 Bucket Key.
 
-For more information, see [Using CloudFormation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html#enable-bucket-key-cloudformation).
+For more information, see [Using CloudFormation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html#enable-bucket-key-cloudformation).
 
 ### Changes to note before enabling an S3 Bucket Key
 
@@ -76,7 +74,7 @@ For more information about the encryption context and S3 Bucket Keys, see [Encry
 
 #### CloudTrail events for AWS KMS
 
-After you enable an S3 Bucket Key, your AWS KMS CloudTrail events log your bucket ARN instead of your object ARN. Additionally, you see fewer KMS CloudTrail events for SSE-KMS objects in your logs. Because key material is time-limited in Amazon S3, fewer requests are made to AWS KMS.
+After you enable an S3 Bucket Key, your AWS KMS CloudTrail events log your bucket ARN instead of your object ARN. Additionally, you see fewer KMS CloudTrail events for SSE-KMS objects in your logs. Because key material is time-limited in Amazon S3, fewer requests are made to AWS KMS.
 
 ### Using an S3 Bucket Key with replication
 
@@ -103,20 +101,22 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configu
 
 ```bash
 aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-encryption-configuration '{
-        "Rules": [
-            {
-                "ApplyServerSideEncryptionByDefault": {
-                    "SSEAlgorithm": "aws:kms",
-                    "KMSMasterKeyID": "{{KMS-Key-ARN}}"
-                },
-                "BucketKeyEnabled": true
-            }
-        ]
-    }'
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "aws:kms",
+                    "KMSMasterKeyID": "{{KMS-Key-ARN}}"
+                },
+                "BucketKeyEnabled": true
+            }
+        ]
+    }'
 ```
 
 ## Notes
 
+- Omitted: the diagram image (S3-Bucket-Keys.png), because this skill does not keep images.
+- Corrected from the official docs: the source JSON/CLI example contains U+00A0 (no-break space) characters in its indentation; they were replaced with ASCII spaces so the command can be pasted and run.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html (retrieved 2026-12-02): the page describes how S3 Bucket Keys are configured for default bucket encryption, and the `put-bucket-encryption` example with `BucketKeyEnabled` is borrowed from the page "Configuring an S3 Bucket Key for your bucket" of this skill.
 

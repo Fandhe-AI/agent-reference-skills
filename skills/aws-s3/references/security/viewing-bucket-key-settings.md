@@ -10,7 +10,7 @@ You can view the settings for an S3 Bucket Key at the bucket or object level by 
 
 S3 Bucket Keys decrease request traffic from Amazon S3 to AWS KMS and reduce the cost of server-side encryption using AWS Key Management Service (SSE-KMS). For more information, see [Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
 
-To view the S3 Bucket Key settings for a bucket or an object that has inherited S3 Bucket Key settings from the bucket configuration, you need permission to perform the `s3:GetEncryptionConfiguration` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
+To view the S3 Bucket Key settings for a bucket, you need permission to perform the `s3:GetEncryptionConfiguration` action. To view the S3 Bucket Key status of an object (for example, with `HeadObject`), you need permission to perform the `s3:GetObject` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
 
 ### Using the S3 console
 
@@ -28,7 +28,7 @@ Objects and folders in the same bucket can have different S3 Bucket Key settings
 
 1. Choose **Properties**.
 
-1. In the **Default encryption** section, under **Bucket Key**, you see the S3 Bucket Key setting for your bucket.
+1. In the **Default encryption** section, under **Bucket Key**, you see the S3 Bucket Key setting for your bucket.
 
    If you can’t see the S3 Bucket Key setting, you might not have permission to perform the `s3:GetEncryptionConfiguration` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
 
@@ -67,12 +67,12 @@ For more information, see [head-object](https://awscli.amazonaws.com/v2/document
 ### Using the REST API
 
 **To return bucket-level S3 Bucket Key settings**  
-To return encryption information for a bucket, including the settings for an S3 Bucket Key, use the `GetBucketEncryption` operation. S3 Bucket Key settings are returned in the response body in the `ServerSideEncryptionConfiguration` element with the `BucketKeyEnabled` setting. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon S3 API Reference*.
+To return encryption information for a bucket, including the settings for an S3 Bucket Key, use the `GetBucketEncryption` operation. S3 Bucket Key settings are returned in the response body in the `ServerSideEncryptionConfiguration` element with the `BucketKeyEnabled` setting. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon S3 API Reference*.
 
 **To return object-level settings for an S3 Bucket Key**  
-To return the S3 Bucket Key status for an object, use the `HeadObject` operation. `HeadObject` returns the `x-amz-server-side-encryption-bucket-key-enabled` response header to show whether an S3 Bucket Key is enabled or disabled for the object. For more information, see [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html) in the *Amazon S3 API Reference*.
+To return the S3 Bucket Key status for an object, use the `HeadObject` operation. `HeadObject` returns the `x-amz-server-side-encryption-bucket-key-enabled` response header to show whether an S3 Bucket Key is enabled or disabled for the object. For more information, see [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html) in the *Amazon S3 API Reference*.
 
-The following API operations also return the `x-amz-server-side-encryption-bucket-key-enabled` response header if an S3 Bucket Key is configured for an object:
+The following API operations also return the `x-amz-server-side-encryption-bucket-key-enabled` response header if an S3 Bucket Key is configured for an object:
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
 - [PostObject](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html)
 - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
@@ -84,6 +84,7 @@ The following API operations also return the `x-amz-server-side-encryption-buc
 
 ## Notes
 
+- Corrected from the official docs: the source names only `s3:GetEncryptionConfiguration` for viewing the settings of an object; `HeadObject` requires `s3:GetObject` (see `references/api/s3/operations-1.md` of this skill), so bucket-level and object-level permissions are described separately.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

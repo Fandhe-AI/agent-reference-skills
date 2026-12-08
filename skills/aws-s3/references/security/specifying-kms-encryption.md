@@ -83,7 +83,7 @@ If you specify the `x-amz-server-side-encryption` header with a value of `aws:km
 
 The following REST API operations accept the `x-amz-server-side-encryption`, `x-amz-server-side-encryption-aws-kms-key-id`, and `x-amz-server-side-encryption-context` request headers.
 - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) – When you upload data by using the `PUT` API operation, you can specify these request headers.
-- [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html) – When you copy an object, you have both a source object and a target object. When you pass SSE-KMS headers with the `CopyObject` operation, they're applied only to the target object. When you're copying an existing object, regardless of whether the source object is encrypted or not, the destination object isn't encrypted unless you explicitly request server-side encryption.
+- [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html) – When you copy an object, you have both a source object and a target object. When you pass SSE-KMS headers with the `CopyObject` operation, they're applied only to the target object. When you're copying an existing object, regardless of whether the source object is encrypted or not, the destination object is encrypted with the default encryption configuration of the destination bucket unless you explicitly request server-side encryption.
 - [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html) – When you use a `POST` operation to upload an object, instead of the request headers, you provide the same information in the form fields.
 - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html) – When you upload large objects by using the multipart upload API operation, you can specify these headers. You specify these headers in the `CreateMultipartUpload` request.
 
@@ -119,11 +119,11 @@ You can use the `x-amz-server-side-encryption-aws-kms-key-id` header to specify 
 > [!IMPORTANT]
 > When you use an AWS KMS key for server-side encryption in Amazon S3, you must choose a symmetric encryption KMS key. Amazon S3 supports only symmetric encryption KMS keys. For more information about these keys, see [Symmetric encryption KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#symmetric-cmks) in the *AWS Key Management Service Developer Guide*.
 
-#### S3 Bucket Keys (`x-amz-server-side-encryption-aws-bucket-key-enabled`)
+#### S3 Bucket Keys (`x-amz-server-side-encryption-bucket-key-enabled`)
 
-You can use the `x-amz-server-side-encryption-aws-bucket-key-enabled` request header to enable or disable an S3 Bucket Key at the object level. S3 Bucket Keys reduce your AWS KMS request costs by decreasing the request traffic from Amazon S3 to AWS KMS. For more information, see [Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
+You can use the `x-amz-server-side-encryption-bucket-key-enabled` request header to enable or disable an S3 Bucket Key at the object level. S3 Bucket Keys reduce your AWS KMS request costs by decreasing the request traffic from Amazon S3 to AWS KMS. For more information, see [Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
 
-If you specify the `x-amz-server-side-encryption:aws:kms` header but don't provide the `x-amz-server-side-encryption-aws-bucket-key-enabled` header, your object uses the S3 Bucket Key settings for the destination bucket to encrypt your object. For more information, see [Configuring an S3 Bucket Key at the object level](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html).
+If you specify the `x-amz-server-side-encryption:aws:kms` header but don't provide the `x-amz-server-side-encryption-bucket-key-enabled` header, your object uses the S3 Bucket Key settings for the destination bucket to encrypt your object. For more information, see [Configuring an S3 Bucket Key at the object level](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html).
 
 ### Using the AWS CLI
 
@@ -143,6 +143,8 @@ aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{example-object-key
 
 ## Notes
 
+- Corrected from the official docs: the source names the Bucket Key request header `x-amz-server-side-encryption-aws-bucket-key-enabled`; the `CopyObject` and `PutObject` definitions in `references/api/s3/operations-1.md` of this skill use `x-amz-server-side-encryption-bucket-key-enabled`, which is used here.
+- Corrected from the official docs: the source says that a copied object is not encrypted unless server-side encryption is requested; the `CopyObject` definition in `references/api/s3/operations-1.md` of this skill states that the destination bucket's default encryption configuration applies.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the sentence "You can encrypt an unencrypted object to use SSE-KMS by copying the object back in place." and the `copy-object` example that follows it, because the example uses `--body` and `--bucket` / `--key` twice, uses `--sse` and `--sse-kms-key-id`, and has no `--copy-source`; the `CopySource` (`x-amz-copy-source`) parameter is required by `CopyObject` (see `references/api/s3/operations-1.md` of this skill, from the Smithy model in `aws/api-models-aws` commit `5f67801665323ce243c208079783ed895324e99a`), and the page "Specifying DSSE-KMS" of this guide shows the form with `--copy-source` (https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-dsse-encryption.html, retrieved 2026-12-02).

@@ -169,7 +169,7 @@ When you use SSE-KMS with the optional S3 Bucket Keys feature, the encryption co
 ### Sending requests for AWS KMS encrypted objects
 
 > [!IMPORTANT]
-> All `GET` and `PUT` requests for AWS KMS encrypted objects must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4 (or AWS Signature Version 2).
+> All `GET` and `PUT` requests for AWS KMS encrypted objects must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4.
 
 AWS Signature Version 4 is the process of adding authentication information to AWS requests sent by HTTP. For security, most requests to AWS must be signed with an access key, which consists of an access key ID and secret access key. These two keys are commonly referred to as your security credentials. For more information, see [Authenticating Requests (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) and [Signature Version 4 signing process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
@@ -178,6 +178,7 @@ AWS Signature Version 4 is the process of adding authentication information to A
 
 ## Notes
 
+- Corrected from the official docs: the source allows "AWS Signature Version 4 (or AWS Signature Version 2)" for requests to SSE-KMS objects; requests must use both TLS and AWS Signature Version 4, so the Signature Version 2 mention was removed.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
