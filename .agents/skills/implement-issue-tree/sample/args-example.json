@@ -12,6 +12,7 @@
   },
   "_aggregateChecks": {
     "未指定 / []": "宣言なし。HEAD に required でない check-run があれば G0 は client-only で辞退する",
+    "[{\"name\": \"ci-complete\", \"path\": \".github/workflows/ci.yml\", \"sha\": \"<workflow ファイルの git blob sha>\", \"pinPaths\": [\"scripts/ci-gate.sh\"]}]": "pinPaths は任意。.github/workflows の tree oid の一致に加えて、pinPaths の各パスの oid が HEAD と base で一致するときだけ除く。.github/workflows 配下や宣言した path は書かなくてよい。書いていない依存の変更は検出できない。pinPaths を外した形は次の例",
     "[{\"name\": \"ci-complete\", \"path\": \".github/workflows/ci.yml\", \"sha\": \"<workflow ファイルの git blob sha>\"}]": "全 PR で起動する workflow の集約ジョブ（if: always()）の名前と、その workflow の path・blob sha（git rev-parse origin/main:.github/workflows/ci.yml の値）。人が needs の網羅と if: always() を読んで確かめた版を宣言する。集約が Actions 発行の success で required に Actions 束縛で登録され、HEAD と base の .github/workflows の tree oid が一致し（PR が workflow を変えていない）、blob sha が宣言と一致し、suite の workflow run の path が宣言と一致するときだけ、同じ check suite の check-run を client-only から除く（Issue #1120）。形式不正は起動時エラー"
   },
   "_coveredChecks": {

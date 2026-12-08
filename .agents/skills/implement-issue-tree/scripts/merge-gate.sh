@@ -14,7 +14,7 @@
 #   external --external の App ごと。check-run 全件合格（でなければ checks-not-green）、0 件なら APPROVED 1 件以上かつ他の state 0 件（でなければ external-review-missing）。check-run が合格でも、その App の bot が HEAD に CHANGES_REQUESTED を付けていれば external-review-missing。取得失敗は external-review-missing
 # --org-workflows [{path, sha}]: 宣言があるときだけ、規則が workflows だけで全 workflow が宣言と完全一致・詳細が Organization・active・bypass_actors 空の Organization ruleset を許し、宣言した workflow が HEAD で発行した成功の check-run を client-only から除く（sha の固定は ruleset の強制だけが根拠）。
 #   strict_required_status_checks_policy は読まない（意図的な非要件。ruleset-policy.md）
-# --aggregate-checks [{name, path, sha}, …]: 宣言した集約チェックが HEAD で成立（Actions 発行・最新 attempt が success・同名は全件 success・required に integration_id 15368 で登録）し、HEAD と base の .github/workflows の tree oid が一致（PR が workflow を変えていない）して path の blob sha が sha と一致し、suite の workflow run の path・event・head_sha が合うとき、同じ check_suite の Actions の check-run を client-only から除く。確かめられなければ除かない（references/args-reference.md）
+# --aggregate-checks [{name, path, sha, pinPaths?}, …]: 宣言した集約チェックが HEAD で成立（Actions 発行・最新 attempt が success・同名は全件 success・required に integration_id 15368 で登録）し、HEAD と base の .github/workflows の tree oid が一致（PR が workflow を変えていない。pinPaths の有無にかかわらず必須）して path の blob sha が sha と一致し、suite の workflow run の path・event・head_sha が合うとき、同じ check_suite の Actions の check-run を client-only から除く。確かめられなければ除かない（references/args-reference.md）。任意の pinPaths（coveredChecks と同じ形・lib の cov_pin_ok）は封筒の入力に束縛し、それに加えてその宣言の全パスの HEAD と base の oid（別名 q<i>）が一致することを求め、一致しない（取れない場合を含む）ときはその宣言で除かない
 # --covered-checks [{gate: {app, context}, covers: [...], pinPaths?: [...]}, …]: 宣言した gate が HEAD で成立（App ID が gh api apps/<slug> で取れ、required に {context, integration_id} で登録、
 #   同名の check-run の最新 attempt が全件その App の success、成立した suite が 1〜10 件、.github と pinPaths の oid が base と一致）したとき、covers に一致する同じ App・同じ suite・required に無い check-run を
 #   client-only から除き、checks 段でもその名前を数えない。確かめられなければ除かない（lib/covered-checks-lib.sh。references/args-reference.md）
@@ -141,14 +141,16 @@ if [ -n "${org_workflows}" ]; then
   if [ "$(printf '%s' "${org_workflows}" | jq 'length')" -eq 0 ]; then org_workflows=""; else ow_json=${org_workflows}; fi
 fi
 
-# --aggregate-checks: [{"name": 集約チェック名, "path": ".github/workflows/….yml", "sha": 40 桁 16 進}, …]（0〜10 件・キーはこの 3 つだけ）。全 PR で起動する workflow の集約ジョブの宣言。
-# 受理条件はホストの parseAggregateChecks と同じ（name は --external の context と同じ形・path と sha は --org-workflows と同じ形。同じ name に別の path・sha を重ねた宣言は不可）。
+# --aggregate-checks: [{"name": 集約チェック名, "path": ".github/workflows/….yml", "sha": 40 桁 16 進}, …]（0〜10 件・キーはこの 3 つと任意の pinPaths だけ）。全 PR で起動する workflow の集約ジョブの宣言。
+# 受理条件はホストの parseAggregateChecks と同じ（name は --external の context と同じ形・path と sha は --org-workflows と同じ形。同じ name に別の path・sha・pinPaths を重ねた宣言は不可）。
 # sha はその workflow ファイルの git blob sha。同じ入力表での一致は merge-gate-aggregate-parity.test.mjs が固定する。形式が違えば使い方の誤り。空配列は宣言なしと同じ（入力の束縛にも含めない）。
 ag_json='[]'
 if [ -n "${aggregate_checks}" ]; then
-  printf '%s' "${aggregate_checks}" | jq -e '
+  printf '%s' "${aggregate_checks}" | jq -e "${COV_JQ_DEFS}"'
     type == "array" and length <= 10 and all(.[];
-      type == "object" and (keys | sort) == ["name", "path", "sha"]
+      type == "object" and ((keys | sort) == ["name", "path", "sha"] or (keys | sort) == ["name", "path", "pinPaths", "sha"])
+      and ((has("pinPaths") | not) or ((.pinPaths | type) == "array" and (.pinPaths | length) >= 1 and (.pinPaths | length) <= 10
+        and all(.pinPaths[]; cov_pin_ok) and ((.pinPaths | unique | length) == (.pinPaths | length))))
       and (.name | type) == "string" and (.name | length) >= 1 and (.name | length) <= 255
       and (.name | test("[\\p{Cc}\u2028\u2029]") | not)
       and (.name | test("^[\\t\u000b\\f \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]|[\\t\u000b\\f \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]\\z") | not)
@@ -156,7 +158,7 @@ if [ -n "${aggregate_checks}" ]; then
       and (.path | test("\\A\\.github/workflows/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\\.ya?ml\\z"))
       and (.path | test("(\\A|/)\\.{1,2}(/|\\z)") | not)
       and (.sha | type) == "string" and (.sha | test("\\A[0-9a-f]{40}\\z")))
-    and (group_by(.name) | all(.[]; (map([.path, .sha]) | unique | length) == 1))' >/dev/null 2>&1 || usage "--aggregate-checks の形式が不正"
+    and (group_by(.name) | all(.[]; (map([.path, .sha, .pinPaths]) | unique | length) == 1))' >/dev/null 2>&1 || usage "--aggregate-checks の形式が不正"
   if [ "$(printf '%s' "${aggregate_checks}" | jq 'length')" -eq 0 ]; then aggregate_checks=""; else ag_json=${aggregate_checks}; fi
 fi
 
@@ -435,12 +437,15 @@ AGG_TREES_REPO='repository(owner:$owner,name:$name)'
 AGG_TREES_QUERY="query AggWorkflowTrees(${AGG_TREES_VARS}){${AGG_TREES_REPO}{${AGG_TREES_SEL}}}"
 wf_trees=""
 # gate の宣言（--covered-checks）があるときは、同じ問い合わせに .github（別名 gh・gb）と pinPaths の各パス（p<i>h・p<i>b）の
-# HEAD と base の oid を足す。パスは cov_valid が受けた形（英数字と . _ - を / で区切る）だけで、式の値は -f の変数で渡す
+# HEAD と base の oid を足す。集約の宣言の pinPaths は別名 q<i>h・q<i>b で足し、gate の別名とは共有しない。
+# パスは cov_valid が受けた形（英数字と . _ - を / で区切る）だけで、式の値は -f の変数で渡す
 cov_pins='[]'
 [ "${cov_json}" = '[]' ] || cov_pins=$(printf '%s' "${cov_json}" | jq -c '[.[].pinPaths // [] | .[]] | unique') || stop server-enforcement-missing g0 client-only-fetch 1
+ag_pins='[]'
+[ "${ag_json}" = '[]' ] || ag_pins=$(printf '%s' "${ag_json}" | jq -c '[.[].pinPaths // [] | .[]] | unique') || stop server-enforcement-missing g0 client-only-fetch 1
 # AggWorkflowTrees を 1 回だけ取って wf_trees に置く（2 回目以降は取らない）。取得失敗・想定外のパスは return 1
 fetch_wf_trees() {
-  local q="${AGG_TREES_QUERY}" vars="" sel="" i=0 p
+  local q="${AGG_TREES_QUERY}" vars="" sel="" i=0 j=0 p
   [ -z "${wf_trees}" ] || return 0
   set --
   if [ "${cov_json}" != '[]' ]; then
@@ -456,18 +461,35 @@ fetch_wf_trees() {
       set -- "$@" -f "p${i}h=${HEAD}:${p}" -f "p${i}b=refs/heads/${base}:${p}"
       i=$((i + 1))
     done
+  fi
+  if [ "${ag_pins}" != '[]' ]; then
+    for p in $(printf '%s' "${ag_pins}" | jq -r '.[]'); do
+      case "${p}" in '' | /* | *[!A-Za-z0-9._/-]*) return 1 ;; esac
+      vars="${vars},\$q${j}h:String!,\$q${j}b:String!"
+      sel="${sel} q${j}h:object(expression:\$q${j}h){oid} q${j}b:object(expression:\$q${j}b){oid}"
+      set -- "$@" -f "q${j}h=${HEAD}:${p}" -f "q${j}b=refs/heads/${base}:${p}"
+      j=$((j + 1))
+    done
+  fi
+  if [ "${cov_json}" != '[]' ] || [ "${ag_pins}" != '[]' ]; then
     q="query AggWorkflowTrees(${AGG_TREES_VARS}${vars}){${AGG_TREES_REPO}{${AGG_TREES_SEL}${sel}}}"
   fi
   gh_api graphql -f query="${q}" -F owner="${gql_owner}" -F name="${gql_name}" -f head="${HEAD}:.github/workflows" -f base="refs/heads/${base}:.github/workflows" "$@" || return 1
   wf_trees=${OUT}
 }
 # 集約チェック: 宣言と実測が一致した集約と同じ check_suite の Actions の check-run を除く（宣言なしなら何もしない）。確かめられないものは除かず、client-only として止まる。
-# 実測: (1) check-run の条件（集約が Actions の success で required に束縛）、(2) HEAD と base の .github/workflows の tree oid が一致し、宣言した path の blob sha が宣言の sha と一致、(3) その suite の workflow run の path・event・head_sha
+# 実測: (1) check-run の条件（集約が Actions の success で required に束縛）、(2) HEAD と base の .github/workflows の tree oid が一致し、宣言した path の blob sha が宣言の sha と一致（pinPaths ありの宣言は tree oid に加えて全 pinPaths の oid〔別名 q<i>〕の一致も見る）、(3) その suite の workflow run の path・event・head_sha
 if [ "${ag_json}" != '[]' ]; then
   ag_cands=$(mg_agg_cands "${rsc}" "${runs_flat}" "${ag_json}") || stop server-enforcement-missing g0 client-only-fetch 1
   if [ "$(printf '%s' "${ag_cands}" | jq 'length')" -ge 1 ]; then
     fetch_wf_trees || stop server-enforcement-missing g0 client-only-fetch 1
-    ag_cands=$(mg_agg_pinned "${ag_cands}" "${wf_trees}") || stop server-enforcement-missing g0 client-only-fetch 1
+    ag_pin_arg=""
+    if [ "${ag_pins}" != '[]' ]; then
+      ag_pin_arg=${ag_pins}
+      ag_pin_n=$(printf '%s' "${ag_pins}" | jq 'length') || stop server-enforcement-missing g0 client-only-fetch 1
+      mg_agg_pin_keys "${wf_trees}" "${ag_pin_n}" || stop server-enforcement-missing g0 client-only-fetch 1
+    fi
+    ag_cands=$(mg_agg_pinned "${ag_cands}" "${wf_trees}" "${ag_pin_arg}") || stop server-enforcement-missing g0 client-only-fetch 1
     ag_sids=$(printf '%s' "${ag_cands}" | jq -c '[.[].suites[]] | unique') || stop server-enforcement-missing g0 client-only-fetch 1
     n_ag=$(printf '%s' "${ag_sids}" | jq 'length') || stop server-enforcement-missing g0 client-only-fetch 1
     # 候補が多いときは照会しない（壁時計の上限を守る）。除かないので client-only として止まる
