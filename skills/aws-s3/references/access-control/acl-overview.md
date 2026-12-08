@@ -64,7 +64,7 @@ For information about how to find the canonical user ID for your account, see [F
 You can also look up the canonical user ID of an AWS account by reading the ACL of a bucket or an object to which the AWS account has access permissions. When an individual AWS account is granted permissions by a grant request, a grant entry is added to the ACL with the account's canonical user ID. 
 
 > [!NOTE]
-> If you make your bucket public (not recommended), any unauthenticated user can upload objects to the bucket. These anonymous users don't have an AWS account. When an anonymous user uploads an object to your bucket, Amazon S3 adds a special canonical user ID (`65a011a29cdf8ec533ec3d1ccaae921c`) as the object owner in the ACL. For more information, see [Amazon S3 bucket and object ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html#about-resource-owner).
+> Corrected from the official docs: making a bucket public for reading or listing does not by itself allow anonymous uploads. Unauthenticated users can upload only if you explicitly grant it, either with the `WRITE` permission in the bucket ACL or with a bucket policy that allows `s3:PutObject` (not recommended). If you do grant it, any unauthenticated user can upload objects to the bucket. These anonymous users don't have an AWS account. When an anonymous user uploads an object to your bucket, Amazon S3 adds a special canonical user ID (`65a011a29cdf8ec533ec3d1ccaae921c`) as the object owner in the ACL. For more information, see [Amazon S3 bucket and object ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html#about-resource-owner).
 
 #### Amazon S3 predefined groups
 
@@ -289,6 +289,7 @@ S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to bot
 - Source inconsistency: in the CloudTrail `aclRequired` table the source lists the row `GetObject | A | A | B | Yes | null | Cross-account access granted by bucket policy` twice. The second copy is kept verbatim; comparing it with the server access logs table (`REST.GET.OBJECT | A | B | B | Yes | - | ...`), its Object owner value is probably `B`, not `A`. Not changed because the source is ambiguous.
 - The numbers `1.` to `42.` at the start of the XML lines are the source's line-number display for the sample ACLs; they are not part of the XML.
 - Caution: the second sample ACL and the `public-read`, `public-read-write` and `authenticated-read` canned ACLs grant access to the `AllUsers` / `AuthenticatedUsers` groups, as in the source. They are intentionally public examples; use them only for data meant to be public, and keep Block Public Access enabled for everything else.
+- Corrected from the official docs: the source NOTE says a public bucket lets any unauthenticated user upload. Anonymous uploads require an explicit grant (bucket ACL `WRITE` for the `AllUsers` group, or a bucket policy allowing `s3:PutObject`); read or list access alone does not allow them. See the permissions table on this page (bucket ACL `WRITE` = `s3:PutObject`) and `managing-acls.md`.
 
 ## Related
 

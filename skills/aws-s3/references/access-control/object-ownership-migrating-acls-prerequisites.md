@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-m
 
 ## Signature / Usage
 
-A bucket access control list (ACL) in Amazon S3 is a mechanism that allows you to define granular permissions for individual objects within an S3 bucket, specifying which AWS accounts or groups can access and modify those objects. A majority of modern use cases in Amazon S3 no longer require the use of ACLs. We recommend that you use AWS Identity and Access Management (IAM) and bucket policies to manage access, and to keep ACLs disabled, except in circumstances where you need to control access for each object individually.
+Access control lists (ACLs) in Amazon S3 are a mechanism that allows you to define granular permissions, specifying which AWS accounts or groups can access and modify a resource. A bucket ACL applies to the bucket itself (for example, listing its objects and writing objects to it), while an object ACL applies to an individual object (for example, reading it). A majority of modern use cases in Amazon S3 no longer require the use of ACLs. We recommend that you use AWS Identity and Access Management (IAM) and bucket policies to manage access, and to keep ACLs disabled, except in circumstances where you need to control access for each object individually.
 
 If you have ACLs enabled on your bucket, before you disable ACLs, complete the following prerequisites:
 
@@ -586,6 +586,7 @@ The following example shows the bucket ACL permissions that grant permissions to
 - Caution: this page contains intentionally public or broad examples as in the source: a bucket ACL that grants `READ` to the `AllUsers` group, a `PublicReadGetObject` bucket policy with `"Principal": "*"`, an example policy that requires the `public-read` ACL, and an ElastiCache backup export ACL. Use them only to migrate permissions that you already grant, never as a starting point for new public access.
 - Caution: `aws s3api put-bucket-acl --acl private` replaces all existing grants of the bucket ACL; run it only after the ACL permissions have been migrated to a bucket policy, as the steps in the source do.
 - The canonical user ID `540804c33a284a299d2547575ce1010f2312ef3da9b3a053c8bc45bf233e4353` in the ElastiCache (Redis OSS) example is a published value of the source page, not a credential.
+- Corrected from the official docs: the source intro calls a bucket ACL a way to set permissions for individual objects. A bucket ACL applies to the bucket (list, write objects), an object ACL to an individual object; see the permissions table in `acl-overview.md` and `managing-acls.md`.
 
 ## Related
 
