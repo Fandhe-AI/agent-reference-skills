@@ -11,7 +11,7 @@ This section explains how to configure ACLs through an access point for a genera
 Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
 
 > [!NOTE]
-> ACLs are disabled and no longer affect access permissions to your bucket. Requests to set or update ACLs fail.
+> By default, Object Ownership is set to the Bucket owner enforced setting and all ACLs are disabled. When ACLs are disabled, the bucket owner owns all the objects in the bucket and manages access to data exclusively using access management policies.
 
 ### Using the S3 console
 
@@ -56,7 +56,7 @@ You can use the REST API to configure access permissions through an access point
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-acl-permissions-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-acl-permissions-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-02): the note before the procedures quotes, verbatim, the description of the Bucket owner enforced setting (the default Object Ownership setting) in that page's table of Object Ownership settings.
+- Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-02): the note before the procedures quotes, verbatim, the second and third sentences of that page's first paragraph, which state the default Object Ownership setting (Bucket owner enforced).
 
 ## Related
 

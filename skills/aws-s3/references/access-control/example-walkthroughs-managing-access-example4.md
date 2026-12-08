@@ -30,8 +30,6 @@ The AWS account identified in the trust policy then grants its user permission t
 
 For more information about IAM roles, see [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the *IAM User Guide*. 
 
-1. Account A administrator user attaches a bucket policy granting Account B conditional permission to upload objects.
-
 1. Account A administrator creates an IAM role, establishing trust with Account C, so users in that account can access Account A. The access policy attached to the role limits what user in Account C can do when the user accesses Account A.
 
 1. Account C administrator creates a user and attaches a user policy that allows the user to assume the role.
@@ -96,58 +94,55 @@ For this example, you need three accounts. The following table shows how we refe
 ### Step 1: Do the account A tasks
 
 In this example, Account A is the bucket owner. So user AccountAadmin in Account A will do the following: 
-- Attach a bucket policy that grants the Account B administrator permission to upload objects.
 - Create an IAM role that grants Account C permission to assume the role so it can access objects in the bucket.
 
 #### Step 1.1: Sign in to the AWS Management Console
 
-Using the IAM user Sign-in URL for Account A, first sign in to the AWS Management Console as **AccountAadmin** user. This user will create a bucket and attach a policy to it. 
+Using the IAM user Sign-in URL for Account A, first sign in to the AWS Management Console as **AccountAadmin** user.
 
 #### Step 1.2: Create a bucket and attach a bucket policy
 
-In the Amazon S3 console, do the following:
+The policy grants conditional permission to the Account B administrator permission to upload objects.
 
-1. Attach the following bucket policy. The policy grants conditional permission to the Account B administrator permission to upload objects.
+Update the policy by providing your own values for `{{amzn-s3-demo-bucket1}}`, `{{AccountB-ID}}`, and the `{{CanonicalUserId-of-AWSaccountA-BucketOwner}}`. 
 
-   Update the policy by providing your own values for `{{amzn-s3-demo-bucket1}}`, `{{AccountB-ID}}`, and the `{{CanonicalUserId-of-AWSaccountA-BucketOwner}}`. 
+*JSON*
 
-   *JSON*
+Adapted (not in the official docs): the `Allow` statement `"Sid": "111"` lists `s3:PutObject` and `s3:PutObjectAcl`, because the source's Step 2 upload (omitted here) sets an ACL with `--grant-full-control`; the `AccountBadmin` principals use `{{AccountB-ID}}` instead of `{{111122223333}}`.
 
-   Adapted (not in the official docs): the `Allow` statement `"Sid": "111"` lists `s3:PutObject` and `s3:PutObjectAcl`, because the source's Step 2 upload (omitted here) sets an ACL with `--grant-full-control`; the `AccountBadmin` principals use `{{AccountB-ID}}` instead of `{{111122223333}}`.
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Statement": [
-           {
-               "Sid": "111",
-               "Effect": "Allow",
-               "Principal": {
-                   "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
-               },
-               "Action": [
-                   "s3:PutObject",
-                   "s3:PutObjectAcl"
-               ],
-               "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*"
-           },
-           {
-               "Sid": "112",
-               "Effect": "Deny",
-               "Principal": {
-                   "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
-               },
-               "Action": "s3:PutObject",
-               "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*",
-               "Condition": {
-                   "StringNotEquals": {
-                       "s3:x-amz-grant-full-control": "id={{CanonicalUserId-of-AWSaccountA-BucketOwner}}"
-                   }
-               }
-           }
-       ]
-   }
-   ```
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "111",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
+            },
+            "Action": [
+                "s3:PutObject",
+                "s3:PutObjectAcl"
+            ],
+            "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*"
+        },
+        {
+            "Sid": "112",
+            "Effect": "Deny",
+            "Principal": {
+                "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
+            },
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*",
+            "Condition": {
+                "StringNotEquals": {
+                    "s3:x-amz-grant-full-control": "id={{CanonicalUserId-of-AWSaccountA-BucketOwner}}"
+                }
+            }
+        }
+    ]
+}
+```
 
 #### Step 1.3: Create an IAM role to allow Account C cross-account access in Account A
 
@@ -303,8 +298,6 @@ In the preceding steps, Account A has already created a role, `examplerole`, est
 1. After you're done testing, you can do the following to clean up:
 
    1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/) using Account A credentials, and do the following:
-     - In the Amazon S3 console, remove the bucket policy attached to `{{amzn-s3-demo-bucket1}}`. In the bucket **Properties**, delete the policy in the **Permissions** section. 
-     - If the bucket is created for this exercise, in the Amazon S3 console, delete the objects and then delete the bucket. 
      - In the [IAM Console](https://console.aws.amazon.com/iam/), remove the `examplerole` you created in Account A. For step-by-step instructions, see [Deleting an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_deleting) in the *IAM User Guide*. 
      - In the [IAM Console](https://console.aws.amazon.com/iam/), remove the **AccountAadmin** user.
 
@@ -316,6 +309,7 @@ In the preceding steps, Account A has already created a role, `examplerole`, est
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the ACL-dependent part of the walkthrough: the "Create a bucket" item of the Step 1 summary and item 1 of "Step 1.2" (create the bucket), "Step 2: Do the Account B tasks" (`put-object` with `--grant-full-control`) and "Step 3.2: Assume role (examplerole) and access objects" (the `assume-role`, `get-object` and `get-object-acl` checks). New general purpose buckets use the Bucket owner enforced Object Ownership setting by default, which disables ACLs (https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html, retrieved 2026-12-08), and the source's bucket creation step has no setting that changes it, so the ACL steps cannot be completed as written.
+- Omitted: the bucket-dependent steps that remain after the omission above, because the bucket they use is not created: the bucket policy items of the walkthrough summary and of the "Step 1" task list, the sentence "In the Amazon S3 console, do the following:" and the instruction "Attach the following bucket policy." in "Step 1.2" (the policy and the sentences that describe it are kept as an example), the sentence in "Step 1.1" saying that the user will create a bucket and attach a policy, and the two "Step 4: Clean up" items that remove the bucket policy and delete the bucket.
 - Omitted: the summary items for the Account B upload with full-control permission and for the Account C user accessing objects, because the steps they describe are omitted.
 - Adapted (not in the official docs): the source uses the same `{{111122223333}}` placeholder for principals and resources in Account A, Account B and Account C; the policies use `{{AccountA-ID}}`, `{{AccountB-ID}}` and `{{AccountC-ID}}` so that each account is named as in the walkthrough's account table (the text above the role-ARN policy says "You must update the policy by providing the `{{AccountA-ID}}`").
 - Adapted from the official docs: in the first bucket policy, the `Allow` statement `"Sid": "111"` grants `"s3:PutObject"` in the source; changed to `s3:PutObject` and `s3:PutObjectAcl` because https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states that to change the ACL of a `PutObject` request you must have `s3:PutObjectAcl`.

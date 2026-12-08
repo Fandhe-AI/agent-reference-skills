@@ -17,11 +17,7 @@ If the bucket owner applies the bucket owner enforced setting for S3 Object Owne
 > S3 Object Ownership is an Amazon S3 bucket-level setting that you can use to both control ownership of the objects that are uploaded to your bucket and to disable or enable ACLs. By default, Object Ownership is set to the Bucket owner enforced setting, and all ACLs are disabled. When ACLs are disabled, the bucket owner owns all the objects in the bucket and manages access to them exclusively by using access-management policies.
 > A majority of modern use cases in Amazon S3 no longer require the use of ACLs. We recommend that you keep ACLs disabled, except in circumstances where you need to control access for each object individually. With ACLs disabled, you can use policies to control access to all objects in your bucket, regardless of who uploaded the objects to your bucket. For more information, see [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html).
 
-In this example, we assume the bucket owner has not applied the bucket owner enforced setting for Object Ownership. The bucket owner delegates permission to users in its own account. The following is a summary of the walkthrough steps:
-
-1. Account A administrator user attaches a bucket policy with two statements.
-   - Allow cross-account permission to Account B to upload objects.
-   - Allow a user in its own account to access objects in the bucket.
+In this example, we assume the bucket owner has not applied the bucket owner enforced setting for Object Ownership. The bucket owner delegates permission to users in its own account.
 
 For this example, you need two accounts. The following table shows how we refer to these accounts and the administrator users in these accounts. In this walkthrough, you don't use the account root user credentials, according to the recommended IAM guidelines. For more information, see [About using an administrator user to create resources and grant permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.html#about-using-root-credentials). Instead, you create an administrator in each account and use those credentials in creating resources and granting them permissions.
 
@@ -54,7 +50,7 @@ Perform the following steps for Account A:
 
 #### Step 1.1: Sign in to the console
 
-Using the IAM user sign-in URL for Account A, sign in to the AWS Management Console as **AccountAadmin** user. This user will create a bucket and attach a policy to it. 
+Using the IAM user sign-in URL for Account A, sign in to the AWS Management Console as **AccountAadmin** user.
 
 #### Step 1.2: Create a bucket and user, and add a bucket policy to grant user permissions
 
@@ -64,57 +60,53 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
 
 1. Note the user Dave credentials. 
 
-1. In the Amazon S3 console, attach the following bucket policy to `{{amzn-s3-demo-bucket1}}` bucket. For instructions, see [Adding a bucket policy by using the Amazon S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html). Follow the steps to add a bucket policy. For information about how to find account IDs, see [Finding your AWS account ID](https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html#FindingYourAccountIdentifiers). 
+The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions. The policy also grants user `Dave` the `s3:GetObject` permission. 
 
-   The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions. The policy also grants user `Dave` the `s3:GetObject` permission. 
+*JSON*
 
-   *JSON*
+Adapted (not in the official docs): the Account B principal uses `{{AccountB-ID}}` and user Dave's ARN uses `{{AccountA-ID}}` instead of the same `{{111122223333}}` placeholder.
 
-   Adapted (not in the official docs): the Account B principal uses `{{AccountB-ID}}` and user Dave's ARN uses `{{AccountA-ID}}` instead of the same `{{111122223333}}` placeholder.
-
-   ```json
-   {
-       "Version":"2012-10-17",
-       "Statement": [
-           {
-               "Sid": "Statement1",
-               "Effect": "Allow",
-               "Principal": {
-                   "AWS": "arn:aws:iam::{{AccountB-ID}}:root"
-               },
-               "Action": [
-                   "s3:PutObject",
-                   "s3:ListBucket"
-               ],
-               "Resource": [
-                   "arn:aws:s3:::amzn-s3-demo-bucket1/*",
-                   "arn:aws:s3:::amzn-s3-demo-bucket1"
-               ]
-           },
-           {
-               "Sid": "Statement3",
-               "Effect": "Allow",
-               "Principal": {
-                   "AWS": "arn:aws:iam::{{AccountA-ID}}:user/Dave"
-               },
-               "Action": [
-                   "s3:GetObject"
-               ],
-               "Resource": [
-                   "arn:aws:s3:::amzn-s3-demo-bucket1/*"
-               ]
-           }
-       ]
-   }
-   ```
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Statement1",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{{AccountB-ID}}:root"
+            },
+            "Action": [
+                "s3:PutObject",
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::amzn-s3-demo-bucket1/*",
+                "arn:aws:s3:::amzn-s3-demo-bucket1"
+            ]
+        },
+        {
+            "Sid": "Statement3",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::{{AccountA-ID}}:user/Dave"
+            },
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::amzn-s3-demo-bucket1/*"
+            ]
+        }
+    ]
+}
+```
 
 ### Step 4: Clean up
 
 1. After you're done testing, you can do the following to clean up:
 
    1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/) using Account A credentials, and do the following:
-     - In the Amazon S3 console, remove the bucket policy attached to {{amzn-s3-demo-bucket1}}. In the bucket **Properties**, delete the policy in the **Permissions** section. 
-     - If the bucket is created for this exercise, in the Amazon S3 console, delete the objects and then delete the bucket. 
      - In the [IAM Console](https://console.aws.amazon.com/iam/), remove the **AccountAadmin** user. For step-by-step instructions, see [Deleting an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_deleting) in the *IAM User Guide*.
 
 1. Sign in to the [AWS Management Console](https://console.aws.amazon.com/) using Account B credentials. In the [IAM Console](https://console.aws.amazon.com/iam/), delete the user **AccountBadmin**.
@@ -125,7 +117,8 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the ACL-dependent part of the walkthrough: item 1 of "Step 1.2" (create the bucket), "Step 2: Do the Account B tasks" (`put-object` and `put-object-acl`) and "Step 3: Test permissions" (Dave's `get-object`). New general purpose buckets use the Bucket owner enforced Object Ownership setting by default, which disables ACLs (https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html, retrieved 2026-12-08), and the source's bucket creation step has no setting that changes it, so the ACL steps cannot be completed as written.
-- Omitted: the summary items for uploading the object, updating the object ACL and verifying access, and the paragraph saying that the walkthrough verifies permissions with the command line tools, because the steps they describe are omitted.
+- Omitted: the bucket-dependent steps that remain after the omission above, because the bucket they use is not created: the instruction in item 3 of "Step 1.2" to attach the bucket policy (the policy and the sentence that describes it are kept as an example), the sentence in "Step 1.1" saying that the user will create a bucket and attach a policy, and the two "Step 4: Clean up" items that remove the bucket policy and delete the bucket.
+- Omitted: the summary of the walkthrough steps (the bucket policy item and the sentence that introduces it), the summary items for uploading the object, updating the object ACL and verifying access, and the paragraph saying that the walkthrough verifies permissions with the command line tools, because the steps they describe are omitted.
 - Omitted: the paragraph that begins "A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account." https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
 - Corrected from the official docs: the source uses the same placeholder `{{111122223333}}` for the Account B principal (`Statement1`) and for Account A's user Dave (`Statement3`). The walkthrough's account table and text ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions"; Dave is a user created in Account A) show these are different accounts, so the placeholders are now `{{AccountB-ID}}` and `{{AccountA-ID}}`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
