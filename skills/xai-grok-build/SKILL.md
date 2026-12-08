@@ -18,7 +18,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 
 - 出典: `docs.grok.com/build` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin。`source:` は `https://docs.grok.com/build/<path>` 形式
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
-- Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.4.1（Nov 17, 2026）の記載がある（`sdk-api` は後続 PR で投入）
+- Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.4.1（Nov 17, 2026）の記載がある
 - Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（`agent-sdk` は後続 PR で投入）
 
 ## 収録範囲と対象外
@@ -63,6 +63,8 @@ skills/xai-grok-build/
       README.md
     origin/               # 33 ページ: Origin (Git ホスティング)・origin CLI・Origin API・MCP・apps
       README.md
+    sdk-api/              # 26 / 32 ページを投入済み（残りは分割 PR で順次追加中。投入済みのページは README.md を参照）
+      README.md
     security/             # 9 ページ: API keys・OAuth applications・workload identity・trusted issuers・network controls
       README.md
     terminal-features/    # 19 ページ: hooks・MCP・skills・subagents・sandbox・permissions・worktrees・sessions・Remote Control
@@ -95,6 +97,8 @@ skills/xai-grok-build/
 | self-hosted worker / pool の構築・Kubernetes・network recipes・secrets を知りたい | cloud-agents | [references/cloud-agents/README.md](references/cloud-agents/README.md) |
 | Bugbot のコードレビュー設定・rules・autofix・API・料金を知りたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
 | security review・vulnerability remediation・approval agents・rollouts・evals を使いたい | code-review | [references/code-review/README.md](references/code-review/README.md) |
+| Grok Build SDK (`@cursor/sdk` / `cursor-sdk`) の create agent・runs・stream events・tools を使いたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | sdk-api | [references/sdk-api/README.md](references/sdk-api/README.md) |
+| API 概要・レート制限、Extension API (`vscode.cursor`)、`permissions.json`・`sandbox.json`・plugins・third-party hooks・deeplinks・`.cursorignore`・keyboard shortcuts の reference を引きたい（一部のページは後続 PR で投入。索引に無いページは公式 docs https://docs.grok.com/build を引く） | sdk-api | [references/sdk-api/README.md](references/sdk-api/README.md) |
 | Organization 管理・Admin API・Analytics API・SSO / SCIM・billing groups・pricing を知りたい | account | [references/account/README.md](references/account/README.md) |
 | 企業向けの IAM・network 設定・MDM 配布・OpenTelemetry export・audit log・privacy を設定したい | enterprise | [references/enterprise/README.md](references/enterprise/README.md) |
 | API keys・OAuth applications・workload identity・trusted issuers・sessions のセキュリティを知りたい | security | [references/security/README.md](references/security/README.md) |
@@ -103,4 +107,6 @@ skills/xai-grok-build/
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `agent-sdk`・`sdk-api`・`samples`・`scripts`。
+分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `agent-sdk`・`samples`・`scripts`。
+
+次のカテゴリは一部のページだけを投入済み（索引に無いページは公式 docs を引く）: `sdk-api`。
