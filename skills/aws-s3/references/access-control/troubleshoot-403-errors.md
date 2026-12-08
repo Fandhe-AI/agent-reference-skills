@@ -256,7 +256,7 @@ The four settings provided by Amazon S3 Block Public Access are as follows:
   ```
   An error occurred (AccessDenied) when calling the CopyObject operation: 
   User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}} is not authorized to 
-  perform: s3:CopyObject on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/{{object-name}}" 
+  perform: s3:PutObject on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/{{object-name}}" 
   because public ACLs are prevented by the BlockPublicAcls setting in S3 Block Public Access.
   ```
 - `IgnorePublicAcls` – The `IgnorePublicAcls` setting causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains. If your request's permission is granted only by a public ACL, then the `IgnorePublicAcls` setting rejects the request.
@@ -543,6 +543,7 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 
 ## Notes
 
+- Corrected from the official docs: the source error example names `s3:CopyObject`, which is not an IAM action (`CopyObject` is an API operation). It is authorized by `s3:GetObject` on the source and `s3:PutObject` on the destination (see using-with-s3-policy-actions.md), so the example uses `s3:PutObject`, the destination-side action that the public ACL denial applies to.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "Ensure your bucket policy includes permissions for your CloudFront distribution's Origin Access Identity (OAI) or Origin Access Control (OAC)"; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) shows that an S3 bucket configured as a website endpoint must be set up as a custom origin and that an origin access control origin must be a regular S3 bucket, not a website endpoint.
 - Source inconsistency: in "CloudFront distribution access" the source tells you to use the S3 website endpoint format as the origin domain name and also to check the bucket policy for the distribution's OAI or OAC; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) states that "If your origin is an Amazon S3 bucket configured as a website endpoint, you must set it up with CloudFront as a custom origin. That means you can't use OAC (or OAI)." Treat the two cases separately: with a website endpoint (custom origin) the objects must be readable by the website endpoint's public access settings and the bucket policy cannot name an OAI or OAC; with the REST API endpoint (S3 origin) the bucket policy can grant `s3:GetObject` to the distribution's OAC or OAI.

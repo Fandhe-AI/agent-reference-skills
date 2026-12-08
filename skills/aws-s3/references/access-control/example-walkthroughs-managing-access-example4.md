@@ -132,7 +132,7 @@ In the Amazon S3 console, do the following:
                "Sid": "111",
                "Effect": "Allow",
                "Principal": {
-                   "AWS": "arn:aws:iam::{{111122223333}}:user/AccountBadmin"
+                   "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
                },
                "Action": [
                    "s3:PutObject",
@@ -144,7 +144,7 @@ In the Amazon S3 console, do the following:
                "Sid": "112",
                "Effect": "Deny",
                "Principal": {
-                   "AWS": "arn:aws:iam::{{111122223333}}:user/AccountBadmin"
+                   "AWS": "arn:aws:iam::{{AccountB-ID}}:user/AccountBadmin"
                },
                "Action": "s3:PutObject",
                "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*",
@@ -231,7 +231,7 @@ In the [IAM Console](https://console.aws.amazon.com/iam/), create an IAM role (*
                "Sid": "",
                "Effect": "Allow",
                "Principal": {
-                   "AWS": "arn:aws:iam::{{111122223333}}:root"
+                   "AWS": "arn:aws:iam::{{AccountC-ID}}:root"
                },
                "Action": "sts:AssumeRole"
            }
@@ -300,7 +300,7 @@ In the preceding steps, Account A has already created a role, `examplerole`, est
                   "Action": [
                       "sts:AssumeRole"
                   ],
-                  "Resource": "arn:aws:iam::{{111122223333}}:role/examplerole"
+                  "Resource": "arn:aws:iam::{{AccountA-ID}}:role/examplerole"
               }
           ]
       }
