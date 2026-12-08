@@ -58,16 +58,12 @@ The following CLI example shows you how to delete tags from an access point by u
 
 **Request:**
 
+Adapted (not in the official docs): the ARN uses the valid `arn:aws:s3:<Region>:<Account>:accesspoint/<name>` form from the Service Authorization Reference (`references/iam-actions/s3-2.md`).
+
 ```bash
 aws s3control untag-resource \
 --account-id {{111122223333}} \
---resource-arn arn:aws::s3:{{region}}:{{444455556666}}:access-point/{{{{my-access-point}}}} \
---tag-keys "tagkey1" "tagkey2"
-
-
-  aws s3control untag-resource \
---account-id {{111122223333}} \
---resource-arn arn:aws::s3:{{region}}:{{444455556666}}:accesspoint{{{{my-access-point}}}}/* \
+--resource-arn arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}} \
 --tag-keys "{{key1}}" "{{key2}}"
 ```
 
@@ -91,7 +87,7 @@ aws s3control untag-resource \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". Use that form when adapting the examples.
+- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
 - The `untag-resource` example removes the tags named in `--tag-keys` from the resource; keep the `--account-id`, `--resource-arn` and `--tag-keys` targets when adapting it.
 
 ## Related

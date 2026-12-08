@@ -51,10 +51,12 @@ The following CLI example shows you how to view tags applied to an access point.
 
 **Request:**
 
+Adapted (not in the official docs): the ARN uses the valid `arn:aws:s3:<Region>:<Account>:accesspoint/<name>` form from the Service Authorization Reference (`references/iam-actions/s3-2.md`).
+
 ```bash
 aws s3control list-tags-for-resource \
 --account-id {{111122223333}} \
---resource-arn arn:aws::s3:{{region}}:{{444455556666}}:bucket/prefix--{{use1-az4}}--x-s3 \
+--resource-arn arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}
 ```
 
 **Response - tags present:**
@@ -90,7 +92,7 @@ aws s3control list-tags-for-resource \
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". Use that form when adapting the examples.
+- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
 - Caution: the `list-tags-for-resource` example in the source uses a resource ARN of the form `bucket/prefix--{{use1-az4}}--x-s3` (a directory bucket) although the page is about tags of an access point; replace it with the access point ARN when adapting it.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->

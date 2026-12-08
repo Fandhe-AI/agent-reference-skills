@@ -52,7 +52,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-
 ```
 aws s3control get-data-access \
 --account-id {{111122223333}} \
---target {{s3://{{amzn-s3-demo-bucket}}/prefixA*}} \{{}}
+--target {{s3://{{amzn-s3-demo-bucket}}/prefixA*}} \
 --permission {{READ}} \
 --privilege Default \
 --region {{us-east-2}}

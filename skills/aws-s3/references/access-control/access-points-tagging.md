@@ -79,7 +79,7 @@ In this IAM policy, IAM principals (users or roles) can modify tags on an access
       "Action": [
         "s3:TagResource"
       ],
-      "Resource": "arn:aws::s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+      "Resource": "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
       "Condition": {
         "StringEquals": {
           "aws:ResourceTag/project": "${aws:PrincipalTag/project}"
@@ -110,7 +110,10 @@ In this IAM policy, the condition statement allows access to the bucket's data i
       "Sid": "AllowAccessToSpecificAccessPoint",
       "Effect": "Allow",
       "Action": "*",
-      "Resource": "arn:aws::s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+      "Resource": [
+        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}/object/*"
+      ],
       "Condition": {
         "StringEquals": {
           "s3:AccessPointTag/Environment": "Production"
@@ -135,7 +138,10 @@ If you use a delegate bucket policy, you can use an IAM policy like the followin
       "Sid": "AllowAccessToSpecificAccessPoint",
       "Effect": "Allow",
       "Action": "*",
-      "Resource": "arn:aws::s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+      "Resource": [
+        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
+        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}/object/*"
+      ],
       "Condition": {
         "StringEquals": {
           "s3:AccessPointTag/Environment": "Production"
@@ -148,12 +154,13 @@ If you use a delegate bucket policy, you can use an IAM policy like the followin
 
 ### Working with tags for access points for general purpose buckets
 
-You can add or manage tags for access points using the Amazon S3 Console, the AWS Command Line Interface (CLI), the AWS SDKs, or using the S3 APIs: [TagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html), [UntagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html), and [ListTagsForResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListTagsForResource.html). For more information, see:
+You can add or manage tags for access points using the Amazon S3 Console, the AWS Command Line Interface (CLI), the AWS SDKs, or using the S3 APIs: [TagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html), [UntagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html), and [ListTagsForResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListTagsForResource.html).
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". Use that form when adapting the examples.
+- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
+- Adapted: the two `s3:AccessPointTag` examples in the source list only the access point ARN as the `Resource`; data actions such as `s3:GetObject` and `s3:PutObject` are evaluated against `accesspoint/<name>/object/<key>` (Service Authorization Reference, `references/iam-actions/s3-2.md`), so the `/object/*` ARN is added to make the examples allow the data access they describe.
 - Caution: the examples use `"Action": "*"` (two policies) and `"Resource": "*"` (one policy). They are intentionally broad examples limited by conditions on tags; for real use, narrow the actions and resources.
 
 ## Related

@@ -33,7 +33,7 @@ Request:
 ```
 aws s3control list-caller-access-grants \
 --account-id {{111122223333}} \
---region {{us-east-2}}
+--region {{us-east-2}} \
 --max-results 5
 ```
 Response:
@@ -55,7 +55,7 @@ Response:
 		{
 			"Permission": "READWRITE",
 			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}{{sub-prefix3/}}*",
-			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-ssoins-{{1234567890abcdef/apl-abcd1234a1b2c3d}}"
+			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
 		}
 	]
 }
@@ -68,8 +68,8 @@ Request:
 ```
 aws s3control list-caller-access-grants \
 --account-id {{111122223333}} \
---region {{us-east-2}}
---grant-scope "{{s3://{{amzn-s3-demo-bucket}}}}""
+--region {{us-east-2}} \
+--grant-scope "{{s3://{{amzn-s3-demo-bucket}}}}" \
 --max-results 1000
 ```
 Response:
@@ -86,7 +86,7 @@ Response:
 		{
 			"Permission": "READ",
 			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}*",
-			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-ssoins-{{1234567890abcdef/apl-abcd1234a1b2c3d}}"
+			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
 		}
 	]
 }

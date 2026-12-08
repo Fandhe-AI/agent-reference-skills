@@ -40,9 +40,13 @@ Response:
 
 ```
 {
-    "AccessGrantsInstanceArn": "arn:aws:s3:{{us-east-2}}: {{111122223333}}:access-grants/default",
-    "AccessGrantsInstanceId": "default",
-    "CreatedAt": "{{2023-05-31T17:54:07.893000+00:00}}"
+    "AccessGrantsInstancesList": [
+        {
+            "AccessGrantsInstanceArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default",
+            "AccessGrantsInstanceId": "default",
+            "CreatedAt": "{{2023-05-31T17:54:07.893000+00:00}}"
+        }
+    ]
 }
 ```
 

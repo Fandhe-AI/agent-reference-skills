@@ -113,7 +113,7 @@ To use the following example command, replace `{{1234567890abcdef}}` with the ID
 
 ```
 aws sso-admin create-application \
- --instance-arn "arn:aws:sso:::instance/ssoins-ssoins-{{1234567890abcdef}}" \
+ --instance-arn "arn:aws:sso:::instance/ssoins-{{1234567890abcdef}}" \
  --application-provider-arn "arn:aws:sso::aws:applicationProvider/{{custom}}" \
  --name {{MyDataApplication}}
 ```
@@ -122,7 +122,7 @@ Response:
 
 ```
 {
-   "ApplicationArn": "arn:aws:sso::{{123456789012}}:application/ssoins-ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
+   "ApplicationArn": "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
 }
 ```
 
@@ -201,9 +201,9 @@ Run the following example command. To use this command, replace `{{111122223333}
 
 ```
 aws sso-admin put-application-grant \
-  --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
+  --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
   --grant-type "urn:ietf:params:oauth:grant-type:jwt-bearer" \
-  --grant file://{{./grant.json}} \
+  --grant file://{{./grant.json}}
 ```
 
 This command sets the trusted token issuer with configuration settings to trust the audience in the `grant.json` file and link this audience with the application created in the first step for exchanging tokens of the type `jwt-bearer`. The string `urn:ietf:params:oauth:grant-type:jwt-bearer` is not an arbitrary string. It is a registered namespace in OAuth JSON Web Token (JWT) assertion profiles. You can find more information about this namespace in [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523).
@@ -212,7 +212,7 @@ Next, use the following command to set up which scopes the trusted token issuer 
 
 ```
 aws sso-admin put-application-access-scope \
-  --application-arn "arn:aws:sso::{{111122223333}}:application/ssoins-ssoins-{{111122223333abcdef/apl-abcd1234a1b2c3d}}" \
+  --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
   --scope "s3:access_grants:read_write"
 ```
 
@@ -248,16 +248,16 @@ To attach the policy to the IAM Identity Center application, run the following c
 
 ```
 aws sso-admin put-application-authentication-method \
-   --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
+   --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
    --authentication-method-type {{IAM}} \
    --authentication-method file://./{{authentication-method.json}}
 ```
 
 This completes the configuration settings for using S3 Access Grants with directory users through a web application. You can test this setup directly in the application or you can call the `CreateTokenWithIAM` API operation by using the following command from an allowed IAM role in the IAM Identity Center application policy:
 
-```json
+```
 aws sso-oidc create-token-with-iam \
-   --client-id "arn:aws:sso::{{123456789012}}:application/ssoins-ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"  \
+   --client-id "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"  \
    --grant-type urn:ietf:params:oauth:grant-type:jwt-bearer \
    --assertion {{IdToken}}
 ```
@@ -317,7 +317,7 @@ You can now use the credentials received from this call to invoke the `s3:GetDat
 
 ### Which grants match each sign-in type
 
-When an application calls `GetDataAccess`, S3 Access Grants checks every grant that could match the caller. This includes grants for the IAM role, the user, the user's groups, and the user's attributes. For a user, S3 Access Grants checks grants that use the user name and grants that use the IAM Identity Center user ID. For a group, S3 Access Grants checks grants that use the group's display name and grants that use the IAM Identity Center group ID. If a user signs in through IAM federation, grants that use an IAM Identity Center ID and all group grants match only when your IAM identity provider is linked to an IAM Identity Center directory. If more than one grant matches, the credentials are limited to the most restrictive grant. For examples, see [Request access to Amazon S3 data through S3 Access Grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html). The following table shows which grants match for each sign-in type.
+When an application calls `GetDataAccess`, S3 Access Grants checks every grant that could match the caller. This includes grants for the IAM role, the user, the user's groups, and the user's attributes. For a user, S3 Access Grants checks grants that use the user name and grants that use the IAM Identity Center user ID. For a group, S3 Access Grants checks grants that use the group's display name and grants that use the IAM Identity Center group ID. If a user signs in through IAM federation, grants that use an IAM Identity Center ID and all group grants match only when your IAM identity provider is linked to an IAM Identity Center directory. If more than one grant matches, `GetDataAccess` picks the grant whose scope is closest to the target; when the scopes tie, the order of preference is user, group, attribute, then IAM. For examples, see [Request access to Amazon S3 data through S3 Access Grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html). The following table shows which grants match for each sign-in type.
 
 **Grants that match each sign-in type**
 

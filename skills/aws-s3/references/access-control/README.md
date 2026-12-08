@@ -45,12 +45,12 @@
 | Upload an object through an access point for a general purpose bucket | This section explains how to upload an object through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [put-object-ap.md](./put-object-ap.md) |
 | Add a tag-set through an access point for a general purpose bucket | This section explains how to add a tag-set through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [add-tag-set-ap.md](./add-tag-set-ap.md) |
 | Delete an object through an access point for a general purpose bucket | This section explains how to delete an object through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. | [delete-object-ap.md](./delete-object-ap.md) |
-| Using tags with S3 Access Points for general purpose buckets |  | [access-points-tagging.md](./access-points-tagging.md) |
+| Using tags with S3 Access Points for general purpose buckets | Learn how to use tags with S3 Access Points for general purpose buckets. | [access-points-tagging.md](./access-points-tagging.md) |
 | Creating access points with tags | Learn how to create an access point with tags. | [access-points-create-tag.md](./access-points-create-tag.md) |
 | Adding a tag to an access point | Learn how to add a tag to an existing access point. | [access-points-tag-add.md](./access-points-tag-add.md) |
 | Viewing access point tags | Learn how to view the tags of an existing access point. | [access-points-tag-view.md](./access-points-tag-view.md) |
 | Deleting a tag from an access point | Learn how to delete a tag from an existing access point. | [access-points-tag-delete.md](./access-points-tag-delete.md) |
-| Managing access with S3 Access Grants |  | [access-grants.md](./access-grants.md) |
+| Managing access with S3 Access Grants | Learn how to use S3 Access Grants to manage access to your S3 data. | [access-grants.md](./access-grants.md) |
 | S3 Access Grants concepts | Learn about Amazon S3 Access Grants concepts and how S3 Access Grants works. | [access-grants-concepts.md](./access-grants-concepts.md) |
 | S3 Access Grants and corporate directory identities | Learn how Amazon S3 Access Grants supports using corporate directory identities to grant access to your S3 data. | [access-grants-directory-ids.md](./access-grants-directory-ids.md) |
 | Getting started with S3 Access Grants | Learn how to get started with Amazon S3 Access Grants. | [access-grants-get-started.md](./access-grants-get-started.md) |
