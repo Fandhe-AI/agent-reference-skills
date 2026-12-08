@@ -24,5 +24,5 @@ grok
 
 ## Related
 
-- [Terminal UI overview](https://docs.grok.com/build/overview)
-- [What's new: the new Grok Build CLI](https://docs.grok.com/build/whats-new)
+- [Terminal UI overview](./overview.md)
+- [What's new: the new Grok Build CLI](./whats-new.md)

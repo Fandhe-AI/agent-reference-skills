@@ -42,9 +42,9 @@ claude-opus-5-5-fast
 - Pricing: third-party model, billed from prepaid credit on The X Subscription; on legacy plans it draws from the Other Models pool. $4/M input and $20/M output, down from $5 and $25 for Opus 5; cache reads $0.20/M (0.05x the input rate, down from 0.10x on Opus 5). A **Fast mode** tier is available at launch (on legacy request-based plans it requires Max Mode). Regional and US-only endpoints are priced 10% higher ($4.40/M input and $22/M output). There is no separate long-context multiplier; context windows up to 1M tokens use the same rates.
 - Distinct from Claude Code (the Anthropic CLI product); this page describes the model as offered in Grok Build. The source text still contains Cursor names (CursorBench).
 - Source: https://docs.grok.com/build/agents-window/models/claude-opus-5-5 (retrieved 2026-12-07)
-- See also: Subagents (https://docs.grok.com/build/agents-window/subagents)
 
 ## Related
 
 - [Models and pricing](./models-and-pricing.md)
 - [Claude Sonnet 5.5](./claude-sonnet-5-5.md)
+- [Subagents](./subagents.md)

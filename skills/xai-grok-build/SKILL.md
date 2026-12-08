@@ -73,6 +73,41 @@ skills/xai-grok-build/
       README.md
     terminal-ui/          # 24 ページ: grok CLI・modes・slash commands・config.toml・環境変数・headless・ACP・enterprise 設定
       README.md
+  samples/                # 20 ファイル
+    README.md
+    tui-headless-scripting.md
+    acp-client.md
+    config-toml-mcp-servers.md
+    sandbox-permissions-config.md
+    tui-hooks-config.md
+    tui-project-rules.md
+    tui-worktrees-and-plan-mode.md
+    agents-window-custom-subagent.md
+    agents-window-skill-folder.md
+    agents-window-worktree-setup.md
+    cloud-agents-api-create-run.md
+    cloud-agents-webhooks.md
+    self-hosted-worker-pool.md
+    bugbot-repo-config.md
+    bugbot-rules-files.md
+    agent-sdk-github-channel.md
+    agent-sdk-evals.md
+    grok-build-sdk-create-agent-stream.md
+    origin-cli-pull-requests.md
+    admin-api-usage-events.md
+  scripts/                # 11 ファイル
+    README.md
+    install-update.md
+    auth-login.md
+    headless.md
+    sessions-worktrees.md
+    mcp.md
+    cloud-agents-api.md
+    self-hosted-workers.md
+    origin-cli.md
+    agent-sdk-cli.md
+    admin-analytics-api.md
+    enterprise-network-checks.md
 ```
 
 各カテゴリの個別ページ一覧は各 `README.md` の索引表を参照する。ページ数は README を除く。
@@ -84,7 +119,7 @@ skills/xai-grok-build/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
 3. 該当ページの `.md` を Read して詳細を確認する
-4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く（samples / scripts は後続 PR で投入）
+4. 動く例は `samples/README.md`、実行コマンドは `scripts/README.md` から引く
 5. 同名機能（hooks・skills・subagents・plan mode 等）は terminal-features（TUI）と agents-window（デスクトップ）に別ページがあるため、使う面に合うカテゴリを選ぶ
 
 ## タスク → カテゴリ マッピング
@@ -110,5 +145,5 @@ skills/xai-grok-build/
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
-
-分割 PR で順次追加中のため、次のカテゴリはまだ投入していない（投入までは公式 docs https://docs.grok.com/build を引く）: `samples`・`scripts`。
+| 典型的な使い方 (headless・ACP・config.toml・Cloud Agents API・Bugbot・SDK 等) を知りたい | samples | [samples/README.md](samples/README.md) |
+| インストール・認証・headless・MCP・Cloud Agents API・Origin CLI のコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

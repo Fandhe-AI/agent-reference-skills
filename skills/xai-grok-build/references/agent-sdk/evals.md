@@ -110,8 +110,11 @@ agent-sdk eval --dir . --tag smoke
 
 ### Run evals in CI
 
+Adapted (not in the official docs): `mkdir -p reports` creates the output directory first; without it, in a fresh checkout the shell redirect to `reports/evals.json` fails and `agent-sdk eval` never runs.
+
 ```bash
 # CURSOR_API_KEY comes from the CI secret store.
+mkdir -p reports
 agent-sdk eval --dir . --json --no-stream \
   --junit reports/evals.xml \
   --artifacts reports/evals \
@@ -140,6 +143,7 @@ async execute({ findings }, ctx) {
 - Run `--tag smoke` on pull requests and the full suite on a schedule. The [CLI reference](./reference-cli.md) covers every flag.
 - The tool call stays in the trajectory, so the eval can still assert that the agent chose to post.
 - These evals belong to Agent SDK (`agent-sdk eval`); they are distinct from the Grok Build Evals product page and from OpenAI or Anthropic eval tooling.
+- Adapted from the official docs: the source CI command redirects to `reports/evals.json` without creating `reports/`; the example adds `mkdir -p reports` before it.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/evals (retrieved 2026-12-07)
 
 ## Related

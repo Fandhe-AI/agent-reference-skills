@@ -74,5 +74,5 @@ Flags for headless runs (`-p`, `--output-format`, and related) are covered in He
 ## Related
 
 - [Headless and scripting](./headless-scripting.md)
-- [Terminal support](https://docs.grok.com/build/cli/terminal-support)
-- [What's new](https://docs.grok.com/build/whats-new)
+- [Terminal support](./terminal-support.md)
+- [What's new](./whats-new.md)

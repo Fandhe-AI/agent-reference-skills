@@ -42,8 +42,8 @@ composer-2.5[fast=false]
 - The source file name and text still contain Cursor names (`cursor-composer-2-5`, cursor.com blog links); the source does not state how Composer relates to other products.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode models; this page describes a Grok Build model entry.
 - Source: https://docs.grok.com/build/agents-window/models/cursor-composer-2-5 (retrieved 2026-12-07)
-- See also: Subagents (https://docs.grok.com/build/agents-window/subagents)
 
 ## Related
 
 - [Models and pricing](./models-and-pricing.md)
+- [Subagents](./subagents.md)

@@ -133,10 +133,11 @@ curl --request POST \
   }'
 ```
 
-Adapted (not in the official docs): `umask 077` and `install -m 600 /dev/null` make the token file readable only by its owner (also when the file already exists) before the token is written.
+Adapted (not in the official docs): `install -d -m 700 /run/cursor` creates the token directory if it is missing, and `umask 077` and `install -m 600 /dev/null` make the token file readable only by its owner (also when the file already exists) before the token is written.
 
 ```bash
 umask 077
+install -d -m 700 /run/cursor
 install -m 600 /dev/null /run/cursor/token
 printf '%s' "$TOKEN" > /run/cursor/token
 export CURSOR_AGENT_WORKER_ID="pw_123"
@@ -219,7 +220,7 @@ Claim body: `id` (required), `workerId` (required), `sessionToken` (boolean, def
 
 ## Notes
 
-- Adapted from the official docs: the source writes the session token with `printf '%s' "$TOKEN" > /run/cursor/token`, which creates the file with the default umask (often `0644`, readable by other local users) or keeps the mode of an existing file; the example sets `umask 077` and creates the file with `install -m 600 /dev/null` first.
+- Adapted from the official docs: the source writes the session token with `printf '%s' "$TOKEN" > /run/cursor/token`, which creates the file with the default umask (often `0644`, readable by other local users) or keeps the mode of an existing file; the example sets `umask 077` and creates the file with `install -m 600 /dev/null` first. It also creates `/run/cursor` with `install -d -m 700`, since the source does not create the directory and `/run` is cleared at boot.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-07)
 - These are Grok Build Self-Hosted Machines endpoints; they don't configure Claude Code or Codex runners (skills `anthropic-claude-code-deploy`, `openai-codex`). Source URLs keep the `api.cursor.com` host verbatim.
 - Authenticate with an API key via Basic auth or Bearer token. Pool controller endpoints (pending requests, claims, session tokens) require a team service account API key with the `agent` scope; the other endpoints also accept a user API key. List workers by ID accepts personal user keys; a service account key without the `agent` scope gets `401`. The by-ID call answers in full or fails; `503` means temporarily unavailable, so don't treat the workers as gone. Rate limit: 120 requests per minute and 7,200 per hour per call, over which it returns `429` with `Retry-After`.

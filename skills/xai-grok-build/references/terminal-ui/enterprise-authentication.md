@@ -86,6 +86,6 @@ force_login_team_uuid = "<your-team-uuid>"
 
 ## Related
 
-- [Terminal UI overview](https://docs.grok.com/build/overview)
+- [Terminal UI overview](./overview.md)
 - [Headless and scripting](./headless-scripting.md)
 - [Enterprise configuration](./enterprise-configuration.md)

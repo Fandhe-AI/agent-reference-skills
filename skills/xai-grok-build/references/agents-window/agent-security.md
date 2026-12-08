@@ -36,5 +36,8 @@ To enable workspace trust, open your user settings.json file and add:
 - Responsible disclosure: email security-reports@cursor.com with details and steps to reproduce. Reports are acknowledged within 5 business days; for critical incidents all users are notified via email.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode permission and sandbox models; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/agent/security (retrieved 2026-12-07)
-- See also: Run modes (https://docs.grok.com/build/agents-window/agent/security/run-modes)
-- See also: MCP (https://docs.grok.com/build/agents-window/mcp)
+
+## Related
+
+- [Run modes](./run-modes.md)
+- [MCP](./mcp.md)
