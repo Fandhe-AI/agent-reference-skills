@@ -12,7 +12,7 @@ AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型
 - 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
 - 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
-- 収録済み（ガイド）: Amazon S3 User Guide の 14 カテゴリ
+- 収録済み（ガイド）: Amazon S3 User Guide の 15 カテゴリ
 - 未収録: `s3-outposts:` の IAM、S3 User Guide の残り
 
 参照本文は英語。
@@ -38,6 +38,7 @@ skills/aws-s3/
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     working-with-amazon-s3-files/  # S3 Files（README + 36）
     access-control/          # IAM・認可・バケットポリシー（README + 87）
+    security/                # データ保護・暗号化（SSE-S3 / SSE-KMS / Bucket Key / DSSE-KMS / SSE-C）・転送中の暗号化（TLS / PQ-TLS）（README + 25）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
@@ -81,6 +82,7 @@ skills/aws-s3/
 | S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
 | S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限、S3 Files Endpoints・ネットワーク経路、課金、ベストプラクティス、クォータ、トラブルシューティング | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
 | IAM と S3、リクエスト認可の評価、API 操作の必要権限、バケットポリシー（追加・例・VPC endpoint・condition key）、identity-based policy、user policy の walkthrough、policy walkthrough（Example 1〜4）、AWS managed policies、Storage Lens の service-linked role、403 / IAM のトラブルシューティング、アクセスポイント（命名・alias・互換性・ポリシー・VPC・BPA・作成 / 一覧 / 詳細 / 削除・アクセスポイント経由のオブジェクト操作・タグ）、S3 Access Grants（インスタンス・ロケーション・grant・認証情報の発行・クロスアカウント・ディレクトリ ID・制限）、ACL（概要・設定・ポリシー例）、Block Public Access（アカウント / バケット設定）・public access の付与、IAM Access Analyzer for S3、bucket owner condition（expected bucket owner）、Object Ownership（ACL 無効化の前提・作成時 / 既存バケットへの設定・確認・新規バケットでの強制・トラブルシューティング） | access-control | [access-control](references/access-control/README.md) |
+| S3 のセキュリティベストプラクティス、データ保護、デフォルト暗号化（設定・FAQ・CloudTrail 監視）、保存時の暗号化の更新（UpdateObjectEncryption）、SSE-S3、SSE-KMS（暗号化コンテキスト・クロスアカウント）、S3 Bucket Key（設定・確認・レプリケーション）、DSSE-KMS、SSE-C（ヘッダー・ブロック / 解除・既定の無効化 FAQ）、転送中の暗号化（TLS 1.2 / 1.3・`aws:SecureTransport`・`s3:TlsVersion`）、ハイブリッド post-quantum TLS（PQ-TLS）、インターネットワーク通信の保護 | security | [security](references/security/README.md) |
 | S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |
@@ -106,8 +108,8 @@ skills/aws-s3/
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
-- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 14 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 14 カテゴリ）
+- AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 15 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md` と手書きガイドの 15 カテゴリ）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
