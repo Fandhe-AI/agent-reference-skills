@@ -48,7 +48,7 @@ End with one sentence: the verdict and why.
 - The `markdown` string is fixed when the file loads. See [Deployment](./deployment.md) for reading secrets inside a handler.
 - Delivery: a local turn sends the instructions, with a short identity section, as the system prompt, and a turn in the cloud includes the same text in the first user message. Nothing is written to the workspace as `AGENTS.md`, but a parent directory's `AGENTS.md` can still reach a local session. See Local cwd in [Agent config](./reference-agent-config.md).
 - Name the tools and the decision rule, such as "use X before answering about Y". State the output contract, including length and format, so your [evals](./evals.md) can gate it. Move occasional multi-step workflows into [skills](./reference-skills.md), which load on demand.
-- See the [quickstart](./quickstart.md) reviewer for the full instructions.
+- The full reviewer instructions are on the official quickstart page (https://docs.grok.com/build/agents-window/agent-sdk/quickstart); [Quickstart](./quickstart.md) does not reproduce them.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/reference/instructions (retrieved 2026-12-07)
 
 ## Related
