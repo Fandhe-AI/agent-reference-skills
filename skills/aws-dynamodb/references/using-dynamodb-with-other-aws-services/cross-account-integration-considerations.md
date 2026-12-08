@@ -23,6 +23,8 @@ Replace the following placeholders in the examples:
 
 The following AWS KMS key policy enables cross-account access between your DynamoDB and Amazon Redshift services. In this example, account 444455556666 contains the DynamoDB table and AWS KMS key, while account 111122223333 contains the Amazon Redshift cluster that needs access to decrypt the data.
 
+Adapted (not in the official docs): the source key policy allowed only the Redshift IAM role to decrypt; this example adds the `AllowRedshiftDecryptSourceTable` statement granting `kms:Decrypt` to the service principal `redshift.amazonaws.com` with `aws:SourceAccount` / `aws:SourceArn` conditions, as zero-ETL requires.
+
 ##### JSON
 
 ```json

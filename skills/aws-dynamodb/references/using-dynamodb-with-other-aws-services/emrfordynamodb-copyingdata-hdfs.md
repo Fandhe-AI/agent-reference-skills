@@ -25,6 +25,8 @@ INSERT OVERWRITE DIRECTORY 'hdfs:///user/hadoop/hive-test'
 SELECT * FROM ddb_features;
 ```
 
+Adapted (not in the official docs): the sample output below restores the `^A` delimiter missing between the longitude and elevation columns in the source.
+
 The data file in HDFS looks like this:
 
 ```

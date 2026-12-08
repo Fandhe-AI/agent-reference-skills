@@ -40,6 +40,8 @@ INSERT OVERWRITE DIRECTORY 's3://aws-logs-123456789012-us-west-2/hive-test'
 SELECT * FROM ddb_features;
 ```
 
+Adapted (not in the official docs): the sample output below restores the `^A` delimiter missing between the longitude and elevation columns in the source.
+
 The data file in Amazon S3 looks like this:
 
 ```
