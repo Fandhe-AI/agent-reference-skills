@@ -129,5 +129,5 @@ Delete `serve({ otel })`, `bot/otel.ts`, `bot/instrumentation.ts`, and any `defi
 
 ## Related
 
-- Agent config (https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config; added to this skill in a later split PR)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [Agent config](./reference-agent-config.md)
+- [CLI reference](./reference-cli.md)

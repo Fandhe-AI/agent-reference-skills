@@ -195,5 +195,5 @@ How Teams differs from Slack:
 
 - [Slack agents](./guide-slack.md)
 - [Webhook agents](./guide-webhooks.md)
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [Channels reference](./reference-channels.md)
+- [CLI reference](./reference-cli.md)

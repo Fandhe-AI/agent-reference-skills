@@ -84,7 +84,7 @@ agent-sdk github replay acme/api#42 --dir . --events '*' --conclusion failure
 
 ## Related
 
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [CLI reference](./reference-cli.md)
 - [GitHub agents](./guide-github.md)
 - [Slack agents](./guide-slack.md)
-- Quickstart (https://docs.grok.com/build/agents-window/agent-sdk/quickstart; added to this skill in a later split PR)
+- [Quickstart](./quickstart.md)

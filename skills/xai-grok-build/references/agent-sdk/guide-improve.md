@@ -61,4 +61,4 @@ Ask for one change. Say what to change, how to tell it worked, and what must not
 ## Related
 
 - [Cloud Agents](./guide-cloud-agents.md)
-- Extensions reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions; added to this skill in a later split PR)
+- [Extensions reference](./reference-extensions.md)

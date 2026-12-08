@@ -157,7 +157,7 @@ curl -sS -X POST \
 
 ## Related
 
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- HTTP API (https://docs.grok.com/build/agents-window/agent-sdk/reference/http-api; added to this skill in a later split PR)
-- Review and triage templates (https://docs.grok.com/build/agents-window/agent-sdk/templates/reviews; added to this skill in a later split PR)
+- [Channels reference](./reference-channels.md)
+- [HTTP API](./reference-http-api.md)
+- [Review and triage templates](./template-reviews.md)
 - [PagerDuty agents](./guide-pagerduty.md)

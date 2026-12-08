@@ -62,6 +62,6 @@ if (agent.status === "finished" && agent.result !== undefined) {
 
 ## Related
 
-- Extensions reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions; added to this skill in a later split PR)
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
+- [Extensions reference](./reference-extensions.md)
+- [Channels reference](./reference-channels.md)
 - [Self-improvement](./guide-improve.md)

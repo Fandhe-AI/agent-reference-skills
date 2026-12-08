@@ -52,4 +52,4 @@ Choose a cutover:
 
 - [Peer agents](./guide-agent-to-agent.md)
 - [Slack agents](./guide-slack.md)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [CLI reference](./reference-cli.md)
