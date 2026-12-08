@@ -26,6 +26,7 @@ V1（`/v1/docs`）は対象外で、V1 からの移行のみ `references/getting
 
 - Claude Code（`anthropic-claude-code` / `anthropic-claude-code-extend` / `anthropic-claude-code-admin`）とは別製品。OpenCode skills は Claude Code の Agent Skills (SKILL.md) とは別物で、設定ファイルの形式・置き場所・意味に互換性はない
 - OpenAI Codex（`openai-codex`）とは別製品。`AGENTS.md` は両者で読まれる場合があるが、解釈と設定は各製品のドキュメントに従う
+- Gemini CLI（`google-gemini-cli`）・Google Antigravity（`google-antigravity`）・xAI Grok Build（`xai-grok-build`）・Meta Muse Code（`meta-muse-code`）とも別製品。skills / agents / MCP / permissions の設定に互換性はない
 - MCP の仕様自体（プロトコル・メッセージ）は `mcp-spec` が担当。本スキルは OpenCode から MCP servers に接続する設定・運用のみを扱う
 
 ## ディレクトリ構成
