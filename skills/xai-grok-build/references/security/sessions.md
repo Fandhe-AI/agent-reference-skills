@@ -41,6 +41,6 @@ Member session fields (Security page, Member sessions):
 ## Related
 
 - [API keys and service tokens](./api-keys.md)
-- [SSO](https://docs.grok.com/build/agents-window/account/teams/sso) and [SCIM](https://docs.grok.com/build/agents-window/account/teams/scim)
+- [SSO](../account/sso.md) and [SCIM](../account/scim.md)
 - [Network controls](./network-controls.md)
 - [Security overview](./overview.md)

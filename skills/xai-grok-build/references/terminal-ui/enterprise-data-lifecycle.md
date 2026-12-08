@@ -29,5 +29,5 @@ Snippet taken from https://docs.grok.com/build/modes-and-commands
 
 ## Related
 
-- [ZDR video output storage](https://docs.grok.com/build/settings/zdr-video-storage)
+- [ZDR video output storage](./zdr-video-storage.md)
 - [Enterprise network](./enterprise-network.md)

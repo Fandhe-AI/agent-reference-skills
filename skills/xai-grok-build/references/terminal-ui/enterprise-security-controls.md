@@ -54,7 +54,7 @@ For CI and headless runs, two additional permission modes matter:
 
 ## Related
 
-- [Session modes](https://docs.grok.com/build/modes-and-commands)
-- [config.toml: permissions and features](https://docs.grok.com/build/settings/reference#toml-values)
-- [config.toml: tools and sandbox](https://docs.grok.com/build/settings/reference#toml-values)
+- [Session modes](./modes.md)
+- [config.toml: permissions and features](./settings-toml-permissions-features.md)
+- [config.toml: tools and sandbox](./settings-toml-tools-sandbox.md)
 - [Enterprise configuration](./enterprise-configuration.md)

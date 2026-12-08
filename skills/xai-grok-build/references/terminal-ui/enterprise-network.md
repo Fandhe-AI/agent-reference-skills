@@ -52,4 +52,4 @@ These hosts support additional features and can be blocked without affecting cor
 
 - [Enterprise configuration](./enterprise-configuration.md)
 - [Enterprise authentication](./enterprise-authentication.md)
-- [Environment variables](https://docs.grok.com/build/settings/reference#environment-variables)
+- [Environment variables](./settings-environment-variables.md)

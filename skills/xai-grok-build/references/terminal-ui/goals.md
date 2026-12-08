@@ -45,6 +45,6 @@ Strong: clear finish line and limits.
 
 ## Related
 
-- [Slash commands](https://docs.grok.com/build/modes-and-commands)
-- [Environment variables](https://docs.grok.com/build/settings/reference#environment-variables)
-- [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts)
+- [Slash commands](./slash-commands.md)
+- [Environment variables](./settings-environment-variables.md)
+- [Keyboard shortcuts](./keyboard-shortcuts.md)

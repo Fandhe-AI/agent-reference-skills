@@ -33,9 +33,13 @@
 | MCP install links | Installing MCP servers with Grok Build deeplinks in `mcp.json` format | [mcp-install-links.md](./mcp-install-links.md) |
 | Plugins | Packaging rules, skills, agents, commands, MCP servers, and hooks into distributable bundles | [plugins.md](./plugins.md) |
 | Models and pricing | Frontier models from Anthropic, Google, SpaceXSI, and others, with weekly usage pools by plan | [models-and-pricing.md](./models-and-pricing.md) |
+| Grok 4.5 | SpaceXSI joint model for long-running software engineering and knowledge work | [models-and-pricing.md#grok-45](./models-and-pricing.md#grok-45) |
+| Grok 4.6 | SpaceXSI frontier model for complex coding and knowledge work, improving on Grok 4.5 | [models-and-pricing.md#grok-46](./models-and-pricing.md#grok-46) |
 | Grok 4.7 | SpaceXSI frontier model with a larger base and stronger self-verification | [grok-4-7.md](./grok-4-7.md) |
 | Composer 2.5 | Grok Build's own agentic model with stronger performance on long agentic tasks | [composer-2-5.md](./composer-2-5.md) |
 | Claude Opus 5.5 | Anthropic's latest Opus model, recommended in its high thinking variant | [claude-opus-5-5.md](./claude-opus-5-5.md) |
 | Claude Sonnet 5.5 | Anthropic's latest medium-tier model, the successor to Sonnet 5 | [claude-sonnet-5-5.md](./claude-sonnet-5-5.md) |
+| Gemini 4 Carbon | Google's most capable Gemini model, for complex engineering and long agentic coding tasks | [models-and-pricing.md#gemini-4-carbon](./models-and-pricing.md#gemini-4-carbon) |
 | GPT-6.2 Astra | OpenAI's most capable GPT-6 family model for the hardest end-to-end engineering work | [gpt-6-2-astra.md](./gpt-6-2-astra.md) |
 | GPT-6.2 Sol | OpenAI GPT-6 family model for complex coding, computer use, and professional work | [gpt-6-2-sol.md](./gpt-6-2-sol.md) |
+| Muse Wonder | Meta's flagship model, built for agentic coding over long tool-use chains | [models-and-pricing.md#muse-wonder](./models-and-pricing.md#muse-wonder) |

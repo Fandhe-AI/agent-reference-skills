@@ -33,8 +33,8 @@ Shift+Tab
 - Tips: provide detailed context (error messages, stack traces, specific steps); follow reproduction steps exactly; reproduce multiple times if needed; be specific about expected vs. actual behavior.
 - Distinct from Claude Code, OpenAI Codex, and OpenCode; this page describes Grok Build only.
 - Source: https://docs.grok.com/build/agents-window/agent/debug-mode (retrieved 2026-12-07)
-- See also: Plan mode (https://docs.grok.com/build/agents-window/agent/plan-mode)
 
 ## Related
 
+- [Plan mode](./plan-mode.md)
 - [Agent overview](./agent-overview.md)

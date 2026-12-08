@@ -28,4 +28,4 @@ Snippet taken from https://docs.grok.com/build/modes-and-commands
 
 - [Context](./context.md)
 - [How AI models work](./how-ai-models-work.md)
-- [Slash commands](https://docs.grok.com/build/modes-and-commands)
+- [Slash commands](../terminal-ui/slash-commands.md)

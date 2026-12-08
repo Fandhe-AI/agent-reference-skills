@@ -37,6 +37,6 @@ grok inspect
 
 ## Related
 
-- [Settings and config scopes](https://docs.grok.com/build/settings)
+- [Settings and config scopes](./settings.md)
 - [Enterprise security controls](./enterprise-security-controls.md)
 - [Enterprise network](./enterprise-network.md)
