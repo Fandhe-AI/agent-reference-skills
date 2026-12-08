@@ -18,7 +18,7 @@ You can consider adding DAX to your application stack in several scenarios. For 
   - **Caching common queries** – If your application frequently reads the same data, for example, popular products on an e-commerce platform, DAX can serve these requests directly from its cache.
 - **Bursty traffic patterns**
   - **Smoother table scaling** – DAX helps smooth out impacts of sudden traffic spikes. DAX provides a buffer to scale up DynamoDB table capacity gracefully, which reduces the risk of read throttling.
-  - **Higher read throughput for each item** – DynamoDB allocates individual partitions for each item. However, a partition starts throttling reads of an item when it reaches 3,000 [read capacity units](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html#read-write-capacity-units) (RCU). DAX lets you scale reads of a single item beyond 3,000 RCU. 
+  - **Higher read throughput for each item** – DynamoDB stores each item in the partition determined by the hash of its partition key, and multiple items can share the same partition and its capacity. A partition starts throttling reads of an item when it reaches 3,000 [read capacity units](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html#read-write-capacity-units) (RCU). DAX lets you scale reads of a single item beyond 3,000 RCU. 
 - **Cost optimization**
   - **Reducing DynamoDB costs** – Reading from DAX can reduce reads sent to a DynamoDB table, which can then directly impact cost. With a high cache hit rate, the reduced table read cost can exceed a DAX cluster cost, which results in a net cost reduction.
 - **Data consistency requirements**
@@ -51,6 +51,7 @@ aws dax describe-clusters
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (retrieved 2026-12-02): the page helps to decide whether to use DAX, and the donor snippet lists the DAX clusters of an account.
 - Distance: DAX is a write-through cache for DynamoDB that is reached with the DAX client. For Redis-compatible caches, see the `upstash` skill; for Google Cloud Memorystore, see the `gcp-databases-nosql` skill.
+- Corrected from the official docs: the source says DynamoDB "allocates individual partitions for each item". Per https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html, the hash of the partition key determines the partition, and several items can share one partition and its capacity.
 
 ## Related
 
