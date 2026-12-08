@@ -318,7 +318,7 @@ $ aws service-quotas list-aws-default-service-quotas \
 
 ## Notes
 
-- Corrected from the official docs: the source names the method `UpdateTableTimeToLive`, which does not exist; the DynamoDB API operation is `UpdateTimeToLive`.
+- Corrected from the official docs: the source says "UpdateTableTimeToLive"; the DynamoDB API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json, retrieved 2026-12-09) has no such operation and names it `UpdateTimeToLive`, as the same paragraph of the source does for the additional calls.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotasRevised.html (retrieved 2026-12-02): the source page has no code; that page covers quotas and constraints together, and the command shows how to retrieve the current quota values that accompany these constraints.
 - Caution: the sample output of the borrowed command is truncated in the source (it ends with `}......`) and is not valid JSON.

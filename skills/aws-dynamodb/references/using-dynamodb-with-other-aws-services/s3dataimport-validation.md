@@ -116,9 +116,7 @@ Retrieve the log group and the import id from the above response and use it to r
 
 If the source S3 object does not contain the primary key that was provided as a parameter, the import will fail. For example, when you define the primary key for the import as column name “pk”.
 
-Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`).
-
-Adapted (not in the official docs): removed the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON, which would leave a literal `\` in the JSON string and make it invalid.
+Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); removed the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON, which would leave a literal `\` in the JSON string and make it invalid.
 
 ```sh
 aws dynamodb import-table --s3-bucket-source S3Bucket=my-import-source,S3KeyPrefix=import-test.csv \
@@ -240,8 +238,8 @@ To fix this error, make sure that the source Amazon S3 bucket exists and then re
 - The sample outputs are the source's own examples; `FailureMessage` values are shortened by the source with `...` where it does so.
 - Corrected from the official docs: the source says "(ServiceQuotas.html)"; the relative link target was written as an absolute link with the guide base URL, because a relative .html link does not resolve inside this skill.
 - Corrected from the official docs: the source says "(encryption.usagenotes.html#"; the relative link target was written as an absolute link with the guide base URL, because a relative .html link does not resolve inside this skill.
-- Corrected from the official docs: the source says "A sort key is optional for imports."; a sort key is optional only in the sense that the table definition may use a simple primary key. For a table with a composite primary key (partition key and sort key), both keys are required in every item, and an item that omits the sort key fails validation. The statement is kept verbatim in the body (basis: the "Make sure that the attribute type associated with the primary key and any sort key matches" line of the same guide and the DynamoDB key schema rules in https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey, retrieved 2026-12-09).
-- Corrected from the official docs: the source lists the `InputFormat` values as "DYNAMODB_JSON, DYNAMODB_ION, CSV"; the `ImportTable` API defines `DYNAMODB_JSON`, `ION` and `CSV`, so `DYNAMODB_ION` is written as `ION`.
+- Caution: the body keeps the source sentence "A sort key is optional for imports." as written. It applies to the table definition (a simple primary key has no sort key); for a table with a composite primary key, the core components page of this guide says of its example table that "Each item in the table must have these two attributes." (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html, retrieved 2026-12-02).
+- Corrected from the official docs: the source says "DYNAMODB\_ION"; the `InputFormat` enum of the DynamoDB API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json, retrieved 2026-12-09) defines `DYNAMODB_JSON`, `ION` and `CSV`, so the value is written as `ION`.
 
 ## Related
 

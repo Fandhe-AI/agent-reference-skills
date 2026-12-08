@@ -103,15 +103,16 @@ A file in DynamoDB JSON format can consist of multiple Item objects. Each indivi
 
 When you import data in Ion format, the Ion datatypes are mapped to DynamoDB datatypes in the new DynamoDB table.
 
-| S. No. | Ion Data Type | DynamoDB Representation |
+| S. No. | Ion to DynamoDB datatype conversion | B |
 | --- | --- | --- |
-| `1` | `string` | `String (s)` |
-| `2` | `bool` | `Boolean (BOOL)` |
-| `3` | `decimal` | `Number (N)` |
-| `4` | `blob` | `Binary (B)` |
-| `5` | `list (with type annotation $dynamodb_SS, $dynamodb_NS, or $dynamodb_BS)` | `Set (SS, NS, BS)` |
-| `6` | `list` | `List` |
-| `7` | `struct` | `Map` |
+| `1` | `Ion Data Type` | `DynamoDB Representation` |
+| `2` | `string` | `String (s)` |
+| `3` | `bool` | `Boolean (BOOL)` |
+| `4` | `decimal` | `Number (N)` |
+| `5` | `blob` | `Binary (B)` |
+| `6` | `list (with type annotation $dynamodb_SS, $dynamodb_NS, or $dynamodb_BS)` | `Set (SS, NS, BS)` |
+| `7` | `list` | `List` |
+| `8` | `struct` | `Map` |
 
 Items in an Ion file are delimited by newlines. Each line begins with an Ion version marker, followed by an item in Ion format.
 
@@ -128,7 +129,9 @@ $ion_1_0 {Item:{Authors:$dynamodb_SS::["Author1","Author2"],Dimensions:"8.5 x 11
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Format.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Format.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the "Topics" link list of the source page (the category README and the Related list cover the pages).
 - The sample items of the DynamoDB JSON and Amazon Ion blocks are the source's own example data.
-- Corrected from the official docs: the source example wraps the items in one top-level Ion list separated by commas; this page says items are delimited by newlines, each line beginning with an Ion version marker, so each item is written as its own line with `$ion_1_0`; the source's note about multi-line formatting was removed because the example is one line per item.
+- Adapted from the official docs: the source Ion example wraps the items in one top-level list separated by commas; the same page says items are delimited by newlines and each line begins with an Ion version marker, and the Ion example of the export output page of this guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.Output.html, retrieved 2026-12-02) writes one `$ion_1_0 {Item:{...}}` per item, so each item is written on its own line with `$ion_1_0`.
+- Omitted: the source's note that the Ion example items are formatted on multiple lines to improve readability, because the adapted example writes one item per line.
+- Caution: the Ion datatype table is kept as written in the source; its header row reads "Ion to DynamoDB datatype conversion" and "B", and its first row (`1`) holds the column names `Ion Data Type` and `DynamoDB Representation`.
 
 ## Related
 

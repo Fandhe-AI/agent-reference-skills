@@ -62,7 +62,6 @@ When integrating DynamoDB with other services, you should always follow the best
 
 #### Creating a snapshot in DynamoDB
 - Generally, we recommend using [export to Amazon S3](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html) to create snapshots for initial replication. It is both cost effective, and won't compete with your application's traffic for throughput. You can also consider a backup and restore to a new table followed by a scan operation. This will avoid competing for throughput with your application, but will generally be substantially less cost effective than an export.
-- Always set an `ExportTime` (`--export-time` in the AWS CLI) when doing an export. This makes it easy to determine where you'll start your change data capture (CDC) from.
 - When using export to S3, set a lifecycle action on the S3 bucket. Typically, an expiration action set at 7 days is safe, but you should follow any guidelines that your company might have. Even if you explicitly delete your items after ingestion, this action can help catch issues, which helps reduce unnecessary costs and prevents policy violations.
 
 #### Capturing data change in DynamoDB
@@ -79,7 +78,7 @@ When integrating DynamoDB with other services, you should always follow the best
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-integration.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-integration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Best practices for integrating with DynamoDB" (decision 2026-12-02).
 - The `OCU_minimum` / `OCU_maximum` blocks are formulas of the source (pseudocode, not shell commands).
 - The `\+` in the examples is written as in the source.
-- Corrected from the official docs: the source says to set a `StartTime` for an export; the `ExportTableToPointInTime` input has no `StartTime` parameter, and the point-in-time of the export is set with `ExportTime` (`--export-time`).
+- Omitted: the source's list item "Always set a `StartTime` when doing an export ..." under "Creating a snapshot in DynamoDB", because `ExportTableToPointInTime` has no `StartTime` input in the DynamoDB API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json, retrieved 2026-12-09).
 
 ## Related
 
