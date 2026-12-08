@@ -580,6 +580,7 @@ The following example shows the bucket ACL permissions that grant permissions to
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Caution: the `s3:x-amz-acl` condition examples that grant only `s3:PutObject` follow the source. A `PutObject` request that carries an ACL header on a bucket with ACLs enabled also needs `s3:PutObjectAcl` for the uploading principal (IAM policy or bucket policy); add it where your setup requires it.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Adapted from the official docs: in the `put-bucket-policy` example of "Using the AWS CLI to review and migrate ACL permissions", the `Resource` array was not closed; the missing `]` was added. In the S3 server access logging example, `policy.json:` was followed by a duplicated opening brace `{`; one was removed.
 - Caution: in the examples that put a bucket policy, the lines after `policy.json:` are the content of the policy file, not shell commands; save them to a file and pass it with `--policy file://policy.json`. The source writes them in the same code block as the command.

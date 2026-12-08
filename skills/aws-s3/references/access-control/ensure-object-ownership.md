@@ -93,6 +93,8 @@ After the bucket policy is put into effect, if the client does not include the `
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
+- Caution: the conditional `Allow` statement alone does not force the ACL. If the principal receives `s3:PutObject` through any other statement without the condition (for example an IAM policy or group permission), uploads without the `bucket-owner-full-control` canned ACL succeed. The "operation fails" statement above holds only when no other statement allows `s3:PutObject`; to enforce the header in every case, add an explicit `Deny` on `s3:PutObject` with `StringNotEquals` on `s3:x-amz-acl` (see the explicit deny example in `example-bucket-policies-condition-keys.md`).
+- Caution: an upload that sends the `x-amz-acl` header on a bucket with ACLs enabled also needs the `s3:PutObjectAcl` permission for the uploading principal, granted in its IAM policy or in the bucket policy. The example policy grants only `s3:PutObject` as in the source; add `s3:PutObjectAcl` where your setup requires it.
 - Caution: the first IAM policy example uses `"Resource": "*"` in a `Deny` statement (it denies `s3:CreateBucket` unless Bucket owner enforced is applied), so it is broad but restrictive; apply it as an IAM or Organizations policy only after checking which principals it affects.
 
 ## Related
