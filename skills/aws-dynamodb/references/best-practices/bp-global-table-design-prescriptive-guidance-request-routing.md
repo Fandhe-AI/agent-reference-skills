@@ -74,7 +74,7 @@ aws dynamodb get-item \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.prescriptive-guidance.request-routing.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.prescriptive-guidance.request-routing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the source says "Amazon Application Recovery Controller (ARC) is a Domain Name Service (DNS) technology"; the subject was changed to Route 53. Caution: DNS resolution and routing policies belong to Route 53, while ARC (routing control) controls recovery.
+- Corrected from the official docs: the source says "Amazon Application Recovery Controller (ARC) is a Domain Name Service (DNS) technology"; https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-global-tables/route-53-request-routing.html (AWS Prescriptive Guidance, retrieved 2026-12-08) shows "Amazon Route 53 is a Domain Name Service (DNS) technology", and https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html (retrieved 2026-12-08) shows "Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service".
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the page describes routing requests to Regions, and the donor snippet reads the replicated item from two other Regions.
 
