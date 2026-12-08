@@ -103,16 +103,15 @@ A file in DynamoDB JSON format can consist of multiple Item objects. Each indivi
 
 When you import data in Ion format, the Ion datatypes are mapped to DynamoDB datatypes in the new DynamoDB table.
 
-| S. No. | Ion to DynamoDB datatype conversion | B |
+| S. No. | Ion Data Type | DynamoDB Representation |
 | --- | --- | --- |
-| `1` | `Ion Data Type` | `DynamoDB Representation` |
-| `2` | `string` | `String (s)` |
-| `3` | `bool` | `Boolean (BOOL)` |
-| `4` | `decimal` | `Number (N)` |
-| `5` | `blob` | `Binary (B)` |
-| `6` | `list (with type annotation $dynamodb_SS, $dynamodb_NS, or $dynamodb_BS)` | `Set (SS, NS, BS)` |
-| `7` | `list` | `List` |
-| `8` | `struct` | `Map` |
+| `1` | `string` | `String (s)` |
+| `2` | `bool` | `Boolean (BOOL)` |
+| `3` | `decimal` | `Number (N)` |
+| `4` | `blob` | `Binary (B)` |
+| `5` | `list (with type annotation $dynamodb_SS, $dynamodb_NS, or $dynamodb_BS)` | `Set (SS, NS, BS)` |
+| `6` | `list` | `List` |
+| `7` | `struct` | `Map` |
 
 Items in an Ion file are delimited by newlines. Each line begins with an Ion version marker, followed by an item in Ion format.
 

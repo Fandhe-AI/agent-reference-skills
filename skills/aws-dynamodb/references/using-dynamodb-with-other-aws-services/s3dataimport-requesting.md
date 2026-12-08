@@ -172,7 +172,7 @@ aws dynamodb import-table --s3-bucket-source S3Bucket=bucket,S3KeyPrefix=prefix 
 ```
 
 > [!NOTE]
-> If you choose to encrypt your import using a key protected by AWS Key Management Service (AWS KMS), the key must be in the same Region as the destination Amazon S3 bucket.
+> If you choose to encrypt your import using a key protected by AWS Key Management Service (AWS KMS), the table encryption key must be in the same Region as the new DynamoDB table that the import creates (an import has no destination Amazon S3 bucket). A SSE-KMS key that encrypts the source Amazon S3 objects belongs to the source bucket's Region and is separate from the table key.
 
 ### Getting details about past imports in the AWS CLI
 
@@ -195,6 +195,7 @@ aws dynamodb describe-import \
 
 - Adapted from the official docs: the CloudWatch Logs `Resource` is written in the log group ARN form `arn:aws:logs:<region>:<account>:log-group:/aws-dynamodb/imports:*` (the source wrote `log-group/aws-dynamodb/*`, which is not a valid ARN); the bucket policy lists both the bucket ARN and the object ARN so that `s3:ListBucket` (a bucket-level action) takes effect; the `describe-import` example uses the import ARN form, and the `--import-arn` value is the `ImportArn` returned by `list-imports`.
 - Adapted from the official docs: the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON is removed because it would put a literal backslash in the JSON and break it.
+- Corrected from the official docs: the source note says the AWS KMS key must be in the same Region as the destination Amazon S3 bucket, but an import has no destination bucket; its output is a new DynamoDB table, so the table encryption key must be in the table's Region (see the page's own statement that the new table can use a customer managed key, and the Authorizing use of your AWS KMS key page). The source SSE-KMS key is tied to the source bucket.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{111122223333}}` values in the identity-based policy are placeholders of the source page and are kept as written; `123456789012` (user `Dave`) in the bucket policy is the page's own placeholder principal.
 - The identity-based policy is an intentionally broad example: `"Resource": "*"` in the `AllowDescribeLogGroups` and `AllowDynamoDBListImports` statements, and the `table/my-table*` and `log-group:/aws-dynamodb/imports:*` patterns. Narrow the resources for real use; the source does not state which of these actions support resource-level permissions.

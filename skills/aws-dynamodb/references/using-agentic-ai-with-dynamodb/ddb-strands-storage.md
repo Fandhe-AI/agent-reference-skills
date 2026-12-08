@@ -271,6 +271,7 @@ The following table summarizes the available connectors and what each one stores
 
 ## Notes
 
+- The snippets that use top-level `await` are fragments meant to run inside an `async` function (for example under `asyncio.run(main())`); they are not standalone scripts.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-strands-storage.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-strands-storage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gen-ai-framework-connectors.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gen-ai-framework-connectors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "AI framework connectors for DynamoDB" (decision 2026-12-02).
 - Omitted: the "Additional resources" link list of the source page.
