@@ -367,7 +367,7 @@ The following example shows how to get the key-value pair of a query string para
 
 ##### Node.js
 
-Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty (a single string); otherwise the function returns a `400` response instead of adding an `undefined` or array value as the header value.
+Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty (a single string, with no control characters such as CR/LF); otherwise the function returns a `400` response instead of adding an `undefined` or array value as the header value.
 
 ```javascript
 'use strict';
@@ -387,7 +387,7 @@ exports.handler = (event, context, callback) => {
     const params = querystring.parse(request.querystring);
 
     const authValue = params.auth;
-    if (typeof authValue !== 'string' || authValue === '') {
+    if (typeof authValue !== 'string' || authValue === '' || /[\x00-\x1f\x7f]/.test(authValue)) {
         callback(null, { status: '400', statusDescription: 'Bad Request' });
         return;
     }
@@ -406,7 +406,7 @@ exports.handler = (event, context, callback) => {
 
 ##### Python
 
-Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty; otherwise the function returns a `400` response instead of raising `KeyError` or silently using only the first of several values.
+Adapted (not in the official docs): the `auth` parameter must be present exactly once and non-empty, with no control characters such as CR/LF (blank values are kept when parsing so `auth=ok&auth=` is rejected); otherwise the function returns a `400` response instead of raising `KeyError` or silently using only the first of several values.
 
 ```python
 from urllib.parse import parse_qs, urlencode
@@ -423,10 +423,11 @@ def lambda_handler(event, context):
     '''
 
     # Parse request querystring to get dictionary/json
-    params = {k : v[0] for k, v in parse_qs(request['querystring']).items()}
+    parsed = parse_qs(request['querystring'], keep_blank_values=True)
+    params = {k : v[0] for k, v in parsed.items()}
 
-    authValues = parse_qs(request['querystring']).get('auth', [])
-    if len(authValues) != 1 or authValues[0] == '':
+    authValues = parsed.get('auth', [])
+    if len(authValues) != 1 or authValues[0] == '' or any(ord(c) < 0x20 or ord(c) == 0x7f for c in authValues[0]):
         return {'status': '400', 'statusDescription': 'Bad Request'}
 
     # Move auth param from querystring to headers
@@ -587,7 +588,7 @@ exports.handler = (event, context, callback) => {
 Adapted (not in the official docs): the cookie parser splits each cookie at the first `=` only and skips cookies without `=`; the session check calls `validateSession(parsedCookies.get('session-id'))`, which returns `False` for every value until you replace it with a check against your own session store, so a request is passed through only after the session value has been validated (and a missing `session-id` cookie no longer raises `KeyError`).
 
 ```python
-import urllib
+import urllib.parse
 
 def parseCookies(headers):
     parsedCookie = {}
@@ -1236,7 +1237,7 @@ exports.handler = (event, context, callback) => {
 - Omitted: the **Topics** link list (page navigation).
 - Adapted from the official docs: `sslProtocols` in the two "from an Amazon S3 origin to a custom origin" examples (Node.js and Python) was `['TLSv1', 'TLSv1.1']`; it is `['TLSv1.2']` (the event structure page of this category lists `TLSv1.2`, `TLSv1.1`, `TLSv1` and `SSLv3` as the possible values).
 - Adapted from the official docs: the "Redirect unauthenticated users to a sign-in page" examples (Node.js and Python) split each cookie at the first `=`, skip cookies without `=`, and pass the request through only when `validateSession(...)` accepts the `session-id` value; `validateSession` returns `false` for every value (fail closed) and must be replaced with a check against your own session store. The source only checked that a `session-id` cookie exists.
-- Adapted from the official docs: in the "Add a header based on a query string parameter" examples, a request without exactly one non-empty `auth` parameter gets a `400` response (the source added `undefined` or an array as the header value in Node.js, and raised `KeyError` in Python).
+- Adapted from the official docs: in the "Add a header based on a query string parameter" examples, a request without exactly one non-empty `auth` parameter free of control characters gets a `400` response (the source added `undefined` or an array as the header value in Node.js, and raised `KeyError` in Python).
 - Adapted from the official docs: in the "change from a custom origin to an Amazon S3 origin" examples, `authMethod` is `'none'` instead of `'origin-access-identity'`, because the event structure page requires a `region` for `origin-access-identity` and the examples set `region` to an empty string.
 - Adapted from the official docs: the Node.js "Override a response header" example uses `exports.handler` instead of `export const handler`, to match the CommonJS format of the other examples and the `index.js` instruction at the top of the page.
 - Adapted from the official docs: `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (backslash escape left by the Markdown twin) in the two "Serve static content" examples.
