@@ -77,6 +77,8 @@ class AgentMessage:
 
 ### SDKAgentInfo
 
+Adapted (not in the official docs): `metadata` defaults to `field(default_factory=dict)` instead of `{}`, which `dataclass` rejects as a mutable default.
+
 ```python
 @dataclass(frozen=True)
 class SDKAgentInfo:
@@ -91,7 +93,7 @@ class SDKAgentInfo:
     cwd: str = ""
     env: CloudEnvironment | None = None
     repos: Sequence[str] = ()
-    metadata: Mapping[str, str] = {}  # from CloudAgentOptions.metadata; empty for local agents
+    metadata: Mapping[str, str] = field(default_factory=dict)  # from CloudAgentOptions.metadata; empty for local agents
 ```
 
 ### Cloud Agent lifecycle
@@ -195,6 +197,7 @@ print(composer.parameters if composer else [])
 - `get_usage`: cloud returns a per-run breakdown, local a per-turn breakdown; `run_id` restricts to one entry. Local-agent usage is enabled per account; until then `get_usage()` returns `403 feature_unavailable`, raised as `InternalServerError` with `feature_unavailable` in the message. For a cloud agent without `run_id`, `usage` and `cost` also count Task subagents and side chats. `cost` is `None` until it settles; `charged_cents` is `0.0` for plan-included, BYOK, and credit-grant usage. In `get_usage()` results `total_tokens` is `input_tokens + output_tokens + cache_read_tokens + cache_write_tokens`. `AgentUsage`, `RunUsage`, and `UsageCost` are exported from `cursor_sdk`.
 - `Cursor.*` sync methods take optional `api_key`, otherwise `CURSOR_API_KEY`. `Cursor.me()` returns an `SDKUser` with `api_key_name`, `created_at`, and optional `user_id`, `user_email`, `user_first_name`, `user_last_name`.
 - The model catalog is account- and team-specific; preset `variants` already contain valid `params`. `Cursor.repositories.list()` returns SCM repositories (GitHub, GitLab, Bitbucket, Azure DevOps, depending on what's connected) available for cloud agents; use them to populate `CloudAgentOptions.repos`.
+- Adapted from the official docs: the source `SDKAgentInfo` declares `metadata: Mapping[str, str] = {}`; `dataclasses` raises `ValueError: mutable default <class 'dict'> for field metadata is not allowed: use default_factory` at class definition (also with `frozen=True`), so the listing uses `field(default_factory=dict)` (from `dataclasses`).
 - Source: https://docs.grok.com/build/agents-window/sdk/python (retrieved 2026-12-07)
 
 ## Related
