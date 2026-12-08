@@ -84,6 +84,8 @@ aws lambda create-event-source-mapping \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_StreamsUsage.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_StreamsUsage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source inconsistency: the source says that enabling `BisectBatchOnFunctionError` prevents processing duplicates; the AWS Lambda developer guide (https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params, retrieved 2026-12-02) describes it as splitting a failed batch in two and retrying each half, so successfully processed records can still run again. Read this as reducing the reprocessed range, not preventing duplicates; duplicate handling needs an idempotent consumer or deduplication.
+- Source inconsistency: the source says "Currently, tagging DynamoDB Streams is not supported"; `references/working-with-streams/tagging-streams.md` (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.Streams.html, retrieved 2026-12-02) describes tagging existing streams and cost allocation with tags, and its own Notes record a conflict with other pages. Check the current DynamoDB documentation before relying on either statement.
 - AWS Lambda itself (event source mappings, event filtering) is covered by the aws-lambda skill; this page covers only the cost view from DynamoDB.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html (retrieved 2026-12-02): the page recommends Lambda event filtering to reduce the cost of stream processing, and the donor snippet creates a filtered event source mapping.
 

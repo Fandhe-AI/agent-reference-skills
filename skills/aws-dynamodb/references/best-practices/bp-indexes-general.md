@@ -73,6 +73,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "(GSI)— **An"; the space inside the emphasis marker was moved outside it (MD037).
+- Source inconsistency: the source says "You can still retrieve non-projected attributes in a `Query` at a higher provisioned throughput cost" in a section on secondary indexes in general; the same guide's GSI and LSI pages (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html, retrieved 2026-12-02) state that a global secondary index `Query` can return only projected attributes, and only a local secondary index fetches non-projected attributes from the table. Read this as applying to a local secondary index; for a global secondary index, project the needed attributes or read the base table separately with the primary key returned by the index.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02): the page gives guidelines for using secondary indexes, and the donor snippet is a `Query` request against the global secondary index `GameTitleIndex` that projects only `UserId` and `TopScore`.
 
 ## Related
