@@ -40,9 +40,9 @@ INSERT OVERWRITE DIRECTORY 's3://aws-logs-123456789012-us-west-2/hive-test'
 SELECT * FROM ddb_features;
 ```
 
-Adapted (not in the official docs): the sample output below restores the `^A` delimiter missing between the longitude and elevation columns in the source.
-
 The data file in Amazon S3 looks like this:
+
+Adapted (not in the official docs): the sample output below restores the `^A` delimiter missing between the longitude and elevation columns in the source.
 
 ```
 920709^ASoldiers Farewell Hill^ASummit^ANM^A32.3564729^A-108.3300461^A6135
@@ -167,8 +167,6 @@ Name^C{"s":"Neversweet Gulch"}^BState^C{"s":"CA"}^BClass^C{"s":"Valley"}^BElevat
 Name^C{"s":"Chacaloochee Bay"}^BState^C{"s":"AL"}^BClass^C{"s":"Bay"}^BElevation^C{"n":"0"}^BLatitude^C{"n":"30.6979676"}^BId^C{"n":"115905"}^BLongitude^C{"n":"-87.9738853"}
 ```
 
-Each attribute entry is separated from the next by an STX character (0x02), which appears as **^B** in the file. Within an entry, the attribute name and its value are separated by an ETX character (0x03), which appears as **^C**.
-
 **Example From Amazon S3 to DynamoDB**
 With a single HiveQL statement, you can populate the DynamoDB table using the data from Amazon S3:
 
@@ -226,7 +224,8 @@ To load data from Amazon S3 into a table that already exists, you use bulk put i
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.CopyingData.S3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.CopyingData.S3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3forDynamoDB.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3forDynamoDB.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Integrating DynamoDB with Amazon S3" (decision 2026-12-02).
-- Corrected from the official docs: in the Hive default format sample output, the `^A` separator between the longitude and elevation columns was missing (7 columns expected: id, name, class, state, latitude, longitude, elevation) and is restored. The source describes `^B` / `^C` as start / end characters of each field; in the Hive DynamoDB storage format `^B` separates map entries and `^C` separates a key from its value, as the sample data shows.
+- Corrected from the official docs: the source says "-108.33004616135" in the Hive default format sample output; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.CopyingData.S3.html, retrieved 2026-12-02) states "Each field is separated by an SOH character (start of heading, 0x01). In the file, SOH appears as **^A**." and gives the same row as "920709,Soldiers Farewell Hill,Summit,NM,32.3564729,-108.3300461,6135", so the `^A` between the longitude and elevation is restored.
+- Omitted: the source's sentence on the DynamoDB storage format sample ("Each field begins with an STX character (start of text, 0x02) and ends with an ETX character (end of text, 0x03). In the file, STX appears as **^B** and ETX appears as **^C**."), because the sample data above it does not match it (`^B` appears between attribute entries and `^C` between an attribute name and its value) and no AWS page found describes the format.
 - Omitted: the "Topics" link list of the source page(s) (the category README lists the pages).
 - `{{...}}` values are placeholders of the source page and are kept as written; replace them with your own values.
 - The Hive statements run on an Amazon EMR cluster; the examples assume the `ddb_features` external table of the Tutorial page of the source guide (`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.Tutorial.html`), which this skill does not reproduce.

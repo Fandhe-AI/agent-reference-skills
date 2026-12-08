@@ -60,7 +60,7 @@ For example, to configure your JavaScript files to use an Amazon Cognito unauthe
    --assume-role-policy-document file://PathToFile/myCognitoPolicy.json --output json
    ```
 
-1. Grant the `Cognito_DynamoPoolUnauth` role read-only access to only the table that you intend to expose, by attaching an inline policy. Because this role is assumed by unauthenticated users, follow the principle of least privilege and grant only the permissions the role actually needs. Replace the Region, account ID, and table name with your own.
+1. Grant the `Cognito_DynamoPoolUnauth` role read-only access to DynamoDB by attaching a managed policy (`AmazonDynamoDBReadOnlyAccess`). Because this role is assumed by unauthenticated users, follow the principle of least privilege and grant only the permissions the role actually needs.
 
    Adapted (not in the official docs): the source attaches the broad managed policy `AmazonDynamoDBReadOnlyAccess`, which lets unauthenticated users read every table in the account; this example uses an inline policy scoped to one table and read actions instead.
 
@@ -102,7 +102,7 @@ You can now run your JavaScript programs against the DynamoDB web service using 
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Cognito.Credentials.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Cognito.Credentials.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{...}}` value in step 2 is a placeholder of the source page and is kept as written; replace it with your own identity pool ID. The account ID `123456789012` and the identity pool ID are the page's own example values.
-- Adapted from the official docs: the source attaches `AmazonDynamoDBReadOnlyAccess` to the unauthenticated role, which allows reading every table (including Scan); this page uses an inline policy limited to `GetItem` / `BatchGetItem` / `Query` on a single table. Further narrowing is possible through IAM policy conditions.
+- Adapted from the official docs: the source attaches `AmazonDynamoDBReadOnlyAccess` to the unauthenticated role, which allows reading every table (including Scan); this page uses an inline policy limited to `GetItem` / `BatchGetItem` / `Query` on a single table. Further narrowing is possible through IAM policy conditions. The step text above it is the source's own; replace `us-west-2`, `123456789012` and `MyTable` in the policy with your own Region, account ID and table name.
 - The JavaScript snippet uses `AWS.config.credentials` and `AWS.CognitoIdentityCredentials`, the global-configuration style of the page. For the current AWS SDK for JavaScript, see the `aws-sdk-js` skill.
 - Distance line: IAM roles, trust policies and managed policies in general are covered by the `aws-iam` skill.
 

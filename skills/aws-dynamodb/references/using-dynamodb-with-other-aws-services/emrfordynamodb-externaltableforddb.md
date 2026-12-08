@@ -77,7 +77,6 @@ The following table shows DynamoDB data types and compatible Hive data types:
 If you want to map a DynamoDB attribute of type Number, you must choose an appropriate Hive type:
 
 - The Hive `BIGINT` type is for 8-byte signed integers. It is the same as the `long` data type in Java.
-- The Hive `DOUBLE` type is for 8-byte double precision floating point numbers. It is the same as the `double` type in Java.
 
 If you have numeric data stored in DynamoDB that has a higher precision than the Hive data type you choose, then accessing the DynamoDB data could cause a loss of precision.
 
@@ -86,7 +85,7 @@ If you export data of type Binary from DynamoDB to (Amazon S3) or HDFS, the data
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.ExternalTableForDDB.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.ExternalTableForDDB.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source says the Hive `DOUBLE` type is for "8-bit" double precision floating point numbers; Hive `DOUBLE` and Java `double` are 64-bit (8-byte) values, so this page says 8-byte.
+- Omitted: the source's list item on the Hive `DOUBLE` type ("The Hive `DOUBLE` type is for 8-bit double precision floating point numbers. It is the same as the `double` type in Java."), because "8-bit" is not the size of a double precision floating point number and no AWS page found states the size of the Hive `DOUBLE` type.
 - Omitted: the "Topics" link list of the source page(s) (the category README lists the pages).
 - `{{...}}` values are placeholders of the source page and are kept as written; replace them with your own values.
 - `DROP TABLE` removes only the external table in Hive and does not affect the underlying DynamoDB table or its data (stated in the source).
