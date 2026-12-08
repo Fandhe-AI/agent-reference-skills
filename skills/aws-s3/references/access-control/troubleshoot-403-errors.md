@@ -546,6 +546,7 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 <!-- markdownlint-disable-file MD051 -->
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source inconsistency: in "CloudFront distribution access" the source tells you to use the S3 website endpoint format as the origin domain name and also to check the bucket policy for the distribution's OAI or OAC; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) states that "If your origin is an Amazon S3 bucket configured as a website endpoint, you must set it up with CloudFront as a custom origin. That means you can't use OAC (or OAI)." Treat the two cases separately: with a website endpoint (custom origin) the objects must be readable by the website endpoint's public access settings and the bucket policy cannot name an OAI or OAC; with the REST API endpoint (S3 origin) the bucket policy can grant `s3:GetObject` to the distribution's OAC or OAI.
 
 ## Related
 

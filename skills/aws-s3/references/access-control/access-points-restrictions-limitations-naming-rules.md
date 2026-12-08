@@ -33,7 +33,7 @@ Amazon S3 access points have the following restrictions and limitations:
 - You can't use an access point as a destination for S3 Replication. For more information about replication, see [Replicating objects within and across Regions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html).
 - You can't use S3 access point aliases as the source or destination for **Move** operations in the Amazon S3 console.
 - You can address access points only by using virtual-host-style URLs. For more information about virtual-host-style addressing, see [Accessing an Amazon S3 general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
-- API operations that control access point functionality (for example, `PutAccessPoint` and `GetAccessPointPolicy`) don't support cross-account calls.
+- API operations that control access point functionality (for example, `CreateAccessPoint` and `GetAccessPointPolicy`) don't support cross-account calls.
 - You must use AWS Signature Version 4 when making requests to an access point by using the REST APIs. For more information about authenticating requests, see [Authenticating Requests (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) in the *Amazon Simple Storage Service API Reference*.
 - Access points only support requests over HTTPS. Amazon S3 will automatically respond with an HTTP redirect for any requests made over HTTP, to upgrade the request to HTTPS.
 - Access points don't support anonymous access.
@@ -76,6 +76,7 @@ aws s3control create-access-point --bucket {{amzn-s3-demo-bucket1}} --name {{my-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-restrictions-limitations-naming-rules.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "`PutAccessPoint`"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html (retrieved 2026-12-08) shows the S3 Control operation is `CreateAccessPoint` (there is no `PutAccessPoint` operation).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-naming.html (retrieved 2026-12-02): the source page has no code block of its own; it shows an access point name in a `create-access-point` command and the ARN and alias that result from it, the names these rules apply to.
 
 ## Related

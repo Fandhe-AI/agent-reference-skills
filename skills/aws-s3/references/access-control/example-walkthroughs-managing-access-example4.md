@@ -122,6 +122,8 @@ In the Amazon S3 console, do the following:
 
    *JSON*
 
+   Adapted (not in the official docs): the `Allow` statement `"Sid": "111"` lists `s3:PutObject` and `s3:PutObjectAcl`, because the `--grant-full-control` upload in Step 2 sets an ACL.
+
    ```json
    {
        "Version":"2012-10-17",
@@ -132,7 +134,10 @@ In the Amazon S3 console, do the following:
                "Principal": {
                    "AWS": "arn:aws:iam::{{111122223333}}:user/AccountBadmin"
                },
-               "Action": "s3:PutObject",
+               "Action": [
+                   "s3:PutObject",
+                   "s3:PutObjectAcl"
+               ],
                "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*"
            },
            {
@@ -371,6 +376,7 @@ Now Dave can access objects in the bucket owned by Account A as follows:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: in the first bucket policy, the `Allow` statement `"Sid": "111"` grants `"s3:PutObject"` in the source; changed to `s3:PutObject` and `s3:PutObjectAcl` because https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states that to change the ACL of a `PutObject` request you must have `s3:PutObjectAcl`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (Cross-account permissions using IAM roles.) that is not reproduced here.
 

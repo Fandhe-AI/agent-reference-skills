@@ -73,6 +73,8 @@ aws s3control get-access-point --name {{example-fsx-ap}} --account-id {{44445555
 
 Example output:
 
+Adapted (not in the official docs): `DataSourceId` ARN `arn:aws::fsx:` changed to `arn:aws:fsx:`.
+
 ```json
 {
     "Name": "{{example-fsx-ap}}",
@@ -93,7 +95,7 @@ Example output:
         "fips_dualstack": "s3-accesspoint-fips.dualstack.{{AWS Region}}.amazonaws.com",
         "dualstack": "s3-accesspoint.dualstack.{{AWS Region}}.amazonaws.com"
     },
-    "DataSourceId": "arn:aws::fsx:{{AWS Region}}:444455556666:{{file-system/fs-5432106789abcdef0/volume/vol-0123456789abcdef0}}",
+    "DataSourceId": "arn:aws:fsx:{{AWS Region}}:444455556666:{{file-system/fs-5432106789abcdef0/volume/vol-0123456789abcdef0}}",
     "DataSourceType": "FSX_OPENZFS"
 }
 ```
@@ -107,6 +109,7 @@ You can use the REST API to view details for your access point. For more informa
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-details.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-details.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): in the second example output, `DataSourceId` read `arn:aws::fsx:` in the source; changed to `arn:aws:fsx:` because an ARN has the form `arn:partition:service:region:account-id:resource` (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html).
 
 ## Related
 

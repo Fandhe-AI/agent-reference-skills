@@ -308,7 +308,7 @@ If you want to ensure that your Amazon S3 principals are accessing only the reso
 > [!NOTE]
 > This policy doesn't replace your existing IAM access controls, because it doesn't grant any access. Instead, this policy acts as an additional guardrail for your other IAM permissions, regardless of the permissions granted through other IAM policies.
 
-Make sure to replace account ID `{{222222222222}}` in the policy with your own AWS account. To apply a policy to multiple accounts while still maintaining this restriction, replace the account ID with the `aws:PrincipalAccount` condition key. This condition requires that the principal and the resource must be in the same account.
+Make sure to replace account ID `{{222222222222}}` in the policy with your own AWS account. To apply a policy to multiple accounts while still maintaining this restriction, replace the account ID with the `${aws:PrincipalAccount}` policy variable. This condition requires that the principal and the resource must be in the same account.
 
 ### Restricting access to Amazon S3 buckets within your organizational unit
 
@@ -485,6 +485,8 @@ The `bucketconfig.txt` file specifies the configuration as follows.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "the `aws:PrincipalAccount` condition key"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (retrieved 2026-12-08) shows a single-valued condition key is used as a value through the policy variable form `${aws:PrincipalAccount}`. The policy block above is unchanged.
+- Caution: in "Allowing a partner to drop files into a specific portion of a bucket" the `Deny` with `NotResource` applies only to resources outside `uploads/anycompany/*`; inside that prefix it denies nothing. Inside the prefix only the `Allow` for `s3:PutObject` applies, so other actions there are not allowed by this policy, but they are not explicitly denied: another policy that allows them would take effect. Add a separate `Deny` on that prefix for actions other than `s3:PutObject` if an upload-only guarantee is required.
 - Caution: the examples with `"Resource":"*"` (for example `s3:ListAllMyBuckets`), the `"Action":"s3:*"` Deny statements and the Deny statements on `"Resource": "*"` are intentionally broad; narrow the actions and resources for real use, or keep them only as guardrails that deny access.
 
 ## Related

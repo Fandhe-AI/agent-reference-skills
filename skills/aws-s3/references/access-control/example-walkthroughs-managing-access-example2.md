@@ -200,14 +200,6 @@ Now Dave in Account B can list the contents of `{{amzn-s3-demo-bucket}}` owned b
 
 You can have permissions granted by using an access control list (ACL), a bucket policy, or a user policy. But if there is an explicit deny set by either a bucket policy or a user policy, the explicit deny takes precedence over any other permissions. For testing, update the bucket policy and explicitly deny Account B the `s3:ListBucket` permission. The policy also grants `s3:ListBucket` permission. However, explicit deny takes precedence, and Account B or users in Account B will not be able to list objects in `{{amzn-s3-demo-bucket}}`.
 
-1. Using credentials of user `AccountAadmin` in Account A, replace the bucket policy by the following. 
-
-1. Now if you try to get a bucket list using `AccountBadmin` credentials, access is denied.
-   - Using the AWS CLI, run the following command:
-
-     ```bash
-     aws s3 ls s3://{{amzn-s3-demo-bucket}} --profile AccountBadmin
-     ```
 ### Step 4: Clean up
 
 1. After you're done testing, you can do the following to clean up:
@@ -222,6 +214,7 @@ You can have permissions granted by using an access control list (ACL), a bucket
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the two numbered items of "Step 3: (Optional) Try explicit deny" (replacing the bucket policy and listing the bucket with `AccountBadmin` credentials). The Markdown twin has no policy JSON after "replace the bucket policy by the following", so the step cannot be completed from the source and no policy is written here.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (An AWS account granting another AWS account permission to access its resources.) that is not reproduced here.
 

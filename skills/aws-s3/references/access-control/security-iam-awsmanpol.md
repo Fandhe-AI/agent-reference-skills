@@ -30,34 +30,44 @@ To view the permissions for this policy, see [AmazonS3ReadOnlyAccess](https://co
 
 Provides AWS Lambda functions the required permissions to send data to S3 Object Lambda when requests are made to an S3 Object Lambda access point. Also grants Lambda permissions to write to Amazon CloudWatch logs.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html.
 
 ```json
 {
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "Allow Akua to list objects in the bucket",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::{{111122223333}}:user/Akua"
-            },
-            "Action": [
-            "s3:ListBucket"
-            ],
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
-        }
-    ]
+   "Version":"2012-10-17",
+   "Statement":[
+      {
+         "Effect":"Allow",
+         "Action": "s3:ListAllMyBuckets",
+         "Resource":"*"
+      },
+      {
+         "Effect":"Allow",
+         "Action":["s3:ListBucket","s3:GetBucketLocation"],
+         "Resource":"arn:aws:s3:::amzn-s3-demo-bucket1"
+      },
+      {
+         "Effect":"Allow",
+         "Action":[
+            "s3:PutObject",
+            "s3:PutObjectAcl",
+            "s3:GetObject",
+            "s3:GetObjectAcl",
+            "s3:DeleteObject"
+         ],
+         "Resource":"arn:aws:s3:::amzn-s3-demo-bucket1/*"
+      }
+   ]
 }
 ```
-
-## Options / Props
 
 To view the permissions for this policy, see [AmazonS3ObjectLambdaExecutionRolePolicy](https://console.aws.amazon.com/iam/home?#/policies/arn:aws:iam::aws:policy/service-role/AmazonS3ObjectLambdaExecutionRolePolicy$jsonEditor) in the AWS Management Console.
 
 ### AWS managed policy: S3UnlockBucketPolicy
 
 If you incorrectly configured your bucket policy for a member account to deny all users access to your S3 bucket, you can use this AWS managed policy (`S3UnlockBucketPolicy`) to unlock the bucket. For more information on how to remove a misconfigured bucket policy that denies all principals from accessing an Amazon S3 bucket, see [Perform a privileged task on an AWS Organizations member account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html) in the *AWS Identity and Access Management User Guide*. 
+
+## Options / Props
 
 ### Amazon S3 updates to AWS managed policies
 
@@ -74,7 +84,8 @@ View details about updates to AWS managed policies for Amazon S3 since this serv
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own; it shows a policy statement that grants an S3 permission (`s3:ListBucket`) on a bucket ARN, the kind of statement an IAM permissions policy for Amazon S3 contains.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html (retrieved 2026-12-02): the source page has no policy JSON of its own; it shows an identity-based permissions policy (no `Principal` element) that grants S3 actions on a bucket ARN, the kind of statement a permissions policy such as `AmazonS3ObjectLambdaExecutionRolePolicy` contains. It is not the content of the managed policy.
+- Caution: the borrowed example grants `s3:ListAllMyBuckets` on `"Resource":"*"`; this is intentionally broad and must be narrowed for real use.
 
 ## Related
 
