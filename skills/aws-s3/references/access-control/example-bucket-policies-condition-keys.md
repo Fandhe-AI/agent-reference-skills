@@ -16,8 +16,6 @@ Suppose that Account A owns a bucket, and the account administrator wants to gra
 
 #### Require the x-amz-grant-full-control header
 
-Corrected from the official docs: the header is `x-amz-grant-full-control` (the source writes `x-amz-full-control`).
-
 You can require the `x-amz-grant-full-control` header in the request with full control permission to the bucket owner. The following bucket policy grants the `s3:PutObject` permission to user Dave with a condition using the `s3:x-amz-grant-full-control` condition key, which requires the request to include the `x-amz-grant-full-control` header.
 
 ##### JSON
@@ -55,6 +53,8 @@ The preceding bucket policy grants conditional permission to user Dave in Accoun
 ##### JSON
 
 ****  
+
+Adapted (not in the official docs): both statements name `user/Dave` instead of `user/AccountBadmin`, matching the text above and the first policy.
 
 ```json
 {
@@ -160,6 +160,8 @@ The following bucket policy grants the `s3:PutObject` permission for two AWS acc
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "You can require the `x-amz-full-control` header in the request with full control permission to the bucket owner. The following bucket policy grants the `s3:PutObject` permission to user Dave with a condition using the `s3:x-amz-grant-full-control` condition key, which requires the request to include the `x-amz-full-control` header."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html (retrieved 2026-12-02) lists the header as `x-amz-grant-full-control`, so the header name (and the heading) now say `x-amz-grant-full-control`.
+- Adapted (not in the official docs): in the explicit deny example the source uses `arn:aws:iam::{{111122223333}}:user/AccountBadmin` in both statements, while the text on the same page says the policy grants to and denies the user Dave and the first policy uses `arn:aws:iam::{{111122223333}}:user/Dave`; the example uses `user/Dave`.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Caution: the examples that require ACL headers (`x-amz-grant-full-control`, `x-amz-acl`) grant only `s3:PutObject` as in the source. On a bucket with ACLs enabled, a `PutObject` request that carries an ACL header also needs `s3:PutObjectAcl` for the uploading principal, granted in the principal's IAM policy or in the bucket policy; add it where your setup requires it, otherwise these policies alone may not allow the upload.
 - Caution: the last example (`AddCannedAcl`) requires the `public-read` canned ACL, so objects uploaded under it become publicly readable. It is an intentionally public example as in the source; use it only for data meant to be public and keep Block Public Access in mind (see `access-control-block-public-access`).

@@ -30,8 +30,6 @@ The console displays combined access grants for duplicate grantees. To see the f
 
 The following table shows the ACL permissions that you can configure for buckets in the Amazon S3 console.
 
-Corrected from the official docs: the bucket `READ` ACL permission lets the grantee list the objects in the bucket; it does not allow reading object data (object `READ` does). The public `Objects - List` row below is reworded accordingly.
-
 **Amazon S3 console ACL permissions for buckets**  
 
 | Console permission | ACL permission | Access | 
@@ -40,7 +38,7 @@ Corrected from the official docs: the bucket `READ` ACL permission lets the gran
 | Objects - Write | WRITE | Allows grantee to create new objects in the bucket. For the bucket and object owners of existing objects, also allows deletions and overwrites of those objects. | 
 | Bucket ACL - Read | READ\_ACP | Allows grantee to read the bucket ACL. | 
 | Bucket ACL - Write | WRITE\_ACP | Allows grantee to write the ACL for the applicable bucket. | 
-| Everyone (public access): Objects - List | READ | Grants public list access for the objects in the bucket. When you grant list access to Everyone (public access), anyone in the world can list the objects in the bucket (see their keys); reading object data requires a separate object-level `READ` permission or policy. | 
+| Everyone (public access): Objects - List | READ | Grants public list access for the objects in the bucket. When you grant list access to Everyone (public access), anyone in the world can list the objects in the bucket. | 
 | Everyone (public access): Bucket ACL - Read | READ\_ACP | Grants public read access for the bucket ACL. When you grant read access to Everyone (public access), anyone in the world can access the bucket ACL. | 
 
 For more information about ACL permissions, see [Access control list (ACL) overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html).
@@ -162,9 +160,9 @@ For more information about ACL permissions, see [Access control list (ACL) overv
 
    1. **Access for other AWS accounts**
 
-      To grant permissions to an AWS user from a different AWS account, under **Access for other AWS accounts**, choose **Add account**. In the **Enter an ID** field, enter the canonical ID of the AWS user that you want to grant object permissions to. For information about finding a canonical ID, see [Your AWS account identifiers](https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html) in the *Amazon Web Services General Reference*. You can add as many as 99 users.
+      To grant permissions to a different AWS account, under **Access for other AWS accounts**, choose **Add account**. In the **Enter an ID** field, enter the canonical ID of the AWS account that you want to grant object permissions to. For information about finding a canonical ID, see [Your AWS account identifiers](https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html) in the *Amazon Web Services General Reference*. You can add as many as 99 accounts.
 
-      Select the check boxes for the permissions that you want to grant to the user, and then choose **Save**. To display information about the permissions, choose the Help icons. 
+      Select the check boxes for the permissions that you want to grant to the account, and then choose **Save**. To display information about the permissions, choose the Help icons. 
 
    1. **Public access**
 
@@ -224,11 +222,12 @@ aws s3api get-bucket-acl --bucket {{amzn-s3-demo-bucket}}
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source describes the bucket `READ` ACL permission (`Objects - List`) for Everyone as granting access to the objects in the bucket. Per `acl-overview.md` the bucket `READ` permission only allows listing objects (`s3:ListBucket`, `s3:ListBucketVersions`, `s3:ListBucketMultipartUploads`); reading object data needs the object-level `READ` permission (`s3:GetObject`).
+- Corrected from the official docs: the source says "Grants public read access for the objects in the bucket. When you grant list access to Everyone (public access), anyone in the world can access the objects in the bucket."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that the bucket `READ` permission "Allows grantee to list the objects in the bucket", so the row now says list access.
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html (retrieved 2026-12-02): the source page has no code block left after the Java and .NET examples were dropped; this read-only command returns the ACL of a bucket, the same S3 API operation family (`GetBucketAcl` / `PutBucketAcl`) that the "Using the AWS CLI" section above points to.
-- Corrected from the official docs: the source says to enter "the canonical ID of the AWS user" under **Access for other AWS accounts**. A canonical ID identifies an AWS account, not an individual IAM user (per `acl-overview.md`, a grantee cannot be an IAM user), so the permissions are granted to the account. To limit access to specific users in that account, the account administrator must also use IAM policies.
+- Corrected from the official docs: the source says "To grant permissions to an AWS user from a different AWS account, under **Access for other AWS accounts**, choose **Add account**. In the **Enter an ID** field, enter the canonical ID of the AWS user that you want to grant object permissions to. For information about finding a canonical ID, see [Your AWS account identifiers](https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html) in the *Amazon Web Services General Reference*. You can add as many as 99 users."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that "a grantee can be an AWS account or one of the predefined Amazon S3 groups. However, the grantee cannot be an IAM user", so the grantee is an AWS account.
+- Corrected from the official docs: the source says "grant to the user"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that the grantee cannot be an IAM user, so the permissions are granted to the account.
 - Caution: the console steps and the Warning notes in the source describe granting access to the `Everyone (public access)` and `Authenticated Users group` groups; grant these only for data that is meant to be public, and never grant write access to them.
 
 ## Related
