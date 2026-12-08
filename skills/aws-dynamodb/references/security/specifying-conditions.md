@@ -278,7 +278,7 @@ To implement read-only access, you can remove any actions that can modify the da
 
 ##### Example 3: Grant permissions that limit access to specific attributes in a table
 
-The following permissions policy allows access to only two specific attributes in a table by adding the `dynamodb:Attributes` condition key. These attributes can be read, written, or evaluated in a conditional write or scan filter.
+The following permissions policy allows access to only three specific attributes in a table (`UserId`, `GameTitle` and `TopScore`; see the Adapted line below) by adding the `dynamodb:Attributes` condition key. These attributes can be read, written, or evaluated in a conditional write or scan filter.
 
 ###### JSON
 

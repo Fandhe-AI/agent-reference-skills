@@ -18,7 +18,7 @@ Suppose further that you have two developers, Amit and Alice, who are testing th
 To grant these IAM user permissions, you can do either of the following:
 - Create a separate policy for each user, and then attach each policy to its user separately. For example, you can attach the following policy to user Alice to allow her access to DynamoDB actions on the `Alice_ProductCatalog` table:
 
-  Adapted (not in the official docs): the table ARN and the `table/Alice_ProductCatalog/*` index and stream ARNs are listed separately, and `DescribeLimits` / `ListStreams` / `ListTables` (no resource-level permissions) are moved into `"Resource": "*"` statements.
+  Adapted (not in the official docs): the table ARN and the `table/Alice_ProductCatalog/*` index, stream and backup ARNs are listed separately (`dynamodb:RestoreTableFromBackup` requires both the table and the backup resource), and `DescribeLimits` / `ListStreams` / `ListTables` (no resource-level permissions) are moved into `"Resource": "*"` statements.
 
   *JSON*
 
@@ -64,7 +64,8 @@ To grant these IAM user permissions, you can do either of the following:
               ],
               "Resource": [
                 "arn:aws:dynamodb:us-west-2:123456789012:table/Alice_ProductCatalog",
-                "arn:aws:dynamodb:us-west-2:123456789012:table/Alice_ProductCatalog/*"
+                "arn:aws:dynamodb:us-west-2:123456789012:table/Alice_ProductCatalog/*",
+                "arn:aws:dynamodb:us-west-2:123456789012:table/Alice_ProductCatalog/backup/*"
               ]
           },
           {
@@ -137,7 +138,7 @@ Instead of identifying a specific table as a resource as you normally would, you
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-separate-environments.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-separate-environments.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the policy in this page uses `"Resource": "arn:aws:dynamodb:us-west-2:123456789012:table/*"` in the `AdditionalPrivileges` statement and a `table/${aws:username}_*` wildcard; the first policy also grants administrative actions such as `dynamodb:DeleteTable` on the user's table copy; the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
-- Adapted from the official docs: the source gives `table/Alice_ProductCatalog/*` as the only `Resource`, which does not match the table ARN itself (`table/Alice_ProductCatalog`) used by table-level actions such as `dynamodb:GetItem`; the table ARN and the `/*` index / stream ARNs are now listed separately. `dynamodb:DescribeLimits`, `dynamodb:ListStreams` and `dynamodb:ListTables` support no resource types (see ../iam-actions/dynamodb.md) and are moved to separate `"Resource": "*"` statements.
+- Adapted from the official docs: the source gives `table/Alice_ProductCatalog/*` as the only `Resource`, which does not match the table ARN itself (`table/Alice_ProductCatalog`) used by table-level actions such as `dynamodb:GetItem`; the table ARN and the `/*` index / stream ARNs are now listed separately, and the backup ARN `table/Alice_ProductCatalog/backup/*` is listed explicitly because `dynamodb:RestoreTableFromBackup` requires both the table and the backup resource (see ../iam-actions/dynamodb.md). `dynamodb:DescribeLimits`, `dynamodb:ListStreams` and `dynamodb:ListTables` support no resource types (see ../iam-actions/dynamodb.md) and are moved to separate `"Resource": "*"` statements.
 
 ## Related
 
