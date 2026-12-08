@@ -59,6 +59,8 @@ cursor-agent worker --pool my-pool --computer-use start
 
 Send an agent to the pool through the Cloud Agents API:
 
+Adapted (not in the official docs): the pool name is `my-pool`, the pool the workers above join; the source request targets a `sandbox` pool that no step here starts.
+
 ```bash
 curl --request POST \
   --url https://api.cursor.com/v1/agents \
@@ -70,7 +72,7 @@ curl --request POST \
     },
     "env": {
       "type": "pool",
-      "name": "sandbox"
+      "name": "my-pool"
     }
   }'
 ```
@@ -81,6 +83,7 @@ curl --request POST \
 - Workers only need outbound HTTPS; the agent loop stays in Grok Build's cloud while tools run on your host.
 - `--pool` without a name joins `default`. `--idle-release-timeout` defaults to `3600` seconds.
 - Adapted: the official install uses `curl ... | bash` and `irm ... | iex`; they are split into download, inspect, run here.
+- Adapted from the official docs: the API request in the source sends the agent to a pool named `sandbox`; here it targets `my-pool` so that it matches the workers started above.
 - Windows workers need Git for Windows, including Git Bash.
 - Self-hosted workers are Grok Build infrastructure, unrelated to Claude Code, OpenAI Codex, or OpenCode runners.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
