@@ -106,12 +106,12 @@ agent-sdk serve \
 - Managed hosting stores your repository and the agent's data, so it depends on your privacy setting. Switch to Privacy Mode, or ask a team admin when your team enforces the setting.
 - Open Deployed Agents (https://grok.com/dashboard/cloud-agents/deployed-agents) to see the agent and manage it.
 - Commit secret names, never values. Don't pass `NAME=VALUE` to `secret set` or use a name that starts with `CURSOR_`.
-- Hosted secrets arrive after your modules load, so read each one inside the handler, tool, or callback that needs it. Give an MCP connection a `${NAME}` template instead (see [Connections](https://docs.grok.com/build/agents-window/agent-sdk/reference/connections)).
+- Hosted secrets arrive after your modules load, so read each one inside the handler, tool, or callback that needs it. Give an MCP connection a `${NAME}` template instead (see [Connections](./reference-connections.md)).
 - To authenticate with cloud providers or external services without static keys, declare `hosting.oidc.audiences` and mint short-lived JWTs with `getOidcToken`. See Workload identity (OIDC) ([guide-workload-identity.md](./guide-workload-identity.md)).
 - SCM channels take each credential as a named secret, such as `{ secretName: "GITHUB_WEBHOOK_SECRET" }`. The channel reads the environment variable with that name locally and the deployment secret on Grok Build hosting. On Grok Build hosting, Grok Build rejects a badly signed delivery before it reaches your agent. `validate` fails on a literal or a getter.
 - Write each egress host as a lowercase hostname with no scheme or path, such as `api.example.com`, and add a port such as `clickhouse.example.com:9440` only for raw TCP. `agent-sdk deploy` rejects any other form, and the error quotes that host.
 - Without `--wait`, `session create` returns before the session exists, so the output has no `sessionId` yet. A long turn can show `running` with no logs for several minutes. If the event count keeps going up, the turn is still working.
-- See [Channels](https://docs.grok.com/build/agents-window/agent-sdk/reference/channels) for what the caller gets back from a custom route. To confirm the work started, run `agent-sdk session list --prod --slug weather-agent`.
+- See [Channels](./reference-channels.md) for what the caller gets back from a custom route. To confirm the work started, run `agent-sdk session list --prod --slug weather-agent`.
 - Use `publicEndpoint()` (see the Webhooks guide, [guide-webhooks.md](./guide-webhooks.md)) only for a webhook provider that can't send the token and whose signature the channel verifies.
 - Before you expose a self-hosted server: put TLS or an authenticating proxy in front of the server; keep `--bearer-token` unless a proxy authenticates every caller; keep `--state-root` on a backed-up persistent volume outside the repository; turn on schedules in only one process per project. In a container, use `--host 0.0.0.0` behind an authenticating network boundary.
 
@@ -149,7 +149,7 @@ A hosted deploy starts your agent once to take a snapshot, before its secrets, i
 
 ## Related
 
-- CLI: managed hosting (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
-- Access (https://docs.grok.com/build/agents-window/agent-sdk/reference/access; added to this skill in a later split PR)
-- Channels (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- Troubleshooting (https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting; added to this skill in a later split PR)
+- [CLI: managed hosting](./reference-cli-hosting.md)
+- [Access](./reference-access.md)
+- [Channels](./reference-channels.md)
+- [Troubleshooting](./troubleshooting.md)

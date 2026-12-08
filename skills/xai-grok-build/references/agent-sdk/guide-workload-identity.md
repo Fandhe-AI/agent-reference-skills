@@ -187,5 +187,5 @@ Differences from Cloud Agents OIDC tokens:
 
 ## Related
 
-- Agent config (https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config; added to this skill in a later split PR)
+- [Agent config](./reference-agent-config.md)
 - [Overview](./overview.md)

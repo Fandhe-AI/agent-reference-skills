@@ -67,7 +67,7 @@ export default slackChannel({
 
 ## Related
 
-- MCP connections (https://docs.grok.com/build/agents-window/agent-sdk/reference/connections; added to this skill in a later split PR)
+- [MCP connections](./reference-connections.md)
 - [Host MCP OAuth](./guide-mcp-oauth.md)
-- Access (https://docs.grok.com/build/agents-window/agent-sdk/reference/access; added to this skill in a later split PR)
+- [Access](./reference-access.md)
 - [Slack agents](./guide-slack.md)

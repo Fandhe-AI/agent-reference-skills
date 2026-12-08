@@ -264,8 +264,8 @@ Event hooks (declare a hook for each event that should wake the agent):
 
 ## Related
 
-- Review and triage templates (https://docs.grok.com/build/agents-window/agent-sdk/templates/reviews; added to this skill in a later split PR)
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- Quickstart (https://docs.grok.com/build/agents-window/agent-sdk/quickstart; added to this skill in a later split PR)
+- [Review and triage templates](./template-reviews.md)
+- [Channels reference](./reference-channels.md)
+- [Quickstart](./quickstart.md)
 - [GitLab agents](./guide-gitlab.md)
 - [Bitbucket agents](./guide-bitbucket.md)

@@ -46,6 +46,6 @@ agent-sdk update
 
 ## Related
 
-- CLI (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
-- Agent config (https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config; added to this skill in a later split PR)
-- Channels (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
+- [CLI](./reference-cli.md)
+- [Agent config](./reference-agent-config.md)
+- [Channels](./reference-channels.md)

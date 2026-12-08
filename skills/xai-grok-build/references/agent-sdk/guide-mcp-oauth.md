@@ -92,6 +92,6 @@ Choose where credentials live:
 
 ## Related
 
-- MCP connections (https://docs.grok.com/build/agents-window/agent-sdk/reference/connections; added to this skill in a later split PR)
+- [MCP connections](./reference-connections.md)
 - [Per-user MCP connections](./guide-per-user-connections.md)
 - [Slack agents](./guide-slack.md)
