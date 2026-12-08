@@ -94,11 +94,31 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 2. "dynamodb:RestoreTableFromAwsBackup"
 ```
 
+Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowAccountCopyIntoBackupVault",
+      "Effect": "Allow",
+      "Action": "backup:CopyIntoBackupVault",
+      "Resource": "*",
+      "Principal": {
+        "AWS": "arn:aws:iam::{{123456789012}}:root"
+      }
+    }
+  ]
+}
+```
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Migrating a DynamoDB table from one account to another" (decision 2026-12-02).
 - Omitted: the "Topics" link list (the category README lists the pages) of the merged page.
+- Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (retrieved 2026-12-08): the destination backup vault access policy that allows `backup:CopyIntoBackupVault` (Step 4 of this page). The `{{123456789012}}` placeholder is the source account ID, as in the source.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): the IAM permissions for DynamoDB backups managed by AWS Backup, which the vault backup, copy and restore steps of this page rely on. The earlier native `aws dynamodb create-backup` snippet was removed because it creates a DynamoDB native backup, not an AWS Backup vault recovery point that can be copied across accounts.
 
 ## Related

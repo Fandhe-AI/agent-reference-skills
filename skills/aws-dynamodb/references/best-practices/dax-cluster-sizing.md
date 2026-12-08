@@ -83,7 +83,7 @@ In this example, the calculated value of Normalized RPS is 135,000. However, thi
 Using the following formula, you can calculate the Target RPS.
 
 ```
-Target RPS = Normalized RPS * CEILING(TargetUtilization, NodeLossTolerance)
+Target RPS = Normalized RPS * MAX(TargetUtilization, NodeLossTolerance)
 ```
 
 For example, to calculate Target RPS, consider the following values:
@@ -98,7 +98,7 @@ For example, to calculate Target RPS, consider the following values:
 By substituting these values in the formula, you can calculate the Target RPS as follows.
 
 ```
-Target RPS = 135,000 * CEILING(1.43, 1.5)
+Target RPS = 135,000 * MAX(1.43, 1.5)
 ```
 
 In this example, because the value of `NodeLossTolerance` is greater than `TargetUtilization`, we calculate the value of Target RPS with `NodeLossTolerance`. This gives us a Target RPS of 202,500, which is the total amount of capacity the DAX cluster must support. To determine the number of nodes you'll need in a cluster, map the Target RPS to an appropriate column in the [following table](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.html#dax-sizing-cluster-throughput-capacity). For this example of a Target RPS of 202,500, you need the dax.r5.large node type with three nodes.
@@ -157,6 +157,7 @@ if __name__ == "__main__":
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the source calls Python's built-in `hash()`, which is randomized per process for strings, so the same key can map to different buckets (DAX clusters) across processes. The example uses `zlib.crc32` on the UTF-8 bytes, which is stable across processes and hosts.
+- Corrected from the official docs: the source writes `CEILING(TargetUtilization, NodeLossTolerance)`, but the surrounding text selects the larger of the two values (`NodeLossTolerance` 1.5 > `TargetUtilization` 1.43, giving 202,500), which is `MAX`; the formula and the example use `MAX`.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Adapted (not in the official docs): the source writes `_name_` and `_main_` in the module guard; the example uses `__name__ == "__main__"`, the form Python defines, because `_name_` is not defined and raises a NameError.
 
