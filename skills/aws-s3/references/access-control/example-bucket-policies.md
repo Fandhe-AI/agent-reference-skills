@@ -48,56 +48,6 @@ By default, Amazon S3 blocks public access to your account and buckets. If you w
 
    Amazon S3 turns off the Block Public Access settings for your bucket. To create a public static website, you might also have to [edit the Block Public Access settings](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/block-public-access-account.html) for your account before adding a bucket policy. If the Block Public Access settings for your account are currently turned on, you see a note under **Block public access (bucket settings)**.
 
-### Requiring encryption
-
-You can require server-side encryption with AWS Key Management Service (AWS KMS) keys (SSE-KMS), as shown in the following examples.
-
-#### Require SSE-KMS for all objects written to a bucket
-
-The following example policy requires every object that is written to the bucket to be encrypted with server-side encryption using AWS Key Management Service (AWS KMS) keys (SSE-KMS). If the object isn't encrypted with SSE-KMS, the request is denied.
-
-```json
-{
-"Version":"2012-10-17",
-"Id": "PutObjPolicy",
-"Statement": [{
-  "Sid": "{{DenyObjectsThatAreNotSSEKMS}}",
-  "Principal": "*",
-  "Effect": "Deny",
-  "Action": "s3:PutObject",
-  "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-  "Condition": {
-    "Null": {
-      "s3:x-amz-server-side-encryption-aws-kms-key-id": "true"
-    }
-  }
-}]
-}
-```
-
-#### Require SSE-KMS with a specific AWS KMS key for all objects written to a bucket
-
-The following example policy denies any objects from being written to the bucket if they aren’t encrypted with SSE-KMS by using a specific KMS key ID. Even if the objects are encrypted with SSE-KMS by using a per-request header or bucket default encryption, the objects can't be written to the bucket if they haven't been encrypted with the specified KMS key. Make sure to replace the KMS key ARN that's used in this example with your own KMS key ARN.
-
-```json
-{
-"Version":"2012-10-17",
-"Id": "PutObjPolicy",
-"Statement": [{
-  "Sid": "{{DenyObjectsThatAreNotSSEKMSWithSpecificKey}}",
-  "Principal": "*",
-  "Effect": "Deny",
-  "Action": "s3:PutObject",
-  "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-  "Condition": {
-    "ArnNotEqualsIfExists": {
-      "s3:x-amz-server-side-encryption-aws-kms-key-id": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/{{01234567-89ab-cdef-0123-456789abcdef}}"
-    }
-  }
-}]
-}
-```
-
 ### Managing buckets using canned ACLs
 
 #### Granting permissions to multiple accounts to upload objects or set object ACLs for public access
@@ -849,6 +799,7 @@ In the following policy example, you explicitly deny `DELETE Object` permissions
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the "Requiring encryption" section ("Require SSE-KMS for all objects written to a bucket" and "Require SSE-KMS with a specific AWS KMS key for all objects written to a bucket", with their policies), because review found that both policies evaluate the `s3:x-amz-server-side-encryption-aws-kms-key-id` request header, so an upload that omits the header is handled differently from what the text describes, and the source does not state that the header is required.
 - Adapted (not in the official docs): in "Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control", `s3:PutObjectAcl` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html (retrieved 2026-12-02) lists `s3:PutObjectAcl` as required for `PutObject` if you want to put the object access control list (ACL) when you make a `PutObject` request.
 - Adapted (not in the official docs): in "Grant access to Application Load Balancer for enabling access logs", the `Principal` account is `{{elb-account-id}}`; https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html (retrieved 2026-12-08) lists the IDs of the Elastic Load Balancing accounts to specify in `Principal` and says to include the account ID of the account with the load balancer in the resource path.
 - Adapted (not in the official docs): in "Allow a user to only add objects with a specific object tag key and value", `s3:PutObjectTagging` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states "To successfully set the tag-set with your `PutObject` request, you must have the `s3:PutObjectTagging`."

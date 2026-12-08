@@ -377,16 +377,6 @@ For Alice to list the `Development` folder content, you must apply a policy to t
 
    1. Choose **Review Policy**. On the next page, enter a name in the **Name** field, and then choose **Create policy**.
 
-1. Test the change to Alice's permissions:
-
-   1. Using the IAM user sign-in link (see [To provide a sign-in link for IAM users](https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html#walkthrough-sign-in-user-credentials)), sign in to the AWS Management Console. 
-
-   1. Open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
-
-   1. On the Amazon S3 console, verify that Alice can see the list of objects in the `Development/` folder in the bucket. 
-
-      When the user chooses the `/Development` folder to see the list of objects in it, the Amazon S3 console sends the `ListObjects` request to Amazon S3 with the prefix `/Development`. Because the user is granted permission to see the object list with the prefix `Development` and delimiter `/`, Amazon S3 returns the list of objects with the key prefix `Development/`, and the console displays the list.
-
 #### Step 5.2: Grant IAM user Alice permissions to get and put objects in the development folder
 
 For Alice to get and put objects in the `Development` folder, she needs permission to call the `s3:GetObject` and `s3:PutObject` actions.
@@ -464,6 +454,7 @@ To ensure that you aren't charged further for storage, you should also delete th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: in "Step 5.1", the step "Test the change to Alice's permissions:" and its three sub-steps, because review found that its explanation says the console sends the prefix `/Development`, which the `Development/*` prefix that the policy above allows does not match.
 - Corrected from the official docs: in "Step 5.2: Grant IAM user Alice permissions to get and put objects in the development folder", the source says "open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/)" before the steps that edit Alice's inline policy in **Users**; Step 5.1 of the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html, retrieved 2026-12-02) opens the IAM console at https://console.aws.amazon.com/iam/ for the same inline policy steps, so the step opens the IAM console.
 - Omitted: in "Step 5.2", the sentence "The following policy statements grant these permissions, provided that the request includes the `prefix` parameter with a value of `Development/`.", because review found that `GetObject` and `PutObject` requests have no `prefix` parameter and the policy limits them by the object ARN in `Resource`.
 - Omitted: "Step 5.3: Explicitly deny IAM user Alice permissions to any other folders in the bucket" (the section, its Deny statement, the explanation of its `Condition` block and the combined Alice policy), because review found that the Deny statement does not apply when a list request omits `prefix` and covers only `s3:ListBucket`, so it does not deny access to the other folders as the section describes; fixing it would need statements that the source does not show.

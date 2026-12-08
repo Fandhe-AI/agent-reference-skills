@@ -68,9 +68,7 @@ If an AWS account owns a resource, it can grant those permissions to another AWS
 
 ### Amazon S3 bucket and object ownership
 
-Buckets and objects are Amazon S3 resources. By default, only the resource owner can access these resources. The resource owner refers to the AWS account that creates the resource. For example: 
-- The AWS account that you use to create buckets and upload objects owns those resources. 
-- If you upload an object using AWS Identity and Access Management (IAM) user or role credentials, the AWS account that the user or role belongs to owns the object. 
+Buckets and objects are Amazon S3 resources. By default, only the resource owner can access these resources. The resource owner refers to the AWS account that creates the resource.
 
 #### Ownership and request authentication
 
@@ -88,6 +86,7 @@ For more information about blocking public access, see [Blocking public access t
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: under "Amazon S3 bucket and object ownership", the sentence "For example:" and its list ("The AWS account that you use to create buckets and upload objects owns those resources." and "If you upload an object using AWS Identity and Access Management (IAM) user or role credentials, the AWS account that the user or role belongs to owns the object."), because review found that the list states object ownership without the Object Ownership setting, while https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default, all new buckets are created with the Bucket owner enforced setting applied and ACLs are disabled.
 - Omitted: under "Amazon S3 bucket and object ownership", the list item "A bucket owner can grant cross-account permissions to another AWS account (or users in another account) to upload objects. In this case, the AWS account that uploads objects owns those objects. ..." and its two sub-items, because https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default, all new buckets are created with the Bucket owner enforced setting applied and ACLs are disabled, so the uploading account does not own the objects by default.
 - Omitted: under "Ownership and request authentication", the paragraph "All unauthenticated requests are made by the anonymous user. ... If an object is uploaded to a bucket through an unauthenticated request, the anonymous user owns the object. ...", because https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default, all new buckets are created with the Bucket owner enforced setting applied and ACLs are disabled, so the anonymous user does not own an uploaded object by default.
 <!-- markdownlint-disable MD037 -->
