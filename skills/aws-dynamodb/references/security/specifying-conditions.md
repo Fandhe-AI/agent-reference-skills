@@ -505,7 +505,7 @@ Adapted (not in the official docs): `UserId`, `GameTitle` and the index key `Top
 ```
 
 Note the following:
-- Write actions allowed by the policy (`UpdateItem`) can only modify attribute-A or attribute-B.
+- Write actions allowed by the policy (`UpdateItem`) can only modify the attributes listed in `dynamodb:Attributes`: `UserId`, `GameTitle`, `TopScoreDateTime`, attribute-A, and attribute-B. `UserId`, `GameTitle` and `TopScoreDateTime` are key attributes that are listed because the condition key must name them, so in practice the data attributes that can be changed are attribute-A and attribute-B.
 - Because the policy allows `UpdateItem`, an application can insert new items, and the hidden attributes will be null in the new items. If these attributes are projected into `TopScoreDateTimeIndex`, the policy has the added benefit of preventing queries that cause fetches from the table.
 - Applications cannot read any attributes other than those listed in `dynamodb:Attributes`. With this policy in place, an application must set the `Select` parameter to `SPECIFIC_ATTRIBUTES` in read requests, and only attributes in the allow list can be requested. For write requests, the application cannot set `ReturnValues` to `ALL_OLD` or `ALL_NEW` and it cannot perform conditional write operations based on any other attributes.
 
