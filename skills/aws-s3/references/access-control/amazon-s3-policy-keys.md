@@ -20,23 +20,6 @@ For more information about the permissions to S3 API operations by S3 resource t
 
 Several of the example policies show how you can use conditions keys with [PUT Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.html) operations. PUT Object operations allow access control list (ACL)–specific headers that you can use to grant ACL-based permissions. By using these condition keys, you can set a condition to require specific access permissions when the user uploads an object. You can also grant ACL–based permissions with the PutObjectAcl operation. For more information, see [PutObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html) in the *Amazon S3 Amazon Simple Storage Service API Reference*. For more information about ACLs, see [Access control list (ACL) overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html).
 
-#### Example 1: Granting `s3:PutObject` permission requiring that objects be stored using server-side encryption
-
-Suppose that Account A owns a bucket. The account administrator wants to grant Jane, a user in Account A, permission to upload objects with the condition that Jane always request server-side encryption with Amazon S3 managed keys (SSE-S3). The Account A administrator can specify this requirement by using the `s3:x-amz-server-side-encryption` condition key as shown. The key-value pair in the following `Condition` block specifies the `s3:x-amz-server-side-encryption` condition key and SSE-S3 (`AES256`) as the encryption type:
-
-```
-"Condition": {
-     "StringNotEquals": {
-         "s3:x-amz-server-side-encryption": "AES256"
-     }}
-```
-
-When testing this permission by using the AWS CLI, you must add the required encryption by using the `--server-side-encryption` parameter, as shown in the following example. To use this example command, replace the `{{user input placeholders}}` with your own information. 
-
-```bash
-aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{HappyFace.jpg}} --body {{c:\HappyFace.jpg}} --server-side-encryption "{{AES256}}" --profile {{AccountAadmin}}
-```
-
 #### Example 3: Granting access to a specific version of an object
 
 Suppose that Account A owns a versioning-enabled bucket. The bucket has several versions of the `{{HappyFace.jpg}}` object. The Account A administrator now wants to grant the user `{{Dave}}` permission to get only a specific version of the object. The account administrator can accomplish this by granting the user `{{Dave}}` the `s3:GetObjectVersion` permission conditionally, as shown in the following example. The key-value pair in the `Condition` block specifies the `s3:VersionId` condition key. In this case, to retrieve the object from the specified versioning-enabled bucket, `{{Dave}}` needs to know the exact object version ID. To use this example policy, replace the `{{user input placeholders}}` with your own information.
@@ -426,6 +409,7 @@ You can use the `s3:max-keys` condition key to set the maximum number of keys th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: "Example 1: Granting `s3:PutObject` permission requiring that objects be stored using server-side encryption" (the section, its `Condition` block and the `put-object` test command), because review found that the section describes granting `s3:PutObject` while the only `Condition` block shown uses `StringNotEquals`, which matches uploads that do not request `AES256` when it is used in an `Allow` statement; the statement it belongs to is not shown in the source.
 - Omitted: "Example 2: Granting `s3:PutObject` permission to copy objects with a restriction on the copy source" (the section, its bucket policy, the `copy-object` test command and the `StringNotEquals` variant), because review found that the policy grants only `s3:PutObject` while a copy also needs read permission on the source object (https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html, retrieved 2026-12-08), so the test command fails unless that permission is granted elsewhere; fixing it would need a statement that the source does not show.
 - Corrected from the official docs: the source says "to list the objects in the bucket, you must grant the `s3:ListBucketVersions` permission in the following policies, instead of the `s3:ListBucket` permission. The `s3:ListBucketVersions` permission"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html (retrieved 2026-12-08) states that `ListObjectsV2` requires the `s3:ListBucket` action, and https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html (retrieved 2026-12-08) states that `ListObjectVersions` requires the `s3:ListBucketVersions` action.
 - Safety: the TLS-version Allow example (`s3:PutObject`) and the IP-address Allow example (`s3:GetObject`) use `"Principal": "*"`, as in the source. They are intentionally broad examples whose access is limited only by the condition; narrow the principal and resource to your own needs before real use.
