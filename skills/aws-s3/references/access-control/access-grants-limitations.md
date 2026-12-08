@@ -24,7 +24,7 @@ You can create **100,000 grants** per S3 Access Grants instance. See [Create a g
 Each attribute grant contains **1 key and 1 value**. S3 Access Grants matches the key and value exactly, and the comparison is case sensitive. The claim in the identity provider token must contain a single value. Attribute grants match only users who sign in through IAM federation. See [Create grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.html).
 
 **Grantee identifier**
-A grantee identifier can have up to **128 characters**. The allowed characters depend on the grantee type.
+User names and group names can each be up to **128 characters** long, and attribute keys and values can each be up to 128 characters long. The allowed characters depend on the grantee type.
 - Directory user name: letters, digits, spaces, and the characters `_ . : / = + - @`.
 - Directory group name: any characters that AWS IAM Identity Center allows in a group display name, such as `R&D` or `Finance (EU)`.
 - Attribute key and value: up to 128 characters each. A key can contain letters, digits, and the characters `_ . : / + - @`. A value can also contain spaces and `=`.
@@ -86,6 +86,7 @@ aws s3control create-access-grants-instance \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-limitations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-limitations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "A grantee identifier can have up to **128 characters**. The allowed characters depend on the grantee type."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `GranteeIdentifier` "User names can be up to 128 characters long", "Group names can be up to 128 characters long" and "Attribute keys and values can each be up to 128 characters long"; an attribute identifier has the form `aws:TransactionContext/IdentityProvider/key=value`, so the limit applies to each part, not to the whole identifier.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-create.html (retrieved 2026-12-02): the source page has no code block of its own; it shows the command that creates an S3 Access Grants instance, the resource limited to one per AWS Region per account.
 
 ## Related
