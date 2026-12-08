@@ -282,6 +282,8 @@ The following permissions policy allows access to only two specific attributes i
 
 ###### JSON
 
+Adapted (not in the official docs): `GameTitle` is added to the allowed attributes because it is a primary key attribute of `GameScores` and `dynamodb:Attributes` must name all key attributes.
+
 ```json
 {
    "Version":"2012-10-17",
@@ -303,6 +305,7 @@ The following permissions policy allows access to only two specific attributes i
             "ForAllValues:StringEquals":{
                "dynamodb:Attributes":[
                   "UserId",
+                  "GameTitle",
                   "TopScore"
                ]
             },
@@ -387,6 +390,8 @@ To require the application to specify a list of attributes in the query, the pol
 
 ###### JSON
 
+Adapted (not in the official docs): `UserId` is added to the allowed attributes because it is a primary key attribute of `GameScores` and `dynamodb:Attributes` must name all key attributes.
+
 ```json
 {
    "Version":"2012-10-17",
@@ -403,6 +408,7 @@ To require the application to specify a list of attributes in the query, the pol
          "Condition":{
             "ForAllValues:StringEquals":{
                "dynamodb:Attributes":[
+                  "UserId",
                   "TopScoreDateTime",
                   "GameTitle",
                   "Wins",
@@ -452,6 +458,8 @@ The following permissions policy allows specific DynamoDB actions (specified in 
 
 ###### JSON
 
+Adapted (not in the official docs): `UserId`, `GameTitle` and the index key `TopScoreDateTime` are added to the allowed attributes because `dynamodb:Attributes` must name all primary key and index key attributes.
+
 ```json
 {
    "Version":"2012-10-17",
@@ -475,6 +483,9 @@ The following permissions policy allows specific DynamoDB actions (specified in 
                   "${graph.facebook.com:id}"
                ],
                "dynamodb:Attributes":[
+                  "UserId",
+                  "GameTitle",
+                  "TopScoreDateTime",
                   "attribute-A",
                   "attribute-B"
                ]
@@ -632,6 +643,7 @@ Note the following:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The embedded video and images of the source are not reproduced. The source's final "Related topics" link list is omitted.
 - Mechanical change (MD051): links to anchors of the source page that are not headings here are written with the absolute URL of the source page; the anchors are unchanged.
+- Adapted from the official docs: three policy examples listed `dynamodb:Attributes` without all primary key (and index key) attributes, which this page itself says is required; the missing key attributes were added.
 
 ## Related
 

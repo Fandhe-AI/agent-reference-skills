@@ -103,7 +103,7 @@ aws ec2 modify-vpc-endpoint \
 In the following example, replace the Region `us-east-1` and the DNS name of the VPC endpoint ID `vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com` with your own information.
 
 ```
-aws dynamodb --region us-east-1 --endpoint https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com list-tables
+aws dynamodb --region us-east-1 --endpoint-url https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com list-tables
 ```
 
 #### AWS SDK examples
@@ -193,6 +193,8 @@ Create the following two alias records in the private hosted zone:
 - `dynamodb.<region>.amazonaws.com` that routes traffic to the VPC endpoint `com.amazonaws.<region>.dynamodb`.
 - `streams.dynamodb.<region>.amazonaws.com` that routes traffic to the VPC endpoint `com.amazonaws.<region>.dynamodb-streams`.
 
+Adapted (not in the official docs): the two records cannot live in one hosted zone, because a record must be inside its zone's domain. Create two private hosted zones, `dynamodb.<region>.amazonaws.com` with the first alias record and `streams.dynamodb.<region>.amazonaws.com` with the second. Do not use a zone named `<region>.amazonaws.com`, which would override every AWS endpoint in the Region. The caution against private hosted zones that override DynamoDB endpoint DNS names applies to application traffic through endpoint-specific DNS names; these zones are the configuration the source requires only for AWS Management Console Private Access, so associate them only with the VPCs used for it.
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
@@ -201,6 +203,8 @@ Create the following two alias records in the private hosted zone:
 - Caution: the policy in this page uses `"Principal": "*"` in the endpoint policy example (limited to `dynamodb:GetItem` and `dynamodb:PutItem` on one table); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
 - Adapted from the official docs: in the "Modify a VPC endpoint" example the source puts `#` comments after the `\` line continuations, which splits the command in a shell; the comments are on their own lines before the command.
+- Corrected from the official docs: the source writes `--endpoint` in the "List tables using an endpoint URL" example; the AWS CLI global option is `--endpoint-url`, so the example uses `--endpoint-url`.
+- Corrected from the official docs: the Console Private Access steps create a hosted zone for `dynamodb.us-east-1.amazonaws.com` and then two alias records, one of which (`streams.dynamodb.<region>.amazonaws.com`) is outside that zone and cannot be created there; see the Adapted line in that section.
 
 ## Related
 

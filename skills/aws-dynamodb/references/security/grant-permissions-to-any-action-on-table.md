@@ -25,12 +25,13 @@ The following policy grants permissions for *all* DynamoDB actions on a table ca
 ```
 
 > [!NOTE]
-> This is an example of using a wildcard character (\*) to allow *all* actions, including administration, data operations, monitoring, and purchase of DynamoDB reserved capacity. Instead, it is a best practice to explicitly specify each action to be granted and only what that user, role, or group needs.
+> This is an example of using a wildcard character (\*) to allow *all* actions, including administration, data operations, and monitoring on the table. Instead, it is a best practice to explicitly specify each action to be granted and only what that user, role, or group needs.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/grant-permissions-to-any-action-on-table.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/grant-permissions-to-any-action-on-table.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Caution: the policy in this page uses `"Action": "dynamodb:*"` on the `Books` table (all actions, including administration and reserved capacity purchase); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
+- Caution: the policy in this page uses `"Action": "dynamodb:*"` on the `Books` table (all actions that apply to the table); the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
+- Corrected from the official docs: the source says this policy also allows purchase of DynamoDB reserved capacity. `PurchaseReservedCapacityOfferings` does not support resource-level permissions (see the DynamoDB IAM actions reference), so a policy limited to a table ARN does not grant it; the sentence now covers only actions that apply to the table.
 
 ## Related
 
