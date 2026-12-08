@@ -180,6 +180,8 @@ For the example function that follows, the function must be triggered in a Cloud
 
 ##### Node.js
 
+Adapted (not in the official docs): `querystring.parse(body, null, null, { maxKeys: 0 })` parses every form field instead of only the first 1,000.
+
 ```javascript
 'use strict';
 
@@ -215,6 +217,8 @@ exports.handler = (event, context, callback) => {
 ```
 
 ##### Python
+
+Adapted (not in the official docs): the decoded body is converted to `str` (`.decode('utf-8')`) before parsing, and `parse_qs(body, keep_blank_values=True)` keeps every value of a repeated field and blank values, instead of keeping only the first value (`{k: v[0] ...}`).
 
 ```python
 import base64
@@ -267,7 +271,7 @@ This function demonstrates how you can modify the body of a POST request generat
 
 ##### Node.js
 
-Adapted (not in the official docs): a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin.
+Adapted (not in the official docs): a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin; `querystring.parse(body, null, null, { maxKeys: 0 })` parses every form field instead of only the first 1,000.
 
 ```javascript
 'use strict';
@@ -328,7 +332,7 @@ function getUpdatedBody(request) {
 
 ##### Python
 
-Adapted (not in the official docs): a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin.
+Adapted (not in the official docs): a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin; the decoded body is converted to `str` (`.decode('utf-8')`) before parsing, and `parse_qs(body, keep_blank_values=True)`, `['new-param-value']` and `urlencode(params, doseq=True)` keep every value of a repeated field and blank values, instead of keeping only the first value (`{k: v[0] ...}`).
 
 ```python
 import base64
@@ -385,7 +389,7 @@ def getUpdatedBody(request):
 - Adapted from the official docs: in the four "update the error status code" examples (200 and 302, Node.js and Python) `status` is a string (`'200'`, `'302'`) instead of a number, as in the Lambda@Edge event structure.
 - Omitted: the **Topics** link list (page navigation).
 - Adapted from the official docs: in the "modify an HTML form" examples, a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin.
-- Adapted from the official docs: the form-body examples parse with all fields (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default and the rest of the body would be dropped), and the Python examples keep every value of a repeated field and blank values (`parse_qs(..., keep_blank_values=True)`, `urlencode(..., doseq=True)`).
+- Adapted from the official docs: the form-body examples parse with all fields (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default and the rest of the body would be dropped), and the Python examples keep every value of a repeated field and blank values (`parse_qs(..., keep_blank_values=True)`, `urlencode(..., doseq=True)`); both Python examples also decode the body to `str` (`.decode('utf-8')`) before parsing, because `base64.b64decode` returns `bytes` and `parse_qs` on `bytes` returns `bytes` keys, which would not match the `str` key `'new-param-name'`. Basis (retrieved 2026-12-08): https://nodejs.org/api/querystring.html (`maxKeys` default `1000`, `0` removes the limit), https://docs.python.org/3/library/urllib.parse.html (`keep_blank_values` default false ignores blank values).
 - Caution: the "Use a request trigger to read an HTML form" examples write the submitted form values to the function log (`console.log` / `print`), which the source labels as demonstration only; real form fields can contain personal data, so do not log them as is.
 - The example code is split in two pages for size: this page starts with the Python version of "Use an origin request trigger to change the origin domain name based on the country header" (the Node.js version and the earlier examples are on the previous page).
 

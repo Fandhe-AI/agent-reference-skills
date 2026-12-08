@@ -451,6 +451,8 @@ For more information, see [Cache content based on query string parameters](https
 
 ##### Node.js
 
+Adapted (not in the official docs): `querystring.parse(..., null, null, { maxKeys: 0 })` parses every parameter instead of only the first 1,000, and `sortedParams` is `Object.create(null)` instead of `{}`, so a parameter named `__proto__` is kept instead of being dropped.
+
 ```javascript
 'use strict';
 
@@ -490,6 +492,8 @@ exports.handler = (event, context, callback) => {
 ```
 
 ##### Python
+
+Adapted (not in the official docs): `parse_qs(..., keep_blank_values=True)` and `urlencode(sortedParams, doseq=True)` keep every value of a repeated parameter and blank values, instead of keeping only the first value (`{k : v[0] ...}`) and dropping blank values.
 
 ```python
 from urllib.parse import parse_qs, urlencode
@@ -1239,7 +1243,7 @@ exports.handler = (event, context, callback) => {
 - Adapted from the official docs: the "Redirect unauthenticated users to a sign-in page" examples (Node.js and Python) split each cookie at the first `=`, skip cookies without `=`, and pass the request through only when `validateSession(...)` accepts the `session-id` value; `validateSession` returns `false` for every value (fail closed) and must be replaced with a check against your own session store. The source only checked that a `session-id` cookie exists.
 - Adapted from the official docs: in the "Add a header based on a query string parameter" examples, a request without exactly one non-empty `auth` parameter free of control characters gets a `400` response (the source added `undefined` or an array as the header value in Node.js, and raised `KeyError` in Python).
 - Adapted from the official docs: in the "change from a custom origin to an Amazon S3 origin" examples, `authMethod` is `'none'` instead of `'origin-access-identity'`, because the event structure page requires a `region` for `origin-access-identity` and the examples set `region` to an empty string.
-- Adapted from the official docs: the query string examples that rewrite `request.querystring` parse all parameters (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default) and the Python versions keep repeated and blank values (`keep_blank_values=True`, `urlencode(..., doseq=True)`).
+- Adapted from the official docs: the query string examples that rewrite `request.querystring` parse all parameters (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default) and the Python versions keep repeated and blank values (`keep_blank_values=True`, `urlencode(..., doseq=True)`); the Node.js "Normalize query string parameters" example also builds `sortedParams` with `Object.create(null)` so a parameter named `__proto__` is kept (an assignment to `__proto__` on a plain object sets its prototype instead of adding a property). Basis (retrieved 2026-12-08): https://nodejs.org/api/querystring.html (`maxKeys` default `1000`, `0` removes the limit), https://docs.python.org/3/library/urllib.parse.html (`keep_blank_values` default false ignores blank values), https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/proto (only on an object without `Object.prototype` does an assignment to `__proto__` create a property).
 - Adapted from the official docs: the Node.js "Override a response header" example uses `exports.handler` instead of `export const handler`, to match the CommonJS format of the other examples and the `index.js` instruction at the top of the page.
 - Adapted from the official docs: `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (backslash escape left by the Markdown twin) in the two "Serve static content" examples.
 - The example code is split in two pages for size: this page covers the examples up to the Node.js version of "Use an origin request trigger to change the origin domain name based on the country header"; the rest is on the next page.
