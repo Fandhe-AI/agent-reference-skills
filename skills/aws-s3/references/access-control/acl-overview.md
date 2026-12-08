@@ -126,8 +126,8 @@ For more information about ACL permissions in the Amazon S3 console, see [Config
 When you grant access policy permissions, you can use condition keys to constrain the value for the ACL on an object using a bucket policy. The following context keys correspond to ACLs. You can use these context keys to mandate the use of a specific ACL in a request:
 - `s3:x-amz-grant-read` ‐ Require read access.
 - `s3:x-amz-grant-write` ‐ Require write access.
-- `s3:x-amz-grant-read-acp` ‐ Require read access to the bucket ACL.
-- `s3:x-amz-grant-write-acp` ‐ Require write access to the bucket ACL.
+- `s3:x-amz-grant-read-acp` ‐ Require read access to the object ACL.
+- `s3:x-amz-grant-write-acp` ‐ Require write access to the object ACL.
 - `s3:x-amz-grant-full-control` ‐ Require full control.
 - `s3:x-amz-acl` ‐ Require a [Canned ACL](#canned-acl).
 

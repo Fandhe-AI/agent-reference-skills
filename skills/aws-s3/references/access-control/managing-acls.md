@@ -228,6 +228,7 @@ aws s3api get-bucket-acl --bucket {{amzn-s3-demo-bucket}}
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html (retrieved 2026-12-02): the source page has no code block left after the Java and .NET examples were dropped; this read-only command returns the ACL of a bucket, the same S3 API operation family (`GetBucketAcl` / `PutBucketAcl`) that the "Using the AWS CLI" section above points to.
+- Corrected from the official docs: the source says to enter "the canonical ID of the AWS user" under **Access for other AWS accounts**. A canonical ID identifies an AWS account, not an individual IAM user (per `acl-overview.md`, a grantee cannot be an IAM user), so the permissions are granted to the account. To limit access to specific users in that account, the account administrator must also use IAM policies.
 - Caution: the console steps and the Warning notes in the source describe granting access to the `Everyone (public access)` and `Authenticated Users group` groups; grant these only for data that is meant to be public, and never grant write access to them.
 
 ## Related
