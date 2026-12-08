@@ -48,12 +48,10 @@ You can use the REST API to list your access points. For more information, see [
 
 This section explains how to manage your Amazon S3 access points for general purpose buckets using the AWS Management Console, AWS Command Line Interface, or REST API. For information on managing access points attached to an FSx for OpenZFS volume, see [Managing your Amazon S3 access points](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/access-points-manage.html) in the *FSx for OpenZFS User Guide*.
 
-> [!NOTE]
-> You can only use access points to perform operations on objects. You can't use access points to perform other Amazon S3 operations, such as deleting buckets or creating S3 Replication configurations. For a complete list of S3 operations that support access points, see [Access point compatibility](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html).
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the note that begins "You can only use access points to perform operations on objects." https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html (this skill's page "Access point compatibility", retrieved 2026-12-02) lists bucket operations such as `GetBucketLocation` and `GetBucketAcl` as supported for an access point attached to an S3 bucket, and the `GetBucketLocation` definition in this skill's `references/api/s3/` pages states "When you use this API operation with an access point, provide the alias of the access point in place of the bucket name."
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-manage.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-manage.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Managing your Amazon S3 access points for general purpose buckets" (decision 2026-12-02).
 
 ## Related

@@ -63,7 +63,7 @@ This section explains how to upload an object through an access point for a gene
 
 1. To add tags to all of the objects that you are uploading, choose **Add tag**. Enter a tag name in the **Key** field. Enter a value for the tag.
 
-   Object tagging gives you a way to categorize storage. Each tag is a key-value pair. Key and tag values are case sensitive. You can have up to 10 tags per object. A tag key can be up to 128 Unicode characters in length, and tag values can be up to 255 Unicode characters in length. For more information about object tags, see [Tagging your objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
+   Object tagging gives you a way to categorize storage. Each tag is a key-value pair. Key and tag values are case sensitive. You can have up to 10 tags per object. A tag key can be up to 128 Unicode characters in length, and tag values can be up to 256 Unicode characters in length. For more information about object tags, see [Tagging your objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
 
 1. To add metadata, choose **Add metadata**.
 
@@ -115,6 +115,7 @@ s3.upload_file('{{/tmp/hello.txt}}', 'arn:aws:s3:{{us-east-1}}:{{111122223333}}:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-object-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-object-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "tag values can be up to 255 Unicode characters in length"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html (retrieved 2026-12-08) shows "tag values can be up to 256 Unicode characters in length".
 - Omitted: the optional steps "To change access control list permissions, choose **Permissions**." and "Under **Access control list (ACL)**, edit the permissions." with its paragraph on object access permissions and public read access. These steps assume that ACLs are enabled; https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default Object Ownership is set to the Bucket owner enforced setting and all ACLs are disabled, and the `PutObject` `ACL` parameter in this skill's `references/api/s3/` pages states that buckets that use this setting fail PUT requests that contain other ACLs with the error code `AccessControlListNotSupported`.
 
 ## Related

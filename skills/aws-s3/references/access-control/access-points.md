@@ -10,9 +10,6 @@ Amazon S3 access points simplify data access for any AWS service or customer app
 
 You can use access points to perform S3 object operations, such as `GetObject` and `PutObject`. Each access point has distinct permissions and network controls that S3 applies for any request that is made through that access point. Each endpoint enforces a customized access point policy that allow you to control use by resource, user, or other conditions. If your access point is attached to a bucket the access point policy works in conjunction with the underlying bucket policy. You can configure any access point to accept requests only from a virtual private cloud (VPC) to restrict Amazon S3 data access to a private network. You can also configure custom block public access settings for each access point.
 
-> [!NOTE]
-> You can only use access points to perform operations on objects. You can't use access points to perform other Amazon S3 operations, such as deleting buckets or creating S3 Replication configurations. For a complete list of S3 operations that support access points, see [Access point compatibility](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html).
-
 The topics in this section explain how to work with Amazon S3 access points. For topics on using access points with directory buckets see, [Managing access to shared datasets in directory buckets with access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html).
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.html.
@@ -24,6 +21,7 @@ aws s3control create-access-point --name {{example-ap}} --account-id {{111122223
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the note that begins "You can only use access points to perform operations on objects." https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html (this skill's page "Access point compatibility", retrieved 2026-12-02) lists bucket operations such as `GetBucketLocation` and `GetBucketAcl` as supported for an access point attached to an S3 bucket, and the `GetBucketLocation` definition in this skill's `references/api/s3/` pages states "When you use this API operation with an access point, provide the alias of the access point in place of the bucket name."
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.html (retrieved 2026-12-02): the source page has no code block of its own; it shows the `aws s3control create-access-point` command that creates the access point this page introduces.
 
 ## Related
