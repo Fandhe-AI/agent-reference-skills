@@ -58,5 +58,5 @@ agent-sdk eval --dir . --tag smoke
 ## Related
 
 - [Evals](./evals.md)
-- Evals reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/evals; added to this skill in a later split PR)
+- [Evals reference](./reference-evals.md)
 - [Build with a coding agent](./building-with-agents.md)

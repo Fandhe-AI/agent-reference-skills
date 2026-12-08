@@ -57,7 +57,7 @@ const verdict = JSON.parse(t.reply ?? "{}");
 t.check(verdict, matches(z.object({ ready: z.boolean(), blockers: z.array(z.string()) })));
 ```
 
-When correctness depends on meaning, use a judge. See [Evals reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals) for models and grader options.
+When correctness depends on meaning, use a judge. See [Evals reference](./reference-evals.md) for models and grader options.
 
 ```typescript
 t.judge.factuality("The lint step failed on src/sidebar.ts.").atLeast(0.8);
@@ -135,15 +135,15 @@ async execute({ findings }, ctx) {
 ## Notes
 
 - To improve an agent and lock each win with an eval, follow [Hillclimbing](./hillclimbing.md).
-- Datasets and fixtures: loaders for larger sets are in [Evals reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/evals).
-- Each run writes a folder under `evals/` in the project state directory, or under `--artifacts <dir>` if you pass it. Open `evals/<case-id>.json` in that folder to see a failed case's input, assertions, tool calls, and final text. Model turns need a Grok Build credential (see [CLI: managed hosting and environment variables](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli)).
-- Run `--tag smoke` on pull requests and the full suite on a schedule. The [CLI reference](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli) covers every flag.
+- Datasets and fixtures: loaders for larger sets are in [Evals reference](./reference-evals.md).
+- Each run writes a folder under `evals/` in the project state directory, or under `--artifacts <dir>` if you pass it. Open `evals/<case-id>.json` in that folder to see a failed case's input, assertions, tool calls, and final text. Model turns need a Grok Build credential (see [CLI: managed hosting and environment variables](./reference-cli-hosting.md)).
+- Run `--tag smoke` on pull requests and the full suite on a schedule. The [CLI reference](./reference-cli.md) covers every flag.
 - The tool call stays in the trajectory, so the eval can still assert that the agent chose to post.
 - These evals belong to Agent SDK (`agent-sdk eval`); they are distinct from the Grok Build Evals product page and from OpenAI or Anthropic eval tooling.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/evals (retrieved 2026-12-07)
 
 ## Related
 
-- Evals reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/evals; added to this skill in a later split PR)
+- [Evals reference](./reference-evals.md)
 - [Hillclimbing](./hillclimbing.md)
-- CLI (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [CLI](./reference-cli.md)

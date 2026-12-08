@@ -42,14 +42,14 @@ For an existing project, name the outcome and point the coding agent at the matc
 
 ### Verify and improve
 
-- Finish with the project's TypeScript check, because a passing turn doesn't prove the project type-checks. Only `run` and `eval` need a Grok Build credential; see [CLI environment variables](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli).
+- Finish with the project's TypeScript check, because a passing turn doesn't prove the project type-checks. Only `run` and `eval` need a Grok Build credential; see [CLI environment variables](./reference-cli-hosting.md).
 - Once a smoke turn passes, follow [Hillclimbing](./hillclimbing.md) to improve the agent against fixed inputs.
 - To let a running agent change its own source, see the self-improvement extension guide ([guide-improve.md](./guide-improve.md)).
-- The `agent-sdk-*` skills named here are coding-agent skills bundled with `@grok/agent-sdk` (see `agent-sdk skills install` in [CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli)); they are not Claude Code, Codex, or OpenCode skills.
+- The `agent-sdk-*` skills named here are coding-agent skills bundled with `@grok/agent-sdk` (see `agent-sdk skills install` in [CLI](./reference-cli.md)); they are not Claude Code, Codex, or OpenCode skills.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/building-with-agents (retrieved 2026-12-07)
 
 ## Related
 
-- Quickstart (https://docs.grok.com/build/agents-window/agent-sdk/quickstart; added to this skill in a later split PR)
+- [Quickstart](./quickstart.md)
 - [Hillclimbing](./hillclimbing.md)
-- CLI (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [CLI](./reference-cli.md)

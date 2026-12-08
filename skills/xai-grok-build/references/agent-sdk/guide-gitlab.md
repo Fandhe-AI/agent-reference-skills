@@ -200,7 +200,7 @@ agent-sdk gitlab replay acme/platform!42 --events '*' --dry-run --fixtures-dir f
 
 ## Related
 
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [Channels reference](./reference-channels.md)
+- [CLI reference](./reference-cli.md)
 - [GitHub agents](./guide-github.md)
 - [Bitbucket agents](./guide-bitbucket.md)

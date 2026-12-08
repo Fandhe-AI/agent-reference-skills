@@ -116,7 +116,7 @@ Peer or subagent:
 ## Related
 
 - [Overview](./overview.md)
-- Quickstart (https://docs.grok.com/build/agents-window/agent-sdk/quickstart; added to this skill in a later split PR)
-- MCP connections (https://docs.grok.com/build/agents-window/agent-sdk/reference/connections; added to this skill in a later split PR)
-- Tools (https://docs.grok.com/build/agents-window/agent-sdk/reference/tools; added to this skill in a later split PR)
-- Subagents (https://docs.grok.com/build/agents-window/agent-sdk/reference/subagents; added to this skill in a later split PR)
+- [Quickstart](./quickstart.md)
+- [MCP connections](./reference-connections.md)
+- [Tools](./reference-tools.md)
+- [Subagents](./reference-subagents.md)

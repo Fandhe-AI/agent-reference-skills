@@ -168,5 +168,5 @@ Channel variables:
 
 ## Related
 
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
+- [Channels reference](./reference-channels.md)
 - [Webhooks and custom channels](./guide-webhooks.md)

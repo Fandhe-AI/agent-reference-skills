@@ -198,7 +198,7 @@ Default bot scopes of a Grok Build-managed app:
 
 ## Related
 
-- Channels reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/channels; added to this skill in a later split PR)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
+- [Channels reference](./reference-channels.md)
+- [CLI reference](./reference-cli.md)
 - [Microsoft Teams agents](./guide-teams.md)
 - [Per-user MCP connections](./guide-per-user-connections.md)

@@ -179,5 +179,5 @@ export default jev({ harnessTools: false, skills: true });
 ## Related
 
 - [GitHub agents](./guide-github.md)
-- Agentic Owners template (https://docs.grok.com/build/agents-window/agent-sdk/templates/agentic-owners; added to this skill in a later split PR)
-- Extensions reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/extensions; added to this skill in a later split PR)
+- [Agentic Owners template](./template-agentic-owners.md)
+- [Extensions reference](./reference-extensions.md)

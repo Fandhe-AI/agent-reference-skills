@@ -58,9 +58,9 @@ https://docs.grok.com/build/agents-window/agent-sdk/ to read it as Markdown.
 
 ## Related
 
-- Quickstart (https://docs.grok.com/build/agents-window/agent-sdk/quickstart; added to this skill in a later split PR)
-- Project layout (https://docs.grok.com/build/agents-window/agent-sdk/reference/project-layout; added to this skill in a later split PR)
-- CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
-- Access (https://docs.grok.com/build/agents-window/agent-sdk/reference/access; added to this skill in a later split PR)
+- [Quickstart](./quickstart.md)
+- [Project layout](./reference-project-layout.md)
+- [CLI reference](./reference-cli.md)
+- [Access](./reference-access.md)
 - [Build with a coding agent](./building-with-agents.md)
 - Review and triage templates, the owners-policy approver, and the Convert a Grok Build Automation guide are in the `templates/` and `guides/` pages of this category (see [guide-convert-automation.md](./guide-convert-automation.md)).
