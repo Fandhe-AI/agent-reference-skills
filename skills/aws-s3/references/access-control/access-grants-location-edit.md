@@ -34,26 +34,12 @@ You can update a location in your S3 Access Grants instance by using the Amazon 
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-To use the following example command, replace the `{{user input placeholders}}` with your own information.
-
-**Example – Update the IAM role of a registered location**
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-view.html.
 
 ```
-aws s3control update-access-grants-location \
+aws s3control get-access-grants-location \
 --account-id {{111122223333}} \
---access-grants-location-id {{635f1139-1af2-4e43-8131-a4de006eb999}} \
---iam-role-arn arn:aws:iam::{{777788889999}}:role/{{accessGrantsTestRole}}
-```
-Response:
-
-```
-{
-    "CreatedAt": "{{2023-05-31T18:23:48.107000+00:00}}",
-    "AccessGrantsLocationId": "{{635f1139-1af2-4e43-8131-a4de006eb999}}",
-    "AccessGrantsLocationArn": "arn:aws:s3:{{us-east-2}}:{{777788889999}}:access-grants/default/location/{{635f1139-1af2-4e43-8131-a4de006eb888}}",
-    "LocationScope": "s3://{{amzn-s3-demo-bucket/prefixB*}}",
-    "IAMRoleArn": "arn:aws:iam::{{777788889999}}:role/{{accessGrantsTestRole}}"
-}
+--access-grants-location-id {{default}}
 ```
 
 ### Using the REST API
@@ -63,6 +49,8 @@ For information on the Amazon S3 REST API support for updating a location in an 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-edit.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-edit.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the "Update the IAM role of a registered location" example (command and response) and the line that introduces it, because the command passes a role in account `777788889999` to the S3 Access Grants instance of account `111122223333` (`--account-id`), the response puts the location ARN in account `777788889999`, and the response's `AccessGrantsLocationId` ends in `...eb999` while its `AccessGrantsLocationArn` ends in `...eb888`; the correct values are not shown in the source.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-view.html (retrieved 2026-12-02): the `get-access-grants-location` command, which returns the IAM role of a registered location; this page's own example is omitted.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

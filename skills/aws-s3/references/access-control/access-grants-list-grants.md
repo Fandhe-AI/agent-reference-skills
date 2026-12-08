@@ -27,71 +27,6 @@ To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com
 
 To use the following example command, replace the `{{user input placeholders}}` with your own information.
 
-**Example List a caller's access grants**
-Request:
-
-```
-aws s3control list-caller-access-grants \
---account-id {{111122223333}} \
---region {{us-east-2}} \
---max-results 5
-```
-Response:
-
-```
-{
-	"NextToken": "{{6J9S...}}",
-	"CallerAccessGrantsList": [
-		{
-			"Permission": "READWRITE",
-			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}{{sub-prefix1/}}*",
-			"ApplicationArn": "NA"
-		},
-		{
-			"Permission": "READWRITE",
-			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}{{sub-prefix2/}}*",
-			"ApplicationArn": "ALL"
-		},
-		{
-			"Permission": "READWRITE",
-			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}{{sub-prefix3/}}*",
-			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
-		}
-	]
-}
-```
-
-**Example List a caller's access grants for a bucket**
-You can narrow the scope of the results using the `grantscope` parameter.
-Request:
-
-```
-aws s3control list-caller-access-grants \
---account-id {{111122223333}} \
---region {{us-east-2}} \
---grant-scope "{{s3://{{amzn-s3-demo-bucket}}}}" \
---max-results 1000
-```
-Response:
-
-```
-{
-	"NextToken": "{{6J9S...}}",
-	"CallerAccessGrantsList": [
-		{
-			"Permission": "READ",
-			"GrantScope": "s3://{{amzn-s3-demo-bucket}}*",
-			"ApplicationArn": "ALL"
-		},
-		{
-			"Permission": "READ",
-			"GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefix1/}}*",
-			"ApplicationArn": "arn:aws:sso::{{111122223333}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}"
-		}
-	]
-}
-```
-
 **Example List a caller's access grants across all shared instances**
 You can list all the grants you have access to across the instances shared with you by setting the `instanceScope` parameter to `ALL`.
 Request:
@@ -131,6 +66,7 @@ For information about the Amazon S3 REST API support for getting a list of the A
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the examples "List a caller's access grants" and "List a caller's access grants for a bucket" (requests and responses), because the requests do not run as written (the `--region` line has no line continuation, so `--max-results` and `--grant-scope` are not passed, and the `--grant-scope` value has an extra `"`; the rendered page retrieved 2026-12-08 shows the same) and the first response is not valid JSON (an empty `{` entry).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

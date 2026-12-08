@@ -69,6 +69,8 @@ In this IAM policy, users or roles with this policy can only create access point
 
 In this IAM policy, IAM principals (users or roles) can modify tags on an access point only if the value of the access point's `project` tag matches the value of the principal's `project` tag. Only the four tags `project`, `environment`, `owner`, and `cost-center` specified in the `aws:TagKeys` condition keys are permitted for these access points. This helps enforce tag governance, prevents unauthorized tag modifications, and keeps the tagging schema consistent across your access points.
 
+Adapted (not in the official docs): the access point ARN has the partition before `s3`.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -98,60 +100,6 @@ In this IAM policy, IAM principals (users or roles) can modify tags on an access
 }
 ```
 
-##### 1.3 - Using the s3:AccessPointTag condition key
-
-In this IAM policy, the condition statement allows access to the bucket's data if the access point has the tag key `Environment` and tag value `Production`.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowAccessToSpecificAccessPoint",
-      "Effect": "Allow",
-      "Action": "*",
-      "Resource": [
-        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
-        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}/object/*"
-      ],
-      "Condition": {
-        "StringEquals": {
-          "s3:AccessPointTag/Environment": "Production"
-        }
-      }
-    }
-  ]
-}
-```
-
-##### 1.4 - Using a bucket delegate policy
-
-In Amazon S3, you can delegate access to or control of your S3 bucket policy to another AWS account or to a specific AWS Identity and Access Management (IAM) user or role in the other account. The delegate bucket policy grants this other account, user, or role permission to your bucket and its objects. For more information, see [Permission delegation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html#permission-delegation).
-
-If you use a delegate bucket policy, you can use an IAM policy like the following. The condition statement allows access to the bucket\\'s data if the access point has the tag key `Environment` and tag value `Production`.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowAccessToSpecificAccessPoint",
-      "Effect": "Allow",
-      "Action": "*",
-      "Resource": [
-        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}",
-        "arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}/object/*"
-      ],
-      "Condition": {
-        "StringEquals": {
-          "s3:AccessPointTag/Environment": "Production"
-        }
-      }
-    }
-  ]
-}
-```
-
 ### Working with tags for access points for general purpose buckets
 
 You can add or manage tags for access points using the Amazon S3 Console, the AWS Command Line Interface (CLI), the AWS SDKs, or using the S3 APIs: [TagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html), [UntagResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html), and [ListTagsForResource](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListTagsForResource.html).
@@ -159,9 +107,9 @@ You can add or manage tags for access points using the Amazon S3 Console, the AW
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
-- Adapted: the two `s3:AccessPointTag` examples in the source list only the access point ARN as the `Resource`; data actions such as `s3:GetObject` and `s3:PutObject` are evaluated against `accesspoint/<name>/object/<key>` (Service Authorization Reference, `references/iam-actions/s3-2.md`), so the `/object/*` ARN is added to make the examples allow the data access they describe.
-- Caution: the examples use `"Action": "*"` (two policies) and `"Resource": "*"` (one policy). They are intentionally broad examples limited by conditions on tags; for real use, narrow the actions and resources.
+- Corrected from the official docs: example 1.2 writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition, also on the rendered page retrieved 2026-12-08); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) gives the `accesspoint` ARN as `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}`.
+- Omitted: examples 1.3 ("Using the s3:AccessPointTag condition key") and 1.4 ("Using a bucket delegate policy") with their text, because each policy names only the access point ARN as `Resource` while saying that it allows access to the bucket's data; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) evaluates object actions such as `s3:GetObject` and `s3:PutObject` against the `accesspointobject` ARN `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}/object/${ObjectName}`, so the policies do not allow the access they describe, and the ARNs also lack the partition.
+- Caution: example 1.1 uses `"Resource": "*"`. It is an intentionally broad example limited by a condition on tags; for real use, narrow the resources.
 
 ## Related
 

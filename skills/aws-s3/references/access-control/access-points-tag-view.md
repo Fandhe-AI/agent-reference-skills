@@ -47,18 +47,6 @@ For information about the Amazon S3 REST API support for viewing the tags applie
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-The following CLI example shows you how to view tags applied to an access point. To use the command replace the {{user input placeholders}} with your own information.
-
-**Request:**
-
-Adapted (not in the official docs): the ARN uses the valid `arn:aws:s3:<Region>:<Account>:accesspoint/<name>` form from the Service Authorization Reference (`references/iam-actions/s3-2.md`).
-
-```bash
-aws s3control list-tags-for-resource \
---account-id {{111122223333}} \
---resource-arn arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}}
-```
-
 **Response - tags present:**
 
 ```json
@@ -91,9 +79,8 @@ aws s3control list-tags-for-resource \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the `list-tags-for-resource` request and the sentence that introduces it, because its `--resource-arn` is a directory bucket ARN without the partition (`arn:aws::s3:...:bucket/prefix--use1-az4--x-s3`) in account `444455556666` while `--account-id` is `111122223333`, although the page is about access point tags (the rendered page, retrieved 2026-12-08, shows the same); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) gives the `accesspoint` ARN as `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}`. The two responses are kept.
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
-- Corrected from the official docs: the `list-tags-for-resource` example in the source uses a resource ARN of the form `bucket/prefix--{{use1-az4}}--x-s3` (a directory bucket) although the page is about tags of an access point; the example on this page already uses the access point ARN.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 

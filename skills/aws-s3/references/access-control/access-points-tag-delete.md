@@ -54,40 +54,23 @@ For information about the Amazon S3 REST API support for deleting tags from an a
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-The following CLI example shows you how to delete tags from an access point by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html.
 
-**Request:**
-
-Adapted (not in the official docs): the ARN uses the valid `arn:aws:s3:<Region>:<Account>:accesspoint/<name>` form from the Service Authorization Reference (`references/iam-actions/s3-2.md`).
-
-```bash
-aws s3control untag-resource \
---account-id {{111122223333}} \
---resource-arn arn:aws:s3:{{region}}:{{111122223333}}:accesspoint/{{{{my-access-point}}}} \
---tag-keys "{{key1}}" "{{key2}}"
 ```
-
-**Response:**
-
-```json
-{
-  "ResponseMetadata": {
-    "RequestId": "EXAMPLE123456789",
-    "HTTPStatusCode": 204,
-    "HTTPHeaders": {
-        "date": "Wed, 19 Jun 2025 10:30:00 GMT",
-        "content-length": "0"
-    },
-    "RetryAttempts": 0
-  }
-}
+aws s3control untag-resource \
+ --account-id {{111122223333}} \
+ --resource-arn "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default" \
+ --profile {{access-grants-profile}} \
+ --region {{us-east-2}} \
+ --tag-keys "{{tagKey2}}"
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the AWS CLI request and response and the sentence that introduces them, because the two `untag-resource` commands use access point ARNs without the partition, the first writes the resource type as `access-point/` in account `444455556666` while `--account-id` is `111122223333`, and the second has no `/` after `accesspoint` (the rendered page, retrieved 2026-12-08, shows the same); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) gives the `accesspoint` ARN as `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}`, and the correct account is not shown. The response shows SDK `ResponseMetadata`; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) defines `UntagResource` with HTTP success code 204 and no response members.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html (retrieved 2026-12-02): the `untag-resource` command of the same S3 Control tagging API, shown there for an S3 Access Grants instance; for an access point, the resource ARN is the access point ARN.
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
 - The `untag-resource` example removes the tags named in `--tag-keys` from the resource; keep the `--account-id`, `--resource-arn` and `--tag-keys` targets when adapting it.
 
 ## Related

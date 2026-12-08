@@ -36,20 +36,6 @@ aws s3control list-access-grants-instances \
  --account-id {{111122223333}} \
  --region {{us-east-2}}
 ```
-Response:
-
-```
-{
-    "AccessGrantsInstancesList": [
-        {
-            "AccessGrantsInstanceArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default",
-            "AccessGrantsInstanceId": "default",
-            "CreatedAt": "{{2023-05-31T17:54:07.893000+00:00}}"
-        }
-    ]
-}
-```
-
 ### Using the REST API
 
 For information about the Amazon S3 REST API support for managing an S3 Access Grants instance, see the following sections in the *Amazon Simple Storage Service API Reference*:
@@ -58,6 +44,7 @@ For information about the Amazon S3 REST API support for managing an S3 Access G
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-list.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-list.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the response of the `list-access-grants-instances` example, because it shows the instance fields at the top level; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) defines `ListAccessGrantsInstancesResult` with the list `AccessGrantsInstancesList` (and `NextToken`), so the example does not match the response of the operation.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

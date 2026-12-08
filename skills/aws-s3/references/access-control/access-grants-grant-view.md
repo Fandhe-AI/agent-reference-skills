@@ -39,6 +39,8 @@ aws s3control get-access-grant \
 ```
 Response:
 
+Adapted (not in the official docs): the grant ARN uses `access-grants/default/grant/<ID>`, as in the `list-access-grants` response on the same page.
+
 ```
 {
     "CreatedAt": "{{2023-05-31T18:41:34.663000+00:00}}",
@@ -66,36 +68,6 @@ You can optionally use the following parameters to restrict the results to an S3
 aws s3control list-access-grants \
 --account-id {{111122223333}}
 ```
-Response:
-
-```
-{
-    "AccessGrantsList": [{"CreatedAt": "{{2023-06-14T17:54:46.542000+00:00}}",
-            "AccessGrantId": "{{dd8dd089-b224-4d82-95f6-975b4185bbaa}}",
-            "AccessGrantArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/grant/{{dd8dd089-b224-4d82-95f6-975b4185bbaa}}",
-            "Grantee": {
-                "GranteeType": "{{IAM}}",
-                "GranteeIdentifier": "arn:aws:iam::{{111122223333}}:user/{{data-consumer-3}}"
-            },
-            "Permission": "{{READ}}",
-            "AccessGrantsLocationId": "{{23514a34-ea2e-4ddf-b425-d0d4bfcarda1}}",
-            "GrantScope": "s3://{{amzn-s3-demo-bucket}}/{{prefixA*}}"
-        },
-        {"CreatedAt": "{{2023-06-24T17:54:46.542000+00:00}}",
-            "AccessGrantId": "{{ee8ee089-b224-4d72-85f6-975b4185a1b2}}",
-            "AccessGrantArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/grant/{{ee8ee089-b224-4d72-85f6-975b4185a1b2}}",
-            "Grantee": {
-                "GranteeType": "{{IAM}}",
-                "GranteeIdentifier": "arn:aws:iam::{{111122223333}}:user/{{data-consumer-9}}"
-            },
-            "Permission": "{{READ}}",
-            "AccessGrantsLocationId": "{{12414a34-ea2e-4ddf-b425-d0d4bfcacao0}}",
-            "GrantScope": "s3://{{amzn-s3-demo-bucket/prefixB*}}"
-        }
-    ]
-}
-```
-
 ### Using the REST API
 
 You can use Amazon S3 API operations to view the details of an access grant and list all access grants in an S3 Access Grants instance. For information about the REST API support for managing access grants, see the following sections in the *Amazon Simple Storage Service API Reference*:
@@ -105,7 +77,8 @@ You can use Amazon S3 API operations to view the details of an access grant and 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the `get-access-grant` response ARN uses `access-grants/default/grant/<ID>` (the Service Authorization Reference form), and the trailing comma in the `list-access-grants` response is removed.
+- Corrected from the official docs: the `get-access-grant` response writes the grant ARN as `.../access-grants/default/grant-<ID>`; the `list-access-grants` response on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-view.html, retrieved 2026-12-08) writes it as `.../access-grants/default/grant/<ID>`, which matches the `accessgrant` ARN `arn:${Partition}:s3:${Region}:${Account}:access-grants/default/grant/${Token}` in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`).
+- Omitted: the response of the `list-access-grants` example, because its JSON is not valid (a comma after the last entry of `AccessGrantsList`, also on the rendered page retrieved 2026-12-08).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

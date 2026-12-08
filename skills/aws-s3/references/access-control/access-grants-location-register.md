@@ -37,6 +37,8 @@ Before you can register a specific bucket or prefix, make sure that you do the f
 
 ### JSON
 
+  Adapted (not in the official docs): the `aws:SourceArn` value includes the Region, in the instance ARN format that the note below gives.
+
   ```json
   {
     "Version":"2012-10-17",
@@ -54,7 +56,7 @@ Before you can register a specific bucket or prefix, make sure that you do the f
         "Condition": {
           "StringEquals": {
             "aws:SourceAccount": "111122223333",
-            "aws:SourceArn": "arn:aws:s3:us-east-2:111122223333:access-grants/default"
+            "aws:SourceArn": "arn:aws:s3:{{region}}:111122223333:access-grants/default"
           }
         }
       }
@@ -62,51 +64,6 @@ Before you can register a specific bucket or prefix, make sure that you do the f
   }
   ```
 
-  Alternatively, for an IAM Identity Center use case, use the following policy which includes a second statement:
-
-  Adapted (not in the official docs): the official page ends this sentence without the policy JSON. The following adds the second statement that grants `sts:SetContext` for directory (IAM Identity Center) users, which the IAM Identity Center use case requires.
-
-  ```json
-  {
-    "Version": "2012-10-17",
-    "Statement": [
-      {
-        "Sid": "TestRolePolicy",
-        "Effect": "Allow",
-        "Principal": {
-          "Service": "access-grants.s3.amazonaws.com"
-        },
-        "Action": [
-          "sts:AssumeRole",
-          "sts:SetSourceIdentity"
-        ],
-        "Condition": {
-          "StringEquals": {
-            "aws:SourceAccount": "111122223333",
-            "aws:SourceArn": "arn:aws:s3:us-east-2:111122223333:access-grants/default"
-          }
-        }
-      },
-      {
-        "Sid": "SetContextForIdentityCenter",
-        "Effect": "Allow",
-        "Principal": {
-          "Service": "access-grants.s3.amazonaws.com"
-        },
-        "Action": "sts:SetContext",
-        "Condition": {
-          "StringEquals": {
-            "aws:SourceAccount": "111122223333",
-            "aws:SourceArn": "arn:aws:s3:us-east-2:111122223333:access-grants/default"
-          },
-          "ForAllValues:ArnEquals": {
-            "sts:RequestContextProviders": "arn:aws:iam::aws:contextProvider/IdentityCenter"
-          }
-        }
-      }
-    ]
-  }
-  ```
 - Create an IAM policy to attach Amazon S3 permissions to the IAM role that you created. See the following example `iam-policy.json` file and replace the `{{user input placeholders}}` with your own information.
 
 > [!NOTE]
@@ -115,6 +72,8 @@ Before you can register a specific bucket or prefix, make sure that you do the f
 > You can restrict the IAM role to access S3 data only if the credentials are vended by S3 Access Grants. This example shows you how to add a `Condition` statement for a specific S3 Access Grants instance. To use this `Condition`, replace the S3 Access Grants instance ARN in the `Condition` statement with your S3 Access Grants instance ARN. This has the format: `arn:aws:s3:{{region}}:{{accountId}}:access-grants/default`
 
   *iam-policy.json*
+
+  Adapted (not in the official docs): the comment line before the `KMSPermissions` statement is removed so that the policy is valid JSON.
 
   ```json
   {
@@ -295,93 +254,6 @@ Running the `create-role` command returns the policy:
 ```
 
 **Example**
-Create an IAM policy to attach Amazon S3 permissions to the IAM role. See the following example `iam-policy.json` file and replace the `{{user input placeholders}}` with your own information.
-If you use server-side encryption with AWS Key Management Service (AWS KMS) keys to encrypt your data, the following example adds the necessary AWS KMS permissions for the IAM role in the policy. If you do not use this feature, you can remove these permissions from your IAM policy.
-To make sure that the IAM role can only be used to access data in S3 if the credentials are vended out by S3 Access Grants, this example shows you how to add a `Condition` statement that specifies the S3 Access Grants instance (`s3:AccessGrantsInstanceArn`: `{{InstanceArn}}`) in your IAM policy. When using following example policy, replace the `{{user input placeholders}}` with your own information.
-*iam-policy.json*
-
-```json
-{
-   "Version":"2012-10-17",
-   "Statement": [
-       {
-         "Sid": "ObjectLevelReadPermissions",
-         "Effect": "Allow",
-         "Action": [
-            "s3:GetObject",
-            "s3:GetObjectVersion",
-            "s3:GetObjectAcl",
-            "s3:GetObjectVersionAcl",
-            "s3:ListMultipartUploadParts"
-         ],
-         "Resource": [
-            "arn:aws:s3:::*"
-         ],
-         "Condition": {
-            "StringEquals": { "aws:ResourceAccount": "{{111122223333}}" },
-            "ArnEquals": {
-                "s3:AccessGrantsInstanceArn": ["arn:aws:s3:us-east-2:111122223333:access-grants/default"]
-            }
-        }
-      },
-      {
-         "Sid": "ObjectLevelWritePermissions",
-         "Effect": "Allow",
-         "Action": [
-            "s3:PutObject",
-            "s3:PutObjectAcl",
-            "s3:PutObjectVersionAcl",
-            "s3:DeleteObject",
-            "s3:DeleteObjectVersion",
-            "s3:AbortMultipartUpload"
-         ],
-         "Resource": [
-            "arn:aws:s3:::*"
-         ],
-         "Condition": {
-            "StringEquals": { "aws:ResourceAccount": "{{111122223333}}" },
-            "ArnEquals": {
-                "s3:AccessGrantsInstanceArn": ["arn:aws:s3:us-east-2:111122223333:access-grants/default"]
-            }
-         }
-      },
-      {
-         "Sid": "BucketLevelReadPermissions",
-         "Effect": "Allow",
-         "Action": [
-            "s3:ListBucket"
-         ],
-         "Resource": [
-            "arn:aws:s3:::*"
-         ],
-         "Condition": {
-            "StringEquals": { "aws:ResourceAccount": "{{111122223333}}" },
-            "ArnEquals": {
-                "s3:AccessGrantsInstanceArn": ["arn:aws:s3:us-east-2:111122223333:access-grants/default"]
-            }
-         }
-      },
-      {
-         "Sid": "KMSPermissions",
-         "Effect": "Allow",
-         "Action": [
-            "kms:Decrypt",
-            "kms:GenerateDataKey"
-         ],
-         "Resource": [
-            "*"
-         ],
-         "Condition": {
-            "StringEquals": {
-               "kms:ViaService": "s3.us-east-2.amazonaws.com"
-            }
-         }
-      }
-   ]
-}
-```
-
-**Example**
 Run the following command:
 
 ```bash
@@ -399,36 +271,6 @@ aws s3control create-access-grants-location \
  --location-scope {{s3://}} \
  --iam-role-arn arn:aws:iam::{{111122223333}}:role/{{accessGrantsTestRole}}
 ```
-Response:
-
-```
-{"CreatedAt": "2023-05-31T18:23:48.107000+00:00",
-    "AccessGrantsLocationId": "default",
-    "AccessGrantsLocationArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/location/default",
-    "LocationScope": "s3://",
-    "IAMRoleArn": "arn:aws:iam::{{111122223333}}:role/accessGrantsTestRole"
-}
-```
-
-**Example Register a custom location**
-
-```
-aws s3control create-access-grants-location \
- --account-id {{111122223333}} \
- --location-scope {{s3://DOC-BUCKET-EXAMPLE/}} \
- --iam-role-arn arn:aws:iam::{{123456789012}}:role/{{accessGrantsTestRole}}
-```
-Response:
-
-```
-{"CreatedAt": "2023-05-31T18:23:48.107000+00:00",
-    "AccessGrantsLocationId": "635f1139-1af2-4e43-8131-a4de006eb456",
-    "AccessGrantsLocationArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/location/635f1139-1af2-4e43-8131-a4de006eb888",
-    "LocationScope": "s3://DOC-BUCKET-EXAMPLE/",
-    "IAMRoleArn": "arn:aws:iam::{{111122223333}}:role/accessGrantsTestRole"
-}
-```
-
 ### Using the REST API
 
 For information about Amazon S3 REST API support for managing an S3 Access Grants instance, see the following sections in the *Amazon Simple Storage Service API Reference*:
@@ -450,10 +292,14 @@ You can register a location, view a location's details, edit a location, and del
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the example IAM policy uses the Region of the registration example (`us-east-2`) in the instance ARN and `kms:ViaService`, the condition key is `s3:AccessGrantsInstanceArn`, and the response examples are valid JSON without whitespace in the ARN.
+- Corrected from the official docs: the `TestRolePolicy.json` trust policy in the prerequisites writes `aws:SourceArn` as `arn:aws:s3::111122223333:access-grants/default` (no Region); the note on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html, retrieved 2026-12-02) states that the S3 Access Grants instance ARN "has the format: `arn:aws:s3:{{region}}:{{accountId}}:access-grants/default`", and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) gives the `accessgrantsinstance` ARN as `arn:${Partition}:s3:${Region}:${Account}:access-grants/default`, so the Region placeholder is added.
+- Corrected from the official docs: the `iam-policy.json` example in the prerequisites contains the line `//Optionally add the following section if you use SSE-KMS encryption`; the IAM User Guide (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html, retrieved 2026-12-02) states "Policies are expressed in JSON" and refers to RFC 7159 for JSON, whose grammar has no comments, so the line is removed. The note above the example says when the KMS permissions can be removed.
+- Omitted: the sentence "Alternatively, for an IAM Identity Center use case, use the following policy which includes a second statement:", because the official page (the rendered page and its Markdown twin, retrieved 2026-12-08) does not include that policy.
+- Omitted: the AWS CLI `iam-policy.json` example and the lines that introduce it, because its `s3:AccessGrantsInstanceArn` values `arn:aws:s3:us-east-1::access-grants/default` have no account ID, its Region (`us-east-1`, also in `kms:ViaService`) differs from the Region of the registration responses (`us-east-2`), and the introducing text names the condition key `s3:AccessGrantsInstance`, which the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) does not list (it lists `s3:AccessGrantsInstanceArn`); making them match would need values that the source does not show.
+- Omitted: the response of the "Register the default location" example, because it is not valid JSON (no comma after `"LocationScope": "s3://"`, also on the rendered page retrieved 2026-12-08).
+- Omitted: the "Register a custom location" example (command and response), because the command passes a role in account `123456789012` while `--account-id` and the response use `111122223333`, and in the response the `AccessGrantsLocationId` ends in `...eb456` while the `AccessGrantsLocationArn` ends in `...eb888` (with a space after the Region); the correct values are not shown in the source.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Working with S3 Access Grants locations" (decision 2026-12-02).
-- Adapted: the official page announces a second trust policy statement for IAM Identity Center but does not include its JSON (checked on the HTML page and the Markdown twin, retrieved 2026-12-08). The statement shown is a reconstruction (`sts:SetContext` limited to the `IdentityCenter` context provider and to this Access Grants instance); verify it against the IAM Identity Center trusted identity propagation documentation before use. Setup for directory users: add the IAM Identity Center instance to the S3 Access Grants instance, then register the location with a role whose trust policy contains both statements. See `access-grants-directory-ids.md`.
 - Caution: the KMS permissions in the example IAM policies use `"Resource": ["*"]`. They are intentionally broad examples; for real use, narrow them to the AWS KMS keys that encrypt your data. The trust policy principal `access-grants.s3.amazonaws.com` is an AWS service principal.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->

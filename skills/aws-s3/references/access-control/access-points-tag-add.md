@@ -58,7 +58,7 @@ The following CLI example shows you how to add tags to an access point by using 
 
 **Request:**
 
-Adapted (not in the official docs): the ARN uses the valid `arn:aws:s3:<Region>:<Account>:accesspoint/<name>` form from the Service Authorization Reference (`references/iam-actions/s3-2.md`).
+Adapted (not in the official docs): the access point ARN has the partition before `s3` and no trailing `/*`.
 
 ```bash
 aws s3control tag-resource \
@@ -67,27 +67,12 @@ aws s3control tag-resource \
 --tags "Key={{key1}},Value={{value1}}"
 ```
 
-**Response:**
-
-```json
-{
-  "ResponseMetadata": {
-      "RequestId": "EXAMPLE123456789",
-      "HTTPStatusCode": 200,
-      "HTTPHeaders": {
-          "date": "Wed, 19 Jun 2025 10:30:00 GMT",
-          "content-length": "0"
-      },
-      "RetryAttempts": 0
-  }
-}
-```
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-add.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tag-add.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source writes `--resource-arn arn:aws::s3:{{region}}:{{111122223333}}:accesspoint/{{my-access-point}}/*` (also on the rendered page retrieved 2026-12-08); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) gives the `accesspoint` ARN as `arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}`, and the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) requires `TagResource` `ResourceArn` to match `^arn:[^:]+:s3(express)?:[^:]`, so the partition is placed before `s3` and the trailing `/*` is removed.
+- Omitted: the response example, because it shows SDK `ResponseMetadata` with `HTTPStatusCode` 200; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) defines `TagResource` with HTTP success code 204 and a `TagResourceResult` with no members.
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Source inconsistency: the source writes the access point ARN as `arn:aws::s3:{{region}}:...` (no partition); the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, as recorded in `references/iam-actions/s3-2.md`, retrieved 2026-12-01) states that the `accesspoint` resource type ARN is "arn:${Partition}:s3:${Region}:${Account}:accesspoint/${AccessPointName}". The examples on this page use that form.
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->
 

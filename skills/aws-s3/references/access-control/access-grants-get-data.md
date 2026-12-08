@@ -26,19 +26,7 @@ aws configure set aws_secret_access_key "{{$secretKey}}" --profile {{access-gran
 aws configure set aws_session_token "{{$sessionToken}}" --profile {{access-grants-consumer-access-profile}}
 ```
 
-To use the following example command, replace the `{{user input placeholders}}` with your own information.
-
-**Example – Get the S3 data**
 The grantee can use the [get-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html) AWS CLI command to access the data. The grantee can also use [put-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html), [ls](https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html), and other S3 AWS CLI commands.
-
-```
-aws s3api get-object \
---bucket {{amzn-s3-demo-bucket1}} \
---key {{myprefix}} \
---region {{us-east-2}} \
---profile {{access-grants-consumer-access-profile}} \
-{{outfile}}
-```
 
 ### Supported S3 actions in S3 Access Grants
 
@@ -67,6 +55,8 @@ A grantee can use the temporary credential vended by S3 Access Grants to perform
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-get-data.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-get-data.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the `aws s3api get-object` example and the line and heading that introduce it, because the command has no output file argument, which `get-object` requires, so it does not run as written; the rendered page (retrieved 2026-12-08) shows the same command.
+- Corrected from the official docs: the source says "s3:ListMultipartUploads"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) maps the `ListParts` API operation to the action `s3:ListMultipartUploadParts` and lists no action `s3:ListMultipartUploads`.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

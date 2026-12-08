@@ -53,23 +53,18 @@ For information about the Amazon S3 REST API support for creating an access poin
 
 To install the AWS CLI, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 
-The following CLI example shows you how to create an access point with tags by using the AWS CLI. To use the command replace the {{user input placeholders}} with your own information.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.html.
 
-**Request:**
-
-```bash
-aws s3control create-access-point --name {{{{my-access-point}}}} \
---bucket {{{{amzn-s3-demo-bucket}}}} \
---account-id {{111122223333}} \
---profile personal \
---tags '[{"Key":"{{key1}}","Value":"{{value1}}"},{"Key":"{{key2}}","Value":"{{value2}}"}]' \
---region {{region}}
+```
+aws s3control create-access-point --name {{example-ap}} --account-id {{111122223333}} --bucket {{amzn-s3-demo-bucket}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-create-tag.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-create-tag.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted: the `--tags` value is quoted JSON so that Bash does not brace-expand it.
+- Corrected from the official docs: the source says "`s3:CreateBucket`"; the same guide's page https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html (retrieved 2026-12-02) states "To allow tagging during the `CreateAccessPoint` API operation, you must create a policy that includes both the `s3:TagResource` and `s3:CreateAccessPoint` actions.", and the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) maps `CreateAccessPoint` to `s3:CreateAccessPoint`.
+- Omitted: the AWS CLI example that creates an access point with tags and the sentence that introduces it, because it does not run as written: `\ --profile` escapes the space instead of continuing the line, and Bash brace-expands the unquoted `--tags [{Key=...},{Key=...}]` value (the rendered page, retrieved 2026-12-08, shows the same).
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-access-points.html (retrieved 2026-12-02): the `create-access-point` command from the S3 User Guide page on creating access points; it creates an access point without tags.
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->

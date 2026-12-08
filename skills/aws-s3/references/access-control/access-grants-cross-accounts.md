@@ -100,43 +100,7 @@ In the S3 Access Grants instance resource policy, specify the ARN of your S3 Acc
 }
 ```
 
-To add or update the S3 Access Grants instance resource policy, use the following command. When you use the following example command, replace the `{{user input placeholders}}` with your own information.
-
-**Example Add or update the S3 Access Grants instance resource policy**
-
-```
-aws s3control put-access-grants-instance-resource-policy \
---account-id {{111122223333}} \
---policy file://resourcePolicy.json \
---region {{us-east-2}}
-```
-Response:
-
-```
-{
-    "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"{{444455556666}}\"},\"Action\":[\"s3:ListAccessGrants\",\"s3:ListAccessGrantsLocations\",\"s3:GetDataAccess\",\"s3:GetAccessGrantsInstanceForPrefix\",\"s3:ListCallerAccessGrants\"],\"Resource\":\"arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"}]}",
-    "CreatedAt": "2023-06-16T00:07:47.473000+00:00"
-}
-```
-
-**Example Get an S3 Access Grants resource policy**
 You can also use the CLI to get or delete a resource policy for an S3 Access Grants instance.
-To get an S3 Access Grants resource policy, use the following example command. To use this example command, replace the `{{user input placeholders}}` with your own information.
-
-```
-aws s3control get-access-grants-instance-resource-policy \
---account-id {{111122223333}} \
---region {{us-east-2}}
-```
-Response:
-
-```
-{
-    "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::{{111122223333}}:root\"},\"Action\":[\"s3:ListAccessGrants\",\"s3:ListAccessGrantsLocations\",\"s3:GetDataAccess\",\"s3:GetAccessGrantsInstanceForPrefix\",\"s3:ListCallerAccessGrants\"],\"Resource\":\"arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"}]}",
-    "CreatedAt": "2023-06-16T00:07:47.473000+00:00"
-}
-```
-
 **Example Delete an S3 Access Grants resource policy**
 To delete an S3 Access Grants resource policy, use the following example command. To use this example command, replace the `{{user input placeholders}}` with your own information.
 
@@ -221,18 +185,7 @@ For information on editing IAM identity-based policy, see [Editing IAM policies]
 
 For the final configuration step, you can create a grant in the S3 Access Grants instance in your account 111122223333 that gives access to the IAM identity in the second account 444455556666 to some of the S3 data in your account. You can do this by using the Amazon S3 Console, CLI, API, and SDKs. For more information, see [Create grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.html).
 
-In the grant, specify the AWS ARN of the IAM identity from the second account, and specify which location in your S3 data (a bucket, prefix, or object) that you are granting access to. This location must already be registered with your S3 Access Grants instance. For more information, see [Register a location](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html). You can optionally specify a subprefix. For example, if the location you are granting access to is a bucket, and you want to limit the access further to a specific object in that bucket, then pass the object key name in the `S3SubPrefix` field. Or if you want to limit access to the objects in the bucket with key names that start with a specific prefix, such as `2024-03-research-results/`, then pass `S3SubPrefix=2024-03-research-results/`.
-
-The following is an example CLI command for creating an access grant for an identity in the second account. See [Create grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.html) for more information. To use this example command, replace the `{{user input placeholders}}` with your own information.
-
-```bash
-aws s3control create-access-grant \
---account-id {{111122223333}} \
---access-grants-location-id default \
---access-grants-location-configuration S3SubPrefix={{amzn-s3-demo-bucket/prefixA*}} \
---permission READ \
---grantee GranteeType=IAM,GranteeIdentifier=arn:aws:iam::{{444455556666}}:{{role/data-consumer-1}}
-```
+In the grant, specify the AWS ARN of the IAM identity from the second account, and specify which location in your S3 data (a bucket, prefix, or object) that you are granting access to. This location must already be registered with your S3 Access Grants instance. For more information, see [Register a location](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-register.html). You can optionally specify a subprefix. For example, if the location you are granting access to is a bucket, and you want to limit the access further to a specific object in that bucket, then pass the object key name in the `S3SubPrefix` field. Or if you want to limit access to the objects in the bucket with key names that start with a specific prefix, such as `2024-03-research-results/`, then pass `S3SubPrefix=2024-03-research-results/*`.
 
 After configuring cross-account access, the user or role in the second account can do the following:
 - Calls `ListAccessGrantsInstances` to list the S3 Access Grants instances shared with it through AWS RAM. For more information, see [Get the details of an S3 Access Grants instance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-view.html).
@@ -279,7 +232,10 @@ The following example resource policy shares the S3 Access Grants instance in ac
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-cross-accounts.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-cross-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the command and its response are separated and made valid JSON; the `S3SubPrefix` example for the `default` location includes the bucket name (`bucket/prefix*`).
+- Corrected from the official docs: the source says "`s3:ListAccessLocations`"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, retrieved 2026-12-01; this skill's `references/iam-actions/s3-1.md` and `s3-2.md`) lists the action `s3:ListAccessGrantsLocations` and no action `s3:ListAccessLocations`, and the resource policy examples on the same page use `s3:ListAccessGrantsLocations`.
+- Corrected from the official docs: the source says "then pass `S3SubPrefix=2024-03-research-results/`."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `AccessGrantsLocationConfiguration` `S3SubPrefix` "If the `S3SubPrefix` includes a prefix, append the wildcard character `*` after the prefix to indicate that you want to include all object key names in the bucket that start with that prefix."
+- Omitted: the "Add or update the S3 Access Grants instance resource policy" example and the "Get an S3 Access Grants resource policy" example (with the sentences that introduce each command), because each code block puts the command and its response together and the `Policy` strings in the responses contain line breaks, so they are not valid JSON (also on the rendered page retrieved 2026-12-08).
+- Omitted: the `create-access-grant` example for an identity in the second account and the sentence that introduces it, because it passes `S3SubPrefix={{prefixA*}}` for the `default` location without a bucket; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `CreateAccessGrant` that if you pass the `default` location "You must also specify a bucket or a bucket and prefix in the `Subprefix` field", and the example shows no bucket name to use.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `delete-access-grants-instance-resource-policy` example removes the resource policy of the S3 Access Grants instance, which ends the cross-account access it allows; keep the `--account-id` target when adapting it.
 

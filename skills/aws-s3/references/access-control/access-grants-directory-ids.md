@@ -10,7 +10,7 @@ You can use Amazon S3 Access Grants to grant access to AWS Identity and Access M
 
 You can bring your corporate identities to S3 Access Grants in two ways.
 - **IAM federation.** Your users sign in to your external identity provider (IdP) and federate into AWS through a shared IAM role. S3 Access Grants matches your grants against the user identity in the IAM session. This path doesn't require an IAM Identity Center instance associated with your S3 Access Grants instance. For more information, see [Use IAM federation](#access-grants-directory-ids-iam-federation).
-- **AWS IAM Identity Center.** Your users sign in through IAM Identity Center, and you create grants for the users and groups in it. Until you explicitly opt in to the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), an IAM Identity Center instance, including a new one, uses the legacy experience (CreateAccessGrantsInstance definition). With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. Until you opt in, associate the instance with your S3 Access Grants instance. For more information, see [Use AWS IAM Identity Center](#access-grants-directory-ids-idc).
+- **AWS IAM Identity Center.** Your users sign in through IAM Identity Center, and you create grants for the users and groups in it. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). Instances that use the simplified experience don't need an association. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. If your instance uses the legacy experience, associate it with your S3 Access Grants instance. For more information, see [Use AWS IAM Identity Center](#access-grants-directory-ids-idc).
 
 Both paths use trusted identity propagation. Trusted identity propagation adds the identity of the signed-in user to the AWS session that an application uses, so that AWS services can authorize and log requests for that user. You use the same `DIRECTORY_USER` and `DIRECTORY_GROUP` grantee types for both paths. For how to create these grants, see [Create grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.html).
 
@@ -89,7 +89,7 @@ In the following diagram of an IAM Identity Center configuration with an externa
 To use your corporate directory identities with S3 Access Grants, do the following:
 - Set up [Automatic provisioning](https://docs.aws.amazon.com/singlesignon/latest/userguide/provision-automatically.html) in IAM Identity Center to synchronize user and group information from your IdP into IAM Identity Center.
 - Configure your external identity source within IAM Identity Center as a trusted token issuer. For more information, see [Trusted identity propagation across applications](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation.html) in the *AWS IAM Identity Center User Guide*.
-- If your IAM Identity Center instance is opted in to the simplified experience for trusted identity propagation, you don't need to associate it with your S3 Access Grants instance. A new IAM Identity Center instance uses the legacy experience until you explicitly opt in (CreateAccessGrantsInstance definition), so associate it with your S3 Access Grants instance until you opt in. For more information, see [Associate or disassociate your IAM Identity Center instance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-idc.html).
+- If your IAM Identity Center instance is opted in to the simplified experience for trusted identity propagation, you don't need to associate it with your S3 Access Grants instance. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. If your instance uses the legacy experience, associate it with your S3 Access Grants instance. For more information, see [Associate or disassociate your IAM Identity Center instance](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-idc.html).
 
 #### How directory identities can access S3 data
 
@@ -111,6 +111,8 @@ First, create a new application in IAM Identity Center. This application will us
 
 To use the following example command, replace `{{1234567890abcdef}}` with the ID of your IAM Identity Center instance, `{{custom}}` with your application provider, and `{{MyDataApplication}}` with a name for your application.
 
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
+
 ```
 aws sso-admin create-application \
  --instance-arn "arn:aws:sso:::instance/ssoins-{{1234567890abcdef}}" \
@@ -119,6 +121,8 @@ aws sso-admin create-application \
 ```
 
 Response:
+
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
 
 ```
 {
@@ -199,20 +203,24 @@ Create a file named `grant.json` that contains the following content. To use thi
 
 Run the following example command. To use this command, replace `{{111122223333}}` with your account ID, and `{{1234567890abcdef}}` and `{{abcd1234a1b2c3d}}` with the IDs in your application ARN.
 
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
+
 ```
 aws sso-admin put-application-grant \
   --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
   --grant-type "urn:ietf:params:oauth:grant-type:jwt-bearer" \
-  --grant file://{{./grant.json}}
+  --grant file://{{./grant.json}} \
 ```
 
 This command sets the trusted token issuer with configuration settings to trust the audience in the `grant.json` file and link this audience with the application created in the first step for exchanging tokens of the type `jwt-bearer`. The string `urn:ietf:params:oauth:grant-type:jwt-bearer` is not an arbitrary string. It is a registered namespace in OAuth JSON Web Token (JWT) assertion profiles. You can find more information about this namespace in [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523).
 
 Next, use the following command to set up which scopes the trusted token issuer will include when exchanging `IdToken` values from your identity provider. For S3 Access Grants, the value for the `--scope` parameter is `s3:access_grants:read_write`.
 
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
+
 ```
 aws sso-admin put-application-access-scope \
-  --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
+  --application-arn "arn:aws:sso::{{111122223333}}:application/ssoins-{{111122223333abcdef/apl-abcd1234a1b2c3d}}" \
   --scope "s3:access_grants:read_write"
 ```
 
@@ -246,6 +254,8 @@ Create a file named `authentication-method.json` that contains the following con
 
 To attach the policy to the IAM Identity Center application, run the following command:
 
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
+
 ```
 aws sso-admin put-application-authentication-method \
    --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
@@ -254,6 +264,8 @@ aws sso-admin put-application-authentication-method \
 ```
 
 This completes the configuration settings for using S3 Access Grants with directory users through a web application. You can test this setup directly in the application or you can call the `CreateTokenWithIAM` API operation by using the following command from an allowed IAM role in the IAM Identity Center application policy:
+
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
 
 ```
 aws sso-oidc create-token-with-iam \
@@ -317,7 +329,7 @@ You can now use the credentials received from this call to invoke the `s3:GetDat
 
 ### Which grants match each sign-in type
 
-When an application calls `GetDataAccess`, S3 Access Grants checks every grant that could match the caller. This includes grants for the IAM role, the user, the user's groups, and the user's attributes. For a user, S3 Access Grants checks grants that use the user name and grants that use the IAM Identity Center user ID. For a group, S3 Access Grants checks grants that use the group's display name and grants that use the IAM Identity Center group ID. If a user signs in through IAM federation, grants that use an IAM Identity Center ID and all group grants match only when your IAM identity provider is linked to an IAM Identity Center directory. If more than one grant matches, `GetDataAccess` picks the grant whose scope is closest to the target; when the scopes tie, the order of preference is user, group, attribute, then IAM. For examples, see [Request access to Amazon S3 data through S3 Access Grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html). The following table shows which grants match for each sign-in type.
+When an application calls `GetDataAccess`, S3 Access Grants checks every grant that could match the caller. This includes grants for the IAM role, the user, the user's groups, and the user's attributes. For a user, S3 Access Grants checks grants that use the user name and grants that use the IAM Identity Center user ID. For a group, S3 Access Grants checks grants that use the group's display name and grants that use the IAM Identity Center group ID. If a user signs in through IAM federation, grants that use an IAM Identity Center ID and all group grants match only when your IAM identity provider is linked to an IAM Identity Center directory. If more than one grant matches, S3 Access Grants returns credentials for the grant whose location most closely matches the requested target. If two grants match the target equally closely, a user grant takes priority over a group grant. A group grant takes priority over an attribute grant, and an attribute grant over an IAM grant. For examples, see [Request access to Amazon S3 data through S3 Access Grants](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html). The following table shows which grants match for each sign-in type.
 
 **Grants that match each sign-in type**
 
@@ -381,6 +393,10 @@ The following excerpt shows the `userIdentity` element of an event for a request
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "New IAM Identity Center instances use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). They work with S3 Access Grants without any extra setup. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `CreateAccessGrantsInstance` `IdentityCenterArn` "IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association." and for `CreateAccessGrant` `Grantee` "If your instance uses the legacy experience, associate it with your S3 Access Grants instance."; the replacement text is taken from those sentences.
+- Corrected from the official docs: the source says "New IAM Identity Center instances are opted in. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `CreateAccessGrantsInstance` `IdentityCenterArn` "IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association." and for `CreateAccessGrant` `Grantee` "If your instance uses the legacy experience, associate it with your S3 Access Grants instance."; the replacement text is taken from those sentences.
+- Corrected from the official docs: the source says "the credentials are limited to the most restrictive grant."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `GetDataAccess` "If more than one grant matches, S3 Access Grants returns credentials for the grant whose location most closely matches the requested target. If two grants match the target equally closely, a user grant takes priority over a group grant. A group grant takes priority over an attribute grant, and an attribute grant over an IAM grant."
+- Corrected from the official docs: the `sso-admin` / `sso-oidc` examples write the IAM Identity Center instance ID as `ssoins-ssoins-...`; the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html, retrieved 2026-12-08) writes the instance ARN as `arn:aws:sso:::instance/ssoins-1234567890abcdef` in its `create-trusted-token-issuer` example, so the prefix appears once. The code block of the `create-token-with-iam` command is no longer labeled `json`.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Corrected from the official docs: the source says "java" as the language label of the Response block of the trusted token issuer command; the block body is a JSON object (it has a `TrustedTokenIssuerArn` member), so it is labelled `json`.
 - Caution: the resource policy example uses `"Resource": "*"` with the `sso-oauth:CreateTokenWithIAM` action. It is an intentionally broad example; for real use, restrict the principals and resources.

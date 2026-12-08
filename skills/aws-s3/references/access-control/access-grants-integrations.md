@@ -49,6 +49,8 @@ Using S3 Access Grants in Amazon SageMaker AI Studio notebooks is now easier whe
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html.
 
+Adapted (not in the official docs): the `--target` line ends with a plain line continuation, as on the rendered page.
+
 ```
 aws s3control get-data-access \
 --account-id {{111122223333}} \
@@ -61,6 +63,7 @@ aws s3control get-data-access \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-integrations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-integrations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the borrowed `get-data-access` example ends the `--target` line with `\{{}}` in the Markdown twin of https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html, which breaks the line continuation; the rendered page (retrieved 2026-12-08) shows the line ending with `\`.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-credentials.html (retrieved 2026-12-02): the source page has no code block of its own; it shows the AWS CLI command that requests temporary credentials, which integrated services use.
 
 ## Related
