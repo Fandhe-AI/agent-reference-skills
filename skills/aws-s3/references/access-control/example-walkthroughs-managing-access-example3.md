@@ -92,7 +92,7 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
                "Sid": "Statement1",
                "Effect": "Allow",
                "Principal": {
-                   "AWS": "arn:aws:iam::{{111122223333}}:root"
+                   "AWS": "arn:aws:iam::{{AccountB-ID}}:root"
                },
                "Action": [
                    "s3:PutObject",
@@ -107,7 +107,7 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
                "Sid": "Statement3",
                "Effect": "Allow",
                "Principal": {
-                   "AWS": "arn:aws:iam::{{111122223333}}:user/Dave"
+                   "AWS": "arn:aws:iam::{{AccountA-ID}}:user/Dave"
                },
                "Action": [
                    "s3:GetObject"
@@ -177,6 +177,7 @@ Now verify that user Dave in Account A can access the object owned by Account B.
 <!-- markdownlint-disable-file MD037 -->
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source uses the same placeholder `{{111122223333}}` for the Account B principal (`Statement1`) and for Account A's user Dave (`Statement3`). The walkthrough's account table and text ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions"; Dave is a user created in Account A) show these are different accounts, so the placeholders are now `{{AccountB-ID}}` and `{{AccountA-ID}}`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (A bucket owner granting permissions to objects it does not own.) that is not reproduced here.
 

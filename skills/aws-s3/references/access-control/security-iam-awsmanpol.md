@@ -36,37 +36,14 @@ To view the permissions for this policy, see [AmazonS3ObjectLambdaExecutionRoleP
 
 If you incorrectly configured your bucket policy for a member account to deny all users access to your S3 bucket, you can use this AWS managed policy (`S3UnlockBucketPolicy`) to unlock the bucket. For more information on how to remove a misconfigured bucket policy that denies all principals from accessing an Amazon S3 bucket, see [Perform a privileged task on an AWS Organizations member account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html) in the *AWS Identity and Access Management User Guide*. 
 
-### Example identity-based policy (not the content of any managed policy on this page)
+### Managed policy ARNs on this page
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html.
+The page identifies each managed policy by the ARN in its console link (the page contains no policy JSON of its own).
 
-```json
-{
-   "Version":"2012-10-17",
-   "Statement":[
-      {
-         "Effect":"Allow",
-         "Action": "s3:ListAllMyBuckets",
-         "Resource":"*"
-      },
-      {
-         "Effect":"Allow",
-         "Action":["s3:ListBucket","s3:GetBucketLocation"],
-         "Resource":"arn:aws:s3:::amzn-s3-demo-bucket1"
-      },
-      {
-         "Effect":"Allow",
-         "Action":[
-            "s3:PutObject",
-            "s3:PutObjectAcl",
-            "s3:GetObject",
-            "s3:GetObjectAcl",
-            "s3:DeleteObject"
-         ],
-         "Resource":"arn:aws:s3:::amzn-s3-demo-bucket1/*"
-      }
-   ]
-}
+```text
+arn:aws:iam::aws:policy/AmazonS3FullAccess
+arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess
+arn:aws:iam::aws:policy/service-role/AmazonS3ObjectLambdaExecutionRolePolicy
 ```
 
 ## Options / Props
@@ -86,8 +63,7 @@ View details about updates to AWS managed policies for Amazon S3 since this serv
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html (retrieved 2026-12-02): the source page has no policy JSON of its own; it shows an identity-based permissions policy (no `Principal` element) that grants S3 actions on a bucket ARN, the kind of statement a permissions policy such as `AmazonS3ObjectLambdaExecutionRolePolicy` contains. It is not the content of the managed policy.
-- Caution: the borrowed example grants `s3:ListAllMyBuckets` on `"Resource":"*"`; this is intentionally broad and must be narrowed for real use.
+- The source page has no policy JSON or code of its own. The fenced block lists the managed policy ARNs taken from the page's own console links (`S3UnlockBucketPolicy` has no console link on the page, so no ARN is listed for it). No code is borrowed from other pages.
 
 ## Related
 

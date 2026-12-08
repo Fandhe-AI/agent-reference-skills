@@ -402,12 +402,12 @@ After you've confirmed that the object owner is different from the bucket owner,
 
   To change the object's ownership, do one of the following:
   - You (the bucket owner) can [copy the object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html#CopyingObjectsExamples) back to the bucket. 
-  - You can change the Object Ownership setting of the bucket to **Bucket owner preferred**. If versioning is disabled, the objects in the bucket are overwritten. If versioning is enabled, duplicate versions of the same object will appear in the bucket, which the bucket owner can [set a lifecycle rule to expire](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html). For instructions on how to change your Object Ownership setting, see [Setting Object Ownership on an existing bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html).
+  - You can change the Object Ownership setting of the bucket to **Bucket owner preferred**. For instructions on how to change your Object Ownership setting, see [Setting Object Ownership on an existing bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html).
 
     > [!NOTE]
-    > When you update your Object Ownership setting to **Bucket owner preferred**, the setting is applied only to new objects that are uploaded to the bucket.
+    > When you update your Object Ownership setting to **Bucket owner preferred**, the setting is applied only to new objects that are uploaded to the bucket. Changing the setting does not by itself change the owner of existing objects; to transfer ownership of an existing object, copy the object back to the bucket or have the object owner upload it again with the `bucket-owner-full-control` canned ACL. If versioning is disabled, the copied or re-uploaded object overwrites the existing one. If versioning is enabled, duplicate versions of the same object will appear in the bucket, which the bucket owner can [set a lifecycle rule to expire](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html).
 
-  - You can have the object owner upload the object again with the `bucket-owner-full-control` canned object ACL. 
+  - You can have the object owner upload the object again with the `bucket-owner-full-control` canned object ACL. This ownership transfer relies on the **Bucket owner preferred** setting being in place on the bucket.
 
     > [!NOTE]
     > For cross-account uploads, you can also require the `bucket-owner-full-control` canned object ACL in your bucket policy. For an example bucket policy, see [Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-acl-2).
