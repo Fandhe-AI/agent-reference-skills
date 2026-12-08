@@ -63,6 +63,7 @@ hermes config set model.provider xai
 - "No xAI credentials found": log in or set `XAI_API_KEY`.
 - Logout clears the singleton OAuth entry in `auth.json` and credential-pool rows for `xai-oauth`.
 - Source: https://hermes-agent.nousresearch.com/docs/guides/xai-grok-oauth (pinned to v0.23.1)
+- Distance: the xAI Grok API itself (endpoints, xAI SDK, models) is covered by the xai-grok-api skill.
 
 ## Related
 

@@ -36,7 +36,8 @@ Google Gemini API (Gemini Developer API, `ai.google.dev`) のリファレンス�
 - media-generation（Nano Banana, Omni, Veo）: `openai-images-video` とは別物
 - platform-ops の batch / webhooks: `anthropic-api-core`、`openai-api-core`、`stripe`、`inngest` とは別物
 - getting-started/coding-agents の `gemini-api-dev` スキルと Gemini Docs MCP は本リポジトリのスキルでも Claude Code の Agent Skills (`anthropic-claude-code-extend`) でもない
-- Gemini CLI（別製品、本リポジトリに担当スキルなし）と Firebase AI Logic は対象外
+- Gemini CLI は `google-gemini-cli`、後継の Google Antigravity は `google-antigravity` の担当（いずれも別製品）
+- Firebase AI Logic は対象外
 
 ## ディレクトリ構成
 

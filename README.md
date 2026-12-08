@@ -176,6 +176,18 @@ opencode-usage は OpenCode 本体の利用（設定・権限・セッション�
 | スキル | 説明 |
 | -------- | ------ |
 | [google-gemini-api](skills/google-gemini-api/) | Google Gemini API (ai.google.dev) — Interactions API, generateContent, Google GenAI SDK, Live API, Managed Agents, function calling / grounding, Veo / Nano Banana, Batch API |
+| [google-gemini-cli](skills/google-gemini-cli/) | Google Gemini CLI v0.72.1 — gemini コマンド, settings.json, GEMINI.md, extensions, Agent Skills, MCP, hooks, headless, ACP, sandbox, policy engine |
+| [google-antigravity](skills/google-antigravity/) | Google Antigravity (Gemini CLI の後継) — agy CLI, Antigravity App, Python SDK (google-antigravity), IDE 拡張, rules / skills / subagents / hooks / MCP / plugins, Gemini CLI からの移行 |
+
+### xAI / Meta プラットフォーム
+
+xai-grok-api はモデル推論 API（api.x.ai）、xai-grok-build は grok コマンドの AI コーディングエージェント（TUI / Agents Window / Cloud Agents）、meta-muse-code は Meta のコーディングエージェント muse CLI を担当。Claude Code / Codex / OpenCode 本体の設定は各スキルが担当。
+
+| スキル | 説明 |
+| -------- | ------ |
+| [xai-grok-api](skills/xai-grok-api/) | xAI Grok API — Responses API, grok-4.7, tools, files / collections, @grok/sdk, image / video / voice, REST リファレンス |
+| [xai-grok-build](skills/xai-grok-build/) | xAI Grok Build — grok CLI (TUI / headless / ACP), Agents Window, Cloud Agents API, self-hosted worker, Bugbot, Origin, Agent SDK (@grok/agent-sdk), Grok Build SDK |
+| [meta-muse-code](skills/meta-muse-code/) | Meta Muse Code — muse CLI, headless / CI, agents / subagents, workflows, MCP, permissions / sandbox, skills, changelog |
 
 ### Cloudflare プラットフォーム
 
