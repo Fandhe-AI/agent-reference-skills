@@ -334,18 +334,6 @@ In the following example, the bucket policy explicitly denies HTTP requests.
 }
 ```
 
-#### Restrict access to a specific HTTP referer
-
-Suppose that you have a website with the domain name {{`www.example.com`}} or {{`example.com`}} with links to photos and videos stored in your bucket named `{{amzn-s3-demo-bucket}}`. By default, all Amazon S3 resources are private, so only the AWS account that created the resources can access them. 
-
-To allow read access to these objects from your website, you can add a bucket policy that allows the `s3:GetObject` permission with a condition that the `GET` request must originate from specific webpages. The following policy restricts requests by using the `StringLike` condition with the `aws:Referer` condition key.
-
-Make sure that the browsers that you use include the HTTP `referer` header in the request.
-
-> [!WARNING]
-> We recommend that you use caution when using the `aws:Referer` condition key. It is dangerous to include a publicly known HTTP referer header value. Unauthorized parties can use modified or custom browsers to provide any `aws:Referer` value that they choose. Therefore, do not use `aws:Referer` to prevent unauthorized parties from making direct AWS requests.   
-> The `aws:Referer` condition key is offered only to allow customers to protect their digital content, such as content stored in Amazon S3, from being referenced on unauthorized third-party sites. For more information, see [aws:Referer](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-referer) in the *IAM User Guide*.
-
 ### Managing user access to specific folders
 
 #### Grant users access to specific folders
@@ -799,6 +787,7 @@ In the following policy example, you explicitly deny `DELETE Object` permissions
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the "Restrict access to a specific HTTP referer" section, because its text introduces "the following policy" that uses the `aws:Referer` condition key, but the source page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md, retrieved 2026-12-02 and again 2026-12-08) shows no policy there, so the section text refers to an example that does not exist.
 - Omitted: the "Requiring encryption" section ("Require SSE-KMS for all objects written to a bucket" and "Require SSE-KMS with a specific AWS KMS key for all objects written to a bucket", with their policies), because review found that both policies evaluate the `s3:x-amz-server-side-encryption-aws-kms-key-id` request header, so an upload that omits the header is handled differently from what the text describes, and the source does not state that the header is required.
 - Adapted (not in the official docs): in "Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control", `s3:PutObjectAcl` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html (retrieved 2026-12-02) lists `s3:PutObjectAcl` as required for `PutObject` if you want to put the object access control list (ACL) when you make a `PutObject` request.
 - Adapted (not in the official docs): in "Grant access to Application Load Balancer for enabling access logs", the `Principal` account is `{{elb-account-id}}`; https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html (retrieved 2026-12-08) lists the IDs of the Elastic Load Balancing accounts to specify in `Principal` and says to include the account ID of the account with the load balancer in the resource path.

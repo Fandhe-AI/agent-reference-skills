@@ -597,16 +597,6 @@ You can use wildcard characters as part of the resource ARN. You can use the wil
   arn:aws:s3:::{{amzn-s3-demo-example}}?{{bucket}}/*
   ```
 
-#### Policy variables for resource ARNs
-
-You can use policy variables in Amazon S3 ARNs. At policy-evaluation time, these predefined variables are replaced by their corresponding values. Suppose that you organize your bucket as a collection of folders, with one folder for each of your users. The folder name is the same as the username. To grant users permission to their folders, you can specify a policy variable in the resource ARN:
-
-```
-arn:aws:s3:::{{bucket_name}}/{{developers}}/${aws:username}/
-```
-
-At runtime, when the policy is evaluated, the variable `${aws:username}` in the resource ARN is substituted with the username of the person who is making the request. 
-
 #### Policy examples for Amazon S3
 - To view examples of Amazon S3 identity-based policies, see [Identity-based policies for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_id-based-policy-examples.html).
 - To view examples of Amazon S3 resource-based policies, see [Bucket policies for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html) and [Configuring IAM policies for using access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html).
@@ -739,6 +729,7 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the "Policy variables for resource ARNs" subsection (its paragraph, the `arn:aws:s3:::bucket_name/developers/${aws:username}/` example and the sentence after it), because review found that the example ARN ends in `/` and so matches only the folder marker object, not the objects in the user's folder that the paragraph says it grants access to.
 - Adapted (not in the official docs): in the two identity-based `s3express` examples that grant `s3express:CreateAccessPoint` and `s3express:PutAccessPointScope`, the `Sid` values `Grant CreateAccessPoint.` and `Grant PutAccessPointScope` are replaced with `GrantCreateAccessPoint` and `GrantPutAccessPointScope`; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_sid.html (retrieved 2026-12-08) states that the `Sid` element supports ASCII uppercase letters (A-Z), lowercase letters (a-z), and numbers (0-9).
 - Corrected from the official docs: the source says "[DescribeJob](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DescribeJob.html)"; the S3 Control API reference page for `DescribeJob` is https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html (retrieved 2026-12-08).
 - Adapted (not in the official docs): in the `s3:ListBucket` access point for directory buckets example, the Region is `us-west-2`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html (retrieved 2026-12-08) lists `usw2-az1` as an Availability Zone ID of US West (Oregon) `us-west-2`.
