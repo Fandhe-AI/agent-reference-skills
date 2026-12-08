@@ -40,12 +40,12 @@ For more information and examples, see [delete-access-point](https://awscli.amaz
 
 ### Using the REST API
 
-You can use the REST API to view details for your access point. For more information, see [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html) in the *Amazon Simple Storage Service API Reference*.
+You can use the REST API to delete your access point. For more information, see [DeleteAccessPoint](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html) in the *Amazon Simple Storage Service API Reference*.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source says "You can use the REST API to view details for your access point"; the linked https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html (retrieved 2026-12-08) states that the operation "Deletes the specified access point", which is what this page describes.
+- Corrected from the official docs: the source says "view details for"; the linked https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html (retrieved 2026-12-08) states that the operation "Deletes the specified access point", so the sentence says "delete".
 - The `delete-access-point` command deletes the access point; when adapting the example, keep the `--name` and `--account-id` targets.
 
 ## Related

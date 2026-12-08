@@ -41,16 +41,17 @@ aws s3api list-objects-v2 --bucket arn:aws:s3:{{AWS Region}}:111122223333:access
 > [!NOTE]
 > S3 automatically generate access point aliases for all access points and these aliases can be used anywhere a bucket name is used to perform object-level operations. For more information, see [Access point aliases](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-naming.html#access-points-alias).
 
-For more information and examples, see [list-access-points](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-objects-v2.html) in the *AWS CLI Command Reference*.
+For more information and examples, see [list-objects-v2](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-objects-v2.html) in the *AWS CLI Command Reference*.
 
 ### Using the REST API
 
-You can use the REST API to list your access points. For more information, see [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) in the *Amazon Simple Storage Service API Reference*.
+You can use the REST API to list the objects in a bucket. For more information, see [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) in the *Amazon Simple Storage Service API Reference*.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-object-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-object-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: the source says "see [list-access-points](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-objects-v2.html)" and "You can use the REST API to list your access points"; the linked pages are the `list-objects-v2` command and https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html (retrieved 2026-12-08), which states that it "Returns some or all (up to 1,000) of the objects in a bucket with each request". The links point to the object-listing operation that this page describes.
+- Corrected from the official docs: the source says "[list-access-points]"; the linked https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-objects-v2.html (retrieved 2026-12-08) is the `list-objects-v2` command reference, so the link text is `list-objects-v2`.
+- Corrected from the official docs: the source says "list your access points"; the linked https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html (retrieved 2026-12-08) "Returns some or all (up to 1,000) of the objects in a bucket with each request", so the sentence says "list the objects in a bucket".
 
 ## Related
 
