@@ -3,7 +3,7 @@
 | Name | Description | Path |
 | --- | --- | --- |
 | Agent SDK overview | Define, test, evaluate, and deploy agents as code, using the harness that powers Bugbot and Security Review | [overview.md](./overview.md) |
-| Build a PR reviewer with Agent SDK | Quickstart that builds a reviewer rating pull requests as trivial, moderate, or large | [quickstart.md](./quickstart.md) |
+| Build a PR reviewer with Agent SDK | Quickstart commands to create and run an Agent SDK project, with the official PR reviewer code omitted and guidance for building it safely | [quickstart.md](./quickstart.md) |
 | Build with a coding agent | Letting a coding agent in your checkout create, run, and check an Agent SDK project | [building-with-agents.md](./building-with-agents.md) |
 | Deploy an Agent SDK project | Deploying a pushed Git ref on Grok Build-managed hosting or self-hosting it | [deployment.md](./deployment.md) |
 | Evals | Sending fixed inputs to the real agent and checking which tools ran and what the answer looks like | [evals.md](./evals.md) |
