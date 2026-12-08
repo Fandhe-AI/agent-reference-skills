@@ -14,9 +14,11 @@ The [PUT Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.h
 
 Suppose that Account A owns a bucket, and the account administrator wants to grant Dave, a user in Account B, permissions to upload objects. By default, objects that Dave uploads are owned by Account B, and Account A has no permissions on these objects. Because the bucket owner is paying the bills, it wants full permissions on the objects that Dave uploads. The Account A administrator can do this by granting the `s3:PutObject` permission to Dave, with a condition that the request include ACL-specific headers that either grant full permission explicitly or use a canned ACL. For more information, see [PUT Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.html).
 
-#### Require the x-amz-full-control header
+#### Require the x-amz-grant-full-control header
 
-You can require the `x-amz-full-control` header in the request with full control permission to the bucket owner. The following bucket policy grants the `s3:PutObject` permission to user Dave with a condition using the `s3:x-amz-grant-full-control` condition key, which requires the request to include the `x-amz-full-control` header.
+Corrected from the official docs: the header is `x-amz-grant-full-control` (the source writes `x-amz-full-control`).
+
+You can require the `x-amz-grant-full-control` header in the request with full control permission to the bucket owner. The following bucket policy grants the `s3:PutObject` permission to user Dave with a condition using the `s3:x-amz-grant-full-control` condition key, which requires the request to include the `x-amz-grant-full-control` header.
 
 ##### JSON
 

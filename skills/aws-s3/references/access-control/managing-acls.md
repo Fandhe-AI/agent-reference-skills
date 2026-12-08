@@ -30,6 +30,8 @@ The console displays combined access grants for duplicate grantees. To see the f
 
 The following table shows the ACL permissions that you can configure for buckets in the Amazon S3 console.
 
+Corrected from the official docs: the bucket `READ` ACL permission lets the grantee list the objects in the bucket; it does not allow reading object data (object `READ` does). The public `Objects - List` row below is reworded accordingly.
+
 **Amazon S3 console ACL permissions for buckets**  
 
 | Console permission | ACL permission | Access | 
@@ -38,7 +40,7 @@ The following table shows the ACL permissions that you can configure for buckets
 | Objects - Write | WRITE | Allows grantee to create new objects in the bucket. For the bucket and object owners of existing objects, also allows deletions and overwrites of those objects. | 
 | Bucket ACL - Read | READ\_ACP | Allows grantee to read the bucket ACL. | 
 | Bucket ACL - Write | WRITE\_ACP | Allows grantee to write the ACL for the applicable bucket. | 
-| Everyone (public access): Objects - List | READ | Grants public read access for the objects in the bucket. When you grant list access to Everyone (public access), anyone in the world can access the objects in the bucket. | 
+| Everyone (public access): Objects - List | READ | Grants public list access for the objects in the bucket. When you grant list access to Everyone (public access), anyone in the world can list the objects in the bucket (see their keys); reading object data requires a separate object-level `READ` permission or policy. | 
 | Everyone (public access): Bucket ACL - Read | READ\_ACP | Grants public read access for the bucket ACL. When you grant read access to Everyone (public access), anyone in the world can access the bucket ACL. | 
 
 For more information about ACL permissions, see [Access control list (ACL) overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html).
@@ -222,6 +224,7 @@ aws s3api get-bucket-acl --bucket {{amzn-s3-demo-bucket}}
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source describes the bucket `READ` ACL permission (`Objects - List`) for Everyone as granting access to the objects in the bucket. Per `acl-overview.md` the bucket `READ` permission only allows listing objects (`s3:ListBucket`, `s3:ListBucketVersions`, `s3:ListBucketMultipartUploads`); reading object data needs the object-level `READ` permission (`s3:GetObject`).
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html (retrieved 2026-12-02): the source page has no code block left after the Java and .NET examples were dropped; this read-only command returns the ACL of a bucket, the same S3 API operation family (`GetBucketAcl` / `PutBucketAcl`) that the "Using the AWS CLI" section above points to.

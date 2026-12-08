@@ -19,6 +19,8 @@ Object Ownership has three settings that you can use to control ownership of obj
 - **Bucket owner preferred** – The bucket owner owns and has full control over new objects that other accounts write to the bucket with the `bucket-owner-full-control` canned ACL. 
 - **Object writer** – The AWS account that uploads an object owns the object, has full control over it, and can grant other users access to it through ACLs.
 
+Corrected from the official docs: the default **Bucket owner enforced** setting needs only `s3:CreateBucket`; `s3:PutBucketOwnershipControls` is needed to enable ACLs (**Bucket owner preferred** or **Object writer**). See the note under the console steps.
+
 **Permissions**: To apply the **Bucket owner enforced** setting or the **Bucket owner preferred** setting, you must have the following permissions: `s3:CreateBucket` and `s3:PutBucketOwnershipControls`. No additional permissions are needed when creating a bucket with the **Object writer** setting applied. For more information about Amazon S3 permissions, see [Actions, resources, and condition keys for Amazon S3](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) in the *Service Authorization Reference*. 
 
 For more information about the permissions to S3 API operations by S3 resource types, see [Required permissions for Amazon S3 API operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html).
@@ -150,8 +152,10 @@ This example applies the Bucket owner enforced setting for a new bucket using th
 aws s3api create-bucket --bucket  {{amzn-s3-demo-bucket}} --region {{us-east-1}} --object-ownership BucketOwnerEnforced
 ```
 
+Corrected from the official docs: the default when Object Ownership is omitted is `BucketOwnerEnforced` (ACLs disabled), not `ObjectWriter`.
+
 > [!IMPORTANT]
-> If you don’t set Object Ownership when you create a bucket by using the AWS CLI, the default setting will be `ObjectWriter` (ACLs enabled).
+> If you don’t set Object Ownership when you create a bucket by using the AWS CLI, the default setting will be `BucketOwnerEnforced` (ACLs disabled).
 
 ### Using CloudFormation
 
@@ -168,6 +172,7 @@ To apply the Bucket owner enforced setting for S3 Object Ownership, use the `Cre
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says the AWS CLI default is `ObjectWriter` (ACLs enabled) and that `s3:PutBucketOwnershipControls` is needed for Bucket owner enforced. Both contradict the page's own statements (default is Bucket owner enforced with ACLs disabled; only `s3:CreateBucket` is needed for the default; see the intro and the console NOTE) and the S3 Object Ownership documentation (`about-object-ownership.md`). The page text above is corrected accordingly.
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 

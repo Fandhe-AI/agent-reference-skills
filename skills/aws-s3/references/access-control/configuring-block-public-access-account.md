@@ -53,10 +53,10 @@ You can use Amazon S3 Block Public Access through the AWS CLI. For more informat
 
 For additional information and examples, see [put-public-access-block](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-public-access-block.html) in the *AWS CLI Reference*.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html.
+Adapted (not in the official docs): account-level read-only command using the `s3control` service named above, per https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/get-public-access-block.html. The source page has no code block left after the Java example was dropped.
 
 ```bash
-aws s3api get-public-access-block --bucket {{amzn-s3-demo-bucket}}
+aws s3control get-public-access-block --account-id {{111122223333}}
 ```
 
 ### Using the AWS SDKs
@@ -69,9 +69,9 @@ For information about using the other AWS SDKs, see [Developing with Amazon S3 u
 
 For information about using Amazon S3 Block Public Access through the REST APIs, see the following topics in the *Amazon Simple Storage Service API Reference*.
 - Account-level operations
-  - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html) - Fails when account is managed by organization policies
-  - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPublicAccessBlock.html) - Returns effective configuration including organization policies.
-  - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html) - Fails when account is managed by organization policies.
+  - [PutPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html) - Fails when account is managed by organization policies
+  - [GetPublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html) - Returns effective configuration including organization policies.
+  - [DeletePublicAccessBlock](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html) - Fails when account is managed by organization policies.
 
 You'll see following error message for restricted operations: "This account does not allow changes to its account-level S3 Block Public Access settings due to an organizational S3 Block Public Access policy in effect."
 
@@ -80,7 +80,7 @@ You'll see following error message for restricted operations: "This account does
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code block left after the Java example was dropped; this read-only command returns the Block Public Access configuration of a bucket. It is the bucket-level (`s3api`) counterpart of the account-level `GetPublicAccessBlock` operation that the page describes, which uses the `s3control` service.
+- Corrected from the official docs: the source's REST links for the account-level operations pointed at the bucket-level `API_*PublicAccessBlock` pages; they now point at the `API_control_*PublicAccessBlock` pages (S3 Control API, which takes `x-amz-account-id`). The CLI example is the account-level `s3control get-public-access-block --account-id` command (Adapted, see the line before the code block) instead of the bucket-level `s3api get-public-access-block --bucket` command that the source's CLI page uses.
 
 ## Related
 
