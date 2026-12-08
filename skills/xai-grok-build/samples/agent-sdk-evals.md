@@ -53,8 +53,11 @@ async execute({ findings }, ctx) {
 
 Run in CI:
 
+Adapted (not in the official docs): `mkdir -p reports` creates the output directory first; without it, in a fresh checkout the shell redirect to `reports/evals.json` fails and `agent-sdk eval` never runs.
+
 ```bash
 # CURSOR_API_KEY comes from the CI secret store.
+mkdir -p reports
 agent-sdk eval --dir . --json --no-stream \
   --junit reports/evals.xml \
   --artifacts reports/evals \
@@ -67,6 +70,7 @@ agent-sdk eval --dir . --json --no-stream \
 - Several `t.send` calls in one case share a session; an assertion on a returned turn checks only that turn.
 - Run `--tag smoke` on pull requests and the full suite on a schedule; model turns need a Grok Build credential.
 - These evals are for the Grok Build Agent SDK and differ from the OpenAI Evals API and Anthropic evaluation tooling.
+- Adapted from the official docs: the source CI command redirects to `reports/evals.json` without creating `reports/`; the example adds `mkdir -p reports` before it.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/evals (retrieved 2026-12-07)
 
 ## Related
