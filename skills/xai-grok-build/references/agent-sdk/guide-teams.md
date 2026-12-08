@@ -86,6 +86,8 @@ export default teamsChannel({ toolApprovals: true });
 
 ### Refuse guests and other tenants
 
+By default the channel refuses guests and people from other tenants. To let guests and external members in, set `blockExternals` to `false`:
+
 ```typescript
 export default teamsChannel({ policy: { blockExternals: false } });
 ```

@@ -63,4 +63,4 @@ https://docs.grok.com/build/agents-window/agent-sdk/ to read it as Markdown.
 - CLI reference (https://docs.grok.com/build/agents-window/agent-sdk/reference/cli; added to this skill in a later split PR)
 - Access (https://docs.grok.com/build/agents-window/agent-sdk/reference/access; added to this skill in a later split PR)
 - [Build with a coding agent](./building-with-agents.md)
-- Review and triage templates, the owners-policy approver, and the Convert a Grok Build Automation guide are in the `templates/` and `guides/` pages of this category (official: https://docs.grok.com/build/agents-window/agent-sdk/guides/convert-automation).
+- Review and triage templates, the owners-policy approver, and the Convert a Grok Build Automation guide are in the `templates/` and `guides/` pages of this category (see [guide-convert-automation.md](./guide-convert-automation.md)).

@@ -44,7 +44,7 @@ For an existing project, name the outcome and point the coding agent at the matc
 
 - Finish with the project's TypeScript check, because a passing turn doesn't prove the project type-checks. Only `run` and `eval` need a Grok Build credential; see [CLI environment variables](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli).
 - Once a smoke turn passes, follow [Hillclimbing](./hillclimbing.md) to improve the agent against fixed inputs.
-- To let a running agent change its own source, see the self-improvement extension guide (https://docs.grok.com/build/agents-window/agent-sdk/guides/improve).
+- To let a running agent change its own source, see the self-improvement extension guide ([guide-improve.md](./guide-improve.md)).
 - The `agent-sdk-*` skills named here are coding-agent skills bundled with `@grok/agent-sdk` (see `agent-sdk skills install` in [CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli)); they are not Claude Code, Codex, or OpenCode skills.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/building-with-agents (retrieved 2026-12-07)
 
