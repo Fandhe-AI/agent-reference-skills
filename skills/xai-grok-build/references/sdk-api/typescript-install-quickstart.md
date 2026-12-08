@@ -59,5 +59,5 @@ bun build --compile main.ts --outfile my-agent
 
 - [Overview](./overview.md)
 - [Creating agents](./typescript-create-agent.md)
-- Runs and streaming (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
-- Sandbox, auto-review and hooks (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Runs and streaming](./typescript-runs.md)
+- [Sandbox, auto-review and hooks](./typescript-safety.md)

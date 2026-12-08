@@ -5,8 +5,14 @@
 | Grok Build SDK Overview | The `@cursor/sdk` (TypeScript) and `cursor-sdk` (Python) packages, with local and cloud runtimes behind one interface | [overview.md](./overview.md) |
 | TypeScript SDK: Installation and Quick Start | Installing `@cursor/sdk`, runtime support, single-file bundles, and running a first local agent | [typescript-install-quickstart.md](./typescript-install-quickstart.md) |
 | TypeScript SDK: Creating Agents | `Agent.create()` with `local` or `cloud` runtimes, `systemPrompt`, and `Agent.prompt` | [typescript-create-agent.md](./typescript-create-agent.md) |
+| TypeScript SDK: Grok Build Router | The Router as the `auto-smart` model with an `optimize_for` parameter | [typescript-router.md](./typescript-router.md) |
+| TypeScript SDK: Runs and Sending Messages | `agent.send()` runs, streaming, cancel, steer, and usage | [typescript-runs.md](./typescript-runs.md) |
+| TypeScript SDK: Stream Events, Interaction Updates and Conversation Types | `SDKMessage`, `InteractionUpdate`, and `ConversationTurn` types | [typescript-stream-events.md](./typescript-stream-events.md) |
 | TypeScript SDK: Resuming, Listing and Managing Agents | Resuming, listing, archiving, and local stores, plus billed usage and lifecycle | [typescript-agent-management.md](./typescript-agent-management.md) |
 | TypeScript SDK: The Cursor Namespace | Account-level reads, catalog reads, login, and process-wide configuration under `Cursor` | [typescript-cursor-namespace.md](./typescript-cursor-namespace.md) |
+| TypeScript SDK: MCP Servers and Subagents | Configuration sources, inline MCP server definitions, and inline subagent definitions | [typescript-mcp-subagents.md](./typescript-mcp-subagents.md) |
+| TypeScript SDK: Restricting the Toolset and Custom Tools | `tools` and `disallowedTools` restrictions and custom tools exposed as an MCP server | [typescript-tools.md](./typescript-tools.md) |
+| TypeScript SDK: Sandbox, Auto-review, Hooks and Artifacts | Controls for gating local tool calls and listing or downloading artifacts | [typescript-safety.md](./typescript-safety.md) |
 | TypeScript SDK: Configuration Reference | Option tables and types for agent, model, message, and image options | [typescript-config-reference.md](./typescript-config-reference.md) |
 | TypeScript SDK: Errors and Known Limitations | SDK error classes, retry handling, and diagnostic fields | [typescript-errors.md](./typescript-errors.md) |
 | Python SDK: Installation, Agents and Clients | Installing `cursor-sdk` and using sync and async clients, typed dataclasses, and agents | [python-sdk.md](./python-sdk.md) |

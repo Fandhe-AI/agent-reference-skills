@@ -104,4 +104,4 @@ per-user  <  per-repo  <  team-admin  <  hardcoded
 ## Related
 
 - [permissions.json reference](./reference-permissions.md)
-- Cloud agents: TypeScript SDK safety (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Cloud agents: TypeScript SDK safety](./typescript-safety.md)
