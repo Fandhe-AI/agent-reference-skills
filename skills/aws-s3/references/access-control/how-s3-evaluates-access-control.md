@@ -38,7 +38,6 @@ If the requester is an IAM principal, Amazon S3 must determine if the parent AWS
 
 **Example – Requester is an IAM principal – If the request is for an operation on an object that the bucket owner doesn't own**  
 If the request is for an operation on an object that the bucket owner doesn't own, in addition to making sure the requester has permissions from the object owner, Amazon S3 must also check the bucket policy to ensure the bucket owner has not set explicit deny on the object. A bucket owner (who pays the bill) can explicitly deny access to objects in the bucket regardless of who owns it. The bucket owner can also delete any object in the bucket.  
-By default, when another AWS account uploads an object to your S3 general purpose bucket, that account (the object writer) owns the object, has access to it, and can grant other users access to it through access control lists (ACLs). You can use Object Ownership to change this default behavior so that ACLs are disabled and you, as the bucket owner, automatically own every object in your general purpose bucket. As a result, access control for your data is based on policies, such as IAM user policies, S3 bucket policies, virtual private cloud (VPC) endpoint policies, and AWS Organizations service control policies (SCPs). For more information, see [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html).
 
 For more information about how Amazon S3 evaluates access policies to authorize or deny requests for bucket operations and object operations, see the following topics:
 
@@ -51,6 +50,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/securit
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-s3-evaluates-access-control.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-s3-evaluates-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the paragraph "By default, when another AWS account uploads an object to your S3 general purpose bucket, that account (the object writer) owns the object, ..." under "Example – Requester is an IAM principal – If the request is for an operation on an object that the bucket owner doesn't own", because https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that by default, all new buckets are created with the Bucket owner enforced setting applied and ACLs are disabled, so the object writer does not own the object by default.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own; it shows how account principals are named in a policy, which is what the user context and bucket context evaluation steps compare.
 
 ## Related
