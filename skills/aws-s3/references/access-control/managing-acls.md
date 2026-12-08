@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html
 
 This section explains how to manage access permissions for S3 buckets and objects using access control lists (ACLs). You can add grants to your resource ACL using the AWS Management Console, AWS Command Line Interface (CLI), REST API, or AWS SDKs.
 
-Bucket and object permissions are independent of each other. An object does not inherit the permissions from its bucket. For example, if you create a bucket and grant write access to a user, you can't access that user’s objects unless the user explicitly grants you access.
+Bucket and object permissions are independent of each other. An object does not inherit the permissions from its bucket. For example, if you create a bucket and grant write access to an account, you can't access that account’s objects unless the account explicitly grants you access.
 
 You can grant permissions to other AWS accounts or to predefined groups. The account or group that you are granting permissions to is called the *grantee*. By default, the owner, which is the AWS account that created the bucket, has full permissions.
 
@@ -231,6 +231,7 @@ aws s3api get-bucket-acl --bucket {{amzn-s3-demo-bucket}}
 - Corrected from the official docs: the source says "for a user or group"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that the grantee cannot be an IAM user, so the grant is for an account or group.
 - Corrected from the official docs: the source says "grant to the user"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that the grantee cannot be an IAM user, so the permissions are granted to the account.
 - Caution: the console steps and the Warning notes in the source describe granting access to the `Everyone (public access)` and `Authenticated Users group` groups; grant these only for data that is meant to be public, and never grant write access to them.
+- Corrected from the official docs: the source says "grant write access to a user, you can't access that user’s objects unless the user explicitly"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that "a grantee can be an AWS account or one of the predefined Amazon S3 groups. However, the grantee cannot be an IAM user", so the grantee is an account.
 
 ## Related
 

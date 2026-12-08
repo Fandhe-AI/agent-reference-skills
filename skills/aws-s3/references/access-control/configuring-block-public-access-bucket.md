@@ -11,8 +11,6 @@ Amazon S3 Block Public Access provides settings for access points, buckets, orga
 > [!NOTE]
 > Bucket-level Block Public Access settings work alongside organization and account-level policies. S3 applies the most restrictive setting between bucket-level and effective account-level configurations (which may be enforced by organization policies if present).
 
-You can use the S3 console, AWS CLI, AWS SDKs, and REST API to grant public access to one or more buckets. You can also block public access to buckets that are already public. For more information, see the sections below.
-
 To configure block public access settings for every bucket in your account, see [Configuring block public access settings for your account](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.html). For organization-wide centralized management, see [S3 policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html) in the *AWS Organizations user guide*.
 
 For information about configuring block public access for access points, see [Performing block public access operations on an access point](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html#access-control-block-public-access-examples-access-point).
@@ -57,6 +55,7 @@ For information about using Amazon S3 Block Public Access through the REST APIs,
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/GettingStartedS3CLI.html (retrieved 2026-12-02): the source page has no code block left after the Java example was dropped; this `PutPublicAccessBlock` call through `s3api` is the bucket-level operation that the page lists, and it turns on all four Block Public Access settings.
+- Omitted: the paragraph "You can use the S3 console, AWS CLI, AWS SDKs, and REST API to grant public access to one or more buckets. You can also block public access to buckets that are already public. For more information, see the sections below.", because this page configures Block Public Access settings and no official page states the corrected wording for its first sentence.
 
 ## Related
 
