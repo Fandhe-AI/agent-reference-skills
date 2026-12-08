@@ -55,8 +55,6 @@ After you update your permissions, mounting a file system works the same way on 
 > [!NOTE]
 > S3 Files Endpoints require amazon-efs-utils version 4.0.0 or later. For setup steps, see [Mounting S3 file systems from another VPC](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting.html#s3-files-mounting-cross-vpc).
 
-**Topics**
-
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-networking-policy-examples.html
 
 ```json
