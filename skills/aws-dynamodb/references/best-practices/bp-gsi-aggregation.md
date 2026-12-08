@@ -120,7 +120,7 @@ With the sparse GSI in place, you can efficiently answer several types of querie
 
 **Get the most downloaded song for a given month:**
 
-Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--max-items` added so that CLI auto-pagination does not return more than the intended number of items.
+Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--limit` replaced by `--page-size` with `--max-items` added so that CLI auto-pagination does not return more than the intended number of items.
 
 ```
 aws dynamodb query \
@@ -130,7 +130,7 @@ aws dynamodb query \
     --expression-attribute-names '{"#m": "Month"}' \
     --expression-attribute-values '{":month": {"S": "2018-01"}}' \
     --no-scan-index-forward \
-    --limit 1 \
+    --page-size 1 \
     --max-items 1
 ```
 
@@ -138,7 +138,7 @@ Setting `ScanIndexForward` to `false` sorts results by `DownloadCount` in descen
 
 **Get the top 10 songs for a given month:**
 
-Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--max-items` added so that CLI auto-pagination does not return more than the intended number of items.
+Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--limit` replaced by `--page-size` with `--max-items` added so that CLI auto-pagination does not return more than the intended number of items.
 
 ```
 aws dynamodb query \
@@ -148,7 +148,7 @@ aws dynamodb query \
     --expression-attribute-names '{"#m": "Month"}' \
     --expression-attribute-values '{":month": {"S": "2018-01"}}' \
     --no-scan-index-forward \
-    --limit 10 \
+    --page-size 10 \
     --max-items 10
 ```
 
@@ -190,7 +190,7 @@ The `Data` attribute, which is common to all the items, has different content de
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-aggregation.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-aggregation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-overloading.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-overloading.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Overloading Global Secondary Indexes in DynamoDB" (decision 2026-12-02).
 - The figure of the merged page (the table layout that holds many kinds of data in one table) is not reproduced; the paragraphs that refer to it are kept verbatim.
-- Adapted (not in the official docs): the CLI examples use `--no-scan-index-forward` instead of `--scan-index-forward false` (the AWS CLI rejects the latter) and add `--max-items` next to `--limit` (`--limit` only sets the page size per request; `--max-items` caps the total returned).
+- Adapted (not in the official docs): the CLI examples use `--no-scan-index-forward` instead of `--scan-index-forward false` (the AWS CLI rejects the latter) and add `--page-size` and `--max-items` in place of `--limit` (`--limit` is the native parameter that disables CLI auto-pagination and conflicts with `--max-items`; `--page-size` sets the page size per request and `--max-items` caps the total returned).
 - Adapted (not in the official docs): the Lambda handler skips INSERT records that lack a `Timestamp` attribute, because the aggregation items written by the function itself also produce INSERT stream records.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 

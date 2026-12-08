@@ -30,7 +30,7 @@ The global secondary index contains only the high scores that are frequently que
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-aggregation.html
 
-Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` and `--max-items 1` added (CLI auto-pagination).
+Adapted (not in the official docs): `--scan-index-forward false` changed to `--no-scan-index-forward` and `--limit 1` replaced by `--page-size 1` with `--max-items 1` added (CLI auto-pagination).
 
 ```
 aws dynamodb query \
@@ -40,7 +40,7 @@ aws dynamodb query \
     --expression-attribute-names '{"#m": "Month"}' \
     --expression-attribute-values '{":month": {"S": "2018-01"}}' \
     --no-scan-index-forward \
-    --limit 1 \
+    --page-size 1 \
     --max-items 1
 ```
 
@@ -48,7 +48,7 @@ aws dynamodb query \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general-sparse-indexes.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general-sparse-indexes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
-- Adapted (not in the official docs): the borrowed command uses `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--max-items 1` in addition to `--limit 1`.
+- Adapted (not in the official docs): the borrowed command uses `--no-scan-index-forward` (the AWS CLI boolean flag form) and `--page-size 1` and `--max-items 1` in place of `--limit 1` (`--limit` conflicts with `--max-items`).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-gsi-aggregation.html (retrieved 2026-12-02): the page describes sparse indexes, and the donor snippet queries the sparse global secondary index `MonthDownloadsIndex`.
 
 ## Related
