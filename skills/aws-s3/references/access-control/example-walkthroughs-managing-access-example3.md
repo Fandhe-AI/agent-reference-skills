@@ -11,8 +11,6 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroug
 
 The scenario for this example is that a bucket owner wants to grant permission to access objects, but the bucket owner doesn't own all objects in the bucket. For this example, the bucket owner is trying to grant permission to users in its own account.
 
-A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account. Objects are owned by the accounts that write them to an S3 bucket. If the bucket owner doesn't own objects in the bucket, the object owner must first grant permission to the bucket owner using an object access control list (ACL). Then, the bucket owner can grant permissions to an object that they don't own. For more information, see [Amazon S3 bucket and object ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html#about-resource-owner).
-
 If the bucket owner applies the bucket owner enforced setting for S3 Object Ownership for the bucket, the bucket owner will own all objects in the bucket, including objects written by another AWS account. This approach resolves the issue that objects are not owned by the bucket owner. Then, you can delegate permission to users in your own account or to other AWS accounts.
 
 > [!NOTE]
@@ -179,6 +177,7 @@ Now verify that user Dave in Account A can access the object owned by Account B.
 <!-- markdownlint-disable-file MD037 -->
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the paragraph that begins "A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account." https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
 - Corrected from the official docs: the source uses the same placeholder `{{111122223333}}` for the Account B principal (`Statement1`) and for Account A's user Dave (`Statement3`). The walkthrough's account table and text ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions"; Dave is a user created in Account A) show these are different accounts, so the placeholders are now `{{AccountB-ID}}` and `{{AccountA-ID}}`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (A bucket owner granting permissions to objects it does not own.) that is not reproduced here.

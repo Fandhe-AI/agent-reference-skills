@@ -17,8 +17,6 @@ This topic provides the following introductory walkthrough examples for granting
 
   The example scenarios in this case are about a bucket owner granting object permissions to others, but not all objects in the bucket are owned by the bucket owner. What permissions does the bucket owner need, and how can it delegate those permissions?
 
-  The AWS account that creates a bucket is called the *bucket owner*. The owner can grant other AWS accounts permission to upload objects, and the AWS accounts that create objects own them. The bucket owner has no permissions on those objects created by other AWS accounts. If the bucket owner writes a bucket policy granting access to objects, the policy doesn't apply to objects that are owned by other accounts. 
-
   In this case, the object owner must first grant permissions to the bucket owner using an object ACL. The bucket owner can then delegate those object permissions to others, to users in its own account, or to another AWS account, as illustrated by the following examples.
   - [Example 3: Bucket owner granting permissions to objects it does not own](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html)
 
@@ -50,6 +48,7 @@ aws s3api put-object --bucket {{awsexamplebucket1}} --key {{HappyFace.jpg}} --bo
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the paragraph under "Managing object permissions when the object and bucket owners are not the same" that begins "The AWS account that creates a bucket is called the *bucket owner*" and says that the AWS accounts that create objects own them. https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example1.html (retrieved 2026-12-02): the source page has no code block of its own; it shows an AWS CLI `put-object` command run with a named profile, the way the walkthroughs verify permissions on the command line.
 
 ## Related
