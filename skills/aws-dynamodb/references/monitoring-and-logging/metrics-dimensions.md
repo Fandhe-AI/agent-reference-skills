@@ -457,7 +457,7 @@ Valid Statistics:
 
 The number of items returned by `Query`, `Scan` or `ExecuteStatement` (select) operations during the specified time period.
 
-The number of items *returned* is not necessarily the same as the number of items that were evaluated. For example, suppose that you requested a `Scan` on a table or an index that had 100 items, but specified a `FilterExpression` that narrowed the results so that only 15 items were returned. In this case, the response from `Scan` would contain a `ScanCount` of 100 and a `Count` of 15 returned items.
+The number of items *returned* is not necessarily the same as the number of items that were evaluated. For example, suppose that you requested a `Scan` on a table or an index that had 100 items, but specified a `FilterExpression` that narrowed the results so that only 15 items were returned. In this case, the response from `Scan` would contain a `ScannedCount` of 100 and a `Count` of 15 returned items.
 
 Units: `Count`
 
@@ -884,6 +884,7 @@ aws cloudwatch put-metric-alarm \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `aws cloudwatch put-metric-alarm` command that specifies the `SystemErrors` metric with the `TableName` and `Operation` dimensions. Adapted (not in the official docs): `--treat-missing-data` is `notBreaching` instead of `breaching` (`breaching` would send an error notification during periods with no requests).
 - The in-page `Topics` lists (usage metrics and dimensions) are not reproduced; the metric and dimension sections follow the source order, one `####` section per metric.
+- The source's ReturnedItemCount text names the `Scan` response field `ScanCount`; no such field exists. Corrected from the official docs: the `Scan` response field is `ScannedCount` (see the DynamoDB API reference for Scan, https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html).
 
 ## Related
 
