@@ -59,6 +59,7 @@ aws dynamodb update-time-to-live --table-name TTLExample --time-to-live-specific
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- TTL free-deletion scope: only the initial TTL delete in the region where the item expires is free of capacity consumption. With global tables version 2019.11.21 (Current), DynamoDB replicates TTL deletes to all replica tables, and each replica Region consumes replicated write capacity (replicated Write Capacity Unit in provisioned mode, Replicated Write Unit in on-demand mode) with applicable charges. Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html (retrieved 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html (retrieved 2026-12-02): the page recommends enabling Time to Live (TTL) to remove unneeded data, and the donor snippet enables TTL with the AWS CLI.
 
 ## Related
