@@ -45,8 +45,6 @@ The parameter names that are required to use bucket owner condition with the AWS
 
 ### Examples
 
-The following examples show how you can implement bucket owner condition in Amazon S3 using the AWS CLI or the AWS SDK for Java 2.x.
-
 **Example**  
 ***Example: Upload an object***  
 The following example uploads an object to S3 bucket `{{amzn-s3-demo-bucket1}}`, using bucket owner condition to ensure that `{{amzn-s3-demo-bucket1}}` is owned by AWS account `111122223333`.  
@@ -92,6 +90,7 @@ Amazon S3 bucket owner condition has the following restrictions and limitations:
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-owner-condition.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
+- Omitted: the introductory sentence of "Examples" ("The following examples show how you can implement bucket owner condition in Amazon S3 using the AWS CLI or the AWS SDK for Java 2.x."), because it refers to the AWS SDK for Java 2.x example, which was removed because Java is outside the target languages of this skill.
 
 ## Related
 
