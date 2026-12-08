@@ -130,6 +130,7 @@ curl https://opencode.ai/inference/v1/models
 - Free-tier chat models require OpenCode; other clients get HTTP `403` for them (see harnesses).
 - The model list above includes models that also appear in the deprecated table on the pricing page with past deprecation dates (for example GPT 5.2 Codex, GPT 5 Codex, MiniMax M2.5, GLM 5, Kimi K2.5); the source lists both. See [Model pricing](./models-pricing.md).
 - The underlying provider APIs are covered by openai-api-core, anthropic-api-core and google-gemini-api; Console is only the gateway.
+- Distance: `grok-build-0.1` here is a model served through OpenCode Console; the xAI Grok API is covered by the xai-grok-api skill and the Grok Build coding agent by the xai-grok-build skill.
 
 ## Related
 

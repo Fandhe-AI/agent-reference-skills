@@ -57,6 +57,7 @@ Adapter capabilities:
 - The Codex row's "Built-in tool filtering: No" follows the official table; the Codex adapter page itself describes activeTools / inactiveTools filtering for bash, webSearch, apply_patch and view_image (see [codex-harness.md](./codex-harness.md)).
 - Only Claude Code and Codex have dedicated pages in this skill (`claude-code-harness.md`, `codex-harness.md`); other adapter pages on ai-sdk.dev are not captured here.
 - Distance: adapters drive Claude Code / Codex / similar runtimes through the AI SDK; for those products' own docs see anthropic-claude-code*, anthropic-agent-sdk and openai-codex.
+- Distance: the Grok Build harness adapter (`@ai-sdk/harness-grok-build`) is the AI SDK side; Grok Build itself (the `grok` CLI, configuration, ACP) is covered by the xai-grok-build skill.
 
 ## Related
 
