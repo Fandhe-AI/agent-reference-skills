@@ -57,7 +57,7 @@ In order to validate source S3 objects, take the following steps.
 
 For Import jobs that fail, detailed error messages are posted to CloudWatch logs. To access these logs, first retrieve the ImportArn from the output and describe-import using this command:
 
-```json
+```sh
 aws dynamodb describe-import --import-arn arn:aws:dynamodb:us-east-1:ACCOUNT:table/target-table/import/01658528578619-c4d4e311
 ```
 
@@ -118,9 +118,11 @@ If the source S3 object does not contain the primary key that was provided as a 
 
 Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`).
 
-```json
+Adapted (not in the official docs): removed the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON, which would leave a literal `\` in the JSON string and make it invalid.
+
+```sh
 aws dynamodb import-table --s3-bucket-source S3Bucket=my-import-source,S3KeyPrefix=import-test.csv \
-            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":  \
+            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":
             [{"AttributeName":"pk","KeyType":"HASH"}],"AttributeDefinitions":[{"AttributeName":"pk","AttributeType":"S"}],"BillingMode":"PAY_PER_REQUEST"}'
 ```
 
@@ -135,7 +137,7 @@ This import will fail due to item validation error because of the missing primar
 
 Example CloudWatch error log:
 
-Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`.
+Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`; quoted the endpoint variable as `"${ENDPOINT}"`.
 
 ```
 aws logs get-log-events --log-group-name /aws-dynamodb/imports --log-stream-name 01658528578619-c4d4e311/error
@@ -177,10 +179,10 @@ If the source bucket does not exist, the import will fail and log the error mess
 
 Example describe import:
 
-Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`.
+Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`; quoted the endpoint variable as `"${ENDPOINT}"`.
 
 ```
-aws dynamodb --endpoint-url $ENDPOINT describe-import --import-arn "arn:aws:dynamodb:us-east-1:111122223333:table/target-table/import/01658530687105-e6035287"
+aws dynamodb --endpoint-url "${ENDPOINT}" describe-import --import-arn "arn:aws:dynamodb:us-east-1:111122223333:table/target-table/import/01658530687105-e6035287"
 {
     "ImportTableDescription": {
         "ImportArn": "arn:aws:dynamodb:us-east-1:ACCOUNT:table/target-table/import/01658530687105-e6035287",
@@ -230,6 +232,7 @@ To fix this error, make sure that the source Amazon S3 bucket exists and then re
 
 ## Notes
 
+- Adapted from the official docs: the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON is removed because it would put a literal backslash in the JSON and break it.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Validation.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Validation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "—s3-bucket-source"; the "Requesting an import using the AWS CLI" example of this guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html, retrieved 2026-12-02) shows the option as `--s3-bucket-source` (the other options in the same blocks, `--input-format`, `--log-group-name`, `--log-stream-name`, `--endpoint-url` and `--import-arn`, were also written with an em dash instead of two hyphens in the source).
 - Adapted (not in the official docs): replaced the real-looking account ID `531234567890` with the placeholder `111122223333` in the `describe-import` output, the CloudWatch error log and the `describe-import` call of the missing-bucket example; `ACCOUNT` in the source is its own placeholder.

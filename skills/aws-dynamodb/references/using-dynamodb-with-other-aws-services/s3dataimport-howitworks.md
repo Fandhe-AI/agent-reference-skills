@@ -27,15 +27,18 @@ The following video is an introduction to importing directly from Amazon S3 into
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html
 
+Adapted (not in the official docs): removed the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON, which would leave a literal `\` in the JSON string and make it invalid.
+
 ```
 aws dynamodb import-table --s3-bucket-source S3Bucket=bucket,S3KeyPrefix=prefix \
-            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":  \
+            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":
             [{"AttributeName":"hk","KeyType":"HASH"}],"AttributeDefinitions":[{"AttributeName":"hk","AttributeType":"S"}],"BillingMode":"PAY_PER_REQUEST"}' \
             --input-format-options '{"Csv": {"HeaderList": ["hk", "title", "artist", "year_of_release"], "Delimiter": ";"}}'
 ```
 
 ## Notes
 
+- Adapted from the official docs: the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON is removed because it would put a literal backslash in the JSON and break it.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.HowItWorks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.HowItWorks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html (retrieved 2026-12-02): the source page has no code; the `import-table` request shown there is the request that this page describes.
 - Omitted: the introduction video link and the "Topics" link list of the source page (the category README and the Related list cover the pages).

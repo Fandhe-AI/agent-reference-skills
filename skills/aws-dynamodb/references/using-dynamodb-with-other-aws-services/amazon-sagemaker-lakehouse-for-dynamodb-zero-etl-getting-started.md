@@ -46,7 +46,7 @@ aws dynamodb update-continuous-backups \
 
 DynamoDB zero-ETL integration with Amazon SageMaker Lakehouse eliminates the need to build custom data movement pipelines by automatically replicating DynamoDB data to Amazon SageMaker Lakehouse. This no-code integration helps customers run analytics workloads on their DynamoDB data using Amazon SageMaker Lakehouse without consuming any DynamoDB table capacity. The integration automatically exports data from your table and keeps the target fresh, typically within 15 to 30 minutes.
 
-### DynamoDB zero-ETL integration with Amazon SageMaker Lakehouse
+### Setting up a DynamoDB zero-ETL integration with Amazon SageMaker Lakehouse
 
 Setting up an integration between the DynamoDB table and Amazon SageMaker Lakehouse require prerequisites such as configuring IAM roles which AWS Glue uses to access data from the source and write to the target, and the use of KMS keys to encrypt the data in intermediate or the target location.
 

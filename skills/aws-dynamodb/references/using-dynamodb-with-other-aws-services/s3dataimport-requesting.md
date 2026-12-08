@@ -56,7 +56,7 @@ You can import data from any Amazon S3 bucket you have permission to read from. 
         "logs:PutLogEvents",
         "logs:PutRetentionPolicy"
       ],
-      "Resource": "arn:aws:logs:us-east-1:{{111122223333}}:log-group/aws-dynamodb/*"
+      "Resource": "arn:aws:logs:us-east-1:{{111122223333}}:log-group:/aws-dynamodb/imports:*"
     },
     {
       "Sid": "AllowDescribeLogGroups",
@@ -92,7 +92,10 @@ When starting an import on an Amazon S3 bucket source that is owned by another a
                 "s3:GetObject",
                 "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3:::amzn-s3-demo-bucket/*"
+            "Resource": [
+                "arn:aws:s3:::amzn-s3-demo-bucket",
+                "arn:aws:s3:::amzn-s3-demo-bucket/*"
+            ]
         }
     ]
 }
@@ -155,9 +158,11 @@ You can find information about import tasks you've run in the past by clicking *
 
 The following example imports CSV formatted data from an S3 bucket called bucket with a prefix of prefix to a new table called target-table.
 
+Adapted (not in the official docs): removed the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON, which would leave a literal `\` in the JSON string and make it invalid.
+
 ```
 aws dynamodb import-table --s3-bucket-source S3Bucket=bucket,S3KeyPrefix=prefix \
-            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":  \
+            --input-format CSV --table-creation-parameters '{"TableName":"target-table","KeySchema":
             [{"AttributeName":"hk","KeyType":"HASH"}],"AttributeDefinitions":[{"AttributeName":"hk","AttributeType":"S"}],"BillingMode":"PAY_PER_REQUEST"}' \
             --input-format-options '{"Csv": {"HeaderList": ["hk", "title", "artist", "year_of_release"], "Delimiter": ";"}}'
 ```
@@ -175,16 +180,20 @@ aws dynamodb list-imports
 
 To retrieve detailed information about a specific import task, including any advanced configuration settings, use the `describe-import` command.
 
+Adapted (not in the official docs): the source ARN ended in `.../exp` (truncated); replaced it with the import ARN form `table/<table-name>/import/<import-id>`, which is the `ImportArn` returned by `list-imports`.
+
 ```
 aws dynamodb describe-import \
-    --import-arn arn:aws:dynamodb:us-east-1:123456789012:table/ProductCatalog/exp
+    --import-arn arn:aws:dynamodb:us-east-1:123456789012:table/ProductCatalog/import/01234567890123-a1b2c3d4
 ```
 
 ## Notes
 
+- Adapted from the official docs: the CloudWatch Logs `Resource` is written in the log group ARN form `arn:aws:logs:<region>:<account>:log-group:/aws-dynamodb/imports:*` (the source wrote `log-group/aws-dynamodb/*`, which is not a valid ARN); the bucket policy lists both the bucket ARN and the object ARN so that `s3:ListBucket` (a bucket-level action) takes effect; the `describe-import` example uses the import ARN form, and the `--import-arn` value is the `ImportArn` returned by `list-imports`.
+- Adapted from the official docs: the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON is removed because it would put a literal backslash in the JSON and break it.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The `{{111122223333}}` values in the identity-based policy are placeholders of the source page and are kept as written; `123456789012` (user `Dave`) in the bucket policy is the page's own placeholder principal.
-- The identity-based policy is an intentionally broad example: `"Resource": "*"` in the `AllowDescribeLogGroups` and `AllowDynamoDBListImports` statements, and the `table/my-table*` and `log-group/aws-dynamodb/*` patterns. Narrow the resources for real use; the source does not state which of these actions support resource-level permissions.
+- The identity-based policy is an intentionally broad example: `"Resource": "*"` in the `AllowDescribeLogGroups` and `AllowDynamoDBListImports` statements, and the `table/my-table*` and `log-group:/aws-dynamodb/imports:*` patterns. Narrow the resources for real use; the source does not state which of these actions support resource-level permissions.
 - Trailing whitespace at line ends in the source code blocks, including after the `\` line continuations of the AWS CLI example, is removed so that the commands can be copied.
 - The source says the import feature does not support SSE-C encrypted Amazon S3 objects.
 - Distance line: S3 bucket policy syntax in general is covered by the `aws-s3` and `aws-iam` skills.

@@ -160,6 +160,8 @@ aws dynamodb update-continuous-backups \
 > [!NOTE]
 > If requesting a cross-account table export, make sure to include the `--s3-bucket-owner` option.
 
+Adapted (not in the official docs): replaced the 10-digit `--s3-bucket-owner` value of the source with the 12-digit placeholder account ID `111122223333`.
+
 ```
 aws dynamodb export-table-to-point-in-time \
   --table-arn arn:aws:dynamodb:us-west-2:111122223333:table/MusicCollection \
@@ -167,7 +169,7 @@ aws dynamodb export-table-to-point-in-time \
   --s3-prefix 2020-Nov \
   --export-format DYNAMODB_JSON \
   --export-time 1604632434 \
-  --s3-bucket-owner 9012345678 \
+  --s3-bucket-owner 111122223333 \
   --s3-sse-algorithm AES256
 ```
 
@@ -351,7 +353,7 @@ await client.send(new ExportTableToPointInTimeCommand({
 
 You can find information about export requests you've run in the past by using the `list-exports` command. This command returns a list of all exports you've created in the past 90 days. Note that although export task metadata expires after 90 days and jobs older than that are no longer returned by the `list-exports` command, the objects in your S3 bucket remain as long as their bucket policies allow. DynamoDB never deletes any of the objects it creates in your S3 bucket during an export.
 
-Exports have a status of `PENDING` until they either succeed or fail. If they succeed, the status changes to `COMPLETED`. If they fail, the status changes to `FAILED` with a `failure_message` and `failure_reason`.
+Exports have a status of `IN_PROGRESS` until they either succeed or fail. If they succeed, the status changes to `COMPLETED`. If they fail, the status changes to `FAILED` with a `FailureCode` and `FailureMessage`.
 
 **List exports**
 
@@ -462,6 +464,7 @@ Each expression is subject to the following limits:
 
 ## Notes
 
+- Corrected from the official docs: the source says exports have a status of `PENDING` with `failure_message` and `failure_reason`; the DynamoDB API reference (`ExportStatus`: `IN_PROGRESS` / `COMPLETED` / `FAILED`; `DescribeExport` `FailureCode` / `FailureMessage`) has no `PENDING` status. In the CLI example, `--s3-bucket-owner` is a 12-digit account ID (the source wrote a 10-digit `9012345678`); `111122223333` is a placeholder.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: .NET, Go, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "DynamoDB data export to Amazon S3: how it works" (decision 2026-12-02).
