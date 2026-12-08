@@ -278,7 +278,7 @@ The four settings provided by Amazon S3 Block Public Access are as follows:
   ```
   An error occurred (AccessDenied) when calling the PutBucketPolicy operation: 
   User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}} is not authorized to 
-  perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/{{object-name}}" 
+  perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}" 
   because public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.
   ```
 - `RestrictPublicBuckets` – The `RestrictPublicBuckets` setting restricts access to an access point or bucket with a public policy to only AWS service principals and authorized users within the bucket owner's account and the access point owner's account. This setting blocks all cross-account access to the access point or bucket (except by AWS service principals), while still allowing users within the account to manage the access point or bucket. This setting also rejects all anonymous (or unsigned) calls.
@@ -543,6 +543,7 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 
 ## Notes
 
+- Corrected from the official docs: the source `BlockPublicPolicy` error example shows the `s3:PutBucketPolicy` resource as a bucket ARN with an `/{{object-name}}` suffix. `s3:PutBucketPolicy` is a bucket-level action whose resource type is `bucket` (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08), so the example uses the bucket ARN without the object suffix.
 - Corrected from the official docs: the source error example names `s3:CopyObject`, which is not an IAM action (`CopyObject` is an API operation). It is authorized by `s3:GetObject` on the source and `s3:PutObject` on the destination (see using-with-s3-policy-actions.md), so the example uses `s3:PutObject`, the destination-side action that the public ACL denial applies to.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "Make sure you're using the S3 website endpoint format (bucket-name.s3-website-region.amazonaws.com) rather than the REST API endpoint"; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) shows that a website endpoint is a custom origin that can't use OAC or OAI, so the REST API endpoint is required for an origin that uses OAC or OAI and changing it to the website endpoint would break that configuration.
