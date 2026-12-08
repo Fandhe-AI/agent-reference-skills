@@ -122,7 +122,7 @@ The following IAM policy allows a Amazon Redshift service to access DynamoDB tab
 
 #### DynamoDB Table policy (if using resource-based policies)
 
-The following resource-based policy allows a Amazon Redshift service in account 111122223333 to access DynamoDB tables and Streams in account 444455556666. Attach this policy to your DynamoDB table to enable cross-account access.
+The following resource-based policy allows the Amazon Redshift service, for zero-ETL integrations from account 111122223333, to describe and export the DynamoDB table in account 444455556666. Attach this policy to your DynamoDB table to enable cross-account access.
 
 ##### JSON
 
@@ -131,27 +131,41 @@ The following resource-based policy allows a Amazon Redshift service in account 
     "Version":"2012-10-17",
     "Statement": [
         {
-            "Sid": "AllowRedshiftAccess",
+            "Sid": "AllowRedshiftZeroETLDescribeAndExport",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::111122223333:role/REDSHIFT_ROLE_NAME"
+                "Service": "redshift.amazonaws.com"
             },
             "Action": [
-                "dynamodb:DescribeTable",
-                "dynamodb:BatchGetItem",
-                "dynamodb:Scan",
-                "dynamodb:Query",
-                "dynamodb:BatchGetItem",
-                "dynamodb:GetItem",
-                "dynamodb:GetRecords",
-                "dynamodb:GetShardIterator",
-                "dynamodb:DescribeStream",
-                "dynamodb:ListStreams"
+                "dynamodb:ExportTableToPointInTime",
+                "dynamodb:DescribeTable"
             ],
-            "Resource": [
-                "arn:aws:dynamodb:*:444455556666:table/TABLE_NAME",
-                "arn:aws:dynamodb:*:444455556666:table/TABLE_NAME/stream/*"
-            ]
+            "Resource": "arn:aws:dynamodb:*:444455556666:table/TABLE_NAME",
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "111122223333"
+                },
+                "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:redshift:*:111122223333:integration:*"
+                }
+            }
+        },
+        {
+            "Sid": "AllowRedshiftZeroETLDescribeExport",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "redshift.amazonaws.com"
+            },
+            "Action": "dynamodb:DescribeExport",
+            "Resource": "arn:aws:dynamodb:*:444455556666:table/TABLE_NAME/export/*",
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "111122223333"
+                },
+                "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:redshift:*:111122223333:integration:*"
+                }
+            }
         }
     ]
 }
@@ -185,6 +199,7 @@ DynamoDB and Amazon Redshift can be used together to address different data stor
 - The key policy and the other policies are intentionally broad examples (`"Action": "kms:*"` for the account root, `"Resource": "*"` in the key policy). In a key policy `"Resource": "*"` refers to the key itself. Narrow the principals, actions and resources for real use.
 - `111122223333` and `444455556666` are the page's own placeholder account IDs; replace them and the other placeholders with your own values.
 - The page requires a customer managed key (CMK), not an AWS managed key; the zero-ETL page of this category likewise states that Amazon managed encryption is not supported for the source table.
+- Corrected from the official docs: the source's DynamoDB table policy named the Redshift IAM role as principal and listed read/stream actions (`Scan`, `Query`, `GetRecords`, ...) without `dynamodb:ExportTableToPointInTime` / `dynamodb:DescribeExport`. It is replaced with the policy form of the zero-ETL page of this category (`redshiftfordynamodb-zero-etl`, sourced from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/RedshiftforDynamoDB-zero-etl.html, retrieved 2026-12-02): service principal `redshift.amazonaws.com`, `aws:SourceAccount` / `aws:SourceArn` conditions, and `ExportTableToPointInTime`, `DescribeTable` and `DescribeExport`. The region is left as `*` and the table name as a placeholder.
 - Distance line: IAM policy syntax and AWS KMS key policies in general are covered by the `aws-iam` skill.
 
 ## Related

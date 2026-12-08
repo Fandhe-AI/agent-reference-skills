@@ -28,11 +28,11 @@ SELECT * FROM ddb_features;
 The data file in HDFS looks like this:
 
 ```
-920709^ASoldiers Farewell Hill^ASummit^ANM^A32.3564729^A-108.33004616135
-1178153^AJones Run^AStream^APA^A41.2120086^A-79.25920781260
-253838^ASentinel Dome^ASummit^ACA^A37.7229821^A-119.584338133
-264054^ANeversweet Gulch^AValley^ACA^A41.6565269^A-122.83614322900
-115905^AChacaloochee Bay^ABay^AAL^A30.6979676^A-87.97388530
+920709^ASoldiers Farewell Hill^ASummit^ANM^A32.3564729^A-108.3300461^A6135
+1178153^AJones Run^AStream^APA^A41.2120086^A-79.2592078^A1260
+253838^ASentinel Dome^ASummit^ACA^A37.7229821^A-119.58433^A8133
+264054^ANeversweet Gulch^AValley^ACA^A41.6565269^A-122.8361432^A2900
+115905^AChacaloochee Bay^ABay^AAL^A30.6979676^A-87.9738853^A0
 ```
 
 Each field is separated by an SOH character (start of heading, 0x01). In the file, SOH appears as **^A**.
@@ -153,7 +153,7 @@ Name^C{"s":"Neversweet Gulch"}^BState^C{"s":"CA"}^BClass^C{"s":"Valley"}^BElevat
 Name^C{"s":"Chacaloochee Bay"}^BState^C{"s":"AL"}^BClass^C{"s":"Bay"}^BElevation^C{"n":"0"}^BLatitude^C{"n":"30.6979676"}^BId^C{"n":"115905"}^BLongitude^C{"n":"-87.9738853"}
 ```
 
-Each field begins with an STX character (start of text, 0x02) and ends with an ETX character (end of text, 0x03). In the file, STX appears as **^B** and ETX appears as **^C**.
+Each attribute entry is separated from the next by an STX character (0x02), which appears as **^B** in the file. Within an entry, the attribute name and its value are separated by an ETX character (0x03), which appears as **^C**.
 
 **Example From HDFS to DynamoDB**
 With a single HiveQL statement, you can populate the DynamoDB table using the data from HDFS:
@@ -215,6 +215,7 @@ The following steps are written with the assumption you have copied data from Dy
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.CopyingData.HDFS.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.CopyingData.HDFS.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: in the Hive default format sample output, the `^A` separator between the longitude and elevation columns was missing (7 columns expected: id, name, class, state, latitude, longitude, elevation) and is restored. The source describes `^B` / `^C` as start / end characters of each field; in the Hive DynamoDB storage format `^B` separates map entries and `^C` separates a key from its value, as the sample data shows.
 - Omitted: the "Topics" link list of the source page(s) (the category README lists the pages).
 - The Hive statements run on an Amazon EMR cluster; the examples assume the `ddb_features` external table of the Tutorial page of the source guide (`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.Tutorial.html`), which this skill does not reproduce.
 - `INSERT OVERWRITE` to an HDFS directory or to the DynamoDB external table overwrites existing data there; use a dedicated directory and a test table.
