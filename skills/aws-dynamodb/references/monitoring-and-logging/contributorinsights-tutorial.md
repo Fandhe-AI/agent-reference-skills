@@ -117,9 +117,9 @@ The AWS CLI provides programmatic access to Contributor Insights with full suppo
                        --contributor-insights-action=ENABLE
    ```
 
-1. Get the status and rules for the `Music` table and all its indexes.
+1. Get the status and rules for the `Music` table.
 
-   Adapted (not in the official docs): the line-continuation backslash after `describe-contributor-insights` is added, so that `--table-name Music` is part of the same command.
+   Adapted (not in the official docs): the source says "the `Music` table and all its indexes", but `describe-contributor-insights` returns only the specified table (or, with `--index-name`, a single index); the sentence is narrowed to the table. The line-continuation backslash after `describe-contributor-insights` is added, so that `--table-name Music` is part of the same command.
 
    ```
    aws dynamodb describe-contributor-insights \
@@ -127,6 +127,14 @@ The AWS CLI provides programmatic access to Contributor Insights with full suppo
    ```
 
    The response will include the `ContributorInsightsMode` field showing `ACCESSED_AND_THROTTLED_KEYS`.
+
+   Adapted (not in the official docs): to check the status and rules of the `AlbumTitle-index` global secondary index enabled above, add `--index-name`.
+
+   ```
+   aws dynamodb describe-contributor-insights \
+                       --table-name Music \
+                       --index-name AlbumTitle-index
+   ```
 
 1. List the status of the `Music` table and all its indexes.
 
@@ -265,6 +273,7 @@ Notice that throttled keys mode has fewer rules (only PKT and SKT), which corres
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights_tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights_tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): in the first `describe-contributor-insights` example of "Basic operations with default mode", the source has no line-continuation backslash after the command, so `--table-name Music` on the next line would run as a separate command; a backslash is added. The command and its option are unchanged.
+- Adapted (not in the official docs): the source describes the `describe-contributor-insights` step as covering "all its indexes"; the API returns only the specified table or one index (`--index-name`), so the text is narrowed and an `--index-name AlbumTitle-index` example is added. `list-contributor-insights` is the call that lists the table and its indexes.
 - The console screenshots of the source are not reproduced.
 - The rule names in the example responses end with `1234567890123`, a placeholder for the creation timestamp of the rule, as in the source.
 
