@@ -57,3 +57,4 @@
 | AWS PrivateLink for DynamoDB Streams | Learn more about AWS PrivateLink for DynamoDB Streams. | [privatelink-streams.md](./privatelink-streams.md) |
 | Using AWS PrivateLink for DynamoDB Accelerator (DAX) | Learn how AWS PrivateLink for DynamoDB Accelerator (DAX) provides private, secure connectivity to DAX management APIs within the same AWS Region, helping you access services privately without exposing traffic to the public internet. | [dax-private-link.md](./dax-private-link.md) |
 | DynamoDB preventative security best practices | Consider these preventative best practices in DynamoDB. | [best-practices-security-preventative.md](./best-practices-security-preventative.md) |
+| DynamoDB detective security best practices | Consider these best practices to help detect potential security issues in DynamoDB. | [best-practices-security-detective.md](./best-practices-security-detective.md) |
