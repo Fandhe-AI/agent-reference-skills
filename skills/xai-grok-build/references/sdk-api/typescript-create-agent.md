@@ -163,6 +163,6 @@ const result = await Agent.prompt("What does the auth middleware do?", {
 ## Related
 
 - [Configuration reference](./typescript-config-reference.md)
-- Grok Build Router (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
-- Runs and streaming (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Grok Build Router](./typescript-router.md)
+- [Runs and streaming](./typescript-runs.md)
 - [Resuming and managing agents](./typescript-agent-management.md)

@@ -218,4 +218,4 @@ await client.aclose()
 
 - [Python SDK](./python-sdk.md)
 - [Python SDK: configuration reference](./python-config-reference.md)
-- TypeScript SDK: MCP servers and subagents (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [TypeScript SDK: MCP servers and subagents](./typescript-mcp-subagents.md)

@@ -398,4 +398,4 @@ for turn in run.conversation():
 - [Python SDK](./python-sdk.md)
 - [Python SDK: managing agents](./python-agent-management.md)
 - [Python SDK: errors](./python-errors.md)
-- TypeScript SDK: runs (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [TypeScript SDK: runs](./typescript-runs.md)

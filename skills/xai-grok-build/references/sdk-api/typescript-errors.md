@@ -118,6 +118,6 @@ class UnsupportedRunOperationError extends ConfigurationError {
 
 ## Related
 
-- Runs and sending messages (https://docs.grok.com/build/agents-window/sdk/typescript; added to this skill in a later split PR)
+- [Runs and sending messages](./typescript-runs.md)
 - [Resuming and managing agents](./typescript-agent-management.md)
 - [Cursor namespace](./typescript-cursor-namespace.md)
