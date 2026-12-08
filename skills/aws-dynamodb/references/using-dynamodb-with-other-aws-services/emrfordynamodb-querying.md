@@ -24,15 +24,6 @@ WHERE state_alpha = 'CO';
 
 You can use the `GROUP BY` clause to collect data across multiple records. This is often used with an aggregate function such as `SUM`, `COUNT`, `MIN`, or `MAX`. You can also use the `HAVING` clause to discard any results that do not meet certain criteria.
 
-The following example returns a list of the highest elevations from states that have more than five features in the *ddb\_features* table.
-
-```
-SELECT state_alpha, max(elev_in_ft)
-FROM ddb_features
-GROUP BY state_alpha
-HAVING count(*) >= 5;
-```
-
 ### Joining two DynamoDB tables
 
 The following example maps another Hive table (*east\_coast\_states*) to a table in DynamoDB. The `SELECT` statement is a join across these two tables. The join is computed on the cluster and returned. The join does not take place in DynamoDB.
@@ -103,6 +94,7 @@ WHERE ecs.state_name LIKE 'New%';
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.Querying.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.Querying.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the source code blocks with display line numbers at the start of each line have the numbers removed so the statements can be copied and run. The statements themselves are unchanged.
+- Omitted: the source's `GROUP BY` / `HAVING` example and its introductory sentence ("The following example returns a list of the highest elevations from states that have more than five features in the *ddb\_features* table."), because the query's condition `HAVING count(*) >= 5` also returns states with exactly five features, so the sentence and the query do not agree, and no AWS page found states which of the two is intended.
 - Omitted: the "Topics" link list of the source page(s) (the category README lists the pages).
 - `{{...}}` values are placeholders of the source page and are kept as written; replace them with your own values.
 - The Hive statements run on an Amazon EMR cluster; the examples assume the `ddb_features` external table of the Tutorial page of the source guide (`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EMRforDynamoDB.Tutorial.html`), which this skill does not reproduce.
