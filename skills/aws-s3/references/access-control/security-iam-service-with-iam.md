@@ -278,7 +278,7 @@ Adapted (not in the official docs): the access point ARN uses the `s3express` se
 
 The following access point policy grants the user `{{Akua}}` with account `{{12345678901}}` the `s3:ListBucket` permission to perform the [ListObjectsV2](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html) API operation through the access point named `{{example-access-point--usw2-az1--xa-s3}}`. This permission allows `{{Akua}}` to list the objects in the bucket that's associated with `{{example-access-point--usw2-az1--xa-s3}}`. 
 
-Adapted (not in the official docs): the access point name in `Resource` is `example-access-point--usw2-az1--xa-s3`, the name given in the sentence above, instead of the source's `example-access-point-usw2-az1-xa-s3`.
+Adapted (not in the official docs): the access point name in `Resource` is `example-access-point--usw2-az1--xa-s3`, the name given in the sentence above, instead of the source's `example-access-point-usw2-az1-xa-s3`, and the Region is `us-west-2`, the Region of the `usw2-az1` Availability Zone, instead of the source's `us-east-1`.
 
 ```json
 {
@@ -293,7 +293,7 @@ Adapted (not in the official docs): the access point name in `Resource` is `exam
             "Action": [
             "s3:ListBucket"
             ],
-            "Resource": "arn:aws:s3express:us-east-1:111122223333:accesspoint/example-access-point--usw2-az1--xa-s3"
+            "Resource": "arn:aws:s3express:us-west-2:111122223333:accesspoint/example-access-point--usw2-az1--xa-s3"
         }
     ]
 }
@@ -504,7 +504,7 @@ For more information about how to configure policies for Multi-Region Access Poi
 
 #### Batch job operations
 
-(Batch Operations) job operations are S3 API operations that operate on the job resource type. For example, `DescribeJob` and `CreateJob`. S3 policy actions for job operations can only be used in IAM identity-based policies, not in bucket policies. Also, job operations require the `Resource` element in IAM identity-based policies to be the `job` ARN in the following example format. 
+(Batch Operations) job operations are S3 API operations that operate on the job resource type. For example, `DescribeJob`. S3 policy actions for job operations can only be used in IAM identity-based policies, not in bucket policies. Also, job operations require the `Resource` element in IAM identity-based policies to be the `job` ARN in the following example format. 
 
 ```
 "Resource": "arn:aws:s3:*:{{123456789012}}:job/*"
@@ -739,6 +739,8 @@ Amazon S3 supports service-linked roles for Amazon S3 Storage Lens. For details 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): in the `s3:ListBucket` access point for directory buckets example, the Region is `us-west-2`; https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html (retrieved 2026-12-08) lists `usw2-az1` as an Availability Zone ID of US West (Oregon) `us-west-2`.
+- Corrected from the official docs: the source says "`DescribeJob` and `CreateJob`"; of these examples of job operations that require the `job` ARN, the Service Authorization Reference for Amazon S3 (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08) lists no resource type for `CreateJob`, so only `DescribeJob` is given.
 - Adapted (not in the official docs): the HTTPS-only Deny example lists the object ARN (`/*`) as well as the bucket ARN, as the "Restrict access to only HTTPS requests" example of https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (retrieved 2026-12-02) does, so that the Deny also covers object operations.
 - Adapted (not in the official docs): the access point for directory buckets examples use the `s3express` ARN service (the `accesspoint` resource ARN `arn:${Partition}:s3express:${Region}:${Account}:accesspoint/${AccessPointName}` in https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3express.html, retrieved 2026-12-08) and the access point name given in the text; the `"Principal": "*"` line was removed from the two identity-based `s3express` examples, because https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html (retrieved 2026-12-08) states that the `Principal` element cannot be used in an identity-based policy.
 - Adapted (not in the official docs): the line number `1.` that the source prints at the start of two wildcard ARN examples was removed.

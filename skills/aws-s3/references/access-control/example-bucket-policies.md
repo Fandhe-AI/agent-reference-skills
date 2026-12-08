@@ -220,6 +220,8 @@ The following example policy grants a user permission to perform the `s3:PutObje
 
 The following example policy grants a user permission to perform the `s3:PutObject` action so that they can add objects to a bucket. However, the `Condition` statement restricts the tag keys and values that are allowed on the uploaded objects. In this example, the user can only add objects that have the specific tag key (`{{Department}}`) with the value set to `{{Finance}}` to the bucket.
 
+Adapted (not in the official docs): `s3:PutObjectTagging` is added to `Action`, because the `PutObject` API reference states that setting the tag-set with a `PutObject` request requires the `s3:PutObjectTagging` permission.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -231,7 +233,8 @@ The following example policy grants a user permission to perform the `s3:PutObje
         },
         "Effect": "Allow",
         "Action": [
-            "s3:PutObject"
+            "s3:PutObject",
+            "s3:PutObjectTagging"
         ],
         "Resource": [
             "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
@@ -756,36 +759,6 @@ This example policy denies any Amazon S3 operation on the {{`/taxdocuments`}} fo
 
 The `Null` condition in the `Condition` block evaluates to `true` if the `aws:MultiFactorAuthAge` condition key value is null, indicating that the temporary security credentials in the request were created without an MFA device. 
 
-The following bucket policy is an extension of the preceding bucket policy. The following policy includes two policy statements. One statement allows the `s3:GetObject` permission on a bucket (`{{amzn-s3-demo-bucket}}`) to everyone. Another statement further restricts access to the `{{{{amzn-s3-demo-bucket}}/taxdocuments}}` folder in the bucket by requiring MFA. 
-
-```json
-{
-    "Version":"2012-10-17",
-    "Id": "123",
-    "Statement": [
-      {
-        "Sid": "DenyInsecureConnections",
-        "Effect": "Deny",
-        "Principal": {
-            "AWS": "arn:aws:iam::{{111122223333}}:root"
-        },
-        "Action": "s3:*",
-        "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/{{taxdocuments}}/*",
-        "Condition": { "Null": { "aws:MultiFactorAuthAge": true } }
-      },
-      {
-        "Sid": "AllowGetObject",
-        "Effect": "Allow",
-        "Principal": {
-            "AWS": "arn:aws:iam::{{111122223333}}:root"
-        },
-        "Action": ["s3:GetObject"],
-        "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
-      }
-    ]
- }
-```
-
 You can optionally use a numeric condition to limit the duration for which the `aws:MultiFactorAuthAge` key is valid. The duration that you specify with the `aws:MultiFactorAuthAge` key is independent of the lifetime of the temporary security credential that's used in authenticating the request. 
 
 For example, the following bucket policy, in addition to requiring MFA authentication, also checks how long ago the temporary session was created. The policy denies any operation if the `aws:MultiFactorAuthAge` key value indicates that the temporary session was created more than an hour ago (3,600 seconds). 
@@ -872,6 +845,8 @@ In the following policy example, you explicitly deny `DELETE Object` permissions
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): in "Allow a user to only add objects with a specific object tag key and value", `s3:PutObjectTagging` is added to `Action`; https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states "To successfully set the tag-set with your `PutObject` request, you must have the `s3:PutObjectTagging`."
+- Omitted: in "Requiring MFA", the paragraph "The following bucket policy is an extension of the preceding bucket policy. ..." and its policy, because review found that the paragraph says the policy allows `s3:GetObject` to everyone while both statements of the policy name only the `111122223333` account root as the principal.
 - The source page includes figures (The Amazon S3 console, showing the block public access bucket settings.) that are not reproduced here.
 - Adapted (not in the official docs): the line numbers that the source prints in the S3 Storage Lens organization-level `Resource` example and the two S3 Inventory optional-field policies were removed.
 - Omitted: the "Restrict which object tag keys that users can add" section (its two paragraphs and policy), because review found that its `ForAnyValue:StringEquals` condition also allows a request that carries a tag key not in the list, which does not match the source's statement that every tag key in the request is an authorized tag key; fixing it would need a condition that the source does not show.

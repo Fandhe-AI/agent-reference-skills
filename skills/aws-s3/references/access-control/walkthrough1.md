@@ -389,7 +389,7 @@ For Alice to list the `Development` folder content, you must apply a policy to t
 
 #### Step 5.2: Grant IAM user Alice permissions to get and put objects in the development folder
 
-For Alice to get and put objects in the `Development` folder, she needs permission to call the `s3:GetObject` and `s3:PutObject` actions. The following policy statements grant these permissions, provided that the request includes the `prefix` parameter with a value of `Development/`.
+For Alice to get and put objects in the `Development` folder, she needs permission to call the `s3:GetObject` and `s3:PutObject` actions.
 
 ```json
 {
@@ -400,7 +400,7 @@ For Alice to get and put objects in the `Development` folder, she needs permissi
  }
 ```
 
-1. Sign in to the AWS Management Console and open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
+1. Sign in to the AWS Management Console and open the IAM console at [https://console.aws.amazon.com/iam/](https://console.aws.amazon.com/iam/).
 
    Use your AWS account credentials, not the credentials of an IAM user, to sign in to the console.
 
@@ -464,6 +464,8 @@ To ensure that you aren't charged further for storage, you should also delete th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: in "Step 5.2: Grant IAM user Alice permissions to get and put objects in the development folder", the source says "open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/)" before the steps that edit Alice's inline policy in **Users**; Step 5.1 of the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html, retrieved 2026-12-02) opens the IAM console at https://console.aws.amazon.com/iam/ for the same inline policy steps, so the step opens the IAM console.
+- Omitted: in "Step 5.2", the sentence "The following policy statements grant these permissions, provided that the request includes the `prefix` parameter with a value of `Development/`.", because review found that `GetObject` and `PutObject` requests have no `prefix` parameter and the policy limits them by the object ARN in `Resource`.
 - Omitted: "Step 5.3: Explicitly deny IAM user Alice permissions to any other folders in the bucket" (the section, its Deny statement, the explanation of its `Condition` block and the combined Alice policy), because review found that the Deny statement does not apply when a list request omits `prefix` and covers only `s3:ListBucket`, so it does not deny access to the other folders as the section describes; fixing it would need statements that the source does not show.
 - Omitted: "Step 7: Secure the private folder" (the section, its two Deny statements and the replacement `Consultants` group policy), because review found that the `DenyListBucketOnPrivateFolder` condition matches only the exact `Private/` prefix and that the `RequireFolderStyleList` Deny of the replacement policy applies to every bucket; fixing them would need conditions or resources that the source does not show.
 <!-- markdownlint-disable MD037 -->
