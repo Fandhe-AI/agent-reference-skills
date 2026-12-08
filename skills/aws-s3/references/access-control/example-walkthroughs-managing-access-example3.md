@@ -60,27 +60,18 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
 
 1. Note the user Dave credentials. 
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html
 
 ```json
 {
-   "Version": "2012-10-17",
-   "Statement": [
-      {
-         "Sid": "Example permissions",
-         "Effect": "Allow",
-         "Principal": {
-            "AWS": "arn:aws:iam::{{2222-2222-2222}}:root"
-         },
-         "Action": [
-            "s3:GetLifecycleConfiguration",
-            "s3:ListBucket"
-         ],
-         "Resource": [
-            "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
-         ]
-      }
-   ]
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1/*"
+    }
+  ]
 }
 ```
 
@@ -103,7 +94,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example
 - Omitted: the summary of the walkthrough steps (the bucket policy item and the sentence that introduces it), the summary items for uploading the object, updating the object ACL and verifying access, and the paragraph saying that the walkthrough verifies permissions with the command line tools, because the steps they describe are omitted.
 - Omitted: the paragraph that begins "A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account." https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
 - Omitted: the bucket policy of item 3 of "Step 1.2" and the sentence that describes it ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions. The policy also grants user `Dave` the `s3:GetObject` permission."). Its `Statement3` grants Dave `s3:GetObject` on objects that Account B owns; https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (retrieved 2026-12-08) states that "For the bucket owner to grant permissions on objects it doesn't own, the object owner must first grant permission to the bucket owner", and in this walkthrough that grant is the object ACL step omitted above. The block is omitted so that the page does not present the bucket policy alone as granting that access, without adding an explanation that is not in the source.
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.md; retrieved 2026-12-08): the bucket policy of "Step 1.3" of Example 2 in the same walkthrough series, kept as a bucket policy example because this page has no code left after the omissions above.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.md; retrieved 2026-12-08): the access policy that Example 4 attaches to the IAM role in Account A, which grants `s3:GetObject` on the objects in the bucket.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (A bucket owner granting permissions to objects it does not own.) that is not reproduced here.
 

@@ -438,11 +438,6 @@ To check your object encryption status by using the AWS CLI, use the [head-objec
 
 #### Encryption and permissions requirements
 
-Amazon S3 supports three types of server-side encryption:
-- Server-side encryption with Amazon S3 managed keys (SSE-S3)
-- Server-side encryption with AWS Key Management Service (AWS KMS) keys (SSE-KMS)
-- Server-side encryption with customer-provided keys (SSE-C)
-
 Based on your encryption settings, make sure that the following permissions requirements are met:
 - **SSE-S3** – No extra permissions are required.
 - **SSE-KMS (with a customer managed key)** – To upload objects, the `kms:GenerateDataKey` permission on the AWS KMS key is required. To download objects and perform multipart uploads of objects, the `kms:Decrypt` permission on the KMS key is required.
@@ -529,6 +524,7 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 - Omitted: the `BlockPublicAcls` example error message for a `CopyObject` request and the sentence that introduces it. It names `s3:CopyObject`, which is not an action in https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html (retrieved 2026-12-08), and shows the IAM user principal with an `sts` service ARN; the action that the actual message would name is not documented, so the example could not be corrected.
 - Corrected from the official docs: the source `BlockPublicPolicy` error example says "User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}}"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-08) shows that an IAM user ARN has the form `arn:aws:iam::account:user/user-name-with-path`, and the `IgnorePublicAcls` and `RestrictPublicBuckets` examples on this page show the same user as `arn:aws:iam::{{123456789012}}:user/{{MaryMajor}}`, so the example uses that ARN.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the sentence "Amazon S3 supports three types of server-side encryption:" and the list of SSE-S3, SSE-KMS and SSE-C that follows it in "Encryption and permissions requirements". https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html (retrieved 2026-12-08) states that there are "four mutually exclusive options for server-side encryption" and lists dual-layer server-side encryption with AWS KMS keys (DSSE-KMS) as well.
 - Corrected from the official docs: the source says "a `200 OK` response"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html (retrieved 2026-12-08) states that "If the action is successful, the service sends back an HTTP 204 response."
 - Omitted: the paragraph "Setting `BlockPublicPolicy` for an access point causes Amazon S3 to reject calls to `PutAccessPointPolicy` and `PutBucketPolicy` that are made through the access point ...". `PutBucketPolicy` is not among the operations that https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-service-api-support.html (retrieved 2026-12-02) lists as supported through access points.
 - Omitted: the list item "You can change the Object Ownership setting of the bucket to **Bucket owner preferred**" and its note. The item says that, after the change, the objects in the bucket are overwritten (or duplicated as versions), while its own note and https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) state that Bucket owner preferred applies only to new objects.
