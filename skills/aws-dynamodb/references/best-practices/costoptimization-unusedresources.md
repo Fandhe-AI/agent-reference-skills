@@ -136,14 +136,6 @@ The following steps will allow you to evaluate your resources utilization throug
 
 1. To avoid falsely identifying a table as unused, you'll want to evaluate metrics over a longer period. At the top of the graph panel choose an appropriate time frame, such as 1 month, to evaluate your table. Select **Custom**, select **1 Months** in the dropdowns, and choose **Apply**.
 
-1. Evaluate the graphed metrics for your table to determine if it is being used. Metrics that have gone above **0** indicate that a table has been used during the evaluated time period. A flat graph at **0** for both read and write indicates a table that is unused.
-
-   The following image shows a table with read traffic:
-
-   The following image shows a table without read traffic:
-
-Adapted (not in the official docs): before concluding that a table is unused, also check `ConsumedReadCapacityUnits` of every global secondary index of the table (both the `TableName` and `GlobalSecondaryIndexName` dimensions), because the table-level metric does not include reads served by a global secondary index.
-
 ### Cleaning up unused table resources
 
 If you have identified unused table resources, you can reduce their ongoing costs in the following ways.
@@ -263,14 +255,11 @@ Refer to the documentation for [Backup and restore for DynamoDB](https://docs.aw
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_UnusedResources.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_UnusedResources.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-<!-- markdownlint-disable MD037 -->
-- Corrected from the official docs: the source says "above **0 **indicate that a table has been used during the evaluated time period. A flat graph at **0 **for"; the space inside the emphasis marker was moved outside it (MD037).
-<!-- markdownlint-enable MD037 -->
 - Adapted (not in the official docs): the source wraps the command across lines in the middle of option names and values (`--end-` / `time>`, `--` / `dimensions`); the tokens are joined into one command with `\` line continuations. Values are unchanged.
 - Adapted (not in the official docs): the source wraps the command across lines in the middle of option names and values (`--end-` / `time>`, `--` / `dimensions`) and puts the second dimension on a separate line; the tokens are joined into one command with `\` line continuations. Values are unchanged.
-- Corrected from the official docs: the table-level `ConsumedReadCapacityUnits` (`TableName` dimension only) does not include reads on global secondary indexes, so a table without writes that is read only through a GSI also shows a flat graph at 0. Check each GSI's `ConsumedReadCapacityUnits` before judging a table unused or deleting it. Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (see `ConsumedReadCapacityUnits`; retrieved 2026-12-02).
 - Caution: the page describes deleting tables, global secondary indexes, global table replicas, and backups; it advises taking a backup or an export of the data first. Check that a resource is unused before deleting it, because a deletion cannot be undone.
 - The sample outputs of `get-metric-statistics` are excerpts of the data points (without the surrounding `Datapoints` array), reproduced as in the source; they are not complete JSON documents.
+- Omitted: the console step "Evaluate the graphed metrics for your table to determine if it is being used." (including its statement that a flat graph at 0 for both read and write indicates an unused table, and the two image captions that follow it), because https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (retrieved 2026-12-08) states that "The `TableName` dimension returns the `ConsumedReadCapacityUnits` for the table, but not for any global secondary indexes."
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 
 ## Related

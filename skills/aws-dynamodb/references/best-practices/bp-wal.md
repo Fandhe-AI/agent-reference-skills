@@ -75,7 +75,7 @@ aws dynamodb describe-table --table-name Music
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-wal.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-wal.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- TTL "at no cost" (line 39) applies to the initial TTL delete in the Region where the item expires. With global tables version 2019.11.21 (Current), the replicated TTL delete consumes replicated write capacity in each replica Region and charges apply. Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html (retrieved 2026-12-02).
+- Source inconsistency: the source says "to automatically delete aged-out data at no cost"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html (retrieved 2026-12-08) states that "The initial TTL delete does not consume Write Capacity Units (WCU) in the region in which the TTL expiry occurs. However, the replicated TTL delete to the replica table(s) consumes a replicated Write Capacity Unit when using provisioned capacity, or Replicated Write Unit when using on-demand capacity mode, in each of the replica regions and applicable charges will apply."
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html (retrieved 2026-12-02): the Well-Architected Lens pillars refer to on-demand capacity mode and provisioned capacity, which the DescribeTable call reports.
 
 ## Related
