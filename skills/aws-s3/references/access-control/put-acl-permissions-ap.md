@@ -8,6 +8,11 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-acl-permission
 
 This section explains how to configure ACLs through an access point for a general purpose bucket using the AWS Management Console, AWS Command Line Interface, or REST API. For more information about ACLs, see [Access control list (ACL) overview](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html). 
 
+Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
+
+> [!NOTE]
+> ACLs are disabled and no longer affect access permissions to your bucket. Requests to set or update ACLs fail.
+
 ### Using the S3 console
 
 **To configure ACLs through an access point in your AWS account**
@@ -51,6 +56,7 @@ You can use the REST API to configure access permissions through an access point
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-acl-permissions-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/put-acl-permissions-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Text taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-02): the note before the procedures quotes, verbatim, the description of the Bucket owner enforced setting (the default Object Ownership setting) in that page's table of Object Ownership settings.
 
 ## Related
 
