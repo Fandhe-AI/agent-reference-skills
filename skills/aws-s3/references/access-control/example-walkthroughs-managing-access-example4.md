@@ -34,11 +34,7 @@ For more information about IAM roles, see [IAM Roles](https://docs.aws.amazon.co
 
 1. Account A administrator creates an IAM role, establishing trust with Account C, so users in that account can access Account A. The access policy attached to the role limits what user in Account C can do when the user accesses Account A.
 
-1. Account B administrator uploads an object to the bucket owned by Account A, granting full-control permission to the bucket owner.
-
 1. Account C administrator creates a user and attaches a user policy that allows the user to assume the role.
-
-1. User in Account C first assumes the role, which returns the user temporary security credentials. Using those temporary credentials, the user then accesses objects in the bucket.
 
 The following is a summary of the walkthrough steps:
 
@@ -100,7 +96,6 @@ For this example, you need three accounts. The following table shows how we refe
 ### Step 1: Do the account A tasks
 
 In this example, Account A is the bucket owner. So user AccountAadmin in Account A will do the following: 
-- Create a bucket.
 - Attach a bucket policy that grants the Account B administrator permission to upload objects.
 - Create an IAM role that grants Account C permission to assume the role so it can access objects in the bucket.
 
@@ -112,17 +107,13 @@ Using the IAM user Sign-in URL for Account A, first sign in to the AWS Managemen
 
 In the Amazon S3 console, do the following:
 
-1. Create a bucket. This exercise assumes the bucket name is `{{amzn-s3-demo-bucket1}}`.
-
-   For instructions, see [Creating a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html). 
-
 1. Attach the following bucket policy. The policy grants conditional permission to the Account B administrator permission to upload objects.
 
    Update the policy by providing your own values for `{{amzn-s3-demo-bucket1}}`, `{{AccountB-ID}}`, and the `{{CanonicalUserId-of-AWSaccountA-BucketOwner}}`. 
 
    *JSON*
 
-   Adapted (not in the official docs): the `Allow` statement `"Sid": "111"` lists `s3:PutObject` and `s3:PutObjectAcl`, because the `--grant-full-control` upload in Step 2 sets an ACL; the `AccountBadmin` principals use `{{AccountB-ID}}` instead of `{{111122223333}}`.
+   Adapted (not in the official docs): the `Allow` statement `"Sid": "111"` lists `s3:PutObject` and `s3:PutObjectAcl`, because the source's Step 2 upload (omitted here) sets an ACL with `--grant-full-control`; the `AccountBadmin` principals use `{{AccountB-ID}}` instead of `{{111122223333}}`.
 
    ```json
    {
@@ -245,20 +236,6 @@ In the [IAM Console](https://console.aws.amazon.com/iam/), create an IAM role (*
 
    Later in the following steps, you attach a user policy to allow an IAM user to assume this role, and you identify the role by the ARN value. 
 
-### Step 2: Do the Account B tasks
-
-The example bucket owned by Account A needs objects owned by other accounts. In this step, the Account B administrator uploads an object using the command line tools.
-- Using the `put-object` AWS CLI command, upload an object to `{{amzn-s3-demo-bucket1}}`. 
-
-  ```bash
-  aws s3api put-object --bucket {{amzn-s3-demo-bucket1}} --key {{HappyFace.jpg}} --body {{HappyFace.jpg}} --grant-full-control id="{{canonicalUserId-ofTheBucketOwner}}" --profile {{AccountBadmin}}
-  ```
-
-  Note the following:
-  - The `--Profile` parameter specifies the `AccountBadmin` profile, so the object is owned by Account B.
-  - The parameter `grant-full-control` grants the bucket owner full-control permission on the object as required by the bucket policy.
-  - The `--body` parameter identifies the source file to upload. For example, if the file is on the C: drive of a Windows computer, you specify `c:\HappyFace.jpg`. 
-
 ### Step 3: Do the Account C tasks
 
 In the preceding steps, Account A has already created a role, `examplerole`, establishing trust with Account C. This role allows users in Account C to access Account A. In this step, the Account C administrator creates a user (Dave) and delegates him the `sts:AssumeRole` permission it received from Account A. This approach allows Dave to assume the `examplerole` and temporarily gain access to Account A. The access policy that Account A attached to the role limits what Dave can do when he accesses Account A—specifically, get objects in `{{amzn-s3-demo-bucket1}}`.
@@ -321,48 +298,6 @@ In the preceding steps, Account A has already created a role, `examplerole`, est
    region = us-west-2
    ```
 
-#### Step 3.2: Assume role (examplerole) and access objects
-
-Now Dave can access objects in the bucket owned by Account A as follows:
-- Dave first assumes the `examplerole` using his own credentials. This will return temporary credentials.
-- Using the temporary credentials, Dave will then access objects in Account A's bucket.
-
-1. At the command prompt, run the following AWS CLI `assume-role` command using the `AccountCDave` profile. 
-
-   You must update the ARN value in the command by providing the `{{AccountA-ID}}` where `examplerole` is defined.
-
-   ```bash
-   aws sts assume-role --role-arn arn:aws:iam::{{AccountA-ID}}:role/examplerole --profile AccountCDave --role-session-name test
-   ```
-
-   In response, AWS Security Token Service (AWS STS) returns temporary security credentials (access key ID, secret access key, and a session token).
-
-1. Save the temporary security credentials in the AWS CLI config file under the `TempCred` profile.
-
-   ```
-   [profile TempCred]
-   aws_access_key_id = {{temp-access-key-ID}}
-   aws_secret_access_key = {{temp-secret-access-key}}
-   aws_session_token = {{session-token}}
-   region = us-west-2
-   ```
-
-1. At the command prompt, run the following AWS CLI command to access objects using the temporary credentials. For example, the command specifies the head-object API to retrieve object metadata for the `HappyFace.jpg` object.
-
-   ```bash
-   aws s3api get-object --bucket {{amzn-s3-demo-bucket1}} --key {{HappyFace.jpg}} {{SaveFileAs.jpg}} --profile TempCred
-   ```
-
-   Because the access policy attached to `examplerole` allows the actions, Amazon S3 processes the request. You can try any other action on any other object in the bucket.
-
-   If you try any other action—for example, `get-object-acl`—you will get permission denied because the role isn't allowed that action.
-
-   ```bash
-   aws s3api get-object-acl --bucket {{amzn-s3-demo-bucket1}} --key {{HappyFace.jpg}} --profile TempCred
-   ```
-
-   We used user Dave to assume the role and access the object using temporary credentials. It could also be an application in Account C that accesses objects in `{{amzn-s3-demo-bucket1}}`. The application can obtain temporary security credentials, and Account C can delegate the application permission to assume `examplerole`.
-
 ### Step 4: Clean up
 
 1. After you're done testing, you can do the following to clean up:
@@ -380,7 +315,8 @@ Now Dave can access objects in the bucket owned by Account A as follows:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source inconsistency: in "Step 3.2: Assume role (examplerole) and access objects" the source says "the command specifies the head-object API to retrieve object metadata", but the command that follows on the same page is `aws s3api get-object`, which downloads the object to `{{SaveFileAs.jpg}}`.
+- Omitted: the ACL-dependent part of the walkthrough: the "Create a bucket" item of the Step 1 summary and item 1 of "Step 1.2" (create the bucket), "Step 2: Do the Account B tasks" (`put-object` with `--grant-full-control`) and "Step 3.2: Assume role (examplerole) and access objects" (the `assume-role`, `get-object` and `get-object-acl` checks). New general purpose buckets use the Bucket owner enforced Object Ownership setting by default, which disables ACLs (https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html, retrieved 2026-12-08), and the source's bucket creation step has no setting that changes it, so the ACL steps cannot be completed as written.
+- Omitted: the summary items for the Account B upload with full-control permission and for the Account C user accessing objects, because the steps they describe are omitted.
 - Adapted (not in the official docs): the source uses the same `{{111122223333}}` placeholder for principals and resources in Account A, Account B and Account C; the policies use `{{AccountA-ID}}`, `{{AccountB-ID}}` and `{{AccountC-ID}}` so that each account is named as in the walkthrough's account table (the text above the role-ARN policy says "You must update the policy by providing the `{{AccountA-ID}}`").
 - Adapted from the official docs: in the first bucket policy, the `Allow` statement `"Sid": "111"` grants `"s3:PutObject"` in the source; changed to `s3:PutObject` and `s3:PutObjectAcl` because https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html (retrieved 2026-12-08) states that to change the ACL of a `PutObject` request you must have `s3:PutObjectAcl`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).

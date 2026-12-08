@@ -23,20 +23,12 @@ In this example, we assume the bucket owner has not applied the bucket owner enf
    - Allow cross-account permission to Account B to upload objects.
    - Allow a user in its own account to access objects in the bucket.
 
-1. Account B administrator user uploads objects to the bucket owned by Account A.
-
-1. Account B administrator updates the object ACL adding grant that gives the bucket owner full-control permission on the object.
-
-1. User in Account A verifies by accessing objects in the bucket, regardless of who owns them.
-
 For this example, you need two accounts. The following table shows how we refer to these accounts and the administrator users in these accounts. In this walkthrough, you don't use the account root user credentials, according to the recommended IAM guidelines. For more information, see [About using an administrator user to create resources and grant permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.html#about-using-root-credentials). Instead, you create an administrator in each account and use those credentials in creating resources and granting them permissions.
 
 | AWS account ID | Account referred to as | Administrator in the account  | 
 | --- | --- | --- | 
 | {{1111-1111-1111}} | Account A | AccountAadmin | 
 | {{2222-2222-2222}} | Account B | AccountBadmin | 
-
-All the tasks of creating users and granting permissions are done in the AWS Management Console. To verify permissions, the walkthrough uses the command line tools, AWS Command Line Interface (AWS CLI) and AWS Tools for Windows PowerShell, so you don't need to write any code. 
 
 ### Step 0: Preparing for the walkthrough
 
@@ -65,10 +57,6 @@ Perform the following steps for Account A:
 Using the IAM user sign-in URL for Account A, sign in to the AWS Management Console as **AccountAadmin** user. This user will create a bucket and attach a policy to it. 
 
 #### Step 1.2: Create a bucket and user, and add a bucket policy to grant user permissions
-
-1. In the Amazon S3 console, create a bucket. This exercise assumes that the bucket is created in the US East (N. Virginia) AWS Region, and the name is `{{amzn-s3-demo-bucket1}}`.
-
-   For instructions, see [Creating a general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html). 
 
 1. In the [IAM Console](https://console.aws.amazon.com/iam/), create a user **Dave**. 
 
@@ -120,47 +108,6 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
    }
    ```
 
-### Step 2: Do the Account B tasks
-
-Now that Account B has permissions to perform operations on Account A's bucket, the Account B administrator does the following:
-- Uploads an object to Account A's bucket 
-- Adds a grant in the object ACL to allow Account A, the bucket owner, full control
-
-**Using the AWS CLI**
-
-1. Using the `put-object` AWS CLI command, upload an object. The `--body` parameter in the command identifies the source file to upload. For example, if the file is on the `C:` drive of a Windows machine, specify `c:\HappyFace.jpg`. The `--key` parameter provides the key name for the object. 
-
-   ```bash
-   aws s3api put-object --bucket {{amzn-s3-demo-bucket1}} --key HappyFace.jpg --body HappyFace.jpg --profile AccountBadmin
-   ```
-
-1. Add a grant to the object ACL to allow the bucket owner full control of the object. For information about how to find a canonical user ID, see [Find the canonical user ID for your AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-identifiers.html#FindCanonicalId) in the *AWS Account Management Reference Guide*.
-
-   ```bash
-   aws s3api put-object-acl --bucket {{amzn-s3-demo-bucket1}} --key HappyFace.jpg --grant-full-control id="AccountA-CanonicalUserID" --profile AccountBadmin
-   ```
-
-### Step 3: Test permissions
-
-Now verify that user Dave in Account A can access the object owned by Account B.
-
-**Using the AWS CLI**
-
-1. Add user Dave credentials to the AWS CLI config file and create a new profile, `UserDaveAccountA`. For more information, see [Setting up the tools for the walkthroughs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/policy-eval-walkthrough-download-awscli.html).
-
-   ```
-   [profile UserDaveAccountA]
-   aws_access_key_id = {{access-key}}
-   aws_secret_access_key = {{secret-access-key}}
-   region = {{us-east-1}}
-   ```
-
-1. Run the `get-object` CLI command to download `HappyFace.jpg` and save it locally. You provide user Dave credentials by adding the `--profile` parameter.
-
-   ```bash
-   aws s3api get-object --bucket {{amzn-s3-demo-bucket1}} --key HappyFace.jpg {{Outputfile.jpg}} --profile UserDaveAccountA
-   ```
-
 ### Step 4: Clean up
 
 1. After you're done testing, you can do the following to clean up:
@@ -177,6 +124,8 @@ Now verify that user Dave in Account A can access the object owned by Account B.
 <!-- markdownlint-disable-file MD037 -->
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the ACL-dependent part of the walkthrough: item 1 of "Step 1.2" (create the bucket), "Step 2: Do the Account B tasks" (`put-object` and `put-object-acl`) and "Step 3: Test permissions" (Dave's `get-object`). New general purpose buckets use the Bucket owner enforced Object Ownership setting by default, which disables ACLs (https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html, retrieved 2026-12-08), and the source's bucket creation step has no setting that changes it, so the ACL steps cannot be completed as written.
+- Omitted: the summary items for uploading the object, updating the object ACL and verifying access, and the paragraph saying that the walkthrough verifies permissions with the command line tools, because the steps they describe are omitted.
 - Omitted: the paragraph that begins "A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account." https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
 - Corrected from the official docs: the source uses the same placeholder `{{111122223333}}` for the Account B principal (`Statement1`) and for Account A's user Dave (`Statement3`). The walkthrough's account table and text ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions"; Dave is a user created in Account A) show these are different accounts, so the placeholders are now `{{AccountB-ID}}` and `{{AccountA-ID}}`.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
