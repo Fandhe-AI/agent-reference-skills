@@ -64,7 +64,7 @@ The preceding bucket policy grants conditional permission to user Dave in Accoun
             "Sid": "statement1",
             "Effect": "Allow",
             "Principal": {
-                "AWS": "arn:aws:iam::{{111122223333}}:user/AccountBadmin"
+                "AWS": "arn:aws:iam::{{111122223333}}:user/Dave"
             },
             "Action": "s3:PutObject",
             "Resource": "arn:aws:s3:::{{awsexamplebucket1}}/*",
@@ -78,7 +78,7 @@ The preceding bucket policy grants conditional permission to user Dave in Accoun
             "Sid": "statement2",
             "Effect": "Deny",
             "Principal": {
-                "AWS": "arn:aws:iam::{{111122223333}}:user/AccountBadmin"
+                "AWS": "arn:aws:iam::{{111122223333}}:user/Dave"
             },
             "Action": "s3:PutObject",
             "Resource": "arn:aws:s3:::{{awsexamplebucket1}}/*",

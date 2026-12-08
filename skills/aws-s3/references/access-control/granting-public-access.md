@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-ac
 
 Amazon S3 provides multiple ways to grant public access to your data. You can grant public access through a bucket policy, through object tags combined with a bucket policy, or through object access control lists (ACLs). The mechanism you use depends on your goal. For example, to make an entire bucket publicly accessible, you can use a bucket policy. To make only specific objects accessible, you can add a tag to those objects and make them public with a bucket policy.
 
-By default, Amazon S3 blocks public access. New buckets have Block Public Access turned on and have Object Ownership set to Bucket owner enforced, which disables ACLs. Before any object in a bucket can be publicly accessible, you must turn off the Block Public Access settings for the bucket and the account. For more information, see [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
+By default, Amazon S3 blocks public access. New buckets have Block Public Access turned on and have Object Ownership set to Bucket owner enforced, which disables ACLs. Before an object can be publicly accessible, you must turn off only the Block Public Access settings that block your chosen method, at both the bucket and the account level. Public access through a bucket policy requires `BlockPublicPolicy` and `RestrictPublicBuckets` to be turned off; you can leave `BlockPublicAcls` and `IgnorePublicAcls` turned on. Public access through ACLs requires `BlockPublicAcls` and `IgnorePublicAcls` to be turned off. For more information, see [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
 
 If you want to grant temporary access to a single object, you can use a presigned URL. A presigned URL gives limited time access to a single object, and you can control how long the URL remains valid by setting its expiration time. For more information, see [Sharing objects with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html).
 
@@ -19,7 +19,7 @@ If you want to grant temporary access to a single object, you can use a presigne
 
 You can grant public access to an entire bucket with a bucket policy. This is useful when all the objects that you want to make public can be stored together, such as the files for a static website. Store those objects in a bucket that holds only public content, and keep private data in a separate bucket. We recommend this approach because it keeps a clear boundary between public and private data.
 
-To make the objects in a bucket publicly readable, turn off Block Public Access for the bucket and add a bucket policy that grants everyone the `s3:GetObject` permission.
+To make the objects in a bucket publicly readable, turn off the `BlockPublicPolicy` and `RestrictPublicBuckets` settings for the bucket (and the account, if it blocks them) and add a bucket policy that grants everyone the `s3:GetObject` permission.
 
 **Example**  
 The following bucket policy grants public read access to every object in the bucket.
@@ -45,7 +45,7 @@ You can grant public access to specific objects in a bucket by applying an objec
 
 With object tags, a single condition in the bucket policy matches every object that has the tag, so one statement can make a large number of objects public. This approach avoids listing individual object keys in the policy, which can contain characters that a policy does not accept and can exceed the bucket policy size limit.
 
-To grant public access to specific objects, turn off Block Public Access for the bucket, apply an object tag such as `public=true` to each object that you want to make public, and add a bucket policy that grants `s3:GetObject` to objects with that tag. For more information about tagging objects, see [Tagging your objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
+To grant public access to specific objects, turn off the `BlockPublicPolicy` and `RestrictPublicBuckets` settings for the bucket, apply an object tag such as `public=true` to each object that you want to make public, and add a bucket policy that grants `s3:GetObject` to objects with that tag. For more information about tagging objects, see [Tagging your objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html).
 
 > [!NOTE]
 > Object tags incur additional charges, both to apply them and to store them. For more information, see [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/).
@@ -80,7 +80,7 @@ Object ACLs are a legacy way to grant access, and new buckets disable them by de
 > [!IMPORTANT]
 > Enabling ACLs applies to the entire bucket, not only the object that you make public. After ACLs are enabled, another account that uploads an object can own it, so you might not control every object in your bucket.
 
-To make an object public with an ACL, turn off Block Public Access for the bucket and enable ACLs by changing the Object Ownership setting from Bucket owner enforced to Bucket owner preferred. Then apply the `public-read` ACL to the object, which grants read access to everyone, so anyone can read the object. For more information, see [Managing access with ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acls.html).
+To make an object public with an ACL, turn off the `BlockPublicAcls` and `IgnorePublicAcls` settings for the bucket and enable ACLs by changing the Object Ownership setting from Bucket owner enforced to Bucket owner preferred. Then apply the `public-read` ACL to the object, which grants read access to everyone, so anyone can read the object. For more information, see [Managing access with ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acls.html).
 
 ## Notes
 
