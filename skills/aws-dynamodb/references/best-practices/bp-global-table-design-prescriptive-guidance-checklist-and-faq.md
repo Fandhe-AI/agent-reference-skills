@@ -45,7 +45,7 @@ MRSC global tables are available in the following AWS Regions: US East (N. Virgi
 In [Global Tables version 2019.11.21 (Current)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html), when you create a GSI in one Region it’s automatically created in other participating Regions and automatically backfilled. 
 
 **How do I stop replication of a global table?** 
-- You can delete a replica table the same way you would delete any other table. Deleting the global table stops replication to that Region and deletes the table copy kept in that Region. However, for an MREC table you can't pause replication. To stop replication while keeping the replica as an independent table with its data, disassociate (detach) the MREC replica as described in [globaltables-disassociate](../working-with-global-tables/globaltables-disassociate.md). This option does not apply to MRSC tables (see below).
+- You can delete a replica table the same way you would delete any other table. Deleting the global table stops replication to that Region and deletes the table copy kept in that Region. To stop replicating to an MREC replica and keep its table and data, you can disassociate the replica. It becomes a standalone regional table. For requirements and instructions, see [Disassociating a global table replica](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-disassociate.html).
 - An MRSC table must be deployed in exactly three Regions. To delete the replicas you must delete all the replicas and the witness so that the MRSC table becomes a local table.
 
 **How do DynamoDB Streams interact with global tables?**
@@ -109,7 +109,7 @@ aws dynamodb describe-table \
 - Omitted: the copy of the "Evacuation processes" page that the Markdown twin inlines into the link text of the checklist item "Define your Evacuation processes ..."; the item keeps the link to that page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.prescriptive-guidance.evacuation.html), and the page is the separate page bp-global-table-design-prescriptive-guidance-evacuation in this skill.
 - Corrected from the official docs: the source says "** How"; the space inside the emphasis marker was removed (MD037).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the page is a checklist for deploying global tables, and the donor snippet lists the replicas of a global table with describe-table.
-- Corrected from the official docs: the source says that you can't stop replication while keeping copies of the table as independent entities. This conflicts with the global tables disassociate page ([globaltables-disassociate](../working-with-global-tables/globaltables-disassociate.md)), which states that an MREC replica can be disassociated and kept as a table with its data; the MRSC restriction is stated separately in the next bullet.
+- Corrected from the official docs: the source says "However, you can't stop replication while keeping copies of the table as independent entities, nor can you pause replication."; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html (retrieved 2026-12-02) shows "To stop replicating to an MREC replica and keep its table and data, you can disassociate the replica. It becomes a standalone regional table."
 
 ## Related
 

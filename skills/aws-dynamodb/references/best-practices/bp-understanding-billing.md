@@ -113,6 +113,8 @@ The instance type will be one of the values from the following list. For details
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html
 
+Adapted (not in the official docs): the stray trailing quote after `"<table-name>"` is removed.
+
 ```json
 {
   "MetricDataQueries": [
@@ -314,7 +316,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-understanding-billing.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-understanding-billing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the JSON example had a stray trailing quote (`"<table-name>""`), which is invalid JSON; it was removed.
+- Adapted (not in the official docs): the donor JSON writes `"Value": "<table-name>""` with a stray trailing quote, which is invalid JSON; the quote is removed.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Corrected from the official docs: the source says ": **"; the space inside the emphasis marker was moved outside it (MD037).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html (retrieved 2026-12-02): the page explains the usage types that are billed for DynamoDB capacity, and the donor snippet queries the CloudWatch capacity metrics that those charges are based on.

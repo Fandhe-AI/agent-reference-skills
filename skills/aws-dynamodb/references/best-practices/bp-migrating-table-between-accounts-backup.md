@@ -87,29 +87,32 @@ DynamoDB offers two options for migrating tables from one AWS account to another
 > [!NOTE]
 > Import from Amazon S3 does not support tables with Local Secondary Indexes (LSIs), but it does support Global Secondary Indexes (GSIs). For more information on LSIs and GSIs, see [Improving data access with secondary indexes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html
-
-```
-1. "dynamodb:StartAwsBackupJob", 
-2. "dynamodb:RestoreTableFromAwsBackup"
-```
-
-Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html
 
 ```json
 {
-  "Version":"2012-10-17",
-  "Statement": [
-    {
-      "Sid": "AllowAccountCopyIntoBackupVault",
-      "Effect": "Allow",
-      "Action": "backup:CopyIntoBackupVault",
-      "Resource": "*",
-      "Principal": {
-        "AWS": "arn:aws:iam::{{123456789012}}:root"
-      }
-    }
-  ]
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DescribeQueryScanBooksTable",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:StartAwsBackupJob",
+                "dynamodb:DescribeTable",
+                "dynamodb:Query",
+                "dynamodb:Scan"
+            ],
+            "Resource": "arn:aws:dynamodb:us-west-2:{{111122223333}}:table/Books"
+        },
+        {
+            "Sid": "AllowRestoreFromAwsBackup",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:RestoreTableFromAwsBackup"
+            ],
+            "Resource": "*"
+        }
+    ]
 }
 ```
 
@@ -118,8 +121,7 @@ Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-backup.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Migrating a DynamoDB table from one account to another" (decision 2026-12-02).
 - Omitted: the "Topics" link list (the category README lists the pages) of the merged page.
-- Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (retrieved 2026-12-08): the destination backup vault access policy that allows `backup:CopyIntoBackupVault` (Step 4 of this page). The `{{123456789012}}` placeholder is the source account ID, as in the source.
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/UsageNotesAWS.html (retrieved 2026-12-02): the IAM permissions for DynamoDB backups managed by AWS Backup, which the vault backup, copy and restore steps of this page rely on. The earlier native `aws dynamodb create-backup` snippet was removed because it creates a DynamoDB native backup, not an AWS Backup vault recovery point that can be copied across accounts.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_IAM.html (retrieved 2026-12-02): Example 8 "Allow access to AWS Backup features", the IAM policy for backups and restores with AWS Backup, which this page uses to migrate a table.
 
 ## Related
 

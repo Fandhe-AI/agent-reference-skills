@@ -82,6 +82,8 @@ In this example, the calculated value of Normalized RPS is 135,000. However, thi
 
 Using the following formula, you can calculate the Target RPS.
 
+Adapted (not in the official docs): `CEILING` is written as `MAX`.
+
 ```
 Target RPS = Normalized RPS * MAX(TargetUtilization, NodeLossTolerance)
 ```
@@ -96,6 +98,8 @@ For example, to calculate Target RPS, consider the following values:
   Say that we're using a 3-node cluster, therefore, we're setting `NodeLossTolerance` to 50% capacity.
 
 By substituting these values in the formula, you can calculate the Target RPS as follows.
+
+Adapted (not in the official docs): `CEILING` is written as `MAX`.
 
 ```
 Target RPS = 135,000 * MAX(1.43, 1.5)
@@ -117,7 +121,7 @@ If your use case requires more than 40,000 writes per second in the cache, you m
 
 The following example calculates the hash of an input string. It then calculates the modulus of the hash value with 10.
 
-Adapted (not in the official docs): the Python module guard is written `__name__ == "__main__"` (the source writes `_name_` and `_main_`, which raises a NameError).
+Adapted (not in the official docs): the Python module guard is written `__name__ == "__main__"` (the source writes `_name_` and `_main_`, which raises a NameError), and the built-in `hash()` is replaced with `zlib.crc32`.
 
 ```
 import zlib
@@ -156,8 +160,8 @@ if __name__ == "__main__":
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Adapted (not in the official docs): the source calls Python's built-in `hash()`, which is randomized per process for strings, so the same key can map to different buckets (DAX clusters) across processes. The example uses `zlib.crc32` on the UTF-8 bytes, which is stable across processes and hosts.
-- Corrected from the official docs: the source writes `CEILING(TargetUtilization, NodeLossTolerance)`, but the surrounding text selects the larger of the two values (`NodeLossTolerance` 1.5 > `TargetUtilization` 1.43, giving 202,500), which is `MAX`; the formula and the example use `MAX`.
+- Adapted (not in the official docs): the source calls Python's built-in `hash()`, which is randomized per process for strings, so the same key can map to different shards across processes; the example uses `zlib.crc32` on the UTF-8 bytes.
+- Corrected from the official docs: the source says "CEILING(TargetUtilization, NodeLossTolerance)" and "CEILING(1.43, 1.5)"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-cluster-sizing.html, retrieved 2026-12-02) states "determine the greater of two multiplying factors: target utilization or node loss tolerance. Then, multiply the Normalized RPS by the greater factor", which is `MAX`.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Adapted (not in the official docs): the source writes `_name_` and `_main_` in the module guard; the example uses `__name__ == "__main__"`, the form Python defines, because `_name_` is not defined and raises a NameError.
 

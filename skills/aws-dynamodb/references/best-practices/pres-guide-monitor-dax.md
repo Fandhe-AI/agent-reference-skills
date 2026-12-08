@@ -63,7 +63,8 @@ You can determine if you need to scale up or down your DAX cluster by monitoring
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pres-guide-monitor-dax.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/pres-guide-monitor-dax.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-creating-alarms.html (retrieved 2026-12-02): the page lists the DAX CloudWatch metrics to monitor, and the donor snippet creates a CloudWatch alarm on a DAX metric. Adapted: dimension name `ClusterId` instead of the source's `ClusterID`.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-creating-alarms.html (retrieved 2026-12-02): the page lists the DAX CloudWatch metrics to monitor, and the donor snippet creates a CloudWatch alarm on a DAX metric.
+- Adapted (not in the official docs): the donor example writes the dimension `Name=ClusterID`; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-metrics-dimensions-dax.html (retrieved 2026-12-02) lists the dimension as `ClusterId`.
 
 ## Related
 

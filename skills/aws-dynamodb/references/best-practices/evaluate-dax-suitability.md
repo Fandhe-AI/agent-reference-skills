@@ -14,11 +14,11 @@ You can consider adding DAX to your application stack in several scenarios. For 
 - **High-performance requirement**
   - **Low latency reads** – You should consider using DAX if your application requires response times in microseconds for eventually-consistent reads. DAX can also drastically reduce the response time for accessing frequently read data.
 - **Read-intensive workloads**
-  - **Read-heavy applications** – For applications with a high read-to-write ratio, for example, 10:1 or more, DAX results in more cache hits and less stale data. This reduces reads against a table. To avoid reading stale data from the cache if your application is write-heavy, make sure to set a lower [DAX cache TTL (`record-ttl-millis` and `query-ttl-millis` in the cluster parameter group)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html) for the cache.
+  - **Read-heavy applications** – For applications with a high read-to-write ratio, for example, 10:1 or more, DAX results in more cache hits and less stale data. This reduces reads against a table. To avoid reading stale data from the cache if your application is write-heavy, make sure to set a lower [Configuring TTL settings](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html#DAX.cluster-management.custom-settings.ttl) for the cache.
   - **Caching common queries** – If your application frequently reads the same data, for example, popular products on an e-commerce platform, DAX can serve these requests directly from its cache.
 - **Bursty traffic patterns**
   - **Smoother table scaling** – DAX helps smooth out impacts of sudden traffic spikes. DAX provides a buffer to scale up DynamoDB table capacity gracefully, which reduces the risk of read throttling.
-  - **Higher read throughput for each item** – DynamoDB stores each item in the partition determined by the hash of its partition key, and multiple items can share the same partition and its capacity. A partition starts throttling reads of an item when it reaches 3,000 [read capacity units](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html#read-write-capacity-units) (RCU). DAX lets you scale reads of a single item beyond 3,000 RCU. 
+  - **Higher read throughput for each item** – DynamoDB uses the value of the partition key as input to an internal hash function. The output value from the hash function determines the partition in which the item will be stored. However, a partition starts throttling reads of an item when it reaches 3,000 [read capacity units](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html#read-write-capacity-units) (RCU). DAX lets you scale reads of a single item beyond 3,000 RCU. 
 - **Cost optimization**
   - **Reducing DynamoDB costs** – Reading from DAX can reduce reads sent to a DynamoDB table, which can then directly impact cost. With a high cache hit rate, the reduced table read cost can exceed a DAX cluster cost, which results in a net cost reduction.
 - **Data consistency requirements**
@@ -47,11 +47,11 @@ aws dax describe-clusters
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/evaluate-dax-suitability.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/evaluate-dax-suitability.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Corrected from the official docs: the source links to DynamoDB TTL (automatic item expiry), which does not control DAX cache freshness; the link points to the DAX cluster management page, which covers the parameter group `record-ttl-millis` / `query-ttl-millis` settings.
+- Corrected from the official docs: the source says "[Using time to live (TTL) in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html)"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (retrieved 2026-12-02) shows that the DAX cache TTL is set in the "Configuring TTL settings" section (parameter group `record-ttl-millis` and `query-ttl-millis`), while TTL.html covers item expiry in DynamoDB tables.
 - Omitted: the "Topics" link list (the category README lists the pages) of the source page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html (retrieved 2026-12-02): the page helps to decide whether to use DAX, and the donor snippet lists the DAX clusters of an account.
 - Distance: DAX is a write-through cache for DynamoDB that is reached with the DAX client. For Redis-compatible caches, see the `upstash` skill; for Google Cloud Memorystore, see the `gcp-databases-nosql` skill.
-- Corrected from the official docs: the source says DynamoDB "allocates individual partitions for each item". Per https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html, the hash of the partition key determines the partition, and several items can share one partition and its capacity.
+- Corrected from the official docs: the source says "DynamoDB allocates individual partitions for each item."; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.html (retrieved 2026-12-02) shows "DynamoDB uses the value of the partition key as input to an internal hash function. The output value from the hash function determines the partition in which the item will be stored."
 
 ## Related
 

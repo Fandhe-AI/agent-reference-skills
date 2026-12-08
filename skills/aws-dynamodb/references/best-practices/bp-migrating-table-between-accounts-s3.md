@@ -75,12 +75,12 @@ Using DynamoDB Streams with Lambda offers a streamlined approach for synchronizi
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html
 
-Adapted (not in the official docs): `--s3-bucket-owner` takes a 12-digit account ID, so the 10-digit placeholder `9012345678` is replaced with the 12-digit dummy value `111122223333`.
+Adapted (not in the official docs): the `--s3-bucket-owner` value `9012345678` (10 digits) is replaced with the 12-digit example account ID `111122223333`.
 
 ```
 aws dynamodb export-table-to-point-in-time \
   --table-arn arn:aws:dynamodb:us-west-2:111122223333:table/MusicCollection \
-  --s3-bucket ddb-export-musiccollection-111122223333 \
+  --s3-bucket ddb-export-musiccollection-9012345678 \
   --s3-prefix 2020-Nov \
   --export-format DYNAMODB_JSON \
   --export-time 1604632434 \
@@ -92,7 +92,7 @@ aws dynamodb export-table-to-point-in-time \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-s3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-migrating-table-between-accounts-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport_Requesting.html (retrieved 2026-12-02): the page migrates a table with an export to Amazon S3, and the donor snippet requests that export with the AWS CLI.
-- Corrected from the official docs: the source example passes `--s3-bucket-owner 9012345678` (10 digits); S3BucketOwner must be a 12-digit AWS account ID, so the example uses the dummy value `111122223333` (also in the bucket name suffix).
+- Adapted (not in the official docs): the donor example passes `--s3-bucket-owner 9012345678` (10 digits); the DynamoDB API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json, commit `5f67801`, 2026-11-30) gives `S3BucketOwner` the pattern `^[0-9]{12}$`. The value is replaced with `111122223333`, the account ID used in the table ARN of the same example.
 
 ## Related
 

@@ -67,7 +67,7 @@ try {
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-config-dax-client.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/dax-config-dax-client.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs-3-migrating.html (retrieved 2026-12-02): the page configures the DAX client, and the donor snippet creates a DAX client with its cluster endpoint and Region.
-- The snippet is TypeScript, not JavaScript: the official example carries the type annotation `DynamoDBDocument | DaxDocument`, so compile it with a TypeScript toolchain (for example `tsc`) or remove the annotation to run it as plain JavaScript.
+- Source inconsistency: the donor page labels the example `javascript`, but it contains the TypeScript type annotation `DynamoDBDocument | DaxDocument`; the fence is labeled `typescript`.
 
 ## Related
 
