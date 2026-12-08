@@ -14,7 +14,7 @@
 
 いずれも「権限分離できない基盤では、境界を実装できるまで自動マージを無効化する」という原則へ立ち返る根拠である。したがって:
 
-- **クライアント側の自動マージは opt-in（`autoMerge: true` + `externalChecks` 確定 + 全 App の信頼済み required check context 宣言（`{"app", "context"}` の組。slug のみの旧形式は fail-closed））でのみ実行**: opt-out（既定）では新規マージ経路を開かない（recoveryOnly 機構により `ready` 到達時は回復専用経路へ固定。merge-exec は `gh pr merge` を出力しない）。opt-in 判定はホストの決定的コード（args パース）のみ。opt-in の実マージは「monitor 出力のマージ経路からの分離 + G0 サーバー側強制の実測」を前提とする（次節「クライアント側自動マージの設計」参照）。
+- **クライアント側の自動マージは opt-in（`autoMerge: true` + `externalChecks` 確定 + 全 App の信頼済み required check context 宣言（`{"app", "context"}` の組。文字列だけの要素は起動時エラー、context の無い宣言は fail-closed））でのみ実行**: opt-out（既定）では新規マージ経路を開かない（recoveryOnly 機構により `ready` 到達時は回復専用経路へ固定。merge-exec は `gh pr merge` を出力しない）。opt-in 判定はホストの決定的コード（args パース）のみ。opt-in の実マージは「monitor 出力のマージ経路からの分離 + G0 サーバー側強制の実測」を前提とする（次節「クライアント側自動マージの設計」参照）。
 - **grant / canary / branch-protection ランタイムゲート・precheck / arm / hook carve-out は用意しない**（grant と precheck 出力は偽造可能で allow の根拠にならず、carve-out は認可と結び付かない全 subagent への開放になる）。opt-in ランでもこれらは使わない。
 - **merge-guard hook は deny 専用**（下記）。**承認境界ではなく、迂回可能な best-effort の攻撃面削減**にすぎない。hook を導入したリポでは subagent の `gh pr merge` が deny されるため、opt-in のクライアント側マージと hook は併用できない。
 - opt-out ランの PR はマージ可能状態の `blocked` で停止し、マージは **GitHub 上で人間が行う**か、下記の**サーバー側 auto-merge workflow** が行う。
