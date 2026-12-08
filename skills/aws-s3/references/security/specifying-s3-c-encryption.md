@@ -113,11 +113,13 @@ The following Amazon S3 APIs support server-side encryption with customer-provid
 - **Multipart Upload** – When uploading large objects using the multipart upload API, you can specify these headers. You specify these headers in the initiate request (see [Initiate Multipart Upload](https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadInitiate.html)) and each subsequent part upload request (see [Upload Part](https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadUploadPart.html) or [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadUploadPartCopy.html)). For each part upload request, the encryption information must be the same as what you provided in the initiate multipart upload request.
 - **POST operation** – When using a POST operation to upload an object (see [POST Object](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPOST.html)), instead of the request headers, you provide the same information in the form fields.
 - **Copy operation** – When you copy an object (see [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)), you have both a source object and a target object:
-  - If you want to specify the target object's encryption type, you must provide the `x-amz-server-side-encryption ` request header.
+  - If you want to specify the target object's encryption type, you must provide the `x-amz-server-side-encryption` request header for SSE-S3, SSE-KMS or DSSE-KMS only. Do not send it when the target is SSE-C; use only the `x-amz-server-side-encryption-customer-*` headers.
   - If you want the target object encrypted using SSE-C, you must provide encryption information using the S3 API [S3 API headers required for SSE-C object encryption and decryption requests](#s3-api-headers-required-for-sse-c-object-encryption-and-decryption-requests).
   - If the source object is encrypted using SSE-C, you must provide encryption key information using the S3 API headers [S3 API headers required for requests to copy source objects encrypted with SSE-C](#s3-api-headers-required-for-requests-to-copy-source-objects-encrypted-with-sse-c).
 
 ## Notes
+
+- Corrected from the official docs: the `x-amz-server-side-encryption` header guidance for copy targets is limited to SSE-S3, SSE-KMS and DSSE-KMS; an SSE-C target uses only the `x-amz-server-side-encryption-customer-*` headers.
 
 - Corrected from the official docs: in "Making requests with SSE-C" the source links to the section for copy-source (`x-amz-copy-source-*`) headers; the link now points to the section for the headers of SSE-C object encryption and decryption requests.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
