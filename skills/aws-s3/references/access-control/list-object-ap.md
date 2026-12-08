@@ -50,6 +50,7 @@ You can use the REST API to list your access points. For more information, see [
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-object-ap.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-object-ap.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source inconsistency: the source says "see [list-access-points](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-objects-v2.html)" and "You can use the REST API to list your access points"; the linked pages are the `list-objects-v2` command and https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html (retrieved 2026-12-08), which states that it "Returns some or all (up to 1,000) of the objects in a bucket with each request". The links point to the object-listing operation that this page describes.
 
 ## Related
 

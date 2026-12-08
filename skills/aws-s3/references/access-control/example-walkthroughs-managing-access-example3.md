@@ -84,6 +84,8 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
 
    *JSON*
 
+   Adapted (not in the official docs): the Account B principal uses `{{AccountB-ID}}` and user Dave's ARN uses `{{AccountA-ID}}` instead of the same `{{111122223333}}` placeholder.
+
    ```json
    {
        "Version":"2012-10-17",

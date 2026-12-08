@@ -211,12 +211,7 @@ For more information about the permissions to S3 API operations by S3 resource t
 
 ### Delegating access control to access points
 
-You can delegate access control for a bucket to the bucket's access points. The following example bucket policy allows full access to all access points that are owned by the bucket owner's account. Thus, access that goes through this bucket policy is controlled by the policies attached to its access points. We recommend configuring your buckets this way for all use cases that don't require direct access to the bucket.
-
 **Example 6 – Bucket policy that delegates access control to access points**    
-
-> [!NOTE]
-> This `Allow` statement only delegates access through access points owned by the account; it does not block other paths. Direct access to the bucket that is allowed by other policies (for example, an IAM identity policy in the same account) is not denied by it. To prohibit direct access, add a separate `Deny` statement, for example one that denies requests where `s3:DataAccessPointAccount` is absent.
 
 ```json
 {
@@ -262,10 +257,11 @@ Cross-account access points are only available for access points attached to S3 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "all access to this bucket is controlled by the policies attached to its access points"; an added `Allow` cannot deny direct access that other policies permit, so the sentence now says that access through this policy is controlled by the access point policies and that direct-access prohibition needs a separate `Deny`.
+- Omitted: the introductory paragraph of "Delegating access control to access points" (it says that, with the example bucket policy, all access to the bucket is controlled by the policies attached to its access points). The example policy only adds an `Allow`, and https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html (retrieved 2026-12-08) states that for a request within the same account "If an action is allowed by an identity-based policy, a resource-based policy, or both, then AWS allows the action", so the paragraph's claim could not be kept as written.
 - Caution: some examples use `"Resource": "*"`, `"Principal": "*"` or `"Principal": {"AWS": "*"}` (with `"Action": "*"` in one example). They are intentionally broad examples that are narrowed by `Deny` statements or by conditions such as `s3:DataAccessPointAccount`; for real use, restrict the principals, actions and resources.
 - Adapted (not in the official docs): the source says "(#access-points-delegating-control)"; changed to "(#delegating-access-control-to-access-points)" so that the in-page link matches the heading anchor generated from the heading text in this Markdown page.
-- Adapted (not in the official docs): the source links to `#access-points-policy-examples`, `#access-points-delegating-control` and `#access-points-cross-account`; changed to `#policy-examples-for-access-points`, `#delegating-access-control-to-access-points` and `#granting-permissions-for-cross-account-access-points` so that the in-page links of the condition keys introduction match the heading anchors generated from the heading text in this Markdown page.
+<!-- markdownlint-disable-next-line MD051 -->
+- Adapted (not in the official docs): the source says "[Policy examples for access points](#access-points-policy-examples), [Delegating access control to access points](#access-points-delegating-control), and [Granting permissions for cross-account access points](#access-points-cross-account)"; the anchors are changed to `#policy-examples-for-access-points`, `#delegating-access-control-to-access-points` and `#granting-permissions-for-cross-account-access-points` so that the in-page links of the condition keys introduction match the heading anchors generated from the heading text in this Markdown page.
 
 ## Related
 

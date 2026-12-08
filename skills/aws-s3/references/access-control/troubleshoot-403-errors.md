@@ -250,15 +250,6 @@ The four settings provided by Amazon S3 Block Public Access are as follows:
   - `PutBucketAcl` and `PutObjectAcl` calls fail if the specified access control list (ACL) is public.
   - `PutObject` calls fail if the request includes a public ACL.
   - If this setting is applied to an account, then `CreateBucket` calls fail with an HTTP `400` (`Bad Request`) response if the request includes a public ACL.
-
-  For example, when access is denied for a `CopyObject` request because of the `BlockPublicAcls` setting, you receive the following message: 
-
-  ```
-  An error occurred (AccessDenied) when calling the CopyObject operation: 
-  User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}} is not authorized to 
-  perform: s3:PutObject on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/{{object-name}}" 
-  because public ACLs are prevented by the BlockPublicAcls setting in S3 Block Public Access.
-  ```
 - `IgnorePublicAcls` – The `IgnorePublicAcls` setting causes Amazon S3 to ignore all public ACLs on a bucket and any objects that it contains. If your request's permission is granted only by a public ACL, then the `IgnorePublicAcls` setting rejects the request.
 
   Any denial resulting from the `IgnorePublicAcls` setting is implicit. For example, if `IgnorePublicAcls` denies a `GetObject` request because of a public ACL, you receive the following message: 
@@ -275,9 +266,11 @@ The four settings provided by Amazon S3 Block Public Access are as follows:
 
   For example, when access is denied on a `PutBucketPolicy` request because of the `BlockPublicPolicy` setting, you receive the following message: 
 
+  Adapted (not in the official docs): the principal ARN uses `arn:aws:iam::` instead of `arn:aws:sts::`, and the resource is the bucket ARN without `/{{object-name}}`.
+
   ```
   An error occurred (AccessDenied) when calling the PutBucketPolicy operation: 
-  User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}} is not authorized to 
+  User: arn:aws:iam::{{123456789012}}:user/{{MaryMajor}} is not authorized to 
   perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}" 
   because public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.
   ```
@@ -402,12 +395,7 @@ After you've confirmed that the object owner is different from the bucket owner,
 
   To change the object's ownership, do one of the following:
   - You (the bucket owner) can [copy the object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.html#CopyingObjectsExamples) back to the bucket. 
-  - You can change the Object Ownership setting of the bucket to **Bucket owner preferred**. For instructions on how to change your Object Ownership setting, see [Setting Object Ownership on an existing bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-existing-bucket.html).
-
-    > [!NOTE]
-    > When you update your Object Ownership setting to **Bucket owner preferred**, the setting is applied only to new objects that are uploaded to the bucket. Changing the setting does not by itself change the owner of existing objects; to transfer ownership of an existing object, copy the object back to the bucket or have the object owner upload it again with the `bucket-owner-full-control` canned ACL. If versioning is disabled, the copied or re-uploaded object overwrites the existing one. If versioning is enabled, duplicate versions of the same object will appear in the bucket, which the bucket owner can [set a lifecycle rule to expire](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html).
-
-  - You can have the object owner upload the object again with the `bucket-owner-full-control` canned object ACL. This ownership transfer relies on the **Bucket owner preferred** setting being in place on the bucket.
+  - You can have the object owner upload the object again with the `bucket-owner-full-control` canned object ACL. 
 
     > [!NOTE]
     > For cross-account uploads, you can also require the `bucket-owner-full-control` canned object ACL in your bucket policy. For an example bucket policy, see [Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-acl-2).
@@ -543,9 +531,12 @@ If the Access Denied (403 Forbidden) error still persists after checking all the
 
 ## Notes
 
-- Corrected from the official docs: the source `BlockPublicPolicy` error example shows the `s3:PutBucketPolicy` resource as a bucket ARN with an `/{{object-name}}` suffix. `s3:PutBucketPolicy` is a bucket-level action whose resource type is `bucket` (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08), so the example uses the bucket ARN without the object suffix.
-- Corrected from the official docs: the source error example names `s3:CopyObject`, which is not an IAM action (`CopyObject` is an API operation). It is authorized by `s3:GetObject` on the source and `s3:PutObject` on the destination (see using-with-s3-policy-actions.md), so the example uses `s3:PutObject`, the destination-side action that the public ACL denial applies to.
+- Corrected from the official docs: the source `BlockPublicPolicy` error example says "perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/{{object-name}}"". `s3:PutBucketPolicy` is a bucket-level action whose resource type is `bucket` (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, retrieved 2026-12-08), so the example uses the bucket ARN without the object suffix.
+- Omitted: the `BlockPublicAcls` example error message for a `CopyObject` request and the sentence that introduces it. It names `s3:CopyObject`, which is not an action in https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html (retrieved 2026-12-08), and shows the IAM user principal with an `sts` service ARN; the action that the actual message would name is not documented, so the example could not be corrected.
+- Corrected from the official docs: the source `BlockPublicPolicy` error example says "User: arn:aws:sts::{{123456789012}}:user/{{MaryMajor}}"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-08) shows that an IAM user ARN has the form `arn:aws:iam::account:user/user-name-with-path`, and the `IgnorePublicAcls` and `RestrictPublicBuckets` examples on this page show the same user as `arn:aws:iam::{{123456789012}}:user/{{MaryMajor}}`, so the example uses that ARN.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the list item "You can change the Object Ownership setting of the bucket to **Bucket owner preferred**" and its note. The item says that, after the change, the objects in the bucket are overwritten (or duplicated as versions), while its own note and https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) state that Bucket owner preferred applies only to new objects.
+- Caution: https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that with the Object writer setting the "Object writer owns the object", and that with Bucket owner preferred "If an object upload includes the bucket-owner-full-control canned ACL, the bucket owner owns the object". With the Object writer setting, the object writer still owns an object that is uploaded again with the `bucket-owner-full-control` canned ACL.
 - Corrected from the official docs: the source says "Make sure you're using the S3 website endpoint format (bucket-name.s3-website-region.amazonaws.com) rather than the REST API endpoint"; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) shows that a website endpoint is a custom origin that can't use OAC or OAI, so the REST API endpoint is required for an origin that uses OAC or OAI and changing it to the website endpoint would break that configuration.
 - Corrected from the official docs: the source says "Ensure your bucket policy includes permissions for your CloudFront distribution's Origin Access Identity (OAI) or Origin Access Control (OAC)"; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) shows that an S3 bucket configured as a website endpoint must be set up as a custom origin and that an origin access control origin must be a regular S3 bucket, not a website endpoint.
 - Source inconsistency: in "CloudFront distribution access" the source tells you to use the S3 website endpoint format as the origin domain name and also to check the bucket policy for the distribution's OAI or OAC; https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html (retrieved 2026-12-08) states that "If your origin is an Amazon S3 bucket configured as a website endpoint, you must set it up with CloudFront as a custom origin. That means you can't use OAC (or OAI)." Treat the two cases separately: with a website endpoint (custom origin) the objects must be readable by the website endpoint's public access settings and the bucket policy cannot name an OAI or OAC; with the REST API endpoint (S3 origin) the bucket policy can grant `s3:GetObject` to the distribution's OAC or OAI.

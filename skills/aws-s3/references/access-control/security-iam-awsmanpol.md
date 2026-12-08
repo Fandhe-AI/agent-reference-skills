@@ -14,6 +14,15 @@ You cannot change the permissions defined in AWS managed policies. If AWS update
 
 For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#aws-managed-policies) in the *IAM User Guide*.
 
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html.
+
+```json
+"Action": [
+      "s3:{{action1}}",
+      "s3:{{action2}}"
+         ]
+```
+
 ### AWS managed policy: AmazonS3FullAccess
 
 You can attach the `AmazonS3FullAccess` policy to your IAM identities. This policy grants permissions that allow full access to Amazon S3.
@@ -36,16 +45,6 @@ To view the permissions for this policy, see [AmazonS3ObjectLambdaExecutionRoleP
 
 If you incorrectly configured your bucket policy for a member account to deny all users access to your S3 bucket, you can use this AWS managed policy (`S3UnlockBucketPolicy`) to unlock the bucket. For more information on how to remove a misconfigured bucket policy that denies all principals from accessing an Amazon S3 bucket, see [Perform a privileged task on an AWS Organizations member account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html) in the *AWS Identity and Access Management User Guide*. 
 
-### Managed policy ARNs on this page
-
-The page identifies each managed policy by the ARN in its console link (the page contains no policy JSON of its own).
-
-```text
-arn:aws:iam::aws:policy/AmazonS3FullAccess
-arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess
-arn:aws:iam::aws:policy/service-role/AmazonS3ObjectLambdaExecutionRolePolicy
-```
-
 ## Options / Props
 
 ### Amazon S3 updates to AWS managed policies
@@ -63,7 +62,7 @@ View details about updates to AWS managed policies for Amazon S3 since this serv
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-iam-awsmanpol.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- The source page has no policy JSON or code of its own. The fenced block lists the managed policy ARNs taken from the page's own console links (`S3UnlockBucketPolicy` has no console link on the page, so no ARN is listed for it). No code is borrowed from other pages.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html (retrieved 2026-12-02): the source page has no code block of its own. It describes each managed policy by the Amazon S3 actions it grants (for example, the update table says `s3:Describe*` was added to `AmazonS3ReadOnlyAccess`), and the borrowed snippet is that page's example of the `Action` element that lists S3 actions in a policy. The full permissions of each managed policy are shown through the console links on this page.
 
 ## Related
 

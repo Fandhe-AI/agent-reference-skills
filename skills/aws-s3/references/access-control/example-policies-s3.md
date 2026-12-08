@@ -406,9 +406,6 @@ The following example identity-based policy grants the `s3:GetAccountPublicAcces
 
 Suppose that an AWS account administrator wants to grant its user (Dave) permission to create a bucket in the South America (São Paulo) Region only. The account administrator can attach the following user policy granting the `s3:CreateBucket` permission with a condition as shown. The key-value pair in the `Condition` block specifies the `s3:LocationConstraint` key and the `sa-east-1` Region as its value.
 
-> [!NOTE]
-> In this example, the bucket owner is granting permission to one of its users, so a user policy is used. This example shows a user policy.
-
 For a list of Amazon S3 Regions, see [Regions and Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html) in the *AWS General Reference*. 
 
 #### JSON
@@ -485,7 +482,7 @@ The `bucketconfig.txt` file specifies the configuration as follows.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source says "so either a bucket policy or a user policy can be used"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html (retrieved 2026-12-08) describes `s3:CreateBucket` as a permission on a bucket that does not exist yet, so a bucket policy cannot grant it and it is granted only through an identity-based (IAM user, group or role) policy.
+- Omitted: the note in "Restricting bucket creation to a specific Region" that says either a bucket policy or a user policy can be used to grant `s3:CreateBucket` in this example. https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html (retrieved 2026-12-08) does not state that a bucket policy can grant `s3:CreateBucket` for a bucket that does not exist yet, so the claim could not be verified.
 - Corrected from the official docs: the source says "the `aws:PrincipalAccount` condition key"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html (retrieved 2026-12-08) shows a single-valued condition key is used as a value through the policy variable form `${aws:PrincipalAccount}`. The policy block above is unchanged.
 - Corrected from the official docs: the source says "any Amazon S3 actions except `PutObject` on any Amazon S3 resource in the AWS account"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notresource.html (retrieved 2026-12-08) shows that `NotResource` matches every resource except the listed one, so the policy below denies `s3:*` on resources outside `uploads/anycompany/*` and denies nothing inside that prefix.
 - Corrected from the official docs: the source says "without case-sensitive matching"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html (retrieved 2026-12-08) shows that `StringLike` and `StringNotLike` perform case-sensitive matching (case-insensitive matching uses the `IgnoreCase` operators).
