@@ -230,27 +230,6 @@ If Bob or Alice opens the **Development** folder, the console sends the [GET Buc
 - The `prefix` parameter with the value `Development/`.
 - The `delimiter` parameter with the "`/`" value. 
 
-In response, Amazon S3 returns the object keys that start with the specified prefix. 
-
-```xml
-<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-  <Name>companybucket</Name>
-  <Prefix>Development</Prefix>
-  <Delimiter>/</Delimiter>
-   ...
-  <Contents>
-    <Key>Project1.xls</Key>
-    ...
-  </Contents>
-  <Contents>
-    <Key>Project2.xls</Key>
-    ...
-  </Contents> 
-</ListBucketResult>
-```
-
-The console shows the object keys.
-
 Now, return to granting users permission to list the root-level bucket items. To list bucket content, users need permission to call the `s3:ListBucket` action, as shown in the following policy statement. To ensure that they see only the root-level content, you add a condition that users must specify an empty `prefix` in the request—that is, they are not allowed to open any of the root-level folders. Finally, you add a condition to require folder-style access by requiring user requests to include the `delimiter` parameter with the value "`/`". 
 
 ```json
@@ -454,6 +433,7 @@ To ensure that you aren't charged further for storage, you should also delete th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the paragraph "In response, Amazon S3 returns the object keys that start with the specified prefix.", its `ListBucketResult` example and the sentence "The console shows the object keys.", because review found that the example returns `<Prefix>Development</Prefix>` and the keys `Project1.xls` and `Project2.xls`, which do not match the request prefix `Development/` and the full object keys `Development/project1.xls` and `Development/project2.xls` used on this page.
 - Omitted: in "Step 5.1", the step "Test the change to Alice's permissions:" and its three sub-steps, because review found that its explanation says the console sends the prefix `/Development`, which the `Development/*` prefix that the policy above allows does not match.
 - Corrected from the official docs: in "Step 5.2: Grant IAM user Alice permissions to get and put objects in the development folder", the source says "open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/)" before the steps that edit Alice's inline policy in **Users**; Step 5.1 of the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html, retrieved 2026-12-02) opens the IAM console at https://console.aws.amazon.com/iam/ for the same inline policy steps, so the step opens the IAM console.
 - Omitted: in "Step 5.2", the sentence "The following policy statements grant these permissions, provided that the request includes the `prefix` parameter with a value of `Development/`.", because review found that `GetObject` and `PutObject` requests have no `prefix` parameter and the policy limits them by the object ARN in `Resource`.
