@@ -60,45 +60,27 @@ Using the IAM user sign-in URL for Account A, sign in to the AWS Management Cons
 
 1. Note the user Dave credentials. 
 
-The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions. The policy also grants user `Dave` the `s3:GetObject` permission. 
-
-*JSON*
-
-Adapted (not in the official docs): the Account B principal uses `{{AccountB-ID}}` and user Dave's ARN uses `{{AccountA-ID}}` instead of the same `{{111122223333}}` placeholder.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html
 
 ```json
 {
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "Statement1",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::{{AccountB-ID}}:root"
-            },
-            "Action": [
-                "s3:PutObject",
-                "s3:ListBucket"
-            ],
-            "Resource": [
-                "arn:aws:s3:::amzn-s3-demo-bucket1/*",
-                "arn:aws:s3:::amzn-s3-demo-bucket1"
-            ]
-        },
-        {
-            "Sid": "Statement3",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "arn:aws:iam::{{AccountA-ID}}:user/Dave"
-            },
-            "Action": [
-                "s3:GetObject"
-            ],
-            "Resource": [
-                "arn:aws:s3:::amzn-s3-demo-bucket1/*"
-            ]
-        }
-    ]
+   "Version": "2012-10-17",
+   "Statement": [
+      {
+         "Sid": "Example permissions",
+         "Effect": "Allow",
+         "Principal": {
+            "AWS": "arn:aws:iam::{{2222-2222-2222}}:root"
+         },
+         "Action": [
+            "s3:GetLifecycleConfiguration",
+            "s3:ListBucket"
+         ],
+         "Resource": [
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+         ]
+      }
+   ]
 }
 ```
 
@@ -117,10 +99,11 @@ Adapted (not in the official docs): the Account B principal uses `{{AccountB-ID}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the ACL-dependent part of the walkthrough: item 1 of "Step 1.2" (create the bucket), "Step 2: Do the Account B tasks" (`put-object` and `put-object-acl`) and "Step 3: Test permissions" (Dave's `get-object`). New general purpose buckets use the Bucket owner enforced Object Ownership setting by default, which disables ACLs (https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-new-bucket.html, retrieved 2026-12-08), and the source's bucket creation step has no setting that changes it, so the ACL steps cannot be completed as written.
-- Omitted: the bucket-dependent steps that remain after the omission above, because the bucket they use is not created: the instruction in item 3 of "Step 1.2" to attach the bucket policy (the policy and the sentence that describes it are kept as an example), the sentence in "Step 1.1" saying that the user will create a bucket and attach a policy, and the two "Step 4: Clean up" items that remove the bucket policy and delete the bucket.
+- Omitted: the bucket-dependent steps that remain after the omission above, because the bucket they use is not created: the instruction in item 3 of "Step 1.2" to attach the bucket policy, the sentence in "Step 1.1" saying that the user will create a bucket and attach a policy, and the two "Step 4: Clean up" items that remove the bucket policy and delete the bucket.
 - Omitted: the summary of the walkthrough steps (the bucket policy item and the sentence that introduces it), the summary items for uploading the object, updating the object ACL and verifying access, and the paragraph saying that the walkthrough verifies permissions with the command line tools, because the steps they describe are omitted.
 - Omitted: the paragraph that begins "A bucket owner can enable other AWS accounts to upload objects. By default, the bucket owner doesn't own objects written to a bucket by another AWS account." https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html (retrieved 2026-12-08) states that Bucket owner enforced is the default setting, under which the bucket owner owns every object in the bucket.
-- Corrected from the official docs: the source uses the same placeholder `{{111122223333}}` for the Account B principal (`Statement1`) and for Account A's user Dave (`Statement3`). The walkthrough's account table and text ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions"; Dave is a user created in Account A) show these are different accounts, so the placeholders are now `{{AccountB-ID}}` and `{{AccountA-ID}}`.
+- Omitted: the bucket policy of item 3 of "Step 1.2" and the sentence that describes it ("The policy grants Account B the `s3:PutObject` and `s3:ListBucket` permissions. The policy also grants user `Dave` the `s3:GetObject` permission."). Its `Statement3` grants Dave `s3:GetObject` on objects that Account B owns; https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example4.html (retrieved 2026-12-08) states that "For the bucket owner to grant permissions on objects it doesn't own, the object owner must first grant permission to the bucket owner", and in this walkthrough that grant is the object ACL step omitted above. The block is omitted so that the page does not present the bucket policy alone as granting that access, without adding an explanation that is not in the source.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.md; retrieved 2026-12-08): the bucket policy of "Step 1.3" of Example 2 in the same walkthrough series, kept as a bucket policy example because this page has no code left after the omissions above.
 - Omitted: the AWS Tools for Windows PowerShell procedures and their cmdlet code blocks (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source page includes a figure (A bucket owner granting permissions to objects it does not own.) that is not reproduced here.
 
