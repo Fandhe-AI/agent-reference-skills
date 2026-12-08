@@ -35,6 +35,8 @@ Querying across all shards for items within a particular time range in a DynamoD
 
 1. For each shard, construct and execute a query to fetch items within the desired time range. These queries can be executed in parallel to improve efficiency. Use the partition key with the shard number and the sort key with your time range for these queries. Here's an example query for a single shard:
 
+   Adapted (not in the official docs): `:start_date` and `:end_date` use the full ISO 8601 timestamp format of the sort key (`2024-04-01T00:00:00Z` to `2024-04-30T23:59:59Z`), because a date-only upper bound `2024-04-30` sorts before every timestamp on April 30 and would exclude them.
+
    ```
    aws dynamodb query \
        --table-name "YourTableName" \
@@ -42,8 +44,8 @@ Querying across all shards for items within a particular time range in a DynamoD
        --key-condition-expression "PK_GSI = :pk_val AND SK_GSI BETWEEN :start_date AND :end_date" \
        --expression-attribute-values '{
            ":pk_val": {"S": "ShardNumber#0"},
-           ":start_date": {"S": "2024-04-01"},
-           ":end_date": {"S": "2024-04-30"}
+           ":start_date": {"S": "2024-04-01T00:00:00Z"},
+           ":end_date": {"S": "2024-04-30T23:59:59Z"}
        }'
    ```  
 
@@ -60,6 +62,8 @@ Each query consumes read capacity from your table or index. If you're using prov
 To execute parallel queries across shards in DynamoDB using Python, you can use the boto3 library, which is the Amazon Web Services SDK for Python. This example assumes you have boto3 installed and configured with appropriate AWS credentials.
 
 The following Python code demonstrates how to perform parallel queries across multiple shards for a given time range. It uses concurrent futures to execute queries in parallel, reducing the overall execution time compared to sequential execution.
+
+Adapted (not in the official docs): the query uses the boto3 `query` paginator so that every page (not only the first 1 MB) is read, and a failed shard now raises instead of being printed and skipped, so a partial result is never returned silently.
 
 ```
 import boto3
@@ -78,7 +82,9 @@ def query_shard(shard_number):
     """
     Query items in a specific shard for the given time range.
     """
-    response = dynamodb.query(
+    paginator = dynamodb.get_paginator('query')
+    items = []
+    for page in paginator.paginate(
         TableName=table_name,
         IndexName='YourGSIName',  # Replace with your GSI name
         KeyConditionExpression="PK_GSI = :pk_val AND SK_GSI BETWEEN :date_start AND :date_end",
@@ -87,8 +93,9 @@ def query_shard(shard_number):
             ":date_start": {"S": time_start},
             ":date_end": {"S": time_end},
         }
-    )
-    return response['Items']
+    ):
+        items.extend(page['Items'])
+    return items
 
 # Use ThreadPoolExecutor to query across shards in parallel
 with ThreadPoolExecutor(max_workers=total_shards) as executor:
@@ -99,12 +106,11 @@ with ThreadPoolExecutor(max_workers=total_shards) as executor:
     all_items = []
     for future in as_completed(futures):
         shard_number = futures[future]
-        try:
-            shard_items = future.result()
-            all_items.extend(shard_items)
-            print(f"Shard {shard_number} returned {len(shard_items)} items")
-        except Exception as exc:
-            print(f"Shard {shard_number} generated an exception: {exc}")
+        # Let an exception propagate so that a failed shard fails the whole
+        # run instead of returning a partial result
+        shard_items = future.result()
+        all_items.extend(shard_items)
+        print(f"Shard {shard_number} returned {len(shard_items)} items")
 
 # Process the aggregated results (e.g., sorting, filtering) as needed
 # For example, simply printing the count of all retrieved items
@@ -135,6 +141,8 @@ You can create multiple global secondary index replicas to support different rea
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-sharding.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-sharding.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-replica.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-replica.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Using Global Secondary Indexes to create an eventually consistent replica in DynamoDB" (decision 2026-12-02).
+- Adapted (not in the official docs): the boto3 example reads all result pages with the `query` paginator and no longer swallows a failed shard (the exception propagates, so the run fails instead of returning partial results).
+- Adapted (not in the official docs): the CLI example's time range uses full ISO 8601 timestamps (`2024-04-01T00:00:00Z` to `2024-04-30T23:59:59Z`) to match the sort key format.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 
 ## Related

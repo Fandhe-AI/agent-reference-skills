@@ -54,18 +54,26 @@ If you can't avoid creating the local secondary index, you must anticipate the i
 
 For strategies on working within the limit and taking corrective action, see [Item collection size limit](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html#LSI.ItemCollections.SizeLimit).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.Indexes.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html
 
-```sql
-CREATE INDEX GenreAndPriceIndex
-ON Music (genre, price);
+```json
+{
+    "TableName": "GameScores",
+    "IndexName": "GameTitleIndex",
+    "KeyConditionExpression": "GameTitle = :v_title",
+    "ExpressionAttributeValues": {
+        ":v_title": {"S": "Meteor Blasters"}
+    },
+    "ProjectionExpression": "UserId, TopScore",
+    "ScanIndexForward": false
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "(GSI)— **An"; the space inside the emphasis marker was moved outside it (MD037).
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.Indexes.html (retrieved 2026-12-02): the page gives guidelines for creating secondary indexes, and the donor snippet shows the SQL form of creating an index.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02): the page gives guidelines for using secondary indexes, and the donor snippet is a `Query` request against the global secondary index `GameTitleIndex` that projects only `UserId` and `TopScore`.
 
 ## Related
 

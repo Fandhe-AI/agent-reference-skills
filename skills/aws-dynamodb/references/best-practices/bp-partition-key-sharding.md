@@ -33,6 +33,8 @@ To read all the items for a given day, you still must `Query` each of the `2014-
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-sharding.html
 
+Adapted (not in the official docs): the query uses the boto3 `query` paginator so that every page (not only the first 1 MB) is read, and a failed shard now raises instead of being printed and skipped, so a partial result is never returned silently.
+
 ```
 import boto3
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -50,7 +52,9 @@ def query_shard(shard_number):
     """
     Query items in a specific shard for the given time range.
     """
-    response = dynamodb.query(
+    paginator = dynamodb.get_paginator('query')
+    items = []
+    for page in paginator.paginate(
         TableName=table_name,
         IndexName='YourGSIName',  # Replace with your GSI name
         KeyConditionExpression="PK_GSI = :pk_val AND SK_GSI BETWEEN :date_start AND :date_end",
@@ -59,8 +63,9 @@ def query_shard(shard_number):
             ":date_start": {"S": time_start},
             ":date_end": {"S": time_end},
         }
-    )
-    return response['Items']
+    ):
+        items.extend(page['Items'])
+    return items
 
 # Use ThreadPoolExecutor to query across shards in parallel
 with ThreadPoolExecutor(max_workers=total_shards) as executor:
@@ -71,12 +76,11 @@ with ThreadPoolExecutor(max_workers=total_shards) as executor:
     all_items = []
     for future in as_completed(futures):
         shard_number = futures[future]
-        try:
-            shard_items = future.result()
-            all_items.extend(shard_items)
-            print(f"Shard {shard_number} returned {len(shard_items)} items")
-        except Exception as exc:
-            print(f"Shard {shard_number} generated an exception: {exc}")
+        # Let an exception propagate so that a failed shard fails the whole
+        # run instead of returning a partial result
+        shard_items = future.result()
+        all_items.extend(shard_items)
+        print(f"Shard {shard_number} returned {len(shard_items)} items")
 
 # Process the aggregated results (e.g., sorting, filtering) as needed
 # For example, simply printing the count of all retrieved items
@@ -86,6 +90,7 @@ print(f"Total items retrieved from all shards: {len(all_items)}")
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted (not in the official docs): the boto3 example reads all result pages with the `query` paginator and no longer swallows a failed shard (the exception propagates, so the run fails instead of returning partial results).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-gsi-sharding.html (retrieved 2026-12-02): the page describes write sharding with random and calculated suffixes, and the donor snippet queries all shards of a sharded key in parallel.
 
 ## Related

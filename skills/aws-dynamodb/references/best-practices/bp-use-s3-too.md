@@ -42,30 +42,17 @@ When implementing this strategy, keep the following in mind:
 
 For more information about how to use Amazon S3, see the [Amazon Simple Storage Service User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/).
 
-Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Requesting.html
+Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html
 
 ```
-aws dynamodb start-bulk-put-items \
-    --table-name MusicCollection \
-    --input-s3-configuration '{
-        "S3Bucket": "amzn-s3-demo-bucket",
-        "S3KeyPrefix": "daily/",
-        "InputFormat": "DYNAMODB_JSON",
-        "InputCompressionType": "NONE"
-    }' \
-    --output-s3-configuration '{
-        "OutputType": ["ERROR"],
-        "S3Bucket": "amzn-s3-demo-bucket1",
-        "S3KeyPrefix": "bulk-put-items-output/"
-    }' \
-    --performance-tier STANDARD
+dGhpcyB0ZXh0IGlzIGJhc2U2NC1lbmNvZGVk
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - S3 itself is covered by the aws-s3 skill; this page covers only how DynamoDB items refer to large objects stored there.
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Requesting.html (retrieved 2026-12-02): the page is about keeping large data in Amazon S3 alongside DynamoDB, and the donor snippet reads items from an Amazon S3 input.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html (retrieved 2026-12-02): the page covers storing large attribute values, including compressing them into a `Binary` attribute, and the donor snippet is an example of a binary attribute value (base64-encoded text).
 
 ## Related
 

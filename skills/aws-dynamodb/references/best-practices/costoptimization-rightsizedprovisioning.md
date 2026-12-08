@@ -44,6 +44,8 @@ Start by creating two files: `write-calc.json` and `read-calc.json`. These files
 
 The write calculations file will retrieve the number of WCU provisioned and consumed in the time period for the date range specified. It will also generate a utilization percentage that will be used for analysis. The full content of the `write-calc.json` file should look like this:
 
+Adapted (not in the official docs): the stray extra double quote after `"<table-name>"` was removed and `<ent-time>` was changed to `<end-time>` so that the file is valid JSON and matches the placeholder table above.
+
 ```json
 {
   "MetricDataQueries": [
@@ -75,7 +77,7 @@ The write calculations file will retrieve the number of WCU provisioned and cons
           "Dimensions": [
             {
               "Name": "TableName",
-              "Value": "<table-name>""
+              "Value": "<table-name>"
             }
           ]
         },
@@ -99,7 +101,7 @@ The write calculations file will retrieve the number of WCU provisioned and cons
     }
   ],
   "StartTime": "<start-time>",
-  "EndTime": "<ent-time>",
+  "EndTime": "<end-time>",
   "ScanBy": "TimestampDescending",
   "MaxDatapoints": 24
 }
@@ -292,6 +294,8 @@ If you have a workload with low utilization to high throttle ratio (**Max(Thrott
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_RightSizedProvisioning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says "Min(ThrottleEvents) **in"; the space inside the emphasis marker was moved outside it (MD037).
+- Adapted (not in the official docs): in `write-calc.json` the extra closing double quote after `"<table-name>"` was removed (the same value in `read-calc.json` has a single pair of quotes) and `<ent-time>` was changed to `<end-time>`, the placeholder defined in the table on the same page.
+- Caution: replace every `<...>` placeholder (including the unquoted `"Period": <period>`) before running `aws cloudwatch get-metric-data --cli-input-json`, because the file is valid JSON only after substitution.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 
 ## Related

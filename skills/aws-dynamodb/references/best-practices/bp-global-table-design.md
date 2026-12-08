@@ -124,6 +124,7 @@ aws dynamodb describe-table \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-global-table-design.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Caution: in the source the sentences "You can use the DynamoDB console, the , an AWS SDK, or an infrastructure-as-code tool." and "Use the or an AWS SDK if you need to create a replica with a customer managed key." lost the words "AWS CLI" in the Markdown twin (a link text was dropped); read them as "the AWS CLI".
 - Corrected from the official docs: the source says "wins *mechanism"; the space inside the emphasis marker was moved outside it (MD037).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (retrieved 2026-12-02): the page is about global tables design, and the donor snippet lists the replicas of a global table with `describe-table`.
 

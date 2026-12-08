@@ -16,8 +16,6 @@ If possible, you should avoid using a `Scan` operation on a large table or index
 
 Alternatively, you can design your application to use `Scan` operations in a way that minimizes the impact on your request rate. This can include modeling when it might be more efficient to use a global secondary index instead of a `Scan` operation. Further information on this process is in the following video.
 
-[![AWS Videos](https://img.youtube.com/vi/LM84N-E_b_M/0.jpg)](https://www.youtube.com/watch?v=LM84N-E_b_M)
-
 ### Avoiding sudden spikes in read activity
 
 When you create a table, you set its read and write capacity unit requirements. For reads, the capacity units are expressed as the number of strongly consistent 4 KB data read requests per second. For eventually consistent reads, a read capacity unit is two 4 KB read requests per second. A `Scan` operation performs eventually consistent reads by default, and it can return up to 1 MB (one page) of data. Therefore, a single `Scan` request can consume (1 MB page size / 4 KB item size) / 2 (eventually consistent reads) = 128 read operations. If you request strongly consistent reads instead, the `Scan` operation would consume twice as much provisioned throughput—256 read operations.
@@ -79,6 +77,7 @@ aws dynamodb scan \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Omitted: the linked video of the source page (an image-linked YouTube thumbnail); the sentence that refers to it is kept verbatim.
 - Omitted: the images of the source page (diagrams and screenshots; the alt text is not reproduced).
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html (retrieved 2026-12-02): the page gives best practices for Scan, and the donor snippet scans a table with a filter expression.
 
