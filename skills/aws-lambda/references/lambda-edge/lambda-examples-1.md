@@ -475,7 +475,7 @@ exports.handler = (event, context, callback) => {
 
     /* Parse request query string to get javascript object */
     const params = querystring.parse(request.querystring.toLowerCase(), null, null, { maxKeys: 0 });
-    const sortedParams = {};
+    const sortedParams = Object.create(null); // keep a parameter named __proto__
 
     /* Sort param keys */
     Object.keys(params).sort().forEach(key => {

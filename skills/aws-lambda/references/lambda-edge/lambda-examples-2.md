@@ -244,7 +244,7 @@ def lambda_handler(event, context):
 
     if request['method'] == 'POST':
         # HTTP body is always passed as base64-encoded string. Decode it
-        body = base64.b64decode(request['body']['data'])
+        body = base64.b64decode(request['body']['data']).decode('utf-8')
 
         # HTML forms send the data in query string format. Parse it
         params = parse_qs(body, keep_blank_values=True)
@@ -366,7 +366,7 @@ def lambda_handler(event, context):
 
 def getUpdatedBody(request):
     # HTTP body is always passed as base64-encoded string. Decode it
-    body = base64.b64decode(request['body']['data'])
+    body = base64.b64decode(request['body']['data']).decode('utf-8')
 
     # HTML forms send data in query string format. Parse it
     params = parse_qs(body, keep_blank_values=True)
@@ -375,7 +375,7 @@ def getUpdatedBody(request):
 
     # You can put your custom logic here. For example, you can truncate long
     # bodies from malicious requests
-    params['new-param-name'] = 'new-param-value'
+    params['new-param-name'] = ['new-param-value']
     return urlencode(params, doseq=True)
 ```
 

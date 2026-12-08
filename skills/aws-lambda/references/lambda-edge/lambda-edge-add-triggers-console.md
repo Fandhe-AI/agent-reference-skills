@@ -101,16 +101,55 @@ You can use the AWS Lambda console or Amazon CloudFront console to add a trigger
 
    The function starts to process requests for the specified CloudFront events when the updated CloudFront distribution is deployed. To determine whether a distribution is deployed, choose **Distributions** in the navigation pane. When a distribution is deployed, the value of the **Status** column for the distribution changes from **Deploying** to the time and date of deployment.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html
+Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-event-structure.html
 
-```
-aws iam create-service-linked-role --aws-service-name replicator.lambda.amazonaws.com
+```json
+{
+  "Records": [
+    {
+      "cf": {
+        "config": {
+          "distributionDomainName": "d111111abcdef8.cloudfront.net",
+          "distributionId": "EDFDVBD6EXAMPLE",
+          "eventType": "viewer-request",
+          "requestId": "4TyzHTaYWb1GX1qTfsHhEqV6HUDd_BzoBZnwfnvQc_1oF26ClkoUSEQ=="
+        },
+        "request": {
+          "clientIp": "203.0.113.178",
+          "headers": {
+            "host": [
+              {
+                "key": "Host",
+                "value": "d111111abcdef8.cloudfront.net"
+              }
+            ],
+            "user-agent": [
+              {
+                "key": "User-Agent",
+                "value": "curl/7.66.0"
+              }
+            ],
+            "accept": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              }
+            ]
+          },
+          "method": "GET",
+          "querystring": "",
+          "uri": "/"
+        }
+      }
+    }
+  ]
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-add-triggers-console.html (Markdown twin https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-add-triggers-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-19)
-- Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html (retrieved 2026-12-02): the source page has no code; the permissions page states that the service creates the `AWSServiceRoleForLambdaReplicator` role when you first create a trigger, and this is its AWS CLI command to create the role manually.
+- Snippet taken from https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-event-structure.html (retrieved 2026-12-02): the source page has no code; the trigger fires on the CloudFront events (viewer request, origin request, origin response, viewer response) and the function receives them as `eventType` in this event object (the viewer request event of the event structure page).
 
 ## Related
 
