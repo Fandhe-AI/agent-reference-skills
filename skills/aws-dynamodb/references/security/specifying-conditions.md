@@ -505,7 +505,7 @@ Adapted (not in the official docs): `UserId`, `GameTitle` and the index key `Top
 ```
 
 Note the following:
-- Write actions allowed by the policy (`UpdateItem`) can only modify attribute-A or attribute-B.
+- Write actions allowed by the policy (`UpdateItem`) can only modify TopScoreDateTime, attribute-A, or attribute-B.
 - Because the policy allows `UpdateItem`, an application can insert new items, and the hidden attributes will be null in the new items. If these attributes are projected into `TopScoreDateTimeIndex`, the policy has the added benefit of preventing queries that cause fetches from the table.
 - Applications cannot read any attributes other than those listed in `dynamodb:Attributes`. With this policy in place, an application must set the `Select` parameter to `SPECIFIC_ATTRIBUTES` in read requests, and only attributes in the allow list can be requested. For write requests, the application cannot set `ReturnValues` to `ALL_OLD` or `ALL_NEW` and it cannot perform conditional write operations based on any other attributes.
 
@@ -645,7 +645,7 @@ Note the following:
 - Mechanical change (MD051): links to anchors of the source page that are not headings here are written with the absolute URL of the source page; the anchors are unchanged.
 - Adapted from the official docs: three policy examples listed `dynamodb:Attributes` without all primary key (and index key) attributes, which this page itself says is required ("If you use `dynamodb:Attributes`, you must specify the names of all of the primary key and index key attributes"); the missing key attributes were added.
 - Adapted (not in the official docs): the source says "only two specific attributes"; the Example 3 policy is adapted to also list `GameTitle`, the sort key of `GameScores` (this page says that `dynamodb:Attributes` must name all primary key attributes), so the text says three (`UserId`, `GameTitle` and `TopScore`).
-- Caution: the text after the `TopScoreDateTimeIndex` policy is kept verbatim and says that `UpdateItem` "can only modify attribute-A or attribute-B"; the adapted policy also lists `UserId`, `GameTitle` and `TopScoreDateTime`. `UserId` and `GameTitle` are the primary key of `GameScores`, which `UpdateItem` cannot change; `TopScoreDateTime` is a non-key attribute of the table, so the adapted policy also lets `UpdateItem` modify it.
+- Adapted (not in the official docs): the source says "attribute-A or attribute-B"; the policy after it is adapted to also list `UserId`, `GameTitle` and `TopScoreDateTime`. `UserId` and `GameTitle` are the primary key of `GameScores`, and the DynamoDB API reference (`AttributeValueUpdate`, see ../api/dynamodb/shapes-1.md) says "You cannot use `UpdateItem` to update any primary key attributes"; `TopScoreDateTime` is not a key attribute of the table, so the text names it as updatable.
 
 ## Related
 

@@ -29,7 +29,7 @@ To access the Amazon DynamoDB console, you must have a minimum set of permission
 
 You don't need to allow minimum console permissions for users that are making calls only to the AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation that they're trying to perform.
 
-To make sure that users and roles can still use the DynamoDB console, also attach the DynamoDB `ConsoleAccess` or `ReadOnly` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+To make sure that users and roles can still use the DynamoDB console, also attach the DynamoDB `AmazonDynamoDBReadOnlyAccess` or `AmazonDynamoDBFullAccess_v2` AWS managed policy to the entities. For more information, see [Adding permissions to a user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 ### Allow users to view their own permissions
 
@@ -75,7 +75,7 @@ This example shows how you might create a policy that allows IAM users to view t
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security_iam_id-based-policy-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the policy in this page uses `"Resource": "*"` in the `NavigateInConsole` statement and a wildcard account ID in `arn:aws:iam::*:user/${aws:username}`; the source gives it as an intentionally broad example. Narrow the `Resource`, `Principal` and `Action` values before you use it.
 - Mechanical change (MD039): spaces inside link text such as `[ text]` were removed; the wording is unchanged.
-- Source inconsistency: the source says to attach the DynamoDB `ConsoleAccess` or `ReadOnly` AWS managed policy; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-security-iam.awsmanpol.html (retrieved 2026-12-02) lists the DynamoDB AWS managed policies as `AmazonDynamoDBReadOnlyAccess`, `AmazonDynamoDBFullAccess_v2` and others, and no policy named `ConsoleAccess` or `ReadOnly`. The body is kept verbatim; see ./ddb-security-iam-awsmanpol.md for the policy names.
+- Corrected from the official docs: the source says "`ConsoleAccess` or `ReadOnly`"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ddb-security-iam.awsmanpol.html (retrieved 2026-12-02) lists the DynamoDB AWS managed policies as `DynamoDBReplicationServiceRolePolicy`, `AmazonDynamoDBFullAccess_v2` and `AmazonDynamoDBReadOnlyAccess` (no policy named `ConsoleAccess` or `ReadOnly`), and https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/using-identity-based-policies.html (retrieved 2026-12-02) describes `AmazonDynamoDBReadOnlyAccess` and `AmazonDynamoDBFullAccess` (replaced by `AmazonDynamoDBFullAccess_v2`) as granting read-only and full access "through the AWS Management Console". See ./ddb-security-iam-awsmanpol.md.
 
 ## Related
 
