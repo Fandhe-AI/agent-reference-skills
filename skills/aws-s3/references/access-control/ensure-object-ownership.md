@@ -37,60 +37,11 @@ The following example IAM policy denies the `s3:CreateBucket` permission for a s
 }
 ```
 
-### Requiring the bucket-owner-full-control canned ACL for Amazon S3 `PUT` operations (bucket owner preferred)
-
-With the Bucket owner preferred setting for Object Ownership, you, as the bucket owner, own and have full control over new objects that other accounts write to your bucket with the `bucket-owner-full-control` canned ACL. However, if other accounts write objects to your bucket without the `bucket-owner-full-control` canned ACL, the object writer maintains full control access. You, as the bucket owner, can implement a bucket policy that allows writes only if they specify the `bucket-owner-full-control` canned ACL.
-
-> [!NOTE]
-> If you have ACLs disabled with the Bucket owner enforced setting, you, as the bucket owner, automatically own and have full control over all the objects in your bucket. You don't need to use this section to update your bucket policy to enforce object ownership for the bucket owner.
-
-The following bucket policy specifies that account {{`111122223333`}} can upload objects to {{`amzn-s3-demo-bucket`}} only when the object's ACL is set to `bucket-owner-full-control`. Be sure to replace {{`111122223333`}} with your account and {{`amzn-s3-demo-bucket`}} with the name of your bucket.
-
-#### JSON
-
-****  
-
-```json
-{
-   "Version":"2012-10-17",
-   "Statement": [
-      {
-         "Sid": "OnlyAllowWritesToMyBucketWithBucketOwnerFullControl",
-         "Effect": "Allow",
-         "Principal": {
-            "AWS": [
-               "arn:aws:iam::{{111122223333}}:user/{{ExampleUser}}"
-            ]
-         },
-         "Action": [
-            "s3:PutObject"
-         ],
-         "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-         "Condition": {
-            "StringEquals": {
-               "s3:x-amz-acl": "bucket-owner-full-control"
-            }
-         }
-      }
-   ]
-}
-```
-
-The following is an example copy operation that includes the `bucket-owner-full-control` canned ACL by using the AWS Command Line Interface (AWS CLI).
-
-```bash
-aws s3 cp {{file.txt}} s3://{{amzn-s3-demo-bucket}} --acl bucket-owner-full-control
-```
-
-> [!NOTE]
-> If clients need access to objects after uploading, you must grant additional permissions to the uploading account. For information about granting accounts access to your resources, see [Walkthroughs that use policies to manage access to your Amazon S3 resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access.html).
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
-- Omitted: the paragraph after the AWS CLI copy example that says the operation fails when the client does not include the `bucket-owner-full-control` canned ACL, and the `AccessDenied` error message that follows it, because the example bucket policy only allows `s3:PutObject` with the condition and does not deny requests without it; https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.html (retrieved 2026-12-02) shows that the same permission can be granted "through some other policy" and that "To avoid such permission loopholes, you can write a stricter access policy by adding explicit deny".
-- Caution: an upload that sends the `x-amz-acl` header on a bucket with ACLs enabled also needs the `s3:PutObjectAcl` permission for the uploading principal, granted in its IAM policy or in the bucket policy. The example policy grants only `s3:PutObject` as in the source; add `s3:PutObjectAcl` where your setup requires it.
+- Omitted: the section "Requiring the bucket-owner-full-control canned ACL for Amazon S3 `PUT` operations (bucket owner preferred)" (its text, Note, bucket policy, AWS CLI copy example, the paragraph that says the operation fails without the canned ACL, and the `AccessDenied` error message), because the bucket policy only allows `s3:PutObject` with an `s3:x-amz-acl` condition, and https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.html (retrieved 2026-12-02) shows that the same permission can be granted "through some other policy" and that "To avoid such permission loopholes, you can write a stricter access policy by adding explicit deny".
 - Caution: the first IAM policy example uses `"Resource": "*"` in a `Deny` statement (it denies `s3:CreateBucket` unless Bucket owner enforced is applied), so it is broad but restrictive; apply it as an IAM or Organizations policy only after checking which principals it affects.
 
 ## Related

@@ -269,73 +269,6 @@ For all other requests that required an ACL for authorization, migrate those ACL
 
 If you see that no requests required an ACL for authorization, you can proceed to disable ACLs. For more information about identifying requests, see [Using Amazon S3 server access logs to identify requests](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.html) and [Identifying Amazon S3 requests using CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-request-identification.html).
 
-### Review and update bucket policies that use ACL-related condition keys
-
-After you apply the Bucket owner enforced setting to disable ACLs, new objects can be uploaded to your bucket only if the request uses bucket owner full control ACLs or doesn't specify an ACL. Before disabling ACLs, review your bucket policy for ACL-related condition keys.
-
-If your bucket policy uses an ACL-related condition key to require the `bucket-owner-full-control` canned ACL (for example, `s3:x-amz-acl`), you don't need to update your bucket policy. The following bucket policy uses the `s3:x-amz-acl` to require the `bucket-owner-full-control` canned ACL for S3 `PutObject` requests. This policy *still* requires the object writer to specify the `bucket-owner-full-control` canned ACL. However, buckets with ACLs disabled still accept this ACL, so requests continue to succeed with no client-side changes required.
-
-#### JSON
-
-****  
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "OnlyAllowWritesToMyBucketWithBucketOwnerFullControl",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": [
-                    "arn:aws:iam::{{111122223333}}:user/{{ExampleUser}}"
-                ]
-            },
-            "Action": [
-                "s3:PutObject"
-            ],
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-            "Condition": {
-                "StringEquals": {
-                    "s3:x-amz-acl": "bucket-owner-full-control"
-                }
-            }
-        }
-    ]
-}
-```
-
-However, if your bucket policy uses an ACL-related condition key that requires a different ACL, you must remove this condition key. This example bucket policy requires the `public-read` ACL for S3 `PutObject` requests and therefore must be updated before disabling ACLs. 
-
-#### JSON
-
-****  
-
-```json
-{
-    "Version":"2012-10-17",
-    "Statement": [
-        {
-            "Sid": "Only allow writes to my bucket with public read access",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": [
-                    "arn:aws:iam::{{111122223333}}:user/{{ExampleUser}}"                ]
-            },
-            "Action": [
-                "s3:PutObject"
-            ],
-            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
-            "Condition": {
-                "StringEquals": {
-                    "s3:x-amz-acl": "public-read"
-                }
-            }
-        }
-    ]
-}
-```
-
 ### Example use cases
 
 The following examples show you how to migrate ACL permissions to bucket policies for specific use cases.
@@ -580,14 +513,14 @@ The following example shows the bucket ACL permissions that grant permissions to
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-ownership-migrating-acls-prerequisites.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: the `s3:x-amz-acl` condition examples that grant only `s3:PutObject` follow the source. A `PutObject` request that carries an ACL header on a bucket with ACLs enabled also needs `s3:PutObjectAcl` for the uploading principal (IAM policy or bucket policy); add it where your setup requires it.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Adapted from the official docs: in the `put-bucket-policy` example of "Using the AWS CLI to review and migrate ACL permissions", the `Resource` array was not closed; the missing `]` was added. In the S3 server access logging example, `policy.json:` was followed by a duplicated opening brace `{`; one was removed.
 - Caution: in the examples that put a bucket policy, the lines after `policy.json:` are the content of the policy file, not shell commands; save them to a file and pass it with `--policy file://policy.json`. The source writes them in the same code block as the command.
-- Caution: this page contains intentionally public or broad examples as in the source: a bucket ACL that grants `READ` to the `AllUsers` group, a `PublicReadGetObject` bucket policy with `"Principal": "*"`, an example policy that requires the `public-read` ACL, and an ElastiCache backup export ACL. Use them only to migrate permissions that you already grant, never as a starting point for new public access.
+- Caution: this page contains intentionally public or broad examples as in the source: a bucket ACL that grants `READ` to the `AllUsers` group, a `PublicReadGetObject` bucket policy with `"Principal": "*"`, and an ElastiCache backup export ACL. Use them only to migrate permissions that you already grant, never as a starting point for new public access.
 - Caution: `aws s3api put-bucket-acl --acl private` replaces all existing grants of the bucket ACL; run it only after the ACL permissions have been migrated to a bucket policy, as the steps in the source do.
 - The canonical user ID `540804c33a284a299d2547575ce1010f2312ef3da9b3a053c8bc45bf233e4353` in the ElastiCache (Redis OSS) example is a published value of the source page, not a credential.
 - Omitted: the first sentence of the introduction, which says that a bucket access control list (ACL) defines permissions for individual objects within an S3 bucket, because https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html (retrieved 2026-12-02) shows that a bucket ACL grants permissions on the bucket (for example, `READ` "Allows grantee to list the objects in the bucket") and that object permissions are granted in the object ACL.
+- Omitted: the section "Review and update bucket policies that use ACL-related condition keys" (its text, the two bucket policies that allow `s3:PutObject` only with an `s3:x-amz-acl` condition, and the paragraph that starts "However, if your bucket policy uses an ACL-related condition key"), because it says that such a policy requires the object writer to specify the ACL, while https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-condition-keys.html (retrieved 2026-12-02) shows that the same permission can be granted "through some other policy" and that "To avoid such permission loopholes, you can write a stricter access policy by adding explicit deny".
 
 ## Related
 
