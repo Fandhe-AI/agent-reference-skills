@@ -101,7 +101,7 @@ The following examples show you how to block or unblock SSE-C encryption writes 
 
 **Example - PutBucketEncryption request setting the default encryption configuration to SSE-S3 and blocking SSE-C**
 
-```
+```python
 s3 = boto3.client("s3")
 s3.put_bucket_encryption(
     Bucket="amzn-s3-demo-bucket",
@@ -120,7 +120,7 @@ s3.put_bucket_encryption(
 
 **Example - PutBucketEncryption request setting the default encryption configuration to SSE-S3 and unblocking SSE-C**
 
-```
+```python
 s3 = boto3.client("s3")
 s3.put_bucket_encryption(
     Bucket="amzn-s3-demo-bucket",

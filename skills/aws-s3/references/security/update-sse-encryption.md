@@ -133,7 +133,7 @@ You can use the AWS SDKs to update encryption for an object. For more informatio
 **Example**  
 The following AWS SDK for Python (Boto3) example shows how to update the encryption type to SSE-KMS for an object in a general purpose bucket.  
 
-```
+```python
 response = client.update_object_encryption(
     Bucket='string',
     Key='string',

@@ -18,7 +18,7 @@ The specific configuration depends on your client library and programming langua
 
    The following AWS CLI command lists recent `ListBuckets` events with their key exchange. Replace the Region with the Region of your S3 client, and the start time with a time shortly before your test.
 
-   ```
+   ```bash
    aws cloudtrail lookup-events \
        --region us-east-2 \
        --lookup-attributes AttributeKey=EventName,AttributeValue=ListBuckets \
@@ -29,7 +29,7 @@ The specific configuration depends on your client library and programming langua
 
    Example output:
 
-   ```
+   ```json
    {"eventTime":"2026-11-17T14:28:24Z","userAgent":"aws-cli/2.40.1 ...","keyExchange":"X25519MLKEM768"}
    ```
 
