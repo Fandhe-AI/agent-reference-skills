@@ -384,7 +384,7 @@ exports.handler = (event, context, callback) => {
      */
 
     /* Parse request querystring to get javascript object */
-    const params = querystring.parse(request.querystring);
+    const params = querystring.parse(request.querystring, null, null, { maxKeys: 0 });
 
     const authValue = params.auth;
     if (typeof authValue !== 'string' || authValue === '' || /[\x00-\x1f\x7f]/.test(authValue)) {
@@ -424,7 +424,7 @@ def lambda_handler(event, context):
 
     # Parse request querystring to get dictionary/json
     parsed = parse_qs(request['querystring'], keep_blank_values=True)
-    params = {k : v[0] for k, v in parsed.items()}
+    params = dict(parsed)
 
     authValues = parsed.get('auth', [])
     if len(authValues) != 1 or authValues[0] == '' or any(ord(c) < 0x20 or ord(c) == 0x7f for c in authValues[0]):
@@ -436,7 +436,7 @@ def lambda_handler(event, context):
     del params['auth']
 
     # Update request querystring
-    request['querystring'] = urlencode(params)
+    request['querystring'] = urlencode(params, doseq=True)
 
     return request
 ```
@@ -474,7 +474,7 @@ exports.handler = (event, context, callback) => {
     console.log('Query String: ', request.querystring);
 
     /* Parse request query string to get javascript object */
-    const params = querystring.parse(request.querystring.toLowerCase());
+    const params = querystring.parse(request.querystring.toLowerCase(), null, null, { maxKeys: 0 });
     const sortedParams = {};
 
     /* Sort param keys */
@@ -512,13 +512,13 @@ def lambda_handler(event, context):
     print("Query string: ", request["querystring"])
 
     # Parse request query string to get js object
-    params = {k : v[0] for k, v in parse_qs(request['querystring'].lower()).items()}
+    params = parse_qs(request['querystring'].lower(), keep_blank_values=True)
 
     # Sort param keys
     sortedParams = sorted(params.items(), key=lambda x: x[0])
 
     # Update request querystring with normalized
-    request['querystring'] = urlencode(sortedParams)
+    request['querystring'] = urlencode(sortedParams, doseq=True)
     
     return request
 ```
@@ -1239,6 +1239,7 @@ exports.handler = (event, context, callback) => {
 - Adapted from the official docs: the "Redirect unauthenticated users to a sign-in page" examples (Node.js and Python) split each cookie at the first `=`, skip cookies without `=`, and pass the request through only when `validateSession(...)` accepts the `session-id` value; `validateSession` returns `false` for every value (fail closed) and must be replaced with a check against your own session store. The source only checked that a `session-id` cookie exists.
 - Adapted from the official docs: in the "Add a header based on a query string parameter" examples, a request without exactly one non-empty `auth` parameter free of control characters gets a `400` response (the source added `undefined` or an array as the header value in Node.js, and raised `KeyError` in Python).
 - Adapted from the official docs: in the "change from a custom origin to an Amazon S3 origin" examples, `authMethod` is `'none'` instead of `'origin-access-identity'`, because the event structure page requires a `region` for `origin-access-identity` and the examples set `region` to an empty string.
+- Adapted from the official docs: the query string examples that rewrite `request.querystring` parse all parameters (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default) and the Python versions keep repeated and blank values (`keep_blank_values=True`, `urlencode(..., doseq=True)`).
 - Adapted from the official docs: the Node.js "Override a response header" example uses `exports.handler` instead of `export const handler`, to match the CommonJS format of the other examples and the `index.js` instruction at the top of the page.
 - Adapted from the official docs: `<!DOCTYPE html>` replaces `<\!DOCTYPE html>` (backslash escape left by the Markdown twin) in the two "Serve static content" examples.
 - The example code is split in two pages for size: this page covers the examples up to the Node.js version of "Use an origin request trigger to change the origin domain name based on the country header"; the rest is on the next page.

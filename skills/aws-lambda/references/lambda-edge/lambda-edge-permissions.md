@@ -115,7 +115,7 @@ This service-linked role allows CloudFront to push log files into CloudWatch so 
 The AWSServiceRoleForCloudFrontLogger service-linked role trusts the `logger.cloudfront.amazonaws.com` service to assume the role.
 
 The role permissions policy allows Lambda@Edge to complete the following actions on the specified `arn:aws:logs:*:*:log-group:/aws/cloudfront/*` resource:
-- `logs:CreateLogGroup` ``
+- `logs:CreateLogGroup`
 - `logs:CreateLogStream`
 - `logs:PutLogEvents`
 
@@ -176,7 +176,7 @@ CloudFront supports using service-linked roles for Lambda@Edge in the following 
 - Mechanical change (MD051): the in-page fragment links (`#lambda-edge-permissions-required`, `#lambda-edge-permissions-function-execution`, `#using-service-linked-roles-lambda-edge`) were made absolute URLs of this page (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-edge-permissions.html#<fragment>); the wording is unchanged.
 - Mechanical change (MD030): list items written with two spaces after the list marker use one space; the wording is unchanged.
 - Caution: the trust policy of the execution role lists `lambda.amazonaws.com` and `edgelambda.amazonaws.com` as service principals and is added under the **Trust Relationship** tab; the page says not to add it under the **Permissions** tab.
-- Caution: the empty code span after `logs:CreateLogGroup` in the permissions list of the CloudFront logger role is in the source page.
+- Caution: the source page's permissions list of the CloudFront logger role shows an empty code span after `logs:CreateLogGroup`; it is omitted here.
 
 ## Related
 

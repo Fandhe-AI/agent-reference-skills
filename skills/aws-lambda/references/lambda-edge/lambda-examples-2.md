@@ -199,7 +199,7 @@ exports.handler = (event, context, callback) => {
         const body = Buffer.from(request.body.data, 'base64').toString();
  
         /* HTML forms send the data in query string format. Parse it. */
-        const params = querystring.parse(body);
+        const params = querystring.parse(body, null, null, { maxKeys: 0 });
  
         /* For demonstration purposes, we only log the form fields here.
          * You can put your custom logic here. For example, you can store the 
@@ -247,7 +247,7 @@ def lambda_handler(event, context):
         body = base64.b64decode(request['body']['data'])
 
         # HTML forms send the data in query string format. Parse it
-        params = {k: v[0] for k, v in parse_qs(body).items()}
+        params = parse_qs(body, keep_blank_values=True)
 
         '''
         For demonstration purposes, we only log the form fields here.
@@ -314,7 +314,7 @@ function getUpdatedBody(request) {
     const body = Buffer.from(request.body.data, 'base64').toString();
 
     /* HTML forms send data in query string format. Parse it. */
-    const params = querystring.parse(body);
+    const params = querystring.parse(body, null, null, { maxKeys: 0 });
 
     /* For demonstration purposes, we're adding one more param.
      *
@@ -369,14 +369,14 @@ def getUpdatedBody(request):
     body = base64.b64decode(request['body']['data'])
 
     # HTML forms send data in query string format. Parse it
-    params = {k: v[0] for k, v in parse_qs(body).items()}
+    params = parse_qs(body, keep_blank_values=True)
 
     # For demonstration purposes, we're adding one more param
 
     # You can put your custom logic here. For example, you can truncate long
     # bodies from malicious requests
     params['new-param-name'] = 'new-param-value'
-    return urlencode(params)
+    return urlencode(params, doseq=True)
 ```
 
 ## Notes
@@ -385,6 +385,7 @@ def getUpdatedBody(request):
 - Adapted from the official docs: in the four "update the error status code" examples (200 and 302, Node.js and Python) `status` is a string (`'200'`, `'302'`) instead of a number, as in the Lambda@Edge event structure.
 - Omitted: the **Topics** link list (page navigation).
 - Adapted from the official docs: in the "modify an HTML form" examples, a body with `inputTruncated` set, or a replacement body over the size limit (40 KB viewer request / 1 MB origin request), gets a `413` response instead of being sent to the origin.
+- Adapted from the official docs: the form-body examples parse with all fields (Node.js `maxKeys: 0`, because `querystring.parse` stops after 1,000 parameters by default and the rest of the body would be dropped), and the Python examples keep every value of a repeated field and blank values (`parse_qs(..., keep_blank_values=True)`, `urlencode(..., doseq=True)`).
 - Caution: the "Use a request trigger to read an HTML form" examples write the submitted form values to the function log (`console.log` / `print`), which the source labels as demonstration only; real form fields can contain personal data, so do not log them as is.
 - The example code is split in two pages for size: this page starts with the Python version of "Use an origin request trigger to change the origin domain name based on the country header" (the Node.js version and the earlier examples are on the previous page).
 
