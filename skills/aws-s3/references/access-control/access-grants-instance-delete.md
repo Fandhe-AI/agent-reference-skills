@@ -42,12 +42,14 @@ To use the following example command, replace the `{{user input placeholders}}` 
 
 **Example – Delete an S3 Access Grants instance**
 
+Adapted (not in the official docs): the last option has no trailing `\`.
+
 ```
 aws s3control delete-access-grants-instance \
 --account-id {{111122223333}} \
 --profile {{access-grants-profile}} \
 --region {{us-east-2}} \
---endpoint-url https://s3-control.{{us-east-2}}.amazonaws.com \
+--endpoint-url https://s3-control.{{us-east-2}}.amazonaws.com
 
  // No response body
 ```
@@ -59,6 +61,7 @@ For information about the Amazon S3 REST API support for deleting an S3 Access G
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-delete.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-delete.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted (not in the official docs): the `\` at the end of the last line of the `delete-access-grants-instance` example is removed so that the shell does not wait for another line.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `delete-access-grants-instance` example permanently deletes the S3 Access Grants instance; keep the `--account-id` target when adapting it.
 

@@ -129,25 +129,6 @@ aws s3control create-access-grant \
 --grantee GranteeType={{IAM}},GranteeIdentifier=arn:aws:iam::{{111122223333}}:{{user}}/{{data-consumer-3}}
 ```
 
-**Example Create an access grant response**
-
-```
-{"CreatedAt": "2023-05-31T18:41:34.663000+00:00",
-    "AccessGrantId": "{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}}",
-    "AccessGrantArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/grant/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE11111}}",
-    "Grantee": {
-        "GranteeType": "IAM",
-        "GranteeIdentifier": "arn:aws:iam::{{111122223333}}:user/data-consumer-3"
-    },
-    "AccessGrantsLocationId": "{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}",
-    "AccessGrantsLocationConfiguration": {
-        "S3SubPrefix": "prefixB*"
-    },
-    "GrantScope": "s3://amzn-s3-demo-bucket/prefix*",
-    "Permission": "READ"
-}
-```
-
 **Example Create an access grant for a directory user by name**
 The grantee type is `DIRECTORY_USER` and the grantee identifier is the name that your IdP sends for the user. For a group, use `DIRECTORY_GROUP` and the group name.
 
@@ -187,13 +168,15 @@ aws identitystore list-groups --identity-store-id {{d-1a2b3c4d1234}}
 **Example Create an access grant for a directory user or group by IAM Identity Center ID**
 This command is similar to creating a grant for IAM users or roles, except the grantee type is `DIRECTORY_USER` or `DIRECTORY_GROUP`, and the grantee identifier is the IAM Identity Center ID for the directory user or group.
 
+Adapted (not in the official docs): the last line has no trailing `\`.
+
 ```
 aws s3control create-access-grant \
 --account-id {{111122223333}} \
 --access-grants-location-id {{default}} \
 --access-grants-location-configuration {{S3SubPrefix="{{amzn-s3-demo-bucket}}/rafael/*}}" \
 --permission {{READWRITE}} \
---grantee GranteeType={{DIRECTORY_USER}},GranteeIdentifier={{83d43802-00b1-7054-db02-f1d683aacba5}} \
+--grantee GranteeType={{DIRECTORY_USER}},GranteeIdentifier={{83d43802-00b1-7054-db02-f1d683aacba5}}
 ```
 
 ### Using the REST API
@@ -217,6 +200,8 @@ You can grant access to a bucket, a prefix, or an object. A prefix in Amazon S3 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-create.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the "Create an access grant response" example, because it returns `"S3SubPrefix": "prefixB*"` with `"GrantScope": "s3://amzn-s3-demo-bucket/prefix*"`; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states that the grant scope "is the result of appending the subprefix to the location scope of the registered location", the two values do not match, and the example does not show the location scope.
+- Adapted (not in the official docs): the `\` at the end of the last line of the "Create an access grant for a directory user or group by IAM Identity Center ID" example is removed so that the shell does not wait for another line.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Working with grants in S3 Access Grants" (decision 2026-12-02).
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.

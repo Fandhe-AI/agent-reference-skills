@@ -203,26 +203,16 @@ Create a file named `grant.json` that contains the following content. To use thi
 
 Run the following example command. To use this command, replace `{{111122223333}}` with your account ID, and `{{1234567890abcdef}}` and `{{abcd1234a1b2c3d}}` with the IDs in your application ARN.
 
-Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
+Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page, and the last line has no trailing `\`.
 
 ```
 aws sso-admin put-application-grant \
   --application-arn "arn:aws:sso::{{123456789012}}:application/ssoins-{{1234567890abcdef}}/apl-{{abcd1234a1b2c3d}}" \
   --grant-type "urn:ietf:params:oauth:grant-type:jwt-bearer" \
-  --grant file://{{./grant.json}} \
+  --grant file://{{./grant.json}}
 ```
 
 This command sets the trusted token issuer with configuration settings to trust the audience in the `grant.json` file and link this audience with the application created in the first step for exchanging tokens of the type `jwt-bearer`. The string `urn:ietf:params:oauth:grant-type:jwt-bearer` is not an arbitrary string. It is a registered namespace in OAuth JSON Web Token (JWT) assertion profiles. You can find more information about this namespace in [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523).
-
-Next, use the following command to set up which scopes the trusted token issuer will include when exchanging `IdToken` values from your identity provider. For S3 Access Grants, the value for the `--scope` parameter is `s3:access_grants:read_write`.
-
-Adapted (not in the official docs): the instance ID prefix `ssoins-` appears once, as in the other IAM Identity Center ARNs on this page.
-
-```
-aws sso-admin put-application-access-scope \
-  --application-arn "arn:aws:sso::{{111122223333}}:application/ssoins-{{111122223333abcdef/apl-abcd1234a1b2c3d}}" \
-  --scope "s3:access_grants:read_write"
-```
 
 The last step is to attach a resource policy to the IAM Identity Center application. This policy will allow your application IAM role to make requests to the API operation `sso-oauth:CreateTokenWithIAM` and receive the `IdToken` values from IAM Identity Center.
 
@@ -393,6 +383,8 @@ The following excerpt shows the `userIdentity` element of an event for a request
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Omitted: the `put-application-access-scope` command and the paragraph that introduces it, because its `--application-arn` (`arn:aws:sso::{{111122223333}}:application/ssoins-ssoins-{{111122223333abcdef/apl-abcd1234a1b2c3d}}`) differs in account and instance ID from the application ARN that `create-application` returns on this page and that the other commands use, and the example itself does not show which value is correct.
+- Adapted (not in the official docs): the `\` at the end of the last line of the `put-application-grant` example is removed so that the shell does not wait for another line.
 - Corrected from the official docs: the source says "New IAM Identity Center instances use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). They work with S3 Access Grants without any extra setup. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `CreateAccessGrantsInstance` `IdentityCenterArn` "IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association." and for `CreateAccessGrant` `Grantee` "If your instance uses the legacy experience, associate it with your S3 Access Grants instance."; the replacement text is taken from those sentences.
 - Corrected from the official docs: the source says "New IAM Identity Center instances are opted in. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `CreateAccessGrantsInstance` `IdentityCenterArn` "IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association." and for `CreateAccessGrant` `Grantee` "If your instance uses the legacy experience, associate it with your S3 Access Grants instance."; the replacement text is taken from those sentences.
 - Corrected from the official docs: the source says "the credentials are limited to the most restrictive grant."; the S3 Control API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json, commit `5f67801665323ce243c208079783ed895324e99a` of 2026-11-30; this skill's `references/api/s3-control/`) states for `GetDataAccess` "If more than one grant matches, S3 Access Grants returns credentials for the grant whose location most closely matches the requested target. If two grants match the target equally closely, a user grant takes priority over a group grant. A group grant takes priority over an attribute grant, and an attribute grant over an IAM grant."
