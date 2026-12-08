@@ -41,7 +41,7 @@ Common configuration errors include having the wrong URL for the Amazon S3 bucke
 In order to validate source S3 objects, take the following steps.
 
 1. Validate the data format and compression type
-   - Make sure that all matching Amazon S3 objects under the specified prefix have the same format (DYNAMODB\_JSON, DYNAMODB\_ION, CSV)
+   - Make sure that all matching Amazon S3 objects under the specified prefix have the same format (DYNAMODB\_JSON, ION, CSV)
    - Make sure that all matching Amazon S3 objects under the specified prefix are compressed the same way (GZIP, ZSTD, NONE)
 
 > [!NOTE]
@@ -65,7 +65,7 @@ Example output:
 
 Adapted (not in the official docs): replaced the real-looking account ID `531234567890` with the placeholder `111122223333`.
 
-```json
+```
 aws dynamodb describe-import --import-arn "arn:aws:dynamodb:us-east-1:111122223333:table/target-table/import/01658528578619-c4d4e311"
 {
     "ImportTableDescription": {
@@ -137,7 +137,7 @@ This import will fail due to item validation error because of the missing primar
 
 Example CloudWatch error log:
 
-Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`; quoted the endpoint variable as `"${ENDPOINT}"`.
+Adapted (not in the official docs): replaced the em dash written before each option name in the source with two hyphens (`--`); replaced the real-looking account ID `531234567890` with the placeholder `111122223333`.
 
 ```
 aws logs get-log-events --log-group-name /aws-dynamodb/imports --log-stream-name 01658528578619-c4d4e311/error
@@ -240,6 +240,7 @@ To fix this error, make sure that the source Amazon S3 bucket exists and then re
 - The sample outputs are the source's own examples; `FailureMessage` values are shortened by the source with `...` where it does so.
 - Corrected from the official docs: the source says "(ServiceQuotas.html)"; the relative link target was written as an absolute link with the guide base URL, because a relative .html link does not resolve inside this skill.
 - Corrected from the official docs: the source says "(encryption.usagenotes.html#"; the relative link target was written as an absolute link with the guide base URL, because a relative .html link does not resolve inside this skill.
+- Corrected from the official docs: the source lists the `InputFormat` values as "DYNAMODB_JSON, DYNAMODB_ION, CSV"; the `ImportTable` API defines `DYNAMODB_JSON`, `ION` and `CSV`, so `DYNAMODB_ION` is written as `ION`.
 
 ## Related
 

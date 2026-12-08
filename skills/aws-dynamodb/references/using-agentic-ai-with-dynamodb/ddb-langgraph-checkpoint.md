@@ -203,8 +203,8 @@ If you enable Amazon S3 offloading, add the following statement to the policy:
 {
   "Effect": "Allow",
   "Action": [
-    "s3:GetBucketLifecycleConfiguration",
-    "s3:PutBucketLifecycleConfiguration"
+    "s3:GetLifecycleConfiguration",
+    "s3:PutLifecycleConfiguration"
   ],
   "Resource": "arn:aws:s3:::my-checkpoint-bucket"
 }
@@ -263,6 +263,7 @@ Common error scenarios:
 - The AWS CloudFormation template sets `DeletionPolicy: Retain` and `UpdateReplacePolicy: Retain`, so the table is kept when the stack is deleted.
 - The identity-based policy examples are scoped to one table and one bucket; `111122223333` is the page's own placeholder account ID.
 - Links to sections of the same page (`#fragment`) are written as links to the source page URL with the same fragment, because the fragment targets are not headings of this page.
+- Corrected from the official docs: the source lists `s3:GetBucketLifecycleConfiguration` / `s3:PutBucketLifecycleConfiguration`, which are API operation names rather than IAM actions; the IAM actions are `s3:GetLifecycleConfiguration` / `s3:PutLifecycleConfiguration`.
 
 ## Related
 

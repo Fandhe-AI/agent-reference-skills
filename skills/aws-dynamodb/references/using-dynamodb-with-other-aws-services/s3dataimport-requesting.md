@@ -21,6 +21,8 @@ You can import data from any Amazon S3 bucket you have permission to read from. 
 
 #### JSON
 
+Adapted (not in the official docs): the CloudWatch Logs `Resource` is written in the log group ARN form `log-group:/aws-dynamodb/imports:*` (the source wrote `log-group/aws-dynamodb/*`, which is not a valid ARN).
+
 ```json
 {
   "Version":"2012-10-17",
@@ -79,6 +81,8 @@ You can import data from any Amazon S3 bucket you have permission to read from. 
 When starting an import on an Amazon S3 bucket source that is owned by another account, make sure that the role or user has access to the Amazon S3 objects. You can check that by executing an Amazon S3 `GetObject` command and using the credentials. When using the API, the Amazon S3 bucket owner parameter defaults to the current user’s account ID. For cross account imports, make sure that this parameter is correctly populated with the bucket owner’s account ID. The following code is an example Amazon S3 bucket policy in the source account.
 
 ##### JSON
+
+Adapted (not in the official docs): added the bucket ARN `arn:aws:s3:::amzn-s3-demo-bucket` to `Resource` so that the bucket-level action `s3:ListBucket` takes effect.
 
 ```json
 {

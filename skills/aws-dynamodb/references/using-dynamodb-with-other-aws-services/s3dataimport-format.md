@@ -120,48 +120,9 @@ Items in an Ion file are delimited by newlines. Each line begins with an Ion ver
 > In the following example, we've formatted items from an Ion-formatted file on multiple lines to improve readability.
 
 ```ion
-$ion_1_0
-[
-  {
-    Item:{
-      Authors:$dynamodb_SS::["Author1","Author2"],
-      Dimensions:"8.5 x 11.0 x 1.5",
-      ISBN:"333-3333333333",
-      Id:103.,
-      InPublication:false,
-      PageCount:6d2,
-      Price:2d3,
-      ProductCategory:"Book",
-      Title:"Book 103 Title"
-    }
-  },
-  {
-    Item:{
-      Authors:$dynamodb_SS::["Author1","Author2"],
-      Dimensions:"8.5 x 11.0 x 1.5",
-      ISBN:"444-4444444444",
-      Id:104.,
-      InPublication:false,
-      PageCount:6d2,
-      Price:2d3,
-      ProductCategory:"Book",
-      Title:"Book 104 Title"
-    }
-  },
-  {
-    Item:{
-      Authors:$dynamodb_SS::["Author1","Author2"],
-      Dimensions:"8.5 x 11.0 x 1.5",
-      ISBN:"555-5555555555",
-      Id:105.,
-      InPublication:false,
-      PageCount:6d2,
-      Price:2d3,
-      ProductCategory:"Book",
-      Title:"Book 105 Title"
-    }
-  }
-]
+$ion_1_0 {Item:{Authors:$dynamodb_SS::["Author1","Author2"],Dimensions:"8.5 x 11.0 x 1.5",ISBN:"333-3333333333",Id:103.,InPublication:false,PageCount:6d2,Price:2d3,ProductCategory:"Book",Title:"Book 103 Title"}}
+$ion_1_0 {Item:{Authors:$dynamodb_SS::["Author1","Author2"],Dimensions:"8.5 x 11.0 x 1.5",ISBN:"444-4444444444",Id:104.,InPublication:false,PageCount:6d2,Price:2d3,ProductCategory:"Book",Title:"Book 104 Title"}}
+$ion_1_0 {Item:{Authors:$dynamodb_SS::["Author1","Author2"],Dimensions:"8.5 x 11.0 x 1.5",ISBN:"555-5555555555",Id:105.,InPublication:false,PageCount:6d2,Price:2d3,ProductCategory:"Book",Title:"Book 105 Title"}}
 ```
 
 ## Notes
@@ -169,6 +130,7 @@ $ion_1_0
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Format.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Format.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Omitted: the "Topics" link list of the source page (the category README and the Related list cover the pages).
 - The sample items of the DynamoDB JSON and Amazon Ion blocks are the source's own example data.
+- Corrected from the official docs: the source example wraps the items in one top-level Ion list separated by commas; this page says items are delimited by newlines, each line beginning with an Ion version marker, so each item is written as its own line with `$ion_1_0` (the multi-line source layout is collapsed to one line per item).
 
 ## Related
 
