@@ -43,7 +43,7 @@ Response:
 {
     "CreatedAt": "{{2023-05-31T18:41:34.663000+00:00}}",
     "AccessGrantId": "{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}",
-    "AccessGrantArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/grant-{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}",
+    "AccessGrantArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/grant/{{a1b2c3d4-5678-90ab-cdef-EXAMPLE22222}}",
     "Grantee": {
         "GranteeType": "{{IAM}}",
         "GranteeIdentifier": "arn:aws:iam::{{111122223333}}:user/{{data-consumer-3}}"
@@ -91,8 +91,7 @@ Response:
             "Permission": "{{READ}}",
             "AccessGrantsLocationId": "{{12414a34-ea2e-4ddf-b425-d0d4bfcacao0}}",
             "GrantScope": "s3://{{amzn-s3-demo-bucket/prefixB*}}"
-        },
-
+        }
     ]
 }
 ```
@@ -106,6 +105,7 @@ You can use Amazon S3 API operations to view the details of an access grant and 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-grant-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `get-access-grant` response ARN uses `access-grants/default/grant/<ID>` (the Service Authorization Reference form), and the trailing comma in the `list-access-grants` response is removed.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

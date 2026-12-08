@@ -47,7 +47,7 @@ aws s3control delete-access-grants-instance \
 --account-id {{111122223333}} \
 --profile {{access-grants-profile}} \
 --region {{us-east-2}} \
---endpoint-url https://s3-control.{{us-east-2}}.amazonaws.com \
+--endpoint-url https://s3-control.{{us-east-2}}.amazonaws.com
 
  // No response body
 ```

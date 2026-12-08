@@ -64,18 +64,18 @@ Response:
     "CreatedAt": "{{2023-05-31T18:23:48.107000+00:00}}",
     "AccessGrantsLocationId": "default",
     "AccessGrantsLocationArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/location/default",
-    "LocationScope": "s3://"
+    "LocationScope": "s3://",
     "IAMRoleArn": "arn:aws:iam::{{111122223333}}:role/{{accessGrantsTestRole}}"
-     },
+  },
   {
     "CreatedAt": "{{2023-05-31T18:23:48.107000+00:00}}",
     "AccessGrantsLocationId": "{{635f1139-1af2-4e43-8131-a4de006eb456}}",
     "AccessGrantsLocationArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default/location/{{635f1139-1af2-4e43-8131-a4de006eb888}}",
     "LocationScope": "s3://{{amzn-s3-demo-bucket/prefixA*}}",
     "IAMRoleArn": "arn:aws:iam::{{111122223333}}:role/{{accessGrantsTestRole}}"
-     }
-   ]
   }
+  ]
+}
 ```
 
 ### Using the REST API
@@ -87,6 +87,7 @@ For information about the Amazon S3 REST API support for getting the details of 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-location-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `list-access-grants-locations` response example is made valid JSON (missing comma after `LocationScope`, brace nesting).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

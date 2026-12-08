@@ -105,31 +105,18 @@ To add or update the S3 Access Grants instance resource policy, use the followin
 **Example Add or update the S3 Access Grants instance resource policy**
 
 ```
-	aws s3control put-access-grants-instance-resource-policy \
-	--account-id {{111122223333}} \
-	--policy file://resourcePolicy.json \
-	--region {{us-east-2}}
-	{
-		"Policy": "{\n
-		  \"Version\": \"2012-10-17\",\n
-		  \"Statement\": [{\n
-			\"Effect\": \"Allow\",\n
-			\"Principal\": {\n
-			  \"AWS\": \"{{444455556666}}\"\n
-			},\n
-			\"Action\": [\n
-			  \"s3:ListAccessGrants\",\n
-			  \"s3:ListAccessGrantsLocations\",\n
-			  \"s3:GetDataAccess\",\n
-			  \"s3:GetAccessGrantsInstanceForPrefix\",\n
-			  \"s3:ListCallerAccessGrants"\n
-			],\n
-			\"Resource\": \"arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"\n
-		   }\n
-		  ]\n
-		  }\n",
-		"CreatedAt": "2023-06-16T00:07:47.473000+00:00"
-	}
+aws s3control put-access-grants-instance-resource-policy \
+--account-id {{111122223333}} \
+--policy file://resourcePolicy.json \
+--region {{us-east-2}}
+```
+Response:
+
+```
+{
+    "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"{{444455556666}}\"},\"Action\":[\"s3:ListAccessGrants\",\"s3:ListAccessGrantsLocations\",\"s3:GetDataAccess\",\"s3:GetAccessGrantsInstanceForPrefix\",\"s3:ListCallerAccessGrants\"],\"Resource\":\"arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"}]}",
+    "CreatedAt": "2023-06-16T00:07:47.473000+00:00"
+}
 ```
 
 **Example Get an S3 Access Grants resource policy**
@@ -140,11 +127,13 @@ To get an S3 Access Grants resource policy, use the following example command. T
 aws s3control get-access-grants-instance-resource-policy \
 --account-id {{111122223333}} \
 --region {{us-east-2}}
+```
+Response:
 
+```
 {
-"Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::{{111122223333}}:root\"},\"Action\":[\"s3:ListAccessGrants\",\"s3:ListAccessGrantsLocations\",\"s3:GetDataAccess\",\"s3:GetAccessGrantsInstanceForPrefix\",\"s3:ListCallerAccessGrants\"],\"Resource\":\"arn:aws:
-s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"}]}",
-"CreatedAt": "2023-06-16T00:07:47.473000+00:00"
+    "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::{{111122223333}}:root\"},\"Action\":[\"s3:ListAccessGrants\",\"s3:ListAccessGrantsLocations\",\"s3:GetDataAccess\",\"s3:GetAccessGrantsInstanceForPrefix\",\"s3:ListCallerAccessGrants\"],\"Resource\":\"arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default\"}]}",
+    "CreatedAt": "2023-06-16T00:07:47.473000+00:00"
 }
 ```
 
@@ -240,7 +229,7 @@ The following is an example CLI command for creating an access grant for an iden
 aws s3control create-access-grant \
 --account-id {{111122223333}} \
 --access-grants-location-id default \
---access-grants-location-configuration S3SubPrefix={{prefixA*}} \
+--access-grants-location-configuration S3SubPrefix={{amzn-s3-demo-bucket/prefixA*}} \
 --permission READ \
 --grantee GranteeType=IAM,GranteeIdentifier=arn:aws:iam::{{444455556666}}:{{role/data-consumer-1}}
 ```
@@ -290,6 +279,7 @@ The following example resource policy shares the S3 Access Grants instance in ac
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-cross-accounts.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-cross-accounts.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the command and its response are separated and made valid JSON; the `S3SubPrefix` example for the `default` location includes the bucket name (`bucket/prefix*`).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `delete-access-grants-instance-resource-policy` example removes the resource policy of the S3 Access Grants instance, which ends the cross-account access it allows; keep the `--account-id` target when adapting it.
 

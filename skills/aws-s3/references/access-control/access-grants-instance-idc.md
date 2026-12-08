@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-inst
 
 ## Signature / Usage
 
-Most customers don't need to associate an AWS IAM Identity Center instance with their S3 Access Grants instance. New IAM Identity Center instances use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), so they work with S3 Access Grants without any extra setup. With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. Users who sign in through IAM federation don't need an association either. If you have an existing IAM Identity Center instance that isn't opted in yet, associate it with your S3 Access Grants instance until you opt in. For more information, see [S3 Access Grants and corporate directory identities](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html).
+Associate an AWS IAM Identity Center instance with your S3 Access Grants instance unless it has opted in to the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). A new IAM Identity Center instance uses the legacy experience until you explicitly opt in (CreateAccessGrantsInstance definition). With the simplified experience, IAM Identity Center adds the user's identity to each AWS session. Users who sign in through IAM federation don't need an association either. For more information, see [S3 Access Grants and corporate directory identities](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html).
 
 If your IAM Identity Center instance is opted in to the simplified experience for trusted identity propagation, you can disassociate it from your S3 Access Grants instance. Your existing grants that use IAM Identity Center user and group IDs continue to match. Application-scoped grants stop matching after the instance is opted in to the simplified experience. Before you disassociate, confirm that your users can still access their data.
 
@@ -79,6 +79,7 @@ For information about the Amazon S3 REST API support for managing the associatio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-idc.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-idc.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Per the CreateAccessGrantsInstance definition, a new IAM Identity Center instance uses the legacy experience until you explicitly opt in to the simplified experience; the statements that no association is needed were aligned (also in `access-grants-instance-create.md`, `access-grants-concepts.md`, `access-grants-directory-ids.md`).
 - Distance: this page uses IAM Identity Center to associate it with an S3 Access Grants instance; for GitHub OIDC see github-docs, for Anthropic organization administration see anthropic-admin-platform, and for OpenAI organization administration see openai-platform-ops.
 
 ## Related

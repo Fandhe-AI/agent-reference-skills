@@ -62,13 +62,14 @@ aws s3control create-access-point --name {{{{my-access-point}}}} \
 --bucket {{{{amzn-s3-demo-bucket}}}} \
 --account-id {{111122223333}} \
 --profile personal \
---tags [{Key={{key1}},Value={{value1}}},{Key={{key2}},Value={{value2}}}] \
+--tags '[{"Key":"{{key1}}","Value":"{{value1}}"},{"Key":"{{key2}}","Value":"{{value2}}"}]' \
 --region {{region}}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-create-tag.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-create-tag.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted: the `--tags` value is quoted JSON so that Bash does not brace-expand it.
 - Dropped languages: SDK for Java 2.x (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - In-page links of the form `#anchor` are kept as in the source; they point to section anchors of the original HTML page, which this skill does not reproduce, so they may not resolve here.
 <!-- markdownlint-disable-file MD051 -->

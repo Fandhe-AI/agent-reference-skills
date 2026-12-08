@@ -193,7 +193,7 @@ aws s3control create-access-grant \
 --access-grants-location-id {{default}} \
 --access-grants-location-configuration {{S3SubPrefix="{{amzn-s3-demo-bucket}}/rafael/*}}" \
 --permission {{READWRITE}} \
---grantee GranteeType={{DIRECTORY_USER}},GranteeIdentifier={{83d43802-00b1-7054-db02-f1d683aacba5}} \
+--grantee GranteeType={{DIRECTORY_USER}},GranteeIdentifier={{83d43802-00b1-7054-db02-f1d683aacba5}}
 ```
 
 ### Using the REST API

@@ -37,7 +37,7 @@ Response:
 
 ```
 {
-    "AccessGrantsInstanceArn": "arn:aws:s3:{{us-east-2}}: {{111122223333}}:access-grants/default",
+    "AccessGrantsInstanceArn": "arn:aws:s3:{{us-east-2}}:{{111122223333}}:access-grants/default",
     "AccessGrantsInstanceId": "default",
     "CreatedAt": "{{2023-05-31T17:54:07.893000+00:00}}"
 }
@@ -52,6 +52,7 @@ For information about the Amazon S3 REST API support for managing an S3 Access G
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-view.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-instance-view.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the whitespace between the Region and the account ID in the response ARN is removed.
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related
