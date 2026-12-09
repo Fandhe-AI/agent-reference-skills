@@ -59,7 +59,7 @@ The following figure shows a bucket that doesn't have a null version. In this ca
 
 Even in a versioning-suspended bucket, the bucket owner can permanently delete a specified version by including the version ID in the `DELETE` request, unless permissions for the `DELETE` request have been explicitly denied. For example, to deny deletion of any objects that have a `null` version ID, you must explicitly deny the `s3:DeleteObject` and `s3:DeleteObjectVersion` permissions.
 
-The following figure shows that deleting a specified object version permanently removes that version of the object. Only the bucket owner can delete a specified object version.
+The following figure shows that deleting a specified object version permanently removes that version of the object. Only a principal that is allowed `s3:DeleteObjectVersion` can delete a specified object version.
 
 ## Notes
 
@@ -70,6 +70,7 @@ The following figure shows that deleting a specified object version permanently 
 - Omitted: the **Topics** list of the page "Working with objects in a versioning-suspended bucket", which only links to the three pages merged here.
 - Omitted: the diagram images, because this skill does not keep images.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html (retrieved 2026-12-02): the source pages have no code, so the `delete-object` command with `--version-id` is borrowed from the page "Deleting object versions from a versioning-enabled bucket" of this skill, because the text says that you must include the object's `versionId` in the request to permanently delete it. The pages "Adding objects to versioning-suspended buckets" and "Retrieving objects from versioning-suspended buckets" have no related code in this skill, so they are merged here instead of getting pages of their own.
+- Corrected from the official docs: the source says "Only the bucket owner can delete"; https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html (retrieved 2026-12-01) shows that `s3:DeleteObjectVersion` "Grants permission to remove a specific version of an object", and https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) shows that to block users or accounts from deleting objects "you must deny them the `s3:DeleteObject`, `s3:DeleteObjectVersion`, and `s3:PutLifeCycleConfiguration` actions".
 - Corrected from the official docs: the source says "s3:DeleteObjectVersions"; https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html (retrieved 2026-12-01) shows s3:DeleteObjectVersion.
 - Caution: the borrowed command permanently deletes the object version named by `--version-id`. Because a delete marker has no content, a simple `DELETE` that replaces the `null` version with a delete marker also loses the content of that `null` version.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.

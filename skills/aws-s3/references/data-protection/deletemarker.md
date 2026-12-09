@@ -19,7 +19,7 @@ If you want to find out how many delete markers you have and what storage class 
 
 For more information about key names, see [Naming Amazon S3 objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html). For information about deleting a delete marker, see [Managing delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html). 
 
-Only Amazon S3 can create a delete marker, and it does so whenever you send a `DeleteObject` request on an object in a versioning-enabled or suspended bucket. The object specified in the `DELETE` request is not actually deleted. Instead, the delete marker becomes the current version of the object. The object's key name (or key) becomes the key of the delete marker. 
+Only Amazon S3 can create a delete marker, and it does so whenever you send a `DeleteObject` request on an object in a versioning-enabled or suspended bucket. In a versioning-enabled bucket, the object specified in the `DELETE` request is not actually deleted; in a versioning-suspended bucket, the operation removes the object that has a `null` version ID, if there is one. Instead, the delete marker becomes the current version of the object. The object's key name (or key) becomes the key of the delete marker. 
 
 When you get an object without specifying a `versionId` in your request, if its current version is a delete marker, Amazon S3 responds with the following:
 - A 404 (Not Found) error
@@ -55,6 +55,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/Managin
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
+- Corrected from the official docs: the source says "The object specified in the `DELETE` request is not actually deleted."; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) shows, in the `DeleteObject` documentation, "If bucket versioning is suspended, the operation removes the object that has a null `versionId`, if there is one, and inserts a delete marker that becomes the current version of the object."
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html (retrieved 2026-12-02): the source page has no code, so the `DELETE` request with a `versionId` that removes a delete marker is borrowed from the page "Managing delete markers" of this skill, because the page says that a `DELETE` call can be made on a delete marker.
 - Caution: the borrowed request removes the delete marker permanently.
 - Distance: this page is about delete markers in Amazon S3 versioning; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
