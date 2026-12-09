@@ -94,7 +94,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/replica
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the S3 RTC sentences separate the 99.99 percent performance figure from the 99.9 percent SLA commitment (as stated in the replication time control page).
+- Corrected from the official docs: the source says "minutes (backed by a service-level agreement)"; the comparison table on this page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html, retrieved 2026-12-02) states "Backed by SLA to replicate 99.9 percent of objects within 15 minutes", so the sentence reads "minutes; the service-level agreement (SLA) commits to 99.9 percent".
+- Corrected from the official docs: the source says "minutes (backed by a service-level agreement, or SLA)"; the same comparison table (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html, retrieved 2026-12-02) states "Backed by SLA to replicate 99.9 percent of objects within 15 minutes", so the sentence reads "minutes; the service-level agreement (SLA) commits to 99.9 percent".
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html (retrieved 2026-12-02): the page introduces replication in general, and the replication configuration XML structure is borrowed from the page "Replication configuration" of this skill.
 

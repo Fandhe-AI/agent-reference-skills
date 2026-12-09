@@ -104,6 +104,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the source says "`NonCurrentVersionExpiration`"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, api-models-aws commit `5f67801`, 2026-11-30) names the lifecycle rule member `NoncurrentVersionExpiration`.
+- Corrected from the official docs: the source says "`NonCurrentVersionTransition`"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, api-models-aws commit `5f67801`, 2026-11-30) names the shape `NoncurrentVersionTransition` (lifecycle rule member `NoncurrentVersionTransitions`).
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html (retrieved 2026-12-02): the page lists requirements for replication including the IAM role Amazon S3 assumes, and the trust policy is borrowed from the page "Setting up permissions for live replication" of this skill.
 

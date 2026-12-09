@@ -344,7 +344,7 @@ If you don't add the `<AccessControlTranslation>` element to the replication con
 
 #### Enable S3 Replication Time Control
 
-You can enable S3 Replication Time Control (S3 RTC) in your replication configuration. S3 RTC replicates most objects in seconds and 99.99 percent of objects within 15 minutes. The service-level agreement (SLA) commits to 99.9 percent of objects within 15 minutes.
+You can enable S3 Replication Time Control (S3 RTC) in your replication configuration. S3 RTC replicates most objects in seconds and 99.99 percent of objects within 15 minutes; the service-level agreement (SLA) commits to 99.9 percent.
 
 Adapted (not in the official docs): the performance figure (99.99 percent) and the SLA commitment (99.9 percent, as stated on the Replication Time Control page) are stated separately.
 
@@ -512,7 +512,7 @@ You can specify a storage class for the object replicas as follows:
   </Rule>
 </ReplicationConfiguration>
 ```
-You can specify a storage class that Amazon S3 supports for replication. `FSX_OPENZFS` is not an accepted value when replicating objects.
+You can specify any storage class that Amazon S3 supports, except `FSX_OPENZFS`.
 
 **Example 2: Replication configuration with 2 rules**
 
@@ -639,7 +639,9 @@ For backward compatibility, Amazon S3 continues to support the XML V1 replicatio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the XML examples fix the missing `</And>`, the `Metrics` / `ReplicationTime` placement (inside `Destination`), the doubled `Tag` nesting, the duplicate `Status` elements and the `string` placeholder for `DeleteMarkerReplication` `Status`; the destination storage class sentence excludes `FSX_OPENZFS`, which the S3 API model (`Destination.StorageClass`) states is not accepted when replicating objects; the RTC sentence separates the 99.99 percent performance figure from the 99.9 percent SLA.
+- Adapted from the official docs: the XML examples fix the missing `</And>`, the `Metrics` / `ReplicationTime` placement (inside `Destination`), the doubled `Tag` nesting, the duplicate `Status` elements and the `string` placeholder for `DeleteMarkerReplication` `Status`.
+- Corrected from the official docs: the source says "any storage class that Amazon S3 supports"; the S3 API model (`Destination.StorageClass`, https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, api-models-aws commit `5f67801`, 2026-11-30) states "`FSX_OPENZFS` is not an accepted value when replicating objects", so the sentence reads "any storage class that Amazon S3 supports, except `FSX_OPENZFS`".
+- Corrected from the official docs: the source says "minutes (backed by a service-level agreement)."; the comparison table of https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html (retrieved 2026-12-02) states "Backed by SLA to replicate 99.9 percent of objects within 15 minutes", so the sentence reads "minutes; the service-level agreement (SLA) commits to 99.9 percent."
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 
 ## Related
