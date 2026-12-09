@@ -118,7 +118,7 @@ Date: Sat, 19 Nov 2011 00:46:47 GMT
 |  Name  |  Description  |  Required |
 | --- | --- | --- |
 |  TableName  | The name of the table to update. <br />Type: String  |  Yes  |
-|  ProvisionedThroughput  | New throughput for the specified table, consisting of values for `ReadCapacityUnits` and `WriteCapacityUnits`. See [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Array  | Yes |
+|  ProvisionedThroughput  | New throughput for the specified table, consisting of values for `ReadCapacityUnits` and `WriteCapacityUnits`. See [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Map  | Yes |
 | ProvisionedThroughput :ReadCapacityUnits | Sets the minimum number of consistent `ReadCapacityUnits` consumed per second for the specified table before DynamoDB balances the load with other operations. <br />Eventually consistent read operations require less effort than a consistent read operation, so a setting of 50 consistent `ReadCapacityUnits` per second provides 100 eventually consistent `ReadCapacityUnits` per second. <br />Type: Number  | Yes |
 | ProvisionedThroughput :WriteCapacityUnits | Sets the minimum number of `WriteCapacityUnits` consumed per second for the specified table before DynamoDB balances the load with other operations. <br />Type: Number  | Yes |
 
@@ -128,7 +128,7 @@ Date: Sat, 19 Nov 2011 00:46:47 GMT
 | --- | --- |
 | CreationDateTime | Date when the table was created.<br />Type: Number |
 |  KeySchema  | The primary key (simple or composite) structure for the table. A name-value pair for the `HashKeyElement` is required, and a name-value pair for the `RangeKeyElement` is optional (only required for composite primary keys). The maximum hash key size is 2048 bytes. The maximum range key size is 1024 bytes. Both limits are enforced separately (i.e. you can have a combined hash \+ range 2048 \+ 1024 key). For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey).<br />Type: Map of `HashKeyElement`, or `HashKeyElement` and `RangeKeyElement` for a composite primary key. |
-| ProvisionedThroughput | Current throughput settings for the specified table, including values for `LastIncreaseDateTime` (if applicable), `LastDecreaseDateTime` (if applicable), <br />Type: Array  |
+| ProvisionedThroughput | Current throughput settings for the specified table, including values for `LastIncreaseDateTime` (if applicable), `LastDecreaseDateTime` (if applicable), <br />Type: Map  |
 |  TableName  | The name of the updated table.<br />Type: String |
 |  TableStatus  | The current state of the table (CREATING, ACTIVE, DELETING or UPDATING), which should be UPDATING. Use the [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operationto check the status of the table. <br />Type: String |
 
@@ -136,6 +136,7 @@ Date: Sat, 19 Nov 2011 00:46:47 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateTable_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateTable_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the `Type:` of the `RequestItems`, `UnprocessedKeys`, `Items`, `KeySchema`, `ProvisionedThroughput` and `Table` entries is aligned with the JSON shown in this page's examples (Map, or Array of Map).
 
 ## Related
 

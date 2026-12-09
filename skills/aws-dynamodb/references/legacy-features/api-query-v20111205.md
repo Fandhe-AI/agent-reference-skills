@@ -192,7 +192,7 @@ content-length: 119
 
 |  Name  |  Description  |
 | --- | --- |
-| Items  | Item attributes meeting the query parameters.<br />Type: Map of attribute names to and their data types and values. |
+| Items  | Item attributes meeting the query parameters.<br />Type: Array of maps of attribute names to their data types and values. |
 | Count  | Number of items in the response. For more information, see [Counting the items in the results](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Other.html#Query.Count).<br />Type: Number |
 | LastEvaluatedKey | Primary key of the item where the query operation stopped, inclusive of the previous result set. Use this value to start a new operation excluding this value in the new request.The `LastEvaluatedKey` is `null` when the entire query result set is complete (i.e. the operation processed the “last page”). <br />Type: `HashKeyElement`, or `HashKeyElement` and `RangeKeyElement` for a composite primary key. |
 | ConsumedCapacityUnits | The number of read capacity units consumed by the operation. This value shows the number applied toward your provisioned throughput. For more information see [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Number |
@@ -202,6 +202,7 @@ content-length: 119
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Corrected from the official docs: the syntax example showed `LastEvaluatedKey` as `{"AttributeValue3":"S"}` (value as key, type as value); it is now `{"S":"AttributeValue3"}`. A missing comma and a stray colon in the request syntax were also fixed.
+- Corrected from the official docs: the `Type:` of the `RequestItems`, `UnprocessedKeys`, `Items`, `KeySchema`, `ProvisionedThroughput` and `Table` entries is aligned with the JSON shown in this page's examples (Map, or Array of Map).
 
 ## Related
 

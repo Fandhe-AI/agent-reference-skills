@@ -165,7 +165,7 @@ Date: Fri, 02 Sep 2011 23:07:39 GMT
 
 |  Name  |  Description  |  Required |
 | --- | --- | --- |
-|  RequestItems  | A container of the table name and corresponding items to get by primary key. While requesting items, each table name can be invoked only once per operation.<br />Type: String <br />Default: None  |  Yes |
+|  RequestItems  | A container of the table name and corresponding items to get by primary key. While requesting items, each table name can be invoked only once per operation.<br />Type: Map <br />Default: None  |  Yes |
 | Table | The name of the table containing the items to get. The entry is simply a string specifying an existing table with no label.<br />Type: String <br />Default: None  | Yes |
 | Table:Keys  | The primary key values that define the items in the specified table. For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey).<br />Type: Keys  | Yes |
 | Table:AttributesToGet  | Array of Attribute names within the specified table. If attribute names are not specified then all attributes will be returned. If some attributes are not found, they will not appear in the result. <br />Type: Array  | No |
@@ -177,9 +177,9 @@ Date: Fri, 02 Sep 2011 23:07:39 GMT
 | --- | --- |
 | Responses  | Table names and the respective item attributes from the tables.<br />Type: Map |
 | Table | The name of the table containing the items. The entry is simply a string specifying the table with no label.<br />Type: String |
-| Items  | Container for the attribute names and values meeting the operation parameters.<br />Type: Map of attribute names to and their data types and values. |
+| Items  | Container for the attribute names and values meeting the operation parameters.<br />Type: Array of maps of attribute names to their data types and values. |
 | ConsumedCapacityUnits | The number of read capacity units consumed, for each table. This value shows the number applied toward your provisioned throughput. Requests for non-existent items consume the minimum read capacity units, depending on the type of read. For more information see [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Number |
-| UnprocessedKeys | Contains an array of tables and their respective keys that were not processed with the current response, possibly due to reaching a limit on the response size. The `UnprocessedKeys` value is in the same form as a `RequestItems` parameter (so the value can be provided directly to a subsequent `BatchGetItem` operation). For more information, see the above `RequestItems` parameter.<br />Type: Array  |
+| UnprocessedKeys | Contains an array of tables and their respective keys that were not processed with the current response, possibly due to reaching a limit on the response size. The `UnprocessedKeys` value is in the same form as a `RequestItems` parameter (so the value can be provided directly to a subsequent `BatchGetItem` operation). For more information, see the above `RequestItems` parameter.<br />Type: Map  |
 | UnprocessedKeys: Table: Keys  | The primary key attribute values that define the items and the attributes associated with the items. For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey) .<br />Type: Array of attribute name-value pairs. |
 | UnprocessedKeys: Table: AttributesToGet  | Attribute names within the specified table. If attribute names are not specified then all attributes will be returned. If some attributes are not found, they will not appear in the result. <br />Type: Array of attribute names. |
 | UnprocessedKeys: Table: ConsistentRead  | If set to `true`, then a consistent read is used for the specified table, otherwise an eventually consistent read is used.<br />Type: Boolean. |
@@ -188,6 +188,7 @@ Date: Fri, 02 Sep 2011 23:07:39 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchGetItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchGetItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the `Type:` of the `RequestItems`, `UnprocessedKeys`, `Items`, `KeySchema`, `ProvisionedThroughput` and `Table` entries is aligned with the JSON shown in this page's examples (Map, or Array of Map).
 
 ## Related
 

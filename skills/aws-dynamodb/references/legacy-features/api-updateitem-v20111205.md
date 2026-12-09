@@ -113,6 +113,8 @@ content-type: application/x-amz-json-1.0
 
 #### Sample response
 
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
 ```
 HTTP/1.1 200 OK
 x-amzn-RequestId: 5IMHO7F01Q9P7Q6QMKMMI3R3QRVV4KQNSO5AEMVJF66Q9ASUAAJG
@@ -160,6 +162,7 @@ Date: Fri, 26 Aug 2011 21:05:00 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
 
 ## Related
 

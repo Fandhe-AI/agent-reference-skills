@@ -168,6 +168,8 @@ By default, when you specify more than one condition, *all* of the conditions mu
 
 The following expression evaluates to true if a product is a book that has at least 600 pages. Both of the conditions must evaluate to true, since they are implicitly *AND*ed together.
 
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
 ```
 ... 
     "ProductCategory": { 
@@ -182,6 +184,8 @@ The following expression evaluates to true if a product is a book that has at le
 ```
 
 You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.html) to clarify that an *AND* operation will take place. The following example behaves in the same manner as the previous one.
+
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
 ```
 ...   
@@ -202,6 +206,8 @@ You can also set `ConditionalOperator` to *OR*, which means that *at least one* 
 **Example**
 
 The following expression evaluates to true if a product is a mountain bike, if it is a particular brand name, or if its price is greater than 100.
+
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
 ```
 ... 
@@ -302,6 +308,7 @@ aws dynamodb put-item \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the "red, green, or black" example used `EQ` with a nested array (rewritten with `IN` and scalar values; use `EQ` with a set only to compare against the entire set); the "AND" example used type `N` for the string `Book` (now `S`); missing quotes and brackets in the JSON examples were fixed.
+- Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
 
 ## Related
 

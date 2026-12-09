@@ -24,6 +24,8 @@ Deletes a single item in a table by primary key. You can perform a conditional d
 
 #### Syntax
 
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
 ```
 // This header is abbreviated. 
 // For a sample of a complete header, see DynamoDB low-level API.
@@ -117,14 +119,14 @@ Date: Tue, 12 Jul 2011 22:31:23 GMT
 |  Key  | The primary key that defines the item. For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey).<br />Type: Map of `HashKeyElement` to its value and `RangeKeyElement` to its value. | Yes |
 | Expected  | Designates an attribute for a conditional delete. The `Expected` parameter allows you to provide an attribute name, and whether or not DynamoDB should check to see if the attribute has a particular value before deleting it.<br />Type: Map of attribute names. | No |
 | Expected:AttributeName  | The name of the attribute for the conditional put. <br />Type: String | No |
-| Expected:AttributeName: ExpectedAttributeValue | Use this parameter to specify whether or not a value already exists for the attribute name-value pair. The following JSON notation deletes the item if the "Color" attribute doesn't exist for that item:<pre>"Expected" :<br /> {"Color":{"Exists":false}}</pre><br />The following JSON notation checks to see if the attribute with name "Color" has an existing value of "Yellow" before deleting the item: <pre>"Expected" : <br /> {"Color":{"Exists":true},{"Value":{"S":"Yellow"}}}</pre><br />By default, if you use the `Expected` parameter and provide a `Value`, DynamoDB assumes the attribute exists and has a current value to be replaced. So you don't have to specify `{"Exists":true}`, because it is implied. You can shorten the request to:<pre>"Expected" : <br /> {"Color":{"Value":{"S":"Yellow"}}}</pre> If you specify `{"Exists":true}` without an attribute value to check, DynamoDB returns an error.  | No |
+| Expected:AttributeName: ExpectedAttributeValue | Use this parameter to specify whether or not a value already exists for the attribute name-value pair. The following JSON notation deletes the item if the "Color" attribute doesn't exist for that item:<pre>"Expected" :<br /> {"Color":{"Exists":false}}</pre><br />The following JSON notation checks to see if the attribute with name "Color" has an existing value of "Yellow" before deleting the item: <pre>"Expected" : <br /> {"Color":{"Exists":true,"Value":{"S":"Yellow"}}}</pre><br />By default, if you use the `Expected` parameter and provide a `Value`, DynamoDB assumes the attribute exists and has a current value to be replaced. So you don't have to specify `{"Exists":true}`, because it is implied. You can shorten the request to:<pre>"Expected" : <br /> {"Color":{"Value":{"S":"Yellow"}}}</pre> If you specify `{"Exists":true}` without an attribute value to check, DynamoDB returns an error.  | No |
 | ReturnValues  | Use this parameter if you want to get the attribute name-value pairs before they were deleted. Possible parameter values are `NONE` (default) or `ALL_OLD`. If `ALL_OLD` is specified, the content of the old item is returned. If this parameter is not provided or is `NONE`, nothing is returned.<br />Type: String | No |
 
 ### Responses
 
 |  Name  |  Description  |
 | --- | --- |
-|  Attributes  | If the `ReturnValues` parameter is provided as `ALL_OLD` in the request, DynamoDB returns an array of attribute name-value pairs (essentially, the deleted item). Otherwise, the response contains an empty set. <br />Type: Array of attribute name-value pairs. |
+|  Attributes  | If the `ReturnValues` parameter is provided as `ALL_OLD` in the request, DynamoDB returns an array of attribute name-value pairs (essentially, the deleted item). Otherwise, the response contains an empty set. <br />Type: Map of attribute name-value pairs. |
 | ConsumedCapacityUnits | The number of write capacity units consumed by the operation. This value shows the number applied toward your provisioned throughput. Delete requests on non-existent items consume 1 write capacity unit. For more information see [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Number |
 
 ## Notes
@@ -132,6 +134,7 @@ Date: Tue, 12 Jul 2011 22:31:23 GMT
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Destructive operation: DeleteItem deletes a single item from the table; the operation cannot be undone.
+- Corrected from the official docs: the `Expected` example had `Exists` and `Value` split into separate objects; they are now one object, as in UpdateItem. `Attributes` is typed as a Map to match the example response.
 
 ## Related
 

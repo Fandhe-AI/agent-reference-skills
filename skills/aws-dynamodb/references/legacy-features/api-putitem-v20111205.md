@@ -48,6 +48,8 @@ content-type: application/x-amz-json-1.0
 
 The following syntax example assumes the request specified a `ReturnValues` parameter of `ALL_OLD`; otherwise, the response has only the `ConsumedCapacityUnits` element.
 
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
 ```
 HTTP/1.1 200 
 x-amzn-RequestId: 8966d095-71e9-11e0-a498-71d736f27375 
@@ -56,8 +58,8 @@ content-length: 85
 
 {"Attributes":
 	{"AttributeName3":{"S":"AttributeValue3"},
-	"AttributeName2":{"SS":"AttributeValue2"},
-	"AttributeName1":{"SS":"AttributeValue1"}
+	"AttributeName2":{"SS":["AttributeValue2"]},
+	"AttributeName1":{"SS":["AttributeValue1"]}
 	},
 "ConsumedCapacityUnits":1
 }
@@ -75,6 +77,8 @@ content-length: 85
 For examples using the AWS SDK, see [Working with items and attributes in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html).
 
 #### Sample request
+
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
 ```
 // This header is abbreviated. For a sample of a complete header, see DynamoDB low-level API.
@@ -127,7 +131,7 @@ content-length: 84
 |  Item  | A map of the attributes for the item, and must include the primary key values that define the item. Other attribute name-value pairs can be provided for the item. For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey).<br />Type: Map of attribute names to attribute values. | Yes |
 | Expected  | Designates an attribute for a conditional put. The `Expected` parameter allows you to provide an attribute name, and whether or not DynamoDB should check to see if the attribute value already exists; or if the attribute value exists and has a particular value before changing it.<br />Type: Map of an attribute names to an attribute value, and whether it exists. | No |
 | Expected:AttributeName  | The name of the attribute for the conditional put.<br />Type: String | No |
-| Expected:AttributeName: ExpectedAttributeValue | Use this parameter to specify whether or not a value already exists for the attribute name-value pair. The following JSON notation replaces the item if the "Color" attribute doesn't already exist for that item:<pre>"Expected" :<br /> {"Color":{"Exists":false}}</pre><br />The following JSON notation checks to see if the attribute with name "Color" has an existing value of "Yellow" before replacing the item: <pre>"Expected" : <br /> {"Color":{"Exists":true,"Value":{"S":"Yellow"}}</pre><br />By default, if you use the `Expected` parameter and provide a `Value`, DynamoDB assumes the attribute exists and has a current value to be replaced. So you don't have to specify `{"Exists":true}`, because it is implied. You can shorten the request to:<pre>"Expected" : <br /> {"Color":{"Value":{"S":"Yellow"}}}</pre> If you specify `{"Exists":true}` without an attribute value to check, DynamoDB returns an error.  | No |
+| Expected:AttributeName: ExpectedAttributeValue | Use this parameter to specify whether or not a value already exists for the attribute name-value pair. The following JSON notation replaces the item if the "Color" attribute doesn't already exist for that item:<pre>"Expected" :<br /> {"Color":{"Exists":false}}</pre><br />The following JSON notation checks to see if the attribute with name "Color" has an existing value of "Yellow" before replacing the item: <pre>"Expected" : <br /> {"Color":{"Exists":true,"Value":{"S":"Yellow"}}}</pre><br />By default, if you use the `Expected` parameter and provide a `Value`, DynamoDB assumes the attribute exists and has a current value to be replaced. So you don't have to specify `{"Exists":true}`, because it is implied. You can shorten the request to:<pre>"Expected" : <br /> {"Color":{"Value":{"S":"Yellow"}}}</pre> If you specify `{"Exists":true}` without an attribute value to check, DynamoDB returns an error.  | No |
 | ReturnValues  | Use this parameter if you want to get the attribute name-value pairs before they were updated with the `PutItem` request. Possible parameter values are `NONE` (default) or `ALL_OLD`. If `ALL_OLD` is specified, and `PutItem` overwrote an attribute name-value pair, the content of the old item is returned. If this parameter is not provided or is `NONE`, nothing is returned.<br />Type: String | No |
 
 ### Responses
@@ -141,6 +145,7 @@ content-length: 84
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_PutItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_PutItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the `SS` values in the response syntax are string arrays, and the unbalanced braces in the `Expected` example are closed.
 
 ## Related
 

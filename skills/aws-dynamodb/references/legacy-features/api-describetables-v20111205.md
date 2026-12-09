@@ -113,11 +113,11 @@ content-length: 543
 
 |  Name  |  Description  |
 | --- | --- |
-|  Table  | Container for the table being described.<br />Type: String |
+|  Table  | Container for the table being described.<br />Type: Map |
 | CreationDateTime | Date when the table was created in [UNIX epoch time](http://www.epochconverter.com/). |
 |  ItemCount  | Number of items in the specified table. DynamoDB updates this value approximately every six hours. Recent changes might not be reflected in this value.<br />Type: Number |
 |  KeySchema  | The primary key (simple or composite) structure for the table. A name-value pair for the HashKeyElement is required, and a name-value pair for the RangeKeyElement is optional (only required for composite primary keys). The maximum hash key size is 2048 bytes. The maximum range key size is 1024 bytes. Both limits are enforced separately (i.e. you can have a combined hash \+ range 2048 \+ 1024 key). For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey) . |
-| ProvisionedThroughput  | Throughput for the specified table, consisting of values for LastIncreaseDateTime (if applicable), LastDecreaseDateTime (if applicable), ReadCapacityUnits and WriteCapacityUnits. If the throughput for the table has never been increased or decreased, DynamoDB does not return values for those elements. See [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).Type: Array  |
+| ProvisionedThroughput  | Throughput for the specified table, consisting of values for LastIncreaseDateTime (if applicable), LastDecreaseDateTime (if applicable), ReadCapacityUnits and WriteCapacityUnits. If the throughput for the table has never been increased or decreased, DynamoDB does not return values for those elements. See [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).Type: Map  |
 |  TableName  | The name of the requested table. <br />Type: String |
 |  TableSizeBytes  | Total size of the specified table, in bytes. DynamoDB updates this value approximately every six hours. Recent changes might not be reflected in this value.<br />Type: Number |
 |  TableStatus  | The current state of the table (CREATING, ACTIVE, DELETING or UPDATING). Once the table is in the ACTIVE state, you can add data.  |
@@ -126,6 +126,7 @@ content-length: 543
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the `Type:` of the `RequestItems`, `UnprocessedKeys`, `Items`, `KeySchema`, `ProvisionedThroughput` and `Table` entries is aligned with the JSON shown in this page's examples (Map, or Array of Map).
 
 ## Related
 

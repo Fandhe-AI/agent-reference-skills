@@ -10,7 +10,7 @@ This document provides an overview of legacy conditional parameters in DynamoDB 
 
 > [!IMPORTANT]
 > We recommend that you use the new expression parameters instead of these legacy parameters whenever possible. For more information, see [Using expressions in DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.html).
-> Additionally, DynamoDB does not allow mixing legacy conditional parameters and expression parameters in a single call. For example, calling the `Query` operation with `AttributesToGet` and `ConditionExpression` will result in an error.
+> Additionally, DynamoDB does not allow mixing legacy conditional parameters and expression parameters in a single call. For example, calling the `Query` operation with `AttributesToGet` and `KeyConditionExpression` will result in an error.
 
 The following table shows the DynamoDB API operations that still support these legacy parameters, and which expression parameter to use instead. This table can be helpful if you are considering updating your applications so that they use expression parameters instead.
 
@@ -75,6 +75,7 @@ aws dynamodb update-item \
 - Omitted: the "Topics" link list of the source page; the sibling pages are listed in this category's README.
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**`UpdateItem` **"; the space inside the closing emphasis marker is removed because Markdown does not render the text as bold (MD037).
+- Corrected from the official docs: the source example uses `ConditionExpression` with `Query`, which `Query` does not accept; this page uses `KeyConditionExpression`.
 
 ## Related
 

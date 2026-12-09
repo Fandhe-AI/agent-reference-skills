@@ -61,7 +61,7 @@ The provisioned replicated write capacity units (rWCUs) on every replica table s
 To update write capacity settings for your global table, we strongly recommend using the DynamoDB console or the `UpdateGlobalTableSettings` API operation. `UpdateGlobalTableSettings` applies changes to write capacity settings to all replica tables and matching secondary indexes in a global table automatically. If you use the `UpdateTable`, `RegisterScalableTarget`, or `PutScalingPolicy` operations, you should apply the change to each replica table and matching secondary index individually. For more information, see [Amazon DynamoDB API Reference](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/).
 
 > [!NOTE]
-> To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTable`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions. For more information, see [Using IAM with global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gt_IAM.html).
+> To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTableSettings`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions. For more information, see [Using IAM with global tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gt_IAM.html).
 
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.tutorial.html
 
@@ -86,6 +86,7 @@ aws dynamodb create-table \
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.tutorial.html (retrieved 2026-12-02): the source page has no code; the `create-table` command creates a replica table with DynamoDB Streams enabled and provisioned capacity, which are the requirements that the page describes.
 - Omitted: the "Topics" link list of the source page; the sibling pages are listed in this category's README.
 - This page describes version 2017.11.29 (Legacy) of global tables; the current version 2019.11.21 is described in the `working-with-global-tables` category of this skill.
+- Corrected from the official docs: the source page names `dynamodb:UpdateGlobalTable` as the permission for `UpdateGlobalTableSettings`; this page uses `dynamodb:UpdateGlobalTableSettings`, matching the Using IAM with global tables page and `references/iam-actions/dynamodb.md`.
 
 ## Related
 

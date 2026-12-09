@@ -61,6 +61,8 @@ aws dynamodb update-item \
 
 You can use a `UpdateExpression` instead:
 
+Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
 ```
 aws dynamodb update-item \
     --table-name Music \
@@ -77,6 +79,7 @@ aws dynamodb update-item \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributeUpdates.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributeUpdates.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
 
 ## Related
 
