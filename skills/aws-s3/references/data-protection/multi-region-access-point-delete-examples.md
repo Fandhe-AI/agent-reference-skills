@@ -9,7 +9,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-acces
 The following procedure explains how to delete a Multi-Region Access Point by using the Amazon S3 console. Be aware that deleting a Multi-Region Access Point doesn't delete the buckets associated with the Multi-Region Access Point. Instead, it only deletes the Multi-Region Access Point itself.
 
 > [!NOTE]
-> S3 Multi-Region Access Points using buckets in AWS opt-in Regions is currently only supported through AWS SDKs and the AWS CLI. To delete a Multi-Region Access Point using buckets in an opt-in Region, make sure to specify which AWS opt-in Regions your account can use first. Otherwise, if you try to delete a Multi-Region Access Point that uses buckets in disabled AWS opt-in Regions, you'll receive an error.
+> S3 Multi-Region Access Points using buckets in AWS opt-in Regions is currently only supported through AWS SDKs and the AWS CLI. Control plane operations, including deleting a Multi-Region Access Point, aren't affected by the opt-in status of the Regions that are part of it, so you don't need to enable or disable any opt-in Region before deleting. Only data plane operations through the Multi-Region Access Point require the opt-in Regions to be enabled.
 
 ### Using the S3 console
 
@@ -39,6 +39,8 @@ aws s3control delete-multi-region-access-point --account-id {{123456789012}} --d
 ```
 
 ## Notes
+
+- Corrected from the official docs: the source note says that deleting a Multi-Region Access Point that uses buckets in disabled opt-in Regions returns an error. The guide page "Configuring Multi-Region Access Point opt-in Regions" (./configuringmrapoptinregions.md) states that control plane operations are not affected by the opt-in Region status and that no active opt-in Region needs to be disabled before deleting, so the note is rewritten to match.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-delete-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-delete-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: `delete-multi-region-access-point` deletes the Multi-Region Access Point itself and cannot be undone; the source says that the associated buckets are not deleted. Check `--account-id` and `--details Name=` before running it.

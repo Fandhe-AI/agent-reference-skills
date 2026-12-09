@@ -165,7 +165,7 @@ The following example bucket policy grants full bucket access to a specific Mult
         "Action" : "*",
         "Resource" : [ "arn:aws:s3:::{{amzn-s3-demo-bucket}}", "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"],
         "Condition": {
-            "StringEquals" : { "s3:DataAccessPointArn" : "arn:aws:s3::{{111122223333}}:accesspoint/{{example-multi-region-access-point}}" }
+            "StringEquals" : { "s3:DataAccessPointArn" : "arn:aws:s3::{{111122223333}}:accesspoint/{{MultiRegionAccessPoint_alias}}" }
         }
     }]
 }
@@ -173,7 +173,7 @@ The following example bucket policy grants full bucket access to a specific Mult
 
 If there are multiple Multi-Region Access Points that you're granting access to, make sure to list each Multi-Region Access Point.
 
-**Example 2 – Granting an account access to a Multi-Region Access Point in your Multi-Region Access Point policy**
+**Example 2 – Granting an IAM user access to a Multi-Region Access Point in your Multi-Region Access Point policy**
 The following Multi-Region Access Point policy allows the IAM user `{{JohnDoe}}` in account `{{111122223333}}` permission to list and read the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
 
 ```json
@@ -202,6 +202,8 @@ The following Multi-Region Access Point policy allows the IAM user `{{JohnDoe}}`
 The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
 
 ## Notes
+
+- Corrected from the official docs: in Example 1 the `s3:DataAccessPointArn` value uses the Multi-Region Access Point alias (`{{MultiRegionAccessPoint_alias}}`, ending in `.mrap`), not its name, as in Example 2; the Example 2 heading is changed from "an account" to "an IAM user" to match its policy.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: `put-multi-region-access-point-policy` replaces any existing policy of the Multi-Region Access Point, and a policy cannot be deleted after it is applied (the source says so); the examples are for illustration, so replace the principal, account IDs and alias before use.
