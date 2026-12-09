@@ -118,7 +118,7 @@ API 残量ゲート（Issue #1022）。REST の core と GraphQL の残量を、
 
 ## `coveredChecks`
 
-required の集約 gate（例: `ai-review / ai-review-gate`）だけを必須チェックにし、gate の `needs` に入るジョブ（codex・antigravity）と gate の外のジョブ（local LLM のレビューなど、赤もありうる）を同じ reusable workflow の呼び出しで並べる構成で、`autoMerge: true` の G0 (f)（client-only の不在）と checks 段を通すための宣言（Issue #1126）。宣言なしでは、required に載らない兄弟の check-run が client-only として `server-enforcement-missing`（detail `client-only`）で止まり、gate の外のジョブの失敗・pending は checks 段で止まる。`aggregateChecks` と違い宣言した版（blob sha）を固定しないので、gate がどのジョブを代表するかは人の判断だけが根拠になる。ただし PR が gate の判定の依存ファイル（`.github` 配下全体と、宣言した `pinPaths`）を変えていない（HEAD と base の oid が一致する）ときだけ除く。**gate の判定が依存するファイルは `.github` 配下に置くか `pinPaths` で宣言する（下の「宣言する repo の義務」）。宣言の外の依存は照合できない。**
+required の集約 gate（例: `ai-review / ai-review-gate`）だけを必須チェックにし、gate の `needs` に入るジョブ（codex・antigravity）と、`needs` には入れず gate のステップが結果を読んで判定に含めるジョブ（local LLM のレビューなど。check-run 自体は赤・pending もありうる）を同じ reusable workflow の呼び出しで並べる構成で、`autoMerge: true` の G0 (f)（client-only の不在）と checks 段を通すための宣言（Issue #1126）。宣言なしでは、required に載らない兄弟の check-run が client-only として `server-enforcement-missing`（detail `client-only`）で止まり、gate が代表するジョブ（`needs` の外の local LLM など）の失敗・pending は checks 段で止まる。`aggregateChecks` と違い宣言した版（blob sha）を固定しないので、gate がどのジョブを代表するかは人の判断だけが根拠になる。ただし PR が gate の判定の依存ファイル（`.github` 配下全体と、宣言した `pinPaths`）を変えていない（HEAD と base の oid が一致する）ときだけ除く。**gate の判定が依存するファイルは `.github` 配下に置くか `pinPaths` で宣言する（下の「宣言する repo の義務」）。宣言の外の依存は照合できない。**
 
 - 形式: `[{"gate": {"app": "<App slug>", "context": "<gate の required context>"}, "covers": ["<context>", "<名前空間> / <名前> / *"], "pinPaths": ["<任意。repo 相対のパス>"]}]`。最大 5 件・キーは `gate`・`covers`・`pinPaths`（任意）と `gate` の `app`・`context` だけ。
   - `gate.app` は GitHub App の slug（英小文字・数字・`-`、39 文字以内）。`gate.context` は required context と同じ受理条件（1〜255 文字・制御文字と前後空白は不可）で、` / ` を含む。最後の ` / ` より前を名前空間 N とする（`ai-review / ai-review-gate` なら `ai-review`）。
@@ -145,14 +145,14 @@ required の集約 gate（例: `ai-review / ai-review-gate`）だけを必須チ
 - API 呼び出し: G0 で slug ごとに `apps/<slug>` を 1 回（gate 1 件なら 1 回）と、gate が成立したときに `AggWorkflowTrees` を 1 回（`aggregateChecks` で呼んだ後なら 0 回。`.github` と `pinPaths` の別名は同じ問い合わせに入るので、件数を問わず回数は増えない）。checks 段で外す名前があるときに `PrObserveSnapshot`（check-run のみ）をページ数分。宣言なしの経路は従来と同じで追加の呼び出しは無い。
 - 宣言は merge-gate の封筒の入力に束縛される（`--org-workflows`・`--aggregate-checks` の欄の次の固定の位置。前の欄は空でも置く）。observe-pr の封筒も、宣言を渡したときだけ入力の最後の行に足す。別の宣言で検証した封筒は受理しない。
 - 残るリスク（G0 が検出できないもの）:
-  - R1: gate が covers の一部しか `needs` に持たない・`if: always()` で失敗を失敗にしていなくても検出できない。根拠は「gate が covers を代表する」という人の判断だけ。
+  - R1: gate が covers の一部しか `needs` に持たない（local LLM のように gate のステップが別の経路で読む設計を含む）・`if: always()` で失敗を失敗にしていなくても検出できない。根拠は「gate が covers を代表する」という人の判断だけ。
   - R2: PR が `.github` 配下（workflow・composite action・スクリプト）か `pinPaths` のパスを書き換える経路は、oid が base と合わなくなるため除外が効かない（client-only として止まる）。照合するのはこの 2 つだけで、宣言の外の依存（`.github` の外にあって `pinPaths` に書いていないファイル・別リポジトリの reusable workflow や action〔R6〕・実行時に取得するもの）は照合できない。PR がそれらを変えて gate を常に success にしても検出できない。依存を `.github` 配下に置くか `pinPaths` で宣言するのは宣言する repo の義務（上の「宣言する repo の義務」）で、それ以外の依存は人のレビューと ai-review で扱う。サーバー（ruleset）が強制するのは required の gate だけなので、同じ改変は `coveredChecks` が無くても gate を通して手動でマージできる。クライアント側でゲートする条件はサーバー側で強制される条件の範囲に収まり（G0 の不変条件）、この残るリスクで `coveredChecks` がサーバーより弱くなることはない。
   - R3: covers に一致する名前のジョブを同じ workflow（同じ App・同じ suite）に足す変更は、PR の中では R2 の oid の照合で除外が効かない。base に入った後は宣言の対象になり、その失敗はマージ条件にならない（base の workflow の変更は人のレビューで扱う）。
   - R4（運用）: suite をまたぐ gate の残存（concurrency で cancel された古い run の gate）があると gate は不成立になり、兄弟は client-only に数える。復旧は [residual-check.md](./residual-check.md) の手順に従う。
   - R5（時点の限界）: oid は G0 の時点の HEAD と base の値で、run が実行された時点の版ではない。checks 段で外す行は、`gh pr checks` の後に取り直した check-run の id で G0 の除外と対応づける。
   - R6: gate が別リポジトリの reusable workflow（`@latest` などの動く参照）の中にある場合、gate がどのジョブを `needs` に持つかは呼び出し先の版で変わり、宣言はその版を固定しない。呼び出し先の変更は呼び出し先のリポジトリのレビューで扱う。可変参照の呼び出し先は `pinPaths` でも宣言できないので、この依存は宣言する repo が受け入れるリスクとして残る。
   - R7（運用）: covers に一致する名前のジョブを別の workflow ファイル（別 suite）で出すと除けず、client-only として止まる（安全側）。gate と同じ呼び出しの中に置く。
-  - gate の外のジョブの失敗はサーバー側のマージ条件にならず、クライアント側でも止めない（この宣言の目的）。
+  - gate が代表するジョブの check-run 自体の失敗・pending はサーバー側のマージ条件にならず、クライアント側でも止めない（この宣言の目的）。その結果の扱いは gate が持つ（local LLM は完走して P0/P1 のときだけ gate が落ちる）。
 
 ## `treeFetchEpoch`
 

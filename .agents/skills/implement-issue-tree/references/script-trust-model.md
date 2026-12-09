@@ -556,7 +556,7 @@ monitor の CI 完了待ち（旧 `gh pr checks --watch`）を、第 2 弾の `o
 - **回数の上限はスクリプトが強制する**: `--attempt` は 1 以上 30 以下で、範囲外は exit 2（封筒なし）。既定値は `observe-pr.sh` の `env_int "${OBSERVE_PR_MAX_ATTEMPTS:-}" 30 40 1`（環境変数での引き上げは 40 まで）で、ホストの定数 `OBSERVE_CHECKS_SETTLE_MAX_ATTEMPTS`（プロンプトの「最大 30 回」）と一致することをテストが固定する。プロンプトは回数を書くだけで、書き換えても通らない。
 - **既知の限界（第 2 弾と同じ）**: `--attempt` を進めずに同じコマンドを繰り返すこと、`--attempt 1` から何度でも始め直すことはスクリプトからは止められない（プロンプトの指示だけで強制される）。flaky の rerun（手順 3c の 1 回だけ）の後は `--attempt 1` から再監視する。
 - 通常の `checks --wait`（手順 3e の「総数が 1 件以上になるまで」）の上限は従来どおり 7 回（およそ 10 分）で変えていない。
-- `args.coveredChecks` の宣言があるランでは、手順 3 のコマンドに `--covered '<宣言>'` を足し、成立した gate が代表する check-run（gate の外の local LLM レビュー等）を合格・未完了・不合格のどれにも数えない。gate が未完了・失敗なら除かない。除外は重複を畳む前のスナップショット全件に当てる。依存ファイルの oid は照合しない（PR が依存ファイルを変えていても除く）。除外は助言的な観測の中だけで、`autoMerge: true` のランのマージ可否は `merge-gate.sh` の G0（`.github` と `pinPaths` の oid の照合を含む）と checks 段が自分で判定し直す。既定のランは merge-gate を通らないため、PR が依存ファイルを変えた場合も monitor の除外のままマージ可能状態で止まり得る（人がマージする前に確かめる。args-reference.md の `coveredChecks` 節）。手順 2・3e の `checks`（`applyChecksObservation` が照合する封筒）には渡さない。
+- `args.coveredChecks` の宣言があるランでは、手順 3 のコマンドに `--covered '<宣言>'` を足し、成立した gate が代表する check-run（`needs` の外で gate が結果を読む local LLM レビュー等）を合格・未完了・不合格のどれにも数えない。gate が未完了・失敗なら除かない。除外は重複を畳む前のスナップショット全件に当てる。依存ファイルの oid は照合しない（PR が依存ファイルを変えていても除く）。除外は助言的な観測の中だけで、`autoMerge: true` のランのマージ可否は `merge-gate.sh` の G0（`.github` と `pinPaths` の oid の照合を含む）と checks 段が自分で判定し直す。既定のランは merge-gate を通らないため、PR が依存ファイルを変えた場合も monitor の除外のままマージ可能状態で止まり得る（人がマージする前に確かめる。args-reference.md の `coveredChecks` 節）。手順 2・3e の `checks`（`applyChecksObservation` が照合する封筒）には渡さない。
 
 ### 手順 3 で変えた点（`--watch` 時代との差）
 
