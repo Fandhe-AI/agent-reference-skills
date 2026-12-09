@@ -227,7 +227,7 @@ This call causes the browser to refresh. As part of this refresh, the applicatio
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase2.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The in-page `Topics` list of the source is not reproduced.
 - The figures (images) of the source are not reproduced.
-- Source inconsistency: the source says the `OpponentId-StatusDate-index` query returns the 10 most recent invitations, but the example query does not set a descending sort (`ScanIndexForward=false`); DynamoDB returns items in ascending sort key order by default, so the example as written returns the oldest 10 matching items. Verbatim from the source. The tutorial also uses the SDK for Python 2.7 / Boto, which is end-of-life.
+- Source inconsistency: the source says the `OpponentId-StatusDate-index` query returns the 10 most recent invitations, but the example query does not set a descending sort (`ScanIndexForward=false`); DynamoDB returns items in ascending sort key order by default, so the example as written returns the oldest 10 matching items. Verbatim from the source. The same applies to the two queries of `getGamesWithStatus` (`HostId-StatusDate-index` and `OpponentId-StatusDate-index`), which also do not set `ScanIndexForward=false`. The tutorial also uses the SDK for Python 2.7 / Boto, which is end-of-life.
 
 ## Related
 

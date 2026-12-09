@@ -206,6 +206,7 @@ If you are done testing, you can remove the resources you created to test the Ti
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase3.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase3.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The in-page `Topics` list of the source is not reproduced.
+- The tutorial uses the SDK for Python 2.7 / Boto (not Boto3), which is end-of-life; it is kept as in the source.
 - The figures (images) of the source are not reproduced.
 - Corrected from the official docs: the source says "Amazon EC2 User Guide. *"; the space before the closing emphasis marker is removed (MD037) and the wording is unchanged.
 - Step 4 page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.AppClosure.html, Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.AppClosure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Step 4: Clean up resources" (decision 2026-12-02).

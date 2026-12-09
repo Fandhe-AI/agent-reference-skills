@@ -71,6 +71,14 @@ Follow these steps to run the Node.js sample application on your Amazon EC2 inst
    node 02-write-data.js
    ```
 
+   Adapted (not in the official docs): `CreateTable` returns while the table is still `CREATING`; run the following command between the two programs, and run `02-write-data.js` only after it returns (AWS CLI v2; add `--region us-west-2` to match the sample).
+
+   ```
+   node 01-create-table.js
+   aws dynamodb wait table-exists --table-name TryDaxTable
+   node 02-write-data.js
+   ```
+
 1. Run the following Node.js programs.
 
    ```
@@ -136,6 +144,7 @@ For more information about these programs, see the following sections:
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.35.3 URL is unchanged; verify the authenticity and integrity of the script before you run it.
 - Adapted (not in the official docs): the official `wget http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/samples/TryDax.zip` downloads code that you then run over plain HTTP; the URL is changed to `https`. Inspect the unzipped programs before you run them.
+- Adapted from the official docs: the table created by `01-create-table.js` stays in `CREATING` status until it becomes `ACTIVE`, and reads and writes are allowed only on an `ACTIVE` table, so a `wait table-exists` step is added between `01-create-table.js` and `02-write-data.js`.
 - Caution: the last step runs `node 06-delete-table`, which deletes `TryDaxTable`. Run it only against the sample table that you created for this tutorial.
 - The "AWS SDK for Node.js 2.x examples" section page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.html, Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20) is merged as the "AWS SDK for Node.js 2.x examples" section (decision 2026-12-02); its `Topics` list of one link is not reproduced.
 - The DAX client for the AWS SDK for JavaScript v3 is covered by `dax-client-run-application-nodejs-3.md` in the `in-memory-acceleration-with-dax` category of this skill.
