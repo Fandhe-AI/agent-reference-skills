@@ -10,8 +10,6 @@ Amazon S3 supports both HTTP and HTTPS protocols for data transmission. HTTP tra
 
 ### TLS 1.2 and TLS 1.3 Support
 
-Amazon S3 supports TLS 1.2 and TLS 1.3 for HTTPS connections across all API endpoints for all AWS Regions. S3 automatically negotiates the strongest TLS protection supported by your client software, and the S3 endpoint you are accessing. Current AWS tools (2014 or later) including the AWS SDKs and AWS CLI automatically default to TLS 1.3 with no action required on your part. You can override this automatic negotiation through client configuration settings to specify a particular TLS version if backward compatibility to TLS 1.2 is needed. When using TLS 1.3, you can optionally configure hybrid post quantum key exchange (ML-KEM) to make quantum-resistant requests to Amazon S3. Many current clients use hybrid post-quantum key exchange by default. For more information, see [Configuring hybrid post-quantum TLS for your client](https://docs.aws.amazon.com/AmazonS3/latest/userguide/pqtls-how-to.html).
-
 > [!NOTE]
 > TLS 1.3 is supported in all S3 endpoints, except for Multi-Region Access Points.
 
@@ -120,6 +118,7 @@ A virtual private cloud (VPC) endpoint for Amazon S3 is a logical entity within 
 ## Notes
 
 - Adapted from the official docs: the TLS 1.3 example only denies when `s3:TlsVersion` is below 1.3, which does not match plain HTTP requests (no TLS version); a `DenyNonHttpsConnections` statement using `aws:SecureTransport` = `false` was added.
+- Omitted: the first paragraph under "TLS 1.2 and TLS 1.3 Support", because it says that "Current AWS tools (2014 or later) including the AWS SDKs and AWS CLI automatically default to TLS 1.3 with no action required on your part", while the AWS SDK guides tie the TLS version to the runtime (for example, the AWS SDK for JavaScript guide says "Node.js defaults to use TLS 1.3 when available", https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/enforcing-tls.html).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/inter-network-traffic-privacy.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/inter-network-traffic-privacy.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Internetwork traffic privacy" (decision 2026-12-02).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
