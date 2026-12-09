@@ -165,9 +165,6 @@ When you use SSE-KMS with the optional S3 Bucket Keys feature, the encryption co
 
 ### Sending requests for AWS KMS encrypted objects
 
-> [!IMPORTANT]
-> All `GET` and `PUT` requests for AWS KMS encrypted objects must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4 (or AWS Signature Version 2).
-
 AWS Signature Version 4 is the process of adding authentication information to AWS requests sent by HTTP. For security, most requests to AWS must be signed with an access key, which consists of an access key ID and secret access key. These two keys are commonly referred to as your security credentials. For more information, see [Authenticating Requests (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) and [Signature Version 4 signing process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
 > [!IMPORTANT]
@@ -177,6 +174,7 @@ AWS Signature Version 4 is the process of adding authentication information to A
 
 - Omitted: the **Note** after the paragraph on the `s3:x-amz-server-side-encryption-aws-kms-key-id` condition key, because its last sentence says that Amazon S3 denies the request unless the KMS key ID that it uses for object encryption matches the KMS key ID in the policy, while the policy on this page tests only whether the request includes the `x-amz-server-side-encryption-aws-kms-key-id` header.
 - Corrected from the official docs: the source says "`Encrypt` permission to"; the Permissions section of this page states "To successfully make a `PutObject` request to encrypt an object with an AWS KMS key to Amazon S3, you need `kms:GenerateDataKey` permissions on the key. To download an object encrypted with an AWS KMS key, you need `kms:Decrypt` permissions for the key. To [perform a multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions) to encrypt an object with an AWS KMS key, you must have the `kms:GenerateDataKey` and `kms:Decrypt` permissions for the key."
+- Omitted: the **Important** callout at the start of "Sending requests for AWS KMS encrypted objects" ("... Requests must also be signed using valid credentials, such as AWS Signature Version 4 (or AWS Signature Version 2)."), because the S3 guide pages state the signature requirement for AWS KMS encrypted objects in different ways ("or Signature Version 4" on the page "Specifying server-side encryption with AWS KMS (SSE-KMS)") and no AWS guide or the API model states which signature versions such requests accept.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 

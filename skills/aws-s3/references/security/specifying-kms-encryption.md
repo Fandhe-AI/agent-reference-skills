@@ -99,7 +99,6 @@ The response headers of the following REST API operations return the `x-amz-serv
 - [HeadObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_HeadObject.html)
 
 > [!IMPORTANT]
-> All `GET` and `PUT` requests for an object protected by AWS KMS fail if you don't make these requests by using Secure Sockets Layer (SSL), Transport Layer Security (TLS), or Signature Version 4.
 > If your object uses SSE-KMS, don't send encryption request headers for `GET` requests and `HEAD` requests, or you’ll get an `HTTP 400 BadRequest` error.
 
 #### Encryption context (`x-amz-server-side-encryption-context`)
@@ -143,7 +142,7 @@ aws s3api put-object --bucket {{amzn-s3-demo-bucket}} --key {{example-object-key
 
 ## Notes
 
-- Source inconsistency: this page says "fail if you don't make these requests by using Secure Sockets Layer (SSL), Transport Layer Security (TLS), or Signature Version 4"; the page "Using server-side encryption with AWS KMS keys (SSE-KMS)" of this guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html, retrieved 2026-12-02) says "must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4 (or AWS Signature Version 2)."
+- Omitted: the first sentence of the **Important** callout, which says that `GET` and `PUT` requests for an object protected by AWS KMS fail unless they use "Secure Sockets Layer (SSL), Transport Layer Security (TLS), or Signature Version 4", because the page "Using server-side encryption with AWS KMS keys (SSE-KMS)" of this guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html, retrieved 2026-12-02) states the requirement differently and no AWS guide or the API model states which of them applies.
 - Corrected from the official docs: the source says "`x-amz-server-side-encryption-aws-bucket-key-enabled`"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md` and `operations-3.md`) binds the `BucketKeyEnabled` member of `CopyObject` and `PutObject` to the header `x-amz-server-side-encryption-bucket-key-enabled`.
 - Corrected from the official docs: the source says "isn't encrypted"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md`) says for the `CopyObject` `ServerSideEncryption` member: "When copying an object, if you don't specify encryption information in your copy request, the encryption setting of the target object is set to the default encryption configuration of the destination bucket."
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)

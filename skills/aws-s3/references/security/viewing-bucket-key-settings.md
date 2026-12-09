@@ -10,8 +10,6 @@ You can view the settings for an S3 Bucket Key at the bucket or object level by 
 
 S3 Bucket Keys decrease request traffic from Amazon S3 to AWS KMS and reduce the cost of server-side encryption using AWS Key Management Service (SSE-KMS). For more information, see [Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
 
-To view the S3 Bucket Key settings for a bucket or an object that has inherited S3 Bucket Key settings from the bucket configuration, you need permission to perform the `s3:GetEncryptionConfiguration` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
-
 ### Using the S3 console
 
 In the S3 console, you can view the S3 Bucket Key settings for your bucket or object. S3 Bucket Key settings are inherited from the bucket configuration unless the source objects already has an S3 Bucket Key configured.
@@ -84,6 +82,7 @@ The following API operations also return the `x-amz-server-side-encryption-bucke
 
 ## Notes
 
+- Omitted: the paragraph that says that viewing the S3 Bucket Key settings "for a bucket or an object that has inherited S3 Bucket Key settings from the bucket configuration" requires `s3:GetEncryptionConfiguration`, because the S3 API model (`references/api/s3/` of this skill) ties that permission to `GetBucketEncryption` (bucket level) and the AWS guides do not state the permission for viewing an object's inherited setting.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
