@@ -16,7 +16,7 @@ Starting with version 2.4, Amazon S3 uses a single unified version for all event
 
 The maximum size of an event notification message is 64 KB. When using Amazon SQS as a destination, we recommend that you set your queue's `MaximumMessageSize` attribute to at least 64 KB. If an event notification exceeds the queue's configured `MaximumMessageSize`, Amazon SQS rejects the notification and doesn't deliver the event. For more information, see [Event notification types and destinations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html).
 
-Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
+Adapted (not in the official docs): the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
 
 ```json
 {  
@@ -184,6 +184,7 @@ Adapted (not in the official docs): stray line-number prefixes were removed so t
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the example JSON was adjusted to be valid JSON: stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the block parses.
+- Source inconsistency: the source text says the example shows version 2.6 of the event notification structure, but the JSON examples on the same page use `"eventVersion":"2.7"`. The text and examples are kept as in the source.
 
 ## Related
 
