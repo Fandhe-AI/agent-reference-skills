@@ -44,7 +44,9 @@ name: Update external sources
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # 00:00 UTC = 09:00 JST
+    # repo ごとに起動時刻を分散する（2026-12-09 決定。全 repo の一斉起動で
+    # GitHub ホステッドの同時実行枠 60 を埋めるため。0 分ちょうどの混雑帯も避ける）
+    - cron: '7 3 * * *'   # 03:07 UTC = 12:07 JST
   workflow_dispatch:
     inputs:
       target:
