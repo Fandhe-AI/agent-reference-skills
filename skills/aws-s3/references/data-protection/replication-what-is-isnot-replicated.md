@@ -53,11 +53,6 @@ By default, Amazon S3 doesn't replicate the following:
 - By default, when replicating from a different AWS account, delete markers added to the source bucket are not replicated.
 
   For information about how to replicate delete markers, see [Replicating delete markers between buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-marker-replication.html).
-- Objects that are stored in the S3 Glacier Flexible Retrieval, S3 Glacier Deep Archive, S3 Intelligent-Tiering Archive Access, or S3 Intelligent-Tiering Deep Archive Access storage classes or tiers. You cannot replicate these objects until you restore them and copy them to a different storage class.
-
-  To learn more about S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive, see [Storage classes for rarely accessed objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-glacier).
-
-  To learn more about the S3 Intelligent-Tiering, see [Managing storage costs with Amazon S3 Intelligent-Tiering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html).
 - Objects in the source bucket that the bucket owner doesn't have sufficient permissions to replicate.
 
   For information about how an object owner can grant permissions to a bucket owner, see [Grant cross-account permissions to upload objects while ensuring that the bucket owner has full control](https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-acl-2).
@@ -103,7 +98,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the source says "(SSE-S3) or a KMS key stored in AWS Key Management Service (SSE-KMS)"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html (retrieved 2026-12-02) states "By default, Amazon S3 doesn't replicate objects that are encrypted with SSE-KMS or DSSE-KMS", so SSE-KMS is removed from this list of objects replicated by default.
-- Source inconsistency: the source says "You cannot replicate these objects until you restore them and copy them to a different storage class."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html (retrieved 2026-12-02) states that "To batch replicate S3 Intelligent-Tiering objects that are stored in the Archive Access or Deep Archive Access storage tiers, you must first initiate a restore request and wait until the objects are moved to the Frequent Access tier."
+- Omitted: the "What isn't replicated" item on objects in the S3 Glacier Flexible Retrieval, S3 Glacier Deep Archive, S3 Intelligent-Tiering Archive Access and S3 Intelligent-Tiering Deep Archive Access storage classes or tiers, with its two "To learn more" links. The source says "You cannot replicate these objects until you restore them and copy them to a different storage class." for all four, but https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html (retrieved 2026-12-02) states that "To batch replicate S3 Intelligent-Tiering objects that are stored in the Archive Access or Deep Archive Access storage tiers, you must first initiate a restore request and wait until the objects are moved to the Frequent Access tier."; separating the two cases would mean rewriting the item.
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-marker-replication.html (retrieved 2026-12-02): the page describes what is and is not replicated, and the replication rule with `DeleteMarkerReplication` is borrowed from the page "Replicating delete markers" of this skill.
 
