@@ -186,7 +186,7 @@ For instructions, see [Enabling and configuring event notifications using the Am
 
 ### Step 4: Test the setup
 
-Now, you can test the setup by uploading an object to your bucket and verifying the event notification in the Amazon SQS console. For instructions, see [Receiving a Message](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.htmlReceiveMessage.html) in the *Amazon Simple Queue Service Developer Guide "Getting Started" section*.
+Now, you can test the setup by uploading an object to your bucket and verifying the event notification in the Amazon SQS console. For instructions, see [Receiving a Message](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html#ReceiveMessage) in the *Amazon Simple Queue Service Developer Guide "Getting Started" section*.
 
 ## Notes
 

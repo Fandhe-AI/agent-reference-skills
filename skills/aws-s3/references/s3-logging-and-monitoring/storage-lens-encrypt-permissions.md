@@ -39,7 +39,7 @@ To grant Amazon S3 Storage Lens permission to encrypt your metrics exports by us
        "Resource": "*",
        "Condition": {
           "StringEquals": {
-              "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:        {{source-account-id}}:storage-lens/{{your-dashboard-name}}",
+              "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:{{source-account-id}}:storage-lens/{{your-dashboard-name}}",
               "aws:SourceAccount": "{{source-account-id}}"
            }
         }

@@ -64,7 +64,7 @@ The maximum size of an event notification message is 64 KB. When using Amazon SQ
             "mode": "{{The Object Lock retention mode applied to the object: COMPLIANCE or GOVERNANCE}}",
             "retainUntilDate": "{{The date, in ISO-8601 format, until which the object is retained}}",
             "eventHold": "{{The event hold state after the change: ON or OFF; present for event-hold operations}}",
-            "eventHoldDuration": "{{The event hold duration after the change, as {"days": N} or {"years": N}. Present when an event hold duration is set or modified.}}"
+            "eventHoldDuration": "{{The event hold duration after the change, as {\"days\": N} or {\"years\": N}. Present when an event hold duration is set or modified.}}"
          },
          "multipartUploadEventData": {
             "uploadId": "{{The multipart upload ID; present for the s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, and s3:MultipartUpload:Aborted events and the s3:ObjectCreated:CompleteMultipartUpload event}}",
@@ -116,14 +116,14 @@ The following are examples of Amazon S3 event notification messages.
 After you configure an event notification on a bucket, Amazon S3 sends the following test message.
 
 ```json
-1. {  
-2.    "Service":"Amazon S3",
-3.    "Event":"s3:TestEvent",
-4.    "Time":"2014-10-13T15:57:02.089Z",
-5.    "Bucket":"{{{{amzn-s3-demo-bucket}}}}",
-6.    "RequestId":"5582815E1AEA5ADF",
-7.    "HostId":"8cLeGAmw098X5cv4Zkwcmo8vvZa3eH3eKxsPzbB9wrR+YstdA6Knx4Ip8EXAMPLE"
-8. }
+{  
+   "Service":"Amazon S3",
+   "Event":"s3:TestEvent",
+   "Time":"2014-10-13T15:57:02.089Z",
+   "Bucket":"{{{{amzn-s3-demo-bucket}}}}",
+   "RequestId":"5582815E1AEA5ADF",
+   "HostId":"8cLeGAmw098X5cv4Zkwcmo8vvZa3eH3eKxsPzbB9wrR+YstdA6Knx4Ip8EXAMPLE"
+}
 ```
 
 > [!NOTE]
@@ -133,45 +133,45 @@ After you configure an event notification on a bucket, Amazon S3 sends the follo
 The following is an example of a message that Amazon S3 sends to publish an `s3:ObjectCreated:Put` event.
 
 ```json
- 1. {  
- 2.    "Records":[  
- 3.       {  
- 4.          "eventVersion":"2.7",
- 5.          "eventSource":"aws:s3",
- 6.          "awsRegion":"us-west-2",
- 7.          "eventTime":"1970-01-01T00:00:00.000Z",
- 8.          "eventName":"ObjectCreated:Put",
- 9.          "userIdentity":{  
-10.             "principalId":"AIDAJDPLRKLG7UEXAMPLE"
-11.          },
-12.          "requestParameters":{  
-13.             "sourceIPAddress":"172.16.0.1"
-14.          },
-15.          "responseElements":{  
-16.             "x-amz-request-id":"C3D13FE58DE4C810",
-17.             "x-amz-id-2":"FMyUVURIY8/IgAtTv8xRjskZQpcIZ9KG4V5Wp6S7S/JRWeUWerMUE5JgHvANOjpD"
-18.          },
-19.          "s3":{  
-20.             "s3SchemaVersion":"1.0",
-21.             "configurationId":"testConfigRule",
-22.             "bucket":{  
-23.                "name":"{{amzn-s3-demo-bucket}}",
-24.                "ownerIdentity":{  
-25.                   "principalId":"A3NL1KOZZKExample"
-26.                },
-27.                "arn":"arn:aws:s3:::{{amzn-s3-demo-bucket}}"
-28.             },
-29.             "object":{  
-30.                "key":"HappyFace.jpg",
-31.                "size":1024,
-32.                "eTag":"d41d8cd98f00b204e9800998ecf8427e",
-33.                "versionId":"096fKKXTRTtl3on89fVO.nfljtsv6qko",
-34.                "sequencer":"0055AED6DCD90281E5"
-35.             }
-36.          }
-37.       }
-38.    ]
-39. }
+{  
+   "Records":[  
+      {  
+         "eventVersion":"2.7",
+         "eventSource":"aws:s3",
+         "awsRegion":"us-west-2",
+         "eventTime":"1970-01-01T00:00:00.000Z",
+         "eventName":"ObjectCreated:Put",
+         "userIdentity":{  
+            "principalId":"AIDAJDPLRKLG7UEXAMPLE"
+         },
+         "requestParameters":{  
+            "sourceIPAddress":"172.16.0.1"
+         },
+         "responseElements":{  
+            "x-amz-request-id":"C3D13FE58DE4C810",
+            "x-amz-id-2":"FMyUVURIY8/IgAtTv8xRjskZQpcIZ9KG4V5Wp6S7S/JRWeUWerMUE5JgHvANOjpD"
+         },
+         "s3":{  
+            "s3SchemaVersion":"1.0",
+            "configurationId":"testConfigRule",
+            "bucket":{  
+               "name":"{{amzn-s3-demo-bucket}}",
+               "ownerIdentity":{  
+                  "principalId":"A3NL1KOZZKExample"
+               },
+               "arn":"arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+            },
+            "object":{  
+               "key":"HappyFace.jpg",
+               "size":1024,
+               "eTag":"d41d8cd98f00b204e9800998ecf8427e",
+               "versionId":"096fKKXTRTtl3on89fVO.nfljtsv6qko",
+               "sequencer":"0055AED6DCD90281E5"
+            }
+         }
+      }
+   ]
+}
 ```
 
 ## Notes

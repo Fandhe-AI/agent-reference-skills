@@ -82,7 +82,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage
        "Resource": "*",
        "Condition": {
           "StringEquals": {
-              "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:        {{source-account-id}}:storage-lens/{{your-dashboard-name}}",
+              "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:{{source-account-id}}:storage-lens/{{your-dashboard-name}}",
               "aws:SourceAccount": "{{source-account-id}}"
            }
         }

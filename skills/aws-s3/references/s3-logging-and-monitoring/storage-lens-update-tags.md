@@ -35,12 +35,15 @@ The following examples demonstrate how to update Storage Lens dashboard tags by 
 **Example**
 The following example command adds or replaces tags on an existing Amazon S3 Storage Lens dashboard configuration. To use these examples, replace the `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): removed the duplicated `--config-id` and added the required `--tags`.
+
 ```
-aws s3control put-storage-lens-configuration-tagging --account-id={{111122223333}} --config-id={{example-dashboard-configuration-id}} --region={{us-east-1}} --config-id={{your-configuration-id}}
+aws s3control put-storage-lens-configuration-tagging --account-id={{111122223333}} --config-id={{example-dashboard-configuration-id}} --region={{us-east-1}} --tags={{file://./tags.json}}
 ```
 
 ## Notes
 
+- Adapted from the official docs: the source example repeats `--config-id` and omits the required `--tags` for `put-storage-lens-configuration-tagging`; the duplicate was removed and `--tags` added (`put` replaces the full tag set).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-update-tags.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-update-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
