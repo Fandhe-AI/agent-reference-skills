@@ -21,7 +21,7 @@ The effect of removing the delete marker is that a simple `GET` request will now
 > [!NOTE]
 > If you use a `DeleteObject` request where the current version is a delete marker (without specifying the version ID of the delete marker), Amazon S3 does not delete the delete marker, but instead `PUTs` another delete marker.
 
-To delete a delete marker with a `NULL` version ID, you must pass the `NULL` as the version ID in the `DeleteObject` request. The following figure shows how a simple `DeleteObject` request made without a version ID where the current version is a delete marker, removes nothing, but instead adds an additional delete marker with a unique version ID (7498372).
+To delete a delete marker with a `null` version ID, you must pass the `null` as the version ID in the `DeleteObject` request. The following figure shows how a simple `DeleteObject` request made without a version ID where the current version is a delete marker, removes nothing, but instead adds an additional delete marker with a unique version ID (7498372).
 
 ### Using the S3 console
 
@@ -78,6 +78,7 @@ When you delete a delete marker, Amazon S3 includes the following in the respons
 - Omitted: the "Using the AWS SDKs" section (the Python tab with `revive_object` and the paragraph that introduces it), because `list_object_versions(..., Prefix=object_key, MaxKeys=1)` returns the latest entry among every key that begins with `object_key` (the ListObjectVersions `Prefix` selects "only those keys that begin with the specified prefix", see `../api/s3/operations-3.md`), so the example can delete the delete marker of a different key; fixing it would need code that the source does not show.
 - Caution: `DELETE Object versionId` on a delete marker removes that marker permanently, which makes the previous version current.
 - Distance: this page is about delete markers in Amazon S3 versioning; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
+- Corrected from the official docs: the source says "To delete a delete marker with a `NULL` version ID, you must pass the `NULL` as the version ID in the `DeleteObject` request."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html (retrieved 2026-12-02) shows "If S3 Versioning is not enabled, Amazon S3 sets the value of the version ID to `null`", so the version ID value is the lowercase `null`.
 
 ## Related
 
