@@ -127,7 +127,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-enable-disable-notification-intro.html (retrieved 2026-12-02): the source page has no code, so a notification configuration is borrowed from the page "Enabling and configuring event notifications using the Amazon S3 console" (the notification intro page) of this skill.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-enable-disable-notification-intro.html (retrieved 2026-12-02): the source page has no code, so a notification configuration is borrowed from the page "Using Amazon SQS, Amazon SNS, and Lambda" (the notification intro page) of this skill.
 
 ## Related
 
