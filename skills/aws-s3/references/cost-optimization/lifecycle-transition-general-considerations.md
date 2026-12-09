@@ -68,8 +68,6 @@ S3 Lifecycle evaluates objects against tag-based filters daily. When an object m
 
 Because the time between evaluation and execution is not deterministic, removing a tag does not guarantee an immediate cancellation — the action may execute before the tag removal is observed, or the tag removal may take effect before the next evaluation cycle.
 
-To reliably prevent a transition after tagging an object, wait for a [Lifecycle Event Notification](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-event-notifications.html) confirming the action completed before removing the tag. If you need to prevent a transition before it executes, remove the tag rather than disabling the rule (rule policy updates can take up to 15 minutes to propagate).
-
 ### Transitioning to the S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive storage classes (object archival)
 
 By using an S3 Lifecycle configuration, you can transition objects to the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes for archiving.
@@ -157,7 +155,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-
 - Caution: the borrowed configuration contains an `Expiration` rule, which deletes the matching objects when it is applied to a bucket (a Lifecycle configuration applied with `put-bucket-lifecycle-configuration` replaces the existing one).
 - Corrected from the official docs: the source says "** S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive transition request charges"; the space inside the closing or opening emphasis markers is removed so that the bold text renders (markdownlint MD037).
 - Corrected from the official docs: the source says "** S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive data restore charges"; the space inside the closing or opening emphasis markers is removed so that the bold text renders (markdownlint MD037).
-- Source inconsistency: the source says "To reliably prevent a transition after tagging an object, wait for a Lifecycle Event Notification confirming the action completed before removing the tag"; a notification that the action completed means the transition has already happened, and the preceding paragraph says that removing a tag does not guarantee cancellation. The paragraph is kept verbatim.
+- Omitted: the source paragraph that begins "To reliably prevent a transition after tagging an object" is not reproduced, because it tells the reader to wait for a notification that the transition completed in order to prevent the transition, which contradicts the preceding paragraph.
 
 ## Related
 
