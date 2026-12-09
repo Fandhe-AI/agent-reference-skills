@@ -53,7 +53,8 @@ By default, Amazon S3 doesn't replicate the following:
 - By default, when replicating from a different AWS account, delete markers added to the source bucket are not replicated.
 
   For information about how to replicate delete markers, see [Replicating delete markers between buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-marker-replication.html).
-- Objects that are stored in the S3 Glacier Flexible Retrieval, S3 Glacier Deep Archive, S3 Intelligent-Tiering Archive Access, or S3 Intelligent-Tiering Deep Archive Access storage classes or tiers. You cannot replicate these objects until you restore them and copy them to a different storage class.
+- Objects that are stored in the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes. You cannot replicate these objects until you restore them and copy them to a different storage class.
+- Objects that are stored in the S3 Intelligent-Tiering Archive Access or Deep Archive Access tiers. You cannot replicate these objects until you initiate a restore request and the objects are moved back to the Frequent Access tier; no copy to a different storage class is needed.
 
   To learn more about S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive, see [Storage classes for rarely accessed objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html#sc-glacier).
 
@@ -103,6 +104,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-what-is-isnot-replicated.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted from the official docs: the statement about SSE-KMS encrypted objects is corrected to say that they are not replicated by default and that `SseKmsEncryptedObjects` must be turned on in the replication configuration together with the required KMS permissions, as described in the linked page "Replicating encrypted objects" of this skill.
+- Adapted from the official docs: the statement about S3 Glacier Flexible Retrieval / S3 Glacier Deep Archive and the S3 Intelligent-Tiering Archive Access / Deep Archive Access tiers is split. Intelligent-Tiering objects only need to be restored to the Frequent Access tier, as stated in the page "Replicating existing objects with S3 Batch Replication" of this skill (`s3-batch-replication-batch.md`); copying to another storage class is required only for the Glacier classes.
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-marker-replication.html (retrieved 2026-12-02): the page describes what is and is not replicated, and the replication rule with `DeleteMarkerReplication` is borrowed from the page "Replicating delete markers" of this skill.
 
