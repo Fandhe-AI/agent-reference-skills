@@ -42,6 +42,8 @@ To specify an Amazon S3 location in an Athena query, you must provide an S3 URI 
 
 **Date-based partitioning**
 
+Adapted (not in the official docs): `storage.location.template` ends with `${timestamp}/` (trailing slash added) so that the projected partition resolves to the date prefix.
+
    ```SQL
    CREATE EXTERNAL TABLE {{s3_access_logs_db.mybucket_logs}}( 
     `bucketowner` STRING, 
@@ -90,13 +92,13 @@ To specify an Amazon S3 location in an Athena query, you must provide an S3 URI 
      'projection.timestamp.interval.unit'='DAYS', 
      'projection.timestamp.range'='2024/01/01,NOW', 
      'projection.timestamp.type'='date', 
-     'storage.location.template'='s3://{{bucket-name/prefix-name/account-id/region/source-bucket-name/}}${timestamp}')
+     'storage.location.template'='s3://{{bucket-name/prefix-name/account-id/region/source-bucket-name/}}${timestamp}/')
    ```
 
 **Non-date-based partitioning**
 
    ```sql
-   CREATE EXTERNAL TABLE `{{s3_access_logs_db.mybucket_logs}}`(
+   CREATE EXTERNAL TABLE `{{s3_access_logs_db}}`.`{{mybucket_logs}}`(
      `bucketowner` STRING, 
      `bucket_name` STRING, 
      `requestdatetime` STRING, 
@@ -182,6 +184,8 @@ AND parse_datetime('{{2022-07-01}}','yyyy-MM-dd');
 
 **Example — Find request IDs for HTTP 5xx errors in a specific time period**  
 
+This example uses the `timestamp` partition column, so it works only with the date-based partitioned table. With the non-date-based table, filter on `requestdatetime` instead, as in the earlier time-period examples.
+
 ```sql
 SELECT requestdatetime, key, httpstatus, errorcode, requestid, hostid 
 FROM {{s3_access_logs_db.mybucket_logs}}
@@ -200,6 +204,7 @@ You can use server access logs to identify object access patterns. For details o
 
 ## Notes
 
+- Corrected from the official docs: the date-based `storage.location.template` ends with `${timestamp}/` (the source omits the trailing slash); the non-date-based `CREATE EXTERNAL TABLE` quotes the database and table names separately instead of as one identifier; the 5xx example is noted as applicable only to the date-based table (it filters on the `timestamp` partition column).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
