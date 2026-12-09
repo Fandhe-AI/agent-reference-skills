@@ -31,8 +31,6 @@ You can enable Amazon EventBridge by using the S3 console, AWS Command Line Inte
 
 The following example creates a bucket notification configuration for bucket {{`amzn-s3-demo-bucket1`}} with Amazon EventBridge enabled.
 
-Adapted (not in the official docs): the command replaces the bucket's entire notification configuration, so existing SNS, SQS, and Lambda notifications are removed; run it only on a bucket with no other notification configuration, or first retrieve the current one with `get-bucket-notification-configuration` and include it with `EventBridgeConfiguration` in the request.
-
 ```
 aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}} --notification-configuration='{ "EventBridgeConfiguration": {} }'
 ```
@@ -42,8 +40,6 @@ aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}
 You can programmatically enable Amazon EventBridge on a bucket by calling the Amazon S3 REST API. For more information, see [PutBucketNotificationConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html) in the *Amazon Simple Storage Service API Reference*.
 
 The following example shows the XML used to create a bucket notification configuration with Amazon EventBridge enabled.
-
-Adapted (not in the official docs): this XML replaces the whole notification configuration; include any existing topic, queue, and Lambda configurations alongside `EventBridgeConfiguration` to keep them.
 
 ```xml
 <NotificationConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -61,7 +57,7 @@ Once enabled you can create Amazon EventBridge rules for certain tasks. For exam
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 <!-- markdownlint-disable-next-line MD037 -->
 - Adapted (not in the official docs): the source says "Under** Send notifications to Amazon EventBridge for all events in this bucket**"; changed to "Under **Send notifications to Amazon EventBridge for all events in this bucket**" (only the spaces around the bold markers) so that the Markdown renders as bold and passes markdownlint MD037.
-- Adapted from the official docs: PutBucketNotificationConfiguration replaces the whole configuration; warnings about existing notifications were added before the examples.
+- Caution: `PutBucketNotificationConfiguration` replaces the bucket's whole notification configuration (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html), so the examples as written remove any existing SNS, SQS, and Lambda notification configurations on the bucket.
 
 ## Related
 

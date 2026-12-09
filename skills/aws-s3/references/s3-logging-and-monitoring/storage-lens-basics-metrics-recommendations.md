@@ -189,11 +189,6 @@ S3 Storage Lens recommendations come in the following forms:
 - **Call-outs**
 
   Call-outs are recommendations that alert you to interesting anomalies within your storage and activity over a period that might need further attention or monitoring.
-  - **Outlier call-outs**
-
-    S3 Storage Lens provides call-outs for metrics that are outliers, based on your recent 30-day trend. The outlier is calculated by using a standard score, also known as a *z-score*. In this score, the current day's metric is subtracted from the average of the last 30 days for that metric. The current day's metric is then divided by the standard deviation for that metric over the last 30 days. The resulting score is usually between -3 and \+3. This number represents the number of standard deviations that the current day's metric is from the mean.
-
-    S3 Storage Lens considers metrics with a score >2 or <-2 to be outliers because they are higher or lower than 95 percent of normally distributed data.
   - **Significant change call-outs**
 
     The significant change call-out applies to metrics that are expected to change less frequently. Therefore, it's set to a higher sensitivity than the outlier calculation, which is typically in the range of \+/- 20 percent versus the prior day, week, or month.
@@ -267,6 +262,7 @@ aws s3control put-storage-lens-configuration --account-id={{222222222222}} --con
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_basics_metrics_recommendations.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_basics_metrics_recommendations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_creating_dashboard.html (retrieved 2026-12-02): the source page has no code, so the command that creates an S3 Storage Lens dashboard configuration is borrowed from the page "Create an Amazon S3 Storage Lens dashboard" of this skill.
+- Omitted: the "Outlier call-outs" list item (the z-score calculation and its >2 / <-2 outlier threshold), because the source describes dividing the current day's metric itself by the standard deviation and no official AWS page states the correct formula.
 
 ## Related
 

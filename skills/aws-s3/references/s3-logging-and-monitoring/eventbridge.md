@@ -23,8 +23,6 @@ Amazon S3 does not require any additional permissions to deliver events to Amazo
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html
 
-Adapted (not in the official docs): the command replaces the bucket's entire notification configuration, so existing SNS, SQS, and Lambda notifications are removed; run it only on a bucket with no other notification configuration, or first retrieve the current one with `get-bucket-notification-configuration` and include it with `EventBridgeConfiguration` in the request.
-
 ```
 aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}} --notification-configuration='{ "EventBridgeConfiguration": {} }'
 ```
@@ -56,6 +54,7 @@ aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Amazon EventBridge permissions" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html (retrieved 2026-12-02): the source page has no code, so the command that enables Amazon EventBridge on a bucket is borrowed from the page "Enabling Amazon EventBridge" of this skill.
+- Caution: `PutBucketNotificationConfiguration` replaces the bucket's whole notification configuration (https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotificationConfiguration.html), so the examples as written remove any existing SNS, SQS, and Lambda notification configurations on the bucket.
 
 ## Related
 

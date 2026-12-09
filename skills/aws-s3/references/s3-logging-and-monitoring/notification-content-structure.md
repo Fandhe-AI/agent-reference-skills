@@ -185,6 +185,7 @@ Adapted (not in the official docs): stray line-number prefixes were removed so t
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the example JSON was adjusted to be valid JSON: stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the block parses.
 - Source inconsistency: the source text says the example shows version 2.6 of the event notification structure, but the JSON examples on the same page use `"eventVersion":"2.7"`. The text and examples are kept as in the source.
+- Corrected from the official docs: the source says "reference_identifiers.html##identifiers-unique-ids"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-10) has the section id `identifiers-unique-ids`, so the link uses a single `#`.
 
 ## Related
 

@@ -186,13 +186,14 @@ For instructions, see [Enabling and configuring event notifications using the Am
 
 ### Step 4: Test the setup
 
-Now, you can test the setup by uploading an object to your bucket and verifying the event notification in the Amazon SQS console. For instructions, see [Receiving a Message](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html#ReceiveMessage) in the *Amazon Simple Queue Service Developer Guide "Getting Started" section*.
+Now, you can test the setup by uploading an object to your bucket and verifying the event notification in the Amazon SQS console. For instructions, see [Receiving a Message](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html) in the *Amazon Simple Queue Service Developer Guide "Getting Started" section*.
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: the KMS key policy example uses `"Resource": "*"` and the `s3.amazonaws.com` service principal without a condition; in a KMS key policy `"*"` refers to the key the policy is attached to. The example is intentionally broad; narrow it for real use, for example with `aws:SourceArn` and `aws:SourceAccount` condition keys.
+- Corrected from the official docs: the source says "sqs-getting-started.htmlReceiveMessage.html"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html (retrieved 2026-12-10) renders the same broken link, which does not resolve to an Amazon SQS Developer Guide page, and the same page links the Amazon SQS getting-started guide as https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html, so the "Receiving a Message" link points to that page.
 
 ## Related
 
