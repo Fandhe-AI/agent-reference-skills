@@ -133,8 +133,8 @@ The following example shows a bucket policy that uses the `s3:object-lock-remain
 > If your bucket is the destination bucket for a replication configuration, you can set up minimum and maximum allowable retention periods for object replicas that are created by using replication. To do so, you must allow the `s3:ReplicateObject` action in your bucket policy. For more information about replication permissions, see [Setting up permissions for live replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html).
 
 For variable retention, you can control event holds and durations with the following condition keys. Amazon S3 evaluates these keys against the values in a request. They don't apply to an event hold or duration that Amazon S3 applies from a bucket's default retention configuration. For more information, see [Set or modify a default variable retention period on an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html#object-lock-configure-set-variable-retention-bucket). To restrict bucket defaults, deny the `s3:PutBucketObjectLockConfiguration` action.
-+`s3:object-lock-event-hold` – Restricts who can set or release event holds. Values: `ON`, `OFF`.
-+`s3:object-lock-event-hold-duration-days` – Lets you enforce a minimum or maximum event hold duration, in days.
+- `s3:object-lock-event-hold` – Restricts who can set or release event holds. Values: `ON`, `OFF`.
+- `s3:object-lock-event-hold-duration-days` – Lets you enforce a minimum or maximum event hold duration, in days.
 
 The following example denies any `PutObjectRetention` request that sets an event hold duration of less than 90 days:
 

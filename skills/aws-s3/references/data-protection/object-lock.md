@@ -91,7 +91,7 @@ For example, suppose that you place a legal hold on an object version and that o
 
 If your bucket has S3 Object Lock enabled and the object is protected by a retention period or legal hold and you try to delete an object, Amazon S3 returns one of the following responses, depending on how you tried to delete the object:
 - **Permanent `DELETE` request** – If you issued a permanent `DELETE` request (a request that specifies a version ID), Amazon S3 returns an Access Denied (`403 Forbidden`) error when you try to delete the object. For more information about troubleshooting Access Denied errors with Object Lock, see [S3 Object Lock settings](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html#troubleshoot-403-object-lock).
-- **Simple `DELETE` request** – If you issued a simple `DELETE` request (a request that doesn't specify a version ID), Amazon S3 returns a `200 OK` response and inserts a [delete marker](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html) in the bucket, and that marker becomes the current version of the object with a new ID. For more information about managing delete markers with Object Lock, see [Managing delete markers with Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-managing-delete-markers).
+- **Simple `DELETE` request** – If you issued a simple `DELETE` request (a request that doesn't specify a version ID), Amazon S3 returns a `204 No Content` response and inserts a [delete marker](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html) in the bucket, and that marker becomes the current version of the object with a new ID. For more information about managing delete markers with Object Lock, see [Managing delete markers with Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-managing-delete-markers).
 
 #### Best practices for using S3 Object Lock
 
@@ -128,6 +128,7 @@ aws s3api put-object-legal-hold --bucket {{{{amzn-s3-demo-bucket1}}}} --key {{my
 
 ## Notes
 
+- Corrected from the official docs: the source says a simple `DELETE` returns `200 OK`; `DeleteObject` returns `204 No Content` (see `../api/s3/operations-1.md`).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list under "How S3 Object Lock works", which only links to headings of this page, and the four timeline images of the variable retention examples, because this skill does not keep images.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (retrieved 2026-12-02): the source page has no code, so the `put-object-legal-hold` command is borrowed from the page "Configuring S3 Object Lock" of this skill, because the page describes legal holds.

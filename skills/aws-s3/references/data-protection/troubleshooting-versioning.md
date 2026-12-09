@@ -54,7 +54,7 @@ If the object is found and the newest version is a delete marker, the previous v
 
 After you permanently remove the delete marker, the second newest version of the object becomes the current version of the object, making your object available once again. For a visual depiction of how objects are recovered, see [Removing delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html#RemDelMarker).
 
-To remove a specific version of an object, you must be the bucket owner. To delete a delete marker permanently, you must include its version ID in a `DeleteObject` request. To delete the delete marker, use the following command, and replace the `{{user input placeholders}}` with your own information: 
+To remove a specific version of an object, you must have permission for `s3:DeleteObjectVersion`. To delete a delete marker permanently, you must include its version ID in a `DeleteObject` request. To delete the delete marker, use the following command, and replace the `{{user input placeholders}}` with your own information: 
 
 `aws s3api delete-object --bucket {{amzn-s3-demo-bucket}} --key {{index.html}} --version-id {{versionID}}`
 
@@ -71,7 +71,7 @@ To permanently delete versioned objects, you can choose from the following metho
 - To permanently delete all versioned objects and delete markers, create two lifecycle rules: one to expire current versions and permanently delete noncurrent versions of objects, and the other to delete expired object delete markers.
 
 > [!NOTE]
-> For S3 Object Lock-enabled buckets, a `DELETE` object request with a protected object version ID causes a `403 Access Denied` error. A `DELETE` object request without a version ID adds a delete marker as the newest version of the object with a `200 OK` response. Objects protected by Object Lock cannot be permanently deleted until their retention periods and legal holds are removed. For more information, see [How S3 Object Lock works](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-overview).
+> For S3 Object Lock-enabled buckets, a `DELETE` object request with a protected object version ID causes a `403 Access Denied` error. A `DELETE` object request without a version ID adds a delete marker as the newest version of the object with a `204 No Content` response. Objects protected by Object Lock cannot be permanently deleted until their retention periods and legal holds are removed. For more information, see [How S3 Object Lock works](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html#object-lock-overview).
 
 ### I'm experiencing performance degradation after enabling bucket versioning
 
@@ -100,6 +100,7 @@ For additional Amazon S3 performance-optimization best practices, see [Best prac
 
 ## Notes
 
+- Corrected from the official docs: the source says that you "must be the bucket owner" to remove a specific version (any principal allowed `s3:DeleteObjectVersion` can), and that a `DELETE` without a version ID returns `200 OK` (`DeleteObject` returns `204 No Content`, see `../api/s3/operations-1.md`).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-versioning.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-versioning.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list, which only links to headings of this page.
 - Omitted: the paragraph "In a versioning-enabled bucket, a `DELETE` request that doesn't specify a version ID can remove only objects with a `NULL` version ID. ...", because it contradicts [Deleting object versions from a versioning-enabled bucket](./deletingobjectversions.md) (in a versioning-enabled bucket a simple `DELETE` does not permanently delete an object; it inserts a delete marker) and [Deleting objects from versioning-suspended buckets](./deletingobjectsfromversioningsuspendedbuckets.md) (the `null` version is removed when versioning is suspended); correcting it would need a statement that the source does not show.

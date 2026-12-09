@@ -83,7 +83,7 @@ The following example deletes version `UIORUnfnd89493jJFJ` of `photo.gif`.
 
 #### Using the AWS CLI
 
-The following command deletes an object named test.txt from a bucket named `{{amzn-s3-demo-bucket1}}`. To remove a specific version of an object, you must be the bucket owner and you must use the version Id subresource.
+The following command deletes an object named test.txt from a bucket named `{{amzn-s3-demo-bucket1}}`. To remove a specific version of an object, you must have permission for `s3:DeleteObjectVersion` and you must use the version Id subresource.
 
 ```
 aws s3api delete-object --bucket {{amzn-s3-demo-bucket1}} --key test.txt --version-id {{versionID}}
@@ -100,6 +100,7 @@ For more information about deleting object versions, see the following topics:
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
+- Corrected from the official docs: the source says you "must be the bucket owner" to remove a specific version; any principal that is allowed `s3:DeleteObjectVersion` can delete a version (MFA delete, if enabled, additionally requires the MFA device). The sentence is changed to name the permission.
 - Omitted: the Python tab (the paragraph that introduces `permanently_delete_object` and its code), because `bucket.object_versions.filter(Prefix=object_key).delete()` selects every key that begins with `object_key` (the ListObjectVersions `Prefix` selects "only those keys that begin with the specified prefix", see `../api/s3/operations-3.md`), so it would also permanently delete all versions of other keys that share the prefix; fixing it would need code that the source does not show.
 - Caution: `DELETE Object versionId`, the `delete-object --version-id` command and the console deletion with `permanently delete` remove the object version permanently and cannot be undone; the REST and AWS CLI examples delete the version named in the request.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.

@@ -109,8 +109,10 @@ You can enable Object Lock for an existing S3 bucket by using the Amazon S3 cons
 
 The following `put-object-lock-configuration` example command sets a 50-day Object Lock retention period on a bucket named `{{amzn-s3-demo-bucket1}}`:
 
+Adapted (not in the official docs): the extra `{{` `}}` around the JSON argument are removed so that the argument is valid JSON.
+
 ```bash
-aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration={{'{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'}}
+aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration='{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'
 ```
 
 For more information and examples, see [put-object-lock-configuration](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object-lock-configuration.html) in the *AWS CLI Command Reference*.
@@ -284,14 +286,18 @@ For more information, see [Retention periods](https://docs.aws.amazon.com/Amazon
 
 The following `put-object-lock-configuration` example command sets a 50-day Object Lock retention period on the bucket named `{{amzn-s3-demo-bucket1}}` by using compliance mode:
 
+Adapted (not in the official docs): the extra `{{` `}}` around the JSON argument are removed so that the argument is valid JSON.
+
 ```bash
-aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration={{'{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'}}
+aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration='{ "ObjectLockEnabled": "Enabled", "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 50 }}}'
 ```
 
 The following `put-object-lock-configuration` example removes the default retention configuration on a bucket:
 
+Adapted (not in the official docs): the extra `{{` `}}` around the JSON argument are removed so that the argument is valid JSON.
+
 ```bash
-aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration={{'{ "ObjectLockEnabled": "Enabled"}'}}
+aws s3api put-object-lock-configuration --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-configuration='{ "ObjectLockEnabled": "Enabled"}'
 ```
 
 For more information and examples, see [put-object-lock-configuration](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object-lock-configuration.html) in the *AWS CLI Command Reference*.
@@ -494,6 +500,7 @@ For general information about using different AWS SDKs, see [Developing with Ama
 
 ## Notes
 
+- Corrected from the official docs: the source wraps the `--object-lock-configuration` JSON in `{{'...'}}`, which makes the JSON invalid; the extra braces are removed in the three examples.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list, which only links to headings of this page.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.

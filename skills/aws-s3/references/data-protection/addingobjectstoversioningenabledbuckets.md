@@ -45,6 +45,7 @@ When you add an object to a versioning-enabled bucket, Amazon S3 returns the ver
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersioningEnabledBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersioningEnabledBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the diagram images, because this skill does not keep images.
+- Distance: this page is about adding objects to versioning-enabled Amazon S3 buckets; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related
 
