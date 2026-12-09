@@ -16,7 +16,7 @@ If you have S3 Cross-Region Replication (CRR) enabled with two-way replication r
 
 ### AWS Region support
 
-With Amazon S3 Multi-Region Access Points failover controls, your S3 buckets can be in any of the [17 Regions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html) where Multi-Region Access Points are supported. You can initiate failover across any two Regions at one time.
+With Amazon S3 Multi-Region Access Points failover controls, your S3 buckets can be in any of the Regions where Multi-Region Access Points are supported (17 Regions enabled by default plus 13 opt-in Regions; see [restrictions and limitations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html)). A single Multi-Region Access Point can span up to 17 Regions. You can initiate failover across any two Regions at one time.
 
 > [!NOTE]
 > Although failover is initiated between only two Regions at one time, you can separately update the routing statuses for multiple Regions at the same time in your Multi-Region Access Point.
