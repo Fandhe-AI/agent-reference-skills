@@ -38,8 +38,8 @@ The time it takes for Amazon S3 to replicate an object depends on the size of th
 
 Replication configuration requires the bucket to be versioning-enabled. When you enable versioning on a bucket, keep the following in mind:
 
-- If you have an object Expiration lifecycle configuration, after you enable versioning, add a `NonCurrentVersionExpiration` policy to maintain the same permanent delete behavior as before you enabled versioning.
-- If you have a Transition lifecycle configuration, after you enable versioning, consider adding a `NonCurrentVersionTransition` policy.
+- If you have an object Expiration lifecycle configuration, after you enable versioning, add a `NoncurrentVersionExpiration` policy to maintain the same permanent delete behavior as before you enabled versioning.
+- If you have a Transition lifecycle configuration, after you enable versioning, consider adding a `NoncurrentVersionTransition` policy.
 
 You can also use an S3 Lifecycle rule to manage incomplete multipart uploads in destination buckets. For more information, see [Managing incomplete multipart uploads in destination buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html#replication-and-incomplete-mpu).
 

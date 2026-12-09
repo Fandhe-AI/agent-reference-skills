@@ -34,7 +34,7 @@ The user or role needs the following actions:
 
 Following is a sample IAM policy that includes these actions.
 
-Adapted (not in the official docs): the `Resource` of the first statement is split by resource type (account-level actions on `"*"`, bucket actions on bucket ARNs, object actions on object ARNs for both buckets).
+Adapted (not in the official docs): `s3:GetAccessPoint` and `s3:ListAccessPoints` have no resource type in the IAM actions table, so they are moved to the `"*"` statement, and `iam:CreateServiceLinkedRole` is moved to its own statement on `role/aws-service-role/s3.amazonaws.com/*` with an `iam:AWSServiceName` condition. The `Resource` of the first statement is split by resource type (account-level actions on `"*"`, bucket actions on bucket ARNs, object actions on object ARNs for both buckets).
 
 #### JSON
 
@@ -53,12 +53,10 @@ Adapted (not in the official docs): the `Resource` of the first statement is spl
         {
             "Effect": "Allow",
             "Action": [
-                "s3:GetAccessPoint",
                 "s3:GetBucketAcl",
                 "s3:GetBucketLocation",
                 "s3:GetBucketPolicyStatus",
                 "s3:GetBucketPublicAccessBlock",
-                "s3:ListAccessPoints",
                 "s3:PutReplicationConfiguration",
                 "s3:GetReplicationConfiguration",
                 "s3:GetBucketVersioning",
@@ -90,6 +88,8 @@ Adapted (not in the official docs): the `Resource` of the first statement is spl
         {
             "Effect": "Allow",
             "Action": [
+                "s3:GetAccessPoint",
+                "s3:ListAccessPoints",
                 "s3:List*AccessPoint*",
                 "s3:GetMultiRegion*"
             ],
@@ -99,11 +99,20 @@ Adapted (not in the official docs): the `Resource` of the first statement is spl
             "Effect": "Allow",
             "Action": [
                 "iam:Get*",
-                "iam:CreateServiceLinkedRole",
                 "iam:CreateRole",
                 "iam:PassRole"
             ],
             "Resource": "arn:aws:iam::*:role/service-role/s3*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "iam:CreateServiceLinkedRole",
+            "Resource": "arn:aws:iam::*:role/aws-service-role/s3.amazonaws.com/*",
+            "Condition": {
+                "StringEquals": {
+                    "iam:AWSServiceName": "s3.amazonaws.com"
+                }
+            }
         },
         {
             "Effect": "Allow",
@@ -364,6 +373,7 @@ When different AWS accounts own the source and destination buckets, you can tell
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Adapted from the official docs: in the Step 1 sample policy the single statement with a mixed `Resource` list is split into account-level (`"*"`), bucket ARN and object ARN statements, because `s3:ListAllMyBuckets` and `s3:GetAccountPublicAccessBlock` require `"*"` and bucket and object actions need the matching ARN types (checked against the S3 API model).
+- Adapted from the official docs: `s3:GetAccessPoint` / `s3:ListAccessPoints` are listed with resource type "not listed" in the bundled IAM actions reference (`iam-actions/s3-1.md`), so they need `"Resource": "*"`; service-linked roles are created under `role/aws-service-role/<service-name>/<role-name>`, so `iam:CreateServiceLinkedRole` is split out of the `service-role/s3*` statement.
 - Caution: the Step 1 policy for the principal that creates replication rules is intentionally broad and is shown as in the source. It grants `s3:List*AccessPoint*`, `s3:GetMultiRegion*` and `iam:List*` on `"Resource": "*"`, wildcards the bucket names (`amzn-s3-demo-bucket1-*`), and grants `iam:CreateRole`, `iam:PassRole`, `iam:AttachRolePolicy` and `iam:PutRolePolicy` on resources of the form `arn:aws:iam::*:role/service-role/s3*` for any account ID. Narrow the buckets, account ID and role names to your own before real use.
 
 ## Related
