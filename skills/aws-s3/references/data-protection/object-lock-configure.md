@@ -55,12 +55,6 @@ You can enable Object Lock when creating a new S3 general purpose bucket by usin
 
 #### Using the AWS CLI
 
-The following `create-bucket` example creates a new S3 bucket named `{{amzn-s3-demo-bucket1}}` with Object Lock enabled:
-
-```bash
-aws s3api create-bucket --bucket {{{{amzn-s3-demo-bucket1}}}} --object-lock-enabled-for-bucket
-```
-
 For more information and examples, see [create-bucket](https://docs.aws.amazon.com/cli/latest/reference/s3api/create-bucket.html) in the *AWS CLI Command Reference*.
 
 > [!NOTE]
@@ -511,7 +505,7 @@ For general information about using different AWS SDKs, see [Developing with Ama
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Caution: after you enable Object Lock on a bucket you cannot disable it or suspend versioning for that bucket. The `put-object-lock-configuration` examples that use `"Mode": "COMPLIANCE"` (a 50-day default retention, and a default retention of 365 days with a 90-day event hold) and the `put-object-retention` examples with `COMPLIANCE` apply compliance mode: as [Locking objects with Object Lock](./object-lock.md) states, no user, including the root user, can delete or shorten such a lock, and the only way to delete an object before its retention date is to delete the AWS account.
 - The `put-object-retention` example sets `RetainUntilDate` to `2025-01-01T00:00:00`, which is earlier than the retrieval date of this page (2026-12-02) and would be rejected; the example uses a future-date placeholder instead (Adapted).
-- Caution: the `aws s3api create-bucket` example in "Enable Object Lock when creating a new S3 general purpose bucket" is kept as in the source and has no `--create-bucket-configuration LocationConstraint=...`; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) states for `LocationConstraint`: "If you don't specify a Region, the bucket is created in the US East (N. Virginia) Region (us-east-1) by default."
+- Omitted: the `create-bucket` example and its introductory sentence in "Enable Object Lock when creating a new S3 general purpose bucket", because the command has no `--create-bucket-configuration LocationConstraint=...` and fails unless the configured Region is us-east-1; making it work would need a step that the source does not show.
 - Distance: this page is about S3 Object Lock; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 
 ## Related
