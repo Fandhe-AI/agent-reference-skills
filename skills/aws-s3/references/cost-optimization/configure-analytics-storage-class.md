@@ -102,7 +102,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-analytics-storage-class.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/configure-analytics-storage-class.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page exports storage class analysis results to a destination bucket, and the borrowed bucket policy grants S3 the permission to write analytics and inventory output to a destination bucket (limited to the source bucket and account by condition keys).
-- Adapted from the official docs: the source says to choose **General purpose buckets** or **Directory buckets**; only **General purpose buckets** is kept. Source inconsistency: the PutBucketAnalyticsConfiguration API (Amazon S3 API reference / S3 API model) does not support directory buckets, so storage class analysis cannot be configured on them.
+- Corrected from the official docs: the source says "choose **General purpose buckets** or **Directory buckets**"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html (retrieved 2026-12-09) shows "This operation is not supported for directory buckets.", so only **General purpose buckets** is kept.
 
 ## Related
 

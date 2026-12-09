@@ -276,6 +276,8 @@ You can test the `put-bucket-lifecycle-configuration` as follows.
 
 1. Run the following AWS CLI command to set the Lifecycle configuration on your bucket. Replace the `{{user input placeholders}}` with your own information.
 
+   Adapted (not in the official docs): no-break spaces in the source command are replaced with ordinary spaces.
+
    ```
    $ aws s3api put-bucket-lifecycle-configuration  \
    --bucket {{amzn-s3-demo-bucket}}  \
@@ -283,6 +285,8 @@ You can test the `put-bucket-lifecycle-configuration` as follows.
    ```
 
 1. To verify, retrieve the S3 Lifecycle configuration by using the `get-bucket-lifecycle-configuration` AWS CLI command as follows:
+
+   Adapted (not in the official docs): no-break spaces in the source command are replaced with ordinary spaces.
 
    ```
    $ aws s3api get-bucket-lifecycle-configuration  \
@@ -315,7 +319,8 @@ For common issues that might occur when working with S3 Lifecycle, see [Troubles
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: an expiration rule in a Lifecycle configuration deletes the matching objects (Example 2 expires objects 1 day after creation). Applying a configuration with `put-bucket-lifecycle-configuration` replaces the bucket's current Lifecycle configuration, and `delete-bucket-lifecycle` deletes it.
-- Corrected from the official docs: the source says "enter the number of days after creation to transition the object" for noncurrent versions; `NoncurrentVersionTransition.NoncurrentDays` counts the days from when the object becomes noncurrent, so the step is written as days after the object becomes noncurrent.
+- Corrected from the official docs: the source says "enter the number of days after creation to transition the object"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_NoncurrentVersionTransition.html (retrieved 2026-12-09) shows that `NoncurrentDays` specifies the number of days an object is noncurrent before Amazon S3 can perform the associated action, so the step for **Days after object becomes noncurrent** is written as days after the object becomes noncurrent.
+- Adapted (not in the official docs): the two `aws s3api` commands under **To test the configuration** contain no-break spaces (U+00A0) before the line-continuation backslashes in the source, which the shell does not treat as whitespace; they are replaced with ordinary spaces.
 
 ## Related
 
