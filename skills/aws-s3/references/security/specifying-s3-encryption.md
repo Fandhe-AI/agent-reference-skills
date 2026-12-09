@@ -92,7 +92,7 @@ For examples of setting up encryption using CloudFormation, see [Create a bucket
 
 ## Notes
 
-- Corrected from the official docs: the source says that a copied object is not encrypted unless server-side encryption is requested; the `CopyObject` definition in `references/api/s3/operations-1.md` of this skill states that the destination bucket's default encryption configuration applies.
+- Corrected from the official docs: the source says "is not encrypted"; the S3 API model (https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json, commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30; `references/api/s3/operations-1.md`) says for the `CopyObject` `ServerSideEncryption` member: "When copying an object, if you don't specify encryption information in your copy request, the encryption setting of the target object is set to the default encryption configuration of the destination bucket."
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, PHP, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the section "Using the AWS SDKs" (its introduction and the Java, .NET, PHP and Ruby tabs), because every example in it is in a language that this skill does not keep.

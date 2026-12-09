@@ -97,7 +97,7 @@ For more information about enabling and working with S3 Bucket Keys, see the fol
 - [Configuring an S3 Bucket Key at the object level](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html)
 - [Viewing the settings for an S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.html)
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html
+Adapted (not in the official docs): the `put-bucket-encryption` example from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html, with the no-break spaces (U+00A0) in its indentation replaced with ASCII spaces, because JSON does not accept U+00A0 as whitespace.
 
 ```bash
 aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-encryption-configuration '{
@@ -116,7 +116,7 @@ aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-e
 ## Notes
 
 - Omitted: the diagram image (S3-Bucket-Keys.png), because this skill does not keep images.
-- Corrected from the official docs: the source JSON/CLI example contains U+00A0 (no-break space) characters in its indentation; they were replaced with ASCII spaces so the command can be pasted and run.
+- Adapted (not in the official docs): the indentation of the borrowed `put-bucket-encryption` example contains no-break spaces (U+00A0) in the source, which JSON does not accept as whitespace; they are replaced with ASCII spaces.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html (retrieved 2026-12-02): the page describes how S3 Bucket Keys are configured for default bucket encryption, and the `put-bucket-encryption` example with `BucketKeyEnabled` is borrowed from the page "Configuring an S3 Bucket Key for your bucket" of this skill.
 

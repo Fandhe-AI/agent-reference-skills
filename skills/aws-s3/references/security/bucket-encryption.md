@@ -77,7 +77,7 @@ aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-e
 
 ## Notes
 
-- Corrected from the official docs: the source says the requester needs `Encrypt` permission on the key; SSE-KMS `PutObject` requires `kms:GenerateDataKey` and download requires `kms:Decrypt`, so the permissions per operation are stated instead.
+- Corrected from the official docs: the source says "`Encrypt` permission to"; the page "Using server-side encryption with AWS KMS keys (SSE-KMS)" of this guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html, retrieved 2026-12-02) states "To successfully make a `PutObject` request to encrypt an object with an AWS KMS key to Amazon S3, you need `kms:GenerateDataKey` permissions on the key. To download an object encrypted with an AWS KMS key, you need `kms:Decrypt` permissions for the key. To [perform a multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions) to encrypt an object with an AWS KMS key, you must have the `kms:GenerateDataKey` and `kms:Decrypt` permissions for the key."
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02): the page describes how to set default server-side encryption behavior for a bucket, and the `put-bucket-encryption` example is borrowed from the page "Configuring default encryption" of this skill.
 

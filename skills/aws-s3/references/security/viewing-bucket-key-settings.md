@@ -10,7 +10,7 @@ You can view the settings for an S3 Bucket Key at the bucket or object level by 
 
 S3 Bucket Keys decrease request traffic from Amazon S3 to AWS KMS and reduce the cost of server-side encryption using AWS Key Management Service (SSE-KMS). For more information, see [Reducing the cost of SSE-KMS with Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html).
 
-To view the S3 Bucket Key settings for a bucket, you need permission to perform the `s3:GetEncryptionConfiguration` action. To view the S3 Bucket Key status of an object (for example, with `HeadObject`), you need permission to perform the `s3:GetObject` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
+To view the S3 Bucket Key settings for a bucket or an object that has inherited S3 Bucket Key settings from the bucket configuration, you need permission to perform the `s3:GetEncryptionConfiguration` action. For more information, see [GetBucketEncryption](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketEncryption.html) in the *Amazon Simple Storage Service API Reference*.
 
 ### Using the S3 console
 
@@ -84,7 +84,6 @@ The following API operations also return the `x-amz-server-side-encryption-bucke
 
 ## Notes
 
-- Corrected from the official docs: the source names only `s3:GetEncryptionConfiguration` for viewing the settings of an object; `HeadObject` requires `s3:GetObject` (see `references/api/s3/operations-2.md` of this skill), so bucket-level and object-level permissions are described separately.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-bucket-key-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

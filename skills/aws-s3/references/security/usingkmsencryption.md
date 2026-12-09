@@ -99,7 +99,7 @@ When you configure a bucket to use an S3 Bucket Key for SSE-KMS on new objects, 
 
 ### Requiring server-side encryption
 
-To require server-side encryption of all objects in a particular Amazon S3 bucket, you can use a bucket policy. For example, the following bucket policy denies the upload object (`s3:PutObject`) permission to everyone if the request does not include an `x-amz-server-side-encryption-aws-kms-key-id` header. The `Null` condition only tests whether that header is present in the request; it does not force a specific KMS key and does not evaluate a key that is resolved from default bucket encryption.
+To require server-side encryption of all objects in a particular Amazon S3 bucket, you can use a bucket policy. For example, the following bucket policy denies the upload object (`s3:PutObject`) permission to everyone if the request does not include an `x-amz-server-side-encryption-aws-kms-key-id` header that requests server-side encryption with SSE-KMS.
 
 #### JSON
 
@@ -123,10 +123,7 @@ To require server-side encryption of all objects in a particular Amazon S3 bucke
 }
 ```
 
-To require that a particular AWS KMS key be named in the request, you can use the `s3:x-amz-server-side-encryption-aws-kms-key-id` condition key. This condition key evaluates only the key that the request specifies in the header. To specify the KMS key, you must use a key Amazon Resource Name (ARN) that is in the `arn:aws:kms:{{region}}:{{acct-id}}:key/{{key-id}}` format. AWS Identity and Access Management does not validate if the string for `s3:x-amz-server-side-encryption-aws-kms-key-id` exists.
-
-> [!NOTE]
-> When you upload an object, you can specify the KMS key by using the `x-amz-server-side-encryption-aws-kms-key-id` header or rely on your [default bucket encryption configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html). If your PutObject request specifies `aws:kms` in the `x-amz-server-side-encryption` header, but does not specify the `x-amz-server-side-encryption-aws-kms-key-id` header, then Amazon S3 assumes that you want to use the AWS managed key. The policy conditions evaluate only the headers present in the request (see Notes): the `Null` condition denies requests that omit the key ID header, and a `StringNotEquals` condition compares only the key ID named in the request. Neither verifies the key that Amazon S3 actually uses, such as a key resolved from default bucket encryption. (Corrected from the official docs: see Notes.)
+To require that a particular AWS KMS key be used to encrypt the objects in a bucket, you can use the `s3:x-amz-server-side-encryption-aws-kms-key-id` condition key. To specify the KMS key, you must use a key Amazon Resource Name (ARN) that is in the `arn:aws:kms:{{region}}:{{acct-id}}:key/{{key-id}}` format. AWS Identity and Access Management does not validate if the string for `s3:x-amz-server-side-encryption-aws-kms-key-id` exists.
 
 For a complete list of Amazon S3 specific condition keys, see [Condition keys for Amazon S3](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html#amazons3-policy-keys) in the *Service Authorization Reference*.
 
@@ -169,7 +166,7 @@ When you use SSE-KMS with the optional S3 Bucket Keys feature, the encryption co
 ### Sending requests for AWS KMS encrypted objects
 
 > [!IMPORTANT]
-> All `GET` and `PUT` requests for AWS KMS encrypted objects must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4.
+> All `GET` and `PUT` requests for AWS KMS encrypted objects must be made using Secure Sockets Layer (SSL) or Transport Layer Security (TLS). Requests must also be signed using valid credentials, such as AWS Signature Version 4 (or AWS Signature Version 2).
 
 AWS Signature Version 4 is the process of adding authentication information to AWS requests sent by HTTP. For security, most requests to AWS must be signed with an access key, which consists of an access key ID and secret access key. These two keys are commonly referred to as your security credentials. For more information, see [Authenticating Requests (AWS Signature Version 4)](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) and [Signature Version 4 signing process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
@@ -178,10 +175,8 @@ AWS Signature Version 4 is the process of adding authentication information to A
 
 ## Notes
 
-- Corrected from the official docs: the "Requiring server-side encryption" policy uses `Null` on `s3:x-amz-server-side-encryption-aws-kms-key-id`, which only denies requests that omit the header (a missing-header deny). Requiring a specific key is a separate condition (`StringNotEquals` on the same key, which likewise evaluates only the key named in the request); neither evaluates the key resolved from default bucket encryption.
-
-- Corrected from the official docs: the source says the requester needs `Encrypt` permission on the key; `PutObject` with SSE-KMS requires `kms:GenerateDataKey` (see the Permissions section of this page), so the permissions per operation are stated instead.
-- Corrected from the official docs: the source allows "AWS Signature Version 4 (or AWS Signature Version 2)" for requests to SSE-KMS objects; requests must use both TLS and AWS Signature Version 4, so the Signature Version 2 mention was removed.
+- Omitted: the **Note** after the paragraph on the `s3:x-amz-server-side-encryption-aws-kms-key-id` condition key, because its last sentence says that Amazon S3 denies the request unless the KMS key ID that it uses for object encryption matches the KMS key ID in the policy, while the policy on this page tests only whether the request includes the `x-amz-server-side-encryption-aws-kms-key-id` header.
+- Corrected from the official docs: the source says "`Encrypt` permission to"; the Permissions section of this page states "To successfully make a `PutObject` request to encrypt an object with an AWS KMS key to Amazon S3, you need `kms:GenerateDataKey` permissions on the key. To download an object encrypted with an AWS KMS key, you need `kms:Decrypt` permissions for the key. To [perform a multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions) to encrypt an object with an AWS KMS key, you must have the `kms:GenerateDataKey` and `kms:Decrypt` permissions for the key."
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 
