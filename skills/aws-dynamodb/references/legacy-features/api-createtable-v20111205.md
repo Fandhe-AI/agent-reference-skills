@@ -138,7 +138,7 @@ Date: Tue, 12 Jul 2011 21:31:03 GMT
 | KeySchema  | The primary key (simple or composite) structure for the table. A name-value pair for the `HashKeyElement` is required, and a name-value pair for the `RangeKeyElement` is optional (only required for composite primary keys). For more information about primary keys, see [Primary key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html#HowItWorks.CoreComponents.PrimaryKey) .<br />Type: Map of `HashKeyElement`, or `HashKeyElement` and `RangeKeyElement` for a composite primary key. |
 | ProvisionedThroughput  | Throughput for the specified table, consisting of values for `ReadCapacityUnits` and `WriteCapacityUnits`. See [DynamoDB provisioned capacity mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).<br />Type: Map  |
 | ProvisionedThroughput :ReadCapacityUnits | The minimum number of `ReadCapacityUnits` consumed per second before DynamoDB. balances the load with other operations<br />Type: Number  |
-| ProvisionedThroughput :WriteCapacityUnits | The minimum number of `ReadCapacityUnits` consumed per second before `WriteCapacityUnits`. balances the load with other operations<br />Type: Number  |
+| ProvisionedThroughput :WriteCapacityUnits | The minimum number of `WriteCapacityUnits` consumed per second before DynamoDB balances the load with other operations<br />Type: Number  |
 |  TableName  | The name of the created table.<br />Type: String |
 |  TableStatus  | The current state of the table (`CREATING`). Once the table is in the `ACTIVE` state, you can put data in it.<br />Use the [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) API to check the status of the table.<br />Type: String |
 
@@ -146,6 +146,7 @@ Date: Tue, 12 Jul 2011 21:31:03 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the response-side `ProvisionedThroughput: WriteCapacityUnits` description in the source refers to `ReadCapacityUnits` and has a garbled sentence; it is rewritten as a write-capacity description.
 - Corrected from the official docs: the `Type:` of the `KeySchema` and `ProvisionedThroughput` entries is aligned with the JSON shown in this page's examples.
 
 ## Related

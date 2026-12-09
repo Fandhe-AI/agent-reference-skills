@@ -106,9 +106,7 @@ The following expressions evaluate to true if:
 
 - A product is available in either red, green, or black:
 
-  Adapted (not in the official docs): the official example nested the colors in an array under `EQ`, which is not a valid `AttributeValueList` and would express equality with a whole set; it is rewritten with `IN` and scalar values.
-
-  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+  Adapted (not in the official docs): the official example nested the colors in an array under `EQ`, which is not a valid `AttributeValueList` and would express equality with a whole set, so it is rewritten with `IN` and scalar values; the unquoted keys (`ComparisonOperator`, `AttributeValueList`) are enclosed in double quotes to make the JSON valid.
 
   ```
   ...
@@ -180,9 +178,7 @@ By default, when you specify more than one condition, *all* of the conditions mu
 
 The following expression evaluates to true if a product is a book that has at least 600 pages. Both of the conditions must evaluate to true, since they are implicitly *AND*ed together.
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
-
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`) are enclosed in double quotes to make the JSON valid, and the shell line continuation is corrected.
 
 ```
 ... 
@@ -199,9 +195,7 @@ Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `At
 
 You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.html) to clarify that an *AND* operation will take place. The following example behaves in the same manner as the previous one.
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
-
-Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
+Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, the shell line continuation is corrected, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
 
 ```
 ...
@@ -225,9 +219,7 @@ You can also set `ConditionalOperator` to *OR*, which means that *at least one* 
 
 The following expression evaluates to true if a product is a mountain bike, if it is a particular brand name, or if its price is greater than 100.
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
-
-Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
+Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, the shell line continuation is corrected, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
 
 ```
 ...

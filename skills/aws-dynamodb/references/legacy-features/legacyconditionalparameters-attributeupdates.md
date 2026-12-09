@@ -36,7 +36,7 @@ Each `AttributeUpdates` element consists of an attribute name to modify, along w
   If no item with the specified key is found in the table, the following values perform the following actions:
   - `PUT` - Causes DynamoDB to create a new item with the specified primary key, and then adds the attribute.
   - `DELETE` - Nothing happens, because attributes cannot be deleted from a nonexistent item. The operation succeeds, but DynamoDB does not create a new item.
-  - `ADD` - Causes DynamoDB to create an item with the supplied primary key and number (or set of numbers) for the attribute value. The only data types allowed are Number and Number Set.
+  - `ADD` - Causes DynamoDB to create an item with the supplied primary key and number (or set of numbers) for the attribute value. The data types allowed are Number, Number Set, String Set, and Binary Set.
 
 If you provide any attributes that are part of an index key, then the data types for those attributes must match those of the schema in the table's attribute definition.
 
@@ -80,6 +80,7 @@ aws dynamodb update-item \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributeUpdates.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributeUpdates.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the source says `AttributesDefinition`; the `TableDescription` field is `AttributeDefinitions`.
+- Corrected from the official docs: the source limits `ADD` on a non-existent item to Number and Number Set; the `AttributeValueUpdate` shape (`api/dynamodb/shapes-1.md`) allows `ADD` for Number, Number Set, String Set, and Binary Set, so the sentence lists all four.
 - Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
 
 ## Related

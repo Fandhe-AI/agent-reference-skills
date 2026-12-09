@@ -136,16 +136,18 @@ In the request body, the `RequestItems` JSON object describes the operations tha
 
 The following is the syntax of the JSON body returned in the response.
 
+Adapted (not in the official docs): the missing comma after `ConsumedCapacityUnitsByTable` and the stray comma after `"ConsumedCapacityUnits"` in the syntax are fixed.
+
 ```
 {
-  "Responses" :         ConsumedCapacityUnitsByTable
+  "Responses" :         ConsumedCapacityUnitsByTable,
   "UnprocessedItems" :  RequestItems
 } 
 
 ConsumedCapacityUnitsByTable
 {
-    "{{TableName1}}" : { "ConsumedCapacityUnits", : {{NumericValue}} },
-    "{{TableName2}}" : { "ConsumedCapacityUnits", : {{NumericValue}} },
+    "{{TableName1}}" : { "ConsumedCapacityUnits" : {{NumericValue}} },
+    "{{TableName2}}" : { "ConsumedCapacityUnits" : {{NumericValue}} },
      ...
 }
 
@@ -267,6 +269,7 @@ Date: Thu, 05 Apr 2012 18:22:09 GMT
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchWriteItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchWriteItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Source inconsistency: the source shows `x-amz-target: DynamoDB_20111205.BatchGetItem` in the syntax and sample request; this page uses `DynamoDB_20111205.BatchWriteItem`, the target that matches the operation name.
+- Adapted from the official docs: the Responses syntax block has a missing comma and a stray comma, which are corrected.
 - Destructive operation: A DeleteRequest in BatchWriteItem deletes the item that it names; the operation cannot be undone.
 
 ## Related

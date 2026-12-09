@@ -89,6 +89,8 @@ aws dynamodb query \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.KeyConditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.KeyConditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
+- Mixing legacy and expression parameters in one request fails validation: `KeyConditions` can be combined with `QueryFilter` only, not with `FilterExpression`. To use `FilterExpression`, migrate the key condition to `KeyConditionExpression`. The source quote above mentions both `FilterExpression` and `QueryFilter` as filters applied after retrieval.
+
 ## Related
 
 - [Legacy DynamoDB conditional parameters](./legacyconditionalparameters.md)
