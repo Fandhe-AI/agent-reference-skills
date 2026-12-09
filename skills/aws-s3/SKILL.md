@@ -38,7 +38,7 @@ skills/aws-s3/
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     working-with-amazon-s3-files/  # S3 Files（README + 36）
     access-control/          # IAM・認可・バケットポリシー（README + 87）
-    security/                # データ保護・暗号化（SSE-S3 / SSE-KMS / Bucket Key / DSSE-KMS / SSE-C）・転送中の暗号化（TLS / PQ-TLS）（README + 25）
+    security/                # データ保護・暗号化（SSE-S3 / SSE-KMS / Bucket Key / DSSE-KMS / SSE-C）・転送中の暗号化（TLS / PQ-TLS）・PrivateLink・コンプライアンス・レジリエンス・アクセス管理・データインベントリ（README + 30）
     api/                     # 機械生成: Smithy モデル
       README.md
       s3-control/
@@ -82,7 +82,7 @@ skills/aws-s3/
 | S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
 | S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限、S3 Files Endpoints・ネットワーク経路、課金、ベストプラクティス、クォータ、トラブルシューティング | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
 | IAM と S3、リクエスト認可の評価、API 操作の必要権限、バケットポリシー（追加・例・VPC endpoint・condition key）、identity-based policy、user policy の walkthrough、policy walkthrough（Example 1〜4）、AWS managed policies、Storage Lens の service-linked role、403 / IAM のトラブルシューティング、アクセスポイント（命名・alias・互換性・ポリシー・VPC・BPA・作成 / 一覧 / 詳細 / 削除・アクセスポイント経由のオブジェクト操作・タグ）、S3 Access Grants（インスタンス・ロケーション・grant・認証情報の発行・クロスアカウント・ディレクトリ ID・制限）、ACL（概要・設定・ポリシー例）、Block Public Access（アカウント / バケット設定）・public access の付与、IAM Access Analyzer for S3、bucket owner condition（expected bucket owner）、Object Ownership（ACL 無効化の前提・作成時 / 既存バケットへの設定・確認・新規バケットでの強制・トラブルシューティング） | access-control | [access-control](references/access-control/README.md) |
-| S3 のセキュリティベストプラクティス、データ保護、デフォルト暗号化（設定・FAQ・CloudTrail 監視）、保存時の暗号化の更新（UpdateObjectEncryption）、SSE-S3、SSE-KMS（暗号化コンテキスト・クロスアカウント）、S3 Bucket Key（設定・確認・レプリケーション）、DSSE-KMS、SSE-C（ヘッダー・ブロック / 解除・既定の無効化 FAQ）、転送中の暗号化（TLS 1.2 / 1.3・`aws:SecureTransport`・`s3:TlsVersion`）、ハイブリッド post-quantum TLS（PQ-TLS）、インターネットワーク通信の保護 | security | [security](references/security/README.md) |
+| S3 のセキュリティベストプラクティス、データ保護、デフォルト暗号化（設定・FAQ・CloudTrail 監視）、保存時の暗号化の更新（UpdateObjectEncryption）、SSE-S3、SSE-KMS（暗号化コンテキスト・クロスアカウント）、S3 Bucket Key（設定・確認・レプリケーション）、DSSE-KMS、SSE-C（ヘッダー・ブロック / 解除・既定の無効化 FAQ）、転送中の暗号化（TLS 1.2 / 1.3・`aws:SecureTransport`・`s3:TlsVersion`）、ハイブリッド post-quantum TLS（PQ-TLS）、インターネットワーク通信の保護、PrivateLink（インターフェイス VPC エンドポイント・private DNS・エンドポイントポリシー）、インフラストラクチャセキュリティ、コンプライアンス検証、レジリエンス、アクセス管理ツール一覧、データインベントリ | security | [security](references/security/README.md) |
 | S3 系 API の収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateJob / ListJobs（S3 Batch Operations）、PutPublicAccessBlock / PutBucketPolicy、Storage Lens・Object Lambda Access Point・S3 Access Grants・CreateAccessPoint / CreateMultiRegionAccessPoint、Outposts バケットの CreateBucket / GetBucket、データ型 | api (s3-control) | [s3-control](references/api/s3-control/README.md) |
 | CreateMultipartUpload / UploadPart / CopyObject / DeleteObjects / RestoreObject、CreateBucket / CreateSession、GetObject / PutObject / ListObjectsV2 の入出力・エラー、データ型（`StorageClass` 等） | api (s3) | [s3](references/api/s3/README.md) |
