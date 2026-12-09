@@ -247,7 +247,7 @@ You can use the REST API to set a retention period on an object. For more inform
 
 For examples of how to set a retention period on an object with the AWS SDKs, see [PutObjectRetention code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_PutObjectRetention_section.html) in the *Amazon S3 API Reference*.
 
-For examples of how to get the retention period on an object with the AWS SDKs, see [GetObjectRetention code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectRetention_section.html) in the *Amazon S3 API Reference*. (`GetObjectLockConfiguration` returns only the bucket's default Object Lock configuration.)
+For examples of how to get the retention period on an object with the AWS SDKs, see [GetObjectRetention code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectRetention_section.html) in the *Amazon S3 API Reference*.
 
 For an interactive scenario demonstrating different Object Lock features using the AWS SDKs, see [Object Lock scenario code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_Scenario_ObjectLock_section.html) in the *Amazon S3 API Reference*.
 
@@ -502,9 +502,9 @@ For general information about using different AWS SDKs, see [Developing with Ama
 
 ## Notes
 
-- Corrected from the official docs: the SDK link for getting an object's retention period pointed to `GetObjectLockConfiguration` (bucket default only); it now points to `GetObjectRetention`.
-- Corrected from the official docs: the page wrote `GetObjectLegalHoldConfiguration` (link text and URL) but the actual API is `GetObjectLegalHold` (see `skills/aws-s3/references/api/s3/README.md`); the link now points to the `GetObjectLegalHold` code examples.
-- Corrected from the official docs: the CreateBucket code examples URL had the typo `s3_example_s3_LCreateBucket_section.html`; it is now `s3_example_s3_CreateBucket_section.html`.
+- Corrected from the official docs: the source says "[GetObjectLockConfiguration code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectLockConfiguration_section.html)"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) shows that `GetObjectRetention` "Retrieves an object's retention settings" while `GetObjectLockConfiguration` "Gets the Object Lock configuration for a bucket", and https://docs.aws.amazon.com/AmazonS3/latest/developerguide/service_code_examples_s3_actions.html (retrieved 2026-12-02) lists `GetObjectRetention` code examples, so the link for getting the retention period on an object points to `GetObjectRetention`.
+- Corrected from the official docs: the source says "[GetObjectLegalHoldConfiguration code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectLegalHoldConfiguration_section.html)"; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/service_code_examples_s3_actions.html (retrieved 2026-12-02) lists the code examples as `GetObjectLegalHold`, and https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) names the operation `GetObjectLegalHold` ("Gets an object's current legal hold status").
+- Corrected from the official docs: the source says "s3_example_s3_LCreateBucket_section.html"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html (retrieved 2026-12-02) links the CreateBucket code examples as `https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_CreateBucket_section.html`.
 - Corrected from the official docs: the source wraps the `--object-lock-configuration` JSON in `{{'...'}}`, which makes the JSON invalid; the extra braces are removed in the three examples.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list, which only links to headings of this page.

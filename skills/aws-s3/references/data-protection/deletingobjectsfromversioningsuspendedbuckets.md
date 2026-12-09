@@ -57,13 +57,12 @@ aws s3api delete-object --bucket {{amzn-s3-demo-bucket1}} --key test.txt --versi
 
 The following figure shows a bucket that doesn't have a null version. In this case, the `DELETE` removes nothing. Instead, Amazon S3 just inserts a delete marker.
 
-Even in a versioning-suspended bucket, the bucket owner (or any principal allowed `s3:DeleteObjectVersion`) can permanently delete a specified version by including the version ID in the `DELETE` request, unless permissions for the `DELETE` request have been explicitly denied. For example, to deny deletion of any objects that have a `null` version ID, you must explicitly deny the `s3:DeleteObject` and `s3:DeleteObjectVersion` permissions.
+Even in a versioning-suspended bucket, the bucket owner can permanently delete a specified version by including the version ID in the `DELETE` request, unless permissions for the `DELETE` request have been explicitly denied. For example, to deny deletion of any objects that have a `null` version ID, you must explicitly deny the `s3:DeleteObject` and `s3:DeleteObjectVersion` permissions.
 
-The following figure shows that deleting a specified object version permanently removes that version of the object. Only a principal that is allowed `s3:DeleteObjectVersion` (such as the bucket owner) can delete a specified object version.
+The following figure shows that deleting a specified object version permanently removes that version of the object. Only the bucket owner can delete a specified object version.
 
 ## Notes
 
-- Corrected from the official docs: the source says that "Only the bucket owner can delete a specified object version"; any principal that is allowed `s3:DeleteObjectVersion` can do so, so the two sentences name the permission as well.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectsfromVersioningSuspendedBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectsfromVersioningSuspendedBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VersionSuspendedBehavior.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/VersionSuspendedBehavior.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Working with objects in a versioning-suspended bucket" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersionSuspendedBuckets.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersionSuspendedBuckets.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Adding objects to versioning-suspended buckets" (decision 2026-12-02).
