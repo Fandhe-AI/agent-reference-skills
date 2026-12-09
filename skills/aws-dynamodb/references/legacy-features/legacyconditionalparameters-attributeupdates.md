@@ -15,7 +15,7 @@ Attribute values cannot be null. String and Binary type attributes used as table
 
 Each `AttributeUpdates` element consists of an attribute name to modify, along with the following:
 - `Value` - The new value, if applicable, for this attribute.
-- `Action` - A value that specifies how to perform the update. This action is only valid for an existing attribute whose data type is Number or is a set; do not use `ADD` for other data types.
+- `Action` - A value that specifies how to perform the update.
 
   If an item with the specified primary key is found in the table, the following values perform the following actions:
   - `PUT` - Adds the specified attribute to the item. If the attribute already exists, it is replaced by the new value.
@@ -32,6 +32,8 @@ Each `AttributeUpdates` element consists of an attribute name to modify, along w
     - If the existing data type is a set, and if `Value` is also a set, then `Value` is appended to the existing set. For example, if the attribute value is the set `[1,2]`, and the `ADD` action specified `[3]`, then the final attribute value is `[1,2,3]`. An error occurs if an `ADD` action is specified for a set attribute and the attribute type specified does not match the existing set type.
 
       Both sets must have the same primitive data type. For example, if the existing data type is a set of strings, `Value` must also be a set of strings.
+
+    This action is only valid for an existing attribute whose data type is Number or is a set; do not use `ADD` for other data types.
 
   If no item with the specified key is found in the table, the following values perform the following actions:
   - `PUT` - Causes DynamoDB to create a new item with the specified primary key, and then adds the attribute.
@@ -83,6 +85,7 @@ aws dynamodb update-item \
 - Corrected from the official docs: the source says "number (or set of numbers) for the attribute value. The only data types allowed are Number and Number Set."; the AttributeValueUpdate data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValueUpdate.html, retrieved 2026-12-09) states that `ADD` creates the item with "number (or set) for the attribute value. The only data types allowed are number, number set, string set or binary set."
 - Adapted (not in the official docs): in the `UpdateExpression` example, the trailing space after the line-continuation backslash on the `--update-expression` line is removed so that the shell continues the command.
 - Corrected from the official docs: the source says "String and Binary type attributes must have lengths greater than zero."; the Supported data types and naming rules page of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html, retrieved 2026-12-09) states that "An attribute value can be an empty string or empty binary value if the attribute is not used for a table or index key." The AttributeValueUpdate data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValueUpdate.html, retrieved 2026-12-09) repeats the source wording ("string and binary type attributes must have lengths greater than zero").
+- Corrected from the official docs: the source says "A value that specifies how to perform the update. This action is only valid for an existing attribute whose data type is Number or is a set; do not use `ADD` for other data types."; the AttributeValueUpdate data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValueUpdate.html, retrieved 2026-12-09) places "This action is only valid for an existing attribute whose data type is number or is a set. Do not use ADD for any other data types." at the end of the `ADD` description, so the sentence is moved from the `Action` description to the `ADD` item.
 
 ## Related
 
