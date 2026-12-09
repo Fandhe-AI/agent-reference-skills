@@ -136,7 +136,7 @@ Date: Sat, 19 Nov 2011 00:46:47 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateTable_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_UpdateTable_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
-- Corrected from the official docs: the `Type:` of the `RequestItems`, `UnprocessedKeys`, `Items`, `KeySchema`, `ProvisionedThroughput` and `Table` entries is aligned with the JSON shown in this page's examples (Map, or Array of Map).
+- Corrected from the official docs: the `Type:` of the `ProvisionedThroughput` and `KeySchema` entries is aligned with the JSON shown in this page's examples.
 
 ## Related
 
