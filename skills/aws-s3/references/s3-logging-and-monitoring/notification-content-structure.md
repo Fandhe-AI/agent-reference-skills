@@ -16,6 +16,8 @@ Starting with version 2.4, Amazon S3 uses a single unified version for all event
 
 The maximum size of an event notification message is 64 KB. When using Amazon SQS as a destination, we recommend that you set your queue's `MaximumMessageSize` attribute to at least 64 KB. If an event notification exceeds the queue's configured `MaximumMessageSize`, Amazon SQS rejects the notification and doesn't deliver the event. For more information, see [Event notification types and destinations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html).
 
+Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
+
 ```json
 {  
    "Records":[  
@@ -115,6 +117,8 @@ The following are examples of Amazon S3 event notification messages.
 **Amazon S3 test message**
 After you configure an event notification on a bucket, Amazon S3 sends the following test message.
 
+Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
+
 ```json
 {  
    "Service":"Amazon S3",
@@ -131,6 +135,8 @@ After you configure an event notification on a bucket, Amazon S3 sends the follo
 
 **Example message when an object is created using a `PUT` request**
 The following is an example of a message that Amazon S3 sends to publish an `s3:ObjectCreated:Put` event.
+
+Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
 
 ```json
 {  

@@ -69,6 +69,8 @@ You can use Amazon S3 Storage Lens to collect storage metrics and usage data for
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_encrypt_permissions.html
 
+   Adapted (not in the official docs): extra whitespace inside the `aws:SourceArn` condition value of the key policy was removed so the ARN matches.
+
    ```json
    {
        "Sid": "Allow Amazon S3 Storage Lens use of the KMS key",

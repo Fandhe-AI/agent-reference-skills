@@ -14,6 +14,8 @@ Use the following JSON files and its key inputs for your examples.
 The `config.json` file contains the details of a S3 Storage Lens Organizations-level *advanced metrics and recommendations* configuration. To use the following example, replace the `{{user input placeholders}}` with your own information.
 Additional charges apply for advanced metrics and recommendations. For more information, see [advanced metrics and recommendations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_basics_metrics_recommendations.html#storage_lens_basics_metrics_selection).
 
+Adapted (not in the official docs): the `Exclude.Buckets` attribute was removed from this Organizations-level example because it is not supported for AWS Organizations-level configurations; the `S3BucketDestination.Arn` value is a single-line ARN.
+
 ```json
 {
   "Id": "{{SampleS3StorageLensConfiguration}}", //Use this property to identify your S3 Storage Lens configuration.
@@ -74,9 +76,6 @@ Additional charges apply for advanced metrics and recommendations. For more info
   "Exclude": { //Replace with "Include" if you prefer to include Regions.
     "Regions": [
       "{{eu-west-1}}"
-    ],
-    "Buckets": [ //This attribute is not supported for AWS Organizations-level configurations.
-      "arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}}}}"
     ]
   },
   "IsEnabled": true, //Whether the configuration is enabled
@@ -279,6 +278,7 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file without
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the `S3BucketDestination.Arn` value was split across lines with a doubled placeholder; it is a single-line ARN `arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}` (S3 bucket ARN format).
+- Corrected from the official docs: the Organizations-level example `config.json` contained `Exclude.Buckets`, which the official comment itself says is not supported for AWS Organizations-level configurations; it was removed. `Buckets` can only be used in account-level configurations.
 - Caution: the example `config.json` files contain `//` comments and `{{...}}` placeholders and are not valid JSON as written; remove the comments and replace the placeholders with your own values before use.
 
 ## Related
