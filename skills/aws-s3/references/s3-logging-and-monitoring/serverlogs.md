@@ -57,19 +57,37 @@ For more information about delivering and using server access logs, see the foll
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html
 
-```XML
-<BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
-  <LoggingEnabled>
-    <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
-    <TargetPrefix>{{logs/}}</TargetPrefix>
-  </LoggingEnabled>
-</BucketLoggingStatus>
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "S3ServerAccessLogsPolicy",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "logging.s3.amazonaws.com"
+            },
+            "Action": [
+                "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::amzn-s3-demo-destination-bucket/{{EXAMPLE-LOGGING-PREFIX}}*",
+            "Condition": {
+                "ArnLike": {
+                    "aws:SourceArn": "arn:aws:s3:::amzn-s3-demo-source-bucket"
+                },
+                "StringEquals": {
+                    "aws:SourceAccount": "{{SOURCE-ACCOUNT-ID}}"
+                }
+            }
+        }
+    ]
+}
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html (retrieved 2026-12-02): the source page has no code, so a `PutBucketLogging` request body that enables server access logging is borrowed from the page "Enabling server access logging" of this skill.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html (retrieved 2026-12-02): the source page has no code, so the bucket policy that grants `s3:PutObject` to the logging service principal (`logging.s3.amazonaws.com`) for server access log delivery is borrowed from the page "Enabling server access logging" of this skill.
 
 ## Related
 

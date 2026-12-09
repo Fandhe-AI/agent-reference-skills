@@ -184,18 +184,6 @@ BETWEEN parse_datetime('{{2022-06-01}}','yyyy-MM-dd')
 AND parse_datetime('{{2022-07-01}}','yyyy-MM-dd');
 ```
 
-**Example — Find request IDs for HTTP 5xx errors in a specific time period**  
-
-This example uses the `timestamp` partition column, so it works only with the date-based partitioned table. With the non-date-based table, filter on `requestdatetime` instead, as in the earlier time-period examples.
-
-```sql
-SELECT requestdatetime, key, httpstatus, errorcode, requestid, hostid 
-FROM {{s3_access_logs_db.mybucket_logs}}
-WHERE httpstatus like '5%' AND timestamp
-BETWEEN '2024/01/29'
-AND '2024/01/30'
-```
-
 ### Identifying Signature Version 2 requests
 
 You can use server access logs to identify Signature Version 2 requests. For details on querying logs with Amazon Athena, see the Athena querying section under [Delivering logs to an Amazon S3 general purpose bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-gp-section.html).
@@ -206,7 +194,8 @@ You can use server access logs to identify object access patterns. For details o
 
 ## Notes
 
-- Corrected from the official docs: the date-based `storage.location.template` ends with `${timestamp}/` (the source omits the trailing slash); the non-date-based `CREATE EXTERNAL TABLE` quotes the database and table names separately instead of as one identifier; the 5xx example is noted as applicable only to the date-based table (it filters on the `timestamp` partition column).
+- Adapted (not in the official docs): the date-based `storage.location.template` ends with `${timestamp}/` (the source omits the trailing slash), and the non-date-based `CREATE EXTERNAL TABLE` quotes the database and table names separately instead of as one identifier.
+- Omitted: the example "Find request IDs for HTTP 5xx errors in a specific time period", because it filters on the `timestamp` partition column, which only the date-based table defines; with the non-date-based table it fails, and the source does not give a version for that table.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-s3-access-logs-to-identify-requests.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
