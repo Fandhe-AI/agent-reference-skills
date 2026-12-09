@@ -346,8 +346,6 @@ If you don't add the `<AccessControlTranslation>` element to the replication con
 
 You can enable S3 Replication Time Control (S3 RTC) in your replication configuration. S3 RTC replicates most objects in seconds and 99.99 percent of objects within 15 minutes; the service-level agreement (SLA) commits to 99.9 percent.
 
-Adapted (not in the official docs): the performance figure (99.99 percent) and the SLA commitment (99.9 percent, as stated on the Replication Time Control page) are stated separately.
-
 > [!NOTE]
 > Only a value of `<Minutes>15</Minutes>` is accepted for the `<EventThreshold>` and `<Time>` elements.
 
