@@ -119,7 +119,7 @@ You can define lifecycle rules for all objects or a subset of objects in a bucke
       - S3 Glacier Flexible Retrieval
       - S3 Glacier Deep Archive
 
-   1. In **Days after object creation**, enter the number of days after creation to transition the object.
+   1. In **Days after object creation**, enter the number of days after the object becomes noncurrent to transition the object.
 
    For more information about storage classes, see [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html). You can define transitions for current or previous object versions or for both current and previous versions. Versioning enables you to keep multiple versions of an object in one bucket. For more information about versioning, see [Using the S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html#enable-versioning).
 > [!IMPORTANT]
@@ -315,6 +315,7 @@ For common issues that might occur when working with S3 Lifecycle, see [Troubles
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-set-lifecycle-configuration-intro.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: an expiration rule in a Lifecycle configuration deletes the matching objects (Example 2 expires objects 1 day after creation). Applying a configuration with `put-bucket-lifecycle-configuration` replaces the bucket's current Lifecycle configuration, and `delete-bucket-lifecycle` deletes it.
+- Corrected from the official docs: the source says "enter the number of days after creation to transition the object" for noncurrent versions; `NoncurrentVersionTransition.NoncurrentDays` counts the days from when the object becomes noncurrent, so the step is written as days after the object becomes noncurrent.
 
 ## Related
 

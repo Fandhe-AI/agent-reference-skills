@@ -279,6 +279,7 @@ Operations describe the action taken on your AWS object or bucket by the specifi
 - Corrected from the official docs: the source says "https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html#aws-usage-report-understand-operations"; the link points to the section "Tracking Operations in Your Usage Reports" of this same page after the merge of "AWS usage reports for Amazon S3", so it is written as the in-page anchor `#tracking-operations-in-your-usage-reports`.
 
 - Adapted from the official docs: the source's footnote references in the usage-type table were off by one against the footnote list (reference 1 pointed at the data-transfer note, not the bucket note). References are renumbered (old n becomes n+1) and `<sup>1</sup>` is added to the two `Global-Bucket-Hrs` rows so each matches the list below the table.
+- Source inconsistency: the source describes `{{region}}-MRAP-In-Bytes` as data transferred "out of buckets in a Region" (identical to `MRAP-Out-Bytes`), describes `{{region}}-Requests-SIA-Tier2` with "non-S3 Glacier Instant Retrieval-Tier1 requests", and describes `{{region}}-Retrieval-XZ` retrievals as "(`PUT` or `COPY`)". These look like errors in the source and are kept verbatim.
 
 ## Related
 

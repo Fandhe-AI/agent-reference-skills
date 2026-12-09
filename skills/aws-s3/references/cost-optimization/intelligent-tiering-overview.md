@@ -24,7 +24,7 @@ The following actions constitute access that automatically moves objects from th
 - Invoking [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html), [UploadPartCopy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html), or replicating objects with Batch Replication. In these cases, the source objects of the copy or replication operations are tiered up.
 - Invoking [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html), [GetPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetPart.html), [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html), [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html), or [CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html).
 
-For a completed multipart upload, `GetPart` or `GetObject` requests count as access and reset the timer for the object. For an in-progress multipart upload, each part tiers independently, so reading one part resets the timer only for that part.
+For a completed multipart upload, `GetObject` requests count as access and reset the timer for the object. `GetPart` on a completed multipart upload of an S3 Intelligent-Tiering object returns `InvalidObjectState` in every tier, so use `GetObject` instead. For an in-progress multipart upload, each part tiers independently, so reading one part resets the timer only for that part.
 
 > [!NOTE]
 > `GetPart` is not supported for objects in the Archive Access tier or the Deep Archive Access tier. `GetPart` is also not supported for objects in the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes.
@@ -84,6 +84,7 @@ x-amz-storage-class: INTELLIGENT_TIERING
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-intelligent-tiering.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes S3 Intelligent-Tiering, and the borrowed request uploads an object into the S3 Intelligent-Tiering storage class.
+- Source inconsistency: the source says "`GetPart` or `GetObject` requests count as access" for a completed multipart upload; the `GetPart` API definition (operations-2.md) states that for completed multipart uploads `GetPart` does not support objects in the S3 Intelligent-Tiering storage class and returns `InvalidObjectState`. The text is written to follow the API definition and points to `GetObject`.
 
 ## Related
 
