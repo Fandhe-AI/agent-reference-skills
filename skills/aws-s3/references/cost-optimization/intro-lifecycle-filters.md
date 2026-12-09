@@ -199,6 +199,7 @@ To include all three prefixes in your rule, specify `sales` as the prefix in you
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-filters.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-filters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the Lifecycle configurations on this page include `Expiration`, `NoncurrentVersionExpiration`, `ExpiredObjectDeleteMarker` or `AbortIncompleteMultipartUpload` actions that delete (expire) the objects they match once applied to a bucket, and an empty or missing prefix matches every object in the bucket; applying a configuration with `put-bucket-lifecycle-configuration` replaces the bucket's existing Lifecycle configuration.
+- Source inconsistency: the multiple-tags `<And>` example in the source closes the configuration with `</Lifecycle>` instead of `</LifecycleConfiguration>`; the fence is kept as in the source and is not valid XML as written.
 
 ## Related
 
