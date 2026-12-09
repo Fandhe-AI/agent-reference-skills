@@ -104,11 +104,13 @@ If object replicas don't appear in the destination bucket after you configure re
 
   If either the source or destination KMS keys grant permissions based on the encryption context, confirm that Amazon S3 Bucket Keys are turned on for the buckets. If the buckets have S3 Bucket Keys turned on, the encryption context must be the bucket-level resource, like this:
 
+  Adapted (not in the official docs): the condition key is `kms:EncryptionContext:aws:s3:arn`; the source writes `kms:EncryptionContext:arn:aws:arn`.
+
   ```
-  "kms:EncryptionContext:arn:aws:arn": [
+  "kms:EncryptionContext:aws:s3:arn": [
        "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}"
        ]
-  "kms:EncryptionContext:arn:aws:arn": [
+  "kms:EncryptionContext:aws:s3:arn": [
        "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}"
        ]
   ```
@@ -150,19 +152,19 @@ If object replicas don't appear in the destination bucket after you configure re
     Source bucket:
 
     ```json
-    1.            "s3:GetReplicationConfiguration",
-    2.            "s3:ListBucket",
-    3.            "s3:GetObjectVersionForReplication",
-    4.            "s3:GetObjectVersionAcl",
-    5.            "s3:GetObjectVersionTagging"
+                "s3:GetReplicationConfiguration",
+                "s3:ListBucket",
+                "s3:GetObjectVersionForReplication",
+                "s3:GetObjectVersionAcl",
+                "s3:GetObjectVersionTagging"
     ```
 
     Destination buckets:
 
     ```json
-    1.            "s3:ReplicateObject",
-    2.            "s3:ReplicateDelete",
-    3.            "s3:ReplicateTags"
+                "s3:ReplicateObject",
+                "s3:ReplicateDelete",
+                "s3:ReplicateTags"
     ```
   - `Deny` statements or permissions boundaries attached to the IAM role can cause replication to fail.
   - `Deny` statements in AWS Organizations service control policies (SCPs) that are attached to either the source or destination accounts can cause replication to fail.
@@ -190,7 +192,7 @@ While using Batch Replication, you might encounter one of these errors:
   This error occurs for one of the following reasons:
   - When objects in the source bucket are stored in the S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive storage classes.
 
-    To use Batch Replication on these objects, first restore them to the S3 Standard storage class by using a **Restore** (`S3InitiateRestoreObjectOperation`) operation in a Batch Operations job. For more information, see [Restoring an archived object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html) and [Restore objects (Batch Operations)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-initiate-restore-object.html). After you've restored the objects, you can replicate them by using a Batch Replication job.
+    To use Batch Replication on these objects, first restore them by using a **Restore** (`S3InitiateRestoreObjectOperation`) operation in a Batch Operations job, and then copy the restored objects to a storage class that Batch Replication can read, such as S3 Standard. For more information, see [Restoring an archived object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html) and [Restore objects (Batch Operations)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops-initiate-restore-object.html). After you've copied the restored objects, you can replicate them by using a Batch Replication job. A restore alone only makes a temporary copy available; the object stays in its archive storage class.
   - When the provided filter criteria doesn’t match any valid objects in the source bucket.
 
     Verify and correct the filter criteria. For example, in the Batch Replication rule, the filter criteria is looking for all objects in the source bucket with the prefix `Tax/`. If the prefix name was entered inaccurately, with a slash in the beginning and the end `/Tax/` instead of only at the end, then no S3 objects were found. To resolve the error, correct the prefix, in this case, from `/Tax/` to `Tax/` in the replication rule.
@@ -212,6 +214,7 @@ The Batch Operations job's completion report explains the job failure reasons. F
 
 ## Notes
 
+- Adapted from the official docs: the KMS encryption context condition key is `kms:EncryptionContext:aws:s3:arn`; the line-number prefixes that the source rendering put into the two `json` lists are removed; the Glacier Batch Replication step adds copying the restored objects to a supported storage class, because a Restore operation does not change the storage class.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-troubleshoot.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Caution: the AWS KMS key policy example uses `"Resource": "*"`. As the source explains next to the example, in a key policy the asterisk refers only to the KMS key that the policy is attached to, so the statement grants `kms:GenerateDataKey` and `kms:Encrypt` on that key to the single replication role named as the principal.

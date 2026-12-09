@@ -25,6 +25,8 @@ You can monitor your live replication configurations and your S3 Batch Replicati
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-metrics.html
 
+Adapted (not in the official docs): added `DeleteMarkerReplication` (`Status` is `Enabled` or `Disabled`), which the replication configuration requires when a rule uses `Filter`.
+
 ```json
 {
     "Rules": [
@@ -32,6 +34,9 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-me
             "Status": "Enabled",
             "Filter": {
                 "Prefix": "{{Tax}}"
+            },
+            "DeleteMarkerReplication": {
+                "Status": "Disabled"
             },
             "Destination": {
                 "Bucket": "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
@@ -51,6 +56,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-me
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-metrics.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-metrics.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-metrics.html (retrieved 2026-12-02): the page describes monitoring replication with metrics, and the replication rule with `Metrics` enabled is borrowed from the page "Using S3 Replication metrics" of this skill.
+- Adapted from the official docs: the example rule adds `DeleteMarkerReplication` with `Status` `Disabled`, because a rule that specifies `Filter` must also specify it (`Enabled` or `Disabled`).
 
 ## Related
 

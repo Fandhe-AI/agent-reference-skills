@@ -41,6 +41,8 @@ Create a [live replication configuration](https://docs.aws.amazon.com/AmazonS3/l
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-metrics.html
 
+Adapted (not in the official docs): added `DeleteMarkerReplication` (`Status` is `Enabled` or `Disabled`), which the replication configuration requires when a rule uses `Filter`.
+
 ```json
 {
     "Rules": [
@@ -48,6 +50,9 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-me
             "Status": "Enabled",
             "Filter": {
                 "Prefix": "{{Tax}}"
+            },
+            "DeleteMarkerReplication": {
+                "Status": "Disabled"
             },
             "Destination": {
                 "Bucket": "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
@@ -66,6 +71,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-me
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-replication-metrics-storage-lens.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/viewing-replication-metrics-storage-lens.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/repl-metrics.html (retrieved 2026-12-02): the page describes viewing replication metrics in S3 Storage Lens, and the replication rule with `Metrics` enabled is borrowed from the page "Using S3 Replication metrics" of this skill.
+- Adapted from the official docs: the example rule adds `DeleteMarkerReplication` with `Status` `Disabled`, because a rule that specifies `Filter` must also specify it (`Enabled` or `Disabled`).
+- The borrowed rule enables replication metrics (`Metrics`) for CloudWatch and the S3 console; it does not configure S3 Storage Lens. Storage Lens replication metrics are selected in the dashboard configuration as described above, so the example is context for replication rules with `Metrics` enabled only.
 
 ## Related
 

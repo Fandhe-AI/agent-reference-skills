@@ -123,6 +123,8 @@ To specify a rule with a filter based on object tags, use the following XML. You
 **Filter with a key prefix and object tags**
 To specify a rule filter with a combination of a key prefix and object tags, use the following XML. You wrap these filters in an `<And>` parent element. Amazon S3 performs a logical `AND` operation to combine these filters. In other words, the rule applies to a subset of objects with both a specific key prefix and specific tags.
 
+Adapted (not in the official docs): added the missing closing `</And>` tag.
+
 ```xml
 <Rule>
     ...
@@ -138,6 +140,7 @@ To specify a rule filter with a combination of a key prefix and object tags, use
                 <Value>{{value2}}</Value>
             </Tag>
              ...
+        </And>
     </Filter>
     ...
 </Rule>
@@ -268,6 +271,8 @@ You can add multiple destination buckets in a single replication configuration, 
 
 When adding multiple destination buckets in a single replication configuration, you can specify different parameters for each replication rule, as follows.
 
+Adapted (not in the official docs): moved `<Metrics>` and `<ReplicationTime>` inside `<Destination>`, where the replication configuration schema places them.
+
 ```
 ...
 <Rule>
@@ -277,14 +282,14 @@ When adding multiple destination buckets in a single replication configuration, 
     <DeleteMarkerReplication>
        <Status>{{Disabled}}</Status>
     </DeleteMarkerReplication>
-      <Metrics>
-    <Status>Enabled</Status>
-    <EventThreshold>
-      <Minutes>15</Minutes> 
-    </EventThreshold>
-  </Metrics>
     <Destination>        
        <Bucket>arn:aws:s3:::{{amzn-s3-demo-destination-bucket1}}</Bucket> 
+       <Metrics>
+          <Status>Enabled</Status>
+          <EventThreshold>
+             <Minutes>15</Minutes> 
+          </EventThreshold>
+       </Metrics>
     </Destination>    
 </Rule>
 <Rule>
@@ -294,20 +299,20 @@ When adding multiple destination buckets in a single replication configuration, 
     <DeleteMarkerReplication>
        <Status>{{Enabled}}</Status>
     </DeleteMarkerReplication>
-      <Metrics>
-    <Status>Enabled</Status>
-    <EventThreshold>
-      <Minutes>15</Minutes> 
-    </EventThreshold>
-  </Metrics>
-  <ReplicationTime>
-    <Status>Enabled</Status>
-    <Time>
-      <Minutes>15</Minutes>
-    </Time>
-  </ReplicationTime>
     <Destination>        
        <Bucket>arn:aws:s3:::{{amzn-s3-demo-destination-bucket2}}</Bucket> 
+       <Metrics>
+          <Status>Enabled</Status>
+          <EventThreshold>
+             <Minutes>15</Minutes> 
+          </EventThreshold>
+       </Metrics>
+       <ReplicationTime>
+          <Status>Enabled</Status>
+          <Time>
+             <Minutes>15</Minutes>
+          </Time>
+       </ReplicationTime>
     </Destination>    
 </Rule>
 ...
@@ -333,7 +338,9 @@ If you don't add the `<AccessControlTranslation>` element to the replication con
 
 #### Enable S3 Replication Time Control
 
-You can enable S3 Replication Time Control (S3 RTC) in your replication configuration. S3 RTC replicates most objects in seconds and 99.99 percent of objects within 15 minutes (backed by a service-level agreement).
+You can enable S3 Replication Time Control (S3 RTC) in your replication configuration. S3 RTC replicates most objects in seconds and 99.99 percent of objects within 15 minutes. The service-level agreement (SLA) commits to 99.9 percent of objects within 15 minutes.
+
+Adapted (not in the official docs): the performance figure (99.99 percent) and the SLA commitment (99.9 percent, as stated on the Replication Time Control page) are stated separately.
 
 > [!NOTE]
 > Only a value of `<Minutes>15</Minutes>` is accepted for the `<EventThreshold>` and `<Time>` elements.
@@ -421,6 +428,8 @@ The following basic replication configuration specifies one rule. The rule speci
 ```
 To choose a subset of objects to replicate, you can add a filter. In the following configuration, the filter specifies an object key prefix. This rule applies to objects that have the prefix `{{Tax/}}` in their key names.
 
+Adapted (not in the official docs): replaced the placeholder `string` in `<DeleteMarkerReplication><Status>` with `Enabled` (valid values are `Enabled` and `Disabled`).
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <ReplicationConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -429,7 +438,7 @@ To choose a subset of objects to replicate, you can add a filter. In the followi
     <Status>Enabled</Status>
     <Priority>1</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Enabled</Status>
     </DeleteMarkerReplication>
 
     <Filter>
@@ -446,6 +455,8 @@ To choose a subset of objects to replicate, you can add a filter. In the followi
 If you specify the `<Filter>` element, you must also include the `<Priority>` and `<DeleteMarkerReplication>` elements. In this example, the value that you set for the `<Priority>` element is irrelevant because there is only one rule.
 In the following configuration, the filter specifies 1 prefix and 2 tags. The rule applies to the subset of objects that have the specified key prefix and tags. Specifically, it applies to objects that have the `{{Tax/}}` prefix in their key names and the 2 specified object tags. In this example, the value that you set for the `<Priority>` element is irrelevant because there is only one rule.
 
+Adapted (not in the official docs): replaced the `string` placeholder in `<DeleteMarkerReplication><Status>` with `Disabled` (the tag-filtered rule replicates no delete markers; use `Enabled` or `Disabled`), and removed the extra `<Tag>` nesting so each `<Tag>` holds `<Key>` and `<Value>` directly.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <ReplicationConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -454,23 +465,19 @@ In the following configuration, the filter specifies 1 prefix and 2 tags. The ru
     <Status>Enabled</Status>
     <Priority>1</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Disabled</Status>
     </DeleteMarkerReplication>
 
     <Filter>
         <And>
           <Prefix>{{Tax/}}</Prefix>
           <Tag>
-             <Tag>
-                <Key>{{tagA}}</Key>
-                <Value>{{valueA}}</Value>
-             </Tag>
+             <Key>{{tagA}}</Key>
+             <Value>{{valueA}}</Value>
           </Tag>
           <Tag>
-             <Tag>
-                <Key>{{tagB}}</Key>
-                <Value>{{valueB}}</Value>
-             </Tag>
+             <Key>{{tagB}}</Key>
+             <Value>{{valueB}}</Value>
           </Tag>
        </And>
 
@@ -510,6 +517,8 @@ In the following replication configuration, the rules specify the following:
 - Although both rules specify a value for the `<Priority>` element, the rule priority is irrelevant because the rules apply to 2 distinct sets of objects. The next example shows what happens when rule priority is applied.
 - The second rule specifies the S3 Standard-IA storage class for object replicas. Amazon S3 uses the specified storage class for those object replicas.
 
+Adapted (not in the official docs): replaced the `string` placeholder in `<DeleteMarkerReplication><Status>` with `Enabled` and removed the duplicate `<Status>` element in each rule.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -519,12 +528,11 @@ In the following replication configuration, the rules specify the following:
     <Status>Enabled</Status>
     <Priority>1</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Enabled</Status>
     </DeleteMarkerReplication>
     <Filter>
         <Prefix>{{Tax}}</Prefix>
     </Filter>
-    <Status>Enabled</Status>
     <Destination>
       <Bucket>arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}</Bucket>
     </Destination>
@@ -534,12 +542,11 @@ In the following replication configuration, the rules specify the following:
     <Status>Enabled</Status>
     <Priority>2</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Enabled</Status>
     </DeleteMarkerReplication>
     <Filter>
         <Prefix>{{Project}}</Prefix>
     </Filter>
-    <Status>Enabled</Status>
     <Destination>
       <Bucket>arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}</Bucket>
      <StorageClass>{{STANDARD_IA}}</StorageClass>
@@ -554,6 +561,8 @@ In the following replication configuration, the rules specify the following:
 **Example 3: Replication configuration with 2 rules with overlapping prefixes**
 In this configuration, the 2 rules specify filters with overlapping key prefixes, {{`star`}} and {{`starship`}}. Both rules apply to objects with the key name {{`starship-x`}}. In this case, Amazon S3 uses the rule priority to determine which rule to apply. The higher the number, the higher the priority.
 
+Adapted (not in the official docs): replaced the `string` placeholder in `<DeleteMarkerReplication><Status>` with `Enabled`.
+
 ```xml
 <ReplicationConfiguration>
 
@@ -563,7 +572,7 @@ In this configuration, the 2 rules specify filters with overlapping key prefixes
     <Status>Enabled</Status>
     <Priority>1</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Enabled</Status>
     </DeleteMarkerReplication>
     <Filter>
         <Prefix>{{star}}</Prefix>
@@ -576,7 +585,7 @@ In this configuration, the 2 rules specify filters with overlapping key prefixes
     <Status>Enabled</Status>
     <Priority>2</Priority>
     <DeleteMarkerReplication>
-       <Status>string</Status>
+       <Status>Enabled</Status>
     </DeleteMarkerReplication>
     <Filter>
         <Prefix>{{starship}}</Prefix>
@@ -624,6 +633,7 @@ For backward compatibility, Amazon S3 continues to support the XML V1 replicatio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the XML examples fix the missing `</And>`, the `Metrics` / `ReplicationTime` placement (inside `Destination`), the doubled `Tag` nesting, the duplicate `Status` elements and the `string` placeholder for `DeleteMarkerReplication` `Status`; the RTC sentence separates the 99.99 percent performance figure from the 99.9 percent SLA.
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 
 ## Related

@@ -21,6 +21,8 @@ To enable replica modification sync by using the AWS Command Line Interface (AWS
 
 In the following example configuration, Amazon S3 replicates metadata changes under the prefix `{{Tax}}` to the bucket `{{amzn-s3-demo-source-bucket}}`, which contains the source objects.
 
+Adapted (not in the official docs): added `DeleteMarkerReplication` (`Status` is `Enabled` or `Disabled`), which the replication configuration requires when a rule uses `Filter`.
+
 ```json
 {
     "Rules": [
@@ -28,6 +30,9 @@ In the following example configuration, Amazon S3 replicates metadata changes un
             "Status": "Enabled",
             "Filter": {
                 "Prefix": "{{Tax}}"
+            },
+            "DeleteMarkerReplication": {
+                "Status": "Disabled"
             },
             "SourceSelectionCriteria": {
                 "ReplicaModifications":{
@@ -49,6 +54,7 @@ For full instructions on creating replication rules by using the AWS CLI, see [C
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-for-metadata-changes.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-for-metadata-changes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Adapted from the official docs: the example rule adds `DeleteMarkerReplication` with `Status` `Disabled`, because a rule that specifies `Filter` must also specify it (`Enabled` or `Disabled`).
 
 ## Related
 

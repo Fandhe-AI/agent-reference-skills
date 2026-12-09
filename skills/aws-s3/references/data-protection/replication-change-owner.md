@@ -198,8 +198,7 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
                       "s3:ReplicateObject",
                       "s3:ReplicateDelete",
                       "s3:ObjectOwnerOverrideToBucketOwner",
-                      "s3:ReplicateTags",
-                      "s3:GetObjectVersionTagging"
+                      "s3:ReplicateTags"
                   ],
                   "Effect": "Allow",
                   "Resource": [
@@ -212,10 +211,10 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
 
    1. Add the preceding policy to the destination bucket by using the following `put-bucket-policy` command:
 
-      Adapted (not in the official docs): `$ {{{destination-region}}}` and `$ {{{amzn-s3-demo-destination-bucket}}}` are written `{{destination-region}}` and `{{amzn-s3-demo-destination-bucket}}`.
+      Adapted (not in the official docs): `$ {{{destination-region}}}` and `$ {{{amzn-s3-demo-destination-bucket}}}` are written `{{destination-region}}` and `{{amzn-s3-demo-destination-bucket}}`; `--profile {{acctB}}` is added because the destination bucket belongs to the second account; the policy file name matches the name it was saved under.
 
       ```
-      aws s3api put-bucket-policy --region {{destination-region}} --bucket {{amzn-s3-demo-destination-bucket}} --policy file://{{destination_bucket_policy}}.json
+      aws s3api put-bucket-policy --region {{destination-region}} --bucket {{amzn-s3-demo-destination-bucket}} --policy file://{{destination-bucket-policy}}.json --profile {{acctB}}
       ```
 
 1. Create an IAM role. You specify this role in the replication configuration that you add to the source bucket later. Amazon S3 assumes this role to replicate objects on your behalf. You create an IAM role in two steps:
@@ -268,7 +267,8 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
                   "Effect":"Allow",
                   "Action":[
                      "s3:GetObjectVersionForReplication",
-                     "s3:GetObjectVersionAcl"
+                     "s3:GetObjectVersionAcl",
+                     "s3:GetObjectVersionTagging"
                   ],
                   "Resource":[
                      "arn:aws:s3:::amzn-s3-demo-source-bucket/*"
@@ -290,8 +290,7 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
                      "s3:ReplicateObject",
                      "s3:ReplicateDelete",
                      "s3:ObjectOwnerOverrideToBucketOwner",
-                     "s3:ReplicateTags",
-                     "s3:GetObjectVersionTagging"
+                     "s3:ReplicateTags"
                   ],
                   "Resource":"arn:aws:s3:::amzn-s3-demo-destination-bucket/*"
                }
@@ -325,7 +324,6 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
                },
                "Filter":{
                },
-               "Status":"Enabled",
                "Destination":{
                   "Bucket":"arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}",
                   "Account":"{{destination-bucket-owner-account-id}}",
@@ -361,6 +359,7 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
 
 ## Notes
 
+- Adapted from the official docs: `s3:GetObjectVersionTagging` is a source-object action, so it moves from the destination statements (the destination bucket policy and the role policy's destination statement) to the role policy's source-object statement; the destination `put-bucket-policy` command adds `--profile {{acctB}}` and reads the file saved as `{{destination-bucket-policy}}.json`; the duplicate `Status` key in the replication rule JSON is removed.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Adapted (not in the official docs): in the `put-bucket-policy` example, `--region $ {{{destination-region}}}` and `--bucket $ {{{amzn-s3-demo-destination-bucket}}}` are written `--region {{destination-region}}` and `--bucket {{amzn-s3-demo-destination-bucket}}`, because `$ ` followed by a space and the triple braces leave a literal `$` argument and do not match the page's `{{...}}` placeholder form.
 

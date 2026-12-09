@@ -273,6 +273,8 @@ The following is a complete IAM policy that grants the necessary permissions to 
 **Example – Replicating objects with S3 Bucket Keys**
 The following is a complete IAM policy that grants the necessary permissions to replicate objects with S3 Bucket Keys.
 
+Adapted (not in the official docs): added `kms:Decrypt` to the statement for the destination KMS key, which is needed to use the destination key with S3 Bucket Keys.
+
 ```json
 {
    "Version":"2012-10-17",
@@ -324,7 +326,8 @@ The following is a complete IAM policy that grants the necessary permissions to 
       },
       {
          "Action":[
-            "kms:Encrypt"
+            "kms:Encrypt",
+            "kms:Decrypt"
          ],
          "Effect":"Allow",
          "Condition":{
@@ -674,6 +677,7 @@ For a code example that shows how to add a replication configuration, see [Using
 
 ## Notes
 
+- Adapted from the official docs: the S3 Bucket Keys example policy adds `kms:Decrypt` on the destination KMS key (in the destination-bucket statement with `kms:Encrypt`).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Corrected from the official docs: the source says "the* AWS"; the space is moved to before the asterisk (`the *AWS`), because the space inside the opening italic marker breaks the emphasis of the guide titles "AWS Key Management Service Developer Guide" and "AWS CLI Command Reference".
