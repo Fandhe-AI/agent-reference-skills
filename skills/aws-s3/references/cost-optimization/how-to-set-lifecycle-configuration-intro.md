@@ -119,7 +119,7 @@ You can define lifecycle rules for all objects or a subset of objects in a bucke
       - S3 Glacier Flexible Retrieval
       - S3 Glacier Deep Archive
 
-   1. In **Days after object creation**, enter the number of days after the object becomes noncurrent to transition the object.
+   1. In **Days after object creation**, enter the number of days after creation to transition the object.
 
    For more information about storage classes, see [Understanding and managing Amazon S3 storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html). You can define transitions for current or previous object versions or for both current and previous versions. Versioning enables you to keep multiple versions of an object in one bucket. For more information about versioning, see [Using the S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html#enable-versioning).
 > [!IMPORTANT]
@@ -135,7 +135,7 @@ You can define lifecycle rules for all objects or a subset of objects in a bucke
       - S3 Glacier Flexible Retrieval
       - S3 Glacier Deep Archive
 
-   1. In **Days after object becomes noncurrent**, enter the number of days after creation to transition the object.
+   1. In **Days after object becomes noncurrent**, enter the number of days after the object becomes noncurrent to transition the object.
 
 1. To expire *current* versions of objects, under **Expire current versions of objects**, in **Number of days after object creation**, enter the number of days.
    > [!IMPORTANT]
