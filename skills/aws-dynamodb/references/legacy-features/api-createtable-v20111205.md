@@ -18,7 +18,7 @@ The table name must be unique among those associated with the AWS Account issuin
 
 The `CreateTable` operation triggers an asynchronous workflow to begin creating the table. DynamoDB immediately returns the state of the table (`CREATING`) until the table is in the `ACTIVE` state. Once the table is in the `ACTIVE` state, you can perform data plane operations.
 
-Use the [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table.
+Use the [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table.
 
 ### Requests
 
@@ -114,7 +114,7 @@ Date: Tue, 12 Jul 2011 21:31:03 GMT
 
 ### Related actions
 
-- [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html)
+- [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html)
 - [DeleteTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteTable_v20111205.html)
 
 ## Options / Props
@@ -140,7 +140,7 @@ Date: Tue, 12 Jul 2011 21:31:03 GMT
 | ProvisionedThroughput :ReadCapacityUnits | The minimum number of `ReadCapacityUnits` consumed per second before DynamoDB. balances the load with other operations<br />Type: Number  |
 | ProvisionedThroughput :WriteCapacityUnits | The minimum number of `ReadCapacityUnits` consumed per second before `WriteCapacityUnits`. balances the load with other operations<br />Type: Number  |
 |  TableName  | The name of the created table.<br />Type: String |
-|  TableStatus  | The current state of the table (`CREATING`). Once the table is in the `ACTIVE` state, you can put data in it.<br />Use the [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) API to check the status of the table.<br />Type: String |
+|  TableStatus  | The current state of the table (`CREATING`). Once the table is in the `ACTIVE` state, you can put data in it.<br />Use the [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) API to check the status of the table.<br />Type: String |
 
 ## Notes
 

@@ -19,7 +19,7 @@ The `DeleteTable` operation deletes a table and all of its items. After a `Delet
 
 Tables are unique among those associated with the AWS Account issuing the request, and the AWS region that receives the request (such as dynamodb.us-west-1.amazonaws.com). Each DynamoDB endpoint is entirely independent. For example, if you have two tables called "MyTable," one in dynamodb.us-west-2.amazonaws.com and one in dynamodb.us-west-1.amazonaws.com, they are completely independent and do not share any data; deleting one does not delete the other.
 
-Use the [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table.
+Use the [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table.
 
 ### Requests
 
@@ -101,7 +101,7 @@ Date: Sun, 14 Aug 2011 17:20:03 GMT
 ### Related actions
 
 - [CreateTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.html)
-- [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html)
+- [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html)
 
 ## Options / Props
 
@@ -122,7 +122,7 @@ Date: Sun, 14 Aug 2011 17:20:03 GMT
 | ProvisionedThroughput: ReadCapacityUnits | The minimum number of `ReadCapacityUnits` consumed per second for the specified table before DynamoDB balances the load with other operations. <br />Type: Number  |
 | ProvisionedThroughput: WriteCapacityUnits | The minimum number of `WriteCapacityUnits` consumed per second for the specified table before DynamoDB balances the load with other operations.<br />Type: Number  |
 |  TableName  | The name of the deleted table.<br />Type: String  |
-|  TableStatus  | The current state of the table (DELETING). Once the table is deleted, subsequent requests for the table return resource not found. Use the [DescribeTables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table. <br />Type: String |
+|  TableStatus  | The current state of the table (DELETING). Once the table is deleted, subsequent requests for the table return resource not found. Use the [DescribeTable](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html) operation to check the status of the table. <br />Type: String |
 
 ## Notes
 

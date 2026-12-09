@@ -33,10 +33,12 @@ Use these operators to check whether an attribute exists, or doesn't exist. Beca
 
 The following expression evaluates to true if the *Dimensions* attribute exists.
 
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
 ```
 ...
     "Dimensions": {
-         ComparisonOperator: "NOT_NULL"
+         "ComparisonOperator": "NOT_NULL"
     }
 ...
 ```
@@ -78,22 +80,26 @@ Use these operators to compare an attribute with a value. You must specify an `A
 The following expressions evaluate to true if:
 - A product's price is greater than 100.
 
+  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
   ```
   ...
       "Price": {
-          ComparisonOperator: "GT",
-          AttributeValueList: [ {"N":"100"} ]
+          "ComparisonOperator": "GT",
+          "AttributeValueList": [ {"N":"100"} ]
       }
   ...
   ```
 
 - A product category begins with "Bo".
 
+  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
   ```
   ...
       "ProductCategory": {
-          ComparisonOperator: "BEGINS_WITH",
-          AttributeValueList: [ {"S":"Bo"} ]
+          "ComparisonOperator": "BEGINS_WITH",
+          "AttributeValueList": [ {"S":"Bo"} ]
       }
   ...
   ```
@@ -102,11 +108,13 @@ The following expressions evaluate to true if:
 
   Adapted (not in the official docs): the official example nested the colors in an array under `EQ`, which is not a valid `AttributeValueList` and would express equality with a whole set; it is rewritten with `IN` and scalar values.
 
+  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
   ```
   ...
       "Color": {
-          ComparisonOperator: "IN",
-          AttributeValueList: [ {"S":"Black"}, {"S":"Red"}, {"S":"Green"} ]
+          "ComparisonOperator": "IN",
+          "AttributeValueList": [ {"S":"Black"}, {"S":"Red"}, {"S":"Green"} ]
       }
   ...
   ```
@@ -126,11 +134,13 @@ Use this operator to determine if an attribute value is within a range. The `Att
 
 The following expression evaluates to true if a product's price is between 100 and 200.
 
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
 ```
 ...
     "Price": {
-        ComparisonOperator: "BETWEEN",
-        AttributeValueList: [ {"N":"100"}, {"N":"200"} ]
+        "ComparisonOperator": "BETWEEN",
+        "AttributeValueList": [ {"N":"100"}, {"N":"200"} ]
     }
 ...
 ```
@@ -149,11 +159,13 @@ Use this operator to determine whether the supplied value is within an enumerate
 
 The following expression evaluates to true if the value for *Id* is 201, 203, or 205.
 
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
 ```
 ...
     "Id": {
-        ComparisonOperator: "IN",
-        AttributeValueList: [ {"N":"201"}, {"N":"203"}, {"N":"205"} ]
+        "ComparisonOperator": "IN",
+        "AttributeValueList": [ {"N":"201"}, {"N":"203"}, {"N":"205"} ]
     }
 ...
 ```
@@ -170,15 +182,17 @@ The following expression evaluates to true if a product is a book that has at le
 
 Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
 ```
 ... 
     "ProductCategory": { 
-        ComparisonOperator: "EQ",
-        AttributeValueList: [ {"S":"Book"} ]
+        "ComparisonOperator": "EQ",
+        "AttributeValueList": [ {"S":"Book"} ]
     },
     "PageCount": { 
-        ComparisonOperator: "GE",
-        AttributeValueList: [ {"N":"600"} ]
+        "ComparisonOperator": "GE",
+        "AttributeValueList": [ {"N":"600"} ]
     }
 ...
 ```
@@ -186,6 +200,8 @@ Adapted (not in the official docs): syntax errors in the source example are corr
 You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.html) to clarify that an *AND* operation will take place. The following example behaves in the same manner as the previous one.
 
 Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
 
 ```
 ...   
@@ -209,9 +225,11 @@ The following expression evaluates to true if a product is a mountain bike, if i
 
 Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
+Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+
 ```
 ... 
-    ConditionalOperator : "OR",
+    "ConditionalOperator" : "OR",
     "BicycleType": { 
         "ComparisonOperator": "EQ",
         "AttributeValueList": [ {"S":"Mountain"} ]
@@ -309,6 +327,7 @@ aws dynamodb put-item \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the "red, green, or black" example used `EQ` with a nested array (rewritten with `IN` and scalar values; use `EQ` with a set only to compare against the entire set); the "AND" example used type `N` for the string `Book` (now `S`); missing quotes and brackets in the JSON examples were fixed.
 - Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
+- Adapted from the official docs: unquoted JSON keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) are enclosed in double quotes.
 
 ## Related
 

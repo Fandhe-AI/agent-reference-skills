@@ -12,7 +12,7 @@
 | CreateTable | Deprecated | [api-createtable-v20111205.md](./api-createtable-v20111205.md) |
 | DeleteItem | Deprecated | [api-deleteitem-v20111205.md](./api-deleteitem-v20111205.md) |
 | DeleteTable | Deprecated | [api-deletetable-v20111205.md](./api-deletetable-v20111205.md) |
-| DescribeTables | Deprecated | [api-describetables-v20111205.md](./api-describetables-v20111205.md) |
+| DescribeTable | Deprecated | [api-describetables-v20111205.md](./api-describetables-v20111205.md) |
 | GetItem | Deprecated | [api-getitem-v20111205.md](./api-getitem-v20111205.md) |
 | ListTables | Deprecated | [api-listtables-v20111205.md](./api-listtables-v20111205.md) |
 | PutItem | Deprecated | [api-putitem-v20111205.md](./api-putitem-v20111205.md) |
