@@ -20,9 +20,11 @@ The following request stores the image, `my-image.jpg`, in the `myBucket` bucket
 
 **Example**
 
+Adapted (not in the official docs): removed the stray "(http://amazonaws.com/)" link text that the source rendering appended to the `Host` header value.
+
 ```http
 PUT /my-image.jpg HTTP/1.1
-Host: myBucket.s3.<Region>.amazonaws.com (http://amazonaws.com/)
+Host: myBucket.s3.<Region>.amazonaws.com
 Date: Wed, 1 Sep 2021 17:50:00 GMT
 Authorization: authorization string
 Content-Type: image/jpeg
@@ -173,6 +175,7 @@ Host: Bucket.s3.amazonaws.com
 You can use the [`PutBucketIntelligentTieringConfiguration`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html) operation for a specified bucket and up to 1,000 S3 Intelligent-Tiering configurations per bucket. You can define which objects within a bucket are eligible for the archive access tiers using a shared prefix or object tag. Using a shared prefix or object tag allows you to align to specific business applications, workflows, or internal organizations. You also have the flexibility to activate the Archive Access tier, the Deep Archive Access tier, or both.
 
 ## Notes
+- Adapted from the official docs: the `Host` header value in the request example had the link text `(http://amazonaws.com/)` appended by the page rendering; it is removed so the example is a valid HTTP header.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-intelligent-tiering.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-intelligent-tiering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 

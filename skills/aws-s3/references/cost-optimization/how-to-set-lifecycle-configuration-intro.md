@@ -277,15 +277,15 @@ You can test the `put-bucket-lifecycle-configuration` as follows.
 1. Run the following AWS CLI command to set the Lifecycle configuration on your bucket. Replace the `{{user input placeholders}}` with your own information.
 
    ```
-   $ aws s3api put-bucket-lifecycle-configuration  \
-   --bucket {{amzn-s3-demo-bucket}}  \
+   $ aws s3api put-bucket-lifecycle-configuration  \
+   --bucket {{amzn-s3-demo-bucket}}  \
    --lifecycle-configuration file://{{lifecycle.json}}
    ```
 
 1. To verify, retrieve the S3 Lifecycle configuration by using the `get-bucket-lifecycle-configuration` AWS CLI command as follows:
 
    ```
-   $ aws s3api get-bucket-lifecycle-configuration  \
+   $ aws s3api get-bucket-lifecycle-configuration  \
    --bucket {{amzn-s3-demo-bucket}}
    ```
 

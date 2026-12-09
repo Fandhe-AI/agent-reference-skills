@@ -22,43 +22,45 @@ For instructions on how to configure Amazon S3 Event Notifications, see [Enablin
 
 The following is an example of a message that Amazon S3 sends to publish an `s3:LifecycleExpiration:Delete` event. For more information, see [Event message structure](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html).
 
+Adapted (not in the official docs): removed the line-number prefixes and the trailing commas that make the source JSON invalid.
+
 ```json
- 1. {  
- 2.    "Records":[  
- 3.       {  
- 4.          "eventVersion":"2.3",
- 5.          "eventSource":"aws:s3",
- 6.          "awsRegion":"us-west-2",
- 7.          "eventTime":"1970-01-01T00:00:00.000Z",
- 8.          "eventName":"LifecycleExpiration:Delete",
- 9.          "userIdentity":{  
-10.             "principalId":"s3.amazonaws.com"
-11.          },
-12.          "requestParameters":{  
-13.             "sourceIPAddress":"s3.amazonaws.com"
-14.          },
-15.          "responseElements":{  
-16.             "x-amz-request-id":"C3D13FE58DE4C810",
-17.             "x-amz-id-2":"FMyUVURIY8/IgAtTv8xRjskZQpcIZ9KG4V5Wp6S7S/JRWeUWerMUE5JgHvANOjpD"
-18.          },
-19.          "s3":{  
-20.             "s3SchemaVersion":"1.0",
-21.             "configurationId":"testConfigRule",
-22.             "bucket":{  
-23.                "name":"{{amzn-s3-demo-bucket}}",
-24.                "ownerIdentity":{  
-25.                   "principalId":"A3NL1KOZZKExample"
-26.                },
-27.                "arn":"arn:aws:s3:::{{amzn-s3-demo-bucket}}"
-28.             },
-29.             "object":{  
-30.                "key":"expiration/delete",
-31.                "sequencer":"0055AED6DCD90281E5",              
-32.             }
-33.          }
-34.       }
-35.    ]
-36. }
+{
+   "Records":[
+      {
+         "eventVersion":"2.3",
+         "eventSource":"aws:s3",
+         "awsRegion":"us-west-2",
+         "eventTime":"1970-01-01T00:00:00.000Z",
+         "eventName":"LifecycleExpiration:Delete",
+         "userIdentity":{
+            "principalId":"s3.amazonaws.com"
+         },
+         "requestParameters":{
+            "sourceIPAddress":"s3.amazonaws.com"
+         },
+         "responseElements":{
+            "x-amz-request-id":"C3D13FE58DE4C810",
+            "x-amz-id-2":"FMyUVURIY8/IgAtTv8xRjskZQpcIZ9KG4V5Wp6S7S/JRWeUWerMUE5JgHvANOjpD"
+         },
+         "s3":{
+            "s3SchemaVersion":"1.0",
+            "configurationId":"testConfigRule",
+            "bucket":{
+               "name":"{{amzn-s3-demo-bucket}}",
+               "ownerIdentity":{
+                  "principalId":"A3NL1KOZZKExample"
+               },
+               "arn":"arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+            },
+            "object":{
+               "key":"expiration/delete",
+               "sequencer":"0055AED6DCD90281E5"
+            }
+         }
+      }
+   ]
+}
 ```
 
 Messages that Amazon S3 sends to publish an `s3:LifecycleTransition` event also include the following information:
@@ -72,6 +74,7 @@ Messages that Amazon S3 sends to publish an `s3:LifecycleTransition` event also 
 ```
 
 ## Notes
+- Adapted from the official docs: the event JSON example in the source carried line-number prefixes (`1.`, `2.`, ...) and trailing commas; both are removed so the example is valid JSON.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configure-notification.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configure-notification.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 

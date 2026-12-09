@@ -29,7 +29,7 @@ When you download a usage report, you can choose to aggregate usage data by hour
 
 The Amazon S3 usage report includes the following information:
 - **Service** – Amazon S3
-- **Operation** – The operation performed on your bucket or object. For a detailed explanation of Amazon S3 operations, see [Tracking Operations in Your Usage Reports](https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html#tracking-operations-in-your-usage-reports).
+- **Operation** – The operation performed on your bucket or object. For a detailed explanation of Amazon S3 operations, see [Tracking Operations in Your Usage Reports](#tracking-operations-in-your-usage-reports).
 - **UsageType** – One of the following values:
   - A code that identifies the type of storage
   - A code that identifies the type of request
@@ -72,7 +72,7 @@ You can download a usage report as an XML or a CSV file.
 1. On the **Download usage report** page, choose the following settings:
    - **Services** – Choose **Amazon Simple Storage Service**.
    - ****Usage Types**** – For a detailed explanation of Amazon S3 usage types, see [Understanding your AWS billing and usage reports for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html).
-   - ****Operation**** – For a detailed explanation of Amazon S3 operations, see [Tracking Operations in Your Usage Reports](https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html#tracking-operations-in-your-usage-reports).
+   - ****Operation**** – For a detailed explanation of Amazon S3 operations, see [Tracking Operations in Your Usage Reports](#tracking-operations-in-your-usage-reports).
    - ****Time Period**** – The time period that you want the report to cover.
    - ****Report Granularity**** – Whether you want the report to include subtotals by the hour, by the day, or by the month.
 

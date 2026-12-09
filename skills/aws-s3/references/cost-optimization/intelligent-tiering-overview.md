@@ -66,9 +66,11 @@ Standard retrieval of objects in this access tier occurs within 12 hours. If you
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-intelligent-tiering.html
 
+Adapted (not in the official docs): removed the stray "(http://amazonaws.com/)" link text that the source rendering appended to the `Host` header value.
+
 ```http
 PUT /my-image.jpg HTTP/1.1
-Host: myBucket.s3.<Region>.amazonaws.com (http://amazonaws.com/)
+Host: myBucket.s3.<Region>.amazonaws.com
 Date: Wed, 1 Sep 2021 17:50:00 GMT
 Authorization: authorization string
 Content-Type: image/jpeg
@@ -78,6 +80,7 @@ x-amz-storage-class: INTELLIGENT_TIERING
 ```
 
 ## Notes
+- Adapted from the official docs: the `Host` header value in the request example had the link text `(http://amazonaws.com/)` appended by the page rendering; it is removed so the example is a valid HTTP header.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-intelligent-tiering.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes S3 Intelligent-Tiering, and the borrowed request uploads an object into the S3 Intelligent-Tiering storage class.
