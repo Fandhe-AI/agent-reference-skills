@@ -83,6 +83,8 @@ If object replicas don't appear in the destination bucket after you configure re
 
   To use an AWS KMS key that belongs to the destination account to encrypt the destination objects, the destination account must grant the `kms:GenerateDataKey` and `kms:Encrypt` permissions to the replication role in the KMS key policy. To use the following example statement in your KMS key policy, replace the `{{user input placeholders}}` with your own information:
 
+  Adapted (not in the official docs): added `kms:Decrypt` to the destination key policy statement, which is needed when S3 Bucket Keys are used.
+
   ```json
   {    
       "Sid": "AllowS3ReplicationSourceRoleToUseTheKey",
@@ -90,7 +92,7 @@ If object replicas don't appear in the destination bucket after you configure re
       "Principal": {
           "AWS": "arn:aws:iam::{{123456789101}}:role/{{s3-replication-role}}"
       },
-      "Action": ["kms:GenerateDataKey", "kms:Encrypt"],
+      "Action": ["kms:GenerateDataKey", "kms:Encrypt", "kms:Decrypt"],
       "Resource": "*"
   }
   ```
@@ -117,6 +119,8 @@ If object replicas don't appear in the destination bucket after you configure re
 
   In addition to the permissions granted by the KMS key policy, the source account must add the following minimum permissions to the replication role's IAM policy:
 
+  Adapted (not in the official docs): added `kms:Decrypt` to the statement for the destination KMS key, which is needed when S3 Bucket Keys are used.
+
   ```json
   {
       "Effect": "Allow",
@@ -132,7 +136,8 @@ If object replicas don't appear in the destination bucket after you configure re
       "Effect": "Allow",
       "Action": [
           "kms:GenerateDataKey",
-          "kms:Encrypt"
+          "kms:Encrypt",
+          "kms:Decrypt"
       ],
       "Resource": [
           "{{Destination-KMS-Key-ARN}}"
@@ -218,7 +223,7 @@ The Batch Operations job's completion report explains the job failure reasons. F
 
 ## Notes
 
-- Adapted from the official docs: the KMS encryption context condition key is `kms:EncryptionContext:aws:s3:arn`; the line-number prefixes that the source rendering put into the two `json` lists are removed; the Glacier Batch Replication step adds copying the restored objects to a supported storage class, because a Restore operation does not change the storage class.
+- Adapted from the official docs: `kms:Decrypt` is added to the destination KMS key policy statement and to the destination-key statement of the replication role IAM policy (needed with S3 Bucket Keys); the KMS encryption context condition key is `kms:EncryptionContext:aws:s3:arn`; the line-number prefixes that the source rendering put into the two `json` lists are removed; the Glacier Batch Replication step adds copying the restored objects to a supported storage class, because a Restore operation does not change the storage class.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-troubleshoot.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-troubleshoot.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Caution: the AWS KMS key policy example uses `"Resource": "*"`. As the source explains next to the example, in a key policy the asterisk refers only to the KMS key that the policy is attached to, so the statement grants `kms:GenerateDataKey` and `kms:Encrypt` on that key to the single replication role named as the principal.

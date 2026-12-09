@@ -240,12 +240,15 @@ Amazon S3 uses the storage class that you specify in the `StorageClass` element 
 
 You can add multiple destination buckets in a single replication configuration, as follows.
 
+Adapted (not in the official docs): added an empty `<Filter></Filter>` to each rule, because a V2 configuration (with `Priority`) requires a `Filter`.
+
 ```
 ...
 <Rule>
     <ID>Rule-1</ID>
     <Status>{{Enabled-or-Disabled}}</Status>
     <Priority>{{integer}}</Priority>
+    <Filter></Filter>
     <DeleteMarkerReplication>
        <Status>{{Enabled-or-Disabled}}</Status>
     </DeleteMarkerReplication>
@@ -257,6 +260,7 @@ You can add multiple destination buckets in a single replication configuration, 
     <ID>Rule-2</ID>
     <Status>{{Enabled-or-Disabled}}</Status>
     <Priority>{{integer}}</Priority>
+    <Filter></Filter>
     <DeleteMarkerReplication>
        <Status>{{Enabled-or-Disabled}}</Status>
     </DeleteMarkerReplication>
@@ -271,7 +275,7 @@ You can add multiple destination buckets in a single replication configuration, 
 
 When adding multiple destination buckets in a single replication configuration, you can specify different parameters for each replication rule, as follows.
 
-Adapted (not in the official docs): moved `<Metrics>` and `<ReplicationTime>` inside `<Destination>`, where the replication configuration schema places them.
+Adapted (not in the official docs): moved `<Metrics>` and `<ReplicationTime>` inside `<Destination>`, where the replication configuration schema places them; added an empty `<Filter></Filter>` to each rule, because a V2 configuration (with `Priority`) requires a `Filter`.
 
 ```
 ...
@@ -279,6 +283,7 @@ Adapted (not in the official docs): moved `<Metrics>` and `<ReplicationTime>` in
     <ID>Rule-1</ID>
     <Status>{{Enabled-or-Disabled}}</Status>
     <Priority>{{integer}}</Priority>
+    <Filter></Filter>
     <DeleteMarkerReplication>
        <Status>{{Disabled}}</Status>
     </DeleteMarkerReplication>
@@ -296,6 +301,7 @@ Adapted (not in the official docs): moved `<Metrics>` and `<ReplicationTime>` in
     <ID>Rule-2</ID>
     <Status>{{Enabled-or-Disabled}}</Status>
     <Priority>{{integer}}</Priority>
+    <Filter></Filter>
     <DeleteMarkerReplication>
        <Status>{{Enabled}}</Status>
     </DeleteMarkerReplication>
