@@ -16,7 +16,7 @@ Each Multi-Region Access Point can also enforce a customized access policy that 
 > [!NOTE]
 > For same account requests, only the underlying IAM policy, which grants the appropriate access, is required.
 
-You can configure any Multi-Region Access Point policy to accept requests only from specific IAM users or groups. For an example of how to do this, see Example 2 in [Multi-Region Access Point policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html#MultiRegionAccessPointPolicyExamples). To restrict Amazon S3 data access to a private network, you can configure the Multi-Region Access Point policy to accept requests only from a virtual private cloud (VPC).
+You can configure any Multi-Region Access Point policy to accept requests only from specific IAM users or roles. A Multi-Region Access Point policy `Principal` cannot be an IAM group; to give a group access, grant the permissions to the group in an identity-based policy. For an example of how to do this, see Example 2 in [Multi-Region Access Point policy examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html#MultiRegionAccessPointPolicyExamples). To restrict Amazon S3 data access to a private network, you can configure the Multi-Region Access Point policy to accept requests only from a virtual private cloud (VPC).
 
 For example, suppose that you make a `GetObject` request through a Multi-Region Access Point by using a user called `AppDataReader` in your AWS account. To help ensure that the request won't be denied, the `AppDataReader` user must be granted the `s3:GetObject` permission by the Multi-Region Access Point and by each bucket underlying the Multi-Region Access Point. `AppDataReader` won't be able to retrieve data from any bucket that doesn't grant this permission.
 
@@ -174,7 +174,7 @@ The following example bucket policy grants full bucket access to a specific Mult
 If there are multiple Multi-Region Access Points that you're granting access to, make sure to list each Multi-Region Access Point.
 
 **Example 2 – Granting an account access to a Multi-Region Access Point in your Multi-Region Access Point policy**
-The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list and read the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
+The following Multi-Region Access Point policy allows the IAM user `{{JohnDoe}}` in account `{{111122223333}}` permission to list and read the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
 
 ```json
 {
@@ -206,7 +206,7 @@ The following Multi-Region Access Point policy allows account `{{123456789012}}`
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: `put-multi-region-access-point-policy` replaces any existing policy of the Multi-Region Access Point, and a policy cannot be deleted after it is applied (the source says so); the examples are for illustration, so replace the principal, account IDs and alias before use.
 - Caution: Example 1 allows `"Principal": { "AWS": "*" }` on the bucket, limited by the `s3:DataAccessPointArn` condition to the named Multi-Region Access Point; keep that condition when you use this pattern.
-- Caution: the text of Examples 2 and 3 says account `{{123456789012}}`, while the `Principal` of Example 2 is `arn:aws:iam::{{111122223333}}:user/{{JohnDoe}}`; the Markdown twin ends after the introduction of Example 3 and shows no policy for it.
+- Corrected from the official docs: the source text of Example 2 says account `{{123456789012}}`, while its `Principal` is `arn:aws:iam::{{111122223333}}:user/{{JohnDoe}}`; the description now names that principal. The source says "IAM users or groups", but a Multi-Region Access Point policy `Principal` cannot be an IAM group (use users or roles, and grant a group access through an identity-based policy). For Example 3 the source text says account `{{123456789012}}`; the Markdown twin ends after the introduction of Example 3 and shows no policy for it.
 - Adapted from the official docs: a trailing `\` is added to each line of the three multi-line commands (line continuation); in `put-multi-region-access-point-policy` the `--details` JSON is enclosed in single quotes so that the shell passes it as one argument, and the missing backslash before the closing quote of the first `Resource` entry (`{{MultiRegionAccessPoint_alias}}"`) is added so that the embedded policy string is valid JSON.
 
 ## Related

@@ -18,14 +18,14 @@ In replication, you have a source bucket on which you configure replication and 
   For example, suppose that you specify the object prefix `TaxDocs` in your replication configuration to tell Amazon S3 to replicate only objects with the key name prefix `TaxDocs`. Any objects that you upload that have this key name prefix—for example, `TaxDocs/document1.pdf`—will be replicated. For object requests with this key name prefix, Amazon S3 returns the `x-amz-replication-status` header with one of the following values for the object's replication status: `PENDING`, `COMPLETED`, or `FAILED`.
 
   > [!NOTE]
-  > If object replication fails after you upload an object, you can't retry replication. You must upload the object again, or you must use S3 Batch Replication to replicate any failed objects. S3 Lifecycle blocks expiration and transition actions on objects with `PENDING` or `FAILED` replication status. For more information about using Batch Replication, see [Replicating existing objects with Batch Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html).
+  > If object replication fails after you upload an object, you can't retry replication. You must upload the object again, or you must use S3 Batch Replication to replicate any failed objects. S3 Lifecycle blocks expiration and transition actions on objects with `PENDING` replication status. For more information about using Batch Replication, see [Replicating existing objects with Batch Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html).
   > Objects transition to a `FAILED` state for issues such as missing replication role permissions, AWS Key Management Service (AWS KMS) permissions, or bucket permissions. For temporary failures, such as if a bucket or Region is unavailable, replication status doesn't transition to `FAILED`, but remains `PENDING`. After the resource is back online, Amazon S3 resumes replicating those objects.
 
 - When you request an object from a destination bucket, if the object in your request is a replica that Amazon S3 created, Amazon S3 returns the `x-amz-replication-status` header with the value `REPLICA`.
 
 > [!NOTE]
 > Before deleting an object from a source bucket that has replication enabled, check the object's replication status to make sure that the object has been replicated.
-> If an S3 Lifecycle configuration is enabled on the source bucket, Amazon S3 suspends lifecycle actions until it marks the object's replication status as `COMPLETED`. If replication status is `FAILED`, S3 Lifecycle continues to block expiration and transition actions on the object until you resolve the underlying replication issue. For more information, see [S3 Lifecycle and S3 Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-and-other-bucket-config.html#lifecycle-and-replication).
+> If an S3 Lifecycle configuration is enabled on the source bucket, Amazon S3 suspends lifecycle actions until it marks the object's replication status as `COMPLETED`. If replication status is `FAILED`, S3 Lifecycle does not hold the object back, so expiration and transition actions can still be processed; resolve the underlying replication issue (or use S3 Batch Replication) before such an action removes an unreplicated object. For more information, see [S3 Lifecycle and S3 Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-and-other-bucket-config.html#lifecycle-and-replication).
 
 ### Replication status if replicating to multiple destination buckets
 
@@ -97,6 +97,8 @@ The command returns object metadata, including the `ReplicationStatus` as shown 
 You can find the replication status of annotations by using the Amazon S3 API or Amazon S3 Metadata. The `ListObjectAnnotations` and `GetObjectAnnotation` API operations return the replication status for each annotation in the response. If you have an Amazon S3 Metadata table configuration that includes annotations, you can query the `replication_status` column in the annotation table. For more information, see [S3 Metadata annotation table schema](https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-annotation-schema.html).
 
 ## Notes
+
+- Corrected from the official docs: the source says S3 Lifecycle blocks expiration and transition actions for `PENDING` or `FAILED` objects; Lifecycle holds actions only while the status is `PENDING`, and objects in `FAILED` state are processed by Lifecycle, so the two sentences are reworded.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-status.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-status.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
