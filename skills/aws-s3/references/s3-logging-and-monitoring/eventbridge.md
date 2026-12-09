@@ -21,10 +21,44 @@ For information about pricing, see [Amazon EventBridge pricing](https://aws.amaz
 
 Amazon S3 does not require any additional permissions to deliver events to Amazon EventBridge.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-events.html
 
-```
-aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}} --notification-configuration='{ "EventBridgeConfiguration": {} }'
+```json
+{
+  "version": "0",
+  "id": "17793124-05d4-b198-2fde-7ededc63b103",
+  "detail-type": "Object Created",
+  "source": "aws.s3",
+  "account": "111122223333",
+  "time": "2021-11-12T00:00:00Z",
+  "region": "ca-central-1",
+  "resources": [
+    "arn:aws:s3:::amzn-s3-demo-bucket1"
+  ],
+  "detail": {
+    "version": "0",
+    "event-version": "1.3",
+    "bucket": {
+      "name": "amzn-s3-demo-bucket1",
+      "aws-generated-tags": {
+        "aws:cloudformation:stack-id": "arn:aws:cloudformation:us-east-1:111122223333:stack/amzn-s3-demo-stack/51af3dc0-da77-11e4-872e-1234567db123",
+        "aws:cloudformation:logical-id": "S3DemoBucket",
+        "aws:cloudformation:stack-name": "amzn-s3-demo-stack"
+      }
+    },
+    "object": {
+      "key": "example-key",
+      "size": 5,
+      "etag": "b1946ac92492d2347c6235b4d2611184",
+      "version-id": "IYV3p45BT0ac8hjHg1houSdS1a.Mro8e",
+      "sequencer": "617f08299329d189"
+    },
+    "request-id": "N4N7GDK58NMKJ12R",
+    "requester": "123456789012",
+    "source-ip-address": "192.0.2.1",
+    "reason": "PutObject"
+  }
+}
 ```
 
 ## Options / Props
@@ -53,7 +87,8 @@ aws s3api put-bucket-notification-configuration --bucket {{amzn-s3-demo-bucket1}
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-permissions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-permissions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Amazon EventBridge permissions" (decision 2026-12-02).
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html (retrieved 2026-12-02): the source page has no code, so the command that enables Amazon EventBridge on a bucket is borrowed from the page "Enabling Amazon EventBridge" of this skill.
+- Omitted: the `put-bucket-notification-configuration` command previously borrowed from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-event-notifications-eventbridge.html, because the example replaces the bucket's entire notification configuration (PutBucketNotificationConfiguration), removing existing notifications.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-events.html (retrieved 2026-12-02): the source page has no code, so the "Object created" event message example that Amazon S3 sends to Amazon EventBridge is borrowed from the page "EventBridge event message structure" of this skill.
 
 ## Related
 
