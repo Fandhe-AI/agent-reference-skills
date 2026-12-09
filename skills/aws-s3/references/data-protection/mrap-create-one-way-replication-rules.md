@@ -21,7 +21,7 @@ Replication rules enable automatic and asynchronous copying of objects across bu
 
 1. Choose the **Replication and failover** tab.
 
-1. Scroll down to the **Replication rules** section, and then choose **Create replication rules**. Make sure that you have sufficient permissions to create the replication rule, or versioning will be disabled.
+1. Scroll down to the **Replication rules** section, and then choose **Create replication rules**. Make sure that you have sufficient permissions to create the replication rule.
 
    > [!NOTE]
    > You can create replication rules only for buckets in your own account. To create replication rules for external buckets, the bucket owners must create the replication rules for those buckets.
@@ -86,6 +86,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/replica
 - Caution: the source names the same placeholder `{{amzn-s3-demo-bucket}}` for both the source bucket and the destination bucket; use two different buckets in different Regions.
 - Caution: creating replication rules with the console template replaces the existing replication rules of the buckets (the source says so); the acknowledgement checkbox must be selected.
 - Corrected from the official docs: the source says "minutes (backed by a service-level agreement)"; the comparison table on the page "Replicating objects within and across Regions" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html, retrieved 2026-12-02) states "Backed by SLA to replicate 99.9 percent of objects within 15 minutes", so the sentence reads "minutes; the service-level agreement (SLA) commits to 99.9 percent".
+- Corrected from the official docs: the source says that insufficient permissions cause versioning to be disabled. Insufficient permissions only block the configuration operation and do not change the Versioning state of a bucket; replication requires S3 Versioning to be enabled on the source and destination buckets (see the page "Replication requirements" of this skill), so the sentence reads "Make sure that you have sufficient permissions to create the replication rule."
 
 ## Related
 

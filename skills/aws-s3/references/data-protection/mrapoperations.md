@@ -272,8 +272,10 @@ The following examples show how you can use Multi-Region Access Points with pres
 
 #### AWS CLI
 
+Adapted (not in the official docs): the `s3://` prefix is added to the argument of `aws s3 presign`, which takes an S3 URI.
+
 ```bash
-aws s3 presign arn:aws:s3::{{123456789012}}:accesspoint/{{MultiRegionAccessPoint_alias}}/{{example-file.txt}}
+aws s3 presign s3://arn:aws:s3::{{123456789012}}:accesspoint/{{MultiRegionAccessPoint_alias}}/{{example-file.txt}}
 ```
 
 #### SDK for Python (Boto3)
@@ -317,6 +319,7 @@ aws s3api get-object --bucket {{MultiRegionAccessPoint_ARN}} --request-payer req
 - Caution: `put-bucket-policy` replaces the whole bucket policy of the bucket, so merge the example into the existing policy first; `submit-multi-region-access-point-routes` changes where live traffic is sent (`TrafficDialPercentage` `0` makes a bucket passive).
 - Adapted from the official docs: a trailing `\` is added to each line of the multi-line AWS CLI commands (line continuation); the string arguments of the two SDK for Python (Boto3) examples for `get_multi_region_access_point_routes` and `submit_multi_region_access_point_routes` are quoted, because unquoted values are not valid Python.
 - Adapted from the official docs: the presigned URL example creates the client with `boto3.client('s3')` and takes credentials from the default credential chain; the source passes `aws_access_key_id` and `aws_secret_access_key` as literal arguments, which would put long-lived keys in code.
+- Adapted from the official docs: the `aws s3 presign` example adds the `s3://` prefix to the Multi-Region Access Point ARN, because the command takes an S3 URI; the source omits the prefix.
 
 ## Related
 

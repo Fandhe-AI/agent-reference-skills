@@ -23,10 +23,10 @@ The following procedure explains how to delete a Multi-Region Access Point by us
 
 1. Choose **Delete**.
 
-1. In the **Delete Multi-Region Access Point** dialog box, enter the name of the AWS bucket that you want to delete.
+1. In the **Delete Multi-Region Access Point** dialog box, enter the name of the Multi-Region Access Point that you want to delete.
 
    > [!NOTE]
-   > Make sure to enter a valid bucket name. Otherwise, the **Delete** button will be disabled.
+   > Make sure to enter a valid Multi-Region Access Point name. Otherwise, the **Delete** button will be disabled.
 
 1. Choose **Delete** to confirm deletion of your Multi-Region Access Point.
 
@@ -42,6 +42,7 @@ aws s3control delete-multi-region-access-point --account-id {{123456789012}} --d
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-delete-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-delete-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: `delete-multi-region-access-point` deletes the Multi-Region Access Point itself and cannot be undone; the source says that the associated buckets are not deleted. Check `--account-id` and `--details Name=` before running it.
+- Corrected from the official docs: the source says to enter the name of the "AWS bucket" in the delete dialog box; the name to enter is that of the Multi-Region Access Point being deleted (its associated buckets are not deleted).
 
 ## Related
 
