@@ -278,6 +278,8 @@ To stop delivering server access logs to CloudWatch Logs, you can delete the del
   ```
 - **Delete the delivery source** – removes the source configuration entirely. Use this if you no longer want the bucket associated with CloudWatch Logs delivery.
 
+  Corrected (not in the official docs): delete every delivery associated with the delivery source with `aws logs delete-delivery` before running the following command; `DeleteDeliverySource` fails while associated deliveries remain.
+
   ```bash
   aws logs delete-delivery-source \
     --name {{delivery-source-name}}
@@ -289,6 +291,7 @@ Previously delivered logs remain in the log group and in the S3 Tables integrati
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: `aws logs delete-delivery` and `aws logs delete-delivery-source` in the "Disabling delivery" section remove the delivery or the delivery source configuration, so the bucket stops delivering server access logs to CloudWatch Logs until you create them again; use them only on the intended delivery ID or source name.
+- Corrected from the official docs: the source describes deleting "the delivery or the delivery source" as alternatives. The CloudWatch Logs API reference for DeleteDeliverySource (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteDeliverySource.html) states that all deliveries associated with the source must be deleted (DeleteDelivery) before the source is deleted, so the source cannot be deleted while deliveries remain.
 
 ## Related
 
