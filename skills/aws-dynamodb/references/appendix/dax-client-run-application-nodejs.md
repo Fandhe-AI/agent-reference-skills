@@ -139,7 +139,7 @@ For more information about these programs, see the following sections:
 
 ## Notes
 
-- End of support: AWS SDK for JavaScript v2 and Node.js 12 (used by this sample) have reached end of support; do not use these versions for new work.
+- End of support: the SDK for JavaScript v2, Node.js 12 / nvm 0.35.3 and the other versions used in this tutorial have reached end of support; do not use them for new work. They are kept as in the source; for current code see the v3 page noted above.
 - Timing caveat: the timing code in samples 03-05 reads the end time before the asynchronous callbacks complete, so the printed elapsed times are not a valid DAX vs DynamoDB performance comparison.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.35.3 URL is unchanged; verify the authenticity and integrity of the script before you run it.
@@ -148,7 +148,6 @@ For more information about these programs, see the following sections:
 - Caution: the last step runs `node 06-delete-table`, which deletes `TryDaxTable`. Run it only against the sample table that you created for this tutorial.
 - The "AWS SDK for Node.js 2.x examples" section page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.html, Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20) is merged as the "AWS SDK for Node.js 2.x examples" section (decision 2026-12-02); its `Topics` list of one link is not reproduced.
 - The DAX client for the AWS SDK for JavaScript v3 is covered by `dax-client-run-application-nodejs-3.md` in the `in-memory-acceleration-with-dax` category of this skill.
-- The SDK for JavaScript v2, Node.js 12 / nvm 0.35.3 and the other versions used in this tutorial are end-of-life; they are kept as in the source. For current code see the v3 page noted above.
 
 ## Related
 
