@@ -363,6 +363,8 @@ You can create an endpoint policy that restricts access to only specific Amazon 
 
 You can create an endpoint policy that restricts access to only the S3 buckets in a specific AWS account. To prevent clients within your VPC from accessing buckets that you don't own, use the following statement in your endpoint policy. The following example statement creates a policy that restricts access to resources owned by a single AWS account ID, {{`111122223333`}}.
 
+Adapted (not in the official docs): none of the policy text is changed; this `Deny` statement does not grant access by itself, so use it as an additional statement together with an `Allow` statement (for example the endpoint policy in the previous example) in the same endpoint policy.
+
 ```json
 {
   "Statement": [
@@ -401,6 +403,8 @@ The following Amazon S3 bucket policy allows access to a specific bucket, `{{{{a
 
 ##### JSON
 
+Adapted (not in the official docs): replaced `{{amzn-s3-demo-bucket2/*}}` with `{{amzn-s3-demo-bucket2}}/*` so that the `/*` stays outside the placeholder and the object ARN is kept after replacement.
+
 ```json
 {
   "Version":"2012-10-17",
@@ -411,7 +415,7 @@ The following Amazon S3 bucket policy allows access to a specific bucket, `{{{{a
       "Action": "s3:*",
       "Effect": "Deny",
       "Resource": ["arn:aws:s3:::{{amzn-s3-demo-bucket2}}",
-                   "arn:aws:s3:::{{amzn-s3-demo-bucket2/*}}"],
+                   "arn:aws:s3:::{{amzn-s3-demo-bucket2}}/*"],
       "Condition": {"StringNotEquals": {"aws:sourceVpce": "{{vpce-1a2b3c4d}}"}}
     }
   ]
@@ -448,6 +452,7 @@ These APIs are callable from any network location. However, Amazon S3 does suppo
 - Corrected from the official docs: the source says "ass3.dualstack.us-east-2.amazonaws.com"; the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html, retrieved 2026-12-02) names the dual-stack endpoint "s3.dualstack.us-east-2.amazonaws.com" in the preceding paragraphs, so the typo is fixed.
 - Corrected from the official docs: the source says "The following bucket policy restricts access to only the"; in the first policy under "Example: Restricting access to a specific bucket from a VPC endpoint" the same paragraph says "You can create an endpoint policy" and "To use this endpoint policy", and the statement has `"Principal": "*"`, so the sentence says "endpoint policy".
 - Caution: the Python examples use a `session` object (for example `boto3.Session()`) that the source does not define.
+- Adapted from the official docs: in the `Access-to-specific-VPCE-only` bucket policy, the `/*` of the object ARN is moved outside the placeholder (`{{amzn-s3-demo-bucket2}}/*`); the `Deny` statement in the account-restriction example does not grant access by itself, so it is an additional statement to combine with an `Allow` statement in the endpoint policy.
 - Caution: the placeholders `{{...}}` and `{{{{...}}}}` are kept as in the source; replace them with your own values.
 - Caution: the three example policies use `"Principal": "*"` and are intentionally broad examples; the endpoint policy and the `Deny` statements are scoped by bucket ARN, account ID (`aws:ResourceAccount`) or VPC endpoint (`aws:sourceVpce`), so narrow principals and resources before use. The `Deny` policy on `aws:sourceVpce` with `"Action": "s3:*"` can lock you out of the bucket, including console access, if the endpoint ID is wrong.
 

@@ -125,7 +125,7 @@ Understanding your access management and security settings help you plan for equ
 
 After you list your buckets, you can validate your buckets security and access settings for functionally equivalent storage systems by reviewing the various bucket configuration settings.
 
-```bash,sh,zsh
+```bash
 aws s3api get-public-access-block --bucket {{amzn-s3-demo-bucket1}} 
 aws s3api get-bucket-acl --bucket {{amzn-s3-demo-bucket1}} 
 aws s3api get-bucket-encryption --bucket {{amzn-s3-demo-bucket1}}

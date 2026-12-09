@@ -54,7 +54,6 @@ aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-e
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/disaster-recovery-resiliency.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/disaster-recovery-resiliency.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Omitted: the list of three security best practice links.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02): the section "Encryption of Amazon S3 backups" describes default bucket encryption, and the SSE-S3 default encryption example is borrowed from the page "Configuring default encryption" of this skill.
 
 ## Related
