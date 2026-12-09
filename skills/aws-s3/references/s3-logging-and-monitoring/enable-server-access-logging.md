@@ -242,6 +242,8 @@ In this example, you have the following five buckets:
 
      `Policy.json` is a JSON document in the current folder that contains the following bucket policy. To use this bucket policy, replace the `{{user input placeholders}}` with your own information. In the following policy, {{`{{amzn-s3-demo-destination-bucket}}-logs`}} is the destination bucket where server access logs will be delivered, and `{{amzn-s3-demo-source-bucket}}` is the source bucket. `{{SOURCE-ACCOUNT-ID}}` is the AWS account that owns the source bucket.
 
+     Adapted (not in the official docs): `aws:SourceArn` lists every source bucket that logs to this destination bucket (the three `-us-east-1` source buckets here), so each source can deliver logs. For the `-us-west-2` destination bucket, create a separate `policy.json` that lists its own two source buckets (`{{amzn-s3-demo-bucket1}}-us-west-2` and `{{amzn-s3-demo-bucket2}}-us-west-2`) and apply it to that bucket.
+
      ```json
      {
          "Version":"2012-10-17",
@@ -258,7 +260,11 @@ In this example, you have the following five buckets:
                  "Resource": "arn:aws:s3:::amzn-s3-demo-destination-bucket{{-logs}}/*",
                  "Condition": {
                      "ArnLike": {
-                         "aws:SourceArn": "arn:aws:s3:::amzn-s3-demo-source-bucket"
+                         "aws:SourceArn": [
+                             "arn:aws:s3:::{{amzn-s3-demo-source-bucket}}-us-east-1",
+                             "arn:aws:s3:::{{amzn-s3-demo-source-bucket1}}-us-east-1",
+                             "arn:aws:s3:::{{amzn-s3-demo-source-bucket2}}-us-east-1"
+                         ]
                      },
                      "StringEquals": {
                          "aws:SourceAccount": "{{SOURCE-ACCOUNT-ID}}"
@@ -465,6 +471,7 @@ For server access logging troubleshooting information, see [Troubleshoot server 
 - Caution: the grantee example that uses the URI `http://acs.amazonaws.com/groups/global/AuthenticatedUsers` refers to the group of all authenticated AWS users and is intentionally broad; grant access only to the specific grantee that needs it (a canonical user ID, as in the other grantee example, is narrower).
 - Caution: the ACL examples (the `LogDelivery` group grants and `aws s3api put-bucket-acl --grant-write ... --grant-read-acp ...`) are the older approach that the source says is not recommended; the source recommends a bucket policy that grants `s3:PutObject` to the logging service principal `logging.s3.amazonaws.com`.
 - Caution: the two bash scripts at the end of the page apply a logging configuration to every bucket in the account (replacing any existing logging configuration on those buckets), create the logging bucket with `aws s3 mb`, (the quoting, the `mktemp` file, the policy scope and the ownership-controls step were adapted; see the Adapted lines). Review them and run them only against buckets that you intend to change.
+- Adapted from the official docs: in the manual `policy.json` the `aws:SourceArn` condition is an array of all source bucket ARNs that log to the destination bucket (the source has a single source bucket ARN), because five source buckets log to two destination buckets; one policy per destination bucket.
 - The two bash scripts are tagged `bash` here (the source tags them `json`). Adapted from the official docs: the scripts' quoting, temporary file, policy scope and ACL ownership step differ from the source; the source's `put-bucket-logging --bucket` value named the destination bucket and is changed to the source bucket.
 - Corrected from the official docs: the leading `1.` / `2.` line-number prefixes that the Markdown twin placed inside code fences are removed (also in `cloudwatch-monitoring-accessing`, `metrics-dimensions`, `serverlogs`), and CLI fences tagged `xml` are tagged `bash`.
 - Corrected from the official docs: the source says "Prefix][YYYY"; the second bracket group is escaped as `\[YYYY]` so that Markdown does not read the placeholder pair as a reference link (markdownlint MD052). The text shown is the same.

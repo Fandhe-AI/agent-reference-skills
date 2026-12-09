@@ -61,14 +61,22 @@ For more information about event notifications, see the following sections.
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-enable-disable-notification-intro.html
 
 ```xml
-<NotificationConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"> 
+<NotificationConfiguration>
+  <QueueConfiguration>
+    <Id>{{optional-id-string}}</Id>
+    <Queue>{{sqs-queue-arn}}</Queue>
+    <Event>{{event-type}}</Event>
+    <Event>{{event-type}}</Event>
+     ...
+  </QueueConfiguration>
+   ...
 </NotificationConfiguration>
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-enable-disable-notification-intro.html (retrieved 2026-12-02): the source page has no code, so a notification configuration is borrowed from the page "Enabling and configuring event notifications using the Amazon S3 console" (the notification intro page) of this skill.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-enable-disable-notification-intro.html (retrieved 2026-12-02): the source page has no code, so a notification configuration that names a destination (an SQS queue) and event types is borrowed from the page "Enabling and configuring event notifications using the Amazon S3 console" (the notification intro page) of this skill.
 
 ## Related
 
