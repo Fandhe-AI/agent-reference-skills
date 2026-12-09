@@ -139,7 +139,7 @@ For more information about these programs, see the following sections:
 
 ## Notes
 
-- End of support: the SDK for JavaScript v2, Node.js 12 / nvm 0.35.3 and the other versions used in this tutorial have reached end of support; do not use them for new work. They are kept as in the source; for current code see the v3 page noted above.
+- End of support: the SDK for JavaScript v2, Node.js 12 / nvm 0.35.3 and the other versions used in this tutorial have reached end of support; do not use them for new work. They are kept as in the source; for current code see the v3 page noted below.
 - Timing caveat: the timing code in samples 03-05 reads the end time before the asynchronous callbacks complete, so the printed elapsed times are not a valid DAX vs DynamoDB performance comparison.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.35.3 URL is unchanged; verify the authenticity and integrity of the script before you run it.
