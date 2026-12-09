@@ -1,0 +1,31 @@
+# s3-logging-and-monitoring
+
+| Name | Description | Path |
+| --- | --- | --- |
+| Monitoring tools | Configure AWS tools like CloudWatch and CloudTrail to monitor Amazon S3. | [monitoring-automated-manual.md](./monitoring-automated-manual.md) |
+| Logging options for Amazon S3 | Compare the logging options available for Amazon S3, including server-access logging and AWS CloudTrail logging. | [logging-with-s3.md](./logging-with-s3.md) |
+| Logging Amazon S3 API calls using AWS CloudTrail | AWS CloudTrail is a service that provides a record of actions taken by a user, role, or an AWS service. | [cloudtrail-logging.md](./cloudtrail-logging.md) |
+| Amazon S3 CloudTrail events | Learn which Amazon S3 API operations are tracked by CloudTrail. | [cloudtrail-logging-s3-info.md](./cloudtrail-logging-s3-info.md) |
+| CloudTrail log file entries for Amazon S3 and S3 on Outposts | **Important** Amazon S3 now applies server-side encryption with Amazon S3 managed keys (SSE-S3) as the base level of encryption for every bucket in Amazon S3. | [cloudtrail-logging-understanding-s3-entries.md](./cloudtrail-logging-understanding-s3-entries.md) |
+| Enabling CloudTrail event logging for S3 buckets and objects | Enable AWS CloudTrail event logging for your Amazon S3 buckets and objects. | [enable-cloudtrail-logging-for-s3.md](./enable-cloudtrail-logging-for-s3.md) |
+| Identifying Amazon S3 requests using CloudTrail | Identify Amazon S3 requests using AWS CloudTrail event logs. | [cloudtrail-request-identification.md](./cloudtrail-request-identification.md) |
+| Logging requests with server access logging | Server access logging provides detailed records for the requests that are made to a bucket. | [serverlogs.md](./serverlogs.md) |
+| Delivering server access logs to CloudWatch Logs | Set up delivery of Amazon S3 server access logs to Amazon CloudWatch Logs for structured querying, cross-account aggregation, and optional delivery to Amazon S3 Tables. | [sal-cw-enabling.md](./sal-cw-enabling.md) |
+| Log format in CloudWatch Logs | Understand the structured JSON log format for Amazon S3 server access logs delivered to Amazon CloudWatch Logs. | [sal-cw-log-format.md](./sal-cw-log-format.md) |
+| Managing log retention | When you deliver server access logs to CloudWatch Logs, log retention is controlled by the retention setting on the log group. | [sal-cw-retention.md](./sal-cw-retention.md) |
+| Querying logs with CloudWatch Logs Insights | Use CloudWatch Logs Insights to interactively query Amazon S3 server access logs delivered to Amazon CloudWatch Logs. | [sal-cw-querying-insights.md](./sal-cw-querying-insights.md) |
+| Querying access logs in S3 Tables | Query Amazon S3 server access logs stored in the Amazon S3 Tables integration using SQL with Amazon Athena, SageMaker Unified Studio, or any Iceberg-compatible tool. | [sal-cw-querying-s3tables.md](./sal-cw-querying-s3tables.md) |
+| Troubleshooting CloudWatch Logs delivery | Diagnose common issues with Amazon S3 server access log delivery to Amazon CloudWatch Logs and the S3 Tables integration. | [sal-cw-troubleshooting.md](./sal-cw-troubleshooting.md) |
+| Enabling Amazon S3 server access logging | Enable Amazon S3 server access logging to track requests for access to your S3 buckets. | [enable-server-access-logging.md](./enable-server-access-logging.md) |
+| Amazon S3 server access log format | Learn about the format of server access logs, which report information about requests to access the server for the buckets that you own. | [logformat.md](./logformat.md) |
+| Using Amazon S3 server access logs to identify requests | Use Amazon S3 server access logs to identify Amazon S3 requests. | [using-s3-access-logs-to-identify-requests.md](./using-s3-access-logs-to-identify-requests.md) |
+| Troubleshoot server access logging | Learn how to troubleshoot server access logging issues. | [troubleshooting-server-access-logging.md](./troubleshooting-server-access-logging.md) |
+| Monitoring metrics with Amazon CloudWatch | Amazon CloudWatch metrics for Amazon S3 can help you understand and improve the performance of applications that use Amazon S3. | [cloudwatch-monitoring.md](./cloudwatch-monitoring.md) |
+| Metrics and dimensions | Learn about the storage metrics and dimensions that Amazon S3 sends to Amazon CloudWatch. | [metrics-dimensions.md](./metrics-dimensions.md) |
+| Accessing CloudWatch metrics | You can use the following procedures to view the storage metrics for Amazon S3. | [cloudwatch-monitoring-accessing.md](./cloudwatch-monitoring-accessing.md) |
+| CloudWatch metrics configurations | With Amazon CloudWatch request metrics for Amazon S3, you can receive 1-minute CloudWatch metrics, set CloudWatch alarms, and access CloudWatch dashboards to view near-real-time operations and performance of your Amazon S3 storage. | [metrics-configurations.md](./metrics-configurations.md) |
+| Creating a CloudWatch metrics configuration for all the objects in your bucket | When you configure request metrics, you can create a CloudWatch metrics configuration for all the objects in your bucket, or you can filter by prefix, object tag, or access point. | [configure-request-metrics-bucket.md](./configure-request-metrics-bucket.md) |
+| Creating a metrics configuration that filters by prefix, object tag, or access point | Describes how to create a metrics configuration that filters by object key name prefix, tag, or access point. | [metrics-configurations-filter.md](./metrics-configurations-filter.md) |
+| Deleting a metrics filter | Delete a request metrics filter in Amazon S3 that uses tags or prefixes to limit scope. | [delete-request-metrics-filter.md](./delete-request-metrics-filter.md) |
+| Amazon S3 Event Notifications | You can use the Amazon S3 Event Notifications feature to receive notifications when certain events happen in your S3 bucket. | [eventnotifications.md](./eventnotifications.md) |
+| Event notification types and destinations | Learn about using Amazon S3 event notification types and destinations, including Amazon Simple Notification Service (Amazon SNS) topics, Amazon Simple Queue Service (Amazon SQS) queues, AWS Lambda functions, and Amazon EventBridge, to track and respond to bucket events. | [notification-how-to-event-types-and-destinations.md](./notification-how-to-event-types-and-destinations.md) |
