@@ -21,7 +21,7 @@ To determine which version you are using, see [Determining the version of a glob
 ### Requirements for adding a new replica table
 
 If you want to add a new replica table to a global table, each of the following conditions must be true:
-- The table must have the same partition key as all of the other replicas.
+- The table must have the same primary key as all of the other replicas.
 - The table must have the same write capacity management settings specified.
 - The table must have the same name as all of the other replicas.
 - The table must have DynamoDB Streams enabled, with the stream containing both the new and the old images of the item.
@@ -87,6 +87,7 @@ aws dynamodb create-table \
 - Omitted: the "Topics" link list of the source page; the sibling pages are listed in this category's README.
 - This page describes version 2017.11.29 (Legacy) of global tables; the current version 2019.11.21 is described in the `working-with-global-tables` category of this skill.
 - Corrected from the official docs: the source says "`dynamodb:UpdateGlobalTable`"; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazondynamodb.html, retrieved 2026-12-01) lists the action `dynamodb:UpdateGlobalTableSettings` for the `UpdateGlobalTableSettings` operation, as does the `iam-actions` category of this skill.
+- Corrected from the official docs: the source says "same partition key as all of the other replicas"; the CreateGlobalTable action in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateGlobalTable.html, retrieved 2026-12-09) states that "The table must have the same primary key as all of the other replicas."
 
 ## Related
 
