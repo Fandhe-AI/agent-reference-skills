@@ -157,6 +157,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/how-to-
 - Caution: the borrowed configuration contains an `Expiration` rule, which deletes the matching objects when it is applied to a bucket (a Lifecycle configuration applied with `put-bucket-lifecycle-configuration` replaces the existing one).
 - Corrected from the official docs: the source says "** S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive transition request charges"; the space inside the closing or opening emphasis markers is removed so that the bold text renders (markdownlint MD037).
 - Corrected from the official docs: the source says "** S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive data restore charges"; the space inside the closing or opening emphasis markers is removed so that the bold text renders (markdownlint MD037).
+- Adapted from the official docs: the paragraph on preventing a transition ("To prevent a transition, remove the triggering tag ...") is reworded: it separates confirming completion through a Lifecycle Event Notification from cancelling before execution, and states that the tag removal is not guaranteed to win the race, to match the non-deterministic evaluation-to-execution note above.
 
 ## Related
 

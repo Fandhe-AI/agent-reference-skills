@@ -66,6 +66,7 @@ aws s3api restore-object --bucket {{amzn-s3-demo-bucket}} --key {{dir1/example.o
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/archived-objects.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/archived-objects.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page describes archived objects and archive retrieval options, and the borrowed command restores an archived object with the Standard retrieval tier.
+- Source inconsistency: the source states these 90-day and 180-day moves without conditions; the S3 Intelligent-Tiering documentation (https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html) states that the Archive Access and Deep Archive Access tiers are optional and apply only when enabled in the Intelligent-Tiering configuration, with the number of days set in that configuration; without them, objects not accessed for 90 consecutive days move to the Archive Instant Access tier. The source wording is kept verbatim.
 
 ## Related
 

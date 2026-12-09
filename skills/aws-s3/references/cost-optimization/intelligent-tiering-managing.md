@@ -115,6 +115,7 @@ You can restore an archived object by using the Amazon S3 console, S3 Batch Oper
 - Adapted from the official docs: the event JSON example in the source carried line-number prefixes (`1.`, `2.`, ...) and trailing commas; both are removed so the example is valid JSON.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-managing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source inconsistency: the source states these 90-day and 180-day moves without conditions; the S3 Intelligent-Tiering documentation (https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html) states that the Archive Access and Deep Archive Access tiers are optional and apply only when enabled in the Intelligent-Tiering configuration, with the number of days set in that configuration; without them, objects not accessed for 90 consecutive days move to the Archive Instant Access tier. The source wording is kept verbatim.
 
 ## Related
 
