@@ -67,7 +67,7 @@ The following example retrieves objects whose key is or begins with `myObject`.
 You can use the other request parameters to retrieve a subset of all versions of the object. For more information, see [GET Bucket](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGET.html) in the *Amazon Simple Storage Service API Reference*.
 
 **Example — Retrieving a listing of additional objects if the response is truncated**  
-If the number of objects that could be returned in a `GET` request exceeds the value of `max-keys`, the response contains `<isTruncated>true</isTruncated>`, and includes the first key (in `NextKeyMarker`) and the first version ID (in `NextVersionIdMarker`) that satisfy the request, but were not returned. You use those returned values as the starting position in a subsequent request to retrieve the additional objects that satisfy the `GET` request.   
+If the number of objects that could be returned in a `GET` request exceeds the value of `max-keys`, the response contains `<IsTruncated>true</IsTruncated>`, and includes the first key (in `NextKeyMarker`) and the first version ID (in `NextVersionIdMarker`) that satisfy the request, but were not returned. You use those returned values as the starting position in a subsequent request to retrieve the additional objects that satisfy the `GET` request.   
 Use the following process to retrieve additional objects that satisfy the original `GET Bucket versions` request from a bucket. For more information about `key-marker`, `version-id-marker`, `NextKeyMarker`, and `NextVersionIdMarker`, see [GET Bucket](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGET.html) in the *Amazon Simple Storage Service API Reference*.  
 The following are additional responses that satisfy the original `GET` request:  
 - Set the value of `key-marker` to the key returned in `NextKeyMarker` in the previous response.
@@ -97,6 +97,7 @@ For more information about `list-object-versions` see [list-object-versions](htt
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-obj-version-enabled-bucket.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/list-obj-version-enabled-bucket.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
+- Corrected from the official docs: the source says "<isTruncated>true</isTruncated>"; https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3/service/2006-03-01/s3-2006-03-01.json (api-models-aws commit `5f67801`, retrieved 2026-11-30) names the `ListObjectVersions` response member `IsTruncated` (XML element `<IsTruncated>`).
 - Omitted: the "Using the AWS SDKs" section (the pagination introduction, its note and the Java and .NET examples), because it has no code left after the dropped languages and its text describes only those examples.
 - The `Authorization` header values in the REST examples are sample values shown by the source (`AKIAIOSFODNN7EXAMPLE` is the documentation placeholder access key).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
