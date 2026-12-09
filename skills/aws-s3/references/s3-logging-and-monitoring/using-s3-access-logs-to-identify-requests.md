@@ -97,6 +97,8 @@ Adapted (not in the official docs): `storage.location.template` ends with `${tim
 
 **Non-date-based partitioning**
 
+Adapted (not in the official docs): the database and table names are quoted separately (`` `db`.`table` ``) instead of as one identifier.
+
    ```sql
    CREATE EXTERNAL TABLE `{{s3_access_logs_db}}`.`{{mybucket_logs}}`(
      `bucketowner` STRING, 
