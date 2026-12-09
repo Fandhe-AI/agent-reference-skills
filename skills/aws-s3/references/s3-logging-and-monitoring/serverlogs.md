@@ -58,12 +58,12 @@ For more information about delivering and using server access logs, see the foll
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html
 
 ```XML
-1. <BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
-2.   <LoggingEnabled>
-3.     <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
-4.     <TargetPrefix>{{logs/}}</TargetPrefix>
-5.   </LoggingEnabled>
-6. </BucketLoggingStatus>
+<BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
+  <LoggingEnabled>
+    <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
+    <TargetPrefix>{{logs/}}</TargetPrefix>
+  </LoggingEnabled>
+</BucketLoggingStatus>
 ```
 
 ## Notes

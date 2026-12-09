@@ -159,8 +159,8 @@ The following dimensions are used to refine the usage metrics that are published
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring-accessing.html
 
-  ```xml
-  1. aws cloudwatch list-metrics --namespace "AWS/S3"
+  ```bash
+  aws cloudwatch list-metrics --namespace "AWS/S3"
   ```
 
 ## Notes

@@ -48,8 +48,8 @@ This example produces the following output.
 **To view a list of valid metrics stored for your AWS account by using the AWS CLI**
 - At a command prompt, use the following command.
 
-  ```xml
-  1. aws cloudwatch list-metrics --namespace "AWS/S3"
+  ```bash
+  aws cloudwatch list-metrics --namespace "AWS/S3"
   ```
 
 For more information about the permissions required to access CloudWatch dashboards, see [Amazon CloudWatch dashboard permissions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/dashboard-permissions-update.html) in the *Amazon CloudWatch User Guide*.

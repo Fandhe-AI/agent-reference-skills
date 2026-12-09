@@ -31,6 +31,7 @@ The following table lists the key properties of CloudTrail logs and Amazon S3 se
 | Logging of keys in a batch delete operation | Yes | Yes | 
 | Authentication failures<sup>1</sup> | No | Yes | 
 | Accounts where logs get delivered | Bucket owner<sup>2</sup>, and requester | Bucket owner, and other accounts with Amazon CloudWatch Logs delivery | 
+
 | **Performance and Cost** | **AWS CloudTrail** | **Amazon S3 Server Logs** | 
 | --- |--- |--- |
 | Price | Management events (first delivery) are free; data events incur a fee, in addition to storage of logs | No cost for Amazon S3 bucket delivery in addition to storage of logs; CloudWatch vended logs rates for Amazon CloudWatch Logs delivery<sup>3</sup>. | 

@@ -89,24 +89,24 @@ Although we do not recommend this approach, you can grant permissions to the log
 In the bucket ACL, the log delivery group is represented by the following URL:
 
 ```http
-1. http://acs.amazonaws.com/groups/s3/LogDelivery
+http://acs.amazonaws.com/groups/s3/LogDelivery
 ```
 
 To grant `WRITE` and `READ_ACP` (ACL read) permissions, add the following grants to the destination bucket ACL:
 
 ```xml
- 1. <Grant>
- 2.     <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:type="Group">
- 3.         <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI> 
- 4.     </Grantee>
- 5.     <Permission>WRITE</Permission>
- 6. </Grant>
- 7. <Grant>
- 8.     <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:type="Group">
- 9.         <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI> 
-10.     </Grantee>
-11.     <Permission>READ_ACP</Permission>
-12. </Grant>
+<Grant>
+    <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:type="Group">
+        <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI> 
+    </Grantee>
+    <Permission>WRITE</Permission>
+</Grant>
+<Grant>
+    <Grantee xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:type="Group">
+        <URI>http://acs.amazonaws.com/groups/s3/LogDelivery</URI> 
+    </Grantee>
+    <Permission>READ_ACP</Permission>
+</Grant>
 ```
 
 For examples of adding ACL grants programmatically, see [Configuring ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/managing-acls.html).
@@ -164,29 +164,29 @@ To enable logging, you submit a [PutBucketLogging](https://docs.aws.amazon.com/A
 
 The following example identifies `{{amzn-s3-demo-destination-bucket}}` as the destination bucket and {{`logs/`}} as the prefix. 
 
-```XML
-1. <BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
-2.   <LoggingEnabled>
-3.     <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
-4.     <TargetPrefix>{{logs/}}</TargetPrefix>
-5.   </LoggingEnabled>
-6. </BucketLoggingStatus>
+```xml
+<BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
+  <LoggingEnabled>
+    <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
+    <TargetPrefix>{{logs/}}</TargetPrefix>
+  </LoggingEnabled>
+</BucketLoggingStatus>
 ```
 
 The following example identifies `{{amzn-s3-demo-destination-bucket}}` as the destination bucket, {{`logs/`}} as the prefix, and `EventTime` as the log object key format. 
 
-```XML
- 1. <BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
- 2.   <LoggingEnabled>
- 3.     <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
- 4.     <TargetPrefix>{{logs/}}</TargetPrefix>
- 5.     <TargetObjectKeyFormat>
- 6.       <PartitionedPrefix>
- 7.          <PartitionDateSource>EventTime</PartitionDateSource>
- 8.       </PartitionedPrefix>
- 9.   </TargetObjectKeyFormat>
-10.   </LoggingEnabled>
-11. </BucketLoggingStatus>
+```xml
+<BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
+  <LoggingEnabled>
+    <TargetBucket>{{amzn-s3-demo-destination-bucket}}</TargetBucket>
+    <TargetPrefix>{{logs/}}</TargetPrefix>
+    <TargetObjectKeyFormat>
+      <PartitionedPrefix>
+         <PartitionDateSource>EventTime</PartitionDateSource>
+      </PartitionedPrefix>
+  </TargetObjectKeyFormat>
+  </LoggingEnabled>
+</BucketLoggingStatus>
 ```
 
 The log objects are written and owned by the S3 log delivery account, and the bucket owner is granted full permissions on the log objects. You can optionally use destination grants (also known as *target grants*) to grant permissions to other users so that they can access the logs. For more information, see [PutBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTlogging.html). 
@@ -199,8 +199,8 @@ To retrieve the logging configuration on a bucket, use the [GetBucketLogging](ht
 To delete the logging configuration, you send a `PutBucketLogging` request with an empty `BucketLoggingStatus`: 
 
 ```xml
-1. <BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
-2. </BucketLoggingStatus>
+<BucketLoggingStatus xmlns="http://doc.s3.amazonaws.com/2006-03-01">
+</BucketLoggingStatus>
 ```
 
 To enable logging on a bucket, you can use either the Amazon S3 API or the AWS SDK wrapper libraries.
@@ -236,8 +236,8 @@ In this example, you have the following five buckets:
 1. For each destination logging bucket, grant permissions for server access log delivery by using a bucket ACL *or* a bucket policy:
    - **Update the bucket policy** (Recommended) – To grant permissions to the logging service principal, use the following `put-bucket-policy` command. Replace `{{amzn-s3-demo-destination-bucket}}-logs` with the name of your destination bucket.
 
-     ```
-     1. aws s3api put-bucket-policy --bucket {{amzn-s3-demo-destination-bucket}}-logs --policy file://policy.json
+     ```bash
+     aws s3api put-bucket-policy --bucket {{amzn-s3-demo-destination-bucket}}-logs --policy file://policy.json
      ```
 
      `Policy.json` is a JSON document in the current folder that contains the following bucket policy. To use this bucket policy, replace the `{{user input placeholders}}` with your own information. In the following policy, {{`{{amzn-s3-demo-destination-bucket}}-logs`}} is the destination bucket where server access logs will be delivered, and `{{amzn-s3-demo-source-bucket}}` is the source bucket. `{{SOURCE-ACCOUNT-ID}}` is the AWS account that owns the source bucket.
@@ -271,14 +271,16 @@ In this example, you have the following five buckets:
 
    - **Update the bucket ACL** – To grant permissions to the S3 log delivery group, use the following `put-bucket-acl` command. Replace {{`{{amzn-s3-demo-destination-bucket}}-logs`}} with the name of your destination (target) bucket.
 
-     ```
-     1. aws s3api put-bucket-acl --bucket {{{{amzn-s3-demo-destination-bucket}}-logs}}  --grant-write URI=http://acs.amazonaws.com/groups/s3/LogDelivery --grant-read-acp URI=http://acs.amazonaws.com/groups/s3/LogDelivery 
+     ```bash
+     aws s3api put-bucket-acl --bucket {{{{amzn-s3-demo-destination-bucket}}-logs}}  --grant-write URI=http://acs.amazonaws.com/groups/s3/LogDelivery --grant-read-acp URI=http://acs.amazonaws.com/groups/s3/LogDelivery 
      ```
 
-1. Then, create a `logging.json` file that contains your logging configuration (based on one of the three examples that follow). After you create the `logging.json` file, you can apply the logging configuration by using the following `put-bucket-logging` command. Replace {{`{{amzn-s3-demo-destination-bucket}}-logs`}} with the name of your destination (target) bucket.
+1. Then, create a `logging.json` file that contains your logging configuration (based on one of the three examples that follow). After you create the `logging.json` file, you can apply the logging configuration by using the following `put-bucket-logging` command. Replace {{`{{amzn-s3-demo-source-bucket}}`}} with the name of the source bucket that you want to log. The destination (target) bucket is set by `TargetBucket` in `logging.json`.
 
-   ```
-   1. aws s3api put-bucket-logging --bucket {{{{amzn-s3-demo-destination-bucket}}-logs}} --bucket-logging-status file://logging.json 
+   Adapted (not in the official docs): `--bucket` names the source bucket (the bucket whose requests are logged), not the destination bucket, so that the source and `TargetBucket` are not the same bucket.
+
+   ```bash
+   aws s3api put-bucket-logging --bucket {{amzn-s3-demo-source-bucket}} --bucket-logging-status file://logging.json 
    ```
 
 > [!NOTE]
@@ -366,77 +368,84 @@ You can specify the person (grantee) to whom you're assigning access rights (by 
 > [!NOTE]
 > This script works only if all of your buckets are in the same Region. If you have buckets in multiple Regions, you must adjust the script.
 
-**Example – Grant access with bucket policies and add logging for the buckets in your account**  
+Adapted (not in the official docs): the variables are quoted as `"${var}"`, the loop reads bucket names line by line, `logging.json` is written to a dedicated `mktemp` file that is the only file removed, and `set -euo pipefail` stops the script on the first error instead of printing "Complete". For the policy variant, `policy.json` must allow every source bucket that the script configures.
 
-   ```json
-     loggingBucket='{{amzn-s3-demo-destination-bucket}}{{-logs}}'
-     region='{{us-west-2}}'
-     
-     
-     # Create the logging bucket.
-     aws s3 mb s3://$loggingBucket --region $region
-     
-     aws s3api put-bucket-policy --bucket $loggingBucket --policy file://policy.json
-     
-     # List the buckets in this account.
-     buckets="$(aws s3 ls | awk '{print $3}')"
-     
-     # Put a bucket logging configuration on each bucket.
-     for bucket in $buckets
-         do 
-           # This if statement excludes the logging bucket.
-           if [ "$bucket" == "$loggingBucket" ] ; then
-               continue;
-           fi
-           printf '{
-             "LoggingEnabled": {
-               "TargetBucket": "%s",
-               "TargetPrefix": "%s/"
-           }
-         }' "$loggingBucket" "$bucket"  > logging.json
-         aws s3api put-bucket-logging --bucket $bucket --bucket-logging-status file://logging.json
-         echo "$bucket done"
-     done
-     
-     rm logging.json
-     
-     echo "Complete"
-   ```  
-**Example – Grant access with bucket ACLs and add logging for the buckets in your account**  
+**Example – Grant access with bucket policies and add logging for the buckets in your account**
 
-   ```json
-     loggingBucket='{{amzn-s3-demo-destination-bucket}}{{-logs}}'
-     region='{{us-west-2}}'
-     
-     
-     # Create the logging bucket.
-     aws s3 mb s3://$loggingBucket --region $region
-     
-     aws s3api put-bucket-acl --bucket $loggingBucket --grant-write URI=http://acs.amazonaws.com/groups/s3/LogDelivery --grant-read-acp URI=http://acs.amazonaws.com/groups/s3/LogDelivery
-     
-     # List the buckets in this account.
-     buckets="$(aws s3 ls | awk '{print $3}')"
-     
-     # Put a bucket logging configuration on each bucket.
-     for bucket in $buckets
-         do 
-           # This if statement excludes the logging bucket.
-           if [ "$bucket" == "$loggingBucket" ] ; then
-               continue;
-           fi
-           printf '{
-             "LoggingEnabled": {
-               "TargetBucket": "%s",
-               "TargetPrefix": "%s/"
-           }
-         }' "$loggingBucket" "$bucket"  > logging.json
-         aws s3api put-bucket-logging --bucket $bucket --bucket-logging-status file://logging.json
-         echo "$bucket done"
-     done
-     
-     rm logging.json
-     
-     echo "Complete"
+   For this script, set `aws:SourceArn` in `policy.json` to cover every bucket that the script configures (for example `arn:aws:s3:::*` together with the `aws:SourceAccount` condition shown earlier), not a single source bucket.
+
+   ```bash
+   set -euo pipefail
+
+   loggingBucket='{{amzn-s3-demo-destination-bucket}}{{-logs}}'
+   region='{{us-west-2}}'
+
+   tmpfile="$(mktemp)"
+   trap 'rm -f "${tmpfile}"' EXIT
+
+   # Create the logging bucket.
+   aws s3 mb "s3://${loggingBucket}" --region "${region}"
+
+   aws s3api put-bucket-policy --bucket "${loggingBucket}" --policy file://policy.json
+
+   # Put a bucket logging configuration on each bucket in this account.
+   aws s3 ls | awk '{print $3}' | while IFS= read -r bucket; do
+       # This if statement excludes the logging bucket.
+       if [ "${bucket}" = "${loggingBucket}" ]; then
+           continue
+       fi
+       printf '{
+     "LoggingEnabled": {
+       "TargetBucket": "%s",
+       "TargetPrefix": "%s/"
+     }
+   }' "${loggingBucket}" "${bucket}" > "${tmpfile}"
+       aws s3api put-bucket-logging --bucket "${bucket}" --bucket-logging-status "file://${tmpfile}"
+       echo "${bucket} done"
+   done
+
+   echo "Complete"
+   ```
+
+**Example – Grant access with bucket ACLs and add logging for the buckets in your account**
+
+   Adapted (not in the official docs): a bucket created by `aws s3 mb` has ACLs disabled (Bucket owner enforced), so `put-bucket-acl` would fail. This script first sets `BucketOwnerPreferred` object ownership on the logging bucket; with `set -e` it stops if any step fails.
+
+   ```bash
+   set -euo pipefail
+
+   loggingBucket='{{amzn-s3-demo-destination-bucket}}{{-logs}}'
+   region='{{us-west-2}}'
+
+   tmpfile="$(mktemp)"
+   trap 'rm -f "${tmpfile}"' EXIT
+
+   # Create the logging bucket.
+   aws s3 mb "s3://${loggingBucket}" --region "${region}"
+
+   # ACLs are disabled on new buckets; enable them before calling put-bucket-acl.
+   aws s3api put-bucket-ownership-controls --bucket "${loggingBucket}" \
+       --ownership-controls 'Rules=[{ObjectOwnership=BucketOwnerPreferred}]'
+
+   aws s3api put-bucket-acl --bucket "${loggingBucket}" --grant-write URI=http://acs.amazonaws.com/groups/s3/LogDelivery --grant-read-acp URI=http://acs.amazonaws.com/groups/s3/LogDelivery
+
+   # Put a bucket logging configuration on each bucket in this account.
+   aws s3 ls | awk '{print $3}' | while IFS= read -r bucket; do
+       # This if statement excludes the logging bucket.
+       if [ "${bucket}" = "${loggingBucket}" ]; then
+           continue
+       fi
+       printf '{
+     "LoggingEnabled": {
+       "TargetBucket": "%s",
+       "TargetPrefix": "%s/"
+     }
+   }' "${loggingBucket}" "${bucket}" > "${tmpfile}"
+       aws s3api put-bucket-logging --bucket "${bucket}" --bucket-logging-status "file://${tmpfile}"
+       echo "${bucket} done"
+   done
+
+   echo "Complete"
    ```
 
 ### Verifying your server access logs setup
@@ -455,8 +464,9 @@ For server access logging troubleshooting information, see [Troubleshoot server 
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Caution: the grantee example that uses the URI `http://acs.amazonaws.com/groups/global/AuthenticatedUsers` refers to the group of all authenticated AWS users and is intentionally broad; grant access only to the specific grantee that needs it (a canonical user ID, as in the other grantee example, is narrower).
 - Caution: the ACL examples (the `LogDelivery` group grants and `aws s3api put-bucket-acl --grant-write ... --grant-read-acp ...`) are the older approach that the source says is not recommended; the source recommends a bucket policy that grants `s3:PutObject` to the logging service principal `logging.s3.amazonaws.com`.
-- Caution: the two bash scripts at the end of the page apply a logging configuration to every bucket in the account (replacing any existing logging configuration on those buckets), create the logging bucket with `aws s3 mb`, use unquoted shell variables such as `$bucket`, and delete `logging.json` in the current directory with `rm`. Review them and run them only against buckets that you intend to change.
-- The fences that hold `logging.json` content and the two bash scripts are tagged `json` in the source although the scripts are shell; they are kept as in the source.
+- Caution: the two bash scripts at the end of the page apply a logging configuration to every bucket in the account (replacing any existing logging configuration on those buckets), create the logging bucket with `aws s3 mb`, (the quoting, the `mktemp` file, the policy scope and the ownership-controls step were adapted; see the Adapted lines). Review them and run them only against buckets that you intend to change.
+- The two bash scripts are tagged `bash` here (the source tags them `json`). Adapted from the official docs: the scripts' quoting, temporary file, policy scope and ACL ownership step differ from the source; the source's `put-bucket-logging --bucket` value named the destination bucket and is changed to the source bucket.
+- Corrected from the official docs: the leading `1.` / `2.` line-number prefixes that the Markdown twin placed inside code fences are removed (also in `cloudwatch-monitoring-accessing`, `metrics-dimensions`, `serverlogs`), and CLI fences tagged `xml` are tagged `bash`.
 - Corrected from the official docs: the source says "Prefix][YYYY"; the second bracket group is escaped as `\[YYYY]` so that Markdown does not read the placeholder pair as a reference link (markdownlint MD052). The text shown is the same.
 - Corrected from the official docs: the source says "Prefix][SourceAccountId"; the second bracket group is escaped as `\[SourceAccountId]` so that Markdown does not read the placeholder pair as a reference link (markdownlint MD052). The text shown is the same.
 

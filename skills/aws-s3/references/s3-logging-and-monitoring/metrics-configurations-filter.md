@@ -79,8 +79,10 @@ To request more complex filtering, choose two or more elements. Only objects tha
    ```  
 **Example : To filter by tags**  
 
+   Adapted (not in the official docs): the `--metrics-configuration` JSON is missing one closing brace in the source and is completed here.
+
    ```bash
-   aws s3api put-bucket-metrics-configuration --bucket {{{{amzn-s3-demo-bucket}}}} --id {{metrics-config-id}} --metrics-configuration '{"Id":"{{metrics-config-id}}", "Filter":{"Tag": {"Key": "{{string}}", "Value": "{{string}}"}} '
+   aws s3api put-bucket-metrics-configuration --bucket {{{{amzn-s3-demo-bucket}}}} --id {{metrics-config-id}} --metrics-configuration '{"Id":"{{metrics-config-id}}", "Filter":{"Tag": {"Key": "{{string}}", "Value": "{{string}}"}}}'
    ```  
 **Example : To filter by access point**  
 
@@ -118,6 +120,7 @@ You can also add metrics configurations programmatically with the Amazon S3 REST
 
 ## Notes
 
+- Corrected from the official docs: the tag-filter `--metrics-configuration` JSON lacked one closing `}`; it is added so the JSON is valid.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-configurations-filter.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-configurations-filter.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related

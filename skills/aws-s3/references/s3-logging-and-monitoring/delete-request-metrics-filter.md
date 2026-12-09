@@ -47,16 +47,16 @@ You can also add metrics configurations programmatically with the Amazon S3 REST
 - [List Bucket Metric Configuration](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTListBucketMetricsConfiguration.html)
 - [DELETE Bucket Metric Configuration](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTDeleteBucketMetricsConfiguration.html)
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-configurations-filter.html
+Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-bucket-metrics-configuration.html
 
-   ```bash
-   aws s3api put-bucket-metrics-configuration --bucket {{{{amzn-s3-demo-bucket}}}} --id {{metrics-config-id}} --metrics-configuration '{"Id":"{{metrics-config-id}}", "Filter":{"Prefix":"{{prefix1}}"}} '
-   ```  
+```bash
+aws s3api delete-bucket-metrics-configuration --bucket {{amzn-s3-demo-bucket}} --id {{metrics-config-id}}
+```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-request-metrics-filter.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-request-metrics-filter.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-configurations-filter.html (retrieved 2026-12-02): the source page has no code, so a `put-bucket-metrics-configuration` command for a filtered metrics configuration is borrowed from the page "Filtering by prefix, object tag, or access point" of this skill.
+- Snippet taken from https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-bucket-metrics-configuration.html (retrieved 2026-12-10): the source page has no code, so the AWS CLI `delete-bucket-metrics-configuration` command, which corresponds to the DELETE Bucket Metric Configuration operation the page links, is used.
 
 ## Related
 

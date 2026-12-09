@@ -69,6 +69,8 @@ If you have a large amount of data to query, you can reduce the costs and runnin
 
 To do this, create a new table with partitions as follows.
 
+Adapted (not in the official docs): the `ROW FORMAT SERDE` and `STORED AS INPUTFORMAT` lines use the CloudTrail SerDe and input format (`com.amazon.emr.hive.serde.CloudTrailSerde`, `com.amazon.emr.cloudtrail.CloudTrailInputFormat`) that Athena documents for gzip JSON CloudTrail logs, instead of the source's `OrcSerde` and `SymlinkTextInputFormat`.
+
 ```sql
    CREATE EXTERNAL TABLE {{s3_cloudtrail_events_db.cloudtrail_table}}_partitioned(
         eventversion STRING,
@@ -115,8 +117,8 @@ To do this, create a new table with partitions as follows.
         vpcEndpointId STRING
     )   
     PARTITIONED BY (region string, year string, month string, day string)
-    ROW FORMAT SERDE 'org.apache.hadoop.hive.ql.io.orc.OrcSerde' 
-    STORED AS INPUTFORMAT 'org.apache.hadoop.hive.ql.io.SymlinkTextInputFormat'
+    ROW FORMAT SERDE 'com.amazon.emr.hive.serde.CloudTrailSerde'
+    STORED AS INPUTFORMAT 'com.amazon.emr.cloudtrail.CloudTrailInputFormat'
     OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat'
     LOCATION 's3://{{amzn-s3-demo-bucket1}}/AWSLogs/{{111122223333}}/';
 ```
@@ -252,6 +254,7 @@ If you are using Amazon S3 server access logs, see [Identifying object access re
 
 ## Notes
 
+- Corrected from the official docs: the source's partitioned-table DDL names `org.apache.hadoop.hive.ql.io.orc.OrcSerde` and `SymlinkTextInputFormat`, which cannot read gzip-compressed JSON CloudTrail logs; they are replaced by the CloudTrail SerDe and input format from the Athena User Guide (https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-request-identification.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-request-identification.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 
 ## Related
