@@ -512,7 +512,7 @@ You can specify a storage class for the object replicas as follows:
   </Rule>
 </ReplicationConfiguration>
 ```
-You can specify any storage class that Amazon S3 supports.
+You can specify a storage class that Amazon S3 supports for replication. `FSX_OPENZFS` is not an accepted value when replicating objects.
 
 **Example 2: Replication configuration with 2 rules**
 
@@ -639,7 +639,7 @@ For backward compatibility, Amazon S3 continues to support the XML V1 replicatio
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Adapted from the official docs: the XML examples fix the missing `</And>`, the `Metrics` / `ReplicationTime` placement (inside `Destination`), the doubled `Tag` nesting, the duplicate `Status` elements and the `string` placeholder for `DeleteMarkerReplication` `Status`; the RTC sentence separates the 99.99 percent performance figure from the 99.9 percent SLA.
+- Adapted from the official docs: the XML examples fix the missing `</And>`, the `Metrics` / `ReplicationTime` placement (inside `Destination`), the doubled `Tag` nesting, the duplicate `Status` elements and the `string` placeholder for `DeleteMarkerReplication` `Status`; the destination storage class sentence excludes `FSX_OPENZFS`, which the S3 API model (`Destination.StorageClass`) states is not accepted when replicating objects; the RTC sentence separates the 99.99 percent performance figure from the 99.9 percent SLA.
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 
 ## Related
