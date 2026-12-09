@@ -21,12 +21,12 @@ The following are a few examples of Multi-Region Access Point ARNs:
 
 ARNs for objects that are accessed through a Multi-Region Access Point use the following format:
 
-`arn:aws:s3::{{account_id}}:accesspoint/{{MultiRegionAccessPoint_alias}}//{{key}}`
+`arn:aws:s3::{{account_id}}:accesspoint/{{MultiRegionAccessPoint_alias}}/object/{{key}}`
 
 As with Multi-Region Access Point ARNs, the ARNs for objects that are accessed through Multi-Region Access Points don't include an AWS Region. Here are some examples.
-- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap//-01` represents the object with key `-01`, which is accessed through the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, which is owned by account `123456789012`.
-- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap//*` represents all objects that can be accessed through the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, in account `123456789012`.
-- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap//-01/finance/*` represents all objects that can be accessed under the `-01/finance/` for the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, in account `123456789012`.
+- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap/object/unit-01` represents the object with key `unit-01`, which is accessed through the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, which is owned by account `123456789012`.
+- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap/object/*` represents all objects that can be accessed through the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, in account `123456789012`.
+- `arn:aws:s3::123456789012:accesspoint/mfzwi23gnjvgw.mrap/object/unit-01/finance/*` represents all objects that can be accessed under the `unit-01/finance/` for the Multi-Region Access Point with the alias `mfzwi23gnjvgw.mrap`, in account `123456789012`.
 
 ### Multi-Region Access Point hostnames
 
@@ -80,6 +80,7 @@ Amazon S3 directs Multi-Region Access Point requests according to the following 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequests.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequestRouting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequestRouting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Multi-Region Access Point request routing" (decision 2026-12-02).
+- Corrected from the official docs: the Markdown twin drops `object/` and the beginning of the example key from the object ARNs (`accesspoint/<alias>//-01`); they are restored to `accesspoint/<alias>/object/<key>` with the example key `unit-01`, to match the Permissions page and the IAM actions reference.
 - Omitted: the source's **Topics** list, which only links to other pages of the guide and to headings of this page.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/MrapOperations.html (retrieved 2026-12-02): the source page has no code, so a `get-object` request through a Multi-Region Access Point ARN is borrowed from the page "Using Multi-Region Access Points with supported API operations" of this skill.
 

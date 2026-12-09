@@ -83,7 +83,7 @@ Each Multi-Region Access Point has distinct settings for Amazon S3 Block Public 
 
 When Amazon S3 authorizes a request, it applies the most restrictive combination of these settings. If the Block Public Access settings for any of these resources (the Multi-Region Access Point owner account, the underlying bucket, or the bucket owner account) block access for the requested action or resource, Amazon S3 rejects the request.
 
-We recommend that you enable all Block Public Access settings unless you have a specific need to disable any of them. By default, all Block Public Access settings are enabled for a Multi-Region Access Point. If Block Public Access is enabled, the Multi-Region Access Point can't accept internet-based requests.
+We recommend that you enable all Block Public Access settings unless you have a specific need to disable any of them. By default, all Block Public Access settings are enabled for a Multi-Region Access Point. If Block Public Access is enabled, the Multi-Region Access Point can't be made public through public policies or ACLs.
 
 > [!IMPORTANT]
 > You can't change the Block Public Access settings for a Multi-Region Access Point after it has been created.
@@ -91,6 +91,8 @@ We recommend that you enable all Block Public Access settings unless you have a 
 For more information about Amazon S3 Block Public Access, see [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html).
 
 ## Notes
+
+- Corrected from the official docs: the source says that with Block Public Access enabled the Multi-Region Access Point "can't accept internet-based requests"; Block Public Access restricts public access granted through public policies and ACLs and does not by itself reject authenticated requests that arrive over the internet (network path is a separate matter, see the Multi-Region Access Point hostnames and AWS PrivateLink pages), so the sentence is reworded.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/CreatingMultiRegionAccessPoints.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/CreatingMultiRegionAccessPoints.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-naming.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-naming.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Rules for naming Amazon S3 Multi-Region Access Points" (decision 2026-12-02).

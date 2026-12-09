@@ -58,6 +58,8 @@ As mentioned previously, you also must make sure that the Multi-Region Access Po
 
 And of course, the individual buckets would each need a policy to support access from requests submitted through VPC endpoint. The following example policy grants read access to any anonymous users. This would include requests made through the VPC endpoint.
 
+Adapted (not in the official docs): the first `Resource` is the object ARN (`{{amzn-s3-demo-bucket1}}/*`) instead of the bucket ARN, so that `s3:GetObject` applies to the objects.
+
 ```json
 {
     "Version":"2012-10-17",
@@ -68,7 +70,7 @@ And of course, the individual buckets would each need a policy to support access
        "Principal": "*",
        "Action": "s3:GetObject",
        "Resource": [
-           "arn:aws:s3:::{{amzn-s3-demo-bucket1}}",
+           "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/*",
            "arn:aws:s3:::{{amzn-s3-demo-bucket2}}/*"]
     }]
 }
@@ -91,7 +93,7 @@ Instead of updating the access policy for the Multi-Region Access Point, you can
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessConfiguration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessConfiguration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Configuring a Multi-Region Access Point for use with AWS PrivateLink" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RemovingMultiRegionAccessPointAccess.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RemovingMultiRegionAccessPointAccess.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Removing access to a Multi-Region Access Point from a VPC endpoint" (decision 2026-12-02).
 - Caution: both example policies use `"Principal": "*"`, which grants `s3:GetObject` to anyone who can reach the resource; the source uses them to show a policy that supports access through a VPC endpoint. Restrict the principal (for example with a VPC endpoint condition) in real use. Block Public Access, which is enabled by default for a Multi-Region Access Point, blocks public policies.
-- Caution: in the bucket policy example, the `Resource` of `{{amzn-s3-demo-bucket1}}` is the bucket ARN without `/*`, while `s3:GetObject` applies to object ARNs (`{{amzn-s3-demo-bucket2}}/*`); the example is kept as in the source.
+- Caution: in the bucket policy example, the `Resource` of `{{amzn-s3-demo-bucket1}}` is the bucket ARN without `/*`, while `s3:GetObject` applies to object ARNs (`{{amzn-s3-demo-bucket2}}/*`); the example is corrected to `{{amzn-s3-demo-bucket1}}/*`.
 
 ## Related
 
