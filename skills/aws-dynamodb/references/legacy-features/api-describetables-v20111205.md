@@ -128,7 +128,7 @@ content-length: 543
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
-- Corrected from the official docs: the `Type:` of the `Table` and `ProvisionedThroughput` entries is aligned with the JSON shown in this page's examples.
+- Corrected from the official docs: the source says "Type: Array"; the sample response on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html, retrieved 2026-12-02) shows `ProvisionedThroughput` as a JSON object, so its type reads `Map`. The `Type:` of the `Table` entry is also aligned with the JSON shown in this page's examples.
 - Adapted from the official docs: the unquoted `ItemCount` key in the response syntax is enclosed in double quotes; the operation name is written `DescribeTable` (the official URL keeps the `DescribeTables` spelling).
 
 ## Related

@@ -80,7 +80,7 @@ content-length: 40
 
 #### Sample response
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+Adapted (not in the official docs): the missing closing brace of the response body is added to make the JSON valid.
 
 ```
 HTTP/1.1 200 OK
@@ -129,7 +129,8 @@ Date: Sun, 14 Aug 2011 17:20:03 GMT
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteTable_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteTable_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Destructive operation: DeleteTable deletes the table and all of its items; the operation cannot be undone, so run it only against a table that you intend to remove.
-- Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
+- Adapted (not in the official docs): in the sample response, the missing closing brace of the response body is added.
+- Corrected from the official docs: the source says "[DescribeTables]"; the DescribeTables page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html, retrieved 2026-12-02) names the operation `DescribeTable` in its `x-amz-target` header (`DynamoDB_20111205.DescribeTable`), so the link text reads `DescribeTable`.
 
 ## Related
 

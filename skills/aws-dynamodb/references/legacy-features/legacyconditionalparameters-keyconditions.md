@@ -12,7 +12,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyC
 The legacy conditional parameter `KeyConditions` contains selection criteria for a `Query` operation. For a query on a table, you can have conditions only on the table primary key attributes. You must provide the partition key name and value as an `EQ` condition. You can optionally provide a second condition, referring to the sort key.
 
 > [!NOTE]
-> If you don't provide a sort key condition, all of the items that match the partition key will be retrieved. If a `FilterExpression` or `QueryFilter` is present, it will be applied after the items are retrieved.
+> If you don't provide a sort key condition, all of the items that match the partition key will be retrieved. If a `QueryFilter` is present, it will be applied after the items are retrieved.
 
 For a query on an index, you can have conditions only on the index key attributes. You must provide the index partition key name and value as an `EQ` condition. You can optionally provide a second condition, referring to the index sort key.
 
@@ -89,7 +89,7 @@ aws dynamodb query \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.KeyConditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.KeyConditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 
-- Mixing legacy and expression parameters in one request fails validation: `KeyConditions` can be combined with `QueryFilter` only, not with `FilterExpression`. To use `FilterExpression`, migrate the key condition to `KeyConditionExpression`. The source quote above mentions both `FilterExpression` and `QueryFilter` as filters applied after retrieval.
+- Corrected from the official docs: the source says "If a `FilterExpression` or `QueryFilter` is present"; the Legacy DynamoDB conditional parameters page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.html, retrieved 2026-12-09) states that "DynamoDB does not allow mixing legacy conditional parameters and expression parameters in a single call", so only `QueryFilter` applies with `KeyConditions`.
 
 ## Related
 

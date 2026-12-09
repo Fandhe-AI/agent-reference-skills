@@ -24,7 +24,7 @@ Deletes a single item in a table by primary key. You can perform a conditional d
 
 #### Syntax
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+Adapted (not in the official docs): the extra closing brace after the request body is removed to make the JSON valid.
 
 ```
 // This header is abbreviated. 
@@ -134,7 +134,8 @@ Date: Tue, 12 Jul 2011 22:31:23 GMT
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DeleteItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Destructive operation: DeleteItem deletes a single item from the table; the operation cannot be undone.
-- Corrected from the official docs: the `Expected` example had `Exists` and `Value` split into separate objects; they are now one object, as in UpdateItem. `Attributes` is typed as a Map to match the example response.
+- Corrected from the official docs: the source says "{"Color":{"Exists":true},{"; the Writing conditions with legacy parameters page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html, retrieved 2026-12-02) shows `Exists` and `Value` in one object (`"InPublication": { "Exists": true, "Value": {"BOOL":false} }`). `Attributes` is typed as a Map to match the example response.
+- Adapted (not in the official docs): in the request syntax, the extra closing brace after the request body is removed.
 
 ## Related
 

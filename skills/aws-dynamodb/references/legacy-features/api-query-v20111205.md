@@ -24,7 +24,7 @@ Queries that do not return results consume the minimum read capacity units accor
 
 #### Syntax
 
-Adapted (not in the official docs): the request syntax is corrected to valid JSON (the `RangeKeyCondition` and `ExclusiveStartKey` members).
+Adapted (not in the official docs): the stray colon in `HashKeyValue` and the extra comma and closing brace after `AttributesToGet` are removed, and the missing comma after `RangeKeyCondition` is added to make the JSON valid.
 ```
 // This header is abbreviated.
 // For a sample of a complete header, see DynamoDB low-level API.
@@ -49,7 +49,7 @@ content-type: application/x-amz-json-1.0
 
 #### Syntax
 
-Adapted (not in the official docs): the `LastEvaluatedKey` types and values are put in the order the other examples use (type name as the key); JSON syntax errors in the request were also fixed.
+Adapted (not in the official docs): the `LastEvaluatedKey` types and values are put in the order the other examples use (type name as the key).
 
 ```
 HTTP/1.1 200 
@@ -203,7 +203,8 @@ content-length: 119
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
 - Corrected from the official docs: the syntax example showed `LastEvaluatedKey` as `{"AttributeValue3":"S"}` (value as key, type as value); it is now `{"S":"AttributeValue3"}`. A missing comma and a stray colon in the request syntax were also fixed.
-- Corrected from the official docs: the `Type:` of the `Items`, `RangeKeyCondition: AttributeValueList` and `RangeKeyCondition: ComparisonOperator` entries is aligned with the JSON shown in this page's examples.
+- Corrected from the official docs: the source says "Type: Map of attribute names to and their data types and values"; the sample response on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.html, retrieved 2026-12-02) shows `Items` as an array of maps, so the type reads "Array of maps of attribute names to their data types and values".
+- Corrected from the official docs: the source says "Type: A map of `AttributeValue` to a `ComparisonOperator`."; the request syntax on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.html, retrieved 2026-12-02) shows `"AttributeValueList":[{"N":"AttributeValue2"}]` as an array, so the type reads "Array of `AttributeValue`.". The `Type:` of the `RangeKeyCondition: ComparisonOperator` entry is also aligned with the JSON shown in this page's examples.
 
 ## Related
 

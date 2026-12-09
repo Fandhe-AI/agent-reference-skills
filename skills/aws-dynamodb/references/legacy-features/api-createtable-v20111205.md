@@ -146,8 +146,9 @@ Date: Tue, 12 Jul 2011 21:31:03 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
-- Corrected from the official docs: the response-side `ProvisionedThroughput: WriteCapacityUnits` description in the source refers to `ReadCapacityUnits` and has a garbled sentence; it is rewritten as a write-capacity description.
-- Corrected from the official docs: the `Type:` of the `KeySchema` and `ProvisionedThroughput` entries is aligned with the JSON shown in this page's examples.
+- Corrected from the official docs: the source says "The minimum number of `ReadCapacityUnits` consumed per second before `WriteCapacityUnits`."; the request parameter `ProvisionedThroughput: WriteCapacityUnits` on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.html, retrieved 2026-12-02) reads "Sets the minimum number of WriteCapacityUnits consumed per second for the specified table before DynamoDB balances the load with other operations", so the response-side description reads "The minimum number of `WriteCapacityUnits` consumed per second before DynamoDB balances the load with other operations".
+- Corrected from the official docs: the source says "Type: Array"; the request and response examples on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_CreateTable_v20111205.html, retrieved 2026-12-02) show `ProvisionedThroughput` as a JSON object, so its type reads `Map`. The `Type:` of the `KeySchema` entries is also aligned with the JSON shown in this page's examples.
+- Corrected from the official docs: the source says "[DescribeTables]"; the DescribeTables page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_DescribeTables_v20111205.html, retrieved 2026-12-02) names the operation `DescribeTable` in its `x-amz-target` header (`DynamoDB_20111205.DescribeTable`), so the link text reads `DescribeTable`.
 
 ## Related
 

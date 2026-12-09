@@ -188,7 +188,7 @@ Date: Fri, 02 Sep 2011 23:07:39 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchGetItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchGetItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
-- Corrected from the official docs: the `Type:` of the `RequestItems`, `Responses`, `Items` and `UnprocessedKeys` entries is aligned with the JSON shown in this page's examples.
+- Corrected from the official docs: the source says "Type: Map of attribute names to and their data types and values"; the sample response on the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchGetItem_v20111205.html, retrieved 2026-12-02) shows `Items` as an array of maps, so the type reads "Array of maps of attribute names to their data types and values". The `Type:` of the `RequestItems`, `Responses` and `UnprocessedKeys` entries is also aligned with the JSON shown in this page's examples.
 
 ## Related
 

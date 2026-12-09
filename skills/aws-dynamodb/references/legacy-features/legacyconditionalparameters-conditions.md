@@ -33,7 +33,7 @@ Use these operators to check whether an attribute exists, or doesn't exist. Beca
 
 The following expression evaluates to true if the *Dimensions* attribute exists.
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted key `ComparisonOperator` is enclosed in double quotes to make the JSON valid.
 
 ```
 ...
@@ -80,7 +80,7 @@ Use these operators to compare an attribute with a value. You must specify an `A
 The following expressions evaluate to true if:
 - A product's price is greater than 100.
 
-  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+  Adapted (not in the official docs): the unquoted keys `ComparisonOperator` and `AttributeValueList` are enclosed in double quotes to make the JSON valid.
 
   ```
   ...
@@ -93,7 +93,7 @@ The following expressions evaluate to true if:
 
 - A product category begins with "Bo".
 
-  Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+  Adapted (not in the official docs): the unquoted keys `ComparisonOperator` and `AttributeValueList` are enclosed in double quotes to make the JSON valid.
 
   ```
   ...
@@ -132,7 +132,7 @@ Use this operator to determine if an attribute value is within a range. The `Att
 
 The following expression evaluates to true if a product's price is between 100 and 200.
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted keys `ComparisonOperator` and `AttributeValueList` are enclosed in double quotes to make the JSON valid.
 
 ```
 ...
@@ -157,7 +157,7 @@ Use this operator to determine whether the supplied value is within an enumerate
 
 The following expression evaluates to true if the value for *Id* is 201, 203, or 205.
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted keys `ComparisonOperator` and `AttributeValueList` are enclosed in double quotes to make the JSON valid.
 
 ```
 ...
@@ -178,7 +178,7 @@ By default, when you specify more than one condition, *all* of the conditions mu
 
 The following expression evaluates to true if a product is a book that has at least 600 pages. Both of the conditions must evaluate to true, since they are implicitly *AND*ed together.
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`) are enclosed in double quotes to make the JSON valid, and the shell line continuation is corrected.
+Adapted (not in the official docs): the unquoted keys `ComparisonOperator` and `AttributeValueList` are enclosed in double quotes, and the missing opening quote of `"600"` is added to make the JSON valid.
 
 ```
 ... 
@@ -195,7 +195,7 @@ Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `At
 
 You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.html) to clarify that an *AND* operation will take place. The following example behaves in the same manner as the previous one.
 
-Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, the shell line continuation is corrected, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
+Adapted (not in the official docs): the type of `Book` is changed from `N` to `S`, the missing opening quote of `"600"` is added, and `ConditionalOperator` is placed at the request level with the conditions shown inside `Expected`.
 
 ```
 ...
@@ -219,7 +219,7 @@ You can also set `ConditionalOperator` to *OR*, which means that *at least one* 
 
 The following expression evaluates to true if a product is a mountain bike, if it is a particular brand name, or if its price is greater than 100.
 
-Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, the shell line continuation is corrected, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
+Adapted (not in the official docs): the unquoted key `ConditionalOperator` is enclosed in double quotes and placed at the request level with the conditions shown inside `Expected`, and the missing closing braces of `{"S":"Mountain"}` and `{"S":"Brand-Company A"}` are added.
 
 ```
 ...

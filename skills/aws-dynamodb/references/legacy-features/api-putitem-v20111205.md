@@ -48,7 +48,7 @@ content-type: application/x-amz-json-1.0
 
 The following syntax example assumes the request specified a `ReturnValues` parameter of `ALL_OLD`; otherwise, the response has only the `ConsumedCapacityUnits` element.
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+Adapted (not in the official docs): the `SS` values are enclosed in arrays and the trailing comma after the last attribute is removed to make the JSON valid.
 
 ```
 HTTP/1.1 200 
@@ -78,7 +78,7 @@ For examples using the AWS SDK, see [Working with items and attributes in Dynamo
 
 #### Sample request
 
-Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
+Adapted (not in the official docs): the missing comma after the `Expected` map is added to make the JSON valid.
 
 ```
 // This header is abbreviated. For a sample of a complete header, see DynamoDB low-level API.
@@ -145,7 +145,8 @@ content-length: 84
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_PutItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_PutItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
-- Corrected from the official docs: the `SS` values in the response syntax are string arrays, and the unbalanced braces in the `Expected` example are closed.
+- Corrected from the official docs: the source says "{"Color":{"Exists":true,{"; the Writing conditions with legacy parameters page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html, retrieved 2026-12-02) shows `Exists` and `Value` in one object (`"InPublication": { "Exists": true, "Value": {"BOOL":false} }`).
+- Adapted (not in the official docs): in the response syntax, the `SS` values are enclosed in arrays and the trailing comma after the last attribute is removed; in the sample request, the missing comma after the `Expected` map is added.
 - Corrected from the official docs: the `ResourceNotFoundException` condition is the specified table not existing (the source said item or attribute not found, but writes create missing items and attributes).
 
 ## Related
