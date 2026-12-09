@@ -15,7 +15,7 @@ For example, consider a Multi-Region Access Point with three buckets:
 - A bucket named `{{amzn-s3-demo-bucket2}}` in the Region `Asia Pacific (Mumbai)` that contains the object `my-image.jpg`
 - A bucket named `{{amzn-s3-demo-bucket}}` in the Region `Europe (Frankfurt)` that doesn't contain the object `my-image.jpg`
 
-In this situation, if you make a `GetObject` request for the object `my-image.jpg`, the success of that request depends upon which bucket receives your request. Because Amazon S3 doesn't consider the contents of the request, it might route your `GetObject` request to the `{{amzn-s3-demo-bucket}}` bucket if that bucket responds of closest proximity. Even though your object is in a bucket in the Multi-Region Access Point, you will get an HTTP 404 Not Found error because the individual bucket that received your request didn't have the object.
+In this situation, if you make a `GetObject` request for the object `my-image.jpg`, the success of that request depends upon which bucket receives your request. Because Amazon S3 doesn't consider the contents of the request, it might route your `GetObject` request to the `{{amzn-s3-demo-bucket}}` bucket if that bucket is the closest one to respond. Even though your object is in a bucket in the Multi-Region Access Point, you will get an HTTP 404 Not Found error because the individual bucket that received your request didn't have the object.
 
 Enabling Cross-Region Replication (CRR) helps avoid this result. With appropriate replication rules, the `my-image.jpg` object is copied over to the `{{amzn-s3-demo-bucket}}` bucket. Therefore, if Amazon S3 routes your request to that bucket, you can now retrieve the object.
 

@@ -164,7 +164,7 @@ aws s3control submit-multi-region-access-point-routes \
 
 The following SDK for Python (Boto3) code updates your Multi-Region Access Point route configuration. To use this example syntax, replace the `{{user input placeholders}}` with your own information.
 
-Adapted (not in the official docs): the string arguments `AccountId`, `Mrap`, `Bucket` and `Region` are quoted, because unquoted values are not valid Python.
+Adapted (not in the official docs): the string arguments `AccountId`, `Mrap` and `Bucket` are quoted, because unquoted values are not valid Python.
 
 ```python
 s3.submit_multi_region_access_point_routes(
@@ -172,7 +172,6 @@ s3.submit_multi_region_access_point_routes(
         Mrap='arn:aws:s3::{{111122223333}}:accesspoint/{{abcdef0123456}}.mrap',
         RouteUpdates= [{
             'Bucket': '{{{{amzn-s3-demo-bucket}}}}',
-            'Region': '{{ap-southeast-2}}',
             'TrafficDialPercentage': {{100}}
         }])
 ```
@@ -288,7 +287,7 @@ import boto3
 from botocore.exceptions import ClientError
 
 s3_client = boto3.client('s3')
-s3_client.generate_presigned_url(HttpMethod='{{PUT}}',ClientMethod="{{put_object}}", Params={'Bucket':'arn:aws:s3::{{123456789012}}:accesspoint/{{abcdef0123456.mrap}}','Key':'{{example-file}}'})
+s3_client.generate_presigned_url(HttpMethod='{{PUT}}',ClientMethod="{{put_object}}", Params={'Bucket':'arn:aws:s3::{{123456789012}}:accesspoint/{{abcdef0123456}}.mrap','Key':'{{example-file}}'})
 ```
 
 > [!NOTE]

@@ -92,7 +92,7 @@ Adapted (not in the official docs): a trailing `\` is added to each line of the 
 ```bash
 aws s3control put-multi-region-access-point-policy \
 --account-id {{111122223333}} \
---details '{ "Name": "{{{{amzn-s3-demo-bucket}}-MultiRegionAccessPoint}}", "Policy": "{ \"Version\": \"2012-10-17\", \"Statement\": { \"Effect\": \"Allow\", \"Principal\": { \"AWS\": \"arn:aws:iam::{{111122223333}}:root\" }, \"Action\": [\"s3:ListBucket\", \"s3:GetObject\"], \"Resource\": [ \"arn:aws:s3::{{111122223333}}:accesspoint/{{MultiRegionAccessPoint_alias}}\", \"arn:aws:s3::{{111122223333}}:accesspoint/{{MultiRegionAccessPoint_alias}}/object/*\" ] } }" }'
+--details '{ "Name": "{{my-mrap-name}}", "Policy": "{ \"Version\": \"2012-10-17\", \"Statement\": { \"Effect\": \"Allow\", \"Principal\": { \"AWS\": \"arn:aws:iam::{{111122223333}}:root\" }, \"Action\": [\"s3:ListBucket\", \"s3:GetObject\"], \"Resource\": [ \"arn:aws:s3::{{111122223333}}:accesspoint/{{MultiRegionAccessPoint_alias}}\", \"arn:aws:s3::{{111122223333}}:accesspoint/{{MultiRegionAccessPoint_alias}}/object/*\" ] } }" }'
 ```
 
 To query your results for the previous operation, use the following command:
@@ -199,7 +199,7 @@ The following Multi-Region Access Point policy allows the IAM user `{{JohnDoe}}`
 ```
 
 **Example 3 – Multi-Region Access Point policy that allows bucket listing**
-The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
+This Multi-Region Access Point policy allows account `{{123456789012}}` permission to list the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.
 
 ## Notes
 
