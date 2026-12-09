@@ -201,11 +201,11 @@ You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondyn
 
 Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
 
 ```
-...   
-    "ConditionalOperator" : "AND",
+...
+"Expected": {
     "ProductCategory": { 
         "ComparisonOperator": "EQ",
         "AttributeValueList": [ {"S":"Book"} ]
@@ -214,6 +214,8 @@ Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `At
         "ComparisonOperator": "GE",
         "AttributeValueList": [ {"N":"600"} ]
     }
+},
+"ConditionalOperator": "AND"
 ...
 ```
 
@@ -225,11 +227,11 @@ The following expression evaluates to true if a product is a mountain bike, if i
 
 Adapted (not in the official docs): syntax errors in the source example are corrected (valid JSON / shell line continuation).
 
-Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) in this example are enclosed in double quotes to make the JSON valid.
+Adapted (not in the official docs): the unquoted keys are enclosed in double quotes to make the JSON valid, and `ConditionalOperator` is placed at the request level, outside the `Expected` condition map.
 
 ```
-... 
-    "ConditionalOperator" : "OR",
+...
+"Expected": {
     "BicycleType": { 
         "ComparisonOperator": "EQ",
         "AttributeValueList": [ {"S":"Mountain"} ]
@@ -242,6 +244,8 @@ Adapted (not in the official docs): the unquoted keys (`ComparisonOperator`, `At
         "ComparisonOperator": "GT",
         "AttributeValueList": [ {"N":"100"} ]
     }
+},
+"ConditionalOperator": "OR"
 ...
 ```
 
@@ -327,6 +331,7 @@ aws dynamodb put-item \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Corrected from the official docs: the "red, green, or black" example used `EQ` with a nested array (rewritten with `IN` and scalar values; use `EQ` with a set only to compare against the entire set); the "AND" example used type `N` for the string `Book` (now `S`); missing quotes and brackets in the JSON examples were fixed.
 - Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
+- Adapted from the official docs: in the AND / OR examples, `ConditionalOperator` is moved out of the condition map to the request level (it is a top-level request parameter, a sibling of `Expected` / `QueryFilter` / `ScanFilter`), and the conditions are shown inside `Expected`.
 - Adapted from the official docs: unquoted JSON keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) are enclosed in double quotes.
 
 ## Related
