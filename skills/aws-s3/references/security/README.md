@@ -27,3 +27,8 @@
 | Protecting data in transit with encryption | Amazon S3 supports both HTTP and HTTPS protocols for data transmission. | [usingencryptionintransit.md](./usingencryptionintransit.md) |
 | Using hybrid post-quantum TLS with Amazon S3 | Amazon S3 supports a hybrid post-quantum key exchange option for the TLS network encryption protocol. | [usingencryptionintransit-pq-tls.md](./usingencryptionintransit-pq-tls.md) |
 | Configuring hybrid post-quantum TLS for your client | To use PQ-TLS with Amazon S3, your client must support post-quantum key exchange algorithms. | [pqtls-how-to.md](./pqtls-how-to.md) |
+| AWS PrivateLink for Amazon S3 | Connect to Amazon S3 by using AWS PrivateLink interface VPC endpoints in your virtual private cloud (VPC). | [privatelink-interface-endpoints.md](./privatelink-interface-endpoints.md) |
+| Compliance validation for Amazon S3 | Learn what AWS services are in scope of a specific compliance program. | [s3-compliance.md](./s3-compliance.md) |
+| Resilience in Amazon S3 | Describes AWS architecture for data redundancy and specific Amazon S3 services for data resiliency. | [disaster-recovery-resiliency.md](./disaster-recovery-resiliency.md) |
+| Access management | Amazon S3 provides a variety of access management tools. | [security-access-management.md](./security-access-management.md) |
+| Amazon Simple Storage Service data inventory | This chapter describes the data inventory for Amazon S3 to support functional equivalence requirements. | [s3-data-inventory.md](./s3-data-inventory.md) |
