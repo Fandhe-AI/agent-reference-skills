@@ -74,6 +74,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling-cloudwatch.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling-cloudwatch.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `ThrottlingReasons` exception (`IndexWriteProvisionedThroughputExceeded` on a global secondary index) from the "Diagnosing throttling" page of the same Troubleshooting category; this page has no code of its own.
+- Source inconsistency: the source says `ProvisionedReadCapacityUnits` / `ProvisionedWriteCapacityUnits` show how many units were "consumed". The metrics-dimensions page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html, retrieved 2026-12-02) defines them as the number of provisioned (configured) capacity units; consumption is reported by `ConsumedReadCapacityUnits` / `ConsumedWriteCapacityUnits`.
 
 ## Related
 

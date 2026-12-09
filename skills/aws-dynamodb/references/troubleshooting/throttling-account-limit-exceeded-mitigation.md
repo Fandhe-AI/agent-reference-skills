@@ -151,6 +151,7 @@ Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developergu
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-account-limit-exceeded-mitigation.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-account-limit-exceeded-mitigation.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `ThrottlingReasons` exception (`IndexWriteProvisionedThroughputExceeded` on a global secondary index) from the "Diagnosing throttling" page of the same Troubleshooting category; this page has no code of its own.
+- Source inconsistency: the source says the per-table quota applies to a table and all its GSIs "combined" / "collectively". The `servicequotas` page of this skill (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html, retrieved 2026-12-02) states that for on-demand tables the table-level quota is the maximum available for the table or for any individual GSI within that table, so the quota applies separately to the table and to each GSI and is not a limit on their summed consumption.
 
 ## Related
 

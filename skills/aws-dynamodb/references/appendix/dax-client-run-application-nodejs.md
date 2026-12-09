@@ -137,6 +137,7 @@ For more information about these programs, see the following sections:
 - Caution: the last step runs `node 06-delete-table`, which deletes `TryDaxTable`. Run it only against the sample table that you created for this tutorial.
 - The "AWS SDK for Node.js 2.x examples" section page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.html, Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Appendix.SDKNodejsv2.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20) is merged as the "AWS SDK for Node.js 2.x examples" section (decision 2026-12-02); its `Topics` list of one link is not reproduced.
 - The DAX client for the AWS SDK for JavaScript v3 is covered by `dax-client-run-application-nodejs-3.md` in the `in-memory-acceleration-with-dax` category of this skill.
+- The SDK for JavaScript v2, Node.js 12 / nvm 0.35.3 and the other versions used in this tutorial are end-of-life; they are kept as in the source. For current code see the v3 page noted above.
 
 ## Related
 
