@@ -131,6 +131,8 @@ For more information about these programs, see the following sections:
 
 ## Notes
 
+- End of support: AWS SDK for JavaScript v2 and Node.js 12 (used by this sample) have reached end of support; do not use these versions for new work.
+- Timing caveat: the timing code in samples 03-05 reads the end time before the asynchronous callbacks complete, so the printed elapsed times are not a valid DAX vs DynamoDB performance comparison.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Adapted (not in the official docs): the official `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash` is split into download, inspect (`less`) and run steps. The v0.35.3 URL is unchanged; verify the authenticity and integrity of the script before you run it.
 - Adapted (not in the official docs): the official `wget http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/samples/TryDax.zip` downloads code that you then run over plain HTTP; the URL is changed to `https`. Inspect the unzipped programs before you run them.

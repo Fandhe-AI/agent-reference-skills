@@ -95,11 +95,11 @@ When your application encounters throttling, follow these steps to diagnose and 
 
 1. Check the **reason** field to identify the specific reason for throttling. The reason details the type of resource throttled (table or index), the type of operation causing the throttling event (read or write), and the limit type that was exceeded (partition, provisioned throughput, account limit).
 
-1. Check the **resourceArn** field to identify which resource (table or GSI) is being throttled.
+1. Check the **resource** field to identify which resource (table or GSI) is being throttled.
 
 1. Use this combined information to understand the full context of the throttling issue.
 
-   For example, consider this scenario where you receive the following exception `ProvisionedThroughputExceededException` with a throttling reason `TableWriteKeyRangeThroughputExceeded`. The impacted resourceARN is `arn:aws:dynamodb:us-west-2:123456789012:table/CustomerOrders`.
+   For example, consider this scenario where you receive the following exception `ProvisionedThroughputExceededException` with a throttling reason `TableWriteKeyRangeThroughputExceeded`. The impacted resource is `arn:aws:dynamodb:us-west-2:123456789012:table/CustomerOrders`.
 
    This combination informs you that write operations to your `CustomerOrders` table are being throttled. The throttling is occurring at the partition level (not the table level, which would show as `TableWriteProvisionedThroughputExceeded`). The root cause is that you've exceeded the maximum throughput capacity for a specific partition key value or range, indicating a hot partition issue.
 
@@ -136,17 +136,19 @@ When your application encounters throttling, follow these steps to diagnose and 
 </tbody>
 </table>
 
-   For example, if you received `IndexWriteProvisionedThroughputExceeded`, at a minimum, you should monitor the `WriteProvisionedThroughputThrottleEvents` CloudWatch metric for the specific index identified in the `ResourceArn`.
+   For example, if you received `IndexWriteProvisionedThroughputExceeded`, at a minimum, you should monitor the `WriteProvisionedThroughputThrottleEvents` CloudWatch metric for the specific index identified in the `resource`.
 
 1. Monitor these metrics in CloudWatch to understand the frequency and timing of the throttling events, differentiate between read and write throttling, identify time patterns when throttling increases, and track your capacity utilization trends.
 
    DynamoDB publishes detailed metrics for each table and global secondary index. The metrics (`ReadThrottleEvents`, `WriteThrottleEvents`, and `ThrottledRequests`) aggregate all throttling events across your table and its indexes.
 
+   Note: queried with only the `TableName` dimension, `ReadThrottleEvents` and `WriteThrottleEvents` do not include events for global secondary indexes. To see a GSI's throttling, query these metrics with both the `TableName` and `GlobalSecondaryIndexName` dimensions for each index, and add the table-level and per-index values yourself if you need a total.
+
 #### Step 3 - Identify your throttled keys and high access rates using CloudWatch Contributor Insights (for partition-related throttling)
 
 If you identified partition-related issues in Step 1 (such as `KeyRangeThroughputExceeded` errors), CloudWatch Contributor Insights for DynamoDB can help you diagnose which specific keys are driving your traffic and experiencing throttling events in your table or index.
 
-1. Enable CloudWatch Contributor Insights for your throttled table or index based on your `ResourceARN`.
+1. Enable CloudWatch Contributor Insights for your throttled table or index based on your `resource`.
 
    You can choose the *Throttled keys* mode to focus exclusively on the most throttled keys. This mode is ideal for continuous monitoring as it only processes events when throttling occurs. Alternatively, the *Accessed and throttled keys* mode helps you look for patterns in your most accessed keys.
 

@@ -43,6 +43,7 @@ dynamodb.deleteTable(params, function (err, data) {
 
 ## Notes
 
+- End of support: AWS SDK for JavaScript v2 and Node.js 12 (used by this sample) have reached end of support; do not use these versions for new work.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.06-delete-table.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.client.run-application-nodejs.06-delete-table.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: `06-delete-table.js` deletes the table `TryDaxTable`. Run it only against the sample table that you created for this tutorial.
 - These programs use `amazon-dax-client` with the AWS SDK for JavaScript v2 (`aws-sdk`), as in the source code; see "Node.js and DAX" for how to run them.

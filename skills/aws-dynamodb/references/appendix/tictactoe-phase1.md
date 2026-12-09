@@ -66,7 +66,7 @@ To test the Tic-Tac-Toe application, you need to run DynamoDB locally on your co
    To do so, open a command terminal, navigate to the folder where you downloaded the Tic-Tac-Toe application, and run the application locally using the following code.
 
    ```
-   python.exe application.py --mode local --serverPort 5000 --port 8000
+   python.exe application.py --mode local --serverPort 5000 --port 8000
    ```
 
    On Linux, you don't specify the `.exe` extension.
@@ -115,6 +115,7 @@ On the game page, the application makes asynchronous JavaScript calls every seco
 
 ## Notes
 
+- End of support: Python 2.7 and Boto (used by this sample) have reached end of support; do not use these versions for new work.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase1.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The in-page `Topics` list of the source is not reproduced.
 - The figures (images) of the source are not reproduced.
