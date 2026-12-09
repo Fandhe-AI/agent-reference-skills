@@ -325,6 +325,7 @@ aws dynamodb put-item \
 - Adapted from the official docs: the code blocks preceded by an Adapted line fix syntax errors in the source example.
 - Adapted from the official docs: in the AND / OR examples, `ConditionalOperator` is moved out of the condition map to the request level (it is a top-level request parameter, a sibling of `Expected` / `QueryFilter` / `ScanFilter`), and the conditions are shown inside `Expected`.
 - Adapted from the official docs: unquoted JSON keys (`ComparisonOperator`, `AttributeValueList`, `ConditionalOperator`) are enclosed in double quotes.
+- Caution: in the "Other conditional operators" examples, "legacy condition" means the `Value` / `Exists` options that the same section describes as the behavior of previous releases. The examples that "do not use a legacy condition" replace them with `ComparisonOperator` / `AttributeValueList`, but they still use the legacy `--expected` parameter. To move to expression parameters, use `ConditionExpression` (see [Expected (legacy)](./legacyconditionalparameters-expected.md)).
 
 ## Related
 
