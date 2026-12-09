@@ -126,7 +126,7 @@ BinarySet ::=
 }
 ```
 
-In the request body, the `RequestItems` JSON object describes the operations that you want to perform. The operations are grouped by tables. You can use `BatchWriteItem` to update or delete several items across multiple tables. For each specific write request, you must identify the type of request (`PutItem`, `DeleteItem`) followed by detail information about the operation.
+In the request body, the `RequestItems` JSON object describes the operations that you want to perform. The operations are grouped by tables. You can use `BatchWriteItem` to put or delete several items across multiple tables. For each specific write request, you must identify the type of request (`PutRequest`, `DeleteRequest`) followed by detail information about the operation.
 - For a `PutRequest`, you provide the item, that is, a list of attributes and their values.
 - For a `DeleteRequest`, you provide the primary key name and value.
 
@@ -271,6 +271,7 @@ Date: Thu, 05 Apr 2012 18:22:09 GMT
 - Source inconsistency: the source shows `x-amz-target: DynamoDB_20111205.BatchGetItem` in the syntax and sample request; this page uses `DynamoDB_20111205.BatchWriteItem`, the target that matches the operation name.
 - Adapted from the official docs: the Responses syntax block has a missing comma and a stray comma, which are corrected.
 - Destructive operation: A DeleteRequest in BatchWriteItem deletes the item that it names; the operation cannot be undone.
+- Corrected from the official docs: the source says "to update or delete several items across multiple tables. For each specific write request, you must identify the type of request (`PutItem`, `DeleteItem`)"; the same page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchWriteItem_v20111205.html, retrieved 2026-12-02) states "You can use the `BatchWriteItem` operation only to put and delete items. You cannot use it to update existing items." and its request syntax names the request types `PutRequest` and `DeleteRequest`.
 
 ## Related
 

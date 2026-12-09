@@ -11,7 +11,7 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyC
 
 In an `UpdateItem` operation, the legacy conditional parameter `AttributeUpdates` contains the names of attributes to be modified, the action to perform on each, and the new value for each. If you are updating an attribute that is an index key attribute for any indexes on that table, the attribute type must match the index key type defined in the `AttributeDefinitions` of the table description. You can use `UpdateItem` to update any non-key attributes.
 
-Attribute values cannot be null. String and Binary type attributes must have lengths greater than zero. Set type attributes must not be empty. Requests with empty values will be rejected with a `ValidationException` exception.
+Attribute values cannot be null. String and Binary type attributes used as table or index keys must have lengths greater than zero. Set type attributes must not be empty. Requests with empty values will be rejected with a `ValidationException` exception.
 
 Each `AttributeUpdates` element consists of an attribute name to modify, along with the following:
 - `Value` - The new value, if applicable, for this attribute.
@@ -82,6 +82,7 @@ aws dynamodb update-item \
 - Corrected from the official docs: the source says "`AttributesDefinition`"; the TableDescription data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TableDescription.html, retrieved 2026-12-09) names the field `AttributeDefinitions`.
 - Corrected from the official docs: the source says "number (or set of numbers) for the attribute value. The only data types allowed are Number and Number Set."; the AttributeValueUpdate data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValueUpdate.html, retrieved 2026-12-09) states that `ADD` creates the item with "number (or set) for the attribute value. The only data types allowed are number, number set, string set or binary set."
 - Adapted (not in the official docs): in the `UpdateExpression` example, the trailing space after the line-continuation backslash on the `--update-expression` line is removed so that the shell continues the command.
+- Corrected from the official docs: the source says "String and Binary type attributes must have lengths greater than zero."; the Supported data types and naming rules page of the same guide (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html, retrieved 2026-12-09) states that "An attribute value can be an empty string or empty binary value if the attribute is not used for a table or index key." The AttributeValueUpdate data type in the Amazon DynamoDB API Reference (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValueUpdate.html, retrieved 2026-12-09) repeats the source wording ("string and binary type attributes must have lengths greater than zero").
 
 ## Related
 
