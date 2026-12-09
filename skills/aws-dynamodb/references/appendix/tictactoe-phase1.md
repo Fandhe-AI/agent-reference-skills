@@ -65,6 +65,8 @@ To test the Tic-Tac-Toe application, you need to run DynamoDB locally on your co
 
    To do so, open a command terminal, navigate to the folder where you downloaded the Tic-Tac-Toe application, and run the application locally using the following code.
 
+   Adapted (not in the official docs): the no-break space (U+00A0) between `application.py` and `--mode` is replaced with a normal space.
+
    ```
    python.exe application.py --mode local --serverPort 5000 --port 8000
    ```
@@ -118,6 +120,7 @@ On the game page, the application makes asynchronous JavaScript calls every seco
 - End of support: Python 2.7 and Boto (used by this sample) have reached end of support; do not use these versions for new work.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase1.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TicTacToe.Phase1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - The in-page `Topics` list of the source is not reproduced.
+- Adapted (not in the official docs): the source command has a no-break space (U+00A0) between `application.py` and `--mode`, so a shell passes `application.py --mode` as one argument. It is replaced with a normal space; the application's README (https://github.com/awslabs/dynamodb-tictactoe-example-app/blob/9bfea06fc99bc79364cb0c801988813eaf5c633e/README.md, commit 9bfea06, retrieved 2026-12-09) shows `--mode` as a separate option of `python application.py`.
 - The figures (images) of the source are not reproduced.
 - The source states that the application has been tested with Python version 2.7 and uses the AWS SDK for Python (Boto) (`pip install boto`), not Boto3. The `get-pip.py` step is a manual download and save of the file followed by running it, as in the source.
 
