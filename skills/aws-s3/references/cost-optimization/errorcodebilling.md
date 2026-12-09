@@ -113,21 +113,24 @@ The following table lists specific error codes under HTTP `3XX` and `4XX` status
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.html
 
+Adapted (not in the official docs): removed the rendering-derived line-number prefixes (`1.` to `8.`) from the response example.
+
 ```http
-1. HTTP/1.1 200 OK
-2. x-amz-id-2: [id]
-3. x-amz-request-id: [request_id]
-4. Date: Wed, 01 Mar 2009 12:00:00 GMT
-5. Content-Length: 0
-6. Connection: close
-7. Server: AmazonS3
-8. x-amz-request-charged:requester
+HTTP/1.1 200 OK
+x-amz-id-2: [id]
+x-amz-request-id: [request_id]
+Date: Wed, 01 Mar 2009 12:00:00 GMT
+Content-Length: 0
+Connection: close
+Server: AmazonS3
+x-amz-request-charged:requester
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ErrorCodeBilling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ErrorCodeBilling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysExamples.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page refers to billing for Requester Pays buckets, and the borrowed response shows the `x-amz-request-charged` header of a request charged to the requester.
+- Adapted from the official docs: the HTTP response example carried line-number prefixes (`1.` to `8.`); they are removed so it is a valid HTTP response.
 
 ## Related
 

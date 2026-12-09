@@ -65,12 +65,14 @@ Adapted (not in the official docs): removed the line-number prefixes and the tra
 
 Messages that Amazon S3 sends to publish an `s3:LifecycleTransition` event also include the following information:
 
+Adapted (not in the official docs): removed the rendering-derived line-number prefixes (`1.` to `5.`) from the example.
+
 ```
-1. "lifecycleEventData":{
-2.     "transitionEventData": {
-3.         "destinationStorageClass": {{the destination storage class for the object}}
-4.     }
-5. }
+"lifecycleEventData":{
+    "transitionEventData": {
+        "destinationStorageClass": {{the destination storage class for the object}}
+    }
+}
 ```
 
 ## Notes

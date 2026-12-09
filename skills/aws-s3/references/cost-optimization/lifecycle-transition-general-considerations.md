@@ -68,7 +68,7 @@ S3 Lifecycle evaluates objects against tag-based filters daily. When an object m
 
 Because the time between evaluation and execution is not deterministic, removing a tag does not guarantee an immediate cancellation — the action may execute before the tag removal is observed, or the tag removal may take effect before the next evaluation cycle.
 
-To reliably prevent a transition after tagging an object, wait for a [Lifecycle Event Notification](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-event-notifications.html) confirming the action completed before removing the tag. If you need to prevent a transition before it executes, remove the tag rather than disabling the rule (rule policy updates can take up to 15 minutes to propagate).
+To prevent a transition, remove the triggering tag before the action executes, and do not rely on timing: because the evaluation-to-execution interval is not deterministic, the action may already have executed (or been queued) by the time the tag removal takes effect. To confirm whether a transition happened, wait for a [Lifecycle Event Notification](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-event-notifications.html) reporting the action; this confirms completion and cannot cancel a transition that has already run. If you need to prevent a transition before it executes, remove the tag rather than disabling the rule (rule policy updates can take up to 15 minutes to propagate).
 
 ### Transitioning to the S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive storage classes (object archival)
 

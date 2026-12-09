@@ -118,19 +118,19 @@ The first column in the following table lists usage types that appear in your bi
 | `{{region}}-CloudFront-In-Bytes` | GB | Hourly | The amount of data transferred into an AWS Region from a CloudFront distribution |
 | `{{region}}-CloudFront-Out-Bytes` | GB | Hourly | The amount of data transferred from an AWS Region to a CloudFront distribution |
 | `{{region}}-DataTransfer-In-Bytes` | GB | Hourly | The amount of data transferred into Amazon S3 from the internet |
-| `{{region}}-DataTransfer-Out-Bytes` | GB | Hourly | The amount of data transferred from Amazon S3 to the internet<sup>1</sup> |
+| `{{region}}-DataTransfer-Out-Bytes` | GB | Hourly | The amount of data transferred from Amazon S3 to the internet<sup>2</sup> |
 | `{{region}}-DataTransfer-Regional-Bytes` | GB | Hourly | The amount of data transferred from Amazon S3 to AWS resources within the same AWS Region |
-| `{{region}}-EarlyDelete-ByteHrs` | GB-Hours | Hourly | Prorated storage usage for objects deleted from, S3 Glacier Flexible Retrieval storage before the 90-day minimum commitment ended<sup>2</sup> |
-| `{{region}}-EarlyDelete-GDA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 Glacier Deep Archive storage before the 180-day minimum commitment ended <sup>2</sup> |
+| `{{region}}-EarlyDelete-ByteHrs` | GB-Hours | Hourly | Prorated storage usage for objects deleted from, S3 Glacier Flexible Retrieval storage before the 90-day minimum commitment ended<sup>3</sup> |
+| `{{region}}-EarlyDelete-GDA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 Glacier Deep Archive storage before the 180-day minimum commitment ended<sup>3</sup> |
 | `{{region}}-EarlyDelete-GIR` | GB-Hours | Hourly | Prorated storage usage for objects deleted or transitioned from S3 Glacier Instant Retrieval before the 90-day minimum commitment ended. |
 | `{{region}}-EarlyDelete-GIR-SmObjects` | GB-Hours | Hourly | Prorated storage usage for small objects (smaller than 128 KB) that were deleted from S3 Glacier Instant Retrieval before the 90-day minimum commitment ended. |
-| `{{region}}-EarlyDelete-SIA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 Standard-IA before the 30-day minimum commitment ended<sup>3</sup> |
-| `{{region}}-EarlyDelete-SIA-SmObjects` | GB-Hours | Hourly | Prorated storage usage for small objects (smaller than 128 KB) that were deleted from S3 Standard-IA before the 30-day minimum commitment ended<sup>3</sup> |
-| `{{region}}-EarlyDelete-ZIA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 One Zone-IA before the 30-day minimum commitment ended<sup>3</sup> |
-| `{{region}}-EarlyDelete-ZIA-SmObjects` | GB-Hours | Hourly | Prorated storage usage for small objects (smaller than 128 KB) that were deleted from S3 One Zone-IA before the 30-day minimum commitment ended<sup>3</sup> |
+| `{{region}}-EarlyDelete-SIA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 Standard-IA before the 30-day minimum commitment ended<sup>4</sup> |
+| `{{region}}-EarlyDelete-SIA-SmObjects` | GB-Hours | Hourly | Prorated storage usage for small objects (smaller than 128 KB) that were deleted from S3 Standard-IA before the 30-day minimum commitment ended<sup>5</sup> |
+| `{{region}}-EarlyDelete-ZIA` | GB-Hours | Hourly | Prorated storage usage for objects deleted from S3 One Zone-IA before the 30-day minimum commitment ended<sup>4</sup> |
+| `{{region}}-EarlyDelete-ZIA-SmObjects` | GB-Hours | Hourly | Prorated storage usage for small objects (smaller than 128 KB) that were deleted from S3 One Zone-IA before the 30-day minimum commitment ended<sup>5</sup> |
 | `{{region}}-Expedited-Retrieval-Bytes` | GB | Hourly | The amount of data retrieved with Expedited S3 Glacier Flexible Retrieval requests |
-| `Global-Bucket-Hrs-FreeTier` | Bucket | Monthly | The number of general purpose buckets in your account within the 2000 bucket account-level free tier |
-| `Global-Bucket-Hrs` | Bucket | Monthly | The number of general purpose buckets in your account beyond the 2000 bucket account-level free tier |
+| `Global-Bucket-Hrs-FreeTier` | Bucket | Monthly | The number of general purpose buckets in your account within the 2000 bucket account-level free tier<sup>1</sup> |
+| `Global-Bucket-Hrs` | Bucket | Monthly | The number of general purpose buckets in your account beyond the 2000 bucket account-level free tier<sup>1</sup> |
 | `{{region}}-Inventory-ObjectsListed` | Objects | Hourly | The number of objects listed for an object group (objects are grouped by bucket or prefix) with an inventory list |
 | `{{region}}-Metadata-Updates` | Updates | Hourly | Per update fee for updates processed by S3 Metadata |
 | `{{region}}-Metadata-Annotation-Processed-Bytes` | GB | Hourly | Data processed by the S3 Metadata annotation table |
@@ -160,13 +160,13 @@ The first column in the following table lists usage types that appear in your bi
 | `{{region}}-Annotation-TimedStorage-ByteHrs` | GB-Month | Daily | Storage for annotations, billed at the Amazon S3 Standard rate |
 | `{{region}}-Requests-Annotation-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, `POST`, and `LIST` requests for annotations (`PutObjectAnnotation`, `ListObjectAnnotations`). Billed per 1,000 requests. |
 | `{{region}}-Requests-Annotation-Tier2` | Count | Hourly | The number of `GET` requests for annotations (`GetObjectAnnotation`). Billed per 1,000 requests. |
-| `{{region}}-Requests-GDA-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, `POST`, `CreateMultipartUpload`, `UploadPart`, or `CompleteMultipartUpload` requests on S3 Glacier Deep Archive objects <sup>6</sup> |
+| `{{region}}-Requests-GDA-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, `POST`, `CreateMultipartUpload`, `UploadPart`, or `CompleteMultipartUpload` requests on S3 Glacier Deep Archive objects<sup>7</sup> |
 | `{{region}}-Requests-GDA-Tier2` | Count | Hourly | The number of `GET` and `HEAD` requests on S3 Glacier Deep Archive objects |
 | `{{region}}-Requests-GDA-Tier3` | Count | Hourly | The number of S3 Glacier Deep Archive standard restore requests |
 | `{{region}}-Requests-GDA-Tier5` | Count | Hourly | The number of Bulk S3 Glacier Deep Archive restore requests |
 | `{{region}}-Requests-GIR-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, or `POST` requests on S3 Glacier Instant Retrieval objects. |
 | `{{region}}-Requests-GIR-Tier2` | Count | Hourly | The number of `GET` and all other non-S3 Glacier Instant Retrieval-Tier1 requests on S3 Glacier Instant Retrieval objects. |
-| `{{region}}-Requests-GLACIER-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, `POST`, `CreateMultipartUpload`, `UploadPart`, or `CompleteMultipartUpload` requests on S3 Glacier Flexible Retrieval objects <sup>6</sup> |
+| `{{region}}-Requests-GLACIER-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, `POST`, `CreateMultipartUpload`, `UploadPart`, or `CompleteMultipartUpload` requests on S3 Glacier Flexible Retrieval objects<sup>7</sup> |
 | `{{region}}-Requests-GLACIER-Tier2` | Count | Hourly | The number of GET and all other requests not listed on S3 Glacier Flexible Retrieval objects |
 | `{{region}}-Requests-INT-Tier1` | Count | Hourly | The number of `PUT`, `COPY`, or `POST` requests on S3 Intelligent-Tiering objects |
 | `{{region}}-Requests-INT-Tier2` | Count | Hourly | The number of `GET` and all other non-Tier1 requests for S3 Intelligent-Tiering objects |
@@ -221,14 +221,14 @@ The first column in the following table lists usage types that appear in your bi
 | `{{region}}-TimedStorage-GIR-SmObjects` | GB-Month | Daily | The number of GB-months that small objects (smaller than 128 KB) were stored in S3 Glacier Instant Retrieval storage. |
 | `{{region}}-TimedStorage-GlacierByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in S3 Glacier Flexible Retrieval storage |
 | `{{region}}-TimedStorage-GlacierStaging` | GB-Month | Daily | The number of GB-months that data was stored in S3 Glacier Flexible Retrieval staging storage |
-| `{{region}}-TimedStorage-INT-FA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Frequent Access tier of S3 Intelligent-Tiering storage<sup>5</sup> |
+| `{{region}}-TimedStorage-INT-FA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Frequent Access tier of S3 Intelligent-Tiering storage<sup>6</sup> |
 | `{{region}}-TimedStorage-INT-IA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Infrequent Access tier of S3 Intelligent-Tiering storage |
 | `{{region}}-TimedStorage-INT-AA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Archive Access tier of S3 Intelligent-Tiering storage |
 | `{{region}}-TimedStorage-INT-AIA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Archive Instant Access tier of S3 Intelligent-Tiering storage |
 | `{{region}}-TimedStorage-INT-DAA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in the Deep Archive Access tier of S3 Intelligent-Tiering storage |
 | `{{region}}-TimedStorage-RRS-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in Reduced Redundancy Storage (RRS) storage |
 | `{{region}}-TimedStorage-SIA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in S3 Standard-IA storage |
-| `{{region}}-TimedStorage-SIA-SmObjects` | GB-Month | Daily | The number of GB-months that small objects (smaller than 128 KB) were stored in S3 Standard-IA storage<sup>4</sup> |
+| `{{region}}-TimedStorage-SIA-SmObjects` | GB-Month | Daily | The number of GB-months that small objects (smaller than 128 KB) were stored in S3 Standard-IA storage<sup>5</sup> |
 | `{{region}}-TimedStorage-XZ-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in S3 Express One Zone storage |
 | `{{region}}-TimedStorage-ZIA-ByteHrs` | GB-Month | Daily | The number of GB-months that data was stored in S3 One Zone-IA storage |
 | `{{region}}-TimedStorage-ZIA-SmObjects` | GB-Month | Daily | The number of GB-months that small objects (smaller than 128 KB) were stored in S3 One Zone-IA storage |
@@ -277,6 +277,8 @@ Operations describe the action taken on your AWS object or bucket by the specifi
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "AWS usage reports for Amazon S3" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists usage types for data restored from S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive, and the borrowed command restores an archived object.
 - Corrected from the official docs: the source says "https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html#aws-usage-report-understand-operations"; the link points to the section "Tracking Operations in Your Usage Reports" of this same page after the merge of "AWS usage reports for Amazon S3", so it is written as the in-page anchor `#tracking-operations-in-your-usage-reports`.
+
+- Adapted from the official docs: the source's footnote references in the usage-type table were off by one against the footnote list (reference 1 pointed at the data-transfer note, not the bucket note). References are renumbered (old n becomes n+1) and `<sup>1</sup>` is added to the two `Global-Bucket-Hrs` rows so each matches the list below the table.
 
 ## Related
 
