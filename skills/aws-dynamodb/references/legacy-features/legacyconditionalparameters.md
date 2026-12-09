@@ -71,7 +71,7 @@ aws dynamodb update-item \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Expected.html (retrieved 2026-12-02): the source page has no code; the example uses the legacy `Expected` parameter and its `ConditionExpression` replacement, which is the substitution that this page's table describes.
+- Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Expected.html (retrieved 2026-12-02): the source page has no code; the example shows only the legacy `Expected` parameter in an `UpdateItem` call (the `ConditionExpression` replacement is shown on the Expected page of this category).
 - Omitted: the "Topics" link list of the source page; the sibling pages are listed in this category's README.
 <!-- markdownlint-disable-next-line MD037 -->
 - Corrected from the official docs: the source says "**`UpdateItem` **"; the space inside the closing emphasis marker is removed because Markdown does not render the text as bold (MD037).

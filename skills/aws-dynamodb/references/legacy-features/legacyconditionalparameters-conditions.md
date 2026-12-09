@@ -100,13 +100,13 @@ The following expressions evaluate to true if:
 
 - A product is available in either red, green, or black:
 
+  Adapted (not in the official docs): the official example nested the colors in an array under `EQ`, which is not a valid `AttributeValueList` and would express equality with a whole set; it is rewritten with `IN` and scalar values.
+
   ```
   ...
       "Color": {
-          ComparisonOperator: "EQ",
-          AttributeValueList: [
-              [ {"S":"Black"}, {"S":"Red"}, {"S":"Green"} ]
-          ]
+          ComparisonOperator: "IN",
+          AttributeValueList: [ {"S":"Black"}, {"S":"Red"}, {"S":"Green"} ]
       }
   ...
   ```
@@ -176,7 +176,7 @@ The following expression evaluates to true if a product is a book that has at le
     },
     "PageCount": { 
         ComparisonOperator: "GE",
-        AttributeValueList: [ {"N":600"} ]
+        AttributeValueList: [ {"N":"600"} ]
     }
 ...
 ```
@@ -188,11 +188,11 @@ You can use [ConditionalOperator (legacy)](https://docs.aws.amazon.com/amazondyn
     "ConditionalOperator" : "AND",
     "ProductCategory": { 
         "ComparisonOperator": "EQ",
-        "AttributeValueList": [ {"N":"Book"} ]
+        "AttributeValueList": [ {"S":"Book"} ]
     },
     "PageCount": { 
         "ComparisonOperator": "GE",
-        "AttributeValueList": [ {"N":600"} ]
+        "AttributeValueList": [ {"N":"600"} ]
     }
 ...
 ```
@@ -208,11 +208,11 @@ The following expression evaluates to true if a product is a mountain bike, if i
     ConditionalOperator : "OR",
     "BicycleType": { 
         "ComparisonOperator": "EQ",
-        "AttributeValueList": [ {"S":"Mountain" ]
+        "AttributeValueList": [ {"S":"Mountain"} ]
     },
     "Brand": { 
         "ComparisonOperator": "EQ",
-        "AttributeValueList": [ {"S":"Brand-Company A" ]
+        "AttributeValueList": [ {"S":"Brand-Company A"} ]
     },
     "Price": { 
         "ComparisonOperator": "GT",
@@ -301,6 +301,7 @@ aws dynamodb put-item \
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Conditions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the "red, green, or black" example used `EQ` with a nested array (rewritten with `IN` and scalar values; use `EQ` with a set only to compare against the entire set); the "AND" example used type `N` for the string `Book` (now `S`); missing quotes and brackets in the JSON examples were fixed.
 
 ## Related
 

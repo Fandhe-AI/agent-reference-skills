@@ -39,10 +39,12 @@ DynamoDB rejects the entire batch write operation if any one of the following is
 
 #### Syntax
 
+Adapted (not in the official docs): x-amz-target corrected from BatchGetItem to BatchWriteItem.
+
 ```
 // This header is abbreviated. For a sample of a complete header, see DynamoDB low-level API.
 POST / HTTP/1.1
-x-amz-target: DynamoDB_20111205.BatchGetItem 
+x-amz-target: DynamoDB_20111205.BatchWriteItem
 content-type: application/x-amz-json-1.0 
 
 {
@@ -165,10 +167,12 @@ For examples using the AWS SDK, see [Working with items and attributes in Dynamo
 
 #### Sample request
 
+Adapted (not in the official docs): x-amz-target corrected from BatchGetItem to BatchWriteItem.
+
 ```
 // This header is abbreviated. For a sample of a complete header, see DynamoDB low-level API.
 POST / HTTP/1.1
-x-amz-target: DynamoDB_20111205.BatchGetItem 
+x-amz-target: DynamoDB_20111205.BatchWriteItem
 content-type: application/x-amz-json-1.0 
 
 {
@@ -262,6 +266,7 @@ Date: Thu, 05 Apr 2012 18:22:09 GMT
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchWriteItem_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_BatchWriteItem_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Source inconsistency: the source shows `x-amz-target: DynamoDB_20111205.BatchGetItem` in the syntax and sample request; this page uses `DynamoDB_20111205.BatchWriteItem`, the target that matches the operation name.
 - Destructive operation: A DeleteRequest in BatchWriteItem deletes the item that it names; the operation cannot be undone.
 
 ## Related

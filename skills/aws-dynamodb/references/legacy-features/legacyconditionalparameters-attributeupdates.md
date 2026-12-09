@@ -68,7 +68,7 @@ aws dynamodb update-item \
         "SongTitle": {"S":"Call Me Today"}, 
         "Artist": {"S":"No One You Know"}
     }' \
-    --update-expression 'SET Genre = :g' \ 
+    --update-expression 'SET Genre = :g' \
     --expression-attribute-values '{
         ":g": {"S":"Rock"}
     }'

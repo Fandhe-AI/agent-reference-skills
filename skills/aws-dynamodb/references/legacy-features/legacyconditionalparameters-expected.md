@@ -71,9 +71,9 @@ If the `Expected` map evaluates to true, then the conditional operation succeeds
   - `BEGINS_WITH` : Checks for a prefix.
 
      `AttributeValueList` can contain only one `AttributeValue` of type String or Binary (not a Number or a set type). The target attribute of the comparison must be of type String or Binary (not a Number or a set type).
-  - `IN` : Checks for matching elements within two sets.
+  - `IN` : Checks whether a scalar attribute value equals any of the supplied candidate values.
 
-     `AttributeValueList` can contain one or more `AttributeValue` elements of type String, Number, or Binary (not a set type). These attributes are compared against an existing set type attribute of an item. If any elements of the input set are present in the item attribute, the expression evaluates to true.
+     `AttributeValueList` can contain one or more `AttributeValue` elements of type String, Number, or Binary (not a set type). These attributes are compared against an existing non-set type attribute of an item. If the item attribute is equal to any of the supplied values, the expression evaluates to true.
   - `BETWEEN` : Greater than or equal to the first value, and less than or equal to the second value.
 
      `AttributeValueList` must contain two `AttributeValue` elements of the same type, either String, Number, or Binary (not a set type). A target attribute matches if the target value is greater than, or equal to, the first element and less than, or equal to, the second element. If an item contains an `AttributeValue` element of a different type than the one provided in the request, the value does not match. For example, `{"S":"6"}` does not compare to `{"N":"6"}`. Also, `{"N":"6"}` does not compare to `{"NS":["6", "2", "1"]}`
@@ -152,6 +152,7 @@ The operation will succeed only if the entire map evaluates to true.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Expected.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.Expected.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Corrected from the official docs: the source describes `IN` as matching elements within two sets; `IN` compares a scalar (non-set) attribute with a list of scalar candidate values, as stated in the Conditions page of this skill.
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.ConditionalOperator.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "ConditionalOperator (legacy)" (decision 2026-12-02).
 
 ## Related

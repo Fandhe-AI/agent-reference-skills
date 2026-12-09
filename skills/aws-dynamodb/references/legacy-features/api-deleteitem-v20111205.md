@@ -36,7 +36,6 @@ content-type: application/x-amz-json-1.0
         {"HashKeyElement":{"S":"AttributeValue1"},"RangeKeyElement":{"N":"AttributeValue2"}},
     "Expected":{"AttributeName3":{"Value":{"S":"AttributeValue3"}}},
     "ReturnValues":"ALL_OLD"}
-}
 ```
 
 ### Responses

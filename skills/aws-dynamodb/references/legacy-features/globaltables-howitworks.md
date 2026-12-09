@@ -48,7 +48,7 @@ You can also remove a replica table from a global table. If you do this, the tab
 
 Common tasks for global tables work as follows.
 
-You can delete a global table’s replica table the same as a regular table. This will stop replication to that Region and delete the table copy kept in that Region. You cannot sever the replication and have copies of the table exist as independent entities.
+You can delete a global table’s replica table the same as a regular table. This will stop replication to that Region and delete the table copy kept in that Region. Deleting the replica table is different from removing the replica from the global table (see above): deleting destroys the table copy in that Region, whereas removing the replica disassociates it and leaves it as an independent table. Deleting a replica table cannot be used to sever replication while keeping the copy.
 
 > [!NOTE]
 > You won’t be able to delete a source table until at least 24 hours after it’s used to initiate a new Region. If you try to delete it too soon you will receive an error.
@@ -125,6 +125,7 @@ aws dynamodb create-global-table \
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.tutorial.html (retrieved 2026-12-02): the source page has no code; the `create-global-table` command is the step of the creation procedure that the page's concepts overview points to.
+- Corrected from the official docs: the source states that you cannot sever replication and keep copies as independent entities, which contradicts its statement that a removed replica becomes an independent table; the sentence is reworded to distinguish deleting a replica table (copy destroyed) from removing a replica (copy kept as an independent table).
 - This page describes version 2017.11.29 (Legacy) of global tables; the current version 2019.11.21 is described in the `working-with-global-tables` category of this skill.
 
 ## Related

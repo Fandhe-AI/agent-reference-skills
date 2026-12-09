@@ -34,20 +34,21 @@ content-type: application/x-amz-json-1.0
 {"TableName":"Table1",
 	"Limit":2,
 	"ConsistentRead":true,
-	"HashKeyValue":{"S":"AttributeValue1":},
-	"RangeKeyCondition": {"AttributeValueList":[{"N":"AttributeValue2"}],"ComparisonOperator":"GT"}
+	"HashKeyValue":{"S":"AttributeValue1"},
+	"RangeKeyCondition": {"AttributeValueList":[{"N":"AttributeValue2"}],"ComparisonOperator":"GT"},
 	"ScanIndexForward":true,
 	"ExclusiveStartKey":{
 		"HashKeyElement":{"S":"AttributeName1"},
 		"RangeKeyElement":{"N":"AttributeName2"}
 	},
-    "AttributesToGet":["AttributeName1", "AttributeName2", "AttributeName3"]},
-}
+    "AttributesToGet":["AttributeName1", "AttributeName2", "AttributeName3"]}
 ```
 
 ### Responses
 
 #### Syntax
+
+Adapted (not in the official docs): the `LastEvaluatedKey` types and values are put in the order the other examples use (type name as the key); JSON syntax errors in the request were also fixed.
 
 ```
 HTTP/1.1 200 
@@ -65,8 +66,8 @@ content-length: 308
     "AttributeName3":{"S":"AttributeValue3"},
     "AttributeName5":{"B":"dmFsdWU="}
 }],
-    "LastEvaluatedKey":{"HashKeyElement":{"AttributeValue3":"S"},
-                        "RangeKeyElement":{"AttributeValue4":"N"}
+    "LastEvaluatedKey":{"HashKeyElement":{"S":"AttributeValue3"},
+                        "RangeKeyElement":{"N":"AttributeValue4"}
      },
      "ConsumedCapacityUnits":1
 }
@@ -200,6 +201,7 @@ content-length: 119
 
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/API_Query_v20111205.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - This page documents the deprecated 2011-12-05 version of the DynamoDB low-level API; the current (2012-08-10) operation of the same name is documented under `references/api/dynamodb/` of this skill.
+- Corrected from the official docs: the syntax example showed `LastEvaluatedKey` as `{"AttributeValue3":"S"}` (value as key, type as value); it is now `{"S":"AttributeValue3"}`. A missing comma and a stray colon in the request syntax were also fixed.
 
 ## Related
 

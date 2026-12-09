@@ -19,7 +19,7 @@ To create and maintain global tables in DynamoDB, you must have the `dynamodb:Cr
 - Each existing replica that's already part of the global table.
 - The global table itself.
 
-To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTable`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions.
+To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTableSettings`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions.
 
 The `application-autoscaling:DeleteScalingPolicy` and `application-autoscaling:DeregisterScalableTarget` permissions are required when updating an existing scaling policy. This is so that the global tables service can remove the old scaling policy before attaching the new policy to the table or secondary index.
 
@@ -48,13 +48,15 @@ The following IAM policy grants permissions to allow the `CreateGlobalTable` act
 }
 ```
 
-### Example: Allow the UpdateGlobalTable, DescribeLimits, application-autoscaling:DeleteScalingPolicy, and application-autoscaling:DeregisterScalableTarget actions
+### Example: Allow the UpdateGlobalTableSettings, DescribeLimits, application-autoscaling:DeleteScalingPolicy, and application-autoscaling:DeregisterScalableTarget actions
 
-To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTable`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions.
+To update the settings (`UpdateGlobalTableSettings`) for a global table in DynamoDB, you must have the `dynamodb:UpdateGlobalTableSettings`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions.
 
 The following IAM policy grants permissions to allow the `UpdateGlobalTableSettings` action on all tables.
 
 #### JSON
+
+Adapted (not in the official docs): the action `dynamodb:UpdateGlobalTable` is replaced with `dynamodb:UpdateGlobalTableSettings`, the action that the `UpdateGlobalTableSettings` operation requires.
 
 ```json
 {
@@ -63,7 +65,7 @@ The following IAM policy grants permissions to allow the `UpdateGlobalTableSetti
         {
             "Effect": "Allow",
             "Action": [
-                "dynamodb:UpdateGlobalTable",
+                "dynamodb:UpdateGlobalTableSettings",
                 "dynamodb:DescribeLimits",
                 "application-autoscaling:DeleteScalingPolicy",
                 "application-autoscaling:DeregisterScalableTarget"
@@ -102,7 +104,7 @@ The following IAM policy grants permissions to allow the `CreateGlobalTable` act
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gt_IAM.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gt_IAM.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Caution: the Markdown twin renders the service-linked role name in the first paragraph as an empty link text; the `globaltables-security` page of the `working-with-global-tables` category (retrieved 2026-12-02) names the replication service-linked role as `AWSServiceRoleForDynamoDBReplication`.
 - Caution: both example policies that use `"Resource": "*"` apply to all tables; narrow the `Resource` element to specific tables and Regions for real use.
-- Source inconsistency: the source says "you must have the `dynamodb:UpdateGlobalTable`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions" for `UpdateGlobalTableSettings`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazondynamodb.html, retrieved 2026-12-01) lists the action `dynamodb:UpdateGlobalTableSettings` for that operation, which the `iam-actions` category of this skill records.
+- Source inconsistency (this page uses `dynamodb:UpdateGlobalTableSettings` in the permission description, heading and example policy): the source says "you must have the `dynamodb:UpdateGlobalTable`, `dynamodb:DescribeLimits`, `application-autoscaling:DeleteScalingPolicy`, and `application-autoscaling:DeregisterScalableTarget` permissions" for `UpdateGlobalTableSettings`; the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazondynamodb.html, retrieved 2026-12-01) lists the action `dynamodb:UpdateGlobalTableSettings` for that operation, which the `iam-actions` category of this skill records.
 - This page describes version 2017.11.29 (Legacy) of global tables; the current version 2019.11.21 is described in the `working-with-global-tables` category of this skill.
 
 ## Related

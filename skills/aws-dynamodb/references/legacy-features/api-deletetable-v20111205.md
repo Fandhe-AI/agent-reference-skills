@@ -92,7 +92,7 @@ Date: Sun, 14 Aug 2011 17:20:03 GMT
     "KeySchema":
         {"HashKeyElement":{"AttributeName":"name","AttributeType":"S"}},
     "TableName":"favorite-movies-table",
-    "TableStatus":"DELETING"
+    "TableStatus":"DELETING"}
 }
 ```
 
