@@ -71,8 +71,6 @@ You can use Time To Live (TTL) to specify an attribute name whose value indicate
 
 With global tables legacy version, the TTL deletes are not automatically replicated across other replicas. When an item is deleted by a TTL rule, that work is performed without consuming Write Units.
 
-Be aware that if the source and target table have very low Provisioned write capacity, this may cause throttling as the TTL deletes require write capacity.
-
 ### Streams and transactions with global tables
 
 Each global table produces an independent stream based on all its writes, regardless of the origination point for those writes. You can choose to consume this DynamoDB stream in one Region or in all Regions independently.
@@ -125,6 +123,7 @@ aws dynamodb create-global-table \
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.tutorial.html (retrieved 2026-12-02): the source page has no code; the `create-global-table` command is the step of the creation procedure that the page's concepts overview points to.
 - Omitted: the paragraph on deleting a replica table ("You can delete a global table’s replica table the same as a regular table. ..."), because its last sentence ("You cannot sever the replication and have copies of the table exist as independent entities.") contradicts the same page's statement that a removed replica table becomes a "newly independent table".
 - This page describes version 2017.11.29 (Legacy) of global tables; the current version 2019.11.21 is described in the `working-with-global-tables` category of this skill.
+- Omitted: the paragraph "Be aware that if the source and target table have very low Provisioned write capacity, this may cause throttling as the TTL deletes require write capacity.", because it contradicts the preceding sentence of the same page ("When an item is deleted by a TTL rule, that work is performed without consuming Write Units.") and the global tables versions page (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_versions.html), which states that version 2017.11.29 (Legacy) "does not replicate TTL deletes to other replicas".
 
 ## Related
 
