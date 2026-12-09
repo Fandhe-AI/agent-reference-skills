@@ -56,26 +56,6 @@ As mentioned previously, you also must make sure that the Multi-Region Access Po
 }
 ```
 
-And of course, the individual buckets would each need a policy to support access from requests submitted through VPC endpoint. The following example policy grants read access to any anonymous users. This would include requests made through the VPC endpoint.
-
-Adapted (not in the official docs): the first `Resource` is the object ARN (`{{amzn-s3-demo-bucket1}}/*`) instead of the bucket ARN, so that `s3:GetObject` applies to the objects.
-
-```json
-{
-    "Version":"2012-10-17",
-   "Statement": [
-   {
-       "Sid": "Public-read",
-       "Effect": "Allow",
-       "Principal": "*",
-       "Action": "s3:GetObject",
-       "Resource": [
-           "arn:aws:s3:::{{amzn-s3-demo-bucket1}}/*",
-           "arn:aws:s3:::{{amzn-s3-demo-bucket2}}/*"]
-    }]
-}
-```
-
 For more information about editing a VPC endpoint policy, see [Control access to services with VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html) in the *VPC User Guide*.
 
 ### Removing access to a Multi-Region Access Point from a VPC endpoint
@@ -92,8 +72,8 @@ Instead of updating the access policy for the Multi-Region Access Point, you can
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointsPrivateLink.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointsPrivateLink.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessConfiguration.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessConfiguration.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Configuring a Multi-Region Access Point for use with AWS PrivateLink" (decision 2026-12-02).
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RemovingMultiRegionAccessPointAccess.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/RemovingMultiRegionAccessPointAccess.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Removing access to a Multi-Region Access Point from a VPC endpoint" (decision 2026-12-02).
-- Caution: both example policies use `"Principal": "*"`, which grants `s3:GetObject` to anyone who can reach the resource; the source uses them to show a policy that supports access through a VPC endpoint. Restrict the principal (for example with a VPC endpoint condition) in real use. Block Public Access, which is enabled by default for a Multi-Region Access Point, blocks public policies.
-- Caution: in the bucket policy example, the `Resource` of `{{amzn-s3-demo-bucket1}}` is the bucket ARN without `/*`, while `s3:GetObject` applies to object ARNs (`{{amzn-s3-demo-bucket2}}/*`); the example is corrected to `{{amzn-s3-demo-bucket1}}/*`.
+- Caution: the Multi-Region Access Point policy example uses `"Principal": "*"`, which grants `s3:GetObject` to anyone who can reach the resource; the source uses it to show a policy that supports access through a VPC endpoint. Restrict the principal (for example with a VPC endpoint condition) in real use. Block Public Access, which is enabled by default for a Multi-Region Access Point, blocks public policies.
+- Omitted: the paragraph that introduces the example bucket policy for access through the VPC endpoint ("And of course, the individual buckets would each need a policy ...") and that policy, because review found that the policy, which the paragraph says each bucket needs, lists ARNs of two different buckets (`amzn-s3-demo-bucket1` and `amzn-s3-demo-bucket2`) in `Resource`; the S3 User Guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteAccessPermissionsReqd.html, retrieved 2026-12-02) says that for the error `Policy has invalid resource` you confirm that the bucket name in the bucket policy matches your bucket name. Fixing it would need a policy that the source does not show.
 
 ## Related
 

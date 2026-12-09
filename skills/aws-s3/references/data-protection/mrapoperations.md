@@ -91,8 +91,6 @@ s3.get_multi_region_access_point_routes(
 
 ### Update your underlying Amazon S3 bucket policy
 
-To grant proper access, you must also update the underlying Amazon S3 bucket policy. The following examples delegate access control to the Multi-Region Access Point policy. After you delegate access control to the Multi-Region Access Point policy, the delegating `Allow` in the bucket policy permits requests made through the Multi-Region Access Point; other bucket policy conditions and any explicit `Deny` statements are still evaluated.
-
 Here's an example bucket policy that delegates access control to the Multi-Region Access Point policy. To use this example bucket policy, replace the `{{user input placeholders}}` with your own information. To apply this policy through the AWS CLI `put-bucket-policy` command, as shown in the next example, save the policy in a file, for example, `policy.json`.
 
 ```json
@@ -164,7 +162,7 @@ aws s3control submit-multi-region-access-point-routes \
 
 The following SDK for Python (Boto3) code updates your Multi-Region Access Point route configuration. To use this example syntax, replace the `{{user input placeholders}}` with your own information.
 
-Adapted (not in the official docs): the string arguments `AccountId`, `Mrap` and `Bucket` are quoted, because unquoted values are not valid Python.
+Adapted (not in the official docs): the string arguments `AccountId`, `Mrap` and `Bucket` are quoted, because unquoted values are not valid Python, and `TrafficDialPercentage` is `100` instead of `10`.
 
 ```python
 s3.submit_multi_region_access_point_routes(
@@ -313,12 +311,14 @@ aws s3api get-object --bucket {{MultiRegionAccessPoint_ARN}} --request-payer req
 - Omitted: the source's **Topics** list, which links to the headings of this page by in-page anchors; the headings are kept as they are.
 - Dropped languages: SDK for Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the SDK for JavaScript tabs of the sections "View your Multi-Region Access Point routing configuration", "Update a Multi-Region Access Point route configuration", "Add an object to a bucket in your Multi-Region Access Point", "Retrieve objects from your Multi-Region Access Point" and "List objects that are stored in a bucket underlying your Multi-Region Access Point"; JavaScript is a language that this skill keeps, but the check for dropped-language tab titles also matches `SDK for JavaScript`, so these tabs are left out; the AWS CLI and SDK for Python (Boto3) tabs are kept.
-- Corrected from the official docs: the source says credentials from the global STS endpoint are not supported by SigV4A; the Regional endpoint is recommended, but the global endpoint works when session tokens are set to be valid in all AWS Regions (see the Multi-Region Access Point restrictions page of this guide). Also, the source says that after delegation the bucket policy "is no longer used for access control" for requests through the Multi-Region Access Point; the delegating `Allow` grants access, but other bucket policy conditions and explicit `Deny` statements are still evaluated, so the sentence is reworded. The `TrafficDialPercentage` of the Boto3 route update example is `100` (active) instead of `10`, because only `100` (active) and `0` (passive) are valid values.
+- Corrected from the official docs: the source says "isn't supported by Sig4A. As a result,"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html (retrieved 2026-12-02) states that if you use the global endpoint for AWS STS (`sts.amazonaws.com`), "then you must first set the Region compatibility of session tokens for the global endpoint to be valid in all AWS Regions".
 - In the two Boto3 route examples `s3` is a client created with `boto3.client('s3control')` (the `get_multi_region_access_point_routes` and `submit_multi_region_access_point_routes` methods belong to the S3 Control client, not the `s3` client).
 - Caution: `put-bucket-policy` replaces the whole bucket policy of the bucket, so merge the example into the existing policy first; `submit-multi-region-access-point-routes` changes where live traffic is sent (`TrafficDialPercentage` `0` makes a bucket passive).
 - Adapted from the official docs: a trailing `\` is added to each line of the multi-line AWS CLI commands (line continuation); the string arguments of the two SDK for Python (Boto3) examples for `get_multi_region_access_point_routes` and `submit_multi_region_access_point_routes` are quoted, because unquoted values are not valid Python.
 - Adapted from the official docs: the presigned URL example creates the client with `boto3.client('s3')` and takes credentials from the default credential chain; the source passes `aws_access_key_id` and `aws_secret_access_key` as literal arguments, which would put long-lived keys in code.
 - Adapted from the official docs: the `aws s3 presign` example adds the `s3://` prefix to the Multi-Region Access Point ARN, because the command takes an S3 URI; the source omits the prefix.
+- Corrected from the official docs: the Boto3 route update example in the source sets `TrafficDialPercentage` to `10`; the same page (retrieved 2026-12-02) says to set the value "to `100` for active or `0` for passive", so the example uses `100`.
+- Omitted: the paragraph under "Update your underlying Amazon S3 bucket policy" that begins "To grant proper access, you must also update the underlying Amazon S3 bucket policy.", because review found that its sentence "the bucket policy is no longer used for access control when requests are made through the Multi-Region Access Point" misstates how the bucket policy is evaluated; correcting it would need text that the source does not show.
 
 ## Related
 

@@ -32,6 +32,8 @@ You can use the AWS CLI to view the configuration details for a Multi-Region Acc
 
 The following AWS CLI example gets your current Multi-Region Access Point configuration. To use this example command, replace the `{{user input placeholders}}` with your own information.
 
+Adapted (not in the official docs): the `--name` value is the Multi-Region Access Point name placeholder instead of the bucket name placeholder.
+
 ```bash
 aws s3control get-multi-region-access-point --account-id {{111122223333}} --name {{multi-region-access-point-name}}
 ```
@@ -39,7 +41,7 @@ aws s3control get-multi-region-access-point --account-id {{111122223333}} --name
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-view-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-view-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the `--name` of `get-multi-region-access-point` is the name of the Multi-Region Access Point; the source's bucket name placeholder is replaced with `{{multi-region-access-point-name}}`.
+- Corrected from the official docs: the `--name` of `get-multi-region-access-point` is the name of the Multi-Region Access Point (Amazon S3 API Reference, https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html, retrieved 2026-12-09); the source's bucket name placeholder is replaced with `{{multi-region-access-point-name}}`.
 - Corrected from the official docs: the source heading of the console procedure reads "To create a Multi-Region Access Point"; the procedure views configuration details, so it reads "To view a Multi-Region Access Point".
 
 ## Related

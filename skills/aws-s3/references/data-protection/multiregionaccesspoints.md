@@ -12,8 +12,6 @@ If a Regional traffic disruption occurs, you can use Multi-Region Access Points 
 
 During your Multi-Region Access Points creation and setup, you'll specify a set of AWS Regions where you want to store data to be served through that Multi-Region Access Point. You can use the provided Multi-Region Access Points endpoint name to connect your clients. After you've established your client connections, you can select the existing or new buckets that you'd like to route the Multi-Region Access Points requests between. Then, use [S3 Cross-Region Replication (CRR)](https://aws.amazon.com/s3/features/replication/) rules to synchronize data among buckets in those Regions.
 
-After you've set up your Multi-Region Access Point. you can then request or write data through the Multi-Region Access Points global endpoint. Amazon S3 automatically serves requests to the replicated data set from the closest available Region. Within the AWS Management Console, you're also able to view the underlying replication topology and replication metrics related to your Multi-Region Access Points requests. This gives you an even easier way to build, manage, and monitor storage for multi-Region applications. Alternatively, you can use AWS CloudFormation to automate the creation and configuration of S3 Multi-Region Access Points.
-
 The following image is a graphical representation of an Amazon S3 Multi-Region Access Point in an active-active configuration. The graphic shows how Amazon S3 requests are automatically routed to buckets in the closest active AWS Region.
 
 The following image is a graphical representation of an Amazon S3 Multi-Region Access Point in an active-passive configuration. The graphic shows how you can control Amazon S3 data-access traffic to fail over between active and passive AWS Regions.
@@ -43,7 +41,7 @@ aws s3control create-multi-region-access-point --account-id {{111122223333}} --d
 - Omitted: the source's **Topics** list, which only links to other pages of the guide and to headings of this page.
 - Distance: this page is about Amazon S3 Multi-Region Access Points; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/multi-region-access-point-create-examples.html (retrieved 2026-12-02): the source page has no code, so the `create-multi-region-access-point` command is borrowed from the page "Create an Amazon S3 Multi-Region Access Point" of this skill.
-- Corrected from the official docs: the source says that Amazon CloudFront automates the creation and configuration of Multi-Region Access Points; CloudFront is a content delivery service and does not create them. The automation is done with AWS CloudFormation (`AWS::S3::MultiRegionAccessPoint`), so the sentence names AWS CloudFormation.
+- Omitted: the paragraph that begins "After you've set up your Multi-Region Access Point. you can then request or write data", because review found that its last sentence, "Alternatively, you can use Amazon CloudFront to automate the creation and configuration of S3 Multi-Region Access Points", names CloudFront, and no S3 User Guide page states which service automates the creation; correcting it would need text that the source does not show.
 
 ## Related
 

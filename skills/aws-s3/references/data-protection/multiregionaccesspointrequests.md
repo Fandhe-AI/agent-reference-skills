@@ -30,8 +30,6 @@ As with Multi-Region Access Point ARNs, the ARNs for objects that are accessed t
 
 ### Multi-Region Access Point hostnames
 
-You can access data in Amazon S3 through a Multi-Region Access Point by using the hostname of the Multi-Region Access Point. Requests can be directed to this hostname from the public internet. If you have configured one or more VPC interface endpoints (AWS PrivateLink) for the Multi-Region Access Point, requests can also be directed to this hostname from a virtual private cloud (VPC) without an internet gateway. For more information about creating VPC interface endpoints to use with Multi-Region Access Points, see [Configuring a Multi-Region Access Point for use with AWS PrivateLink](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointsPrivateLink.html).
-
 To make requests through a Multi-Region Access Point from a VPC by using a VPC endpoint, you can use AWS PrivateLink. When you're making requests to a Multi-Region Access Point by using AWS PrivateLink, you cannot directly use an endpoint-specific Regional DOMAIN NAME SYSTEM (DNS) name that ends with `{{region}}.vpce.amazonaws.com`. This hostname will not have a certificate associated with it, so it cannot be used directly. You can still use the public DOMAIN NAME SYSTEM (DNS) name of the VPC endpoint as a `CNAME` or `ALIAS` target. Alternatively, you can enable private DOMAIN NAME SYSTEM (DNS) on the endpoint and use the standard Multi-Region Access Point `{{MultiRegionAccessPoint_alias}}.accesspoint.s3-global.amazonaws.com` DOMAIN NAME SYSTEM (DNS) name, as described in this section.
 
 When you make requests to the API for Amazon S3 data operations (for example, `GetObject`) through a Multi-Region Access Point, the hostname for the request is as follows:
@@ -78,13 +76,15 @@ Amazon S3 directs Multi-Region Access Point requests according to the following 
 
 ## Notes
 
-- Corrected from the official docs: the source says "one or more internet gateways" are configured for the Multi-Region Access Point. An internet gateway attaches to a VPC and is not configured on a Multi-Region Access Point; requests from the public internet use the hostname directly, and requests from a VPC can use a PrivateLink interface endpoint, which needs no internet gateway (see the linked PrivateLink page).
-
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequests.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequests.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequestRouting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequestRouting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Multi-Region Access Point request routing" (decision 2026-12-02).
-- Corrected from the official docs: the Markdown twin drops `object/` and the beginning of the example key from the object ARNs (`accesspoint/<alias>//-01`); they are restored to `accesspoint/<alias>/object/<key>` with the example key `unit-01`, to match the Permissions page and the IAM actions reference.
+- Corrected from the official docs: the source says "`arn:aws:s3::{{account_id}}:accesspoint/{{MultiRegionAccessPoint_alias}}//{{key}}`"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-naming.html (retrieved 2026-12-02) shows the parallel access point object ARNs `accesspoint/test/object/unit-01` and `accesspoint/test/object/unit-01/finance/*`, and https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html (retrieved 2026-12-02) uses `accesspoint/{{MultiRegionAccessPoint_alias}}/object/*` for objects accessed through a Multi-Region Access Point. The same correction is made in the three examples below.
 - Omitted: the source's **Topics** list, which only links to other pages of the guide and to headings of this page.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/MrapOperations.html (retrieved 2026-12-02): the source page has no code, so a `get-object` request through a Multi-Region Access Point ARN is borrowed from the page "Using Multi-Region Access Points with supported API operations" of this skill.
+- Corrected from the official docs: the source says "mfzwi23gnjvgw.mrap//-01` represents the object with key `-01`"; see the previous Corrected line for the basis.
+- Corrected from the official docs: the source says "mfzwi23gnjvgw.mrap//*` represents"; see the previous Corrected lines for the basis.
+- Corrected from the official docs: the source says "mfzwi23gnjvgw.mrap//-01/finance/*` represents all objects that can be accessed under the `-01/finance/`"; see the previous Corrected lines for the basis.
+- Omitted: the first paragraph of "Multi-Region Access Point hostnames" ("You can access data in Amazon S3 through a Multi-Region Access Point by using the hostname of the Multi-Region Access Point. ..."), because review found that its sentence "If you have configured one or more internet gateways for the Multi-Region Access Point, ..." configures internet gateways on the Multi-Region Access Point, and no S3 User Guide page states the corrected wording; correcting it would need text that the source does not show.
 
 ## Related
 
