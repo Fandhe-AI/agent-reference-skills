@@ -247,7 +247,7 @@ You can use the REST API to set a retention period on an object. For more inform
 
 For examples of how to set a retention period on an object with the AWS SDKs, see [PutObjectRetention code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_PutObjectRetention_section.html) in the *Amazon S3 API Reference*.
 
-For examples of how to get the retention period on an object with the AWS SDKs, see [GetObjectLockConfiguration code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectLockConfiguration_section.html) in the *Amazon S3 API Reference*.
+For examples of how to get the retention period on an object with the AWS SDKs, see [GetObjectRetention code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_GetObjectRetention_section.html) in the *Amazon S3 API Reference*. (`GetObjectLockConfiguration` returns only the bucket's default Object Lock configuration.)
 
 For an interactive scenario demonstrating different Object Lock features using the AWS SDKs, see [Object Lock scenario code examples](https://docs.aws.amazon.com/AmazonS3/latest/API/s3_example_s3_Scenario_ObjectLock_section.html) in the *Amazon S3 API Reference*.
 
@@ -502,6 +502,7 @@ For general information about using different AWS SDKs, see [Developing with Ama
 
 ## Notes
 
+- Corrected from the official docs: the SDK link for getting an object's retention period pointed to `GetObjectLockConfiguration` (bucket default only); it now points to `GetObjectRetention`.
 - Corrected from the official docs: the source wraps the `--object-lock-configuration` JSON in `{{'...'}}`, which makes the JSON invalid; the extra braces are removed in the three examples.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Omitted: the **Topics** list, which only links to headings of this page.
