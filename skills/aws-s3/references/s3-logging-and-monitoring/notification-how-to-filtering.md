@@ -92,7 +92,7 @@ The following notification configuration has multiple non-overlapping suffixes. 
                 </FilterRule>
             </S3Key>
      </Filter>
-     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:cloud-function-A</CloudFunction>
+     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:function:cloud-function-A</CloudFunction>
      <Event>s3:ObjectCreated:Put</Event>
   </CloudFunctionConfiguration>
   <CloudFunctionConfiguration>
@@ -105,7 +105,7 @@ The following notification configuration has multiple non-overlapping suffixes. 
                 </FilterRule>
             </S3Key>
      </Filter>
-     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:cloud-function-B</CloudFunction>
+     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:function:cloud-function-B</CloudFunction>
      <Event>s3:ObjectCreated:Put</Event>
   </CloudFunctionConfiguration>
 </NotificationConfiguration>
@@ -129,7 +129,7 @@ Your notification configurations that use `Filter` can't define filtering rules 
                 </FilterRule>
             </S3Key>
      </Filter>
-     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:cloud-function-A</CloudFunction>
+     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:function:cloud-function-A</CloudFunction>
      <Event>s3:ObjectCreated:Put</Event>
   </CloudFunctionConfiguration>
   <CloudFunctionConfiguration>
@@ -146,7 +146,7 @@ Your notification configurations that use `Filter` can't define filtering rules 
                 </FilterRule>
             </S3Key>
      </Filter>
-     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:cloud-function-B</CloudFunction>
+     <CloudFunction>arn:aws:lambda:us-west-2:444455556666:function:cloud-function-B</CloudFunction>
      <Event>s3:ObjectCreated:Put</Event>
   </CloudFunctionConfiguration>
 </NotificationConfiguration>
@@ -211,7 +211,7 @@ The following notification configuration isn't valid because it has overlapping 
             </S3Key>
         </Filter>
     </TopicConfiguration>
-</NotificationConfiguration
+</NotificationConfiguration>
 ```
 
 The following notification configuration isn't valid because it has overlapping prefixes and suffixes.
@@ -252,6 +252,7 @@ The following notification configuration isn't valid because it has overlapping 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-filtering.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the Lambda destination ARNs in the examples were written as `arn:aws:lambda:us-west-2:444455556666:cloud-function-A` / `-B`, which omit the `function:` resource type; a Lambda function ARN has the form `arn:aws:lambda:<region>:<account-id>:function:<name>`. The closing tag `</NotificationConfiguration` of the overlapping-suffix example was missing its `>`, which makes the XML invalid, and was completed.
 
 ## Related
 

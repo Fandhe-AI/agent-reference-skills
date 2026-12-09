@@ -177,6 +177,7 @@ The following is an example of a message that Amazon S3 sends to publish an `s3:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the example JSON was adjusted to be valid JSON: stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the block parses.
 
 ## Related
 

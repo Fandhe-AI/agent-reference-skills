@@ -36,6 +36,7 @@ aws s3control put-storage-lens-configuration-tagging --account-id={{222222222222
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-manage-tags-dashboard.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-manage-tags-dashboard.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Caution: the borrowed `put-storage-lens-configuration-tagging` command replaces the whole tag set of the dashboard configuration, so any existing tag missing from `tags.json` is removed. Retrieve the current tags first (`aws s3control get-storage-lens-configuration-tagging`) and merge the new key-value pairs into `tags.json`. This warning is not in the official docs.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-add-tags.html (retrieved 2026-12-02): the source page has no code, so the command that adds tags to an S3 Storage Lens dashboard configuration is borrowed from the page "Add AWS resource tags to a Storage Lens dashboard" of this skill.
 
 ## Related

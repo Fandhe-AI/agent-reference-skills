@@ -85,8 +85,7 @@ Additional charges apply for advanced metrics and recommendations. For more info
       "OutputSchemaVersion": "{{V_1}}",
       "Format": "{{CSV}}", //You can add "Parquet" if you prefer.
       "AccountId": "{{111122223333}}",
-      "Arn": "arn:aws:s3:::{{
-{{amzn-s3-demo-destination-bucket}}}}", // The destination bucket for your metrics export must be in the same Region as your S3 Storage Lens configuration. 
+      "Arn": "arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}", // The destination bucket for your metrics export must be in the same Region as your S3 Storage Lens configuration. 
       "Prefix": "{{prefix-for-your-export-destination}}",
       "Encryption": {
         "SSES3": {}
@@ -279,6 +278,7 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file without
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Corrected from the official docs: the `S3BucketDestination.Arn` value was split across lines with a doubled placeholder; it is a single-line ARN `arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}` (S3 bucket ARN format).
 - Caution: the example `config.json` files contain `//` comments and `{{...}}` placeholders and are not valid JSON as written; remove the comments and replace the placeholders with your own values before use.
 
 ## Related
