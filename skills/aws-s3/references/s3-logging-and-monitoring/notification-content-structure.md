@@ -117,7 +117,7 @@ The following are examples of Amazon S3 event notification messages.
 **Amazon S3 test message**
 After you configure an event notification on a bucket, Amazon S3 sends the following test message.
 
-Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
+Adapted (not in the official docs): stray line-number prefixes were removed so the JSON parses.
 
 ```json
 {  
@@ -136,7 +136,7 @@ Adapted (not in the official docs): stray line-number prefixes were removed and 
 **Example message when an object is created using a `PUT` request**
 The following is an example of a message that Amazon S3 sends to publish an `s3:ObjectCreated:Put` event.
 
-Adapted (not in the official docs): stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the JSON parses.
+Adapted (not in the official docs): stray line-number prefixes were removed so the JSON parses.
 
 ```json
 {  

@@ -80,7 +80,7 @@ The following notification configuration has multiple non-overlapping prefixes. 
 
 The following notification configuration has multiple non-overlapping suffixes. The configuration defines that all `.jpg` images newly added to the bucket are processed by Lambda cloud-function-A, and all newly added `.png` images are processed by cloud-function-B. The `.png` and `.jpg` suffixes aren't overlapping even though they have the same last letter. If a given string can end with both suffixes, the two suffixes are considered overlapping. A string can't end with both `.png` and `.jpg`, so the suffixes in the example configuration aren't overlapping suffixes.
 
-Adapted (not in the official docs): the Lambda destination ARNs include the `function:` resource type and the closing `</NotificationConfiguration>` tag is completed.
+Adapted (not in the official docs): the Lambda destination ARNs include the `function:` resource type.
 
 ```xml
 <NotificationConfiguration>
@@ -115,7 +115,7 @@ Adapted (not in the official docs): the Lambda destination ARNs include the `fun
 
 Your notification configurations that use `Filter` can't define filtering rules with overlapping prefixes for the same event types. They can only do so, if the overlapping prefixes that are used with suffixes that don't overlap. The following example configuration shows how objects created with a common prefix but non-overlapping suffixes can be delivered to different destinations.
 
-Adapted (not in the official docs): the Lambda destination ARNs include the `function:` resource type and the closing `</NotificationConfiguration>` tag is completed.
+Adapted (not in the official docs): the Lambda destination ARNs include the `function:` resource type.
 
 ```xml
 <NotificationConfiguration>
@@ -189,7 +189,7 @@ Any existing notification configuration rule is assumed to have a default prefix
 
 The following notification configuration isn't valid because it has overlapping suffixes. If a given string can end with both suffixes, the two suffixes are considered overlapping. A string can end with `jpg` and `pg`. So, the suffixes overlap. The same is true for prefixes. If a given string can begin with both prefixes, the two prefixes are considered overlapping.
 
-Adapted (not in the official docs): the Lambda destination ARNs include the `function:` resource type and the closing `</NotificationConfiguration>` tag is completed.
+Adapted (not in the official docs): the closing `</NotificationConfiguration>` tag is completed.
 
 ```xml
  <NotificationConfiguration>

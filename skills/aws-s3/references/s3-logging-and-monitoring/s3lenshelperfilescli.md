@@ -134,6 +134,8 @@ To attach all Storage Lens groups to your dashboard, update your Storage Lens co
 
 To include only two Storage Lens groups in your Storage Lens dashboard configuration ({{slg-1}} and {{slg-2}}), use the following syntax:
 
+Adapted (not in the official docs): both Storage Lens group ARNs use the dashboard-owning account ID, because Storage Lens groups must be in the same account and home Region as the dashboard.
+
 ```json
 {
   "Id": "{{ExampleS3StorageLensConfiguration}}",
@@ -156,7 +158,7 @@ To include only two Storage Lens groups in your Storage Lens dashboard configura
       "SelectionCriteria": {
         "Include": [
           "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-1}}",
-          "arn:aws:s3:{{us-east-1}}:{{444455556666}}:storage-lens-group/{{slg-2}}"
+          "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-2}}"
         ]
       }
     }
@@ -169,6 +171,8 @@ To include only two Storage Lens groups in your Storage Lens dashboard configura
 ```
 
 To exclude only certain Storage Lens groups from being attached to your dashboard configuration, use the following syntax:
+
+Adapted (not in the official docs): both Storage Lens group ARNs use the dashboard-owning account ID, because Storage Lens groups must be in the same account and home Region as the dashboard.
 
 ```json
 {
@@ -192,7 +196,7 @@ To exclude only certain Storage Lens groups from being attached to your dashboar
       "SelectionCriteria": {
         "Exclude": [
           "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-1}}",
-          "arn:aws:s3:{{us-east-1}}:{{444455556666}}:storage-lens-group/{{slg-2}}"
+          "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-2}}"
         ]
       }
     }
@@ -279,6 +283,7 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file without
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Corrected from the official docs: the `S3BucketDestination.Arn` value was split across lines with a doubled placeholder; it is a single-line ARN `arn:aws:s3:::{{amzn-s3-demo-destination-bucket}}` (S3 bucket ARN format).
 - Corrected from the official docs: the Organizations-level example `config.json` contained `Exclude.Buckets`, which the official comment itself says is not supported for AWS Organizations-level configurations; it was removed. `Buckets` can only be used in account-level configurations.
+- Corrected from the official docs: the Include and Exclude examples listed Storage Lens group ARNs from two different accounts (`111122223333` and `444455556666`); both ARNs now use the dashboard-owning account `{{111122223333}}`, since a Storage Lens group must be in the same account and home Region as the dashboard.
 - Caution: the example `config.json` files contain `//` comments and `{{...}}` placeholders and are not valid JSON as written; remove the comments and replace the placeholders with your own values before use.
 
 ## Related
