@@ -69,27 +69,27 @@ You can use Amazon S3 Storage Lens to collect storage metrics and usage data for
 
 Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_encrypt_permissions.html
 
-   Adapted (not in the official docs): extra whitespace inside the `aws:SourceArn` condition value of the key policy was removed so the ARN matches.
+Adapted (not in the official docs): extra whitespace inside the `aws:SourceArn` condition value of the key policy was removed so the ARN matches.
 
-   ```json
-   {
-       "Sid": "Allow Amazon S3 Storage Lens use of the KMS key",
-        "Effect": "Allow",
-       "Principal": {
-           "Service": "storage-lens.s3.amazonaws.com"
-       },
-       "Action": [
-           "kms:GenerateDataKey"
-       ],
-       "Resource": "*",
-       "Condition": {
-          "StringEquals": {
-              "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:{{source-account-id}}:storage-lens/{{your-dashboard-name}}",
-              "aws:SourceAccount": "{{source-account-id}}"
-           }
+```json
+{
+    "Sid": "Allow Amazon S3 Storage Lens use of the KMS key",
+     "Effect": "Allow",
+    "Principal": {
+        "Service": "storage-lens.s3.amazonaws.com"
+    },
+    "Action": [
+        "kms:GenerateDataKey"
+    ],
+    "Resource": "*",
+    "Condition": {
+       "StringEquals": {
+           "aws:SourceArn": "arn:aws:s3:{{us-east-1}}:{{source-account-id}}:storage-lens/{{your-dashboard-name}}",
+           "aws:SourceAccount": "{{source-account-id}}"
         }
-   }
-   ```
+     }
+}
+```
 
 ## Notes
 
