@@ -51,4 +51,10 @@ jobs:
       # ブランチで gate を回避できる（受容済み残留リスク。Fandhe-AI/actions の
       # ai-review/README.md 参照。第三者の write コラボレーターを迎える場合は外す）。
       skip-branch-prefixes: chore/skills-update-,chore/submodule-update-
-      post-feedback-runner: ubuntu-latest
+      # preflight・post_feedback（post-feedback-runner）と ai-review-gate（gate-runner）は org のセルフホストの軽量ランナー
+      # （public 用。ラベル gha-light-public）で動かす
+      # （GitHub ホステッドの同時実行の枠を空けるため。2026-12-09）。このランナーのグループは public repo 専用で、ワークフロー制限により
+      # actions の ai-review の固定のジョブ（PR のコードを checkout・実行しない）だけが載る。前提は、この repo の PR の作成が
+      # collaborators_only で、グループの許可 repo に入っていること。ホステッドへ戻すときはこの 2 行を消す（actions の既定は public では ubuntu-latest）
+      post-feedback-runner: gha-light-public
+      gate-runner: gha-light-public
