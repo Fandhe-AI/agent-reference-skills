@@ -151,6 +151,8 @@ If object replicas don't appear in the destination bucket after you configure re
 
     Source bucket:
 
+    Adapted (not in the official docs): the line-number prefixes that the source rendering put into this list are removed.
+
     ```json
                 "s3:GetReplicationConfiguration",
                 "s3:ListBucket",
@@ -160,6 +162,8 @@ If object replicas don't appear in the destination bucket after you configure re
     ```
 
     Destination buckets:
+
+    Adapted (not in the official docs): the line-number prefixes that the source rendering put into this list are removed.
 
     ```json
                 "s3:ReplicateObject",

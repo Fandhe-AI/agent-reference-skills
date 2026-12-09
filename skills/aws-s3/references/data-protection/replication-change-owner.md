@@ -185,6 +185,8 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
 
       *JSON*
 
+      Adapted (not in the official docs): `s3:GetObjectVersionTagging` is removed from this destination bucket policy, because it is a source-object action; see Notes.
+
       ```json
       {
           "Version":"2012-10-17",
@@ -259,6 +261,8 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
 
          *JSON*
 
+         Adapted (not in the official docs): `s3:GetObjectVersionTagging` is placed in the source-object statement, because it is a source-object action; see Notes.
+
          ```json
          {
             "Version":"2012-10-17",
@@ -311,6 +315,8 @@ To use the example AWS CLI commands in this procedure, replace the `{{user input
 1. Add a replication configuration to your source bucket.
 
    1. The AWS CLI requires specifying the replication configuration as JSON. Save the following JSON in a file named `{{replication}}.json` in the current directory on your local computer. In the configuration, the `AccessControlTranslation` specifies the change in replica ownership from the source bucket owner to the destination bucket owner.
+
+      Adapted (not in the official docs): the duplicate `Status` key in the replication rule is removed; see Notes.
 
       ```json
       {

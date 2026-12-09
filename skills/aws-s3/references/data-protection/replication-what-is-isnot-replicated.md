@@ -14,7 +14,7 @@ By default, Amazon S3 replicates the following:
 
 - Objects created after you add a replication configuration.
 - Unencrypted objects.
-- Objects encrypted using customer provided keys (SSE-C), objects encrypted at rest under an Amazon S3 managed key (SSE-S3) or a KMS key stored in AWS Key Management Service (SSE-KMS). For more information, see [Replicating encrypted objects (SSE-S3, SSE-KMS, DSSE-KMS, SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html).
+- Objects encrypted at rest under an Amazon S3 managed key (SSE-S3). Objects encrypted with a KMS key stored in AWS Key Management Service (SSE-KMS) are not replicated by default: turn on `SseKmsEncryptedObjects` in the replication configuration and grant the required KMS permissions. For more information, see [Replicating encrypted objects (SSE-S3, SSE-KMS, DSSE-KMS, SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html).
 - Object metadata from the source objects to the replicas. For information about replicating metadata from the replicas to the source objects, see [Replicating metadata changes with replica modification sync](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-for-metadata-changes.html).
 - Only objects in the source bucket for which the bucket owner has permissions to read objects and access control lists (ACLs).
 

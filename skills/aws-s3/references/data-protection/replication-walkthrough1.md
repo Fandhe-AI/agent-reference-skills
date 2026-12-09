@@ -348,17 +348,11 @@ To verify your setup, you test it.
 
         If the source and destination buckets are owned by different accounts, you can add an optional configuration to tell Amazon S3 to change the replica ownership to the destination account. For an example, see [How to change the replica owner](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.html#replication-walkthrough-3).
 
-### Using the AWS SDKs
-
-> [!NOTE]
-> If you want to replicate encrypted objects, you also must grant the necessary AWS Key Management Service (AWS KMS) key permissions. For more information, see [Replicating encrypted objects (SSE-S3, SSE-KMS, DSSE-KMS, SSE-C)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html).
-> To use Object Lock with replication, you must grant two additional permissions on the source S3 bucket in the AWS Identity and Access Management (IAM) role that you use to set up replication. The two additional permissions are `s3:GetObjectRetention` and `s3:GetObjectLegalHold`. If the role has an `s3:Get*` permission statement, that statement satisfies the requirement. For more information, see [Using Object Lock with S3 Replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-managing-replication).
-
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-walkthrough1.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-walkthrough1.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: C#, Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Omitted: the tabs Java and C# (AWS SDK for .NET) of the section "Using the AWS SDKs" and the sentence that introduces them, because of the language decision above.
+- Omitted: the section "Using the AWS SDKs" (only Java and C# (AWS SDK for .NET) tabs, whose only remaining content was a Note that duplicates the Prerequisites), and the sentence that introduces the tabs, because of the language decision above.
 - Corrected from the official docs: the source says "objects **"; the space before the closing bold markers is removed (`objects**`), because the space breaks the emphasis.
 
 ## Related
