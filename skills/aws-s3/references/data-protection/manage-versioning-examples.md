@@ -89,7 +89,7 @@ For more information about enabling versioning using the AWS CLI, see [put-bucke
 
 The following Python code example creates an Amazon S3 bucket, enables it for versioning, and configures a lifecycle that expires noncurrent object versions after 7 days.
 
-Adapted (not in the official docs): when the bucket already exists the function now stops instead of reusing it, because `LifecycleConfiguration().put` replaces the whole lifecycle configuration of an existing bucket.
+Adapted (not in the official docs): when the bucket already exists the function now stops instead of reusing it, because `LifecycleConfiguration().put` replaces the whole lifecycle configuration of an existing bucket. It also omits `CreateBucketConfiguration` in `us-east-1`, where passing a `LocationConstraint` fails with `InvalidLocationConstraint`.
 
 ```Python
 def create_versioned_bucket(bucket_name, prefix):
@@ -109,12 +109,14 @@ def create_versioned_bucket(bucket_name, prefix):
     :return: The newly created bucket.
     """
     try:
-        bucket = s3.create_bucket(
-            Bucket=bucket_name,
-            CreateBucketConfiguration={
-                "LocationConstraint": s3.meta.client.meta.region_name
-            },
-        )
+        region = s3.meta.client.meta.region_name
+        if region == "us-east-1":
+            bucket = s3.create_bucket(Bucket=bucket_name)
+        else:
+            bucket = s3.create_bucket(
+                Bucket=bucket_name,
+                CreateBucketConfiguration={"LocationConstraint": region},
+            )
         logger.info("Created bucket %s.", bucket.name)
     except ClientError as error:
         if error.response["Error"]["Code"] == "BucketAlreadyOwnedByYou":
@@ -167,7 +169,7 @@ def create_versioned_bucket(bucket_name, prefix):
 
 ## Notes
 
-- Adapted from the official docs: the Python example reused an existing bucket on `BucketAlreadyOwnedByYou` and then overwrote its lifecycle configuration; it now re-raises the error.
+- Adapted from the official docs: the Python example reused an existing bucket on `BucketAlreadyOwnedByYou` and then overwrote its lifecycle configuration; it now re-raises the error. `CreateBucketConfiguration` is also omitted in `us-east-1`, where a `LocationConstraint` is rejected with `InvalidLocationConstraint`.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: .NET, Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Omitted: the paragraph that introduces the SDK examples ("The following examples enable versioning on a bucket and then retrieve versioning status using the AWS SDK for Java and the AWS SDK for .NET. ..."), because it names only the two dropped SDK languages; the Python example that remains creates a bucket, enables versioning and configures a lifecycle.
