@@ -130,6 +130,7 @@ To include all three prefixes in your rule, specify `<Prefix>sales</Prefix>` in 
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-lifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the steps described under emptying a bucket with lifecycle rules permanently delete objects, and the source states that objects permanently deleted by S3 Lifecycle cannot be recovered.
+- Source inconsistency: the NOTE near the top of the source says that Amazon S3 doesn't transition objects smaller than 128 KB from S3 Standard or S3 Standard-IA to S3 Intelligent-Tiering, S3 Standard-IA, or S3 One Zone-IA, while the constraints list later on the same page says "By default, objects smaller than 128 KB won't transition to any storage class." The "Lifecycle configuration examples" page of the same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html, retrieved 2026-12-02) states that, starting September 2024, the default behavior prevents objects smaller than 128 KB from being transitioned to any storage class, and that the default can be changed with the `x-amz-transition-default-minimum-object-size` header or overridden with custom size filters. The source text is kept as is.
 
 ## Related
 
