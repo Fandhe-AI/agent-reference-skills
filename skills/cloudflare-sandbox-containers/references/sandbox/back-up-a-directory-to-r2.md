@@ -24,6 +24,45 @@ RUN mkdir /workspace
 CMD ["sleep", "infinity"]
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		workspace: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			BACKUPS: bindings.r2({ name: "sandbox-backups" }),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ```jsonc
 {
 	"compatibility_flags": ["nodejs_compat"],

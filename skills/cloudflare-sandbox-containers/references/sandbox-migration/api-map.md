@@ -158,7 +158,7 @@ Kind values: Native (call `container` or a platform API directly), Package (a cl
 | `prefix`, `readOnly`, `s3fsOptions` | Package | — | `keyPrefix` (no leading `/`), `access` (required), `s3fsOptions` (object). |
 | `credentials`, `R2_*` and `AWS_*` variables | Package | — | `source.credentials`; not read from the environment. |
 | `credentialProxy`, `provider` | Removed | — | Not needed. |
-| `localBucket` | Package | — | `S3Mount` under `wrangler dev` with a local S3-compatible server (Wrangler 4.137.0 or later). |
+| `localBucket` | Package | — | `S3Mount` under `cf dev` or `wrangler dev` with a local S3-compatible server (Wrangler requires 4.137.0 or later). |
 | `unmountBucket()` | Package | — | `S3Mount.unmount()`; throws `S3_MOUNT_BUSY` while a process uses the path. |
 | `BucketMountError`, `BucketUnmountError`, `InvalidMountConfigError`, `MissingCredentialsError`, `S3FSMountError` | Package | — | `SandboxS3MountError`; an invalid request throws `TypeError`. |
 | `createBackup()`, `restoreBackup()` | Package | — | `DirectoryBackup` `backup()` and `restore()`; whole filesystem: `container.snapshotContainer()`. |
@@ -186,7 +186,7 @@ Kind values: Native (call `container` or a platform API directly), Package (a cl
 | `@cloudflare/sandbox/bridge`, `bridge()`, `resolveWorkspacePath()`, `shellQuote()`, `BridgeConfig`, `BridgeEnv`, `WorkerHandlers` | Pattern | — | Your own Worker routes. |
 | `WarmPool`, `WarmPoolConfig`, `PoolStats` | Removed | — | Start each sandbox when a request needs it. |
 | `cloudflare/sandbox`, `-python`, `-opencode`, `-musl` images | Removed | — | Your own `linux/amd64` image; copy `sandbox-shim` for `Files`, `S3Mount`, `DirectoryBackup`. |
-| `docker:dind-rootless` with `USER root` | Pattern | — | `docker:dind` with `--ip-forward=false`. |
+| `docker:dind-rootless` with `USER root` | Pattern | — | `docker:dind` with default bridge networking. |
 | `ContainerUnavailableError`, `OperationInterruptedError`, `RPCTransportError`, `SessionTerminatedError` | Removed | — | Native errors from `container`. |
 | `ProcessExitedBeforeReadyError`, `ProcessReadyTimeoutError` | Pattern | — | The results of your readiness check. |
 | `isPlatformTransientError()`, `isDurableObjectCodeUpdateReset()` | Removed | — | `error.retryable` and `error.overloaded`. |

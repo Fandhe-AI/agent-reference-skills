@@ -104,11 +104,23 @@ export class MySandbox extends DurableObject<Env> {
 }
 ```
 
-Deploy for an in-place switch (cannot be undone; run from your project directory):
+Deploy for an in-place switch when no long-running commands are active (cannot be undone: rolling back to a 0.12 version either fails or deploys 0.12 code that cannot start containers; run from your project directory). If your Wrangler configuration declares the sandbox class in `exports`, deploy directly:
+
+```
+npx wrangler deploy
+```
+
+Otherwise, upload the 1.0 version first so Wrangler builds the 1.0 image and creates the new container application without changing traffic, then deploy that version at 100%:
 
 ```
 npx wrangler versions upload
 npx wrangler versions deploy <VERSION_ID>@100% -y
+```
+
+With the Cloudflare CLI, deploy the Worker and create the new container application:
+
+```sh
+cf deploy
 ```
 
 Clean up the old container application afterwards:
@@ -158,7 +170,7 @@ Two paths:
 - Switch effects on live sandboxes (in-place): old containers keep running in the old application and for a short time your Durable Object still reports `running: true` with `exec()`/`getTcpPort()` reaching the 0.12 container; files stay in old containers; running commands end (non-streamed calls fail with HTTP 500, streamed output stops with HTTP 200 and no error); WebSockets go silent without a close frame; pending alarms call your 1.0 `alarm()` once per active sandbox (make it check its own state; a handler that throws is retried with backoff, and a class without `alarm()` logs one internal error per alarm); `schedule()` callbacks never run (use `ctx.storage.setAlarm()`); 0.12 storage keys `portTokens`, `tunnels`, `tunnels:meta`, `OUTBOUND_CONFIGURATION` remain.
 - Process for in-place: save needed files with 0.12 `createBackup()` beforehand; prepare clients to reconnect; rehearse on a staging Worker with its own Worker `name` and container `name`s (the `--name` option of `wrangler deploy` does not rename container applications); `wrangler versions upload` (builds the image and creates the container application, no traffic change) then `wrangler versions deploy <VERSION_ID>@100% -y` when no long commands run. Gradual deployments cannot mix the two versions (Wrangler rejects with "All Worker Versions in a multi-version deployment must declare identical Durable Object-managed Container applications."). After a `wrangler rollback` 0.12 code cannot start containers.
 - Verify: send a command and a file read; wait a few minutes first since requests can still reach the 0.12 container briefly; `wrangler containers list` shows the new application and the old one (named from Worker and class, such as `my-worker-sandbox`). The old application keeps running and billing until `wrangler containers delete` (this stops its containers and deletes their files; Durable Objects and storage stay). Delete other storage keys by name; do not call `deleteAll()`.
-- Side by side: install both packages (`npm i @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.10`, change 0.12 imports to `sandbox-0x`), add `isRunning()` and `exportStorage()` methods to a `Sandbox` subclass, create `Dockerfile.v1`, add a second `containers` entry (`SandboxV1`, own `name`, `durable_object` policy), binding and `new_sqlite_classes` migration (or an `exports` entry), then `moveFrom0x(name)` on the 1.0 class copies 0.12 storage and `/workspace` (tar, base64, one RPC message limited to 32 MiB; larger workspaces use a backup) once per name and stores `moved`; route every request through `sandboxFor(env, name)`. The method uses 0.12 `stop()` not `destroy()` (destroy deletes preview tokens and named tunnels). Send no other requests to the 0.12 class for a sandbox while it moves. Keep 0.12 exports, variables and secrets (such as `ContainerProxy`, `SANDBOX_TRANSPORT`, `R2_ACCESS_KEY_ID`) until the 0.12 class is deleted. If `getSandbox()` used `normalizeId: true`, lowercase the name before `sandboxFor()`.
+- Side by side: install both packages (`npm i @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.14`, change 0.12 imports to `sandbox-0x`), add `isRunning()` and `exportStorage()` methods to a `Sandbox` subclass, create `Dockerfile.v1`, add a second `containers` entry (`SandboxV1`, own `name`, `durable_object` policy), binding and `new_sqlite_classes` migration (or an `exports` entry), then `moveFrom0x(name)` on the 1.0 class copies 0.12 storage and `/workspace` (tar, base64, one RPC message limited to 32 MiB; larger workspaces use a backup) once per name and stores `moved`; route every request through `sandboxFor(env, name)`. The method uses 0.12 `stop()` not `destroy()` (destroy deletes preview tokens and named tunnels). Send no other requests to the 0.12 class for a sandbox while it moves. Keep 0.12 exports, variables and secrets (such as `ContainerProxy`, `SANDBOX_TRANSPORT`, `R2_ACCESS_KEY_ID`) until the 0.12 class is deleted. If `getSandbox()` used `normalizeId: true`, lowercase the name before `sandboxFor()`.
 - Delete the 0.12 class last: move remaining sandboxes (a Worker cannot list Durable Objects), remove 0.12 code, remove the `Sandbox` container and binding and add `{ "deleted_classes": ["Sandbox"], "tag": "v3" }` (or `state = "deleted"` with `exports`). This permanently deletes that class's Durable Objects and storage, including 0.12 backup handles; with `migrations` Wrangler refuses a rollback past it, with `exports` a rollback deploys and calls fail with `Durable Object Namespace was deleted`. Then `npm uninstall sandbox-0x`, `wrangler types`, `wrangler deploy`, and delete the old container application as above.
 - The container-side rules (policy, snapshots, `exec()`) are documented in the containers/ category of this skill: scheduling-policy.md, durable-object-container.md.
 

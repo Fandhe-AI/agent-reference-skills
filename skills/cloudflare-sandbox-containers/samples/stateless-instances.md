@@ -8,6 +8,39 @@ Distribute HTTP requests across three named Container instances, each started by
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const backend = defineContainer({
+	name: "stateless-backend",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "stateless-containers",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		exports: {
+			Backend: exports.durableObject({
+				storage: "sqlite",
+				container: backend,
+			}),
+		},
+	},
+	containers: [backend],
+});
+```
+
 `wrangler.jsonc`:
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.

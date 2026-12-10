@@ -10,6 +10,39 @@ Each user gets a registry Durable Object (`SandboxDirectory`) that records the u
 
 Bindings and exports in `wrangler.jsonc` (with a `migrations` array instead, add a migration with a new `tag` and `"new_sqlite_classes": ["SandboxDirectory"]`):
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+			SandboxDirectory: exports.durableObject({
+				storage: "sqlite",
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ```jsonc
 {
 	"durable_objects": {

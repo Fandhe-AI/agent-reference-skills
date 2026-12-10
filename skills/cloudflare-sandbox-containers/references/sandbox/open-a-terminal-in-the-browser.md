@@ -162,6 +162,41 @@ End a session without a browser (`=` matches the exact session name):
 await container.exec(["tmux", "kill-session", "-t", `=${session}`]);
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		terminal: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ## Notes
 
 - The HTML page (not reproduced above because the source page is about 50 lines; the Worker's `page` placeholder stands for it) loads `@xterm/xterm@6.0.0` and `@xterm/addon-fit@0.11.0` from jsDelivr, opens `new WebSocket(url)` to `<page URL>terminal?session=...&cols=...&rows=...` with `binaryType = "arraybuffer"`, sends keystrokes as binary messages and window sizes as JSON text `{cols, rows}`, and prints the close reason on disconnect. In production install the two npm packages and serve them with Workers static assets. A deployable example: https://github.com/cloudflare/sandbox-sdk/tree/main/examples/terminal-workspace.

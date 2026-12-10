@@ -103,7 +103,7 @@ Errors: `SandboxBackupError` (`code`: `BACKUP_NOT_FOUND`, `BACKUP_INTEGRITY`, `B
 - A backup walks `dir` without following symlinks and does not enter other filesystems (mount points become empty directories). It keeps contents, directories, symlinks, hard links inside `dir`, permission bits, numeric uid/gid, nanosecond mtimes. It does not keep sockets/devices/FIFOs, setuid/setgid bits, xattrs/ACLs/capabilities, sparse holes, or atime. When the image user is root, restore sets saved IDs numerically; otherwise files belong to the image user.
 - One `backup()`/`restore()` runs at a time per container; others wait. `delete()` does not wait. No timeouts or retries; an aborted `signal` rejects without waiting for the helper. After a restore verifies its download it completes the replacement even if aborted. A Durable Object restart during an operation loses the result; an interrupted upload stays in the bucket until an R2 lifecycle rule aborts it.
 - Limit: 16 MiB parts and 10,000 R2 multipart parts, so a compressed backup is at most 160,000 MiB (about 156 GiB); larger fails with `BACKUP_TRANSFER`.
-- Local development: under `wrangler dev`, `restore()` cannot replace a directory that is part of the image (`EXDEV`, directory unchanged); directories created after start, in a volume, or not yet existing work.
+- Local development: under `cf dev` or `wrangler dev`, `restore()` cannot replace a directory that is part of the image (`EXDEV`, directory unchanged); directories created after start, in a volume, or not yet existing work.
 - `interceptOutboundHttp()` / `interceptAllOutboundHttp()` are Containers APIs, in the `containers` category of this skill; R2 is covered by the cloudflare-storage skill.
 
 ## Related

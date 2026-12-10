@@ -91,14 +91,14 @@ export class MySandbox extends DurableObject<Env> {
 }
 ```
 
-Docker-in-Docker image (runs as root with iptables and IP forwarding off; this Dockerfile builds the sandbox image, never runs on the host):
+Docker-in-Docker image (runs as root with the default bridge networking; this Dockerfile builds the sandbox image, never runs on the host):
 
 ```dockerfile
 FROM docker:dind
 
 COPY --from=docker.io/cloudflare/sandbox:1.0.1 /usr/local/bin/sandbox-shim /usr/local/bin/sandbox-shim
 
-ENTRYPOINT ["sh", "-c", "dockerd-entrypoint.sh dockerd --iptables=false --ip6tables=false --ip-forward=false > /var/log/dockerd.log 2>&1 & exec sleep infinity"]
+ENTRYPOINT ["sh", "-c", "dockerd-entrypoint.sh dockerd > /var/log/dockerd.log 2>&1 & exec sleep infinity"]
 ```
 
 ## Options / Props
@@ -114,7 +114,7 @@ ENTRYPOINT ["sh", "-c", "dockerd-entrypoint.sh dockerd --iptables=false --ip6tab
 | `setAllowedHosts()`, `setDeniedHosts()`, `allowHost()`, `denyHost()`, `removeAllowedHost()`, `removeDeniedHost()`, `setOutboundHandler()`, `setOutboundByHost()`, `setOutboundByHosts()`, `removeOutboundByHost()` | 0.x call | — | Methods updating the `OUTBOUND_CONFIGURATION` key and registering the entrypoint again. |
 | `ContainerProxy` | 0.x export | — | Remove from imports and Worker exports. |
 | `gitCheckout()` | 0.x call | — | `clone()` above; pass `--branch` for the `branch` option; image needs Git; allow the Git host in your rules; private repositories: see the sandbox category (clone a private repository). |
-| `docker:dind-rootless` image | 0.x image | — | `docker:dind` with `--ip-forward=false`; keep `enableInternet: true` so Docker can pull; wait for the daemon, run `docker run --rm --network=host ...`. |
+| `docker:dind-rootless` image | 0.x image | — | `docker:dind` with its default bridge networking; keep `enableInternet: true` so Docker can pull; wait for the daemon, then run `docker run --rm ...` (no `--network=host`). |
 | `@cloudflare/sandbox/opencode` | 0.x subpath | — | Start `opencode serve` and use an OpenCode SDK client; `proxyToOpencode()` becomes `fetch()` in your Durable Object forwarding to the server port. |
 | `@cloudflare/sandbox/openai` | 0.x subpath | — | Your own `Shell` and `Editor`; `ShellResult` and `ApplyPatchResult` from `@openai/agents`. |
 | `@cloudflare/sandbox/bridge` | 0.x subpath | — | No bridge: add a Worker route per call and check the bearer token in your Worker. |
@@ -127,7 +127,7 @@ ENTRYPOINT ["sh", "-c", "dockerd-entrypoint.sh dockerd --iptables=false --ip6tab
 - Adapted from the official docs: the `clone()` replacement passed `url` and `dir` to `git clone` unchecked; the snippet rejects non-`https:` URLs and directories outside `/workspace/`. The `--` separator already stops option injection.
 - Security: the example handler sets an `Authorization` header from `env.API_TOKEN` only for the hostnames mapped to it (`api.example.com`); keep the secret in a Worker secret, never in the container. Keep `ENABLE_INTERNET` false unless needed; `cloudflared` requires `true`, which also lets code in the sandbox reach the Internet.
 - `WarmPool` is not needed: the cited benchmark median is 648 ms with the Durable Object policy; call `start()` for a sandbox a user is about to use instead of keeping a pool (each started sandbox is billed while it waits). Clients written for the bridge API (for example `CloudflareSandboxClient` in the OpenAI Agents SDK for Python) work only with a 0.x bridge Worker.
-- Docker-in-Docker on 1.0: the 0.x rootless setup's daemon exits with `failed to set IP forwarding ... read-only file system`; the daemon logs to `/var/log` because `docker:dind` mounts an empty `/tmp`; `sandbox-shim` is statically linked so it runs on Alpine. Compare containers/faq.md for the generic Docker-in-Docker guidance.
+- Docker-in-Docker on 1.0: the 0.12 setup used `docker:dind-rootless` with `USER root` and the musl build of the sandbox server; use `docker:dind` with its default bridge networking instead. The `docker:dind` entrypoint can mount a new filesystem over `/tmp`, so the daemon logs to `/var/log` because `docker:dind` mounts an empty `/tmp`; `sandbox-shim` is statically linked so it runs on Alpine. Compare containers/faq.md for the generic Docker-in-Docker guidance.
 - The OpenCode, OpenAI shell/editor and bridge replacements are summarized only; read the official page https://developers.cloudflare.com/sandbox/sdk/migrate/other-features/ for their code. Not covered by this skill: the Sandbox SDK 0.x reference (https://developers.cloudflare.com/sandbox/sdk/).
 
 ## Related

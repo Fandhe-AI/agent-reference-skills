@@ -8,6 +8,45 @@ Start a Container that mounts an R2 bucket read-only with FUSE (tigrisfs), lists
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const fuseDemo = defineContainer({
+	name: "r2-fuse-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "r2-fuse-container",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		env: {
+			R2_BUCKET_NAME: bindings.text("<BUCKET_NAME>"),
+			R2_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+			AWS_ACCESS_KEY_ID: bindings.secret(),
+			AWS_SECRET_ACCESS_KEY: bindings.secret(),
+		},
+		exports: {
+			FUSEDemo: exports.durableObject({
+				storage: "sqlite",
+				container: fuseDemo,
+			}),
+		},
+	},
+	containers: [fuseDemo],
+});
+```
+
 `wrangler.jsonc` (replace the bucket name and account ID; use R2 API credentials with Object Read access scoped to that bucket):
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -200,6 +239,7 @@ curl -X POST http://localhost:8787/run -H "Authorization: Bearer ${RUN_TOKEN}"
 - `enableInternet: true` is required so tigrisfs can reach the R2 endpoint. A mount failure makes `monitor()` reject.
 - A path inside the mount (for example `/mnt/r2/datasets`) does not restrict the credentials to that prefix. To write, remove `-o ro`, use Object Read and Write credentials, and unmount cleanly before the container exits.
 - Concurrent calls share the active task; a later call starts a new run.
+- If your container only needs to read R2 objects over HTTP, use a Worker with an R2 binding (see workers-connections.md) instead of mounting the bucket. With the Cloudflare CLI, upload `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from an uncommitted `.env` or JSON secrets file with `cf deploy --secrets-file .dev.vars` (or `cf workers secrets update` on an already-deployed Worker).
 
 ## Related
 

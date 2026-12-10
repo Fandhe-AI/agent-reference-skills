@@ -8,6 +8,45 @@ Serve a static frontend with Workers Static Assets and route `/api` requests to 
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const backend = defineContainer({
+	name: "frontend-backend",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "static-frontend-container-backend",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		assets: {
+			runWorkerFirst: ["/api", "/api/*"],
+		},
+		env: {
+			ASSETS: bindings.assets(),
+		},
+		exports: {
+			Backend: exports.durableObject({
+				storage: "sqlite",
+				container: backend,
+			}),
+		},
+	},
+	containers: [backend],
+});
+```
+
 `wrangler.jsonc` (assets are served first except for `/api` paths, which run the Worker):
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -204,6 +243,7 @@ npx wrangler dev
 - The instance names come from the Worker, never from the request. Keep it that way if you adapt the routing.
 - The Go handler sends `Access-Control-Allow-Origin: *` as in the official example; the frontend here is same-origin, so you can drop the header.
 - `enableInternet: false` keeps the container from reaching the Internet; the container only answers requests forwarded by its Durable Object.
+- `cf` projects: in Vite-based `cf` projects, files in `public/` are served as static assets without setting an `assets.directory` field in `cloudflare.config.ts`. Local development: `cf dev`.
 
 ## Related
 

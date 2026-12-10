@@ -10,6 +10,27 @@ POST JavaScript to a Worker and read `{"result":["Ada"]}`. The Worker runs the c
 
 Create the project with `npm create cloudflare@latest -- sandbox-dynamic-worker --category=hello-world --type=hello-world --lang=ts --no-deploy`, then add a Worker Loader binding in `wrangler.jsonc` and run `npx wrangler types`:
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-dynamic-worker",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		env: {
+			LOADER: bindings.workerLoader(),
+		},
+	},
+});
+```
+
 ```jsonc
 {
 	"$schema": "node_modules/wrangler/config-schema.json",

@@ -8,6 +8,39 @@ Forward WebSocket upgrade requests through a Durable Object to an echo server ru
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "websocket-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "websocket-container",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 `wrangler.jsonc`:
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.

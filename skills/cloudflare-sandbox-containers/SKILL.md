@@ -2,9 +2,9 @@
 name: cloudflare-sandbox-containers
 description: >
   Cloudflare Sandbox SDK 1.0 / Containers (Durable Object から起動するコンテナ) の
-  リファレンス。@cloudflare/sandbox、ctx.container、exec / processes / files / preview URLs / terminals / code interpreter、
-  旧 Container class (defaultPort / sleepAfter / getContainer)、
-  instance types、wrangler containers、Sandbox SDK 0.x → 1.0 migration。
+  リファレンス。@cloudflare/sandbox、ctx.container、exec / snapshots / processes / files / previews / terminals、
+  cloudflare.config.ts (cf CLI) / wrangler containers、受信 TCP・gRPC、旧 Container class、
+  instance types、Sandbox SDK 0.x → 1.0 migration。
   Durable Objects は cloudflare-stateful、Wrangler は cloudflare-wrangler、Docker 本体は docker。
 user-invocable: false
 ---
@@ -19,7 +19,9 @@ Cloudflare 開発者プラットフォームの Sandbox SDK（`@cloudflare/sandb
 
 - `@cloudflare/sandbox` 1.0.3（0.x 系の本体は対象外、移行のみ `references/sandbox-migration/` に収録）
 - `@cloudflare/containers` 0.3.7（公式 docs で非推奨。Container class のリファレンスページは 2026-11-09 に公式から削除され、本スキルでは `references/containers/container-class.md` に 2026-11-03 時点の内容を歴史的資料として残す。新規コードと移行先は `ctx.container` の Durable Object Container API）
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `34d908abc615fdf22eeb386b171b9657b9abcf38` と取得日 2026-11-14 で pin（Sandbox 側ページは 2026-11-03 の `d0995b9` から変更なし。`container-class.md` のみ `d0995b9` / 2026-11-03 のまま）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`（2026-12-09 時点の HEAD）と取得日 2026-12-10 で pin。前回 pin は `34d908a` / 2026-11-14 で、2026-12-10 の更新は `src/content/docs/{sandbox,containers}/` の 18 コミット分の差分（mdx）を反映した。`container-class.md` のみ `d0995b9` / 2026-11-03 のまま（公式で削除済みのため据え置き）。`environment-variables.md` と `scaling-and-routing.md` は差分なしのため `34d908a` / 2026-11-14 のまま
+- Cloudflare CLI（npm `cf` 1.0.0、`cloudflare.config.ts` / `cf deploy` / `cf dev` / `cf containers ...`）は公式 docs が Wrangler と並記し始めたため、各ページに `cloudflare.config.ts` の例と `cf` コマンドを併記した。Wrangler 側の記述（`wrangler.jsonc` / `wrangler containers ...`）も残している。`cf` のコマンド詳細（`workers/wrangler/commands/containers` 配下）は cloudflare-wrangler の担当
+- 型定義の照合: `@cloudflare/workers-types` 5.20261208.1 の `ContainerStartupOptions` / `snapshotContainer(options?)` / `ContainerExecOptions` は `durable-object-container.md` と一致（`instance` に `basic`、`enableInternet` は任意）
 
 ## 他スキルとの使い分け
 
@@ -109,6 +111,7 @@ skills/cloudflare-sandbox-containers/
       plan-and-move.md
   samples/
     README.md
+    bidirectional-grpc.md
     call-authenticated-api-from-sandbox.md
     container-backend.md
     cron-container.md
@@ -144,11 +147,11 @@ skills/cloudflare-sandbox-containers/
 | サンドボックスでコマンド実行・出力ストリーミング・バックグラウンドプロセスを扱いたい | sandbox | [references/sandbox/README.md](references/sandbox/README.md) |
 | ファイル操作・R2 マウント・ディレクトリのバックアップ / 復元をしたい | sandbox | [references/sandbox/README.md](references/sandbox/README.md) |
 | プレビュー URL・ブラウザーターミナル・コードインタープリターを構築したい | sandbox | [references/sandbox/README.md](references/sandbox/README.md) |
-| Claude Code / Codex / OpenCode / Pi などをサンドボックス内で動かしたい | sandbox | [references/sandbox/README.md](references/sandbox/README.md) |
+| Claude Code / Codex / OpenCode / Pi / Gemini API managed agents などをサンドボックス内で動かしたい | sandbox | [references/sandbox/README.md](references/sandbox/README.md) |
 | Durable Object から `ctx.container` でコンテナを起動・制御したい（Container class からの移行含む。旧 Container class の資料は歴史的扱い） | containers | [references/containers/README.md](references/containers/README.md) |
 | Containers のデプロイ・イメージ管理・instance types・スケーリングを設定したい | containers | [references/containers/README.md](references/containers/README.md) |
 | コンテナの環境変数・外向き通信・ローカル開発・SSH・スナップショットを扱いたい | containers | [references/containers/README.md](references/containers/README.md) |
 | Containers の制限・料金・FAQ を確認したい | containers | [references/containers/README.md](references/containers/README.md) |
 | Sandbox SDK 0.x から 1.0 への移行手順・API 対応表を知りたい | sandbox-migration | [references/sandbox-migration/README.md](references/sandbox-migration/README.md) |
-| 典型的な使い方を知りたい（Container バックエンド・cron・WebSocket・サンドボックスでのテスト実行） | samples | [samples/README.md](samples/README.md) |
-| インストール・CLI コマンド（wrangler containers、デプロイ、イメージ、運用）を知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| 典型的な使い方を知りたい（Container バックエンド・cron・WebSocket・受信 TCP / gRPC・サンドボックスでのテスト実行） | samples | [samples/README.md](samples/README.md) |
+| インストール・CLI コマンド（wrangler containers / cf containers、デプロイ、イメージ、スナップショット管理、運用）を知りたい | scripts | [scripts/README.md](scripts/README.md) |

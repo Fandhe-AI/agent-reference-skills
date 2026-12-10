@@ -8,6 +8,40 @@ Run a short container task every two minutes from a Cron Trigger; the task print
 
 ## Signature / Usage
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { defineConfig, defineContainer, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const cronContainer = defineContainer({
+	name: "cron-container",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "cron-container",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
+		exports: {
+			CronContainer: exports.durableObject({
+				storage: "sqlite",
+				container: cronContainer,
+			}),
+		},
+	},
+	containers: [cronContainer],
+});
+```
+
 `wrangler.jsonc`:
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -122,6 +156,7 @@ curl 'http://localhost:8787/__scheduled?cron=*/2+*+*+*+*'
 - All triggers use the same Durable Object. If a run is still active, another trigger waits for it instead of starting a second task. Overlapping runs are not queued and exactly-once execution is not guaranteed; make tasks idempotent when they modify external data.
 - `monitor()` reports completion or failure, not HTTP readiness. Keep the task short enough to finish within the Cron Trigger execution limits.
 - Check the container logs for the scheduled time. After deployment, Cron Triggers invoke the handler automatically.
+- Local test with the Cloudflare CLI: start a Docker-compatible engine, create a project with `cf init`, replace `cloudflare.config.ts` and `src/index.ts`, add the `Dockerfile`, run `cf dev`, and in another terminal trigger the scheduled handler: `curl 'http://localhost:5173/cdn-cgi/local/scheduled?cron=*/2+*+*+*+*'`.
 
 ## Related
 

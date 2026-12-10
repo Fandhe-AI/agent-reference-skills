@@ -15,6 +15,48 @@ npx wrangler secret put WORKER_SECRET
 npx wrangler kv key put --binding DEMO_KV KV_VALUE 'Hello from KV!' --remote
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "container-environment",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "container-environment",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: { enabled: true },
+		env: {
+			ENV_VAR: bindings.text("demo"),
+			WORKER_SECRET: bindings.secret(),
+			DEMO_KV: bindings.kv({ id: "<KV_NAMESPACE_ID>" }),
+			SECRET_STORE: bindings.secretsStoreSecret({
+				storeId: "<STORE_ID>",
+				secretName: "SECRET_STORE_SECRET",
+			}),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 `wrangler.jsonc` (replace `<KV_NAMESPACE_ID>` and `<STORE_ID>` with the IDs from setup):
 
 Adapted (not in the official docs): `main` points to `src/index.js`, the JavaScript file this page creates (the official config says `src/index.ts`). See Notes.
@@ -210,6 +252,39 @@ npx wrangler dev
 
 Non-secret Docker build arguments use `build_vars` on the named image (declare `ARG APP_VERSION` in the Dockerfile):
 
+`cloudflare.config.ts` (Cloudflare CLI; `buildVars` on the named image):
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "container-environment",
+	schedulingPolicy: "durable-object",
+	images: {
+		base: {
+			dockerfile: "./Dockerfile",
+			buildVars: { APP_VERSION: "1.0.0" },
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "container-environment",
+		entrypoint,
+		compatibilityDate: "$today",
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -237,6 +312,7 @@ Non-secret Docker build arguments use `build_vars` on the named image (declare `
 - The local Secrets Store command creates local data only; it does not read or update the deployed secret. Run it with the same store ID and secret name as the configuration.
 - Build arguments do not become runtime environment variables. Keep secrets out of build arguments and container images.
 - Wrangler 4.136.0 or later and a Docker-compatible engine are required for local development.
+- Cloudflare CLI: populate the remote KV key with `cf kv keys put KV_VALUE --namespace-id <KV_NAMESPACE_ID> --body 'Hello from KV!'`, then upload `WORKER_SECRET` from an uncommitted `.env` or JSON secrets file with `cf deploy --secrets-file .dev.vars` (or `cf workers secrets update` on an already-deployed Worker). Declaring `WORKER_SECRET: bindings.secret()` in `cloudflare.config.ts` makes the secret available on `env` in both local development (from `.dev.vars`) and deployed Workers. Store IDs identify stores; they are not store names.
 
 ## Related
 

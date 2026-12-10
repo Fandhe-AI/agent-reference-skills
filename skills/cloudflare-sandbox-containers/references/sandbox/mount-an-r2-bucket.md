@@ -29,6 +29,48 @@ COPY --from=docker.io/cloudflare/sandbox:<VERSION> /usr/local/bin/sandbox-shim /
 CMD ["sleep", "infinity"]
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		artifacts: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		compatibilityFlags: ["nodejs_compat"],
+		observability: {
+			enabled: true,
+		},
+		env: {
+			S3_ENDPOINT: bindings.text("https://<ACCOUNT_ID>.r2.cloudflarestorage.com"),
+			S3_BUCKET: bindings.text("sandbox-artifacts"),
+			S3_ACCESS_KEY_ID: bindings.secret(),
+			S3_SECRET_ACCESS_KEY: bindings.secret(),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ```jsonc
 {
 	"compatibility_flags": ["nodejs_compat"],

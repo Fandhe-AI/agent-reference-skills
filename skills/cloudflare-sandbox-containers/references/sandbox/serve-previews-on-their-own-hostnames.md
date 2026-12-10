@@ -79,6 +79,86 @@ Under a subdomain of a domain you already use (record `*.previews` instead of `*
 }
 ```
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		workersDev: true,
+		triggers: [
+			triggers.fetch({
+				pattern: "*.example-previews.com/*",
+				zone: "example-previews.com",
+			}),
+		],
+		env: {
+			PREVIEW_DOMAIN: bindings.text("example-previews.com"),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
+Under a subdomain of a domain you already use (record `*.previews` instead of `*`), `cloudflare.config.ts`:
+
+```ts
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		workersDev: true,
+		triggers: [
+			triggers.fetch({
+				pattern: "*.previews.example.com/*",
+				zone: "example.com",
+			}),
+		],
+		env: {
+			PREVIEW_DOMAIN: bindings.text("previews.example.com"),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ## Notes
 
 - Adapted from the official docs: the official route forwards `new Request(url, request)`, which copies the visitor's `Cookie` and `Authorization` headers to the preview server. The three `headers.delete()` lines were added so credentials (including those added by an authentication layer, such as an access-gateway token header, which you should delete the same way) are never exposed to untrusted code in the sandbox, matching the preview-a-web-application page.

@@ -22,6 +22,45 @@ CMD ["sleep", "infinity"]
 
 `wrangler.jsonc` (replace `<OWNER>/<REPOSITORY>`; run `npx wrangler types`, then `npx wrangler secret put GITHUB_TOKEN`; use a token with read access to the repository contents only):
 
+`cloudflare.config.ts` (Cloudflare CLI):
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+	name: "sandbox-linux-mycontainer",
+	schedulingPolicy: "durable-object",
+	images: {
+		git: {
+			dockerfile: "./Dockerfile",
+		},
+	},
+});
+
+export default defineConfig({
+	worker: {
+		name: "sandbox-linux",
+		entrypoint,
+		compatibilityDate: "$today",
+		observability: {
+			enabled: true,
+		},
+		env: {
+			REPOSITORY: bindings.text("<OWNER>/<REPOSITORY>"),
+			GITHUB_TOKEN: bindings.secret(),
+		},
+		exports: {
+			MyContainer: exports.durableObject({
+				storage: "sqlite",
+				container: myContainer,
+			}),
+		},
+	},
+	containers: [myContainer],
+});
+```
+
 ```jsonc
 {
 	"vars": {

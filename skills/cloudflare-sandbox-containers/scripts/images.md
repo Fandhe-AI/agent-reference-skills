@@ -14,6 +14,12 @@ Build, push, list, and delete images, and configure authentication for private r
 npx wrangler containers build -p -t <TAG> .
 ```
 
+With the Cloudflare CLI:
+
+```sh
+cf containers build . --tag <TAG> --push
+```
+
 Set the printed registry URI (`registry.cloudflare.com/<YOUR_ACCOUNT_ID>/<IMAGE>:<TAG>`) as `image` in the Wrangler configuration.
 
 ### Push an image from another registry to the Cloudflare Registry
@@ -22,6 +28,10 @@ Set the printed registry URI (`registry.cloudflare.com/<YOUR_ACCOUNT_ID>/<IMAGE>
 docker pull <PUBLIC_IMAGE>
 docker tag <PUBLIC_IMAGE> <IMAGE>:<TAG>
 npx wrangler containers push <IMAGE>:<TAG>
+```
+
+```sh
+cf containers push --tag <IMAGE>:<TAG>
 ```
 
 With the `durable_object` scheduling policy, external registries cannot be referenced directly, so this procedure is required.
@@ -40,10 +50,18 @@ Use the line starting with `registry.cloudflare.com/` as the `image` of a named 
 npx wrangler containers images list
 ```
 
+```sh
+cf containers images list
+```
+
 ### Delete an image
 
 ```sh
 npx wrangler containers images delete <IMAGE>:<TAG>
+```
+
+```sh
+cf containers images delete <IMAGE>:<TAG>
 ```
 
 > **Warning**: Rolling the Worker back to an earlier version that uses a deleted image results in an error.
@@ -101,6 +119,8 @@ npx wrangler containers registries configure <REGION>-docker.pkg.dev --gar-email
 ```
 
 ## Notes
+
+- With the Cloudflare CLI, private registries are registered with `cf containers registries create --domain <DOMAIN> --kind <DockerHub|ECR|GAR> --auth-public-credential <PUBLIC_CREDENTIAL> --auth-private-credential-store-id <STORE_ID> --auth-private-credential-secret-name <SECRET_NAME>` after storing the credential in Secrets Store with the `containers` scope (`cf secrets-store secrets create <STORE_ID> --body "$(cat '<SECRET_FILE>.json')"`); see image-management.md. The `durable_object` policy does not use these credentials.
 
 - Use read-only registry credentials and pass secrets on stdin or through the environment, never as command arguments.
 - `containers images delete` is destructive; confirm the tag first.
