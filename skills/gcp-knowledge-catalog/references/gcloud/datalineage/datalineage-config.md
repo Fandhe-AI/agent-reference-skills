@@ -33,13 +33,11 @@ EXAMPLES
 
     To describe the configuration for the folder FOLDER_ID, run:
 
-        $ gcloud datalineage config describe --folder=FOLDER_ID \
-            --project=PROJECT_ID
+        $ gcloud datalineage config describe --folder=FOLDER_ID
 
     To describe the configuration for the organization ORGANIZATION_ID, run:
 
-        $ gcloud datalineage config describe --organization=ORGANIZATION_ID \
-            --project=PROJECT_ID
+        $ gcloud datalineage config describe --organization=ORGANIZATION_ID
 
 FLAGS
      At most one of these can be specified:
@@ -90,7 +88,7 @@ EXAMPLES
         $ gcloud datalineage config update --config=my_config.json \
             --project=PROJECT_ID
 
-    To update the configuration for the project ``my-project`` using an inline
+    To update the configuration for the project ``PROJECT_ID`` using an inline
     JSON string, run:
 
         $ gcloud datalineage config update --project=PROJECT_ID \

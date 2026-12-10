@@ -170,7 +170,7 @@ DESCRIPTION
 
 EXAMPLES
     To delete a lineage event with ID 'LINEAGE_EVENT_ID' under run 'RUN_ID', process
-    'my-process' in location 'us-central1', run:
+    'PROCESS_ID' in location 'us-central1', run:
 
         $ gcloud datalineage lineage-events delete LINEAGE_EVENT_ID --run=RUN_ID \
           --process=PROCESS_ID --location=us-central1 \
