@@ -884,7 +884,7 @@ SYNOPSIS
 
 ### gcloud alpha kms keyrings config export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` examples name the target project with the `PROJECT_ID` placeholder and add `--location=us-central1` where the short name needs it; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -900,17 +900,20 @@ EXAMPLES
     To export the configuration for a key ring, run:
 
         $ gcloud alpha kms keyrings config export my-key-ring \
+            --location=us-central1 \
             --project=PROJECT_ID
 
     To export the configuration for a key ring to a file, run:
 
         $ gcloud alpha kms keyrings config export my-key-ring \
+            --location=us-central1 \
             --path=/path/to/dir/ \
             --project=PROJECT_ID
 
     To export the configuration for a key ring in Terraform HCL format, run:
 
         $ gcloud alpha kms keyrings config export my-key-ring \
+            --location=us-central1 \
             --resource-format=terraform \
             --project=PROJECT_ID
 

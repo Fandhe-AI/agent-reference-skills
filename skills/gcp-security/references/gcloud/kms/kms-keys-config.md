@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha kms keys config export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `export` examples name the target project with the `PROJECT_ID` placeholder and add `--keyring` / `--location` (`my-key-ring`, `us-central1`) where the short name needs them; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -27,17 +27,23 @@ EXAMPLES
     To export the configuration for a crypto key, run:
 
         $ gcloud alpha kms keys config export my-crypto-key \
+            --keyring=my-key-ring \
+            --location=us-central1 \
             --project=PROJECT_ID
 
     To export the configuration for a crypto key to a file, run:
 
         $ gcloud alpha kms keys config export my-crypto-key \
+            --keyring=my-key-ring \
+            --location=us-central1 \
             --path=/path/to/dir/ \
             --project=PROJECT_ID
 
     To export the configuration for a crypto key in Terraform HCL format, run:
 
         $ gcloud alpha kms keys config export my-crypto-key \
+            --keyring=my-key-ring \
+            --location=us-central1 \
             --resource-format=terraform \
             --project=PROJECT_ID
 
