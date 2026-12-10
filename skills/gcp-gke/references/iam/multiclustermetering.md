@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/multiclustermet
 
 ## Signature / Usage
 
-Predefined roles of `multiclustermetering` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `multiclustermetering` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Multi-cluster metering Service Agent (`roles/multiclustermetering.serviceAgent`)
 
-- Gives the Multi-cluster metering service agent access to CloudPlatform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Multi-cluster metering service agent access to CloudPlatform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (11): `gkehub.features.get`, `gkehub.gateway.delete`, `gkehub.gateway.generateCredentials`, `gkehub.gateway.get`, `gkehub.gateway.patch`, `gkehub.gateway.post`, `gkehub.gateway.put`, `gkehub.locations.get`, `gkehub.locations.list`, `gkehub.memberships.get`, `gkehub.memberships.list`
 
 ### Example: inspect a role

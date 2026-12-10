@@ -6,13 +6,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/gkedataplaneman
 
 ## Signature / Usage
 
-Predefined roles of `gkedataplanemanagement` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `gkedataplanemanagement` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it.
 
 ### Roles
 
 #### Warp Run Service Agent (`roles/gkedataplanemanagement.warpRunServiceAgent`)
 
-- Gives the Warp Run service agent access to Cloud Platform resources. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives the Warp Run service agent access to Cloud Platform resources.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (2): `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 ### Example: inspect a role
