@@ -213,7 +213,7 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 
 ### Migration (v0.23 -> v1.0)
 
-- Built-in keys and same-named entries: earlier releases sent the built-in's env key (for example `DEEPSEEK_API_KEY`) to a key-less `providers.deepseek` entry on any address; now that key stays on the built-in's own host. If such an entry now gets `401`, add `key_env: DEEPSEEK_API_KEY` (your provider's variable) to the entry; Hermes logs one warning per entry naming the remedy. Pooled keys added before addresses were recorded belong to the built-in's own address; to use one on the entry's host, re-add it with `hermes auth add <name>` while the entry is configured.
+- Built-in keys and same-named entries: earlier releases sent the built-in's env key (for example `DEEPSEEK_API_KEY`) to a key-less `providers.deepseek` entry on any address; now that key stays on the built-in's own host. If such an entry now gets `401`, add `key_env: DEEPSEEK_API_KEY` (your provider's variable) to the entry; Hermes logs one warning per entry naming the remedy. Pooled keys added before addresses were recorded belong to the built-in's own address; to use one on the entry's host, re-add it with `hermes auth add custom:<name>` while the entry is configured (a bare `hermes auth add <name>` targets the built-in provider's pool; see credential-pools.md).
 - Google: consumer Gemini plans had no sign-in path in v0.23; Google AI Ultra sign-in is new.
 - Qwen OAuth free tier discontinued (see above).
 

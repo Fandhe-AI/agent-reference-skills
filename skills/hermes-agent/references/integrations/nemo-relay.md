@@ -153,7 +153,7 @@ hermes migrate relay --all-profiles
 
 ## Notes
 
-- NeMo Relay is not the same as [Hermes Relay](../user-guide/messaging/relay.md) (connects a Hermes gateway to messaging platforms).
+- NeMo Relay is not the same as [Hermes Relay](../messaging/relay.md) (connects a Hermes gateway to messaging platforms).
 - Hermes uses `nemo-relay>=0.11,<0.12`, installed on Python 3.14 for macOS (Apple silicon), Linux (glibc and musl, x86_64 or ARM64) and Windows (x86_64 or ARM64). Intel Macs and Android/Termux are not supported; a missing Relay binding does not prevent Hermes from running, but recording and middleware are unavailable.
 - Relay records work passing through the `AIAgent` conversation path (CLI, TUI, Desktop, dashboard, ACP, messaging gateway, API server, scheduled and batch jobs, the Python library). Trace names include `hermes.session`, `hermes.turn`, `hermes.logical_llm_call` (with a child per provider attempt, such as `openai.chat_completions`) and tool scopes such as `terminal`. Slash commands, message delivery, voice transcription and scheduler bookkeeping are not recorded; an external MCP server call records only the Hermes-level request and result.
 - Relay plugins are separate from Hermes plugins: configure them in Relay's `plugins.toml`, not with `hermes plugins enable`. Observability redaction changes exported copies only, and does not sanitize response-cache contents.
