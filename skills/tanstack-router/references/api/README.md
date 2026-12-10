@@ -37,12 +37,14 @@ React Router (`react-router`) の同名フック・コンポーネント（`useN
 | MatchRouteOptions | Options used when matching a route. | [match-route-options.md](./match-route-options.md) |
 | Navigate | Navigates to a new location when rendered. Handles changes to pathname, search params, hash, and location state. | [navigate.md](./navigate.md) |
 | NavigateOptions | Options accepted by `navigate`, `useNavigate`, and the `Navigate` component. Extends `ToOptions` (`to`, `params`, `search`, `hash`, `from`). | [navigate-options.md](./navigate-options.md) |
+| no-unselected-router-state | Requires `select` on React router state hooks (`useRouterState`, `useMatches`, `useChildMatches`, `useParentMatches`) to avoid unnecessary re-renders. | [no-unselected-router-state.md](./no-unselected-router-state.md) |
 | notFound | Returns a new `NotFoundError` object that can be returned or thrown from a route's `beforeLoad` or `loader` to trigger the `notFoundComponent`. | [not-found.md](./not-found.md) |
 | NotFoundComponent | Component that renders when a not-found error occurs in a route. Typically returns a "page not found" message along with links to go home or navigate to previous pages. | [not-found-component.md](./not-found-component.md) |
 | NotFoundError | Represents a not-found error in TanStack Router. | [not-found-error.md](./not-found-error.md) |
 | Outlet | Renders the next matched child route of a parent route. | [outlet.md](./outlet.md) |
 | ParsedHistoryState | Represents a parsed state object. In addition to `HistoryState`, it contains the index and the unique key of the route. | [parsed-history-state.md](./parsed-history-state.md) |
 | ParsedLocation | Represents a parsed location in TanStack Router: pathname, search params, hash, location state, and route masking information. | [parsed-location.md](./parsed-location.md) |
+| prefer-structural-sharing | Type-aware rule preferring `structuralSharing` on React hooks whose `select` returns a new object or array. | [prefer-structural-sharing.md](./prefer-structural-sharing.md) |
 | TanStack Query Integration | Automates SSR dehydration/hydration and streaming between TanStack Router and TanStack Query, removing the need for manual external data-loading configuration. | [query.md](./query.md) |
 | redirect | Returns a new `Redirect` object that can be returned or thrown from a route's `beforeLoad` or `loader` to trigger a redirect to a new location. | [redirect.md](./redirect.md) |
 | Redirect (type) | Represents a redirect action in TanStack Router. Extends `NavigateOptions`. | [redirect-type.md](./redirect-type.md) |

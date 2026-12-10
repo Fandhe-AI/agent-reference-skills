@@ -25,12 +25,14 @@ useMatches(options?: { select?: (matches: RouteMatch[]) => TSelected; structural
 
 | Name | Type | Description |
 |------|------|-------------|
-| `select` | `(matches: RouteMatch[]) => TSelected` | Transforms the returned matches array; determines re-render via shallow equality |
-| `structuralSharing` | `boolean` | Enables structural sharing for the selected value |
+| `select` | `(matches: RouteMatch[]) => TSelected` | Transforms the returned matches array; in React the result is compared with `===` (after `replaceEqualDeep` when structural sharing is enabled) |
+| `structuralSharing` | `boolean` | Enables structural sharing (`replaceEqualDeep`) for the returned value, with or without `select` |
 
 ## Notes
 
 - To access only parent or child matches, use `useParentMatches` / `useChildMatches` instead (out of scope for this reference set).
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useMatches`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useMatchesHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 

@@ -59,7 +59,7 @@ declare module '@tanstack/react-router' {
 | routeMasks | `RouteMask[]` | — | Route masking configuration |
 | unmaskOnReload | `boolean` | `false` | Auto-remove masks on page reload |
 | notFoundMode | `'root' \| 'fuzzy'` | `'fuzzy'` | Route matching fallback mode |
-| defaultStructuralSharing | `boolean` | `false` | Enable structural sharing optimization |
+| defaultStructuralSharing | `boolean` | `false` | In React, enable structural sharing (`replaceEqualDeep`) by default for hooks supporting `structuralSharing` (with or without `select`); not used by `@tanstack/solid-router` |
 | defaultRemountDeps | `Function` | — | Determines route component remount behavior |
 | Wrap | `Component` | — | Top-level provider component |
 | InnerWrap | `Component` | — | Inner provider with router context access |

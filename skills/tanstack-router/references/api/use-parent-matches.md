@@ -26,6 +26,8 @@ function Component() {
 ## Notes
 
 - Use `useMatch` to get the current match itself.
+- In React, configures whether structural sharing (`replaceEqualDeep`) is enabled for the value returned by `useParentMatches`, both when `select` is provided and when it is omitted.
+- Source: https://tanstack.com/router/latest/docs/api/router/useParentMatchesHook (pinned release-2026-12-05-1858, retrieved 2026-12-10)
 
 ## Related
 
