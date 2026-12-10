@@ -60,8 +60,6 @@ points.zones.matrix:
     home:
 ```
 
-- Source: https://docs.ergogen.xyz/units (ergogen-docs commit `00c7367`, fetched 2026-12-10)
-
 ### Functions
 
 Formulas are mathjs expressions (https://mathjs.org/docs/reference/functions.html), so they can use its functions such as `sqrt` or `max`. Trigonometry uses radians: `sin(90)` gives `0.894`, `sin(90 deg)` gives `1`.
@@ -95,6 +93,8 @@ points:
 ```
 
 Both functions take exactly three positive, finite numbers; otherwise (or if they cannot form a triangle) Ergogen stops with an error. Inside a YAML flow array (`[...]`), quote formulas that contain commas: `shift: ["triangle_asa(75, 30, 75)", 0]`.
+
+- Source: https://docs.ergogen.xyz/units (ergogen-docs commit `00c7367`, fetched 2026-12-10)
 
 ## Related
 

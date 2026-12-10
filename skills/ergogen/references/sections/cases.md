@@ -53,7 +53,7 @@ cases:
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `what` | string | — | Component type: `outline` (import 2D outline onto XY plane) or `case` (reference a previously defined case). |
+| `what` | string | `outline` | Component type: `outline` (import 2D outline onto XY plane) or `case` (reference a previously defined case). |
 | `name` | string | — | Name of the outline or case to use. |
 | `extrude` | number | 1 | Extrusion depth along the Z axis, in mm. Only applies when `what: outline` (not allowed for `what: case`). |
 | `shift` | [x, y, z] | [0, 0, 0] | 3D translation of the part, in mm. Accepts units and formulas (`shift: [1u, 0, 2]`). |
