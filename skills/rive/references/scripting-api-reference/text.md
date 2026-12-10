@@ -60,6 +60,7 @@ Constructor and methods:
 | `append` | `append(text: string, style: TextRunStyle) -> ()` | Appends a styled run. Runs join into one string; a newline starts a paragraph |
 | `clear` | `clear() -> ()` | Removes every run |
 | `draw` | `draw(renderer: Renderer, paint: Paint?) -> ()` | Draws every run with its own paint, or all of them with the given paint |
+| `drawLines` | `drawLines(renderer: Renderer, first: number, last: number, paint: Paint?) -> ()` | Draws lines `first` to `last` (1 based, inclusive, like `line`) where they sit in the full layout, every run with its own paint or all with the given paint; a range past either end is clamped. To split a paragraph across pages, draw the lines that fit on one page and the rest on the next, translated by `-line(first).top` |
 | `bounds` | `bounds() -> (Vector, Vector)` | Minimum and maximum corner of the laid out text |
 | `line` | `line(index: number) -> TextLine` | The line at a 1 based index, top to bottom |
 | `lines` | `lines() -> {TextLine}` | Every line, top to bottom |
@@ -79,6 +80,8 @@ Style of one run appended to a `Text`.
 | `letterSpacing` | Letter spacing |
 | `paint` | Runs sharing a paint draw as one path. A run without a paint only draws when `Text:draw` is given one |
 | `foregroundColor` | Color used by emoji layers that take the text color |
+| `underline` | Draws a line under the run, placed and sized by its font, behind the glyphs |
+| `strikethrough` | Draws a line through the run, placed and sized by its font, over the glyphs |
 
 ### TextLine
 

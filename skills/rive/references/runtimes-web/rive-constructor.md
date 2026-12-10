@@ -75,6 +75,9 @@ const r = new Rive({
 |------|------|---------|-------------|
 | `drawingOptions` | `DrawOptimizationOptions` | `DrawOnChanged` | Rendering optimization mode (e.g., only redraw when the artboard state changes) |
 | `enablePerfMarks` | `boolean` | `false` | Emit `performance.mark` / `performance.measure` entries for profiling |
+| `enableInkbleed` | `boolean` | `false` | Experimental; `@rive-app/webgl2` only. Render with inkbleed antialiasing instead of MSAA; no effect with `useOffscreenRenderer: true`. Required to toggle `inkbleed` after construction. See `canvas-vs-webgl.md` |
+| `enableSettling` | `boolean` | `false` | Added in v2.52.0. Stop advancing and drawing once every playing state machine has nothing left to animate; resumes when something changes (view model property setting, listeners, inputs, resize). While settled, `isSettled` is `true`. Call `drawFrame()` after changes the runtime cannot see (e.g. writing `canvas.width`). Will be on by default in the next major version |
+| `deferDecoding` | `boolean` | `false` | Added in v2.51.0. Decode artboards, animations and view model instances the first time they are used instead of all at load; the first artboard always decodes at load. Also available on `RiveFile`. Small files or pages that use everything at startup see little benefit |
 | `enableGPUCanvas` | `boolean` | `false` | Experimental (2.42.0+, `@rive-app/webgl2` only). Render GPU Canvas content (3D and shaders). Cannot be combined with `useOffscreenRenderer: true`; ignored when a `riveFile` is passed (the file carries its own mode) |
 
 ### Accessibility (experimental)
@@ -113,7 +116,8 @@ const r = new Rive({
 - `semanticsMode` / `semanticsOptions` / `enableGPUCanvas` are experimental and may change in a breaking way without a major version bump.
 - Rive Listeners are not set up on the canvas when there is no playing state machine, or when the state machine has no listeners.
 - `shouldDisableRiveListeners: true` also turns off gamepad input and prevents Rive from receiving browser focus.
-- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-11-14)
+- `enableSettling` / `deferDecoding` / `enableInkbleed` were verified against `@rive-app/webgl2` 2.59.0 `rive.d.ts` (all three present; `enableInkbleed` is typed as applying to WebGL2 and WebGPU builds, while the docs page says `@rive-app/webgl2` only). With a supplied `riveFile`, the file's own `deferDecoding` flag wins.
+- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-10)
 
 - Call `r.resizeDrawingSurfaceToCanvas()` inside `onLoad` to match the canvas's device pixel ratio. It accepts an optional `customDevicePixelRatio?: number` argument (e.g. `r.resizeDrawingSurfaceToCanvas(customDevicePixelRatio)`) that overrides the device pixel ratio used to size the canvas; see rive-methods.md.
 - Call `r.cleanup()` when the instance is no longer needed to free WASM memory.

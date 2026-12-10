@@ -42,6 +42,8 @@ Passed directly to the underlying Rive web runtime object. Accepts `null` or `un
 | `animations` | `string \| string[]` | — | Deprecated; use `stateMachine` |
 | `stateMachines` | `string \| string[]` | — | Deprecated; use `stateMachine` |
 | `automaticallyHandleEvents` | `boolean` | — | Deprecated along with Rive Events; use data binding |
+| `enableSettling` | `boolean` | `false` | Requires v4.40.0+. Stop advancing and drawing when every playing state machine has nothing left to animate; same behavior as the web `Rive` constructor option (see runtimes-web `canvas-vs-webgl.md`) |
+| `deferDecoding` | `boolean` | `false` | Requires v4.40.0+. Decode parts of the file on first use instead of at load; same as the web `Rive` constructor option |
 | `enableGPUCanvas` | `boolean` | `false` | Experimental; `@rive-app/react-webgl2` only. Render GPU Canvas content (3D and shaders). Flips the `useOffscreenRenderer` default to `false` |
 | `onRiveReady` | `(rive: Rive) => void` | — | Called once the file is loaded and the `Rive` instance is initialized, synchronously before the state machine advances. Put pre-render data binding here (`setViewModelInstance()` / `setGlobalViewModelInstance()` / property values / `bind()`). Prefer over `onLoad` |
 | `layout` | `Layout` | — | Layout configuration (`Fit`, `Alignment`, bounds) |
@@ -94,6 +96,7 @@ React-specific options passed as the second argument.
 | `assetLoader` | `AssetLoadCallback` | Custom asset loading |
 | `enableRiveAssetCDN` | `boolean` | Allow loading assets from Rive's CDN (default enabled) |
 | `enablePerfMarks` | `boolean` | Emit `performance.mark` / `performance.measure` entries (default `false`) |
+| `deferDecoding` | `boolean` | Decode parts of the file on first use instead of at load (default `false`; requires v4.40.0+) |
 | `enableGPUCanvas` | `boolean` | Experimental; `@rive-app/react-webgl2` only |
 
 Returns `RiveFileState`: `riveFile` (`null` until loaded) and `status` (`idle` / `loading` / `failed` / `success`).
@@ -117,6 +120,8 @@ The default-exported `<RiveComponent />` always plays with `autoplay: true`; for
 ## Notes
 
 - Deprecated props (`stateMachines`, `animations`, `automaticallyHandleEvents`) still work; `automaticallyHandleEvents` is deprecated along with the Rive Events surface.
+- `enableSettling` and `deferDecoding` require v4.40.0+. The docs say `onRiveReady` is invoked when JS emits `RiveEvent.Load`; in `@rive-app/webgl2` 2.59.0 `rive.d.ts` the load event is `EventType.Load` (`"load"`); there is no `RiveEvent.Load` member (Source inconsistency).
+- Source: https://rive.app/docs/runtimes/react/parameters-and-return-values.md (fetched 2026-12-10)
 - Other web runtime parameters (e.g. `enablePerfMarks` per the web parameters page) are passed through to the underlying `Rive` object.
 - Any `canvas` attributes (`role`, `aria-*`, event handlers) passed to `RiveComponent` are spread onto the `<canvas>`; children can serve as fallback content.
 - `RiveComponent` wraps the `<canvas>` inside a `<div>`. `style`/`className` props target the `<div>` (layout); other attributes are forwarded to `<canvas>`.

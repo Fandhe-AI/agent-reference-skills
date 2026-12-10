@@ -1,16 +1,16 @@
 ---
 name: rive
 description: >
-  Rive アニメーションランタイム (Web / React)。
-  useRive, useRiveFile, useStateMachineInput, RiveComponent, State Machine,
-  Data Binding, ViewModel / ViewModelInstance, Events, Layout / Fit / Alignment, .riv。
-  @rive-app/canvas / webgl2 / react-canvas / react-webgl2、enableGPUCanvas、Rive CLI。
-  Scripting (Luau), Artboard, Path / Paint / Renderer, WGSL Shaders。
-  Focus / Gamepad / Text input, Script fetch / Security。
+  Rive アニメーション(Web/React)。
+  useRive,useRiveFile,useStateMachineInput,RiveComponent, State Machine,
+  Data Binding, ViewModel/ViewModelInstance, Events, Layout/Fit/Alignment, .riv。
+  @rive-app/canvas/webgl2/react-canvas/react-webgl2、enableGPUCanvas,enableSettling,deferDecoding,inkbleed、Rive CLI。
+  Scripting (Luau), Artboard, Path/Paint/Renderer, WGSL Shaders。
+  Focus/Gamepad/Text input, Script fetch/Security。
 user-invocable: false
 ---
 
-対象バージョン: Rive docs ([rive.app/docs](https://rive.app/docs/llms.txt)、版数なし) を 2026-11-14 に再取得（初回取得は 2026-10-16）。参考版は `@rive-app/webgl2` 2.50.0 / `@rive-app/react-webgl2` 4.39.0（npm `latest`、2026-11-09 公開）。`stateMachine` パラメーターと非推奨化は Web v2.41.0、GPU Canvas (`enableGPUCanvas`) は v2.42.0、Web のテキスト入力 (hidden input) は v2.44.0・Gamepad 入力は `2.48.0+`、React のテキスト入力は v4.36.0、`useStateMachineInput` の非推奨化は React v4.33.0。
+対象バージョン: Rive docs ([rive.app/docs](https://rive.app/docs/llms.txt)、版数なし) を 2026-12-10 に再取得（初回取得は 2026-10-16、前回 2026-11-14）。参考版は `@rive-app/webgl2` 2.59.0 / `@rive-app/react-webgl2` 4.43.0（npm `latest`、2026-12-09〜10 公開。型定義は 2.59.0 の `rive.d.ts` で照合）。`deferDecoding` は Web v2.51.0・React v4.40.0、`enableSettling` は Web v2.52.0・React v4.40.0、`enableInkbleed` / `inkbleed`（実験的、webgl2 のみ）は 2026-12-10 に追加。`stateMachine` パラメーターと非推奨化は Web v2.41.0、GPU Canvas (`enableGPUCanvas`) は v2.42.0、Web のテキスト入力 (hidden input) は v2.44.0・Gamepad 入力は `2.48.0+`、React のテキスト入力は v4.36.0、`useStateMachineInput` の非推奨化は React v4.33.0。
 
 ## ディレクトリ構成
 
@@ -119,6 +119,7 @@ skills/rive/
       protocol-transition-condition-scripts.md
       protocol-test-scripts.md
       protocol-util-scripts.md
+      protocol-transition-scripts.md
       artboard-artboard.md
       artboard-animation.md
       artboard-view-model.md
@@ -162,6 +163,9 @@ skills/rive/
       mesh.md
       file-format.md
       artboard-drawable.md
+      artboard-view.md
+      custom-properties.md
+      interface-rive-file.md
       security.md
   samples/
     README.md
@@ -187,7 +191,7 @@ skills/rive/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| パッケージ選定（canvas / webgl2 / canvas-lite）を知りたい | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
+| パッケージ選定（canvas / webgl2 / canvas-lite）・inkbleed・enableSettling・deferDecoding を知りたい | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
 | Rive コンストラクタのオプションを調べたい | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
 | play / pause / stop など Rive インスタンスメソッドを使いたい | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
 | .riv ファイルを複数インスタンスで共有したい（RiveFile / caching） | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
@@ -204,6 +208,7 @@ skills/rive/
 | Converters / Enums / Data Binding（Lists / Property Groups / Stateful Components 含む）の概念を調べたい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | Layout / Fit / Alignment・N-Slicing・Scrolling の概念を知りたい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | Rive Scripting（Luau）で Node / Layout / Converter / Path Effect スクリプトを書き、Artboard / ViewModel / Property を操作したい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
+| Transition Scripts・ArtboardView / NodeRef・RiveFile / BindableArtboard・Custom Properties を扱いたい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
 | Path / Paint / Renderer / Color / Gradient で描画処理を書きたい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
 | WGSL Shaders / GPU Buffers・Textures・Pipeline State を扱いたい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
 | アクセシビリティ・スクリーンリーダー対応（Semantics / Focus / Reduced Motion）を実装したい | runtimes-web / runtimes-react / concepts | [references/runtimes-web/README.md](references/runtimes-web/README.md) / [references/runtimes-react/README.md](references/runtimes-react/README.md) / [references/concepts/README.md](references/concepts/README.md) |
