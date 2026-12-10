@@ -119,6 +119,14 @@ interface ManifestChunk {
    */
   isDynamicEntry?: boolean
   /**
+   * Whether this chunk belongs to a web worker bundle.
+   */
+  isWorker?: boolean
+  /**
+   * Whether this chunk is the entry point of a web worker bundle.
+   */
+  isWorkerEntry?: boolean
+  /**
    * The list of statically imported chunks by this chunk
    * The values are the keys of the manifest. This field is only present in JS chunks.
    */
@@ -204,10 +212,11 @@ export default function importedChunks(
 - For existing integrations with backends (Rails, Laravel, etc.), the page points to Awesome Vite (https://github.com/vitejs/awesome-vite#integrations-with-backends); this guide is for custom integrations.
 - Serving assets in development: either proxy static asset requests to the Vite server, or set `server.origin` (defines the origin of the generated asset URLs during development) so asset URLs are absolute instead of relative; without a proxy, point it at an origin where the browser can reach the Vite dev server (the guide's React preamble uses `http://localhost:5173` as "the local URL Vite is running at"). Needed for assets such as images to load properly.
 - The React preamble is needed because `@vitejs/plugin-react` cannot modify the HTML you serve.
-- Manifest entry kinds: entry chunks (from files in `build.rolldownOptions.input`, `isEntry: true`, key is relative src path from project root); dynamic entry chunks (from dynamic imports, `isDynamicEntry: true`, key is relative src path); non-entry chunks (key is the base name of the generated file prefixed with `_`); asset chunks (images, fonts; key is relative src path); CSS files (when `build.cssCodeSplit` is `false`, a single CSS file keyed `style.css`; otherwise keyed like JS chunks, with `_` prefix for non-entry).
+- Manifest entry kinds: entry chunks (from files in `build.rolldownOptions.input`, `isEntry: true`, key is relative src path from project root); dynamic entry chunks (from dynamic imports, `isDynamicEntry: true`, key is relative src path); non-entry chunks (key is the base name of the generated file prefixed with `_`); worker chunks (generated from imported web workers, `isWorker: true`; worker entries also have `isWorkerEntry: true`; keys use the generated file name prefixed with `_worker_`); asset chunks (images, fonts; key is relative src path); CSS files (when `build.cssCodeSplit` is `false`, a single CSS file keyed `style.css`; otherwise keyed like JS chunks, with `_` prefix for non-entry).
 - JS chunks list static and dynamic imports (keys mapping to other manifest chunks) and their CSS and asset files.
 - Recommended tag order for a backend generating HTML from an entry: (1) `<link rel="stylesheet">` for each file in the entry chunk's `css` list; (2) recursively follow the entry's `imports` and include a stylesheet link for each imported chunk's `css`; (3) a tag for the entry chunk's `file` (`<script type="module">` for JS, `<link rel="stylesheet">` for CSS); (4) optionally `<link rel="modulepreload">` for each imported JS chunk's `file`, recursively.
 - Experimental `build.chunkImportMap`: the import map is output to `importmap.json` in the output directory; inject the `<script type="importmap">` tag before any `<script type="module">` or `<link rel="modulepreload">` tags.
+- Source: https://vite.dev/guide/backend-integration (docs at tag `v8.4.2`, fetched 2026-12-10)
 - This is the Vite side of the integration. HTTP server frameworks that render the HTML (fastify, hono, go-echo, fandhe-backend) are covered by their own skills.
 
 ## Related

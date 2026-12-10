@@ -42,7 +42,7 @@ vite --profile my-profile
 vite build --profile=my-profile
 ```
 
-By default, `vite-profile-0.cpuprofile` is generated in the root. `--profile <name>` (or `--profile=<name>`) changes it to `<name>.cpuprofile`. Inspect the generated CPU profile by uploading it with the `BROWSE` button at https://www.speedscope.app/.
+By default, `vite-profile.cpuprofile` is generated in the root. `--profile <name>` (or `--profile=<name>`) changes it to `<name>.cpuprofile`. Inspect the generated CPU profile by uploading it with the `BROWSE` button at https://www.speedscope.app/.
 
 ## Inspect intermediate plugin state
 

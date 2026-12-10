@@ -34,7 +34,6 @@ structuredClone({ ...bundle })
 | `shouldTransformCachedModule` hook | not supported (rolldown#4389) |
 | `resolveImportMeta` hook | not supported (rolldown#1010) |
 | `renderDynamicImport` hook | not supported (rolldown#4532) |
-| `resolveFileUrl` hook | not supported |
 | `parseAst` / `parseAstAsync` | deprecated in favor of `parseSync` / `parse` |
 | Comments | removed before the `renderChunk` hook instead of after |
 | Comments (other) | comments other than those listed in Rolldown `OutputOptions.comments` are moved, while Rollup only removes comments if the adjacent code is removed |

@@ -24,11 +24,12 @@ vite preview [root]
 | `--strictPort` | `boolean` | Exit if specified port is already in use |
 | `--open [path]` | `boolean \| string` | Open browser on startup |
 | `--outDir <dir>` | `string` | Output directory (default: `dist`) |
+| `--bypass-lock` | `boolean` | Allow running alongside another Vite process for this project |
 | `-c, --config <file>` | `string` | Use specified config file |
 | `--base <path>` | `string` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | `string` | info \| warn \| error \| silent |
 | `--clearScreen` | `boolean` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `string` | `bundle` (default), `runner` (experimental) or `native` (experimental) |
+| `--configLoader <loader>` | `string` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
 | `-d, --debug [feat]` | `string \| boolean` | Show debug logs |
 | `-f, --filter <filter>` | `string` | Filter debug logs |
 | `-m, --mode <mode>` | `string` | Set env mode |
@@ -43,7 +44,7 @@ vite preview [root]
 | `--base <path>` | `string` | Public base path (default: `/`) |
 | `-l, --logLevel <level>` | `string` | info \| warn \| error \| silent |
 | `--clearScreen` | `boolean` | Allow/disable clear screen when logging |
-| `--configLoader <loader>` | `string` | `bundle` (default), `runner` (experimental) or `native` (experimental) |
+| `--configLoader <loader>` | `string` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
 | `-d, --debug [feat]` | `string \| boolean` | Show debug logs |
 | `-f, --filter <filter>` | `string` | Filter debug logs |
 | `-m, --mode <mode>` | `string` | Set env mode |

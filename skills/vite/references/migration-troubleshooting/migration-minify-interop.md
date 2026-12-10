@@ -36,7 +36,7 @@ export default defineConfig({
 
 ## Notes
 
-- Oxc Minifier does not support property mangling and related options (`mangleProps`, `reserveProps`, `mangleQuoted`, `mangleCache`); see oxc-project/oxc#15375. `build.minify: 'esbuild'` is deprecated and will be removed in the future.
+- `build.minify: 'esbuild'` is deprecated and will be removed in the future.
 - Lightning CSS supports better syntax lowering and the CSS bundle size might increase slightly.
 - Consistent CommonJS interop: the `default` import is the `module.exports` value of the importee CJS module if any of these holds; otherwise it is `module.exports.default`: the importer is `.mjs` or `.mts`; the closest `package.json` of the importer has `type: "module"`; `module.exports.__esModule` of the importee is not `true`. This may break existing code importing CJS modules. Report affected packages to the package author, linking the Rolldown doc "Ambiguous `default` import from CJS modules" (https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
 - Previous behavior in dev: the first two conditions applied only when the importer was included in dependency optimization. In build the conditions were: `module.exports.__esModule` not `true`, and `default` property of `module.exports` does not exist (assuming `build.commonjsOptions.defaultIsModuleExports` was the default `'auto'`).

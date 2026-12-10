@@ -60,7 +60,7 @@ const plugin = {
 - Deprecated options "will be removed in the future".
 - `BundleError` change only affects JS API users. Module type change only affects plugin authors.
 - Rolldown has experimental support for Module types (similar to esbuild's `loader` option) and automatically sets a module type from the extension of the resolved id.
-- The `load` hook example uses the object form (`filter` + `handler`) as of the v8.3.8 docs; the v8.3.4 docs used a plain `load(id)` function with a synchronous `fs.readFile`.
+- The `load` hook example uses the object form (`filter` + `handler`) as of the v8.4.2 docs; the v8.3.4 docs used a plain `load(id)` function with a synchronous `fs.readFile`.
 - Migration (v7 -> v8): see also `config-build/build-rolldown-options.md`, `javascript-api/build.md`, `config-build/worker-options.md`.
 
 ## Related

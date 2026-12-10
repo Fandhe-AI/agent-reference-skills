@@ -1,18 +1,18 @@
 ---
 name: vite
 description: >
-  Vite (フロントエンドビルドツール・開発サーバー, v8 / Rolldown) のリファレンス。
-  vite.config, defineConfig, server, build, optimizeDeps, HMR (import.meta.hot),
+  Vite (フロントエンドビルドツール・開発サーバー, v8.4 / Rolldown) のリファレンス。
+  vite.config, defineConfig, server (fs.strict / --bypass-lock), build, optimizeDeps, HMR (import.meta.hot),
   import.meta.env, import.meta.glob, configureServer, transformIndexHtml,
-  Environment API (DevEnvironment / ModuleRunner), SSR, library mode, JavaScript API, v7 から v8 移行。
+  Environment API (DevEnvironment / addSafeModule / ModuleRunner), SSR, library mode, JavaScript API, v7 から v8 移行。
   テストは vitest スキル。
 user-invocable: false
 ---
 
 # Vite
 
-対象バージョン Vite v8.3.8 (GitHub tag `vitejs/vite` `v8.3.8` = npm latest, published 2026-11-11; fetched 2026-11-14)。v8.3.4 から 8.3.5〜8.3.8 は patch のみで、docs の差分 9 ファイルを反映済み。
-本文の出典は `raw.githubusercontent.com/vitejs/vite/v8.3.8/docs/**`。`main` は使用しない（タグ後の docs 変更が混入するため）。vite.dev のページと `.md` twin は `main` からデプロイされるため、source URL とアンカー実測にのみ使用している。
+対象バージョン Vite v8.4.2 (GitHub tag `vitejs/vite` `v8.4.2` = npm latest, published 2026-12-08; fetched 2026-12-10)。v8.3.8 から 8.4.0〜8.4.2 の docs 差分 12 ファイル（8.4 ブログ・`server.fs.strict: 'extended'`・`addSafeModule`・`environment.manifest`・`--bypass-lock`・Wasm source phase import・`dev.sourcemap` ほか）を反映済み。
+本文の出典は `raw.githubusercontent.com/vitejs/vite/v8.4.2/docs/**`。`main` は使用しない（タグ後の docs 変更が混入するため）。vite.dev のページと `.md` twin は `main` からデプロイされるため、source URL とアンカー実測にのみ使用している。
 
 ## ディレクトリ構成
 
@@ -58,7 +58,7 @@ skills/vite/
       hook-transform-index-html.md / hmr-api-overview.md / hot-accept.md ほか
     environment-api/        # Environments / DevEnvironment / ModuleRunner
       README.md
-      environment-api-overview.md / environments-configuration.md / dev-environment-class.md
+      environment-api-overview.md / environments-configuration.md / dev-environment-class.md / registering-safe-modules.md
       module-runner.md / environments-during-build.md ほか
     migration-troubleshooting/  # v7 から v8 移行・breaking changes・トラブルシュート・性能
       README.md
