@@ -682,7 +682,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud container hub scopes rbacrolebindings create` | `NAME` | POSITIONAL ARGUMENTS | ID of the rbacrolebinding or fully qualified identifier for the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location for the rbacrolebinding. |
-| `gcloud container hub scopes rbacrolebindings create` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the rbacrolebinding. |
+| `gcloud container hub scopes rbacrolebindings create` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the fleet scope that contains the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings create` | `--custom-role=CUSTOM_ROLE` | REQUIRED FLAGS | Custom role to assign to principal. |
 | `gcloud container hub scopes rbacrolebindings create` | `--role=ROLE` | REQUIRED FLAGS | Predefined role to assign to principal (admin, edit, view). |
 | `gcloud container hub scopes rbacrolebindings create` | `--group=GROUP` | REQUIRED FLAGS | Group for the RoleBinding. |
@@ -690,10 +690,10 @@ SYNOPSIS
 | `gcloud container hub scopes rbacrolebindings create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
 | `gcloud container hub scopes rbacrolebindings delete` | `NAME` | POSITIONAL ARGUMENTS | ID of the rbacrolebinding or fully qualified identifier for the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location for the rbacrolebinding. |
-| `gcloud container hub scopes rbacrolebindings delete` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the rbacrolebinding. |
+| `gcloud container hub scopes rbacrolebindings delete` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the fleet scope that contains the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings describe` | `NAME` | POSITIONAL ARGUMENTS | ID of the rbacrolebinding or fully qualified identifier for the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location for the rbacrolebinding. |
-| `gcloud container hub scopes rbacrolebindings describe` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the rbacrolebinding. |
+| `gcloud container hub scopes rbacrolebindings describe` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the fleet scope that contains the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings list` | `--scope=SCOPE` | REQUIRED FLAGS | Name of the fleet scope to list RBAC RoleBindings from. |
 | `gcloud container hub scopes rbacrolebindings list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud container hub scopes rbacrolebindings list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
@@ -702,7 +702,7 @@ SYNOPSIS
 | `gcloud container hub scopes rbacrolebindings list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud container hub scopes rbacrolebindings update` | `NAME` | POSITIONAL ARGUMENTS | ID of the rbacrolebinding or fully qualified identifier for the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location for the rbacrolebinding. |
-| `gcloud container hub scopes rbacrolebindings update` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the rbacrolebinding. |
+| `gcloud container hub scopes rbacrolebindings update` | `--scope=SCOPE` | POSITIONAL ARGUMENTS | Name of the fleet scope that contains the rbacrolebinding. |
 | `gcloud container hub scopes rbacrolebindings update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud container hub scopes rbacrolebindings update` | `--clear-labels` | FLAGS | Remove all labels. |
 | `gcloud container hub scopes rbacrolebindings update` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
@@ -721,6 +721,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the custom-role example passes both `--role=admin` and `--custom-role=custom-role`, but the SYNOPSIS takes exactly one of `--custom-role` and `--role` (gcloud 593.0.0: "Exactly one of (--custom-role | --role) must be specified"); the runnable form drops `--role=admin`.
+- Adapted from the official docs (flag descriptions): the `--scope` description in `gcloud help` of `create` / `delete` / `describe` / `update` reads "Name of the rbacrolebinding.", but `--scope` names the parent fleet scope (the `list` help: "Name of the fleet scope to list RBAC RoleBindings from.") and the rbacrolebinding itself is the positional `NAME`; the table here says so. The help text above is verbatim.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
