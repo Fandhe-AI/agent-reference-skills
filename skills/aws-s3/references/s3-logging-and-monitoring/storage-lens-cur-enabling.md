@@ -49,54 +49,6 @@ Use the following procedures to enable AWS Billing and Cost Management publishin
 
 After you complete either procedure, you've enabled AWS Billing and Cost Management publishing for the dashboard. To finish the setup, see [Next step: Enable split cost allocation data](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cur-enabling.html#storage-lens-cur-next-steps).
 
-### Using the AWS CLI
-
-The following AWS CLI example enables AWS Billing and Cost Management publishing for an S3 Storage Lens configuration. The `CostAndUsageReportsPublish` block enables the feature, and `PrefixDelimiter` must be `/`. To use this example, replace the `{{user input placeholders}}` with your own information.
-
-```
-aws s3control put-storage-lens-configuration --account-id={{111122223333}} --config-id={{your-configuration-id}} --region={{us-east-1}} --storage-lens-configuration=file://./config.json
-```
-
-The following example shows the contents of the `config.json` file:
-
-```json
-{
-  "Id": "{{SampleS3StorageLensConfiguration}}",
-  "AccountLevel": {
-    "BucketLevel": {}
-  },
-  "PrefixDelimiter": "/",
-  "CostAndUsageReportsPublish": {
-    "PrefixLevel": {
-      "IsEnabled": {{true}},
-      "SelectionCriteria": {
-        "MinDepth": {{1}},
-        "MaxDepth": {{3}}
-      }
-    }
-  },
-  "IsEnabled": true
-}
-```
-
-To use the default range (minimum depth 1 and maximum depth 3), omit `SelectionCriteria`, as shown in the following example:
-
-```json
-{
-  "Id": "{{SampleS3StorageLensConfiguration}}",
-  "AccountLevel": {
-    "BucketLevel": {}
-  },
-  "PrefixDelimiter": "/",
-  "CostAndUsageReportsPublish": {
-    "PrefixLevel": {
-      "IsEnabled": {{true}}
-    }
-  },
-  "IsEnabled": true
-}
-```
-
 ### Using the REST API
 
 To enable AWS Billing and Cost Management publishing by using the Amazon S3 REST API, include a `CostAndUsageReportsPublish` member in the `StorageLensConfiguration` of a `PutStorageLensConfiguration` request. For more information, see [PutStorageLensConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutStorageLensConfiguration.html) and [StorageLensConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_StorageLensConfiguration.html) in the *Amazon S3 API Reference*.
@@ -104,12 +56,19 @@ To enable AWS Billing and Cost Management publishing by using the Amazon S3 REST
 To disable AWS Billing and Cost Management publishing in the console, edit the dashboard and clear **Billing and Cost Management publishing**. With the AWS CLI or Amazon S3 REST API, set `IsEnabled` to `false` in `CostAndUsageReportsPublish` `PrefixLevel`. Prefix line items that already appear in the current month's Cost and Usage Report remain, but they don't receive new data.
 **Next step: Enable split cost allocation data**
 After you enable AWS Billing and Cost Management publishing in S3 Storage Lens, enable split cost allocation data for Amazon S3 in your Cost and Usage Report in AWS Billing and Cost Management. For more information about enabling split cost allocation data, see [Split cost allocation data](https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html) in the *AWS Data Exports User Guide*.
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html
+
+```
+aws s3control get-storage-lens-configuration --account-id={{222222222222}} --config-id={{your-configuration-id}} --region={{us-east-1}}
+```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cur-enabling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-cur-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
+- Omitted: the "Using the AWS CLI" section (the `put-storage-lens-configuration` example, the two `config.json` examples and their introductory text), because `put-storage-lens-configuration` replaces the entire configuration (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02: "The `put-storage-lens-configuration` operation replaces the entire configuration.") and the example does not include the existing settings of a dashboard.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_viewing.html (retrieved 2026-12-02): the AWS CLI example of the source is omitted, so the read-only command that retrieves an S3 Storage Lens configuration is borrowed from the page "View an Amazon S3 Storage Lens dashboard configuration details" of this skill.
 
 ## Related
 

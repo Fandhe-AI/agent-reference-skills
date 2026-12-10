@@ -47,8 +47,6 @@ Before you begin, ensure that you have:
 
 #### Step 1: Install the S3 Tables MCP Server
 
-You can install the S3 Tables MCP Server in two ways:
-
 **Option 1: Using Kiro's built-in MCP server management**
 Kiro can help you discover and install MCP servers directly through its interface:
 
@@ -60,35 +58,7 @@ Kiro can help you discover and install MCP servers directly through its interfac
 
 1. Follow Kiro's prompts to install and configure the server
 
-**Option 2: Manual installation using uvx**
-Alternatively, you can manually install the MCP Server using `uvx`, a Python package runner:
-
-```
-uvx awslabs.s3-tables-mcp-server@latest
-```
-
 For more information about installing the MCP Server, see the [AWS S3 Tables MCP Server documentation](https://awslabs.github.io/mcp/servers/s3-tables-mcp-server).
-
-#### Step 2: Configure Kiro MCP settings
-
-Create or update your Kiro MCP configuration file at `~/.kiro/settings/mcp.json` with the following content:
-
-```json
-{
-  "mcpServers": {
-    "awslabs.s3-tables-mcp-server": {
-      "command": "uvx",
-      "args": ["awslabs.s3-tables-mcp-server@latest"],
-      "env": {
-        "AWS_PROFILE": "your-aws-profile",
-        "AWS_REGION": "us-east-1"
-      }
-    }
-  }
-}
-```
-
-Replace `your-aws-profile` with your AWS CLI profile name and `us-east-1` with your AWS Region.
 
 #### Step 3: Verify the configuration
 
@@ -103,6 +73,26 @@ The following examples demonstrate how to use natural language prompts with AI a
 **Prompt:** "Show me the top 10 buckets by storage consumption from my S3 Storage Lens data."
 
 The AI assistant will use the MCP Server to query your S3 Storage Lens tables and return the results, including bucket names, storage classes, and storage amounts.
+
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html
+
+```
+SELECT
+    bucket_name,
+    storage_class,
+    SUM(storage_bytes) / POWER(1024, 3) AS storage_gb,
+    SUM(object_count) AS objects
+FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."default_storage_metrics"
+WHERE report_time = (
+    SELECT MAX(report_time)
+    FROM "s3tablescatalog/aws-s3"."lens_my-config_exp"."default_storage_metrics"
+)
+    AND record_type = 'BUCKET'
+    AND bucket_name != ''
+GROUP BY bucket_name, storage_class
+ORDER BY storage_gb DESC
+LIMIT 10
+```
 
 #### Example 2: Analyze storage growth
 
@@ -160,7 +150,6 @@ When using AI assistants with S3 Storage Lens data, follow these security best p
 **Problem:** The AI assistant reports that it cannot connect to S3 Tables or the MCP Server is not responding.
 
 **Solution:**
-- Verify that the MCP Server is correctly installed using `uvx awslabs.s3-tables-mcp-server@latest --version`
 - Check that your AWS credentials are configured correctly
 - Ensure that the MCP configuration file has the correct AWS profile and region
 
@@ -186,9 +175,10 @@ When using AI assistants with S3 Storage Lens data, follow these security best p
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-ai-tools.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-ai-tools.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Caution: `uvx awslabs.s3-tables-mcp-server@latest` (also used in the Kiro `mcp.json` `args` and in the Troubleshooting `--version` check) does not pin a version, so each run can fetch a different release of a third-party package that runs with your AWS credentials. Pin a reviewed version before you use it.
 - The MCP protocol itself is covered by the `mcp-spec` skill, and Claude Desktop by the `anthropic-*` skills; this page covers only the MCP Server for Amazon S3 Tables.
 - The source's "Additional resources" link list is omitted.
+- Omitted: the sentence "You can install the S3 Tables MCP Server in two ways:", "Option 2: Manual installation using uvx" with its `uvx awslabs.s3-tables-mcp-server@latest` command, "Step 2: Configure Kiro MCP settings" with its `mcp.json` (`"args": ["awslabs.s3-tables-mcp-server@latest"]`), and the troubleshooting item that runs `uvx awslabs.s3-tables-mcp-server@latest --version`, because `@latest` does not pin a version of a package that runs with your AWS credentials, and pinning it would need a version that the source does not give.
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-s3-tables-querying.html (retrieved 2026-12-02): the code of the source page is omitted (see above), so the Amazon Athena query that identifies the top 10 buckets by storage consumption (the task of Example 1) is borrowed from the page "Querying S3 Storage Lens data with analytics tools" of this skill.
 
 ## Related
 
