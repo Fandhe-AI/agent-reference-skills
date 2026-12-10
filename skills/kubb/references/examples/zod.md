@@ -87,7 +87,7 @@ export default defineConfig([
     "@kubb/adapter-oas": "catalog:",
     "@kubb/plugin-ts": "workspace:*",
     "@kubb/plugin-zod": "workspace:*",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "kubb": "catalog:",
     "react": "^19.3.1",
     "typescript": "catalog:",
@@ -98,8 +98,8 @@ export default defineConfig([
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/zod — `examples/zod` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-zod` 5.9.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/zod — `examples/zod` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-zod` 5.13.12 (the version at that tag; npm latest is 5.14.0); `typescript`: use your project's version
 - The config imports a local `pluginZodOperations` from `./operationsPlugin.ts`, which is a custom plugin in the example repository and is not included here. In v5 the `operations` option of `@kubb/plugin-zod` is removed, so rebuilding operation/path maps needs a custom plugin
 - `importPath: '../../zod.ts'` points to a local re-export module in the example repository that is not included here; replace it with `'zod'` or your own wrapper module. `pluginZodOperations` (and its import) must also be removed or replaced, otherwise the config cannot be resolved
 - The package declares `node >=22.22`; its `generate` script runs `KUBB_DISABLE_TELEMETRY=1 kubb --config kubb.config.js`

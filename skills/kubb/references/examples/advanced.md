@@ -250,11 +250,11 @@ export default defineConfig({
     "@kubb/plugin-redoc": "workspace:*",
     "@kubb/plugin-zod": "workspace:*",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@tanstack/query-core": "^5.107.1",
-    "@tanstack/react-query": "^5.107.1",
-    "axios": "^1.21.1",
-    "cypress": "^16.2.1",
-    "msw": "^3.0.4",
+    "@tanstack/query-core": "^5.108.6",
+    "@tanstack/react-query": "^5.108.6",
+    "axios": "^1.22.0",
+    "cypress": "^16.5.0",
+    "msw": "^3.0.9",
     "react": "^19.3.1",
     "zod": "^4.6.7"
   },
@@ -271,8 +271,8 @@ export default defineConfig({
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/advanced — `examples/advanced` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`configs/kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-axios` 6.0.1, `@kubb/plugin-cypress` 5.3.1, `@kubb/plugin-faker` 5.4.1, `@kubb/plugin-mcp` 5.5.1, `@kubb/plugin-msw` 6.2.1, `@kubb/plugin-react-query` 5.10.1, `@kubb/plugin-redoc` 5.2.2, `@kubb/plugin-zod` 5.9.1; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/advanced — `examples/advanced` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`configs/kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-axios` 6.8.4, `@kubb/plugin-cypress` 5.5.12, `@kubb/plugin-faker` 5.6.13, `@kubb/plugin-mcp` 5.9.11, `@kubb/plugin-msw` 6.4.4, `@kubb/plugin-react-query` 5.14.10, `@kubb/plugin-redoc` 5.2.19, `@kubb/plugin-zod` 5.13.12 (the version at that tag; npm latest is 5.14.0); `typescript`: use your project's version
 - Migration (5.11 → 5.20): `@kubb/plugin-ts` 5.2.0 added `operations: 'inline'` (emit only schema types) and 5.5.0 nests a tag group in the folders of its OpenAPI 3.2 `parent` tags (a `payment` tag whose `parent` is `store` now writes to `store/payment/`); the example sets `operations: 'inline'` and `group: { type: 'tag', name: ({ group }) => group }` for `@kubb/plugin-react-query` to keep one folder per tag so the relative `query.importPath` still fits. See [../plugins/plugin-ts.md](../plugins/plugin-ts.md) and the `@kubb/plugin-ts` CHANGELOG
 - Uses the v5 config shape (`kubb/config`, `adapterOas`, `output.postGenerate`, `barrel`). The `query.importPath` `'../../../../tanstack-query-hook'` and the `override` entries are specific to the example repository layout
 - The `tanstack-query-hook` module referenced by that `importPath` is a local wrapper module that is not included here; set `importPath` to `'@tanstack/react-query'` or your own module so the example is self-contained

@@ -74,15 +74,15 @@ export default defineConfig(() => {
     "@kubb/plugin-ts": "workspace:*",
     "@msw/serve": "^0.11.0",
     "kubb": "catalog:",
-    "msw": "^3.0.4"
+    "msw": "^3.0.9"
   }
 }
 ```
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/msw — `examples/msw` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-faker` 5.4.1, `@kubb/plugin-msw` 6.2.1
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/msw — `examples/msw` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-faker` 5.6.13, `@kubb/plugin-msw` 6.4.4
 - This config does not set `parser: 'faker'`, so handlers use the default `data` parser (see [../plugins/plugin-msw.md](../plugins/plugin-msw.md)). The package script `start:server` runs `bun ./src/server.ts` and declares `node >=22.22`
 - Migration (5.11 → 5.20): `@kubb/plugin-msw` 6.0.0 generates handlers for MSW 3 and needs `msw@^3.0.0` (imports `http` / `HttpResponse` / `HttpResponseResolver` from `msw/http`). The example's dev server package changed from `@mswjs/http-middleware` to `@msw/serve` and `@types/express` was dropped
 - Replaces the v3/v4 shape (`@kubb/core`, `pluginOas`, `input: { path }`)

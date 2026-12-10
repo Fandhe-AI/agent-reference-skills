@@ -53,7 +53,7 @@ export default defineConfig(() => {
     "@kubb/adapter-oas": "catalog:",
     "@kubb/plugin-axios": "workspace:*",
     "@kubb/plugin-ts": "workspace:*",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "kubb": "catalog:"
   },
   "scripts": {
@@ -65,8 +65,8 @@ export default defineConfig(() => {
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.0.1/examples/axios — `examples/axios` of kubb-labs/plugins at tag `@kubb/plugin-client@6.0.1` (commit 8e70d907e7bb968e612990f1c8c31347257ac9ee, fetched 2026-11-14) (kubb.config.ts, package.json). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo.
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.20.0, `@kubb/adapter-oas` 5.20.0, `@kubb/plugin-ts` 5.5.1, `@kubb/plugin-axios` 6.0.1
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/axios — `examples/axios` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (kubb.config.ts, package.json). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo.
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-axios` 6.8.4
 - Same v5 config shape as `fetch.md` (`kubb/config`, `adapterOas`, `barrel`); the difference is `@kubb/plugin-axios` instead of `@kubb/plugin-fetch`.
 - The package declares `node >=22.22`. Its `typecheck` script also runs `tsc -p tsconfig.strict.json`, a strict tsconfig (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `isolatedDeclarations`, ...) that includes `./src/gen/.kubb/**/*` to check the generated client runtime
 
