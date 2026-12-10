@@ -77,7 +77,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  aws\_region  | string | Region |
 |  storage\_class  | string | Storage Class |
 |  int\_access\_tier  | string | The S3 Intelligent-Tiering access tier that the storage metric value applies to. |
-|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, STORAGE_LENS_GROUP_BUCKET, STORAGE_LENS_GROUP_ACCOUNT.  |
+|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, `STORAGE_LENS_GROUP_BUCKET`, `STORAGE_LENS_GROUP_ACCOUNT`.  |
 |  record\_value  | string | Disambiguator for record types that have more than one record under them. It is used to reference the prefix |
 |  bucket\_name  | string | Bucket name |
 |  object\_count  | long | Number of objects stored for the current referenced item |
@@ -131,7 +131,7 @@ The following is an example of an S3 Storage Lens metrics export with Storage Le
 |  configuration\_id  | string | S3 Storage Lens configuration name |
 |  report\_time  | timestamptz | Date the S3 Storage Lens report refers to |
 |  aws\_account\_id  | string | Account id the entry refers to |
-|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, STORAGE_LENS_GROUP_BUCKET, STORAGE_LENS_GROUP_ACCOUNT.  |
+|  record\_type  | string | Type of record, related to what is the level of aggregation of data. Values: ACCOUNT, BUCKET, PREFIX, `STORAGE_LENS_GROUP_BUCKET`, `STORAGE_LENS_GROUP_ACCOUNT`.  |
 |  record\_value  | string | Disambiguator for record types that have more than one record under them. It is used to reference the prefix. |
 |  aws\_region  | string | Region |
 |  storage\_class  | string | Storage Class |

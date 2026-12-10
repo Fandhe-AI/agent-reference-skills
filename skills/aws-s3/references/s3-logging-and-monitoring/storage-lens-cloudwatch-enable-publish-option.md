@@ -156,9 +156,6 @@ config.json
   "Exclude": {
     "Regions": [
       "{{eu-west-1}}"
-    ],
-    "Buckets": [
-      "arn:aws:s3:::{{{{amzn-s3-demo-source-bucket}} }}"
     ]
   },
   "IsEnabled": true,
@@ -190,6 +187,7 @@ To enable the CloudWatch publishing option by using the Amazon S3 REST API, you 
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Adapted (not in the official docs): the source says "Home Region **"; changed to "Home Region**" to remove the space inside the emphasis markers.
+- Corrected from the official docs: the source's organization-level (`AwsOrg`) example also sets `Exclude.Buckets`. The same guide (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_creating_dashboard.html, retrieved 2026-12-02; see `storage-lens-creating-dashboard.md` in this skill) states that an organization-level configuration can be filtered by Region only, so the `Buckets` entry is removed from the example.
 - The source's closing "Next steps" paragraph and its link list are omitted.
 - Caution: `put-storage-lens-configuration` submits the whole configuration for the given `--config-id`. The S3 Tables variant page of this skill (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-disabling.html, retrieved 2026-12-02) states that the operation "replaces the entire configuration" and says to include the dashboard's existing settings, such as its scope, advanced tier categories, CloudWatch publishing, and export destination. Do the same before you run the example against an existing dashboard.
 

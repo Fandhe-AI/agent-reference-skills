@@ -75,23 +75,41 @@ When visualizing Storage Lens group data in your S3 Storage Lens dashboard, be a
 - S3 Storage Lens aggregates usage metrics for an object under all matching Storage Lens groups. Therefore, if an object matches the filter conditions for two or more Storage Lens groups, you will see repeated counts for the same object across your storage usage.
 - Objects must match the filters that you include in your Storage Lens groups. If no objects match the filters that you include in your Storage Lens group, then no metrics are generated. To determine if there are any unassigned objects, check your total object count in the dashboard at the account level and bucket level.
 
-Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html
+Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html
+
+Adapted (not in the official docs): both Storage Lens group ARNs use the dashboard-owning account ID, because Storage Lens groups must be in the same account and home Region as the dashboard.
 
 ```json
 {
-    "Name": "{{Marketing-Department}}",
-    "Filter": {
-     "MatchAnyTag":[
-                {
-                    "Key": "{{object-tag-key-1}}",
-                    "Value": "{{object-tag-value-1}}"
-                },
-                {
-                    "Key": "{{object-tag-key-2}}",
-                    "Value": "{{object-tag-value-2}}"
-                }
-            ]
+  "Id": "{{ExampleS3StorageLensConfiguration}}",
+  "AccountLevel": {
+    "ActivityMetrics": {
+      "IsEnabled":{{true}}
+    },
+    "AdvancedCostOptimizationMetrics": {
+      "IsEnabled":{{true}}
+    },
+    "AdvancedDataProtectionMetrics": {
+      "IsEnabled":{{true}}
+    },
+    "BucketLevel": {
+      "ActivityMetrics": {
+        "IsEnabled":{{true}}
+      }
+    },
+    "StorageLensGroupLevel": {
+      "SelectionCriteria": {
+        "Include": [
+          "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-1}}",
+          "arn:aws:s3:{{us-east-1}}:{{111122223333}}:storage-lens-group/{{slg-2}}"
+        ]
+      }
     }
+  },
+  "IntAccessTiers": {
+    "IsEnabled": {{true}}
+  },
+  "IsEnabled": {{true}}
 }
 ```
 
@@ -100,7 +118,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-dashboard-console.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-dashboard-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-visualize.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-visualize.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Visualizing your Storage Lens groups data" (decision 2026-12-02).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html (retrieved 2026-12-02): the source page has no code once the Java examples are dropped, so the Storage Lens group configuration JSON from the page on how Storage Lens groups work is borrowed.
+- Snippet taken from the Storage Lens helper files CLI page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3LensHelperFilesCLI.html, retrieved 2026-12-02): the source page has no code once the Java examples are dropped, so the dashboard configuration that attaches Storage Lens groups through `StorageLensGroupLevel` is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Adapted (not in the official docs): the source says "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups-dashboard-console.html#storage-lens-groups-attach-dashboard-console"; changed to "#using-the-s3-console" because the absolute link points at this same page and `#using-the-s3-console` is the heading of this page that holds the attach procedure.
 
