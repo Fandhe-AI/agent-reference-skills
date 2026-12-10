@@ -15,12 +15,12 @@
 | Computer use tool | GA client toolset (`computer_toolset_20260801`) with 17 member tools | [computer-use-tool.md](./computer-use-tool.md) |
 | Define tools | Tool schemas, effective descriptions, `tool_choice` control | [define-tools.md](./define-tools.md) |
 | Fine-grained tool streaming | `eager_input_streaming: true` streams tool input as generated | [fine-grained-tool-streaming.md](./fine-grained-tool-streaming.md) |
+| Handle async tool output safely | Enforce risky steps in code; treat late tool output as untrusted | [handle-async-tool-output-safely.md](./handle-async-tool-output-safely.md) |
 | Handle tool calls | Parse `tool_use`, format `tool_result`, signal errors with `is_error` | [handle-tool-calls.md](./handle-tool-calls.md) |
 | How tool use works | Tool use as a contract: operations and shapes specified up front | [how-tool-use-works.md](./how-tool-use-works.md) |
-| Manage tool context | Tool search, programmatic calling, caching, context editing | [manage-tool-context.md](./manage-tool-context.md) |
-| Handle async tool output safely | Enforce risky steps in code; treat late tool output as untrusted | [handle-async-tool-output-safely.md](./handle-async-tool-output-safely.md) |
 | Make tool calls async | Declare the wait tool, running results, answer wait calls, send late results | [make-tool-calls-async.md](./make-tool-calls-async.md) |
 | Manage async tool calls | Progress updates, show Claude's text, end a call early | [manage-async-tool-calls.md](./manage-async-tool-calls.md) |
+| Manage tool context | Tool search, programmatic calling, caching, context editing | [manage-tool-context.md](./manage-tool-context.md) |
 | Memory tool | Client tool: file-based memory under `/memories` across conversations | [memory-tool.md](./memory-tool.md) |
 | Tool use with Claude | Overview of client tools and server tools for external APIs | [overview.md](./overview.md) |
 | Parallel tool use | Several `tool_use` blocks per turn: execution and formatting | [parallel-tool-use.md](./parallel-tool-use.md) |

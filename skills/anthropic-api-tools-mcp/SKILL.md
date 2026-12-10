@@ -45,9 +45,9 @@ skills/anthropic-api-tools-mcp/
       fine-grained-tool-streaming.md
       handle-async-tool-output-safely.md
       handle-tool-calls.md
+      how-tool-use-works.md
       make-tool-calls-async.md
       manage-async-tool-calls.md
-      how-tool-use-works.md
       manage-tool-context.md
       memory-tool.md
       overview.md
