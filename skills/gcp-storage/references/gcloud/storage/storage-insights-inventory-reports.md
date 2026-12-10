@@ -120,7 +120,7 @@ NOTES
 
 ### gcloud storage insights inventory-reports delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION` to the short-ID example, which the SYNOPSIS requires with it; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -144,16 +144,12 @@ EXAMPLES
     To delete the same inventory report config with fully specified name:
 
         $ gcloud storage insights inventory-reports delete \
-            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID \
-            --project=PROJECT_ID \
-            --location=LOCATION
+            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID
 
     To delete the report config with all generated report details:
 
         $ gcloud storage insights inventory-reports delete \
-            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID --force \
-            --project=PROJECT_ID \
-            --location=LOCATION
+            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID --force
 
 POSITIONAL ARGUMENTS
      Report config resource - The Report config to delete. The arguments in
@@ -179,7 +175,6 @@ POSITIONAL ARGUMENTS
           This positional argument must be specified if any of the other
           arguments in this group are specified.
 
-       --location=LOCATION
           Google Cloud location for the report-config.
 
           To set the location attribute:
@@ -216,7 +211,7 @@ gcloud storage insights inventory-reports delete projects/foo/locations/us-centr
 
 ### gcloud storage insights inventory-reports describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION` to the short-ID example, which the SYNOPSIS requires with it, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -240,18 +235,14 @@ EXAMPLES
     To describe the same inventory report config with fully specified name:
 
         $ gcloud storage insights inventory-reports describe \
-            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID \
-            --project=PROJECT_ID \
-            --location=LOCATION
+            /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID
 
     Describe the same inventory report config with JSON formatting, only
     returning the "displayName" field:
 
         $ gcloud storage insights inventory-reports describe \
             /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID \
-            --format="json(displayName)" \
-            --project=PROJECT_ID \
-            --location=LOCATION
+            --format="json(displayName)"
 
 POSITIONAL ARGUMENTS
      Report config resource - The Report config to describe. The arguments in
@@ -277,7 +268,6 @@ POSITIONAL ARGUMENTS
           This positional argument must be specified if any of the other
           arguments in this group are specified.
 
-       --location=LOCATION
           Google Cloud location for the report-config.
 
           To set the location attribute:
@@ -310,7 +300,7 @@ gcloud storage insights inventory-reports describe projects/foo/locations/us-cen
 
 ### gcloud storage insights inventory-reports details describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--location=LOCATION`, `--report-config=REPORT_CONFIG`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example adds `--location=LOCATION`, `--report-config=REPORT_CONFIG` to the short-ID example, which the SYNOPSIS requires with it (the project is left as the help gives it) (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -335,17 +325,13 @@ EXAMPLES
     To describe the same inventory report detail with fully specified name:
 
         $ gcloud storage insights inventory-reports details describe \
-            /projects/foo/locations/us-central1/reportConfigs/1234/reportDetails/5678 \
-            --location=LOCATION \
-            --report-config=REPORT_CONFIG
+            /projects/foo/locations/us-central1/reportConfigs/1234/reportDetails/5678
 
     To describe the same inventory report detail with JSON formatting, only
     returning the "status" field:
 
         $ gcloud storage insights inventory-reports details describe \
-            /projects/foo/locations/us-central1/reportConfigs/1234/reportDetails/5678 --format="json(status)" \
-            --location=LOCATION \
-            --report-config=REPORT_CONFIG
+            /projects/foo/locations/us-central1/reportConfigs/1234/reportDetails/5678 --format="json(status)"
 
 POSITIONAL ARGUMENTS
      Report detail resource - The report detail to describe. The arguments in
@@ -371,7 +357,6 @@ POSITIONAL ARGUMENTS
           This positional argument must be specified if any of the other
           arguments in this group are specified.
 
-       --location=LOCATION
           Google Cloud location for the report-detail.
 
           To set the location attribute:
@@ -379,7 +364,6 @@ POSITIONAL ARGUMENTS
             fully specified name;
           + provide the argument --location on the command line.
 
-       --report-config=REPORT_CONFIG
           Report Config ID for the report-detail.
 
           To set the report-config attribute:
@@ -412,7 +396,7 @@ gcloud storage insights inventory-reports details describe projects/foo/location
 
 ### gcloud storage insights inventory-reports details list
 
-Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION` to the short-ID example, which the SYNOPSIS requires with it (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -440,8 +424,7 @@ EXAMPLES
     the report config:
 
         $ gcloud storage insights inventory-reports details list \
-            /projects/foo/locations/us-central1/reportConfigs/1234 \
-            --location=LOCATION
+            /projects/foo/locations/us-central1/reportConfigs/1234
 
     To list all inventory reports, only returning the "status" key:
 
@@ -616,7 +599,7 @@ NOTES
 
 ### gcloud storage insights inventory-reports update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPORT_CONFIG_ID`), and adds `--location=LOCATION` to the short-ID example, which the SYNOPSIS requires with it; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -648,9 +631,7 @@ EXAMPLES
 
         $ gcloud storage insights inventory-reports update \
             /projects/foo/locations/us-central1/reportConfigs/REPORT_CONFIG_ID \
-            --display-name=bar \
-            --project=PROJECT_ID \
-            --location=LOCATION
+            --display-name=bar
 
 POSITIONAL ARGUMENTS
      Report config resource - The Report config to update. The arguments in
@@ -676,7 +657,6 @@ POSITIONAL ARGUMENTS
           This positional argument must be specified if any of the other
           arguments in this group are specified.
 
-       --location=LOCATION
           Google Cloud location for the report-config.
 
           To set the location attribute:
@@ -939,9 +919,9 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`REPORT_CONFIG_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`REPORT_CONFIG_ID`). Short-ID examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
-- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location` / `--report-config`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION`, `--report-config=REPORT_CONFIG` and leave the project as the help gives it.
+- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location` / `--report-config`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION`, `--report-config=REPORT_CONFIG` to those short-ID examples (examples that give the fully specified name already carry the location and report config in the name, so they get no extra flags) and leave the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples that pass a fully specified name write it with a leading slash (`/projects/foo/...`); a fully specified name starts with `projects/`, and gcloud 593.0.0 rejects the slashed form in `delete`, `describe` and `details` with "Error parsing [report_config]" / "Error parsing [report_detail]", so the runnable forms drop the leading slash.
