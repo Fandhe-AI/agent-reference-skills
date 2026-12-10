@@ -285,6 +285,8 @@ export default defineConfig({
 });
 ```
 
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -307,6 +309,7 @@ export default defineConfig({
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - A running process keeps the environment it started with. Updating a secret or KV value takes effect on the next container start.
 - The local Secrets Store command creates local data only; it does not read or update the deployed secret. Run it with the same store ID and secret name as the configuration.

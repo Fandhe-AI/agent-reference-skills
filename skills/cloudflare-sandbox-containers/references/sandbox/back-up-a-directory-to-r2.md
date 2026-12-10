@@ -238,6 +238,7 @@ const backup = await this.backups.backup({
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - The container sends the backup through `DirectoryBackupGateway`, which writes it to the bucket; the container never receives R2 credentials and reaches only the object of the operation in progress. The record (ID, size, SHA-256) is stored by the Durable Object and looked up by ID, so a request cannot point a restore at another object in the bucket. The package keeps no list of backups.
 - Stop commands that write to the directory before `backup()`; a file changed during the backup can be saved partly old, partly new.
 - `restore()` replaces the directory (files not in the backup are removed) after checking the SHA-256; on `SandboxFileError` / `SandboxBackupError` it leaves the directory as it was. `BACKUP_NOT_FOUND` when the object is gone, `BACKUP_INTEGRITY` when it does not match the record. A lifecycle rule expiring `backups/` also deletes backups but leaves records.

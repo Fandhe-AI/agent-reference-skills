@@ -43,6 +43,8 @@ export default defineConfig({
 });
 ```
 
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"durable_objects": {
@@ -190,6 +192,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/containers/appl
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, `env.SANDBOX_DIRECTORY.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`, `SANDBOX_DIRECTORY`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)`, `ctx.exports.SandboxDirectory.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - Adapted from the official docs: `${CLOUDFLARE_API_TOKEN}` replaces `<API_TOKEN>` so the secret is not typed inline in shell history. The token needs the **Containers Read** permission, which covers every Container application in the account: use it for administration and cleanup, not in routes that users call.
 - A sandbox whose container stopped stays in the list with `running: false` until the Worker removes its session. A listing request can wake a restarted Durable Object, which starts without the timeout `exec()` set; the constructor sets it again.
 - The registry lists only the sandboxes your Worker recorded. The API lists every sandbox of the Container application; the application ID is shown by `wrangler containers list` (application is named after the Worker and class, for example `sandbox-linux-mycontainer`). `name_prefix` filters by name start; `state=active` returns starting/running/stopping; stopped sandboxes stay listed; a new sandbox can take a few seconds to appear; `wrangler dev` sandboxes do not appear.

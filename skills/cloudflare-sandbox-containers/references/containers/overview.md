@@ -142,6 +142,7 @@ Wrangler configuration (`wrangler.jsonc`; `compatibility_date` is the date the d
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - Use cases: resource-intensive applications (many CPU cores, large memory or disk), software needing a full filesystem, specific runtime or Linux-like environment, and existing tools distributed as container images.
 - Runtime model: each instance runs in its own VM. A Worker receives inbound HTTP (and, in public beta, raw TCP connections through a Spectrum application and the Worker's `connect()` handler, which supports protocols such as bidirectional gRPC; see samples/bidirectional-grpc.md) and routes it to the container, so the container is not exposed directly to end users. See architecture.md.
 - A container can start on its first request, so that request may take longer. Treat the local disk as temporary; persist data in Durable Object storage or KV, R2, D1 bindings (see workers-connections.md).

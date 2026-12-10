@@ -439,7 +439,7 @@ export class MyContainer extends DurableObject<Env> {
 
 #### Prevent duplicate launches for mutating commands
 
-Send the same job ID to the same Durable Object on every request for an operation. In this example, only the caller that inserts a new job row can launch `run-job`, an executable you provide in your container image. Use a [SQLite-backed Durable Object](/durable-objects/api/sqlite-storage-api/) and wait for the claim to persist with `storage.sync()` before launching the command.
+Send the same job ID to the same Durable Object on every request for an operation. In this example, only the caller that inserts a new job row can launch `run-job`, an executable you provide in your container image. Use a [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and wait for the claim to persist with `storage.sync()` before launching the command.
 
 The example records output on a zero exit code. If the command call rejects or returns a nonzero code, the claim has no result. Later calls return `unknown` without launching the job again. The first attempt might still be running, might have already applied its effects, or might not have started.
 

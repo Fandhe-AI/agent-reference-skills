@@ -237,6 +237,7 @@ npx wrangler dev
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.BACKEND.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `BACKEND`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.Backend.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - The official page also ships a small `index.html` (Alpine.js) in `./dist` that fetches `/api/widgets`; it is omitted here. Any static page that calls `/api/widgets` works.
 - The Worker picks one of `instance-0` to `instance-2` at random: a fixed pool, not autoscaling. Keep shared data outside the container filesystem.

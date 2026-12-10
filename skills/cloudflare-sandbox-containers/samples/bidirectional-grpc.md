@@ -551,6 +551,7 @@ The gRPC client establishes TLS directly with the container, which negotiates HT
 
 - Inbound TCP connections to Workers are in public beta. This example needs a domain on Cloudflare on a Pro or Business plan (or Spectrum Enterprise) and a Secrets Store in the same account; it creates remote secrets and a Spectrum application in your account.
 - The example's commands run on your machine against your Cloudflare account; the container server and client run in the container image or locally. Replace placeholders such as `<SECRETS_STORE_ID>` and `grpc.example.com`, keep `certs/` out of the image and the repository, and use a CA-issued certificate for production (the short-lived self-signed certificate is for testing only).
+- Caution: `cf secrets-store secrets create ... --body "$(cat ...)"` places the TLS private key in the `cf` process arguments, which other local users can read from the process list and which shell history or CI logs can capture. The official page documents only this form and no stdin or file option; run it only on a single-user machine or a CI job with masked logs, and delete the request files afterward (the example already removes them with `rm`).
 - A running container retains its startup environment: after rotating the Secrets Store secrets, restart existing containers so the Durable Object reads the new values.
 - Source: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 

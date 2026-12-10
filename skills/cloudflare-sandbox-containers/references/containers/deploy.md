@@ -38,8 +38,8 @@ cf containers images list
 |------|------|---------|-------------|
 | Production branch (Workers Builds) | deploy command | `npx wrangler deploy` | Publishes the image when needed and rolls out instances; Dockerfile builds can run in the Workers Builds environment. |
 | Other branches (non-production builds enabled) | deploy command | `npx wrangler versions upload` | Uploads a Worker version without activating it or rolling out instances; may publish named images for Durable Object-managed Containers. |
-| Production branch (Workers Builds, `cf`) | `cf deploy` | Publishes the image when needed and applies Container application changes. |
-| Other branches (`cf`) | `cf workers versions create` | Uploads a Worker version without activating it or rolling out instances; may publish named images for Durable Object-managed Containers. |
+| Production branch (Workers Builds, `cf`) | deploy command | `cf deploy` | Publishes the image when needed and applies Container application changes. |
+| Other branches (`cf`) | deploy command | `cf workers versions create` | Uploads a Worker version without activating it or rolling out instances; may publish named images for Durable Object-managed Containers. |
 
 ## Notes
 

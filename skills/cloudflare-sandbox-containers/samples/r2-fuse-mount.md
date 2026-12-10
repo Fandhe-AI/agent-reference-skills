@@ -233,6 +233,7 @@ curl -X POST http://localhost:8787/run -H "Authorization: Bearer ${RUN_TOKEN}"
 
 ## Notes
 
+- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.FUSE_DEMO.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `FUSE_DEMO`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.FUSEDemo.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - Adapted from the official docs: the official route is unauthenticated, but it starts a container that holds R2 credentials. The token check (`RUN_TOKEN`) is added and fails closed.
 - FUSE gives filesystem access to object storage, not local-disk performance or full POSIX semantics. Good for reading datasets, models, and shared assets.

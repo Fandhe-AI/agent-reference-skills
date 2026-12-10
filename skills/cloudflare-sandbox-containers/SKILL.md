@@ -1,11 +1,11 @@
 ---
 name: cloudflare-sandbox-containers
 description: >
-  Cloudflare Sandbox SDK 1.0 / Containers (Durable Object から起動するコンテナ) の
-  リファレンス。@cloudflare/sandbox、ctx.container、exec / snapshots / processes / files / previews / terminals、
-  cloudflare.config.ts (cf CLI) / wrangler containers、受信 TCP・gRPC、旧 Container class、
-  instance types、Sandbox SDK 0.x → 1.0 migration。
-  Durable Objects は cloudflare-stateful、Wrangler は cloudflare-wrangler、Docker 本体は docker。
+  Cloudflare Sandbox SDK 1.0/Containers (Durable Object 起動コンテナ) の
+  リファレンス。@cloudflare/sandbox、ctx.container、exec/snapshots/processes/files/previews/terminals/code interpreter、
+  cloudflare.config.ts (cf CLI)/wrangler containers、受信 TCP・gRPC、
+  旧 Container class (defaultPort/sleepAfter/getContainer)、instance types、SDK 0.x → 1.0 migration。
+  別スキル: cloudflare-stateful (DO)・cloudflare-wrangler・docker。
 user-invocable: false
 ---
 

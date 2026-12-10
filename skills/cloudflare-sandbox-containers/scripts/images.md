@@ -120,9 +120,9 @@ npx wrangler containers registries configure <REGION>-docker.pkg.dev --gar-email
 
 ## Notes
 
-- With the Cloudflare CLI, private registries are registered with `cf containers registries create --domain <DOMAIN> --kind <DockerHub|ECR|GAR> --auth-public-credential <PUBLIC_CREDENTIAL> --auth-private-credential-store-id <STORE_ID> --auth-private-credential-secret-name <SECRET_NAME>` after storing the credential in Secrets Store with the `containers` scope (`cf secrets-store secrets create <STORE_ID> --body "$(cat '<SECRET_FILE>.json')"`); see image-management.md. The `durable_object` policy does not use these credentials.
+- With the Cloudflare CLI, private registries are registered with `cf containers registries create --domain <DOMAIN> --kind <DockerHub|ECR|GAR> --auth-public-credential <PUBLIC_CREDENTIAL> --auth-private-credential-store-id <STORE_ID> --auth-private-credential-secret-name <SECRET_NAME>` after storing the credential in Secrets Store with the `containers` scope (`cf secrets-store secrets create <STORE_ID> --body "$(cat '<SECRET_FILE>.json')"`); see image-management.md. The `durable_object` policy does not use these credentials. Caution: `--body "$(cat ...)"` places the secret value in the `cf` process arguments, which other local users can read from the process list and which shell history or CI logs can capture. The official page documents only this form and no stdin or file option; run it only on a single-user machine or a CI job with masked logs, and delete the file afterward.
 
-- Use read-only registry credentials and pass secrets on stdin or through the environment, never as command arguments.
+- Use read-only registry credentials and pass secrets on stdin or through the environment, never as command arguments. Exception: the `cf secrets-store secrets create ... --body` form above takes the value as an argument (the official page documents no stdin option), so apply the caution in the first Notes bullet.
 - `containers images delete` is destructive; confirm the tag first.
 
 ## Related
