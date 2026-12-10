@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud lustre instances update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud lustre instances update - updates the parameters of a single Managed
@@ -54,11 +56,12 @@ DESCRIPTION
     Updates the parameters of a single Managed Lustre instance.
 
 EXAMPLES
-    To update the description of an instance my-instance in location
+    To update the description of an instance INSTANCE_ID in location
     us-central1-a run:
 
-        $ gcloud lustre instances update my-instance \
-            --location=us-central1-a --description="<updated description>"
+        $ gcloud lustre instances update INSTANCE_ID \
+            --location=us-central1-a --description="<updated description>" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - Identifier. The name of the instance. This represents
@@ -846,10 +849,50 @@ SYNOPSIS
           | --placement-policy=PLACEMENT_POLICY] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud lustre instances update` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
+| `gcloud lustre instances update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud lustre instances update` | `--capacity-gib=CAPACITY_GIB` | FLAGS | The storage capacity of the instance in gibibytes (GiB). |
+| `gcloud lustre instances update` | `--description=DESCRIPTION` | FLAGS | A user-readable description of the instance. |
+| `gcloud lustre instances update` | `--[no-]gke-support-enabled` | FLAGS | Deprecated: No longer required for GKE instance creation. |
+| `gcloud lustre instances update` | `--location=LOCATION` | FLAGS | For resources \[instance, placement-policy\], provides fallback value for resource location attribute. |
+| `gcloud lustre instances update` | `--per-unit-storage-throughput=PER_UNIT_STORAGE_THROUGHPUT` | FLAGS | The throughput of the instance in MBps per TiB. |
+| `gcloud lustre instances update` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud lustre instances update` | `--target-version=TARGET_VERSION` | FLAGS | The target version for the instance. |
+| `gcloud lustre instances update` | `--clear-` | FLAGS | Set instance.accessRulesOptions back to default value. |
+| `gcloud lustre instances update` | `--default-squash-gid=DEFAULT_SQUASH_GID` | FLAGS | The user squash GID for the default access rule. |
+| `gcloud lustre instances update` | `--default-squash-mode=DEFAULT_SQUASH_MODE` | FLAGS | The squash mode for the default access rule. |
+| `gcloud lustre instances update` | `--default-squash-uid=DEFAULT_SQUASH_UID` | FLAGS | The user squash UID for the default access rule. |
+| `gcloud lustre instances update` | `--access-rules=[ipAddressRanges=IPADDRESSRANGES],[name=NAME],[squashMode=SQUASHMODE]` | FLAGS | Set access\_rules to new value. |
+| `gcloud lustre instances update` | `--add-access-rules=[ipAddressRanges=IPADDRESSRANGES],[name=NAME],[squashMode=SQUASHMODE]` | FLAGS | Add new value to access\_rules list. |
+| `gcloud lustre instances update` | `--clear-access-rules` | FLAGS | Clear access\_rules value and set to empty list. |
+| `gcloud lustre instances update` | `--remove-access-rules=[ipAddressRanges=IPADDRESSRANGES],[name=NAME],[squashMode=SQUASHMODE]` | FLAGS | Remove existing value from access\_rules list. |
+| `gcloud lustre instances update` | `--clear-maintenance-policy` | FLAGS | Set instance.maintenancePolicy back to default value. |
+| `gcloud lustre instances update` | `--maintenance-policy-exclusion-window=[endDate=ENDDATE],[startDate=STARTDATE],[time=TIME]` | FLAGS | Set maintenance\_policy\_exclusion\_window to new value. |
+| `gcloud lustre instances update` | `--add-maintenance-policy-exclusion-window=[endDate=ENDDATE],[startDate=STARTDATE],[time=TIME]` | FLAGS | Add new value to maintenance\_policy\_exclusion\_window list. |
+| `gcloud lustre instances update` | `--clear-maintenance-policy-exclusion-window` | FLAGS | Clear maintenance\_policy\_exclusion\_window value and set to empty list. |
+| `gcloud lustre instances update` | `--remove-maintenance-policy-exclusion-window=[endDate=ENDDATE],[startDate=STARTDATE],[time=TIME]` | FLAGS | Remove existing value from maintenance\_policy\_exclusion\_window list. |
+| `gcloud lustre instances update` | `--maintenance-policy-weekly-windows=[dayOfWeek=DAYOFWEEK],[startTime=STARTTIME]` | FLAGS | Set maintenance\_policy\_weekly\_windows to new value. |
+| `gcloud lustre instances update` | `--add-maintenance-policy-weekly-windows=[dayOfWeek=DAYOFWEEK],[startTime=STARTTIME]` | FLAGS | Add new value to maintenance\_policy\_weekly\_windows list. |
+| `gcloud lustre instances update` | `--clear-maintenance-policy-weekly-windows` | FLAGS | Clear maintenance\_policy\_weekly\_windows value and set to empty list. |
+| `gcloud lustre instances update` | `--remove-maintenance-policy-weekly-windows=[dayOfWeek=DAYOFWEEK],[startTime=STARTTIME]` | FLAGS | Remove existing value from maintenance\_policy\_weekly\_windows list. |
+| `gcloud lustre instances update` | `--labels=[LABELS,...]` | FLAGS | Set labels to new value. |
+| `gcloud lustre instances update` | `--update-labels=[UPDATE_LABELS,...]` | FLAGS | Update labels value or add key value pair. |
+| `gcloud lustre instances update` | `--clear-labels` | FLAGS | Clear labels value and set to empty map. |
+| `gcloud lustre instances update` | `--remove-labels=REMOVE_LABELS` | FLAGS | Remove existing value from map labels. |
+| `gcloud lustre instances update` | `--region=REGION` | FLAGS | The region id of the resourcePolicy resource. |
+| `gcloud lustre instances update` | `--clear-placement-policy` | FLAGS | Clear placement\_policy value and set to null. |
+| `gcloud lustre instances update` | `--placement-policy=PLACEMENT_POLICY` | FLAGS | ID of the resourcePolicy or fully qualified identifier for the resourcePolicy. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/lustre/instances/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

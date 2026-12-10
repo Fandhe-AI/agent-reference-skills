@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud infra-manager deployments apply
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments apply - create or update a deployment
@@ -34,19 +36,19 @@ DESCRIPTION
     deployment will be created.
 
 EXAMPLES
-    Create a deployment named my-deployment from a storage my-bucket:
+    Create a deployment named DEPLOYMENT_ID from a storage my-bucket:
 
         $ gcloud infra-manager deployments apply \
-            projects/p1/locations/us-central1/deployments/my-deployment \
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
             --gcs-source="gs://my-bucket" \
             --input-values="project=p1,region=us-central1"
 
-    Create a deployment named my-deployment from git repo
+    Create a deployment named DEPLOYMENT_ID from git repo
     "https://github.com/examples/repository.git", "staging/compute" folder,
     "mainline" branch:
 
         $ gcloud infra-manager deployments apply \
-            projects/p1/locations/us-central1/deployments/my-deployment \
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
             --git-source-repo="https://github.com/examples/repository.git" \
             --git-source-directory="staging/compute" \
             --git-source-ref="mainline"
@@ -54,7 +56,7 @@ EXAMPLES
     Update a deployment's labels:
 
         $ gcloud infra-manager deployments apply \
-            projects/p1/locations/us-central1/deployments/my-deployment \
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
             --git-source-repo="https://github.com/examples/repository.git" \
             --git-source-directory="staging/compute" \
             --git-source-ref="mainline" --labels="env=prod,team=finance"
@@ -296,34 +298,32 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the commands are rewritten so that they run as described (see Notes).
+Adapted (not in the official docs): runnable form of the example(s) above: the commands are rewritten so that they run as described (see Notes) and the corrections listed in Notes are applied.
 
 ```bash
-gcloud infra-manager deployments apply \
-    projects/p1/locations/us-central1/deployments/my-deployment \
+gcloud infra-manager deployments apply projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
     --gcs-source="gs://my-bucket"
 
-gcloud infra-manager deployments apply \
-    projects/p1/locations/us-central1/deployments/my-deployment \
+gcloud infra-manager deployments apply projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
     --git-source-repo="https://github.com/examples/repository.git" \
-    --git-source-directory="staging/compute" --git-source-ref="mainline"
+    --git-source-directory="staging/compute" \
+    --git-source-ref="mainline"
 
-gcloud infra-manager deployments apply \
-    projects/p1/locations/us-central1/deployments/my-deployment \
+gcloud infra-manager deployments apply projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
     --local-source="./path/to/blueprint"
 
-gcloud infra-manager deployments apply \
-    projects/p1/locations/us-central1/deployments/my-deployment \
+gcloud infra-manager deployments apply projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
     --gcs-source="gs://my-bucket" \
     --input-values=projects=p1,region=r
 
-gcloud infra-manager deployments apply \
-    projects/p1/locations/us-central1/deployments/my-deployment \
+gcloud infra-manager deployments apply projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
     --gcs-source="gs://my-bucket" \
     --inputs-file=path-to-tfvar-file.tfvar
 ```
 
 ### gcloud infra-manager deployments delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -340,8 +340,7 @@ EXAMPLES
     To delete the deployment example-deployment at location us-central1, run:
 
         $ gcloud infra-manager deployments delete \
-            projects/example-project/locations/us-central1/deployments/\
-        example-deployment
+            projects/PROJECT_ID/locations/us-central1/deployments/example-deployment
 
 POSITIONAL ARGUMENTS
      Deployment resource - deployments TBD The arguments in this group can be
@@ -398,12 +397,6 @@ GCLOUD WIDE FLAGS
 API REFERENCE
     This command uses the config/v1 API. The full documentation for this API
     can be found at: https://cloud.google.com/infrastructure-manager/docs
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud infra-manager deployments delete projects/example-project/locations/us-central1/deployments/example-deployment
 ```
 
 ### gcloud infra-manager deployments describe
@@ -474,6 +467,8 @@ API REFERENCE
 
 ### gcloud infra-manager deployments export-lock
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments export-lock - exports lock info of a
@@ -488,10 +483,10 @@ DESCRIPTION
 
 EXAMPLES
     Export lock info for deployment
-    projects/p1/locations/us-central1/deployments/my-deployment:
+    projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID:
 
         $ gcloud infra-manager deployments export-lock \
-            projects/p1/locations/us-central1/deployments/my-deployment
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID
 
 POSITIONAL ARGUMENTS
      Deployment resource - the deployment to be used as parent. The arguments
@@ -537,6 +532,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments export-statefile
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments export-statefile - export a terraform
@@ -551,10 +548,10 @@ DESCRIPTION
     This command generates a signed url to download a terraform state file.
 
 EXAMPLES
-    Export state file for my-deployment:
+    Export state file for DEPLOYMENT_ID:
 
         $ gcloud infra-manager deployments export-statefile \
-            projects/p1/locations/us-central1/deployments/my-deployment
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID
 
 POSITIONAL ARGUMENTS
      Deployment resource - the deployment to be used as parent. The arguments
@@ -612,6 +609,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments import-statefile
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`) and the lock ID (`LOCK_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments import-statefile - import a terraform
@@ -626,11 +625,11 @@ DESCRIPTION
     This command generates a signed url to upload a terraform state file.
 
 EXAMPLES
-    Import state file for my-deployment with lock-id 1658343229583347:
+    Import state file for DEPLOYMENT_ID with lock-id LOCK_ID:
 
         $ gcloud infra-manager deployments import-statefile \
-            projects/p1/locations/us-central1/deployments/my-deployment \
-            --lock-id=1658343229583347
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
+            --lock-id=LOCK_ID
 
 POSITIONAL ARGUMENTS
      Deployment resource - the deployment to be used as parent. The arguments
@@ -769,6 +768,8 @@ API REFERENCE
 
 ### gcloud infra-manager deployments lock
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments lock - locks the deployment
@@ -781,10 +782,10 @@ DESCRIPTION
     This command locks the deployment and generates a lockId.
 
 EXAMPLES
-    Lock deployment my-deployment under project p1 and location us-central1:
+    Lock deployment DEPLOYMENT_ID under project p1 and location us-central1:
 
         $ gcloud infra-manager deployments lock \
-            projects/p1/locations/us-central1/deployments/my-deployment
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID
 
 POSITIONAL ARGUMENTS
      Deployment resource - the deployment to be used as parent. The arguments
@@ -835,6 +836,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud infra-manager deployments unlock
 
+Adapted (not in the official docs): in this help text, the example writes the deployment name (`my-deployment` in `gcloud help`) with a placeholder (`DEPLOYMENT_ID`) and the lock ID (`LOCK_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud infra-manager deployments unlock - unlocks the deployment
@@ -847,12 +850,12 @@ DESCRIPTION
     This command releases the lock on deployment.
 
 EXAMPLES
-    Unlock deployment my-deployment under project p1 and location us-central1
-    with lock-id 1234:
+    Unlock deployment DEPLOYMENT_ID under project p1 and location us-central1
+    with lock-id LOCK_ID:
 
         $ gcloud infra-manager deployments unlock \
-            projects/p1/locations/us-central1/deployments/my-deployment \
-            --lock-id=1234
+            projects/p1/locations/us-central1/deployments/DEPLOYMENT_ID \
+            --lock-id=LOCK_ID
 
 POSITIONAL ARGUMENTS
      Deployment resource - the deployment to be used as parent. The arguments
@@ -905,12 +908,68 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud infra-manager deployments apply` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments apply` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments apply` | `--annotations=[KEY=VALUE,...]` | FLAGS | Annotations to apply to the deployment. |
+| `gcloud infra-manager deployments apply` | `--artifacts-gcs-bucket=ARTIFACTS_GCS_BUCKET` | FLAGS | user-defined location of Cloud Build logs, artifacts, and Terraform state files in Google Cloud Storage. |
+| `gcloud infra-manager deployments apply` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud infra-manager deployments apply` | `--import-existing-resources` | FLAGS | By default, Infrastructure Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. |
+| `gcloud infra-manager deployments apply` | `--labels=[KEY=VALUE,...]` | FLAGS | Labels to apply to the deployment. |
+| `gcloud infra-manager deployments apply` | `--quota-validation=QUOTA_VALIDATION` | FLAGS | Input to control quota checks for resources in terraform configuration files. |
+| `gcloud infra-manager deployments apply` | `--service-account=SERVICE_ACCOUNT` | FLAGS | User-specified Service Account (SA) to be used as credential to manage resources. |
+| `gcloud infra-manager deployments apply` | `--tf-version-constraint=TF_VERSION_CONSTRAINT` | FLAGS | User-specified Terraform version constraint, for example "=1.3.10". |
+| `gcloud infra-manager deployments apply` | `--worker-pool=WORKER_POOL` | FLAGS | User-specified Worker Pool resource in which the Cloud Build job will execute. |
+| `gcloud infra-manager deployments apply` | `--gcs-source=GCS_SOURCE` | FLAGS | URI of an object in Google Cloud Storage. e.g. gs://{bucket}/{object} |
+| `gcloud infra-manager deployments apply` | `--git-source-directory=GIT_SOURCE_DIRECTORY` | FLAGS | Subdirectory inside the repository. |
+| `gcloud infra-manager deployments apply` | `--git-source-ref=GIT_SOURCE_REF` | FLAGS | Subdirectory inside the repository. |
+| `gcloud infra-manager deployments apply` | `--git-source-repo=GIT_SOURCE_REPO` | FLAGS | Repository URL. |
+| `gcloud infra-manager deployments apply` | `--ignore-file=IGNORE_FILE` | FLAGS | Override the .gcloudignore file and use the specified file instead. |
+| `gcloud infra-manager deployments apply` | `--local-source=LOCAL_SOURCE` | FLAGS | Local storage path where config files are stored. |
+| `gcloud infra-manager deployments apply` | `--input-values=[KEY=VALUE,...]` | FLAGS | Input variable values for the Terraform blueprint. |
+| `gcloud infra-manager deployments apply` | `--inputs-file=INPUTS_FILE` | FLAGS | A .tfvars file containing terraform variable values. --inputs-file flag is supported for python version 3.6 and above. |
+| `gcloud infra-manager deployments delete` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | locations TBD |
+| `gcloud infra-manager deployments delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud infra-manager deployments delete` | `--delete-policy=DELETE_POLICY` | FLAGS | Policy on how resources actuated by the deployment should be deleted. |
+| `gcloud infra-manager deployments describe` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | locations TBD |
+| `gcloud infra-manager deployments export-lock` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments export-lock` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments export-statefile` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments export-statefile` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments export-statefile` | `--draft` | FLAGS | If this flag is set to true, the exported deployment state file will be the draft state |
+| `gcloud infra-manager deployments export-statefile` | `--file=FILE` | FLAGS | File name for statefile. |
+| `gcloud infra-manager deployments import-statefile` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments import-statefile` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments import-statefile` | `--lock-id=LOCK_ID` | REQUIRED FLAGS | Lock ID of the lock file to verify person importing owns lock. |
+| `gcloud infra-manager deployments import-statefile` | `--file=FILE` | OPTIONAL FLAGS | File path for importing statefile into a deployment. |
+| `gcloud infra-manager deployments list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud infra-manager deployments list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud infra-manager deployments list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud infra-manager deployments list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud infra-manager deployments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud infra-manager deployments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud infra-manager deployments lock` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments lock` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments lock` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud infra-manager deployments unlock` | `DEPLOYMENT` | POSITIONAL ARGUMENTS | ID of the deployment or fully qualified identifier for the deployment. |
+| `gcloud infra-manager deployments unlock` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the deployment. |
+| `gcloud infra-manager deployments unlock` | `--lock-id=LOCK_ID` | REQUIRED FLAGS | Lock ID of the lock file to verify person importing owns lock. |
+| `gcloud infra-manager deployments unlock` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `delete` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DEPLOYMENT_ID`, `LOCK_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples in the `--gcs-source`, `--git-source-directory`, `--git-source-ref`, `--git-source-repo`, `--local-source`, `--input-values` and `--inputs-file` descriptions write the resource name as `projects/p1/location/us-central1/deployments/my-deployment`; the collection is `locations` (as in the EXAMPLES section: `projects/p1/locations/us-central1/deployments/my-deployment`). The three git examples also have no `\` after `--git-source-repo=...`, so the shell ends the command there and runs `--git-source-directory=... --git-source-ref=...` as a separate command; the runnable forms use the corrected names and add the `\`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/infra-manager/deployments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

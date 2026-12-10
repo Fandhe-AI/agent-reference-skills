@@ -10,7 +10,7 @@
 | gcloud netapp locations | 6 commands (alpha, beta, ga); netapp locations describe … | [netapp-locations.md](./netapp-locations.md) |
 | gcloud netapp operations | 6 commands (alpha, beta, ga); netapp operations describe … | [netapp-operations.md](./netapp-operations.md) |
 | gcloud netapp storage-pools (part 1) | 30 commands (alpha, beta, ga); netapp storage-pools create … | [netapp-storage-pools-1.md](./netapp-storage-pools-1.md) |
-| gcloud netapp storage-pools (part 2) | 2 commands (alpha, beta, ga); alpha netapp storage-pools update … | [netapp-storage-pools-2.md](./netapp-storage-pools-2.md) |
+| gcloud netapp storage-pools (part 2) | 2 commands (alpha); alpha netapp storage-pools update … | [netapp-storage-pools-2.md](./netapp-storage-pools-2.md) |
 | gcloud netapp volumes create | 3 commands (alpha, beta, ga); netapp volumes create … | [netapp-volumes-create.md](./netapp-volumes-create.md) |
 | gcloud netapp volumes delete | 3 commands (alpha, beta, ga); netapp volumes delete … | [netapp-volumes-delete.md](./netapp-volumes-delete.md) |
 | gcloud netapp volumes describe | 3 commands (alpha, beta, ga); netapp volumes describe … | [netapp-volumes-describe.md](./netapp-volumes-describe.md) |

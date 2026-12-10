@@ -11,7 +11,7 @@ AWS (Amazon Web Services) の AWS SDK for JavaScript v3 Developer Guide を収�
 
 - 収録済み: 下のディレクトリ構成の 14 カテゴリ（概要・認証・SDK の設定・service object・非同期呼び出し・リクエスト / レスポンス・JSON・ログ・DynamoDB の account-based endpoints・S3 checksum・サービス別のコード例・セキュリティ・v3 移行の詳細）
 - 対象外: `@aws-sdk/client-*` の API リファレンス。各パッケージの API は AWS SDK for JavaScript v3 API Reference を参照する
-- `aws-services-index`（サービス名の逆引き）を別スキルとして追加予定
+- `aws-services-index`（サービス名の逆引き）は別スキル
 
 参照本文は英語（docs.aws.amazon.com の Markdown twin の転記）。
 

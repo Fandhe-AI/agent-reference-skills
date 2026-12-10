@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr backup-plans create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-plans create - creates a new Backup Plan
@@ -37,7 +39,7 @@ EXAMPLES
     run:
 
         $ gcloud backup-dr backup-plans create sample-backup-plan \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --resource-type 'compute.<UNIVERSE_DOMAIN>/Instance' \
             --backup-vault <BACKUP-VAULT> --backup-rule <BACKUP-RULE> \
             --backup-rule <BACKUP-RULE>
@@ -50,7 +52,7 @@ EXAMPLES
     run:
 
         $ gcloud backup-dr backup-plans create \
-            sample-filestore-backup-plan --project=sample-project \
+            sample-filestore-backup-plan --project=PROJECT_ID \
             --location=us-central1 \
             --resource-type 'file.<UNIVERSE_DOMAIN>/Instance' \
             --backup-vault <BACKUP-VAULT> --backup-rule <BACKUP-RULE>
@@ -330,22 +332,24 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud backup-dr backup-plans create sample-backup-plan \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --resource-type=compute.googleapis.com/Instance \
-    --backup-vault=projects/sample-project/locations/us-central1/backupVaults/sample-vault \
+    --backup-vault=projects/PROJECT_ID/locations/us-central1/backupVaults/sample-vault \
     --backup-rule=rule-id=sample-hourly-rule,retention-days=30,recurrence=HOURLY,hourly-frequency=6,time-zone=UTC,backup-window-start=10,backup-window-end=20 \
     --backup-rule=rule-id=sample-daily-rule,retention-days=7,recurrence=DAILY,backup-window-start=1,backup-window-end=14
 
 gcloud backup-dr backup-plans create sample-filestore-backup-plan \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --resource-type=file.googleapis.com/Instance \
-    --backup-vault=projects/sample-project/locations/us-central1/backupVaults/sample-vault \
+    --backup-vault=projects/PROJECT_ID/locations/us-central1/backupVaults/sample-vault \
     --backup-rule=rule-id=sample-daily-rule,retention-days=7,recurrence=DAILY,backup-window-start=1,backup-window-end=14
 ```
 
 ### gcloud backup-dr backup-plans delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -359,11 +363,11 @@ DESCRIPTION
     Deletes a Backup Plan.
 
 EXAMPLES
-    To delete a backup plan sample-backup-plan in project sample-project and
+    To delete a backup plan sample-backup-plan in project PROJECT_ID and
     location us-central1 , run:
 
         $ gcloud backup-dr backup-plans delete sample-backup-plan \
-            --project=sample-project --location=us-central1
+            --project=PROJECT_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Backup Plan resource - Name of the backup plan to delete The arguments in
@@ -424,6 +428,8 @@ NOTES
 
 ### gcloud backup-dr backup-plans describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-plans describe - show details of the backup plan
@@ -438,7 +444,9 @@ DESCRIPTION
 EXAMPLES
     To view details for backup plan 'BACKUP_PLAN', run:
 
-        $ gcloud backup-dr backup-plans describe BACKUP_PLAN
+        $ gcloud backup-dr backup-plans describe BACKUP_PLAN \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Backup plan resource - Name of the backup plan to describe. The arguments
@@ -496,7 +504,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud backup-dr backup-plans describe BACKUP_PLAN \
-    --location=us-central1
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud backup-dr backup-plans list
@@ -595,6 +604,8 @@ NOTES
 
 ### gcloud backup-dr backup-plans update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the example starts on its own line instead of after "run:" (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud backup-dr backup-plans update - update a specific backup plan
@@ -621,7 +632,7 @@ EXAMPLES
     run:
 
         $ gcloud backup-dr backup-plans update sample-backup-plan \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --backup-rule <BACKUP-RULE> --backup-rule <BACKUP-RULE> \
             --description "This is a sample backup plan"
 
@@ -631,7 +642,7 @@ EXAMPLES
     run:
 
         $ gcloud backup-dr backup-plans update sample-backup-plan \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --add-backup-rule <BACKUP-RULE> --add-backup-rule <BACKUP-RULE>
 
     To remove a backup rule with id sample-daily-rule from an existing backup
@@ -640,7 +651,7 @@ EXAMPLES
     run:
 
         $ gcloud backup-dr backup-plans update sample-backup-plan \
-            --project=sample-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --remove-backup-rule sample-daily-rule
 
     To override backup rules in an existing backup plan sample-backup-plan in
@@ -649,8 +660,10 @@ EXAMPLES
     exclusive with --add-backup-rule, --remove-backup-rule and --backup-rule
     flags.
 
-    run:        $ gcloud backup-dr backup-plans update sample-backup-plan \
-            --project=sample-project --location=us-central1 \
+    run:
+
+        $ gcloud backup-dr backup-plans update sample-backup-plan \
+            --project=PROJECT_ID --location=us-central1 \
             --backup-rules-fom-file <FILE_PATH>
 
     Backup Rule Examples:
@@ -940,20 +953,20 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud backup-dr backup-plans update sample-backup-plan \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --backup-rule=rule-id=sample-hourly-rule,retention-days=30,recurrence=HOURLY,hourly-frequency=6,time-zone=UTC,backup-window-start=10,backup-window-end=20 \
     --backup-rule=rule-id=sample-daily-rule,retention-days=7,recurrence=DAILY,backup-window-start=1,backup-window-end=14 \
     --description "This is a sample backup plan"
 
 gcloud backup-dr backup-plans update sample-backup-plan \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --add-backup-rule=rule-id=sample-hourly-rule,retention-days=30,recurrence=HOURLY,hourly-frequency=6,time-zone=UTC,backup-window-start=10,backup-window-end=20 \
     --add-backup-rule=rule-id=sample-daily-rule,retention-days=7,recurrence=DAILY,backup-window-start=1,backup-window-end=14
 
 gcloud backup-dr backup-plans update sample-backup-plan \
-    --project=sample-project \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --backup-rules-from-file=FILE_PATH
 ```
@@ -1102,15 +1115,58 @@ SYNOPSIS
         [--remove-backup-rule=RULE-ID] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud backup-dr backup-plans create` | `BACKUP_PLAN` | POSITIONAL ARGUMENTS | ID of the Backup Plan or fully qualified identifier for the Backup Plan. |
+| `gcloud backup-dr backup-plans create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Plan. |
+| `gcloud backup-dr backup-plans create` | `--backup-vault=BACKUP_VAULT` | REQUIRED FLAGS | ID of the Backup Vault or fully qualified identifier for the Backup Vault. |
+| `gcloud backup-dr backup-plans create` | `--resource-type=RESOURCE_TYPE` | REQUIRED FLAGS | Type of resource to which the backup plan should be applied. |
+| `gcloud backup-dr backup-plans create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backup-plans create` | `--backup-rule=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Backup rule that defines parameters for when and how a backup is created. |
+| `gcloud backup-dr backup-plans create` | `--compute-instance-properties=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Workload-specific properties for Compute Engine instance backups generated by this plan. |
+| `gcloud backup-dr backup-plans create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Provide a description of the backup plan, such as specific use cases and relevant details, in 2048 characters or less. |
+| `gcloud backup-dr backup-plans create` | `--disk-properties=[PROPERTY=VALUE,...]` | OPTIONAL FLAGS | Workload-specific properties for disk backups generated by this plan. |
+| `gcloud backup-dr backup-plans create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | If you have assigned labels to your resources for grouping, you can provide the label using this flag.A label is a key-value pair. |
+| `gcloud backup-dr backup-plans create` | `--log-retention-days=LOG_RETENTION_DAYS` | OPTIONAL FLAGS | Configures how long logs will be stored. |
+| `gcloud backup-dr backup-plans create` | `--max-custom-on-demand-retention-days=MAX_CUSTOM_ON_DEMAND_RETENTION_DAYS` | OPTIONAL FLAGS | Configure the maximum retention period for on-demand backups. |
+| `gcloud backup-dr backup-plans delete` | `BACKUP_PLAN` | POSITIONAL ARGUMENTS | ID of the Backup Plan or fully qualified identifier for the Backup Plan. |
+| `gcloud backup-dr backup-plans delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Plan. |
+| `gcloud backup-dr backup-plans delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backup-plans describe` | `BACKUP_PLAN` | POSITIONAL ARGUMENTS | ID of the backup\_plan or fully qualified identifier for the backup\_plan. |
+| `gcloud backup-dr backup-plans describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location ID of the resource. |
+| `gcloud backup-dr backup-plans list` | `--location=LOCATION` | FLAGS | ID of the location or fully qualified identifier for the location. |
+| `gcloud backup-dr backup-plans list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud backup-dr backup-plans list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud backup-dr backup-plans list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud backup-dr backup-plans list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud backup-dr backup-plans list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud backup-dr backup-plans update` | `BACKUP_PLAN` | POSITIONAL ARGUMENTS | ID of the Backup Plan or fully qualified identifier for the Backup Plan. |
+| `gcloud backup-dr backup-plans update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Backup Plan. |
+| `gcloud backup-dr backup-plans update` | `--add-backup-rule=[PROPERTY=VALUE,...]` | FLAGS | Parameters of backup rule to be added to the Backup Plan. |
+| `gcloud backup-dr backup-plans update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud backup-dr backup-plans update` | `--backup-rule=[PROPERTY=VALUE,...]` | FLAGS | Full definition of an existing backup rule with updated values. |
+| `gcloud backup-dr backup-plans update` | `--backup-rules-from-file=PATH_TO_FILE` | FLAGS | Path to a YAML or JSON file containing backup rules. |
+| `gcloud backup-dr backup-plans update` | `--compute-instance-properties=[PROPERTY=VALUE,...]` | FLAGS | Workload-specific properties for Compute Engine instance backups generated by this plan. |
+| `gcloud backup-dr backup-plans update` | `--description=DESCRIPTION` | FLAGS | Provide a description of the backup plan, such as specific use cases and relevant details, in 2048 characters or less. |
+| `gcloud backup-dr backup-plans update` | `--disk-properties=[PROPERTY=VALUE,...]` | FLAGS | Workload-specific properties for disk backups generated by this plan. |
+| `gcloud backup-dr backup-plans update` | `--log-retention-days=LOG_RETENTION_DAYS` | FLAGS | Configures how long logs will be stored. |
+| `gcloud backup-dr backup-plans update` | `--max-custom-on-demand-retention-days=MAX_CUSTOM_ON_DEMAND_RETENTION_DAYS` | FLAGS | Configure the maximum retention period for on-demand backups. |
+| `gcloud backup-dr backup-plans update` | `--remove-backup-rule=RULE-ID` | FLAGS | Name of an existing backup rule to be removed from the Backup Plan. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs: the help puts the `gcloud backup-dr backup-plans update` example on the same line as the sentence before it ("... run:        $ gcloud backup-dr backup-plans update ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `create` and `update` examples pass the placeholders `<BACKUP-VAULT>` and `<BACKUP-RULE>` (shell redirections when pasted) and the resource types `compute.<UNIVERSE_DOMAIN>/Instance` / `file.<UNIVERSE_DOMAIN>/Instance`; the runnable forms use `compute.googleapis.com/Instance` / `file.googleapis.com/Instance` (the default universe domain), the backup vault `projects/sample-project/locations/us-central1/backupVaults/sample-vault` and the rules from "Backup Rule Examples" in the same help (`sample-hourly-rule`, plus `sample-daily-rule` where a second rule is needed and for the Filestore plan).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example passes only `BACKUP_PLAN`; the SYNOPSIS also requires `--location` for the resource (no property sets it), and gcloud 593.0.0 fails with "Error parsing [backup_plan]" without it, so the runnable form adds `--location=us-central1`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example that overrides backup rules from a file passes `--backup-rules-fom-file <FILE_PATH>`; the flag is `--backup-rules-from-file` (SYNOPSIS and FLAGS), and `<FILE_PATH>` is a shell redirection when pasted, so the runnable form uses `--backup-rules-from-file=FILE_PATH`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the override-from-file example puts `$ gcloud` on the same line as `run:`; the runnable form starts the command on its own line.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `create` and `update` examples pass the placeholders `<BACKUP-VAULT>` and `<BACKUP-RULE>` (shell redirections when pasted) and the resource types `compute.<UNIVERSE_DOMAIN>/Instance` / `file.<UNIVERSE_DOMAIN>/Instance`; the runnable forms use `compute.googleapis.com/Instance` / `file.googleapis.com/Instance` (the default universe domain), the backup vault `projects/PROJECT_ID/locations/us-central1/backupVaults/sample-vault` and the rules from "Backup Rule Examples" in the same help (`sample-hourly-rule`, plus `sample-daily-rule` where a second rule is needed and for the Filestore plan).
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `describe` example passes only `BACKUP_PLAN`; the SYNOPSIS also requires `--location` for the resource (no property sets it), and gcloud 593.0.0 fails with "Error parsing [backup_plan]" without it, so the runnable form uses `--location=us-central1` for the `--location=LOCATION` of the help text above.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example that overrides backup rules from a file passes `--backup-rules-fom-file <FILE_PATH>`; the flag is `--backup-rules-from-file` (SYNOPSIS and FLAGS), and `<FILE_PATH>` is a shell redirection when pasted, so the runnable form uses `--backup-rules-from-file=FILE_PATH`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backup-plans (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

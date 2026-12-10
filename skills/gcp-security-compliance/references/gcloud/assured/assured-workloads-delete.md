@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud assured workloads delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the existing resources with placeholders (`ORGANIZATION_ID`, `WORKLOAD_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud assured workloads delete - delete Assured Workloads environment
@@ -26,27 +28,27 @@ EXAMPLES
     To delete a V1 Assured Workload using a full resource name:
 
         $ gcloud assured workloads delete \
-            organizations/123/locations/us-central1/workloads/456 --etag=789
+            organizations/ORGANIZATION_ID/locations/us-central1/workloads/WORKLOAD_ID --etag=789
 
     To delete a V1 Assured Workload using discrete resource flags:
 
-        $ gcloud assured workloads delete 456 --organization=123 \
+        $ gcloud assured workloads delete WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 --etag=789
 
     To delete a V2 Assured Workload using a full resource name:
 
         $ gcloud assured workloads delete \
-            organizations/123/locations/us-central1/workloads/456 \
+            organizations/ORGANIZATION_ID/locations/us-central1/workloads/WORKLOAD_ID \
             --version=v2
 
     To delete a V2 Assured Workload using discrete resource flags:
 
-        $ gcloud assured workloads delete 456 --organization=123 \
+        $ gcloud assured workloads delete WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 --version=v2
 
     To delete a V2 Assured Workload asynchronously:
 
-        $ gcloud assured workloads delete 456 --organization=123 \
+        $ gcloud assured workloads delete WORKLOAD_ID --organization=ORGANIZATION_ID \
             --location=us-central1 --async --version=v2
 
 POSITIONAL ARGUMENTS
@@ -134,10 +136,23 @@ SYNOPSIS
         [--etag=ETAG] [--version=VERSION; default="v1"] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud assured workloads delete` | `WORKLOAD` | POSITIONAL ARGUMENTS | ID of the workload or fully qualified identifier for the workload. |
+| `gcloud assured workloads delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location for the workload. |
+| `gcloud assured workloads delete` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | The parent organization for the workload. |
+| `gcloud assured workloads delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud assured workloads delete` | `--etag=ETAG` | FLAGS | The etag acquired by reading the Assured Workloads environment. |
+| `gcloud assured workloads delete` | `--version=VERSION` | FLAGS | Assured Workloads API version to use. Default: "v1". |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name existing resources with fixed IDs. Assured Workloads commands take their target from the full resource name or from `--organization`, `--location` and the workload ID, not from `--project`, so the examples here do not add `--project`. Replace the placeholders in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same organization, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`ORGANIZATION_ID`, `WORKLOAD_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/assured/workloads/delete (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

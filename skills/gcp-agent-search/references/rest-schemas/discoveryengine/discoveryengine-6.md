@@ -1,6 +1,7 @@
 ---
 source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1
+  - https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
@@ -38,37 +39,38 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaCrawlRateTimeSeries`
 
 - The historical crawl rate timeseries data, used for monitoring.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateDataStoreMetadata`
 
 - Metadata related to the progress of the DataStoreService.CreateDataStore operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateEngineMetadata`
 
 - Metadata related to the progress of the EngineService.CreateEngine operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateEvaluationMetadata`
 
 - Metadata for EvaluationService.CreateEvaluation method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateSchemaMetadata`
 
 - Metadata for Create Schema LRO.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateSitemapMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.CreateSitemap operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.CreateTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCreateTargetSiteRequest`
 
@@ -83,7 +85,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaCustomFineTuningSpec`
 
 - Defines custom fine tuning spec.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaCustomTuningModel`
 
@@ -93,167 +95,167 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaDataConnector`
 
 - Manages the connection to external data sources for all data stores grouped under a Collection. It's a singleton resource of Collection. The initialization is only supported through DataConnectorService.SetUpDataConnector method, which will create a new Collection and initialize its DataConnector.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorConnectorMetadata`
 
 - User-facing metadata for the connector, shown on the connector detail page (title, description, short_description, author, note).
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorEndUserConfig`
 
 - Any params and credentials used specifically for EUA connectors.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorFederatedConfig`
 
 - Any params and credentials used specifically for hybrid connectors supporting FEDERATED mode.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorRealtimeSyncConfig`
 
 - The configuration for realtime sync to store additional params for realtime sync.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorRealtimeSyncConfigStreamingError`
 
 - Streaming error details.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataConnectorSourceEntity`
 
 - Represents an entity in the data source. For example, the `Account` object in Salesforce.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataProtectionPolicy`
 
 - Contains the data protection policy config for a DataStore or a connector.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataProtectionPolicySensitiveDataProtectionPolicy`
 
 - Specifies a Sensitive Data Protection (https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview) policy.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStore`
 
 - DataStore captures global settings and configs at the DataStore level.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreBillingEstimation`
 
 - Estimation of data size per data store.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfig`
 
 - Stores information for federated search.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfigAlloyDbConfig`
 
 - Stores information for connecting to AlloyDB.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfigAlloyDbConfigAlloyDbAiNaturalLanguageConfig`
 
 - Configuration for AlloyDB AI Natural Language.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfigAlloyDbConfigAlloyDbConnectionConfig`
 
 - Configuration for connecting to AlloyDB.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfigNotebooklmConfig`
 
 - Config for connecting to NotebookLM Enterprise.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreFederatedSearchConfigThirdPartyOauthConfig`
 
 - Stores information for third party applicationOAuth.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDataStoreServingConfigDataStore`
 
 - Stores information regarding the serving configurations at DataStore level.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDedicatedCrawlRateTimeSeries`
 
 - The historical dedicated crawl rate timeseries data, used for monitoring. Dedicated crawl is used by Vertex AI to crawl the user's website when dedicate crawl is set.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteAgentMetadata`
 
 - Metadata related to the progress of the AgentService.DeleteAgent operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteCmekConfigMetadata`
 
 - Metadata related to the progress of the CmekConfigService.DeleteCmekConfig operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteCollectionMetadata`
 
 - Metadata related to the progress of the CollectionService.UpdateCollection operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteDataStoreMetadata`
 
 - Metadata related to the progress of the DataStoreService.DeleteDataStore operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteEngineMetadata`
 
 - Metadata related to the progress of the EngineService.DeleteEngine operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteIdentityMappingStoreMetadata`
 
 - Metadata related to the progress of the IdentityMappingStoreService.DeleteIdentityMappingStore operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeletePatientFiltersRequest`
 
 - Request for DataStoreService.DeletePatientFilters method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteSchemaMetadata`
 
 - Metadata for DeleteSchema LRO.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteSessionRequest`
 
 - Request for DeleteSession method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteSitemapMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.DeleteSitemap operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.DeleteTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDeleteUserStoreMetadata`
 
 - Metadata related to the progress of the UserStoreService.DeleteUserStore operation. This will be returned by the google.longrunning.Operation.metadata field. Delete UserStore will delete all the end users under the user store, return the number of end users successfully deleted or failed to delete in the metadata.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDestinationConfig`
 
 - Defines target endpoints used to connect to third-party sources.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDestinationConfigDestination`
 
 - Defines a target endpoint
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDialogflowAgentDefinition`
 
@@ -263,17 +265,19 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaDisableAdvancedSiteSearchMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.DisableAdvancedSiteSearch operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDisableAdvancedSiteSearchRequest`
 
 - Request message for SiteSearchEngineService.DisableAdvancedSiteSearch method.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaDisableAdvancedSiteSearchResponse`
 
 - Response message for SiteSearchEngineService.DisableAdvancedSiteSearch method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaDistributeLicenseConfigRequest`
 
@@ -318,37 +322,38 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfig`
 
 - A singleton resource of DataStore. If it's empty when DataStore is created and DataStore is set to DataStore.ContentConfig.CONTENT_REQUIRED, the default parser will default to digital parser.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigChunkingConfig`
 
 - Configuration for chunking config.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigChunkingConfigLayoutBasedChunkingConfig`
 
 - Configuration for the layout based chunking.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfig`
 
 - Related configurations applied to a specific type of document parser.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfigDigitalParsingConfig`
 
 - The digital parsing configurations for documents.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfigLayoutParsingConfig`
 
 - The layout parsing configurations for documents.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfigOcrParsingConfig`
 
 - The OCR parsing configurations for documents.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaDoubleList`
 
@@ -358,7 +363,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaDynamicTool`
 
 - Configuration for dynamic tools.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEmbeddingConfig`
 
@@ -368,107 +373,110 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaEnableAdvancedSiteSearchMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.EnableAdvancedSiteSearch operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEnableAdvancedSiteSearchRequest`
 
 - Request message for SiteSearchEngineService.EnableAdvancedSiteSearch method.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaEnableAdvancedSiteSearchResponse`
 
 - Response message for SiteSearchEngineService.EnableAdvancedSiteSearch method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngine`
 
 - Metadata that describes the training and serving parameters of an Engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineChatEngineConfig`
 
 - Configurations for a Chat Engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineChatEngineConfigAgentCreationConfig`
 
 - Configurations for generating a Dialogflow agent. Note that these configurations are one-time consumed by and passed to Dialogflow service. It means they cannot be retrieved using EngineService.GetEngine or EngineService.ListEngines API after engine creation.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineChatEngineMetadata`
 
 - Additional information of a Chat Engine. Fields in this message are output only.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineCommonConfig`
 
 - Common configurations for an Engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy`
 
 - Restricts which users may use a feature that is turned on in `features`.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember`
 
 - A user or group the policy refers to.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineKnowledgeGraphConfig`
 
 - Configuration message for the Knowledge Graph.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineKnowledgeGraphConfigFeatureConfig`
 
 - Feature config for the Knowledge Graph.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineMediaRecommendationEngineConfig`
 
 - Additional config specs for a Media Recommendation engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineMediaRecommendationEngineConfigEngineFeaturesConfig`
 
 - More feature configs of the selected engine type.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineMediaRecommendationEngineConfigMostPopularFeatureConfig`
 
 - Feature configurations that are required for creating a Most Popular engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineMediaRecommendationEngineConfigOptimizationObjectiveConfig`
 
 - Custom threshold for `cvr` optimization_objective.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineMediaRecommendationEngineConfigRecommendedForYouFeatureConfig`
 
 - Additional feature configurations for creating a `recommended-for-you` engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineRecommendationMetadata`
 
 - Additional information of a recommendation engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineSearchEngineConfig`
 
 - Configurations for a Search Engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEngineSimilarDocumentsEngineConfig`
 
 - Additional config specs for a `similar-items` engine.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaEstimateDataSizeMetadata`
 
 - Metadata related to the progress of the EstimateDataSize operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEstimateDataSizeRequest`
 
@@ -493,27 +501,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaEstimateDataSizeResponse`
 
 - Response of the EstimateDataSize request. If the long running operation was successful, then this message is returned by the google.longrunning.Operations.response field if the operation was successful.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEvaluation`
 
 - An evaluation is a single execution (or run) of an evaluation process. It encapsulates the state of the evaluation and the resulting data.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEvaluationEvaluationSpec`
 
 - Describes the specification of the evaluation.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaEvaluationEvaluationSpecQuerySetSpec`
 
 - Describes the specification of the query set.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaExportMetricsMetadata`
 
 - Metadata related to the progress of the Export operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaExportMetricsRequest`
 
@@ -523,12 +531,14 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaExportMetricsResponse`
 
 - Response of the ExportMetricsRequest. If the long running operation was successful, then this message is returned by the google.longrunning.Operations.response field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaExportUserLicensesRequest`
 
 - Request message for UserLicenseService.ExportUserLicenses.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaExportUserLicensesResponse`
 
@@ -544,6 +554,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 
 - Metadata corresponding to the external group.
 - Version: v1alpha
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleCloudDiscoveryengineV1alphaExternalIdentityUserMetadata`
 
@@ -593,7 +604,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaFieldConfig`
 
 - Configurations for fields of a schema. For example, configuring a field is indexable, or searchable.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaFileCharacteristics`
 
@@ -628,12 +639,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaGetSessionRequest`
 
 - Request for GetSession method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaGetUriPatternDocumentDataResponse`
 
 - Response message for SiteSearchEngineService.GetUriPatternDocumentData method.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaGroundingFact`
 
@@ -648,7 +659,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaHealthcareFhirConfig`
 
 - Config to data store for `HEALTHCARE_FHIR` vertical.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaIdentityMappingEntry`
 
@@ -658,7 +669,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaIdentityMappingEntryOperationMetadata`
 
 - IdentityMappingEntry LongRunningOperation metadata for IdentityMappingStoreService.ImportIdentityMappings and IdentityMappingStoreService.PurgeIdentityMappings
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaIdentityMappingStore`
 
@@ -668,17 +679,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaIdentityScheduleConfig`
 
 - The configuration for the identity data synchronization runs.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaIdpConfig`
 
 - Identity Provider Config.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaIdpConfigExternalIdpConfig`
 
 - Third party IDP Config.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaImageCharacteristics`
 
@@ -698,7 +709,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaImportCompletionSuggestionsMetadata`
 
 - Metadata related to the progress of the ImportCompletionSuggestions operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaImportCompletionSuggestionsRequest`
 
@@ -713,17 +724,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1alphaImportCompletionSuggestionsResponse`
 
 - Response of the CompletionService.ImportCompletionSuggestions method. If the long running operation is done, this message is returned by the google.longrunning.Operations.response field if the operation is successful.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### `GoogleCloudDiscoveryengineV1alphaImportDocumentsMetadata`
 
 - Metadata related to the progress of the ImportDocuments operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes)
-
-### `GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest`
-
-- Request message for Import methods.
-- Version: v1alpha
+- Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
 ### Shape of `GoogleCloudDiscoveryengineV1alphaConversation`
 
@@ -742,7 +748,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudDiscoveryengineV1alphaConversation` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -1931,46 +1937,26 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `totalCount` | string (int64) | Total count of entries that were processed. |
 | `updateTime` | string (google-datetime) | Operation last update time. If the operation is done, this is also the finish time. |
 
-### `GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `alloyDbSource` | GoogleCloudDiscoveryengineV1alphaAlloyDbSource | AlloyDB input source. |
-| `autoGenerateIds` | boolean | Whether to automatically generate IDs for the documents if absent. If set to `true`, Document.ids are automatically generated based on the hash of the payload, where IDs may not be consistent during multiple imports. In which case ReconciliationMode.FULL is highly recommended to avoid duplicate contents (`FULL` may delete existing documents that are not in the source location, so use it only when the source holds every document you want to keep; see Notes). If unset or set to `false`, Document.ids have to be specified using id_field, otherwise, documents without IDs fail to be imported. Supported data sources: \* GcsSource. GcsSource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* BigQuerySource. BigQuerySource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* SpannerSource. \* CloudSqlSource. \* FirestoreSource. \* BigtableSource. |
-| `bigquerySource` | GoogleCloudDiscoveryengineV1alphaBigQuerySource | BigQuery input source. |
-| `bigtableSource` | GoogleCloudDiscoveryengineV1alphaBigtableSource | Cloud Bigtable input source. |
-| `cloudSqlSource` | GoogleCloudDiscoveryengineV1alphaCloudSqlSource | Cloud SQL input source. |
-| `errorConfig` | GoogleCloudDiscoveryengineV1alphaImportErrorConfig | The desired location of errors incurred during the Import. |
-| `fhirStoreSource` | GoogleCloudDiscoveryengineV1alphaFhirStoreSource | FhirStore input source. |
-| `firestoreSource` | GoogleCloudDiscoveryengineV1alphaFirestoreSource | Firestore input source. |
-| `forceRefreshContent` | boolean | Optional. Whether to force refresh the unstructured content of the documents. If set to `true`, the content part of the documents will be refreshed regardless of the update status of the referencing content. |
-| `gcsSource` | GoogleCloudDiscoveryengineV1alphaGcsSource | Cloud Storage location for the input content. |
-| `idField` | string | The field indicates the ID field or column to be used as unique IDs of the documents. For GcsSource it is the key of the JSON field. For instance, `my_id` for JSON `{"my_id": "some_uuid"}`. For others, it may be the column name of the table where the unique ids are stored. The values of the JSON field or the table column are used as the Document.ids. The JSON field or the table column must be of string type, and the values must be set as valid strings conform to RFC-1034 (https://tools.ietf.org/html/rfc1034) with 1-63 characters. Otherwise, documents without valid IDs fail to be imported. Only set this field when auto_generate_ids is unset or set as `false`. Otherwise, an INVALID_ARGUMENT error is thrown. If it is unset, a default value `_id` is used when importing from the allowed data sources. Supported data sources: \* GcsSource. GcsSource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* BigQuerySource. BigQuerySource.data_schema must be `custom` or `csv`. Otherwise, an INVALID_ARGUMENT error is thrown. \* SpannerSource. \* CloudSqlSource. \* BigtableSource. |
-| `inlineSource` | GoogleCloudDiscoveryengineV1alphaImportDocumentsRequestInlineSource | The Inline source for the input content for documents. |
-| `reconciliationMode` | string enum | The mode of reconciliation between existing documents and the documents to be imported. Defaults to ReconciliationMode.INCREMENTAL. (`INCREMENTAL` inserts new documents or updates existing ones; `FULL` replaces the entire document dataset and may delete existing documents that are not in the source location; from the enum descriptions, see Notes.) Values: `RECONCILIATION_MODE_UNSPECIFIED`, `INCREMENTAL`, `FULL`. |
-| `spannerSource` | GoogleCloudDiscoveryengineV1alphaSpannerSource | Spanner input source. |
-| `updateMask` | string (google-fieldmask) | Indicates which fields in the provided imported documents to update. If not set, the default is to update all fields. |
-
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1alpha 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Replaced links: the Discovery descriptions of these fields link Cloud Retail API guides (https://cloud.google.com/retail/docs/boosting#boost and https://cloud.google.com/retail/docs/filter-and-order), which describe the Retail API (Vertex AI Search for commerce); this page points to the Agent Search guides of this skill instead. Check the boost, order and filter syntax there before you build a request.
 - Corrected from the Discovery document: the `suggestions` field of `ImportCompletionSuggestionsRequest.InlineSource` reads "A list of all denylist entries to import.", the text of `ImportSuggestionDenyListEntriesRequest.InlineSource.entries`; its items are `CompletionSuggestion`, so this page writes completion suggestions (deny list entries are imported with `ImportSuggestionDenyListEntriesRequest`).
 - Corrected from the Discovery document: the `projectId` field of the `FirestoreSource` schemas (v1, v1alpha and v1beta) reads "The project ID that the Cloud SQL source is in", the text of `CloudSqlSource.projectId`; this page writes "the Firestore source", the source that `FirestoreSource` describes.
-- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), look it up in the official Discovery document of that version if it is not there, and do not assume that a type of another version applies to the method.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Corrected from the Discovery document: the `name` field of the `Conversation` schemas (v1, v1beta and v1alpha) gives the first format as `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*`; the route `discoveryengine.projects.locations.collections.dataStores.conversations.patch` takes `.../collections/{collection}/dataStores/*/conversations/*` (its path pattern is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/conversations/[^/]+$`), so the table writes the plural `dataStores`; the same schema writes `locations/global` in both collection formats, while that pattern and the `flatPath` of `discoveryengine.projects.locations.collections.engines.conversations.patch` (`projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/conversations/{conversationsId}`) take any location, which shows the URL syntax only, not which locations the service accepts, so the table keeps `global` and states the difference; conversations are also named without `collections/` (`projects/{project}/locations/{location}/dataStores/*/conversations/*`, the `flatPath` of `discoveryengine.projects.locations.dataStores.conversations.patch`).
 - Corrected from the Discovery document: the `advancedSiteSearchDataSources` descriptions of `FieldConfig` leave the example values empty (the angle-bracketed text was dropped); google/cloud/discoveryengine/v1alpha/schema.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1alpha/schema.proto) reads `<author, a>` in meta tag, `<author, b>` in page map, `<author, a>` indexed with `METATAGS`, and `<author, [a, b]>` merged when the field is not set.
 - Source inconsistency: the `refreshInterval` description of `DataConnector` says "If duration is set to 0, the data will be synced in real time.", then "The streaming feature is not supported yet." and "The minimum is 30 minutes and maximum is 7 days."; whether a value of `0` is accepted is not stated consistently, so use a value from 30 minutes to 7 days.
 - Source inconsistency: the `mimeType` description of `DocumentContent` says "only native PDFs are supported for now", while the parse and chunk guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/parse-chunk-documents, see `parse-chunk-documents.md`) says "For scanned PDFs and PDFs where the text is part of an image, ... the OCR parser for PDFs can be good choice" and "If you have complex non-searchable PDFs, such as scanned PDFs with complicated hierarchy or tables, ... Google recommends layout parser instead of the OCR parser"; the same guide says "The layout parser is available only when using document chunking for RAG." and, for an existing data store, "The **Document chunking** settings can't be changed. If the data store doesn't have document chunking enabled, then you can't choose the layout parser."; for a scanned PDF, set one of those parsers in the data store's document processing config and check the result.
-- Added to the Discovery description: the `FULL` value of `reconciliationMode` is described as "Calculates diff and replaces the entire document dataset. Existing documents may be deleted if they are not present in the source location." (its `enumDescriptions` entry); the table repeats this where `autoGenerateIds` recommends `FULL` and in the `reconciliationMode` row, because an import of only new or changed documents in `FULL` mode can delete the others.
 - Corrected from the Discovery document: the `Engine.name` descriptions give the ID pattern as `/a-z0-9*/`, with the brackets dropped; google/cloud/discoveryengine/v1/engine.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1/engine.proto) reads `/[a-z0-9][a-z0-9-_]*/`: a lowercase letter or digit, then lowercase letters, digits, `-` or `_`, 1 to 63 characters in all.
 - Corrected from the Discovery document: the `instanceName` description of `ThirdPartyOauthConfig` gives the examples `-my` and `https://-my.sharepoint.com`, with the tenant name dropped (`-my` is not a valid host label); google/cloud/discoveryengine/v1beta/data_store.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/data_store.proto) gives the same examples with a sample tenant name in front of `-my`; this page writes the tenant as the placeholder `YOUR_TENANT`, to be replaced with your SharePoint tenant name.
 - Corrected from the Discovery document: the `filter` descriptions give the example `filter --> name:'ANY("king kong")'`, which puts the whole `ANY(...)` in single quotes; the filter syntax page (https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata, see `filter-search-metadata.md`) writes `ANY` as an operator whose arguments are quoted strings (`category: ANY("persona_A")`), so this page shows `name: ANY("king kong")`; inside a JSON request body the inner double quotes are escaped (`"filter": "category: ANY(\"persona_A\")"` on that page).
 - Corrected from the Discovery document: the `dialogflowAgentToLink` (`ChatEngineConfig`) and `dialogflowAgent` (`ChatEngineMetadata`) descriptions give the format `projects//locations//agents/`, with the placeholders dropped; in google/cloud/discoveryengine/v1/engine.proto (and the v1beta and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1/engine.proto) both comments read "Format: `projects/<Project ID>/locations/<Location ID>/agents/<Agent ID>`.", which this page shows.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaCustomTuningModel.createTime` (v1alpha) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaDataConnector.identityRefreshInterval` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDiscoveryengineV1alphaDocumentProcessingConfigParsingConfigOcrParsingConfig.enhancedDocumentElements` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "To use the additional enhanced document elements processing, please switch to `layout_parsing_config`." REST JSON field name of the replacement: `layoutParsingConfig` (`layout_parsing_config` in the description), a field of the enclosing `ParsingConfig` beside `ocrParsingConfig`, not a field of this message.
-- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
 

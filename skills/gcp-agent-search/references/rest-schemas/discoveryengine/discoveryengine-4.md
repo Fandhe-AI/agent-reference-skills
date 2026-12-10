@@ -11,6 +11,11 @@ source:
 
 Message types referenced by the methods listed under `references/rest/discoveryengine/`.
 
+### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource`
+
+- Citation source.
+- Version: v1
+
 ### `GoogleCloudDiscoveryengineV1SearchResponseSummaryReference`
 
 - Document reference.
@@ -695,33 +700,33 @@ Message types referenced by the methods listed under `references/rest/discoverye
 - Grounding support for a claim in `answer_text`.
 - Version: v1 (the Discovery document version; the type name carries `V1alpha`, see Notes) (same fields in v1beta, v1alpha)
 
-### Shape of `GoogleCloudDiscoveryengineV1SearchResponseSummaryReference`
+### Shape of `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource`
 
 Generated from the Discovery schema (not in the official docs); values show each field type:
 
 ```json
 {
-  "chunkContents": "array<GoogleCloudDiscoveryengineV1SearchResponseSummaryReferenceChunkContent>",
-  "document": "string",
-  "title": "string",
-  "uri": "string"
+  "referenceIndex": "string (int64)"
 }
 ```
 
-### Example `GoogleCloudDiscoveryengineV1SearchResponseSummaryReference` value
+### Example `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource` value
 
 Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
-  "chunkContents": [],
-  "document": "",
-  "title": "",
-  "uri": ""
+  "referenceIndex": "0"
 }
 ```
 
 ## Options / Props
+
+### `GoogleCloudDiscoveryengineV1SearchResponseSummaryCitationSource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `referenceIndex` | string (int64) | Document reference index from SummaryWithMetadata.references. It is 0-indexed and the value will be zero if the reference_index is not set explicitly. |
 
 ### `GoogleCloudDiscoveryengineV1SearchResponseSummaryReference` fields
 

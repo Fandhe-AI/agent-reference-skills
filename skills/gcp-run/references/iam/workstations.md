@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/workstations
 
 ## Signature / Usage
 
-Predefined roles of `workstations` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `workstations` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `workstations.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/workstations.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -52,18 +52,21 @@ Predefined roles of `workstations` (role ID, description, included permissions) 
 
 #### Workstations Service Agent (`roles/workstations.serviceAgent`)
 
-- Grants the Workstations Service Account access to manage resources in consumer project. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Grants the Workstations Service Account access to manage resources in consumer project.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (87): `compute.addresses.create`, `compute.addresses.createInternal`, `compute.addresses.delete`, `compute.addresses.deleteInternal`, `compute.addresses.get`, `compute.addresses.use`, `compute.disks.create`, `compute.disks.createSnapshot`, `compute.disks.createTagBinding`, `compute.disks.delete`, `compute.disks.deleteTagBinding`, `compute.disks.get`, `compute.disks.list`, `compute.disks.resize`, `compute.disks.setLabels`, `compute.disks.use`, `compute.disks.useReadOnly`, `compute.firewalls.create`, `compute.firewalls.delete`, `compute.firewalls.get`, `compute.firewalls.update`, `compute.forwardingRules.create`, `compute.forwardingRules.delete`, `compute.forwardingRules.get`, `compute.forwardingRules.pscCreate`, `compute.forwardingRules.pscDelete`, `compute.globalOperations.get`, `compute.instances.attachDisk`, `compute.instances.create`, `compute.instances.createTagBinding`, `compute.instances.delete`, `compute.instances.deleteTagBinding`, `compute.instances.detachDisk`, `compute.instances.get`, `compute.instances.getGuestAttributes`, `compute.instances.getSerialPortOutput`, `compute.instances.pscInterfaceCreate`, `compute.instances.resume`, `compute.instances.setLabels`, `compute.instances.setMetadata`, `compute.instances.setServiceAccount`, `compute.instances.setTags`, `compute.instances.suspend`, `compute.networkAttachments.use`, `compute.networks.addPeering`, `compute.networks.get`, `compute.networks.removePeering`, `compute.networks.updatePolicy`, `compute.networks.use`, `compute.networks.useExternalIp`, `compute.regionOperations.get`, `compute.regions.get`, `compute.reservations.get`, `compute.snapshots.create`, `compute.snapshots.createTagBinding`, `compute.snapshots.delete`, `compute.snapshots.deleteTagBinding`, `compute.snapshots.get`, `compute.snapshots.listTagBindings`, `compute.snapshots.setLabels`, `compute.snapshots.useReadOnly`, `compute.subnetworks.get`, `compute.subnetworks.use`, `compute.subnetworks.useExternalIp`, `compute.zoneOperations.get`, `dns.networks.bindPrivateDNSZone`, `dns.networks.targetWithPeeringZone`, `iam.serviceAccounts.actAs`, `iam.serviceAccounts.get`, `iam.serviceAccounts.list`, `resourcemanager.tagValueBindings.create`, `resourcemanager.tagValueBindings.delete`, `servicedirectory.namespaces.create`, `servicedirectory.namespaces.delete`, `servicedirectory.services.create`, `servicedirectory.services.delete`, `serviceusage.catalogs.listMembers`, `serviceusage.consumerpolicy.analyze`, `serviceusage.consumerpolicy.get`, `serviceusage.effectivepolicy.get`, `serviceusage.groups.list`, `serviceusage.groups.listExpandedMembers`, `serviceusage.groups.listMembers`, `serviceusage.services.get`, `serviceusage.services.listApis`, `serviceusage.services.listDependentServices`, `serviceusage.values.test`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page on a whole project (the role entry on this page does not list the lowest-level resources where it can be granted; granting it on a narrower resource, where the role supports that, limits the scope):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/workstations.admin"
+gcloud iam roles describe roles/workstations.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it on the narrowest resource the role supports (this role entry does not list its lowest-level resources). To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud topic formats
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud topic formats - resource formats supplementary help
@@ -279,8 +281,7 @@ EXAMPLES
     decorations and title Instances:
 
         $ gcloud compute instances list \
-            --format="table[box,title=Instances](name:sort=1, \
-        zone:label=zone, status)"
+            --format="table[box,title=Instances](name:sort=1, zone:label=zone, status)"
 
     List a nested table of the quotas of a region:
 
@@ -330,18 +331,16 @@ EXAMPLES
     multi-valued resource:
 
         $ gcloud compute instances list \
-            --format="flattened(name,serviceAccounts[].email,serviceAccounts\
-        [].scopes[].basename())"
+            --format="flattened(name,serviceAccounts[].email,serviceAccounts[].scopes[].basename())"
 
     Display a multi-valued resource's service account keys with the
     corresponding service account, extracting just the first '/' delimited part
     with segment(0):
 
         $ gcloud iam service-accounts keys list \
-            --iam-account=svc-2-123@test-minutia-123.iam.gserviceaccount.com\
-         --project=test-minutia-123 \
-            --format="table(name.scope(serviceAccounts).segment(0):label='se\
-        rvice Account',name.scope(keys):label='keyID',validAfterTime)"
+            --iam-account=svc-2-123@test-minutia-123.iam.gserviceaccount.com \
+            --project=test-minutia-123 \
+            --format="table(name.scope(serviceAccounts).segment(0):label='service Account',name.scope(keys):label='keyID',validAfterTime)"
 
     The last example returns a table with service account names without their
     full paths, keyID and validity.
@@ -382,10 +381,11 @@ NAME
 
 ## Notes
 
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the help wraps a line between a flag value and the next flag with a bare backslash, which drops the space; the runnable form restores the space before the next flag.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the help wraps a line between a flag value and the next flag with a bare backslash, which drops the space; the help text above and any runnable form restore the space before the next flag.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/formats (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

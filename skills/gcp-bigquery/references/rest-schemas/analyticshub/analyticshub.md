@@ -19,11 +19,12 @@ Message types referenced by the methods listed under `references/rest/analyticsh
 
 - Message for approving a QueryTemplate.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `AuditConfig`
 
 - Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. The `Policy` example of this description is shown below with the REST JSON field names. For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 Adapted (not in the official docs): the `Policy` example of the Discovery `AuditConfig` description, with the proto field names `audit_configs`, `audit_log_configs`, `log_type` and `exempted_members` written as the REST JSON names `auditConfigs`, `auditLogConfigs`, `logType` and `exemptedMembers` (see Notes).
 
@@ -68,7 +69,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `AuditLogConfig`
 
 - Provides the configuration for logging a type of permissions. Example (two `AuditLogConfig` values, the elements of `auditLogConfigs` in an `AuditConfig`, with REST JSON field names; example corrected, see Notes): `{ "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }` and `{ "logType": "DATA_WRITE" }`. This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `AvroConfig`
 
@@ -98,7 +99,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Binding`
 
 - Associates `members`, or principals, with a `role`.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `CloudStorageConfig`
 
@@ -133,7 +134,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `DataProvider`
 
 - Contains details of the data provider.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DcrExchangeConfig`
 
@@ -149,6 +150,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 - Default Analytics Hub data exchange, used for secured data sharing.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `DelimitedKey`
 
@@ -158,11 +160,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `DestinationDataset`
 
 - Defines the destination bigquery dataset.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DestinationDatasetReference`
 
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `DestinationPubSubSubscription`
 
@@ -172,7 +174,8 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta1)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `EncryptionConfig`
 
@@ -187,17 +190,17 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `Expr`
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetIamPolicyRequest`
 
 - Request message for `GetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GetPolicyOptions`
 
 - Encapsulates settings provided to GetIamPolicy.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo`
 
@@ -246,22 +249,22 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `LinkedResource`
 
 - Reference to a linked resource tracked by this Subscription.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListDataExchangesResponse`
 
 - Message for response to the list of data exchanges.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListListingsResponse`
 
 - Message for response to the list of Listings.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListOrgDataExchangesResponse`
 
 - Message for response to listing data exchanges in an organization and location.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `ListQueryTemplatesResponse`
 
@@ -311,14 +314,14 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `OperationMetadata`
 
 - Represents the metadata of a long-running operation in Analytics Hub.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Policy`
 
 - An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). The JSON and YAML examples of this description are shown below. For a description of IAM and its features, see the IAM documentation (https://cloud.google.com/iam/docs/).
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
-Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON (see Notes).
+Adapted (not in the official docs): the JSON example of the Discovery `Policy` description, quoted as a JSON block; only the trailing comma after the `condition.expression` value is removed, so that the block is valid JSON, and the `domain:google.com` member is written as `domain:example.com` (see Notes).
 
 ```json
 {
@@ -328,7 +331,7 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
       "members": [
         "user:mike@example.com",
         "group:admins@example.com",
-        "domain:google.com",
+        "domain:example.com",
         "serviceAccount:my-project-id@appspot.gserviceaccount.com"
       ]
     },
@@ -349,14 +352,14 @@ Adapted (not in the official docs): the JSON example of the Discovery `Policy` d
 }
 ```
 
-YAML example from the description (line breaks and indentation restored from the source proto; see Notes):
+Adapted (not in the official docs): the YAML example of the description, with line breaks and indentation restored from the source proto and the `domain:google.com` member written as `domain:example.com` (see Notes).
 
 ```yaml
 bindings:
 - members:
   - user:mike@example.com
   - group:admins@example.com
-  - domain:google.com
+  - domain:example.com
   - serviceAccount:my-project-id@appspot.gserviceaccount.com
   role: roles/resourcemanager.organizationAdmin
 - members:
@@ -378,12 +381,13 @@ version: 3
 ### `Publisher`
 
 - Contains details of the listing publisher.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `PubsubWrapper`
 
 - The payload to the push endpoint is in the form of the JSON representation of a PubsubMessage (https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `PushConfig`
 
@@ -399,11 +403,12 @@ version: 3
 
 - Message for refreshing a subscription.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `RefreshSubscriptionResponse`
 
 - Message for response when you refresh a subscription.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `Replica`
 
@@ -413,7 +418,7 @@ version: 3
 ### `RestrictedExportConfig`
 
 - Restricted export config, used to configure restricted export on linked dataset.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `RestrictedExportPolicy`
 
@@ -434,6 +439,7 @@ version: 3
 
 - Message for response when you revoke a subscription. Empty for now.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Routine`
 
@@ -444,6 +450,7 @@ version: 3
 
 - Row key definition that reads the input message fields based on the field names of the table's structured row key (https://cloud.google.com/bigtable/docs/manage-row-key-schemas). Note that if the field is nullable in the structured row key, then it need not be present in the message; `null` will be used instead.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `SelectedResource`
 
@@ -453,7 +460,7 @@ version: 3
 ### `SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SharingEnvironmentConfig`
 
@@ -474,6 +481,7 @@ version: 3
 
 - Message for submitting a QueryTemplate.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `SubscribeDataExchangeRequest`
 
@@ -483,7 +491,7 @@ version: 3
 ### `SubscribeDataExchangeResponse`
 
 - Message for response when you subscribe to a Data Exchange.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `SubscribeListingRequest`
 
@@ -504,6 +512,7 @@ version: 3
 
 - Message for response when you subscribe to a listing.
 - Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `Subscription`
 
@@ -518,17 +527,18 @@ version: 3
 ### `TestIamPermissionsRequest`
 
 - Request message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TestIamPermissionsResponse`
 
 - Response message for `TestIamPermissions` method.
-- Version: v1
+- Version: v1 (same fields in v1beta1)
 
 ### `TextConfig`
 
 - Configuration for writing message data in text format. Message payloads will be written to files as raw text, separated by a newline.
 - Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `UnstructuredInference`
 
@@ -549,11 +559,11 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `AIInference` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `ENDPOINT`; replace it with your value.
 
 ```json
 {
-  "endpoint": "",
+  "endpoint": "ENDPOINT",
   "serviceAccountEmail": "",
   "unstructuredInference": {}
 }
@@ -675,7 +685,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `description` | string | Optional. Description of the data exchange. The description must not contain Unicode non-characters as well as C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. |
-| `discoveryType` | string enum | Optional. Type of discovery on the discovery page for all the listings under this exchange. Updating this field also updates (overwrites) the discovery_type field for all the listings under this exchange. Values: `DISCOVERY_TYPE_UNSPECIFIED`, `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`. |
+| `discoveryType` | string enum | Optional. Type of discovery on the discovery page for all the listings under this exchange. Updating this field also updates (overwrites) the discovery_type field for all the listings under this exchange. Values: `DISCOVERY_TYPE_UNSPECIFIED`, `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`. `DISCOVERY_TYPE_UNSPECIFIED` defaults to `DISCOVERY_TYPE_PRIVATE`. |
 | `displayName` | string | Required. Human-readable display name of the data exchange. The display name must contain only Unicode letters, numbers (0-9), underscores (\_), dashes (-), spaces ( ), ampersands (&) and must not start or end with spaces. Default value is an empty string. Max length: 63 bytes. |
 | `documentation` | string | Optional. Documentation describing the data exchange. |
 | `icon` | string (byte) | Optional. Base64 encoded image representing the data exchange. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the content of the fields are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. |
@@ -920,7 +930,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `commercialInfo` | GoogleCloudBigqueryAnalyticshubV1ListingCommercialInfo | Output only. Commercial info contains the information about the commercial data products associated with the listing. |
 | `dataProvider` | DataProvider | Optional. Details of the data provider who owns the source data. |
 | `description` | string | Optional. Short description of the listing. The description must not contain Unicode non-characters and C0 and C1 control codes except tabs (HT), new lines (LF), carriage returns (CR), and page breaks (FF). Default value is an empty string. Max length: 2000 bytes. |
-| `discoveryType` | string enum | Optional. Type of discovery of the listing on the discovery page. Values: `DISCOVERY_TYPE_UNSPECIFIED`, `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`. |
+| `discoveryType` | string enum | Optional. Type of discovery of the listing on the discovery page. Values: `DISCOVERY_TYPE_UNSPECIFIED`, `DISCOVERY_TYPE_PRIVATE`, `DISCOVERY_TYPE_PUBLIC`. `DISCOVERY_TYPE_UNSPECIFIED` defaults to `DISCOVERY_TYPE_PRIVATE`. |
 | `displayName` | string | Required. Human-readable display name of the listing. The display name must contain only Unicode letters, numbers (0-9), underscores (\_), dashes (-), spaces ( ), ampersands (&) and can't start or end with spaces. Default value is an empty string. Max length: 63 bytes. |
 | `documentation` | string | Optional. Documentation describing the listing. |
 | `icon` | string (byte) | Optional. Base64 encoded image representing the listing. Max Size: 3.0MiB Expected image dimensions are 512x512 pixels, however the API only performs validation on size of the encoded data. Note: For byte fields, the contents of the field are base64-encoded (which increases the size of the data by 33-36%) when using JSON on the wire. |
@@ -983,9 +993,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `OperationMetadata` fields
 
@@ -1043,7 +1053,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `encryptionConfiguration` | EncryptionConfig | Optional. Encryption configuration for the query template. If set, the customer-managed KMS key is used to encrypt the query template definition body. |
 | `name` | string | Output only. The resource name of the QueryTemplate. e.g. `projects/myproject/locations/us/dataExchanges/123/queryTemplates/456` |
 | `primaryContact` | string | Optional. Email or URL of the primary point of contact of the QueryTemplate. Max Length: 1000 bytes. |
-| `proposer` | string | Optional. Deprecated: Use `primary_contact` instead. Email or URL of the primary point of contact of the QueryTemplate. Max Length: 1000 bytes. REST JSON field name: `primaryContact` (`primary_contact` in the description). |
+| `proposer` | string | Optional. Deprecated: Use `primary_contact` instead. Email or URL of the primary point of contact of the QueryTemplate. Max Length: 1000 bytes. REST JSON field name of the replacement (a separate field with its own type; see its row): `primaryContact` (`primary_contact` in the description). |
 | `routine` | Routine | Optional. The routine associated with the QueryTemplate. |
 | `state` | string enum | Output only. The QueryTemplate lifecycle state. Values: `STATE_UNSPECIFIED`, `DRAFTED`, `PENDING`, `DELETED`, `APPROVED`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the QueryTemplate was last modified. |
@@ -1124,7 +1134,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `StoredProcedureConfig` fields
@@ -1228,17 +1238,20 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `analyticshub` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `analyticshub` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/analyticshub.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261011) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/analyticshub.v1.json, v1beta1 (revision 20260914) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/analyticshub.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the source proto: the `table` format `projects//instances//tables/` of `BigtableConfig` (a Pub/Sub type in this document) lost its placeholders in the Discovery document; the proto comment reads "Values are of the form `projects/<project>/instances/<instance>/tables/<table>`." (`google/pubsub/v1/pubsub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/pubsub/v1/pubsub.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the official docs: the `LinkedResource.linkedPubsubSubscription` example `projects/subscriberproject/subscriptions/subscriptions/sub_id` repeats `subscriptions` (the proto comment in `google/cloud/bigquery/analyticshub/v1/analyticshub.proto` at googleapis commit `5ce0245` has the same text); a Pub/Sub subscription name has one `subscriptions` segment: the `GooglePubsubV1Subscription.name` description in the analyticshub.v1 Discovery document gives the format `projects/{project}/subscriptions/{sub}`, and the pubsub.v1 Discovery path pattern is `projects/[^/]+/subscriptions/[^/]+`.
 - Corrected from the source proto: the header formats in the `writeMetadata` description of `NoWrapper` (`x-goog-pubsub-:` and `:`) lost their placeholders in the Discovery document; the proto comment reads "When true, writes the Pub/Sub message metadata to `x-goog-pubsub-<KEY>:<VAL>` headers of the HTTP request. Writes the Pub/Sub message attributes to `<KEY>:<VAL>` headers of the HTTP request." (`google/cloud/bigquery/analyticshub/v1/pubsub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/analyticshub/v1/pubsub.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the source proto: the signature in the `code` description of `JavaScriptUDF` lost its angle-bracket parts in the Discovery document (`{(Object)>|null)}`, `{(Object)>}`, `{Object}` and `function (message, metadata)`); the proto comment reads `@return {(Object<string, (string | Object<string, string>)>|null)}`, `'attributes' : {Object<string, string>}`, `@param  {(Object<string, (string | Object<string, string>)>} Pub/Sub`, `@param  {Object<string, any>} metadata` and `function <function_name>(message, metadata) {` (backticks added). The first `@param` type in the proto has an unmatched opening parenthesis (`{(Object<...>)>}` with no closing `)`); the table drops that `(` so that the type expression is balanced, `{Object<string, (string | Object<string, string>)>}` (`google/cloud/bigquery/analyticshub/v1/pubsub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/analyticshub/v1/pubsub.proto, commit `5ce0245`, retrieved 2026-11-19).
-- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the table shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
+- Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the `AuditLogConfig` example above shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `MessageTransform.enabled` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "This field is deprecated, use the `disabled` field to disable transforms."
-- Deprecated: `QueryTemplate.proposer` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `primary_contact` instead." REST JSON field name: `primaryContact` (`primary_contact` in the description).
+- Deprecated: `QueryTemplate.proposer` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `primary_contact` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `primaryContact` (`primary_contact` in the description).
 - Mutually exclusive fields of `CloudStorageConfig`: `textConfig`, `avroConfig` are the members of `oneof output_format` in the proto (`google/cloud/bigquery/analyticshub/v1/pubsub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/analyticshub/v1/pubsub.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `LinkedResource`: `linkedDataset`, `linkedPubsubSubscription` are the members of `oneof reference` in the proto (`google/cloud/bigquery/analyticshub/v1/analyticshub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/analyticshub/v1/analyticshub.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `Listing`: `bigqueryDataset`, `pubsubTopic` are the members of `oneof source` in the proto (`google/cloud/bigquery/analyticshub/v1/analyticshub.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/analyticshub/v1/analyticshub.proto, commit `5ce0245`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.

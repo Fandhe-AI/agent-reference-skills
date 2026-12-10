@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud functions deploy
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`NAME --region=REGION`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`NAME_ID --region=REGION --project=PROJECT_ID`); the `deploy` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -78,10 +78,10 @@ EXAMPLES
     /messages/{pushId}, run:
 
         $ gcloud functions deploy my_function --runtime=python37 \
-            --trigger-event=providers/cloud.firestore/eventTypes/\
-        document.write \
-            --trigger-resource=projects/project_id/databases/(default)/\
-        documents/messages/{pushId}
+            --trigger-event=providers/cloud.firestore/eventTypes/document.write \
+            --trigger-resource=projects/project_id/databases/(default)/documents/messages/{pushId} \
+            --project=PROJECT_ID \
+            --region=REGION
 
     See https://cloud.google.com/functions/docs/calling for more details of
     using other types of resource as triggers.
@@ -472,11 +472,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud functions deploy NAME --region=REGION --clear-labels
+              $ gcloud functions deploy NAME_ID --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud functions deploy NAME --region=REGION --clear-labels \
+              $ gcloud functions deploy NAME_ID --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -781,7 +781,9 @@ gcloud functions deploy my_function \
     --no-gen2 \
     --runtime=python312 \
     --trigger-event=providers/cloud.firestore/eventTypes/document.write \
-    --trigger-resource='projects/PROJECT_ID/databases/(default)/documents/messages/{pushId}'
+    --trigger-resource='projects/PROJECT_ID/databases/(default)/documents/messages/{pushId}' \
+    --project=PROJECT_ID \
+    --region=REGION
 ```
 
 ### gcloud beta functions deploy
@@ -906,15 +908,93 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud functions deploy` | `NAME` | POSITIONAL ARGUMENTS | ID of the function or fully qualified identifier for the function. |
+| `gcloud functions deploy` | `--region=REGION` | POSITIONAL ARGUMENTS | The Cloud region for the function. |
+| `gcloud functions deploy` | `--[no-]allow-unauthenticated` | FLAGS | If set, makes this a public function. |
+| `gcloud functions deploy` | `--concurrency=CONCURRENCY` | FLAGS | Set the maximum number of concurrent requests allowed per container instance. |
+| `gcloud functions deploy` | `--direct-vpc-egress=DIRECT_VPC_EGRESS` | FLAGS | Specify which of the outbound traffic to send through Direct VPC egress. |
+| `gcloud functions deploy` | `--docker-registry=DOCKER_REGISTRY` | FLAGS | (DEPRECATED) Docker Registry to use for storing the function's Docker images. |
+| `gcloud functions deploy` | `--egress-settings=EGRESS_SETTINGS` | FLAGS | Egress settings controls what traffic is diverted through the VPC Access Connector resource. |
+| `gcloud functions deploy` | `--entry-point=ENTRY_POINT` | FLAGS | Name of a Google Cloud Function (as defined in source code) that will be executed. |
+| `gcloud functions deploy` | `--gen2` | FLAGS | If enabled, this command will use Cloud Functions (Second generation). |
+| `gcloud functions deploy` | `--ignore-file=IGNORE_FILE` | FLAGS | Override the .gcloudignore file in the source directory and use the specified file instead. |
+| `gcloud functions deploy` | `--ingress-settings=INGRESS_SETTINGS` | FLAGS | Ingress settings controls what traffic can reach the function. |
+| `gcloud functions deploy` | `--retry` | FLAGS | If specified, then the function will be retried in case of a failure. |
+| `gcloud functions deploy` | `--run-service-account=RUN_SERVICE_ACCOUNT` | FLAGS | The email address of the IAM service account associated with the Cloud Run service for the function. |
+| `gcloud functions deploy` | `--runtime=RUNTIME` | FLAGS | Runtime in which to run the function. |
+| `gcloud functions deploy` | `--runtime-update-policy=RUNTIME_UPDATE_POLICY` | FLAGS | Runtime update policy for the function being deployed. |
+| `gcloud functions deploy` | `--security-level=SECURITY_LEVEL` | FLAGS | Security level controls whether a function's URL supports HTTPS only or both HTTP and HTTPS. Default: "secure-always". |
+| `gcloud functions deploy` | `--serve-all-traffic-latest-revision` | FLAGS | If specified, latest function revision will be served all traffic. |
+| `gcloud functions deploy` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The email address of the IAM service account associated with the function at runtime. |
+| `gcloud functions deploy` | `--source=SOURCE` | FLAGS | Location of source code to deploy. |
+| `gcloud functions deploy` | `--stage-bucket=STAGE_BUCKET` | FLAGS | When deploying a function from a local directory, this flag's value is the name of the Google Cloud Storage bucket in which source code will be stored. |
+| `gcloud functions deploy` | `--timeout=TIMEOUT` | FLAGS | The function execution timeout, e.g. 30s for 30 seconds. |
+| `gcloud functions deploy` | `--trigger-location=TRIGGER_LOCATION` | FLAGS | The location of the trigger, which must be a region or multi-region where the relevant events originate. |
+| `gcloud functions deploy` | `--trigger-service-account=TRIGGER_SERVICE_ACCOUNT` | FLAGS | The email address of the IAM service account associated with the Eventarc trigger for the function. |
+| `gcloud functions deploy` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud functions deploy` | `--binary-authorization=BINARY_AUTHORIZATION` | FLAGS | Name of the Binary Authorization policy that the function image should be checked against when deploying to Cloud Run. |
+| `gcloud functions deploy` | `--clear-binary-authorization` | FLAGS | Clears the Binary Authorization policy field. |
+| `gcloud functions deploy` | `--build-env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML file with definitions for all build environment variables. |
+| `gcloud functions deploy` | `--clear-build-env-vars` | FLAGS | Remove all build environment variables. |
+| `gcloud functions deploy` | `--set-build-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as build environment variables. |
+| `gcloud functions deploy` | `--remove-build-env-vars=[KEY,...]` | FLAGS | List of build environment variables to be removed. |
+| `gcloud functions deploy` | `--update-build-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as build environment variables. |
+| `gcloud functions deploy` | `--build-service-account=BUILD_SERVICE_ACCOUNT` | FLAGS | IAM service account whose credentials will be used for the build step. |
+| `gcloud functions deploy` | `--clear-build-service-account` | FLAGS | Clears the build service account field. |
+| `gcloud functions deploy` | `--build-worker-pool=BUILD_WORKER_POOL` | FLAGS | Name of the Cloud Build private pool that should be used to build the function. |
+| `gcloud functions deploy` | `--clear-build-worker-pool` | FLAGS | Clears the Cloud Build private pool field. |
+| `gcloud functions deploy` | `--clear-docker-repository` | FLAGS | Clears the Docker repository configuration of the function. |
+| `gcloud functions deploy` | `--docker-repository=DOCKER_REPOSITORY` | FLAGS | Sets the Docker repository to be used for storing the Cloud Function's Docker images while the function is being deployed. |
+| `gcloud functions deploy` | `--clear-env-vars` | FLAGS | Remove all environment variables. |
+| `gcloud functions deploy` | `--env-vars-file=FILE_PATH` | FLAGS | Path to a local YAML file with definitions for all environment variables. |
+| `gcloud functions deploy` | `--set-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud functions deploy` | `--remove-env-vars=[KEY,...]` | FLAGS | List of environment variables to be removed. |
+| `gcloud functions deploy` | `--update-env-vars=[KEY=VALUE,...]` | FLAGS | List of key-value pairs to set as environment variables. |
+| `gcloud functions deploy` | `--clear-kms-key` | FLAGS | Clears the KMS crypto key used to encrypt the function. |
+| `gcloud functions deploy` | `--kms-key=KMS_KEY` | FLAGS | Sets the user managed KMS crypto key used to encrypt the Cloud Function and its resources. |
+| `gcloud functions deploy` | `--clear-labels` | FLAGS | Remove all labels. |
+| `gcloud functions deploy` | `--remove-labels=[KEY,...]` | FLAGS | List of label keys to remove. |
+| `gcloud functions deploy` | `--clear-max-instances` | FLAGS | Clears the maximum instances setting for the function. |
+| `gcloud functions deploy` | `--max-instances=MAX_INSTANCES` | FLAGS | Sets the maximum number of instances for the function. |
+| `gcloud functions deploy` | `--clear-min-instances` | FLAGS | Clears the minimum instances setting for the function. |
+| `gcloud functions deploy` | `--min-instances=MIN_INSTANCES` | FLAGS | Sets the minimum number of instances for the function. |
+| `gcloud functions deploy` | `--clear-network` | FLAGS | Disconnect this Cloud Function from the Direct VPC network it is connected to. |
+| `gcloud functions deploy` | `--network=NETWORK` | FLAGS | The VPC network that the Cloud Function will be able to send traffic to. |
+| `gcloud functions deploy` | `--subnet=SUBNET` | FLAGS | The VPC subnetwork that the Cloud Function will get IPs from. |
+| `gcloud functions deploy` | `--clear-network-tags` | FLAGS | Clears all existing network tags from the Cloud Function. |
+| `gcloud functions deploy` | `--network-tags=[TAGS,...]` | FLAGS | Applies the given network tags (comma separated) to the Cloud Function. |
+| `gcloud functions deploy` | `--clear-secrets` | FLAGS | Remove all secret environment variables and volumes. |
+| `gcloud functions deploy` | `--set-secrets=[SECRET_ENV_VAR=SECRET_VALUE_REF,/secret_path=SECRET_VALUE_REF,/mount_path:/secret_file_path=SECRET_VALUE_REF,...]` | FLAGS | List of secret environment variables and secret volumes to configure. |
+| `gcloud functions deploy` | `--remove-secrets=[SECRET_ENV_VAR,/secret_path,/mount_path:/secret_file_path,...]` | FLAGS | List of secret environment variable names and secret paths to remove. |
+| `gcloud functions deploy` | `--update-secrets=[SECRET_ENV_VAR=SECRET_VALUE_REF,/secret_path=SECRET_VALUE_REF,/mount_path:/secret_file_path=SECRET_VALUE_REF,...]` | FLAGS | List of secret environment variables and secret volumes to update. |
+| `gcloud functions deploy` | `--clear-vpc-connector` | FLAGS | Clears the VPC connector field. |
+| `gcloud functions deploy` | `--vpc-connector=VPC_CONNECTOR` | FLAGS | ID of the connector or fully qualified identifier for the connector. |
+| `gcloud functions deploy` | `--memory=MEMORY` | FLAGS | Limit on the amount of memory the function can use. |
+| `gcloud functions deploy` | `--cpu=CPU` | FLAGS | The number of available CPUs to set. |
+| `gcloud functions deploy` | `--trigger-bucket=TRIGGER_BUCKET` | FLAGS | Google Cloud Storage bucket name. |
+| `gcloud functions deploy` | `--trigger-http` | FLAGS | Function will be assigned an endpoint, which you can view by using the describe command. |
+| `gcloud functions deploy` | `--trigger-topic=TRIGGER_TOPIC` | FLAGS | Name of Pub/Sub topic. |
+| `gcloud functions deploy` | `--trigger-event=EVENT_TYPE` | FLAGS | Specifies which action should trigger the function. |
+| `gcloud functions deploy` | `--trigger-resource=RESOURCE` | FLAGS | Specifies which resource from --trigger-event is being observed. |
+| `gcloud functions deploy` | `--trigger-event-filters=[ATTRIBUTE=VALUE,...]` | FLAGS | The Eventarc matching criteria for the trigger. |
+| `gcloud functions deploy` | `--trigger-event-filters-path-pattern=[ATTRIBUTE=PATH_PATTERN,...]` | FLAGS | The Eventarc matching criteria for the trigger in path pattern format. |
+
 ## Notes
 
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud functions deploy` (added: `NAME --region=REGION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud functions deploy` (added: `NAME_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud functions deploy --docker-registry`: "With the general transition from Container Registry to Artifact Registry, the option to specify docker registry is deprecated. All container image storage and management will automatically transition to Artifact Registry. For more information, see https://cloud.google.com/artifact-registry/docs/transition/transition-from-gcr".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the Firestore `--trigger-event` example is a 1st gen trigger but does not pass `--no-gen2`, so it depends on the `functions/gen2` property; the runnable form adds `--no-gen2` so it always deploys a 1st gen function.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `--trigger-resource` value contains `(default)`, which bash parses as a subshell and rejects unquoted; the runnable form single-quotes the value and writes the project as the `PROJECT_ID` placeholder.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example uses `--runtime=python37`; the runtime-support page lists Python 3.7 as decommissioned on 2025-01-30, so the runnable form uses `python312`, the newest Python runtime the page lists for 1st gen (the Firestore `--trigger-event` example is a 1st gen trigger).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the Firestore `--trigger-event` example is a 1st gen trigger but does not pass `--no-gen2`, so it depends on the `functions/gen2` property; the runnable form adds `--no-gen2` so it always deploys a 1st gen function.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `--trigger-resource` value contains `(default)`, which bash parses as a subshell and rejects unquoted; the runnable form single-quotes the value and writes the project as the `PROJECT_ID` placeholder.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example uses `--runtime=python37`; the runtime-support page lists Python 3.7 as decommissioned on 2025-01-30, so the runnable form uses `python312`, the newest Python runtime the page lists for 1st gen (the Firestore `--trigger-event` example is a 1st gen trigger).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/functions/deploy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

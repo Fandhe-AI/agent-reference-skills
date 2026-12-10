@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc bqexports create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc bqexports create - create a Security Command Center BigQuery
@@ -54,7 +56,7 @@ EXAMPLES
     abc in project 234 and filter on category that equals to XSS_SCRIPTING,
     run:
 
-        $ gcloud scc bqexports create test-bq-export --project=789 \
+        $ gcloud scc bqexports create test-bq-export --project=PROJECT_ID \
             --dataset=projects/234/datasets/abc \
             --description="This is a test BigQuery export" \
             --filter="category=\"XSS_SCRIPTING\""
@@ -140,6 +142,8 @@ API REFERENCE
 
 ### gcloud scc bqexports delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc bqexports delete - delete a Security Command Center BigQuery
@@ -172,7 +176,7 @@ EXAMPLES
 
     To delete a BigQuery export given project 789 with id test-bq-export, run:
 
-        $ gcloud scc bqexports delete test-bq-export --project=789
+        $ gcloud scc bqexports delete test-bq-export --project=PROJECT_ID
 
     To delete the BigQuery export test-bq-export, with location=global, from
     organization 123, run:
@@ -236,6 +240,8 @@ API REFERENCE
 
 ### gcloud scc bqexports get
 
+Adapted (not in the official docs): in this help text, the `get` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc bqexports get - get a Security Command Center BigQuery export
@@ -269,7 +275,7 @@ EXAMPLES
     To get a BigQuery export under given project 789 with id test-bq-export,
     run:
 
-        $ gcloud scc bqexports get test-bq-export --project=789
+        $ gcloud scc bqexports get test-bq-export --project=PROJECT_ID
 
     To get a BigQuery export under given organization 123 with id
     test-bq-export, and location=global run:
@@ -449,6 +455,8 @@ API REFERENCE
 
 ### gcloud scc bqexports update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc bqexports update - update a Security Command Center BigQuery
@@ -494,7 +502,7 @@ EXAMPLES
     dataset abc in project 234 and a filter on category that equals to
     XSS_SCRIPTING:
 
-        $ gcloud scc bqexports update test-bq-export --project=789 \
+        $ gcloud scc bqexports update test-bq-export --project=PROJECT_ID \
             --dataset=projects/234/datasets/abc \
             --description="This is a test BigQuery export" \
             --filter="category=\"XSS_SCRIPTING\""
@@ -583,10 +591,54 @@ API REFERENCE
     (https://cloud.google.com/security-command-center/docs/reference/rest)
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc bqexports create` | `BIG_QUERY_EXPORT` | POSITIONAL ARGUMENTS | ID of the BigQuery export e.g. my-bq-export or the full resource name of the BigQuery export e.g. organizations/123/bigQueryExports/my-bq-export. |
+| `gcloud scc bqexports create` | `--dataset=DATASET` | REQUIRED FLAGS | The dataset to write findings updates to. |
+| `gcloud scc bqexports create` | `--[no-]deletion-notifications-enabled` | OPTIONAL FLAGS | Indicates whether the notifications will be sent for deleted findings. |
+| `gcloud scc bqexports create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The text that will be used to describe a BigQuery export. |
+| `gcloud scc bqexports create` | `--filter=FILTER` | OPTIONAL FLAGS | The filter string which will applied to findings muted by a BigQuery export. |
+| `gcloud scc bqexports create` | `--location=LOCATION` | OPTIONAL FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc bqexports create` | `--folder=FOLDER` | OPTIONAL FLAGS | Folder where the BigQuery export resides. |
+| `gcloud scc bqexports create` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization where the BigQuery export resides. |
+| `gcloud scc bqexports create` | `--project=PROJECT` | OPTIONAL FLAGS | Project (id or number) where the BigQuery export resides. |
+| `gcloud scc bqexports delete` | `BIG_QUERY_EXPORT` | POSITIONAL ARGUMENTS | ID of the BigQuery export e.g. my-bq-export or the full resource name of the BigQuery export e.g. organizations/123/bigQueryExports/my-bq-export. |
+| `gcloud scc bqexports delete` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc bqexports delete` | `--folder=FOLDER` | FLAGS | Folder where the BigQuery export resides. |
+| `gcloud scc bqexports delete` | `--organization=ORGANIZATION` | FLAGS | Organization where the BigQuery export resides. |
+| `gcloud scc bqexports delete` | `--project=PROJECT` | FLAGS | Project (id or number) where the BigQuery export resides. |
+| `gcloud scc bqexports get` | `BIG_QUERY_EXPORT` | POSITIONAL ARGUMENTS | ID of the BigQuery export e.g. my-bq-export or the full resource name of the BigQuery export e.g. organizations/123/bigQueryExports/my-bq-export. |
+| `gcloud scc bqexports get` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc bqexports get` | `--folder=FOLDER` | FLAGS | Folder where the BigQuery export resides. |
+| `gcloud scc bqexports get` | `--organization=ORGANIZATION` | FLAGS | Organization where the BigQuery export resides. |
+| `gcloud scc bqexports get` | `--project=PROJECT` | FLAGS | Project (id or number) where the BigQuery export resides. |
+| `gcloud scc bqexports list` | `--folder=FOLDER` | REQUIRED FLAGS | Folder where the BigQuery export resides. |
+| `gcloud scc bqexports list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization where the BigQuery export resides. |
+| `gcloud scc bqexports list` | `--project=PROJECT` | REQUIRED FLAGS | Project (id or number) where the BigQuery export resides. |
+| `gcloud scc bqexports list` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc bqexports list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc bqexports list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc bqexports list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc bqexports list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc bqexports update` | `BIG_QUERY_EXPORT` | POSITIONAL ARGUMENTS | ID of the BigQuery export e.g. my-bq-export or the full resource name of the BigQuery export e.g. organizations/123/bigQueryExports/my-bq-export. |
+| `gcloud scc bqexports update` | `--dataset=DATASET` | FLAGS | The dataset to write findings updates to. |
+| `gcloud scc bqexports update` | `--[no-]deletion-notifications-enabled` | FLAGS | Indicates whether the notifications will be sent for deleted findings. |
+| `gcloud scc bqexports update` | `--description=DESCRIPTION` | FLAGS | The text that will be used to describe a BigQuery export. |
+| `gcloud scc bqexports update` | `--filter=FILTER` | FLAGS | The filter string which will applied to findings muted by a BigQuery export. |
+| `gcloud scc bqexports update` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc bqexports update` | `--update-mask=UPDATE_MASK` | FLAGS | Optional: If left unspecified (default), an update-mask is automatically created using the flags specified in the command and only those values are updated. |
+| `gcloud scc bqexports update` | `--folder=FOLDER` | FLAGS | Folder where the BigQuery export resides. |
+| `gcloud scc bqexports update` | `--organization=ORGANIZATION` | FLAGS | Organization where the BigQuery export resides. |
+| `gcloud scc bqexports update` | `--project=PROJECT` | FLAGS | Project (id or number) where the BigQuery export resides. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `get` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/bqexports (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
