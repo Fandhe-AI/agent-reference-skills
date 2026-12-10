@@ -291,7 +291,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud memorystore backup-collections backups export BACKUP_ID \
     --backup-collection=BACKUP_COLLECTION_ID \
     --location=us-central1 \
-    --gcs-bucket=my-bucket \
+    --gcs-bucket=GCS_BUCKET \
     --project=PROJECT_ID
 ```
 

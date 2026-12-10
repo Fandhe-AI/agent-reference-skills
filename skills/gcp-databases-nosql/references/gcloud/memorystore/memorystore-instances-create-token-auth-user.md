@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore instances create-token-auth-user
 
-Adapted (not in the official docs): in this help text, the `create-token-auth-user` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create-token-auth-user` example adds the arguments that the SYNOPSIS requires (`INSTANCE --location=LOCATION --token-auth-user=TOKEN_AUTH_USER`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,7 +28,8 @@ DESCRIPTION
 EXAMPLES
     To create a token auth user for a Memorystore instance, run:
 
-        $ gcloud memorystore instances create-token-auth-user \
+        $ gcloud memorystore instances create-token-auth-user INSTANCE \
+            --location=LOCATION --token-auth-user=TOKEN_AUTH_USER \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
