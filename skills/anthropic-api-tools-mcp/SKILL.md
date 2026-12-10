@@ -2,7 +2,7 @@
 name: anthropic-api-tools-mcp
 description: >
   Claude API (platform.claude.com) の tool use / Agent Skills / MCP。
-  tool definition (JSON Schema), tool_use / tool_result, server tools（code execution,
+  tool definition (JSON Schema), tool_use / tool_result, async tools (wait tool), server tools（code execution,
   web search, web fetch, memory tool, tool search）, client toolset（computer use, browser use）,
   Agent Skills (SKILL.md), Skills API GA (/v1/skills), MCP connector,
   mcp_servers, mcp_tool_listing, MCP tunnels, Tunnels API。
@@ -20,7 +20,7 @@ Claude Code CLI の Skills / MCP 設定は `anthropic-claude-code-extend`、Agen
 `anthropic-agent-sdk`、skill の usage analytics は `anthropic-admin-platform` を参照（本スキルは Claude API 側の
 tool use / Agent Skills / MCP 定義を担当）。
 
-対象: platform.claude.com の `.md` twin を取得日 2026-11-14 で照合（`anthropic-version: 2026-10-21`、MCP connector beta ヘッダー `mcp-client-2026-09-15`、Tunnels API beta ヘッダー `mcp-tunnels-2026-06-22`。各ページ先頭コメントに出典 URL と last verified を記載）。
+対象: platform.claude.com の `.md` twin を取得日 2026-11-14 で照合、async tools（2026-12-09 公開）と Skills API の Errors 節は 2026-12-10 に追加（`anthropic-version: 2026-10-21`、MCP connector beta ヘッダー `mcp-client-2026-09-15`、Tunnels API beta ヘッダー `mcp-tunnels-2026-06-22`。各ページ先頭コメントに出典 URL と last verified を記載）。
 
 ## ディレクトリ構成
 
@@ -31,6 +31,10 @@ skills/anthropic-api-tools-mcp/
     tool-use/
       README.md
       advisor-tool.md
+      async-tool-errors.md
+      async-tool-loop.md
+      async-tools-with-other-features.md
+      async-tools.md
       bash-tool.md
       browser-use-sdk.md
       browser-use-tool.md
@@ -39,8 +43,11 @@ skills/anthropic-api-tools-mcp/
       computer-use-tool.md
       define-tools.md
       fine-grained-tool-streaming.md
+      handle-async-tool-output-safely.md
       handle-tool-calls.md
       how-tool-use-works.md
+      make-tool-calls-async.md
+      manage-async-tool-calls.md
       manage-tool-context.md
       memory-tool.md
       overview.md
@@ -129,6 +136,7 @@ skills/anthropic-api-tools-mcp/
 | tool definition（JSON Schema）を書く・tool_use / tool_result を扱う・client/server tool の区別を知りたい | tool-use | [references/tool-use/README.md](references/tool-use/README.md) |
 | server tools（code execution, web search / web fetch, memory tool, bash, text editor, tool search）を使いたい | tool-use | [references/tool-use/README.md](references/tool-use/README.md) |
 | client toolset（computer use `computer_toolset_20260801` / browser use `browser_toolset_20260801`）でウェブページ・画面を操作する・SDK の browser / computer toolset と driver を使う | tool-use | [references/tool-use/README.md](references/tool-use/README.md) |
+| 遅い custom tool を async にする（`tool_result` の `status: "running"`・wait tool `wait_20261101`・late result・progress update）・async の 400 エラー・prompt caching / compaction / message thread との併用 | tool-use | [references/tool-use/README.md](references/tool-use/README.md) |
 | strict tool use・parallel tool use・fine-grained streaming・prompt caching との併用・tool エラーの troubleshooting を知りたい | tool-use | [references/tool-use/README.md](references/tool-use/README.md) |
 | Agent Skills（SKILL.md パッケージ）を作る・authoring best practice・enterprise governance を知りたい・Skills API の Messages での使い方（container.skills）と `skills-2025-10-02` からの GA 移行を知りたい | agent-skills | [references/agent-skills/README.md](references/agent-skills/README.md) |
 | Messages API から remote MCP サーバーに接続する（mcp_servers, mcp_toolset）・third-party MCP directory を知りたい | mcp-connector | [references/mcp-connector/README.md](references/mcp-connector/README.md) |

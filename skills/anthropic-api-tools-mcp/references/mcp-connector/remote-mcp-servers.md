@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers / last verified: 2026-12-10 -->
 
 # Remote MCP servers
 

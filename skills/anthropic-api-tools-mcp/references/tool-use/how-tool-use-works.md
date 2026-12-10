@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works / last verified: 2026-12-10 -->
 
 # How tool use works
 
@@ -26,7 +26,9 @@ while stop_reason == "tool_use":
 - Server tools run their own internal loop on Anthropic's infrastructure (may issue several searches/executions per request). If the internal loop hits its iteration cap, the response returns `stop_reason: "pause_turn"`; re-send the conversation including the paused response to continue.
 - If Claude calls a server tool and a client tool in the same parallel group, control returns to you first: response has `stop_reason: "tool_use"` with an unresolved `server_tool_use` block; the API runs it after you return the client tool results.
 - Use tools for: actions with side effects, fresh/external data, structured guaranteed-shape outputs, calling into existing systems. Avoid tools for: answers from training alone, one-shot Q&A with no side effects, cases where round-trip latency would dominate a trivial response.
+- Async tools are an optional way to handle a slow user-defined tool: answer the call with a `tool_result` block before the tool finishes and send its output later; if you use them, change the loop as make-tool-calls-async.md describes.
 - A signal you should be using tools: if you're regex-parsing model output to extract a decision, that decision belongs in a tool schema instead.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works (fetched 2026-12-10)
 
 ## Related
 
@@ -35,3 +37,4 @@ while stop_reason == "tool_use":
 - [handle-tool-calls](./handle-tool-calls.md)
 - [server-tools](./server-tools.md)
 - [build-a-tool-using-agent](./build-a-tool-using-agent.md)
+- [async-tools](./async-tools.md)

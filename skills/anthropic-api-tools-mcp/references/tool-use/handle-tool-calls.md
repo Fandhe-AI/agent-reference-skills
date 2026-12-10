@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls / last verified: 2026-12-10 -->
 
 # Handle tool calls
 
@@ -22,6 +22,7 @@ Parse `tool_use` blocks, format `tool_result` responses, and signal errors with 
 | tool_use_id | string | Matches the `id` of the corresponding `tool_use` block |
 | content | string \| array (optional) | Result as string, or list of `text`/`image`/`document`/`search_result` blocks |
 | is_error | boolean (optional) | Set `true` if the tool execution failed |
+| status | `running` \| `completed` \| `failed` (optional) | Async tools: `running` answers a slow custom tool's call before it finishes and leaves the call open for later results; cannot be combined with `is_error` |
 
 ## Notes
 
@@ -35,11 +36,14 @@ Parse `tool_use` blocks, format `tool_result` responses, and signal errors with 
 - Unlike APIs with a separate `tool`/`function` role, Claude API tools are integrated into `user`/`assistant` message content arrays.
 - `content` may be omitted entirely for an empty tool result.
 - Messages API streaming/caching/thinking general mechanics: see anthropic-api-core skill.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls (fetched 2026-11-14)
+- Async tools: with `status`, a call's first `tool_result` must still immediately follow its `tool_use`; later blocks for that call go in later messages. See make-tool-calls-async.md for the field's values and what the request and loop need.
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls (fetched 2026-11-14; async-tools additions re-checked 2026-12-10)
 
 ## Related
 
 - [how-tool-use-works](./how-tool-use-works.md)
 - [tool-runner](./tool-runner.md)
 - [parallel-tool-use](./parallel-tool-use.md)
+- [async-tools](./async-tools.md)
+- [make-tool-calls-async](./make-tool-calls-async.md)
 - [server-tools](./server-tools.md)
