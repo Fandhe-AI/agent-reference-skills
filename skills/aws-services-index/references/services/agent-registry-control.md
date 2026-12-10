@@ -1,0 +1,43 @@
+---
+source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json
+---
+
+# Agent Registry Control (`agent-registry-control`)
+
+## Signature / Usage
+
+- Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, agents, and agent skills.
+
+Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json#L189-L194 (the `aws.api#service` trait of `AgentRegistryControl`, lines 189-194 of the model file, verbatim):
+
+```json
+        "aws.api#service": {
+          "sdkId": "Agent Registry Control",
+          "arnNamespace": "agent-registry",
+          "endpointPrefix": "agent-registry-control",
+          "cloudTrailEventSource": "agent-registry.amazonaws.com"
+        },
+```
+
+## Options / Props
+
+| Item | Value |
+|---|---|
+| Model id | `agent-registry-control` |
+| sdkId | `Agent Registry Control` |
+| API version | `2025-12-01` |
+| CLI namespace | `aws agent-registry-control` |
+| IAM prefix | `agent-registry` |
+| Skill | Not yet covered (planned: `aws-bedrock`) |
+| Guides | not matched (no `llms.txt` whose product equals the model title) |
+
+## Notes
+
+- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/agent-registry-control/service/2025-12-01/agent-registry-control-2025-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). The overview is the first sentence of the service's `smithy.api#documentation`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_agent-registry.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). The IAM prefix is the prefix of the sections that map this service's operations, plus the section named like the model's ARN namespace.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/agent-registry-control/index.html (AWS CLI v2 2.42.7, retrieved 2026-12-01).
+- Guides are the `llms.txt` lists on docs.aws.amazon.com whose product name equals the model title (retrieved 2026-12-01); other guides for the service may exist.
+
+## Related
+
+- [README](README.md)

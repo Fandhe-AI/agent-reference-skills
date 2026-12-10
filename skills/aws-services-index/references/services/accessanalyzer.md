@@ -1,0 +1,42 @@
+---
+source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json
+---
+
+# Access Analyzer (`accessanalyzer`)
+
+## Signature / Usage
+
+- Identity and Access Management Access Analyzer helps you to set, verify, and refine your IAM policies by providing a suite of capabilities.
+
+Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json#L128-L132 (the `aws.api#service` trait of `AccessAnalyzer`, lines 128-132 of the model file, verbatim):
+
+```json
+        "aws.api#service": {
+          "sdkId": "AccessAnalyzer",
+          "arnNamespace": "access-analyzer",
+          "cloudTrailEventSource": "access-analyzer.amazonaws.com"
+        },
+```
+
+## Options / Props
+
+| Item | Value |
+|---|---|
+| Model id | `accessanalyzer` |
+| sdkId | `AccessAnalyzer` |
+| API version | `2019-11-01` |
+| CLI namespace | `aws accessanalyzer` |
+| IAM prefix | `access-analyzer` |
+| Skill | Covered by `aws-iam` |
+| Guides | not matched (no `llms.txt` whose product equals the model title) |
+
+## Notes
+
+- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/accessanalyzer/service/2019-11-01/accessanalyzer-2019-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). The overview is the first sentence of the service's `smithy.api#documentation`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). The IAM prefix is the prefix of the sections that map this service's operations, plus the section named like the model's ARN namespace.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/accessanalyzer/index.html (AWS CLI v2 2.42.7, retrieved 2026-12-01).
+- Guides are the `llms.txt` lists on docs.aws.amazon.com whose product name equals the model title (retrieved 2026-12-01); other guides for the service may exist.
+
+## Related
+
+- [README](README.md)
