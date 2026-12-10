@@ -24,7 +24,7 @@ CMD ["sleep", "infinity"]
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
-Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER` and `bindings.secret()` for `env.TEST_RUNNER_TOKEN`, which the Worker handler reads; the official config declares only `worker.exports`.
 
 ```ts
 import { bindings, defineConfig, defineContainer, exports } from "cf/config";
@@ -55,6 +55,7 @@ export default defineConfig({
 			}),
 		},
 		env: {
+			TEST_RUNNER_TOKEN: bindings.secret(),
 			MY_CONTAINER: bindings.durableObject({
 				worker: "sandbox-linux",
 				exportName: "MyContainer",
@@ -216,7 +217,7 @@ Response:
 ## Notes
 
 - Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
-- Adapted from the official docs: the official route has no authentication, yet it starts a sandbox that runs repository scripts with Internet access. `TEST_RUNNER_TOKEN` is checked first and the route rejects everything when it is unset. Add `TEST_RUNNER_TOKEN: string` to `Env`.
+- Adapted from the official docs: the official route has no authentication, yet it starts a sandbox that runs repository scripts with Internet access. `TEST_RUNNER_TOKEN` is checked first and the route rejects everything when it is unset. Add `TEST_RUNNER_TOKEN: string` to `Env`. `cloudflare.config.ts` declares it as `TEST_RUNNER_TOKEN: bindings.secret()`; the value is stored with `npx wrangler secret put TEST_RUNNER_TOKEN` (prompts on stdin), and `cf` 1.0.0 secret registration commands were not verified for this page.
 - `enableInternet: true` also lets the repository's install and test scripts reach the Internet, so never pass credentials into this sandbox. Allow only the Git server and package registry with outbound traffic handling.
 - A random sandbox name gives each run a new instance; one run cannot see files from another. Do not build repository, revision, or instance names from unverified request input.
 - `exec()` does not start a shell: keep each argument in its own array entry. `--` stops `git` from reading a repository starting with `-` as an option.

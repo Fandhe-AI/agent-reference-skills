@@ -8,12 +8,14 @@ Let code in a sandbox container call an API that needs a token while the token s
 
 ## Signature / Usage
 
-Declare the secret, generate types, and store the token (Wrangler prompts on stdin):
+Declare the secrets, generate types, and store the tokens (Wrangler prompts on stdin):
+
+Adapted (not in the official docs): `API_TOKEN`, read by the route handler below, is added to `secrets.required` and stored with a second `wrangler secret put`. See Notes.
 
 ```jsonc
 {
 	"secrets": {
-		"required": ["GITHUB_TOKEN"],
+		"required": ["GITHUB_TOKEN", "API_TOKEN"],
 	},
 }
 ```
@@ -21,6 +23,7 @@ Declare the secret, generate types, and store the token (Wrangler prompts on std
 ```sh
 npx wrangler types
 npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put API_TOKEN
 ```
 
 Entrypoint that accepts exactly one GitHub API request and adds the token:
@@ -143,7 +146,7 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-Deploy and call (set `API_TOKEN` with `npx wrangler secret put API_TOKEN`):
+Deploy and call (`API_TOKEN` was stored above with `npx wrangler secret put API_TOKEN`):
 
 ```sh
 npx wrangler deploy
@@ -155,6 +158,8 @@ curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/username --header "Autho
 ```
 
 `cloudflare.config.ts` (Cloudflare CLI):
+
+Adapted (not in the official docs): `API_TOKEN: bindings.secret()` is added because the route handler reads `env.API_TOKEN`. See Notes.
 
 ```ts
 import { bindings, defineConfig } from "cf/config";
@@ -168,6 +173,7 @@ export default defineConfig({
 		env: {
 			// Add to your existing env bindings
 			GITHUB_TOKEN: bindings.secret(),
+			API_TOKEN: bindings.secret(),
 		},
 	},
 });
@@ -175,7 +181,7 @@ export default defineConfig({
 
 ## Notes
 
-- Adapted from the official docs: the route is wrapped in a handler and authenticated with `API_TOKEN` (rejects when unset) so other people cannot use your GitHub token's quota. Add `API_TOKEN: string` to `Env`.
+- Adapted from the official docs: the route is wrapped in a handler and authenticated with `API_TOKEN` (rejects when unset) so other people cannot use your GitHub token's quota. Add `API_TOKEN: string` to `Env`. `API_TOKEN` is declared in `secrets.required` and as `API_TOKEN: bindings.secret()` in `cloudflare.config.ts` and stored with `npx wrangler secret put API_TOKEN` (stdin prompt); `cf` 1.0.0 secret registration commands were not verified for this page.
 - The gateway allows only `GET /user`, so code in the sandbox cannot use the token for anything else. Allow each request your code needs and nothing more.
 - An instance that is already running keeps the Internet access it started with, so `enableInternet: false` applies only to an instance this method starts. The sandbox name `github` is fixed by the Worker.
 - The official page also shows a Dynamic Worker variant (a `GitHub` entrypoint with `getUsername()` passed to `env.LOADER.load()` with `globalOutbound: null`); it is omitted here.
