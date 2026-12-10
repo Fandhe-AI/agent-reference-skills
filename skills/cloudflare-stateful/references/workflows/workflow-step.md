@@ -9,10 +9,10 @@ The `step` object passed to `run` defines durable steps: `step.do`, `step.sleep`
 ## Signature / Usage
 
 ```ts
-step.do(name: string, callback: (ctx: WorkflowStepContext): RpcSerializable): Promise<T>
-step.do(name: string, callback: (ctx: WorkflowStepContext): RpcSerializable, rollbackOptions?: WorkflowStepRollbackOptions<T>): Promise<T>
-step.do(name: string, config?: WorkflowStepConfig, callback: (ctx: WorkflowStepContext): RpcSerializable): Promise<T>
-step.do(name: string, config?: WorkflowStepConfig, callback: (ctx: WorkflowStepContext): RpcSerializable, rollbackOptions?: WorkflowStepRollbackOptions<T>): Promise<T>
+step.do<T extends Rpc.Serializable<T>>(name: string, callback: (ctx: WorkflowStepContext) => Promise<T>): Promise<T>
+step.do<T extends Rpc.Serializable<T>>(name: string, callback: (ctx: WorkflowStepContext) => Promise<T>, rollbackOptions?: WorkflowStepRollbackOptions<T>): Promise<T>
+step.do<T extends Rpc.Serializable<T>>(name: string, config: WorkflowStepConfig, callback: (ctx: WorkflowStepContext) => Promise<T>): Promise<T>
+step.do<T extends Rpc.Serializable<T>>(name: string, config: WorkflowStepConfig, callback: (ctx: WorkflowStepContext) => Promise<T>, rollbackOptions?: WorkflowStepRollbackOptions<T>): Promise<T>
 step.sleep(name: string, duration: WorkflowDuration): Promise<void>
 step.sleepUntil(name: string, timestamp: Date | number): Promise<void>
 ```
@@ -77,8 +77,8 @@ export class MyWorkflow extends WorkflowEntrypoint<Env, Params> {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | name (all step methods) | `string` | — | Step name; for `step.do` up to 256 characters. Acts as the cache key |
-| config (`step.do`) | `WorkflowStepConfig` | defaults in [sleeping-and-retrying.md](./sleeping-and-retrying.md) | Retry and timeout behaviour for the step |
-| callback (`step.do`) | `(ctx: WorkflowStepContext) => RpcSerializable` | — | Async function; returns serializable state to persist |
+| config (`step.do`, optional; omit it to use the defaults) | `WorkflowStepConfig` | defaults in [sleeping-and-retrying.md](./sleeping-and-retrying.md) | Retry and timeout behaviour for the step |
+| callback (`step.do`) | `(ctx: WorkflowStepContext) => Promise<T>` with `T extends Rpc.Serializable<T>` | — | Async function; returns serializable state to persist |
 | rollbackOptions (`step.do`) | `WorkflowStepRollbackOptions<T>` | — | Registers rollback logic; run in reverse step-start order if the Workflow later fails |
 | duration (`step.sleep`) | `number` (ms) or `WorkflowDuration` string | — | How long to sleep |
 | timestamp (`step.sleepUntil`) | `Date` or `number` (ms since Unix epoch) | — | When to wake |
@@ -95,6 +95,8 @@ export class MyWorkflow extends WorkflowEntrypoint<Env, Params> {
 - When `waitForEvent` times out the Workflow throws and the instance fails; wrap in `try...catch` to continue.
 - Events sent before the instance reaches the matching `waitForEvent` are buffered and delivered when it does.
 - `step.do` registered rollbacks are covered in [rollback.md](./rollback.md); config and context in [step-config-and-context.md](./step-config-and-context.md).
+- Signatures follow the 2026-12-04 update of the official page (generic `T extends Rpc.Serializable<T>`, `callback` returning `Promise<T>`, `config` required when passed). Checked against `@cloudflare/workers-types` 5.20261208.1: the `step.do` overloads match, and the types additionally split the config overloads by `retries.delay` shape (`WorkflowStepConfigWithStaticDelay` / `WorkflowStepConfigWithDelayFunction`, with the broad `WorkflowStepConfig` overload last).
+- Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
 
 ## Related
 
