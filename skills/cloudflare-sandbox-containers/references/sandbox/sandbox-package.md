@@ -56,6 +56,8 @@ export default defineConfig({
 });
 ```
 
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"$schema": "node_modules/wrangler/config-schema.json",

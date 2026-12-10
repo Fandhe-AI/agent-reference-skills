@@ -10,9 +10,11 @@ Run a short container task every two minutes from a Cron Trigger; the task print
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.CRON_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
 ```ts
-import { defineConfig, defineContainer, exports, triggers } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
 
 const cronContainer = defineContainer({
 	name: "cron-container",
@@ -35,6 +37,12 @@ export default defineConfig({
 			CronContainer: exports.durableObject({
 				storage: "sqlite",
 				container: cronContainer,
+			}),
+		},
+		env: {
+			CRON_CONTAINER: bindings.durableObject({
+				worker: "cron-container",
+				exportName: "CronContainer",
 			}),
 		},
 	},
@@ -152,7 +160,7 @@ curl 'http://localhost:8787/__scheduled?cron=*/2+*+*+*+*'
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.CRON_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `CRON_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.CronContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - All triggers use the same Durable Object. If a run is still active, another trigger waits for it instead of starting a second task. Overlapping runs are not queued and exactly-once execution is not guaranteed; make tasks idempotent when they modify external data.
 - `monitor()` reports completion or failure, not HTTP readiness. Keep the task short enough to finish within the Cron Trigger execution limits.

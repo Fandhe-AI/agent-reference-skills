@@ -111,6 +111,8 @@ export default defineConfig({
 });
 ```
 
+`wrangler.jsonc` (Wrangler):
+
 ```jsonc
 {
 	"containers": [

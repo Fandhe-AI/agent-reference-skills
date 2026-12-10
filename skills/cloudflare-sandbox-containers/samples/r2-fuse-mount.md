@@ -10,9 +10,11 @@ Start a Container that mounts an R2 bucket read-only with FUSE (tigrisfs), lists
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.FUSE_DEMO`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
 ```ts
 import { bindings, defineConfig, defineContainer, exports } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
 
 const fuseDemo = defineContainer({
 	name: "r2-fuse-container",
@@ -35,6 +37,10 @@ export default defineConfig({
 			R2_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
 			AWS_ACCESS_KEY_ID: bindings.secret(),
 			AWS_SECRET_ACCESS_KEY: bindings.secret(),
+			FUSE_DEMO: bindings.durableObject({
+				worker: "r2-fuse-container",
+				exportName: "FUSEDemo",
+			}),
 		},
 		exports: {
 			FUSEDemo: exports.durableObject({
@@ -233,7 +239,7 @@ curl -X POST http://localhost:8787/run -H "Authorization: Bearer ${RUN_TOKEN}"
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.FUSE_DEMO.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `FUSE_DEMO`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.FUSEDemo.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - Adapted from the official docs: the official route is unauthenticated, but it starts a container that holds R2 credentials. The token check (`RUN_TOKEN`) is added and fails closed.
 - FUSE gives filesystem access to object storage, not local-disk performance or full POSIX semantics. Good for reading datasets, models, and shared assets.

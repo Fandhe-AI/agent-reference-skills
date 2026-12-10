@@ -81,6 +81,8 @@ Under a subdomain of a domain you already use (record `*.previews` instead of `*
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
 ```ts
 import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
@@ -107,6 +109,10 @@ export default defineConfig({
 		],
 		env: {
 			PREVIEW_DOMAIN: bindings.text("example-previews.com"),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
 		},
 		exports: {
 			MyContainer: exports.durableObject({
@@ -120,6 +126,8 @@ export default defineConfig({
 ```
 
 Under a subdomain of a domain you already use (record `*.previews` instead of `*`), `cloudflare.config.ts`:
+
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
 
 ```ts
 import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
@@ -147,6 +155,10 @@ export default defineConfig({
 		],
 		env: {
 			PREVIEW_DOMAIN: bindings.text("previews.example.com"),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
+			}),
 		},
 		exports: {
 			MyContainer: exports.durableObject({
@@ -161,7 +173,7 @@ export default defineConfig({
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Adapted from the official docs: the official route forwards `new Request(url, request)`, which copies the visitor's `Cookie` and `Authorization` headers to the preview server. The three `headers.delete()` lines were added so credentials (including those added by an authentication layer, such as an access-gateway token header, which you should delete the same way) are never exposed to untrusted code in the sandbox, matching the preview-a-web-application page.
 - Prerequisites: a Durable Object whose `fetch()` forwards to a web server in its container (see the preview-a-web-application page) and a Cloudflare-managed domain your application does not use. `routes` turns off the `workers.dev` URL, so `workers_dev: true` keeps it for requests that manage previews.
 - Every request to a preview hostname goes to the preview: keep management routes (such as stopping a preview) on other hostnames so preview code cannot call them from its own origin. Authenticate visitors on the preview hostname and do not send your application session cookie there.

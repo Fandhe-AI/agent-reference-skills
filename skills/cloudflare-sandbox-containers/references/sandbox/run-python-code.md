@@ -24,8 +24,10 @@ Build it as a named image in `wrangler.jsonc` (TOML: `[containers.images.python]
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
 ```ts
-import { defineConfig, defineContainer, exports } from "cf/config";
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 const myContainer = defineContainer({
@@ -50,6 +52,12 @@ export default defineConfig({
 			MyContainer: exports.durableObject({
 				storage: "sqlite",
 				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
 			}),
 		},
 	},
@@ -171,7 +179,7 @@ export class MyContainer extends DurableObject<Env> {
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Deploy with `npx wrangler deploy` (Docker must be running locally); run with `curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/python --data-binary @sales.py`. Expected JSON has `stdout`, `stderr`, `exitCode`.
 - The code can read every file in its sandbox: give each user their own sandbox name and authenticate callers first (see the sandbox-security page). The official regex route takes the name from the URL only for brevity.
 - `readFile(name)` above is passed a name that the Worker route fixes (`chart.png`); do not forward caller-supplied paths (see the manage-files page for path handling). The official page also adds a `/sandboxes/<name>/chart.png` route to `fetch()` that returns the bytes with `Content-Type: image/png` (404 when null); it is omitted here.

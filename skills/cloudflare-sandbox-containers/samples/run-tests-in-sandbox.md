@@ -24,8 +24,10 @@ CMD ["sleep", "infinity"]
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`.
+
 ```ts
-import { defineConfig, defineContainer, exports } from "cf/config";
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 const myContainer = defineContainer({
@@ -50,6 +52,12 @@ export default defineConfig({
 			MyContainer: exports.durableObject({
 				storage: "sqlite",
 				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "sandbox-linux",
+				exportName: "MyContainer",
 			}),
 		},
 	},
@@ -207,7 +215,7 @@ Response:
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Adapted from the official docs: the official route has no authentication, yet it starts a sandbox that runs repository scripts with Internet access. `TEST_RUNNER_TOKEN` is checked first and the route rejects everything when it is unset. Add `TEST_RUNNER_TOKEN: string` to `Env`.
 - `enableInternet: true` also lets the repository's install and test scripts reach the Internet, so never pass credentials into this sandbox. Allow only the Git server and package registry with outbound traffic handling.
 - A random sandbox name gives each run a new instance; one run cannot see files from another. Do not build repository, revision, or instance names from unverified request input.

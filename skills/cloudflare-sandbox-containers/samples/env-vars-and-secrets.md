@@ -17,9 +17,11 @@ npx wrangler kv key put --binding DEMO_KV KV_VALUE 'Hello from KV!' --remote
 
 `cloudflare.config.ts` (Cloudflare CLI):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
 ```ts
 import { bindings, defineConfig, defineContainer, exports } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
 
 const myContainer = defineContainer({
 	name: "container-environment",
@@ -44,6 +46,10 @@ export default defineConfig({
 			SECRET_STORE: bindings.secretsStoreSecret({
 				storeId: "<STORE_ID>",
 				secretName: "SECRET_STORE_SECRET",
+			}),
+			MY_CONTAINER: bindings.durableObject({
+				worker: "container-environment",
+				exportName: "MyContainer",
 			}),
 		},
 		exports: {
@@ -254,9 +260,11 @@ Non-secret Docker build arguments use `build_vars` on the named image (declare `
 
 `cloudflare.config.ts` (Cloudflare CLI; `buildVars` on the named image):
 
+Adapted (not in the official docs): `worker.env` adds `bindings.durableObject(...)` for `env.MY_CONTAINER`, which the Worker handler reads; the official config declares only `worker.exports`. `entrypoint` imports `./src/index.js`, the file this page creates (the official config says `src/index.ts`).
+
 ```ts
-import { defineConfig, defineContainer, exports } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
 
 const myContainer = defineContainer({
 	name: "container-environment",
@@ -278,6 +286,12 @@ export default defineConfig({
 			MyContainer: exports.durableObject({
 				storage: "sqlite",
 				container: myContainer,
+			}),
+		},
+		env: {
+			MY_CONTAINER: bindings.durableObject({
+				worker: "container-environment",
+				exportName: "MyContainer",
 			}),
 		},
 	},
@@ -309,7 +323,7 @@ export default defineConfig({
 
 ## Notes
 
-- Source inconsistency: the page's `cloudflare.config.ts` example declares the Durable Object only under `worker.exports`, but the Worker handler on this page reads `env.MY_CONTAINER.getByName(...)`, a binding that only the Wrangler config declares (`durable_objects.bindings`, name `MY_CONTAINER`). In a `cloudflare.config.ts` project, either add a `bindings.durableObject({ worker, exportName })` entry to `worker.env` (as in `samples/bidirectional-grpc.md`) or take the stub from the handler's `ctx` argument with `ctx.exports.MyContainer.getByName(...)` (see `references/sandbox/overview.md`). Code left as published.
+- Adapted from the official docs: the page's `cloudflare.config.ts` declared the Durable Object classes only under `worker.exports`, but the Worker handler reads them from `env`; `worker.env` now carries matching `bindings.durableObject({ worker, exportName })` entries (same shape as `samples/bidirectional-grpc.md`).
 - Corrected from the official docs: the Wrangler config sets `"main": "src/index.ts"` while the Worker code is given as `src/index.js`; `main` is aligned to `src/index.js` so the entry point exists.
 - A running process keeps the environment it started with. Updating a secret or KV value takes effect on the next container start.
 - The local Secrets Store command creates local data only; it does not read or update the deployed secret. Run it with the same store ID and secret name as the configuration.

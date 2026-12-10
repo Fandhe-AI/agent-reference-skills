@@ -499,14 +499,14 @@ goodbye from the container gRPC server
 
 1. Upload the certificate and private key to your account's Secrets Store with the `workers` scope. Use the same store ID and secret names as the bindings in `cloudflare.config.ts`.
 
-   Create request files without printing the PEM values:
+   Wrangler reads the secret value from standard input when it is not a terminal, so the PEM values never appear in the process arguments or the shell history.
+
+   Adapted (not in the official docs): the official page runs `cf secrets-store secrets create ... --body "$(cat ...)"`, which puts the TLS private key in the process arguments; this uses Wrangler with the value on standard input. See Notes.
 
    ```sh
-   node --input-type=module -e 'import fs from "node:fs"; for (const [name, file] of [["GRPC_TLS_CERT", "cert"], ["GRPC_TLS_KEY", "key"]]) { fs.writeFileSync(`certs/${file}-secret.json`, JSON.stringify([{name, value: fs.readFileSync(`certs/${file}.pem`, "utf8"), scopes: ["workers"]}]), {mode: 0o600}); }'
-   cf auth login
-   cf secrets-store secrets create <SECRETS_STORE_ID> --body "$(cat certs/cert-secret.json)"
-   cf secrets-store secrets create <SECRETS_STORE_ID> --body "$(cat certs/key-secret.json)"
-   rm certs/cert-secret.json certs/key-secret.json
+   npx wrangler login
+   npx wrangler secrets-store secret create <SECRETS_STORE_ID> --name GRPC_TLS_CERT --scopes workers --remote < certs/cert.pem
+   npx wrangler secrets-store secret create <SECRETS_STORE_ID> --name GRPC_TLS_KEY --scopes workers --remote < certs/key.pem
    ```
 
    These commands create remote secrets. Use your CA-issued certificate and key for production.
@@ -551,7 +551,7 @@ The gRPC client establishes TLS directly with the container, which negotiates HT
 
 - Inbound TCP connections to Workers are in public beta. This example needs a domain on Cloudflare on a Pro or Business plan (or Spectrum Enterprise) and a Secrets Store in the same account; it creates remote secrets and a Spectrum application in your account.
 - The example's commands run on your machine against your Cloudflare account; the container server and client run in the container image or locally. Replace placeholders such as `<SECRETS_STORE_ID>` and `grpc.example.com`, keep `certs/` out of the image and the repository, and use a CA-issued certificate for production (the short-lived self-signed certificate is for testing only).
-- Caution: `cf secrets-store secrets create ... --body "$(cat ...)"` places the TLS private key in the `cf` process arguments, which other local users can read from the process list and which shell history or CI logs can capture. The official page documents only this form and no stdin or file option; run it only on a single-user machine or a CI job with masked logs, and delete the request files afterward (the example already removes them with `rm`).
+- Adapted from the official docs: the page uploads the certificate and key with `cf secrets-store secrets create ... --body "$(cat ...)"`, which places the TLS private key in the process arguments. `cf` 1.0.0 only accepts `--body` as an inline JSON string (no stdin or file form, checked with `--help` and `--dry-run`), so the upload uses `wrangler secrets-store secret create ... --remote` with the value on standard input instead.
 - A running container retains its startup environment: after rotating the Secrets Store secrets, restart existing containers so the Durable Object reads the new values.
 - Source: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 
