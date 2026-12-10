@@ -40,7 +40,7 @@ python -m pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ \
 - Docker image tags pin the ROCm release they were built against (for example `rocm10.2.0`, `rocm10.1.0`, `rocm10.0`, `rocm7.14.1`, `rocm7.14`); re-check the tag against the official install page before use, since tag naming changed between releases
 - The previous nightly index (`https://download.pytorch.org/whl/nightly/rocm7.2`) is not the documented 10.2.0 route; use the `stable.repo.amd.com/rocm/whl-next/` index with versions suffixed `+rocm10.2.0` (`torchvision` 2.14.0 pairing is `0.29.0` on 10.2.0; it was `0.29.0a0` on 10.1.0)
 - Docker device flags (`--device /dev/kfd`, `--device /dev/dri`) are required for the container to reach the GPU; see [install-docker-spack.md](./install-docker-spack.md) for the general container GPU-passthrough pattern
-- Source: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html and .../frameworks/tensorflow/install.html (retrieved 2026-12-10)
+- Source: https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/pytorch/install.html and https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/frameworks/tensorflow/install.html (retrieved 2026-12-10)
 
 ## Related
 
