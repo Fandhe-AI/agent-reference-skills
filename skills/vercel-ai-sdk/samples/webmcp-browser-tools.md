@@ -73,6 +73,8 @@ const writeCart = useCallback((next: Cart) => {
 
 Create the MCP client in an effect after checking browser support, with the experimental transport imported under its plain name (`registerCartTools` is the registration function from the cart tools module of the example):
 
+Adapted (not in the official docs): `useRef` takes an explicit initial value (`undefined`) because React 19 types require an argument.
+
 ```tsx
 import {
   createMCPClient,
@@ -81,7 +83,7 @@ import {
 } from '@ai-sdk/mcp';
 import { registerCartTools } from './cart-tools';
 
-const client = useRef<MCPClient>();
+const client = useRef<MCPClient | undefined>(undefined);
 
 useEffect(() => {
   const modelContext = document.modelContext;
@@ -272,5 +274,6 @@ Keep a normal text input so users can ask follow-up questions (`sendAutomaticall
 
 ## Notes
 
+- Adapted from the official docs: `useRef<MCPClient>()` was changed to `useRef<MCPClient | undefined>(undefined)`; React 19's `useRef` requires an initial argument.
 - Source: https://ai-sdk.dev/cookbook/next/webmcp-tools (ai@7.1.4, retrieved 2026-12-10). Added in 7.1.4. The runnable example is `examples/ai-e2e-next/app/chat/webmcp` in the AI SDK repository (cart tools module, browser hook, page).
 - The demo keeps cart state in the tab and resets on reload. For deployment replace the local-only guard with authentication and apply your own policies to browser-supplied tool definitions and results. `createMCPTools` and `Experimental_WebMCPTransport` are documented in `references/tools-mcp/create-mcp-tools.md` and `references/tools-mcp/mcp-tools.md`; this is the browser-executed counterpart of `mcp-tools-nextjs-route.md` (server-side MCP clients).
