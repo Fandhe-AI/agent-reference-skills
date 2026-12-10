@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud redis clusters token-auth-users auth-tokens delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTH_TOKEN_ID`, `CLUSTER_ID`, `TOKEN_AUTH_USER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis clusters token-auth-users auth-tokens delete - delete a
@@ -30,12 +32,13 @@ DESCRIPTION
         token.
 
 EXAMPLES
-    To delete an auth token with the name my-auth-token of token auth user
-    my-token-auth-user under cluster my-cluster in us-central1 region, run:
+    To delete an auth token with the name AUTH_TOKEN_ID of token auth user
+    TOKEN_AUTH_USER_ID under cluster CLUSTER_ID in us-central1 region, run:
 
         $ gcloud redis clusters token-auth-users auth-tokens delete \
-            my-auth-token --token-auth-user=my-token-auth-user \
-            --cluster=my-cluster --region=us-central1
+            AUTH_TOKEN_ID --token-auth-user=TOKEN_AUTH_USER_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Auth token resource - Arguments and flags that specify the Redis auth
@@ -114,6 +117,8 @@ NOTES
 
 ### gcloud redis clusters token-auth-users auth-tokens describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`AUTH_TOKEN_ID`, `CLUSTER_ID`, `TOKEN_AUTH_USER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis clusters token-auth-users auth-tokens describe - show metadata
@@ -137,12 +142,13 @@ DESCRIPTION
         token.
 
 EXAMPLES
-    To display metadata for an auth token named my-auth-token for the user
-    my-token-auth-user in the my-cluster cluster in us-central1 region, run:
+    To display metadata for an auth token named AUTH_TOKEN_ID for the user
+    TOKEN_AUTH_USER_ID in the CLUSTER_ID cluster in us-central1 region, run:
 
         $ gcloud redis clusters token-auth-users auth-tokens describe \
-            my-auth-token --cluster=my-cluster \
-            --token-auth-user=my-token-auth-user --region=us-central1
+            AUTH_TOKEN_ID --cluster=CLUSTER_ID \
+            --token-auth-user=TOKEN_AUTH_USER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Auth token resource - The name of the Redis cluster auth token you want to
@@ -335,6 +341,8 @@ NOTES
 
 ### gcloud redis clusters token-auth-users create-auth-token
 
+Adapted (not in the official docs): in this help text, the `create-auth-token` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `USER_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis clusters token-auth-users create-auth-token - create an auth
@@ -352,8 +360,9 @@ DESCRIPTION
 EXAMPLES
     To create a new auth token, run:
 
-        $ gcloud redis clusters token-auth-users create-auth-token my-user \
-            --cluster=my-cluster --region=us-central1
+        $ gcloud redis clusters token-auth-users create-auth-token USER_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Token auth user resource - Arguments and flags that specify the
@@ -425,6 +434,8 @@ NOTES
 
 ### gcloud redis clusters token-auth-users delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `TOKEN_AUTH_USER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis clusters token-auth-users delete - delete a Memorystore for
@@ -444,11 +455,12 @@ DESCRIPTION
         auth user.
 
 EXAMPLES
-    To delete a token auth user with the name my-token-auth-user for cluster
-    my-cluster in us-central1 region, run:
+    To delete a token auth user with the name TOKEN_AUTH_USER_ID for cluster
+    CLUSTER_ID in us-central1 region, run:
 
-        $ gcloud redis clusters token-auth-users delete my-token-auth-user \
-            --cluster=my-cluster --region=us-central1
+        $ gcloud redis clusters token-auth-users delete TOKEN_AUTH_USER_ID \
+            --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Token auth user resource - Arguments and flags that specify the Redis
@@ -523,6 +535,8 @@ NOTES
 
 ### gcloud redis clusters token-auth-users describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `TOKEN_AUTH_USER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis clusters token-auth-users describe - show metadata for a
@@ -545,11 +559,12 @@ DESCRIPTION
         auth user.
 
 EXAMPLES
-    To display the metadata for a token auth user named my-token-auth-user for
-    cluster my-cluster in us-central1 region, run:
+    To display the metadata for a token auth user named TOKEN_AUTH_USER_ID for
+    cluster CLUSTER_ID in us-central1 region, run:
 
         $ gcloud redis clusters token-auth-users describe \
-            my-token-auth-user --cluster=my-cluster --region=us-central1
+            TOKEN_AUTH_USER_ID --cluster=CLUSTER_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Token auth user resource - The name of the Redis cluster token auth user
@@ -911,10 +926,54 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud redis clusters token-auth-users auth-tokens delete` | `AUTH_TOKEN` | POSITIONAL ARGUMENTS | ID of the auth token or fully qualified identifier for the auth token. |
+| `gcloud redis clusters token-auth-users auth-tokens delete` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users auth-tokens delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the auth token. |
+| `gcloud redis clusters token-auth-users auth-tokens delete` | `--token-auth-user=TOKEN_AUTH_USER` | POSITIONAL ARGUMENTS | The name of the Redis cluster token auth user. |
+| `gcloud redis clusters token-auth-users auth-tokens delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud redis clusters token-auth-users auth-tokens describe` | `AUTH_TOKEN` | POSITIONAL ARGUMENTS | ID of the auth token or fully qualified identifier for the auth token. |
+| `gcloud redis clusters token-auth-users auth-tokens describe` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users auth-tokens describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the auth token. |
+| `gcloud redis clusters token-auth-users auth-tokens describe` | `--token-auth-user=TOKEN_AUTH_USER` | POSITIONAL ARGUMENTS | The name of the Redis cluster token auth user. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--token-auth-user=TOKEN_AUTH_USER` | REQUIRED FLAGS | ID of the token auth user or fully qualified identifier for the token auth user. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--cluster=CLUSTER` | REQUIRED FLAGS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--region=REGION` | REQUIRED FLAGS | The name of the Redis region of the token auth user. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud redis clusters token-auth-users auth-tokens list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud redis clusters token-auth-users create-auth-token` | `USER` | POSITIONAL ARGUMENTS | ID of the token auth user or fully qualified identifier for the token auth user. |
+| `gcloud redis clusters token-auth-users create-auth-token` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users create-auth-token` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the token auth user. |
+| `gcloud redis clusters token-auth-users create-auth-token` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud redis clusters token-auth-users delete` | `TOKEN_AUTH_USER` | POSITIONAL ARGUMENTS | ID of the token auth user or fully qualified identifier for the token auth user. |
+| `gcloud redis clusters token-auth-users delete` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users delete` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the token auth user. |
+| `gcloud redis clusters token-auth-users delete` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud redis clusters token-auth-users delete` | `--force` | FLAGS | If set to true, the token auth user and its nested resources will be deleted. |
+| `gcloud redis clusters token-auth-users describe` | `TOKEN_AUTH_USER` | POSITIONAL ARGUMENTS | ID of the token auth user or fully qualified identifier for the token auth user. |
+| `gcloud redis clusters token-auth-users describe` | `--cluster=CLUSTER` | POSITIONAL ARGUMENTS | The name of the Redis cluster. |
+| `gcloud redis clusters token-auth-users describe` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Redis region of the token auth user. |
+| `gcloud redis clusters token-auth-users list` | `--cluster=CLUSTER` | REQUIRED FLAGS | ID of the cluster or fully qualified identifier for the cluster. |
+| `gcloud redis clusters token-auth-users list` | `--region=REGION` | REQUIRED FLAGS | The name of the Redis region of the cluster. |
+| `gcloud redis clusters token-auth-users list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud redis clusters token-auth-users list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud redis clusters token-auth-users list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud redis clusters token-auth-users list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud redis clusters token-auth-users list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-auth-token` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`AUTH_TOKEN_ID`, `CLUSTER_ID`, `TOKEN_AUTH_USER_ID`, `USER_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/redis/clusters/token-auth-users (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `analyticshub.organizations.locations.dataExchanges.list`
 
@@ -16,7 +16,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - `GET https://analyticshub.googleapis.com/v1/{+organization}/dataExchanges`
 - Lists all data exchanges from projects in a given organization and location.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListOrgDataExchangesResponse`](../../rest-schemas/analyticshub/analyticshub.md#listorgdataexchangesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: [`ListOrgDataExchangesResponse`](../../rest-schemas/analyticshub/analyticshub.md#listorgdataexchangesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `analyticshub.projects.locations.dataExchanges.create`
 
@@ -25,6 +25,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Creates a new data exchange.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DataExchange` (v1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange), [`DataExchange` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange-v1beta1); Response: [`DataExchange` (v1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange), [`DataExchange` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange-v1beta1)
+- Request body fields that not every version has (Discovery documents): `discoveryType`, `logLinkedDatasetQueryUserEmail`, `sharingEnvironmentConfig` (v1 only). Send only the fields of the version you call.
 
 ### `analyticshub.projects.locations.dataExchanges.delete`
 
@@ -56,7 +57,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - `GET https://analyticshub.googleapis.com/v1/{+parent}/dataExchanges`
 - Lists all data exchanges in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListDataExchangesResponse`](../../rest-schemas/analyticshub/analyticshub.md#listdataexchangesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: [`ListDataExchangesResponse`](../../rest-schemas/analyticshub/analyticshub.md#listdataexchangesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `analyticshub.projects.locations.dataExchanges.listSubscriptions`
 
@@ -74,6 +75,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Creates a new listing.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1); Response: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1)
+- Request body fields that not every version has (Discovery documents): `commercialInfo`, `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `resourceType`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call.
 
 ### `analyticshub.projects.locations.dataExchanges.listings.delete`
 
@@ -105,7 +107,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - `GET https://analyticshub.googleapis.com/v1/{+parent}/listings`
 - Lists all listings in the parent `projects/{projectsId}/locations/{locationsId}/dataExchanges/{dataExchangesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListListingsResponse`](../../rest-schemas/analyticshub/analyticshub.md#listlistingsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: [`ListListingsResponse`](../../rest-schemas/analyticshub/analyticshub.md#listlistingsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `analyticshub.projects.locations.dataExchanges.listings.listSubscriptions`
 
@@ -123,6 +125,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing listing.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1); Response: [`Listing` (v1)](../../rest-schemas/analyticshub/analyticshub.md#listing), [`Listing` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#listing-v1beta1)
+- Request body fields that not every version has (Discovery documents): `commercialInfo`, `discoveryType`, `logLinkedDatasetQueryUserEmail`, `pubsubTopic`, `resourceType`, `storedProcedureConfig` (v1 only). Send only the fields of the version you call.
 
 ### `analyticshub.projects.locations.dataExchanges.listings.setIamPolicy`
 
@@ -139,6 +142,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Subscribes to a listing. A listing can reference a BigQuery dataset or a Pub/Sub topic. Subscribing to a listing for a BigQuery dataset creates a linked dataset (`destinationDataset` in `SubscribeListingRequest`); subscribing to a listing for a Pub/Sub topic creates a linked Pub/Sub subscription (`destinationPubsubSubscription`). Pub/Sub subscriptions are v1 only: the v1beta1 `SubscribeListingRequest` has only `destinationDataset`, so with v1beta1 subscribe only to listings for a BigQuery dataset. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`SubscribeListingRequest` (v1)](../../rest-schemas/analyticshub/analyticshub.md#subscribelistingrequest), [`SubscribeListingRequest` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#subscribelistingrequest-v1beta1); Response: [`SubscribeListingResponse` (v1)](../../rest-schemas/analyticshub/analyticshub.md#subscribelistingresponse), [`SubscribeListingResponse` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#subscribelistingresponse-v1beta1)
+- Request body fields that not every version has (Discovery documents): `destinationPubsubSubscription` (v1 only). Send only the fields of the version you call.
 
 ### `analyticshub.projects.locations.dataExchanges.listings.testIamPermissions`
 
@@ -155,6 +159,7 @@ Base URL: `https://analyticshub.googleapis.com`. Methods are listed by `id`; the
 - Updates an existing data exchange.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DataExchange` (v1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange), [`DataExchange` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange-v1beta1); Response: [`DataExchange` (v1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange), [`DataExchange` (v1beta1)](../../rest-schemas/analyticshub/analyticshub.md#dataexchange-v1beta1)
+- Request body fields that not every version has (Discovery documents): `discoveryType`, `logLinkedDatasetQueryUserEmail`, `sharingEnvironmentConfig` (v1 only). Send only the fields of the version you call.
 
 ### `analyticshub.projects.locations.dataExchanges.queryTemplates.approve`
 
@@ -310,7 +315,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `organization` | path | string | yes | Required. The organization resource path of the projects containing DataExchanges. e.g. `organizations/myorg/locations/us`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListOrgDataExchangesResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.create` parameters
 
@@ -343,7 +348,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource path of the data exchanges. e.g. `projects/myproject/locations/us`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListDataExchangesResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.listSubscriptions` parameters
 
@@ -352,7 +357,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `resource` | path | string | yes | Required. Resource name of the Data Exchange whose subscriptions are listed. e.g. `projects/123/locations/us/dataExchanges/456`. (Corrected from the Discovery document; the original description is quoted in Notes.) |
 | `includeDeletedSubscriptions` | query | boolean | no | If selected, includes deleted subscriptions in the response (up to 63 days after deletion). |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. |
-| `pageToken` | query | string | no | Page token, returned by a previous call. |
+| `pageToken` | query | string | no | Page token, returned by a previous call. In the REST JSON response the field is `nextPageToken` (`ListSharedResourceSubscriptionsResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.listings.create` parameters
 
@@ -386,7 +391,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource path of the listing. e.g. `projects/myproject/locations/us/dataExchanges/123`. |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListListingsResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.listings.listSubscriptions` parameters
 
@@ -395,7 +400,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `resource` | path | string | yes | Required. Resource name of the Listing whose subscriptions are listed. e.g. `projects/123/locations/us/dataExchanges/456/listings/789`. (Corrected from the Discovery document; the original description is quoted in Notes.) |
 | `includeDeletedSubscriptions` | query | boolean | no | If selected, includes deleted subscriptions in the response (up to 63 days after deletion). |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. |
-| `pageToken` | query | string | no | Page token, returned by a previous call. |
+| `pageToken` | query | string | no | Page token, returned by a previous call. In the REST JSON response the field is `nextPageToken` (`ListSharedResourceSubscriptionsResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.listings.patch` parameters
 
@@ -460,7 +465,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource path of the QueryTemplates. e.g. `projects/myproject/locations/us/dataExchanges/123`. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of results to return in a single response page. Leverage the page tokens to iterate through the entire collection. |
-| `pageToken` | query | string | no | Optional. Page token, returned by a previous call, to request the next page of results. |
+| `pageToken` | query | string | no | Optional. Page token, returned by a previous call, to request the next page of results. In the REST JSON response the field is `nextPageToken` (`ListQueryTemplatesResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.dataExchanges.queryTemplates.patch` parameters
 
@@ -518,7 +523,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The parent resource path of the subscription. e.g. projects/myproject/locations/us |
 | `filter` | query | string | no | An expression for filtering the results of the request. Eligible fields for filtering are: + `listing` + `data_exchange` Alternatively, a literal wrapped in double quotes may be provided. This will be checked for an exact match against both fields above. In all cases, the full Data Exchange or Listing resource name must be provided. Some example of using filters: + data_exchange="projects/myproject/locations/us/dataExchanges/123" + listing="projects/123/locations/us/dataExchanges/456/listings/789" + "projects/myproject/locations/us/dataExchanges/123" |
 | `pageSize` | query | integer (int32) | no | The maximum number of results to return in a single response page. |
-| `pageToken` | query | string | no | Page token, returned by a previous call. |
+| `pageToken` | query | string | no | Page token, returned by a previous call. In the REST JSON response the field is `nextPageToken` (`ListSubscriptionsResponse`); pass its value as `pageToken`. |
 
 ### `analyticshub.projects.locations.subscriptions.refresh` parameters
 
@@ -540,9 +545,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `analyticshub` (retrieved 2026-11-14). Resources on this page: organizations, projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `analyticshub` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/analyticshub.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261011) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/analyticshub.v1.json, v1beta1 (revision 20260914) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/analyticshub.v1beta1.json). Resources on this page: organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/analyticshub/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/analyticshub/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `analyticshub.projects.locations.dataExchanges.listings.list` is "Lists all listings in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/dataExchanges/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `analyticshub.projects.locations.dataExchanges.queryTemplates.list` is "Lists all QueryTemplates in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/dataExchanges/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `analyticshub.projects.locations.dataExchanges.listings.patch`, `name` in `analyticshub.projects.locations.dataExchanges.patch`, `name` in `analyticshub.projects.locations.dataExchanges.queryTemplates.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".

@@ -12,10 +12,6 @@ user-invocable: false
 AWS (Amazon Web Services) 全サービスの索引スキル。サービス名・モデル id・CLI 名前空間から、担当する `aws-*` 深層スキルと収録状況・AWS CLI 名前空間・IAM prefix・sdkId・API version・公式ガイドの URL を引く。
 深層スキルへの導線であり、代替ではない（operation・IAM アクション・ガイドの本文は担当スキルが持つ）。
 
-## 分割投入中
-
-この版は分割 PR の途中で、`references/services/` には README の順で先頭 363 件（`abuse-signal` 〜 `s3-control`）のページだけを収録している。残りの 89 件のページと README の行は後続 PR で追加する。下記「収録状況」の件数は全 452 サービスの値。
-
 ## 収録状況
 
 サービスの単位は `aws/api-models-aws` のモデル（`models/<id>/`）で、1 モデル = 1 ページ（`references/services/<id>.md`）。各ページの Options 表の `Skill` 行が状況を示す。
@@ -61,7 +57,7 @@ skills/aws-services-index/
   references/
     services/
       README.md              # 全サービスの索引表（Name = タイトル (`<モデル id>`)、Description = 概要文）
-      <モデル id>.md         # 1 サービス 1 ページ（現時点 363 ページ、完成時 452 ページ）
+      <モデル id>.md         # 1 サービス 1 ページ（452 ページ）
 ```
 
 ## 探索手順

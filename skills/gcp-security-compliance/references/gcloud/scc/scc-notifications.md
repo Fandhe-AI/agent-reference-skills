@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud scc notifications create
 
+Adapted (not in the official docs): in this help text, the `create` examples name the project of the Pub/Sub topic with the `PROJECT_ID` placeholder (the example project in `gcloud help` is `test-project`), also in the description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc notifications create - create a Security Command Center
@@ -34,35 +36,35 @@ DESCRIPTION
 
 EXAMPLES
     Create a notification config test-config under organization 123 for
-    findings for pubsub-topic projects/test-project/topics/notification-test
+    findings for pubsub-topic projects/PROJECT_ID/topics/notification-test
     with a filter on resource name:
 
         $ gcloud scc notifications create test-config --organization=123 \
-            --pubsub-topic=projects/test-project/topics/notification-test \
+            --pubsub-topic=projects/PROJECT_ID/topics/notification-test \
             --filter="resource_name: \"a\""
 
     Create a notification config test-config under folder 456 for findings for
-    pubsub-topic projects/test-project/topics/notification-test with a filter
+    pubsub-topic projects/PROJECT_ID/topics/notification-test with a filter
     on resource name:
 
         $ gcloud scc notifications create test-config --folder=456 \
-            --pubsub-topic=projects/test-project/topics/notification-test \
+            --pubsub-topic=projects/PROJECT_ID/topics/notification-test \
             --filter="resource_name: \"a\""
 
     Create a notification config test-config under project 789 for findings for
-    pubsub-topic projects/test-project/topics/notification-test with a filter
+    pubsub-topic projects/PROJECT_ID/topics/notification-test with a filter
     on resource name:
 
         $ gcloud scc notifications create test-config --project=789 \
-            --pubsub-topic=projects/test-project/topics/notification-test \
+            --pubsub-topic=projects/PROJECT_ID/topics/notification-test \
             --filter="resource_name: \"a\""
 
     Create a notification config test-config under organization 123 for
-    findings for pubsub-topic projects/test-project/topics/notification-test
+    findings for pubsub-topic projects/PROJECT_ID/topics/notification-test
     with a filter on resource name and location=eu
 
         $ gcloud scc notifications create test-config --project=789 \
-            --pubsub-topic=projects/test-project/topics/notification-test \
+            --pubsub-topic=projects/PROJECT_ID/topics/notification-test \
             --filter="resource_name: \"a\"" --location=eu
 
 POSITIONAL ARGUMENTS
@@ -771,12 +773,56 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc notifications create` | `NOTIFICATION_CONFIG_ID` | POSITIONAL ARGUMENTS | The ID of the notification config. |
+| `gcloud scc notifications create` | `--pubsub-topic=PUBSUB_TOPIC` | REQUIRED FLAGS | The Pub/Sub topic which will receive notifications. |
+| `gcloud scc notifications create` | `--[no-]deletion-notifications-enabled` | OPTIONAL FLAGS | Indicates whether the notifications will be sent for deleted findings. |
+| `gcloud scc notifications create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | The text that will be used to describe a notification configuration. |
+| `gcloud scc notifications create` | `--filter=FILTER` | OPTIONAL FLAGS | Filter to be used for notification config. |
+| `gcloud scc notifications create` | `--location=LOCATION` | OPTIONAL FLAGS | If data residency is enabled, specify the Security Command Center location in which to create the notification. Default: "global". |
+| `gcloud scc notifications create` | `--folder=FOLDER` | OPTIONAL FLAGS | Folder where the notification config resides. |
+| `gcloud scc notifications create` | `--organization=ORGANIZATION` | OPTIONAL FLAGS | Organization where the notification config resides. |
+| `gcloud scc notifications create` | `--project=PROJECT` | OPTIONAL FLAGS | Project (ID or number) where the notification config resides. |
+| `gcloud scc notifications delete` | `NOTIFICATION_CONFIG_ID` | POSITIONAL ARGUMENTS | The ID of the notification config. |
+| `gcloud scc notifications delete` | `--location=LOCATION` | FLAGS | Required if either data residency is enabled or the notificationConfig was created by using the API v2. Default: "global". |
+| `gcloud scc notifications delete` | `--folder=FOLDER` | FLAGS | Folder where the notification config resides. |
+| `gcloud scc notifications delete` | `--organization=ORGANIZATION` | FLAGS | Organization where the notification config resides. |
+| `gcloud scc notifications delete` | `--project=PROJECT` | FLAGS | Project (ID or number) where the notification config resides. |
+| `gcloud scc notifications describe` | `NOTIFICATION_CONFIG_ID` | POSITIONAL ARGUMENTS | The ID of the notification config. |
+| `gcloud scc notifications describe` | `--location=LOCATION` | FLAGS | Required if either data residency is enabled or the notificationConfig resources were created by using the API v2. Default: "global". |
+| `gcloud scc notifications describe` | `--folder=FOLDER` | FLAGS | Folder where the notification config resides. |
+| `gcloud scc notifications describe` | `--organization=ORGANIZATION` | FLAGS | Organization where the notification config resides. |
+| `gcloud scc notifications describe` | `--project=PROJECT` | FLAGS | Project (ID or number) where the notification config resides. |
+| `gcloud scc notifications list` | `[PARENT]` | POSITIONAL ARGUMENTS | ID of the parent or fully qualified identifier for the parent. |
+| `gcloud scc notifications list` | `--location=LOCATION` | FLAGS | Required if either data residency is enabled or the notificationConfig resources were created by using the API v2. Default: "global". |
+| `gcloud scc notifications list` | `--folder=FOLDER` | FLAGS | Folder where the notification config resides. |
+| `gcloud scc notifications list` | `--organization=ORGANIZATION` | FLAGS | Organization where the notification config resides. |
+| `gcloud scc notifications list` | `--project=PROJECT` | FLAGS | Project (ID or number) where the notification config resides. |
+| `gcloud scc notifications list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc notifications list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc notifications list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc notifications list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc notifications update` | `NOTIFICATION_CONFIG_ID` | POSITIONAL ARGUMENTS | The ID of the notification config. |
+| `gcloud scc notifications update` | `--[no-]deletion-notifications-enabled` | FLAGS | Indicates whether the notifications will be sent for deleted findings. |
+| `gcloud scc notifications update` | `--description=DESCRIPTION` | FLAGS | The text that will be used to describe a notification configuration. |
+| `gcloud scc notifications update` | `--filter=FILTER` | FLAGS | The filter string which will applied to events of findings of a notification configuration. |
+| `gcloud scc notifications update` | `--location=LOCATION` | FLAGS | Required if either data residency is enabled or the notificationConfig was created by using the API v2. Default: "global". |
+| `gcloud scc notifications update` | `--pubsub-topic=PUBSUB_TOPIC` | FLAGS | The Pub/Sub topic which will receive notifications. |
+| `gcloud scc notifications update` | `--folder=FOLDER` | FLAGS | Folder where the notification config resides. |
+| `gcloud scc notifications update` | `--organization=ORGANIZATION` | FLAGS | Organization where the notification config resides. |
+| `gcloud scc notifications update` | `--project=PROJECT` | FLAGS | Project (ID or number) where the notification config resides. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` examples repeat the command (`gcloud scc notifications update scc notifications update test-config ...`); gcloud 593.0.0 fails with "unrecognized arguments: notifications update test-config", so the runnable form gives the command once.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Adapted from the official docs: in the help text of the `create` command, the example project `test-project` of the Pub/Sub topic is replaced with the `PROJECT_ID` placeholder (also in the description), so that the example does not point at a project that is not the reader's.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `update` examples repeat the command (`gcloud scc notifications update scc notifications update test-config ...`); gcloud 593.0.0 fails with "unrecognized arguments: notifications update test-config", so the runnable form gives the command once.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/notifications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -619,10 +619,52 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud scc muteconfigs create` | `MUTE_CONFIG` | POSITIONAL ARGUMENTS | ID of the mute config or the full resource name of the mute config. |
+| `gcloud scc muteconfigs create` | `--description=DESCRIPTION` | FLAGS | The text that will be used to describe a mute configuration. |
+| `gcloud scc muteconfigs create` | `--expiry-time=EXPIRY_TIME` | FLAGS | The expiry of the mute config. |
+| `gcloud scc muteconfigs create` | `--filter=FILTER` | FLAGS | The filter string which will applied to findings muted by a mute configuration. |
+| `gcloud scc muteconfigs create` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc muteconfigs create` | `--type=TYPE` | FLAGS | The mute configuration type. Default: "static". |
+| `gcloud scc muteconfigs create` | `--folder=FOLDER` | FLAGS | Folder where the mute config resides. |
+| `gcloud scc muteconfigs create` | `--organization=ORGANIZATION` | FLAGS | Organization where the mute config resides. |
+| `gcloud scc muteconfigs create` | `--project=PROJECT` | FLAGS | Project (id or number) where the mute config resides. |
+| `gcloud scc muteconfigs delete` | `MUTE_CONFIG` | POSITIONAL ARGUMENTS | ID of the mute config or the full resource name of the mute config. |
+| `gcloud scc muteconfigs delete` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc muteconfigs delete` | `--folder=FOLDER` | FLAGS | Folder where the mute config resides. |
+| `gcloud scc muteconfigs delete` | `--organization=ORGANIZATION` | FLAGS | Organization where the mute config resides. |
+| `gcloud scc muteconfigs delete` | `--project=PROJECT` | FLAGS | Project (id or number) where the mute config resides. |
+| `gcloud scc muteconfigs get` | `MUTE_CONFIG` | POSITIONAL ARGUMENTS | ID of the mute config or the full resource name of the mute config. |
+| `gcloud scc muteconfigs get` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc muteconfigs get` | `--folder=FOLDER` | FLAGS | Folder where the mute config resides. |
+| `gcloud scc muteconfigs get` | `--organization=ORGANIZATION` | FLAGS | Organization where the mute config resides. |
+| `gcloud scc muteconfigs get` | `--project=PROJECT` | FLAGS | Project (id or number) where the mute config resides. |
+| `gcloud scc muteconfigs list` | `--folder=FOLDER` | REQUIRED FLAGS | Folder where the mute config resides. |
+| `gcloud scc muteconfigs list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization where the mute config resides. |
+| `gcloud scc muteconfigs list` | `--project=PROJECT` | REQUIRED FLAGS | Project (id or number) where the mute config resides. |
+| `gcloud scc muteconfigs list` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc muteconfigs list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud scc muteconfigs list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud scc muteconfigs list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud scc muteconfigs list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud scc muteconfigs update` | `MUTE_CONFIG` | POSITIONAL ARGUMENTS | ID of the mute config or the full resource name of the mute config. |
+| `gcloud scc muteconfigs update` | `--description=DESCRIPTION` | FLAGS | The text that will be used to describe a mute configuration. |
+| `gcloud scc muteconfigs update` | `--expiry-time=EXPIRY_TIME` | FLAGS | The expiry of the mute config. |
+| `gcloud scc muteconfigs update` | `--filter=FILTER` | FLAGS | The filter string which will applied to findings muted by a mute configuration. |
+| `gcloud scc muteconfigs update` | `--location=LOCATION` | FLAGS | When data residency controls are enabled, this attribute specifies the location in which the resource is located and applicable. Default: "global". |
+| `gcloud scc muteconfigs update` | `--update-mask=UPDATE_MASK` | FLAGS | Optional: If left unspecified (default), an update-mask is automatically created using the flags specified in the command and only those values are updated. |
+| `gcloud scc muteconfigs update` | `--folder=FOLDER` | FLAGS | Folder where the mute config resides. |
+| `gcloud scc muteconfigs update` | `--organization=ORGANIZATION` | FLAGS | Organization where the mute config resides. |
+| `gcloud scc muteconfigs update` | `--project=PROJECT` | FLAGS | Project (id or number) where the mute config resides. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/muteconfigs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
