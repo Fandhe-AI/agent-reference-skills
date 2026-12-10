@@ -74,6 +74,8 @@ mv /etc/pve/nodes/node1/qemu-server/100.conf /etc/pve/nodes/node2/qemu-server/
 - Removing a node from a cluster: reinstalling it is recommended so that all secret cluster/ssh keys and shared configuration are destroyed; going back to local mode without reinstall is described under "Separate A Node Without Reinstalling" in the cluster chapter.
 - Guest ownership: the node directory containing a guest config (`nodes/<NAME>/qemu-server/`, `nodes/<NAME>/lxc/`) is the guest's owner, enabling local locks instead of cluster-wide locks. If the owning node fails, regular migration is impossible (even with shared storage) because the local lock is unobtainable; HA-managed guests recover automatically (cluster-wide locking and watchdog).
 - Manual recovery of a non-HA guest with only shared disks (no other local resources): move the config file as shown above. Make absolutely sure the failed source node is powered off / fenced first, otherwise Proxmox VE's locking principles are violated by `mv`. Guests with local disks or other local resources of the offline node cannot be recovered this way: wait for the node to rejoin or restore from backups.
+- New files in the 9.3 layout: `cluster-id` (random cluster ID, read-only), `multipath.cfg` (cluster-wide multipath LUN entries), `multipath-overrides.conf` (hardware-specific `multipath.conf` settings applied on all nodes), `virtual-guest/used-guest-ids` (VMIDs that have been in use).
+- Source: https://pve.proxmox.com/pve-docs/chapter-pmxcfs.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

@@ -99,6 +99,8 @@ REST API endpoints for managing QEMU/KVM virtual machines under `/nodes/{node}/q
 - All long-running operations return a task UPID. Poll `/nodes/{node}/tasks/{upid}/status` for completion.
 - Required privilege: `VM.Audit` for reads; `VM.PowerMgmt` for status actions; `VM.Allocate` for create/delete.
 - `pvesh ls /nodes/<node>/qemu/<vmid>` lists all available sub-paths for a specific VM.
+- New guest agent endpoints under `/nodes/{node}/qemu/{vmid}/agent/`: `get-cpustats`, `get-disks`, `get-diskstats`, `get-load` (GET; `VM.GuestAgent.Audit` or `VM.GuestAgent.Unrestricted`). Guest `meta` (`uid`, `rtime`, `ctime`) is read-only through the API, even for `root@pam`.
+- Source: https://pve.proxmox.com/pve-docs/api-viewer/index.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 

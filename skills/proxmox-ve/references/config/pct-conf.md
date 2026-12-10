@@ -37,6 +37,7 @@ net0: name=eth0,bridge=vmbr0,ip=dhcp,firewall=1
 | `arch` | enum | amd64 | Container architecture: `amd64`, `arm64`, `armhf`, `i386`, `riscv32`, `riscv64` |
 | `description` | string | — | Free-text description shown in the web UI |
 | `tags` | string | — | Semicolon-separated metadata tags |
+| `meta` | complex | — | Read-only, managed by Proxmox VE: `ctime` and (since 9.3) the guest identity `uid` / `rtime`; example `meta: ctime=1772444467,rtime=1794320571482,uid=w5qczgiem26qnwzwsoil` |
 | `timezone` | string | — | Timezone inside the container; `host` to inherit from node, or a zoneinfo path (e.g., `Europe/Berlin`) |
 
 ### CPU
@@ -90,7 +91,7 @@ Mount sub-options:
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `net[n]` | complex | — | Network interface definition (n: 0–N) |
+| `net[n]` | complex | — | Network interface definition (n: 0–31; up to 32 interfaces per container) |
 
 `net[n]` format: `name=<ifname>,bridge=<bridge>,hwaddr=<MAC>,firewall=1,ip=dhcp|<CIDR>|manual,gw=<IPv4>,ip6=auto|dhcp|<CIDR>|manual,gw6=<IPv6>,tag=<1-4094>,rate=<Mbps>,mtu=<int>,type=veth`
 
@@ -109,7 +110,7 @@ Mount sub-options:
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `nameserver` | string | — | DNS server IP address(es) |
+| `nameserver` | string | — | Comma-separated list of DNS server IP addresses |
 | `searchdomain` | string | — | DNS search domain(s) |
 
 ### Console & TTY
@@ -178,6 +179,9 @@ Mount sub-options:
 - `shared: 1` on a mount point only marks it as already shared — it does not automatically share the storage across nodes.
 - Most options take effect on next container start; running containers can be modified live for some options via `pct set`.
 - Use `pct set <ctid> --<option> <value>` rather than editing the file directly while the container is running.
+- The `meta` property is unknown to nodes older than 9.3 and dropped when they write the config, so migrating or cloning to such a node is refused (see [guest-identity.md](../core/guest-identity.md)). Containers created before 9.3 have no `ctime`.
+- The `mknod` feature no longer carries an "experimental" label in the 9.3 reference; it still needs a kernel with seccomp trap to user space support (5.3 or newer).
+- Source: https://pve.proxmox.com/pve-docs/pct.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related
 
