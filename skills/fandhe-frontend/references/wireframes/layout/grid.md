@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/grid.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/grid.rs
 /// `columns` の上限。これを超える値は本値へ、`0` は `1` へ丸める
 /// （[`grid`] 参照）。
 pub const MAX_COLUMNS: u32 = 12;

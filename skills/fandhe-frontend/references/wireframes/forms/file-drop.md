@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-wireframe-ui 0.52.0 / src/file_drop.rs
+// fandhe-frontend-wireframe-ui 0.52.3 / src/file_drop.rs
 #[must_use]
 pub fn file_drop(label: &str, hint: Option<&str>, icon: Option<Node>, size: Size) -> Node
 

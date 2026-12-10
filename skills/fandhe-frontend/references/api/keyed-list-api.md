@@ -5,7 +5,7 @@
 ## Signature / Usage
 
 ```rust
-// fandhe-frontend-core::keyed（core 0.4.3）
+// fandhe-frontend-core::keyed（core 0.4.6）
 pub const BIND_LIST_ATTR: &str = "data-bind-list";
 pub const KEY_ATTR: &str = "data-key";
 pub const MAX_KEYED_LIST_ITEMS: usize = 4_096;
