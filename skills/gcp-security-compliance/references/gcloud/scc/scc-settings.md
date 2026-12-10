@@ -65,7 +65,7 @@ EXAMPLES
 
 ### gcloud alpha scc settings services disable
 
-Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `disable` example names the target organization with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -80,14 +80,13 @@ SYNOPSIS
 EXAMPLES
     To disable WEB_SECURITY_SCANNER of organization id="12345", run:
 
-        $ gcloud alpha scc settings services disable --organization=12345 \
-            --service=WEB_SECURITY_SCANNER \
-            --project=PROJECT_ID
+        $ gcloud alpha scc settings services disable --organization=ORGANIZATION_ID \
+            --service=WEB_SECURITY_SCANNER
 ```
 
 ### gcloud alpha scc settings services enable
 
-Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable` example names the target organization with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -102,14 +101,13 @@ SYNOPSIS
 EXAMPLES
     To enable WEB_SECURITY_SCANNER of organization id="12345", run:
 
-        $ gcloud alpha scc settings services enable --organization=12345 \
-            --service=WEB_SECURITY_SCANNER \
-            --project=PROJECT_ID
+        $ gcloud alpha scc settings services enable --organization=ORGANIZATION_ID \
+            --service=WEB_SECURITY_SCANNER
 ```
 
 ### gcloud alpha scc settings services inherit
 
-Adapted (not in the official docs): in this help text, the `inherit` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `inherit` example names the target folder with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -124,9 +122,8 @@ EXAMPLES
     To set WEB_SECURITY_SCANNER enablement state to "inherited" for folder
     "12345", run:
 
-        $ gcloud alpha scc settings services inherit --folder=12345 \
-            --service=WEB_SECURITY_SCANNER \
-            --project=PROJECT_ID
+        $ gcloud alpha scc settings services inherit --folder=FOLDER_ID \
+            --service=WEB_SECURITY_SCANNER
 ```
 
 ### gcloud alpha scc settings services modules describe
@@ -175,7 +172,7 @@ EXAMPLES
 
 ### gcloud alpha scc settings services modules disable
 
-Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `disable` example names the target organization with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -193,14 +190,13 @@ EXAMPLES
     SECURITY_HEALTH_ANALYTICS of organization "12345", run:
 
         $ gcloud alpha scc settings services modules disable \
-            --organization=12345 --service=SECURITY_HEALTH_ANALYTICS \
-            --module=PUBLIC_BUCKET_ACL \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --service=SECURITY_HEALTH_ANALYTICS \
+            --module=PUBLIC_BUCKET_ACL
 ```
 
 ### gcloud alpha scc settings services modules enable
 
-Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable` example names the target organization with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -218,14 +214,13 @@ EXAMPLES
     SECURITY_HEALTH_ANALYTICS of organization "12345", run:
 
         $ gcloud alpha scc settings services modules enable \
-            --organization=12345 --service=SECURITY_HEALTH_ANALYTICS \
-            --module=PUBLIC_BUCKET_ACL \
-            --project=PROJECT_ID
+            --organization=ORGANIZATION_ID --service=SECURITY_HEALTH_ANALYTICS \
+            --module=PUBLIC_BUCKET_ACL
 ```
 
 ### gcloud alpha scc settings services modules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target organization with a placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -244,7 +239,7 @@ EXAMPLES
     EVENT_THREAT_DETECTION of organization "12345", run:
 
         $ gcloud alpha scc settings services modules update \
-            --organization=12345 --service=EVENT_THREAT_DETECTION \
+            --organization=ORGANIZATION_ID --service=EVENT_THREAT_DETECTION \
             --module=CONFIGURABLE_BAD_DOMAIN --enablement-state=ENABLED \
             --config='{
             "domains": {
@@ -257,18 +252,16 @@ EXAMPLES
               "module_name": "etd_bad_domain",
               "severity": "CRITICAL"
             }
-          }' \
-            --project=PROJECT_ID
+          }'
 
     To clear the config value and disable the module in the
     "CONFIGURABLE_BAD_DOMAIN" module in service EVENT_THREAT_DETECTION of
     organization "12345", run:
 
         $ gcloud alpha scc settings services modules update \
-            --organization=12345 --service=EVENT_THREAT_DETECTION \
+            --organization=ORGANIZATION_ID --service=EVENT_THREAT_DETECTION \
             --module=CONFIGURABLE_BAD_DOMAIN --enablement-state=DISABLED \
-            --clear-config \
-            --project=PROJECT_ID
+            --clear-config
 ```
 
 ## Options / Props
@@ -327,7 +320,7 @@ EXAMPLES
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable` / `enable` / `inherit` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable` / `enable` / `inherit` / `update` examples in `gcloud help` name an organization or folder with a valid-looking ID (`12345`), so a copied command could act on a same-numbered resource you can access; the examples here use the `ORGANIZATION_ID` / `FOLDER_ID` placeholder (the target flags are mutually exclusive, so no `--project` is added). Replace it and the other IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same target and ID as the change.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
