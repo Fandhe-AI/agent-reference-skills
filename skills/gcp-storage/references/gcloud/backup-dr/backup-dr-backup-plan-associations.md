@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud backup-dr backup-plan-associations create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--workload-project=WORKLOAD_PROJECT`, which names the project of the association explicitly (optional: it defaults to `--project`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, with `--workload-project` left out so that the association is in the project that `--project` names (it defaults to `--project`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -35,8 +35,7 @@ EXAMPLES
 
         $ gcloud backup-dr backup-plan-associations create sample-bpa \
             --project=PROJECT_ID --location=us-central1 \
-            --backup-plan=sample-backup-plan --resource=sample-resource-uri \
-            --workload-project=WORKLOAD_PROJECT
+            --backup-plan=sample-backup-plan --resource=sample-resource-uri
 
 POSITIONAL ARGUMENTS
      Backup Plan Association resource - Name of the backup plan association to
@@ -147,13 +146,12 @@ gcloud backup-dr backup-plan-associations create sample-bpa \
     --location=us-central1 \
     --backup-plan=sample-backup-plan \
     --resource=sample-resource-uri \
-    --resource-type=compute.googleapis.com/Instance \
-    --workload-project=WORKLOAD_PROJECT
+    --resource-type=compute.googleapis.com/Instance
 ```
 
 ### gcloud backup-dr backup-plan-associations delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, and adds `--workload-project=WORKLOAD_PROJECT`, which names the project of the association explicitly (optional: it defaults to `--project`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder, with `--workload-project` left out so that the association is in the project that `--project` names (it defaults to `--project`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -174,8 +172,7 @@ EXAMPLES
     and location us-central1 , run:
 
         $ gcloud backup-dr backup-plan-associations delete sample-bpa \
-            --project=PROJECT_ID --location=us-central1 \
-            --workload-project=WORKLOAD_PROJECT
+            --project=PROJECT_ID --location=us-central1
 
 POSITIONAL ARGUMENTS
      Backup Plan Association resource - Name of the backup plan association to
@@ -512,7 +509,7 @@ NOTES
 
 ### gcloud backup-dr backup-plan-associations trigger-backup
 
-Adapted (not in the official docs): in this help text, the `trigger-backup` example names the target project with the `PROJECT_ID` placeholder, and adds `--workload-project=WORKLOAD_PROJECT`, which names the project of the association explicitly (optional: it defaults to `--project`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `trigger-backup` example names the target project with the `PROJECT_ID` placeholder, with `--workload-project` left out so that the association is in the project that `--project` names (it defaults to `--project`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -539,8 +536,7 @@ EXAMPLES
 
         $ gcloud backup-dr backup-plan-associations trigger-backup \
             sample-bpa --project=PROJECT_ID --location=us-central1 \
-            --backup-rule-id=sample-backup-rule \
-            --workload-project=WORKLOAD_PROJECT
+            --backup-rule-id=sample-backup-rule
 
 POSITIONAL ARGUMENTS
      Backup Plan Association resource - Name of an existing backup plan
@@ -616,7 +612,7 @@ NOTES
 
 ### gcloud backup-dr backup-plan-associations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WORKLOAD_PROJECT`), and adds `--location=LOCATION`, `--workload-project=WORKLOAD_PROJECT`, which names the project of the association explicitly (optional: it defaults to `--project`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`WORKLOAD_PROJECT`), and adds `--location=LOCATION`, and the `--workload-project` of the examples that name the same project is left out (it defaults to `--project`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -639,8 +635,7 @@ EXAMPLES
 
         $ gcloud backup-dr backup-plan-associations update sample-bpa \
             --project=PROJECT_ID --location=us-central1 \
-            --backup-plan=sample-backup-plan \
-            --workload-project=WORKLOAD_PROJECT
+            --backup-plan=sample-backup-plan
 
     To update backup plan association sample-bpa-uri with backup plan
     sample-backup-plan-uri (using full URIs), run:
@@ -648,16 +643,14 @@ EXAMPLES
         $ gcloud backup-dr backup-plan-associations update sample-bpa-uri \
             --backup-plan=sample-backup-plan-uri \
             --project=PROJECT_ID \
-            --location=LOCATION \
-            --workload-project=WORKLOAD_PROJECT
+            --location=LOCATION
 
     To update backup plan association sample-bpa in location us-central1 with
     backup plan sample-backup-plan-uri, run:
 
         $ gcloud backup-dr backup-plan-associations update sample-bpa \
             --location=us-central1 --backup-plan=sample-backup-plan-uri \
-            --project=PROJECT_ID \
-            --workload-project=WORKLOAD_PROJECT
+            --project=PROJECT_ID
 
     To update backup plan association sample-bpa in project WORKLOAD_PROJECT
     and location us-central1 with backup plan sample-backup-plan in project
@@ -999,7 +992,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `trigger-backup` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`workload-project`) are written as placeholders (`WORKLOAD_PROJECT`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`. `--workload-project` is optional: the `workload-project` attribute defaults to `--project` (or `core/project`), so it is needed only when the association is in a project other than the one `--project` names (the project of the backup plan); the examples here add `--workload-project=WORKLOAD_PROJECT` to make that project explicit, and you can drop it when it is the same as `--project`.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `trigger-backup` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`workload-project`) are written as placeholders (`WORKLOAD_PROJECT`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`. `--workload-project` is optional: the `workload-project` attribute defaults to `--project` (or `core/project`), so it is needed only when the association is in a project other than the one `--project` names (the project of the backup plan); the examples that name one project (`PROJECT_ID`) omit it, and the example that names two projects keeps `--workload-project=WORKLOAD_PROJECT` for the association.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs; in this group the project of the association, `WORKLOAD_PROJECT`), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `describe` example passes only `BACKUP_PLAN_ASSOCIATION`; the SYNOPSIS also requires `--location` for the resource (no property sets it), and gcloud 593.0.0 fails with "Error parsing [backup_plan_association]" without it, so the runnable form uses `--location=us-central1` for the `--location=LOCATION` of the help text above.
