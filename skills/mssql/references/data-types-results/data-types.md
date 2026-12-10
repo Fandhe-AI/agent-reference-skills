@@ -53,7 +53,7 @@ request.input("name", sql.DateTime2(5), new Date())     // datetime2(5)
 | `sql.SmallDateTime` | date/time | Lower precision date and time |
 | `sql.UniqueIdentifier` | other | GUID |
 | `sql.Variant` | other | `sql_variant` |
-| `sql.Binary` | binary | Fixed-length binary data |
+| `sql.Binary([length])` | binary | Fixed-length binary data |
 | `sql.VarBinary([length])` | binary | Variable-length binary data |
 | `sql.Image` | binary | Legacy large binary data |
 | `sql.UDT` | other | CLR user-defined type |
@@ -63,7 +63,9 @@ request.input("name", sql.DateTime2(5), new Date())     // datetime2(5)
 ## Notes
 
 - Use `sql.MAX` as the length for `VarChar`, `NVarChar` and `VarBinary` to set up MAX length
+- Source inconsistency: the v12.8.4 README lists `sql.Binary ([length])`, while `@types/mssql` 12.3.2 declares `Binary` as a factory without parameters (`ISqlTypeFactoryWithNoParams`). The runtime `lib/datatypes.js` of mssql 12.8.4 defines `Binary (length)` and declares it as `binary (length)` (1 when omitted), so the `length` argument works at runtime.
 - `sql.XML` and `sql.Variant` are not supported as input parameters
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
 
 ## Related
 

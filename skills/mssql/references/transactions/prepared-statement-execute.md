@@ -71,9 +71,10 @@ ps.prepare('select @param as value', err => {
 
 ## Notes
 
-- Errors: `ENOTPREPARED` (`PreparedStatementError`) - Statement is not prepared. `ETIMEOUT` (`RequestError`) - Request timeout. `EREQUEST` (`RequestError`) - Message from SQL Server. `EPARAM` (`RequestError`) - A parameter value is not valid for its type. `ECANCEL` (`RequestError`) - Cancelled. `EREQINPROG` (`TransactionError`) - Can't acquire connection for the request. There is another request in progress
+- Errors: `ENOCONN` (`PreparedStatementError`) - No connection is specified for that prepared statement. `ECONNCLOSED` (`ConnectionError`) - Connection is closed. `ENOTPREPARED` (`PreparedStatementError`) - Statement is not prepared. `ETIMEOUT` (`RequestError`) - Request timeout. `EREQUEST` (`RequestError`) - Message from SQL Server. `EPARAM` (`RequestError`) - A parameter value is not valid for its type. `ECANCEL` (`RequestError`) - Cancelled. `EREQINPROG` (`TransactionError`) - Can't acquire connection for the request. There is another request in progress. `EABORT` (`TransactionError`) - The transaction that the statement was prepared in has been aborted
 - To learn more about how the number of affected rows works, see the Affected Rows reference page
 - This is a SQL Server / TDS prepared statement execution, unrelated to Redis (`upstash`) or Stripe (`stripe`) transaction concepts
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
 
 ## Related
 
