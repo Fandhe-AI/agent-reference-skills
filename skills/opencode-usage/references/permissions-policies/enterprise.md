@@ -81,12 +81,18 @@ too, turn off **Free models** in the Console.
 
 Deny every provider, then allow the ones you approve. This example allows only an internal OpenAI-compatible gateway.
 
+Adapted (not in the official docs): the official example defines `company-ai` without `models`. A custom provider has no catalog models or credentials, so `env` and a `models` entry are added; replace them with your gateway's key variable and models (omit `env` for a keyless gateway).
+
 ```jsonc
 {
   "providers": {
     "company-ai": {
+      "env": ["COMPANY_AI_API_KEY"],
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
+      "models": {
+        "coder": { "name": "Company Coder", "modelID": "company-coder" },
+      },
     },
   },
   "policies": [
@@ -400,6 +406,7 @@ Older clients ignore these statements.
 
 - Source: https://opencode.ai/docs/enterprise/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10). This page was added after v2.3.0.
 - The `rmdir /S /Q` command in the Windows hardening step deletes the whole `C:\ProgramData\opencode` folder; run it only on a machine where that folder holds nothing you need.
+- Adapted from the official docs: the `company-ai` example adds `env` and a `models` map, because a custom provider has no catalog models and denying every other provider would otherwise leave no usable model.
 - Manifest and remote config examples use placeholder hosts (`ai.company.example`) and an example organization ID; replace them with your own.
 - Policy statements are covered per action in [Policies](./policies.md); this page collects deployment recipes.
 - OpenCode managed configuration and policies are distinct from Claude Code managed settings (anthropic-claude-code-admin).

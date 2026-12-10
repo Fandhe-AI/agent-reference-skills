@@ -153,7 +153,7 @@ $ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
 
 Each release publishes an image to `ghcr.io/anomalyco/opencode`, tagged with its version. The image's entrypoint is `opencode`, which starts the TUI, so pass `serve`. Bind to `0.0.0.0`: the default `127.0.0.1` is only reachable inside the container.
 
-Adapted (not in the official docs): the published port is bound to the host's loopback address (`127.0.0.1:4096:4096`); the official example publishes `-p 4096:4096`, which exposes the server on every host interface.
+Adapted (not in the official docs): the published port is bound to the host's loopback address (`127.0.0.1:4096:4096`); the official example publishes `-p 4096:4096`, which exposes the server on every host interface. The unquoted `<version>` placeholder is replaced by a quoted `${OPENCODE_VERSION}` variable (set it to a published image tag first), because the shell would read `<version>` as a redirection.
 
 ```bash
 $ docker run -d --name opencode -p 127.0.0.1:4096:4096 \
@@ -162,7 +162,7 @@ $ docker run -d --name opencode -p 127.0.0.1:4096:4096 \
     -v opencode-data:/root/.local/share/opencode \
     -v opencode-config:/root/.config/opencode \
     -v "$PWD":/workspace -w /workspace \
-    ghcr.io/anomalyco/opencode:<version> serve --hostname 0.0.0.0 --port 4096
+    "ghcr.io/anomalyco/opencode:${OPENCODE_VERSION}" serve --hostname 0.0.0.0 --port 4096
 ```
 
 - Set `OPENCODE_PASSWORD` so the password stays the same across restarts.
