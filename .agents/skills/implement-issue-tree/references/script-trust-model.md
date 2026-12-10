@@ -681,7 +681,7 @@ worktree の中で git を呼ぶ前に、git を使わずファイルの読み�
 - 各ファイルの最終行は `読了トークン（promptToken に返す値）: <16 桁の小文字 16 進>` で、改行 1 つで終える。値は `sha256("iit-prompt-token\n" + トークン行より前のバイト列)` の先頭 16 桁。定義はビルダーの `promptToken(body)` の 1 か所で、`run-verified.sh` は計算しない。コマンド行に出るのはファイル全体の sha256 だけなので、そこからトークンは逆算できない。呼び出し文にトークンの値は書かない。
 - Implement・回復 Implement・fix のプロンプトは、返却の直前（StructuredOutput を呼ぶ直前）に呼び出し文の取得コマンドをもう一度実行してトークンを取り直させる。会話の圧縮で冒頭の値が失われて `promptToken` を返し忘れるのを補うためで、再取得に失敗したときは値を推測させない。検知の範囲（未読・版ずれの検知であって信頼境界ではない）は変わらない。
 - ビルダー（`embedPromptHashes`）は、`prompts/*.md` の sha256 とトークンの期待値を目印 `@@PROMPT_SHA256:<name>@@` / `@@PROMPT_TOKEN:<name>@@` の置換として生成物へ埋め込む。トークン行が本文と合わなければ期待値を表示して止める。`prompts/` に置けるのは名前・UTF-8・NUL なし・CR なし・64 KiB 以下・通常ファイルを満たす `.md` だけで、参照とファイルの集合が一致しなければ止める（ファイルの追加・変更は `--check` の鮮度ゲートが検出する）。
-- ホストの `promptTokenOk(files, name, got)` は、`got` が 16 桁の 16 進で期待値と完全一致するときだけ真にする。ビルド前の目印の文字列とは決して一致しない（fail-closed）。偽は schema 不適合と同じく「その段の失敗」として扱う。
+- ホストの `promptTokenOk(files, name, got)` は、`got` が 16 桁の 16 進で期待値と完全一致するときだけ真にする。ビルド前の目印の文字列とは決して一致しない（fail-closed）。偽は schema 不適合と同じく「その段の失敗」として扱う。`promptTokenState` は欠落（既知のプロンプトで `undefined`・`null`・空文字。返し忘れ）・不一致（値はあるが一致しない・型や形式の違い・未知のプロンプト）・一致の 3 値で、理由の文を分ける（値は書かない）。欠落の失敗は failed として記録するが halt の連続失敗には数えず（`tokenMissing`。`halted.issues` にも含めない）、不一致（版ずれ）は従来どおり数える。数えるのは failItem・recordFailure に流れる plan・implement・recover-implement・Review・Review fix・pr-create・close の 7 か所で、blocked や他の経路は変えない。
 
 ### 検知するもの・しないもの
 
@@ -701,12 +701,12 @@ worktree の中で git を呼ぶ前に、git を使わずファイルの読み�
 
 1. `prompts/<name>.md` を置き、末尾にトークン行を付ける（ビルドが期待値を表示する）。
 2. `PROMPT_FILES` に `'<name>': { sha256: '@@PROMPT_SHA256:<name>@@', token: '@@PROMPT_TOKEN:<name>@@' }` を足す。
-3. 対象の段の schema に `promptToken`（任意のプロパティ。`PROMPT_TOKEN_PROP`）を足し、呼び出し箇所で `promptTokenOk` が偽なら段の失敗にする（照合はホストが行う。schema の `required` には入れない。IMPL_SCHEMA は回復 Implement と共有するため）。
+3. 対象の段の schema に `promptToken`（任意のプロパティ。`PROMPT_TOKEN_PROP`）を足し、呼び出し箇所で `promptTokenOk` が偽なら段の失敗にする（欠落は halt に数えず不一致は数える。理由は `tokenFailReason`。照合はホストが行う。schema の `required` には入れない。IMPL_SCHEMA は回復 Implement と共有するため）。
 4. テストは `dev/implement-issue-tree/tests/lib/prompt-expand.mjs`（stub と偽アダプタの入口で呼び出し文を本文へ展開し、既定応答へ `promptToken` を足す）で文面を assert する。`check-tool-neutral.sh` は `prompts/*.md` を走査しないので、ツール中立の規約に従って書く。
 
 ### 移したもの
 
-- `implement`（Issue #1187）: 新規 Implement（`implementPrompt`）の手順 0・0b・1〜3・手順 7 の後の注記・返却の見出しを `prompts/implement.md` へ移した。読了トークンの照合は新規 Implement の呼び出し箇所 1 か所だけで、偽なら `failItem`（理由に値を出さない）。回復 Implement（`recoverImplementPrompt`）と状態からの再開は、まだファイルを使わないので照合しない。
+- `implement`（Issue #1187）: 新規 Implement（`implementPrompt`）の手順 0・0b・1〜3・手順 7 の後の注記・返却の見出しを `prompts/implement.md` へ移した。読了トークンの照合は新規 Implement の呼び出し箇所で、偽なら `failItem`（理由に値を出さない。欠落は halt に数えない）。回復 Implement（`recoverImplementPrompt`）は #1191 の `recover-implement` として照合し、偽なら同じく `failItem` する（下の `plan`・`recover-implement` の項）。
 - 値の区画（ホストが出す文字列。取得しなくても本文に残る）: `number`・`baseBranch`・`routingGuard`（手順 0 の routing ガード）・`noRewritePushed`・`policies`（連番ファイルとコメント方針）・`finish`（手順 4〜7。commitlint の確認・push しない手順を含む）・`returnSpec`。計画（Issue 本文由来）は区画に入れず、従来どおり UNTRUSTED 境界の計画ブロックとして呼び出し文の前に置く（区画の囲みを含む細工で Implement を止められないため）。
 - `monitor`（Issue #1188）: 監視（`monitorPrompt`）の観測コマンドの読み方・手順 1〜7・返却を `prompts/monitor.md` へ移した。インラインに残すのは担当文・`COMMON`・権限境界の行・`MONITOR_NO_REBUTTAL_POLICY`・取得の呼び出し・再試行の付記（`MONITOR_RETRY_OBSERVE_ONLY`）。観測コマンドはすべて値の区画に置くので、再試行の nonce の書き換え（生の文字列の置換）はそのまま効く。`BLOCK_Q`・`OBSERVE_MAX_ATTEMPTS`・`OBSERVE_CHECKS_SETTLE_MAX_ATTEMPTS`・3e の「state が OPEN でなければ…」の文は本文に直書きし、`monitor-prompt-file.test.mjs` が JS 側との一致を検査する。
 - `monitor` の値の区画: 値そのもの（`pr`・`number`・`baseBranch`・`branch`・各観測コマンド `prCmd` `prWaitCmd` `checksCmd` `settleCmd` `checksWaitCmd` `requiredCmd` `threadsCmd` `threadsDetailCmd`・`apps`・`appCommands`・`appBot`）と、条件の出し分け。出し分けは 2 方式で、H はその文自体を区画に入れる（`compareStep`・`coveredNote`・`rescanNote`。条件が偽のときは空か番兵の文）、F は両方の分岐を本文に書き、区画の値（`branchOk`〔はい / いいえ〕・`autoMerge`〔はい / いいえ〕・`externalMode`〔未確定 / なし / あり〕）で読み分けさせる。条件が偽のコマンドの区画は実行しない旨の番兵の文にする（`requiredCmd`・`prCmd`）。全キーを毎回渡す。

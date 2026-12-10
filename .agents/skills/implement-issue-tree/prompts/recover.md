@@ -4,6 +4,7 @@ Review（「実装が正しいか・マージできるか」の判定）とは�
 ここでの判断は「この途中作業から継続するのが妥当か」である。
 動かない・未完成でも、方向が妥当なら continue を選ぶ（残りの完成は Implement が担う）。
 discard は「空 / 方向違い / 継続より作り直しが妥当」な場合のみ選ぶ。
+メインの checkout: このエージェントは隔離 worktree を持たず、カレントディレクトリはメインの checkout である。メインの checkout で git の状態を変えるコマンド（git pull・git merge・git checkout・git switch・git reset・git rebase・git stash・git commit 等）を実行しない。最新の base は手順 1 のスクリプトが取得するので git fetch も自分では実行せず、結果の baseSha・branchSha と origin/<branch> を git show・git log・git diff で参照するだけにする（取り込むとラン中のスキルのスクリプトの版が変わり、run-verified.sh の照合が失敗して以後の段が止まる）。
 手順:
 1. 次のコマンドを一字一句そのまま（改変・条件追加・手順の組み立て直しをしない）、1 回の Bash 呼び出し（timeout に 600000）で実行する。対象ブランチの解決・未コミット変更の WIP commit・base の取得・差分の有無はスクリプトが行う。git add / commit / checkout / fetch を自分で実行して代替しない:
 ```sh
@@ -31,4 +32,4 @@ discard は「空 / 方向違い / 継続より作り直しが妥当」な場合
    broken: 壊れ・未完で優先修正が必要な箇所（なければ空文字）
 返却: decision（"continue" または "discard"）/ branch（結果の行の branch。確定できなければ空文字）/ worktreeMissing（結果の行の値）/ brief（continue 時のみ: done/remaining/broken）/ reason（discard 時のみ: 破棄理由）/ wipCommitted（結果の行の値。WIP 退避が完了しているか。continue / discard いずれでもホスト側の worktree 削除可否を左右するため推測で埋めないこと）。
 返却フィールド promptToken には、この出力末尾の「読了トークン」の値（16 桁の 16 進）をそのまま入れる。
-読了トークン（promptToken に返す値）: e56561230d0d467e
+読了トークン（promptToken に返す値）: 7d1f973f2ba1f714
