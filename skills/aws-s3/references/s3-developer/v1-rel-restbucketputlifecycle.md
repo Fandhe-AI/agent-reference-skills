@@ -149,6 +149,8 @@ The following lifecycle configuration specifies two rules, each with one action.
 - The Transition action tells Amazon S3 to transition objects with the "documents/" prefix to the storage class 30 days after creation.
 - The Expiration action tells Amazon S3 to delete objects with the "logs/" prefix 365 days after creation.
 
+Adapted (not in the official docs): root element spelled `LifecycleConfiguration`, as the API defines it.
+
 ```xml
  1. <LifecycleConfiguration>
  2.   <Rule>
@@ -172,6 +174,8 @@ The following lifecycle configuration specifies two rules, each with one action.
 ```
 
 The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
+
+Adapted (not in the official docs): root element spelled `LifecycleConfiguration`; `NoncurrentDays` set to 100 and 30 to match the preceding configuration and its description.
 
 ```http
  1. PUT /?lifecycle HTTP/1.1
@@ -220,7 +224,7 @@ The following lifecycle configuration specifies two rules, each with one action 
 - The `NoncurrentVersionTransition` action tells Amazon S3 to transition noncurrent versions of objects with the "documents/" prefix to the storage class 30 days after they become noncurrent.
 
 ```xml
- 1. <LifeCycleConfiguration>
+ 1. <LifecycleConfiguration>
  2.   <Rule>
  3.     <ID>DeleteAfterBecomingNonCurrent</ID>
  4.     <Prefix>logs/</Prefix>
@@ -238,7 +242,7 @@ The following lifecycle configuration specifies two rules, each with one action 
 16.       <StorageClass>GLACIER</StorageClass>
 17.     </NoncurrentVersionTransition>
 18.   </Rule>
-19. </LifeCycleConfiguration>
+19. </LifecycleConfiguration>
 ```
 
 The following is a sample `PUT /?lifecycle` request that adds the preceding lifecycle configuration to the `examplebucket` bucket.
@@ -251,13 +255,13 @@ The following is a sample `PUT /?lifecycle` request that adds the preceding life
  5. Authorization: {{authorization string}}
  6. Content-Length: 598
  7. 
- 8. <LifeCycleConfiguration>
+ 8. <LifecycleConfiguration>
  9.   <Rule>
 10.     <ID>DeleteAfterBecomingNonCurrent</ID>
 11.     <Prefix>logs/</Prefix>
 12.     <Status>Enabled</Status>
 13.     <NoncurrentVersionExpiration>
-14.       <NoncurrentDays>1</NoncurrentDays>
+14.       <NoncurrentDays>100</NoncurrentDays>
 15.     </NoncurrentVersionExpiration>
 16.   </Rule>
 17.   <Rule>
@@ -265,11 +269,11 @@ The following is a sample `PUT /?lifecycle` request that adds the preceding life
 19.     <Prefix>documents/</Prefix>
 20.     <Status>Enabled</Status>
 21.     <NoncurrentVersionTransition>
-22.       <NoncurrentDays>0</NoncurrentDays>
+22.       <NoncurrentDays>30</NoncurrentDays>
 23.       <StorageClass>GLACIER</StorageClass>
 24.     </NoncurrentVersionTransition>
 25.   </Rule>
-26. </LifeCycleConfiguration>
+26. </LifecycleConfiguration>
 ```
 
 The following is a sample response.
@@ -299,6 +303,7 @@ For more examples of transitioning objects to storage classes such as STANDARD\_
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/v1-rel-RESTBucketPUTlifecycle.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Deprecated API: the source states "This version has been deprecated. Existing lifecycle configurations will work. For new lifecycle configurations, use the updated API." and points to `PutBucketLifecycleConfiguration`.
 - Caution: a lifecycle `Expiration` action makes Amazon S3 delete the matching objects, and this operation replaces an existing lifecycle configuration of the bucket; test rules on a non-production bucket first.
+- Corrected from the official docs: Example 2 spells the root element `LifeCycleConfiguration` (the API element is `LifecycleConfiguration`), and its sample request uses `NoncurrentDays` 1 and 0 although the text describes 100 and 30 days; the request now uses 100 and 30.
 
 ## Related
 

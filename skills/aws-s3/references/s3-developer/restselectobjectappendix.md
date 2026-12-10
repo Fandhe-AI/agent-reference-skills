@@ -199,12 +199,7 @@ Request-level error messages have no payload.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTSelectObjectAppendix.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTSelectObjectAppendix.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The image "An example message structure showing total byte-length, header byte-length, prelude crc, header, payload, and message crc" of the source is not reproduced.
 - The image "Headers structure showing header name byte-length, header name string, header value type, value byte-length and value string" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
-- The image "An example message structure including the headers for this record type" of the source is not reproduced.
+- The image "An example message structure including the headers for this record type" of the source is not reproduced (it appears 6 times, once per record-type message example).
 - Caution: the source does not say so, but the "List of SELECT Object Content Error Codes" section of https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html (retrieved 2026-12-02) states that "Amazon S3 Select is no longer available to new customers. Existing customers of Amazon S3 Select can continue to use the feature as usual."
 
 ## Related

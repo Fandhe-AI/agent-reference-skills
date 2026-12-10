@@ -82,7 +82,7 @@ The following example form specifies the preceding POST policy and supports a PO
  6.   </head>
  7.   <body>
  8. 
- 9.   <form action="http://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
+ 9.   <form action="https://sigv4examplebucket.s3.amazonaws.com/" method="post" enctype="multipart/form-data">
 10.     Key to upload: 
 11.     <input type="input"  name="key" value="user/user1/${filename}" /><br />
 12.     <input type="hidden" name="acl" value="public-read" />
@@ -115,6 +115,7 @@ The post parameters are case insensitive. For example, you can specify `x-amz-si
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-post-example.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID and secret access key in the examples are the AWS documentation placeholders (`AKIAIOSFODNN7EXAMPLE`, `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`) and example values, not real credentials.
+- Adapted for safety: the form `action` uses `https://` instead of the source's `http://`, so uploads and signed fields are not sent in clear text. The `success_action_redirect` value stays `http://...` because it is covered by the Base64 policy and signature.
 
 ## Related
 

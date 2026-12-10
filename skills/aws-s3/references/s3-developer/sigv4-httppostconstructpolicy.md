@@ -15,12 +15,14 @@ This section describes the POST policy. For example signature calculations using
 
 The following is an example of a POST policy document.
 
+Adapted (not in the official docs): removed the trailing comma after the last condition so the policy is valid JSON.
+
 ```json
 1. { "expiration": "2007-12-01T12:00:00.000Z",
 2.   "conditions": [
 3.     {"acl": "public-read" },
 4.     {"bucket": "johnsmith" },
-5.     ["starts-with", "$key", "user/eric/"],
+5.     ["starts-with", "$key", "user/eric/"]
 6.   ]
 7. }
 ```
@@ -29,7 +31,7 @@ The POST policy always contains the `expiration` and `conditions` elements. The 
 
 ### Expiration
 
-The `expiration` element specifies the expiration date and time of the POST policy in ISO8601 GMT date format. For example, `2013-08-01T12:00:00.000Z` specifies that the POST policy is not valid after midnight GMT on August 1, 2013.
+The `expiration` element specifies the expiration date and time of the POST policy in ISO8601 GMT date format. For example, `2013-08-01T12:00:00.000Z` specifies that the POST policy is not valid after noon GMT on August 1, 2013.
 
 ### Condition Matching
 
@@ -103,6 +105,7 @@ Now that you are acquainted with forms and policies, and understand how signing 
 - The "Topics" link list of the source was omitted as a pure link list.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.
+- Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; the expiration `T12:00:00.000Z` is noon, not midnight, so the text now says noon.
 
 ## Related
 

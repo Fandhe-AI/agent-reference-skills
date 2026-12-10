@@ -319,6 +319,7 @@ This request assumes that the image uploaded is 117,108 bytes; the image data is
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
 - The access key ID in the examples is the AWS documentation placeholder `AKIAIOSFODNN7EXAMPLE` and the signature values are example values, not real credentials.
+- Caution: the examples are not mutually consistent in the source. The Base64 policy decodes to bucket `johnsmith`, the JSON policy shown before it names `awsexamplebucket1`, and the form posts to `amzn-s3-demo-bucket`; the signatures were not recomputed. Treat the policy, Base64 value, form and signature as separate illustrations of the structure, not as one working upload; build and sign your own policy for your bucket.
 
 ## Related
 

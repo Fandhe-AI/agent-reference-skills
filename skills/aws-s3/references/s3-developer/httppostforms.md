@@ -92,6 +92,8 @@ The policy is a UTF-8 and Base64-encoded JSON document that specifies conditions
 
 The following is an example of a policy document:
 
+Adapted (not in the official docs): removed the trailing comma after the last condition so the policy is valid JSON.
+
 ```json
  1. { "expiration": "2007-12-01T12:00:00.000Z",
  2. 
@@ -101,7 +103,7 @@ The following is an example of a policy document:
  6. 
  7.     {"bucket": "awsexamplebucket1" },
  8. 
- 9.     ["starts-with", "$key", "user/eric/"],
+ 9.     ["starts-with", "$key", "user/eric/"]
 10. 
 11.   ]
 12. 
@@ -112,7 +114,7 @@ The policy document contains the expiration and conditions.
 
 #### Expiration
 
-The expiration element specifies the expiration date of the policy in ISO 8601 UTC date format. For example, "2007-12-01T12:00:00.000Z" specifies that the policy is not valid after midnight UTC on 2007-12-01. Expiration is required in a policy.
+The expiration element specifies the expiration date of the policy in ISO 8601 UTC date format. For example, "2007-12-01T12:00:00.000Z" specifies that the policy is not valid after noon UTC on 2007-12-01. Expiration is required in a policy.
 
 #### Conditions
 
@@ -198,6 +200,7 @@ If your bucket was created using <CreateBucketConfiguration>, your end users mig
 - The "Topics" link list of the source was omitted as a pure link list.
 - Signature Version 2 is being turned off (deprecated) in Amazon S3 and new implementations should use Signature Version 4; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3." This page documents the Signature Version 2 protocol as the source does.
 - The examples intentionally make the uploaded object publicly readable (`public-read` ACL), so anyone can read it; in production keep the object private and grant access with narrower permissions.
+- Corrected from the official docs: the example policy ended its last condition with a trailing comma (invalid JSON), which was removed; `2007-12-01T12:00:00.000Z` is noon UTC, not midnight, so the text now says noon.
 
 ## Related
 
