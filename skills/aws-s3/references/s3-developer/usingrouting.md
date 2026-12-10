@@ -60,12 +60,6 @@ The following figure and procedure shows an example of a temporary redirect.
 
 1. Facility C returns a copy of the object.
 
-#### Permanent request redirection
-
-A permanent redirect indicates that your request addressed a resource inappropriately. For example, permanent redirects occur if you use a path-style request to access a bucket that was created using `<CreateBucketConfiguration>`. For more information, see [Accessing and listing an Amazon S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html).
-
-To help you find these errors during development, this type of redirect does not contain a Location HTTP header that allows you to automatically follow the request to the correct location. Consult the resulting XML error document for help using the correct Amazon S3 endpoint.
-
 #### Request redirection examples
 
 The following are examples of temporary request redirection responses.
@@ -100,6 +94,7 @@ The following are examples of temporary request redirection responses.
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingRouting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/UsingRouting.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The two figures referenced by "The following figure and procedure ..." (DNS routing and temporary request redirection) are not reproduced; the numbered steps that follow each sentence are kept.
 - The DNS considerations list names Java and PHP behavior in prose only; the page has no Java or PHP code.
+- Omitted: the "Permanent request redirection" section, because its example says that path-style requests to a bucket created with `<CreateBucketConfiguration>` are permanently redirected; https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html (retrieved 2026-12-02) states "Currently, Amazon S3 supports both virtual-hosted-style and path-style URL access in all AWS Regions."
 
 ## Related
 
