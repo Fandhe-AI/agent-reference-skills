@@ -4,7 +4,7 @@ Next.js has two server runtimes: the Node.js Runtime (default, full Node.js API 
 
 ## Signature / Usage
 
-```javascript filename="proxy.ts"
+```ts filename="proxy.ts"
 export const config = {
   unstable_allowDynamic: [
     // allows a single file

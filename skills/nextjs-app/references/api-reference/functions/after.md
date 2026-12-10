@@ -27,6 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 - Usable in Server Components (including `generateMetadata`), Server Functions, Route Handlers, and Proxy.
 - Not a Request-time API; calling it alone does not opt a route into dynamic rendering.
 - Runs for the platform's default/configured max duration (`maxDuration` route segment config).
+- Best-effort: the callback runs in the same process as the request, is not retried, and stops if the request reaches its `maxDuration` or the server stops. For work that must complete, such as sending emails or processing payments, use a background job (https://nextjs.org/docs/app/guides/background-jobs).
 - Executes even if the response errors or `notFound`/`redirect` is called.
 - Can be nested inside other `after` calls.
 - In Server Components, `cookies`/`headers` cannot be called inside the `after` callback (throws a runtime error) — read them beforehand and pass values in via closure.

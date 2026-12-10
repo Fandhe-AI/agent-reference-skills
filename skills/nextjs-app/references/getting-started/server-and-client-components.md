@@ -45,6 +45,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 - Layouts and pages are Server Components by default; use Client Components for state, event handlers, lifecycle hooks, browser-only APIs, and custom hooks
 - Props passed from Server to Client Components must be serializable; stream non-serializable data with React's `use` API instead
 - React context is not supported in Server Components — wrap providers in a Client Component and render them as deep as possible in the tree
+- Props are serialized into the RSC Payload, which is inlined in the page's HTML on the initial load and fetched on client-side navigations; pass Client Components only the fields they use (like `post.likes` above) instead of the whole `post` object
 - Third-party client-only components must be wrapped in your own `"use client"` file before use inside a Server Component
 - Only environment variables prefixed with `NEXT_PUBLIC_` are exposed to the client bundle
 - Add `"use client"` at the top of the file, above your imports, to create a Client Component; to reduce client JavaScript, add it only to the files that define interactive components rather than marking large parts of the UI as Client Components

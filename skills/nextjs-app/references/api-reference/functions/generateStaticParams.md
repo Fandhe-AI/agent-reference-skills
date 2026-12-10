@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 ## Notes
 
 - Usable in Pages, Layouts, and Route Handlers.
-- Use `dynamicParams` segment config to control behavior for segments not returned by `generateStaticParams`.
+- The `dynamicParams` option controls whether paths not generated at build time can be rendered; it is only available without Cache Components.
 - Must always return an array, even empty, to statically render all paths at runtime (or use `export const dynamic = 'force-static'`); otherwise the route is dynamically rendered.
 - `next dev` calls it on navigation; `next build` calls it before generating Layouts/Pages; it is not called again during ISR revalidation.
 - Replaces `getStaticPaths` from the Pages Router.

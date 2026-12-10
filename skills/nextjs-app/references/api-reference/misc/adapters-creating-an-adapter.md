@@ -29,6 +29,7 @@ module.exports = adapter
 | Name | Type | Description |
 | --- | --- | --- |
 | name | string | Adapter name. |
+| getCapabilities | `(ctx: { config: NextConfigComplete }) => NextAdapterCapabilities` | Optional (added in the `v16.5.1` docs). Declares deployment-target capabilities (`supportsHtmlLimitedBotPrerenders?`, `supportsPrerenderMethodBypass?`) before Next.js creates the outputs. |
 | modifyConfig | `(config, ctx) => Promise<NextConfigComplete> \| NextConfigComplete` | Optional. Modifies the Next.js config per build `phase`. |
 | onBuildComplete | `(ctx) => Promise<void> \| void` | Optional. Receives `routing`, `outputs`, `projectDir`, `repoRoot`, `distDir`, `config`, `nextVersion`, `buildId` after build. |
 

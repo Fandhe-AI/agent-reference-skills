@@ -41,6 +41,8 @@ export default function manifest(): MetadataRoute.Manifest {
 - Set security headers (`X-Content-Type-Options`, `X-Frame-Options`, CSP for `/sw.js`) via `next.config.js` `headers()`.
 - With `output: 'export'`, Server Actions aren't available — move subscription/notification logic to an external API and headers to your CDN/proxy config.
 - Offline support: consider the community Serwist plugin (requires webpack config).
+- v16.5 example changes: the client passes `JSON.parse(JSON.stringify(sub))` (the serialized subscription) to the `subscribeUser` Server Action instead of the `PushSubscription` object itself; the `urlBase64ToUint8Array` helper's `-` replacement regex is `/-/g` (previously written `/\\-/g`); the non-null assertions `!` on `process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` and the `(window as any).MSStream` cast were dropped. Other differences in the JS examples are formatting only.
+- Source: https://nextjs.org/docs/app/guides/progressive-web-apps (v16.5.1)
 
 ## Related
 

@@ -34,6 +34,8 @@ export async function createPost(id: string) {
 - Both `redirect()` and `permanentRedirect()` accept absolute URLs (including external links).
 - `next.config.js` `redirects` may hit platform limits (e.g. 1,024 on Vercel) — for 1000+ redirects, build a custom Proxy-based solution using a redirect map (Vercel Global Config, formerly Edge Config, via `@vercel/global-config` (formerly `@vercel/edge-config`) / Redis) plus a Bloom filter to avoid loading the full dataset on every request.
 - Order of execution: `next.config.js` `redirects` run first, then Proxy.
+- v16.5 example changes: the Proxy redirect-map example now guards with `redirectData && typeof redirectData === 'string'` before `JSON.parse`; the `useRouter` from `next/router` example is labelled `pages/index.tsx` / `pages/index.js` (Pages Router) instead of `app/page.tsx`.
+- Source: https://nextjs.org/docs/app/guides/redirecting (v16.5.1)
 
 ## Related
 
