@@ -74,6 +74,7 @@ Response includes `client_secret` used by the front-end Stripe.js `ConnectCompon
 - `collection_options.fields = "eventually_due"` is recommended to collect all requirements upfront and avoid future interruptions.
 - Account Links v2 (`POST /v2/core/account_links`): the `configurations` parameter under `use_case.account_onboarding` and `use_case.account_update` was removed in `2026-09-30.endive`; Stripe now determines which configurations need onboarding. Requests that include it fail on that version, so remove it before upgrading. (Source: https://docs.stripe.com/changelog/endive/2026-09-30/removes-configurations-parameter-from-v2-core-account-links-api)
 - `account_onboarding` type should be used for new accounts; `account_update` is for updating information on an existing account.
+- Dashboard access (`2026-11-18.endive`, non-breaking): Account Links v2 adds the `account_dashboard` type, which generates a single-use link (expires after 5 minutes, then redirects to `refresh_url`) to the Stripe-hosted Dashboard for Standard and Express v2 Accounts; Login Links v1 supports Express accounts only. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/dashboard-access-use-case-account-links-v2, retrieved 2026-12-10)
 
 ## Related
 

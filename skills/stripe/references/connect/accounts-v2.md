@@ -7,7 +7,7 @@ Create connected accounts with a unified identity across Stripe. v2 `Account` ob
 ```bash
 curl -X POST https://api.stripe.com/v2/core/accounts \
   -H "Authorization: Bearer <<YOUR_SECRET_KEY>>" \
-  -H "Stripe-Version: 2026-10-28.preview" \
+  -H "Stripe-Version: 2026-11-18.preview" \
   --json '{
     "contact_email": "jenny.rosen@example.com",
     "display_name": "Jenny Rosen",
@@ -82,6 +82,9 @@ Common configurations:
 - Source: https://docs.stripe.com/connect/accounts-v2 (retrieved 2026-10).
 - Alternative requirements (`2026-10-28.endive`, non-breaking): `requirements.alternatives` and `future_requirements.alternatives` list `options`, each a set of `entries` that can satisfy the `original_entries`; complete any one option in full. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/alternative-requirements-accounts-v2-api, retrieved 2026-11-14)
 - Global Payouts (`2026-10-28.endive`, non-breaking): `configuration.recipient.capabilities.bank_accounts`, `bank_accounts.local` and `cards`, plus `defaults.payout_methods` (a per-currency map to a Payout Method ID). Migrate from `default_outbound_destination` to `defaults.payout_methods`. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/global-payouts-capabilities-accounts-api-v2, retrieved 2026-11-14)
+- Express accounts with Stripe-owned losses (`2026-11-18.endive`, non-breaking): with `dashboard` set to `express`, `defaults.responsibilities` can be `fees_collector=stripe` + `losses_collector=stripe` (Stripe-owned pricing) or `fees_collector=application` + `losses_collector=stripe` (platform-owned pricing); `fees_collector=stripe` requires `losses_collector=stripe`. These apply only to direct charges, are set when the merchant configuration is added and cannot be updated later, and the accounts can be closed with `POST /v2/core/accounts/:id/close`. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/express-accounts-v2-stripe-owned-pricing-negative-balance-liability, retrieved 2026-12-10)
+- New Accounts v2 merchant capabilities and settings (`2026-11-18.endive`, non-breaking): `paypay_payments` (settings `goods_type`, `specified_commercial_transactions_act_url`, `additional_files`, and `capabilities.paypay_payments.requested`; JPY, direct merchants in Japan), `pix_payments`, plus `billie_payments`, `mb_way_payments` and `nz_bank_account_becs_debit_payments` (these last three each require `card_payments`), and `configuration.merchant.konbini_payments.additional_material` (string, to remediate Konbini partner rejections). Each capability exposes `status` and `status_details`; update code that validates `capability` / `updated_capability` values accordingly. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/paypay-payment-method-support-accounts-v2-api, https://docs.stripe.com/changelog/endive/2026-11-18/adds-pix-payments-capability-to-the-accounts-api, https://docs.stripe.com/changelog/endive/2026-11-18/billie-mb-way-nz-becs-direct-debit-capabilities-accounts-v2-api, https://docs.stripe.com/changelog/endive/2026-11-18/additional-material-parameter-for-konbini-payments-accounts-v2-api, retrieved 2026-12-10)
+- Claimable Sandboxes API (`2026-11-18.endive`, non-breaking, API v2): the `ClaimableSandbox` resource lets app-building platforms create preconfigured sandboxes (create, retrieve with `include=sandbox_details.api_keys`, renew onboarding link). Statuses are `unclaimed`, `claimed`, `live` and `expired`, with `v2.core.claimable_sandbox.created` / `.claimed` / `.updated` / `.expiring` / `.expired` events and a `channel` of `public` or `testing`. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/adds-the-claimable-sandboxes-api-for-platforms, retrieved 2026-12-10)
 
 ## Related
 

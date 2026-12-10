@@ -67,6 +67,8 @@ curl https://api.stripe.com/v1/refunds \
 - Webhook events: `refund.created`, `refund.updated`, `refund.failed`. For payment-method-specific updates, listen to `charge.refund.updated` instead of `refund.updated`.
 - Pending refunds (e.g., ACH) can be canceled via `POST /v1/refunds/:id/cancel`.
 - Refund references (`2026-10-28.endive`, non-breaking): `destination_details.<type>.reference` and `reference_status` (`pending`, `available` or `unavailable`) are now returned for Klarna, PayPal and Afterpay Clearpay refunds, and `refund.updated` events include them. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/refund-reference-klarna-paypal-afterpay, retrieved 2026-11-14)
+- Refund `application` (`2026-11-18.endive`, non-breaking): nullable, expandable (`expand: ["application"]`) ID of the Connect application that created the refund; it can differ from the application on the Charge or PaymentIntent, and refunds created before this release return null. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/adds-application-property-to-refund-object-for-connect, retrieved 2026-12-10)
+- Refund references for Bizum and UPI (`2026-11-18.endive`, non-breaking): `destination_details.bizum` and `destination_details.upi` return `reference` and `reference_status` (`pending`, `available` or `unavailable`) on create / retrieve and in `refund.updated` / `refund.failed` events. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/refund-destination-details-bizum-upi, retrieved 2026-12-10)
 
 ## Related
 

@@ -84,6 +84,7 @@ Lists all registrations. Accepts optional `status` filter: `active`, `expired`, 
 - Threshold monitoring in Stripe Tax is independent of registrations; it tracks whether you need to register.
 - New countries (`2026-10-28.endive`, non-breaking): `country_options.bw`, `gh`, `ci` and `mu` (Botswana, Ghana, Ivory Coast, Mauritius) use the `simplified` type for digital services. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/tax-registration-support-ghana-botswana-mauritius-ivory-coast, retrieved 2026-11-14)
 - US registration types (`2026-10-28.endive`, non-breaking): `digital_excise_tax` (Utah) and `utility_users_tax` (California; also pass a `utility_users_tax` object with a `jurisdiction`). (Source: https://docs.stripe.com/changelog/endive/2026-10-28/digital-excise-tax-utility-users-tax-registration-types, retrieved 2026-11-14)
+- Canary Islands IGIC (`2026-11-18.endive`, non-breaking): `country_options.es.type=igic` with `country_options.es.igic.place_of_supply_scheme` (`standard` or `inbound_goods`); the Tax Registration object includes `igic`. (Source: https://docs.stripe.com/changelog/endive/2026-11-18/igic-registrations-canary-islands, retrieved 2026-12-10)
 
 ## Related
 
