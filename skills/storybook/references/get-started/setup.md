@@ -10,12 +10,13 @@ After writing initial stories, three areas typically need configuration: CSS/sty
 
 **Create a story file alongside your component** (`.stories.js`, `.stories.jsx`, `.stories.ts`, `.stories.tsx`, or `.stories.svelte`; CSF 4 shown, CSF 3 still works):
 
+Adapted (not in the official docs): the CSF 3 comment about the default export is removed because the CSF 4 example below has no default export.
+
 ```typescript
 import preview from '../.storybook/preview';
 
 import { YourComponent } from './YourComponent';
 
-//👇 This default export determines where your story goes in the story list
 const meta = preview.meta({
   component: YourComponent,
 });
@@ -56,6 +57,7 @@ export default definePreview({
 - Build errors (Webpack/Babel) can be resolved via **Presets** (e.g. Ant Design) or custom Babel/Webpack configuration
 - Serve static assets externally rather than bundling them inside stories for consistent availability
 - Decorators defined in `preview.ts` apply globally to every story
+- Adapted: the official snippet keeps a CSF 3 comment ("This default export determines where your story goes in the story list") above `preview.meta()`; it was removed because CSF 4 has no default export.
 - Source: https://storybook.js.org/docs/get-started/setup (Storybook v11.0.3).
 
 ## Related

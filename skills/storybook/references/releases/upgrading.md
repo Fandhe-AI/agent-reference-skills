@@ -51,8 +51,10 @@ npx storybook@latest doctor
 
 Storybook 11 currently has no experimental feature flag that the upgrade offers to enable. When one is added, the automigration step offers it on the upgrade that crosses its version. It is strictly opt-in: it appears unchecked in the prompt, and `--yes` skips it unless named with `--features`. If your configuration already sets it (`true` or `false`), it is left untouched and not offered. To preselect it, including on a project already on 10.5 or later, name it with the `--features` flag:
 
+Adapted (not in the official docs): prefixed with `npx` so the command is runnable.
+
 ```bash
-storybook@latest upgrade --features <flag>
+npx storybook@latest upgrade --features <flag>
 ```
 
 ### Upgrade with an agent
@@ -87,7 +89,7 @@ STORYBOOK_PROJECT_ROOT=./packages/frontend npx storybook@latest upgrade
 
 - Always run the command from the repository root.
 - `upgrade` is designed to go from one major version to the next. Storybook 9 -> `npx storybook@11 upgrade` is not; first `npx storybook@^10 upgrade`, then `npx storybook@11 upgrade`. Storybook 8 -> `npx storybook@9 upgrade` is OK; Storybook 7 -> `npx storybook@9 upgrade` is not. To go across more than one major, run it repeatedly (e.g. `npx storybook@8 upgrade`, then `npx storybook@9 upgrade`). The only exception: 6.x.x -> 8.x.x can be done directly with `npx storybook@8 upgrade`.
-- The docs prose writes `storybook@<version> upgrade` as shorthand; run it through a package runner (`npx` / `pnpm dlx` / `yarn dlx`), as the official storybook-upgrade snippet does.
+- The docs prose writes `storybook@<version> upgrade` as shorthand; run it through a package runner (`npx` / `pnpm dlx` / `yarn dlx`), as the official storybook-upgrade snippet does. Adapted: the `--features` example above adds `npx` to the docs' bare `storybook@latest upgrade --features <flag>`.
 - Pre-releases are published almost daily; to downgrade to a stable version, edit the package versions in `package.json` and reinstall.
 - Troubleshooting: if the project is not detected, pass `--config-dir` (accepts multiple directories; default is `.storybook` directories). Automigrations usually only transform files inside `.storybook` and the story / mdx files referenced by the Storybook configuration; other files containing Storybook-specific code may need manual migration.
 - Vue 2 projects can no longer upgrade past the latest 7.x (Vue 2 reached end of life on December 31st, 2023); upgrade to Vue 3 first.
