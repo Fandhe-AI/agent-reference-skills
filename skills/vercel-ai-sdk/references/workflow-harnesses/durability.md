@@ -5,9 +5,9 @@ source: https://ai-sdk.dev/docs/agents/durability
 # Durability
 
 An agent loop alternates between model calls and tool executions. By default, a
-[`ToolLoopAgent`](/docs/agents/building-agents), or a loop built with
-[`generateText`](/docs/reference/ai-sdk-core/generate-text) or
-[`streamText`](/docs/reference/ai-sdk-core/stream-text), runs in the process that
+[`ToolLoopAgent`](https://ai-sdk.dev/docs/agents/building-agents), or a loop built with
+[`generateText`](https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-text) or
+[`streamText`](https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text), runs in the process that
 started it. If that process exits, the application must recover the interrupted
 work.
 
@@ -54,7 +54,7 @@ match your application's review window.
 
 #### Reconnect a chat interface
 
-[`useChat`](/docs/ai-sdk-ui/chatbot) manages the browser conversation; it is not a
+[`useChat`](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot) manages the browser conversation; it is not a
 durable execution engine. A durable transport connects it to a run that exists
 independently of the page.
 
@@ -73,9 +73,9 @@ The AI SDK ecosystem offers integrations with different execution runtimes:
 
 | Approach                                                                           | Agent integration                                                                                                                                                                             | Runtime and hosting                                                                                                                    |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [WorkflowAgent](/docs/agents/workflow-agent) from `@ai-sdk/workflow`               | A workflow-aware agent with durable model calls, tool steps, approvals, and streaming. Use `WorkflowChatTransport` for `useChat` reconnection.                                                | Workflow DevKit (`workflow`), with workflow functions and durable step functions. Choose a supported deployment backend.               |
-| [Azure Durable Task](/docs/agents/azure-durable-task), `ai-sdk-azure-durable-task` | Wrap `ToolLoopAgent` with `attachDurability`, or define a `DurableTaskAgent`. Executes AI SDK `generateText` and `streamText` on a worker; connects `useChat` through `DurableChatTransport`. | Azure Durable Task Scheduler or its local emulator, plus a separate long-lived Node.js worker. Node.js web routes act as clients only. |
-| [eve](/docs/agents/eve)                                                            | An AI SDK-based agent framework with durable runs, checkpoints, approvals, and chat channels.                                                                                                 | A production agent framework for durable, long-running work. See its deployment documentation.                                         |
+| [WorkflowAgent](https://ai-sdk.dev/docs/agents/workflow-agent) from `@ai-sdk/workflow`               | A workflow-aware agent with durable model calls, tool steps, approvals, and streaming. Use `WorkflowChatTransport` for `useChat` reconnection.                                                | Workflow DevKit (`workflow`), with workflow functions and durable step functions. Choose a supported deployment backend.               |
+| [Azure Durable Task](https://ai-sdk.dev/docs/agents/azure-durable-task), `ai-sdk-azure-durable-task` | Wrap `ToolLoopAgent` with `attachDurability`, or define a `DurableTaskAgent`. Executes AI SDK `generateText` and `streamText` on a worker; connects `useChat` through `DurableChatTransport`. | Azure Durable Task Scheduler or its local emulator, plus a separate long-lived Node.js worker. Node.js web routes act as clients only. |
+| [eve](https://ai-sdk.dev/docs/agents/eve)                                                            | An AI SDK-based agent framework with durable runs, checkpoints, approvals, and chat channels.                                                                                                 | A production agent framework for durable, long-running work. See its deployment documentation.                                         |
 
 With Workflow DevKit, mark tool execution functions with `'use step'` to give them
 durable step semantics. Ordinary in-memory tool functions do not acquire those
@@ -90,7 +90,7 @@ The Azure extension is available on npm as `ai-sdk-azure-durable-task` and is in
 public preview. When wrapping an existing agent, `attachDurability` inherits
 supported settings from a public `ToolLoopAgent.settings` getter, when present.
 Older AI SDK releases require passing the original settings explicitly. The
-[Azure Durable Task guide](/cookbook/guides/durable-agent-dts#wrap-an-existing-toolloopagent-instead)
+[Azure Durable Task guide](https://ai-sdk.dev/cookbook/guides/durable-agent-dts#wrap-an-existing-toolloopagent-instead)
 shows both cases.
 
 These integrations are not drop-in replacements for every native agent option or
@@ -131,9 +131,9 @@ export async function chat(prompt: string) {
 
 Register the returned Azure agent on a worker and invoke it through a durable
 client. Start the WorkflowAgent function through the Workflow runtime. The
-[Azure Durable Task reference](/docs/agents/azure-durable-task) and
-[WorkflowAgent reference](/docs/agents/workflow-agent) explain that wiring; the
-[Next.js cookbook](/cookbook/guides/durable-agent-dts) builds a complete chat
+[Azure Durable Task reference](https://ai-sdk.dev/docs/agents/azure-durable-task) and
+[WorkflowAgent reference](https://ai-sdk.dev/docs/agents/workflow-agent) explain that wiring; the
+[Next.js cookbook](https://ai-sdk.dev/cookbook/guides/durable-agent-dts) builds a complete chat
 with shared PostgreSQL history, Redis streams, and approvals.
 
 ### Design for recovery

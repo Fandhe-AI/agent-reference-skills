@@ -62,7 +62,7 @@ if (result.stoppedBy === 'stop-condition') {
 - `model`: the model finished without tool calls that continue the loop. `finishReason` tells how its last call finished, e.g. `stop` or `length`.
 - `stop-condition`: a stop condition was met, e.g. `isStepCount(5)`.
 - `tool-without-execute`: a tool call needs a result from a tool without an `execute` function.
-- `approval`: a tool call needs an [approval](/docs/agents/tool-approvals).
+- `approval`: a tool call needs an [approval](https://ai-sdk.dev/docs/agents/tool-approvals).
 
 `finishReason` only describes the last model call, so a loop that hits `isStepCount(5)` still reports `tool-calls`. `stoppedBy` tells these cases apart. `WorkflowAgent` and `HarnessAgent` do not report it yet.
 
@@ -468,7 +468,7 @@ A message is delivered when it is part of the messages that are sent to the mode
 - `finished`: the loop ended before the message could be added.
 - `removed-by-prepare-step`: `prepareStep` returned messages without it.
 - `stop-condition`: a stop condition ended the loop.
-- `waiting-for-tool-results`: the loop ended to wait for tool results, e.g. a [tool approval](/docs/agents/tool-approvals).
+- `waiting-for-tool-results`: the loop ended to wait for tool results, e.g. a [tool approval](https://ai-sdk.dev/docs/agents/tool-approvals).
 - `aborted`: the loop was aborted.
 - `error`: the loop failed.
 

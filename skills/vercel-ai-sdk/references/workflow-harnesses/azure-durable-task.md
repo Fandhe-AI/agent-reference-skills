@@ -6,13 +6,13 @@ source: https://ai-sdk.dev/docs/agents/azure-durable-task
 
 [`ai-sdk-azure-durable-task`](https://github.com/vercel-labs/ai-sdk-azure-durable-task)
 adds durable execution to AI SDK agents using Azure Durable Task Scheduler. Wrap
-an existing [`ToolLoopAgent`](/docs/agents/building-agents), or construct a
+an existing [`ToolLoopAgent`](https://ai-sdk.dev/docs/agents/building-agents), or construct a
 `DurableTaskAgent` directly. A worker checkpoints model steps and tool activities
 so completed work can be reused after a restart.
 
-See [Durability](/docs/agents/durability) for the execution model and a comparison
-with [WorkflowAgent](/docs/agents/workflow-agent). For a complete application,
-follow the [Next.js cookbook](/cookbook/guides/durable-agent-dts).
+See [Durability](https://ai-sdk.dev/docs/agents/durability) for the execution model and a comparison
+with [WorkflowAgent](https://ai-sdk.dev/docs/agents/workflow-agent). For a complete application,
+follow the [Next.js cookbook](https://ai-sdk.dev/cookbook/guides/durable-agent-dts).
 
 **Note:** This extension is in public preview. Durable activities execute at least once, not exactly once. Make external mutations idempotent.
 
@@ -233,7 +233,7 @@ displayed operation, submit their choice with
 `InMemoryDecisionStore` is only for same-process examples. Use
 `PostgresDecisionStore` for worker/client separation and decisions that survive
 restarts. An approval token is not authorization. The
-[cookbook](/cookbook/guides/durable-agent-dts#accept-an-approval) shows the
+[cookbook](https://ai-sdk.dev/cookbook/guides/durable-agent-dts#accept-an-approval) shows the
 decision route; add application authentication and reviewer checks before
 deployment.
 
@@ -354,7 +354,7 @@ Configure a `RedisStreamBroker({ client, namespace, tenantId })` as the worker's
 Redis client, and retain events for the intended reconnection window.
 
 In the browser, pass `DurableChatTransport` from `/transport` to
-[`useChat`](/docs/ai-sdk-ui/chatbot) with `resume: true`. Persist the conversation
+[`useChat`](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot) with `resume: true`. Persist the conversation
 ID, messages with stable IDs, and the complete transport cursor together.
 Refreshing or disconnecting the reader does not cancel the durable run.
 
@@ -363,7 +363,7 @@ after its checkpoint commits, not token-by-token before commit. Resuming reads
 retained events rather than repeating committed model calls. Handle expired
 cursors by recovering authoritative state instead of assuming unlimited replay.
 
-The [Next.js cookbook](/cookbook/guides/durable-agent-dts) includes shared
+The [Next.js cookbook](https://ai-sdk.dev/cookbook/guides/durable-agent-dts) includes shared
 PostgreSQL and Redis initialization, worker lifecycle, Node.js routes, approval
 UI, browser persistence, and an interruption/recovery exercise.
 

@@ -121,7 +121,7 @@ const durationInSeconds = await result.durationInSeconds; // duration in seconds
 
 The `audio` stream must contain raw audio chunks. `Uint8Array` chunks are raw bytes; `string` chunks are base64-encoded raw bytes. Always set `inputAudioFormat` to match the chunks you send.
 
-String model IDs resolve through the global provider (AI Gateway by default). AI Gateway supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `elevenlabs/eleven-scribe-2-realtime`, `xai/grok-stt`), so string IDs work: `experimental_streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`. You can also pass a provider model instance (e.g. `openai.transcription('gpt-realtime-whisper')`) to stream directly against the provider.
+String model IDs resolve through the global provider (AI Gateway by default). AI Gateway supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `elevenlabs/eleven-scribe-2-realtime`, `xai/grok-stt`), so string IDs work: `streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`. You can also pass a provider model instance (e.g. `openai.transcription('gpt-realtime-whisper')`) to stream directly against the provider.
 
 Deepgram Nova and Flux models support streaming through `deepgram.transcription('nova-3')` and `deepgram.transcription('flux-general-en')`; see the Deepgram provider page (streaming transcription section) for audio formats and provider options.
 

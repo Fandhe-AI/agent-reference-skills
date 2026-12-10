@@ -37,7 +37,7 @@ import { streamTranscription } from 'ai';
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| model | `TranscriptionModelV4` | — | The transcription model to use. The model must support streaming (`doStream`). String model IDs resolve through the global provider (AI Gateway by default), which supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `xai/grok-stt`): `experimental_streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`. |
+| model | `TranscriptionModelV4` | — | The transcription model to use. The model must support streaming (`doStream`). String model IDs resolve through the global provider (AI Gateway by default), which supports streaming transcription for supported models (e.g. `openai/gpt-realtime-whisper`, `xai/grok-stt`): `streamTranscription({ model: 'openai/gpt-realtime-whisper', ... })`. |
 | audio | `ReadableStream<Uint8Array \| string>` | — | Raw audio chunks to transcribe. `Uint8Array` chunks contain raw audio bytes; `string` chunks contain base64-encoded raw audio bytes. |
 | inputAudioFormat | `{ type: string; rate?: number }` | — | The input audio format for the raw audio chunks, e.g. `{ type: "audio/pcm", rate: 24000 }`. Supported types are provider-specific (e.g. `audio/pcm`, `audio/pcmu`, `audio/pcma`). |
 | providerOptions | `Record<string, JSONObject>` | Optional | Additional provider-specific options. |
