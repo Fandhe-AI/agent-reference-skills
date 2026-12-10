@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage operations cancel
 
+Adapted (not in the official docs): in this help text, the `cancel` example names the existing resources with placeholders (`BUCKET_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage operations cancel - cancel a storage operation
@@ -26,7 +28,7 @@ EXAMPLES
     To cancel the operation "C894F35J" on bucket "my-bucket", run:
 
         $ gcloud storage operations cancel \
-            projects/_/buckets/my-bucket/operations/C894F35J
+            projects/_/buckets/BUCKET_ID/operations/C894F35J
 
 POSITIONAL ARGUMENTS
      OPERATION_NAME
@@ -48,6 +50,8 @@ NOTES
 
 ### gcloud storage operations describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the existing resources with placeholders (`BUCKET_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage operations describe - get configuration and latest storage
@@ -63,7 +67,7 @@ EXAMPLES
     To describe an operation "C894F35J" on bucket "my-bucket", run:
 
         $ gcloud storage operations describe \
-            projects/_/buckets/my-bucket/operations/C894F35J
+            projects/_/buckets/BUCKET_ID/operations/C894F35J
 
 POSITIONAL ARGUMENTS
      OPERATION_NAME
@@ -199,10 +203,25 @@ SYNOPSIS
         [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage operations cancel` | `OPERATION_NAME` | POSITIONAL ARGUMENTS | The operation name including the Cloud Storage bucket and operation ID. |
+| `gcloud storage operations describe` | `OPERATION_NAME` | POSITIONAL ARGUMENTS | The operation name including the Cloud Storage bucket and operation ID. |
+| `gcloud storage operations list` | `PARENT_RESOURCE_NAME` | POSITIONAL ARGUMENTS | The operation parent resource in the format "projects/\_/buckets/BUCKET". |
+| `gcloud storage operations list` | `--server-filter=SERVER_FILTER` | FLAGS | Server-side filter string used to determine what operations to return. |
+| `gcloud storage operations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage operations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage operations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage operations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Adapted from the official docs (placeholders): the `cancel` and `describe` examples name the operation with placeholders (`BUCKET_ID`) instead of the bucket in the help. The operation name embeds the bucket, so these examples have no `--project`; replace `BUCKET_ID` and the operation ID with your values, and run `describe` with the same name before `cancel`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

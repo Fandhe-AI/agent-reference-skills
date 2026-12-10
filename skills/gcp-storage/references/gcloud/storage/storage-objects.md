@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage objects compose
 
+Adapted (not in the official docs): in this help text, the `compose` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage objects compose - concatenate a sequence of objects into a
@@ -40,7 +42,8 @@ EXAMPLES
     a.txt and b.txt:
 
         $ gcloud storage objects compose gs://bucket/a.txt \
-            gs://bucket/b.txt gs://bucket/target.txt
+            gs://bucket/b.txt gs://bucket/target.txt \
+            --project=PROJECT_ID
 
     Contexts are merged from source objects on the composed object by default.
     However, the following command overwrites custom contexts on composed
@@ -48,14 +51,16 @@ EXAMPLES
 
         $ gcloud storage objects compose gs://bucket/a.txt \
             gs://bucket/b.txt gs://bucket/target.txt \
-            --custom-contexts=key1=value1,key2=value2
+            --custom-contexts=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     The following command creates a new object target.txt by concatenating
     a.txt and b.txt, and deletes the source objects after a successful
     composition:
 
         $ gcloud storage objects compose gs://bucket/a.txt \
-            gs://bucket/b.txt gs://bucket/target.txt --delete-source-objects
+            gs://bucket/b.txt gs://bucket/target.txt --delete-source-objects \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SOURCE [SOURCE ...]
@@ -147,6 +152,8 @@ NOTES
 
 ### gcloud storage objects describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage objects describe - describe a Cloud Storage object
@@ -163,17 +170,20 @@ EXAMPLES
     Describe a Google Cloud Storage object with the url
     "gs://bucket/my-object":
 
-        $ gcloud storage objects describe gs://bucket/my-object
+        $ gcloud storage objects describe gs://bucket/my-object \
+            --project=PROJECT_ID
 
     Describe object with JSON formatting, only returning the "name" key:
 
         $ gcloud storage objects describe gs://bucket/my-object \
-            --format="json(name)"
+            --format="json(name)" \
+            --project=PROJECT_ID
 
     Describe only contexts attached to objects as key value pairs.
 
         $ gcloud storage objects describe gs://my-bucket/object \
-            --format=contextsonly
+            --format=contextsonly \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -369,7 +379,7 @@ NOTES
 
 ### gcloud storage objects update
 
-Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -415,38 +425,44 @@ EXAMPLES
     Update a Google Cloud Storage object's custom-metadata:
 
         $ gcloud storage objects update gs://bucket/my-object \
-            --custom-metadata=key1=value1,key2=value2
+            --custom-metadata=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     You can use wildcards (https://cloud.google.com/storage/docs/wildcards) to
     update multiple objects in a single command. For instance to update all
     objects to have a custom-metadata key:
 
         $ gcloud storage objects update gs://bucket/** \
-            --custom-metadata=key1=value1,key2=value2
+            --custom-metadata=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     Rewrite all JPEG images to the NEARLINE storage class, including objects
     across nested directories:
 
         $ gcloud storage objects update gs://bucket/**/*.jpg \
-            --storage-class=NEARLINE
+            --storage-class=NEARLINE \
+            --project=PROJECT_ID
 
     You can also provide a precondition on an object's metageneration in order
     to avoid potential race conditions:
 
         $ gcloud storage objects update gs://bucket/*.jpg \
-            --storage-class=NEARLINE --if-metageneration-match=123456789
+            --storage-class=NEARLINE --if-metageneration-match=123456789 \
+            --project=PROJECT_ID
 
     The following command overwrites the custom contexts of an object:
 
         $ gcloud storage objects update gs://bucket/my-object \
-            --custom-contexts=key1=value1,key2=value2
+            --custom-contexts=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     The following example simultaneously updates and removes custom contexts,
     with remove being applied first:
 
         $ gcloud storage objects update gs://bucket/my-object \
             --update-custom-contexts=key2=value3 \
-            --remove-custom-contexts=key2,key3
+            --remove-custom-contexts=key2,key3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [URL ...]
@@ -795,10 +811,94 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage objects compose` | `SOURCE [SOURCE ...]` | POSITIONAL ARGUMENTS | The list of source objects that will be concatenated into a single object. |
+| `gcloud storage objects compose` | `DESTINATION` | POSITIONAL ARGUMENTS | The destination object. |
+| `gcloud storage objects compose` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage objects compose` | `--delete-source-objects` | FLAGS | If set, the source objects will be deleted after a successful composition. |
+| `gcloud storage objects compose` | `--clear-custom-contexts` | OBJECT CONTEXTS FLAGS | Clears all custom contexts on objects. |
+| `gcloud storage objects compose` | `--custom-contexts=[CUSTOM_CONTEXTS_KEYS_AND_VALUES,...]` | OBJECT CONTEXTS FLAGS | Sets custom contexts on objects. |
+| `gcloud storage objects compose` | `--custom-contexts-file=CUSTOM_CONTEXTS_FILE` | OBJECT CONTEXTS FLAGS | Path to a local JSON or YAML file containing custom contexts one wants to set on an object. |
+| `gcloud storage objects compose` | `--if-generation-match=GENERATION` | PRECONDITION FLAGS | Execute only if the generation matches the generation of the requested object. |
+| `gcloud storage objects compose` | `--if-metageneration-match=METAGENERATION` | PRECONDITION FLAGS | Execute only if the metageneration matches the metageneration of the requested object. |
+| `gcloud storage objects compose` | `--retain-until=DATETIME` | RETENTION FLAGS | Ensures the destination object is retained until the specified time in RFC 3339 format. |
+| `gcloud storage objects compose` | `--retention-mode=RETENTION_MODE` | RETENTION FLAGS | Sets the destination object retention mode to either "Locked" or "Unlocked". |
+| `gcloud storage objects describe` | `URL` | POSITIONAL ARGUMENTS | Specifies URL of object to describe. |
+| `gcloud storage objects describe` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage objects describe` | `--fetch-encrypted-object-hashes` | FLAGS | If the initial GET request returns an object encrypted with a customer-supplied encryption key, the hash fields will be null. |
+| `gcloud storage objects describe` | `--raw` | FLAGS | Shows metadata in the format returned by the API instead of standardizing it. |
+| `gcloud storage objects describe` | `--soft-deleted` | FLAGS | Displays soft-deleted resources only. |
+| `gcloud storage objects describe` | `--decryption-keys=[DECRYPTION_KEY,...]` | ENCRYPTION FLAGS | A comma-separated list of customer-supplied encryption keys (RFC 4648 section 4 base64-encoded AES256 strings) that will be used to decrypt Cloud Storage objects. |
+| `gcloud storage objects list` | `URLS [URLS ...]` | POSITIONAL ARGUMENTS | Specifies URL of objects to list. |
+| `gcloud storage objects list` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage objects list` | `--exhaustive` | FLAGS | For features like soft delete, the API may return an empty list. |
+| `gcloud storage objects list` | `--fetch-encrypted-object-hashes` | FLAGS | API requests to the LIST endpoint do not fetch the hashes for encrypted objects by default. |
+| `gcloud storage objects list` | `--metadata-filter=METADATA_FILTER` | FLAGS | Server side filtering for objects. |
+| `gcloud storage objects list` | `--next-page-token=NEXT_PAGE_TOKEN` | FLAGS | Page token for resuming LIST calls. |
+| `gcloud storage objects list` | `--raw` | FLAGS | Shows metadata in the format returned by the API instead of standardizing it. |
+| `gcloud storage objects list` | `--soft-deleted` | FLAGS | Displays soft-deleted resources only. |
+| `gcloud storage objects list` | `--stat` | FLAGS | Emulates gsutil stat-style behavior. |
+| `gcloud storage objects list` | `--decryption-keys=[DECRYPTION_KEY,...]` | ENCRYPTION FLAGS | A comma-separated list of customer-supplied encryption keys (RFC 4648 section 4 base64-encoded AES256 strings) that will be used to decrypt Cloud Storage objects. |
+| `gcloud storage objects list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud storage objects list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud storage objects list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud storage objects list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud storage objects list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud storage objects update` | `[URL ...]` | POSITIONAL ARGUMENTS | Specifies URLs of objects to update. |
+| `gcloud storage objects update` | `--additional-headers=HEADER=VALUE` | FLAGS | Includes arbitrary headers in storage API calls. |
+| `gcloud storage objects update` | `--all-versions` | FLAGS | Perform the operation on all object versions. |
+| `gcloud storage objects update` | `--continue-on-error, -c` | FLAGS | If any operations are unsuccessful, the command will exit with a non-zero exit status after completing the remaining operations. |
+| `gcloud storage objects update` | `--[no-]event-based-hold` | FLAGS | Enables or disables an event-based hold on objects. |
+| `gcloud storage objects update` | `--read-paths-from-stdin, -I` | FLAGS | Read the list of objects to update from stdin. |
+| `gcloud storage objects update` | `--recursive, -R, -r` | FLAGS | Recursively update objects under any buckets or directories that match the URL expression. |
+| `gcloud storage objects update` | `--storage-class=STORAGE_CLASS, -s STORAGE_CLASS` | FLAGS | Specify the storage class of the object. |
+| `gcloud storage objects update` | `--[no-]temporary-hold` | FLAGS | Enables or disables a temporary hold on objects. |
+| `gcloud storage objects update` | `--acl-file=ACL_FILE` | FLAGS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud storage objects update` | `--add-acl-grant=[ACL_GRANT,...]` | FLAGS | Key-value pairs mirroring the JSON accepted by your cloud provider. |
+| `gcloud storage objects update` | `--canned-acl=PREDEFINED_ACL, --predefined-acl=PREDEFINED_ACL, -a PREDEFINED_ACL` | FLAGS | Applies predefined, or "canned," ACLs to a resource. |
+| `gcloud storage objects update` | `--[no-]preserve-acl, -p` | FLAGS | Preserves ACLs when copying in the cloud. |
+| `gcloud storage objects update` | `--remove-acl-grant=REMOVE_ACL_GRANT` | FLAGS | Key-value pairs mirroring the JSON accepted by your cloud provider. |
+| `gcloud storage objects update` | `--clear-encryption-key` | ENCRYPTION FLAGS | Clears the encryption key associated with an object. |
+| `gcloud storage objects update` | `--decryption-keys=[DECRYPTION_KEY,...]` | ENCRYPTION FLAGS | A comma-separated list of customer-supplied encryption keys (RFC 4648 section 4 base64-encoded AES256 strings) that will be used to decrypt Cloud Storage objects. |
+| `gcloud storage objects update` | `--encryption-key=ENCRYPTION_KEY` | ENCRYPTION FLAGS | The encryption key to use for encrypting target objects. |
+| `gcloud storage objects update` | `--cache-control=CACHE_CONTROL` | OBJECT METADATA FLAGS | How caches should handle requests and responses. |
+| `gcloud storage objects update` | `--clear-cache-control` | OBJECT METADATA FLAGS | Clears object cache control. |
+| `gcloud storage objects update` | `--clear-content-disposition` | OBJECT METADATA FLAGS | Clears object content disposition. |
+| `gcloud storage objects update` | `--clear-content-encoding` | OBJECT METADATA FLAGS | Clears content encoding. |
+| `gcloud storage objects update` | `--clear-content-language` | OBJECT METADATA FLAGS | Clears object content language. |
+| `gcloud storage objects update` | `--clear-content-type` | OBJECT METADATA FLAGS | Clears object content type. |
+| `gcloud storage objects update` | `--clear-custom-time` | OBJECT METADATA FLAGS | Clears object custom time. |
+| `gcloud storage objects update` | `--content-disposition=CONTENT_DISPOSITION` | OBJECT METADATA FLAGS | How content should be displayed. |
+| `gcloud storage objects update` | `--content-encoding=CONTENT_ENCODING` | OBJECT METADATA FLAGS | How content is encoded (e.g. gzip). |
+| `gcloud storage objects update` | `--content-language=CONTENT_LANGUAGE` | OBJECT METADATA FLAGS | Content's language (e.g. en signifies "English"). |
+| `gcloud storage objects update` | `--content-type=CONTENT_TYPE` | OBJECT METADATA FLAGS | Type of data contained in the object (e.g. text/html). |
+| `gcloud storage objects update` | `--custom-time=CUSTOM_TIME` | OBJECT METADATA FLAGS | Custom time for Cloud Storage objects in RFC 3339 format. |
+| `gcloud storage objects update` | `--clear-custom-contexts` | OBJECT METADATA FLAGS | Clears all custom contexts on objects. |
+| `gcloud storage objects update` | `--custom-contexts=[CUSTOM_CONTEXTS_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Sets custom contexts on objects. |
+| `gcloud storage objects update` | `--custom-contexts-file=CUSTOM_CONTEXTS_FILE` | OBJECT METADATA FLAGS | Path to a local JSON or YAML file containing custom contexts one wants to set on an object. |
+| `gcloud storage objects update` | `--remove-custom-contexts=[CUSTOM_CONTEXTS_KEYS,...]` | OBJECT METADATA FLAGS | Removes the custom contexts on the object, if an entry is not found, it would be ignored. |
+| `gcloud storage objects update` | `--update-custom-contexts=[CUSTOM_CONTEXTS_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Updates the custom contexts on the object, if an entry is found, it would be overwritten, otherwise the entry would be added. |
+| `gcloud storage objects update` | `--clear-custom-metadata` | OBJECT METADATA FLAGS | Clears all custom metadata on objects. |
+| `gcloud storage objects update` | `--custom-metadata=[CUSTOM_METADATA_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Sets custom metadata on objects. |
+| `gcloud storage objects update` | `--remove-custom-metadata=[METADATA_KEYS,...]` | OBJECT METADATA FLAGS | Removes individual custom metadata keys from objects. |
+| `gcloud storage objects update` | `--update-custom-metadata=[CUSTOM_METADATA_KEYS_AND_VALUES,...]` | OBJECT METADATA FLAGS | Adds or sets individual custom metadata key value pairs on objects. |
+| `gcloud storage objects update` | `--if-generation-match=GENERATION` | PRECONDITION FLAGS | Execute only if the generation matches the generation of the requested object. |
+| `gcloud storage objects update` | `--if-metageneration-match=METAGENERATION` | PRECONDITION FLAGS | Execute only if the metageneration matches the metageneration of the requested object. |
+| `gcloud storage objects update` | `--clear-retention` | RETENTION FLAGS | Clears object retention settings and unlocks the configuration. |
+| `gcloud storage objects update` | `--override-unlocked-retention` | RETENTION FLAGS | Needed for certain retention configuration modifications, such as clearing retention settings and reducing retention time. |
+| `gcloud storage objects update` | `--retain-until=DATETIME` | RETENTION FLAGS | Ensures the object is retained until the specified time in RFC 3339 format. |
+| `gcloud storage objects update` | `--retention-mode=RETENTION_MODE` | RETENTION FLAGS | Sets the object retention mode to either "Locked" or "Unlocked". |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `compose` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could run against the `core/project` property or a project you did not intend; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. A `gs://` URL names a bucket globally, so `--project` does not change which bucket or object a URL targets: before a change, confirm that the bucket belongs to the project you expect (for example with `gcloud storage buckets describe gs://BUCKET_NAME --format="value(project_number)"`) and check the URL itself.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `user-tim@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `user-tim@example.com` for `user-tim@gmail.com`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/objects (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
