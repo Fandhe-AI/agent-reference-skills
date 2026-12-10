@@ -1,6 +1,6 @@
 # Cypress Example
 
-OpenAPI 仕様から Cypress リクエスト定義を生成する設定例。1 つ目の config は型を `models.ts` の単一ファイルに、Cypress ヘルパーを tag ごとのフォルダーに出力し、2 つ目は group なしで別ディレクトリへ出力する。
+Example configuration that generates Cypress request definitions from an OpenAPI spec. The first config writes types to a single `models.ts` file and Cypress helpers to per-tag folders; the second writes to a separate directory without grouping.
 
 ## kubb.config.js
 
@@ -63,7 +63,7 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

@@ -1,14 +1,14 @@
 # plugin-ts: Customization
 
-生成される型をカスタマイズする。TypeScript の名前に prefix を付ける、schema 型の出力を変える、description を削除する。
+Customize the generated types: prefix TypeScript names, change how schema types are printed, and remove descriptions.
 
 ## Signature / Usage
 
-[TypeScript plugin の設定例](https://kubb.dev/extensions/kubb-labs/plugin-ts#example)から始め、その `pluginTs()` に以下を適用する。
+Start from the [TypeScript plugin example](https://kubb.dev/extensions/kubb-labs/plugin-ts#example) and apply the following to its `pluginTs()`.
 
 ### Prefix type names
 
-`resolver.name` を上書きし、プラグインの PascalCase ルールを保つため `resolverTs.name` を先に呼ぶ:
+Override `resolver.name`, calling `resolverTs.name` first to keep the plugin's PascalCase rule:
 
 ```typescript
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
@@ -34,11 +34,11 @@ After:
 export type ApiPet = { name: string }
 ```
 
-ファイル名は `resolver.file` も上書きしたときだけ変わる。すべての [resolver member](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members) は公式の options ページを参照。
+The file name changes only when you also override `resolver.file`. For all [resolver members](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members), see the official options page.
 
 ### Map schema types
 
-[printer handler](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#printer) を置き換える。各 handler は TypeScript の型を文字列で返す:
+Replace a [printer handler](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#printer). Each handler returns the TypeScript type as a string:
 
 ```typescript
 import { pluginTs } from '@kubb/plugin-ts'
@@ -75,7 +75,7 @@ export type Pet = {
 }
 ```
 
-schema ごとに専用の handler がある:
+Each schema has its own dedicated handler:
 
 | Schema                                  | Handler                               |
 | --------------------------------------- | ------------------------------------- |
@@ -86,7 +86,7 @@ schema ごとに専用の handler がある:
 
 ### Remove descriptions
 
-[macro](https://kubb.dev/docs/5.x/reference/plugin-options#macros) で schema の description を消す:
+Remove schema descriptions with a [macro](https://kubb.dev/docs/5.x/reference/plugin-options#macros):
 
 ```typescript
 import { pluginTs } from '@kubb/plugin-ts'
@@ -126,12 +126,12 @@ export type Pet = {
 
 ## Notes
 
-- OpenAPI ドキュメントは変わらない。同じ macro は `pluginZod` でも使える（例外あり。zod-customization の Remove descriptions を参照）
-- コンパイラーノードを返す handler は deprecated で次のメジャーで削除。それまでは `@kubb/parser-ts` と `typescript` 5 / 6（TypeScript 7 では `@typescript/typescript6`）が必要で、`@kubb/parser-ts` が無いとビルドはインストールを促すエラーで止まる
+- The OpenAPI document is unchanged. The same macro also works with `pluginZod` (with an exception; see Remove descriptions in zod-customization)
+- Handlers that return compiler nodes are deprecated and will be removed in the next major version. Until then they need `@kubb/parser-ts` and `typescript` 5 / 6 (`@typescript/typescript6` for TypeScript 7); without `@kubb/parser-ts` the build stops with an error prompting you to install it
 - Migration (5.11 → 5.20): `ast.defineMacro` from `kubb/kit` is now imported as `defineMacro`; printer handlers return type strings instead of `ts.factory` nodes
 - Migration (v5 → v6): `operations` now defaults to `'inline'`, so `@kubb/plugin-ts` writes only schema types; see [ts-migrate-to-v6](./ts-migrate-to-v6.md) (6.0.0 CHANGELOG)
 - Source inconsistency: the Remove descriptions "Before" example keeps `@type string` in the property comment, but the 6.0.0 CHANGELOG says property comments no longer end with `@type`. The example is kept as published
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization （`@kubb/plugin-ts@6.0.12`、kubb-labs/plugins タグ `@kubb/plugin-ts@6.0.12`、取得日 2026-12-10）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization (`@kubb/plugin-ts@6.0.12`, kubb-labs/plugins tag `@kubb/plugin-ts@6.0.12`, retrieved 2026-12-10)
 
 ## Related
 

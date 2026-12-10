@@ -1,6 +1,6 @@
 # plugin-swr: Keys
 
-生成された `useSWR` / `useSWRMutation` フックが渡す key を示す。SWR の `mutate` で再検証し、既定 key に独自の prefix を足す。
+Shows the keys passed by the generated `useSWR` / `useSWRMutation` hooks, how to revalidate with SWR's `mutate`, and how to add your own prefix to the default key.
 
 ## Signature / Usage
 
@@ -92,8 +92,8 @@ Next, [skip requests until ready](https://kubb.dev/extensions/kubb-labs/plugin-s
 
 ## Notes
 
-- 原文 WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys （`@kubb/plugin-swr@5.12.10`、kubb-labs/plugins タグ `@kubb/plugin-swr@5.12.10`、取得日 2026-12-10）
+- Original WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys (`@kubb/plugin-swr@5.12.10`, kubb-labs/plugins tag `@kubb/plugin-swr@5.12.10`, retrieved 2026-12-10)
 
 ## Related
 

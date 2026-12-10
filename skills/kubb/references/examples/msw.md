@@ -1,6 +1,6 @@
 # MSW Example
 
-OpenAPI 仕様から MSW（Mock Service Worker）ハンドラーと Faker モックを生成する設定例。
+Example configuration that generates MSW (Mock Service Worker) handlers and Faker mocks from an OpenAPI spec.
 
 ## kubb.config.js
 
@@ -62,7 +62,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

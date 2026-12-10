@@ -1,6 +1,6 @@
 # plugin-zod: Format mappings
 
-OpenAPI の type / format ごとに Kubb が書く Zod v4 の呼び出し（例: `format: uuid` → `z.uuid()`）と、`z.refine` チェックを追加するキーワードの一覧。Zod Mini 列は [`mini: true`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#mini) の出力。
+List of the Zod v4 calls Kubb writes for each OpenAPI type / format (e.g. `format: uuid` → `z.uuid()`) and the keywords that add `z.refine` checks. The Zod Mini column is the output of [`mini: true`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#mini).
 
 ## Signature / Usage
 
@@ -87,7 +87,7 @@ pluginZod({
 ## Notes
 
 - Docs change (5.9.1 → 5.14.0): `format: int64` / `uint64` is listed as `z.coerce.bigint().pipe(z.int64())` (the 5.9.1-era customization page listed `z.coerce.bigint()`); `format: byte` maps to `z.base64()` and only `binary` maps to `z.instanceof(Blob)`; `format: date-time` Zod Mini is `z.iso.datetime()` (the earlier page listed `z.string()`); `additionalProperties: false` is listed as `z.strictObject(shape)`; `int8` / `int16` / `uint8` / `uint16` are listed with `.min()` / `.max()` bounds; `minProperties` / `maxProperties` and `uniqueItems` are listed as `z.refine` checks; the `byte` change is in the 5.13.9 CHANGELOG, the other rows are read from the 5.14.0 docs without a CHANGELOG entry
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/format-mappings （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/format-mappings (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
 
 ## Related
 

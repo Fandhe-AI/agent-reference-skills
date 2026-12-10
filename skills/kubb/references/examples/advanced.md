@@ -1,6 +1,6 @@
 # Advanced Configuration Example
 
-複数プラグインを組み合わせた高度な設定例。Redoc、TypeScript 型、Zod スキーマ、React Query hooks、Axios クライアント、MCP サーバー、Faker モック、Cypress、MSW ハンドラーを同時に生成する。
+Advanced configuration example combining several plugins. Generates Redoc, TypeScript types, Zod schemas, React Query hooks, an Axios client, an MCP server, Faker mocks, Cypress, and MSW handlers together.
 
 ## kubb.config.ts
 
@@ -235,7 +235,7 @@ export default defineConfig({
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -267,7 +267,7 @@ export default defineConfig({
 }
 ```
 
-（`package.json` にはこのほか `@tanstack/vue-query` / `vue` / `solid-js` / `svelte` / `swr` / `@types/react` も列挙されているが、上の設定では使われない）
+(`package.json` also lists `@tanstack/vue-query` / `vue` / `solid-js` / `svelte` / `swr` / `@types/react`, but the configuration above does not use them.)
 
 ## Notes
 

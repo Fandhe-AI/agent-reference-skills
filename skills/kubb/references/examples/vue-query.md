@@ -1,6 +1,6 @@
 # Vue Query Example
 
-OpenAPI 仕様から Vue Query（TanStack Query）のヘルパーを生成する設定例。Fetch クライアント（`@kubb/plugin-fetch`）を `pluginVueQuery` が自動検出し、composables が生成関数を呼ぶ。
+Example configuration that generates Vue Query (TanStack Query) helpers from an OpenAPI spec. `pluginVueQuery` detects the Fetch client (`@kubb/plugin-fetch`) automatically, and the composables call the generated functions.
 
 ## kubb.config.ts
 
@@ -44,7 +44,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

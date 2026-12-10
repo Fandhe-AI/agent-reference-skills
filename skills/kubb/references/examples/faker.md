@@ -1,6 +1,6 @@
 # Faker Example
 
-OpenAPI 仕様から Faker.js モックデータのファクトリを生成する設定例（CommonJS の `kubb.config.cjs`、配列形式で 2 つの生成を定義）。
+Example configuration that generates Faker.js mock-data factories from an OpenAPI spec (CommonJS `kubb.config.cjs`, two generations defined as an array).
 
 ## kubb.config.cjs
 
@@ -96,7 +96,7 @@ module.exports = defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

@@ -1,6 +1,6 @@
 # plugin-zod: Customization
 
-生成される schema をカスタマイズする。inferred 型に prefix を付ける、Zod validator を変える、メタデータを削除する、カスタムのリクエスト型をエンコードする。
+Customize the generated schemas: prefix inferred types, change the Zod validator, remove metadata, and encode custom request types.
 
 ## Signature / Usage
 
@@ -178,8 +178,8 @@ For the handler context and how overrides compose with macros, see the [printer 
 - Migration (5.9 → 5.14): the new `meta` option chooses where a schema's `title`, `description`, `deprecated` and `examples` print (`'jsdoc'` by default, `'schema'` for Zod metadata, both, or `false`). The default prints them once as JSDoc, so generated schemas no longer carry a description at runtime: `schema.description`, `z.toJSONSchema()` and the tool input schemas of `@kubb/plugin-mcp` no longer see it. Set `meta: { description: ['jsdoc', 'schema'] }` or `meta: ['jsdoc', 'schema']` to keep them (5.14.0 CHANGELOG)
 - Retrieved from the tag, not the live site: on 2026-12-10 the kubb.dev `.md` twin of this page still lacked the `meta` example in Remove descriptions, which the `@kubb/plugin-zod@5.14.0` tag docs and 5.14.0 CHANGELOG have
 - Removed upstream (5.14.0): earlier docs also listed OpenAPI 3.1 `propertyNames` → `z.record` / `z.partialRecord`, `patternProperties` → `z.record(z.string().regex(...), valueSchema)`, and `additionalProperties` with fixed properties → `.catchall(valueSchema)`. the 5.14.0 docs mention only `propertyNames` on an object that also declares `properties` (zod-format-mappings); the other details are not re-verified against 5.14.0
-- 原文 IMPORTANT: With `inferred: true` instead of `'codec'`, a request type is the encoded string, not `Temporal.PlainTime`. Types from `pluginTs` describe the wire format.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
+- Original IMPORTANT: With `inferred: true` instead of `'codec'`, a request type is the encoded string, not `Temporal.PlainTime`. Types from `pluginTs` describe the wire format.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
 
 ## Related
 

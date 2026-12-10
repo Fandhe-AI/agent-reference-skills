@@ -1,6 +1,6 @@
 # plugin-vue-query: Query keys
 
-生成された Vue Query composable が使う query key を示す。それで cache を invalidate / 読み取りし、既定 key に独自の prefix を足す。ref / getter は key の中でそのまま保持される。
+Shows the query keys used by the generated Vue Query composables, how to invalidate and read the cache with them, and how to add your own prefix to the default key. Refs / getters are kept as-is inside the key.
 
 ## Signature / Usage
 
@@ -108,9 +108,9 @@ Next, [generate infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-v
 
 ## Notes
 
-- 原文 NOTE: `getQueryData` and `setQueryData` take the key array itself and do not unwrap getters. Pass plain values or refs to the key helper there.
-- 原文 WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys （`@kubb/plugin-vue-query@5.14.10`、kubb-labs/plugins タグ `@kubb/plugin-vue-query@5.14.10`、取得日 2026-12-10）
+- Original NOTE: `getQueryData` and `setQueryData` take the key array itself and do not unwrap getters. Pass plain values or refs to the key helper there.
+- Original WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys (`@kubb/plugin-vue-query@5.14.10`, kubb-labs/plugins tag `@kubb/plugin-vue-query@5.14.10`, retrieved 2026-12-10)
 
 ## Related
 

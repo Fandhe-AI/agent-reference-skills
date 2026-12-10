@@ -1,6 +1,6 @@
 # Simple Example
 
-OpenAPI 仕様から基本的なコードを単一ファイル出力で生成する設定例。Redoc ドキュメント、型、Fetch クライアント、React Query、Zod を 1 つの config にまとめる。
+Example configuration that generates basic code from an OpenAPI spec into single-file outputs. Combines Redoc documentation, types, a Fetch client, React Query, and Zod in one config.
 
 ## kubb.config.js
 
@@ -58,7 +58,7 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -80,7 +80,7 @@ export default defineConfig([
 }
 ```
 
-## 実行
+## Run
 
 ```bash
 npx kubb generate --config kubb.config.js

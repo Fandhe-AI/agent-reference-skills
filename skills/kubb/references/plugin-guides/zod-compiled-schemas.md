@@ -1,6 +1,6 @@
 # plugin-zod: Compiled schemas
 
-`compile` を設定すると生成 schema を `z.compile(...)` で包み、検証を高速化する。インタープリターのまま残る schema も示す。Zod 4.5 以降が必要。
+Set `compile` to wrap generated schemas in `z.compile(...)` to speed up validation. Also shows which schemas stay on the interpreter. Requires Zod 4.5 or later.
 
 ## Signature / Usage
 
@@ -44,7 +44,7 @@ For every option value, see [`compile`](https://kubb.dev/extensions/kubb-labs/pl
 
 ## Notes
 
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
 
 ## Related
 

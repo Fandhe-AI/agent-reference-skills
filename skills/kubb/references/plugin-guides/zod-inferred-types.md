@@ -1,6 +1,6 @@
 # plugin-zod: Inferred types
 
-`inferred` を設定すると各 Zod schema の隣に `z.infer` 型（codec では `z.input` / `z.output` 型）を export する。`@kubb/plugin-ts` を省ける。
+Set `inferred` to export a `z.infer` type next to each Zod schema (`z.input` / `z.output` types for codec). Lets you omit `@kubb/plugin-ts`.
 
 ## Signature / Usage
 
@@ -76,8 +76,8 @@ export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSc
 ## Notes
 
 - Retrieved from the tag, not the live site: on 2026-12-10 the kubb.dev `.md` twin of this page still showed the guard as `data is PetSchemaType`, while the `@kubb/plugin-zod@5.14.0` tag docs show `data is z.input<typeof petSchema>` (the 5.13.6 CHANGELOG narrows `is*` guards to `z.input`)
-- 原文 WARNING: With `'codec'`, set `validator: { request: 'zod', params: 'zod' }` in [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) or [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator). Without request validation, the client sends the domain value unencoded.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/inferred-types （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
+- Original WARNING: With `'codec'`, set `validator: { request: 'zod', params: 'zod' }` in [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) or [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator). Without request validation, the client sends the domain value unencoded.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/inferred-types (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
 
 ## Related
 

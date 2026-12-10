@@ -1,6 +1,6 @@
 # plugin-react-query: Infinite queries
 
-ページネーション付きエンドポイントに `useInfiniteQuery` フックを生成し、レスポンスから次のカーソルを読み、最後のページで止める。
+Generate a `useInfiniteQuery` hook for a paginated endpoint, read the next cursor from the response, and stop at the last page.
 
 ## Signature / Usage
 
@@ -89,8 +89,8 @@ Next, see every [`infinite` option](https://kubb.dev/extensions/kubb-labs/plugin
 
 ## Notes
 
-- `getNextPageParam` にはユーザー関数のソースがそのまま埋め込まれるため、config ファイル内の変数は使えない（本文の表のとおり）
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries （`@kubb/plugin-react-query@5.14.10`、kubb-labs/plugins タグ `@kubb/plugin-react-query@5.14.10`、取得日 2026-12-10）
+- The source of the user function is embedded as-is in `getNextPageParam`, so variables from the config file cannot be used (see the table in the body)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries (`@kubb/plugin-react-query@5.14.10`, kubb-labs/plugins tag `@kubb/plugin-react-query@5.14.10`, retrieved 2026-12-10)
 
 ## Related
 

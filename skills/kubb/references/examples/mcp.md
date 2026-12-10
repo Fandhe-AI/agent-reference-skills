@@ -1,6 +1,6 @@
 # MCP Example
 
-OpenAPI 仕様から MCP（Model Context Protocol）サーバーを生成する設定例。登録済みの Axios クライアントを `pluginMcp` が検出し、ハンドラーが生成済みの `<op>` 関数を呼ぶ。
+Example configuration that generates an MCP (Model Context Protocol) server from an OpenAPI spec. `pluginMcp` detects the registered Axios client, and the handlers call the generated `<op>` functions.
 
 ## kubb.config.ts
 
@@ -44,7 +44,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

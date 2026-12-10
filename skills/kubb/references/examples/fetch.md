@@ -1,6 +1,6 @@
 # Fetch Client Example
 
-OpenAPI 仕様から Fetch ベースのクライアントを `@kubb/plugin-fetch` で生成する設定例。
+Example configuration that generates a Fetch-based client from an OpenAPI spec with `@kubb/plugin-fetch`.
 
 ## kubb.config.ts
 
@@ -42,7 +42,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

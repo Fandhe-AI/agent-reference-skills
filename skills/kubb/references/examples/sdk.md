@@ -1,6 +1,6 @@
 # SDK (class-based client) Example
 
-OpenAPI 仕様からタグ単位でまとまった SDK クラス（`petStoreSDK`）を `@kubb/plugin-fetch` の `sdk` オプションで生成する設定例。
+Example configuration that generates a per-tag SDK class (`petStoreSDK`) from an OpenAPI spec with the `sdk` option of `@kubb/plugin-fetch`.
 
 ## kubb.config.ts
 
@@ -39,7 +39,7 @@ export default defineConfig({
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

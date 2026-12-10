@@ -1,6 +1,6 @@
 # plugin-msw: Mock API
 
-型付き MSW ハンドラーを生成し、テストまたはブラウザー worker に登録する。レスポンスボディは自前のテストデータか Faker のモックデータから取る。
+Generate typed MSW handlers and register them in tests or a browser worker. Response bodies come from your own test data or from Faker mock data.
 
 ## Signature / Usage
 
@@ -134,8 +134,8 @@ The handler returns passed `data` through `new HttpResponse(JSON.stringify(data)
 
 - Migration (5 → 6): plugin-msw 6 generates handlers for MSW 3 (`msw@^3.0.0`, imports `http`, `HttpResponse` and `HttpResponseResolver` from `msw/http`, returns `HttpResponse`); regenerate the handlers after upgrading. MSW 3 is ESM-only and requires Node.js 22 or later (6.0.0 CHANGELOG; see plugin-msw Notes)
 - A handler sends an `int64` (`bigint`) field as a JSON number, so `parser: 'faker'` works with the default `integerType` instead of throwing `Do not know how to serialize a BigInt` (6.2.1 CHANGELOG, #1457). The previous version of this page also said that a value outside the safe integer range throws; that sentence is not in the 6.4.4 docs and was not re-verified
-- 原文 TIP: For Node tests, set `baseURL` to the URL your client calls, so MSW matches absolute requests. In the browser, relative paths match the current origin.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api （`@kubb/plugin-msw@6.4.4`、kubb-labs/plugins タグ `@kubb/plugin-msw@6.4.4`、取得日 2026-12-10）
+- Original TIP: For Node tests, set `baseURL` to the URL your client calls, so MSW matches absolute requests. In the browser, relative paths match the current origin.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api (`@kubb/plugin-msw@6.4.4`, kubb-labs/plugins tag `@kubb/plugin-msw@6.4.4`, retrieved 2026-12-10)
 
 ## Related
 

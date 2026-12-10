@@ -1,6 +1,6 @@
 # React Query Example
 
-OpenAPI 仕様から React Query（TanStack Query）のヘルパーを生成する設定例。Fetch クライアント（`@kubb/plugin-fetch`）を `pluginReactQuery` が自動検出し、生成関数を呼ぶ。
+Example configuration that generates React Query (TanStack Query) helpers from an OpenAPI spec. `pluginReactQuery` detects the Fetch client (`@kubb/plugin-fetch`) automatically and calls the generated functions.
 
 ## kubb.config.ts
 
@@ -44,7 +44,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

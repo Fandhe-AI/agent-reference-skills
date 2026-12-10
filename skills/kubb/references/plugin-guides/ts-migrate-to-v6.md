@@ -1,6 +1,6 @@
 # plugin-ts: Migrate to v6
 
-`@kubb/plugin-ts` を v5 から v6 へ上げる。v6 は operation の型を types ファイルではなく、クライアント・フック・モックが使う場所に inline で書く。生成関数・フックを呼ぶだけのコードは再生成のみ。`AddPetResponses` や `GetPetByIdStatus200` のような operation 型を import しているコードは修正が要る。
+Upgrade `@kubb/plugin-ts` from v5 to v6. v6 writes operation types inline where clients, hooks, and mocks use them instead of in a types file. Code that only calls generated functions and hooks needs only regeneration. Code that imports operation types such as `AddPetResponses` or `GetPetByIdStatus200` needs changes.
 
 ## Signature / Usage
 
@@ -66,7 +66,7 @@ These compile without errors:
 
 - Requires `kubb` 5.27.1 or later (stated in the official upgrade steps).
 - Migration (v5 → v6): `operations` now defaults to `'inline'`; `@kubb/plugin-ts` writes only the schema types and clients, hooks, and mocks print operation types where they use them. To keep importing types such as `AddPetResponses`, set `pluginTs({ operations: 'export' })` (6.0.0 CHANGELOG). The 6.0.0 patch entries also require Kubb `^5.27.1`, drop `@example` of a whole schema from a type, drop the trailing `@type` from property comments, and alias a status code's response headers type to an earlier identical one (`ListPetsStatus429Headers = ListPetsStatus200Headers`)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/migrate-to-v6 （`@kubb/plugin-ts@6.0.12`、kubb-labs/plugins タグ `@kubb/plugin-ts@6.0.12`、取得日 2026-12-10）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/migrate-to-v6 (`@kubb/plugin-ts@6.0.12`, kubb-labs/plugins tag `@kubb/plugin-ts@6.0.12`, retrieved 2026-12-10)
 
 ## Related
 

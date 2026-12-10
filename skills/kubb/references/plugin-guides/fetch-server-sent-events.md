@@ -1,6 +1,6 @@
 # plugin-fetch: Server-sent events
 
-生成された Fetch クライアントで型付き server-sent events と JSON Lines を扱う。停止・再開・ストリームのエラー処理。item の型は OpenAPI ドキュメントから取られ、`.kubb/sse.ts` が WHATWG event stream 仕様どおりにパースする。
+Handle typed server-sent events and JSON Lines with the generated Fetch client, including stopping, resuming, and stream error handling. Item types come from the OpenAPI document, and `.kubb/sse.ts` parses the stream according to the WHATWG event stream specification.
 
 ## Signature / Usage
 
@@ -312,13 +312,13 @@ In a response interceptor on a stream call, `data` in the `DecodedResponse` is t
 
 ## Notes
 
-- JSON Lines（`application/jsonl` / `application/x-ndjson` / `application/json-seq`）は 6.0 で追加。クエリ系プラグインと `@kubb/plugin-mcp` は event stream と同様に JSON Lines operation のフックを生成しない
+- JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. Like event streams, the query plugins and `@kubb/plugin-mcp` do not generate hooks for JSON Lines operations
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'` (in v5 it returned a plain `StreamResult`); a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)
 - Migration (5.12 → 5.13): a successful stream call with a body that is not a stream, such as a JSON body, throws a `TypeError` with the body as its `cause`, and an event the server ends without a blank line is dropped, as browser `EventSource` does, so end every event with a blank line (migrate-to-v6, "From 5.12 or earlier")
 - Docs change (6.0.1 → 6.8.4): the resume example now assigns `lastEventId = result.lastEventId` directly and explains that an empty `id:` clears it (the 6.0.1 example used `result.lastEventId || lastEventId`); `retry` is documented in the configure-requests guide (at the `@kubb/plugin-fetch@6.8.4` tag the guides directory has `configure-requests.md` and no authentication / base-url / interceptors files)
 - Types and options named on this page (`StreamOptions`, `StreamResult`, `StreamResultWithHeaders`, `UnwrappedStreamResult`, `TypedEvent`, `ServerSentEvent`, `terminator`, `transform`, `maxEventSize`, `eventShape`, `rawData`, `onValidationError`, `parseEventStream`, `parseJsonLines`) were checked against the `@kubb/plugin-client@6.7.11` templates (`templates/types.ts`, `templates/sse.ts`); `maxEventSize` defaults to `16 * 1024 * 1024` there
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/server-sent-events （`@kubb/plugin-fetch@6.8.4`、kubb-labs/plugins タグ `@kubb/plugin-fetch@6.8.4`、取得日 2026-12-10）
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/server-sent-events (`@kubb/plugin-fetch@6.8.4`, kubb-labs/plugins tag `@kubb/plugin-fetch@6.8.4`, retrieved 2026-12-10)
 
 ## Related
 

@@ -1,6 +1,6 @@
 # SWR Example
 
-OpenAPI 仕様から SWR hooks（`useSWR` / `useSWRMutation`）を生成する設定例。Fetch クライアント（`@kubb/plugin-fetch`）を `pluginSwr` が自動検出し、生成関数を呼ぶ。
+Example configuration that generates SWR hooks (`useSWR` / `useSWRMutation`) from an OpenAPI spec. `pluginSwr` detects the Fetch client (`@kubb/plugin-fetch`) automatically and calls the generated functions.
 
 ## kubb.config.ts
 
@@ -44,7 +44,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

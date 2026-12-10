@@ -1,6 +1,6 @@
 # plugin-zod: Coercion
 
-`coercion` を設定すると、フォームデータやクエリ文字列を Zod が検証する前に `z.coerce` で変換する。どのキーがどの format チェックを無効にするかも示す。
+Set `coercion` to convert form data and query strings with `z.coerce` before Zod validates them. Also shows which keys turn off which format checks.
 
 ## Signature / Usage
 
@@ -57,8 +57,8 @@ limit: z.coerce.number().int().optional(),
 
 ## Notes
 
-- 原文 NOTE: With `compile`, coerced fields run on Zod's interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas#coerced-and-int64-fields).
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion （`@kubb/plugin-zod@5.14.0`、kubb-labs/plugins タグ `@kubb/plugin-zod@5.14.0`、取得日 2026-12-10）
+- Original NOTE: With `compile`, coerced fields run on Zod's interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas#coerced-and-int64-fields).
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
 
 ## Related
 

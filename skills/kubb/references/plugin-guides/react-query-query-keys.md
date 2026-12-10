@@ -1,6 +1,6 @@
 # plugin-react-query: Query keys
 
-生成された React Query フックが使う query key を示す。それで cache を invalidate / 読み取りし、既定 key に独自の prefix を足す。
+Shows the query keys used by the generated React Query hooks, how to invalidate and read the cache with them, and how to add your own prefix to the default key.
 
 ## Signature / Usage
 
@@ -102,8 +102,8 @@ Next, [generate infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-r
 
 ## Notes
 
-- 原文 WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys （`@kubb/plugin-react-query@5.14.10`、kubb-labs/plugins タグ `@kubb/plugin-react-query@5.14.10`、取得日 2026-12-10）
+- Original WARNING: Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys (`@kubb/plugin-react-query@5.14.10`, kubb-labs/plugins tag `@kubb/plugin-react-query@5.14.10`, retrieved 2026-12-10)
 
 ## Related
 

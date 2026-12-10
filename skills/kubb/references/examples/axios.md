@@ -1,6 +1,6 @@
 # Axios Client Example
 
-OpenAPI 仕様から Axios ベースのクライアントを `@kubb/plugin-axios` で生成する設定例。
+Example configuration that generates an Axios-based client from an OpenAPI spec with `@kubb/plugin-axios`.
 
 ## kubb.config.ts
 
@@ -45,7 +45,7 @@ export default defineConfig(() => {
 })
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {

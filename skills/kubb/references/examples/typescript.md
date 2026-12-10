@@ -1,6 +1,6 @@
 # TypeScript Example
 
-OpenAPI 仕様から TypeScript 型を生成する設定例。複数の enum スタイル・optional の表記・出力形式（単一ファイル / ディレクトリ / tag グループ）を、配列形式の config で 1 エントリずつ示す。
+Example configuration that generates TypeScript types from an OpenAPI spec. An array config shows, one entry each, several enum styles, optional notations, and output layouts (single file / directory / tag group).
 
 ## kubb.config.ts
 
@@ -213,7 +213,7 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
@@ -229,16 +229,16 @@ export default defineConfig([
 }
 ```
 
-## enum.type の比較
+## Comparison of enum.type
 
-| 設定 | 出力 |
+| Setting | Output |
 |------|------|
-| `{ type: 'enum' }` | TypeScript `enum`（ランタイムコードあり） |
-| `{ type: 'asConst' }`（既定） | `as const` オブジェクト + 値のユニオン型（`*Key`） |
-| `{ type: 'asConst', constCasing: 'pascalCase' }` | const 名が PascalCase |
-| `{ type: 'constEnum' }` | `const enum`（`--isolatedModules` とは非互換） |
-| `{ type: 'literal' }` | 名前付きユニオン型（ランタイム値なし） |
-| `{ type: 'inlineLiteral' }` | `literal` と同じユニオンを各使用箇所へ inline |
+| `{ type: 'enum' }` | TypeScript `enum` (emits runtime code) |
+| `{ type: 'asConst' }` (default) | `as const` object plus a union of its values (`*Key`) |
+| `{ type: 'asConst', constCasing: 'pascalCase' }` | const name in PascalCase |
+| `{ type: 'constEnum' }` | `const enum` (incompatible with `--isolatedModules`) |
+| `{ type: 'literal' }` | named union type (no runtime value) |
+| `{ type: 'inlineLiteral' }` | the same union as `literal`, inlined at each use site |
 
 ## Notes
 

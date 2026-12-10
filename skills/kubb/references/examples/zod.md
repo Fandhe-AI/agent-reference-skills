@@ -1,6 +1,6 @@
 # Zod Example
 
-OpenAPI 仕様から Zod バリデーションスキーマを生成する設定例。通常の Zod、Zod Mini（`mini: true`）、ユニオン + readOnly の 3 つの生成を配列形式で定義する。
+Example configuration that generates Zod validation schemas from an OpenAPI spec. Defines three generations as an array: plain Zod, Zod Mini (`mini: true`), and union + readOnly.
 
 ## kubb.config.js
 
@@ -79,7 +79,7 @@ export default defineConfig([
 ])
 ```
 
-## 依存関係
+## Dependencies
 
 ```json
 {
