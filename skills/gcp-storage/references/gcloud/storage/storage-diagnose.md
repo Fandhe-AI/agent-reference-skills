@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage diagnose
 
+Adapted (not in the official docs): in this help text, the `diagnose` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage diagnose - diagnose Google Cloud Storage
@@ -50,25 +52,29 @@ EXAMPLES
     The following command runs the default diagnostic tests on my-bucket
     bucket:
 
-        $ gcloud storage diagnose gs://my-bucket
+        $ gcloud storage diagnose gs://my-bucket \
+            --project=PROJECT_ID
 
     The following command runs only UPLOAD_THROUGHPUT and DOWNLOAD_THROUGHPUT
     diagnostic tests:
 
         $ gcloud storage diagnose gs://my-bucket \
-            --test-type=UPLOAD_THROUGHPUT,DOWNLOAD_THROUGHPUT
+            --test-type=UPLOAD_THROUGHPUT,DOWNLOAD_THROUGHPUT \
+            --project=PROJECT_ID
 
     The following command runs the diagnostic tests using 10 objects of 1MiB
     size each with 10 threads and 10 processes at max:
 
         $ gcloud storage diagnose gs://my-bucket --no-of-objects=10 \
-            --object-size=1MiB --process-count=10 --thread-count=10
+            --object-size=1MiB --process-count=10 --thread-count=10 \
+            --project=PROJECT_ID
 
     The following command can be used to bundle and export the diagnostic
     information to a user defined PATH destination:
 
         $ gcloud storage diagnose gs://my-bucket --export \
-            --destination=<PATH>
+            --destination=<PATH> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      URL
@@ -197,11 +203,13 @@ gcloud storage diagnose gs://my-bucket \
     --object-count=10 \
     --object-size=1MiB \
     --process-count=10 \
-    --thread-count=10
+    --thread-count=10 \
+    --project=PROJECT_ID
 
 gcloud storage diagnose gs://my-bucket \
     --export \
-    --destination=DESTINATION_DIR
+    --destination=DESTINATION_DIR \
+    --project=PROJECT_ID
 ```
 
 ### gcloud alpha storage diagnose
@@ -221,14 +229,33 @@ SYNOPSIS
         [--export : --destination=DESTINATION] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud storage diagnose` | `URL` | POSITIONAL ARGUMENTS | Bucket URL to use for the diagnostic tests. |
+| `gcloud storage diagnose` | `--test-type=[TEST_TYPES,...]` | FLAGS | Tests to run as part of this diagnosis. |
+| `gcloud storage diagnose` | `--download-type=DOWNLOAD_TYPE` | FLAGS | Download strategy to use for the DOWNLOAD\_THROUGHPUT diagnostic test. Default: \<DownloadType.FILE: 'FILE'\>. |
+| `gcloud storage diagnose` | `--logs-path=LOGS_PATH` | FLAGS | If the diagnostic supports writing logs, write the logs to this file location. |
+| `gcloud storage diagnose` | `--upload-type=UPLOAD_TYPE` | FLAGS | Upload strategy to use for the UPLOAD\_THROUGHPUT diagnostic test. Default: \<UploadType.FILE: 'FILE'\>. |
+| `gcloud storage diagnose` | `--process-count=PROCESS_COUNT` | FLAGS | Number of processes at max to use for each diagnostic test. |
+| `gcloud storage diagnose` | `--thread-count=THREAD_COUNT` | FLAGS | Number of threads at max to use for each diagnostic test. |
+| `gcloud storage diagnose` | `--object-count=OBJECT_COUNT` | FLAGS | Number of objects to use for each diagnostic test. |
+| `gcloud storage diagnose` | `--object-size=OBJECT_SIZE` | FLAGS | Object size to use for the diagnostic tests. |
+| `gcloud storage diagnose` | `--object-sizes=[OBJECT_SIZES,...]` | FLAGS | List of object sizes to use for the tests. |
+| `gcloud storage diagnose` | `--export` | FLAGS | Generate and export a diagnostic bundle. |
+| `gcloud storage diagnose` | `--destination=DESTINATION` | FLAGS | Destination file path where the diagnostic bundle will be exported. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `diagnose` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--test-type` description swaps the two throughput tests: it says `DOWNLOAD_THROUGHPUT` uploads objects and `UPLOAD_THROUGHPUT` downloads objects; in gcloud 593.0.0 `DOWNLOAD_THROUGHPUT` runs the download throughput diagnostic (configured with `--download-type`) and `UPLOAD_THROUGHPUT` the upload throughput diagnostic (configured with `--upload-type`), as the flag descriptions on this page say.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes `--no-of-objects=10`, which is not a flag (gcloud 593.0.0 rejects it as an unrecognized argument); the SYNOPSIS flag is `--object-count`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the export example passes `--destination=<PATH>`, a shell redirection when pasted; the runnable form uses `--destination=DESTINATION_DIR`, which must be an existing directory although the flag description says "Destination file path" (gcloud 593.0.0 checks that the path is a directory and otherwise fails with "Invalid destination path").
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example passes `--no-of-objects=10`, which is not a flag (gcloud 593.0.0 rejects it as an unrecognized argument); the SYNOPSIS flag is `--object-count`.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the export example passes `--destination=<PATH>`, a shell redirection when pasted; the runnable form uses `--destination=DESTINATION_DIR`, which must be an existing directory although the flag description says "Destination file path" (gcloud 593.0.0 checks that the path is a directory and otherwise fails with "Invalid destination path").
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/diagnose (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
