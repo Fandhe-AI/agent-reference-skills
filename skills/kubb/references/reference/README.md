@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Configuration (kubb.config.ts) | `kubb.config.ts` は Kubb の実行を制御する（読む spec・書き込み先・実行する plugin）。`defineConfig`… | [configuration.md](./configuration.md) |
-| Deprecations | Kubb v6 で削除される v5 の API 一覧。いずれも v5 では動作する… | [deprecations.md](./deprecations.md) |
+| Deprecations | Kubb v6 で削除される v5 の API 一覧。大半は警告のみで動作するが、`@kubb/core` から `@kubb/kit` へ移った helper は旧名で `KUBB_MOVED_TO_KIT` により失敗する… | [deprecations.md](./deprecations.md) |
 | Diagnostics | ビルド失敗時に Kubb が表示する診断メッセージの仕様（docs 5.x…） | [diagnostics.md](./diagnostics.md) |
 | GitHub Action (inputs / outputs) | `kubb-labs/action@v0` は `kubb studio build` で Studio build を公開し、結果を pull request に書く action… | [github-actions.md](./github-actions.md) |
 | JSX renderer | `kubb/jsx` は `@kubb/renderer-jsx` を背景とする JSX ベースの renderer。`kubb/kit` の… | [jsx.md](./jsx.md) |
