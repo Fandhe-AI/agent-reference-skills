@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/webhooks / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/webhooks / last verified: 2026-12-10 -->
 
 # Subscribe to webhooks
 
@@ -86,6 +86,8 @@ Parse the body, switch on `data.type`, and fetch the resource by `data.id`. Retu
 ## Notes
 
 - Managed Agents API requests require the `managed-agents-2026-04-01` beta header, except memory store endpoints (`agent-memory-2026-07-22`).
+
+- With async tools, a call can wait for your answer while the session stays `running`, and `session.status_idled` might not fire for it; answer tool calls as they arrive on the event stream (see `../sessions/async-tools-run.md`).
 
 ## Related
 

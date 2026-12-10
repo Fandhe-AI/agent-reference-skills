@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-12-10 -->
 
 # Start a session
 
@@ -56,6 +56,8 @@ Pass the optional `budget` object at creation to cap what a session can spend. A
 - Overrides in `agent` (`type: "agent_with_overrides"`) never merge with the agent's stored config — a `tools` override must list every tool the session should have. `model` can never be cleared (`null` returns 400); clearing `tools` fails if effective `skills` is non-empty (skills require the `read` tool).
 - `vault_ids` supplies MCP OAuth/bearer credentials matched by `mcp_server_url`; see `vaults.md`.
 - A session's `initial_events` accept only `user.message` and `user.define_outcome`; unlike `initial_events` on a scheduled deployment, they don't accept `system.message`. Send `system.message` afterwards with the events endpoint.
+
+- Async tools (beta): set `async_tools` to `{"type": "enabled"}` when you create the session so the agent keeps working and responds to messages while its tool calls run; they change how your client answers tool calls, so read `async-tools.md` first. Defaults to disabled; creation fails if the model does not support them.
 
 ## Related
 

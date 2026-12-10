@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/agent-setup / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/agent-setup / last verified: 2026-12-10 -->
 
 # Define your agent
 
@@ -64,7 +64,8 @@ updated_agent = client.beta.agents.update(
 - `version` is optional, must be ≥1 when supplied. Supplying it returns 409 on mismatch (optimistic concurrency); omitting it applies unconditionally (last write wins).
 - Omitted fields are preserved; only include fields you want to change.
 - Scalar fields (`model`, `system`, `name`, `description`) are replaced. `system`/`description` can be cleared with `null`; `model`/`name` cannot.
-- Within a `model` object you supply, `effort` is the sole exception: if `id` is unchanged, omitting `effort` leaves the stored effort unchanged; changing `id` resets an omitted `effort` to the new model's default. Other `model` fields are replaced along with the object: supplying `model` without `inference_geo` clears the agent's inference geo pin.- Array fields (`tools`, `mcp_servers`, `skills`) are fully replaced; pass `null` or `[]` to clear.
+- Within a `model` object you supply, `effort` is the sole exception: if `id` is unchanged, omitting `effort` leaves the stored effort unchanged; changing `id` resets an omitted `effort` to the new model's default. Other `model` fields are replaced along with the object: supplying `model` without `inference_geo` clears the agent's inference geo pin.
+- Array fields (`tools`, `mcp_servers`, `skills`) are fully replaced; pass `null` or `[]` to clear. When you update an agent or session, include each custom tool's `permission_policy`, or the policy goes back to `always_allow`; if you send back tools that you read, check that the request still includes that field.
 - `multiagent` is merged into the stored block level by level when the update keeps the `multiagent_20261001` type (an omitted setting keeps its stored value; a sent `predefined_agents` list replaces the stored list; inside the block `null` resets a setting to its default, so `workflows: null` turns dynamic workflows on). Any other update that sends `multiagent` (for example one using the `coordinator` type) replaces the stored block as a whole, and omitted settings take their defaults. Pass `"multiagent": null` to clear the whole block.
 - `metadata` is merged at the key level; set a key to `null` to delete it.
 - No-op updates create no new version.
@@ -81,6 +82,8 @@ updated_agent = client.beta.agents.update(
 ## Notes
 
 - The `agent_toolset_20260401` tool's `default_config.permission_policy` defaults to `always_allow` unless configured otherwise.
+- Fast mode on Claude Opus 4.8 was removed on 2026-11-30 (release notes): an agent that sets `speed: "fast"` on `claude-opus-4-8` must be updated with a `model` object that leaves out `speed` and repeats the settings to keep (the update creates a new agent version; `model` is replaced as a whole). To keep fast mode, move to Claude Opus 5.5. Then follow "When a model is retired" in `migration.md` to use the new version.
+- Source: https://platform.claude.com/docs/en/managed-agents/agent-setup.md and https://platform.claude.com/docs/en/release-notes/overview.md (fetched 2026-12-10).
 
 ## Related
 

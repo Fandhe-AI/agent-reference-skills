@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-12-10 -->
 
 # Agents API
 
@@ -56,11 +56,13 @@ curl https://api.anthropic.com/v1/agents \
 |------|------------|-------------|
 | `agent_toolset_20260401` | `configs[]: {name: "bash"\|"edit"\|"read"\|"write"\|"glob"\|"grep"\|"web_fetch"\|"web_search", enabled?, permission_policy?}`, `default_config: {enabled?, permission_policy?}` | Built-in agent tools. |
 | `mcp_toolset` | `mcp_server_name`, `configs[]: {name, enabled?, permission_policy?}`, `default_config: {enabled?, permission_policy?}` | Tools sourced from an entry in `mcp_servers`. |
-| `custom` | `name`, `description`, `input_schema: {type:"object", properties?, required?}` | Client-executed tool; emits `agent.custom_tool_use` event, session idles until `user.custom_tool_result`. |
+| `custom` | `name`, `description`, `input_schema: {type:"object", properties?, required?}`, `permission_policy?` (`always_allow` default \| `always_ask` \| `auto`) | Client-executed tool; emits `agent.custom_tool_use` event, session idles until `user.custom_tool_result`. |
 
 `permission_policy` is `{type:"always_allow"}`, `{type:"always_ask"}`, or `{type:"auto"}` (the server judges each call: allow when judged safe, deny when judged high-risk, ask when it cannot reach a judgement).
 
 `agent_toolset_20260401` `configs[]` entries for `web_fetch` and `web_search` also accept `allowed_domains` / `blocked_domains` (arrays of plain hostnames, at most 64 entries each; an empty list is rejected, omit the field instead; the two cannot be combined). `web_fetch` matches the URL host or a subdomain; `web_search` entries may carry an optional path suffix.
+
+`web_fetch` configs also accept `url_sources` (API reference; no guide page): `{user_input?: "all"|"none", server_tool_results?: {type: "all"|"none"|"only"|"except", tools?: [{type:"tool_reference", name}]}, client_tool_results?: same shape}` — which sources may contribute URLs to fetch. `"all"` / `"none"` strings are shorthand for `{type}`. In `server_tool_results` each name must be `web_search` or `web_fetch`; `only` / `except` lists take 1–128 entries with distinct names (an empty list is rejected). Null / unset allows every source.
 
 ### `model` object (`BetaManagedAgentsModelConfigParams`)
 
@@ -113,6 +115,7 @@ List endpoints wrap this in `{data: array<Agent>, next_page: optional string}`.
 
 - Beta; requires header `anthropic-beta: managed-agents-2026-04-01` (or a superset beta list) on every request.
 - `multiagent` depth is limited to 1: an agent cannot reference another agent that itself has `multiagent` set.
+- `execution_identity` (optional on create; always present in responses): `{type:"service_account"}` (default; also when omitted or null) or `{type:"aws_role", role_arn}` (IAM role ARN, at most 2048 characters).
 - Custom tool names cannot use the reserved `mcp__` or `ant__` prefixes (or match a built-in tool such as `bash`); an update to an agent that already has such a tool fails with 400 until `tools` is sent without that name.
 - Update endpoint uses POST (not PATCH); omitted fields are preserved, `null`/empty values clear clearable fields, `name` and `model` cannot be cleared.
 - The 256 limit is counted differently across sources: this API reference says "256 tools across all toolsets", while the self-hosted custom tools guide says 256 entries in the `tools` array with the built-in toolset counting as one entry. Not settled by the sources; near the limit, stay within 256 under the stricter reading (total tools after expansion). See `../environments/self-hosted-sandboxes-custom-tools.md`.
