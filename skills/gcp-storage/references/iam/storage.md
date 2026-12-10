@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/storage
 
 ## Signature / Usage
 
-Predefined roles of `storage` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `storage` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `storage.*` namespace). Roles can also include permissions of other services (for example `cloudaicompanion.instances.completeTask` in `roles/storage.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
@@ -117,18 +117,21 @@ Predefined roles of `storage` (role ID, description, included permissions) and, 
 
 #### GCS Malware Scanner Service Agent (`roles/storage.malwareScannerServiceAgent`)
 
-- Gives Google Cloud Storage Malware Scanner Service Agent access to read object contents and write scan verdicts to object contexts. > \[!WARNING\] > \*\*Warning:\*\* Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
+- Gives Google Cloud Storage Malware Scanner Service Agent access to read object contents and write scan verdicts to object contexts.
+- **Warning:** Do not grant service agent roles to any principals except service agents (https://docs.cloud.google.com/iam/docs/service-agents).
 - Permissions (4): `storage.objects.createContext`, `storage.objects.get`, `storage.objects.update`, `storage.objects.updateContext`
 
-### Example: grant a role
+### Example: inspect a role
 
-Generated example (not in the official docs) granting the first role on this page at its lowest-level resource (Bucket):
+Generated example (not in the official docs) describing the first role on this page; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
-  --member="user:EMAIL_ADDRESS" \
-  --role="roles/storage.admin"
+gcloud iam roles describe roles/storage.admin
 ```
+
+This page gives no grant command: choose the least-privileged role that covers the task, and grant it at the resource listed in that role's "Lowest-level resources where you can grant this role" field (Managed folder, Bucket, or Project). The binding command depends on that resource: for example `gcloud storage buckets add-iam-policy-binding` for a Bucket, while a role grantable only on the Project (such as `roles/storage.hmacKeyAdmin` or `roles/storage.expressModeUserAccess`) cannot be granted with it. To check whether a role can be granted on a specific resource narrower than the project, list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).
+
+## Options / Props
 
 ### Permissions and the roles that contain them
 
