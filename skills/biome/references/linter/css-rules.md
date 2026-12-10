@@ -68,7 +68,7 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 | noExcessiveSelectorComplexity | — | Limit selector complexity and disallow specified parts |
 | noInvalidPropertyInitValue | — | `@property` の `initial-value` が `syntax` に合致するか検査 |
 | noMissingScssInterpolation | — | Disallow using Sass variables and function calls in custom property values without `#{}` interpolation |
-| noPseudoElementInFunctionalPseudoClass | — | `:is()` / `:where()` / `:not()` / `:has()` Disallow pseudo-elements inside |
+| noPseudoElementInFunctionalPseudoClass | — | Disallow pseudo-elements inside `:is()` / `:where()` / `:not()` / `:has()` |
 | noScssDeprecatedColorFunctions | — | Disallow deprecated Sass functions that read a single color channel |
 | noScssNullComparison | — | Disallow comparing values to `null` in Sass `@if` conditions |
 | noSelfNestedLayer | — | Disallow nesting a layer inside a cascade layer of the same name |

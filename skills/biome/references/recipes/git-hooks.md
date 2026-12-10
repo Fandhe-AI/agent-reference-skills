@@ -24,13 +24,13 @@ npx @biomejs/biome check --staged --files-ignore-unknown=true --no-errors-on-unm
 
 To also apply safe fixes and stage them (if a staged file has unstaged changes, `git update-index --again` would stage them too, so the hook fails in that case):
 
-Adapted (not in the official docs): the official hook checks `'^MM'`, which misses staged-then-edited added or renamed files (`AM`, `RM`); the pattern is widened to any staged status with a worktree change.
+Adapted (not in the official docs): the official hook checks `'^MM'`, which misses staged-then-edited added or renamed files (`AM`, `RM`); the pattern is widened to any staged status (including type changes, `T`) combined with any worktree change.
 
 ```shell
 #!/bin/sh
 set -eu
 
-if git status --short | grep --quiet '^[MARC][MD]'; then
+if git status --short | grep --quiet '^[^ ?!][^ ]'; then
   printf '%s\n' "ERROR: Some staged files have unstaged changes" >&2
   exit 1;
 fi
@@ -167,7 +167,7 @@ repos:
 
 ## Notes
 
-- Adapted from the official docs: the official hook detects unstaged changes with `grep --quiet '^MM'`, which does not match `AM` / `RM` (added or renamed, then edited). The example uses `'^[MARC][MD]'` so that `git update-index --again` never stages unrelated edits.
+- Adapted from the official docs: the official hook detects unstaged changes with `grep --quiet '^MM'`, which does not match `AM` / `RM` (added or renamed, then edited). The example uses `'^[^ ?!][^ ]'` (first column: any staged status; second column: any worktree change, including `MT`) so that `git update-index --again` never stages unrelated edits.
 - If raw ANSI escapes appear in the terminal with Lefthook older than `v2.1.6`, upgrade Lefthook, adjust its color settings, set `NO_COLOR`, or pass `--colors=off` to Biome
 - Confirmed that the GitHub tag for `rev: "v2.6.10"` (`biomejs/pre-commit`) exists. `additional_dependencies`, used in the old example, is not used on the 2.6 official page
 - Source: https://biomejs.dev/configuration/integrate-with-vcs/#run-biome-in-git-hooks (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
