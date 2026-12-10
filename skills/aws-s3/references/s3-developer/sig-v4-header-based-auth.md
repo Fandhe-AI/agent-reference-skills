@@ -193,7 +193,7 @@ Hex(SHA256Hash({{<CanonicalRequest>}}))
 
 The constant string `AWS4-HMAC-SHA256` specifies the hash algorithm that you are using, HMAC-SHA256. The `timeStamp` is the current UTC time in ISO 8601 format (for example, `20130524T000000Z`). 
 
-`Scope` binds the resulting signature to a specific date, an AWS Region, and a service. Thus, your resulting signature will work only in the specific Region and for a specific service. The signature is valid for seven days after the specified date.
+`Scope` binds the resulting signature to a specific date, an AWS Region, and a service. Thus, your resulting signature will work only in the specific Region and for a specific service.
 
 ```xml
 date.Format({{<YYYYMMDD>}}) + "/" + {{<region>}} + "/" + {{<service>}} + "/aws4_request"
@@ -546,7 +546,7 @@ AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_requ
 - The diagram referenced by "The following diagram illustrates the process, including the various components of the string to sign" is not reproduced.
 - Adapted (not in the official docs): blank lines inside code blocks that held only 6 spaces in the source were emptied so that the quoted canonical requests can reproduce the published hashes (content otherwise unchanged).
 - Adapted (not in the official docs): the request lines `PUT test$file.text`, `GET ?lifecycle` and `GET ?max-keys=2&prefix=J` in the examples were given the leading `/` of the request path (the canonical request of each example already starts with `/`).
-- Source inconsistency: the source says "Some use cases can process signature keys for up to 7 days."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html (retrieved 2026-12-02) states that "The signed portions (using AWS Signatures) of requests are valid within 15 minutes of the timestamp in the request." The 7-day limit applies to presigned URLs (see sigv4-query-string-auth.md), not to a signature sent in the `Authorization` header.
+- Omitted: the sentence "The signature is valid for seven days after the specified date." after "Thus, your resulting signature will work only in the specific Region and for a specific service.", because https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html (retrieved 2026-12-02) states that "The signed portions (using AWS Signatures) of requests are valid within 15 minutes of the timestamp in the request."
 
 ## Related
 

@@ -21,7 +21,6 @@ The following table describes response headers that are common to most Amazon S3
 
 |  Name  |  Description  | 
 | --- | --- | 
-| Access-Control-Allow-Credentials | A Boolean that determines if the server allows CORS requests to contain credentials. If the `Access-Control-Allow-Origin` request header is set to `'*'` then the `Access-Control-Allow-Credentials` response header will be omitted, else it is set to `true` when CORS evaluation is successful. <br />Type: Boolean<br />Default: None | 
 | Access-Control-Allow-Headers  | A list of HTTP headers allowed for your CORS requests. The `Access-Control-Allow-Headers` response header is returned for successful CORS evaluations and explicitly specifies all allowed `Access-Control-Request-Headers`. <br />Type: String<br />Default: None | 
 | Access-Control-Allow-Methods | A list that specifies which HTTP methods are allowed. Amazon S3 will only allow CORS requests from allowed CORS methods when the CORS evaluation is successful. <br />Type: String<br />Default: None | 
 | Access-Control-Allow-Origin | The location of the allowed origin. Amazon S3 will only send the `Access-Control-Allow-Origin` response header when the CORS evaluation is successful. If the request origin matches `'*'` in the CORS configuration's allowed origins then the `'*'` is returned in this response header instead of the original origin. <br />Type: String<br />Default: None | 
@@ -64,6 +63,7 @@ The following table describes headers that can be used by various types of Amazo
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonResponseHeaders.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonResponseHeaders.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15): merged as "Common request headers" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/developerguide/get-request-ids.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this guide is borrowed because it shows the `x-amz-request-id` and `x-amz-id-2` response headers that the table below describes.
+- Omitted: the "Access-Control-Allow-Credentials" row of the response header table, because it calls `Access-Control-Allow-Origin` a request header; the "Access-Control-Allow-Origin" row of the same table says "Amazon S3 will only send the `Access-Control-Allow-Origin` response header when the CORS evaluation is successful."
 - Corrected from the official docs: the source says "to indicate that the signature covers only headers and that there is no payload."; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html (retrieved 2026-12-02) shows that every chunk carries a `chunk-signature` calculated from its own data.
 
 ## Related

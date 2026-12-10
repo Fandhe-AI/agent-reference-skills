@@ -26,69 +26,6 @@ If the destination bucket has an encryption configuration that uses server-side 
 
 ### Requests
 
-#### Syntax
-
-```http
- 1. POST / HTTP/1.1
- 2. Host: {{destinationBucket}}.s3.amazonaws.com
- 3. User-Agent: {{browser_data}}
- 4. Accept: {{file_types}}
- 5. Accept-Language: {{Regions}}
- 6. Accept-Encoding: {{encoding}}
- 7. Accept-Charset: {{character_set}}
- 8. Keep-Alive: 300
- 9. Connection: keep-alive
-10. Content-Type: multipart/form-data; boundary=9431149156168
-11. Content-Length: {{length}}
-12. 
-13. --9431149156168
-14. Content-Disposition: form-data; name="key"
-15. 
-16. acl
-17. --9431149156168
-18. Content-Disposition: form-data; name="tagging"
-19. 
-20. <Tagging><TagSet><Tag><Key>{{Tag Name}}</Key><Value>{{Tag Value}}</Value></Tag></TagSet></Tagging>
-21. --9431149156168
-22. Content-Disposition: form-data; name="success_action_redirect"
-23. 
-24. success_redirect
-25. --9431149156168
-26. Content-Disposition: form-data; name="Content-Type"
-27. 
-28. content_type
-29. --9431149156168
-30. Content-Disposition: form-data; name="x-amz-meta-uuid"
-31. 
-32. uuid
-33. --9431149156168
-34. Content-Disposition: form-data; name="x-amz-meta-tag"
-35. 
-36. metadata
-37. --9431149156168
-38. Content-Disposition: form-data; name="AWSAccessKeyId"
-39. 
-40. access-key-id
-41. --9431149156168
-42. Content-Disposition: form-data; name="Policy"
-43. 
-44. encoded_policy
-45. --9431149156168
-46. Content-Disposition: form-data; name="Signature"
-47. 
-48. signature=
-49. --9431149156168
-50. Content-Disposition: form-data; name="file"; filename="{{MyFilename.jpg}}"
-51. Content-Type: image/jpeg
-52. 
-53. file_content
-54. --9431149156168
-55. Content-Disposition: form-data; name="submit"
-56. 
-57. Upload to Amazon S3
-58. --9431149156168--
-```
-
 #### Request Parameters
 
 This implementation of the operation does not use request parameters.
@@ -131,7 +68,7 @@ When uploading an object, you can specify various checksums that you would like 
 Server-side encryption is data encryption at rest. Amazon S3 encrypts your data while writing it to disks in AWS data centers and decrypts your data when you access it. When uploading an object, you can specify the type of server-side encryption that you want Amazon S3 to use for encrypting the object. 
 
 There are four types of server-side encryption: 
-- **Server-side encryption with Amazon S3 managed keys (SSE-S3)** – Starting May 2022, all Amazon S3 buckets have encryption configured by default. The default option for server-side encryption is with SSE-S3. Each object is encrypted with a unique key. As an additional safeguard, SSE-S3 encrypts the key itself with a root key that it regularly rotates. SSE-S3 uses one of the strongest block ciphers available, 256-bit Advanced Encryption Standard (AES-256), to encrypt your data.
+- **Server-side encryption with Amazon S3 managed keys (SSE-S3)** – Starting January 5, 2023, all new object uploads to Amazon S3 are automatically encrypted. The default option for server-side encryption is with SSE-S3. Each object is encrypted with a unique key. As an additional safeguard, SSE-S3 encrypts the key itself with a root key that it regularly rotates. SSE-S3 uses one of the strongest block ciphers available, 256-bit Advanced Encryption Standard (AES-256), to encrypt your data.
 - **Server-side encryption with AWS KMS keys (SSE-KMS)** – SSE-KMS is provided through an integration of the AWS KMS service with Amazon S3. With AWS KMS, you have more control over your keys. For example, you can view separate keys, edit control policies, and follow the keys in AWS CloudTrail. Additionally, you can create and manage customer managed keys or use AWS managed keys that are unique to you, your service, and your Region.
 - **Dual-layer server-side encryption with AWS KMS keys (DSSE-KMS)** – Dual-layer server-side encryption with AWS KMS keys (DSSE-KMS) is similar to SSE-KMS, but applies two individual layers of object-level encryption instead of one layer. 
 - **Server-side encryption with customer-provided keys (SSE-C)** – With SSE-C, you manage the encryption keys, and Amazon S3 manages the encryption as it writes to disks, and the decryption when you access your objects. 
@@ -308,8 +245,9 @@ Amazon S3 is a distributed system. If you enable versioning for a bucket and Ama
 - The "Related Resources" link list (CopyObject, POST Object, GetObject) of the source page was omitted as a pure link list.
 - Adapted (not in the official docs): the source's "Sample Request" (`POST /Neo HTTP/1.1` with `Content-Type: text/plain`) was replaced by the Signature Version 4 HTML form (`multipart/form-data`) from the related page "Example: Browser-Based Upload using HTTP POST (Using AWS Signature Version 4)" (retrieved 2026-12-02).
 - Corrected from the official docs: the source named SSE-C as a possible bucket default encryption (default encryption supports SSE-S3, SSE-KMS and DSSE-KMS only; SSE-C is specified per request), said S3 Bucket Keys can be used with DSSE-KMS (they are not supported for DSSE-KMS; see `security/usingdssencryption.md`), described the `ETag` as always an MD5 hash used with a nonexistent `If-Modified` header (use `If-Match` / `If-None-Match`), and showed `x-amz-version-id: default` in the versioning-suspended response while stating that the version ID is `null`; the same value in `sigv4-usinghttppost.md` was changed too.
+- Corrected from the official docs: the source says "Starting May 2022, all Amazon S3 buckets have encryption configured by default"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02) states "Starting January 5, 2023, all new object uploads to Amazon S3 are automatically encrypted".
 - The sample requests and responses use the placeholder bucket `examplebucket` and example values from the source.
-- Caution: the Syntax block and the form-field table above use the form fields of the original POST policy (`AWSAccessKeyId`, `Policy`, `Signature`, i.e. Signature Version 2 style); for Signature Version 4 use `x-amz-algorithm`, `x-amz-credential`, `x-amz-date` and `x-amz-signature` as in the "Example" form on this page and in `sigv4-usinghttppost.md`.
+- Omitted: the "Syntax" block, because it uses the Signature Version 2 form fields `AWSAccessKeyId` and `Signature`; https://docs.aws.amazon.com/AmazonS3/latest/developerguide/specify-signature-version.html (retrieved 2026-12-02) states that "Signature Version 2 is being turned off (deprecated) in Amazon S3."
 - Corrected from the official docs: the source says "compare the returned `ETag` to the calculated MD5 value."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html (retrieved 2026-12-02) shows that the `ETag` is an MD5 digest of the object only for objects that are not encrypted with SSE-KMS / SSE-C and not uploaded as multipart uploads, so the parenthetical limit was added.
 - Corrected from the official docs: the source says "(SSE-KMS), dual-layer server-side encryption with an AWS KMS key (DSSE-KMS), or a customer-provi ded encryption key (SSE-C), Amazon S3 uses the corresponding KMS key or customer-provided key to encrypt"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html (retrieved 2026-12-02) shows that default bucket encryption supports SSE-S3, SSE-KMS and DSSE-KMS only, so SSE-C was removed.
 - Corrected from the official docs: the source says "valid value of <code>aws:kms</code> or <code>aws:kms:dsse</code>, this header specifies whether Amazon S3 should use an S3 Bucket Key with SSE-KMS or DSSE-KMS. Setting this header to <code>true</code> causes Amazon S3 to use an S3 Bucket Key for object encryption with SSE-KMS or DSSE-KMS."; https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (retrieved 2026-12-02) shows that S3 Bucket Keys are not supported for DSSE-KMS.

@@ -13,7 +13,6 @@ This section describes how to handle HTTP redirects by using the Amazon S3 REST 
 Programs that use the Amazon S3 REST API should handle redirects either at the application layer or the HTTP layer. Many HTTP client libraries and user agents can be configured to correctly handle redirects automatically; however, many others have incorrect or incomplete redirect implementations. 
 
  Before you rely on a library to fulfill the redirect requirement, test the following cases: 
-- Verify all HTTP request headers are correctly included in the redirected request (the second request after receiving a redirect) including HTTP standards such as Authorization and Date.
 - Verify non-GET redirects, such as PUT and DELETE, work correctly.
 - Verify large PUT requests follow redirects correctly.
 - Verify PUT requests follow redirects correctly if the 100-continue response takes a long time to arrive.
@@ -25,7 +24,7 @@ Programs that use the Amazon S3 REST API should handle redirects either at the a
 To simplify redirect handling, improve efficiencies, and avoid the costs associated with sending a redirected request body twice, configure your application to use 100-continues for PUT operations. When your application uses 100-continue, it does not send the request body until it receives an acknowledgement. If the message is rejected based on the headers, the body of the message is not sent. For more information about 100-continue, go to [RFC 2616 Section 8.2.3](http://www.w3.org/Protocols/rfc2616/rfc2616-sec8.html#sec8.2.3) 
 
 > [!NOTE]
-> According to RFC 2616, when using `Expect: Continue` with an unknown HTTP server, you should not wait an indefinite period before sending the request body. This is because some HTTP servers do not recognize 100-continue. However, Amazon S3 does recognize if your request contains an `Expect: Continue` and will respond with a provisional 100-continue status or a final status code. Additionally, no redirect error will occur after receiving the provisional 100 continue go-ahead. This will help you avoid receiving a redirect response while you are still writing the request body.
+> According to RFC 2616, when using `Expect: 100-continue` with an unknown HTTP server, you should not wait an indefinite period before sending the request body. This is because some HTTP servers do not recognize 100-continue. However, Amazon S3 does recognize if your request contains an `Expect: 100-continue` and will respond with a provisional 100-continue status or a final status code. Additionally, no redirect error will occur after receiving the provisional 100 continue go-ahead. This will help you avoid receiving a redirect response while you are still writing the request body.
 
 ### Redirect example
 
@@ -103,6 +102,8 @@ Amazon S3 returns the final response.
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTRedirect.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTRedirect.md; retrieved 2026-12-02; guide Document history latest entry 2026-06-15)
 - The example redirect response is a `307 Temporary Redirect` for a bucket named `quotes`; the second request in the example uses the temporary endpoint from the `Location` header, and the source says to continue using the original request endpoint for future requests.
+- Omitted: the first list item under "test the following cases" ("Verify all HTTP request headers are correctly included in the redirected request ... such as Authorization and Date."), because https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html (retrieved 2026-12-02) states that "the host header and all `x-amz-*` headers, excluding `x-amz-content-sha256`, are required" in the signature, and the redirected request in the example goes to a different host.
+- Corrected from the official docs: the source says "`Expect: Continue` with an unknown HTTP server, you should not wait an indefinite period before sending the request body. This is because some HTTP servers do not recognize 100-continue. However, Amazon S3 does recognize if your request contains an `Expect: Continue`"; the example requests on the same page and https://docs.aws.amazon.com/AmazonS3/latest/developerguide/RESTCommonRequestHeaders.html (retrieved 2026-12-02) show "Expect: 100-continue" ("Valid Values: 100-continue").
 
 ## Related
 
