@@ -67,7 +67,7 @@ if model.variant:
 | guardrails | SystemLanguageModelGuardrails | Content filtering and safety settings. Defaults to `DEFAULT`. |
 | is_available() | tuple[bool, Optional[SystemLanguageModelUnavailableReason]] | Availability and, if unavailable, the reason. Call before using the model. |
 | context_size | int (property) | Maximum context window size in tokens (prompt, instructions, tools, and response combined). |
-| variant | Optional[SystemLanguageModelVariant] (property) | The variant of the on-device model backing this instance, or `None` if the current OS does not support it or the package was built without macOS 27 SDKs. Added in 0.2.3. |
+| variant | Optional[SystemLanguageModelVariant] (property) | The variant of the on-device model backing this instance, or `None` if the current OS does not support it or the package was built without macOS 27 SDKs. Added in 0.2.2. |
 | token_count(value) | async, int | Counts tokens a prompt (`str` or list of prompt components), a list of `Tool`, a `GenerationSchema`, or a `Transcript` would consume, without generating. |
 | token_count(instructions=) | async, int | Counts tokens for instructions text. Mutually exclusive with `value`. |
 
