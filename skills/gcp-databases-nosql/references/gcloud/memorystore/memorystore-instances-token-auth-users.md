@@ -772,8 +772,9 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud memorystore instances token-auth-users list \
-    --instance=my-instance \
-    --location=us-central1
+    --instance=INSTANCE_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta memorystore instances token-auth-users auth-tokens delete
