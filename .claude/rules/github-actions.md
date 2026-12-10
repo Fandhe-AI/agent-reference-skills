@@ -17,10 +17,11 @@ paths:
 ワークフローにキャッシュ（`actions/cache`、`actions/setup-node` / `actions/setup-python` の
 `cache:` 入力など）を追加・変更・削除するときに従う。
 
-### 現状（2026-10-11 時点）
+### 現状（2026-10-11 時点。軽量ランナーへ移した job は 2026-12-10 時点）
 
 - 現在 GitHub Actions のキャッシュは使っていない（0 件・0 B）。追加する場合はこの節に従う。
-- `ci.yml` の `structure` / `skill-tests` は GitHub ホステッドの `ubuntu-latest` で動く。
+- `ci.yml` の `skill-tests` は GitHub ホステッドの `ubuntu-latest` で動く。`ci.yml` の `structure` と
+  `main-red-notify.yml` の `notify` は軽量ランナーの public 用（`gha-light-public`）で動く（2026-12-10 に移した）。
   `skill-tests` は runner 同梱の Node で `node --test` を実行するだけで、依存のインストールも
   ルートの lockfile も無い。
 - 呼び出している `Fandhe-AI/actions` の reusable workflow（`lint-docs.yml` / `ai-review.yml` /
