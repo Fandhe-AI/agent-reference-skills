@@ -25,6 +25,11 @@ Control actions (synchronous, scoped to the caller's own spawn tree, never consu
 {"action": "list"}
 {"action": "steer", "subagent_id": "sa-0-1a2b3c4d", "message": "focus on pricing instead"}
 {"action": "stop",  "subagent_id": "sa-0-1a2b3c4d"}
+```
+
+`continue` is not a control action in this sense: it starts a new background delegation and is subject to `max_concurrent_children`, `max_spawn_depth` and the spawn pause (see "Approvals, continue and automatic resume (v1.0.0)" under Notes):
+
+```json
 {"action": "continue", "subagent_id": "sa-0-1a2b3c4d", "message": "now add tests for it"}
 ```
 
